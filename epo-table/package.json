@@ -1,0 +1,25 @@
+{
+  "name": "@epo/epo-table",
+  "version": "0.0.1",
+  "description": "epo-table component",
+  "main": "all-imports.js",
+  "dependencies": {
+    "@epo/epo-checkbox": "*",
+    "@epo/epo-styles": "*",
+    "@vaadin/vaadin-grid": "^5.4.6"
+  },
+  "devDependencies": {
+    "arkit": "^1.6.2"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "polymer serve",
+    "build" : "polymer build --name @epo/epo-table"
+  },
+  "keywords": [
+    "epo",
+    "epo-table"
+  ],
+  "author": "EPO team",
+  "license": "ISC"
+}

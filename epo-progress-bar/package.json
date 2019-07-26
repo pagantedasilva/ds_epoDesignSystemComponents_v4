@@ -1,0 +1,21 @@
+{
+  "name": "@epo/epo-progress-bar",
+  "version": "0.0.1",
+  "description": "epo-progress-bar component",
+  "main": "epo-progress-bar.js",
+  "dependencies": {
+    "@epo/epo-styles": "*",
+    "@vaadin/vaadin-progress-bar": "^1.1.1"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "polymer serve",
+    "build" : "polymer build --name @epo/epo-progress-bar"
+  },
+  "keywords": [
+    "epo",
+    "epo-progress-bar"
+  ],
+  "author": "EPO team",
+  "license": "ISC"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "@epo/epo-date-picker",
+  "version": "0.0.1",
+  "description": "epo-date-picker component",
+  "main": "epo-date-picker.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "polymer serve",
+    "build" : "polymer build --name @epo/epo-date-picker"
+  },
+  "keywords": [
+    "epo",
+    "epo-date-picker"
+  ],
+  "author": "EPO",
+  "license": "ISC",
+  "dependencies": {
+    "@epo/epo-button": "*",
+    "@epo/epo-overlay": "*",
+    "@epo/epo-styles": "*",
+    "@epo/epo-text-field": "*",
+    "@vaadin/vaadin-date-picker": "^4.0.2"
+  }
+}

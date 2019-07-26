@@ -1,0 +1,26 @@
+{
+  "name": "@epo/epo-dropdown",
+  "version": "0.0.1",
+  "description": "epo-dropdown component",
+  "main": "epo-dropdown.js",
+  "dependencies": {
+    "@epo/epo-item": "*",
+    "@epo/epo-list-box": "*",
+    "@epo/epo-overlay": "*",
+    "@epo/epo-styles": "*",
+    "@epo/epo-text-field": "*",
+    "@vaadin/vaadin-select": "^2.1.3"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "polymer serve",
+    "build": "polymer build --name @epo/epo-dropdown"
+  },
+  "keywords": [
+    "epo",
+    "epo-dropdown"
+  ],
+  "author": "EPO team",
+  "license": "ISC"
+}

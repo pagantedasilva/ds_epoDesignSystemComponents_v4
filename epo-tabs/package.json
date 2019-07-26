@@ -1,0 +1,22 @@
+{
+  "name": "@epo/epo-tabs",
+  "version": "0.0.1",
+  "description": "epo-tabs component",
+  "main": "epo-tabs.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "polymer serve",
+    "build" : "polymer build --name @epo/epo-tabs"
+  },
+  "keywords": [
+    "epo",
+    "epo-tabs"
+  ],
+  "author": "EPO",
+  "license": "ISC",
+  "dependencies": {
+    "@epo/epo-item": "*",
+    "@epo/epo-styles": "*",
+    "@vaadin/vaadin-tabs": "^3.0.0"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "@epo/epo-styles",
+  "bundle": false,
+  "npm": true,
+  "lint": {
+    "rules": [
+      "polymer-3"
+    ],
+    "ignoreWarnings": [
+      "cant-resolve-module-specifier",
+      "could-not-resolve-reference"
+    ]
+  },
+  "sources": [
+    "package.json",
+    "*.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "moduleResolution": "none",
+  "entrypoint": "version.js"
+
+}

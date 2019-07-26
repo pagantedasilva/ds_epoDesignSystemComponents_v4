@@ -1,0 +1,23 @@
+{
+  "name": "@epo/epo-upload",
+  "version": "0.0.1",
+  "description": "epo-upload component",
+  "main": "epo-upload.js",
+  "dependencies": {
+    "@epo/epo-progress-bar": "*",
+    "@epo/epo-styles": "*",
+    "@vaadin/vaadin-upload": "^4.2.2"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "polymer serve",
+    "build" : "polymer build --name @epo/epo-upload"
+  },
+  "keywords": [
+    "epo",
+    "epo-upload"
+  ],
+  "author": "EPO team",
+  "license": "ISC"
+}

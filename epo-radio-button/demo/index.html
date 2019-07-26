@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <script src="../epo-radio-group.js" type="module"></script>
+    <script src="../node_modules/@polymer/iron-form/iron-form.js" type="module"></script>
+    <script src="../node_modules/@epo/epo-button/epo-button.js" type="module"></script>
+</head>
+
+<body>
+    <epo-radio-group>
+        <epo-radio-button value="en">English</epo-radio-button>
+    </epo-radio-group>
+    <hr>
+    <epo-radio-group>
+        <epo-radio-button disabled>Disabled</epo-radio-button>
+    </epo-radio-group>
+    <hr>
+    <epo-radio-group label="Risk level">
+        <epo-radio-button value="low" disabled>Low</epo-radio-button>
+        <epo-radio-button value="medium">Medium</epo-radio-button>
+        <epo-radio-button value="high">High</epo-radio-button>
+    </epo-radio-group>
+    <hr>
+    <iron-form id="test-form">
+        <form>
+            <epo-radio-group label="Complexity Level" required error-message="Please select an option">
+                <epo-radio-button name="complexity-one">1</epo-radio-button>
+                <epo-radio-button name="complexity-two">2</epo-radio-button>
+                <epo-radio-button name="complexity-three">3</epo-radio-button>
+                <epo-radio-button name="complexity-four">4</epo-radio-button>
+            </epo-radio-group>
+            <epo-button id="submit-button">Submit</epo-button>
+        </form>
+        <div id="iron-form-output"></div>
+    </iron-form>
+
+    <hr>
+    <h4 id="vertical">Vertical</h4>
+    <epo-radio-group theme="vertical">
+        <epo-radio-button checked>Option one</epo-radio-button>
+        <epo-radio-button>Option two</epo-radio-button>
+        <epo-radio-button>Option three</epo-radio-button>
+    </epo-radio-group>
+    <hr>
+    <epo-radio-group theme="vertical">
+        <epo-radio-button>
+            <b>Option</b>
+            <div>Description</div>
+        </epo-radio-button>
+
+        <epo-radio-button>
+            <b>Option</b>
+            <div>Description</div>
+        </epo-radio-button>
+
+        <epo-radio-button disabled>
+            <b>Option</b>
+            <div>Description</div>
+        </epo-radio-button>
+    </epo-radio-group>
+
+
+</body>
+<script>
+    var testForm = document.getElementById('test-form');
+    var submitButton = document.getElementById('submit-button');
+
+    submitButton.addEventListener('click', function (event) {
+        testForm.submit();
+    });
+
+    testForm.addEventListener('iron-form-submit', function (event) {
+        this.querySelector('#iron-form-output').innerHTML = JSON.stringify(event.detail);
+    });
+</script>
+
+
+</html>

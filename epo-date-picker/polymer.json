@@ -1,0 +1,21 @@
+{
+    "name": "@epo/epo-date-picker",
+    "bundle": false,
+    "npm": true,
+    "lint": {
+      "rules": [
+        "polymer-3"
+      ],
+      "ignoreWarnings": [
+        "cant-resolve-module-specifier",
+        "could-not-resolve-reference"
+      ]
+    },
+    "sources": [
+      "package.json",
+      "README.md",
+      "LICENSE"
+    ],
+    "moduleResolution": "none",
+    "entrypoint": "epo-date-picker.js"
+  }

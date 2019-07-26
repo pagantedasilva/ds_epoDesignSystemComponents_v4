@@ -1,0 +1,29 @@
+{
+  "name": "@epo/epo-core",
+  "version": "0.0.1",
+  "description": "EPO Components",
+  "main": "epo-core.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build" : "polymer build --name @epo/epo-core"
+  },
+  "author": "EPO",
+  "license": "ISC",
+  "dependencies": {
+    "@epo/epo-button": "*",
+    "@epo/epo-text-field": "*",
+    "@epo/epo-dropdown": "*",
+    "@epo/epo-radio-button": "*",
+    "@epo/epo-checkbox": "*",
+    "@epo/epo-tabs": "*",
+    "@epo/epo-context-menu": "*",
+    "@epo/epo-date-picker": "*",
+    "@epo/epo-dialog": "*",
+    "@epo/epo-upload": "*",
+    "@epo/epo-table": "*",
+    "@epo/epo-item": "*",
+    "@epo/epo-list-box": "*",
+    "@epo/epo-overlay": "*",
+    "@epo/epo-progress-bar": "*"
+  }
+}

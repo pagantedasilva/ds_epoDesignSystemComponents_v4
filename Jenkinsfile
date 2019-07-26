@@ -1,0 +1,104 @@
+pipeline {
+    options {
+        buildDiscarder(logRotator(numToKeepStr: '10'))
+    }
+    agent {
+        docker {
+            image 'containerhub.internal.epo.org:6666/agent-with-chrome:1.0.16'
+
+        }
+    }
+    stages {
+        stage('build') {
+            steps {
+                sh '''export npm_config_loglevel=notice
+
+                npm unpublish --force @epo/react-epo-components
+
+                cd react-epo-components
+                npm install polymer-cli
+                npm run build
+                npm publish build/@epo/react-epo-components
+
+                cd ..
+                cd resources/design_system_library
+                npm publish
+
+                cd ../..
+                cd resources/ds_art_files
+                npm publish
+
+                cd ../..
+                cd resources/material_icon_font
+                npm publish
+                
+                cd ../..
+                cd resources/open_sans
+                zip -r Open_Sans.zip  Open_Sans/
+                npm publish
+                
+                cd ../..
+                cd resources/sketch_libraries
+                npm publish
+                
+                cd ../..
+                cd resources/source_sans_pro
+                zip -r Source_Sans_pro.zip  Source_Sans_Pro/
+                npm publish
+                '''
+            }
+        }
+        stage('deploy') {
+            when {
+                allOf {
+                    environment ignoreCase: true, name: 'JOB_NAME', value: 'edrex/release-build-edrex-ui'
+                }
+            }
+            steps {
+              
+                script {
+                    
+                    if (currentBuild.result == null || currentBuild.result == 'SUCCESS') {
+                        sh 'echo "deploying..."'
+
+                        sh 'git branch'
+
+
+                        sh 'npm version patch --no-git-tag-version'
+                        sh 'git add package.json package-lock.json'
+  
+                        sh 'git commit -m "Jenkins release build bump version"'   
+                        sh "git push -u origin HEAD" 
+
+                        sh '''VERSION=$(node -pe "require('./package.json').version")
+                        mvn versions:set -DnewVersion=$VERSION
+                        mvn deploy
+                         '''
+
+                        sh 'git commit -m "Jenkins release build tag"'   
+                        sh "git push" 
+                        sh '''VERSION=$(node -pe "require('./package.json').version")
+                        git tag v$VERSION
+                        git push origin v$VERSION
+                         '''   
+
+                    } else {
+                        error "Release is not possible. as build is not successful"
+                    }
+                }
+
+            }
+        }
+    }
+    post {
+        success {
+            archiveArtifacts 'epo-styles/built/**/*'
+            archiveArtifacts 'epo-button/built/**/*'
+            archiveArtifacts 'epo-textfield/built/**/*'
+            archiveArtifacts 'epo-checkbox/built/**/*'
+        }
+        failure {
+            mail bcc: '', body: "Project: ${env.JOB_NAME} <br>Build Number: ${env.BUILD_NUMBER} <br> URL of build: ${env.BUILD_URL}", cc: '', charset: 'UTF-8', from: '', mimeType: 'text/html', replyTo: '', subject: "BUILD FAILED -> ${env.JOB_NAME}", to: "diego.grande.alagon@everis.com";
+        }
+    }
+}

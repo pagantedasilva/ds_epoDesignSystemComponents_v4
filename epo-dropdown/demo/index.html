@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Document</title>
+  <script src="../epo-dropdown.js" type="module"></script>
+  <script src="../node_modules/@epo/epo-button/epo-button.js" type="module"></script>
+  <script src="../node_modules/@polymer/iron-form/iron-form.js" type="module"></script>
+  
+</head>
+
+<body>
+  <epo-dropdown value="Car">
+    <template>
+      <epo-list-box>
+        <epo-item>Car</epo-item>
+        <epo-item>Van</epo-item>
+        <epo-item>Train</epo-item>
+      </epo-list-box>
+    </template>
+  </epo-dropdown>
+  <hr>
+  <epo-dropdown id="usersDropdown"></epo-dropdown>
+  <hr>
+  <iron-form>
+    <form method="post">
+      <epo-dropdown name="title" label="Title" error-message="Please choose the option closest to your profession"
+        required id="moviesDropdown"></epo-dropdown>
+      <epo-button>Submit</epo-button>
+    </form>
+  </iron-form>
+  <hr>
+  <epo-dropdown label="User">
+    <template>
+      <epo-list-box>
+        <epo-item>
+          <img style="width: 21px; border-radius: 50%; vertical-align: bottom" src="https://randomuser.me/api/portraits/women/43.jpg">
+          Gabriella
+        </epo-item>
+        <epo-item>
+          <img style="width: 21px; border-radius: 50%; vertical-align: bottom" src="https://randomuser.me/api/portraits/men/77.jpg">
+          &nbsp;Rudi
+        </epo-item>
+        <epo-item>
+          <img style="width: 21px; border-radius: 50%; vertical-align: bottom" src="https://randomuser.me/api/portraits/men/35.jpg">
+          &nbsp;Hamsa
+        </epo-item>
+        <epo-item>
+          <img style="width: 21px; border-radius: 50%; vertical-align: bottom" src="https://randomuser.me/api/portraits/men/76.jpg">
+          &nbsp;Jacob
+        </epo-item>
+      </epo-list-box>
+    </template>
+  </epo-dropdown>
+  
+  
+  <script>
+    document.getElementById('usersDropdown').renderer = function (root) {
+      // Check if there is a list-box generated with the previous renderer call to update its content instead of recreation
+      if (root.firstChild) {
+        return;
+      }
+      // create the <epo-list-box>
+      const listBox = window.document.createElement('epo-list-box');
+      // append 3 <epo-item> elements
+      ['Jose', 'Manolo', 'Pedro'].forEach(function (name) {
+        const item = window.document.createElement('epo-item');
+        item.textContent = name;
+        listBox.appendChild(item);
+      });
+      // update the content
+      root.appendChild(listBox);
+    };
+
+   /* Example 2 */
+        var form = document.querySelector('iron-form');
+
+        form.addEventListener('iron-form-presubmit', function (e) {
+          // Prevent actual form submission
+          e.preventDefault();
+          alert('Form submitted with title: ' + form.serializeForm().title);
+          return false;
+        });
+
+        var button = document.querySelector('epo-button');
+        button.addEventListener('click', function () {
+          form.submit();
+        });
+
+        const items = [
+          { value: 'sales', textContent: 'Account manager' },
+          { value: 'design', textContent: 'Designer' },
+          { value: 'marketing', textContent: 'Marketing manager' },
+          { value: 'dev', textContent: 'Developer' },
+        ];
+     
+        document.getElementById('moviesDropdown').renderer = function (root) {
+          if (root.firstChild) {
+            return;
+          }
+
+          const listBox = window.document.createElement('epo-list-box');
+
+          const select = window.document.createElement('epo-item');
+          select.textContent = 'Select your title';
+          select.setAttribute('value', '');
+          listBox.appendChild(select);
+
+          const divider = window.document.createElement('hr');
+          listBox.appendChild(divider);
+
+          items.forEach(function (row) {
+            const item = window.document.createElement('epo-item');
+            item.textContent = row.textContent;
+            if (row.value) {
+              item.setAttribute('value', row.value);
+            }
+            listBox.appendChild(item);
+          });
+
+          root.appendChild(listBox);
+        };
+  </script>
+</body>
+
+</html>

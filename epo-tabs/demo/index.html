@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+
+    <script src="../epo-tabs.js" type="module"></script>
+    <script src="../node_modules/@polymer/iron-pages/iron-pages.js" type="module"></script>
+
+</head>
+
+<body>
+    <epo-tabs selected="2">
+        <epo-tab>Tab one</epo-tab>
+        <epo-tab>Tab two</epo-tab>
+        <epo-tab>Tab three</epo-tab>
+    </epo-tabs>
+    <style>
+        page {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+      </style>
+      <iron-pages selected="[[page]]">
+        <page><h3 id="page-1"><a href="/components/vaadin-tabs/html-examples/tabs-integration-demos#page-1">Page 1</a></h3>Hello World</page>
+        <page><h3 id="page-2"><a href="/components/vaadin-tabs/html-examples/tabs-integration-demos#page-2">Page 2</a></h3>Hi All</page>
+        <page><h3 id="page-3"><a href="/components/vaadin-tabs/html-examples/tabs-integration-demos#page-3">Page 3</a></h3>Good Morning</page>
+        <page><h3 id="page-4"><a href="/components/vaadin-tabs/html-examples/tabs-integration-demos#page-4">Page 4</a></h3>Welcome</page>
+      </iron-pages>
+</body>
+
+</html>

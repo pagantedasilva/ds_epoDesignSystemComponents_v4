@@ -1,0 +1,24 @@
+{
+  "name": "@epo/epo-dialog",
+  "version": "0.0.1",
+  "description": "epo-dialog component",
+  "main": "epo-dialog.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "polymer serve",
+    "build" : "polymer build --name @epo/epo-dialog"
+  },
+  "keywords": [
+    "epo",
+    "epo-dialog"
+  ],
+  "author": "EPO team",
+  "license": "ISC",
+  "dependencies": {
+    "@epo/epo-button": "*",
+    "@epo/epo-overlay": "*",
+    "@epo/epo-styles": "*",
+    "@vaadin/vaadin-button": "^2.2.0",
+    "@vaadin/vaadin-dialog": "^2.2.1"
+  }
+}

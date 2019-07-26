@@ -1,0 +1,19 @@
+{
+  "name": "@epo/epo-overlay",
+  "version": "0.0.1",
+  "description": "epo-overlay component",
+  "main": "epo-overlay.js",
+  "dependencies": {
+    "@vaadin/vaadin-overlay": "^3.2.12"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build" : "polymer build --name @epo/epo-overlay"
+  },
+  "keywords": [
+    "epo",
+    "epo-overlay"
+  ],
+  "author": "EPO",
+  "license": "ISC"
+}

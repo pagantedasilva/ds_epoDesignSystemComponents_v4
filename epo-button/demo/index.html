@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+
+    <script src="../epo-button.js" type="module"></script>
+    <script src="../node_modules/@polymer/iron-icons/iron-icons.js" type="module"></script>
+    <script src="../node_modules/@material-ui/icons/Delete" type="text/html"></script>
+</head>
+
+<body>
+    <epo-button>Basic</epo-button>
+    <epo-button disabled>Success</epo-button>
+    <epo-button>
+        <iron-icon icon="search" slot="prefix"></iron-icon>
+        Location
+    </epo-button>
+    <epo-button>
+        <iron-icon icon="chevron-right" slot="suffix"></iron-icon>
+        Next
+    </epo-button>
+    <hr>
+    <epo-button id="btn-add" theme="icon">
+        <iron-icon icon="add"></iron-icon>
+    </epo-button>
+    <label><span id="txt-cont">0</span></label>
+    <epo-button id="btn-reduce" theme="icon">
+        <iron-icon icon="remove"></iron-icon>
+    </epo-button>
+    <hr>
+    <epo-button theme="primary">Primary</epo-button>
+    <epo-button>Secondary</epo-button>
+    <epo-button theme="tertiary">Tertiary</epo-button>
+    <epo-button theme="tertiary-inline">Tertiary Inline</epo-button>
+    <hr>
+    <h4>Contrast</h4>
+    <epo-button theme="contrast primary">Primary</epo-button>
+    <epo-button theme="contrast">Secondary</epo-button>
+    <epo-button theme="contrast tertiary">Tertiary</epo-button>
+    <h4>Success</h4>
+    <epo-button theme="success primary">Primary</epo-button>
+    <epo-button theme="success">Secondary</epo-button>
+    <epo-button theme="success tertiary" active>Tertiary active</epo-button>
+    <h4>Error</h4>
+    <epo-button theme="error primary">Primary</epo-button>
+    <epo-button theme="error">Secondary</epo-button>
+    <epo-button theme="error tertiary">Tertiary</epo-button>
+
+    <hr>
+    <epo-button theme="large">Large</epo-button>
+    <epo-button>Normal</epo-button>
+    <epo-button theme="small">Small</epo-button>
+
+    <hr>
+    <epo-button theme="icon" aria-label="Add new item">
+        <iron-icon icon="create"></iron-icon>
+    </epo-button>
+
+    <!-- With "prefix/suffix" slot -->
+    <epo-button theme="icon" aria-label="Delete item">
+        <iron-icon icon="copyright" slot="prefix"></iron-icon>
+    </epo-button>
+    <hr>
+    <h4>Accessible Icon Button</h4>
+    <epo-button theme="icon" aria-label="Delete user">
+        <iron-icon icon="delete"></iron-icon>
+    </epo-button>
+
+    <script>
+        let cont = 0;
+        document.getElementById('btn-add').addEventListener('click', function () {
+            cont++;
+            document.getElementById('txt-cont').textContent = cont;
+        });
+        document.getElementById('btn-reduce').addEventListener('click', function () {
+            cont--;
+            document.getElementById('txt-cont').textContent = cont;
+        });
+    </script>
+</body>
+
+</html>

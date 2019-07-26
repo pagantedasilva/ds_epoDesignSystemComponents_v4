@@ -1,0 +1,24 @@
+{
+    "name": "@epo/epo-text-field",
+    "bundle": false,
+    "npm": true,
+    "lint": {
+      "rules": [
+        "polymer-3"
+      ],
+      "ignoreWarnings": [
+        "cant-resolve-module-specifier",
+        "could-not-resolve-reference"
+      ]
+    },
+    "sources": [
+      "package.json",
+      "README.md",
+      "LICENSE",
+      "epo-*.js",
+      "theme/epo/*.js",
+      "src/*.js"
+    ],
+    "moduleResolution": "none",
+    "entrypoint": "epo-text-field.js"
+  }

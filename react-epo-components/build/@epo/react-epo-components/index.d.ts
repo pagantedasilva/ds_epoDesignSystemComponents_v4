@@ -1,0 +1,1 @@
+declare module '@epo/react-epo-components';

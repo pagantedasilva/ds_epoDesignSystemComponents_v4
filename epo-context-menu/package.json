@@ -1,0 +1,25 @@
+{
+  "name": "@epo/epo-context-menu",
+  "version": "0.0.1",
+  "description": "epo-context-menu component",
+  "main": "epo-context-menu.js",
+  "dependencies": {
+    "@epo/epo-item": "*",
+    "@epo/epo-list-box": "*",
+    "@epo/epo-overlay": "*",
+    "@epo/epo-styles": "*",
+    "@vaadin/vaadin-context-menu": "^4.3.10"
+  },
+  "devDependencies": {},
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "polymer serve",
+    "build" : "polymer build --name @epo/epo-context-menu"
+  },
+  "keywords": [
+    "epo",
+    "epo-context-menu"
+  ],
+  "author": "EPO team",
+  "license": "ISC"
+}
