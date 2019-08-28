@@ -13,13 +13,50 @@ pipeline {
             steps {
                 sh '''export npm_config_loglevel=notice
 
-                npm unpublish --force @epo/epo-button
-                npm i -g polymer-cli               
-                cd epo-button 
+                npm unpublish --force @epo/epo-context-menu
+                npm unpublish --force @epo/epo-item
+                npm unpublish --force @epo/epo-overlay
+                npm unpublish --force @epo/epo-radio-button
+                npm unpublish --force @epo/epo-table
+                npm unpublish --force @epo/epo-tabs
+                npm unpublish --force @epo/epo-text-field
+
+
+                npm i -g polymer-cli     
+
+                cd epo-context-menu 
                 npm run build 
-                npm publish build/@epo/epo-button
+                npm publish build/@epo/epo-context-menu
 
+                cd ..
+                cd epo-item 
+                npm run build 
+                npm publish build/@epo/epo-item
 
+                cd ..
+                cd epo-overlay 
+                npm run build 
+                npm publish build/@epo/epo-overlay
+
+                cd ..
+                cd epo-radio-button 
+                npm run build 
+                npm publish build/@epo/epo-radio-button
+
+                cd ..
+                cd epo-table 
+                npm run build 
+                npm publish build/@epo/epo-table
+
+                cd ..
+                cd epo-tabs 
+                npm run build 
+                npm publish build/@epo/epo-tabs
+
+                cd ..
+                cd epo-text-field
+                npm run build 
+                npm publish build/@epo/epo-text-field
                 '''
             }
         }
