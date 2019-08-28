@@ -7,9 +7,9 @@
   "description": "epo-text-field component",
   "main": "epo-text-field.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "wct -p --npm --config-file wct-conf.json",
     "start": "polymer serve",
-    "build" : "polymer build --name @epo/epo-text-field"
+    "build": "polymer build --name @epo/epo-text-field"
   },
   "keywords": [
     "EPO",
@@ -19,6 +19,16 @@
   "license": "ISC",
   "dependencies": {
     "@epo/epo-styles": "*",
-    "@vaadin/vaadin-text-field": "^2.4.5"
+    "@vaadin/vaadin-text-field": "2.4.5"
+  },
+  "devDependencies": {
+    "@polymer/test-fixture": "^4.0.2",
+    "chai": "^4.2.0",
+    "chai-dom": "^1.8.1",
+    "chai-jquery": "^2.1.0",
+    "jquery": "^3.4.1",
+    "mocha": "^6.2.0",
+    "wct-mocha": "^1.0.1",
+    "web-component-tester": "^6.9.2"
   }
 }

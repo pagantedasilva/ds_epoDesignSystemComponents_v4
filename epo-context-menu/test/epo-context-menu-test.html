@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+
+    <title>Component test</title>
+
+    <script src="../node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>
+    <script src="../node_modules/chai/chai.js"></script>
+    <script src="../node_modules/sinon/pkg/sinon.js"></script>
+
+    <script src="../node_modules/chai-dom/chai-dom.js"></script>
+    <script src="../node_modules/wct-mocha/wct-mocha.js"></script>
+    <script src="../node_modules/@polymer/test-fixture/test-fixture.js"></script>
+
+    <script type="text/javascript" src="../utils/helpers.js"></script>
+    <script src="../epo-context-menu.js" type="module"></script>
+
+</head>
+
+<body>
+    <test-fixture id="defaultContextMenu">
+        <template>
+            <epo-context-menu>
+                <template>
+                    <epo-list-box>
+                        <epo-item>First menu item</epo-item>
+                        <epo-item>Second menu item</epo-item>
+                    </epo-list-box>
+                </template>
+
+                <p id="target">This paragraph has the context menu provided in the above template.</p>
+                </p>
+            </epo-context-menu>
+        </template>
+    </test-fixture>
+
+    <test-fixture id="hiterachicalContextMenu">
+
+        <template>
+            <epo-context-menu id="contextMenu">
+                <p id="target">This paragraph has the context menu provided in the above template.</p>
+                </p>
+            </epo-context-menu>
+        </template>
+    </test-fixture>
+    <script>
+
+        describe('Context-Menu Component', () => {
+            var epoContextMenu, paragraph;
+
+            beforeEach(() => {
+                epoContextMenu = fixture('defaultContextMenu');
+                paragraph = epoContextMenu.querySelector('#target');
+            });
+
+            it('should open the context menu after click', (done) => {
+                paragraph.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }));
+                expect(document.getElementById("overlay")).to.not.be.eql(null)
+                done()
+    
+            });
+
+            it('should open and close the context menu after click', (done) => {
+                paragraph.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }));
+                epoContextMenu.close();
+                
+                setTimeout(() => {
+                    expect(document.getElementById("overlay")).to.be.eql(null)
+                    done()
+                }, 2000);
+            });
+        });
+
+        describe('Context-Menu Hiterachical Component', () => {
+            var epoContextMenu, paragraph;
+
+            beforeEach(() => {
+                epoContextMenuHit = fixture('hiterachicalContextMenu');
+                paragraph = epoContextMenuHit.querySelector('#target');
+
+                epoContextMenuHit.items = [
+                    {
+                        text: 'Menu Item 1', children:
+                            [
+                                { text: 'Menu Item 1-1', checkable: true, checked: true },
+                                { text: 'Menu Item 1-2', checkable: true }
+                            ]
+                    },
+                    { text: 'Menu Item 2', disabled: true }
+                ];
+
+            });
+
+            it('should open check if the value of the first level is correct', () => {
+                paragraph.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true }));
+                var overlay = document.getElementById("overlay");
+                var firstItem = overlay.children[0].children[0];
+                expect(firstItem.value).to.be.eql('Menu Item 1');
+            });
+
+
+        })
+
+    </script>
+
+</html>

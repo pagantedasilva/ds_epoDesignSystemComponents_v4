@@ -3,23 +3,32 @@
   "version": "0.0.1",
   "description": "epo-context-menu component",
   "main": "epo-context-menu.js",
-  "dependencies": {
-    "@epo/epo-item": "*",
-    "@epo/epo-list-box": "*",
-    "@epo/epo-overlay": "*",
-    "@epo/epo-styles": "*",
-    "@vaadin/vaadin-context-menu": "^4.3.10"
-  },
-  "devDependencies": {},
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "wct -p --npm --config-file wct-conf.json",
     "start": "polymer serve",
-    "build" : "polymer build --name @epo/epo-context-menu"
+    "build": "polymer build --name @epo/epo-context-menu"
   },
   "keywords": [
     "epo",
     "epo-context-menu"
   ],
   "author": "EPO team",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "@epo/epo-item": "*",
+    "@epo/epo-list-box": "*",
+    "@epo/epo-overlay": "*",
+    "@epo/epo-styles": "*",
+    "@vaadin/vaadin-context-menu": "4.3.10"
+  },
+  "devDependencies": {
+    "@polymer/test-fixture": "^4.0.2",
+    "chai": "^4.2.0",
+    "chai-dom": "^1.8.1",
+    "chai-jquery": "^2.1.0",
+    "jquery": "^3.4.1",
+    "mocha": "^6.2.0",
+    "wct-mocha": "^1.0.1",
+    "web-component-tester": "^6.9.2"
+  }
 }

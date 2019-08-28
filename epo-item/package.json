@@ -5,7 +5,7 @@
   "main": "epo-item.js",
   "dependencies": {
     "@epo/epo-styles": "*",
-    "@vaadin/vaadin-item": "^2.1.1"
+    "@vaadin/vaadin-item": "2.1.1"
   },
   "devDependencies": {},
   "scripts": {

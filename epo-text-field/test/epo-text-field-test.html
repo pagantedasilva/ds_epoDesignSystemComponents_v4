@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+
+    <title>Text Field test</title>
+
+
+
+    <script src="../node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>
+    <script src="../node_modules/wct-mocha/wct-mocha.js"></script>
+
+    <script src="../node_modules/chai/chai.js"></script>
+    <script src="../node_modules/chai-dom/chai-dom.js"></script>
+    <script src="../node_modules/@polymer/test-fixture/test-fixture.js"></script>
+
+    <script type="text/javascript" src="../utils/helpers.js"></script>
+    <script type="module" src="../epo-text-field.js"></script>
+</head>
+
+<body>
+
+    <test-fixture id="defaultEpoTextField">
+        <template>
+            <epo-text-field label="User">
+            </epo-text-field>
+        </template>
+    </test-fixture>
+
+    <test-fixture id="slotEpoTextField">
+        <template>
+            <epo-text-field label="User">
+                <div slot="prefix">$</div>
+            </epo-text-field>
+        </template>
+    </test-fixture>
+
+    <script type="module">
+
+        describe('TextField Component with slot', () => {
+            var epoTextfield, input;
+
+            beforeEach(() => {
+                epoTextfield = fixture('slotEpoTextField')
+
+            });
+
+            it('should has an attribue name with prefix value', () => {
+
+                expect(epoTextfield.shadowRoot.querySelector('slot')).to.have.attribute('name', 'prefix')
+            });
+
+
+        });
+        describe('TextField Component', () => {
+            var epoTextfield, input;
+
+            beforeEach(() => {
+                epoTextfield = fixture('defaultEpoTextField')
+                input = epoTextfield.inputElement;
+
+            });
+
+
+            it('setting label updates has-label attribute', () => {
+                expect(epoTextfield.hasAttribute('has-label')).to.be.true;
+            });
+
+            it('setting label to null does not update has-label attribute', () => {
+                epoTextfield.label = null;
+                expect(epoTextfield.hasAttribute('has-label')).to.be.false;
+            });
+
+
+            ['pattern', 'placeholder', 'value', 'title'].map((prop, index) => {
+                it('should set string property ' + prop,  () => {
+                    epoTextfield.setAttribute(prop, prop + index);
+                    expect(epoTextfield.hasAttribute(prop)).to.be.true;
+                });
+            });
+
+            it('should set read only attribute',  () => {
+                epoTextfield.readonly = true;
+                expect(epoTextfield.hasAttribute('readonly')).to.be.true;
+            });
+
+            it('should set disabled state',  () => {
+                epoTextfield.disabled = true;
+                expect(epoTextfield.hasAttribute('disabled')).to.be.true;
+            });
+
+
+            // it('should not fires click event when textfield is disabled', function (done) {
+            //     epoTextfield.disabled = true;
+            //     epoTextfield.addEventListener('click', () => {
+            //         done();
+            //     });
+            //     epoTextfield.click();
+            // });
+            it('should set autoselect state',  () => {
+                epoTextfield.setAttribute('autoselect', true);
+                expect(epoTextfield.hasAttribute('autoselect')).to.be.true;
+            });
+            it('should select content on focus when autoselect is true', function (done) {
+                epoTextfield.setAttribute('autoselect', true);
+                epoTextfield.setAttribute('value', 'test');
+                epoTextfield.inputElement.dispatchEvent(new CustomEvent('focus', { bubbles: false }));
+                setTimeout(() => {
+                    expect(epoTextfield.inputElement.selectionEnd - epoTextfield.inputElement.selectionStart).to.be.eql(4);
+                    done();
+                }, 1);
+            });
+
+            it('should clear the content  when click on the clear button', function (done) {
+                epoTextfield.setAttribute('clear-button-visible', true);
+
+                epoTextfield.setAttribute('value', 'test');
+
+                epoTextfield.shadowRoot.getElementById('clearButton').addEventListener('click', () => {
+                    expect(epoTextfield.value).to.be.eql('');
+                    done();
+                });
+                epoTextfield.shadowRoot.getElementById('clearButton').click();
+            });
+
+
+            it('should be invalid', () => {
+                epoTextfield.value = 'test@gmail';
+                epoTextfield.pattern = '[a-zA-Z0-9_.]{0,20}';
+                epoTextfield.validate();
+                expect(epoTextfield.invalid).to.be.true;
+            });
+        });
+
+    </script>
+
+
+</body>
+
+</html>

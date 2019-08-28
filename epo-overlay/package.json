@@ -4,7 +4,7 @@
   "description": "epo-overlay component",
   "main": "epo-overlay.js",
   "dependencies": {
-    "@vaadin/vaadin-overlay": "^3.2.12"
+    "@vaadin/vaadin-overlay": "3.2.12"
   },
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
