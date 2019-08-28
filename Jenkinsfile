@@ -14,7 +14,7 @@ pipeline {
                 sh '''export npm_config_loglevel=notice
 
 
-                npm unpublish @epo/epo-button
+                npm unpublish --force @epo/epo-button
 
                 '''
             }
