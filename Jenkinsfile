@@ -14,39 +14,45 @@ pipeline {
                 sh '''export npm_config_loglevel=notice
 
 
-                npm i -g polymer-cli     
 
                 cd epo-context-menu 
+                npm i --no-save polymer-cli     
                 npm run build 
                 npm publish build/@epo/epo-context-menu
 
                 cd ..
                 cd epo-item 
+                npm i --no-save polymer-cli     
                 npm run build 
                 npm publish build/@epo/epo-item
 
                 cd ..
                 cd epo-overlay 
+                npm i --no-save polymer-cli
                 npm run build 
                 npm publish build/@epo/epo-overlay
 
                 cd ..
-                cd epo-radio-button 
+                cd epo-radio-button
+                npm i --no-save polymer-cli 
                 npm run build 
                 npm publish build/@epo/epo-radio-button
 
                 cd ..
                 cd epo-table 
+                npm i --no-save polymer-cli
                 npm run build 
                 npm publish build/@epo/epo-table
 
                 cd ..
                 cd epo-tabs 
+                npm i --no-save polymer-cli
                 npm run build 
                 npm publish build/@epo/epo-tabs
 
                 cd ..
                 cd epo-text-field
+                npm i --no-save polymer-cli
                 npm run build 
                 npm publish build/@epo/epo-text-field
                 '''
