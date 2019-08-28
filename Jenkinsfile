@@ -13,14 +13,6 @@ pipeline {
             steps {
                 sh '''export npm_config_loglevel=notice
 
-                npm unpublish --force @epo/epo-context-menu
-                npm unpublish --force @epo/epo-item
-                npm unpublish --force @epo/epo-overlay
-                npm unpublish --force @epo/epo-radio-button
-                npm unpublish --force @epo/epo-table
-                npm unpublish --force @epo/epo-tabs
-                npm unpublish --force @epo/epo-text-field
-
 
                 npm i -g polymer-cli     
 
