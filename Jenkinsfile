@@ -13,10 +13,11 @@ pipeline {
             steps {
                 sh '''export npm_config_loglevel=notice
 
-                npm unpublish --force @epo/epo-text-field
 
-
-
+                cd epo-text-field
+                npm i --no-save polymer-cli
+                npm run build 
+                npm publish build/@epo/epo-text-field
                 '''
             }
         }
