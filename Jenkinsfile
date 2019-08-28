@@ -13,10 +13,11 @@ pipeline {
             steps {
                 sh '''export npm_config_loglevel=notice
 
+                npm unpublish --force @epo/epo-button
                 cd epo-button 
                 npm i polymer-cli               
                 npm run build 
-                npm publish
+                npm publish /build/@epo/epo-button
 
 
                 '''
