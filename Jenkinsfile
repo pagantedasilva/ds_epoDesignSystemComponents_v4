@@ -13,28 +13,7 @@ pipeline {
             steps {
                 sh '''export npm_config_loglevel=notice
 
-                cd resources/design_system_library
-                npm publish 
-
-                cd ../..
-                cd resources/ds_art_files
-                npm publish 
-
-                cd ../..
-                cd resources/material_icon_font
-                npm publish 
-                
-                cd ../..
-                cd resources/open_sans
-                npm publish 
-                
-                cd ../..
-                cd resources/sketch_libraries
-                npm publish 
-                
-                cd ../..
-                cd resources/source_sans_pro
-                npm publish 
+                npm unpublish @epo/epo-button
 
                 '''
             }

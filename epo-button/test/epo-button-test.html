@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+
+  <title>Button test</title>
+
+  <script src="../node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>
+  <script src="../node_modules/jquery/dist/jquery.js"></script>
+  <script src="../node_modules/chai/chai.js"></script>
+  <script src="../node_modules/chai-jquery/chai-jquery.js"></script>
+  <script src="../node_modules/chai-dom/chai-dom.js"></script>
+
+  <script src="../node_modules/wct-mocha/wct-mocha.js"></script>
+  <script src="../node_modules/@polymer/test-fixture/test-fixture.js"></script>
+
+  <script type="text/javascript" src="../utils/helpers.js"></script>
+  <script src="../epo-button.js" type="module"></script>
+
+</head>
+
+<body>
+  <test-fixture id="defaultBtn">
+    <template>
+      <epo-button>epo <i>Button</i></epo-button>
+    </template>
+  </test-fixture>
+
+  <test-fixture id="iconBtn">
+    <template>
+      <epo-button theme="icon">
+        <iron-icon icon="add"></iron-icon>
+      </epo-button>
+    </template>
+  </test-fixture>
+
+  <script>
+
+    describe('epo-button icon', () => {
+      var epoIconButton, nativeIconButton;
+
+      beforeEach(() => {
+        epoIconButton = fixture('iconBtn');
+        nativeIconButton = epoIconButton.shadowRoot.querySelector('button');
+      });
+
+      it('host should have `theme` attribute `icon`', () => {
+        expect(epoIconButton.getAttribute('theme')).to.be.eql('icon');
+      });
+      it('host should have a `iron-icon` children node', () => {
+        expect(epoIconButton).to.contain.html('<iron-icon icon="add"></iron-icon>');
+
+      });
+    });
+
+    describe('epo-button', () => {
+
+      var down = node => {
+        node.dispatchEvent(new CustomEvent('down'));
+      };
+      var up = node => {
+        node.dispatchEvent(new CustomEvent('up'));
+      };
+
+      var epoButton, nativeButton, label;
+
+      beforeEach(() => {
+        epoButton = fixture('defaultBtn');
+        nativeButton = epoButton.shadowRoot.querySelector('button');
+        label = epoButton.shadowRoot.querySelector('[part=label]');
+      });
+
+      it('can be disabled imperatively', () => {
+        epoButton.disabled = true;
+        expect(nativeButton.hasAttribute('disabled')).to.be.eql(true);
+      });
+      it('fires click event', function (done) {
+        epoButton.addEventListener('click', () => {
+          done();
+        });
+        epoButton.click();
+      });
+      it('host should have the `button` role', () => {
+        expect(epoButton.getAttribute('role')).to.be.eql('button');
+      });
+      it('native button should have type="button"', () => {
+        expect(nativeButton.getAttribute('type')).to.be.eql('button');
+      });
+      it('native button should have the `presentation` role', () => {
+        expect(nativeButton.getAttribute('role')).to.be.eql('presentation');
+      });
+      it('should have active attribute on down', () => {
+        down(epoButton);
+        expect(epoButton.hasAttribute('active')).to.be.true;
+      });
+      it('should not have active attribute after up', () => {
+        down(epoButton);
+        up(epoButton);
+        expect(epoButton.hasAttribute('active')).to.be.false;
+      });
+      it('should have active attribute on enter', () => {
+        triggerKeyboardEvent(epoButton, 'keydown', 'keyCode', 13);
+        expect(epoButton.hasAttribute('active')).to.be.true;
+      });
+      it('should not have active attribute on down and up', () => {
+        triggerKeyboardEvent(epoButton, 'keydown', 'keyCode', 13);
+        triggerKeyboardEvent(epoButton, 'keyup', 'keyCode', 13);
+        expect(epoButton.hasAttribute('active')).to.be.false;
+      });
+      it('should have active attribute on space', () => {
+        triggerKeyboardEvent(epoButton, 'keydown', 'keyCode', 32);
+
+        expect(epoButton.hasAttribute('active')).to.be.true;
+      });
+      it('should not have active attribute after space', () => {
+        triggerKeyboardEvent(epoButton, 'keydown', 'keyCode', 32);
+        triggerKeyboardEvent(epoButton, 'keyup', 'keyCode', 32);
+
+        expect(epoButton.hasAttribute('active')).to.be.false;
+      });
+      it('should not have active attribute when disabled', () => {
+        epoButton.disabled = true;
+        down(epoButton);
+        triggerKeyboardEvent(epoButton, 'keydown', 'keyCode', 13);
+        triggerKeyboardEvent(epoButton, 'keydown', 'keyCode', 32);
+
+
+        expect(epoButton.hasAttribute('active')).to.be.false;
+      });
+      it('should not have active attribute when disconnected from the DOM', () => {
+        triggerKeyboardEvent(epoButton, 'keydown', 'keyCode', 32);
+
+        epoButton.parentNode.removeChild(epoButton);
+        window.ShadyDOM && window.ShadyDOM.flush();
+        expect(epoButton.hasAttribute('active')).to.be.false;
+      });
+      it('should not have active attribute after blur', () => {
+        triggerKeyboardEvent(epoButton, 'keydown', 'keyCode', 13);
+
+        epoButton.dispatchEvent(new CustomEvent('blur'));
+        expect(epoButton.hasAttribute('active')).to.be.false;
+      });
+
+      it('should have a determinate value of background-color when theme is success and primary', () => {
+        epoButton.setAttribute('theme', 'success primary');
+        expect($('epo-button')).to.have.css('background-color', 'rgb(60, 142, 6)');
+
+      });
+
+    });
+  </script>
+
+</html>
