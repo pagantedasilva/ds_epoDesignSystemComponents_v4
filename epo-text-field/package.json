@@ -7,7 +7,7 @@
   "description": "epo-text-field component",
   "main": "epo-text-field.js",
   "scripts": {
-    "test": "wct -p --npm --config-file wct-conf.json",
+    "test": "wct -p --npm --config-file wct-conf.json"
   },
   "keywords": [
     "EPO",
