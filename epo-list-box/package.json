@@ -6,7 +6,7 @@
   "dependencies": {
     "@epo/epo-item": "*",
     "@epo/epo-styles": "*",
-    "@vaadin/vaadin-list-box": "^1.1.1"
+    "@vaadin/vaadin-list-box": "1.1.1"
   },
   "devDependencies": {},
   "scripts": {

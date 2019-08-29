@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, minimum-scale=1, initial-scale=1, user-scalable=yes">
+
+    <title>EPO Upload test</title>
+    
+    <script src="../node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>
+    <script src="../node_modules/chai/chai.js"></script>
+    <script src="../node_modules/chai-dom/chai-dom.js"></script>
+    <script src="../node_modules/wct-mocha/wct-mocha.js"></script>
+    <script src="../node_modules/@polymer/test-fixture/test-fixture.js"></script>
+
+    <script type="text/javascript" src="../utils/helpers.js"></script>
+
+    <script src="../epo-upload.js" type="module"></script>
+
+</head>
+
+<body>
+    <test-fixture id="defaultUpload">
+        <template>
+            <epo-upload id="manualUpload" nodrop noAuto></epo-upload>
+        </template>
+    </test-fixture>
+    <script>
+
+        describe('EPO Upload Component', () => {
+            beforeEach(() => {
+                epoUpload = fixture('defaultUpload');
+            });
+
+            it('should default render', () => {
+                expect(epoUpload.localName).to.be.eql('epo-upload');
+            });
+
+            it('should has the property nodrop', () => {
+                expect(epoUpload).to.have.attribute('nodrop');
+            });
+
+            it('should has the property noAuto', () => {
+                expect(epoUpload).to.have.attribute('noAuto');
+            });
+            it('should has the property widthCredentials', () => {
+                epoUpload.setAttribute('widthCredentials', true)
+                expect(epoUpload).to.have.attribute('widthCredentials');
+            });
+            it('should show `Add Files` labels in plural when maxFiles is not 1', () => {
+                epoUpload.maxFiles = 3;
+                expect(epoUpload.$.dropLabel.textContent.indexOf(epoUpload.i18n.dropFiles.many) >= 0).to.be.true;
+                expect(epoUpload.$.addButton.textContent.indexOf(epoUpload.i18n.addFiles.many) >= 0).to.be.true;
+            });
+            it('should show `Add File` labels in singular when maxFiles is 1', () => {
+                epoUpload.maxFiles = 1;
+                expect(epoUpload.$.dropLabel.textContent.indexOf(epoUpload.i18n.dropFiles.one) >= 0).to.be.true;
+                expect(epoUpload.$.addButton.textContent.indexOf(epoUpload.i18n.addFiles.one) >= 0).to.be.true;
+
+            });
+        });
+
+    </script>
+
+</html>

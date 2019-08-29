@@ -3,17 +3,8 @@
   "version": "0.0.1",
   "description": "epo-dropdown component",
   "main": "epo-dropdown.js",
-  "dependencies": {
-    "@epo/epo-item": "*",
-    "@epo/epo-list-box": "*",
-    "@epo/epo-overlay": "*",
-    "@epo/epo-styles": "*",
-    "@epo/epo-text-field": "*",
-    "@vaadin/vaadin-select": "^2.1.3"
-  },
-  "devDependencies": {},
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "wct -p --npm --config-file wct-conf.json",
     "start": "polymer serve",
     "build": "polymer build --name @epo/epo-dropdown"
   },
@@ -22,5 +13,23 @@
     "epo-dropdown"
   ],
   "author": "EPO team",
-  "license": "ISC"
+  "license": "ISC",
+  "dependencies": {
+    "@epo/epo-item": "*",
+    "@epo/epo-list-box": "*",
+    "@epo/epo-overlay": "*",
+    "@epo/epo-styles": "*",
+    "@epo/epo-text-field": "*",
+    "@vaadin/vaadin-select": "2.1.3"
+  },
+  "devDependencies": {
+    "@polymer/test-fixture": "^4.0.2",
+    "chai": "^4.2.0",
+    "chai-dom": "^1.8.1",
+    "chai-jquery": "^2.1.0",
+    "jquery": "^3.4.1",
+    "mocha": "^6.2.0",
+    "wct-mocha": "^1.0.1",
+    "web-component-tester": "^6.9.2"
+  }
 }

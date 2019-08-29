@@ -13,12 +13,68 @@ pipeline {
             steps {
                 sh '''export npm_config_loglevel=notice
 
-                npm unpublish --force @epo/epo-styles
+                npm unpublish --force @epo/epo-checkbox
+                npm unpublish --force @epo/epo-core
+                npm unpublish --force @epo/epo-date-picker
+                npm unpublish --force @epo/epo-dialog
+                npm unpublish --force @epo/epo-dropdown
+                npm unpublish --force @epo/epo-list-box
+                npm unpublish --force @epo/epo-progress-bar
+                npm unpublish --force @epo/epo-table
+                npm unpublish --force @epo/epo-upload
                 
-                cd epo-styles
+                cd epo-checkbox 
+                npm i --no-save polymer-cli     
+                npm run build 
+                npm publish build/@epo/epo-checkbox
+
+                cd ..
+                cd epo-core
+                npm i --no-save polymer-cli     
+                npm run build 
+                npm publish build/@epo/epo-core
+
+                cd ..
+                cd epo-date-picker 
                 npm i --no-save polymer-cli
                 npm run build 
-                npm publish build/@epo/epo-styles
+                npm publish build/@epo/epo-date-picker
+
+                cd ..
+                cd epo-dialog
+                npm i --no-save polymer-cli 
+                npm run build 
+                npm publish build/@epo/epo-dialog
+
+                cd ..
+                cd epo-dropdown
+                npm i --no-save polymer-cli
+                npm run build 
+                npm publish build/@epo/epo-dropdown
+
+                cd ..
+                cd epo-list-box
+                npm i --no-save polymer-cli
+                npm run build 
+                npm publish build/@epo/epo-list-box
+
+                cd ..
+                cd epo-progress-bar
+                npm i --no-save polymer-cli
+                npm run build
+                npm publish build/@epo/epo-progress-bar
+
+                cd ..
+                cd epo-table 
+                npm i --no-save polymer-cli
+                npm run build 
+                npm publish build/@epo/epo-table
+
+                cd ..
+                cd epo-upload 
+                npm i --no-save polymer-cli
+                npm run build 
+                npm publish build/@epo/epo-upload
                 '''
             }
         }
@@ -66,9 +122,6 @@ pipeline {
     }
     post {
         success {
-            archiveArtifacts 'epo-styles/built/**/*'
-            archiveArtifacts 'epo-button/built/**/*'
-            archiveArtifacts 'epo-textfield/built/**/*'
             archiveArtifacts 'epo-checkbox/built/**/*'
         }
         failure {
