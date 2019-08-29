@@ -13,9 +13,10 @@ pipeline {
             steps {
                 sh '''export npm_config_loglevel=notice
                 
-                npm i -g polymer-cli
+                npm install -g bower
+                npm install -g polymer-cli
+
                 cd epo-text-field
-                polymer version
                 polymer build --name @epo/epo-text-field 
                 npm publish build/@epo/epo-text-field
                 '''
