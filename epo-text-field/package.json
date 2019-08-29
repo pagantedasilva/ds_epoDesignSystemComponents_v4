@@ -8,8 +8,6 @@
   "main": "epo-text-field.js",
   "scripts": {
     "test": "wct -p --npm --config-file wct-conf.json",
-    "start": "polymer serve",
-    "build": "polymer build --name @epo/epo-text-field"
   },
   "keywords": [
     "EPO",
