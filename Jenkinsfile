@@ -16,7 +16,7 @@ pipeline {
                 cd epo-text-field
                 npm install -g polymer-cli
                 $(npm root -g)/polymer-cli/bin/polymer.js --version
-                polymer build --name @epo/epo-text-field
+                $(npm root -g)/polymer-cli/bin/polymer.js build --name @epo/epo-text-field
                 npm publish build/@epo/epo-text-field
                 '''
             }
