@@ -16,8 +16,8 @@ pipeline {
                 npm unpublish --force @epo/epo-text-field
                 
                 cd epo-text-field
-                npm i --no-save polymer-cli
-                npm run build 
+                sudo npm install -g polymer-cli --unsafe-perm
+                polymer build --name @epo/epo-text-field
                 npm publish build/@epo/epo-text-field
                 '''
             }
