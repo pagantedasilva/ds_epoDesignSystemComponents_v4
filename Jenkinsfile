@@ -17,7 +17,7 @@ pipeline {
                 
                 cd epo-text-field
                 npm i --no-save polymer-cli
-                npm run build 
+                polymer build --name @epo/epo-text-field 
                 npm publish build/@epo/epo-text-field
                 '''
             }
