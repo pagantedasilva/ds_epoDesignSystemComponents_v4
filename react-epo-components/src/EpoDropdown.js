@@ -1,4 +1,4 @@
-import Rendered from 'react-vaadin-components/src/Rendered.js';
+import Rendered from '@epo/react-vaadin-components/src/Rendered.js';
 
 import { EpoCustomComponent } from './EpoCustomElement.js';
 import '@epo/epo-dropdown';
