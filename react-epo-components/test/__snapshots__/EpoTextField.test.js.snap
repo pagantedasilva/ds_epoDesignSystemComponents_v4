@@ -1,0 +1,27 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EpoTextField Component should render a disabled text field with value and take a snapshot 1`] = `
+<EpoTextField
+  disabled={true}
+  label="Disabled"
+  value="Default value"
+>
+  <epo-text-field />
+</EpoTextField>
+`;
+
+exports[`EpoTextField Component should render a text field with autoselect property and take a snapshot 1`] = `
+<EpoTextField
+  autoselect={true}
+  label="Autoselect"
+  value="Text selected on focus"
+>
+  <epo-text-field />
+</EpoTextField>
+`;
+
+exports[`EpoTextField Component should render a text field with small theme and take a snapshot 1`] = `
+<epo-text-field
+  theme="small"
+/>
+`;

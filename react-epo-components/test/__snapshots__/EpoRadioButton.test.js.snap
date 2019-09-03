@@ -1,0 +1,24 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EpoRadioButton Component should render a base radioButton and take a snapshot 1`] = `
+<epo-radio-button>
+  English
+</epo-radio-button>
+`;
+
+exports[`EpoRadioButton Component should render a radioButtonGroup and take a snapshot 1`] = `
+<epo-radio-group>
+  <epo-radio-button>
+    1
+  </epo-radio-button>
+  <epo-radio-button>
+    2
+  </epo-radio-button>
+  <epo-radio-button>
+    3
+  </epo-radio-button>
+  <epo-radio-button>
+    4
+  </epo-radio-button>
+</epo-radio-group>
+`;

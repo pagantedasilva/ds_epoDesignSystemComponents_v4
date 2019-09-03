@@ -1,0 +1,57 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EpoDropdown Component should render a dropdown 1`] = `
+<div>
+  <epo-list-box>
+    <epo-item
+      label=""
+    >
+      Other
+    </epo-item>
+    <epo-item
+      label="ES"
+    >
+      Spanish
+    </epo-item>
+    <epo-item
+      label="FI"
+    >
+      Finnish
+    </epo-item>
+    <epo-item
+      label="EN"
+    >
+      English
+    </epo-item>
+  </epo-list-box>
+</div>
+`;
+
+exports[`EpoDropdown Component should render a dropdown 2`] = `
+<div>
+  <epo-list-box>
+    <epo-list-box>
+      <epo-item
+        label=""
+      >
+        Other
+      </epo-item>
+      <epo-item
+        label="ES"
+      >
+        Spanish
+      </epo-item>
+      <epo-item
+        label="FI"
+      >
+        Finnish
+      </epo-item>
+      <epo-item
+        label="EN"
+      >
+        English
+      </epo-item>
+    </epo-list-box>
+  </epo-list-box>
+</div>
+`;

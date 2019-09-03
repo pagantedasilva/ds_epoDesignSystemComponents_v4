@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EpoCheckboxGroup Component should render a default checkbox and take a snapshot 1`] = `
+<epo-checkbox-group>
+  <epo-checkbox>
+    English
+  </epo-checkbox>
+  <epo-checkbox>
+    Français
+  </epo-checkbox>
+  <epo-checkbox>
+    Deutsch
+  </epo-checkbox>
+</epo-checkbox-group>
+`;

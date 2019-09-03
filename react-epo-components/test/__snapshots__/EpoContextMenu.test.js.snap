@@ -1,0 +1,17 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EpoContextMenu Component should render a context-menu and take a snapshot 1`] = `
+<epo-context-menu>
+  <p>
+    This paragraph has a context menu. Open with right mouse button.
+  </p>
+</epo-context-menu>
+`;
+
+exports[`EpoContextMenu Component should render a context-menu wih an array of items and take a snapshot 1`] = `
+<epo-context-menu>
+  <p>
+    This paragraph has a context menu. Open with right mouse button.
+  </p>
+</epo-context-menu>
+`;

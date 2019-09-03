@@ -1,0 +1,3 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EpoDatePicker Component should render a default DatePicker and take a snapshot 1`] = `<epo-date-picker />`;

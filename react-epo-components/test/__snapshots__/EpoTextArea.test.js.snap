@@ -1,0 +1,3 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EpoTextArea Component should render a text area with label and placeholder and take a snapshot 1`] = `<epo-text-area />`;

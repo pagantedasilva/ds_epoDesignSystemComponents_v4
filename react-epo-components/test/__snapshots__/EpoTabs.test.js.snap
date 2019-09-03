@@ -1,0 +1,35 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EpoTabs Component should render a tab disabled and take a snapshot 1`] = `
+<epo-tabs>
+  <epo-tab>
+    Tab one
+  </epo-tab>
+  <epo-tab>
+    Tab two
+  </epo-tab>
+  <epo-tab>
+    Disabled tab
+  </epo-tab>
+  <epo-tab>
+    Tab four
+  </epo-tab>
+  <epo-tab>
+    Tab five
+  </epo-tab>
+</epo-tabs>
+`;
+
+exports[`EpoTabs Component should render a tabs and take a snapshot 1`] = `
+<epo-tabs>
+  <epo-tab>
+    Tab one
+  </epo-tab>
+  <epo-tab>
+    Tab two
+  </epo-tab>
+  <epo-tab>
+    Tab three
+  </epo-tab>
+</epo-tabs>
+`;
