@@ -1,0 +1,136 @@
+/* Font size Typography */
+/* ------------------------- */
+
+/* Line height Typography */
+/* ------------------------- */
+@media screen and (max-width: 5120px) {
+  html body {
+    max-width: 5120px;
+    margin: 0 auto;
+  }
+  .epo-xxxl2-block {
+    display: block;
+  }
+  .epo-xxxl2-none {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 3840px) {
+  html body {
+    max-width: 3840px;
+    margin: 0 auto;
+  }
+  .epo-xxxl-block {
+    display: block;
+  }
+  .epo-xxxl-none {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 2560px) {
+  html body {
+    max-width: 2560px;
+    margin: 0 auto;
+  }
+  .epo-xxl-block {
+    display: block;
+  }
+  .epo-xxl-none {
+    display: none;
+  }
+
+label {
+	font-family: var(--epods--font-secondary);
+	margin-bottom: 9px;
+}
+}
+
+@media screen and (max-width: 1920px) {
+  html body {
+    max-width: 1920px;
+    margin: 0 auto;
+  }
+  .epo-xl2-block {
+    display: block;
+  }
+  .epo-xl2-none {
+    display: none;
+  }
+
+  label {
+	font-family: var(--epods--font-secondary);
+	margin-bottom: 8px
+  }
+}
+
+@media screen and (max-width: 1599px) {
+  html body {
+    max-width: 1599px;
+    margin: 0 auto;
+  }
+  .epo-xl-block {
+    display: block;
+  }
+  .epo-xl-none {
+    display: none;
+  }
+}
+
+@media screen and (min-width: 960px) and (max-width: 1279px) {
+  html body {
+    max-width: 1279px;
+    margin: 0 auto;
+  }
+  .epo-lg-block {
+    display: block;
+  }
+  .epo-lg-none {
+    display: none;
+  }
+
+   label {
+	font-family: var(--epods--font-secondary);
+	margin-bottom: 7px;
+  }
+}
+
+@media screen and (max-width: 959px) {
+  html body {
+    max-width: 959px;
+    margin: 0 auto;
+  }
+  .epo-md-block {
+    display: block;
+  }
+  .epo-md-none {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 414px) {
+  html body {
+    max-width: 414px;
+    margin: 0 auto;
+  }
+  .epo-sm-block {
+    display: block;
+  }
+  .epo-sm-none {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 375px) {
+  html body {
+    max-width: 375px;
+    margin: 0 auto;
+  }
+  .epo-xs-block {
+    display: block;
+  }
+  .epo-xs-none {
+    display: none;
+  }
+}

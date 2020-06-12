@@ -1,0 +1,15 @@
+export const JsonProp: any = {
+	theme: {
+		small: { size: 'compact' },
+		normal: { size: 'default' },
+		large: { size: 'large' },
+		primary: { kind: 'primary' },
+		secondary: { kind: 'secondary' },
+		tertiary: { kind: 'tertiary' },
+		minimal: { kind: 'minimal' },
+		first: { shape: 'first' },
+		last: { shape: 'last' },
+	},
+};
+
+export default JsonProp;

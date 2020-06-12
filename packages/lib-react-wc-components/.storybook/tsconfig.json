@@ -1,0 +1,10 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"target": "es6"
+	},
+	"rootDirs": ["stories"],
+	"forceConsistentCasingInFileNames": true,
+	"include": ["../src/**/*", "stories/**/*"],
+	"exclude": ["node_modules", "build", "scripts", "dist", "lib"]
+}

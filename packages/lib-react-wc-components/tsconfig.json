@@ -1,0 +1,23 @@
+{
+	"compilerOptions": {
+		"declaration": true,
+		"declarationDir": "lib",
+		"strict": true,
+		"allowSyntheticDefaultImports": true,
+		"sourceMap": true,
+		"noUnusedParameters": true,
+		"strictNullChecks": true,
+		"moduleResolution": "node",
+		"noImplicitAny": true,
+		"skipLibCheck": true,
+		"target": "es5",
+		"jsx": "react",
+		"esModuleInterop": true,
+		"baseUrl": "./src",
+		"paths": {
+			"@src/*": ["./*"]
+		}
+	},
+	"include": ["src/**/*", "setupTests.ts"],
+	"exclude": ["node_modules", "lib", "dist", "coverage"]
+}

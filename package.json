@@ -1,0 +1,55 @@
+{
+  "name": "epo_ds-ui_libs",
+  "version": "0.1.0",
+  "description": "UI Libs for EPO Design Systems",
+  "main": "index.js",
+  "private": true,
+  "scripts": {
+    "install-all-ci": "npm ci && npm run lerna-ci",
+    "postBootstrap-ci": "lerna run postBootstrap-ci --stream",
+    "install-all": "npm install && npx lerna bootstrap --hoist",
+    "postBootstrap": "lerna run postBootstrap --stream",
+    "build-all": "npm run lib-css:build-prod && npm run lib-react-ui:build-prod && npm run lib-react-wc:build-prod",
+    "test": "lerna run test --stream",
+    "lint": "lerna run lint --stream",
+    "lerna-publish": "lerna publish from-package --no-verify-access --yes",
+    "lib-css:build-prod": "lerna run build-prod --scope=@epo/css-framework --stream",
+    "lib-css:build-dev": "lerna run build-dev --scope=@epo/css-framework --stream",
+    "lib-css:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework --stream",
+    "lib-css:lint": "lerna run lint --scope=@epo/css-framework --stream",
+    "lib-react-ui:start": "lerna run start --scope=@epo/epods-react-components --stream",
+    "lib-react-ui:build-dev": "lerna run build-dev --scope=@epo/epods-react-components --stream",
+    "lib-react-ui:build-dev:watch": "lerna run build-dev:watch --scope=@epo/epods-react-components --stream",
+    "lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components --stream",
+    "lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components --stream",
+    "lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components --stream",
+    "lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components --stream",
+    "lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components --stream",
+    "lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components --stream",
+    "lib-react-wc:start": "lerna run start --scope=@epo/react-wc-ui-components --stream",
+    "lib-react-wc:build-dev": "lerna run build-dev --scope=@epo/react-wc-ui-components --stream",
+    "lib-react-wc:build-dev:watch": "lerna run build-dev:watch --scope=@epo/react-wc-ui-components --stream",
+    "lib-react-wc:build-prod": "lerna run build-prod --scope=@epo/react-wc-ui-components --stream",
+    "lib-react-wc:storybook": "lerna run storybook --scope=@epo/react-wc-ui-components --stream",
+    "lib-react-wc:test": "lerna run test --scope=@epo/react-wc-ui-components --stream",
+    "lib-react-wc:test:watch": "lerna run test:watch --scope=@epo/react-wc-ui-components --stream",
+    "lib-react-wc:lint": "lerna run lint --scope=@epo/react-wc-ui-components --stream"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://steps.everis.com/git/epo/EPO_DS_UI_Libs.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "husky": "^3.1.0",
+    "lerna": "^3.19.0"
+  },
+  "dependencies": {},
+  "husky": {
+    "hooks": {
+      "pre-commit": "npm run lint",
+      "pre-push": "npm run lint && npm test"
+    }
+  }
+}

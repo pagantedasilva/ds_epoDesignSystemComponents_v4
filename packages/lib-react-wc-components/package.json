@@ -1,0 +1,119 @@
+{
+	"name": "@epo/react-wc-ui-components",
+	"version": "0.1.11",
+	"description": "EPO Design System - Web Components base on React UI components library",
+	"author": "Maximiliano Tomasello <maximiliano.tomasello@everis.com>",
+	"homepage": "",
+	"license": "ISC",
+	"private": false,
+	"main": "lib/index.umd.js",
+	"module": "lib/index.esm.js",
+	"typings": "lib/src/index.d.ts",
+	"directories": {
+		"lib": "lib",
+		"test": "__tests__"
+	},
+	"files": [
+		"lib"
+	],
+	"repository": {
+		"type": "git",
+		"url": "https://steps.everis.com/git/EPODS/maxt_epo_temp-lib-react-components.git"
+	},
+	"publishConfig": {
+		"registry": "https://steps.everis.com/nexus/repository/EPODS.npm.hosted"
+	},
+	"scripts": {
+		"postBootstrap-ci": "npm ci",
+		"postBootstrap": "npm install",
+		"start": "concurrently \"npm:build-dev:watch\" \"npm:storybook\"",
+		"build-dev": "rollup --config config-files/dev/rollup.config.js",
+		"build-dev:watch": "npm run build-dev -- -w",
+		"build-prod": "rollup --config config-files/prod/rollup.config.js",
+		"storybook": "start-storybook -p 6006",
+		"test": "jest --coverage --env=jsdom",
+		"test:watch": "npm run test -- --watchAll",
+		"lint": "eslint ./** --color --quiet --fix --no-error-on-unmatched-pattern",
+		"prepublishOnly": "npm run build-prod",
+		"test-demo": "npm run build-prod && cp -r ./lib ../demo-wc-ui-components/node_modules/@epo/react-wc-ui-components && cp -r ./node_modules/@epo/react-ui-components ../demo-wc-ui-components/node_modules/@epo/react-ui-components"
+	},
+	"browserslist": {
+		"production": [
+			">0.2%",
+			"not dead",
+			"not op_mini all"
+		],
+		"development": [
+			"last 1 chrome version",
+			"last 1 firefox version",
+			"last 1 safari version"
+		]
+	},
+	"devDependencies": {
+		"@rollup/plugin-json": "^4.0.1",
+		"@storybook/addon-info": "^5.2.6",
+		"@storybook/addon-knobs": "^5.2.6",
+		"@storybook/addon-viewport": "^5.2.6",
+		"@storybook/core-events": "^5.2.8",
+		"@storybook/html": "^5.2.8",
+		"@storybook/react": "^5.2.6",
+		"@types/enzyme": "^3.10.3",
+		"@types/enzyme-adapter-react-16": "^1.0.5",
+		"@types/jest": "^24.0.23",
+		"@types/react": "^16.9.19",
+		"@types/react-dom": "^16.9.4",
+		"@types/react-html-parser": "^2.0.1",
+		"@types/styletron-engine-atomic": "^1.1.0",
+		"@typescript-eslint/eslint-plugin": "^2.9.0",
+		"@typescript-eslint/parser": "^2.9.0",
+		"@webcomponents/webcomponentsjs": "^2.1.3",
+		"awesome-typescript-loader": "^5.2.1",
+		"babel-loader": "^8.0.6",
+		"concurrently": "^5.0.0",
+		"enzyme": "^3.10.0",
+		"enzyme-adapter-react-16": "^1.15.1",
+		"enzyme-to-json": "^3.4.3",
+		"eslint": "^6.7.1",
+		"eslint-config-prettier": "^6.7.0",
+		"eslint-plugin-jest": "^23.0.5",
+		"eslint-plugin-jest-formatting": "^1.2.0",
+		"eslint-plugin-jsx-a11y": "^6.2.3",
+		"eslint-plugin-prettier": "^3.1.1",
+		"eslint-plugin-react": "^7.16.0",
+		"eslint-plugin-react-hooks": "^2.3.0",
+		"jest": "^24.9.0",
+		"jest-enzyme": "^7.1.2",
+		"postcss-import": "^12.0.1",
+		"postcss-url": "^8.0.0",
+		"prettier": "^1.19.1",
+		"react": "^16.12.0",
+		"react-docgen-typescript-loader": "^3.6.0",
+		"react-dom": "^16.12.0",
+		"react-html-parser": "^2.0.2",
+		"rollup": "^1.27.8",
+		"rollup-plugin-clear": "^2.0.7",
+		"rollup-plugin-commonjs": "^10.1.0",
+		"rollup-plugin-generate-package-json": "^3.2.0",
+		"rollup-plugin-node-builtins": "^2.1.2",
+		"rollup-plugin-node-globals": "^1.4.0",
+		"rollup-plugin-node-resolve": "^5.2.0",
+		"rollup-plugin-postcss": "^2.0.3",
+		"rollup-plugin-typescript-paths": "^1.2.0",
+		"rollup-plugin-typescript2": "^0.25.2",
+		"styletron-engine-atomic": "^1.4.3",
+		"ts-jest": "^24.2.0",
+		"typescript": "3.7.5"
+	},
+	"peerDependencies": {
+		"@webcomponents/webcomponentsjs": "^2.1.3",
+		"react": "^16.12.0",
+		"react-dom": "^16.12.0",
+		"react-html-parser": "^2.0.2",
+		"react-router-dom": "^5.1.2"
+	},
+	"dependencies": {
+		"@epo/epods-react-components": "^0.2.0",
+		"styletron-engine-atomic": "^1.4.3"
+	},
+	"gitHead": "dae2af2bc95f90b7a0d4b78add9e26d14da762b6"
+}

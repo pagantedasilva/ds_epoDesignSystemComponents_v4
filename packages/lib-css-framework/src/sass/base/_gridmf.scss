@@ -1,0 +1,298 @@
+/*
+ * PoC :: Grid :: Mobile first
+ */
+
+// CLASSES
+.epo-grid-fluid {
+  width: 100%;
+}
+.epo-row {
+  min-height: 100%;
+}
+
+/* . {
+  margin: var(--epods--space-inline-m);
+} */
+
+.epo-no-gutter {
+  margin: 0;
+}
+
+.epo-grid {
+  //@include grid-base($superultrawide-grid-width);
+  @include grid-base($smartphone-xs-grid-width);
+
+
+  @media screen and (min-width: $grid-smartphone-xs-breakpoint) {
+    width: $smartphone-xs-grid-width;
+    .epo-xs-block {
+      display: block;
+    }
+    .epo-xs-none {
+      display: none;
+    }
+    .epo-xs-gutter {
+      margin: var(--epods--space-inline-m);
+    }
+
+    .epo-xs-no-gutter {
+      margin: 0;
+    }    
+  }
+  @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
+    width: $smartphone-sm-grid-width;
+    .epo-sm-block {
+      display: block;
+    }
+    .epo-sm-none {
+      display: none;
+    }
+    .epo-sm-gutter {
+      margin: var(--epods--space-inline-m);
+    }
+
+    .epo-sm-no-gutter {
+      margin: 0;
+    }
+  }
+
+  @media screen and (min-width: $grid-tablet-md-breakpoint) {
+    width: $tablet-md-grid-width;
+    .epo-md-block {
+      display: block;
+    }
+    .epo-md-none {
+      display: none;
+    }
+    .epo-md-gutter {
+      margin: var(--epods--space-inline-m);
+    }
+
+    .epo-md-no-gutter {
+      margin: 0;
+    }
+  }
+  @media screen and (min-width: $grid-tablet-lg-breakpoint-min) {
+    width: $tablet-lg-grid-width;
+    .epo-tlg-block {
+      display: block;
+    }
+    .epo-tlg-none {
+      display: none;
+    }
+    .epo-tlg-gutter {
+      margin: var(--epods--space-inline-m);
+    }
+
+    .epo-tlg-no-gutter {
+      margin: 0;
+    }
+  }
+  @media screen and (min-width: $grid-laptop-breakpoint-min) {
+    width: $laptop-grid-width;
+    .epo-lg-block {
+      display: block;
+    }
+    .epo-lg-none {
+      display: none;
+    }
+    .epo-lg-gutter {
+      margin: var(--epods--space-inline-m);
+    }
+
+    .epo-lg-no-gutter {
+      margin: 0;
+    }
+  }
+  @media screen and (min-width: $grid-laptop-xl2-breakpoint-min) {
+    width: $laptop-xl2-grid-width;
+    .epo-xl-block {
+      display: block;
+    }
+    .epo-xl-none {
+      display: none;
+    }
+    .epo-xl-gutter {
+      margin: var(--epods--space-inline-m);
+    }
+
+    .epo-xl-no-gutter {
+      margin: 0;
+    }
+  }
+  @media screen and (min-width: $grid-desktop-breakpoint-min) {
+    width: $desktop-grid-width;
+    .epo-xxl-block {
+      display: block;
+    }
+    .epo-xxl-none {
+      display: none;
+    }
+    .epo-xxl-gutter {
+      margin: var(--epods--space-inline-m);
+    }
+
+    .epo-xxl-no-gutter {
+      margin: 0;
+    }
+  }
+  @media screen and (min-width: $grid-ultrawide-breakpoint) {
+    width: $ultrawide-grid-width;
+
+    .epo-uw-block {
+      display: block;
+    }
+    .epo-uw-none {
+      display: none;
+    }
+    .epo-uw-gutter {
+      margin: var(--epods--space-inline-m);
+    }
+
+    .epo-uw-no-gutter {
+      margin: 0;
+    }
+  }
+  // @media screen and (min-width: $grid-superultrawide-breakpoint) {
+    // TODO: Review if it is needed
+  // }
+
+  &-0 {
+    @include grid-base(100%);
+  }
+}
+
+.col {
+  // @media screen and (min-width: $grid-smartphone-xs-breakpoint) {
+  @include columns-loop(xs, $grid-smartphone-xs-columns, $smartphone-xs-gutter);
+  // }
+  @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
+    @include columns-loop(sm, $grid-smartphone-sm-columns, $smartphone-sm-gutter);
+  }
+  @media screen and (min-width: $grid-tablet-md-breakpoint) {
+    @include columns-loop(md, $grid-tablet-md-columns, $tablet-md-gutter);
+  }
+  @media screen and (min-width: $grid-tablet-lg-breakpoint-min) {
+    @include columns-loop(tlg, $grid-tablet-lg-columns, $tablet-lg-gutter);
+  }
+  @media screen and (min-width: $grid-laptop-breakpoint-min) {
+    @include columns-loop(lg, $grid-laptop-columns, $laptop-gutter);
+  }
+  @media screen and (min-width: $grid-laptop-xl2-breakpoint-min) {
+    @include columns-loop(xl, $grid-laptop-xl2-columns, $laptop-xl2-gutter);
+  }
+  @media screen and (min-width: $grid-desktop-breakpoint-min) {
+    @include columns-loop(xxl, $grid-desktop-columns, $desktop-gutter);
+  }
+  @media screen and (min-width: $grid-ultrawide-breakpoint) {
+    @include columns-loop(uw, $grid-ultrawide-columns, $ultrawide-gutter);
+  }
+  @media screen and (min-width: $grid-superultrawide-breakpoint) {
+    @include columns-loop(suw, $grid-superultrawide-columns, $superultrawide-gutter);
+  }
+}
+
+.epo-col {
+  @include flex-basis(0);
+  @include flex-grow(1);
+  max-width: 100%;
+}
+//
+// Flexbox
+//
+.epo-flex {
+  @include flexbox();
+}
+// Flex Direction
+.epo-flex-row {
+  @include flex-direction(row);
+}
+.epo-flex-row-reverse {
+  @include flex-direction(row-reverse);
+}
+.epo-flex-column {
+  @include flex-direction(column);
+}
+.epo-flex-column-reverse {
+  @include flex-direction(column-reverse);
+}
+//Flex wrap
+.epo-flex-wrap {
+  @include flex-wrap(wrap);
+}
+.epo-flex-nowrap {
+  @include flex-wrap(nowrap);
+}
+//Flex justify content
+.epo-flex-justify-start {
+  @include justify-content(flex-start);
+}
+.epo-flex-justify-end {
+  @include justify-content(flex-end);
+}
+.epo-flex-justify-center {
+  @include justify-content(center);
+}
+.epo-flex-justify-between {
+  @include justify-content(space-between);
+}
+.epo-flex-justify-around {
+  @include justify-content(space-around);
+}
+//Flex align content
+.epo-flex-align-start {
+  @include align-content(flex-start);
+}
+.epo-flex-align-end {
+  @include align-content(flex-end);
+}
+.epo-flex-align-center {
+  @include align-content(center);
+}
+.epo-flex-align-between {
+  @include align-content(space-between);
+}
+.epo-flex-align-around {
+  @include align-content(space-around);
+}
+//Flex align items
+.epo-flex-align-items-start {
+  @include align-items(flex-start);
+}
+.epo-flex-align-items-end {
+  @include align-items(flex-end);
+}
+.epo-flex-align-items-center {
+  @include align-items(center);
+}
+.epo-flex-align-items-baseline {
+  @include align-items(baseline);
+}
+.epo-flex-align-items-stretch {
+  @include align-items(stretch);
+}
+//Flex align self to childrens
+.epo-flex-align-self-start {
+  @include align-self(flex-start);
+}
+.epo-flex-align-self-end {
+  @include align-self(flex-end);
+}
+.epo-flex-align-self-center {
+  @include align-self(center);
+}
+.epo-flex-align-self-baseline {
+  @include align-self(baseline);
+}
+.epo-flex-align-self-stretch {
+  @include align-self(stretch);
+}
+.epo-flex-grow {
+  flex-grow: 1;
+}
+.epo-flex-grow-2 {
+  flex-grow: 2;
+}
+.epo-flex-grow-3 {
+  flex-grow: 3;
+}

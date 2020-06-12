@@ -1,0 +1,56 @@
+import React from 'react';
+
+export enum displayModes {
+	DISABLE,
+	HIDE,
+}
+
+/**
+ *
+ */
+export type withPermissionsProps = {
+	/**
+	 * allowed: define whether there are permissions to see a view
+	 */
+	allowed?: boolean;
+	/**
+	 * denied: to display component when allowed is false
+	 */
+	denied?: any;
+	/**
+	 * displayMode: 0 or 1
+	 */
+	displayMode?: number;
+};
+
+export const withPermissions = (WrapperComponent: any) => {
+	return class WithAuth<P> extends React.Component<P & withPermissionsProps> {
+		checkPermissions(): boolean {
+			const { allowed } = this.props;
+			if (allowed === false) {
+				return false;
+			}
+			return true;
+		}
+
+		render() {
+			const { denied, displayMode, allowed, ...rest } = this.props;
+
+			if (!('allowed' in this.props)) {
+				return <WrapperComponent {...rest} />;
+			}
+
+			if (this.checkPermissions()) {
+				return <WrapperComponent {...rest} />;
+			} else {
+				if (displayMode === 0) {
+					return <WrapperComponent {...rest} disabled />;
+				}
+				if (displayMode === 1) {
+					return <></>;
+				}
+				return denied ? denied : null;
+			}
+		}
+	};
+};

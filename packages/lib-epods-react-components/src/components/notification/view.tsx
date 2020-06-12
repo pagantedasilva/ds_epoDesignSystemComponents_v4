@@ -1,0 +1,134 @@
+import React from 'react';
+import { Toast as ToastBW } from 'baseui/toast';
+import { IDummyProps } from './types';
+import { ThemeProvider } from 'baseui';
+import { Icon } from '../icon';
+import { Link } from '../link';
+//import matching from './notificationCore';
+import { Theme } from '../../themes/epo';
+import {
+	notificationBaseStyle,
+	notificationCloseStyle,
+	notificationIconHeaderStyle,
+	notificationBodyStyle,
+	notificationTextStyle,
+} from './styles';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { withPermissionsProps } from '../../hoc';
+
+const containerStyle = {
+	borderTopRightRadius: 'var(--epods--space-inset-base-xs)',
+	borderBottomRightRadius: 'var(--epods--space-inset-base-xs)',
+	borderTopLeftRadius: 'var(--epods--space-inset-base-xs)',
+	borderBottomLeftRadius: 'var(--epods--space-inset-base-xs)',
+};
+
+type EpoType = IDummyProps & withPermissionsProps;
+
+const View = (props: EpoType) => {
+	/* let newProps: any;
+	newProps = matching(props);
+	console.log("newProps", newProps); */
+	const time: number = props.text ? props.text.length * 300 : 1000;
+	const minTime = 3000;
+
+	let kindNotification: 'info' | 'warning' | 'negative' | 'positive' | undefined = 'positive';
+	let kindIcon = 'info';
+
+	if (props.theme === 'neutral') {
+		kindNotification = 'positive';
+		kindIcon = 'chat';
+	}
+
+	if (props.theme === 'warning') {
+		kindNotification = 'warning';
+		kindIcon = 'warning';
+	}
+
+	if (props.theme === 'error') {
+		kindNotification = 'negative';
+		kindIcon = 'error';
+	}
+
+	if (props.theme === 'info') {
+		kindNotification = 'info';
+		kindIcon = 'info';
+	}
+
+	let d = +'0'; // no hide
+	const minAutohide = time < minTime ? minTime : time;
+	if (props.autohide) {
+		d = minAutohide;
+		if (props.duration) {
+			d = +props.duration < minAutohide ? minAutohide : +props.duration;
+		}
+	}
+
+	const NotificationComponent = () => (
+		<>
+			<ThemeProvider theme={Theme}>
+				<ToastBW
+					autoHideDuration={d}
+					kind={kindNotification}
+					overrides={{
+						Body: {
+							style: notificationBaseStyle(kindNotification),
+						},
+						CloseIcon: {
+							style: notificationCloseStyle,
+						},
+					}}
+				>
+					<span style={notificationBodyStyle}>
+						<span style={notificationIconHeaderStyle}>
+							<Icon icon={kindIcon} for="notification" />
+						</span>
+						<span style={notificationTextStyle}>{props.text}</span>
+					</span>
+
+					{props.link &&
+						props.link.url &&
+						!props.link.action &&
+						(props.displayMode === 2 && props.allowed === false ? null : (
+							<div style={{ textAlign: 'right', marginRight: '-25px' }}>
+								<Link
+									url={props.link.url}
+									allowed={!(props.allowed === false && props.displayMode === 0)}
+								>
+									{props.link.text}
+								</Link>
+							</div>
+						))}
+
+					{props.link &&
+						props.link.action &&
+						(props.displayMode === 2 && props.allowed === false ? null : (
+							<div style={{ textAlign: 'right', marginRight: '-25px' }}>
+								<Link
+									onClick={props.link.action}
+									allowed={!(props.allowed === false && props.displayMode === 0)}
+								>
+									{props.link.text}
+								</Link>
+							</div>
+						))}
+				</ToastBW>
+			</ThemeProvider>
+		</>
+	);
+	return (
+		<>
+			{props.engine ? (
+				props.allowed === false && props.displayMode === 1 ? null : (
+					<StyletronProvider value={props.engine}>
+						<NotificationComponent />
+					</StyletronProvider>
+				)
+			) : props.allowed === false && props.displayMode === 1 ? null : (
+				<NotificationComponent />
+			)}
+		</>
+	);
+};
+
+export default View;

@@ -1,0 +1,17 @@
+{
+	"extends": "../tsconfig.json",
+	"rootDirs": ["stories"],
+	"forceConsistentCasingInFileNames": true,
+	"include": ["../src/**/*", "stories/**/*"],
+	"compilerOptions": {
+		"allowSyntheticDefaultImports": true,
+		"jsx": "react", // I use react
+		"module": "es6",
+		"moduleResolution": "yourModulleResolutionHere",
+		"noImplicitAny": false,
+		"sourceMap": true,
+		"target": "es5",
+		"lib": ["es2015", "dom"]
+	},
+	"exclude": ["node_modules", "build", "scripts", "dist", "lib"]
+}

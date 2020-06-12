@@ -1,0 +1,229 @@
+// def LABEL = "jenkins-agent-pod-${UUID.randomUUID().toString()}"
+// // def DIR = "apps/seat-car-configurator" //new directory depending on the app
+// def APP = "flcc-front" //App name in Openshift
+// def CLUSTER = ""
+// def PROJECT = "sdc-fast-lane-car-configurator"
+
+pipeline {
+    agent {
+        docker {
+            // image 'containerhub.internal.epo.org:6666/agent-with-chrome:1.0.16'
+            // image 'containerhub.internal.epo.org:6666/cbdp-build-nodejs:2.164.1.2.7'
+            image 'containerhub.internal.epo.org:6666/cbdp-build-nodejs:2.176.3.3.3'
+        }
+    }
+
+    // options {
+    //     gitLabConnection('gitlab')
+    // }
+
+    // triggers {
+    //     gitlab(
+    //         triggerOnPush: true,
+    //         triggerOnMergeRequest: true,
+    //         triggerOnNoteRequest: true,
+    //         noteRegex: "Jenkins please retry a build",
+    //         skipWorkInProgressMergeRequest: true,
+    //         // ciSkip: true,
+    //         setBuildDescription: true,
+    //         addNoteOnMergeRequest: true,
+    //         addCiMessage: true,
+    //         cancelPendingBuildsOnUpdate: true,
+    //         // branchFilterType: "NameBasedFilter",
+    //         // includeBranchesSpec: "develop",
+    //         // excludeBranchesSpec: "",
+    //         acceptMergeRequestOnSuccess: false,
+    //     )
+    // }
+
+    // environment {
+    //     NEXUS_AUTH = credentials('cicd-nexus-credentials')
+    //     NEXUS_USERNAME = "${NEXUS_AUTH_USR}"
+    //     NEXUS_PASSWORD = "${NEXUS_AUTH_PSW}"
+    //     SONAR_TOKEN = credentials('cicd-sonar-token')
+    // }
+
+    stages {
+        stage('Download dependencies') {
+            steps {
+                echo "==== Download dependencies Stage ===="
+                // updateGitlabCommitStatus name: 'download-dependencies', state: 'running'
+                
+                // sh "npm cache clean --force"
+                sh "npm run install-all"
+                //sh "npm run install-all-ci"
+            }
+            // post {
+            //     failure {
+            //         // updateGitlabCommitStatus name: 'download-dependencies', state: 'failed'
+            //     }
+            //     success {
+            //         // updateGitlabCommitStatus name: 'download-dependencies', state: 'success'
+            //     }
+            // }
+        }
+        // stage('Lint & Test app') {
+        // stage('Linting') {
+        //     steps {
+        //         // echo "==== Test App Stage ===="
+        //         echo "==== Lint App Stage ===="
+        //         // updateGitlabCommitStatus name: 'lint', state: 'running'
+
+        //         sh "npm run lint"
+        //         // sh "npm test"
+        //     }
+        //     // post {        
+        //     //     failure {
+        //     //         // updateGitlabCommitStatus name: 'lint', state: 'failed'
+        //     //     }
+        //     //     success {
+        //     //         // updateGitlabCommitStatus name: 'lint', state: 'success'
+        //     //     }
+        //     // }  
+        // }
+
+        // stage('Analyze Code') {
+        //     steps {
+        //         echo "==== Analyze App Stage ===="
+        //         updateGitlabCommitStatus name: 'analyze-code', state: 'running'
+
+        //         sh "npm run sonar -- -Dsonar.host.url=http://sonarqube:9000 -Dsonar.login=${SONAR_TOKEN}"
+        //     }
+        //     post {
+        //         failure {
+        //             updateGitlabCommitStatus name: 'analyze-code', state: 'failed'
+        //         }
+        //         success {
+        //             updateGitlabCommitStatus name: 'analyze-code', state: 'success'
+        //         }
+        //     }
+        // }
+
+        stage('Build & Publish') {
+            steps {
+                // echo "==== Build App Stage ===="
+                // updateGitlabCommitStatus name: 'build', state: 'running'
+                // dir ("packages/lib-vaadin-ui-components") {
+                // //sh "npm run lerna-publish"
+                //     sh "npm publish"
+                //     sh "cat lib/index.esm.js | grep lumo-styles"
+                // }
+                //sh "npm run lib-vaadin-ui-components:build-prod"
+                //sh "cat packages/lib-vaadin-ui-components/lib/index.esm.js | grep lumo-styles"
+                //sh "cat package-lock.json"
+                // TODO: build only changed packages
+                // echo "==== npm config list ===="
+                // sh "npm config ls -l"
+
+                echo "==== Build App Stage ===="
+                sh "git stash"
+				sh "npm run lerna-publish"
+            }
+            // post {
+            //     failure {
+            //         // updateGitlabCommitStatus name: 'build', state: 'failed'
+            //     }
+            //     success {
+            //         // updateGitlabCommitStatus name: 'build', state: 'success'
+            //     }
+            // }
+        }
+
+        // stage('Create image builder') {
+        //     when {
+        //         expression {
+        //             openshift.withCluster("${CLUSTER}") {
+        //                 openshift.withProject("${PROJECT}") {
+        //                     return !openshift.selector("bc", "${APP}").exists();
+        //                 }
+        //             }
+        //         }
+        //     }
+        //     steps {
+        //         echo "==== Create Image Builder Stage ===="
+        //         updateGitlabCommitStatus name: 'create-image-builder', state: 'running'
+
+        //         script {
+        //             openshift.withCluster("${CLUSTER}") {
+        //                 openshift.withProject("${PROJECT}") {
+        //                     // Will use default image if Dockerfile does not exists or if the file has no FROM instruction
+        //                     def dockerImage = 'sdc-nginx:1.13.8'
+        //                     if (fileExists('Dockerfile'))
+        //                         readFile('Dockerfile').split('\n').find { l -> !l.startsWith("#") && l.contains("FROM") }.with { if(it) dockerImage = (it - 'FROM').trim() }
+        //                       openshift.newBuild("--name=${APP}", "-l app=${APP}", "--image-stream=${dockerImage}", "--strategy=docker", "--binary=true", "--to=${APP}:latest")
+        //                 }
+        //             }
+        //         }
+        //     }
+        //     post {
+        //         failure {
+        //             updateGitlabCommitStatus name: 'create-image-builder', state: 'failed'
+        //         }
+        //         success {
+        //             updateGitlabCommitStatus name: 'create-image-builder', state: 'success'
+        //         }
+        //     }
+        // }
+
+        // stage('Build image') {
+        //     steps {
+        //         echo "==== Build Image Stage ===="
+        //         updateGitlabCommitStatus name: 'build-image', state: 'running'
+
+        //         sh "rm -rf oc-build && mkdir oc-build"
+        //         sh "cp Dockerfile oc-build/Dockerfile"
+        //         sh "cp nginx.conf oc-build/nginx.conf"
+        //         sh "cp .htpasswd oc-build/.htpasswd"
+        //         sh "mv packages/app-fast-lane-cc/build oc-build/dist"
+
+        //         script {
+        //             openshift.withCluster("${CLUSTER}") {
+        //                 openshift.withProject("${PROJECT}") {
+        //                     openshift.selector("bc", "${APP}").startBuild("--from-dir=oc-build", "--wait=true")
+        //                 }
+        //             }
+        //         }
+        //     }
+        //     post {
+        //         failure {
+        //             updateGitlabCommitStatus name: 'build-image', state: 'failed'
+        //         }
+        //         success {
+        //             updateGitlabCommitStatus name: 'build-image', state: 'success'
+        //         }
+        //     }
+        // }
+
+        stage('Deploy') {
+            steps {
+                echo "==== Deploy app Stage ===="
+                // updateGitlabCommitStatus name: 'deploy', state: 'running'
+
+                // script {
+                //     openshift.withCluster("${CLUSTER}") {
+                //         openshift.withProject("${PROJECT}") {
+                //             def template = openshift.apply(readFile('cicd-app.yaml'))
+                //             def model = openshift.process(template.name(), "-p",
+                //                 "PROJECT=${PROJECT}",
+                //                 "APP=${APP}")
+
+                //             def dc = openshift.apply(model).narrow('dc')
+                //             dc.rollout().latest()
+                //             timeout(10) {
+                //                 dc.rollout().status('-w')
+                //             }
+                //         }
+                //     }
+                // }
+            }
+            // post {
+            //     failure {
+            //         // updateGitlabCommitStatus name: 'deploy', state: 'failed'
+            //     }
+            //     success {
+            //         // updateGitlabCommitStatus name: 'deploy', state: 'success'
+            //     }
+            // }
+        }
+    }
+}
