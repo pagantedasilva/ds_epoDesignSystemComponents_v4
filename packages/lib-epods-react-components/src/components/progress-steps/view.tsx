@@ -23,10 +23,11 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 				const subItems: Array<any> = [];
 				value.subItems.forEach((valueSubItem: any, indexSubItem: number) => {
 					subItems.push(
-						<span key={Date.now() + '-epsssn-' + indexSubItem}>
+						<span key={indexSubItem}>
 							{valueSubItem.component === 'text' && <p>{valueSubItem.text}</p>}
 							{valueSubItem.component === 'previousButton' && (
 								<PreviousButton
+									key={indexSubItem + 9}
 									text={valueSubItem.text}
 									index={index}
 									onClick={() => setCurrent(valueSubItem.previousStep)}
@@ -34,6 +35,7 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 							)}
 							{valueSubItem.component === 'nextButton' && (
 								<NextButton
+									key={indexSubItem + 10}
 									text={valueSubItem.text}
 									index={index}
 									onClick={() => setCurrent(valueSubItem.nextStep)}
@@ -41,6 +43,7 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 							)}
 							{valueSubItem.component === 'finishButton' && (
 								<FinishButton
+									key={indexSubItem + 11}
 									text={valueSubItem.text}
 									index={index}
 									onClick={() => {
@@ -55,13 +58,13 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 
 				if (props.numbered) {
 					items.push(
-						<NumberedStep key={Date.now() + '-epsnb-' + index} title={value.title}>
+						<NumberedStep key={index} title={value.title}>
 							{subItems}
 						</NumberedStep>,
 					);
 				} else {
 					items.push(
-						<Step key={Date.now() + '-epss-' + index} title={value.title}>
+						<Step key={index} title={value.title}>
 							{subItems}
 						</Step>,
 					);
@@ -77,7 +80,7 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 			if (value.type === 'epo-step') {
 				if (props.numbered) {
 					items.push(
-						<NumberedStep key={Date.now() + '-epsssn-' + index} title={value.props.title}>
+						<NumberedStep key={index} title={value.props.title}>
 							{value}
 							{props.previousButton && index > 0 && (
 								<PreviousButton index={index} onClick={() => setCurrent(current - 1)} />
@@ -99,7 +102,7 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 				} else {
 					items.push(
 						<Step
-							key={Date.now + '-epsssb-' + index}
+							key={index}
 							title={value.props.title}
 							index={index}
 							numberElem={elements.length}

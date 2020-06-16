@@ -1,3 +1,5 @@
+import { FormControl as BuiFormControl } from 'baseui/form-control';
+
 export * from './accordion';
 // export * from './button/index';
 // export * from './card/index';
@@ -37,3 +39,4 @@ export * from './table/index';
 export * from './table-styled/index';
 export * from './textarea/index';
 export * from './tabs/index';
+export const FormControl = BuiFormControl;

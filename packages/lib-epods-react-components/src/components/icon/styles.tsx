@@ -1,6 +1,6 @@
 export const iconBaseStyle = {
 	//height: "var(--epods--font-size-p)",
-	verticalAlign: 'middle',
+	// verticalAlign: 'middle',
 	paddingTop: 'var(--epods--space-inset-xxs)',
 	paddingBottom: 'var(--epods--space-inset-xxs)',
 	paddingLeft: 'var(--epods--space-inset-xs)',
@@ -70,4 +70,53 @@ export const dialogIconStyle = {
 	//fontSize: 'var(--epods--line-height-base-h3)',
 	margin: '0',
 	lineHeight: 'var(--epods--line-height-h3)',
+};
+
+export const svgStyles = (props: any) => {
+	let iconStyles;
+	let iconSize;
+	let iconColor = 'var(--epods--color-black)';
+	switch (props.for) {
+		case 'tag':
+			iconStyles = tagIconStyle;
+			iconSize = 'var(--epods--icon-size-x-small)';
+			break;
+
+		case 'buttonBefore':
+			iconStyles = buttonIconStyleBefore;
+			iconSize = 'var(--epods--icon-size-small)';
+			break;
+
+		case 'buttonAfter':
+			iconStyles = buttonIconStyleAfter;
+			iconSize = 'var(--epods--icon-size-small)';
+			break;
+
+		case 'onlyIconButton':
+			iconStyles = buttonOnlyIconStyle;
+			iconSize = 'var(--epods--icon-size-small)';
+			break;
+
+		case 'notification':
+			iconStyles = notificationIconStyle;
+			iconSize = 'var(--epods--icon-size-x-large)';
+			break;
+
+		case 'dialog':
+			iconStyles = dialogIconStyle;
+			iconSize = 'var(--epods--icon-size-large)';
+			iconColor = 'var(--epods--color-brand-grey)';
+			break;
+
+		default:
+			iconStyles = iconBaseStyle;
+			iconSize = 'var(--epods--icon-size-small)';
+			break;
+	}
+
+	return {
+		iconStyles,
+		iconSize,
+		iconColor,
+	};
 };

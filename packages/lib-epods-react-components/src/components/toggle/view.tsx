@@ -19,6 +19,7 @@ import {
 } from './styles';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from 'hoc';
+import { Icon } from 'components/icon';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -38,6 +39,22 @@ const CheckboxComponent = (props: EpoType) => {
 	if (positive === '') {
 		console.warn('The value for literalType is not valid, the value must be "onoff" or "yesno"');
 	}
+
+	const checkboxOverride = (_props: any) => {
+		if (_props.checkmarkIcon) {
+			return {
+				Checkmark: () => (
+					<span style={{ padding: '4px 8px' }}>
+						<Icon
+							color={_props.checked ? _props.checkmarkIconActive || 'black' : 'gray'}
+							icon={_props.checkmarkIcon}
+						/>
+					</span>
+				),
+			};
+		}
+		return {};
+	};
 
 	return (
 		<ThemeProvider theme={Theme}>
@@ -65,6 +82,7 @@ const CheckboxComponent = (props: EpoType) => {
 							<span style={$checked ? toggleCheck : toggleUnCheck}>{$checked ? positive : negative}</span>
 						),
 					},
+					...checkboxOverride(props),
 				}}
 			/>
 		</ThemeProvider>

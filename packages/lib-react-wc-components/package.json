@@ -5,7 +5,7 @@
 	"author": "Maximiliano Tomasello <maximiliano.tomasello@everis.com>",
 	"homepage": "",
 	"license": "ISC",
-	"private": false,
+	"private": true,
 	"main": "lib/index.umd.js",
 	"module": "lib/index.esm.js",
 	"typings": "lib/src/index.d.ts",

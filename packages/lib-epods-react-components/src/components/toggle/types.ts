@@ -32,6 +32,8 @@ interface ISharedOwnProps {
 	onChange?: (e?: any) => void;
 	name?: string;
 	checkmarkType?: 'default' | 'toggle' | 'toggle_round' | undefined;
+	checkmarkIcon: string;
+	checkmarkIconActive: string;
 	// Custom props shared between smart and dummy
 	// dossierCodesResult: string[];
 	// lastDossierCodesOpened: string[];

@@ -37,6 +37,8 @@ const View = (props: EpoType) => {
 			isNumber = Number.isInteger(parseInt(props.children)) === false;
 		}
 
+		const textStyle = isNumber ? tagTextStyle : tagNumTextStyle;
+
 		return (
 			<ThemeProvider theme={Theme}>
 				{!props.tooltip && (
@@ -58,7 +60,10 @@ const View = (props: EpoType) => {
 									: tagNumberRStyle,
 							},
 							Text: {
-								style: isNumber ? tagTextStyle : tagNumTextStyle,
+								style: {
+									...textStyle,
+									...{ alignSelf: 'baseline' },
+								},
 							},
 							Action: {
 								style: tagActionStyle(props.type),

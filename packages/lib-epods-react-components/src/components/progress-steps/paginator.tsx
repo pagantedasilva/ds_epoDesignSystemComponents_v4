@@ -3,7 +3,7 @@ import { Button } from '../button';
 
 export const PreviousButton = ({ ...props }) => {
 	return (
-		<Button theme="normal secondary" key={Date.now() + '-epssbp'} onClick={props.onClick}>
+		<Button theme="normal secondary" key={props.key} onClick={props.onClick}>
 			{props.text ? props.text : 'Previous'}
 		</Button>
 	);
@@ -11,7 +11,7 @@ export const PreviousButton = ({ ...props }) => {
 
 export const NextButton = ({ ...props }) => {
 	return (
-		<Button theme="large secondary" key={Date.now() + '-epssbn'} onClick={props.onClick}>
+		<Button theme="large secondary" key={props.key} onClick={props.onClick}>
 			{props.text ? props.text : 'Next'}
 		</Button>
 	);
@@ -19,7 +19,7 @@ export const NextButton = ({ ...props }) => {
 
 export const FinishButton = ({ ...props }) => {
 	return (
-		<Button theme="normal tertiary" key={Date.now() + '-epssbf'} onClick={props.onClick}>
+		<Button theme="normal tertiary" key={props.key} onClick={props.onClick}>
 			{props.text ? props.text : 'Finish'}
 		</Button>
 	);

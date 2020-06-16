@@ -34,25 +34,30 @@ const View = (props: EpoType) => {
 
 	let kindNotification: 'info' | 'warning' | 'negative' | 'positive' | undefined = 'positive';
 	let kindIcon = 'info';
+	let colorIcon = 'var(--epods--color-brand-grey)';
 
 	if (props.theme === 'neutral') {
 		kindNotification = 'positive';
 		kindIcon = 'chat';
+		colorIcon = 'var(--epods--color-tag-default-active)';
 	}
 
 	if (props.theme === 'warning') {
 		kindNotification = 'warning';
 		kindIcon = 'warning';
+		colorIcon = 'var(--epods--color-icon-warning)';
 	}
 
 	if (props.theme === 'error') {
 		kindNotification = 'negative';
 		kindIcon = 'error';
+		colorIcon = 'var(--epods--color-icon-error)';
 	}
 
 	if (props.theme === 'info') {
 		kindNotification = 'info';
 		kindIcon = 'info';
+		colorIcon = 'var(--epods--color-icon-info)';
 	}
 
 	let d = +'0'; // no hide
@@ -81,7 +86,7 @@ const View = (props: EpoType) => {
 				>
 					<span style={notificationBodyStyle}>
 						<span style={notificationIconHeaderStyle}>
-							<Icon icon={kindIcon} for="notification" />
+							<Icon icon={kindIcon} for="notification" color={colorIcon} />
 						</span>
 						<span style={notificationTextStyle}>{props.text}</span>
 					</span>

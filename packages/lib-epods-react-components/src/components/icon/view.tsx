@@ -9,6 +9,8 @@ export const Icon = (props: IIconSVG) => {
 			display: 'inline-block',
 			verticalAlign: 'middle',
 			transform: 'rotate(180deg) scaleX(-1)',
+			width: size,
+			height: size,
 		},
 		path: {
 			fill: color,
@@ -19,7 +21,7 @@ export const Icon = (props: IIconSVG) => {
 	const viewBoxSize = nonMaterialIcons.includes(props.icon) ? '75 0 850 850' : '0 0 500 500';
 
 	return (
-		<svg style={styles.svg} width={`${size}px`} height={`${size}px`} viewBox={viewBoxSize}>
+		<svg style={styles.svg} viewBox={viewBoxSize}>
 			<path style={styles.path} d={ICONS[props.icon]}></path>
 		</svg>
 	);

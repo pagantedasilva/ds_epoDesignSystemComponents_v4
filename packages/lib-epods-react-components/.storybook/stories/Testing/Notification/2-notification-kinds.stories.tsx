@@ -28,6 +28,11 @@ const notificationObject = [
 		msg: 'Error! Something went wrong while trying to do the operation',
 		icon: 'error',
 	},
+	{
+		theme: 'neutral',
+		msg: 'Neutral! Neutral message',
+		icon: 'chat',
+	},
 ];
 
 const notification = notificationObject.map((item, key) => (

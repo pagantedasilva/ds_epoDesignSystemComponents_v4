@@ -23,7 +23,7 @@ const View = (props: EpoType) => {
 							<NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 						) : (
 							<LinkBW
-								key={'epolk-01-' + Date.now()}
+								key={1} // TODO: is it really neccessary?
 								href={props.url}
 								$style={linkBaseStyleDisabled}
 								id={props.id}
@@ -39,9 +39,9 @@ const View = (props: EpoType) => {
 						(props.navLink ? (
 							<NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 						) : (
-							<Tooltip key={'epottlk-01-' + Date.now()} {...props.tooltip}>
+							<Tooltip key={2} {...props.tooltip}>
 								<LinkBW
-									key={'epolk-02-' + Date.now()}
+									key={25}
 									href={props.url}
 									$style={linkBaseStyleDisabled}
 									id={props.id}
@@ -64,7 +64,7 @@ const View = (props: EpoType) => {
 							<NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 						) : (
 							<LinkBW
-								key={'epolk-01-' + Date.now()}
+								key={1}
 								href={props.url}
 								$style={props.for === 'sideBar' ? linkSideBarStyle(props.collapsed) : linkBaseStyle}
 								id={props.id}
@@ -80,9 +80,9 @@ const View = (props: EpoType) => {
 						(props.navLink ? (
 							<NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 						) : (
-							<Tooltip key={'epottlk-01-' + Date.now()} {...props.tooltip}>
+							<Tooltip key={2} {...props.tooltip}>
 								<LinkBW
-									key={'epolk-02-' + Date.now()}
+									key={25}
 									href={props.url}
 									$style={props.for === 'sideBar' ? linkSideBarStyle(props.collapsed) : linkBaseStyle}
 									id={props.id}

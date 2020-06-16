@@ -151,6 +151,9 @@ export const numberStyle = {
 	paddingLeft: 'var(--epods--space-inset-xs)',
 	paddingRight: 'var(--epods--space-inset-xs)',
 	color: 'var(--epods--color-white)',
+	height: 'var(--epods--font-size-h3)',
+	minWidth: 'var(--epods--font-size-h4)',
+	justifyContent: 'center',
 };
 export const tagNumberRStyle = {
 	...numberStyle,

@@ -24,20 +24,24 @@ const View = (props: EpoType) => {
 	const minTime = 3000;
 	let kindToast: 'info' | 'positive' | 'warning' | 'negative' | undefined = 'info';
 	let kindIcon = 'info';
+	let colorIcon = 'var(--epods--color-icon-info)';
 
 	if (props.kind === 'success') {
 		kindToast = 'positive';
 		kindIcon = 'check_circle';
+		colorIcon = 'var(--epods--color-icon-success)';
 	}
 
 	if (props.kind === 'warning') {
 		kindToast = 'warning';
 		kindIcon = props.kind;
+		colorIcon = 'var(--epods--color-icon-warning)';
 	}
 
 	if (props.kind === 'error') {
 		kindToast = 'negative';
 		kindIcon = 'error';
+		colorIcon = 'var(--epods--color-icon-error)';
 	}
 
 	let d = +'0'; // no hide
@@ -68,7 +72,7 @@ const View = (props: EpoType) => {
 				>
 					<span style={snackbarBodyStyle}>
 						<span style={snackbarIconStyle}>
-							<Icon icon={kindIcon}></Icon>
+							<Icon icon={kindIcon} color={colorIcon}></Icon>
 						</span>
 						<span style={snackbarTextStyle}>{props.text}</span>
 

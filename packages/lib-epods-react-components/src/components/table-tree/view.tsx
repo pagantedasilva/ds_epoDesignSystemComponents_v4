@@ -43,7 +43,7 @@ function NestedRow(props: { task: any; level: number; items: any[]; sizes: any[]
 	props.items.forEach((element: any, index: any) => {
 		if (index > 0) {
 			cells.push(
-				<TableTreeEpoCell key={Date.now() + index} style={{ direction: 'rtl' }}>
+				<TableTreeEpoCell key={index} style={{ direction: 'rtl' }}>
 					{specialCells(element, props.task[element], props.task)}
 				</TableTreeEpoCell>,
 			);
@@ -114,14 +114,11 @@ function NestedTable(props: { tasks: any[]; level: number; items: any[]; sizes: 
 				gridColumn: 'span ' + props.items.length,
 			})}
 		>
-			<TableTreeEpoTable
-				key={Date.now()}
-				$gridTemplateColumns={props.sizes + '; overflow-x: hidden; border: none'}
-			>
+			<TableTreeEpoTable key={1} $gridTemplateColumns={props.sizes + '; overflow-x: hidden; border: none'}>
 				{props.tasks.map((task: any, index: any) => {
 					return (
 						<NestedRow
-							key={Date.now() + index}
+							key={1 + index}
 							task={task}
 							level={props.level}
 							items={props.items}
@@ -141,7 +138,7 @@ function Row({ row, items, sizes }: any) {
 	items.forEach((element: any, index: any) => {
 		if (index > 0) {
 			cells.push(
-				<TableTreeEpoCell key={Date.now() + index} data-uniq={index} style={{ direction: 'rtl' }}>
+				<TableTreeEpoCell key={index} data-uniq={index} style={{ direction: 'rtl' }}>
 					{specialCells(element, row[element], row)}
 				</TableTreeEpoCell>,
 			);
@@ -204,7 +201,7 @@ const View = (props: EpoType) => {
 			<TableTreeEpoTable $gridTemplateColumns={sizes + '; overflow-x: ' + props.overflowX + '; border: none'}>
 				{props.data &&
 					props.data.map((row: any, index: any) => {
-						return <Row key={Date.now() + index} row={row} items={items} sizes={sizes} />;
+						return <Row key={index} row={row} items={items} sizes={sizes} />;
 					})}
 			</TableTreeEpoTable>
 		</ThemeProvider>

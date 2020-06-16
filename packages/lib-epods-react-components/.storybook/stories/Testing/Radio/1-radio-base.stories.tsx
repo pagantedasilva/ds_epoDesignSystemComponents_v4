@@ -1,14 +1,15 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Radio, Icon } from '../../../../src';
+import { RadioGroup, Icon } from '../../../../src';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from '../../0-Welcome.stories';
 import { State, Store } from '@sambego/storybook-state';
 import { withKnobs, boolean, number } from '@storybook/addon-knobs';
+import { ALIGN } from 'baseui/radio';
 
 export default {
 	title: 'Radio',
-	component: Radio,
+	component: RadioGroup,
 };
 
 const store = new Store({
@@ -23,17 +24,18 @@ const radioHandler = (e: any) => {
 
 storiesOf('Radio', module)
 	.addParameters({
-		info: { disable: false, propTables: [Radio], inline: false },
+		info: { disable: false, propTables: [RadioGroup], inline: false },
 	})
-	.add('Radio base', () => (
+	.add('RadioGroup base', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {
 					return (
-						<Radio
+						<RadioGroup
 							label="Label:"
+							name="option"
 							items={[
-								{ label: 'label 001', value: '1' },
+								{ label: 'label 001', value: '1', description: 'Description' },
 								{ label: 'label 002', value: '2' },
 								{ label: 'label 003', value: '3' },
 							]}
@@ -42,7 +44,29 @@ storiesOf('Radio', module)
 							allowed={boolean('allowed', true)}
 							displayMode={number('mode', 0)}
 							denied={<Icon icon="warning" />}
-						></Radio>
+						></RadioGroup>
+					);
+				}}
+			</State>
+			<hr />
+			<State store={store}>
+				{(state: any) => {
+					return (
+						<RadioGroup
+							label="Label:"
+							name="option"
+							align={ALIGN.horizontal}
+							items={[
+								{ label: 'label 001', value: '1', description: 'Description' },
+								{ label: 'label 002', value: '2' },
+								{ label: 'label 003', value: '3' },
+							]}
+							value={state.value}
+							onChange={radioHandler}
+							allowed={boolean('allowed', true)}
+							displayMode={number('mode', 0)}
+							denied={<Icon icon="warning" />}
+						></RadioGroup>
 					);
 				}}
 			</State>

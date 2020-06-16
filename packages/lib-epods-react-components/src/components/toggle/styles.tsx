@@ -1,5 +1,5 @@
 export const toggleBaseStyle = {
-	margin: 'var(--epods--space-inset-s) var(--epods--space-inset-m) 0',
+	margin: '0', // TODO: Review integration with 0 margin 'var(--epods--space-inset-s) var(--epods--space-inset-m) 0',
 };
 
 export const toggleLabel = {

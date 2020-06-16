@@ -1,14 +1,16 @@
 import { IDummyProps } from './types';
 
-export const dropdownSpacingStyle = (props: IDummyProps) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const dropdownSpacingStyle = (_props: IDummyProps) => {
 	return {
-		marginTop: props.space ? '0' : 'var(--epods--space-inset-s)',
-		marginBottom: props.space ? '0' : 'var(--epods--space-inset-s)',
-		marginLeft: props.space ? '0' : 'var(--epods--space-inset-s)',
-		marginRight: props.space ? '0' : 'var(--epods--space-inset-s)',
+		marginTop: 'var(--epods--space-inset-s)',
+		marginBottom: 'var(--epods--space-inset-s)',
+		marginLeft: '0',
+		marginRight: 'var(--epods--space-inset-s)',
 	};
 };
 
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const dropdownFontStyles = (_props: IDummyProps) => {
 	return {
 		fontSize: 'var(--epods--font-size-p)',
@@ -16,21 +18,42 @@ export const dropdownFontStyles = (_props: IDummyProps) => {
 	};
 };
 
-export const dropdownSizeStyles = (props: any) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const dropdownSizeStyles = (props: any, _isMulti: any) => {
 	return props.size === 'compact'
-		? {
-				height:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs))',
-		  }
+		? _isMulti
+			? {
+					minHeight:
+						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs))',
+			  }
+			: {
+					height:
+						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs))',
+			  }
 		: props.size === 'default'
-		? {
-				height:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
-		  }
+		? _isMulti
+			? {
+					minHeight:
+						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+			  }
+			: {
+					height:
+						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+			  }
 		: props.size === 'large'
+		? _isMulti
+			? {
+					minHeight:
+						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-m) + var(--epods--space-inset-m))',
+			  }
+			: {
+					height:
+						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-m) + var(--epods--space-inset-m))',
+			  }
+		: _isMulti
 		? {
-				height:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-m) + var(--epods--space-inset-m))',
+				minHeight:
+					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 		  }
 		: {
 				height:
@@ -38,36 +61,98 @@ export const dropdownSizeStyles = (props: any) => {
 		  };
 };
 
-export const dropdownPaddingStyles = (props: any) => {
+export const dropdownPaddingStyles = (props: any, _isMulti: any) => {
 	return props.size === 'compact'
-		? {
-				paddingTop: 'var(--epods--space-inset-xs)',
-				paddingBottom: 'var(--epods--space-inset-xs)',
-				lineHeight: 'var(--epods--line-height-base-p)',
-		  }
+		? _isMulti
+			? {
+					paddingTop: '0',
+					paddingBottom: '0',
+					lineHeight: 'var(--epods--line-height-base-p)',
+			  }
+			: {
+					paddingTop: 'var(--epods--space-inset-xs)',
+					paddingBottom: 'var(--epods--space-inset-xs)',
+					lineHeight: 'var(--epods--line-height-base-p)',
+			  }
 		: props.size === 'default'
-		? {
-				paddingTop: 'var(--epods--space-inset-s)',
-				paddingBottom: 'var(--epods--space-inset-s)',
-				lineHeight: 'var(--epods--line-height-base-p)',
-		  }
+		? _isMulti
+			? {
+					paddingTop: '0',
+					paddingBottom: '0',
+					lineHeight: 'var(--epods--line-height-base-p)',
+			  }
+			: {
+					paddingTop: 'var(--epods--space-inset-s)',
+					paddingBottom: 'var(--epods--space-inset-s)',
+					lineHeight: 'var(--epods--line-height-base-p)',
+			  }
 		: props.size === 'large'
+		? _isMulti
+			? {
+					paddingTop: '0',
+					paddingBottom: '0',
+					lineHeight: 'var(--epods--line-height-base-p)',
+			  }
+			: {
+					paddingTop: 'var(--epods--space-inset-m)',
+					paddingBottom: 'var(--epods--space-inset-m)',
+					lineHeight: 'var(--epods--line-height-base-p)',
+			  }
+		: _isMulti
 		? {
-				paddingTop: 'var(--epods--space-inset-m)',
-				paddingBottom: 'var(--epods--space-inset-m)',
+				paddingTop: '0',
+				paddingBottom: '0',
 				lineHeight: 'var(--epods--line-height-base-p)',
 		  }
 		: {
 				paddingTop: 'var(--epods--space-inset-s)',
 				paddingBottom: 'var(--epods--space-inset-s)',
 				lineHeight: 'var(--epods--line-height-base-p)',
+		  };
+};
+
+export const dropdownPaddingComboStyles = (props: any) => {
+	return props.size === 'compact'
+		? props.type == 'search'
+			? {
+					paddingLeft:
+						'calc(var(--epods--space-inset-base-l) + var(--epods--space-inset-base-m) + var(--epods--space-inset-base-s))',
+			  }
+			: {
+					paddingLeft: 'var(--epods--space-inset-s)',
+			  }
+		: props.size === 'default'
+		? props.type == 'search'
+			? {
+					paddingLeft:
+						'calc(var(--epods--space-inset-base-l) + var(--epods--space-inset-base-m) + var(--epods--space-inset-base-s))',
+			  }
+			: {
+					paddingLeft: 'var(--epods--space-inset-s)',
+			  }
+		: props.size === 'large'
+		? props.type == 'search'
+			? {
+					paddingLeft:
+						'calc(var(--epods--space-inset-base-l) + var(--epods--space-inset-base-m) + var(--epods--space-inset-base-m))',
+			  }
+			: {
+					paddingLeft: 'var(--epods--space-inset-m)',
+			  }
+		: props.type == 'search'
+		? {
+				paddingLeft:
+					'calc(var(--epods--space-inset-base-l) + var(--epods--space-inset-base-m) + var(--epods--space-inset-base-s))',
+		  }
+		: {
+				paddingLeft: 'var(--epods--space-inset-s)',
 		  };
 };
 
 export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocused: boolean) => {
 	return $isFocused
 		? {
-				backgroundColor: 'var(--epods--color-signal-info-background)',
+				backgroundColor: 'var(--epods--color-white)',
 				boxShadow: '0 0 0 1px var(--epods--color-signal-info) inset',
 				borderTopRightRadius: '4px',
 				borderBottomRightRadius: '4px',
@@ -80,7 +165,7 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderLeftColor: 'var(--epods--color-signal-info)',
 				borderRightColor: 'var(--epods--color-signal-info)',
 				':hover': {
-					backgroundColor: 'var(--epods--color-signal-info-background-hover)',
+					backgroundColor: '#f2f2f2',
 				},
 		  }
 		: $error
@@ -136,4 +221,47 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 					backgroundColor: '#f2f2f2',
 				},
 		  };
+};
+
+export const dossierInputSearchIconContainerStyles = () => {
+	return {
+		borderRadius: '4px 0 0 4px',
+		left: '0px',
+		cursor: 'pointer',
+		zIndex: 0,
+		height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+		padding: '0 var(--epods--space-inset-s)',
+		backgroundColor: 'var(--epods--color-primary)',
+		color: 'var(--epods--color-white)',
+		width: 'auto',
+		':hover': {
+			backgroundColor: 'var(--epods--color-background-btn-primary-hover)',
+		},
+		':active': {
+			backgroundColor: 'var(--epods--color-background-btn-primary-active)',
+			color: 'var(--epods--color-white)',
+		},
+		':disabled': {
+			backgroundColor: 'var(--epods--color-background-btn-primary-disabled)',
+			color: 'var(--epods--color-btn-primary-disabled)',
+			cursor: 'default',
+		},
+		':focus': {
+			backgroundColor: 'var(--epods--color-primary)',
+			outlineColor: 'var(--epods--color-primary)',
+			outlineOffset: '0',
+			outlineStyle: 'auto',
+			outlineWidth: '2px',
+		},
+	};
+};
+
+export const dossierInputDropdownListItemStyles = ($isHighlighted: boolean) => {
+	return {
+		backgroundColor: 'white',
+		boxShadow: $isHighlighted
+			? 'white 0px 0px 0px 2px inset, white 4px 0px 0px 2px inset, white -4px 0px 0px 2px inset, 0px 0 0 4px var(--epods--color-signal-info-stroke) inset, 4px 0 0 4px var(--epods--color-signal-info-stroke) inset, -4px 0 0 4px var(--epods--color-signal-info-stroke) inset'
+			: 'white 0px 0px 0px 2px inset, white 4px 0px 0px 2px inset, white -4px 0px 0px 2px inset',
+		borderRadius: '4px',
+	};
 };

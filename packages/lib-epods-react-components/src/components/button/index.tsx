@@ -8,7 +8,13 @@ import { withStyletron } from '../../hoc/withStyletron';
 type EpoType = ISmartProps;
 
 export const EpoButton = (props: EpoType) => {
-	return <View {...props} />;
+	const { onClick, ...rest } = props;
+
+	const onClickHandler = (event: React.FormEvent<HTMLInputElement>) => {
+		if (onClick) onClick(event);
+	};
+
+	return <View {...rest} onClick={(event: any) => onClickHandler(event)} />;
 };
 export const PermButton = withPermissions(EpoButton);
 export const Button = withTooltip(PermButton);

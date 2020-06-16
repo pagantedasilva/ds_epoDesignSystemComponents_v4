@@ -1,19 +1,16 @@
+/* eslint-disable @typescript-eslint/no-use-before-define */
 import React, { useState, useEffect } from 'react';
-import PropTypes from 'prop-types';
-import { OnChangeParams, TYPE } from 'baseui/select';
-import { Client as Styletron } from 'styletron-engine-atomic';
-
 import { ISmartProps, ISmartState } from './types';
 import View from './view';
 import { FirstArgument } from 'utils/types/Misc';
 import { withPermissions } from '../../hoc';
-import { withStyletron } from '../../hoc/withStyletron';
 
 export const EpoDropdown = (props: ISmartProps) => {
 	const { onChange, onInputChange, onBlur, ...rest } = props;
 
 	const [value, setValue] = useState<ISmartState['value']>([]);
 	const [isBlurred, setBlurred] = useState<ISmartState['isBlurred']>(false);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [isDirty, setDirty] = useState<ISmartState['isDirty']>(false);
 	const [searchText, setSearchText] = useState<ISmartState['searchText']>('');
 	const [isValidFormat, setIsValidFormat] = useState<ISmartState['isValidFormat']>(false);
@@ -28,7 +25,7 @@ export const EpoDropdown = (props: ISmartProps) => {
 			}
 		}
 		setIsValidFormat(isValid);
-	}, [value, searchText]);
+	}, [value, searchText, isBlurred, props.required]);
 
 	const onChangeHandler: ISmartProps['onChange'] = (params: FirstArgument<ISmartProps['onChange']>) => {
 		const text = params.value && params.value.length ? params.value[0].label : '';
@@ -51,6 +48,7 @@ export const EpoDropdown = (props: ISmartProps) => {
 		if (onBlur) onBlur(event);
 	};
 
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const isFormatValid = (_searchText: string) => {
 		//const result = /([A-Z0-9])\w/g.test(searchText);
 		return true;

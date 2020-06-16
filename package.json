@@ -7,7 +7,7 @@
   "scripts": {
     "install-all-ci": "npm ci && npm run lerna-ci",
     "postBootstrap-ci": "lerna run postBootstrap-ci --stream",
-    "install-all": "npm install && npx lerna bootstrap --hoist",
+    "install-all": "npm install && lerna bootstrap --hoist",
     "postBootstrap": "lerna run postBootstrap --stream",
     "build-all": "npm run lib-css:build-prod && npm run lib-react-ui:build-prod && npm run lib-react-wc:build-prod",
     "test": "lerna run test --stream",

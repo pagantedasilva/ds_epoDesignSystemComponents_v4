@@ -62,7 +62,6 @@ const View = (props: EpoType) => {
 							{/* <ModalFooter> */}
 							{props.cancelButton && (
 								<Button
-									noMargin
 									theme="normal secondary"
 									onClick={(e: any) => props.onCancelButton && props.onCancelButton(e)}
 									allowed={allowed}
@@ -74,7 +73,6 @@ const View = (props: EpoType) => {
 							)}
 							{props.primaryButton && (
 								<Button
-									noMargin
 									onClick={(e: any) => props.onPrimaryButton && props.onPrimaryButton(e)}
 									allowed={allowed}
 									displayMode={displayMode}

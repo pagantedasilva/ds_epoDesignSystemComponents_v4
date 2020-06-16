@@ -48,7 +48,7 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 				>
 					{props.children}
 					{newItems &&
-						newItems.map((item: any, index: any) => {
+						newItems.map((item: any, index: number) => {
 							if (!(item.allowed === false && item.displayMode === 1)) {
 								if (item.ellipsis) {
 									return <Link onClick={onclickCollapse} label="..." />;
@@ -58,7 +58,7 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 										<Link
 											allowed={item.allowed}
 											displayMode={item.displayMode}
-											key={Date.now() + '-epssbp' + index}
+											key={index}
 											iconBefore={'home'}
 											url={item.home}
 										/>
@@ -66,15 +66,10 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 								}
 								if (newItems && index == newItems.length - 1) {
 									//last item
-									return <span key={Date.now() + '-epssbp' + index}>{item.label}</span>;
+									return <span key={index}>{item.label}</span>;
 								}
 								return (
-									<Link
-										allowed={item.allowed}
-										displayMode={item.displayMode}
-										key={Date.now() + '-epssbp' + index}
-										{...item}
-									/>
+									<Link allowed={item.allowed} displayMode={item.displayMode} key={index} {...item} />
 								);
 							}
 						})}
