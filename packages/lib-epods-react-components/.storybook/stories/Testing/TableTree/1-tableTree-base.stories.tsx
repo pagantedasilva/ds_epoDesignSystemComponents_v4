@@ -3,7 +3,6 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { TableTree as EpoTableTree } from '../../../../src';
 import { Tag as EpoTag } from '../../../../src';
-
 import { engine } from '../../0-Welcome.stories';
 
 export default {

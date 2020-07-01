@@ -92,6 +92,7 @@ const View = (props: EpoType) => {
 								width: props.image
 									? 'calc(100% - var(--epods--space-inset-base-m) - var(--epods--card-img-size))'
 									: '100%',
+								minWidth: '100px',
 								marginRight: props.image ? 'var(--epods--space-inset-base-m)' : '0',
 							}}
 						>

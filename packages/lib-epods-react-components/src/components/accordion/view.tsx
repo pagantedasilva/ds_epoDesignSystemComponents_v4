@@ -4,10 +4,10 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { Theme } from '../../themes/epo/index';
 import { Icon } from '../icon/index';
 import { Accordion as AccordionBW, Panel as PanelBW, StatefulPanel } from 'baseui/accordion';
-import { IAccordion } from './typesAccordion';
+import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../hoc';
 
-type EpoAType = IAccordion & withPermissionsProps;
+type EpoAType = IDummyProps & withPermissionsProps;
 
 export const EpoAccordion = (props: EpoAType) => {
 	// This is because of convertion to web components

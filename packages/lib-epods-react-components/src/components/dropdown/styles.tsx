@@ -3,10 +3,10 @@ import { IDummyProps } from './types';
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const dropdownSpacingStyle = (_props: IDummyProps) => {
 	return {
-		marginTop: 'var(--epods--space-inset-s)',
-		marginBottom: 'var(--epods--space-inset-s)',
+		marginTop: '0',
+		marginBottom: '0',
 		marginLeft: '0',
-		marginRight: 'var(--epods--space-inset-s)',
+		marginRight: '0',
 	};
 };
 
@@ -158,7 +158,10 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderBottomRightRadius: '4px',
 				borderTopLeftRadius: '4px',
 				borderBottomLeftRadius: '4px',
-				borderWidth: '1px',
+				borderBottomWidth: '1px',
+				borderTopWidth: '1px',
+				borderRightWidth: '1px',
+				borderLeftWidth: '1px',
 				borderStyle: 'solid',
 				borderTopColor: 'var(--epods--color-signal-info)',
 				borderBottomColor: 'var(--epods--color-signal-info)',
@@ -176,7 +179,10 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderBottomRightRadius: '4px',
 				borderTopLeftRadius: '4px',
 				borderBottomLeftRadius: '4px',
-				borderWidth: '1px',
+				borderBottomWidth: '1px',
+				borderTopWidth: '1px',
+				borderRightWidth: '1px',
+				borderLeftWidth: '1px',
 				borderStyle: 'solid',
 				borderTopColor: 'var(--epods--color-signal-error)',
 				borderBottomColor: 'var(--epods--color-signal-error)',
@@ -194,7 +200,10 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderBottomRightRadius: '4px',
 				borderTopLeftRadius: '4px',
 				borderBottomLeftRadius: '4px',
-				borderWidth: '1px',
+				borderBottomWidth: '1px',
+				borderTopWidth: '1px',
+				borderRightWidth: '1px',
+				borderLeftWidth: '1px',
 				borderStyle: 'solid',
 				borderTopColor: 'var(--epods--color-signal-success)',
 				borderBottomColor: 'var(--epods--color-signal-success)',
@@ -211,7 +220,10 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderBottomRightRadius: '4px',
 				borderTopLeftRadius: '4px',
 				borderBottomLeftRadius: '4px',
-				borderWidth: '1px',
+				borderBottomWidth: '1px',
+				borderTopWidth: '1px',
+				borderRightWidth: '1px',
+				borderLeftWidth: '1px',
 				borderStyle: 'solid',
 				borderTopColor: 'rgb(173, 173, 173)',
 				borderBottomColor: 'rgb(173, 173, 173)',
@@ -260,8 +272,11 @@ export const dossierInputDropdownListItemStyles = ($isHighlighted: boolean) => {
 	return {
 		backgroundColor: 'white',
 		boxShadow: $isHighlighted
-			? 'white 0px 0px 0px 2px inset, white 4px 0px 0px 2px inset, white -4px 0px 0px 2px inset, 0px 0 0 4px var(--epods--color-signal-info-stroke) inset, 4px 0 0 4px var(--epods--color-signal-info-stroke) inset, -4px 0 0 4px var(--epods--color-signal-info-stroke) inset'
+			? '0px 0 0 2px var(--epods--color-signal-info-stroke) inset'
 			: 'white 0px 0px 0px 2px inset, white 4px 0px 0px 2px inset, white -4px 0px 0px 2px inset',
+		paddingLeft: $isHighlighted ? '8px' : '16px',
+		marginLeft: $isHighlighted ? '8px' : '0',
+		marginRight: $isHighlighted ? '8px' : '0',
 		borderRadius: '4px',
 	};
 };

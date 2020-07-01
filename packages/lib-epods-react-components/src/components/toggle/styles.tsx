@@ -2,18 +2,26 @@ export const toggleBaseStyle = {
 	margin: '0', // TODO: Review integration with 0 margin 'var(--epods--space-inset-s) var(--epods--space-inset-m) 0',
 };
 
-export const toggleLabel = {
-	overflow: 'var(--epods--property-hidden)',
-	whiteSpace: 'nowrap' as 'nowrap',
-	textOverflow: 'var(--epods--property-ellipsis)',
-	height: 'var(--epods--line-height-h2)',
-	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: 'var(--epods--font-size-p)',
-	fontStretch: 'var(--epods--property-normal)',
-	fontStyle: 'var(--epods--property-normal)',
-	lineHeight: 'var(--epods--line-height-progress-steps)',
-	letterspacing: 'var(--epods--property-normal)',
-	color: 'var(--epods--color-toggle-label)',
+export const toggleLabel = (props: any) => {
+	return {
+		overflow: 'var(--epods--property-hidden)',
+		whiteSpace: 'nowrap' as 'nowrap',
+		textOverflow: 'var(--epods--property-ellipsis)',
+		height: 'var(--epods--line-height-h2)',
+		fontFamily: 'var(--epods--font-secondary)',
+		fontSize: 'var(--epods--font-size-p)',
+		fontStretch: 'var(--epods--property-normal)',
+		fontStyle: 'var(--epods--property-normal)',
+		lineHeight: 'var(--epods--line-height-h2)',
+		letterspacing: 'var(--epods--property-normal)',
+		color: props.disabled
+			? 'var(--epods--radiobutton-background-hover)'
+			: props.positive
+			? 'var(--epods--color-signal-success-text)'
+			: props.error
+			? 'var(--epods--color-signal-error-text)'
+			: 'var(--epods--color-toggle-label)',
+	};
 };
 
 export const toggleTgTrack = {

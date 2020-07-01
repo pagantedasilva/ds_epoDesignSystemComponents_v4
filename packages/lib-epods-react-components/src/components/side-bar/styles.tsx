@@ -1,13 +1,3 @@
-import { styled } from 'styletron-react';
-
-export const Item = styled('div', {
-	':hover': {
-		background: ' #f4f4f4',
-		borderLeft: '4px solid #f4f4f4',
-		borderRight: '4px solid #f4f4f4',
-	},
-});
-
 export const sidebarWrapperCollapsed = {
 	display: 'var(--epods--property-inline-block)',
 	position: 'var(--epods--property-position-relative)' as 'relative',

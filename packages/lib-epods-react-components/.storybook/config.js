@@ -1,17 +1,11 @@
 import { configure, addDecorator } from '@storybook/react';
 import { withInfo } from '@storybook/addon-info';
-import { configureViewport, INITIAL_VIEWPORTS } from '@storybook/addon-viewport';
 import { withKnobs } from '@storybook/addon-knobs';
-
-// import { addons } from '@storybook/addons';
-//import { INITIAL_VIEWPORTS, MINIMAL_VIEWPORTS } from '@storybook/addon-viewport';
 import { withA11y } from '@storybook/addon-a11y';
 import { addParameters } from '@storybook/react';
 import { DocsPage, DocsContainer } from '@storybook/addon-docs/blocks';
 import { host } from 'storybook-host';
-
-// import '!style-loader!css-loader!resolve-url-loader!sass-loader?sourceMap!../src/styles/main.scss';
-// import '!style-loader!css-loader!resolve-url-loader!sass-loader?sourceMap!../src/styles/global.scss';
+import './../../lib-css-framework/lib/index.min.css';
 
 addDecorator(withInfo);
 // addon-info
@@ -42,26 +36,74 @@ function loadStories() {
 }
 
 const customViewports = {
-	LG: {
-		name: 'LG',
+	XS: {
+		name: 'Smartphone',
 		styles: {
-			width: '1279px',
+			width: '375px',
 			height: '100%',
 		},
-		type: 'desktop',
+		type: 'smartphone',
+	},
+	SM: {
+		name: 'Smartphone plus',
+		styles: {
+			width: '414px',
+			height: '100%',
+		},
+		type: 'smartphone',
+	},
+	MD: {
+		name: 'Tablet portrait',
+		styles: {
+			width: '768px',
+			height: '100%',
+		},
+		type: 'tablet',
+	},
+	LG: {
+		name: 'Tablet landscape',
+		styles: {
+			width: '960px',
+			height: '100%',
+		},
+		type: 'tablet',
+	},
+	XL: {
+		name: 'EPO Laptop small',
+		styles: {
+			width: '1280px',
+			height: '100%',
+		},
+		type: 'laptop',
 	},
 	XL2: {
-		name: 'XL2',
+		name: 'EPO Laptop',
 		styles: {
-			width: '1920px',
+			width: '1600px',
+			height: '100%',
+		},
+		type: 'laptop',
+	},
+	XXL: {
+		name: 'EPO Desktop 2017',
+		styles: {
+			width: '1921px',
 			height: '100%',
 		},
 		type: 'desktop',
 	},
-	XXL: {
-		name: 'XXL',
+	XXXL: {
+		name: '4K Ultrawide',
 		styles: {
-			width: '2560px',
+			width: '3840px',
+			height: '100%',
+		},
+		type: 'desktop',
+	},
+	XXXL2: {
+		name: '5K Super Ultrawide',
+		styles: {
+			width: '5120px',
 			height: '100%',
 		},
 		type: 'desktop',
@@ -69,13 +111,10 @@ const customViewports = {
 };
 
 addParameters({
-	// configureViewport({	// 5.3.0+
 	viewport: {
 		viewports: {
 			...customViewports,
-			//...INITIAL_VIEWPORTS,
 		},
-		// defaultViewport: 'XL2',
 	},
 });
 
@@ -92,7 +131,7 @@ addParameters({
 
 addDecorator(
 	host({
-		width: 800,
+		width: '100%',
 		padding: '16px',
 		display: 'flex',
 		align: 'left top',
@@ -101,35 +140,3 @@ addDecorator(
 );
 
 configure(loadStories, module);
-
-// i18n
-//   .use(Backend)
-//   .use(initReactI18next)
-//   .init({
-//     load: 'lenguageOnly',
-//     fallbackLng: 'en',
-//     lng: 'en',
-//     fallbackNS: 'common', // fallback, can be a string or an array of namespaces
-//     defaultNS: 'common',
-//     ns: ['common'],
-//     interpolation: {
-//       escapeValue: false,
-//     },
-//     backend: {
-//       loadPath: 'packages/app-fast-lane-cc/public/i18n/{{lng}}/{{ns}}.json',
-//     },
-//   });
-
-// addDecorator(
-//   withI18next({
-//     i18n,
-//     languages: {
-//       en: 'English',
-//       es: 'Spanish'
-//     },
-//   })
-// );
-
-// addDecorator((story, context) => (
-//     <Suspense fallback="Loading...">{story(context)}</Suspense>
-//   ));

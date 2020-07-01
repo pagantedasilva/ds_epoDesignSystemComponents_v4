@@ -4,7 +4,6 @@ export const inputBaseStyle = (props: any) => {
 		fontSize: 'var(--epods--font-size-p)',
 		backgroundColor: 'var(--epods--color-white)',
 		fontWeight: 'normal' as 'normal',
-		width: '192px',
 		lineHeight: 'var(--epods--line-height-base-p)',
 		fontColor: 'var(--epods--color-progress-steps)',
 		color: 'var(--epods--color-progress-steps)',

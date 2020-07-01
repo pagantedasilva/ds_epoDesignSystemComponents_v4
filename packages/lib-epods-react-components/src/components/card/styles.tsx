@@ -4,7 +4,7 @@ export const EpoCardGeneralStyles = {
 			padding: 'var(--epods--space-inset-m)',
 			boxShadow: '0 1px 3px 0px rgba(63, 63, 68, 0.15), 0 0 0 0px rgba(63, 63, 68, 0.05)',
 			backgroundColor: 'var(--color_white)',
-			margin: props.noMargin ? '0' : 'var(--epods--space-inset-xl) 0',
+			margin: props.noMargin ? '0' : 'var(--epods--space-inset-m) 0',
 			height: props.fullHeight ? '100%' : 'auto',
 		};
 	},

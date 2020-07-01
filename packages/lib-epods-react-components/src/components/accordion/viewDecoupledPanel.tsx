@@ -1,9 +1,8 @@
 import React from 'react';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { Icon } from '../icon/index';
 import { Button } from '../button';
 import { Panel as PanelBW } from 'baseui/accordion';
-import { IDecoupledPanel } from './typesDecoupledPanel';
+import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../hoc';
 import {
 	decoupledPanelPanelContainerCoverStyles,
@@ -11,7 +10,7 @@ import {
 	decoupledPanelContentStyles,
 } from './styles';
 
-type EpoDType = IDecoupledPanel & withPermissionsProps;
+type EpoDType = IDummyProps & withPermissionsProps;
 
 export const EpoDecoupledPanel = (props: EpoDType & withPermissionsProps) => {
 	// This is because of convertion to web components

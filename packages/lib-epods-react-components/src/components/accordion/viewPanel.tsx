@@ -1,13 +1,12 @@
 import React from 'react';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { Icon } from '../icon/index';
 import { Button } from '../button';
 import { StatefulPanel } from 'baseui/accordion';
-import { IPanel } from './typesPanel';
+import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../hoc';
 import { panelContentStyles, panelPanelConatinerStyles } from './styles';
 
-type EpoType = IPanel & withPermissionsProps;
+type EpoType = IDummyProps & withPermissionsProps;
 
 export const EpoPanel = (props: EpoType) => {
 	// This is because of convertion to web components

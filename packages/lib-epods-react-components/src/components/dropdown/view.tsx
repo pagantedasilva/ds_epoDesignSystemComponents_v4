@@ -106,7 +106,7 @@ const View = (props: IDummyProps) => {
 							Root: {
 								style: () => {
 									return {
-										...{ display: 'inline-block', minWidth: '250px' },
+										...{ display: 'inline-block' },
 										...dropdownSpacingStyle(props),
 										...dropdownFontStyles(props),
 									};

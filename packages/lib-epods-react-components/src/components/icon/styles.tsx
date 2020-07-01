@@ -47,8 +47,8 @@ export const buttonIconStyleAfter = {
 };
 
 export const buttonOnlyIconStyle = {
-	height: 'auto',
-	verticalAlign: 'middle',
+	// height: 'auto',
+	// verticalAlign: 'middle',
 	paddingTop: '0',
 	paddingBottom: '0',
 	paddingLeft: '0',

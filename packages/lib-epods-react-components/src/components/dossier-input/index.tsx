@@ -26,7 +26,7 @@ export const EpoDossierInput = (props: ISmartProps) => {
 	 */
 	const updateLastest = (item: any) => {
 		let array: ISmartState['options'] = [];
-		options.forEach(value => {
+		options.forEach((value: any) => {
 			value.label != item.label && array.push(value);
 		});
 		array = [item, ...array].slice(0, 5);

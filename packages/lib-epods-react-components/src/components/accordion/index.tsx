@@ -4,16 +4,14 @@ import { EpoDecoupledPanel as EpoDecoupledPanelView } from './viewDecoupledPanel
 import { EpoAccordion as EpoAccordionView } from './view';
 import { withPermissionsProps } from '../../hoc/withPermissions';
 import { withStyletron } from '../../hoc/withStyletron';
-import { IPanel } from './typesPanel';
-import { IDecoupledPanel } from './typesDecoupledPanel';
-import { IAccordion } from './typesAccordion';
+import { IDummyProps } from './types';
 
 /**
  * Panel
  */
-type EpoPanelType = IPanel & withPermissionsProps;
+type EpoType = IDummyProps & withPermissionsProps;
 
-const EpoPanel = (props: EpoPanelType) => {
+const EpoPanel = (props: EpoType) => {
 	return <PanelView {...props} />;
 };
 export const Panel = EpoPanel;
@@ -22,9 +20,8 @@ export const StPanel = withStyletron(Panel);
 /**
  * Decoupled Panel
  */
-type EpoDecoupledPanelType = IDecoupledPanel & withPermissionsProps;
 
-const EpoDecoupledPanel = (props: EpoDecoupledPanelType) => {
+const EpoDecoupledPanel = (props: EpoType) => {
 	return <EpoDecoupledPanelView {...props} />;
 };
 
@@ -34,9 +31,8 @@ export const StDecoupledPanel = withStyletron(DecoupledPanel);
 /**
  * Accodion
  */
-type EpoAccordionType = IAccordion & withPermissionsProps;
 
-const EpoAccordion = (props: EpoAccordionType) => {
+const EpoAccordion = (props: EpoType) => {
 	return <EpoAccordionView {...props} />;
 };
 

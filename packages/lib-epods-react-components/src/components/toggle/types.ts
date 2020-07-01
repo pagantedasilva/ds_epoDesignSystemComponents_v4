@@ -55,7 +55,8 @@ interface ISmartOwnProps {
 
 // interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 
-interface ISmartOwnStateToDummyProps {
+export interface ISmartOwnStateToDummyProps {
+	isFocused: boolean;
 	// Smart state to be passed to dummy through its props
 }
 

@@ -1,14 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Input as InputBW } from 'baseui/input';
 import { ThemeProvider } from 'baseui';
-import {
-	inputBaseStyle,
-	inputBackStyle,
-	inputSizes,
-	inputError,
-	inputPositive,
-	inputStyle,
-} from './styles';
+import { inputBaseStyle, inputBackStyle, inputSizes, inputError, inputPositive, inputStyle } from './styles';
 import { Theme } from '../../themes/epo/index';
 import { Icon } from '../icon';
 import { withPermissionsProps } from '../../hoc/withPermissions';
@@ -49,14 +42,7 @@ export const View = ({ ...props }) => {
 
 	return (
 		<ThemeProvider theme={Theme}>
-			<div
-				style={{
-					display: 'inline-block',
-					padding: props.label
-						? 'var(--epods--space-inset-m) var(--epods--space-inset-s) var(--epods--space-inset-s) 0'
-						: '0 var(--epods--space-inset-s) var(--epods--space-inset-s) 0',
-				}}
-			>
+			<div>
 				{props.label && (
 					<label
 						style={{
