@@ -1,6 +1,6 @@
 {
-  "name": "@epo/css-framework",
-  "version": "0.1.5",
+  "name": "@epo/css-framework-alpha",
+  "version": "0.2.0",
   "description": "EPO Design System - SASS/CSS Framework Library",
   "author": "Maximiliano Tomasello <maximiliano.tomasello@everis.com>",
   "main": "index.js",
