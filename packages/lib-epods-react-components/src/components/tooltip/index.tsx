@@ -4,9 +4,9 @@ import { ThemeProvider, BaseProvider } from 'baseui';
 import { Theme } from '../../themes/epo/';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { StatefulTooltip } from 'baseui/tooltip';
-import { Icon } from '../icon';
 import { ITooltip } from './ITooltip';
 import { withPermissions } from '../../hoc/withPermissions';
+import { Icon } from 'components/icon';
 
 export { ITooltip } from './ITooltip';
 
