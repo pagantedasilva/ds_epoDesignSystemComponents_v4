@@ -70,7 +70,6 @@
 		"@types/jest": "^24.0.23",
 		"@types/react": "^16.9.19",
 		"@types/react-dom": "^16.9.4",
-		"@types/react-router-dom": "^5.1.4",
 		"@types/styletron-engine-atomic": "^1.1.0",
 		"@types/styletron-react": "^5.0.2",
 		"@typescript-eslint/eslint-plugin": "^2.9.0",
@@ -124,13 +123,11 @@
 		"react": "^16.12.0",
 		"react-dom": "^16.12.0",
 		"styletron-engine-atomic": "^1.4.3",
-		"styletron-react": "^5.2.6",
-		"react-router-dom": "^5.1.2"
+		"styletron-react": "^5.2.6"
 	},
 	"dependencies": {
 		"baseui": "^9.73.0",
-		"react-children-utilities": "^2.0.13",
-		"react-router-dom": "^5.1.2"
+		"react-children-utilities": "^2.0.13"
 	},
 	"gitHead": "333b6cad0f8e16c9a0c1f85cab9163ed51edec13"
 }
