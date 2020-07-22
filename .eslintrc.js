@@ -22,7 +22,7 @@ module.exports = {
 		'**/lib',
 		'**/node_modules', 
 		'**/*.md', 
-		'!**/.storybook',
+		'**/.storybook',
 		'**/*.eot',
 		'**/*.ttf',
 		'**/*.woff',
@@ -33,7 +33,9 @@ module.exports = {
 		'**/*.css',
 		'**/*.scss',
 		'**/*.ijmap',
-		'**/codepoints'
+		'**/codepoints',
+		'**/*.png',
+		'**/*.PNG'
 	],
 	rules: {
 		// Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs

@@ -17,5 +17,5 @@
 	},
 	"rootDirs": ["src"],
 	"include": ["src/**/*", "setupTests.ts"],
-	"exclude": ["node_modules", "lib", "dist", "coverage"]
+	"exclude": ["node_modules", "lib", "dist", "coverage", "docs", ".storybook"]
 }

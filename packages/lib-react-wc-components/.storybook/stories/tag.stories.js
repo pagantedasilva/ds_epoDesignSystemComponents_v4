@@ -9,7 +9,6 @@ export const closeableTag = () =>
     <epo-tag type="solid" closeable> neutral</epo-tag>
     <epo-tag type="outlined" closeable> neutral</epo-tag>`;
 
-
 export const nonCloseableTag = () =>
 	`<h2>&nbsp;&nbsp;&nbsp;Non CloseableTag</h2>
     <hr />

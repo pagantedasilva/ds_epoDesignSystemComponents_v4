@@ -1,302 +1,326 @@
+/*
+ * :: Grid :: Mobile first
+ */
 
-// CLASSES 
-.epo-grid-fluid {  
-    width: 100%; 
-}  
+// CLASSES
+
+// Grid Container
+.epo-grid,
+.epo-grid-fluid {
+  $width: $epo-laptop-small-xl-min;
+  @include grid-base($width, $grid-smartphone-xs-sideMargin);
+
+  @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
+    @include grid-base($width, $grid-smartphone-sm-sideMargin);
+  }
+
+  @media screen and (min-width: $grid-tablet-md-breakpoint) {
+    @include grid-base($width, $grid-tablet-md-sideMargin);
+  }
+
+  @media screen and (min-width: $grid-tablet-lg-breakpoint) and (orientation: landscape) {
+    @include grid-base($width, $grid-tablet-lg-sideMargin);
+  }
+
+  @media screen and (min-width: $grid-laptop-breakpoint) {
+    @include grid-base($width, $grid-laptop-sideMargin);
+  }
+
+  @media screen and (min-width: $grid-laptop-xl2-breakpoint) {
+    @include grid-base($width, $grid-laptop-xl2-sideMargin);
+  }
+
+  @media screen and (min-width: $grid-desktop-breakpoint) {
+    @include grid-base($width, $grid-desktop-sideMargin);
+  }
+
+  @media screen and (min-width: $grid-ultrawide-breakpoint) {
+    @include grid-base($width, $grid-ultrawide-sideMargin);
+  }
+
+  @media screen and (min-width: $grid-superultrawide-breakpoint) {
+    @include grid-base($width, $grid-superultrawide-sideMargin);
+  }
+}
+
+.epo-grid-fluid {
+  max-width: 100%;
+}
+
+// Grid Row
 .epo-row {
-	align-items: stretch; 
-  display: flex; 
-  //width: 100%;
-  flex: 0 1 auto;
-  align-self: auto;
-  min-height: 0;
-  min-width: 0;
+  @include make-row($grid-smartphone-xs-gutter);
+
+  @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
+    @include make-row($grid-smartphone-sm-gutter);
+  }
+
+  @media screen and (min-width: $grid-tablet-md-breakpoint) {
+    @include make-row($grid-tablet-md-gutter);
+  }
+
+  @media screen and (min-width: $grid-tablet-lg-breakpoint) and (orientation: landscape) {
+    @include make-row($grid-tablet-lg-gutter);
+  }
+
+  @media screen and (min-width: $grid-laptop-breakpoint) {
+    @include make-row($grid-laptop-gutter);
+  }
+
+  @media screen and (min-width: $grid-laptop-xl2-breakpoint) {
+    @include make-row($grid-laptop-xl2-gutter);
+  }
+
+  @media screen and (min-width: $grid-desktop-breakpoint) {
+    @include make-row($grid-desktop-gutter);
+  }
+
+  @media screen and (min-width: $grid-ultrawide-breakpoint) {
+    @include make-row($grid-ultrawide-gutter);
+  }
+
+  @media screen and (min-width: $grid-superultrawide-breakpoint) {
+    @include make-row($grid-superultrawide-gutter);
+  }
 }
 
-.epo-no-gutter {
-  margin: 0;
-}
-.epo-gutter {
-  margin: var(--epods--space-inline-m);
-}
-  
-
-.epo-grid {  
-  @include grid-base($superultrawide-grid-width ); 
-  @media screen and (max-width: $grid-ultrawide-breakpoint) { 
-    width: $ultrawide-grid-width;   
- 
-    .epo-uw-block {
-      display: block;
-    }
-    .epo-uw-none { 
-      display: none;
-    }
-    .epo-uw-gutter {
-      margin: var(--epods--space-inline-m);
-    }
-  } 
-
-  @media screen and (max-width: $grid-desktop-breakpoint) { 
-    width: $desktop-grid-width;
-    .epo-xxl-block {
-      display: block;
-    }
-    .epo-xxl-none {
-      display: none;
-    }
-    .epo-xxl-gutter {
-      margin: var(--epods--space-inline-m);
-    }
-  }
-  @media screen and (max-width: $grid-laptop-xl2-breakpoint) {
-    width: $laptop-xl2-grid-width;  
-    .epo-xl-block {
-      display: block;
-    }
-    .epo-xl-none {
-      display: none;
-    }
-    .epo-xl-gutter {
-      margin: var(--epods--space-inline-m);
-    }
-  }
-  @media screen and (max-width: $grid-laptop-breakpoint) {
-    width: $laptop-grid-width;
-    .epo-lg-block {
-      display: block;
-    }
-    .epo-lg-none {
-      display: none;
-    }
-    .epo-lg-gutter {
-      margin: var(--epods--space-inline-m);
-    }
-  }
-  @media screen and (min-width: $grid-tablet-md-breakpoint-min) and (max-width: $grid-tablet-lg-breakpoint) {
-    width: $tablet-lg-grid-width;
-    .epo-tlg-block {
-      display: block;
-    }
-    .epo-tlg-none {
-      display: none;
-    }
-    .epo-tlg-gutter {
-      margin: var(--epods--space-inline-m);
-    }
-  }
-  @media screen and  (max-width: $grid-tablet-md-breakpoint-max) { 
-    width: $tablet-md-grid-width;
-    .epo-md-block {
-      display: block;
-    }
-    .epo-md-none {
-      display: none;
-    }
-    .epo-md-gutter {
-      margin: var(--epods--space-inline-m);
-    }
-  }
-  @media screen and (max-width: $grid-smartphone-sm-breakpoint) {
-      width: $smartphone-sm-grid-width; 
-      .epo-sm-block {
-        display: block;
-      }
-      .epo-sm-none {
-        display: none;
-      }
-      .epo-sm-gutter {
-        margin: var(--epods--space-inline-m);
-      }
-  }
-  @media screen and (max-width: $grid-smartphone-xs-breakpoint) {
-    width: $smartphone-xs-grid-width; 
-    .epo-xs-block {
-      display: block;
-    }
-    .epo-xs-none {
-      display: none;
-    }
-    .epo-xs-gutter {
-      margin: var(--epods--space-inline-m);
-    }
-  }
-  &-0 {
-    @include grid-base(100%);
-  }  
-}
+// Columns definition
 
 .col {
-  @include columns-loop(xxxl2, $grid-superultrawide-columns, $superultrawide-gutter);
-  
-  @media screen and (max-width: $grid-ultrawide-breakpoint) {
-    @include columns-loop(xxxl, $grid-ultrawide-columns, $ultrawide-gutter);
+  @include columns-loop(xs, $grid-smartphone-xs-columns, $grid-smartphone-xs-gutter);
+
+  @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
+    @include columns-loop(sm, $grid-smartphone-sm-columns, $grid-smartphone-sm-gutter);
   }
-  @media screen and (max-width: $grid-desktop-breakpoint) {
-    @include columns-loop(xxl, $grid-desktop-columns, $desktop-gutter);
+
+  @media screen and (min-width: $grid-tablet-md-breakpoint) {
+    @include columns-loop(md, $grid-tablet-md-columns, $grid-tablet-md-gutter);
   }
-  @media screen and (max-width: $grid-laptop-xl2-breakpoint) {
-    @include columns-loop(xl2, $grid-laptop-xl2-columns, $laptop-xl2-gutter);
-  } 
-  @media screen and (max-width: $grid-laptop-breakpoint) {
-    @include columns-loop(xl, $grid-laptop-columns, $laptop-gutter);
+
+  @media screen and (min-width: $grid-tablet-lg-breakpoint) and (orientation: landscape) {
+    @include columns-loop(lg, $grid-tablet-lg-columns, $grid-tablet-lg-gutter);
   }
-  @media screen and (min-width: $grid-tablet-md-breakpoint-min) and (max-width: $grid-tablet-lg-breakpoint){
-    @include columns-loop(lg, $grid-tablet-lg-columns, $tablet-lg-gutter);
+
+  @media screen and (min-width: $grid-laptop-breakpoint) {
+    @include columns-loop(xl, $grid-laptop-columns, $grid-laptop-gutter);
   }
-  @media screen and (max-width: $grid-tablet-md-breakpoint-max) {
-    @include columns-loop(md, $grid-tablet-md-columns, $tablet-md-gutter);
+
+  @media screen and (min-width: $grid-laptop-xl2-breakpoint) {
+    @include columns-loop(xl2, $grid-laptop-xl2-columns, $grid-laptop-xl2-gutter);
   }
-  @media screen and (max-width: $grid-smartphone-sm-breakpoint) {
-    @include columns-loop(sm, $grid-smartphone-sm-columns, $smartphone-sm-gutter);
+
+  @media screen and (min-width: $grid-desktop-breakpoint) {
+    @include columns-loop(xxl, $grid-desktop-columns, $grid-desktop-gutter);
   }
-  @media screen and (max-width: $grid-smartphone-xs-breakpoint) {
-    @include columns-loop(xs, $grid-smartphone-xs-columns, $smartphone-xs-gutter);
+
+  @media screen and (min-width: $grid-ultrawide-breakpoint) {
+    @include columns-loop(xxxl, $grid-ultrawide-columns, $grid-ultrawide-gutter);
   }
-} 
+
+  @media screen and (min-width: $grid-superultrawide-breakpoint) {
+    @include columns-loop(xxxl2, $grid-superultrawide-columns, $grid-superultrawide-gutter);
+  }
+}
+
+// Auto columns
+.epo-col {
+  @include flex-basis(0);
+  @include flex-grow(1);
+  max-width: 100%;
+  @include gutter($grid-smartphone-xs-gutter);
+
+  @media screen and (min-width: $grid-smartphone-sm-breakpoint) {
+    @include gutter($grid-smartphone-sm-gutter);
+  }
+
+  @media screen and (min-width: $grid-tablet-md-breakpoint) {
+    @include gutter($grid-tablet-md-gutter);
+  }
+
+  @media screen and (min-width: $grid-tablet-lg-breakpoint) and (orientation: landscape) {
+    @include gutter($grid-tablet-lg-gutter);
+  }
+
+  @media screen and (min-width: $grid-laptop-breakpoint) {
+    @include gutter($grid-laptop-gutter);
+  }
+
+  @media screen and (min-width: $grid-laptop-xl2-breakpoint) {
+    @include gutter($grid-laptop-xl2-gutter);
+  }
+
+  @media screen and (min-width: $grid-desktop-breakpoint) {
+    @include gutter($grid-desktop-gutter);
+  }
+
+  @media screen and (min-width: $grid-ultrawide-breakpoint) {
+    @include gutter($grid-ultrawide-gutter);
+  }
+
+  @media screen and (min-width: $grid-superultrawide-breakpoint) {
+    @include gutter($grid-superultrawide-gutter);
+  }
+}
 
 //
-// Flexbox
+// Flexbox utils
 //
-
-// Flexbox display
 .epo-flex {
-	@include flexbox();
+  @include flexbox();
 }
 
 .epo-flex-flow-column {
   flex-flow: column;
 }
 
-// Flex Flow Direction
-// - applies to: flex containers
+// Flex Direction
 .epo-flex-row {
-	@include flex-direction(row);
-} 
-.epo-flex-row-reverse {
-	@include flex-direction(row-reverse);
-}
-.epo-flex-column {
-	@include flex-direction(column);
-}
-.epo-flex-column-reverse {
-	@include flex-direction(column-reverse);
-}
-// Flex Line Wrapping
-// - applies to: flex containers
-.epo-flex-wrap {
-	@include flex-wrap(wrap);
-}
-.epo-flex-nowrap {
-	@include flex-wrap(nowrap);
-}
-// Axis Alignment
-// - applies to: flex containers
-.epo-flex-justify-start { 
-	@include justify-content(flex-start);
-}  
-.epo-flex-justify-end {
-	@include justify-content(flex-end); 
-}
-.epo-flex-justify-center {
-	@include justify-content(center);
-}
-.epo-flex-justify-between {
-	@include justify-content(space-between);
-}
-.epo-flex-justify-around {
-	@include justify-content(space-around);
-}
-// Packing Flex Lines
-// - applies to: multi-line flex containers
-.epo-flex-align-start {
-	@include align-content(flex-start);
-}
-.epo-flex-align-end {
-	@include align-content(flex-end);
-}
-.epo-flex-align-center {
-	@include align-content(center);
-}
-.epo-flex-align-between {
-	@include align-content(space-between);
-}
-.epo-flex-align-around {
-	@include align-content(space-around);
-}
-// Cross-axis Alignment
-// - applies to: flex containers
-.epo-flex-align-items-start {
-	@include align-items(flex-start);
-}
-.epo-flex-align-items-end {
-	@include align-items(flex-end);
-}
-.epo-flex-align-items-center {
-	@include align-items(center);
-}
-.epo-flex-align-items-baseline {
-	@include align-items(baseline);
-}
-.epo-flex-align-items-stretch {
-	@include align-items(stretch);
-}
-// Cross-axis Alignment
-// - applies to: flex items
-.epo-flex-align-self-start {
-	@include align-self(flex-start);
-}
-.epo-flex-align-self-end {
-	@include align-self(flex-end);
-}
-.epo-flex-align-self-center {
-	@include align-self(center);
-}
-.epo-flex-align-self-baseline {
-	@include align-self(baseline);
-}
-.epo-flex-align-self-stretch {
-	@include align-self(stretch);
+  @include flex-direction(row);
 }
 
-// Flex grow factor
-// - applies to: flex items
+.epo-flex-row-reverse {
+  @include flex-direction(row-reverse);
+}
+
+.epo-flex-column {
+  @include flex-direction(column);
+}
+
+.epo-flex-column-reverse {
+  @include flex-direction(column-reverse);
+}
+
+//Flex wrap
+.epo-flex-wrap {
+  @include flex-wrap(wrap);
+}
+
+.epo-flex-nowrap {
+  @include flex-wrap(nowrap);
+}
+
+//Flex justify content
+.epo-flex-justify-start {
+  @include justify-content(flex-start);
+}
+
+.epo-flex-justify-end {
+  @include justify-content(flex-end);
+}
+
+.epo-flex-justify-center {
+  @include justify-content(center);
+}
+
+.epo-flex-justify-between {
+  @include justify-content(space-between);
+}
+
+.epo-flex-justify-around {
+  @include justify-content(space-around);
+}
+
+//Flex align content
+.epo-flex-align-start {
+  @include align-content(flex-start);
+}
+
+.epo-flex-align-end {
+  @include align-content(flex-end);
+}
+
+.epo-flex-align-center {
+  @include align-content(center);
+}
+
+.epo-flex-align-between {
+  @include align-content(space-between);
+}
+
+.epo-flex-align-around {
+  @include align-content(space-around);
+}
+
+//Flex align items
+.epo-flex-align-items-start {
+  @include align-items(flex-start);
+}
+
+.epo-flex-align-items-end {
+  @include align-items(flex-end);
+}
+
+.epo-flex-align-items-center {
+  @include align-items(center);
+}
+
+.epo-flex-align-items-baseline {
+  @include align-items(baseline);
+}
+
+.epo-flex-align-items-stretch {
+  @include align-items(stretch);
+}
+
+//Flex align self to childrens
+.epo-flex-align-self-start {
+  @include align-self(flex-start);
+}
+
+.epo-flex-align-self-end {
+  @include align-self(flex-end);
+}
+
+.epo-flex-align-self-center {
+  @include align-self(center);
+}
+
+.epo-flex-align-self-baseline {
+  @include align-self(baseline);
+}
+
+.epo-flex-align-self-stretch {
+  @include align-self(stretch);
+}
+
+//Flex grow
 .epo-flex-grow {
-	flex-grow: 1;
+  flex-grow: 1;
 }
+
 .epo-flex-grow-2 {
-	flex-grow: 2;
+  flex-grow: 2;
 }
+
 .epo-flex-grow-3 {
-	flex-grow: 3;
+  flex-grow: 3;
 }
+
 
 // The 'flex' shorthand
 // - applies to: flex items
 .epo-flex-1 {
   @include flex(1)
 }
+
 .epo-flex-auto {
   @include flex(auto)
-}
-
-.epo-col {
-  @include flex-basis(0);
-  @include flex-grow(1);
-  max-width: 100%;
 }
 
 // Display Order
 // - applies to: flex items 
 .epo-order-1 {
- @include order(1)
+  @include order(1)
 }
+
 .epo-order-2 {
   @include order(2)
 }
+
 .epo-order-3 {
   @include order(3)
 }
-.epo-order-4{
+
+.epo-order-4 {
   @include order(4)
 }
