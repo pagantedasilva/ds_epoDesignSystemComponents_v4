@@ -1,6 +1,16 @@
 module.exports = {
 	extends: 'stylelint-config-recommended',
-	ignoreFiles: ['**/coverage/**', '**/lib/**', '**/node_modules/**', '**/*.md'],
+	ignoreFiles: [
+		'**/coverage/**', 
+		'**/lib/**', 
+		'**/node_modules/**', 
+		'**/*.md',
+		'**/.storybook/**',
+		'**/codepoints/**',
+		'**/docs/**',
+		'**/config-files/**',
+		'**/__tests__/**',
+	],
 	plugins: [
 		'stylelint-scss',
 	  ],

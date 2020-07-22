@@ -35,7 +35,11 @@ module.exports = {
 		'**/*.ijmap',
 		'**/codepoints',
 		'**/*.png',
-		'**/*.PNG'
+		'**/*.PNG',
+		'**/codepoints',
+		'**/docs',
+		'**/config-files',
+		'**/__tests__'
 	],
 	rules: {
 		// Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs
