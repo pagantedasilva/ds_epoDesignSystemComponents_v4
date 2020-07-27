@@ -13,4 +13,5 @@ export interface IIconSVG {
 	icon: keyof typeof ICONS;
 	size?: number | string;
 	color?: string;
+	for?: string;
 }

@@ -1,12 +1,12 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Dropdown as EpoDropdown } from '../index';
-import { DocDropdown } from '../doc';
-import { engine } from '../../../../.storybook/stories/0-Welcome.stories';
+import { text, boolean, select, number } from '@storybook/addon-knobs';
+import { Dropdown as EpoDropdown, DocDropdown } from '../../..';
+import { Client as Styletron } from 'styletron-engine-atomic';
+export const engine = new Styletron({ prefix: 'epo-dropdown-' });
 import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
-import { boolean } from '@storybook/addon-knobs';
 
 export default {
 	title: 'Playground/Form/Dropdown',

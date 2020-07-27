@@ -1,5 +1,5 @@
 import React from 'react';
-import { Icon } from 'components/icon';
+import { Icon } from 'components/icon/view';
 
 export const checkboxOverride = (_props: any, useCss: any) => {
 	console.log('checkboxOverride', _props);
@@ -31,7 +31,7 @@ export const checkboxOverride = (_props: any, useCss: any) => {
 					width: '18px',
 					height: '18px',
 					borderRadius: '4px',
-					display: 'inline-table',
+					// display: 'inline-table',
 					margin: 'calc(calc(var(--epods--line-height-h2) - 18px) / 2) 0',
 					boxShadow: _props.isFocused ? '0px 0px 2px 1px var(--epods--color-primary)' : 'none',
 					cursor: 'pointer',
@@ -39,14 +39,14 @@ export const checkboxOverride = (_props: any, useCss: any) => {
 			>
 				{_props.checked && (
 					<Icon
-						for="onlyIconButton"
+						for="checkboxInset"
 						size="17px"
 						color={_props.disabled ? 'var(--epods--color-brand-grey)' : 'white'}
 						icon={'check'}
 					/>
 				)}
 				{!_props.checked && _props.isIndeterminate && !_props.disabled && (
-					<Icon for="onlyIconButton" size="17px" color={'white'} icon={'remove'} />
+					<Icon for="checkboxInset" size="17px" color={'white'} icon={'remove'} />
 				)}
 			</span>
 		),

@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { Datepicker as DatepickerBW } from 'baseui/datepicker';
 import { ThemeProvider } from 'baseui';
@@ -75,6 +76,7 @@ const View = (props: EpoType) => {
 						overrides={{
 							Input: {
 								component: Input,
+								props: { placeholder: 'dd.mm.yyyy' },
 							},
 							CalendarHeader: {
 								style: () => {

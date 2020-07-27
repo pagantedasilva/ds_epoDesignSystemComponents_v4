@@ -36,6 +36,7 @@ export * from './dropdown/doc';
 export * from './radio/index';
 export * from './upload/index';
 export * from './table/index';
+export * from './data-table/index';
 export * from './table-styled/index';
 export * from './textarea/index';
 export * from './tabs/index';

@@ -1,13 +1,11 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { boolean } from '@storybook/addon-knobs';
-import { Dropdown as EpoDropdown } from '../index';
-import { DocDropdown } from '../doc';
-import { engine } from '../../../../.storybook/stories/0-Welcome.stories';
+import { text, boolean, select, number } from '@storybook/addon-knobs';
+import { Dropdown as EpoDropdown, DocDropdown, Icon } from '../../..';
+import { engine } from './01.Dropdown.stories';
 import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
-import { Icon } from 'components/icon';
 
 export default {
 	title: 'Playground/Form/Dropdown',

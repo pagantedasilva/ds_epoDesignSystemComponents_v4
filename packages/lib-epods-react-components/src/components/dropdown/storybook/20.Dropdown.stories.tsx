@@ -1,16 +1,18 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Dropdown as EpoDropdown } from '../index';
-import { DocDropdown } from '../doc';
-import { engine } from '../../../../.storybook/stories/0-Welcome.stories';
+import { text, boolean, select, number } from '@storybook/addon-knobs';
+import { Dropdown as EpoDropdown, DocDropdown } from '../../..';
+import { engine } from './01.Dropdown.stories';
+import { action } from '@storybook/addon-actions';
+import { FormControl } from 'components/index';
+import { SIZE } from 'components/dropdown/types';
 
 export default {
 	title: 'Playground/Form/Dropdown',
 	component: DocDropdown,
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const value: any[] = [];
 
 storiesOf('Dropdown', module)

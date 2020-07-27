@@ -17,6 +17,7 @@ export const EpoIcon: React.FC<IIcon> = (props: IIcon) => {
 			{ICONS.hasOwnProperty(props.icon) && (
 				<span style={svgOptions.iconStyles}>
 					<SvgIcon
+						for={props.for}
 						icon={props.icon as keyof typeof ICONS}
 						color={props.color || svgOptions.iconColor}
 						size={props.size || svgOptions.iconSize}

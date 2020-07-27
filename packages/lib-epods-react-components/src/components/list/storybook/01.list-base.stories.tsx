@@ -1,0 +1,23 @@
+import React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { List as EpoList } from '../index';
+import { Client as Styletron } from 'styletron-engine-atomic';
+export const engine = new Styletron({ prefix: 'epo-list-' });
+
+export default {
+	title: 'List',
+};
+
+storiesOf('List', module).add('List base', () => (
+	<StyletronProvider value={engine}>
+		<EpoList
+			items={[
+				{ label: 'Item One', disabled: true },
+				{ label: 'Item Two' },
+				{ label: 'Item Three' },
+				{ label: 'Item Four' },
+			]}
+		/>
+	</StyletronProvider>
+));

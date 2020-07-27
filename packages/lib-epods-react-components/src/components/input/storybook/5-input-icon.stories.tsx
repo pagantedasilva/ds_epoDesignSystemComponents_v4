@@ -1,0 +1,17 @@
+import React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Input as EpoTextField } from '../../..';
+
+// const engine
+import { engine } from './1-input-base.stories';
+
+export default {
+	title: 'Input',
+};
+
+storiesOf('Input', module).add('Input with Icon Before', () => (
+	<StyletronProvider value={engine}>
+		<EpoTextField allowed={true} placeholder="Placeholder" label="Input label" iconBefore="search" />
+	</StyletronProvider>
+));
