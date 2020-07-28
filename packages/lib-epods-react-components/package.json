@@ -127,7 +127,9 @@
 	},
 	"dependencies": {
 		"baseui": "^9.73.0",
-		"react-children-utilities": "^2.0.13"
+		"primereact": "^4.2.2",
+		"react-children-utilities": "^2.0.13",
+		"react-router-dom": "^5.1.2"
 	},
 	"gitHead": "333b6cad0f8e16c9a0c1f85cab9163ed51edec13"
 }
