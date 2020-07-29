@@ -29,7 +29,7 @@ export const EpoCardGeneralStyles = {
 
 	cardBodyStyle: {
 		padding: 'var(--epods--space-inset-l) 0 var(--epods--space-inset-m)',
-		fontWeight: '400',
+		fontWeight: 400,
 		fontFamily: 'var(--epods--font-secondary)',
 	},
 
