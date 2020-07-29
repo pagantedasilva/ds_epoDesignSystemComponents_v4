@@ -127,8 +127,11 @@
 	},
 	"dependencies": {
 		"baseui": "^9.73.0",
+		"classnames": "^2.2.6",
+		"primeicons": "^4.0.0",
 		"primereact": "^4.2.2",
-		"react-children-utilities": "^2.0.13"
+		"react-children-utilities": "^2.0.13",
+		"react-transition-group": "^4.4.1"
 	},
 	"gitHead": "333b6cad0f8e16c9a0c1f85cab9163ed51edec13"
 }

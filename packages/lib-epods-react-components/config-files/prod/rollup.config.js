@@ -40,8 +40,11 @@ export default {
 				// left-hand side can be an absolute path, a path
 				// relative to the current directory, or the name
 				// of a module in node_modules
-				'react-is': ['isValidElementType'],
-				'prop-types': [
+				// 'react-is': ['isValidElementType'],
+				'../../node_modules/primereact/datatable.js': ['DataTable'],
+				'../../node_modules/primereact/column.js': ['Column'],
+				'../../node_modules/react-is/index.js': ['isValidElementType'],
+				'../../node_modules/prop-types/index.js': [
 					'array',
 					'bool',
 					'func',
@@ -105,10 +108,24 @@ export default {
 			name: pkg.name,
 			file: pkg.main,
 			format: 'umd',
+			globals: {
+				'react': 'React',
+				'react-dom': 'ReactDOM',
+				'prop-types': 'PropTypes',
+				'styletron-react': 'StyletronReact',
+				'styletron-engine-atomic': 'StyletronEngineAtomic'
+			},
 		},
 		{
 			file: pkg.module,
 			format: 'es',
+			globals: {
+				'react': 'React',
+				'react-dom': 'ReactDOM',
+				'prop-types': 'PropTypes',
+				'styletron-react': 'StyletronReact',
+				'styletron-engine-atomic': 'StyletronEngineAtomic'
+			},
 		},
 	],
 };

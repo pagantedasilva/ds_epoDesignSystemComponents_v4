@@ -1,6 +1,6 @@
 {
   "packages": [
-    "packages/*"
+    "packages/lib-epods-react-components"
   ],
   "version": "independent",
   "npmClient": "npm",

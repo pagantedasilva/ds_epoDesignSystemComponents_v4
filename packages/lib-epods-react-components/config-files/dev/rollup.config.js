@@ -39,7 +39,7 @@ export default {
 				// left-hand side can be an absolute path, a path
 				// relative to the current directory, or the name
 				// of a module in node_modules
-				'react-is': ['isValidElementType'],
+				'../../node_modules/baseui/esm/helpers/overrides.js': ['isValidElementType'],
 				'prop-types': [
 					'array',
 					'bool',
