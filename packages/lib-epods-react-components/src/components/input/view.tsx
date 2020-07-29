@@ -48,7 +48,7 @@ export const View = ({ ...props }) => {
 						style={{
 							fontFamily: 'var(--epods--font-secondary)',
 							color: 'var(--epods--color-brand-grey)',
-							fontWeight: 400,
+							fontWeight: '400',
 							fontSize: 'var(--epods--font-size-p)',
 						}}
 					>

@@ -43,7 +43,7 @@ const View = (props: EpoType) => {
 							style={{
 								fontFamily: 'var(--epods--font-secondary)',
 								color: 'var(--epods--color-brand-grey)',
-								fontWeight: 400,
+								fontWeight: '400',
 								fontSize: 'var(--epods--font-size-p)',
 							}}
 						>
