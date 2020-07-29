@@ -3,8 +3,8 @@ import React, { useState } from 'react';
 import { IDummyProps, ISmartState } from './types';
 import { DataTable } from 'primereact/datatable';
 import { Column } from 'primereact/column';
-import './styles.css';
-import './styles-theme.css';
+import './styles.scss';
+import './styles-theme.scss';
 
 const View = (props: IDummyProps) => {
 	const initValue = {

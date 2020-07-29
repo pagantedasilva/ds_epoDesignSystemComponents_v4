@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { ContextMenu } from 'primereact/contextmenu';
-import './styles.css';
-import './styles-theme.css';
+import './styles.scss';
+import './styles-theme.scss';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const View = (_props: any) => {
