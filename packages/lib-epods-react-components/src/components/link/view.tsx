@@ -8,7 +8,7 @@ import { Theme } from '../../themes/epo/ThemeProvider';
 import { Tooltip } from '../tooltip';
 import { withPermissionsProps } from '../../hoc';
 import { IDummyProps } from './types';
-import { NavLink } from 'react-router-dom';
+// import { NavLink } from 'react-router-dom';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -20,7 +20,8 @@ const View = (props: EpoType) => {
 				<ThemeProvider theme={Theme}>
 					{!props.tooltip &&
 						(props.navLink ? (
-							<NavLink {...props.navLink}>{props.navLink.label}</NavLink>
+							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
+							<></>
 						) : (
 							<LinkBW
 								key={1} // TODO: is it really neccessary?
@@ -37,7 +38,8 @@ const View = (props: EpoType) => {
 						))}
 					{props.tooltip &&
 						(props.navLink ? (
-							<NavLink {...props.navLink}>{props.navLink.label}</NavLink>
+							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
+							<></>
 						) : (
 							<Tooltip key={2} {...props.tooltip}>
 								<LinkBW
@@ -61,7 +63,8 @@ const View = (props: EpoType) => {
 				<ThemeProvider theme={Theme}>
 					{!props.tooltip &&
 						(props.navLink ? (
-							<NavLink {...props.navLink}>{props.navLink.label}</NavLink>
+							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
+							<></>
 						) : (
 							<LinkBW
 								key={1}
@@ -78,7 +81,8 @@ const View = (props: EpoType) => {
 						))}
 					{props.tooltip &&
 						(props.navLink ? (
-							<NavLink {...props.navLink}>{props.navLink.label}</NavLink>
+							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
+							<></>
 						) : (
 							<Tooltip key={2} {...props.tooltip}>
 								<LinkBW

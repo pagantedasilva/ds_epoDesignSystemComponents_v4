@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-router-alpha",
-	"version": "0.2.1",
+	"version": "0.2.0",
 	"description": "EPO Design System - React routing components library",
 	"author": "",
 	"homepage": "",
@@ -8,7 +8,7 @@
 	"main": "lib/index.umd.js",
 	"module": "lib/index.esm.js",
 	"typings": "lib/src/index.d.ts",
-	"private": true,
+	"private": false,
 	"directories": {
 		"lib": "lib",
 		"test": "__tests__"

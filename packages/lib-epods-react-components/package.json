@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-alpha",
-	"version": "0.2.1",
+	"version": "0.2.2",
 	"description": "EPO Design System - React UI components library",
 	"author": "Maximiliano Tomasello <maximiliano.tomasello@everis.com>",
 	"homepage": "",
@@ -128,8 +128,7 @@
 	"dependencies": {
 		"baseui": "^9.73.0",
 		"primereact": "^4.2.2",
-		"react-children-utilities": "^2.0.13",
-		"react-router-dom": "^5.1.2"
+		"react-children-utilities": "^2.0.13"
 	},
 	"gitHead": "333b6cad0f8e16c9a0c1f85cab9163ed51edec13"
 }
