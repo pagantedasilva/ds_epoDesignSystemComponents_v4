@@ -3,7 +3,7 @@ import { configure, addDecorator } from '@storybook/html';
 import { configureViewport, INITIAL_VIEWPORTS } from '@storybook/addon-viewport';
 import { withKnobs } from '@storybook/addon-knobs';
 
-import '@webcomponents/webcomponentsjs/custom-elements-es5-adapter';
+//import '@webcomponents/webcomponentsjs/custom-elements-es5-adapter';
 import '../src/index.ts';
 
 // import '!style-loader!css-loader!resolve-url-loader!sass-loader?sourceMap!../src/styles/main.scss';

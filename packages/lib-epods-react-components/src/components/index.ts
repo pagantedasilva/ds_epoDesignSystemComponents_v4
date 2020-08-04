@@ -18,6 +18,7 @@ export * from './tooltip';
 export * from './table-tree';
 export * from './link';
 export * from './button';
+export * from './button-group';
 export * from './progress-steps';
 export * from './numbered-steps';
 export * from './step';

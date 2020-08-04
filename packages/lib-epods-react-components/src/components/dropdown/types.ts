@@ -22,11 +22,11 @@ export interface ISmartState {
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	icon: string;
-	iconButton: string;
-	itemBefore: any;
-	itemAfter: any;
-	textMultiSummary: string;
+	icon?: string;
+	iconButton?: string;
+	itemBefore?: any;
+	itemAfter?: any;
+	textMultiSummary?: string;
 	// Custom props shared between smart and dummy
 }
 

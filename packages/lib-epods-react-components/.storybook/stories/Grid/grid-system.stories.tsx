@@ -9,7 +9,7 @@ import { EpoPanel } from 'components/accordion/viewPanel';
 import { Input as EpoTextField } from 'components/input/index';
 import { SideBar as EpoSidebar } from 'components/side-bar/index';
 
-import { Textarea, FormControl, EpoDropdown } from 'components/index';
+import { Textarea, FormControl, EpoDropdown } from '../../../src/components';
 import { text, boolean, number } from '@storybook/addon-knobs';
 import { action } from '@storybook/addon-actions';
 import { EpoCard } from 'components/card/index';

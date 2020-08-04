@@ -9,6 +9,7 @@ export const JsonProp: any = {
 		minimal: { kind: 'minimal' },
 		first: { shape: 'first' },
 		last: { shape: 'last' },
+		square: { shape: 'square' },
 	},
 };
 

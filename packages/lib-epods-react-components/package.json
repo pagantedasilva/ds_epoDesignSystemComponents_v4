@@ -63,7 +63,9 @@
 		"primeicons": "^4.0.0",
 		"primereact": "^4.2.2",
 		"react-children-utilities": "^2.0.13",
-		"react-transition-group": "^4.4.1"
+		"react-transition-group": "^4.4.1",
+		"styletron-engine-atomic": "^1.4.3",
+		"styletron-react": "^5.2.6"
 	},
 	"gitHead": "333b6cad0f8e16c9a0c1f85cab9163ed51edec13"
 }

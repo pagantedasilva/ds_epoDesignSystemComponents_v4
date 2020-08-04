@@ -23,13 +23,20 @@ const View = (props: EpoType) => {
 			<ButtonWC
 				{...newProps}
 				overrides={{
+					root: {
+						style: () => {
+							return {
+								...shapes(props),
+							};
+						},
+					},
 					BaseButton: {
 						style: () => {
 							return {
 								...buttonBaseStyle(props),
 								...buttonSizes(newProps, props, childrenText),
 								...buttonKinds(newProps),
-								...shapes(newProps),
+								...shapes(props),
 								// ...overridesBaseButton
 							};
 						},
