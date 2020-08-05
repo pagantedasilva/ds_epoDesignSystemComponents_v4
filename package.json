@@ -14,6 +14,7 @@
 				"build-prod": "lerna run build-prod",
 				"test": "lerna run test --stream",
 				"lint": "lerna run lint --stream",
+				"fix": "stylelint ./**/*.scss --fix",
 				"lerna-publish": "lerna publish from-package --no-verify-access --yes",
 				"server": "http-server ./packages/lib-css-framework/lib/",
 				"lib-css:build-prod": "lerna run build-prod --scope=@epo/css-framework-alpha --stream",
