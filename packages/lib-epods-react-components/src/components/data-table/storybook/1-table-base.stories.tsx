@@ -24,7 +24,7 @@ const store = new Store({
 		{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
 		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
 		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
-	]
+	],
 });
 
 storiesOf('DataTable', module)
@@ -35,12 +35,14 @@ storiesOf('DataTable', module)
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {
-					return  <DataTable  value={state.data}>				
-						<Column field="vin" header="Vin" />
-						<Column field="year" header="Year" />
-						<Column field="brand" header="Brand" />
-						<Column field="color" header="Color" />
-					</DataTable>;
+					return (
+						<DataTable value={state.data}>
+							<Column field="vin" header="Vin" />
+							<Column field="year" header="Year" />
+							<Column field="brand" header="Brand" />
+							<Column field="color" header="Color" />
+						</DataTable>
+					);
 				}}
 			</State>
 		</StyletronProvider>
