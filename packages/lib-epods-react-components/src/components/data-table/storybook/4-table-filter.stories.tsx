@@ -1,11 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { storiesOf } from '@storybook/react';
-import { DataTable, Button, Input, Dropdown } from '../../..';
+import { DataTable, Button, Input, Dropdown, Column } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-table-' });
 import { State, Store } from '@sambego/storybook-state';
-import { Column } from 'primereact/column';
 
 export default {
 	title: 'DataTable',

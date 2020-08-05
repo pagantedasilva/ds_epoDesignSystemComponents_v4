@@ -8,8 +8,8 @@ import './styles-theme.scss';
 import './styles-custom.scss';
 
 const View = (props: IDummyProps) => {
-	const { value = [], ...rest } = props;
-	return <DataTable value={[]} {...rest}></DataTable>;
+	const { value, ...rest } = props;
+	return <DataTable value={value || []} {...rest}></DataTable>;
 };
 
 export default View;

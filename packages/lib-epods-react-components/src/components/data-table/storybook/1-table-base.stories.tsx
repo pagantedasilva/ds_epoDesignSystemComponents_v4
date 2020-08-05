@@ -1,19 +1,17 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { DataTable, Button, Feedback as EpoFeedback } from '../../..';
+import { DataTable, Column } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-table-' });
 import { State, Store } from '@sambego/storybook-state';
-import { Column } from 'primereact/column';
 
 export default {
 	title: 'DataTable',
 	component: DataTable,
 };
 
-const store = new Store({
-	data: [
+const data = [
 		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
 		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
 		{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
@@ -24,8 +22,7 @@ const store = new Store({
 		{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
 		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
 		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
-	],
-});
+	];
 
 storiesOf('DataTable', module)
 	.addParameters({
@@ -33,17 +30,11 @@ storiesOf('DataTable', module)
 	})
 	.add('DataTable base', () => (
 		<StyletronProvider value={engine}>
-			<State store={store}>
-				{(state: any) => {
-					return (
-						<DataTable value={state.data}>
-							<Column field="vin" header="Vin" />
-							<Column field="year" header="Year" />
-							<Column field="brand" header="Brand" />
-							<Column field="color" header="Color" />
-						</DataTable>
-					);
-				}}
-			</State>
+			<DataTable value={data}>
+				<Column field="vin" header="Vin" />
+				<Column field="year" header="Year" />
+				<Column field="brand" header="Brand" />
+				<Column field="color" header="Color" />
+			</DataTable>
 		</StyletronProvider>
 	));
