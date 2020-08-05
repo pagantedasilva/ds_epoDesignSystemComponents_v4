@@ -1,7 +1,5 @@
-.pi-sort-amount-up-alt::before {
-    content: "chat";
-}
-body .p-datatable .p-sortable-column.p-highlight .p-sortable-column-icon {
+
+/* body .p-datatable .p-sortable-column.p-highlight .p-sortable-column-icon {
     color: #ffffff;
 }
 body .p-datatable .p-sortable-column .p-sortable-column-icon {
@@ -21,10 +19,40 @@ body .pi {
     font-variant: normal;
     text-transform: none;
     line-height: 1;
+} */
+
+.pi.pi-search:before {
+    font-family: "Material Icons";
+    content: 'search'
 }
 
-
-.p-row-toggler-icon.pi-chevron-down:before {
+.p-row-toggler-icon.pi.pi-chevron-down:before {
     font-family: "Material Icons";
-    content: 'chat'
+    content: 'expand_more'
+}
+
+.p-row-toggler-icon.pi.pi-chevron-right:before {
+    font-family: "Material Icons";
+    content: 'chevron_right'
+}
+
+.pi-sort-amount-up-alt:before {
+    font-family: "Material Icons";
+    content: "arrow_drop_up";
+}
+
+.pi-sort-amount-down:before {
+    font-family: "Material Icons";
+    content: "arrow_drop_down";
+}
+
+.pi-sort-alt:before {
+    font-family: "Material Icons";
+    content: "unfold_more";
+}
+
+button.p-row-toggler.p-link {
+    padding: 0;
+    background: transparent;
+    color: #333;
 }
