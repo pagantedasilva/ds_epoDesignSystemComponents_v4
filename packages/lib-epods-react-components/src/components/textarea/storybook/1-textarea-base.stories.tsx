@@ -1,11 +1,13 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Textarea, Icon } from '../../..';
+import { DocTextArea } from '../doc';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-textarea-' });
 import { State, Store } from '@sambego/storybook-state';
 import { boolean, number } from '@storybook/addon-knobs';
+import View from '../view';
 
 export default {
 	title: 'Textarea',
@@ -20,9 +22,43 @@ const textareaHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
+/*
+ * 
+export interface Options {
+    text?: string;
+    header?: boolean;
+    inline?: boolean;
+    source?: boolean;
+    propTables?: Array<ComponentType<any>> | false;
+    propTablesExclude?: Array<ComponentType<any>>;
+    styles?: object;
+    components?: {
+        [key: string]: ComponentType<any>
+    };
+    maxPropsIntoLine?: number;
+    maxPropObjectKeys?: number;
+    maxPropArrayLength?: number;
+    maxPropStringLength?: number;
+    TableComponent?: ComponentType<TableComponentOptionProps>;
+    excludedPropTypes?: string[];
+}
+ */
 storiesOf('Textarea', module)
 	.addParameters({
-		info: { disable: false, propTables: [Textarea], inline: false },
+		info: {
+			disable: false,
+			propTables: [DocTextArea],
+			components: { textarea: View },
+			inline: false,
+			source: true,
+			text: `
+		description or documentation about my component, supports markdown
+	 
+		
+		<Button>Click Here</Button>
+		
+	  `,
+		},
 	})
 	.add('Textarea base', () => (
 		<StyletronProvider value={engine}>
@@ -30,7 +66,7 @@ storiesOf('Textarea', module)
 				{(state: any) => {
 					return (
 						<>
-							<Textarea
+							<View
 								resizable={boolean('resizable', false)}
 								clearable={boolean('clearable', false)}
 								required={boolean('required', false)}
@@ -43,6 +79,11 @@ storiesOf('Textarea', module)
 								value={state.value}
 								onChange={textareaHandler}
 								placeholder="Controlled Input"
+								dame-test="No apareces"
+								data-attr="Apareces"
+								name="textarea"
+								id="T-001"
+								key="1"
 							/>
 							<p>Value: {state.value}</p>
 						</>
