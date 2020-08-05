@@ -31,15 +31,15 @@ const store = new Store({
 });
 
 const rowExpansionTemplate = () => {
-	return  (
-		<div style={{ margin: "8px -0.857em" }}>
-		  <DataTable value={dataCars} headerStyle={{ display: "none" }}>
-			<Column style={{ width: "3em" }} />
-			<Column field="vin" />
-			<Column field="year" />
-			<Column field="brand" />
-			<Column field="color" />
-		  </DataTable>
+	return (
+		<div style={{ margin: '8px -0.857em' }}>
+			<DataTable value={dataCars} headerStyle={{ display: 'none' }}>
+				<Column style={{ width: '3em' }} />
+				<Column field="vin" />
+				<Column field="year" />
+				<Column field="brand" />
+				<Column field="color" />
+			</DataTable>
 		</div>
 	);
 };
@@ -57,14 +57,19 @@ storiesOf('DataTable', module)
 			<State store={store}>
 				{(state: any) => {
 					return (
-						<DataTable value={state.data} expandedRows={state.expandedRows} onRowToggle={(e: any) => expandHandler(e)}
-						rowExpansionTemplate={rowExpansionTemplate} dataKey="vin">
-					<Column expander={true} style={{width: '3em'}} />
-					<Column field="vin" header="Vin" />
-					<Column field="year" header="Year" />
-					<Column field="brand" header="Brand" />
-					<Column field="color" header="Color" />
-				</DataTable>
+						<DataTable
+							value={state.data}
+							expandedRows={state.expandedRows}
+							onRowToggle={(e: any) => expandHandler(e)}
+							rowExpansionTemplate={rowExpansionTemplate}
+							dataKey="vin"
+						>
+							<Column expander={true} style={{ width: '3em' }} />
+							<Column field="vin" header="Vin" />
+							<Column field="year" header="Year" />
+							<Column field="brand" header="Brand" />
+							<Column field="color" header="Color" />
+						</DataTable>
 					);
 				}}
 			</State>

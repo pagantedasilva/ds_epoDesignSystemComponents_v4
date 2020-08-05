@@ -4,18 +4,19 @@
 
 // TODO: make sure to remove after applying the new icon component
 // fonts
-// @font-face {
-//     font-family: 'Material Icons';
-//     font-style: normal;
-//     font-weight: 400;
-//     src: url(./sass/fonts/iconfont/MaterialIcons-Regular.eot);
-//     /* For IE6-8 */
-//     src: local('Material Icons'),
-//         local('MaterialIcons-Regular'),
-//         url(./sass/fonts/iconfont/MaterialIcons-Regular.woff2) format('woff2'),
-//         url(./sass/fonts/iconfont/MaterialIcons-Regular.woff) format('woff'),
-//         url(./sass/fonts/iconfont/MaterialIcons-Regular.ttf) format('truetype');
-// }
+@font-face {
+    font-family: 'Material Icons';
+    font-style: normal;
+    font-weight: 400;
+    src: url(./sass/fonts/iconfont/MaterialIcons-Regular.eot);
+    /* For IE6-8 */
+    src: local('Material Icons'),
+        local('MaterialIcons-Regular'),
+        url(./sass/fonts/iconfont/MaterialIcons-Regular.woff2) format('woff2'),
+        url(./sass/fonts/iconfont/MaterialIcons-Regular.woff) format('woff'),
+        url(./sass/fonts/iconfont/MaterialIcons-Regular.ttf) format('truetype'), 
+        url(./sass/fonts/iconfont/MaterialIcons-Regular.svg) format("svg"); 
+}
 
 @include font-face(opensans-regular, './sass/fonts/Open_Sans/regular');
 @include font-face(opensans-semibold, './sass/fonts/Open_Sans/semibold');

@@ -13,74 +13,87 @@ export default {
 };
 
 const DataTableFilterDemo = (props: any) => {
-    const [cars, setCars] = useState([]);
-    const [globalFilter, setGlobalFilter] = useState<any>(null);
-    const [selectedBrand, setSelectedBrand] = useState(null);
-    const [selectedColors, setSelectedColors] = useState(null);
+	const [cars, setCars] = useState([]);
+	const [globalFilter, setGlobalFilter] = useState<any>(null);
+	const [selectedBrand, setSelectedBrand] = useState(null);
+	const [selectedColors, setSelectedColors] = useState(null);
 
-    const brands = [
-        {label: 'Audi', value: 'Audi'},
-        {label: 'BMW', value: 'BMW'},
-        {label: 'Fiat', value: 'Fiat'},
-        {label: 'Honda', value: 'Honda'},
-        {label: 'Jaguar', value: 'Jaguar'},
-        {label: 'Mercedes', value: 'Mercedes'},
-        {label: 'Renault', value: 'Renault'},
-        {label: 'VW', value: 'VW'},
-        {label: 'Volvo', value: 'Volvo'}
-    ];
+	const brands = [
+		{ label: 'Audi', value: 'Audi' },
+		{ label: 'BMW', value: 'BMW' },
+		{ label: 'Fiat', value: 'Fiat' },
+		{ label: 'Honda', value: 'Honda' },
+		{ label: 'Jaguar', value: 'Jaguar' },
+		{ label: 'Mercedes', value: 'Mercedes' },
+		{ label: 'Renault', value: 'Renault' },
+		{ label: 'VW', value: 'VW' },
+		{ label: 'Volvo', value: 'Volvo' },
+	];
 
-    const colors = [
-        {label: 'White', value: 'White'},
-        {label: 'Green', value: 'Green'},
-        {label: 'Silver', value: 'Silver'},
-        {label: 'Black', value: 'Black'},
-        {label: 'Red', value: 'Red'},
-        {label: 'Maroon', value: 'Maroon'},
-        {label: 'Brown', value: 'Brown'},
-        {label: 'Orange', value: 'Orange'},
-        {label: 'Blue', value: 'Blue'}
-    ];
+	const colors = [
+		{ label: 'White', value: 'White' },
+		{ label: 'Green', value: 'Green' },
+		{ label: 'Silver', value: 'Silver' },
+		{ label: 'Black', value: 'Black' },
+		{ label: 'Red', value: 'Red' },
+		{ label: 'Maroon', value: 'Maroon' },
+		{ label: 'Brown', value: 'Brown' },
+		{ label: 'Orange', value: 'Orange' },
+		{ label: 'Blue', value: 'Blue' },
+	];
 
-    let dt = useRef<any>(null);
+	const dt = useRef<any>(null);
 
-    useEffect(() => {
+	useEffect(() => {
 		setCars(props.value);
 	}, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-    const onBrandChange = (event: any) => {
-        dt.current.filter(event.value, 'brand', 'equals');
-        setSelectedBrand(event.value);
-    };
+	const onBrandChange = (event: any) => {
+		dt.current.filter(event.value, 'brand', 'equals');
+		setSelectedBrand(event.value);
+	};
 
-    const onColorChange = (event: any) => {
-        dt.current.filter(event.value, 'color', 'in');
-        setSelectedColors(event.value);
-    };
+	const onColorChange = (event: any) => {
+		dt.current.filter(event.value, 'color', 'in');
+		setSelectedColors(event.value);
+	};
 
-    const header = (
-        <div style={{'textAlign':'left'}}>
-            <i className="pi pi-search" style={{margin:'4px 4px 0 0'}}></i>
-            <Input  placeholder="Global Search" /> {/* type="search" val={(e) => setGlobalFilter((e.target as HTMLInputElement).value)} */}
-        </div>
-    );
+	const header = (
+		<div style={{ textAlign: 'left' }}>
+			<i className="pi pi-search" style={{ margin: '4px 4px 0 0' }}></i>
+			<Input placeholder="Global Search" />{' '}
+			{/* type="search" val={(e) => setGlobalFilter((e.target as HTMLInputElement).value)} */}
+		</div>
+	);
 
-    const brandFilter = <Dropdown  placeholder="Select a Brand" value={selectedBrand} options={brands} />; // onChange={onBrandChange}  />;
-    const colorFilter = <Dropdown  placeholder="Select Colors" value={selectedColors} options={colors} />; // onChange={onColorChange} />;
+	const brandFilter = <Dropdown placeholder="Select a Brand" value={selectedBrand} options={brands} />; // onChange={onBrandChange}  />;
+	const colorFilter = <Dropdown placeholder="Select Colors" value={selectedColors} options={colors} />; // onChange={onColorChange} />;
 
-    return (
-        <div>
-            <DataTable ref={dt} value={cars} paginator={true} rows={10} header={header}
-                globalFilter={globalFilter} emptyMessage="No records found">
-                <Column field="vin" header="Vin" filter={true} filterPlaceholder="Vin starts with"/>
-                <Column field="year" header="Year" filter={true} filterPlaceholder="Year contains" filterMatchMode="contains" />
-                <Column field="brand" header="Brand" filter={true} filterElement={brandFilter} />
-                <Column field="color" header="Color" filter={true} filterElement={colorFilter} />
-            </DataTable>
-        </div>
-    );
-}
-
+	return (
+		<div>
+			<DataTable
+				ref={dt}
+				value={cars}
+				paginator={true}
+				rows={10}
+				header={header}
+				globalFilter={globalFilter}
+				emptyMessage="No records found"
+			>
+				<Column field="vin" header="Vin" filter={true} filterPlaceholder="Vin starts with" />
+				<Column
+					field="year"
+					header="Year"
+					filter={true}
+					filterPlaceholder="Year contains"
+					filterMatchMode="contains"
+				/>
+				<Column field="brand" header="Brand" filter={true} filterElement={brandFilter} />
+				<Column field="color" header="Color" filter={true} filterElement={colorFilter} />
+			</DataTable>
+		</div>
+	);
+};
 
 const data = [
 	{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
@@ -95,7 +108,6 @@ const data = [
 	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
-
 // globalFilter={this.state.globalFilter}
 
 storiesOf('DataTable', module)
@@ -104,9 +116,8 @@ storiesOf('DataTable', module)
 	})
 	.add('DataTable filter', () => (
 		<StyletronProvider value={engine}>
-						<>
-						<DataTableFilterDemo value={data}>
-						</DataTableFilterDemo>
-						</>
+			<>
+				<DataTableFilterDemo value={data}></DataTableFilterDemo>
+			</>
 		</StyletronProvider>
 	));

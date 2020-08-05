@@ -13,18 +13,17 @@ export default {
 };
 
 const DataTableColResizeDemo = (props: any) => {
-    
-        return (
-            <div style={{width: '500px'}}>
-                <DataTable value={props.value} resizableColumns={true} columnResizeMode="fit">
-                    <Column field="vin" header="Vin" style={{width:'20%'}}/>
-                    <Column field="year" header="Year" style={{width:'40%'}}/>
-                    <Column field="brand" header="Brand" style={{width:'20%'}}/>
-                    <Column field="color" header="Color" style={{width:'20%'}}/>
-                </DataTable>
-            </div>
-        );
-    }
+	return (
+		<div style={{ width: '500px' }}>
+			<DataTable value={props.value} resizableColumns={true} columnResizeMode="fit">
+				<Column field="vin" header="Vin" style={{ width: '20%' }} />
+				<Column field="year" header="Year" style={{ width: '40%' }} />
+				<Column field="brand" header="Brand" style={{ width: '20%' }} />
+				<Column field="color" header="Color" style={{ width: '20%' }} />
+			</DataTable>
+		</div>
+	);
+};
 
 const data = [
 	{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
