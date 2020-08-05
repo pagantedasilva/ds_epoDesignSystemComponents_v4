@@ -41,6 +41,8 @@ export default {
 				// relative to the current directory, or the name
 				// of a module in node_modules
 				// 'react-is': ['isValidElementType'],
+				'../../node_modules/primereact/column.js': ['Column'],
+				'../../node_modules/primereact/treetable.js': ['TreeTable'],
 				'../../node_modules/primereact/datatable.js': ['DataTable'],
 				'../../node_modules/primereact/column.js': ['Column'],
 				'../../node_modules/react-is/index.js': ['isValidElementType'],
