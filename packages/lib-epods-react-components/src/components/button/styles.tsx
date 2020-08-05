@@ -9,14 +9,15 @@ const getshape = (scale: any) => {
 	};
 };
 
-export const buttonBaseStyle = (props: any) => {
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const buttonBaseStyle = (_props: any) => {
 	return {
 		// margin: "0 16px 0 0",
 		fontSize: 'var(--epods--font-size-p)',
-		marginTop: props.noMargin ? '0' : 'var(--epods--space-inset-s)',
-		marginBottom: props.noMargin ? '0' : 'var(--epods--space-inset-s)',
-		marginLeft: '0', // props.noMargin ? '0' : 'var(--epods--space-inset-s)',
-		marginRight: props.noMargin ? '0' : 'var(--epods--space-inset-s)',
+		marginTop: '0',
+		marginBottom: '0',
+		marginLeft: '0',
+		marginRight: '0',
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		verticalAlign: 'middle',
 		borderWidth: '0',
@@ -272,9 +273,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 		  };
 
-export const shapes = (props: any) =>
-	props.shape === 'default'
-		? { ...getshape('4px') }
+export const shapes = (props: any) => {
+	return props.shape === 'default'
+		? { ...getshape('0px') }
 		: props.shape === 'pill'
 		? {}
 		: props.shape === 'round'
@@ -286,6 +287,7 @@ export const shapes = (props: any) =>
 		: props.shape === 'first'
 		? { ...getshape('4px 0px 0px 4px') }
 		: { ...getshape('4px') };
+};
 
 export const buttonKinds = (props: any) =>
 	props.kind === 'primary'

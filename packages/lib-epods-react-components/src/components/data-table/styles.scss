@@ -1,3 +1,10 @@
+.p-component, .p-component * {
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    font-size: var(--epods--font-size-p);
+    font-family: var(--epods--font-secondary);
+}
+
 .p-datatable {
     position: relative;
 }

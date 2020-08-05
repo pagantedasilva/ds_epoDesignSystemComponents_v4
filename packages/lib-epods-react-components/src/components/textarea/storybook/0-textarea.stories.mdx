@@ -1,0 +1,31 @@
+import { Meta, Story, Preview } from '@storybook/addon-docs/blocks';
+import { Textarea } from '../../..';
+
+<Meta title="MDX|Textarea" component={Textarea} />
+
+# Textarea
+
+With `MDX` we can define a story for `Textarea` right in the middle of our
+markdown documentation.
+
+<Preview>
+  <Story name="md Textarea">
+    <Textarea
+        resizable={false}
+        clearable={false}
+        required={false}
+        disabled={false}
+        error={false}
+        positive={false}
+        placeholder="Write a letter"
+        value={'Hello...'}
+        data-attr="data"
+        name="textarea"
+        id="T-001"
+        aria-errormessage="string"
+        aria-label="string"
+        aria-labelledby="string"
+        aria-describedby="string"
+    />
+  </Story>
+</Preview>

@@ -12,29 +12,9 @@ type PropsType = ISmartProps & withPermissionsProps;
  *
  * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
  */
-export class DocTextArea extends Component<IPropTypes, ISmartState> {
+export class DocTextArea extends Component<IPropTypes<any>, ISmartState> {
 	static defaultProps = {
 		autoFocus: false,
-		backspaceRemoves: false,
-		clearable: false,
-		closeOnSelect: true,
-		creatable: false,
-		deleteRemoves: true,
-		disabled: false,
-		error: false,
-		positive: false,
-		escapeClearsValue: true,
-		isLoading: false,
-		startOpen: false,
-		multi: false,
-		placeholder: '',
-		required: false,
-		searchable: false,
-		size: 'default',
-		type: 'select',
-		allowed: true,
-		displayMode: 0,
-		denied: null,
 	};
 
 	render() {
@@ -42,217 +22,135 @@ export class DocTextArea extends Component<IPropTypes, ISmartState> {
 	}
 }
 
-interface IPropTypes {
+interface IPropTypes<T> {
 	/**
-	 * A11y properties
 	 * Sets the aria-label attribute.
 	 */
-	'aria-label': string;
+	'aria-label'?: string;
 	/**
-	 * A11y properties :: ...
-	 */
-	'aria-errormessage': string;
-	/**
-	 * A11y properties
 	 * Sets the aria-describedby attribute.
 	 */
-	'aria-describedby': string;
+	'aria-describedby'?: string;
 	/**
-	 * A11y properties
 	 * Sets the aria-describedby attribute.
 	 */
-	'aria-labelledby': string;
+	'aria-labelledby'?: string;
 	/**
 	 * Perissions
-	 * ...
 	 */
-	allowed: boolean;
+	allowed?: boolean;
 	/**
 	 * Perissions
-	 * ...
 	 */
-	displayMode: 0 | 1;
+	displayMode?: 0 | 1;
 	/**
 	 * Perissions
-	 * ...
 	 */
-	denied: any;
+	denied?: any;
 	/**
-	 * Visual aspect properties
 	 * Defines if the control is in error state.
 	 */
-	error: boolean;
+	error?: boolean;
 	/**
-	 * Visual aspect properties
 	 * Defines if the control is in positive state.
 	 */
-	positive: boolean;
+	positive?: boolean;
 	/**
-	 * Visual aspect properties
 	 * Sets the placeholder.
 	 */
-	placeholder: React.ReactNode | string;
+	placeholder?: string;
 	/**
-	 * Visual aspect properties
 	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
 	 */
-	size: 'default' | 'compact' | 'large' | null | undefined;
+	size?: 'default' | 'compact' | 'large' | null | undefined; // SIZE[keyof SIZE];
 	/**
 	 * Defines if select element is focused on the first mount.
 	 */
-	autoFocus: boolean;
+	autoFocus?: boolean;
 	/**
-	 * Defines if options can be removed by pressing backspace.
+	 * If true, adds a clear value icon button to the end of the input container.
 	 */
-	backspaceRemoves: boolean;
+	clearable?: boolean;
 	/**
-	 * Defines if the select value can be cleared. If true a clear icon is rendered when a value is set.
+	 * Renders component in disabled state.
 	 */
-	clearable: boolean;
+	disabled?: boolean;
 	/**
-	 * Defines if the menu closes after a selection if made.
+	 * Id attribute value to be added to the input element and as a label's for attribute value.
 	 */
-	closeOnSelect: boolean;
+	id?: string;
 	/**
-	 * Defines if new options can be created along with choosing existing options.
+	 * A regex that is used to validate the value of the input on form submission.
 	 */
-	creatable: boolean;
+	pattern?: string;
 	/**
-	 * Defines if options can be removed by pressing backspace.
+	 * A ref to access an input element.
 	 */
-	deleteRemoves: boolean;
+	inputRef?: React.Ref<T>;
 	/**
-	 * Defines if the control is disabled.
+	 * Name attribute.
 	 */
-	disabled: boolean;
+	name?: string;
 	/**
-	 * Defines if the value is cleared when escape is pressed and the dropdown is closed.
-	 */
-	escapeClearsValue: boolean;
-	/**
-	 * A custom method to filter options to be displayed in the dropdown.
-	 * Type: (_options: []) => _options,
-	 */
-	filterOptions: (_options: []) => any;
-	/**
-	 * Defines if currently selected options are filtered out in the dropdown options. Only for `multi` select.
-	 */
-	filterOutSelected: boolean;
-	/**
-	 * A custom method to get a display value for a dropdown option.
-	 * Type: ({option}) => option.label
-	 */
-	getOptionLabel: ({ option }: any) => any;
-	/**
-	 * A custom method to get a display value for a selected option.
-	 * Type: ({option}) => option.label
-	 */
-	getValueLabel: ({ option }: any) => any;
-	/**
-	 * Sets the id attribute of the internal input element. Allows for usage with labels.
-	 */
-	id: string;
-	/**
-	 * Defines if the select is in a loading (async) state.
-	 */
-	isLoading: boolean;
-	/**
-	 * Defines an option key name for a default label value.
-	 */
-	labelKey: string;
-	/**
-	 * If true, opens the dropdown when the select mounts.
-	 */
-	startOpen: boolean;
-	/**
-	 * Sets max height of the dropdown list.
-	 */
-	maxDropdownHeight: string;
-	/**
-	 * Where to mount the popover.
-	 * Type: ref
-	 */
-	mountNode: any;
-	/**
-	 * Defines if multiple options can be selected.
-	 */
-	multi: boolean;
-	/**
-	 * Message to be displayed if no options is found for a search query.
-	 * Type: ReactNode
-	 */
-	noResultsMsg: React.ReactNode;
-	/**
-	 * Status events
 	 * Called the onBlur event triggers.
-	 * Type: (_e: Event) => any
 	 */
-	onBlur: (_e: Event) => any;
+	onBlur?: React.FocusEventHandler<T>;
 	/**
-	 * Defines if the input value is reset to an empty string when a blur event happens on the select.
+	 * Called when input value is changed.
 	 */
-	onBlurResetsInput: boolean;
+	onChange?: React.FormEventHandler<T>;
 	/**
-	 * Change handler of the select to be called when a value is changed.
-	 * Type: (_params:any) => any,
+	 * Called the onKeyDown event triggers.
 	 */
-	onChange: (_params: any) => any;
+	onKeyDown?: React.KeyboardEventHandler<T>;
+	/**
+	 * Called the onKeyPress event triggers.
+	 */
+	onKeyPress?: React.KeyboardEventHandler<T>;
+	/**
+	 * Called the onKeyUp event triggers.
+	 */
+	onKeyUp?: React.KeyboardEventHandler<T>;
 	/**
 	 * Called the onFocus event triggers.
-	 * Type: (_e: Event) => React.FocusEventHandler<HTMLElement>
 	 */
-	onFocus: (_e: Event) => React.FocusEventHandler<HTMLElement>;
+	onFocus?: React.FocusEventHandler<T>;
 	/**
-	 * Change handler of the search input.
-	 * Type: (_e: Event) => React.FormEventHandler<HTMLInputElement>,
+	 * Renders component in required state.
 	 */
-	onInputChange: (_e: Event) => React.FormEventHandler<HTMLInputElement>;
+	required?: boolean;
 	/**
-	 * Defines if the input value is reset to an empty string when dropdown is closed.
+	 * Input value attribute.
 	 */
-	onCloseResetsInput: boolean;
+	value?: string | number;
 	/**
-	 * Defines if the input value is reset to an empty string when a selection is made.
+	 * A11y properties :: ...
 	 */
-	onSelectResetsInput: boolean;
+	// 'aria-errormessage'?: string;
 	/**
-	 * A function that is called when the dropdown opens.
-	 * Type: () => any,
+	 *
 	 */
-	onOpen: () => any;
+	// type?: string;
 	/**
-	 * A function that is called when the dropdown closes.
-	 * Type: () => any,
+	 * Defines styles for inputs that are grouped with other controls.
 	 */
-	onClose: () => any;
+	// adjoined?: ADJOINED[keyof ADJOINED];
 	/**
-	 * Defines if the dropdown opens on a click event on the select.
+	 *
 	 */
-	openOnClick: boolean;
+	// rows?: number;
 	/**
-	 * Options to be displayed in the dropdown. If an option has a disabled prop value set to true it will be rendered as a disabled option in the dropdown.
+	 *
 	 */
-	options: any[];
+	// min?: number;
 	/**
-	 * Defines if the select field is required to have a selection.
+	 *
 	 */
-	required: boolean;
+	// max?: number;
 	/**
-	 * Defines if the search functionality is enabled.
+	 *
 	 */
-	searchable: boolean;
-	/**
-	 * Defines type of the component to be in a select or search mode. When set to TYPE.search the search icon is rendered on the left and the select arrow icon is not rendered.
-	 */
-	type: 'select' | 'search';
-	/**
-	 * A current selected value(s). If a selected value has a clearableValue prop set to true it will be rendered as a disabled selected option that can't be cleared.
-	 */
-	value: any[];
-	/**
-	 * Defines a key name for an option's unique identifier value. The value of the 'valueKey' prop is used to identify what options are selected or removed from the selection, it also used for default filtering out the selected options from the dropdown list.
-	 */
-	valueKey: string;
+	// inputMode?: string;
 }
 
 export default DocTextArea;

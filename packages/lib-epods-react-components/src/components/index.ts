@@ -15,9 +15,11 @@ export * from './notification';
 export * from './tag';
 export * from './toggle';
 export * from './tooltip';
-export * from './table-tree';
+export * from './tree';
+export * from './data-tree';
 export * from './link';
 export * from './button';
+export * from './button-group';
 export * from './progress-steps';
 export * from './numbered-steps';
 export * from './step';
@@ -46,3 +48,5 @@ export * from './list/index';
 export * from './item/doc';
 export const FormControl = BuiFormControl;
 export * from './tree-view/index';
+
+export { Column } from 'primereact/column';
