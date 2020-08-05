@@ -22,4 +22,3 @@ storiesOf('DataTree', module)
 			<TreeTableDemo />
 		</StyletronProvider>
 	));
-

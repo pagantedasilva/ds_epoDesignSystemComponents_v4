@@ -49,5 +49,4 @@ export * from './item/doc';
 export const FormControl = BuiFormControl;
 export * from './tree-view/index';
 
-
 export { Column } from 'primereact/column';

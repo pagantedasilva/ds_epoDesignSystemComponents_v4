@@ -1,4 +1,3 @@
-
 import TreeNode from 'primereact/components/treenode/TreeNode';
 
 export const TYPE = {

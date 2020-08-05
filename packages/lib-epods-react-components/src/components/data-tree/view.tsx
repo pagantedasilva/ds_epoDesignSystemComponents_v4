@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import { IDummyProps, ISmartState } from './types';
-import {TreeTable} from 'primereact/treetable';
+import { TreeTable } from 'primereact/treetable';
 import 'primeicons/primeicons.css';
 import './styles.scss';
 import './styles-theme.scss';
