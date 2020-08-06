@@ -38,7 +38,7 @@ export const TooltipBase: React.FC<ITooltip> = (props: ITooltip) => {
 };
 
 export const EpoTooltip: React.FC<ITooltip> = (props: ITooltip) => {
-	let { content, ...rest } = props;
+	const { content, ...rest } = props;
 	const pos = props.position ? props.position : 'auto';
 	const newContent = () => {
 		return (
