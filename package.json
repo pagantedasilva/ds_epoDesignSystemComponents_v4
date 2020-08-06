@@ -127,7 +127,9 @@
 				"ts-jest": "^24.2.0",
 				"typescript": "3.7.5"
 		},
-		"dependencies": {},
+		"dependencies": {
+				"all": "0.0.0"
+		},
 		"husky": {
 				"hooks": {
 						"pre-commit": "npm run lint",
