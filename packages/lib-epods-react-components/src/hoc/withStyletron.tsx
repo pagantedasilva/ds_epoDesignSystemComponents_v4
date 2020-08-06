@@ -15,19 +15,19 @@ import { withPermissionsProps } from './withPermissions';
 } */
 
 // Props the HOC adds to the wrapped component
-export interface InjectedProps {}
+export interface IInjectedProps {}
 
 // Options for the HOC factory that are not dependent on props values
-interface Options {
+interface IOptions {
 	engine?: StandardEngine;
 }
 
-export const addStyletron = ({ engine = new Styletron({ prefix: 'epo_' }) }: Options = {}) => <
+export const addStyletron = ({ engine = new Styletron({ prefix: 'epo_' }) }: IOptions = {}) => <
 	TOriginalProps extends {}
 >(
 	Component:
-		| React.ComponentClass<TOriginalProps & InjectedProps>
-		| React.StatelessComponent<TOriginalProps & InjectedProps>,
+		| React.ComponentClass<TOriginalProps & IInjectedProps>
+		| React.StatelessComponent<TOriginalProps & IInjectedProps>,
 ) => {
 	// Do something with the options here or some side effects
 
@@ -62,13 +62,13 @@ export const addStyletron = ({ engine = new Styletron({ prefix: 'epo_' }) }: Opt
 	return result;
 };
 
-export interface withStyletronProps {
+export interface IWithStyletronProps {
 	engine: Styletron;
 }
 
 export const withStyletron = (WrapperComponent: any) => {
 	return class WithStryletron<P> extends React.Component<
-		P & withStyletronProps & withTooltipProps & withPermissionsProps
+		P & IWithStyletronProps & withTooltipProps & withPermissionsProps
 	> {
 		render() {
 			const { engine, ...rest } = this.props;
