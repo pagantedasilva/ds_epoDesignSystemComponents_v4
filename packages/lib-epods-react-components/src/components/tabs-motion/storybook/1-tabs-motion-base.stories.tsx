@@ -36,7 +36,7 @@ storiesOf('Tabs Motion', module)
 								{
 									content: 'Content Tab Link 000',
 									value: '0',
-									title: 'Tab Link 0',
+									title: 'Tab Link 0 Largo',
 									allowed: boolean('allowed', true),
 								},
 								{
@@ -51,12 +51,60 @@ storiesOf('Tabs Motion', module)
 									title: 'Tab Link 2',
 									allowed: boolean('allowed', true),
 								},
-								{
-									content: 'Content Tab Link 003',
-									value: '3',
-									title: 'Tab Link 3',
-									allowed: boolean('allowed', true),
-								},
+								// {
+								// 	content: 'Content Tab Link 003',
+								// 	value: '3',
+								// 	title: 'Tab Link 3',
+								// 	allowed: boolean('allowed', true),
+								// },
+								// {
+								// 	content: 'Content Tab Link 000',
+								// 	value: '4',
+								// 	title: 'Tab Link 0',
+								// 	allowed: boolean('allowed', true),
+								// },
+								// {
+								// 	content: 'Content Tab Link 001',
+								// 	value: '5',
+								// 	title: 'Tab Link 1',
+								// 	allowed: boolean('allowed', true),
+								// },
+								// {
+								// 	content: 'Content Tab Link 002',
+								// 	value: '6',
+								// 	title: 'Tab Link 2',
+								// 	allowed: boolean('allowed', true),
+								// },
+								// {
+								// 	content: 'Content Tab Link 003',
+								// 	value: '7',
+								// 	title: 'Tab Link 3',
+								// 	allowed: boolean('allowed', true),
+								// },
+								// {
+								// 	content: 'Content Tab Link 000',
+								// 	value: '8',
+								// 	title: 'Tab Link 0',
+								// 	allowed: boolean('allowed', true),
+								// },
+								// {
+								// 	content: 'Content Tab Link 001',
+								// 	value: '9',
+								// 	title: 'Tab Link 1',
+								// 	allowed: boolean('allowed', true),
+								// },
+								// {
+								// 	content: 'Content Tab Link 002',
+								// 	value: '10',
+								// 	title: 'Tab Link 2',
+								// 	allowed: boolean('allowed', true),
+								// },
+								// {
+								// 	content: 'Content Tab Link 003',
+								// 	value: '11',
+								// 	title: 'Tab Link 3',
+								// 	allowed: boolean('allowed', true),
+								// },
 							]}
 							displayMode={number('displayMode', 0)}
 							activeKey={state.value}

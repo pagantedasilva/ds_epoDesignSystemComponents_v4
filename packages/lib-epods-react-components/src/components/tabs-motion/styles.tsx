@@ -1,1 +1,0 @@
-import { IDummyProps } from './types';
