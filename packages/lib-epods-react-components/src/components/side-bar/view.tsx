@@ -26,10 +26,10 @@ export const View = (props: EpoType) => {
 	const [selected, setSelected] = React.useState(itemSelected);
 	const [collapsed, setCollapsed] = React.useState(isExpanded);
 	
-		const collapseHandler = (isExpanded: boolean | undefined) => {
-			setCollapsed(isExpanded);
-			onExpand && onExpand(isExpanded || false);
-		};
+	const collapseHandler = (isExpanded: boolean | undefined) => {
+		setCollapsed(isExpanded);
+		onExpand && onExpand(isExpanded || false);
+	};
 
 	useEffect(() => {
 		collapseHandler(isExpanded);
