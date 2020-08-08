@@ -1,17 +1,6 @@
 import { CheckboxProps } from 'baseui/checkbox';
 import { StandardEngine } from 'styletron-react';
 
-export const TYPE = {
-	select: 'select',
-	search: 'search',
-};
-
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
-
 // export interface ISmartProps {
 // 	smartProp1: boolean;
 // }
@@ -25,20 +14,20 @@ export interface ISmartState {}
 // }
 
 // // Dummy and Smart shared props
-interface ISharedOwnProps {
+export interface ISharedOwnProps {
+	// Custom props shared between smart and dummy
 	literalType?: string;
 	disabled?: boolean;
-	checked?: boolean;
+	checked?: boolean | any;
 	onChange?: (e?: any) => void;
 	name?: string;
 	checkmarkType?: 'default' | 'toggle' | 'toggle_round' | undefined;
 	checkmarkIcon: string;
 	checkmarkIconActive: string;
-	// Custom props shared between smart and dummy
-	// dossierCodesResult: string[];
-	// lastDossierCodesOpened: string[];
-	// onOpen: React.MouseEventHandler<HTMLButtonElement>;
-	// onSearchInputChanged: (dossierCode: string) => any;
+	// Added this props because of the Checkbox HOC
+	id?: any;
+	key?: any;
+	children: any;
 }
 
 type ISharedExternalProps = CheckboxProps; // External libraries props shared between smart and dummy
@@ -49,7 +38,7 @@ type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 export type ISmartProps = ISmartOwnProps & ISharedProps;
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-interface ISmartOwnProps {
+export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 

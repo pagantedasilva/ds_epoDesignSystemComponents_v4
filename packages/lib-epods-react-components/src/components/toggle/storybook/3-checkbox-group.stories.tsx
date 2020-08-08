@@ -4,7 +4,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './1-toggle-base.stories';
 import { State, Store } from '@sambego/storybook-state';
-import { Toggle } from 'components/toggle/index';
+import { Checkbox, Toggle } from 'components/toggle/index';
 
 export default {
 	title: 'Checkbox',
@@ -25,8 +25,7 @@ storiesOf('Checkbox', module).add('Checkbox Group', () => (
 				return (
 					<div style={{ width: '40%' }}>
 						<div>
-							<Toggle
-								checkmarkType="checkbox"
+							<Checkbox
 								onChange={(e: any) => {
 									const target = e.target as HTMLInputElement;
 									store.set({ checkA: target.checked });
@@ -36,10 +35,9 @@ storiesOf('Checkbox', module).add('Checkbox Group', () => (
 								checked={state.allChecked()}
 							>
 								Indeterminate checkbox if not all subcheckboxes are checked
-							</Toggle>
+							</Checkbox>
 							<div style={{ paddingLeft: 'var(--epods--space-inset-l)' }}>
-								<Toggle
-									checkmarkType="checkbox"
+								<Checkbox
 									checked={state.checkA}
 									onChange={(e: any) => {
 										const target = e.target as HTMLInputElement;
@@ -47,9 +45,8 @@ storiesOf('Checkbox', module).add('Checkbox Group', () => (
 									}}
 								>
 									First subcheckbox
-								</Toggle>
-								<Toggle
-									checkmarkType="checkbox"
+								</Checkbox>
+								<Checkbox
 									checked={state.checkB}
 									onChange={(e: any) => {
 										const target = e.target as HTMLInputElement;
@@ -57,7 +54,7 @@ storiesOf('Checkbox', module).add('Checkbox Group', () => (
 									}}
 								>
 									Second subcheckbox
-								</Toggle>
+								</Checkbox>
 							</div>
 						</div>
 					</div>

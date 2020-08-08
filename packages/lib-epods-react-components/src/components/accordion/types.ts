@@ -1,3 +1,4 @@
+import { AccordionProps, StatefulPanelProps } from 'baseui/accordion';
 import { StandardEngine } from 'styletron-react';
 
 export const TYPE = {
@@ -24,7 +25,7 @@ export interface ISmartState {}
 // }
 
 // // Dummy and Smart shared props
-interface ISharedOwnProps {
+export interface ISharedOwnProps {
 	engine?: StandardEngine;
 	title?: string;
 	expanded?: boolean;
@@ -33,6 +34,7 @@ interface ISharedOwnProps {
 	action?: string;
 	onAction?: (e?: any) => void;
 	multiple?: boolean;
+	id?: string;
 	// Custom props shared between smart and dummy
 	// dossierCodesResult: string[];
 	// lastDossierCodesOpened: string[];
@@ -40,28 +42,28 @@ interface ISharedOwnProps {
 	// onSearchInputChanged: (dossierCode: string) => any;
 }
 
-// type ISharedExternalProps = AccordionProps; // External libraries props shared between smart and dummy
+type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps;
+type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-interface ISmartOwnProps {
+export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 
 // interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 
-interface ISmartOwnStateToDummyProps {
+export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
 // // Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
-interface IDummyOwnProps {
+export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	engine?: StandardEngine;
 	theme?: string;
