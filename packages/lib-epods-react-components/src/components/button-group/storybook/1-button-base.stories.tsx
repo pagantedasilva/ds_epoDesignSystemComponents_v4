@@ -5,7 +5,7 @@ import { Button } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 //import { host } from 'storybook-host';
 import { Client as Styletron } from 'styletron-engine-atomic';
-import { Demo } from './story-components';
+import { Demo, Demo2 } from './story-components';
 export const engine = new Styletron({ prefix: 'epo-button-group-' });
 
 export default {
@@ -38,7 +38,12 @@ storiesOf('ButtonGroup', module)
 				<Button theme="minimal" iconBefore="edit"></Button>
 				<Button theme="minimal" iconBefore="search"></Button>
 				<Button theme="minimal" iconBefore="chat"></Button>
-			</ButtonGroup>{' '}
-			<Demo />
+			</ButtonGroup>
+			<div style={{backgroundColor: '#f2f2f2', padding: '8px'}}>
+				<Demo />
+			</div>
+			<div style={{backgroundColor: '#f2f2f2', padding: '8px'}}>
+				<Demo2 />
+			</div>
 		</StyletronProvider>
 	));

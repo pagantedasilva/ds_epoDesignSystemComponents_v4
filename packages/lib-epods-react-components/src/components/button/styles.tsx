@@ -290,10 +290,10 @@ export const shapes = (props: any) => {
 		: { ...getshape('4px') };
 };
 
-export const buttonKinds = (props: any) =>
+export const buttonKinds = (props: any, isSelected: boolean) =>
 	props.kind === 'primary'
 		? {
-				backgroundColor: 'var(--epods--color-primary)',
+				backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-primary-active)' : 'var(--epods--color-primary)',
 				color: 'var(--epods--color-white)',
 				fontSize: 'var(--epods--font-size-p)',
 				':hover': {
@@ -311,8 +311,8 @@ export const buttonKinds = (props: any) =>
 				':focus': {
 					backgroundColor: 'var(--epods--color-primary)',
 					outlineColor: 'var(--epods--color-focus)',
-					outlineOffset: '0',
-					outlineStyle: 'auto',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
 					outlineWidth: '2px',
 				},
 		  }
@@ -336,8 +336,8 @@ export const buttonKinds = (props: any) =>
 				':focus': {
 					backgroundColor: 'var(--epods--color-background-btn-secondary)',
 					outlineColor: 'var(--epods--color-focus)',
-					outlineOffset: '0',
-					outlineStyle: 'auto',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
 					outlineWidth: '2px',
 				},
 		  }
@@ -362,8 +362,8 @@ export const buttonKinds = (props: any) =>
 				},
 				':focus': {
 					outlineColor: 'var(--epods--color-focus)',
-					outlineOffset: '0',
-					outlineStyle: 'auto',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
 					outlineWidth: '2px',
 				},
 		  }
@@ -388,20 +388,20 @@ export const buttonKinds = (props: any) =>
 				  },
 				  ':focus': {
 					  outlineColor: 'var(--epods--color-focus)',
-					  outlineOffset: '0',
-					  outlineStyle: 'auto',
+					  outlineOffset: '-3px',
+					  outlineStyle: 'solid',
 					  outlineWidth: '2px',
 				  },
 			}
 			: props.kind === 'bluebrand'
 			? {
-					backgroundColor: 'white',
-					color: 'var(--epods--color-brand-blue)',
+					backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-blue)' : 'white',
+					color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)',
 					fontSize: 'var(--epods--font-size-p)',
 					':hover': {
-						color: 'var(--epods--color-brand-grey)',
+						color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-grey)',
 						// textDecoration: "underline"
-						backgroundColor: '#f9f9f9',
+						backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-grey)' : '#f9f9f9',
 					},
 					':active': {
 						color: 'var(--epods--color-progress-steps)',
@@ -415,17 +415,19 @@ export const buttonKinds = (props: any) =>
 					},
 					':focus': {
 						outlineColor: 'var(--epods--color-focus)',
-						outlineOffset: '0',
-						outlineStyle: 'auto',
+						outlineOffset: '-3px',
+						outlineStyle: 'solid',
 						outlineWidth: '2px',
 					},
 			  }
 		: {
-				backgroundColor: 'var(--epods--color-primary)',
+				backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-primary-active)' : 'var(--epods--color-primary)',
 				color: 'var(--epods--color-white)',
 				fontSize: 'var(--epods--font-size-p)',
 				':hover': {
-					backgroundColor: 'var(--epods--color-background-btn-primary-hover)',
+					color: props.isSelected || isSelected ? 'var(--epods--color-background-btn-primary-hover)' : 'var(--epods--color-white)',
+					// textDecoration: "underline"
+					backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-primary-active)' : 'var(--epods--color-background-btn-primary-hover)',
 				},
 				':active': {
 					backgroundColor: 'var(--epods--color-background-btn-primary-active)',
@@ -438,8 +440,8 @@ export const buttonKinds = (props: any) =>
 				},
 				':focus': {
 					outlineColor: 'var(--epods--color-focus)',
-					outlineOffset: '0',
-					outlineStyle: 'auto',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
 					outlineWidth: '2px',
 				},
 		  };
@@ -453,4 +455,5 @@ export const buttonIconKinds = (props: any) =>
 		? 'var(--epods--color-primary)'
 		: props.kind === 'minimal'
 		? 'var(--epods--color-progress-steps)'
+		: props.kind === 'bluebrand' ? props.isSelected ? 'white' : 'var(--epods--color-brand-blue)'
 		: 'var(--epods--color-white)';

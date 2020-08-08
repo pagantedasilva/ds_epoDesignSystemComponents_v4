@@ -6,9 +6,11 @@ import { IDummyProps } from './types';
 
 type EpoType = IDummyProps;
 const View = (props: EpoType) => {
+	const {overrides, children, ...rest} = props;
 	return (
 		<ThemeProvider theme={Theme}>
 			<ButtonGroupWC
+				{...rest}
 				overrides={{
 					Root: {
 						style: () => {
