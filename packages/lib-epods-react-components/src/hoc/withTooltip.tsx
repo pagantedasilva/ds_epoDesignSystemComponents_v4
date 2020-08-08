@@ -44,7 +44,6 @@ export interface withTooltipProps {
 export const withTooltip = (WrapperComponent: any) => {
 	return class WithAuth<P> extends React.Component<P & withTooltipProps & withPermissionsProps> {
 		render() {
-			console.log(this.props);
 
 			const { tooltip, ...rest } = this.props;
 

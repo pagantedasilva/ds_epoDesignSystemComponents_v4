@@ -7,6 +7,7 @@ export const JsonProp: any = {
 		secondary: { kind: 'secondary' },
 		tertiary: { kind: 'tertiary' },
 		minimal: { kind: 'minimal' },
+		bluebrand: { kind: 'bluebrand' },
 		first: { shape: 'first' },
 		last: { shape: 'last' },
 		square: { shape: 'square' },

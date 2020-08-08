@@ -13,19 +13,24 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 	const [newItems, updateItems] = useState<any>([]);
 
 	const onclickCollapse = () => {
-		console.log('ONCLICKCOLLAPSE');
 		if (props.items) {
 			updateItems(props.items);
 		}
 	};
 
 	useEffect(() => {
-		if (props.items && props.collapse && props.collapseItems && props.items.length >= props.collapseItems) {
-			updateItems([props.items[0], { ellipsis: true }, props.items[props.items.length - 1]]);
+		if (props.items && props.collapse) { // && props.collapseItems && props.items.length >= props.collapseItems) {
+			updateItems([
+				props.items[0], 
+				props.items[1], 
+				{ ellipsis: true }, 
+				props.items[props.items.length - 2], 
+				props.items[props.items.length - 1]
+			]);
 		} else if (props.items) {
 			updateItems(props.items);
 		}
-	}, [props.collapse, props.collapseItems, props.items]);
+	}, [props.collapse, props.items]);
 
 	return (
 		<ThemeProvider theme={Theme}>

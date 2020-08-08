@@ -5,14 +5,20 @@ import { Accordion } from '../';
 import { Panel } from '../../panel';
 import { withKnobs } from '@storybook/addon-knobs';
 import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-accordion-' });
+import { engine } from './0-accordion-info.stories';
 
 export default {
-	title: 'Accordionl',
+	title: 'Accordion',
 	decorators: [withKnobs],
 };
 
-storiesOf('Accordionl', module).add('Accordionl base', () => (
+storiesOf('Accordion', module)
+.addParameters({
+	info: {
+		disable: true,
+	},
+})
+.add('Accordion base', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>

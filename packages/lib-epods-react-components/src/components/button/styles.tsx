@@ -1,11 +1,9 @@
 const getshape = (scale: any) => {
 	return {
-		WebkitBorderRadius: scale,
-		KhtmlBorderRadius: scale,
-		MozBorderRadius: scale,
-		msBorderRadius: scale,
-		OBorderRadius: scale,
-		borderRadius: scale,
+		borderBottomLeftRadius: scale,
+		borderBottomRightRadius: scale,
+		borderTopRightRadius: scale,
+		borderTopLeftRadius: scale,
 	};
 };
 
@@ -20,7 +18,10 @@ export const buttonBaseStyle = (_props: any) => {
 		marginRight: '0',
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		verticalAlign: 'middle',
-		borderWidth: '0',
+		borderLeftWidth: '0',
+		borderRightWidth: '0',
+		borderTopWidth: '0',
+		borderBottomWidth: '0',
 		position: 'relative',
 		':hover': {
 			cursor: 'pointer',
@@ -309,7 +310,7 @@ export const buttonKinds = (props: any) =>
 				},
 				':focus': {
 					backgroundColor: 'var(--epods--color-primary)',
-					outlineColor: 'var(--epods--color-primary)',
+					outlineColor: 'var(--epods--color-focus)',
 					outlineOffset: '0',
 					outlineStyle: 'auto',
 					outlineWidth: '2px',
@@ -334,7 +335,7 @@ export const buttonKinds = (props: any) =>
 				},
 				':focus': {
 					backgroundColor: 'var(--epods--color-background-btn-secondary)',
-					outlineColor: 'var(--epods--color-background-btn-secondary-active)',
+					outlineColor: 'var(--epods--color-focus)',
 					outlineOffset: '0',
 					outlineStyle: 'auto',
 					outlineWidth: '2px',
@@ -348,7 +349,7 @@ export const buttonKinds = (props: any) =>
 				':hover': {
 					color: 'var(--epods--color-btn-link-hover)',
 					// textDecoration: "underline"
-					background: '#f9f9f9',
+					backgroundColor: '#f9f9f9',
 				},
 				':active': {
 					color: 'var(--epods--color-btn-link-active)',
@@ -360,38 +361,65 @@ export const buttonKinds = (props: any) =>
 					// textDecoration: "none"
 				},
 				':focus': {
-					outlineColor: 'var(--epods--color-background-btn-secondary-active)',
+					outlineColor: 'var(--epods--color-focus)',
 					outlineOffset: '0',
 					outlineStyle: 'auto',
 					outlineWidth: '2px',
 				},
 		  }
-		: props.kind === 'minimal'
-		? {
-				backgroundColor: 'transparent',
-				color: 'var(--epods--color-progress-steps)',
-				fontSize: 'var(--epods--font-size-p)',
-				':hover': {
-					color: 'var(--epods--color-progress-steps)',
-					// textDecoration: "underline"
-					background: '#f9f9f9',
-				},
-				':active': {
-					color: 'var(--epods--color-progress-steps)',
-					// textDecoration: "underline"
-				},
-				':disabled': {
-					cursor: 'default',
-					color: 'var(--epods--color-btn-link-disabled)',
-					// textDecoration: "none"
-				},
-				':focus': {
-					outlineColor: 'var(--epods--color-background-btn-secondary-active)',
-					outlineOffset: '0',
-					outlineStyle: 'auto',
-					outlineWidth: '2px',
-				},
-		  }
+		  : props.kind === 'minimal'
+		  ? {
+				  backgroundColor: 'transparent',
+				  color: 'var(--epods--color-progress-steps)',
+				  fontSize: 'var(--epods--font-size-p)',
+				  ':hover': {
+					  color: 'var(--epods--color-progress-steps)',
+					  // textDecoration: "underline"
+					  backgroundColor: '#f9f9f9',
+				  },
+				  ':active': {
+					  color: 'var(--epods--color-progress-steps)',
+					  // textDecoration: "underline"
+				  },
+				  ':disabled': {
+					  cursor: 'default',
+					  color: 'var(--epods--color-btn-link-disabled)',
+					  // textDecoration: "none"
+				  },
+				  ':focus': {
+					  outlineColor: 'var(--epods--color-focus)',
+					  outlineOffset: '0',
+					  outlineStyle: 'auto',
+					  outlineWidth: '2px',
+				  },
+			}
+			: props.kind === 'bluebrand'
+			? {
+					backgroundColor: 'white',
+					color: 'var(--epods--color-brand-blue)',
+					fontSize: 'var(--epods--font-size-p)',
+					':hover': {
+						color: 'var(--epods--color-brand-grey)',
+						// textDecoration: "underline"
+						backgroundColor: '#f9f9f9',
+					},
+					':active': {
+						color: 'var(--epods--color-progress-steps)',
+						backgroundColor: 'var(--epods--color-brand-blue)',
+						// textDecoration: "underline"
+					},
+					':disabled': {
+						cursor: 'default',
+						color: 'var(--epods--color-btn-link-disabled)',
+						// textDecoration: "none"
+					},
+					':focus': {
+						outlineColor: 'var(--epods--color-focus)',
+						outlineOffset: '0',
+						outlineStyle: 'auto',
+						outlineWidth: '2px',
+					},
+			  }
 		: {
 				backgroundColor: 'var(--epods--color-primary)',
 				color: 'var(--epods--color-white)',
@@ -407,6 +435,12 @@ export const buttonKinds = (props: any) =>
 					backgroundColor: 'var(--epods--color-background-btn-primary-disabled)',
 					color: 'var(--epods--color-btn-primary-disabled)',
 					cursor: 'default',
+				},
+				':focus': {
+					outlineColor: 'var(--epods--color-focus)',
+					outlineOffset: '0',
+					outlineStyle: 'auto',
+					outlineWidth: '2px',
 				},
 		  };
 

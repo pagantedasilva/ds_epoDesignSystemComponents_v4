@@ -2,7 +2,7 @@ export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'posit
 	if (kind === 'positive') {
 		return {
 			color: '#7d8289',
-			background: '#efefef',
+			backgroundColor: '#efefef',
 		};
 	} else if (kind === 'warning') {
 		return {
