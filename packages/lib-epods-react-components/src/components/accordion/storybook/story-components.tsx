@@ -3,7 +3,6 @@ import { Accordion } from '../';
 import { Panel } from '../../panel';
 
 export const Demo = () => {
-
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>

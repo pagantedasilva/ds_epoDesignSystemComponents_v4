@@ -27,15 +27,15 @@ interface IPropTypes {
 	/**
 	 * Buttons within the group
 	 */
-	children: ReactNode
+	children: ReactNode;
 	/**
 	 * Indicates that the button group is disabled
 	 */
-	disabled?: boolean
+	disabled?: boolean;
 	/**
-	 * Update the onClick implementation. Changes keyboard shortcuts and role attributes. 
+	 * Update the onClick implementation. Changes keyboard shortcuts and role attributes.
 	 */
-	mode?: 'checkbox' | 'radio'
+	mode?: 'checkbox' | 'radio';
 	/**
 	 * Function called when any button is clicked.
 	 */
@@ -43,11 +43,11 @@ interface IPropTypes {
 	/**
 	 * Defines which buttons are selected
 	 */
-	selected?: number[]
+	selected?: number[];
 	/**
 	 * React key
 	 */
-	key?: number
+	key?: number;
 }
 
 export default DocButtonGroup;

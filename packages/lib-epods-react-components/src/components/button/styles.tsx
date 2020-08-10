@@ -293,164 +293,206 @@ export const shapes = (props: any) => {
 
 export const buttonKinds = (props: any, isSelected: boolean) =>
 	props.kind === 'primary'
-	? {
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-primary-active)' : 'var(--epods--color-primary)',
-		color: 'var(--epods--color-white)',
-		fontSize: 'var(--epods--font-size-p)',
-		':hover': {
-			color: 'var(--epods--color-white)',
-			// textDecoration: "underline"
-			backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-primary-active-hover)' : 'var(--epods--color-background-btn-primary-hover)',
-		},
-		':active': {
-			backgroundColor: 'var(--epods--color-background-btn-primary-active)',
-			color: 'var(--epods--color-white)',
-		},
-		':disabled': {
-			backgroundColor: 'var(--epods--color-background-btn-primary-disabled)',
-			color: 'var(--epods--color-btn-primary-disabled)',
-			cursor: 'default',
-		},
-		':focus': {
-			outlineColor: 'var(--epods--color-focus)',
-			outlineOffset: '-3px',
-			outlineStyle: 'solid',
-			outlineWidth: '2px',
-		},
-	}
-	: props.kind === 'secondary'
-	? {
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-secondary-active)' : 'var(--epods--color-background-btn-secondary)',
-		color: props.isSelected || isSelected ? 'var(--epods--color-btn-secondary-active)' : 'var(--epods--color-btn-secondary-active)',
-		fontSize: 'var(--epods--font-size-p)',
-		':hover': {
-			backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-secondary-active-hover)' : 'var(--epods--color-background-btn-secondary-hover)',
-		},
-		':active': {
-			backgroundColor: 'var(--epods--color-background-btn-secondary-active)',
-			color: 'var(--epods--color-btn-secondary-active)',
-		},
-		':disabled': {
-			backgroundColor: 'var(--epods--color-background-btn-secondary-disabled)',
-			color: 'var(--epods--color-btn-secondary-disabled)',
-			cursor: 'default',
-		},
-		':focus': {
-			outlineColor: 'var(--epods--color-focus)',
-			outlineOffset: '-3px',
-			outlineStyle: 'solid',
-			outlineWidth: '2px',
-		},
-	}
-	: props.kind === 'tertiary'
-	? {
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-secondary-hover)' : 'transparent',
-		color: props.isSelected || isSelected ? 'var(--epods--color-btn-link-active)' : 'var(--epods--color-primary)',
-		fontSize: 'var(--epods--font-size-p)',
-		':hover': {
-			color: 'var(--epods--color-btn-link-hover)',
-			// textDecoration: "underline"
-			backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
-		},
-		':active': {
-			color: 'var(--epods--color-btn-link-active)',
-			backgroundColor: 'var(--epods--color-background-btn-secondary-active-hover)',
-			// textDecoration: "underline"
-		},
-		':disabled': {
-			cursor: 'default',
-			color: 'var(--epods--color-btn-link-disabled)',
-			// textDecoration: "none"
-		},
-		':focus': {
-			outlineColor: 'var(--epods--color-focus)',
-			outlineOffset: '-3px',
-			outlineStyle: 'solid',
-			outlineWidth: '2px',
-		},
-	}
-	: props.kind === 'minimal'
-	? {
-		backgroundColor: 'transparent',
-		color: props.isSelected || isSelected ? 'var(--epods--color-progress-steps)' : 'var(--epods--color-progress-steps)',
-		fontSize: 'var(--epods--font-size-p)',
-		':hover': {
-			color: 'var(--epods--color-progress-steps)',
-			// textDecoration: "underline"
-			backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
-		},
-		':active': {
-			color: 'var(--epods--color-progress-steps)',
-			// textDecoration: "underline"
-		},
-		':disabled': {
-			cursor: 'default',
-			color: 'var(--epods--color-btn-link-disabled)',
-			// textDecoration: "none"
-		},
-		':focus': {
-			outlineColor: 'var(--epods--color-focus)',
-			outlineOffset: '-3px',
-			outlineStyle: 'solid',
-			outlineWidth: '2px',
-		},
-	}
-	: props.kind === 'bluebrand'
-	? {
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-blue)' : 'white',
-		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)',
-		fontSize: 'var(--epods--font-size-p)',
-		':hover': {
-			color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-link-current)',
-			backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-grey-hover)' : 'var(--epods--color-background-btn-secondary-hover)',
-		},
-		':active': {
-			color: 'white !important',
-			backgroundColor: 'var(--epods--color-link-current)',
-		},
-		':disabled': {
-			cursor: 'default',
-			color: 'var(--epods--color-btn-link-disabled)',
-		},
-		':focus': {
-			outlineColor: 'var(--epods--color-focus)',
-			outlineOffset: '-3px',
-			outlineStyle: 'solid',
-			outlineWidth: '2px',
-		},
-	}
-	: {
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-primary-active)' : 'var(--epods--color-primary)',
-		color: 'var(--epods--color-white)',
-		fontSize: 'var(--epods--font-size-p)',
-		':hover': {
-			color: 'var(--epods--color-white)',
-			// textDecoration: "underline"
-			backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-background-btn-primary-active-hover)' : 'var(--epods--color-background-btn-primary-hover)',
-		},
-		':active': {
-			backgroundColor: 'var(--epods--color-background-btn-primary-active)',
-			color: 'var(--epods--color-white)',
-		},
-		':disabled': {
-			backgroundColor: 'var(--epods--color-background-btn-primary-disabled)',
-			color: 'var(--epods--color-btn-primary-disabled)',
-			cursor: 'default',
-		},
-		':focus': {
-			outlineColor: 'var(--epods--color-focus)',
-			outlineOffset: '-3px',
-			outlineStyle: 'solid',
-			outlineWidth: '2px',
-		},
-	};
+		? {
+				backgroundColor:
+					props.isSelected || isSelected
+						? 'var(--epods--color-background-btn-primary-active)'
+						: 'var(--epods--color-primary)',
+				color: 'var(--epods--color-white)',
+				fontSize: 'var(--epods--font-size-p)',
+				':hover': {
+					color: 'var(--epods--color-white)',
+					// textDecoration: "underline"
+					backgroundColor:
+						props.isSelected || isSelected
+							? 'var(--epods--color-background-btn-primary-active-hover)'
+							: 'var(--epods--color-background-btn-primary-hover)',
+				},
+				':active': {
+					backgroundColor: 'var(--epods--color-background-btn-primary-active)',
+					color: 'var(--epods--color-white)',
+				},
+				':disabled': {
+					backgroundColor: 'var(--epods--color-background-btn-primary-disabled)',
+					color: 'var(--epods--color-btn-primary-disabled)',
+					cursor: 'default',
+				},
+				':focus': {
+					outlineColor: 'var(--epods--color-focus)',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
+					outlineWidth: '2px',
+				},
+		  }
+		: props.kind === 'secondary'
+		? {
+				backgroundColor:
+					props.isSelected || isSelected
+						? 'var(--epods--color-background-btn-secondary-active)'
+						: 'var(--epods--color-background-btn-secondary)',
+				color:
+					props.isSelected || isSelected
+						? 'var(--epods--color-btn-secondary-active)'
+						: 'var(--epods--color-btn-secondary-active)',
+				fontSize: 'var(--epods--font-size-p)',
+				':hover': {
+					backgroundColor:
+						props.isSelected || isSelected
+							? 'var(--epods--color-background-btn-secondary-active-hover)'
+							: 'var(--epods--color-background-btn-secondary-hover)',
+				},
+				':active': {
+					backgroundColor: 'var(--epods--color-background-btn-secondary-active)',
+					color: 'var(--epods--color-btn-secondary-active)',
+				},
+				':disabled': {
+					backgroundColor: 'var(--epods--color-background-btn-secondary-disabled)',
+					color: 'var(--epods--color-btn-secondary-disabled)',
+					cursor: 'default',
+				},
+				':focus': {
+					outlineColor: 'var(--epods--color-focus)',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
+					outlineWidth: '2px',
+				},
+		  }
+		: props.kind === 'tertiary'
+		? {
+				backgroundColor:
+					props.isSelected || isSelected
+						? 'var(--epods--color-background-btn-secondary-hover)'
+						: 'transparent',
+				color:
+					props.isSelected || isSelected
+						? 'var(--epods--color-btn-link-active)'
+						: 'var(--epods--color-primary)',
+				fontSize: 'var(--epods--font-size-p)',
+				':hover': {
+					color: 'var(--epods--color-btn-link-hover)',
+					// textDecoration: "underline"
+					backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
+				},
+				':active': {
+					color: 'var(--epods--color-btn-link-active)',
+					backgroundColor: 'var(--epods--color-background-btn-secondary-active-hover)',
+					// textDecoration: "underline"
+				},
+				':disabled': {
+					cursor: 'default',
+					color: 'var(--epods--color-btn-link-disabled)',
+					// textDecoration: "none"
+				},
+				':focus': {
+					outlineColor: 'var(--epods--color-focus)',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
+					outlineWidth: '2px',
+				},
+		  }
+		: props.kind === 'minimal'
+		? {
+				backgroundColor: 'transparent',
+				color:
+					props.isSelected || isSelected
+						? 'var(--epods--color-progress-steps)'
+						: 'var(--epods--color-progress-steps)',
+				fontSize: 'var(--epods--font-size-p)',
+				':hover': {
+					color: 'var(--epods--color-progress-steps)',
+					// textDecoration: "underline"
+					backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
+				},
+				':active': {
+					color: 'var(--epods--color-progress-steps)',
+					// textDecoration: "underline"
+				},
+				':disabled': {
+					cursor: 'default',
+					color: 'var(--epods--color-btn-link-disabled)',
+					// textDecoration: "none"
+				},
+				':focus': {
+					outlineColor: 'var(--epods--color-focus)',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
+					outlineWidth: '2px',
+				},
+		  }
+		: props.kind === 'bluebrand'
+		? {
+				backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-blue)' : 'white',
+				color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)',
+				fontSize: 'var(--epods--font-size-p)',
+				':hover': {
+					color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-link-current)',
+					backgroundColor:
+						props.isSelected || isSelected
+							? 'var(--epods--color-brand-grey-hover)'
+							: 'var(--epods--color-background-btn-secondary-hover)',
+				},
+				':active': {
+					color: 'white !important',
+					backgroundColor: 'var(--epods--color-link-current)',
+				},
+				':disabled': {
+					cursor: 'default',
+					color: 'var(--epods--color-btn-link-disabled)',
+				},
+				':focus': {
+					outlineColor: 'var(--epods--color-focus)',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
+					outlineWidth: '2px',
+				},
+		  }
+		: {
+				backgroundColor:
+					props.isSelected || isSelected
+						? 'var(--epods--color-background-btn-primary-active)'
+						: 'var(--epods--color-primary)',
+				color: 'var(--epods--color-white)',
+				fontSize: 'var(--epods--font-size-p)',
+				':hover': {
+					color: 'var(--epods--color-white)',
+					// textDecoration: "underline"
+					backgroundColor:
+						props.isSelected || isSelected
+							? 'var(--epods--color-background-btn-primary-active-hover)'
+							: 'var(--epods--color-background-btn-primary-hover)',
+				},
+				':active': {
+					backgroundColor: 'var(--epods--color-background-btn-primary-active)',
+					color: 'var(--epods--color-white)',
+				},
+				':disabled': {
+					backgroundColor: 'var(--epods--color-background-btn-primary-disabled)',
+					color: 'var(--epods--color-btn-primary-disabled)',
+					cursor: 'default',
+				},
+				':focus': {
+					outlineColor: 'var(--epods--color-focus)',
+					outlineOffset: '-3px',
+					outlineStyle: 'solid',
+					outlineWidth: '2px',
+				},
+		  };
 
 export const buttonIconKinds = (props: any) =>
 	props.kind === 'primary'
 		? 'var(--epods--color-white)'
-		: props.kind === 'secondary' ? props.isSelected ? 'var(--epods--color-btn-secondary-active)' : 'var(--epods--color-primary)'
-		: props.kind === 'tertiary' ? props.isSelected ? 'var(--epods--color-btn-secondary-active)' : 'var(--epods--color-primary)'
+		: props.kind === 'secondary'
+		? props.isSelected
+			? 'var(--epods--color-btn-secondary-active)'
+			: 'var(--epods--color-primary)'
+		: props.kind === 'tertiary'
+		? props.isSelected
+			? 'var(--epods--color-btn-secondary-active)'
+			: 'var(--epods--color-primary)'
 		: props.kind === 'minimal'
 		? 'var(--epods--color-progress-steps)'
-		: props.kind === 'bluebrand' ? props.isSelected ? 'white' : 'var(--epods--color-brand-blue)'
+		: props.kind === 'bluebrand'
+		? props.isSelected
+			? 'white'
+			: 'var(--epods--color-brand-blue)'
 		: 'var(--epods--color-white)';

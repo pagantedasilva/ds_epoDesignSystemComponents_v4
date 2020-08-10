@@ -146,7 +146,8 @@ export const View = ({ ...props }) => {
 									borderTopLeftRadius: '4px',
 									borderBottomLeftRadius: '4px',
 								},
-								...{ boxShadow: 'none !important',
+								...{
+									boxShadow: 'none !important',
 									borderTopWidth: '0 !important',
 									borderBottomWidth: '0 !important',
 									borderRightWidth: '0 !important',
@@ -166,7 +167,8 @@ export const View = ({ ...props }) => {
 									},
 									...inputStyle,
 									...inputSizes(props),
-									...{ boxShadow: 'none !important',
+									...{
+										boxShadow: 'none !important',
 										borderTopWidth: '0 !important',
 										borderBottomWidth: '0 !important',
 										borderRightWidth: '0 !important',

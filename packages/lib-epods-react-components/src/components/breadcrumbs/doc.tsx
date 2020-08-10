@@ -26,11 +26,11 @@ interface IPropTypes {
 	/**
 	 * Sets the aria-label attribute.
 	 */
-	'ariaLabel'?: string;
+	ariaLabel?: string;
 	/**
 	 * Sets the id attribute of the internal input element. Allows for usage with labels.
 	 */
-	id?: string;	
+	id?: string;
 	/**
 	 * Items to be displayed.
 	 */
@@ -42,7 +42,7 @@ interface IPropTypes {
 	/**
 	 * Show collapsed on render.
 	 */
-	collapse?: boolean;	
+	collapse?: boolean;
 }
 
 export default DocBreadcrumbs;

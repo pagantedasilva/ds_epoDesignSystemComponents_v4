@@ -11,11 +11,7 @@ export default {
 	title: 'Breadcrumbs',
 };
 
-const values = [
-	{ label: 'Link 1', url: '#' },
-	{ label: 'Link 2', url: '#' },
-	{ label: 'Link 3' }
-];
+const values = [{ label: 'Link 1', url: '#' }, { label: 'Link 2', url: '#' }, { label: 'Link 3' }];
 
 // TODO: Commented line because of a logic change
 // const items = values.map((item, key) => <EpoLink key={Date.now() + '-' + key} {...item}></EpoLink>);
@@ -23,14 +19,15 @@ const values = [
 // let expanded = false;
 storiesOf('Breadcrumbs', module)
 	.addParameters({
-	info: {
-		disable: true,
-	}})
+		info: {
+			disable: true,
+		},
+	})
 	.add('Breadcrumb base', () => (
-	<StyletronProvider value={engine}>
-		<EpoBreadcrumbs items={values}>
-			{/* {items} */}
-			{/* <span>Current</span> */}
-		</EpoBreadcrumbs>
-	</StyletronProvider>
-));
+		<StyletronProvider value={engine}>
+			<EpoBreadcrumbs items={values}>
+				{/* {items} */}
+				{/* <span>Current</span> */}
+			</EpoBreadcrumbs>
+		</StyletronProvider>
+	));

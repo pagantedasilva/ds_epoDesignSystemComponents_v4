@@ -33,6 +33,6 @@ storiesOf('Accordion', module)
 	})
 	.add('Accordion info', () => (
 		<StyletronProvider value={engine}>
-			<Demo/>
+			<Demo />
 		</StyletronProvider>
 	));

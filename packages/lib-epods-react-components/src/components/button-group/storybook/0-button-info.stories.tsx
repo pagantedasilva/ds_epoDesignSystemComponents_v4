@@ -34,7 +34,7 @@ storiesOf('ButtonGroup', module)
 	})
 	.add('ButtonGroup Info', () => (
 		<StyletronProvider value={engine}>
-			<div style={{marginLeft: '40px'}}>
+			<div style={{ marginLeft: '40px' }}>
 				<ButtonGroup mode={'checkbox'}>
 					<Button theme="secondary" iconBefore="edit"></Button>
 					<Button theme="secondary" iconBefore="search"></Button>

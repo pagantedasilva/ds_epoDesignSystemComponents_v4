@@ -2,7 +2,7 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 
 import { Breadcrumbs as EpoBreadcrumbs } from '../';
-import { Link} from '../../..';
+import { Link } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -31,17 +31,18 @@ const values = [
 
 // let expanded = false;
 storiesOf('Breadcrumbs', module)
-.addParameters({
-info: {
-	disable: true,
-}})
-.add('Breadcrumb collapsed', () => (
-	<StyletronProvider value={engine}>
-		<EpoBreadcrumbs items={values} collapse>
-			<Link url="#parent" iconBefore="home"></Link>
-		</EpoBreadcrumbs>
-		<br /><br />
-		<EpoBreadcrumbs items={values} collapse>
-		</EpoBreadcrumbs>
-	</StyletronProvider>
-));
+	.addParameters({
+		info: {
+			disable: true,
+		},
+	})
+	.add('Breadcrumb collapsed', () => (
+		<StyletronProvider value={engine}>
+			<EpoBreadcrumbs items={values} collapse>
+				<Link url="#parent" iconBefore="home"></Link>
+			</EpoBreadcrumbs>
+			<br />
+			<br />
+			<EpoBreadcrumbs items={values} collapse></EpoBreadcrumbs>
+		</StyletronProvider>
+	));

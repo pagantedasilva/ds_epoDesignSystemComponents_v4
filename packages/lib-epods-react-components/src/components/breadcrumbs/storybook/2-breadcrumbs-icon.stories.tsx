@@ -20,14 +20,15 @@ const values = [
 
 // let expanded = false;
 storiesOf('Breadcrumbs', module)
-.addParameters({
-info: {
-	disable: true,
-}})
-.add('Breadcrumb Icon', () => (
-	<StyletronProvider value={engine}>
-		<EpoBreadcrumbs items={values}>
-			<EpoLink url="#parent" iconBefore="home"></EpoLink>
-		</EpoBreadcrumbs>
-	</StyletronProvider>
-));
+	.addParameters({
+		info: {
+			disable: true,
+		},
+	})
+	.add('Breadcrumb Icon', () => (
+		<StyletronProvider value={engine}>
+			<EpoBreadcrumbs items={values}>
+				<EpoLink url="#parent" iconBefore="home"></EpoLink>
+			</EpoBreadcrumbs>
+		</StyletronProvider>
+	));

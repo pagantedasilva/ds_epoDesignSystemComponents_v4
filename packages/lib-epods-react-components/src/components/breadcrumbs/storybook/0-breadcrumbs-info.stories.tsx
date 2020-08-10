@@ -43,6 +43,6 @@ storiesOf('Breadcrumbs', module)
 	})
 	.add('Breadcrumbs info', () => (
 		<StyletronProvider value={engine}>
-			<Demo/>
+			<Demo />
 		</StyletronProvider>
 	));

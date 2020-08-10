@@ -19,13 +19,14 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 	};
 
 	useEffect(() => {
-		if (props.items && props.collapse) { // && props.collapseItems && props.items.length >= props.collapseItems) {
+		if (props.items && props.collapse) {
+			// && props.collapseItems && props.items.length >= props.collapseItems) {
 			updateItems([
-				props.items[0], 
-				props.items[1], 
-				{ ellipsis: true }, 
-				props.items[props.items.length - 2], 
-				props.items[props.items.length - 1]
+				props.items[0],
+				props.items[1],
+				{ ellipsis: true },
+				props.items[props.items.length - 2],
+				props.items[props.items.length - 1],
 			]);
 		} else if (props.items) {
 			updateItems(props.items);

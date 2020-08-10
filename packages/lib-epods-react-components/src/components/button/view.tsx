@@ -31,7 +31,7 @@ const View = (props: EpoType) => {
 						},
 					},
 					BaseButton: {
-						style: ({isSelected}: any) => {
+						style: ({ isSelected }: any) => {
 							return {
 								...buttonBaseStyle(props),
 								...buttonSizes(newProps, props, childrenText),

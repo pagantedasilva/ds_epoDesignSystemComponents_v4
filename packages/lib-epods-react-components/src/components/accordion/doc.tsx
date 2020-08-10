@@ -7,8 +7,8 @@ type PropsType = ISmartProps & withPermissionsProps;
 
 /**
  * Accordions display a list of high-level options that can expand/contract to reveal more detailed information.
- * 
- * Accessibility 
+ *
+ * Accessibility
  *    - tab, shift + tab - to switch between panels.
  *    - space or enter - when focus is on the accordion panel header it will toggle (expand or collapse) the currently focused panel.
  */
@@ -28,7 +28,7 @@ interface IPropTypes {
 	/**
 	 * An array of Panel components.
 	 */
-	children: ReactNode
+	children: ReactNode;
 	/**
 	 * Renders component in disabled state.
 	 */
@@ -38,7 +38,7 @@ interface IPropTypes {
 	 */
 	onChange?: Event;
 	/**
-	 * 
+	 *
 	 */
 	accordion?: boolean;
 	/**
