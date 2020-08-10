@@ -4,6 +4,7 @@ import View from './view';
 import { withPermissions } from '../../hoc/withPermissions';
 import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
+import { Toggle } from '../toggle';
 
 export const EpoTreeView = (props: ISmartProps) => {
 	const Label = styled('div', {
@@ -12,11 +13,43 @@ export const EpoTreeView = (props: ISmartProps) => {
 		paddingRight: '5px',
 	});
 	const extraLabel = (node: TreeNode) => {
+		let fontWeight = 'normal' as any;
+		switch (props.bold) {
+			case 0:
+				break;
+			case 1:
+				fontWeight = 'bold';
+				break;
+			case 2:
+				if (node.children) {
+					fontWeight = 'bold';
+				}
+				break;
+			default:
+				fontWeight = 'normal';
+				break;
+		}
 		return (
-			<Label>
-				<span style={{ flexGrow: 1 }}>{node.name}</span>
-				<span>{node.extraLabel}</span>
-			</Label>
+			<>
+				{props.checkbox ? (
+					<Toggle checkmarkType="checkbox" text="Checkbox" checked={node.checked}></Toggle>
+				) : null}
+				<Label
+					style={{
+						alignItems: 'center',
+						display: 'flex',
+						fontSize: 'var(--epods--font-size-p)',
+						fontFamily: 'var(--epods--font-secondary)',
+						color: 'var(--epods--color-brand-grey)',
+						height:
+							'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+					}}
+				>
+					<span>{node.leftLabel}</span>
+					<span style={{ flexGrow: 1, fontWeight: fontWeight }}>{node.name}</span>
+					<span style={{ alignItems: 'center', display: 'flex' }}>{node.rightLabel}</span>
+				</Label>
+			</>
 		);
 	};
 	const childrenFunction = (data: any): any => {

@@ -10,7 +10,23 @@ const View = (props: IDummyProps) => {
 
 	return (
 		<ThemeProvider theme={Theme}>
-			<TreeView data={data} onToggle={node => setData(prevData => toggleIsExpanded(prevData, node))} />
+			<TreeView
+				data={data}
+				onToggle={node => setData(prevData => toggleIsExpanded(prevData, node))}
+				overrides={{
+					TreeLabel: {
+						style: ({ $isSelected }: any) => {
+							return {
+								outline: $isSelected ? '2px var(--epods--color-focus) solid' : 'transparent solid',
+								backgroundColor: $isSelected
+									? 'var(--epods--color-signal-info-background)'
+									: 'transparent',
+								':hover': { backgroundColor: 'var(--epods--color-signal-info-background)' },
+							};
+						},
+					},
+				}}
+			/>
 		</ThemeProvider>
 	);
 };

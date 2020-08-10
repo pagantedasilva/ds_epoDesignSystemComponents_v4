@@ -5,6 +5,7 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-treeview-' });
 import { TreeView } from '../../..';
 import { Tag as EpoTag } from '../../..';
+import { Icon } from '../../..';
 
 export default {
 	title: 'TreeView',
@@ -15,7 +16,7 @@ const initialData: any[] = [
 	{
 		id: 1,
 		name: 'Projects',
-		extraLabel: (
+		rightLabel: (
 			<>
 				<EpoTag closeable={false} type="solid" numberRed>
 					5
@@ -23,16 +24,23 @@ const initialData: any[] = [
 				<span>100</span>
 			</>
 		),
+		leftLabel: (
+			<>
+				<Icon icon="apps"></Icon>
+			</>
+		),
 		isExpanded: true,
+		checked: true,
 		children: [
 			{
 				id: 2,
 				name: 'EPO',
+				checked: true,
 			},
 			{
 				id: 3,
 				name: 'Design System',
-				extraLabel: (
+				rightLabel: (
 					<>
 						<EpoTag closeable={false} type="solid" numberRed>
 							4
@@ -40,11 +48,19 @@ const initialData: any[] = [
 						<span>66</span>
 					</>
 				),
+				checked: true,
 			},
 			{
 				id: 4,
 				name: 'Project 3',
 				isExpanded: false,
+				leftLabel: (
+					<>
+						<EpoTag closeable={false} type="solid" numberRed>
+							3
+						</EpoTag>
+					</>
+				),
 				children: [
 					{
 						id: 5,
@@ -53,7 +69,7 @@ const initialData: any[] = [
 							{
 								id: 22,
 								name: 'project-3A-33.docx',
-								extraLabel: (
+								rightLabel: (
 									<>
 										<EpoTag closeable={false} type="solid" numberRed>
 											3
@@ -65,7 +81,7 @@ const initialData: any[] = [
 							{
 								id: 23,
 								name: 'project-3A-34.docx',
-								extraLabel: (
+								rightLabel: (
 									<>
 										<EpoTag closeable={false} type="solid" numberRed>
 											3
@@ -89,6 +105,13 @@ const initialData: any[] = [
 			{
 				id: 8,
 				name: 'project-4.docx',
+				leftLabel: (
+					<>
+						<EpoTag closeable={false} type="solid" numberRed>
+							8
+						</EpoTag>
+					</>
+				),
 			},
 			{
 				id: 9,
@@ -168,7 +191,7 @@ storiesOf('TreeView', module)
 	.add('TreeView base', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView data={initialData} />
+				<TreeView data={initialData} bold={2} checkbox />
 			</div>
 		</StyletronProvider>
 	));
