@@ -39,7 +39,14 @@ const content = [
 storiesOf('SideBar', module).add('SideBar Collapse Button', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
-			<EpoSidebar items={content} isExpanded collapseButton></EpoSidebar>
+			<EpoSidebar
+				items={content}
+				isExpanded
+				collapseButton
+				onExpand={(status: boolean) => {
+					alert(status);
+				}}
+			></EpoSidebar>
 		</div>
 	</StyletronProvider>
 ));

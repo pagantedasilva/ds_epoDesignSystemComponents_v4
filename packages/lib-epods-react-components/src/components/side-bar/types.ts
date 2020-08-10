@@ -61,6 +61,7 @@ interface ISharedOwnProps {
 	collapseButton?: boolean;
 	scrollable?: boolean;
 	itemSelected?: string;
+	onExpand?: (expand: boolean) => void;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy

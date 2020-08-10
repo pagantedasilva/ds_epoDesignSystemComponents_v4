@@ -38,9 +38,9 @@ export const TooltipBase: React.FC<ITooltip> = (props: ITooltip) => {
 };
 
 export const EpoTooltip: React.FC<ITooltip> = (props: ITooltip) => {
-	let { content, ...rest } = props;
+	const { content, ...rest } = props;
 	const pos = props.position ? props.position : 'auto';
-	content = () => {
+	const newContent = () => {
 		return (
 			<span>
 				{props.iconBefore && <Icon icon={props.iconBefore} />}
@@ -56,7 +56,7 @@ export const EpoTooltip: React.FC<ITooltip> = (props: ITooltip) => {
 				<StatefulTooltip
 					showArrow
 					placement={pos}
-					content={content}
+					content={newContent}
 					{...rest}
 					overrides={{
 						Inner: {

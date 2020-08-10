@@ -22,12 +22,17 @@ import { IDummyProps } from './types';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
-	const { itemSelected, isExpanded, widthExpanded, alignItems, collapseButton, ...rest } = props;
+	const { itemSelected, isExpanded, widthExpanded, alignItems, collapseButton, onExpand, ...rest } = props;
 	const [selected, setSelected] = React.useState(itemSelected);
 	const [collapsed, setCollapsed] = React.useState(isExpanded);
+	
+	const collapseHandler = (isExpanded: boolean | undefined) => {
+		setCollapsed(isExpanded);
+		onExpand && onExpand(isExpanded || false);
+	};
 
 	useEffect(() => {
-		setCollapsed(isExpanded);
+		collapseHandler(isExpanded);
 		setSelected(itemSelected);
 	}, [isExpanded, itemSelected]);
 
@@ -124,8 +129,8 @@ export const View = (props: EpoType) => {
 						<div style={sidebarFooter}>
 							<Item
 								style={sidebarItem}
-								onClick={() => setCollapsed(!collapsed)}
-								onKeyDown={(e: any) => e.key === 'Enter' && setCollapsed(!collapsed)}
+								onClick={() => collapseHandler(!collapsed)}
+								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
 								tabIndex={props.items && props.items.length + 1}
 							>
 								<Link
