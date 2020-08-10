@@ -38,7 +38,7 @@ interface IPropTypes {
 	 */
 	onChange?: Event;
 	/**
-	 *
+	 * If false many panels can be opened at the same time
 	 */
 	accordion?: boolean;
 	/**

@@ -4,7 +4,8 @@ import { Button } from '../button';
 import { Panel } from 'baseui/accordion';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../../hoc';
-import { panelContentStyles, panelPanelConatinerStyles, panelContentInsetStyles } from './styles';
+import { panelContentStyles, panelPanelConatinerStyles, panelContentInsetStyles, panelHeaderStyles } from './styles';
+import { StyletronComponent, styled } from 'styletron-react';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -13,12 +14,16 @@ export const ViewPanel = (props: EpoType & IOpenInterface) => {
 	const subChildren = props.engine ? props.children.props.children : props.children;
 
 	const panelToggleIconOverrides = (status: any) => {
+		const StyledIconOverrides: StyletronComponent<any> = styled('div', {
+			position: 'absolute', 
+			left: '8px'
+		});
 		return {
 			component: () => {
 				return (
-					<div style={{ position: 'absolute', left: '8px' }}>
+					<StyledIconOverrides>
 						<Icon icon={!status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'} for="button" />
-					</div>
+					</StyledIconOverrides>
 				);
 			},
 		};
@@ -47,15 +52,7 @@ export const ViewPanel = (props: EpoType & IOpenInterface) => {
 				/* initialState={props.expanded ? { expanded: true } : { expanded: false }} */
 				overrides={{
 					PanelContainer: panelPanelConatinerStyles,
-					Header: {
-						style: {
-							boxShadow: '0px 4px 6px -6px black',
-							justifyContent: 'start',
-							paddingLeft: '40px',
-							position: 'relative',
-							fontSize: 'var(--epods--font-size-h4)',
-						},
-					},
+					Header: panelHeaderStyles as object,
 					ToggleIcon: panelToggleIconOverrides(status),
 					Content: panelContentStyles(status),
 				}}

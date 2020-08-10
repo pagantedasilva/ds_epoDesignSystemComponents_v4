@@ -1,4 +1,6 @@
 import * as React from 'react';
+// TODO: all tests are commented, need to re-enable once we start working with the component and re-do the tests
+
 // import { shallow } from 'enzyme';
 
 // import { Provider as StyletronProvider } from 'styletron-react';

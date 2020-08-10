@@ -52,6 +52,7 @@ html, body {
 	font-feature-settings: 'liga';
   }
 
-  * {
-	  outline-color: var(--epods--color-focus) !important;
-  }
+/* TODO: tmp solution untill all components have thheir own implementation of the focus*/
+* {
+	outline-color: var(--epods--color-focus) !important;
+}

@@ -13,9 +13,8 @@ type EpoType = IDummyProps & withPermissionsProps;
  * Accodion
  */
 
-const EpoAccordion = (props: EpoType) => {
+const Accordion = (props: EpoType) => {
 	return <View {...props} />;
 };
 
-export const Accordion = EpoAccordion;
 export const StAccordion = withStyletron(Accordion);

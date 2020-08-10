@@ -1,33 +1,24 @@
 import { CheckboxProps } from 'baseui/checkbox';
 import { StandardEngine } from 'styletron-react';
-
-// export interface ISmartProps {
-// 	smartProp1: boolean;
-// }
+import { ReactNode } from 'react';
 
 export interface ISmartState {}
-
-// export interface IDummyProps {
-// 	dummyProp1: ISmartProps['smartProp1'];
-// 	dummyProp2: ISmartState['smartState1'];
-// 	dummyProp3: boolean;
-// }
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
 	literalType?: string;
 	disabled?: boolean;
-	checked?: boolean | any;
-	onChange?: (e?: any) => void;
+	checked?: boolean | any; // TODO: any for any reasson of compatibility
+	onChange?: (e?: Event) => void;
 	name?: string;
 	checkmarkType?: 'default' | 'toggle' | 'toggle_round' | undefined;
 	checkmarkIcon: string;
 	checkmarkIconActive: string;
 	// Added this props because of the Checkbox HOC
-	id?: any;
-	key?: any;
-	children: any;
+	id?: string;
+	key?: number;
+	children: ReactNode;
 }
 
 type ISharedExternalProps = CheckboxProps; // External libraries props shared between smart and dummy
@@ -63,88 +54,10 @@ interface IDummyOwnProps {
 		| 'm-s'
 		| 'm-m'
 		| 'm-l'
-		| 'm-xl'
-		| 'm-auto'
-		| 'mx-0'
-		| 'mx-xs'
-		| 'mx-s'
-		| 'mx-m'
-		| 'mx-l'
-		| 'mx-xl'
-		| 'mx-auto'
-		| 'my-0'
-		| 'my-xs'
-		| 'my-s'
-		| 'my-m'
-		| 'my-l'
-		| 'my-xl'
-		| 'my-auto'
-		| 'mt-0'
-		| 'mt-xs'
-		| 'mt-s'
-		| 'mt-m'
-		| 'mt-l'
-		| 'mt-xl'
-		| 'mt-auto'
-		| 'mr-0'
-		| 'mr-xs'
-		| 'mr-s'
-		| 'mr-m'
-		| 'mr-l'
-		| 'mr-xl'
-		| 'mr-auto'
-		| 'mb-0'
-		| 'mb-xs'
-		| 'mb-s'
-		| 'mb-m'
-		| 'mb-l'
-		| 'mb-xl'
-		| 'mb-auto'
-		| 'ml-0'
-		| 'ml-xs'
-		| 'ml-s'
-		| 'ml-m'
-		| 'ml-l'
-		| 'ml-xl'
-		| 'ml-auto'
-		| 'm-n-xs'
-		| 'm-n-s'
-		| 'm-n-m'
-		| 'm-n-l'
-		| 'm-n-xl'
-		| 'mx-n-xs'
-		| 'mx-n-s'
-		| 'mx-n-m'
-		| 'mx-n-l'
-		| 'mx-n-xl'
-		| 'my-n-xs'
-		| 'my-n-s'
-		| 'my-n-m'
-		| 'my-n-l'
-		| 'my-n-xl'
-		| 'mt-n-xs'
-		| 'mt-n-s'
-		| 'mt-n-m'
-		| 'mt-n-l'
-		| 'mt-n-xl'
-		| 'mr-n-xs'
-		| 'mr-n-s'
-		| 'mr-n-m'
-		| 'mr-n-l'
-		| 'mr-n-xl'
-		| 'mb-n-xs'
-		| 'mb-n-s'
-		| 'mb-n-m'
-		| 'mb-n-l'
-		| 'mb-n-xl'
-		| 'ml-n-xs'
-		| 'ml-n-s'
-		| 'ml-n-m'
-		| 'ml-n-l'
-		| 'ml-n-xl';
+		| 'm-xl';
 }
 
 // // Types for event handlings
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+	// e.g. onChangeHandler: SelectProps['onChange'];
 }
