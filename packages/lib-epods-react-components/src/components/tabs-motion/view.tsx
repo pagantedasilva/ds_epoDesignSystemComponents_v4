@@ -5,7 +5,6 @@ import { IDummyPropsLite } from './types';
 import { Theme } from '../../themes/epo/index';
 import { withPermissionsProps } from '../../hoc/withPermissions';
 import { Button } from '../../components/button';
-import './styles.css';
 
 type EpoType = IDummyPropsLite & withPermissionsProps;
 
@@ -14,7 +13,7 @@ const View = (props: EpoType) => {
 	console.log(activeKey);
 	return (
 		<ThemeProvider theme={Theme}>
-			<div className="epoFlex">
+			<div style={{ display: 'flex' }}>
 				{props?.orientation === 'vertical' ? null : (
 					<Button
 						onClick={() => {
@@ -84,6 +83,7 @@ const View = (props: EpoType) => {
 												color: $active
 													? 'var(--epods--color-primary)'
 													: 'var(--epods--color-black)',
+												':hover': { color: 'var(--epods--color-primary)' },
 												// maxWidth: '70px',
 												// whiteSpace: 'nowrap',
 												// overflow: 'hidden',
