@@ -5,7 +5,14 @@ import { IDummyProps } from './types';
 import { Theme } from '../../themes/epo/index';
 import { withPermissionsProps } from '../../hoc/withPermissions';
 import { Tab } from '../../components/tab-motion';
-import { tabHighlightStyles, tabBorderStyles, tabListStyles, IconContainerLeft, IconContainerRight, iconContainerButton } from './styles';
+import {
+	tabHighlightStyles,
+	tabBorderStyles,
+	tabListStyles,
+	IconContainerLeft,
+	IconContainerRight,
+	iconContainerButton,
+} from './styles';
 import { Icon } from '../icon';
 import './styles.scss';
 
@@ -15,26 +22,28 @@ const View = (props: EpoType) => {
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
 	const { orientation = 'horizontal', fill = 'default', initTab, ...rest } = props;
 
-	
 	useEffect(() => {
 		setActiveKey(initTab || 0);
 	}, []); // eslint-disable-line react-hooks/exhaustive-deps
 
 	return (
 		<ThemeProvider theme={Theme}>
-			<div style={{position: 'relative'}}>
-				{orientation === 'vertical' ? null : props.arrows && (
-					<IconContainerLeft>
-						<button style={iconContainerButton}
-							onClick={() => {
-								//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
-								setActiveKey(+activeKey === 0 ? activeKey : +activeKey - 1);
-							}}
-						>
-							<Icon icon="chevron_left" />
-						</button>
-					</IconContainerLeft>
-				)}
+			<div style={{ position: 'relative' }}>
+				{orientation === 'vertical'
+					? null
+					: props.arrows && (
+							<IconContainerLeft>
+								<button
+									style={iconContainerButton}
+									onClick={() => {
+										//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
+										setActiveKey(+activeKey === 0 ? activeKey : +activeKey - 1);
+									}}
+								>
+									<Icon icon="chevron_left" />
+								</button>
+							</IconContainerLeft>
+					  )}
 				<div>
 					<Tabs
 						activeKey={activeKey}
@@ -85,18 +94,21 @@ const View = (props: EpoType) => {
 					</Tabs>
 				</div>
 
-				{orientation === 'vertical' ? null : props.arrows && (
-					<IconContainerRight>
-						<button  style={iconContainerButton}
-							onClick={() => {
-								//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
-								setActiveKey(+activeKey + 1);
-							}}
-						>
-							<Icon icon="chevron_right" />
-						</button>
-					</IconContainerRight>
-				)}
+				{orientation === 'vertical'
+					? null
+					: props.arrows && (
+							<IconContainerRight>
+								<button
+									style={iconContainerButton}
+									onClick={() => {
+										//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
+										setActiveKey(+activeKey + 1);
+									}}
+								>
+									<Icon icon="chevron_right" />
+								</button>
+							</IconContainerRight>
+					  )}
 			</div>
 		</ThemeProvider>
 	);

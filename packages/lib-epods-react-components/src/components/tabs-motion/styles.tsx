@@ -26,7 +26,7 @@ export const tabBorderStyles = (props: any) => {
 		width: props?.orientation === 'vertical' ? '1px' : 'inherit',
 	};
 };
-export const tabListStyles = ({arrows}: any) => {
+export const tabListStyles = ({ arrows }: any) => {
 	return {
 		marginBottom: '0px',
 		marginLeft: arrows ? '40px' : '0px',
@@ -54,7 +54,7 @@ export const IconContainerLeft = styled('div', {
 	top: 0,
 	zIndex: 9,
 	':hover': { backgroundColor: 'var(--epods--color-background-btn-secondary-hover)' },
-	boxShadow: '18px 0px 8px -8px white'
+	boxShadow: '18px 0px 8px -8px white',
 });
 
 export const IconContainerRight = styled('div', {
@@ -68,12 +68,12 @@ export const IconContainerRight = styled('div', {
 	top: 0,
 	zIndex: 9,
 	':hover': { backgroundColor: 'var(--epods--color-background-btn-secondary-hover)' },
-	boxShadow: '-18px 0px 8px -8px white'
+	boxShadow: '-18px 0px 8px -8px white',
 });
 
-export const iconContainerButton =  {
-	background: 'transparent', 
-	display: 'block', 
+export const iconContainerButton = {
+	background: 'transparent',
+	display: 'block',
 	cursor: 'pointer',
-	borderWidth: 0
+	borderWidth: 0,
 };

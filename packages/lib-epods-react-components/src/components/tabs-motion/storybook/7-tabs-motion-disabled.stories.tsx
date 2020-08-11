@@ -12,27 +12,24 @@ export default {
 };
 
 export const Demo = () => {
-	return (
-		<Icon icon="search" />
-	);
+	return <Icon icon="search" />;
 };
 
 storiesOf('Tabs Motion', module)
-.addParameters({info: {disable: true}})
-.add('Tabs Motion disable', () => (
+	.addParameters({ info: { disable: true } })
+	.add('Tabs Motion disable', () => (
 		<StyletronProvider value={engine}>
 			<Tabs disabled>
 				<Tab title="001">Content 1</Tab>
-				<Tab title="002" >Content 2</Tab>
+				<Tab title="002">Content 2</Tab>
 				<Tab title="003">Content 3</Tab>
 				<Tab title="004">Content 4</Tab>
 				<Tab title="005">Content 5</Tab>
 			</Tabs>
-
-			<br /><br /><br />
+			<br />
+			<br />
+			<br />
 			<h2>Props:</h2>
 			&lt;Tabs disabled &gt;
-			
-
 		</StyletronProvider>
 	));

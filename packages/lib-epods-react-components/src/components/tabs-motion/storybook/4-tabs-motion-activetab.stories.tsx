@@ -11,8 +11,8 @@ export default {
 };
 
 storiesOf('Tabs Motion', module)
-.addParameters({info: {disable: true}})
-.add('Tabs Motion default active tab', () => (
+	.addParameters({ info: { disable: true } })
+	.add('Tabs Motion default active tab', () => (
 		<StyletronProvider value={engine}>
 			<Tabs initTab={2}>
 				<Tab title="001">Content 1</Tab>
@@ -20,11 +20,10 @@ storiesOf('Tabs Motion', module)
 				<Tab title="003">Content 3</Tab>
 				<Tab title="004">Content 4</Tab>
 			</Tabs>
-
-			<br /><br /><br />
+			<br />
+			<br />
+			<br />
 			<h2>Props:</h2>
 			&lt;Tabs initTab=2 /&gt;
-			
-
 		</StyletronProvider>
 	));

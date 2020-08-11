@@ -11,8 +11,8 @@ export default {
 };
 
 storiesOf('Tabs Motion', module)
-.addParameters({info: {disable: true}})
-.add('Tabs Motion fill', () => (
+	.addParameters({ info: { disable: true } })
+	.add('Tabs Motion fill', () => (
 		<StyletronProvider value={engine}>
 			<Tabs fill={'fixed'}>
 				<Tab title="001">Content 1</Tab>
@@ -20,11 +20,10 @@ storiesOf('Tabs Motion', module)
 				<Tab title="003">Content 3</Tab>
 				<Tab title="004">Content 4</Tab>
 			</Tabs>
-
-			<br /><br /><br />
+			<br />
+			<br />
+			<br />
 			<h2>Props:</h2>
 			&lt;Tabs fill=fixed /&gt;
-			
-
 		</StyletronProvider>
 	));

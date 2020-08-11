@@ -11,13 +11,13 @@ export default {
 };
 
 storiesOf('Tabs Motion', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocTabs],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocTabs],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (
 				<Tabs
@@ -41,9 +41,9 @@ storiesOf('Tabs Motion', module)
 				></Tabs>
 			);
 		};`,
-	},
-})
-.add('Tabs Motion JSON', () => (
+		},
+	})
+	.add('Tabs Motion JSON', () => (
 		<StyletronProvider value={engine}>
 			<Tabs
 				items={[

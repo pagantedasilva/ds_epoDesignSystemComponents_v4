@@ -11,10 +11,10 @@ export default {
 };
 
 storiesOf('Tabs Motion', module)
-.addParameters({info: {disable: true}})
-.add('Tabs Motion arrows', () => (
+	.addParameters({ info: { disable: true } })
+	.add('Tabs Motion arrows', () => (
 		<StyletronProvider value={engine}>
-			<div style={{width: '400px'}}>
+			<div style={{ width: '400px' }}>
 				<Tabs arrows>
 					<Tab title="001">Content 1</Tab>
 					<Tab title="002">Content 2</Tab>
@@ -36,10 +36,10 @@ storiesOf('Tabs Motion', module)
 					<Tab title="018">Content 18</Tab>
 				</Tabs>
 			</div>
-			<br /><br /><br />
+			<br />
+			<br />
+			<br />
 			<h2>Props:</h2>
 			&lt;Tabs arrows=true /&gt;
-			
-
 		</StyletronProvider>
 	));
