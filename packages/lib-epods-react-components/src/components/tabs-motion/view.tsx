@@ -84,12 +84,6 @@ const View = (props: EpoType) => {
 													? 'var(--epods--color-primary)'
 													: 'var(--epods--color-black)',
 												':hover': { color: 'var(--epods--color-primary)' },
-												// maxWidth: '70px',
-												// whiteSpace: 'nowrap',
-												// overflow: 'hidden',
-												// textOverflow: 'ellipsis',
-												// textAlign: 'left',
-												// justifyContent: 'end',
 											};
 										},
 									},
