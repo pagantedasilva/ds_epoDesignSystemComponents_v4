@@ -76,10 +76,10 @@ const ActionTemplate = ({rowData, column}: any) => {
 	};
 
 	const Container = styled('div', {
-		borderRadius:'4px',
-		marginTop: '8px', 
+		borderRadius:'var(--epods--border-radius)',
+		marginTop: 'var(--epods--space-inset-s)', 
 		position: 'absolute', 
-		right: '4px', 
+		right: 'var(--epods--space-inset-xs)', 
 		textAlign: 'left', 
 		width: '250px', 
 		zIndex: 9, 

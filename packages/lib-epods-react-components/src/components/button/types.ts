@@ -1,9 +1,5 @@
 import { StandardEngine } from 'styletron-react';
 import { ButtonProps } from 'baseui/button';
-export const TYPE = {
-	select: 'select',
-	search: 'search',
-};
 
 export const SIZE = {
 	default: 'default',
@@ -11,26 +7,13 @@ export const SIZE = {
 	large: 'large',
 };
 
-// export interface ISmartProps {
-// 	smartProp1: boolean;
-// }
-
-export interface ISmartState {}
-
-// export interface IDummyProps {
-// 	dummyProp1: ISmartProps['smartProp1'];
-// 	dummyProp2: ISmartState['smartState1'];
-// 	dummyProp3: boolean;
-// }
 
 // // Dummy and Smart shared props
 interface ISharedOwnProps {
 	theme?: string;
 	children?: any;
-	//onClick?: (e?: any) => void;
 	endEnhancer?: (e?: any) => void;
 	ariaLabel?: string;
-	// tooltip?: Record<string, any>;
 	isLoading?: boolean;
 	isSelected?: boolean;
 	disabled?: boolean;
@@ -40,11 +23,6 @@ interface ISharedOwnProps {
 	noMargin?: boolean;
 	noPadding?: boolean;
 	name?: string;
-	// Custom props shared between smart and dummy
-	// dossierCodesResult: string[];
-	// lastDossierCodesOpened: string[];
-	// onOpen: React.MouseEventHandler<HTMLButtonElement>;
-	// onSearchInputChanged: (dossierCode: string) => any;
 }
 
 type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy
@@ -53,6 +31,8 @@ type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
+
+export interface ISmartState {}
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 interface ISmartOwnProps {
@@ -80,87 +60,10 @@ interface IDummyOwnProps {
 		| 'm-m'
 		| 'm-l'
 		| 'm-xl'
-		| 'm-auto'
-		| 'mx-0'
-		| 'mx-xs'
-		| 'mx-s'
-		| 'mx-m'
-		| 'mx-l'
-		| 'mx-xl'
-		| 'mx-auto'
-		| 'my-0'
-		| 'my-xs'
-		| 'my-s'
-		| 'my-m'
-		| 'my-l'
-		| 'my-xl'
-		| 'my-auto'
-		| 'mt-0'
-		| 'mt-xs'
-		| 'mt-s'
-		| 'mt-m'
-		| 'mt-l'
-		| 'mt-xl'
-		| 'mt-auto'
-		| 'mr-0'
-		| 'mr-xs'
-		| 'mr-s'
-		| 'mr-m'
-		| 'mr-l'
-		| 'mr-xl'
-		| 'mr-auto'
-		| 'mb-0'
-		| 'mb-xs'
-		| 'mb-s'
-		| 'mb-m'
-		| 'mb-l'
-		| 'mb-xl'
-		| 'mb-auto'
-		| 'ml-0'
-		| 'ml-xs'
-		| 'ml-s'
-		| 'ml-m'
-		| 'ml-l'
-		| 'ml-xl'
-		| 'ml-auto'
-		| 'm-n-xs'
-		| 'm-n-s'
-		| 'm-n-m'
-		| 'm-n-l'
-		| 'm-n-xl'
-		| 'mx-n-xs'
-		| 'mx-n-s'
-		| 'mx-n-m'
-		| 'mx-n-l'
-		| 'mx-n-xl'
-		| 'my-n-xs'
-		| 'my-n-s'
-		| 'my-n-m'
-		| 'my-n-l'
-		| 'my-n-xl'
-		| 'mt-n-xs'
-		| 'mt-n-s'
-		| 'mt-n-m'
-		| 'mt-n-l'
-		| 'mt-n-xl'
-		| 'mr-n-xs'
-		| 'mr-n-s'
-		| 'mr-n-m'
-		| 'mr-n-l'
-		| 'mr-n-xl'
-		| 'mb-n-xs'
-		| 'mb-n-s'
-		| 'mb-n-m'
-		| 'mb-n-l'
-		| 'mb-n-xl'
-		| 'ml-n-xs'
-		| 'ml-n-s'
-		| 'ml-n-m'
-		| 'ml-n-l'
-		| 'ml-n-xl';
+		| 'm-auto';
 }
 
 // // Types for event handlings
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+	// e.g. onChangeHandler: SelectProps['onChange'];
 }
