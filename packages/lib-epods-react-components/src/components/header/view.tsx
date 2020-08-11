@@ -9,7 +9,9 @@ import {
 	StyledActionsSection,
 	StyledTitle,
 	StyledCenterSection,
+	StyledLeftSection,
 	Separator,
+	StyledCenterInternalSection,
 } from './styles';
 import { IDummyProps } from './types';
 import { SideBar } from '../side-bar';
@@ -41,19 +43,67 @@ export const View = (props: IDummyProps) => {
 					)}
 					<StyledTitle>{props.appName}</StyledTitle>
 				</StyledTitleSection>
-				<StyledCenterSection>{props.centerSection}</StyledCenterSection>
+				<StyledLeftSection>
+					<StyledCenterInternalSection>
+						<div style={{ height: '25px', display: 'block', width: '1px', margin: '0 8px' }}> </div>
+						{props.leftSection}
+					</StyledCenterInternalSection>
+				</StyledLeftSection>
+				{props.left2Section && (
+					<StyledLeftSection>
+						<StyledCenterInternalSection>
+							<div
+								style={{
+									borderLeft: '1px solid #c2c2c2',
+									height: '25px',
+									display: 'block',
+									width: '1px',
+									margin: '0 8px',
+								}}
+							>
+								{' '}
+							</div>
+							<div>{props.left2Section}</div>
+						</StyledCenterInternalSection>
+					</StyledLeftSection>
+				)}
+				{props.left3Section && (
+					<StyledLeftSection>
+						<StyledCenterInternalSection>
+							<div
+								style={{
+									borderLeft: '1px solid #c2c2c2',
+									height: '25px',
+									display: 'block',
+									width: '1px',
+									margin: '0 8px',
+								}}
+							>
+								{' '}
+							</div>
+							<div>{props.left3Section}</div>
+						</StyledCenterInternalSection>
+					</StyledLeftSection>
+				)}
+				<StyledCenterSection>
+					<StyledCenterInternalSection>{props.centerSection}</StyledCenterInternalSection>
+				</StyledCenterSection>
 				<StyledActionsSection>
-					{props.headerActions &&
-						props.headerActions.map((item: any, index: number) => (
-							<Button
-								key={index}
-								aria-label={item.icon}
-								theme="minimal small"
-								iconAfter={item.icon}
-								onClick={item.action}
-							></Button>
-						))}
-					{props.rightSection}
+					<StyledCenterInternalSection>
+						<div>
+							{props.headerActions &&
+								props.headerActions.map((item: any, index: number) => (
+									<Button
+										key={index}
+										aria-label={item.icon}
+										theme="minimal small"
+										iconAfter={item.icon}
+										onClick={item.action}
+									></Button>
+								))}
+						</div>
+						<div>{props.rightSection}</div>
+					</StyledCenterInternalSection>
 				</StyledActionsSection>
 				{props.isDrawer && (
 					<Drawer

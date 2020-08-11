@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Header } from '../../..';
+import { Header, Link } from '../../..';
 import { text, boolean, object } from '@storybook/addon-knobs';
 import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-header-' });
@@ -41,7 +41,7 @@ const users = [
 ];
 storiesOf('Header', module).add('Header', () => (
 	<StyletronProvider value={engine}>
-		<div style={{ border: '1px solid grey' }}>
+		<div>
 			<Header
 				appName={text('appName', 'EPO Product')}
 				headerActions={object('headerActions', actions)}
@@ -50,8 +50,11 @@ storiesOf('Header', module).add('Header', () => (
 				drawerItems={users}
 				isOpenDrawer={boolean('isOpenDrawer', false)}
 				drawerItemSelected={text('drawerItemSelected', 'events')}
-				// centerSection={<p>Menu</p>}
-				// rightSection={<p>Logout</p>}
+				leftSection={<Link>Menu</Link>}
+				left2Section={<Link>Menu</Link>}
+				left3Section={<Link>Menu</Link>}
+				centerSection={<Link>Menu</Link>}
+				rightSection={<Link>Logout</Link>}
 			/>
 		</div>
 	</StyletronProvider>

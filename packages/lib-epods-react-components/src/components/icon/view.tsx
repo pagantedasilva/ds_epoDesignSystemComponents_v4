@@ -7,7 +7,7 @@ export const Icon = (props: IIconSVG) => {
 	const styles = {
 		svg: {
 			display: 'inline-block',
-			verticalAlign: props.for == 'checkboxInset' ? '1px' : 'middle',
+			verticalAlign: props.for == 'checkboxInset' ? 'top' : 'middle',
 			transform: 'rotate(180deg) scaleX(-1)',
 			width: size,
 			height: size,

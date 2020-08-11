@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 
+import { useStyletron, ThemeProvider } from 'baseui';
 import { IDummyProps, ISmartState } from './types';
 import { DataTable } from 'primereact/datatable';
 import 'primeicons/primeicons.css';
@@ -8,8 +9,15 @@ import './styles-theme.scss';
 import './styles-custom.scss';
 
 const View = (props: IDummyProps) => {
-	const { value, ...rest } = props;
-	return <DataTable value={value || []} {...rest}></DataTable>;
+	const { value, stripped = false, greyHeader = false, ...rest } = props;
+	const [useCss] = useStyletron();
+	let tableStyles = greyHeader ? 'epods-datatable-gray ' : '';
+	tableStyles = stripped ? tableStyles + 'epods-datatable-striped' : tableStyles;
+	return (
+		<div className={tableStyles}>
+			<DataTable value={value || []} {...rest}></DataTable>
+		</div>
+	);
 };
 
 export default View;

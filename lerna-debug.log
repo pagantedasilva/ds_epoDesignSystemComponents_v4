@@ -1,24 +1,26 @@
-0 silly argv { _: [ 'run' ],
-0 silly argv   scope: '@epo/epods-react-components',
+0 silly argv {
+0 silly argv   _: [ 'run' ],
+0 silly argv   scope: '@epo/epods-react-components-alpha',
 0 silly argv   stream: true,
-0 silly argv   lernaVersion: '3.22.0',
+0 silly argv   lernaVersion: '3.22.1',
 0 silly argv   '$0': 'node_modules\\lerna\\cli.js',
-0 silly argv   script: 'storybook' }
-1 notice cli v3.22.0
-2 verbose rootPath C:\Users\dgrandea\web-apps\EPO\everis_repo\EPO_DS_UI_Libs
+0 silly argv   script: 'storybook'
+0 silly argv }
+1 notice cli v3.22.1
+2 verbose rootPath C:\Dev\epo-designsystem-components
 3 info versioning independent
-4 notice filter including "@epo/epods-react-components"
-5 info filter [ '@epo/epods-react-components' ]
+4 notice filter including "@epo/epods-react-components-alpha"
+5 info filter [ '@epo/epods-react-components-alpha' ]
 6 info Executing command in 1 package: "npm run storybook"
-7 silly npmRunScript.stream [ 'storybook', [], '@epo/epods-react-components' ]
-8 silly getExecOpts C:\Users\dgrandea\web-apps\EPO\everis_repo\EPO_DS_UI_Libs\packages\lib-epods-react-components undefined
+7 silly npmRunScript.stream [ 'storybook', [], '@epo/epods-react-components-alpha' ]
+8 silly getExecOpts C:\Dev\epo-designsystem-components\packages\lib-epods-react-components undefined
 9 error MaxBufferError: stderr maxBuffer exceeded
-9 error     at PassThrough.stream.on (C:\Users\dgrandea\web-apps\EPO\everis_repo\EPO_DS_UI_Libs\node_modules\get-stream\index.js:41:19)
-9 error     at PassThrough.emit (events.js:194:15)
-9 error     at addChunk (_stream_readable.js:284:12)
-9 error     at readableAddChunk (_stream_readable.js:261:13)
-9 error     at PassThrough.Readable.push (_stream_readable.js:220:10)
-9 error     at PassThrough.Transform.push (_stream_transform.js:151:32)
-9 error     at PassThrough.afterTransform (_stream_transform.js:92:10)
-9 error     at PassThrough._transform (_stream_passthrough.js:42:3)
-9 error     at PassThrough.Transform._read (_stream_transform.js:190:10)
+9 error     at PassThrough.<anonymous> (C:\Dev\epo-designsystem-components\node_modules\@lerna\child-process\node_modules\get-stream\index.js:41:19)
+9 error     at PassThrough.emit (events.js:228:7)
+9 error     at addChunk (_stream_readable.js:309:12)
+9 error     at readableAddChunk (_stream_readable.js:286:13)
+9 error     at PassThrough.Readable.push (_stream_readable.js:224:10)
+9 error     at PassThrough.Transform.push (_stream_transform.js:150:32)
+9 error     at PassThrough.afterTransform (_stream_transform.js:94:10)
+9 error     at PassThrough._transform (_stream_passthrough.js:44:3)
+9 error     at PassThrough.Transform._read (_stream_transform.js:189:10)

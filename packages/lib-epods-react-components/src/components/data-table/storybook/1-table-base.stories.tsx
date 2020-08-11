@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { DataTable, Column } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-table-' });
+export const engine = new Styletron({ prefix: 'epo-tabletree-' });
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
@@ -30,7 +30,24 @@ storiesOf('DataTable', module)
 	})
 	.add('DataTable base', () => (
 		<StyletronProvider value={engine}>
+			<h3>Base</h3>
 			<DataTable value={data}>
+				<Column field="vin" header="Vin" />
+				<Column field="year" header="Year" />
+				<Column field="brand" header="Brand" />
+				<Column field="color" header="Color" />
+			</DataTable>
+
+			<h3>Grey header</h3>
+			<DataTable value={data} greyHeader>
+				<Column field="vin" header="Vin" />
+				<Column field="year" header="Year" />
+				<Column field="brand" header="Brand" />
+				<Column field="color" header="Color" />
+			</DataTable>
+
+			<h3>stripped</h3>
+			<DataTable value={data} greyHeader stripped>
 				<Column field="vin" header="Vin" />
 				<Column field="year" header="Year" />
 				<Column field="brand" header="Brand" />

@@ -31,11 +31,11 @@ const View = (props: EpoType) => {
 						},
 					},
 					BaseButton: {
-						style: () => {
+						style: ({ isSelected }: any) => {
 							return {
 								...buttonBaseStyle(props),
 								...buttonSizes(newProps, props, childrenText),
-								...buttonKinds(newProps),
+								...buttonKinds(newProps, isSelected),
 								...shapes(props),
 								// ...overridesBaseButton
 							};

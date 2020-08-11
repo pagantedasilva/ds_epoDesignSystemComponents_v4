@@ -25,7 +25,7 @@ export const View = (props: EpoType) => {
 	const { itemSelected, isExpanded, widthExpanded, alignItems, collapseButton, onExpand, ...rest } = props;
 	const [selected, setSelected] = React.useState(itemSelected);
 	const [collapsed, setCollapsed] = React.useState(isExpanded);
-	
+
 	const collapseHandler = (isExpanded: boolean | undefined) => {
 		setCollapsed(isExpanded);
 		onExpand && onExpand(isExpanded || false);
@@ -122,6 +122,7 @@ export const View = (props: EpoType) => {
 								</Item>
 							),
 						)}
+					{props.children}
 				</div>
 				{collapseButton !== false && (
 					<>

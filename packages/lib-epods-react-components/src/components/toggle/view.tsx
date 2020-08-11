@@ -50,7 +50,12 @@ const CheckboxComponent = (props: EpoType) => {
 					},
 					Input: {
 						style: () => {
-							return { cursor: 'pointer' };
+							return {
+								cursor: 'pointer',
+								height: '18px',
+								width: '18px',
+								margin: 'calc(calc(var(--epods--line-height-h2) - 18px) / 2) 0',
+							};
 						},
 					},
 					ToggleInner: {

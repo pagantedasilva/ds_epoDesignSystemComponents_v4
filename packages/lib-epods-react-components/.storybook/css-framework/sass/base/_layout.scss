@@ -93,7 +93,7 @@ ol li {
     list-style-position: inside;
 }
 
-em, i:not(.material-icons) {
+em, i:not(.material-icons):not(.pi) {
     font-style: oblique;
 }
 

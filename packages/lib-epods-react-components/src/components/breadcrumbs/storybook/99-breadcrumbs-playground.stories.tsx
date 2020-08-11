@@ -7,7 +7,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 
 import { text } from '@storybook/addon-knobs';
 
-import { engine } from './1-breadcrumbs-base.stories';
+import { engine } from './0-breadcrumbs-info.stories';
 
 export default {
 	title: 'Breadcrumbs',
@@ -38,7 +38,7 @@ const values = [
 // let expanded = false;
 storiesOf('Breadcrumbs', module)
 	.addParameters({
-		info: { disable: false, propTables: [EpoBreadcrumbs], inline: true },
+		info: { disable: false, propTables: [], inline: true },
 	})
 	.add('Breadcrumb Playground', () => (
 		<StyletronProvider value={engine}>

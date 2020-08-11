@@ -56,3 +56,20 @@ button.p-row-toggler.p-link {
     background: transparent;
     color: #333;
 }
+
+input.p-inputtext.p-column-filter {
+    height: calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s));
+    border: 1px solid rgb(173, 173, 173);
+    border-radius: 4px;
+    padding: var(--epods--space-inset-s);
+}
+
+input.p-inputtext.p-column-filter:focus {
+    box-shadow: 0 0 0 1px #71A9EF inset;
+    border-color: #71A9EF;
+    outline: none;
+}
+
+input.p-inputtext.p-column-filter:hover {
+    background: rgb(242, 242, 242);
+}

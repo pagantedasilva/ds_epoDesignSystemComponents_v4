@@ -1,0 +1,15 @@
+head, body, #root {
+    height: 100vh !important;
+    overflow: hidden;
+    margin: 0em;
+    padding: 0em;
+}
+
+* {
+    outline-color: var(--epods--color-focus) !important;
+    outline-width: 2px !important;
+}
+
+.epo-row {
+    width: 100%;
+}
