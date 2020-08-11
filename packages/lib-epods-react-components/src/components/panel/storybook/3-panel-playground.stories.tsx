@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Panel as EpoPanel, DecoupledPanel as EpoDecoupledPanel, Icon } from '../../..';
+import { Panel as EpoPanel, DropdownPanel, Icon } from '../../..';
 import { withKnobs, text, boolean, number } from '@storybook/addon-knobs';
 import { engine } from './0-textarea-info.stories';
 
@@ -12,7 +12,7 @@ export default {
 
 storiesOf('Panel', module)
 	.addParameters({
-		info: { disable: false, propTables: [EpoPanel, EpoDecoupledPanel], inline: true },
+		info: { disable: false, propTables: [EpoPanel], inline: true },
 	})
 	.add('Panel Playground', () => (
 		<StyletronProvider value={engine}>
@@ -27,17 +27,6 @@ storiesOf('Panel', module)
 				>
 					{text('Panel content', 'Panel content')}
 				</EpoPanel>
-				<hr />
-				<EpoDecoupledPanel
-					expanded
-					allowed={boolean('allowed', false)}
-					displayMode={number('mode', 0)}
-					denied={<Icon icon="warning" />}
-					action={'Action'}
-					onAction={(e: any) => alert('action' + e)}
-				>
-					{text('Decoupled content', 'Decoupled Panel content')}
-				</EpoDecoupledPanel>
 			</div>
 		</StyletronProvider>
 	));

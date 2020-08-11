@@ -46,14 +46,7 @@ export interface IDummyOwnProps {
 	engine?: StandardEngine;
 	theme?: string;
 	fit?: 'full-height' | 'full-width';
-	space?:
-		| 'm-0'
-		| 'm-xs'
-		| 'm-s'
-		| 'm-m'
-		| 'm-l'
-		| 'm-xl'
-		| 'm-auto';
+	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
 }
 
 // // Types for event handlings

@@ -30,7 +30,6 @@ export const panelPanelConatinerStyles = {
 	},
 };
 
-
 export const panelHeaderStyles = {
 	style: {
 		boxShadow: '0px 4px 6px -6px black',
@@ -39,4 +38,4 @@ export const panelHeaderStyles = {
 		position: 'relative',
 		fontSize: 'var(--epods--font-size-h4)',
 	},
-}
+};

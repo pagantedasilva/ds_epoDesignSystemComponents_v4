@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { DecoupledPanel } from '../';
+import { DropdownPanel } from '../';
 import { Button } from '../../button';
 
 export const Demo = () => {
@@ -13,7 +13,7 @@ export const Demo = () => {
 		<div>
 			<Button onclick={(e: Event) => handleClick(e)}>Trigger element</Button>
 			<div style={{ width: '400px', marginTop: '25px' }}>
-				<DecoupledPanel expanded={expanded}>Panel content</DecoupledPanel>
+				<DropdownPanel expanded={expanded}>Panel content</DropdownPanel>
 			</div>
 		</div>
 	);

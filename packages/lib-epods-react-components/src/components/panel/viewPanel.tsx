@@ -11,12 +11,13 @@ type EpoType = IDummyProps & withPermissionsProps;
 
 export const ViewPanel = (props: EpoType & IOpenInterface) => {
 	// This is because of convertion to web components
-	const subChildren = props.engine ? props.children.props.children : props.children;
+	const webComponentsChildren = { ...props } as any;
+	const subChildren = props.engine ? webComponentsChildren.children.props.children : props.children;
 
 	const panelToggleIconOverrides = (status: any) => {
 		const StyledIconOverrides: StyletronComponent<any> = styled('div', {
-			position: 'absolute', 
-			left: '8px'
+			position: 'absolute',
+			left: '8px',
 		});
 		return {
 			component: () => {

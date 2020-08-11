@@ -10,8 +10,8 @@ type EpoType = ISmartProps;
 export const EpoButton = (props: EpoType) => {
 	const { onClick, ...rest } = props;
 
-	const onClickHandler = (event: React.FormEvent<HTMLInputElement>) => {
-		if (onClick) onClick(event);
+	const onClickHandler = (event: Event) => {
+		if (onClick) onClick(event as any);
 	};
 
 	return <View {...rest} onClick={(event: any) => onClickHandler(event)} />;

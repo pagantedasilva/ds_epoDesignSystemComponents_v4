@@ -7,6 +7,7 @@ import 'primeicons/primeicons.css';
 import './styles.scss';
 import './styles-theme.scss';
 import './styles-custom.scss';
+import './styles-subcomponents.scss';
 
 const View = (props: IDummyProps) => {
 	const { value, stripped = false, greyHeader = false, ...rest } = props;

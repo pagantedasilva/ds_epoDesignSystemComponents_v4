@@ -27,7 +27,7 @@ export interface ISmartState {}
 interface ISharedOwnProps {
 	theme?: string;
 	children?: any;
-	onClick?: (e?: any) => void;
+	//onClick?: (e?: any) => void;
 	endEnhancer?: (e?: any) => void;
 	ariaLabel?: string;
 	// tooltip?: Record<string, any>;

@@ -26,7 +26,7 @@ export interface ISmartState {}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	items: { content: string; value: string; title: string; allowed: boolean }[];
+	items: { content: string; value: string; title: string; allowed?: boolean }[];
 	// Custom props shared between smart and dummy
 	// dossierCodesResult: string[];
 	// lastDossierCodesOpened: string[];
