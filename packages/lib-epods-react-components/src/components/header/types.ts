@@ -29,6 +29,9 @@ export interface ISharedOwnProps {
 	drawerTitle?: string;
 	drawerItems?: IItem[] | undefined;
 	headerActions?: ActionType[] | undefined;
+	leftSection?: ReactNode;
+	left2Section?: ReactNode;
+	left3Section?: ReactNode;
 	centerSection?: ReactNode;
 	rightSection?: ReactNode;
 	isOpenDrawer?: boolean;

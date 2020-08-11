@@ -3,8 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Panel as EpoPanel } from '../../..';
 import { withKnobs } from '@storybook/addon-knobs';
-import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-panel-' });
+import { engine } from './0-textarea-info.stories';
 
 export default {
 	title: 'Panel',
@@ -14,7 +13,16 @@ export default {
 storiesOf('Panel', module).add('Panel Base', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
-			<EpoPanel title="Title">Panel content</EpoPanel>
+			<EpoPanel
+				disabled={false}
+				key="1"
+				onChange={(e: any) => console.log('onChange', e)}
+				onClick={(e: any) => console.log('onClick', e)}
+				onKeyDown={(e: any) => console.log('onKeyDown', e)}
+				title={'Demo'}
+			>
+				Panel content
+			</EpoPanel>
 		</div>
 	</StyletronProvider>
 ));

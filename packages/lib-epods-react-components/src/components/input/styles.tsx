@@ -35,7 +35,10 @@ export const inputBaseStyle = (props: any) => {
 export const inputBackStyle = {
 	//color: "rgba(19, 46, 65, 0.61)",
 	backgroundColor: 'transparent', // 'transparent',
-	borderWidth: '0px',
+	borderTopWidth: '0px',
+	borderBottomWidth: '0px',
+	borderLeftWidth: '0px',
+	borderRighttWidth: '0px',
 	fontSize: 'var(--epods--font-size-p)',
 	fontColor: 'var(--epods--color-progress-steps)',
 	color: 'var(--epods--color-progress-steps)',

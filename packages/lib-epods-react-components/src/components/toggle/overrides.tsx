@@ -6,19 +6,19 @@ export const checkboxOverride = (_props: any, useCss: any) => {
 	if (_props.checkmarkIcon) {
 		return {
 			Checkmark: () => (
-				<span style={{ padding: '4px 8px' }}>
+				<div>
 					<Icon
 						color={_props.checked ? _props.checkmarkIconActive || 'black' : 'gray'}
 						icon={_props.checkmarkIcon}
 					/>
-				</span>
+				</div>
 			),
 		};
 	}
 
 	return {
 		Checkmark: () => (
-			<span
+			<div
 				className={useCss({
 					border: 'none',
 					backgroundColor: _props.disabled
@@ -30,6 +30,8 @@ export const checkboxOverride = (_props: any, useCss: any) => {
 						: 'var(--epods--radiobutton-background)',
 					width: '18px',
 					height: '18px',
+					minWidth: '18px',
+					minHeight: '18px',
 					borderRadius: '4px',
 					// display: 'inline-table',
 					margin: 'calc(calc(var(--epods--line-height-h2) - 18px) / 2) 0',
@@ -40,15 +42,15 @@ export const checkboxOverride = (_props: any, useCss: any) => {
 				{_props.checked && (
 					<Icon
 						for="checkboxInset"
-						size="17px"
+						size="18px"
 						color={_props.disabled ? 'var(--epods--color-brand-grey)' : 'white'}
 						icon={'check'}
 					/>
 				)}
 				{!_props.checked && _props.isIndeterminate && !_props.disabled && (
-					<Icon for="checkboxInset" size="17px" color={'white'} icon={'remove'} />
+					<Icon for="checkboxInset" size="18px" color={'white'} icon={'remove'} />
 				)}
-			</span>
+			</div>
 		),
 	};
 };

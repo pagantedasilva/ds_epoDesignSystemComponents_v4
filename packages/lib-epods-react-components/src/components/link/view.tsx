@@ -31,9 +31,9 @@ const View = (props: EpoType) => {
 								tabIndex={0}
 								onClick={''}
 							>
-								{props.iconBefore && <Icon icon={props.iconBefore} />}
+								{props.iconBefore && <Icon icon={props.iconBefore} color="var(--epods--color-link)" />}
 								{props.label ? props.label : props.children}
-								{props.iconAfter && <Icon icon={props.iconAfter} />}
+								{props.iconAfter && <Icon icon={props.iconAfter} color="var(--epods--color-link)" />}
 							</LinkBW>
 						))}
 					{props.tooltip &&
@@ -50,9 +50,13 @@ const View = (props: EpoType) => {
 									tabIndex={0}
 									onClick={''}
 								>
-									{props.iconBefore && <Icon icon={props.iconBefore} />}
+									{props.iconBefore && (
+										<Icon icon={props.iconBefore} color="var(--epods--color-link)" />
+									)}
 									{props.label ? props.label : props.children}
-									{props.iconAfter && <Icon icon={props.iconAfter} />}
+									{props.iconAfter && (
+										<Icon icon={props.iconAfter} color="var(--epods--color-link)" />
+									)}
 								</LinkBW>
 							</Tooltip>
 						))}
@@ -74,9 +78,9 @@ const View = (props: EpoType) => {
 								tabIndex={0}
 								onClick={props.onClick}
 							>
-								{props.iconBefore && <Icon icon={props.iconBefore} />}
+								{props.iconBefore && <Icon icon={props.iconBefore} color="var(--epods--color-link)" />}
 								{props.label ? props.label : props.children}
-								{props.iconAfter && <Icon icon={props.iconAfter} />}
+								{props.iconAfter && <Icon icon={props.iconAfter} color="var(--epods--color-link)" />}
 							</LinkBW>
 						))}
 					{props.tooltip &&
@@ -93,9 +97,13 @@ const View = (props: EpoType) => {
 									tabIndex={0}
 									onClick={props.onClick}
 								>
-									{props.iconBefore && <Icon icon={props.iconBefore} />}
+									{props.iconBefore && (
+										<Icon icon={props.iconBefore} color="var(--epods--color-link)" />
+									)}
 									{props.label ? props.label : props.children}
-									{props.iconAfter && <Icon icon={props.iconAfter} />}
+									{props.iconAfter && (
+										<Icon icon={props.iconAfter} color="var(--epods--color-link)" />
+									)}
 								</LinkBW>
 							</Tooltip>
 						))}

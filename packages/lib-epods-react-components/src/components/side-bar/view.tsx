@@ -122,6 +122,7 @@ export const View = (props: EpoType) => {
 								</Item>
 							),
 						)}
+					{props.children}
 				</div>
 				{collapseButton !== false && (
 					<>

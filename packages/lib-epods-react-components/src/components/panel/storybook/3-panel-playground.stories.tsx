@@ -3,8 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Panel as EpoPanel, DecoupledPanel as EpoDecoupledPanel, Icon } from '../../..';
 import { withKnobs, text, boolean, number } from '@storybook/addon-knobs';
-
-import { engine } from './1-panel-base.stories';
+import { engine } from './0-textarea-info.stories';
 
 export default {
 	title: 'Panel',
