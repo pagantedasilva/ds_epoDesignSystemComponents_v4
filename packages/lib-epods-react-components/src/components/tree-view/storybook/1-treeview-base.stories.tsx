@@ -15,14 +15,6 @@ const initialData: any[] = [
 	{
 		id: 1,
 		name: 'Projects',
-		extraLabel: (
-			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					5
-				</EpoTag>
-				<span>100</span>
-			</>
-		),
 		isExpanded: true,
 		children: [
 			{
@@ -32,14 +24,6 @@ const initialData: any[] = [
 			{
 				id: 3,
 				name: 'Design System',
-				extraLabel: (
-					<>
-						<EpoTag closeable={false} type="solid" numberRed>
-							4
-						</EpoTag>
-						<span>66</span>
-					</>
-				),
 			},
 			{
 				id: 4,
@@ -53,26 +37,10 @@ const initialData: any[] = [
 							{
 								id: 22,
 								name: 'project-3A-33.docx',
-								extraLabel: (
-									<>
-										<EpoTag closeable={false} type="solid" numberRed>
-											3
-										</EpoTag>
-										<span>33000</span>
-									</>
-								),
 							},
 							{
 								id: 23,
 								name: 'project-3A-34.docx',
-								extraLabel: (
-									<>
-										<EpoTag closeable={false} type="solid" numberRed>
-											3
-										</EpoTag>
-										<span>34</span>
-									</>
-								),
 							},
 						],
 					},

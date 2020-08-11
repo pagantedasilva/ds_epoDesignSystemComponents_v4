@@ -1,0 +1,54 @@
+import React, { Component, ReactNode } from 'react';
+import { ISmartProps, ISmartState } from './types';
+import { withPermissionsProps } from '../../hoc/withPermissions';
+
+type PropsType = ISmartProps & withPermissionsProps;
+/**
+ * Tabs are a navigational element that allows users to easily move between groups of related content.
+ */
+export class DocTabs extends Component<IPropTypes, ISmartState> {
+	static defaultProps = {
+		orientation: 'horizontal',
+		fill: 'fixed',
+	};
+	render() {
+		return <></>;
+	}
+}
+
+interface IPropTypes {
+	/**
+	 * Activate tabs when they receive focus.
+	 */
+	activateOnFocus: boolean;
+	/**
+	 * Key of the the tab to be selected.
+	 */
+	activeKey: string;
+	/**
+	 * An array of Tab components.
+	 */
+	children: ReactNode;
+	/**
+	 * Disable all non-active tabs.
+	 */
+	disabled: boolean;
+	/**
+	 * Determines how Tabs fill the TabList.
+	 */
+	fill: 'fixed' | 'intrinsic';
+	/**
+	 * Change handler that is called every time a new tab is selected.
+	 */
+	onChange: (e: Event) => void;
+	/**
+	 * The orientation of the tab component.
+	 */
+	orientation: 'vertical' | 'horizontal';
+	/**
+	 * Renders all tab content for SEO purposes regardless of tab active state.
+	 */
+	renderAll: boolean;
+}
+
+export default DocTabs;
