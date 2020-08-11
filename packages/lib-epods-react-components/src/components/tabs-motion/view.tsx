@@ -1,36 +1,41 @@
-import React from 'react';
-import { Tabs, Tab } from 'baseui/tabs-motion';
+import React, { useEffect } from 'react';
+import { Tabs } from 'baseui/tabs-motion';
 import { ThemeProvider } from 'baseui';
-import { IDummyPropsLite } from './types';
+import { IDummyProps } from './types';
 import { Theme } from '../../themes/epo/index';
 import { withPermissionsProps } from '../../hoc/withPermissions';
-import { Button } from '../../components/button';
-import { tabHighlightStyles, tabBorderStyles, tabListStyles, tabStyles } from './styles';
+import { Tab } from '../../components/tab-motion';
+import { tabHighlightStyles, tabBorderStyles, tabListStyles, IconContainerLeft, IconContainerRight, iconContainerButton } from './styles';
+import { Icon } from '../icon';
+import './styles.scss';
 
-type EpoType = IDummyPropsLite & withPermissionsProps;
+type EpoType = IDummyProps & withPermissionsProps;
 
 const View = (props: EpoType) => {
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
-	console.log(activeKey);
+	const { orientation = 'horizontal', fill = 'default', initTab, ...rest } = props;
 
-	const { orientation = 'horizontal', fill = 'default', ...rest } = props;
+	
+	useEffect(() => {
+		setActiveKey(initTab || 0);
+	}, []); // eslint-disable-line react-hooks/exhaustive-deps
 
 	return (
 		<ThemeProvider theme={Theme}>
-			<div style={{ display: 'flex' }}>
-				{/* TODO: Arrow Button*/}
-				{/* {orientation === 'vertical' ? null : (
-					<div>
-						<Button
+			<div style={{position: 'relative'}}>
+				{orientation === 'vertical' ? null : props.arrows && (
+					<IconContainerLeft>
+						<button style={iconContainerButton}
 							onClick={() => {
-								setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
+								//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
+								setActiveKey(+activeKey === 0 ? activeKey : +activeKey - 1);
 							}}
-							iconBefore="chevron_left"
-							theme="tertiary large"
-						></Button>
-					</div>
-				)} */}
-				<div style={{ flex: '1 1 auto', overflow: 'hidden' }}>
+						>
+							<Icon icon="chevron_left" />
+						</button>
+					</IconContainerLeft>
+				)}
+				<div>
 					<Tabs
 						activeKey={activeKey}
 						onChange={({ activeKey }) => setActiveKey(activeKey)}
@@ -38,6 +43,11 @@ const View = (props: EpoType) => {
 						fill={fill}
 						{...rest}
 						overrides={{
+							Root: {
+								style: () => {
+									return {};
+								},
+							},
 							TabBorder: {
 								style: () => {
 									return {
@@ -55,47 +65,38 @@ const View = (props: EpoType) => {
 							TabList: {
 								style: () => {
 									return {
-										...tabListStyles(),
+										...tabListStyles(props),
 									};
 								},
 							},
 						}}
 					>
-						{props.items.map((item, index) => {
-							const $active = index == activeKey;
+						{props.items &&
+							props.items.map((item, index) => {
+								const $active = index == activeKey;
 
-							return (
-								<Tab
-									key={item.value}
-									title={item.title}
-									overrides={{
-										Tab: {
-											style: () => {
-												return {
-													...tabStyles($active),
-												};
-											},
-										},
-									}}
-								>
-									{item.allowed ? item.content : null}
-								</Tab>
-							);
-						})}
+								return (
+									<Tab key={item.value} title={item.title}>
+										{item.allowed === false ? null : item.content}
+									</Tab>
+								);
+							})}
+						{!props.items && props.children}
 					</Tabs>
 				</div>
-				{/* TODO: Arrow Button*/}
-				{/* {orientation === 'vertical' ? null : (
-					<div>
-						<Button
+
+				{orientation === 'vertical' ? null : props.arrows && (
+					<IconContainerRight>
+						<button  style={iconContainerButton}
 							onClick={() => {
-								setActiveKey(+activeKey === props.items.length - 1 ? 0 : +activeKey + 1);
+								//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
+								setActiveKey(+activeKey + 1);
 							}}
-							iconBefore="chevron_right"
-							theme="tertiary large"
-						></Button>
-					</div>
-				)} */}
+						>
+							<Icon icon="chevron_right" />
+						</button>
+					</IconContainerRight>
+				)}
 			</div>
 		</ThemeProvider>
 	);

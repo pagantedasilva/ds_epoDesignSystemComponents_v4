@@ -43,7 +43,7 @@ export * from './table/index';
 export * from './data-table/index';
 export * from './table-styled/index';
 export * from './textarea/index';
-export * from './tabs/index';
+export * from './tabs-motion/index';
 export * from './item/index';
 export * from './item/doc';
 export * from './list/index';

@@ -8,7 +8,7 @@ import { withPermissionsProps } from '../../hoc/withPermissions';
 type EpoType = ISmartProps & withPermissionsProps;
 
 export const EpoTabs = (props: EpoType) => {
-	return <View {...props} />;
+	return <View {...props}></View>;
 };
 
 export const Tabs = EpoTabs;
