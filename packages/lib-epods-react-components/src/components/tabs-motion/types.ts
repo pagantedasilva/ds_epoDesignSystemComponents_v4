@@ -32,6 +32,7 @@ export interface ISmartPropsLite extends Omit<ISmartProps, 'children'> {}
 
 export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
+	children?: any;
 }
 
 export interface ISmartOwnStateToDummyProps {
