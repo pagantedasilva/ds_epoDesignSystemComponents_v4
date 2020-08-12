@@ -54,7 +54,6 @@ export const IconContainerLeft = styled('div', {
 	top: 0,
 	zIndex: 9,
 	':hover': { backgroundColor: 'var(--epods--color-background-btn-secondary-hover)' },
-	boxShadow: '18px 0px 8px -8px var(--epods--color-white)',
 });
 
 export const IconContainerRight = styled('div', {
@@ -68,7 +67,6 @@ export const IconContainerRight = styled('div', {
 	top: 0,
 	zIndex: 9,
 	':hover': { backgroundColor: 'var(--epods--color-background-btn-secondary-hover)' },
-	boxShadow: '-18px 0px 8px -8px var(--epods--color-white)',
 });
 
 export const iconContainerButton = {
