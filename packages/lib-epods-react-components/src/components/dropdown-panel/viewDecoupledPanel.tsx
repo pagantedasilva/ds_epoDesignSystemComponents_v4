@@ -14,20 +14,12 @@ type EpoDType = IDummyProps & withPermissionsProps;
 
 export const EpoDecoupledPanel = (props: EpoDType & withPermissionsProps) => {
 	// This is because of convertion to web components
-	const subChildren = props.engine ? props.children.props.children : props.children;
-
-	const toggleIconOverrides = {
-		component: () => {
-			return (
-				<div style={{ position: 'absolute', left: '12px' }}>
-					<Icon icon={props.expanded ? 'keyboard_arrow_right' : 'keyboard_arrow_down'} for="button" />
-				</div>
-			);
-		},
-	};
+	// TODO: review if it is still neccessary for web components
+	// const subChildren = props.engine ? props.children.props.children : props.children;
+	const subChildren = props.children;
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { allowed, displayMode, denied, ...rest } = props;
+	const { allowed = true, displayMode = 0, denied = undefined, ...rest } = props;
 
 	return (
 		<>
@@ -41,7 +33,6 @@ export const EpoDecoupledPanel = (props: EpoDType & withPermissionsProps) => {
 								: decoupledPanelPanelContainerStyles,
 						},
 						Header: { style: { display: 'none' } },
-						ToggleIcon: toggleIconOverrides,
 						Content: decoupledPanelContentStyles(props),
 					}}
 				>

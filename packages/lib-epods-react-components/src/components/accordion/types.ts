@@ -42,13 +42,7 @@ export interface IDummyOwnProps {
 	engine?: StandardEngine;
 	theme?: string;
 	fit?: 'full-height' | 'full-width';
-	space?:
-		| 'm-0'
-		| 'm-xs'
-		| 'm-s'
-		| 'm-m'
-		| 'm-l'
-		| 'm-xl';
+	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl';
 }
 
 // // Types for event handlings

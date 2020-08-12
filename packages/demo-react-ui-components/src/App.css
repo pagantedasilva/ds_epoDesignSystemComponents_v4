@@ -13,3 +13,7 @@ head, body, #root {
 .epo-row {
     width: 100%;
 }
+
+.p-hidden-accessible {
+    opacity: 0;
+}

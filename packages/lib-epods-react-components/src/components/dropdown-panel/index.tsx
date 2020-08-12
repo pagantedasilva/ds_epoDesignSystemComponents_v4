@@ -13,9 +13,9 @@ type EpoType = IDummyProps & withPermissionsProps;
  * Decoupled Panel
  */
 
-const EpoDecoupledPanel = (props: EpoType) => {
+const EpoDropdownPanel = (props: EpoType) => {
 	return <EpoDecoupledPanelView {...props} />;
 };
 
-export const DecoupledPanel = EpoDecoupledPanel;
-export const StDecoupledPanel = withStyletron(DecoupledPanel);
+export const DropdownPanel = EpoDropdownPanel;
+export const StDropdownPanel = withStyletron(DropdownPanel);
