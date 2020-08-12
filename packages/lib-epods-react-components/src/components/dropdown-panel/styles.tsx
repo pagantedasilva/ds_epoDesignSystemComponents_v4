@@ -56,7 +56,7 @@ export const decoupledPanelPanelContainerCoverStyles = () => {
 export const decoupledPanelContentStyles = (props: any) => {
 	return {
 		style: {
-			backgroundColor: '#ffffff',
+			backgroundColor: 'var(--epods--color-white)',
 			fontFamily: 'var(--epods--font-secondary)',
 			fontSize: 'var(--epods--font-size-p)',
 			paddingTop: props.expanded ? 'var(--epods--space-inset-m)' : '0',

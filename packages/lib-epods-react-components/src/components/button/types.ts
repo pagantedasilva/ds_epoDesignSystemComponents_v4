@@ -10,8 +10,8 @@ export const SIZE = {
 // // Dummy and Smart shared props
 interface ISharedOwnProps {
 	theme?: string;
-	children?: any;
-	endEnhancer?: (e?: any) => void;
+	children?: React.ReactNode;
+	endEnhancer?: (e?: Event) => void;
 	ariaLabel?: string;
 	isLoading?: boolean;
 	isSelected?: boolean;

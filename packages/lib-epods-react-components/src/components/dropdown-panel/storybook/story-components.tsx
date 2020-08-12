@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { DropdownPanel } from '../';
+import React, { useState } from 'react';
+import { DropdownPanel } from '../index';
 import { Button } from '../../button';
 
 export const Demo = () => {
