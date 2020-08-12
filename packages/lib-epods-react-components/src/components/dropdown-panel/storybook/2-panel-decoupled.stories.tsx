@@ -1,7 +1,6 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { DecoupledPanel as EpoDecoupledPanel, Button } from '../../..';
 import { withKnobs } from '@storybook/addon-knobs';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import DocPanel from '../doc';

@@ -1,8 +1,12 @@
-.p-component, .p-component * {
+.p-component, .p-component *:not(h1):not(h2):not(h3):not(h4) {
+    font-size: var(--epods--font-size-p);
+}
+
+.p-component, .p-component *:not(h1):not(h2):not(h3):not(h4) {
     -webkit-box-sizing: border-box;
     box-sizing: border-box;
-    font-size: var(--epods--font-size-p);
     font-family: var(--epods--font-secondary);
+    margin: 0;
 }
 
 .p-datatable {

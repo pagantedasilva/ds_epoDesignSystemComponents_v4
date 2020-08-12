@@ -7,7 +7,6 @@ import { toggleIsExpanded } from 'baseui/tree-view';
 
 const View = (props: IDummyProps) => {
 	const [data, setData] = React.useState(props.data);
-
 	return (
 		<ThemeProvider theme={Theme}>
 			<TreeView

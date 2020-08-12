@@ -34,7 +34,7 @@ export const withPermissions = (WrapperComponent: any) => {
 		}
 
 		render() {
-			const { denied, displayMode, allowed, ...rest } = this.props;
+			const { denied, displayMode, allowed = true, ...rest } = this.props;
 
 			if (!('allowed' in this.props)) {
 				return <WrapperComponent {...rest} />;

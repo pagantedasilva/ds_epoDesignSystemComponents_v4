@@ -2,76 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { DataTable, Button, Column } from '../../..';
 
 const dataCars = [
-	{
-		brand: 'VW',
-		year: 2012,
-		color: 'Orange',
-		vin: 'dsad231ff',
-		img: 'https://i.picsum.photos/id/906/300/150.jpg?hmac=hYSMSbH4eRVGc-RLbokf3JokjGJqZ1Mjbl7hNRKYVJU',
-	},
-	{
-		brand: 'Audi',
-		year: 2011,
-		color: 'Black',
-		vin: 'gwregre345',
-		img: 'https://i.picsum.photos/id/816/300/150.jpg?hmac=tuVOJVVQ_pfVW3mMoliusUptvUiss0_wk0XDbaZzyg4',
-	},
-	{
-		brand: 'Renault',
-		year: 2005,
-		color: 'Gray',
-		vin: 'h354htr',
-		img: 'https://i.picsum.photos/id/19/300/150.jpg?hmac=5wize2DHMv0Yyqz4TBYTNvIOthZPFIMGtyjWPlHfrVE',
-	},
-	{
-		brand: 'BMW',
-		year: 2003,
-		color: 'Blue',
-		vin: 'j6w54qgh',
-		img: 'https://i.picsum.photos/id/975/300/150.jpg?hmac=G0aJxDvQOpXLxCVfgFR67P_4W7mfw6nx_bsuRtsAzQk',
-	},
-	{
-		brand: 'Mercedes',
-		year: 1995,
-		color: 'Orange',
-		vin: 'hrtwy34',
-		img: 'https://i.picsum.photos/id/218/300/150.jpg?hmac=7lWrWUWyIgkD62e8IyngwoVgcqwkTpPGeXtfF3JFczM',
-	},
-	{
-		brand: 'Volvo',
-		year: 2005,
-		color: 'Black',
-		vin: 'jejtyj',
-		img: 'https://i.picsum.photos/id/487/300/150.jpg?hmac=P8hfNx5yjm1xLUM7wzccHvo0uBadbXfZq7Ow_fvkgHc',
-	},
-	{
-		brand: 'Honda',
-		year: 2012,
-		color: 'Yellow',
-		vin: 'g43gr',
-		img: 'https://i.picsum.photos/id/662/300/150.jpg?hmac=lMQM9UY5zI4THZHBNsFVrrn14M0IBfgUdU2AHltgqYY',
-	},
-	{
-		brand: 'Jaguar',
-		year: 2013,
-		color: 'Orange',
-		vin: 'greg34',
-		img: 'https://i.picsum.photos/id/1082/300/150.jpg?hmac=lpLlncfa6n9QM0sseZkrwf8wOZ0L_Hv_BsfqOE2z-Ww',
-	},
-	{
-		brand: 'Ford',
-		year: 2000,
-		color: 'Black',
-		vin: 'h54hw5',
-		img: 'https://i.picsum.photos/id/554/300/150.jpg?hmac=9df4QowqKm8mWnDZhEQRIZ3xFn-_oLx0x6zcIj0N-Fs',
-	},
-	{
-		brand: 'Fiat',
-		year: 2013,
-		color: 'Red',
-		vin: '245t2s',
-		img: 'https://i.picsum.photos/id/1020/300/150.jpg?hmac=z16NRK3ZD1X1QHqQhNm5RNfoBWdBAumSrA1Xvv1IyjA',
-	},
+	{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
+	{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
+	{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
+	{ brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
+	{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
+	{ brand: 'Volvo', year: 2005, color: 'Black', vin: 'jejtyj' },
+	{ brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' },
+	{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
+	{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
+	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
 export const DataTableTemplatingDemo = () => {
@@ -141,6 +81,137 @@ export const DataTableTemplatingDemo = () => {
 						</div>
 					}
 				/>
+			</DataTable>
+		</div>
+	);
+};
+
+export const DataTableSelectionDemo = () => {
+	const [selectedCar1, setSelectedCar1] = useState(null);
+	const [selectedCar2, setSelectedCar2] = useState(null);
+	const [selectedCars1, setSelectedCars1] = useState(null);
+	const [selectedCars2, setSelectedCars2] = useState(null);
+	const [selectedCars3, setSelectedCars3] = useState(null);
+
+	const displaySelection = (data: any) => {
+		if (!data || data.length === 0) {
+			return <div style={{ textAlign: 'left' }}>No Selection</div>;
+		} else {
+			if (data instanceof Array)
+				return (
+					<ul style={{ textAlign: 'left', margin: 0 }}>
+						{data.map((car, _i) => (
+							<li key={car.vin}>{car.vin + ' - ' + car.year + ' - ' + car.brand + ' - ' + car.color}</li>
+						))}
+					</ul>
+				);
+			else
+				return (
+					<div style={{ textAlign: 'left' }}>
+						Selected Car: {data.vin + ' - ' + data.year + ' - ' + data.brand + ' - ' + data.color}
+					</div>
+				);
+		}
+	};
+
+	return (
+		<div>
+			<h1>DataTable - Selection</h1>
+			<p>
+				DataTable provides single and multiple selection modes on click of a row. Selected rows are bound to the
+				selection property and onRowSelect-onRowUnselect events are provided as optional callbacks. In addition
+				built-in radio button and checkbox based selections are available as alternatives.
+			</p>
+
+			<h2>Single Selection</h2>
+			<p>
+				In single mode, a row is selected on click event of a row. If the row is already selected then the row
+				gets unselected.
+			</p>
+			<DataTable
+				value={dataCars}
+				selectionMode="single"
+				footer={displaySelection(selectedCar1)}
+				selection={selectedCar1}
+				onSelectionChange={(e: any) => setSelectedCar1(e.value)}
+			>
+				<Column field="vin" header="Vin" />
+				<Column field="year" header="Year" />
+				<Column field="brand" header="Brand" />
+				<Column field="color" header="Color" />
+			</DataTable>
+
+			<h2>Multiple Selection</h2>
+			<p>
+				In multiple mode, selection binding should be an array. For touch enabled devices, selection is managed
+				by tapping and for other devices metakey or shiftkey are required. Setting metaKeySelection property as
+				false enables multiple selection without meta key.
+			</p>
+			<h4>Multiple Selection with MetaKey</h4>
+			<DataTable
+				value={dataCars}
+				selectionMode="multiple"
+				footer={displaySelection(selectedCars1)}
+				selection={selectedCars1}
+				onSelectionChange={(e: any) => setSelectedCars1(e.value)}
+			>
+				<Column field="vin" header="Vin" />
+				<Column field="year" header="Year" />
+				<Column field="brand" header="Brand" />
+				<Column field="color" header="Color" />
+			</DataTable>
+
+			<h4>Multiple Selection without MetaKey</h4>
+			<DataTable
+				value={dataCars}
+				selectionMode="multiple"
+				header="Multiple Selection without MetaKey"
+				footer={displaySelection(selectedCars2)}
+				selection={selectedCars2}
+				onSelectionChange={(e: any) => setSelectedCars2(e.value)}
+				style={{ marginTop: '2em' }}
+				metaKeySelection={false}
+			>
+				<Column field="vin" header="Vin" />
+				<Column field="year" header="Year" />
+				<Column field="brand" header="Brand" />
+				<Column field="color" header="Color" />
+			</DataTable>
+
+			<h2>RadioButton</h2>
+			<p>
+				Single selection can also be handled using radio buttons by enabling the selectionMode property of
+				column as --single--.
+			</p>
+			<DataTable
+				value={dataCars}
+				footer={displaySelection(selectedCar2)}
+				selection={selectedCar2}
+				onSelectionChange={(e: any) => setSelectedCar2(e.value)}
+			>
+				<Column selectionMode="single" style={{ width: '3em' }} />
+				<Column field="vin" header="Vin" />
+				<Column field="year" header="Year" />
+				<Column field="brand" header="Brand" />
+				<Column field="color" header="Color" />
+			</DataTable>
+
+			<h2>Checkbox</h2>
+			<p>
+				Multiple selection can also be handled using checkboxes by enabling the selectionMode property of column
+				as --multiple--.
+			</p>
+			<DataTable
+				value={dataCars}
+				footer={displaySelection(selectedCars3)}
+				selection={selectedCars3}
+				onSelectionChange={(e: any) => setSelectedCars3(e.value)}
+			>
+				<Column selectionMode="multiple" style={{ width: '3em' }} />
+				<Column field="vin" header="Vin" />
+				<Column field="year" header="Year" />
+				<Column field="brand" header="Brand" />
+				<Column field="color" header="Color" />
 			</DataTable>
 		</div>
 	);
