@@ -79,12 +79,12 @@ export const View = ({ ...props }) => {
 							style: ({ $isFocused, $error, $positive }) => {
 								const focusCtrl = $isFocused
 									? {
-											boxShadow: '0 0 0 1px var(--epods--color-signal-info) inset',
+											boxShadow: '0 0 0 1px var(--epods--color-focus) inset',
 											borderTopRightRadius: '4px',
 											borderBottomRightRadius: '4px',
 											borderTopLeftRadius: '4px',
 											borderBottomLeftRadius: '4px',
-											borderColor: 'var(--epods--color-signal-info)', //borderBottomWidth: "0px", borderLeftWidth: "0px", borderRightWidth: "0px"
+											borderColor: 'var(--epods--color-focus)', //borderBottomWidth: "0px", borderLeftWidth: "0px", borderRightWidth: "0px"
 									  }
 									: {};
 								const errorCtrl =
@@ -96,7 +96,10 @@ export const View = ({ ...props }) => {
 												borderBottomRightRadius: '4px',
 												borderTopLeftRadius: '4px',
 												borderBottomLeftRadius: '4px',
-												borderWidth: '1px',
+												borderTopWidth: '1px',
+												borderBottomWidth: '1px',
+												borderLeftWidth: '1px',
+												borderRighttWidth: '1px',
 												borderStyle: 'solid',
 												borderTopColor: 'var(--epods--color-signal-error)',
 												borderBottomColor: 'var(--epods--color-signal-error)',
@@ -134,13 +137,22 @@ export const View = ({ ...props }) => {
 									paddingBottom: '0px',
 									paddingLeft: '0px',
 									paddingRight: '0px',
-									borderWidth: '0px',
+									borderTopWidth: '0px',
+									borderBottomWidth: '0px',
+									borderLeftWidth: '0px',
+									borderRighttWidth: '0px',
 									borderTopRightRadius: '4px',
 									borderBottomRightRadius: '4px',
 									borderTopLeftRadius: '4px',
 									borderBottomLeftRadius: '4px',
 								},
-								...{ boxShadow: 'none !important', borderWidth: '0 !important' },
+								...{
+									boxShadow: 'none !important',
+									borderTopWidth: '0 !important',
+									borderBottomWidth: '0 !important',
+									borderRightWidth: '0 !important',
+									borderLeftWidth: '0 !important',
+								},
 							},
 						},
 						Input: {
@@ -155,7 +167,13 @@ export const View = ({ ...props }) => {
 									},
 									...inputStyle,
 									...inputSizes(props),
-									...{ boxShadow: 'none !important', borderWidth: '0 !important' },
+									...{
+										boxShadow: 'none !important',
+										borderTopWidth: '0 !important',
+										borderBottomWidth: '0 !important',
+										borderRightWidth: '0 !important',
+										borderLeftWidth: '0 !important',
+									},
 								};
 							},
 						},

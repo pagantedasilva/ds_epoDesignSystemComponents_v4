@@ -2,8 +2,11 @@ import React from 'react';
 import ReactDOM from 'react-dom';
 import App from './App';
 import * as serviceWorker from './serviceWorker';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Client as Styletron } from 'styletron-engine-atomic';
+const engine = new Styletron({ prefix: 'epo_' });
 
-ReactDOM.render(<App />, document.getElementById('root'));
+ReactDOM.render(<StyletronProvider value={engine}><App /></StyletronProvider>, document.getElementById('root'));
 
 // If you want your app to work offline and load faster, you can change
 // unregister() to register() below. Note this comes with some pitfalls.

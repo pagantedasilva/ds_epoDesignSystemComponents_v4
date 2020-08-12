@@ -1,6 +1,8 @@
 import { FormControl as BuiFormControl } from 'baseui/form-control';
 
 export * from './accordion';
+export * from './panel';
+export * from './dropdown-panel';
 // export * from './button/index';
 // export * from './card/index';
 //export * from './icon';

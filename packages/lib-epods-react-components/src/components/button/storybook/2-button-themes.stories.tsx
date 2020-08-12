@@ -20,5 +20,6 @@ storiesOf('Button', module)
 			<Button theme="secondary">Secondary</Button>
 			<Button theme="tertiary">Tertiary</Button>
 			<Button theme="minimal">Minimal</Button>
+			<Button theme="bluebrand">bluebrand</Button>
 		</StyletronProvider>
 	));

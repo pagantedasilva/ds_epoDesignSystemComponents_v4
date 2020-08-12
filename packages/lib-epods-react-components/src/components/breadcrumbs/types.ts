@@ -1,15 +1,5 @@
 import { StandardEngine } from 'styletron-react';
 import { CardProps } from 'baseui/card';
-export const TYPE = {
-	select: 'select',
-	search: 'search',
-};
-
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
 
 // export interface ISmartProps {
 // 	smartProp1: boolean;
@@ -22,7 +12,7 @@ export interface ISmartState {}
 // 	dummyProp2: ISmartState['smartState1'];
 // 	dummyProp3: boolean;
 // }
-interface IItems {
+export interface IItems {
 	home?: string;
 	label: string;
 	url?: string;
@@ -32,12 +22,12 @@ interface IItems {
 	navLink?: any;
 }
 // // Dummy and Smart shared props
-interface ISharedOwnProps {
+export interface ISharedOwnProps {
 	items?: IItems[];
 	children?: React.ReactNode;
 	name?: string;
 	collapse?: boolean;
-	collapseItems?: number;
+	// collapseItems?: number;
 
 	// Custom props shared between smart and dummy
 	// dossierCodesResult: string[];
@@ -54,20 +44,20 @@ type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 export type ISmartProps = ISmartOwnProps & ISharedProps;
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-interface ISmartOwnProps {
+export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 
 // interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 
-interface ISmartOwnStateToDummyProps {
+export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
 // // Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
-interface IDummyOwnProps {
+export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	engine?: StandardEngine;
 	theme?: string;

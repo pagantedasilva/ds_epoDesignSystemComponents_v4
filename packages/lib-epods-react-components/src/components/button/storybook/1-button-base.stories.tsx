@@ -18,5 +18,6 @@ storiesOf('Button', module)
 	.add('Button Base', () => (
 		<StyletronProvider value={engine}>
 			<Button>Primary</Button>
+			<Button isSelected>Primary</Button>
 		</StyletronProvider>
 	));

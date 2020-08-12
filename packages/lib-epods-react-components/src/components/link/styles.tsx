@@ -17,6 +17,7 @@ export const linkBaseStyle = {
 			textDecoration: 'underline',
 		},
 	},
+	outlineColor: 'var(--epods--color-focus) !important',
 };
 
 export const linkBaseStyleDisabled = {

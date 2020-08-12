@@ -23,6 +23,8 @@ export interface ISmartState {}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
+	stripped?: boolean;
+	greyHeader?: boolean;
 	// label: string;
 	// items: { label: string; value: string }[];
 	// Custom props shared between smart and dummy

@@ -1,13 +1,14 @@
 export const BreadcrumbsStylesListItems = {
 	fontSize: 'var(--epods--font-size-p)',
 	color: 'var(--epods--color-link-current)',
+	lineHeight: 'var(--epods--line-height-h3)',
 };
 
 export const breadcrumbsBaseStyle = {
-	marginTop: 'var(--epods--space-inset-l)',
-	marginLeft: 'var(--epods--space-inset-l)',
-	marginRight: 'var(--epods--space-inset-l)',
-	marginBottom: 'var(--epods--space-inset-m)',
+	marginTop: '0',
+	marginLeft: '0',
+	marginRight: '0',
+	marginBottom: '0',
 	display: 'var(--epods--property-inline-block)',
 	fontFamily: 'var(--epods--font-secondary)',
 	border: 'var(--epods--property-none)',
