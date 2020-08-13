@@ -3,9 +3,9 @@ import { storiesOf } from '@storybook/react';
 import { Card as EpoCard, Icon } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-card-' });
 import { text, boolean, number } from '@storybook/addon-knobs';
 import { DocCard } from '../doc';
+export const engine = new Styletron({ prefix: 'epo-card-' });
 
 export default {
 	title: 'Card',
