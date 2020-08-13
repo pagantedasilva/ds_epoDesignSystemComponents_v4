@@ -2,8 +2,8 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { text, boolean, select, number } from '@storybook/addon-knobs';
-import { Dropdown as EpoDropdown, DocDropdown } from '../../..';
-import { engine } from './01.Dropdown.stories';
+import { Dropdown as EpoDropdown, DocDropdown, Icon } from '../../..';
+import { engine } from './00.Dropdown.stories';
 import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
 
@@ -14,11 +14,24 @@ export default {
 
 const value: any[] = [];
 
+const beforeOptions = {
+	default: (
+		<span style={{ paddingRight: '8px' }}>
+			<Icon icon="check" color="transparent" />
+		</span>
+	),
+	selected: (
+		<span style={{ paddingRight: '8px' }}>
+			<Icon icon="check" color="var(--epods--color-primary)" />
+		</span>
+	),
+};
+
 storiesOf('Dropdown', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocDropdown], inline: false },
 	})
-	.add('Lazy', () => (
+	.add('Multi II', () => (
 		<StyletronProvider value={engine}>
 			<FormControl
 				label={() => 'label'}
@@ -43,8 +56,13 @@ storiesOf('Dropdown', module)
 					onClose={action('dropdown-onClose')}
 					labelKey="label"
 					valueKey="id"
-					searchable={false}
+					searchable={true}
 					clearable={false}
+					multi={true}
+					filterOutSelected={false}
+					closeOnSelect={false}
+					placeholder=""
+					itemBefore={beforeOptions}
 					//onChange={({value}) => setValue(value)}
 				/>
 			</FormControl>

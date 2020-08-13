@@ -2,9 +2,7 @@ import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Button } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
-//import { host } from 'storybook-host';
-import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-button-' });
+import { engine } from './0-button-info.stories';
 
 export default {
 	title: 'Button',
@@ -15,9 +13,8 @@ storiesOf('Button', module)
 	.addParameters({
 		info: { disable: false, propTables: [Button], inline: false },
 	})
-	.add('Button Base', () => (
+	.add('Button base', () => (
 		<StyletronProvider value={engine}>
 			<Button>Primary</Button>
-			<Button isSelected>Primary</Button>
 		</StyletronProvider>
 	));

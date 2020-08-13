@@ -1,0 +1,70 @@
+export const actions = [
+	{
+		icon: 'search',
+		action: () => console.log('Search dispathed'),
+	},
+	{
+		icon: 'error',
+		action: () => console.log('Help dispathed'),
+	},
+	{
+		icon: 'settings',
+		action: () => console.log('Settings dispathed'),
+	},
+	{
+		icon: 'notifications',
+		number: 10,
+		action: () => console.log('Notification dispathed'),
+	},
+];
+export const users = [
+	{ name: 'aa', label: 'Dosier search', icon: 'assessment', tooltip: 'Assessment' },
+	{
+		name: 'notifications',
+		label: 'Notifications',
+		icon: 'menu',
+		url: '#',
+	},
+	{ name: 'events', label: 'Events', icon: 'extension' },
+	{ name: 'oustanding', label: 'Outstanding', icon: 'folder', tooltip: 'Outstanding' },
+];
+
+export const content = [
+	{
+		name: 'search',
+		label: 'Dosier search',
+		icon: 'search',
+		tooltip: 'Dosier search',
+		URL: '#',
+		action: () => alert('Dosier Search'),
+	},
+	{
+		name: 'events',
+		label: 'Events',
+		icon: 'assessment',
+		tooltip: 'Events',
+		URL: '#',
+		action: () => alert('Events'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{ name: 'folder', label: 'Folder', icon: 'folder', tooltip: 'Folder', URL: '#', action: () => alert('Folder') },
+	{ name: 'menu', label: 'Menu', icon: 'menu', tooltip: 'Menu', URL: '#', action: () => alert('Menu') },
+	{ name: 'usb', label: 'Usb', icon: 'usb', tooltip: 'Usb', URL: '#', action: () => alert('Usb') },
+	{ name: 'nfc', label: 'Nfc', icon: 'nfc', tooltip: 'Nfc', URL: '#', action: () => alert('Nfc') },
+	{ name: 'cloud', label: 'Cloud', icon: 'cloud', tooltip: 'Cloud', URL: '#', action: () => alert('Cloud') },
+	{
+		name: 'battery',
+		label: 'Battery',
+		icon: 'battery_full',
+		tooltip: 'Battery',
+		URL: '#',
+		action: () => alert('Battery'),
+	},
+];

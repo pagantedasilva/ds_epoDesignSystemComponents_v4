@@ -7,11 +7,12 @@ export const SIZE = {
 	large: 'large',
 };
 
+export interface IOpenInterface {
+	[index: string]: any;
+}
+
 // // Dummy and Smart shared props
 interface ISharedOwnProps {
-	theme?: string;
-	children?: any;
-	endEnhancer?: (e?: any) => void;
 	ariaLabel?: string;
 	isLoading?: boolean;
 	isSelected?: boolean;
@@ -22,11 +23,19 @@ interface ISharedOwnProps {
 	noMargin?: boolean;
 	noPadding?: boolean;
 	name?: string;
+	href?: string;
+	target?: string;
+	children?: React.ReactNode;
+	kind?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand';
+	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => any;
+	// shape?: SHAPE[keyof SHAPE];
+	size?: 'compact' | 'default' | 'large';
+	type?: 'submit' | 'reset' | 'button';
 }
 
 type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps; // & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

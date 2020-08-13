@@ -26,9 +26,6 @@ const containerStyle = {
 type EpoType = IDummyProps & withPermissionsProps;
 
 const View = (props: EpoType) => {
-	/* let newProps: any;
-	newProps = matching(props);
-	console.log("newProps", newProps); */
 	const time: number = props.text ? props.text.length * 300 : 1000;
 	const minTime = 3000;
 

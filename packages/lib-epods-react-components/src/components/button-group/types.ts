@@ -1,9 +1,5 @@
 import { StandardEngine } from 'styletron-react';
 import { ButtonGroupProps } from 'baseui/button-group';
-export const TYPE = {
-	select: 'select',
-	search: 'search',
-};
 
 export const SIZE = {
 	default: 'default',

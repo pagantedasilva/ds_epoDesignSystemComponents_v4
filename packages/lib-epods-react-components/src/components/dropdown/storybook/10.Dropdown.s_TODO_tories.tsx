@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { text, boolean, select, number } from '@storybook/addon-knobs';
 import { Dropdown as EpoDropdown, DocDropdown } from '../../..';
-import { engine } from './01.Dropdown.stories';
+import { engine } from './00.Dropdown.stories';
 import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
 
@@ -18,7 +18,7 @@ storiesOf('Dropdown', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocDropdown], inline: false },
 	})
-	.add('Multi', () => (
+	.add('Lazy', () => (
 		<StyletronProvider value={engine}>
 			<FormControl
 				label={() => 'label'}
@@ -45,9 +45,6 @@ storiesOf('Dropdown', module)
 					valueKey="id"
 					searchable={false}
 					clearable={false}
-					multi={true}
-					filterOutSelected={true}
-					closeOnSelect={true}
 					//onChange={({value}) => setValue(value)}
 				/>
 			</FormControl>

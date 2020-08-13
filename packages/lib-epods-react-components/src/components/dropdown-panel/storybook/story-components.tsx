@@ -11,9 +11,11 @@ export const Demo = () => {
 
 	return (
 		<div>
-			<Button onclick={(e: Event) => handleClick(e)}>Trigger element</Button>
+			<Button onClick={(e: Event) => handleClick(e)}>Trigger element</Button>
 			<div style={{ width: '400px', marginTop: '25px' }}>
-				<DropdownPanel expanded={expanded}>Panel content</DropdownPanel>
+				<DropdownPanel expanded={expanded} cover>
+					Panel content
+				</DropdownPanel>
 			</div>
 		</div>
 	);

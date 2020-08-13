@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { text, boolean, select, number } from '@storybook/addon-knobs';
 import { Dropdown as EpoDropdown, DocDropdown } from '../../..';
-import { engine } from './01.Dropdown.stories';
+import { engine } from './00.Dropdown.stories';
 import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
 import { TYPE } from 'components/dropdown/types';
@@ -28,7 +28,6 @@ const store = new Store({
 });
 
 const inputHandler = (e: any) => {
-	console.log(':) - :) - :) - :) - :) - ', e);
 	const nextOptions = store.get('options');
 	if (!nextOptions.find((item: any) => item.id == e[0].id)) {
 		//nextOptions.push(e[0]);
