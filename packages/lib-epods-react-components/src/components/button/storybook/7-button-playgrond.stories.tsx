@@ -4,6 +4,7 @@ import { text, boolean, number, select } from '@storybook/addon-knobs';
 import { Button } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-button-info.stories';
+import { DocButton } from '../doc';
 
 export default {
 	title: 'Button',
@@ -11,7 +12,7 @@ export default {
 };
 storiesOf('Button', module)
 	.addParameters({
-		info: { disable: false, propTables: [Button], inline: true },
+		info: { disable: false, propTables: [DocButton], inline: true },
 	})
 	.add('Button playground', () => (
 		<StyletronProvider value={engine}>
@@ -49,23 +50,14 @@ storiesOf('Button', module)
 					},
 					'',
 				)}
-				kind={select(
-					'kind',
+				theme={select(
+					'theme',
 					{
 						Primary: 'primary',
 						Secondary: 'secondary',
 						Tertiary: 'tertiary',
 						Minimal: 'minimal',
 						'Blue brand': 'bluebrand',
-					},
-					'normal primary',
-				)}
-				size={select(
-					'size',
-					{
-						Large: 'large',
-						Normal: '',
-						Small: 'compact',
 					},
 					'normal primary',
 				)}

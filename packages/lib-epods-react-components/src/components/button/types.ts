@@ -13,6 +13,7 @@ export interface IOpenInterface {
 
 // // Dummy and Smart shared props
 interface ISharedOwnProps {
+	theme?: string;
 	ariaLabel?: string;
 	isLoading?: boolean;
 	isSelected?: boolean;

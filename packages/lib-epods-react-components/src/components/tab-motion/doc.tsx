@@ -28,33 +28,33 @@ interface IPropTypes {
 	/**
 	 * Disable all non-active tabs.
 	 */
-	disabled: boolean;
+	disabled?: boolean;
 	/**
-	 * TODO
+	 * Sets the tab to active
 	 */
 	active?: boolean;
 	/**
-	 * TODO
+	 * Unique key for the tab. Defaults to the child index.
 	 */
 	key?: React.Key;
 	/**
-	 * TODO
+	 * onClick handler for the Tab element
 	 */
 	onClick?: (e: Event) => any;
 	/**
-	 * TODO
+	 * onKeyDown handler for the Tab element
 	 */
 	onKeyDown?: (e: Event) => any;
 	/**
-	 * TODO
+	 * onSelect handler for the Tab element
 	 */
 	onSelect?: () => any;
 	/**
-	 * TODO
+	 * The content of the Tab.
 	 */
 	title?: React.ReactNode;
 	/**
-	 * TODO
+	 * The id of the Tab.
 	 */
 	id?: string;
 }

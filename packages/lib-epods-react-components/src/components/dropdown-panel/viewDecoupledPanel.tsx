@@ -14,6 +14,7 @@ type EpoDType = IDummyProps & withPermissionsProps;
 
 export const EpoDecoupledPanel = (props: EpoDType & withPermissionsProps) => {
 	// This is because of convertion to web components
+	// TODO: review if it is still neccessary for web components
 	// const subChildren = props.engine ? props.children.props.children : props.children;
 	const subChildren = props.children;
 
