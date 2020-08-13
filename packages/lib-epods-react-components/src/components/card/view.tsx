@@ -7,10 +7,12 @@ import { Button } from '../button';
 import { Icon } from '../icon';
 import { EpoCardGeneralStyles } from './styles';
 import { withPermissionsProps } from '../../hoc';
-import { IDummyProps } from './types';
+import { IDummyProps, IOpenInterface } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const View = (props: EpoType) => {
+const View = (props: EpoType & IOpenInterface) => {
+	const baseProps = props as EpoType;
+	console.log("CARD", baseProps)
 	const { allowed, displayMode, denied, ...rest } = props;
 	const CardComponent = () => {
 		const EpoCardTitle = () => {
