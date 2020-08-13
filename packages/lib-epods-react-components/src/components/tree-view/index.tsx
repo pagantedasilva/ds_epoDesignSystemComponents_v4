@@ -6,7 +6,7 @@ import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
 import { Toggle } from '../toggle';
 
-type EpoType = Omit<ISmartProps, 'data'> ; 
+type EpoType = Omit<ISmartProps, 'data'>;
 
 export const EpoTreeView = (props: EpoType) => {
 	const { initialData = [], checkbox = false, bold = 0, ...rest } = props;
@@ -67,7 +67,7 @@ export const EpoTreeView = (props: EpoType) => {
 	initialData &&
 		initialData.map((prop: any) => {
 			childrenFunction(prop);
-		}) ;
+		});
 	return <View {...rest} data={initialData as any} />;
 };
 

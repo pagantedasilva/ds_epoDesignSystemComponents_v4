@@ -16,7 +16,7 @@ const View = (props: IDummyProps) => {
 					TreeLabel: {
 						style: ({ $isSelected }: any) => {
 							return {
-								outlineColor: 'var(--epods--color-focus)', 
+								outlineColor: 'var(--epods--color-focus)',
 								backgroundColor: $isSelected
 									? 'var(--epods--color-signal-info-background)'
 									: 'transparent',
