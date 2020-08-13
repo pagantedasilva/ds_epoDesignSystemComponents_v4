@@ -6,6 +6,7 @@ export const engine = new Styletron({ prefix: 'epo-treeview-' });
 import { TreeView } from '../../..';
 import { Tag as EpoTag } from '../../..';
 import { Icon } from '../../..';
+import DocTreeView from '../doc';
 
 export default {
 	title: 'TreeView',
@@ -186,12 +187,23 @@ const initialData: any[] = [
 
 storiesOf('TreeView', module)
 	.addParameters({
-		info: { disable: false, propTables: [TreeView], inline: false },
+		info: {
+			disable: false,
+			propTables: [DocTreeView],
+			inline: true,
+			source: false,
+			text: `
+		export const Demo = () => {
+			return (
+				<TreeView data={initialData} bold={2} checkbox />
+			);
+		};`,
+		},
 	})
 	.add('TreeView base', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView data={initialData} bold={2} checkbox />
+				<TreeView data={initialData} />
 			</div>
 		</StyletronProvider>
 	));

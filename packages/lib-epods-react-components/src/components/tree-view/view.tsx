@@ -1,22 +1,22 @@
 import React from 'react';
-import { TreeView } from 'baseui/tree-view';
+import { TreeView, toggleIsExpanded } from 'baseui/tree-view';
 import { ThemeProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { Theme } from '../../themes/epo/index';
-import { toggleIsExpanded } from 'baseui/tree-view';
 
 const View = (props: IDummyProps) => {
 	const [data, setData] = React.useState(props.data);
 	return (
 		<ThemeProvider theme={Theme}>
 			<TreeView
+				{...props}
 				data={data}
-				onToggle={node => setData(prevData => toggleIsExpanded(prevData, node))}
+				onToggle={node => setData((prevData: any) => toggleIsExpanded(prevData, node))}
 				overrides={{
 					TreeLabel: {
 						style: ({ $isSelected }: any) => {
 							return {
-								outline: $isSelected ? '2px var(--epods--color-focus) solid' : 'transparent solid',
+								outline: $isSelected ? '2px var(--epods--color-focus) solid' : 'transparent',
 								backgroundColor: $isSelected
 									? 'var(--epods--color-signal-info-background)'
 									: 'transparent',

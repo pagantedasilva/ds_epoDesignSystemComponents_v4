@@ -7,6 +7,7 @@ import { TreeNode } from 'baseui/tree-view';
 import { Toggle } from '../toggle';
 
 export const EpoTreeView = (props: ISmartProps) => {
+	const { initialData = [], checkbox = false, bold = 0, ...rest } = props;
 	const Label = styled('div', {
 		display: 'flex',
 		flexGrow: 1,
@@ -14,7 +15,7 @@ export const EpoTreeView = (props: ISmartProps) => {
 	});
 	const extraLabel = (node: TreeNode) => {
 		let fontWeight = 'normal' as any;
-		switch (props.bold) {
+		switch (bold) {
 			case 0:
 				break;
 			case 1:
@@ -31,9 +32,7 @@ export const EpoTreeView = (props: ISmartProps) => {
 		}
 		return (
 			<>
-				{props.checkbox ? (
-					<Toggle checkmarkType="checkbox" text="Checkbox" checked={node.checked}></Toggle>
-				) : null}
+				{checkbox ? <Toggle checkmarkType="checkbox" text="Checkbox" checked={node.checked}></Toggle> : null}
 				<Label
 					style={{
 						alignItems: 'center',
@@ -63,12 +62,11 @@ export const EpoTreeView = (props: ISmartProps) => {
 			}
 		}
 	};
-	props.data &&
-		props.data.map(prop => {
+	initialData &&
+		initialData.map((prop: any) => {
 			childrenFunction(prop);
 		});
-
-	return <View {...props} />;
+	return <View {...rest} data={initialData} />;
 };
 
-export const TreeView = withPermissions(EpoTreeView);
+export const TreeView = EpoTreeView;

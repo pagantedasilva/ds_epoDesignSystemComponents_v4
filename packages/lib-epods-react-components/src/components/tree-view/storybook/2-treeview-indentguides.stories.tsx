@@ -136,7 +136,7 @@ storiesOf('TreeView', module)
 	.add('TreeView Indent guides', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView data={initialData} indentGuides={true} />
+				<TreeView data={initialData} indentGuides bold={2} />
 			</div>
 		</StyletronProvider>
 	));
