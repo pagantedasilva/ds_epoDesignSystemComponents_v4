@@ -421,7 +421,7 @@ export interface ISharedExternalProps {
 	onRowEditCancel?(e: { originalEvent: Event; data: any; index: number }): void;
 	/**
 	 * A function to implement custom saveState with stateStorage="custom".
-	 * state: the object to be stored. 
+	 * state: the object to be stored.
 	 */
 	customSaveState?(state: any): void;
 	/**

@@ -20,13 +20,13 @@ const data = [
 ];
 
 storiesOf('DataTable', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [EpoDataTable],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [EpoDataTable],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {			
 			const data = [
 				{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
@@ -44,9 +44,9 @@ storiesOf('DataTable', module)
 				</DataTable>
 			);
 		};`,
-	},
-})
-.add('DataTable info', () => (
+		},
+	})
+	.add('DataTable info', () => (
 		<StyletronProvider value={engine}>
 			<DataTable value={data}>
 				<Column field="vin" header="Vin" />
