@@ -55,6 +55,7 @@ export const EpoTreeView = (props: EpoType) => {
 	};
 	const childrenFunction = (data: any): any => {
 		data.label = extraLabel;
+		data.isExpanded = !!data.isExpanded;
 		if (data.children) {
 			for (const children of data.children) {
 				const res = childrenFunction(children);

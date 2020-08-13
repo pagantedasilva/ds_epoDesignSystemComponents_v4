@@ -5,20 +5,31 @@ const initialData = [
 	{
 		id: 1,
 		name: 'Projects',
+		isExpanded: false,
 		children: [
 			{
 				id: 2,
 				name: 'EPO',
+				isExpanded: false,
 			},
 		],
 	},
 	{
 		id: 3,
 		name: 'Projects',
+		isExpanded: false,
 		children: [
 			{
 				id: 4,
 				name: 'Design System',
+				isExpanded: false,
+				children: [
+					{
+						id: 5,
+						name: 'Dev',
+						isExpanded: false,
+					},
+				],
 			},
 		],
 	},
@@ -27,7 +38,7 @@ const initialData = [
 export const Demo = () => {
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
-			<TreeView bold={'1'} initialData={initialData}></TreeView>
+			<TreeView initialData={initialData}></TreeView>
 		</div>
 	);
 };
