@@ -12,13 +12,13 @@ export default {
 };
 
 storiesOf('Card', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocCard],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocCard],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (
 				<EpoCard
@@ -33,9 +33,9 @@ storiesOf('Card', module)
 				</EpoCard>
 			);
 		};`,
-	},
-})
-.add('Card Info', () => (
+		},
+	})
+	.add('Card Info', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '450px' }}>
 				<EpoCard
@@ -45,7 +45,8 @@ storiesOf('Card', module)
 					icon={'menu'}
 				>
 					<p>
-					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl
+						Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis
+						nisl
 					</p>
 				</EpoCard>
 			</div>

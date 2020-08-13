@@ -12,7 +12,7 @@ import { IDummyProps, IOpenInterface } from './types';
 type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType & IOpenInterface) => {
 	const baseProps = props as EpoType;
-	console.log("CARD", baseProps)
+	console.log('CARD', baseProps);
 	const { allowed, displayMode, denied, ...rest } = props;
 	const CardComponent = () => {
 		const EpoCardTitle = () => {

@@ -13,8 +13,7 @@ type PropsType = ISmartProps & withPermissionsProps;
  * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
  */
 export class DocCard extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -50,7 +49,6 @@ interface IPropTypes {
 	 * id attribute
 	 */
 	id?: string;
-
 }
 
 export default DocCard;
