@@ -6,11 +6,10 @@ type PropsType = ISmartProps & withPermissionsProps;
 //export const DocCard: FC<ISmartProps & withPermissionsProps> = _props => (<></>);
 
 /**
- * The select and search controls allow the user to select an option or options.
- *
- * Select menus in Base hover atop of a selection menu while providing a simple list of options. Proper spacing, color, and a check-mark are clear indicators of a selection. Each menu is scrollable, if applicable.
- *
- * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
+ * Cards are a self-contained unit of information, usually as part of a feed or series of similar content. 
+ * Cards have a dynamic range of modifiers that allow text-only, text and illustration, and photography. 
+ * All cards have an option to include text links or buttons as a primary action.
+ * The entire card can become an active click-target.
  */
 export class DocCard extends Component<IPropTypes, ISmartState> {
 	static defaultProps = {};
