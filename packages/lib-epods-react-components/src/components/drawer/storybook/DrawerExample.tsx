@@ -24,13 +24,17 @@ class DrawerExample extends Component<any, any> {
 				</EpoButton>
 
 				<EpoDrawer
-					position={type}
+					anchor={type}
 					title={`Drawer on ${type}`}
 					isOpen={openDrawer}
 					onClose={() => {
 						this.setState({ openDrawer: false });
 					}}
-				></EpoDrawer>
+				>
+					<p>
+						Content
+					</p>
+				</EpoDrawer>
 			</div>
 		);
 	}
