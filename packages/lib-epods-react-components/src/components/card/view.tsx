@@ -60,12 +60,12 @@ const View = (props: EpoType & IOpenInterface) => {
 								paddingRight: '0 !important',
 							},
 						},
-						Root: { 
+						Root: {
 							style: EpoCardGeneralStyles.cardRootStyle(props),
 							props: {
 								id: props.id,
-								...dataProps
-							} 
+								...dataProps,
+							},
 						},
 						Body: {
 							style: {
