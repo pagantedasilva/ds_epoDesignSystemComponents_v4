@@ -14,13 +14,13 @@ export default {
 };
 
 storiesOf('DataTree', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [EpoDataTree],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [EpoDataTree],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			const data = [
 				{
@@ -61,9 +61,9 @@ storiesOf('DataTree', module)
 				</DataTree>
 			);
 		};`,
-	},
-})
-.add('DataTree base', () => (
+		},
+	})
+	.add('DataTree base', () => (
 		<StyletronProvider value={engine}>
 			<TreeTableDemo />
 		</StyletronProvider>
