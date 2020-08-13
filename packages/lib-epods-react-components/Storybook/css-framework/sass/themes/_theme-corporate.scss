@@ -1,0 +1,37 @@
+//out: ../css/theme-corporate.css, compress: false, sourceMap: false, autoprefixer: false, groupmedia: false
+
+// mixins variables
+@import 'variables.scss';
+@import 'vars.css';
+
+// fonts
+@include font-face(opensans-regular, '../fonts/Open_Sans/regular');
+@include font-face(opensans-semibold, '../fonts/Open_Sans/semibold');
+@include font-face(opensans-bold, '../fonts/Open_Sans/bold');
+
+// reset
+@import 'reset.scss';
+
+body {
+  font-family: var(--epods--font-primary);
+  color: var(--epods--color-brand-grey);
+}
+h1, h2, h3, h4 {
+  font-family: var(--epods--font-primary-bold);
+}
+h5, h6 {
+  font-family: var(--epods--font-primary);
+}
+p {
+  font-family: var(--epods--font-primary);
+}
+a {
+  color: var(--epods--color-link);
+}
+
+.semi-bold {
+  font-family: var(--epods--font-primary-semibold);
+}
+.bold {
+  font-family: var(--epods--font-primary-bold);
+}
