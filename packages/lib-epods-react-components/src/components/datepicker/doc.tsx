@@ -7,24 +7,21 @@ type PropsType = ISmartProps & withPermissionsProps;
 
 /**
  * A simple and reusable component to work with or select a date or a range of dates.
- * 
+ *
  * Accessibility
  *     Supports keyboard hotkeys: tab - to switch between inputs, arrows, monthyear select and day grid. escape to close datepicker dropdown.
  *     When month and year selects focused, up and down causes dropdown to open and move to value, enter and space to choose selected year or month.
  *     When day grid is focused, left, down right and up to move through the grid days. Enter to pick date.
  *     When left or right arrow is focused, enter causes the same as click on this arrow.
  *     Accessibility best practices for this component (aria-valuenow, aria-valuetext, aria-valuemin, aria-valuemax, role=datepicker).
-*/
+ */
 export class DocDatepicker extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
 	}
 }
-
-
 
 interface IPropTypes {
 	/**
@@ -42,153 +39,152 @@ interface IPropTypes {
 	/**
 	 * Makes the datepicker clearable via a visual icon in the Input component.
 	 */
-	clearable: boolean
-	
+	clearable: boolean;
+
 	/**
 	 * Renders component in disabled state.
 	 */
-	disabled: boolean
-	
+	disabled: boolean;
+
 	/**
 	 * Renders component in error state.
 	 */
-	error: boolean
-	
+	error: boolean;
+
 	/**
 	 * A list of dates to disable. Array<Date>
 	 */
-	excludeDates: []
-	
+	excludeDates: [];
+
 	/**
 	 * A filter function (Date => boolean) that is called to check the disabled state of a day. If false is returned the day is considered to be disabled.
 	 */
-	filterDate: Function // TODO: check arguments and define method type
-	
+	filterDate: Function; // TODO: check arguments and define method type
+
 	/**
 	 * String format passed to date-fns.
 	 */
-	formatString: string
-	
+	formatString: string;
+
 	/**
 	 * Indicates a highlighted date on hover and keyboard navigation
 	 */
-	highlightDate: Date
-	
+	highlightDate: Date;
+
 	/**
 	 * A list Array<Date> of selectable dates.
 	 */
-	includesDates: []
-	
+	includesDates: [];
+
 	/**
 	 * A locale object. See date-fns for more details https://github.com/date-fns/date-fns/tree/master/src/locale.
 	 */
-	locale: object
-	
+	locale: object;
+
 	/**
 	 * Mask used for the text input. Passed to react-input-mask.
 	 */
-	mask: string
-	
+	mask: string;
+
 	/**
 	 * A max date that is selectable.
 	 */
-	maxDate: Date
-	
+	maxDate: Date;
+
 	/**
 	 * A min date that is selectable.
 	 */
-	minDate: Date
-	
+	minDate: Date;
+
 	/**
 	 * A number of months rendered in the calendar.
 	 */
-	monthsShown: number
-	
+	monthsShown: number;
+
 	/**
 	 * Event handler that is called when a new date is selected.
 	 */
-	onChange: Function // TODO: check arguments and define method type
-	
+	onChange: Function; // TODO: check arguments and define method type
+
 	/**
 	 * Day's click event handler.
 	 */
-	onDayClick: Function // TODO: check arguments and define method type
-	
+	onDayClick: Function; // TODO: check arguments and define method type
+
 	/**
 	 * Day's mouseleave event handler.
 	 */
-	onDayMouseLeave: Function // TODO: check arguments and define method type
-	
+	onDayMouseLeave: Function; // TODO: check arguments and define method type
+
 	/**
 	 * Day's mouseover event handler.
 	 */
-	onDayMouseOver: Function // TODO: check arguments and define method type
-	
+	onDayMouseOver: Function; // TODO: check arguments and define method type
+
 	/**
 	 * Event handler that is called when the current rendered month is changed.
 	 */
-	onMonthChange: Function // TODO: check arguments and define method type
-	
+	onMonthChange: Function; // TODO: check arguments and define method type
+
 	/**
 	 * Event handler that is called when the current rendered month's year is changed.
 	 */
-	onYearChange: Function // TODO: check arguments and define method type
-	
+	onYearChange: Function; // TODO: check arguments and define method type
+
 	/**
 	 * Sets the orientation of the calendar when multiple months are displayed
 	 */
-	orientation: 'vertical' | 'horizontal'
-	
+	orientation: 'vertical' | 'horizontal';
+
 	/**
 	 * Defines if dates outside of the range of the current month are displayed.
 	 */
-	peekNextMonth: boolean
-	
+	peekNextMonth: boolean;
+
 	/**
 	 * Renders component in positive state.
 	 */
-	positive: boolean
-	
+	positive: boolean;
+
 	/**
 	 * Display select for quickly choosing date ranges. range must be true as well.
 	 */
-	quickSelect: boolean
-	
+	quickSelect: boolean;
+
 	/**
 	 * Array of custom options (Array<{ id: string; beginDate: Date; endDate?: Date }>) displayed in the quick select. Overrides default options if provided.
 	 */
-	quickSelectOptions: []
-	
+	quickSelectOptions: [];
+
 	/**
 	 * Defines if a range of dates can be selected.
 	 */
-	range: boolean
-	
+	range: boolean;
+
 	/**
 	 * Renders component in provided size.
 	 */
-	size: 'large' | 'default' | 'compact'
-	
+	size: 'large' | 'default' | 'compact';
+
 	/**
 	 * Determines if TimePicker component will be enabled for end time
 	 */
-	timeSelectEnd: boolean
-	
+	timeSelectEnd: boolean;
+
 	/**
 	 * Determines if TimePicker component will be enabled for start time
 	 */
-	timeSelectStart: boolean
-	
+	timeSelectStart: boolean;
+
 	/**
 	 * Defines if tabbing inside the calendar is circled within it.
 	 */
-	trapTabbing: boolean
-	
+	trapTabbing: boolean;
+
 	/**
 	 * Currently selected date (Date object).
 	 */
-	value: []
-	
+	value: [];
 }
 
 export default DocDatepicker;

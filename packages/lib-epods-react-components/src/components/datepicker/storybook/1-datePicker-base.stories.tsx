@@ -11,24 +11,24 @@ export default {
 };
 
 storiesOf('DatePicker', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocDatepicker],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocDatepicker],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (
 				<Datepicker></Datepicker>
 			);
 		};`,
-	},
-})
-.add('Date Picker Base', () => (
-	<StyletronProvider value={engine}>
-		<div style={{ width: '400px', margin: '25px', marginTop: '25px', zIndex: 99999, position: 'relative' }}>
-			<EpoDatepicker></EpoDatepicker>
-		</div>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Date Picker Base', () => (
+		<StyletronProvider value={engine}>
+			<div style={{ width: '400px', margin: '25px', marginTop: '25px', zIndex: 99999, position: 'relative' }}>
+				<EpoDatepicker></EpoDatepicker>
+			</div>
+		</StyletronProvider>
+	));

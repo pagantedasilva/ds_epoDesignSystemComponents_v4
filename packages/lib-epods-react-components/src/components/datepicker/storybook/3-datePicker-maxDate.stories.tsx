@@ -13,7 +13,7 @@ storiesOf('DatePicker', module).add('Date Picker Max Date', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<p>Max Date: 05.18.2021</p>
-			<EpoDatepicker maxDate={new Date("2020-10-21")}></EpoDatepicker>
+			<EpoDatepicker maxDate={new Date('2020-10-21')}></EpoDatepicker>
 		</div>
 	</StyletronProvider>
 ));
