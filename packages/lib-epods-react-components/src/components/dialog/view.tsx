@@ -1,19 +1,20 @@
 import React from 'react';
 import { Modal } from 'baseui/modal';
-import { ThemeProvider } from 'baseui';
+import { BaseProvider } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Theme } from '../../themes/epo/index';
 import { Button } from '../button';
 import { Icon as EpoIcon } from '../icon';
 import { withPermissionsProps } from '../../hoc';
 import { IDummyProps } from './types';
+import { DialogChildren } from './children';
 
 type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType) => {
 	const { allowed, displayMode, denied, ...rest } = props;
 	const DialogComponent = () => {
 		return (
-			<ThemeProvider theme={Theme}>
+			<BaseProvider theme={Theme}>
 				<Modal
 					{...props}
 					overrides={{
@@ -31,61 +32,9 @@ const View = (props: EpoType) => {
 						},
 					}}
 				>
-					{/* <ModalHeader> */}
-					<div style={{ padding: 'var(--epods--space-inset-m)' }}>
-						<h3
-							style={{
-								fontWeight: 'normal',
-								fontFamily: 'var(--epods--font-secondary)',
-								display: 'flex',
-								alignItems: 'center',
-								marginTop: '0',
-								marginBottom: '0',
-							}}
-						>
-							{props.icon && <EpoIcon icon={props.icon} for="dialog" />}
-							{props.header}
-						</h3>
-					</div>
-					{/* </ModalHeader> */}
-					<div style={{ padding: '0 var(--epods--space-inset-m) var(--epods--space-inset-m)' }}>
-						{props.children}
-					</div>
-					{/* <ModalBody>{props.children}</ModalBody> */}
-					{(props.cancelButton || props.primaryButton) && (
-						<div
-							style={{
-								padding: '0 var(--epods--space-inset-m) var(--epods--space-inset-m)',
-								textAlign: 'right',
-							}}
-						>
-							{/* <ModalFooter> */}
-							{props.cancelButton && (
-								<Button
-									theme="normal secondary"
-									onClick={(e: any) => props.onCancelButton && props.onCancelButton(e)}
-									allowed={allowed}
-									displayMode={displayMode}
-									denied={denied}
-								>
-									Cancel
-								</Button>
-							)}
-							{props.primaryButton && (
-								<Button
-									onClick={(e: any) => props.onPrimaryButton && props.onPrimaryButton(e)}
-									allowed={allowed}
-									displayMode={displayMode}
-									denied={denied}
-								>
-									Accept
-								</Button>
-							)}
-							{/* </ModalFooter> */}
-						</div>
-					)}
+					<DialogChildren {...props} />
 				</Modal>
-			</ThemeProvider>
+			</BaseProvider>
 		);
 	};
 	return (

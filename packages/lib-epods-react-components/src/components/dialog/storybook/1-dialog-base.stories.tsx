@@ -3,26 +3,45 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Dialog as EpoDialog } from '../../..';
 import { Client as Styletron } from 'styletron-engine-atomic';
+import { DemoDialog } from './story-components';
+import { DocDialog } from '../doc';
 export const engine = new Styletron({ prefix: 'epo-dialog-' });
 
 export default {
 	title: 'Dialog',
 };
 
-storiesOf('Dialog', module).add('Dialog Base', () => (
-	<StyletronProvider value={engine}>
-		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-		<h2 style={{ paddingTop: '25px', paddingLeft: '25px' }}>Dialog</h2>
-		<hr />
-		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
-			<EpoDialog isOpen header="Dialog Header">
-				<p>
-					In the above code sample, clicking the button invokes a handler function that is passed into the
-					child Color Form component via props from the parent Color component. This function then triggers
-					the parent component to add the new color to the state, and triggers a re-render via the setState
-					function.
-				</p>
-			</EpoDialog>
-		</div>
-	</StyletronProvider>
-));
+storiesOf('Dialog', module)
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocDialog],
+			inline: true,
+			source: false,
+			text: `
+		export const DemoDialog = () => {
+			const [isOpen, setIsOpen] = useState(false);  
+		
+			return (
+				<>
+					<Button onClick={() => setIsOpen(true)} />
+					<Dialog 
+						isOpen={isOpen} 
+						header="Dialog Header"
+						onClose={() => setIsOpen(false)}
+					>
+						<p>
+							In the above code sample, clicking the button invokes a handler function that is passed into the
+							child Color Form component via props from the parent Color component.
+						</p>
+					</Dialog>
+				</>
+			);
+		};`,
+		},
+	})
+	.add('Dialog info', () => (
+		<StyletronProvider value={engine}>
+			<DemoDialog />
+		</StyletronProvider>
+	));
