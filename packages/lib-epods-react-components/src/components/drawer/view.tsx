@@ -48,7 +48,6 @@ const View = (props: EpoType) => {
 		);
 	};
 	const DrawerComponent = () => {
-
 		return (
 			<ThemeProvider theme={Theme}>
 				<DrawerBW

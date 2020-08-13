@@ -9,16 +9,16 @@ export const DemoDrawer = () => {
 		<>
 			<Button onClick={() => setIsOpen(true)} />
 
-            <Drawer
-                anchor={'right'}
-                title={'Drawer'}
-                isOpen={isOpen}
-                onClose={() => {setIsOpen(false)}}
-            >
-            <p>
-                Content
-            </p>
-        </Drawer>
+			<Drawer
+				anchor={'right'}
+				title={'Drawer'}
+				isOpen={isOpen}
+				onClose={() => {
+					setIsOpen(false);
+				}}
+			>
+				<p>Content</p>
+			</Drawer>
 		</>
 	);
 };

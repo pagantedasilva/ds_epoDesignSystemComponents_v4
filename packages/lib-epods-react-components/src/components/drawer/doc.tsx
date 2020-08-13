@@ -29,7 +29,7 @@ interface IPropTypes {
 	/**
 	 * Window side from which the drawer originates from.
 	 */
-	anchor?: 'top' | 'right' | 'bottom' | 'left'
+	anchor?: 'top' | 'right' | 'bottom' | 'left';
 	/**
 	 * Sets whether the Drawer should be displayed by easing in and out.
 	 */
@@ -41,15 +41,15 @@ interface IPropTypes {
 	/**
 	 * Drawer content.
 	 */
-	children?: ReactNode
+	children?: ReactNode;
 	/**
 	 * Whether the drawer should be closeable by the user.
 	 */
-	closeable?: boolean
+	closeable?: boolean;
 	/**
 	 * Determines if the drawer is open.
 	 */
-	isOpen?: boolean
+	isOpen?: boolean;
 	/**
 	 * Callback invoked when backdrop is clicked.
 	 */
@@ -57,7 +57,7 @@ interface IPropTypes {
 	/**
 	 * A callback that is invoked when the modal will close.
 	 */
-	onClose?: (args: {closeSource?: CLOSE_SOURCE[keyof CLOSE_SOURCE]}) => any;
+	onClose?: (args: { closeSource?: CLOSE_SOURCE[keyof CLOSE_SOURCE] }) => any;
 	/**
 	 * Callback invoked when escape key is pressed.
 	 */
@@ -65,16 +65,11 @@ interface IPropTypes {
 	/**
 	 * Whether the backdrop should be shown.
 	 */
-	showBackdrop?: boolean
+	showBackdrop?: boolean;
 	/**
 	 * Defines the modal size.
 	 */
-	size?: 'default' | 'full' | 'auto'
+	size?: 'default' | 'full' | 'auto';
 }
 
 export default DocDrawer;
-
-
-
-
-

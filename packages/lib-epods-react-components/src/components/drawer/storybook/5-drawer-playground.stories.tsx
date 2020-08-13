@@ -41,11 +41,7 @@ storiesOf('Drawer', module)
 					'left',
 				)}
 			>
-				
-				<p>
-						Content
-					</p>
-				
+				<p>Content</p>
 			</Drawer>
 		</StyletronProvider>
 	));

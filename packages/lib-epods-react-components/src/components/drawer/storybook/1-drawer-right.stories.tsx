@@ -13,13 +13,13 @@ export default {
 
 // let expanded = false;
 storiesOf('Drawer', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocDrawer],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocDrawer],
+			inline: true,
+			source: false,
+			text: `
 		export const DemoDrawer = () => {
 			const [isOpen, setIsOpen] = useState(false);
 		
@@ -37,10 +37,10 @@ storiesOf('Drawer', module)
 				</>
 			);
 		};`,
-	},
-})
-.add('Drawer info', () => (
-	<StyletronProvider value={engine}>
-		<DemoDrawer />
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Drawer info', () => (
+		<StyletronProvider value={engine}>
+			<DemoDrawer />
+		</StyletronProvider>
+	));

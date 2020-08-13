@@ -31,9 +31,7 @@ class DrawerExample extends Component<any, any> {
 						this.setState({ openDrawer: false });
 					}}
 				>
-					<p>
-						Content
-					</p>
+					<p>Content</p>
 				</EpoDrawer>
 			</div>
 		);
