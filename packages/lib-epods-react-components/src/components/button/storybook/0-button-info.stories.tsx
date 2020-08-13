@@ -3,8 +3,8 @@ import { storiesOf } from '@storybook/react';
 import { Button } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-button-' });
 import DocButton from '../doc';
+export const engine = new Styletron({ prefix: 'epo-button-' });
 
 export default {
 	title: 'Button',
