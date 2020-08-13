@@ -11,8 +11,12 @@ import { IDummyProps, IOpenInterface } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType & IOpenInterface) => {
-	const baseProps = props as EpoType;
-	console.log('CARD', baseProps);
+	const dataProps: IOpenInterface = { ...props };
+	Object.keys(dataProps).map(function(key, _index) {
+		if (!key.startsWith('data-')) {
+			delete dataProps[key];
+		}
+	});
 	const { allowed, displayMode, denied, ...rest } = props;
 	const CardComponent = () => {
 		const EpoCardTitle = () => {
@@ -56,7 +60,13 @@ const View = (props: EpoType & IOpenInterface) => {
 								paddingRight: '0 !important',
 							},
 						},
-						Root: { style: EpoCardGeneralStyles.cardRootStyle(props) },
+						Root: { 
+							style: EpoCardGeneralStyles.cardRootStyle(props),
+							props: {
+								id: props.id,
+								...dataProps
+							} 
+						},
 						Body: {
 							style: {
 								marginTop: '0 !important',

@@ -43,6 +43,8 @@ storiesOf('Card', module)
 					action={'Action button'}
 					onAction={(e: Event) => console.log(e)}
 					icon={'menu'}
+					id="asdf"
+					data-asdf="asdf"
 				>
 					<p>
 						Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis
