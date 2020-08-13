@@ -6,7 +6,9 @@ import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
 import { Toggle } from '../toggle';
 
-export const EpoTreeView = (props: ISmartProps) => {
+type EpoType = Omit<ISmartProps, 'data'> ; 
+
+export const EpoTreeView = (props: EpoType) => {
 	const { initialData = [], checkbox = false, bold = 0, ...rest } = props;
 	const Label = styled('div', {
 		display: 'flex',
@@ -65,8 +67,8 @@ export const EpoTreeView = (props: ISmartProps) => {
 	initialData &&
 		initialData.map((prop: any) => {
 			childrenFunction(prop);
-		});
-	return <View {...rest} data={initialData} />;
+		}) ;
+	return <View {...rest} data={initialData as any} />;
 };
 
 export const TreeView = EpoTreeView;

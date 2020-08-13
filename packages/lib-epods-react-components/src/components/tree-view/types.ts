@@ -14,18 +14,18 @@ export interface ITreeNodeEPO {
 	leftLabel?: ReactNode;
 }
 // // Dummy and Smart shared props
-interface ISharedOwnProps {}
+export interface ISharedOwnProps {}
 
-type ISharedExternalProps = TreeViewProps; // External libraries props shared between smart and dummy
+export type ISharedExternalProps = TreeViewProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = Exclude<keyof ISharedOwnProps & ISharedExternalProps, 'data'>;
+export type ISharedProps = ISharedOwnProps & ISharedExternalProps; //Exclude<keyof ISharedOwnProps & ISharedExternalProps, 'data'>;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-interface ISmartOwnProps {
-	bold?: number;
+export interface ISmartOwnProps {
+	bold?: any;
 	checkbox?: boolean;
 	initialData: ITreeNodeEPO[];
 	// Props to pass and be only used by smart component
@@ -33,14 +33,14 @@ interface ISmartOwnProps {
 
 // interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 
-interface ISmartOwnStateToDummyProps {
+export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
 // // Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
-interface IDummyOwnProps {
+export interface IDummyOwnProps {
 	engine?: StandardEngine;
 	theme?: string;
 	fit?: 'full-height' | 'full-width';

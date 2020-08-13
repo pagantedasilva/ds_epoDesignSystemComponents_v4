@@ -2,7 +2,7 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-treeview-' });
+export const engine = new Styletron({ prefix: 'epo-treeviewnew-' });
 import { TreeView } from '../../..';
 import DocTreeView from '../doc';
 import { Demo } from './story-components';

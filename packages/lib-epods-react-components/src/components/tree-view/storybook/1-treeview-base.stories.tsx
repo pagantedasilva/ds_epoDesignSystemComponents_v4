@@ -1,12 +1,11 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-treeview-' });
 import { TreeView } from '../../..';
 import { Tag as EpoTag } from '../../..';
 import { Icon } from '../../..';
 import DocTreeView from '../doc';
+import { engine } from './0-treeview-info.stories';
 
 export default {
 	title: 'TreeView',
@@ -203,7 +202,7 @@ storiesOf('TreeView', module)
 	.add('TreeView base', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView data={initialData} />
+				<TreeView initialData={initialData} />
 			</div>
 		</StyletronProvider>
 	));
