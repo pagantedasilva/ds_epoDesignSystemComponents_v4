@@ -142,5 +142,5 @@ export const InputContainerPositive = {
 
 export const InputContainerResizable = {
 	maxWidth: '100%', 
-	width: 'min-content'
+	width: 'min-content',
 }
