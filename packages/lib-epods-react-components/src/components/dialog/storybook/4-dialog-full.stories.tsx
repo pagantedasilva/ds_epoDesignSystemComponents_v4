@@ -2,7 +2,7 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './1-dialog-base.stories';
-import { Dialog as EpoDialog } from '../../..';
+import { Dialog } from '../../..';
 
 export default {
 	title: 'Dialog',
@@ -12,7 +12,7 @@ storiesOf('Dialog', module)
 	.addParameters({ info: { disable: true } })
 	.add('Dialog Full', () => (
 		<StyletronProvider value={engine}>
-			<EpoDialog
+			<Dialog
 				isOpen
 				header="Dialog Header"
 				size="full"
@@ -30,6 +30,6 @@ storiesOf('Dialog', module)
 						<li>cancelButton=&quot;Alterntative text&quot;</li>
 					</ul>
 				</p>
-			</EpoDialog>
+			</Dialog>
 		</StyletronProvider>
 	));

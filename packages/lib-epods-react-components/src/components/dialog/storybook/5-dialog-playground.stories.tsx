@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './1-dialog-base.stories';
 import { Dialog as EpoDialog } from '../../..';
-import { boolean, text, number, select } from '@storybook/addon-knobs';
+import { boolean, text, number } from '@storybook/addon-knobs';
 
 export default {
 	title: 'Dialog',
