@@ -2,7 +2,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from './1-toggle-base.stories';
+import { engine } from './1-checkbox-base.stories';
 import { State, Store } from '@sambego/storybook-state';
 import { Checkbox, Toggle } from 'components/toggle/index';
 
@@ -17,49 +17,50 @@ const store = new Store({
 	isIndeterminate: () => store.get('checkA') || store.get('checkB'),
 });
 
-//let expanded = false;
-storiesOf('Checkbox', module).add('Checkbox Group', () => (
-	<StyletronProvider value={engine}>
-		<State store={store}>
-			{(state: any) => {
-				return (
-					<div style={{ width: '40%' }}>
-						<div>
-							<Checkbox
-								onChange={(e: any) => {
-									const target = e.target as HTMLInputElement;
-									store.set({ checkA: target.checked });
-									store.set({ checkB: target.checked });
-								}}
-								isIndeterminate={state.isIndeterminate()}
-								checked={state.allChecked()}
-							>
-								Indeterminate checkbox if not all subcheckboxes are checked
-							</Checkbox>
-							<div style={{ paddingLeft: 'var(--epods--space-inset-l)' }}>
+storiesOf('Checkbox', module)
+	.addParameters({ info: { disable: true } })
+	.add('Checkbox Group', () => (
+		<StyletronProvider value={engine}>
+			<State store={store}>
+				{(state: any) => {
+					return (
+						<div style={{ width: '40%' }}>
+							<div>
 								<Checkbox
-									checked={state.checkA}
 									onChange={(e: any) => {
 										const target = e.target as HTMLInputElement;
 										store.set({ checkA: target.checked });
-									}}
-								>
-									First subcheckbox
-								</Checkbox>
-								<Checkbox
-									checked={state.checkB}
-									onChange={(e: any) => {
-										const target = e.target as HTMLInputElement;
 										store.set({ checkB: target.checked });
 									}}
+									isIndeterminate={state.isIndeterminate()}
+									checked={state.allChecked()}
 								>
-									Second subcheckbox
+									Indeterminate checkbox if not all subcheckboxes are checked
 								</Checkbox>
+								<div style={{ paddingLeft: 'var(--epods--space-inset-l)' }}>
+									<Checkbox
+										checked={state.checkA}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											store.set({ checkA: target.checked });
+										}}
+									>
+										First subcheckbox
+									</Checkbox>
+									<Checkbox
+										checked={state.checkB}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											store.set({ checkB: target.checked });
+										}}
+									>
+										Second subcheckbox
+									</Checkbox>
+								</div>
 							</div>
 						</div>
-					</div>
-				);
-			}}
-		</State>
-	</StyletronProvider>
-));
+					);
+				}}
+			</State>
+		</StyletronProvider>
+	));
