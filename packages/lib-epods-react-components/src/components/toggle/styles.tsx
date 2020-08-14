@@ -1,4 +1,5 @@
 export const toggleBaseStyle = {
+	alignItems: 'center',
 	margin: '0', // TODO: Review integration with 0 margin 'var(--epods--space-inset-s) var(--epods--space-inset-m) 0',
 };
 
