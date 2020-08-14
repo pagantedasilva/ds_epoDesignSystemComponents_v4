@@ -121,6 +121,7 @@ export const View = (props: IDummyProps) => {
 							isExpanded={true}
 							collapseButton={false}
 						/>
+						{props.drawerChildren}
 					</Drawer>
 				)}
 			</StyledHeader>
