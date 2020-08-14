@@ -8,7 +8,6 @@ export default {
 	title: 'Drawer',
 };
 
-// let expanded = false;
 storiesOf('Drawer', module).add('Drawer Bottom', () => (
 	<StyletronProvider value={engine}>
 		<DrawerExample type="bottom" />
