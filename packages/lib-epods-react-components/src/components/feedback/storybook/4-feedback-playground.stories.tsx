@@ -5,6 +5,7 @@ import { Feedback as EpoFeedback } from '../../..';
 import { select, object, boolean, number } from '@storybook/addon-knobs';
 
 import { engine } from './1-feedback-base.stories';
+import { DocFeedback } from '../doc';
 
 export default {
 	title: 'Feedback',
@@ -12,9 +13,9 @@ export default {
 
 storiesOf('Feedback', module)
 	.addParameters({
-		info: { disable: false, propTables: [EpoFeedback], inline: true },
+		info: { disable: false, propTables: [DocFeedback], inline: true },
 	})
-	.add('Feedback Playground', () => (
+	.add('Feedback playground', () => (
 		<StyletronProvider value={engine}>
 			{/* {renderFeedbacks} */}
 			<EpoFeedback
@@ -23,16 +24,14 @@ storiesOf('Feedback', module)
 					'kind',
 					{
 						info: 'info',
-						error: 'error',
+						error: 'negative',
 						warning: 'warning',
-						success: 'success',
+						success: 'positive',
 					},
 					'info',
 				)}
 				link={object('link', { text: `This is a link`, url: 'https://en.wikipedia.org/wiki/Hyperlink' })}
-				duration={10000}
-				allowed={boolean('allowed', true)}
-				displayMode={number('displayMode', 0)}
+				autohide={boolean('autohide', false)}
 			/>
 		</StyletronProvider>
 	));

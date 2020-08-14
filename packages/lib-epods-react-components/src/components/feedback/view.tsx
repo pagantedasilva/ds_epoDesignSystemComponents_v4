@@ -26,7 +26,7 @@ const View = (props: EpoType) => {
 	let kindIcon = 'info';
 	let colorIcon = 'var(--epods--color-icon-info)';
 
-	if (props.kind === 'success') {
+	if (props.kind === 'positive') {
 		kindToast = 'positive';
 		kindIcon = 'check_circle';
 		colorIcon = 'var(--epods--color-icon-success)';
@@ -38,7 +38,7 @@ const View = (props: EpoType) => {
 		colorIcon = 'var(--epods--color-icon-warning)';
 	}
 
-	if (props.kind === 'error') {
+	if (props.kind === 'negative') {
 		kindToast = 'negative';
 		kindIcon = 'error';
 		colorIcon = 'var(--epods--color-icon-error)';
@@ -59,6 +59,7 @@ const View = (props: EpoType) => {
 		return (
 			<ThemeProvider theme={Theme}>
 				<Toast
+					{...props}
 					kind={kindToast}
 					autoHideDuration={d}
 					overrides={{

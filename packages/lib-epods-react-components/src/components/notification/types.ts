@@ -1,41 +1,14 @@
 import { StandardEngine } from 'styletron-react';
-
-export const TYPE = {
-	select: 'select',
-	search: 'search',
-};
-
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
-
-// export interface ISmartProps {
-// 	smartProp1: boolean;
-// }
-
-export interface ISmartState {}
-
-// export interface IDummyProps {
-// 	dummyProp1: ISmartProps['smartProp1'];
-// 	dummyProp2: ISmartState['smartState1'];
-// 	dummyProp3: boolean;
-// }
+import { ToastProps } from 'baseui/toast';
 
 // // Dummy and Smart shared props
 interface ISharedOwnProps {
 	engine?: StandardEngine;
-	theme?: string;
+	kind?: 'info' | 'warning' | 'negative' | 'positive' | 'neutral';
 	// position?: string;
 	autohide?: boolean;
 	duration?: number | string;
 	children?: any;
-	onClose?: (e?: any) => void;
-	onBlur?: (e?: any) => void;
-	onFocus?: (e?: any) => void;
-	onMouseEnter?: (e?: any) => void;
-	onMouseLeave?: (e?: any) => void;
 	name?: string;
 	text?: string;
 	link?: {
@@ -43,25 +16,22 @@ interface ISharedOwnProps {
 		url?: string;
 		action?: (e?: any) => void;
 	};
-	// kind?: string | undefined;
-	// Custom props shared between smart and dummy
-	// dossierCodesResult: string[];
-	// lastDossierCodesOpened: string[];
-	// onOpen: React.MouseEventHandler<HTMLButtonElement>;
-	// onSearchInputChanged: (dossierCode: string) => any;
 }
 
-type ISharedProps = ISharedOwnProps;
+type ISharedExternalProps = ToastProps; // External libraries props shared between smart and dummy
+
+type ISharedProps = ISharedOwnProps & Omit<ISharedExternalProps, 'kind'>;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 
 interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props

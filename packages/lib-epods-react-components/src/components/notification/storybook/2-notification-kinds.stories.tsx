@@ -14,34 +14,34 @@ export default {
 
 const notificationObject = [
 	{
-		theme: 'info',
+		kind: 'info',
 		msg: 'Info! You can save this operation on your personal action list',
 		icon: 'info',
 	},
 	{
-		theme: 'warning',
+		kind: 'warning',
 		msg: 'Warning! you will need this information on the next steep',
 		icon: 'warning',
 	},
 	{
-		theme: 'error',
+		kind: 'negative',
 		msg: 'Error! Something went wrong while trying to do the operation',
 		icon: 'error',
 	},
 	{
-		theme: 'neutral',
+		kind: 'neutral',
 		msg: 'Neutral! Neutral message',
 		icon: 'chat',
 	},
 ];
 
 const notification = notificationObject.map((item, key) => (
-	<EpoNotification key={Date.now() + '-' + key} theme={item.theme} text={item.msg}>
+	<EpoNotification key={Date.now() + '-' + key} kind={item.kind as any} text={item.msg}>
 		<EpoIcon icon={item.icon}></EpoIcon>
 	</EpoNotification>
 ));
 
 //let expanded = false;
-storiesOf('Notification', module).add('Notification Kinds', () => (
+storiesOf('Notification', module).add('Notification kinds', () => (
 	<StyletronProvider value={engine}>{notification}</StyletronProvider>
 ));
