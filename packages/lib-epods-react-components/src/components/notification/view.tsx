@@ -36,25 +36,26 @@ const View = (props: EpoType) => {
 	let kindIcon = 'info';
 	let colorIcon = 'var(--epods--color-brand-grey)';
 
-	if (props.theme === 'neutral') {
+	if (props.kind === 'neutral') {
+		// TODO: do not override positive for a other new kind, even if positivi is not being used
 		kindNotification = 'positive';
 		kindIcon = 'chat';
 		colorIcon = 'var(--epods--color-tag-default-active)';
 	}
 
-	if (props.theme === 'warning') {
+	if (props.kind === 'warning') {
 		kindNotification = 'warning';
 		kindIcon = 'warning';
 		colorIcon = 'var(--epods--color-icon-warning)';
 	}
 
-	if (props.theme === 'error') {
+	if (props.kind === 'negative') {
 		kindNotification = 'negative';
 		kindIcon = 'error';
 		colorIcon = 'var(--epods--color-icon-error)';
 	}
 
-	if (props.theme === 'info') {
+	if (props.kind === 'info') {
 		kindNotification = 'info';
 		kindIcon = 'info';
 		colorIcon = 'var(--epods--color-icon-info)';
@@ -73,6 +74,7 @@ const View = (props: EpoType) => {
 		<>
 			<ThemeProvider theme={Theme}>
 				<ToastBW
+					{...props}
 					autoHideDuration={d}
 					kind={kindNotification}
 					overrides={{

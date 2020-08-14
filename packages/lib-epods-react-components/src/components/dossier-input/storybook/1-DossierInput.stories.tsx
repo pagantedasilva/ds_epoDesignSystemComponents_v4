@@ -160,7 +160,7 @@ const DInput = (props: any & { notify: any }) => {
 			<DossierInput {...rest} />
 			{notify && (
 				<div style={{ position: 'absolute', top: '20px', right: '-200px', width: '400px' }}>
-					<EpoNotification theme="info" text={'Dossier opened'}></EpoNotification>
+					<EpoNotification kind="info" text={'Dossier opened'}></EpoNotification>
 				</div>
 			)}
 		</>

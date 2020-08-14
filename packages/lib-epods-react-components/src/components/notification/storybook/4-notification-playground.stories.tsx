@@ -6,6 +6,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { text, select, boolean, number, object } from '@storybook/addon-knobs';
 
 import { engine } from './1-notification-base.stories';
+import { DocNotification } from '../doc';
 
 export default {
 	title: 'Notification',
@@ -16,15 +17,15 @@ const msg = 'You can save this operation on your personal action list';
 //let expanded = false;
 storiesOf('Notification', module)
 	.addParameters({
-		info: { disable: false, propTables: [EpoNotification], inline: true },
+		info: { disable: false, propTables: [DocNotification], inline: true },
 	})
-	.add('Notification Playground', () => (
+	.add('Notification playground', () => (
 		<StyletronProvider value={engine}>
 			<EpoNotification
-				theme={select(
-					'Theme',
+				kind={select(
+					'kind',
 					{
-						info: 'info',
+						info: 'info' as any,
 						warning: 'warning',
 						top: 'error',
 					},

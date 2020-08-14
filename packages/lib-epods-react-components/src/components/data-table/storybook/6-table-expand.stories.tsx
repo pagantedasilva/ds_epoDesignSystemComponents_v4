@@ -31,7 +31,7 @@ const store = new Store({
 
 const rowExpansionTemplate = () => {
 	return (
-		<div style={{ margin: '8px -0.857em' }}>
+		<div style={{ margin: 'var(--epods--space-inset-xs)' }}>
 			<DataTable value={dataCars} headerStyle={{ display: 'none' }}>
 				<Column style={{ width: '3em' }} />
 				<Column field="vin" />
