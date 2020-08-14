@@ -7,7 +7,7 @@ export class DocIcon extends Component<IPropTypes> {
 	static defaultProps = {
 		icon: '',
 		size: 'default',
-		color: 'black'
+		color: 'black',
 	};
 
 	render() {
