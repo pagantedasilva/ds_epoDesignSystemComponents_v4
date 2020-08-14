@@ -6,36 +6,17 @@ type PropsType = ISmartProps & withPermissionsProps;
 //export const DocDatepicker: FC<ISmartProps & withPermissionsProps> = _props => (<></>);
 
 /**
- * The select and search controls allow the user to select an option or options.
+ * A simple and reusable component to work with or select a date or a range of dates.
  *
- * Select menus in Base hover atop of a selection menu while providing a simple list of options. Proper spacing, color, and a check-mark are clear indicators of a selection. Each menu is scrollable, if applicable.
- *
- * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
+ * Accessibility
+ *     Supports keyboard hotkeys: tab - to switch between inputs, arrows, monthyear select and day grid. escape to close datepicker dropdown.
+ *     When month and year selects focused, up and down causes dropdown to open and move to value, enter and space to choose selected year or month.
+ *     When day grid is focused, left, down right and up to move through the grid days. Enter to pick date.
+ *     When left or right arrow is focused, enter causes the same as click on this arrow.
+ *     Accessibility best practices for this component (aria-valuenow, aria-valuetext, aria-valuemin, aria-valuemax, role=datepicker).
  */
 export class DocDatepicker extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-		autoFocus: false,
-		backspaceRemoves: false,
-		clearable: false,
-		closeOnSelect: true,
-		creatable: false,
-		deleteRemoves: true,
-		disabled: false,
-		error: false,
-		positive: false,
-		escapeClearsValue: true,
-		isLoading: false,
-		startOpen: false,
-		multi: false,
-		placeholder: '',
-		required: false,
-		searchable: false,
-		size: 'default',
-		type: 'select',
-		allowed: true,
-		displayMode: 0,
-		denied: null,
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -44,215 +25,166 @@ export class DocDatepicker extends Component<IPropTypes, ISmartState> {
 
 interface IPropTypes {
 	/**
-	 * A11y properties
 	 * Sets the aria-label attribute.
 	 */
 	'aria-label': string;
 	/**
-	 * A11y properties :: ...
-	 */
-	'aria-errormessage': string;
-	/**
-	 * A11y properties
 	 * Sets the aria-describedby attribute.
 	 */
 	'aria-describedby': string;
 	/**
-	 * A11y properties
 	 * Sets the aria-describedby attribute.
 	 */
 	'aria-labelledby': string;
 	/**
-	 * Perissions
-	 * ...
-	 */
-	allowed: boolean;
-	/**
-	 * Perissions
-	 * ...
-	 */
-	displayMode: 0 | 1;
-	/**
-	 * Perissions
-	 * ...
-	 */
-	denied: any;
-	/**
-	 * Visual aspect properties
-	 * Defines if the control is in error state.
-	 */
-	error: boolean;
-	/**
-	 * Visual aspect properties
-	 * Defines if the control is in positive state.
-	 */
-	positive: boolean;
-	/**
-	 * Visual aspect properties
-	 * Sets the placeholder.
-	 */
-	placeholder: React.ReactNode | string;
-	/**
-	 * Visual aspect properties
-	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
-	 */
-	size: 'default' | 'compact' | 'large' | null | undefined;
-	/**
-	 * Defines if select element is focused on the first mount.
-	 */
-	autoFocus: boolean;
-	/**
-	 * Defines if options can be removed by pressing backspace.
-	 */
-	backspaceRemoves: boolean;
-	/**
-	 * Defines if the select value can be cleared. If true a clear icon is rendered when a value is set.
+	 * Makes the datepicker clearable via a visual icon in the Input component.
 	 */
 	clearable: boolean;
+
 	/**
-	 * Defines if the menu closes after a selection if made.
-	 */
-	closeOnSelect: boolean;
-	/**
-	 * Defines if new options can be created along with choosing existing options.
-	 */
-	creatable: boolean;
-	/**
-	 * Defines if options can be removed by pressing backspace.
-	 */
-	deleteRemoves: boolean;
-	/**
-	 * Defines if the control is disabled.
+	 * Renders component in disabled state.
 	 */
 	disabled: boolean;
+
 	/**
-	 * Defines if the value is cleared when escape is pressed and the dropdown is closed.
+	 * Renders component in error state.
 	 */
-	escapeClearsValue: boolean;
+	error: boolean;
+
 	/**
-	 * A custom method to filter options to be displayed in the dropdown.
-	 * Type: (_options: []) => _options,
+	 * A list of dates to disable. Array<Date>
 	 */
-	filterOptions: (_options: []) => any;
+	excludeDates: [];
+
 	/**
-	 * Defines if currently selected options are filtered out in the dropdown options. Only for `multi` select.
+	 * A filter function (Date => boolean) that is called to check the disabled state of a day. If false is returned the day is considered to be disabled.
 	 */
-	filterOutSelected: boolean;
+	filterDate: Function; // TODO: check arguments and define method type
+
 	/**
-	 * A custom method to get a display value for a dropdown option.
-	 * Type: ({option}) => option.label
+	 * String format passed to date-fns.
 	 */
-	getOptionLabel: ({ option }: any) => any;
+	formatString: string;
+
 	/**
-	 * A custom method to get a display value for a selected option.
-	 * Type: ({option}) => option.label
+	 * Indicates a highlighted date on hover and keyboard navigation
 	 */
-	getValueLabel: ({ option }: any) => any;
+	highlightDate: Date;
+
 	/**
-	 * Sets the id attribute of the internal input element. Allows for usage with labels.
+	 * A list Array<Date> of selectable dates.
 	 */
-	id: string;
+	includesDates: [];
+
 	/**
-	 * Defines if the select is in a loading (async) state.
+	 * A locale object. See date-fns for more details https://github.com/date-fns/date-fns/tree/master/src/locale.
 	 */
-	isLoading: boolean;
+	locale: object;
+
 	/**
-	 * Defines an option key name for a default label value.
+	 * Mask used for the text input. Passed to react-input-mask.
 	 */
-	labelKey: string;
+	mask: string;
+
 	/**
-	 * If true, opens the dropdown when the select mounts.
+	 * A max date that is selectable.
 	 */
-	startOpen: boolean;
+	maxDate: Date;
+
 	/**
-	 * Sets max height of the dropdown list.
+	 * A min date that is selectable.
 	 */
-	maxDropdownHeight: string;
+	minDate: Date;
+
 	/**
-	 * Where to mount the popover.
-	 * Type: ref
+	 * A number of months rendered in the calendar.
 	 */
-	mountNode: any;
+	monthsShown: number;
+
 	/**
-	 * Defines if multiple options can be selected.
+	 * Event handler that is called when a new date is selected.
 	 */
-	multi: boolean;
+	onChange: Function; // TODO: check arguments and define method type
+
 	/**
-	 * Message to be displayed if no options is found for a search query.
-	 * Type: ReactNode
+	 * Day's click event handler.
 	 */
-	noResultsMsg: React.ReactNode;
+	onDayClick: Function; // TODO: check arguments and define method type
+
 	/**
-	 * Status events
-	 * Called the onBlur event triggers.
-	 * Type: (_e: Event) => any
+	 * Day's mouseleave event handler.
 	 */
-	onBlur: (_e: Event) => any;
+	onDayMouseLeave: Function; // TODO: check arguments and define method type
+
 	/**
-	 * Defines if the input value is reset to an empty string when a blur event happens on the select.
+	 * Day's mouseover event handler.
 	 */
-	onBlurResetsInput: boolean;
+	onDayMouseOver: Function; // TODO: check arguments and define method type
+
 	/**
-	 * Change handler of the select to be called when a value is changed.
-	 * Type: (_params) => any,
+	 * Event handler that is called when the current rendered month is changed.
 	 */
-	onChange: (_params: any) => any;
+	onMonthChange: Function; // TODO: check arguments and define method type
+
 	/**
-	 * Called the onFocus event triggers.
-	 * Type: (_e: Event) => React.FocusEventHandler<HTMLElement>
+	 * Event handler that is called when the current rendered month's year is changed.
 	 */
-	onFocus: (_e: Event) => React.FocusEventHandler<HTMLElement>;
+	onYearChange: Function; // TODO: check arguments and define method type
+
 	/**
-	 * Change handler of the search input.
-	 * Type: (_e: Event) => React.FormEventHandler<HTMLInputElement>,
+	 * Sets the orientation of the calendar when multiple months are displayed
 	 */
-	onInputChange: (_e: Event) => React.FormEventHandler<HTMLInputElement>;
+	orientation: 'vertical' | 'horizontal';
+
 	/**
-	 * Defines if the input value is reset to an empty string when dropdown is closed.
+	 * Defines if dates outside of the range of the current month are displayed.
 	 */
-	onCloseResetsInput: boolean;
+	peekNextMonth: boolean;
+
 	/**
-	 * Defines if the input value is reset to an empty string when a selection is made.
+	 * Renders component in positive state.
 	 */
-	onSelectResetsInput: boolean;
+	positive: boolean;
+
 	/**
-	 * A function that is called when the dropdown opens.
-	 * Type: () => any,
+	 * Display select for quickly choosing date ranges. range must be true as well.
 	 */
-	onOpen: () => any;
+	quickSelect: boolean;
+
 	/**
-	 * A function that is called when the dropdown closes.
-	 * Type: () => any,
+	 * Array of custom options (Array<{ id: string; beginDate: Date; endDate?: Date }>) displayed in the quick select. Overrides default options if provided.
 	 */
-	onClose: () => any;
+	quickSelectOptions: [];
+
 	/**
-	 * Defines if the dropdown opens on a click event on the select.
+	 * Defines if a range of dates can be selected.
 	 */
-	openOnClick: boolean;
+	range: boolean;
+
 	/**
-	 * Options to be displayed in the dropdown. If an option has a disabled prop value set to true it will be rendered as a disabled option in the dropdown.
+	 * Renders component in provided size.
 	 */
-	options: any[];
+	size: 'large' | 'default' | 'compact';
+
 	/**
-	 * Defines if the select field is required to have a selection.
+	 * Determines if TimePicker component will be enabled for end time
 	 */
-	required: boolean;
+	timeSelectEnd: boolean;
+
 	/**
-	 * Defines if the search functionality is enabled.
+	 * Determines if TimePicker component will be enabled for start time
 	 */
-	searchable: boolean;
+	timeSelectStart: boolean;
+
 	/**
-	 * Defines type of the component to be in a select or search mode. When set to TYPE.search the search icon is rendered on the left and the select arrow icon is not rendered.
+	 * Defines if tabbing inside the calendar is circled within it.
 	 */
-	type: 'select' | 'search';
+	trapTabbing: boolean;
+
 	/**
-	 * A current selected value(s). If a selected value has a clearableValue prop set to true it will be rendered as a disabled selected option that can't be cleared.
+	 * Currently selected date (Date object).
 	 */
-	value: any[];
-	/**
-	 * Defines a key name for an option's unique identifier value. The value of the 'valueKey' prop is used to identify what options are selected or removed from the selection, it also used for default filtering out the selected options from the dropdown list.
-	 */
-	valueKey: string;
+	value: [];
 }
 
 export default DocDatepicker;
