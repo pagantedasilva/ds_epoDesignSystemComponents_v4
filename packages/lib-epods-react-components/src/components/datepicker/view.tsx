@@ -19,7 +19,6 @@ import {
 
 type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType) => {
-	//const [value, setValue] = React.useState(props.value);
 	const [value, setValue] = React.useState([new Date()]);
 	const { overrides, ...rest } = props;
 
@@ -30,7 +29,6 @@ const View = (props: EpoType) => {
 			<BaseProvider theme={Theme}>
 				<Datepicker
 					{...props}
-					//disabled={props.disabled || props.allowed === false}
 					formatString="dd.MM.yyyy"
 					mask="99.99.9999"
 					value={value}
