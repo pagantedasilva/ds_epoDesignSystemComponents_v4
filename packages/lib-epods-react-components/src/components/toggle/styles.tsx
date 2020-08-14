@@ -73,13 +73,11 @@ export const toggle = (checked: any) => {
 		backgroundColor: 'var(--epods--color-white)',
 		overflow: 'var(--epods--property-visible)',
 		borderWidth: 'var(--epods--border-width-input)',
-		// borderWidth: "var(--epods--border-width-input)", // borderTopWidth: "var(--epods--border-width-input)", borderBottomWidth: "var(--epods--border-width-input)", borderLeftWidth: "var(--epods--border-width-input)", borderRightWidth: "var(--epods--border-width-input)",
 		borderStyle: 'var(--epods--border-style-input)',
 		borderColor: checked ? 'var(--epods--color-primary)' : 'var(--epods--color-toggle-inactive)',
 		top: 'var(--epods--border-radius)',
 		marginBottom: '0',
 		padding: 0,
-		//position: "var(--epods--property-position-relative)",
 	};
 };
 
@@ -94,7 +92,6 @@ export const toggleI = {
 	borderBottomRightRadius: 'var(--epods--toggle-radius-13)',
 	backgroundColor: 'var(--epods--color-white)',
 	overflow: 'var(--epods--property-visible)',
-	// borderWidth: "var(--epods--border-width-input)", // borderTopWidth: "var(--epods--border-width-input)", borderBottomWidth: "var(--epods--border-width-input)", borderLeftWidth: "var(--epods--border-width-input)", borderRightWidth: "var(--epods--border-width-input)",
 	borderStyle: 'var(--epods--border-style-input)',
 	borderColor: 'var(--epods--color-toggle-inactive)',
 	top: 'var(--epods--border-radius)',

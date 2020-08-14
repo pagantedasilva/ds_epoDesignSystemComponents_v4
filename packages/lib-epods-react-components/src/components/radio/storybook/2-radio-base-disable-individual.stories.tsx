@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Radio, Icon, RadioGroup } from '../../..';
+import { Icon, RadioGroup } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './1-radio-base.stories';
 import { State, Store } from '@sambego/storybook-state';
-import { withKnobs, boolean, number } from '@storybook/addon-knobs';
+import { boolean, number } from '@storybook/addon-knobs';
 
 export default {
 	title: 'Radio',
@@ -39,7 +39,7 @@ storiesOf('Radio', module)
 							displayMode={number('mode', 0)}
 							denied={<Icon icon="warning" />}
 							items={[
-								{ label: 'label 001', value: '1', description: 'Description' },
+								{ label: 'label 001', value: '1' },
 								{ label: 'label 002', value: '2', disabled: true },
 								{ label: 'label 003', value: '3' },
 							]}

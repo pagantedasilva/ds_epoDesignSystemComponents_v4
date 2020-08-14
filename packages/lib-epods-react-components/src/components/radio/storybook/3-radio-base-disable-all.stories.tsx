@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Radio, Icon, RadioGroup } from '../../..';
+import { Icon, RadioGroup } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './1-radio-base.stories';
 import { State, Store } from '@sambego/storybook-state';
-import { withKnobs, boolean, number } from '@storybook/addon-knobs';
+import { boolean, number } from '@storybook/addon-knobs';
 
 export default {
 	title: 'Radio',

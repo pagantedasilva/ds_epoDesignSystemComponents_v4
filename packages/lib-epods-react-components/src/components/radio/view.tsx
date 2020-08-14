@@ -1,7 +1,7 @@
 import React from 'react';
 import { RadioGroup, Radio, ALIGN } from 'baseui/radio';
 import { ThemeProvider } from 'baseui';
-import { IDummyProps } from './types';
+import { IDummyProps, IOpenInterface } from './types';
 import { Theme } from '../../themes/epo/index';
 import { withPermissionsProps } from '../../hoc/withPermissions';
 
@@ -9,6 +9,14 @@ type EpoType = IDummyProps & withPermissionsProps;
 
 const View = (props: EpoType) => {
 	const { displayMode, allowed, disabled, onChange, value, name, items, overrides, ...rest } = props;
+	
+	const dataProps: IOpenInterface = { ...props };
+	Object.keys(dataProps).map(function(key, _index) {
+		if (!key.startsWith('data-')) {
+			delete dataProps[key];
+		}
+	});
+
 	return displayMode === 1 && allowed === false ? null : (
 		<ThemeProvider theme={Theme}>
 			<RadioGroup
@@ -18,6 +26,9 @@ const View = (props: EpoType) => {
 				name={name}
 				{...rest}
 				overrides={{
+					Input: {
+						props: dataProps
+					},
 					RadioMarkInner: {
 						style: ({ $checked }) => {
 							return {
@@ -34,9 +45,7 @@ const View = (props: EpoType) => {
 									? 'var(--epods--color-primary)'
 									: $isHovered
 									? 'var(--epods--radiobutton-background-hover)'
-									: // : $disabled
-									  // ? 'rgba(28, 53, 84, 0.26)'
-									  'var(--epods--radiobutton-background)',
+									: 'var(--epods--radiobutton-background)',
 								boxShadow: $isFocused ? '0px 0px 2px 1px var(--epods--color-primary)' : 'none',
 								width: 'var(--epods--font-size-h4)',
 								height: 'var(--epods--font-size-h4)',
@@ -54,6 +63,8 @@ const View = (props: EpoType) => {
 				}}
 			>
 				{items &&
+					// TODO: Make radio an independent component
+					// TODO: move styles to styles.tsx
 					// eslint-disable-next-line @typescript-eslint/no-unused-vars
 					items.map((item, _index) => (
 						<Radio
@@ -90,7 +101,7 @@ const View = (props: EpoType) => {
 									style: ({ $checked, $isHovered, $isFocused }) => {
 										return {
 											boxShadow: $isFocused
-												? '0 0 0px 2px var(--epods--color-signal-info)'
+												? '0 0 0px 2px var(--epods--color-focus)'
 												: 'none',
 											backgroundColor:
 												item.disabled || props.disabled
