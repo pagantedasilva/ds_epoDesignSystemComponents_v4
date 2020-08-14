@@ -3,7 +3,7 @@ import { Select } from 'baseui/select';
 import { ThemeProvider } from 'baseui';
 import { LocaleProvider } from 'baseui';
 
-import { IDummyProps } from './types';
+import { IDummyProps, IOpenInterface } from './types';
 import { Theme } from '../../themes/epo/index';
 import {
 	dropdownStatusStyle,
@@ -19,8 +19,8 @@ import { Icon } from '../icon';
 import { localeDropdown } from './i18n';
 import { tagOverrideDropdown, multiSumaryDropdown } from './overrides';
 
-const View = (props: IDummyProps) => {
-	const { error, backspaceRemoves = false, icon = 'search', iconButton } = props;
+const View = (props: IDummyProps & IOpenInterface) => {
+	const { error, backspaceRemoves = false, icon = 'search', iconButton, labelKey = 'label', valueKey = 'id' } = props;
 
 	const getLabel = ({ option }: any) => {
 		if (props.value && props.value.find((element: any) => element.id == option.id)) {
@@ -48,6 +48,13 @@ const View = (props: IDummyProps) => {
 		}
 	};
 
+	const dataProps: IOpenInterface = { ...props };
+	Object.keys(dataProps).map(function(key, _index) {
+		if (!key.startsWith('data-')) {
+			delete dataProps[key];
+		}
+	});
+
 	return (
 		<ThemeProvider theme={Theme}>
 			<LocaleProvider locale={localeDropdown(props)}>
@@ -59,6 +66,8 @@ const View = (props: IDummyProps) => {
 						backspaceRemoves={backspaceRemoves}
 						getOptionLabel={(props.itemBefore || props.itemAfter) && getLabel}
 						//getValueLabel={(props.itemBefore || props.itemAfter) && getLabel}
+						labelKey={labelKey}
+						valueKey={valueKey}
 						overrides={{
 							ControlContainer: {
 								style: ({ $isFocused, $error, $positive, $multi }) => {
@@ -97,6 +106,7 @@ const View = (props: IDummyProps) => {
 										...dropdownPaddingStyles(props, $multi),
 										...dropdownPaddingComboStyles(props),
 										...{ alignContent: 'center', position: 'relative' },
+										cursor: props.multi && props.searchable ? 'pointer' : undefined,
 									};
 								},
 							},
@@ -110,6 +120,9 @@ const View = (props: IDummyProps) => {
 										...dropdownSpacingStyle(props),
 										...dropdownFontStyles(props),
 									};
+								},
+								props: {
+									id: props.id,
 								},
 							},
 							OptionContent: {
@@ -194,9 +207,22 @@ const View = (props: IDummyProps) => {
 										...dropdownFontStyles(props),
 									};
 								},
+								props: {
+									...dataProps,
+									name: props.name,
+									readonly: props.multi && props.searchable ? true : undefined,
+								},
 							},
 							InputContainer: {
 								...multiSumaryDropdown(props),
+								...{
+									props: props.searchable
+										? {}
+										: {
+												...dataProps,
+												name: props.name,
+										  },
+								},
 							},
 							SingleValue: {
 								style: () => {

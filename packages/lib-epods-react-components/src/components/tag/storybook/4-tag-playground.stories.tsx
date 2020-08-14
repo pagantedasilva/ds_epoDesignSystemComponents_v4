@@ -3,6 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Tag as EpoTag, Icon } from '../../..';
 import { engine } from './1-tag-base.stories';
+import { action } from '@storybook/addon-actions';
 import { boolean, number } from '@storybook/addon-knobs';
 
 export default {
@@ -21,6 +22,8 @@ storiesOf('Tag', module)
 				allowed={boolean('allowed', true)}
 				displayMode={number('mode', 1)}
 				denied={<Icon icon="warning" />}
+				onClick={action('dropdown-onOpen')}
+				onActionClick={action('dropdown-onClose')}
 			>
 				light
 			</EpoTag>

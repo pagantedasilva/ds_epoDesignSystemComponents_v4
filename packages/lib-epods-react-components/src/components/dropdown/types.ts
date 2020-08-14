@@ -12,11 +12,16 @@ export const SIZE = {
 	large: 'large',
 };
 
+export interface IOpenInterface {
+	[index: string]: any;
+}
+
 export interface ISmartState {
 	value: SelectProps['value'];
 	searchText: string;
 	isValidFormat: boolean;
 	isBlurred: boolean;
+	isFocused: boolean;
 	isDirty: boolean;
 }
 
@@ -27,6 +32,7 @@ export interface ISharedOwnProps {
 	itemBefore?: any;
 	itemAfter?: any;
 	textMultiSummary?: string;
+	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
 	// Custom props shared between smart and dummy
 }
 

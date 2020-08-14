@@ -7,7 +7,7 @@ export const multiSumaryDropdown = (props: any) => {
 				return (
 					<div>
 						{props.textMultiSummary && props.textMultiSummary}
-						{!props.textMultiSummary && props.value?.length + 'item(s) selected'}
+						{!props.textMultiSummary && props.value?.length + ' item(s) selected  '}
 						{_props?.children}
 					</div>
 				);
