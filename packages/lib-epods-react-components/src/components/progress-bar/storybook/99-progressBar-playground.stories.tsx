@@ -5,6 +5,7 @@ import { ProgressBar as EpoProgressBar } from '../../..';
 
 import { engine } from './1-progressBar-base.stories';
 import { boolean, number, select } from '@storybook/addon-knobs';
+import { DocProgressBar } from '../doc';
 
 export default {
 	title: 'ProgressBar',
@@ -12,7 +13,7 @@ export default {
 
 storiesOf('ProgressBar', module)
 	.addParameters({
-		info: { disable: false, propTables: [EpoProgressBar], inline: true },
+		info: { disable: false, propTables: [DocProgressBar], inline: true },
 	})
 	.add('Progress Bar Playground', () => (
 		<StyletronProvider value={engine}>
@@ -22,7 +23,7 @@ storiesOf('ProgressBar', module)
 					'barType',
 					{
 						Default: '',
-						Custom: 'custom',
+						Thick: 'thick',
 					},
 					'',
 				)}
