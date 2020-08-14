@@ -3,6 +3,7 @@ import { TreeView, toggleIsExpanded } from 'baseui/tree-view';
 import { ThemeProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { Theme } from '../../themes/epo/index';
+import { treeLabelStyles } from './styles';
 
 const View = (props: IDummyProps) => {
 	const [data, setData] = React.useState(props.data);
@@ -16,11 +17,7 @@ const View = (props: IDummyProps) => {
 					TreeLabel: {
 						style: ({ $isSelected }: any) => {
 							return {
-								outlineColor: 'var(--epods--color-focus)',
-								backgroundColor: $isSelected
-									? 'var(--epods--color-signal-info-background)'
-									: 'transparent',
-								':hover': { backgroundColor: 'var(--epods--color-signal-info-background)' },
+								...treeLabelStyles($isSelected),
 							};
 						},
 					},

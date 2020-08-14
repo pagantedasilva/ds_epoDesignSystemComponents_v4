@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Component, FC } from 'react';
+import React, { Component } from 'react';
 import { ISmartProps, ISmartState } from './types';
 import { withPermissionsProps } from '../../hoc/withPermissions';
 import { TreeNode, TreeViewOverrides } from 'baseui/tree-view';
@@ -7,6 +7,8 @@ type PropsType = ISmartProps & withPermissionsProps;
 //export const DocTreeView: FC<ISmartProps & withPermissionsProps> = _props => (<></>);
 
 /**
+ * The TreeView is used to display a hierarchical list of items.
+ *
  * The select and search controls allow the user to select an option or options.
  *
  * Select menus in Base hover atop of a selection menu while providing a simple list of options. Proper spacing, color, and a check-mark are clear indicators of a selection. Each menu is scrollable, if applicable.

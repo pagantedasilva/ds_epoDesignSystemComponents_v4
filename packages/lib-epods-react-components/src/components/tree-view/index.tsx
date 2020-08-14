@@ -5,6 +5,7 @@ import { withPermissions } from '../../hoc/withPermissions';
 import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
 import { Toggle } from '../toggle';
+import { labelStyle } from './styles';
 
 type EpoType = Omit<ISmartProps, 'data'>;
 
@@ -35,17 +36,7 @@ export const EpoTreeView = (props: EpoType) => {
 		return (
 			<>
 				{checkbox ? <Toggle checkmarkType="checkbox" text="Checkbox" checked={node.checked}></Toggle> : null}
-				<Label
-					style={{
-						alignItems: 'center',
-						display: 'flex',
-						fontSize: 'var(--epods--font-size-p)',
-						fontFamily: 'var(--epods--font-secondary)',
-						color: 'var(--epods--color-brand-grey)',
-						height:
-							'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
-					}}
-				>
+				<Label style={labelStyle}>
 					<span>{node.leftLabel}</span>
 					<span style={{ flexGrow: 1, fontWeight: fontWeight }}>{node.name}</span>
 					<span style={{ alignItems: 'center', display: 'flex' }}>{node.rightLabel}</span>

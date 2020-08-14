@@ -4,7 +4,6 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { TreeView } from '../../..';
 import { Tag as EpoTag } from '../../..';
 import { Icon } from '../../..';
-import DocTreeView from '../doc';
 import { engine } from './0-treeview-info.stories';
 
 export default {
