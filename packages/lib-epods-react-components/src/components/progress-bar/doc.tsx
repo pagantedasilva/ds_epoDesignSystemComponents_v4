@@ -6,35 +6,22 @@ type PropsType = ISmartProps & withPermissionsProps;
 //export const DocProgressBar: FC<ISmartProps & withPermissionsProps> = _props => (<></>);
 
 /**
- * The select and search controls allow the user to select an option or options.
+ * Indicates a wait time for actions - either within an experience flow or loading data.
+ * 
+ *	Accessibility
  *
- * Select menus in Base hover atop of a selection menu while providing a simple list of options. Proper spacing, color, and a check-mark are clear indicators of a selection. Each menu is scrollable, if applicable.
+ *    The progress bar always sets role="progressbar"
  *
- * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
+ *    When infinite is false (the progress bar is determinate), these determinate aria tags are set:
+ *        aria-valuenow={value}
+ *        aria-valuemin={0}
+ *        aria-valuemax={100}
+ *
+ *    It's important to normalize the value in the range 0 - 100 to properly support screen-reader users. You can apply this formula:
+ *       (value - MIN) * 100 / (MAX - MIN)
  */
 export class DocProgressBar extends Component<IPropTypes, ISmartState> {
 	static defaultProps = {
-		autoFocus: false,
-		backspaceRemoves: false,
-		clearable: false,
-		closeOnSelect: true,
-		creatable: false,
-		deleteRemoves: true,
-		disabled: false,
-		error: false,
-		positive: false,
-		escapeClearsValue: true,
-		isLoading: false,
-		startOpen: false,
-		multi: false,
-		placeholder: '',
-		required: false,
-		searchable: false,
-		size: 'default',
-		type: 'select',
-		allowed: true,
-		displayMode: 0,
-		denied: null,
 	};
 
 	render() {
@@ -44,215 +31,44 @@ export class DocProgressBar extends Component<IPropTypes, ISmartState> {
 
 interface IPropTypes {
 	/**
-	 * A11y properties
-	 * Sets the aria-label attribute.
+	 * Error message for screen-reader users.
 	 */
-	'aria-label': string;
+	errorMessage?: string;
 	/**
-	 * A11y properties :: ...
+	 * Can be used to display a custom label for the progress bar.
 	 */
-	'aria-errormessage': string;
+	getProgressLabel?: (value?: number) => any;
 	/**
-	 * A11y properties
-	 * Sets the aria-describedby attribute.
+	 * Can be used to show the infinite progress bar.
 	 */
-	'aria-describedby': string;
+	infinite?: boolean;
 	/**
-	 * A11y properties
-	 * Sets the aria-describedby attribute.
+	 * Can be used to show the progress bar label.
 	 */
-	'aria-labelledby': string;
+	showLabel?: boolean;
 	/**
-	 * Perissions
-	 * ...
+	 * Defines how many steps the progress bar has. Defaults to 1.
 	 */
-	allowed: boolean;
+	steps?: number;
 	/**
-	 * Perissions
-	 * ...
+	 * A custom completion value. Will be removed in v11.
 	 */
-	displayMode: 0 | 1;
+	successValue?: number;
 	/**
-	 * Perissions
-	 * ...
+	 * Progress bar value attribute normalized in the 0 to 100 range.
 	 */
-	denied: any;
+	value?: number;
 	/**
-	 * Visual aspect properties
-	 * Defines if the control is in error state.
+	 * max value
 	 */
-	error: boolean;
+	max?: number;
 	/**
-	 * Visual aspect properties
-	 * Defines if the control is in positive state.
+	 * Select between thin or thick bar
 	 */
-	positive: boolean;
+	barType?: 'default' | 'thick';
 	/**
-	 * Visual aspect properties
-	 * Sets the placeholder.
+	 * name attribute
 	 */
-	placeholder: React.ReactNode | string;
-	/**
-	 * Visual aspect properties
-	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
-	 */
-	size: 'default' | 'compact' | 'large' | null | undefined;
-	/**
-	 * Defines if select element is focused on the first mount.
-	 */
-	autoFocus: boolean;
-	/**
-	 * Defines if options can be removed by pressing backspace.
-	 */
-	backspaceRemoves: boolean;
-	/**
-	 * Defines if the select value can be cleared. If true a clear icon is rendered when a value is set.
-	 */
-	clearable: boolean;
-	/**
-	 * Defines if the menu closes after a selection if made.
-	 */
-	closeOnSelect: boolean;
-	/**
-	 * Defines if new options can be created along with choosing existing options.
-	 */
-	creatable: boolean;
-	/**
-	 * Defines if options can be removed by pressing backspace.
-	 */
-	deleteRemoves: boolean;
-	/**
-	 * Defines if the control is disabled.
-	 */
-	disabled: boolean;
-	/**
-	 * Defines if the value is cleared when escape is pressed and the dropdown is closed.
-	 */
-	escapeClearsValue: boolean;
-	/**
-	 * A custom method to filter options to be displayed in the dropdown.
-	 * Type: (_options: []) => _options,
-	 */
-	filterOptions: (_options: []) => any;
-	/**
-	 * Defines if currently selected options are filtered out in the dropdown options. Only for `multi` select.
-	 */
-	filterOutSelected: boolean;
-	/**
-	 * A custom method to get a display value for a dropdown option.
-	 * Type: ({option}) => option.label
-	 */
-	getOptionLabel: ({ option }: any) => any;
-	/**
-	 * A custom method to get a display value for a selected option.
-	 * Type: ({option}) => option.label
-	 */
-	getValueLabel: ({ option }: any) => any;
-	/**
-	 * Sets the id attribute of the internal input element. Allows for usage with labels.
-	 */
-	id: string;
-	/**
-	 * Defines if the select is in a loading (async) state.
-	 */
-	isLoading: boolean;
-	/**
-	 * Defines an option key name for a default label value.
-	 */
-	labelKey: string;
-	/**
-	 * If true, opens the dropdown when the select mounts.
-	 */
-	startOpen: boolean;
-	/**
-	 * Sets max height of the dropdown list.
-	 */
-	maxDropdownHeight: string;
-	/**
-	 * Where to mount the popover.
-	 * Type: ref
-	 */
-	mountNode: any;
-	/**
-	 * Defines if multiple options can be selected.
-	 */
-	multi: boolean;
-	/**
-	 * Message to be displayed if no options is found for a search query.
-	 * Type: ReactNode
-	 */
-	noResultsMsg: React.ReactNode;
-	/**
-	 * Status events
-	 * Called the onBlur event triggers.
-	 * Type: (_e: Event) => any
-	 */
-	onBlur: (_e: Event) => any;
-	/**
-	 * Defines if the input value is reset to an empty string when a blur event happens on the select.
-	 */
-	onBlurResetsInput: boolean;
-	/**
-	 * Change handler of the select to be called when a value is changed.
-	 * Type: (_params) => any,
-	 */
-	onChange: (_params: any) => any;
-	/**
-	 * Called the onFocus event triggers.
-	 * Type: (_e: Event) => React.FocusEventHandler<HTMLElement>
-	 */
-	onFocus: (_e: Event) => React.FocusEventHandler<HTMLElement>;
-	/**
-	 * Change handler of the search input.
-	 * Type: (_e: Event) => React.FormEventHandler<HTMLInputElement>,
-	 */
-	onInputChange: (_e: Event) => React.FormEventHandler<HTMLInputElement>;
-	/**
-	 * Defines if the input value is reset to an empty string when dropdown is closed.
-	 */
-	onCloseResetsInput: boolean;
-	/**
-	 * Defines if the input value is reset to an empty string when a selection is made.
-	 */
-	onSelectResetsInput: boolean;
-	/**
-	 * A function that is called when the dropdown opens.
-	 * Type: () => any,
-	 */
-	onOpen: () => any;
-	/**
-	 * A function that is called when the dropdown closes.
-	 * Type: () => any,
-	 */
-	onClose: () => any;
-	/**
-	 * Defines if the dropdown opens on a click event on the select.
-	 */
-	openOnClick: boolean;
-	/**
-	 * Options to be displayed in the dropdown. If an option has a disabled prop value set to true it will be rendered as a disabled option in the dropdown.
-	 */
-	options: any[];
-	/**
-	 * Defines if the select field is required to have a selection.
-	 */
-	required: boolean;
-	/**
-	 * Defines if the search functionality is enabled.
-	 */
-	searchable: boolean;
-	/**
-	 * Defines type of the component to be in a select or search mode. When set to TYPE.search the search icon is rendered on the left and the select arrow icon is not rendered.
-	 */
-	type: 'select' | 'search';
-	/**
-	 * A current selected value(s). If a selected value has a clearableValue prop set to true it will be rendered as a disabled selected option that can't be cleared.
-	 */
-	value: any[];
-	/**
-	 * Defines a key name for an option's unique identifier value. The value of the 'valueKey' prop is used to identify what options are selected or removed from the selection, it also used for default filtering out the selected options from the dropdown list.
-	 */
-	valueKey: string;
+	name?: string;
+		
 }
-
-export default DocProgressBar;

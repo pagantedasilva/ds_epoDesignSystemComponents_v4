@@ -20,18 +20,18 @@ const View = (props: EpoType) => {
 					{...newProps}
 					disabled={props.allowed === false}
 					overrides={{
-						BarProgress: props.barType === 'custom' && {
+						BarProgress: props.barType === 'thick' && {
 							style: () => {
 								return {
 									...barProgressStyle(props.value),
 								};
 							},
 						},
-						Bar: props.barType === 'custom' && {
+						Bar: props.barType === 'thick' && {
 							style: pBarCustomBar,
 						},
 						Label: {
-							style: props.barType === 'custom' ? pBarLabelStyleCustom : pBarLabelStyle,
+							style: props.barType === 'thick' ? pBarLabelStyleCustom : pBarLabelStyle,
 						},
 					}}
 				/>
