@@ -3,7 +3,6 @@ import { ISmartProps, ISmartState } from './types';
 import { withPermissionsProps } from '../../hoc/withPermissions';
 
 type PropsType = ISmartProps & withPermissionsProps;
-//export const DocCard: FC<ISmartProps & withPermissionsProps> = _props => (<></>);
 
 /**
  * Cards are a self-contained unit of information, usually as part of a feed or series of similar content.
@@ -21,7 +20,7 @@ export class DocCard extends Component<IPropTypes, ISmartState> {
 
 interface IPropTypes {
 	/**
-	 * Card immage
+	 * Card image
 	 */
 	image?: string;
 	/**
