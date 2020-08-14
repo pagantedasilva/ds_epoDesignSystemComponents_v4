@@ -1,4 +1,3 @@
-import { SelectProps } from 'baseui/select';
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 import { IItem } from '../side-bar/types';
@@ -24,22 +23,65 @@ export interface ISmartState {}
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
+	/**
+	 * Whether an icon appears to open the drawer
+	 */
 	isDrawer?: boolean;
+	/**
+	 * Brand name for the header
+	 */
 	appName?: string;
+	/**
+	 * Title for the drawer
+	 */
 	drawerTitle?: string;
+	/**
+	 * Items for the sidebar placed in the drawer
+	 */
 	drawerItems?: IItem[] | undefined;
+	/**
+	 * Other nodes to add in the drawer
+	 */
+	drawerChildren?: ReactNode;
+	/**
+	 * Right actions of the header
+	 */
 	headerActions?: ActionType[] | undefined;
+	/**
+	 * left empty section 
+	 */
 	leftSection?: ReactNode;
+	/**
+	 * left empty section width a separator
+	 */
 	left2Section?: ReactNode;
+	/**
+	 * left empty section width a separator
+	 */
 	left3Section?: ReactNode;
+	/**
+	 * center empty section width
+	 */
 	centerSection?: ReactNode;
+	/**
+	 * right empty section width, next to actions
+	 */
 	rightSection?: ReactNode;
+	/**
+	 * whether the drawer is rendered
+	 */
 	isOpenDrawer?: boolean;
+	/**
+	 * event on openDrawer
+	 */
 	onOpenDrawer?: (boolean: boolean) => void;
+	/**
+	 * key of the sidebar elements selected by default
+	 */
 	drawerItemSelected?: string;
 }
 
-type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy
+type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
