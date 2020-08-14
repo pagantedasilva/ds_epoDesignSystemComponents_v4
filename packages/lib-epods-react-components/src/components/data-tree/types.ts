@@ -12,8 +12,7 @@ export const SIZE = {
 };
 
 // // Dummy and Smart shared props
-export interface ISharedOwnProps {
-}
+export interface ISharedOwnProps {}
 
 export interface ISharedExternalProps {
 	/**
