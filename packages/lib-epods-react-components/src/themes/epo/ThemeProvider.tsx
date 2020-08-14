@@ -287,12 +287,12 @@ export const Theme = createTheme(
 			borderWarning: 'var(--epods--color-signal-warning-stroke)',
 			borderPositive: 'var(--epods--color-signal-success-stroke)',
 
-			border: 'pink',
+			border: 'var(--epods--border-color)',
 			borderAlt: '#AFAFAF',
 			borderFocus: '#000000',
 			borderError: '#D44333',
 
-			buttonPrimaryFill: 'pink',
+			buttonPrimaryFill: ColorPalette.primary,
 			buttonPrimaryText: 'var(--epods--color-white)',
 			buttonPrimaryHover: 'var(--epods--color-background-btn-primary-hover)',
 			buttonPrimaryActive: 'var(--epods--color-background-btn-primary-active)',
