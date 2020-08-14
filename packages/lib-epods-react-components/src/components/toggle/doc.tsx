@@ -13,7 +13,7 @@ export class DocCheckbox extends Component<IPropTypes> {
 		autoFocus: false,
 		labelPlacement: 'right',
 		checked: false,
-		isIndeterminate: false
+		isIndeterminate: false,
 	};
 
 	render() {
@@ -25,7 +25,7 @@ interface IPropTypes {
 	/**
 	 * If true the component will be focused on the first mount.
 	 */
-	autoFocus: boolean;		
+	autoFocus: boolean;
 	/**
 	 * Renders component in checked state.
 	 */
@@ -91,4 +91,3 @@ interface IPropTypes {
 	 */
 	title: string;
 }
-

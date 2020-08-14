@@ -19,13 +19,13 @@ const store = new Store({
 });
 
 storiesOf('Checkbox', module)
-.addParameters({
-	info: {
-		disable: true,
-		propTables: [DocCheckbox],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: true,
+			propTables: [DocCheckbox],
+			inline: true,
+			source: false,
+			text: `
 		<Checkbox
 			checked={state.checkA}
 			onChange={(e: any) => {
@@ -43,38 +43,39 @@ storiesOf('Checkbox', module)
 			}}
 			checkmarkIcon="star"
 			checkmarkIconActive="orange"
-		/>`, },
-})
-.add('Checkbox Custom', () => (
-	<StyletronProvider value={engine}>
-		<State store={store}>
-			{(state: any) => {
-				return (
-					<div style={{ width: '25px' }}>
-						<div>
-							<Checkbox
-								checked={state.checkA}
-								onChange={(e: any) => {
-									const target = e.target as HTMLInputElement;
-									store.set({ checkA: target.checked });
-								}}
-								checkmarkIcon="star"
-							/>
+		/>`,
+		},
+	})
+	.add('Checkbox Custom', () => (
+		<StyletronProvider value={engine}>
+			<State store={store}>
+				{(state: any) => {
+					return (
+						<div style={{ width: '25px' }}>
+							<div>
+								<Checkbox
+									checked={state.checkA}
+									onChange={(e: any) => {
+										const target = e.target as HTMLInputElement;
+										store.set({ checkA: target.checked });
+									}}
+									checkmarkIcon="star"
+								/>
+							</div>
+							<div>
+								<Checkbox
+									checked={state.checkB}
+									onChange={(e: any) => {
+										const target = e.target as HTMLInputElement;
+										store.set({ checkB: target.checked });
+									}}
+									checkmarkIcon="star"
+									checkmarkIconActive="orange"
+								/>
+							</div>
 						</div>
-						<div>
-							<Checkbox
-								checked={state.checkB}
-								onChange={(e: any) => {
-									const target = e.target as HTMLInputElement;
-									store.set({ checkB: target.checked });
-								}}
-								checkmarkIcon="star"
-								checkmarkIconActive="orange"
-							/>
-						</div>
-					</div>
-				);
-			}}
-		</State>
-	</StyletronProvider>
-));
+					);
+				}}
+			</State>
+		</StyletronProvider>
+	));

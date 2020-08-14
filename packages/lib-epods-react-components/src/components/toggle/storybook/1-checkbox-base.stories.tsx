@@ -11,13 +11,13 @@ export default {
 };
 
 storiesOf('Checkbox', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocCheckbox],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocCheckbox],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (
 				<Checkbox>Checkbox</Checkbox>
@@ -30,19 +30,23 @@ storiesOf('Checkbox', module)
 				<Checkbox positive>Checkbox</Checkbox>
 			);
 		};`,
-	},
-})
-.add('Checkbox info', () => (
-	<StyletronProvider value={engine}>
-		<div style={{ width: '40%' }}>
-			<Checkbox>Checkbox</Checkbox>
-			<Checkbox checked>Checkbox</Checkbox>
-			<Checkbox isIndeterminate>Checkbox</Checkbox>
-			<Checkbox disabled>Checkbox</Checkbox>
-			<Checkbox disabled checked>Checkbox</Checkbox>
-			<Checkbox disabled isIndeterminate>Checkbox</Checkbox>
-			<Checkbox error>Checkbox</Checkbox>
-			<Checkbox positive>Checkbox</Checkbox>
-		</div>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Checkbox info', () => (
+		<StyletronProvider value={engine}>
+			<div style={{ width: '40%' }}>
+				<Checkbox>Checkbox</Checkbox>
+				<Checkbox checked>Checkbox</Checkbox>
+				<Checkbox isIndeterminate>Checkbox</Checkbox>
+				<Checkbox disabled>Checkbox</Checkbox>
+				<Checkbox disabled checked>
+					Checkbox
+				</Checkbox>
+				<Checkbox disabled isIndeterminate>
+					Checkbox
+				</Checkbox>
+				<Checkbox error>Checkbox</Checkbox>
+				<Checkbox positive>Checkbox</Checkbox>
+			</div>
+		</StyletronProvider>
+	));

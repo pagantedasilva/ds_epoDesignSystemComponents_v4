@@ -12,24 +12,24 @@ export default {
 
 //let expanded = false;
 storiesOf('Toggle', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocToggle],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocToggle],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (
 				<ToggleExample checkmarkType="toggle" type="yesno" text="Toggle" />
 			);
 		};`,
-	},
-})
-.add('Toggle base', () => (
-	<StyletronProvider value={engine}>
-		<div style={{ width: '40%' }}>
-			<ToggleExample checkmarkType="toggle" type="yesno" text="Toggle" />
-		</div>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Toggle base', () => (
+		<StyletronProvider value={engine}>
+			<div style={{ width: '40%' }}>
+				<ToggleExample checkmarkType="toggle" type="yesno" text="Toggle" />
+			</div>
+		</StyletronProvider>
+	));

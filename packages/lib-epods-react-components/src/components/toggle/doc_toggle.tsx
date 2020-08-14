@@ -11,7 +11,7 @@ type PropsType = ISmartProps & withPermissionsProps;
 export class DocToggle extends Component<IPropTypes> {
 	static defaultProps = {
 		autoFocus: false,
-		type: "yesno",
+		type: 'yesno',
 		checked: false,
 	};
 
@@ -24,7 +24,7 @@ interface IPropTypes {
 	/**
 	 * If true the component will be focused on the first mount.
 	 */
-	autoFocus: boolean;		
+	autoFocus: boolean;
 	/**
 	 * Renders component in checked state.
 	 */
@@ -52,7 +52,7 @@ interface IPropTypes {
 	/**
 	 * Text to show inside of the toggle
 	 */
-	literalType: 'yesno' | 'onoff'
+	literalType: 'yesno' | 'onoff';
 	/**
 	 * Name attribute.
 	 */
@@ -90,4 +90,3 @@ interface IPropTypes {
 	 */
 	title: string;
 }
-
