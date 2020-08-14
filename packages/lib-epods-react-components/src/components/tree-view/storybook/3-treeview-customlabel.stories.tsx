@@ -17,7 +17,7 @@ const initialData: any[] = [
 		name: 'Projects',
 		extraLabel: (
 			<>
-				<EpoTag closeable={false} type="solid" numberRed>
+				<EpoTag closeable={false} variant="solid">
 					5
 				</EpoTag>
 				<span>100</span>
@@ -34,7 +34,7 @@ const initialData: any[] = [
 				name: 'Design System',
 				extraLabel: (
 					<>
-						<EpoTag closeable={false} type="solid" numberRed>
+						<EpoTag closeable={false} variant="solid">
 							4
 						</EpoTag>
 						<span>66</span>
@@ -55,7 +55,7 @@ const initialData: any[] = [
 								name: 'project-3A-33.docx',
 								extraLabel: (
 									<>
-										<EpoTag closeable={false} type="solid" numberRed>
+										<EpoTag closeable={false} variant="solid">
 											3
 										</EpoTag>
 										<span>33000</span>
@@ -67,7 +67,7 @@ const initialData: any[] = [
 								name: 'project-3A-34.docx',
 								extraLabel: (
 									<>
-										<EpoTag closeable={false} type="solid" numberRed>
+										<EpoTag closeable={false} variant="solid">
 											3
 										</EpoTag>
 										<span>34</span>

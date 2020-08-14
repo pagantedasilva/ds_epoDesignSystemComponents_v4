@@ -15,7 +15,7 @@ const data = [
 		name: 'F23Q1/00',
 		number: '100',
 		tag: (
-			<EpoTag closeable={false} type="solid" numberRed>
+			<EpoTag closeable={false} variant="solid">
 				5
 			</EpoTag>
 		),
@@ -24,7 +24,7 @@ const data = [
 				name: 'Search',
 				number: '100',
 				tag: (
-					<EpoTag closeable={false} type="solid" numberRed>
+					<EpoTag closeable={false} variant="solid">
 						5
 					</EpoTag>
 				),
@@ -36,7 +36,7 @@ const data = [
 				name: 'History',
 				number: '100',
 				tag: (
-					<EpoTag closeable={false} type="solid" numberRed>
+					<EpoTag closeable={false} variant="solid">
 						8
 					</EpoTag>
 				),
@@ -47,7 +47,7 @@ const data = [
 						name: 'Non unity',
 						number: '100',
 						tag: (
-							<EpoTag closeable={false} type="solid" numberRed>
+							<EpoTag closeable={false} variant="solid">
 								5
 							</EpoTag>
 						),
@@ -60,7 +60,7 @@ const data = [
 						name: 'Other',
 						number: '100',
 						tag: (
-							<EpoTag closeable={false} type="solid" numberRed>
+							<EpoTag closeable={false} variant="solid">
 								2
 							</EpoTag>
 						),
@@ -85,7 +85,7 @@ const data = [
 		name: 'F23Q2/00',
 		number: '100',
 		tag: (
-			<EpoTag closeable={false} type="solid" numberRed>
+			<EpoTag closeable={false} variant="solid">
 				5
 			</EpoTag>
 		),
@@ -98,7 +98,7 @@ const data = [
 		name: 'F23R1/00',
 		number: '100',
 		tag: (
-			<EpoTag closeable={false} type="solid" numberRed>
+			<EpoTag closeable={false} variant="solid">
 				10
 			</EpoTag>
 		),
@@ -109,7 +109,7 @@ const data = [
 				name: 'Search',
 				number: '100',
 				tag: (
-					<EpoTag closeable={false} type="solid" numberRed>
+					<EpoTag closeable={false} variant="solid">
 						5
 					</EpoTag>
 				),

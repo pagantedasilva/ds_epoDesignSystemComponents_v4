@@ -19,13 +19,13 @@ function specialCells(element: string, value: any, row: any) {
 			if (element == 'customTag') {
 				if (value.color == 'red') {
 					return (
-						<EpoTag numberRed closeable={false} allowed={row.allowed} displayMode={row.displayMode}>
+						<EpoTag closeable={false} allowed={row.allowed} displayMode={row.displayMode}>
 							{value.value}
 						</EpoTag>
 					);
 				} else {
 					return (
-						<EpoTag numberGreen closeable={false} allowed={row.allowed} displayMode={row.displayMode}>
+						<EpoTag closeable={false} allowed={row.allowed} displayMode={row.displayMode}>
 							{value.value}
 						</EpoTag>
 					);
