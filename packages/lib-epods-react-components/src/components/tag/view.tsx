@@ -1,126 +1,63 @@
-/* TODO: */ /* eslint-disable jsx-a11y/no-noninteractive-tabindex */
 import React from 'react';
 
-import { Tag as TagBW } from 'baseui/tag';
-
 import { ThemeProvider } from 'baseui';
+import { Tag, VARIANT } from 'baseui/tag';
+import { Delete } from 'baseui/icon';
+
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme } from '../../themes/epo/';
+import { Theme } from 'themes/epo/ThemeProvider';
 
-import {
-	tagBaseStyle,
-	tagTextStyle,
-	tagActionStyle,
-	tagIStyle,
-	tagWithoutBorder,
-	tagNumberRStyle,
-	tagNumberGStyle,
-	tagNumTextStyle,
-} from './styles';
 import { IDummyProps } from './types';
-import { Tooltip } from '../tooltip';
-import { Icon } from '../icon';
 import { withPermissionsProps } from '../../hoc';
+import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles } from './styles';
 
-type EpoType = IDummyProps & withPermissionsProps;
+type EpoType = Omit<IDummyProps, 'color'> & withPermissionsProps;
 
 const View = (props: EpoType) => {
-	const { overrides, children, allowed, displayMode, denied, ...rest } = props;
+	const { allowed, displayMode, kind = 'neutral', ...rest } = props;
 
 	const TagComponent = () => {
-		let isNumber: boolean;
-		if (props.engine) {
-			isNumber = props.text
-				? Number.isInteger(parseInt(props.text)) === false
-				: Number.isInteger(parseInt(props.children.props.children[0])) === false;
-		} else {
-			isNumber = Number.isInteger(parseInt(props.children)) === false;
-		}
-
-		const textStyle = isNumber ? tagTextStyle : tagNumTextStyle;
-
 		return (
 			<ThemeProvider theme={Theme}>
-				{!props.tooltip && (
-					<TagBW
+				{props.allowed === false && displayMode && displayMode > 1 && props.denied ? (
+					props.denied
+				) : (
+					<Tag
 						{...rest}
+						variant={props.variant}
 						onActionClick={allowed === false ? undefined : props.onActionClick}
-						onClick={allowed === false ? undefined : props.onActionClick}
-						disabled={allowed === false}
+						onClick={allowed === false ? undefined : props.onClick}
+						disabled={allowed === false || props.disabled === true}
 						closeable={props.displayMode === 1 && allowed === false ? false : props.closeable}
-						kind="neutral"
+						kind={kind}
+						title={props.title}
 						overrides={{
 							Root: {
-								style: isNumber
-									? props.type === 'light'
-										? tagWithoutBorder(props.closeable, props.type)
-										: tagBaseStyle(props.closeable, props.type)
-									: props.numberGreen
-									? tagNumberGStyle
-									: tagNumberRStyle,
-							},
-							Text: {
-								style: {
-									...textStyle,
-									...{ alignSelf: 'baseline' },
+								style: ({ $variant }) => {
+									tagDefaultStyles;
+									if ($variant === VARIANT.outlined) {
+										return { ...tagDefaultStyles, ...tagOutlinedStyles };
+									} else return tagDefaultStyles;
 								},
 							},
 							Action: {
-								style: tagActionStyle(props.type),
+								style: tagActionStyles,
 							},
 							ActionIcon: {
-								style: tagIStyle,
 								component: () => (
-									<Icon
-										icon="close"
-										for="tag"
-										color={props.type !== 'outlined' && props.type !== 'light' ? 'white' : 'black'}
+									<Delete
+										color={
+											props.variant === 'solid'
+												? Theme.colors.white
+												: Theme.colors.tagNeutralLightFont
+										}
 									/>
 								),
 							},
 						}}
 					>
-						{props.text ? props.text : props.children}
-					</TagBW>
-				)}
-				{props.tooltip && (
-					<TagBW
-						{...rest}
-						onActionClick={allowed === false ? undefined : props.onActionClick}
-						onClick={allowed === false ? undefined : props.onActionClick}
-						disabled={allowed === false}
-						closeable={props.displayMode === 1 && allowed === false ? false : props.closeable}
-						kind="neutral"
-						overrides={{
-							Root: {
-								style: props.numberRed
-									? tagNumberRStyle
-									: props.numberGreen
-									? tagNumberGStyle
-									: props.type === 'light'
-									? tagWithoutBorder(props.closeable, props.type)
-									: tagBaseStyle(props.closeable, props.type),
-							},
-							Text: {
-								style: props.numberRed
-									? tagNumTextStyle
-									: props.numberGreen
-									? tagNumTextStyle
-									: tagTextStyle,
-							},
-							Action: {
-								style: tagActionStyle(props.type),
-							},
-							ActionIcon: {
-								style: tagIStyle,
-								component: () => <Icon icon="close" for="tag" />,
-							},
-						}}
-					>
-						<Tooltip {...props.tooltip}>
-							<span tabIndex={0}> {props.text ? props.text : props.children}</span>
-						</Tooltip>
-					</TagBW>
+						{props.children}
+					</Tag>
 				)}
 			</ThemeProvider>
 		);
