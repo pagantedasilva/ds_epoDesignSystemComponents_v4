@@ -2,8 +2,7 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Card as EpoCard, Icon } from '../../..';
-
-import { engine } from './1-card-base.stories';
+import { engine } from './0-card-info.stories';
 import { text, boolean, number } from '@storybook/addon-knobs';
 
 export default {

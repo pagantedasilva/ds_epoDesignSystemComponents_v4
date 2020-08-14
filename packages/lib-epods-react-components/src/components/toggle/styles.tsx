@@ -4,6 +4,7 @@ export const toggleBaseStyle = {
 
 export const toggleLabel = (props: any) => {
 	return {
+		alignItems: 'center',
 		overflow: 'var(--epods--property-hidden)',
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'var(--epods--property-ellipsis)',

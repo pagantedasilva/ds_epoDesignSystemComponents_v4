@@ -2,9 +2,8 @@ import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { DataTable, Column } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-tabletree-' });
 import { State, Store } from '@sambego/storybook-state';
+import { engine } from './0-table-info.stories';
 
 export default {
 	title: 'DataTable',

@@ -56,7 +56,7 @@
   --epods--color-signal-info: #71A9EF;
   --epods--color-signal-info-stroke: rgba(113, 169, 239, 0.5);
   --epods--color-signal-info-background: rgba(113, 169, 239, 0.1);
-  --epods--color-signal-info-background-hover: rgba(113, 169, 239, 0.1);
+  --epods--color-signal-info-background-hover: rgba(113, 169, 239, 0.15); // MOVE CHANGE TO CSS_FRAMEWORK //CREAR NUEVA VAR PARA LOS HOVER (SE ESTA USANDO PARA ESO)
   --epods--color-signal-info-text: #4473AC;
 
   /***/

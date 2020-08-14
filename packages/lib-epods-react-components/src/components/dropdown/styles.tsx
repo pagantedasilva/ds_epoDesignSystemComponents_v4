@@ -153,7 +153,7 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 	return $isFocused
 		? {
 				backgroundColor: 'var(--epods--color-white)',
-				boxShadow: '0 0 0 1px var(--epods--color-signal-info) inset',
+				boxShadow: '0 0 0 1px var(--epods--color-focus) inset',
 				borderTopRightRadius: '4px',
 				borderBottomRightRadius: '4px',
 				borderTopLeftRadius: '4px',
@@ -163,10 +163,10 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderRightWidth: '1px',
 				borderLeftWidth: '1px',
 				//borderStyle: 'solid',
-				borderTopColor: 'var(--epods--color-signal-info)',
-				borderBottomColor: 'var(--epods--color-signal-info)',
-				borderLeftColor: 'var(--epods--color-signal-info)',
-				borderRightColor: 'var(--epods--color-signal-info)',
+				borderTopColor: 'var(--epods--color-focus)',
+				borderBottomColor: 'var(--epods--color-focus)',
+				borderLeftColor: 'var(--epods--color-focus)',
+				borderRightColor: 'var(--epods--color-focus)',
 				':hover': {
 					backgroundColor: '#f2f2f2',
 				},
