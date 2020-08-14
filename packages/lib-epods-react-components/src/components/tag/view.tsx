@@ -49,6 +49,8 @@ const View = (props: EpoType) => {
 										color={
 											props.variant === 'solid'
 												? Theme.colors.white
+												: props.disabled === true
+												? Theme.colors.tagNeutralFontDisabled
 												: Theme.colors.tagNeutralLightFont
 										}
 									/>
