@@ -48,7 +48,7 @@ export interface ISharedOwnProps {
 	 */
 	headerActions?: ActionType[] | undefined;
 	/**
-	 * left empty section 
+	 * left empty section
 	 */
 	leftSection?: ReactNode;
 	/**

@@ -40,13 +40,13 @@ const users = [
 	{ name: 'oustanding', label: 'Outstanding', icon: 'folder', tooltip: 'Outstanding' },
 ];
 storiesOf('Header', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [EpoHeader],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [EpoHeader],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (
 				const actions = [
@@ -95,25 +95,25 @@ storiesOf('Header', module)
 				/>
 			);
 		};`,
-	},
-})
-.add('Header', () => (
-	<StyletronProvider value={engine}>
-		<div>
-			<Header
-				appName={text('appName', 'EPO Product')}
-				headerActions={object('headerActions', actions)}
-				isDrawer={boolean('isDrawer', true)}
-				drawerTitle={text('drawerTitle', 'Management tools')}
-				drawerItems={users}
-				isOpenDrawer={boolean('isOpenDrawer', false)}
-				drawerItemSelected={text('drawerItemSelected', 'events')}
-				leftSection={<Link>Menu</Link>}
-				left2Section={<Link>Menu</Link>}
-				left3Section={<Link>Menu</Link>}
-				centerSection={<Link>Menu</Link>}
-				rightSection={<Link>Logout</Link>}
-			/>
-		</div>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Header', () => (
+		<StyletronProvider value={engine}>
+			<div>
+				<Header
+					appName={text('appName', 'EPO Product')}
+					headerActions={object('headerActions', actions)}
+					isDrawer={boolean('isDrawer', true)}
+					drawerTitle={text('drawerTitle', 'Management tools')}
+					drawerItems={users}
+					isOpenDrawer={boolean('isOpenDrawer', false)}
+					drawerItemSelected={text('drawerItemSelected', 'events')}
+					leftSection={<Link>Menu</Link>}
+					left2Section={<Link>Menu</Link>}
+					left3Section={<Link>Menu</Link>}
+					centerSection={<Link>Menu</Link>}
+					rightSection={<Link>Logout</Link>}
+				/>
+			</div>
+		</StyletronProvider>
+	));
