@@ -14,13 +14,13 @@ const msg = 'You can save this operation on your personal action list';
 
 //let expanded = false;
 storiesOf('Notification', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocNotification],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocNotification],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (				
 				<Notification 
@@ -28,10 +28,10 @@ storiesOf('Notification', module)
 					kind="info"  />
 			);
 		};`,
-	},
-})
-.add('Notification info', () => (
-	<StyletronProvider value={engine}>
-		<EpoNotification kind="info" text={msg}></EpoNotification>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Notification info', () => (
+		<StyletronProvider value={engine}>
+			<EpoNotification kind="info" text={msg}></EpoNotification>
+		</StyletronProvider>
+	));

@@ -16,8 +16,20 @@ storiesOf('Feedback', module).add('Feedback autohide', () => (
 		<br />
 		<EpoFeedback text={'props: autohide'} kind="negative" link={undefined} autohide />
 		<br />
-		<EpoFeedback text={'props: autohide duration= 10000'} kind="warning" link={undefined} autohide duration={10000} />
+		<EpoFeedback
+			text={'props: autohide duration= 10000'}
+			kind="warning"
+			link={undefined}
+			autohide
+			duration={10000}
+		/>
 		<br />
-		<EpoFeedback text={'props: autohide duration= 20000'} kind="positive" link={undefined} autohide duration={20000} />
+		<EpoFeedback
+			text={'props: autohide duration= 20000'}
+			kind="positive"
+			link={undefined}
+			autohide
+			duration={20000}
+		/>
 	</StyletronProvider>
 ));

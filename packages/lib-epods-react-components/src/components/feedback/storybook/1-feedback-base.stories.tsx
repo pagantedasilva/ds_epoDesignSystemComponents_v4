@@ -11,13 +11,13 @@ export default {
 };
 
 storiesOf('Feedback', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocFeedback],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocFeedback],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (				
 				<Feedback 
@@ -25,12 +25,10 @@ storiesOf('Feedback', module)
 					kind="info"  />
 			);
 		};`,
-	},
-})
-.add('Feedback info', () => (
-	<StyletronProvider value={engine}>
-		<EpoFeedback 
-			text={'Feedback content'} 
-			kind="info"  />
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Feedback info', () => (
+		<StyletronProvider value={engine}>
+			<EpoFeedback text={'Feedback content'} kind="info" />
+		</StyletronProvider>
+	));

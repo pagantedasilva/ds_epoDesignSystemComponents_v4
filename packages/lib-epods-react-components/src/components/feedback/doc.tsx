@@ -16,8 +16,7 @@ type PropsType = ISmartProps & withPermissionsProps;
     You can force focus to the dismiss button when a Toast mounts with the autoFocus prop (on both Toast and Toaster). Use this with caution and keep in mind that screenreaders may read the Toast's content twice (due to the focus shift and alert role).
  */
 export class DocFeedback extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -35,19 +34,19 @@ interface IPropTypes {
 	duration?: number;
 	/**
 	 * TODO: Test this new possibility
-	 * 
+	 *
 	 * Feedback notification content. The children-as-function
-  	 * receives a dismiss method that can be called to
-  	 * dismiss the notification and can be used as a
-  	 * handler for an action inside the Feedback content.
+	 * receives a dismiss method that can be called to
+	 * dismiss the notification and can be used as a
+	 * handler for an action inside the Feedback content.
 	 */
 	// children?:
 	// 	| ((args: {dismiss: () => void}) => React.ReactNode)
 	// 	| React.ReactNode;
 	/**
-	 * Feedback notification content. 
+	 * Feedback notification content.
 	 */
-	text?:  string;
+	text?: string;
 	/**
 	 * When set to true a close button is displayed and the notification can be dismissed by a user.
 	 */

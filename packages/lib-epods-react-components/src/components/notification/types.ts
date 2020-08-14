@@ -4,7 +4,7 @@ import { ToastProps } from 'baseui/toast';
 // // Dummy and Smart shared props
 interface ISharedOwnProps {
 	engine?: StandardEngine;
-	kind?: "info" | "warning" | "negative" | "positive" | "neutral" ;
+	kind?: 'info' | 'warning' | 'negative' | 'positive' | 'neutral';
 	// position?: string;
 	autohide?: boolean;
 	duration?: number | string;
@@ -20,7 +20,7 @@ interface ISharedOwnProps {
 
 type ISharedExternalProps = ToastProps; // External libraries props shared between smart and dummy
 
-type ISharedProps =  ISharedOwnProps & Omit<ISharedExternalProps, 'kind'>;
+type ISharedProps = ISharedOwnProps & Omit<ISharedExternalProps, 'kind'>;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
