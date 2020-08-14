@@ -2,7 +2,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from './1-toggle-base.stories';
+import { engine } from './1-checkbox-base.stories';
 import { State, Store } from '@sambego/storybook-state';
 import { Checkbox, Toggle } from 'components/toggle/index';
 
@@ -17,8 +17,9 @@ const store = new Store({
 	isIndeterminate: () => store.get('checkA') || store.get('checkB'),
 });
 
-//let expanded = false;
-storiesOf('Checkbox', module).add('Checkbox Group', () => (
+storiesOf('Checkbox', module)
+.addParameters({ info: { disable: true }})
+.add('Checkbox Group', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {
