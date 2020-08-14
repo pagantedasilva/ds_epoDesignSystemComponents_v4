@@ -45,7 +45,6 @@ export class DocDropdown extends Component<IPropTypes, ISmartState> {
 
 interface IPropTypes {
 	/**
-	 * A11y properties
 	 * Sets the aria-label attribute.
 	 */
 	'aria-label': string;
@@ -54,28 +53,27 @@ interface IPropTypes {
 	 */
 	'aria-errormessage': string;
 	/**
-	 * A11y properties
 	 * Sets the aria-describedby attribute.
 	 */
 	'aria-describedby': string;
 	/**
-	 * A11y properties
 	 * Sets the aria-describedby attribute.
 	 */
 	'aria-labelledby': string;
 	/**
-	 * Perissions
-	 * ...
+	 * Configurations for the dropdown
+	 */
+	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
+	/**
+	 * Define whether there are permissions to see a view
 	 */
 	allowed: boolean;
 	/**
-	 * Perissions
-	 * ...
+	 * How to the component is rendered if not allowed: 0 disabled, 1: hidden, 2: render the ReactNode defined in the property denied
 	 */
-	displayMode: 0 | 1;
+	displayMode: 0 | 1 | 2;
 	/**
-	 * Perissions
-	 * ...
+	 * Alternative component to be displayed if displayMode = 2 and allowed = false
 	 */
 	denied: any;
 	/**

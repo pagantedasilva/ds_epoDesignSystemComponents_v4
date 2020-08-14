@@ -1,42 +1,22 @@
-import React, { useState, useEffect, Component, FC } from 'react';
-import PropTypes from 'prop-types';
+import React, { Component } from 'react';
 import { ISmartProps, ISmartState } from './types';
 import { withPermissionsProps } from '../../hoc/withPermissions';
+import { TYPE, KIND } from 'baseui/toast';
 
 type PropsType = ISmartProps & withPermissionsProps;
-//export const DocSlider: FC<ISmartProps & withPermissionsProps> = _props => (<></>);
+//export const DocFeedback: FC<ISmartProps & withPermissionsProps> = _props => (<></>);
 
 /**
- * The select and search controls allow the user to select an option or options.
- *
- * Select menus in Base hover atop of a selection menu while providing a simple list of options. Proper spacing, color, and a check-mark are clear indicators of a selection. Each menu is scrollable, if applicable.
- *
- * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
+ * Toasts can be dismissed and sit on top of a view in various position options - top/right, top/center, top/left, bottom/right, bottom/center, bottom/left. Toasts are intended to provide feedback to a user and self-dismiss after a short time with an option to self-dismiss. Each toast can be colored to fit it’s status type of neutral, positive, warning and alert.
+ * Accessibility
+    Toast notification container element has role="alert" set on it.
+    When multiple alerts are displayed and positioned relative to the browser window they won't overlap but displayed in a column way, latest notifications are displayed at the initial position of a chosen placement.
+    By default, autoHideDuration is set to 0, which means a Toast will remain until dismissed by the user. If possible, try setting an autoHideDuration that makes sense for the content of the Toast. The autoHideDuration countdown will be paused when a user focuses or hovers over the Toast. The countdown will be reset once the user unfocuses or moves their mouse off of the Toast.
+    Do not put important actions in Toasts. If you must put an action in a Toast, do not set an autoHideDuration.
+    You can force focus to the dismiss button when a Toast mounts with the autoFocus prop (on both Toast and Toaster). Use this with caution and keep in mind that screenreaders may read the Toast's content twice (due to the focus shift and alert role).
  */
-export class DocSlider extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-		autoFocus: false,
-		backspaceRemoves: false,
-		clearable: false,
-		closeOnSelect: true,
-		creatable: false,
-		deleteRemoves: true,
-		disabled: false,
-		error: false,
-		positive: false,
-		escapeClearsValue: true,
-		isLoading: false,
-		startOpen: false,
-		multi: false,
-		placeholder: '',
-		required: false,
-		searchable: false,
-		size: 'default',
-		type: 'select',
-		allowed: true,
-		displayMode: 0,
-		denied: null,
-	};
+export class DocNotification extends Component<IPropTypes, ISmartState> {
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -45,215 +25,58 @@ export class DocSlider extends Component<IPropTypes, ISmartState> {
 
 interface IPropTypes {
 	/**
-	 * A11y properties
-	 * Sets the aria-label attribute.
+	 * Whether the feedback disappears after a while
 	 */
-	'aria-label': string;
+	autohide?: boolean;
 	/**
-	 * A11y properties :: ...
+	 * The number of milliseconds to wait before automatically dismissing a feedback.
 	 */
-	'aria-errormessage': string;
+	duration?: number;
 	/**
-	 * A11y properties
-	 * Sets the aria-describedby attribute.
+	 * TODO: Test this new possibility
+	 *
+	 * Feedback notification content. The children-as-function
+	 * receives a dismiss method that can be called to
+	 * dismiss the notification and can be used as a
+	 * handler for an action inside the Feedback content.
 	 */
-	'aria-describedby': string;
+	// children?:
+	// 	| ((args: {dismiss: () => void}) => React.ReactNode)
+	// 	| React.ReactNode;
 	/**
-	 * A11y properties
-	 * Sets the aria-describedby attribute.
+	 * Feedback notification content.
 	 */
-	'aria-labelledby': string;
+	text?: string;
 	/**
-	 * Perissions
-	 * ...
+	 * When set to true a close button is displayed and the notification can be dismissed by a user.
 	 */
-	allowed: boolean;
+	closeable?: boolean;
 	/**
-	 * Perissions
-	 * ...
+	 * Defines the type of feedback.
 	 */
-	displayMode: 0 | 1;
+	kind?: KIND[keyof KIND];
 	/**
-	 * Perissions
-	 * ...
+	 * A callback function
 	 */
-	denied: any;
+	onClose?: () => any;
 	/**
-	 * Visual aspect properties
-	 * Defines if the control is in error state.
+	 * A callback function
 	 */
-	error: boolean;
+	onBlur?: (e: Event) => any;
 	/**
-	 * Visual aspect properties
-	 * Defines if the control is in positive state.
+	 * A callback function
 	 */
-	positive: boolean;
+	onFocus?: (e: Event) => any;
 	/**
-	 * Visual aspect properties
-	 * Sets the placeholder.
+	 * A callback function
 	 */
-	placeholder: React.ReactNode | string;
+	onMouseEnter?: (e: Event) => any;
 	/**
-	 * Visual aspect properties
-	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
+	 * A callback function
 	 */
-	size: 'default' | 'compact' | 'large' | null | undefined;
+	onMouseLeave?: (e: Event) => any;
 	/**
-	 * Defines if select element is focused on the first mount.
+	 * React key attribute
 	 */
-	autoFocus: boolean;
-	/**
-	 * Defines if options can be removed by pressing backspace.
-	 */
-	backspaceRemoves: boolean;
-	/**
-	 * Defines if the select value can be cleared. If true a clear icon is rendered when a value is set.
-	 */
-	clearable: boolean;
-	/**
-	 * Defines if the menu closes after a selection if made.
-	 */
-	closeOnSelect: boolean;
-	/**
-	 * Defines if new options can be created along with choosing existing options.
-	 */
-	creatable: boolean;
-	/**
-	 * Defines if options can be removed by pressing backspace.
-	 */
-	deleteRemoves: boolean;
-	/**
-	 * Defines if the control is disabled.
-	 */
-	disabled: boolean;
-	/**
-	 * Defines if the value is cleared when escape is pressed and the dropdown is closed.
-	 */
-	escapeClearsValue: boolean;
-	/**
-	 * A custom method to filter options to be displayed in the dropdown.
-	 * Type: (_options: []) => _options,
-	 */
-	filterOptions: (_options: []) => any;
-	/**
-	 * Defines if currently selected options are filtered out in the dropdown options. Only for `multi` select.
-	 */
-	filterOutSelected: boolean;
-	/**
-	 * A custom method to get a display value for a dropdown option.
-	 * Type: ({option}) => option.label
-	 */
-	getOptionLabel: ({ option: any }: any) => any;
-	/**
-	 * A custom method to get a display value for a selected option.
-	 * Type: ({option}) => option.label
-	 */
-	getValueLabel: ({ option: any }: any) => any;
-	/**
-	 * Sets the id attribute of the internal input element. Allows for usage with labels.
-	 */
-	id: string;
-	/**
-	 * Defines if the select is in a loading (async) state.
-	 */
-	isLoading: boolean;
-	/**
-	 * Defines an option key name for a default label value.
-	 */
-	labelKey: string;
-	/**
-	 * If true, opens the dropdown when the select mounts.
-	 */
-	startOpen: boolean;
-	/**
-	 * Sets max height of the dropdown list.
-	 */
-	maxDropdownHeight: string;
-	/**
-	 * Where to mount the popover.
-	 * Type: ref
-	 */
-	mountNode: any;
-	/**
-	 * Defines if multiple options can be selected.
-	 */
-	multi: boolean;
-	/**
-	 * Message to be displayed if no options is found for a search query.
-	 * Type: ReactNode
-	 */
-	noResultsMsg: React.ReactNode;
-	/**
-	 * Status events
-	 * Called the onBlur event triggers.
-	 * Type: (_e: Event) => any
-	 */
-	onBlur: (_e: Event) => any;
-	/**
-	 * Defines if the input value is reset to an empty string when a blur event happens on the select.
-	 */
-	onBlurResetsInput: boolean;
-	/**
-	 * Change handler of the select to be called when a value is changed.
-	 * Type: (_params: any) => any,
-	 */
-	onChange: (_params: any) => any;
-	/**
-	 * Called the onFocus event triggers.
-	 * Type: (_e: Event) => React.FocusEventHandler<HTMLElement>
-	 */
-	onFocus: (_e: Event) => React.FocusEventHandler<HTMLElement>;
-	/**
-	 * Change handler of the search input.
-	 * Type: (_e: Event) => React.FormEventHandler<HTMLInputElement>,
-	 */
-	onInputChange: (_e: Event) => React.FormEventHandler<HTMLInputElement>;
-	/**
-	 * Defines if the input value is reset to an empty string when dropdown is closed.
-	 */
-	onCloseResetsInput: boolean;
-	/**
-	 * Defines if the input value is reset to an empty string when a selection is made.
-	 */
-	onSelectResetsInput: boolean;
-	/**
-	 * A function that is called when the dropdown opens.
-	 * Type: () => any,
-	 */
-	onOpen: () => any;
-	/**
-	 * A function that is called when the dropdown closes.
-	 * Type: () => any,
-	 */
-	onClose: () => any;
-	/**
-	 * Defines if the dropdown opens on a click event on the select.
-	 */
-	openOnClick: boolean;
-	/**
-	 * Options to be displayed in the dropdown. If an option has a disabled prop value set to true it will be rendered as a disabled option in the dropdown.
-	 */
-	options: any[];
-	/**
-	 * Defines if the select field is required to have a selection.
-	 */
-	required: boolean;
-	/**
-	 * Defines if the search functionality is enabled.
-	 */
-	searchable: boolean;
-	/**
-	 * Defines type of the component to be in a select or search mode. When set to TYPE.search the search icon is rendered on the left and the select arrow icon is not rendered.
-	 */
-	type: 'select' | 'search';
-	/**
-	 * A current selected value(s). If a selected value has a clearableValue prop set to true it will be rendered as a disabled selected option that can't be cleared.
-	 */
-	value: any[];
-	/**
-	 * Defines a key name for an option's unique identifier value. The value of the 'valueKey' prop is used to identify what options are selected or removed from the selection, it also used for default filtering out the selected options from the dropdown list.
-	 */
-	valueKey: string;
+	key?: React.Key;
 }
-
-export default DocSlider;

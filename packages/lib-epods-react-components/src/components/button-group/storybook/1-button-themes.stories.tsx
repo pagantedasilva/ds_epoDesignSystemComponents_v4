@@ -5,8 +5,7 @@ import { EpoButton as Button } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 //import { host } from 'storybook-host';
 import { Client as Styletron } from 'styletron-engine-atomic';
-import { Demo, Demo2 } from './story-components';
-export const engine = new Styletron({ prefix: 'epo-button-group-' });
+import { engine } from './0-button-info.stories';
 
 export default {
 	title: 'ButtonGroup',

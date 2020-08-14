@@ -4,23 +4,49 @@ import View from './view';
 import { withPermissions } from '../../hoc/withPermissions';
 import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
+import { Toggle } from '../toggle';
+import { labelStyle } from './styles';
 
-export const EpoTreeView = (props: ISmartProps) => {
+type EpoType = Omit<ISmartProps, 'data'>;
+
+export const EpoTreeView = (props: EpoType) => {
+	const { initialData = [], checkbox = false, bold = 0, ...rest } = props;
 	const Label = styled('div', {
 		display: 'flex',
 		flexGrow: 1,
 		paddingRight: '5px',
 	});
 	const extraLabel = (node: TreeNode) => {
+		let fontWeight = 'normal' as any;
+		switch (bold) {
+			case 0:
+				break;
+			case 1:
+				fontWeight = 'bold';
+				break;
+			case 2:
+				if (node.children) {
+					fontWeight = 'bold';
+				}
+				break;
+			default:
+				fontWeight = 'normal';
+				break;
+		}
 		return (
-			<Label>
-				<span style={{ flexGrow: 1 }}>{node.name}</span>
-				<span>{node.extraLabel}</span>
-			</Label>
+			<>
+				{checkbox ? <Toggle checkmarkType="checkbox" text="Checkbox" checked={node.checked}></Toggle> : null}
+				<Label style={labelStyle}>
+					<span>{node.leftLabel}</span>
+					<span style={{ flexGrow: 1, fontWeight: fontWeight }}>{node.name}</span>
+					<span style={{ alignItems: 'center', display: 'flex' }}>{node.rightLabel}</span>
+				</Label>
+			</>
 		);
 	};
 	const childrenFunction = (data: any): any => {
 		data.label = extraLabel;
+		data.isExpanded = !!data.isExpanded;
 		if (data.children) {
 			for (const children of data.children) {
 				const res = childrenFunction(children);
@@ -30,12 +56,11 @@ export const EpoTreeView = (props: ISmartProps) => {
 			}
 		}
 	};
-	props.data &&
-		props.data.map(prop => {
+	initialData &&
+		initialData.map((prop: any) => {
 			childrenFunction(prop);
 		});
-
-	return <View {...props} />;
+	return <View {...rest} data={initialData as any} />;
 };
 
-export const TreeView = withPermissions(EpoTreeView);
+export const TreeView = EpoTreeView;

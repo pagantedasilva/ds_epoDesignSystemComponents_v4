@@ -2,7 +2,6 @@ import React from 'react';
 import { Icon } from 'components/icon/view';
 
 export const checkboxOverride = (_props: any, useCss: any) => {
-	console.log('checkboxOverride', _props);
 	if (_props.checkmarkIcon) {
 		return {
 			Checkmark: () => (

@@ -8,20 +8,18 @@ export default {
 	title: 'Dialog',
 };
 
-storiesOf('Dialog', module).add('Dialog Icon', () => (
-	<StyletronProvider value={engine}>
-		<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
-		<h2 style={{ paddingTop: '25px', paddingLeft: '25px' }}>Dialog</h2>
-		<hr />
-		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
+storiesOf('Dialog', module)
+	.addParameters({ info: { disable: true } })
+	.add('Dialog Icon', () => (
+		<StyletronProvider value={engine}>
 			<EpoDialog isOpen header="Dialog Header" icon="warning">
+				<h4>Props:</h4>
 				<p>
-					In the above code sample, clicking the button invokes a handler function that is passed into the
-					child Color Form component via props from the parent Color component. This function then triggers
-					the parent component to add the new color to the state, and triggers a re-render via the setState
-					function.
+					<ul>
+						<li>header=&quot;Dialog Header&quot;</li>
+						<li>icon=&quot;warning&quot;</li>
+					</ul>
 				</p>
 			</EpoDialog>
-		</div>
-	</StyletronProvider>
-));
+		</StyletronProvider>
+	));

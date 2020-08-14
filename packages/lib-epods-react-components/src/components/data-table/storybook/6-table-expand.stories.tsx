@@ -2,8 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { storiesOf } from '@storybook/react';
 import { DataTable, Column } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-table-' });
+import { engine } from './0-table-info.stories';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
@@ -31,7 +30,7 @@ const store = new Store({
 
 const rowExpansionTemplate = () => {
 	return (
-		<div style={{ margin: '8px -0.857em' }}>
+		<div style={{ margin: 'var(--epods--space-inset-xs)' }}>
 			<DataTable value={dataCars} headerStyle={{ display: 'none' }}>
 				<Column style={{ width: '3em' }} />
 				<Column field="vin" />

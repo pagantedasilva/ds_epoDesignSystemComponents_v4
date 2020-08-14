@@ -9,15 +9,15 @@ export default {
 	title: 'Feedback',
 };
 
-storiesOf('Feedback', module).add('Feedback Kinds', () => (
+storiesOf('Feedback', module).add('Feedback kinds', () => (
 	<StyletronProvider value={engine}>
 		{/* {renderFeedbacks} */}
-		<EpoFeedback text={'Feedback Info'} kind="info" link={undefined} duration={10000} />
+		<EpoFeedback text={'Feedback Info'} kind="info" link={undefined} />
 		<br />
-		<EpoFeedback text={'Feedback Error'} kind="error" link={undefined} duration={10000} />
+		<EpoFeedback text={'Feedback Error'} kind="negative" link={undefined} />
 		<br />
-		<EpoFeedback text={'Feedback Warning'} kind="warning" link={undefined} duration={10000} />
+		<EpoFeedback text={'Feedback Warning'} kind="warning" link={undefined} />
 		<br />
-		<EpoFeedback text={'Feedback Success'} kind="success" link={undefined} duration={10000} />
+		<EpoFeedback text={'Feedback Success'} kind="positive" link={undefined} />
 	</StyletronProvider>
 ));

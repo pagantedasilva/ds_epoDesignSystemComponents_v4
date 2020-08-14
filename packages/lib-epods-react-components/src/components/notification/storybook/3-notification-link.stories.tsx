@@ -15,10 +15,10 @@ export default {
 const msg = 'You can save this operation on your personal action list';
 
 //let expanded = false;
-storiesOf('Notification', module).add('Notification with Link', () => (
+storiesOf('Notification', module).add('Notification with link', () => (
 	<StyletronProvider value={engine}>
 		<EpoNotification
-			theme="info"
+			kind="info"
 			text={msg}
 			link={{ text: 'This is a link', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
 		></EpoNotification>

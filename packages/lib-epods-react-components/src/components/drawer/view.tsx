@@ -4,12 +4,12 @@ import { ThemeProvider } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { drawerCloseStyle, drawerBodyStyle } from './styles';
 import { Theme } from '../../themes/epo/index';
-import matching from './drawerCore';
 import { withPermissionsProps } from '../../hoc';
 import { IDummyProps } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType) => {
+	// TODO: place it in other file
 	const createTitle = () => {
 		if (props.title) {
 			if (props.mainMenu) {
@@ -48,24 +48,20 @@ const View = (props: EpoType) => {
 		);
 	};
 	const DrawerComponent = () => {
-		const newProps = matching(props);
-
 		return (
 			<ThemeProvider theme={Theme}>
 				<DrawerBW
-					{...newProps}
+					{...props}
 					overrides={{
-						Backdrop: {},
 						Close: {
-							style: drawerCloseStyle(props),
-							//component: () => (<button aria-label="Close" style={{background: "transparent", border: "0"}} ><Icon icon="apps" /></button>)
+							style: drawerCloseStyle(props) as {},
 						},
 						DrawerBody: {
 							style: drawerBodyStyle,
 						},
 						Root: {
 							style: {
-								zIndex: '99',
+								zIndex: 99,
 							},
 						},
 					}}
