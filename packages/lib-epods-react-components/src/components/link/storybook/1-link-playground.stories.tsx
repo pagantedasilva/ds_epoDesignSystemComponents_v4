@@ -1,9 +1,10 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Link as EpoLink, Icon } from '../../..';
+import { Link, Icon } from '../../..';
 import { withKnobs, text, boolean, number } from '@storybook/addon-knobs';
 import { Client as Styletron } from 'styletron-engine-atomic';
+import { DocLink } from '../doc';
 export const engine = new Styletron({ prefix: 'epo-link-' });
 
 export default {
@@ -13,12 +14,26 @@ export default {
 
 storiesOf('Link', module)
 	.addParameters({
-		info: { disable: false, propTables: [EpoLink], inline: true },
+		info: { disable: false, propTables: [DocLink], inline: true },
 	})
-	.add('Link playground', () => (
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocLink],
+			inline: true,
+			source: false,
+			text: `
+			export const Demo = () => {
+				return (					
+					<Link url='#' label='Link text' />
+				);
+			};`,
+		},
+	})
+	.add('Link info', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
-				<EpoLink
+				<Link
 					url={text('URL', '#')}
 					label={text('Label', 'Link text')}
 					allowed={boolean('allowed', true)}

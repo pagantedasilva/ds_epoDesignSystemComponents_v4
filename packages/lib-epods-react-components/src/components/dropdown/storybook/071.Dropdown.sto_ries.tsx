@@ -7,7 +7,7 @@ import { Dropdown as EpoDropdown, DocDropdown, Icon } from '../../..';
 import { engine } from './00.Dropdown.stories';
 import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
-import ToggleExample from '../../toggle/storybook/ToggleExample';
+import ToggleExample from '../../toggle/storybook_toggle/ToggleExample';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
