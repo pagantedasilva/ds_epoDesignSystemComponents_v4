@@ -1,12 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import PropTypes from 'prop-types';
-import { Client as Styletron } from 'styletron-engine-atomic';
+import React from 'react';
 
-import { ISmartProps, ISmartState } from './types';
+import { ISmartProps } from './types';
 import View from './view';
-import { FirstArgument } from 'utils/types/Misc';
-import { withPermissions, withPermissionsProps } from '../../hoc/withPermissions';
-import { withStyletron } from '../../hoc/withStyletron';
+
+import { withPermissionsProps } from '../../hoc/withPermissions';
 
 type EpoType = ISmartProps & withPermissionsProps;
 

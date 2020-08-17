@@ -1,24 +1,19 @@
 import React from 'react';
+
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Tag as EpoTag } from '../../..';
 import { Client as Styletron } from 'styletron-engine-atomic';
+import { Tag } from '../index';
+
 export const engine = new Styletron({ prefix: 'epo-tag-' });
 
 export default {
 	title: 'Tag',
 };
 
-storiesOf('Tag', module).add('Tag Base', () => (
+storiesOf('Tag', module).add('Tag basic usage', () => (
 	<StyletronProvider value={engine}>
-		<EpoTag type={'light'} closeable={false}>
-			light
-		</EpoTag>
-		<EpoTag type={'solid'} closeable={false}>
-			solid
-		</EpoTag>
-		<EpoTag type={'outlined'} closeable={false}>
-			outlined
-		</EpoTag>
+		<Tag>default</Tag>
+		<Tag>long text inside the tag</Tag>
 	</StyletronProvider>
 ));
