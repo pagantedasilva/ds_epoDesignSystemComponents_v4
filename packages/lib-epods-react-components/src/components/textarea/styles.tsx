@@ -14,12 +14,9 @@ export const textareaBaseStyle = (_props: any) => {
 		borderBottomLeftRadius: 'var(--epods--space-inset-base-xs)',
 		borderWidth: '1px',
 		borderStyle: 'solid',
-		borderColor: '#adadad', //'var(--epods--border-color-input)',
-
-		// height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+		borderColor: '#adadad',
 		':hover': {
-			backgroundColor: '#f2f2f2', // 'var(--epods--color-background-btn-secondary-hover)',
-			//marginBottom: '0',
+			backgroundColor: '#f2f2f2',
 		},
 	};
 };
@@ -104,3 +101,46 @@ export const textareaSizes = (props: any) => {
 			: { padding: 'calc(var(--epods--space-inset-s) - 1px) 0 calc(var(--epods--space-inset-s) - 2px) 0' };
 	}
 };
+
+
+export const InputContainerFocused = {
+	boxShadow: '0 0 0 1px var(--epods--color-focus) inset',
+	borderTopRightRadius: '4px',
+	borderBottomRightRadius: '4px',
+	borderTopLeftRadius: '4px',
+	borderBottomLeftRadius: '4px',
+	borderColor: 'var(--epods--color-focus)',
+}
+
+export const InputContainerError = {
+	backgroundColor: 'var(--epods--color-signal-error-background)',
+	boxShadow: '0 0 0 1px var(--epods--color-signal-error) inset',
+	borderTopRightRadius: '4px',
+	borderBottomRightRadius: '4px',
+	borderTopLeftRadius: '4px',
+	borderBottomLeftRadius: '4px',
+	borderWidth: '1px',
+	borderStyle: 'solid',
+	borderTopColor: 'var(--epods--color-signal-error)',
+	borderBottomColor: 'var(--epods--color-signal-error)',
+	borderLeftColor: 'var(--epods--color-signal-error)',
+	borderRightColor: 'var(--epods--color-signal-error)',
+	':hover': {
+		backgroundColor: 'rgba(221, 101, 75, 0.15)',
+	},
+}
+
+export const InputContainerPositive = {
+	backgroundColor: 'var(--epods--color-signal-success-background)',
+	boxShadow: '0 0 0 1px var(--epods--color-signal-success) inset',
+	borderTopRightRadius: '4px',
+	borderBottomRightRadius: '4px',
+	borderTopLeftRadius: '4px',
+	borderBottomLeftRadius: '4px',
+	borderColor: 'var(--epods--color-signal-success)',
+}
+
+export const InputContainerResizable = {
+	maxWidth: '100%', 
+	width: 'min-content',
+}
