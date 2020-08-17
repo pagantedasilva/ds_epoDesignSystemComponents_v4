@@ -32,9 +32,8 @@ export const checkboxOverride = (_props: any, useCss: any) => {
 					minWidth: '18px',
 					minHeight: '18px',
 					borderRadius: '4px',
-					// display: 'inline-table',
 					margin: 'calc(calc(var(--epods--line-height-h2) - 18px) / 2) 0',
-					boxShadow: _props.isFocused ? '0px 0px 2px 1px var(--epods--color-primary)' : 'none',
+					boxShadow: _props.isFocused ? '0px 0px 1px 3px var(--epods--color-focus)' : 'none',
 					cursor: 'pointer',
 				})}
 			>

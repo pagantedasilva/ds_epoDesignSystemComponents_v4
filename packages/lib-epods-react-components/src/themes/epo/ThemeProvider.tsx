@@ -289,7 +289,7 @@ export const Theme = createTheme(
 
 			border: 'var(--epods--border-color)',
 			borderAlt: '#AFAFAF',
-			borderFocus: '#000000',
+			borderFocus: 'var(--epods--color-focus)',
 			borderError: '#D44333',
 
 			buttonPrimaryFill: ColorPalette.primary,
@@ -359,7 +359,7 @@ export const Theme = createTheme(
 			linkVisited: 'var(--epods--color-tag-font-default)',
 			linkHover: 'var(--epods--color-tag-active)',
 			linkActive: 'var(--epods--color-tag-font-solid)',
-			shadowFocus: 'rgba(39, 110, 241, 0.32)',
+			shadowFocus: 'var(--epods--color-focus)',
 			shadowError: 'rgba(229, 73, 55, 0.32)',
 			listHeaderFill: '#FFFFFF',
 			listBodyFill: 'var(--epods--color-tag-font-default)',
@@ -428,7 +428,7 @@ export const Theme = createTheme(
 			menuFontSelected: '#000000',
 			modalCloseColor: 'var(--epods--color-tag-font-solid)',
 			modalCloseColorHover: 'var(--epods--color-tag-active)',
-			modalCloseColorFocus: 'var(--epods--color-tag-active)',
+			modalCloseColorFocus: 'var(--epods--color-focus)',
 			paginationTriangleDown: 'var(--epods--color-tag-active)',
 			headerNavigationFill: 'transparent',
 			tabBarFill: 'transparent',
