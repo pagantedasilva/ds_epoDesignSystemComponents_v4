@@ -1,16 +1,12 @@
 import React, { Component, ReactNode } from 'react';
 import { ISmartProps, ISmartState } from './types';
 import { withPermissionsProps } from '../../hoc/withPermissions';
-import { KIND, VARIANT } from 'baseui/tag';
+import { VARIANT, KIND } from 'baseui/tag';
 
 type PropsType = ISmartProps & withPermissionsProps;
 
 /**
- * The select and search controls allow the user to select an option or options.
- *
- * Select menus in Base hover atop of a selection menu while providing a simple list of options. Proper spacing, color, and a check-mark are clear indicators of a selection. Each menu is scrollable, if applicable.
- *
- * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
+ * Compact UI to display a collection of concise information.
  */
 export class DocTag extends Component<IPropTypes, ISmartState> {
 	static defaultProps = {
@@ -33,10 +29,6 @@ interface IPropTypes {
 	 * */
 	closeable?: boolean;
 	/**
-	 * The color theme to be applied to a Tag.
-	 * */
-	color?: string;
-	/**
 	 * Disable control from being changed.
 	 * */
 	disabled?: boolean;
@@ -51,11 +43,11 @@ interface IPropTypes {
 	/**
 	 * Defines tags look by purpose. Set it to one of KIND[key] values. Defaults to KIND.primary
 	 * */
-	kind?: KIND;
+	kind?: keyof KIND;
 	/**
 	 * Defines tags look. Set it to one of VARIANT[key] values. Defaults to VARIANT.light
 	 * */
-	variant?: VARIANT;
+	variant?: keyof VARIANT;
 	/**
 	 * Text to display in native OS tooltip on long hover.
 	 * */
