@@ -1,28 +1,8 @@
 import React from 'react';
-import '@epo/css-framework-alpha/lib/index.min.css';
-import {
-	Button,
-	Panel as EpoPanel,
-	Input as EpoTextField,
-	SideBar as EpoSidebar,
-	EpoCard,
-	Icon,
-	Textarea,
-	FormControl,
-	EpoDropdown,
-	Breadcrumbs,
-	Link,
-	Tabs,
-} from '../../../';
 import { Table } from './Table';
+import { SideBar, Breadcrumbs, Link } from 'index';
 
 const Main: React.FC = () => {
-	const [value, setValue] = React.useState(0);
-
-	const textareaHandler = (e: any) => {
-		setValue(e.target.value);
-	};
-
 	const content = [
 		{
 			name: 'search',
@@ -50,16 +30,10 @@ const Main: React.FC = () => {
 		},
 	];
 
-	const tabsItem = [{}];
-
-	const tabsHandler = (e: any) => {
-		setValue(e.target.value);
-	};
-
 	return (
 		<div className="epo-flex" style={{ height: '100%' }}>
 			<div className="border-right">
-				<EpoSidebar items={content} isExpanded collapseButton scrollable></EpoSidebar>
+				<SideBar items={content} isExpanded collapseButton scrollable></SideBar>
 			</div>
 			<div className="epo-col" style={{ overflowY: 'auto' }}>
 				<div className="epo-grid-flow">

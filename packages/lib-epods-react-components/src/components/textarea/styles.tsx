@@ -102,7 +102,6 @@ export const textareaSizes = (props: any) => {
 	}
 };
 
-
 export const InputContainerFocused = {
 	boxShadow: '0 0 0 1px var(--epods--color-focus) inset',
 	borderTopRightRadius: '4px',
@@ -110,7 +109,7 @@ export const InputContainerFocused = {
 	borderTopLeftRadius: '4px',
 	borderBottomLeftRadius: '4px',
 	borderColor: 'var(--epods--color-focus)',
-}
+};
 
 export const InputContainerError = {
 	backgroundColor: 'var(--epods--color-signal-error-background)',
@@ -128,7 +127,7 @@ export const InputContainerError = {
 	':hover': {
 		backgroundColor: 'rgba(221, 101, 75, 0.15)',
 	},
-}
+};
 
 export const InputContainerPositive = {
 	backgroundColor: 'var(--epods--color-signal-success-background)',
@@ -138,9 +137,9 @@ export const InputContainerPositive = {
 	borderTopLeftRadius: '4px',
 	borderBottomLeftRadius: '4px',
 	borderColor: 'var(--epods--color-signal-success)',
-}
+};
 
 export const InputContainerResizable = {
-	maxWidth: '100%', 
+	maxWidth: '100%',
 	width: 'min-content',
-}
+};

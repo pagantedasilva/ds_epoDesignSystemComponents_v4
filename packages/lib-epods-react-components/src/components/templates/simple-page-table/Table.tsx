@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { DropdownPanel, DataTable, Button, Column, Checkbox } from '../../../';
+import { DropdownPanel, DataTable, Button, Column, Checkbox } from '../..';
 import { styled } from 'styletron-react';
 
 const dataCars = [
