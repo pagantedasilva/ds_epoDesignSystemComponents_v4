@@ -1,0 +1,46 @@
+import React, { Component, ReactNode } from 'react';
+import { IBadgeProps } from './types';
+import { withPermissionsProps } from '../../hoc/withPermissions';
+
+type PropsType = IBadgeProps & withPermissionsProps;
+
+/**
+ * Badge displays a number, typically a counter.
+ *
+ * Red badges are specifically used for informative actions or alerts like new emails or messages.
+ *
+ * Green badges are specifically used to show the number of applied filters.
+ */
+export class DocBadge extends Component<IPropTypes> {
+	static defaultProps = {
+		color: 'red',
+		ariaLabelledby: 'badge',
+	};
+
+	render() {
+		return <></>;
+	}
+}
+
+interface IPropTypes {
+	/**
+	 * A11y properties
+	 * Sets the aria-label attribute.
+	 */
+	'aria-label'?: string;
+	/**
+	 * A11y properties
+	 * Sets the aria-labelledby attribute.
+	 */
+	'aria-labelledby'?: string;
+	/**
+	 * Badge available colors. Red by default.
+	 */
+	color?: 'red' | 'green' | 'primary';
+	/**
+	 * Visible label
+	 */
+	children: ReactNode;
+}
+
+export default DocBadge;
