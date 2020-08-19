@@ -1,6 +1,6 @@
 import React from 'react';
-import { SideBar as EpoSidebar, Breadcrumbs, Link } from '../../../';
 import { Table } from './Table';
+import { SideBar, Breadcrumbs, Link } from 'index';
 
 const Main: React.FC = () => {
 	const content = [
@@ -33,7 +33,7 @@ const Main: React.FC = () => {
 	return (
 		<div className="epo-flex" style={{ height: '100%' }}>
 			<div className="border-right">
-				<EpoSidebar items={content} isExpanded collapseButton scrollable></EpoSidebar>
+				<SideBar items={content} isExpanded collapseButton scrollable></SideBar>
 			</div>
 			<div className="epo-col" style={{ overflowY: 'auto' }}>
 				<div className="epo-grid-flow">

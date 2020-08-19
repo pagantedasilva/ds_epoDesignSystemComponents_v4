@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Header } from '../../../header';
+import { Header } from '../../header';
 import Main from './Main';
 import { actions } from './Data';
 
