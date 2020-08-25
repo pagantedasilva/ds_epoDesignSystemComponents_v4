@@ -44,22 +44,60 @@ storiesOf('Tag', module)
 		<StyletronProvider value={engine}>
 			{variants.map((variant, index) => (
 				<React.Fragment key={index}>
-					<Tag onClick={action('clicked')} variant={variant} kind="neutral">
+					<Tag
+						onClick={action('clicked')}
+						onActionClick={action('close action clicked')}
+						onKeyDown={action('key down clicked')}
+						onActionKeyDown={action('key down action clicked')}
+						variant={variant}
+						kind="neutral"
+					>
 						neutral
 					</Tag>
-					<Tag onClick={action('clicked')} variant={variant} kind="primary">
+					<Tag
+						onClick={action('clicked')}
+						onActionClick={action('close action clicked')}
+						onKeyDown={action('key down clicked')}
+						onActionKeyDown={action('key down action clicked')}
+						variant={variant}
+						kind="primary"
+					>
 						primary
 					</Tag>
-					<Tag onClick={action('clicked')} variant={variant} kind="accent">
+					<Tag
+						onClick={action('clicked')}
+						onActionClick={action('close action clicked')}
+						onKeyDown={action('key down clicked')}
+						onActionKeyDown={action('key down action clicked')}
+						variant={variant}
+						kind="accent"
+					>
 						information
 					</Tag>
-					<Tag onClick={action('clicked')} variant={variant} kind="positive">
+					<Tag
+						onClick={action('clicked')}
+						onActionClick={action('close action clicked')}
+						onKeyDown={action('key down clicked')}
+						onActionKeyDown={action('key down action clicked')}
+						variant={variant}
+						kind="positive"
+					>
 						success
 					</Tag>
-					<Tag onClick={action('clicked')} variant={variant} kind="warning">
+					<Tag
+						onClick={action('clicked')}
+						onActionClick={action('close action clicked')}
+						variant={variant}
+						kind="warning"
+					>
 						warning
 					</Tag>
-					<Tag onClick={action('clicked')} variant={variant} kind="negative">
+					<Tag
+						onClick={action('clicked')}
+						onActionClick={action('close action clicked')}
+						variant={variant}
+						kind="negative"
+					>
 						error
 					</Tag>
 					<br />

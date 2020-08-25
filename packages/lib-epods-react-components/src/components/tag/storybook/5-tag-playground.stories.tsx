@@ -34,8 +34,9 @@ storiesOf('Tag', module)
 				disabled={boolean('disabled', false)}
 				displayMode={number('mode', 1)}
 				onClick={action('clicked')}
-				onActionClick={action('clicked')}
-				onActionKeyDown={action('clicked')}
+				onActionClick={action('close action clicked')}
+				onKeyDown={action('key down clicked')}
+				onActionKeyDown={action('key down action clicked')}
 				denied={<Icon icon={select('denied icon', Object.keys(ICONS), 'warning')}></Icon>}
 			>
 				{text('label', 'default')}
