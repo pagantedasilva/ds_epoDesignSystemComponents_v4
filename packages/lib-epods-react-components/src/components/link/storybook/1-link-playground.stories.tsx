@@ -5,6 +5,7 @@ import { Link, Icon } from '../../..';
 import { withKnobs, text, boolean, number } from '@storybook/addon-knobs';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { DocLink } from '../doc';
+import { action } from '@storybook/addon-actions';
 export const engine = new Styletron({ prefix: 'epo-link-' });
 
 export default {
@@ -39,6 +40,7 @@ storiesOf('Link', module)
 					allowed={boolean('allowed', true)}
 					displayMode={number('mode', 0)}
 					denied={<Icon icon="warning" />}
+					onClick={action('clicked')}
 				/>
 			</div>
 		</StyletronProvider>
