@@ -43,7 +43,7 @@ export interface ISmartOwnStateToDummyProps {
 // // Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
-interface IDummyOwnProps {
+export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	engine?: StandardEngine;
 	theme?: string;

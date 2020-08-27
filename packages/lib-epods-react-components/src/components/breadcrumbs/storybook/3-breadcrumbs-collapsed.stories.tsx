@@ -5,7 +5,6 @@ import { Breadcrumbs as EpoBreadcrumbs } from '../';
 import { Link } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 
-import { Client as Styletron } from 'styletron-engine-atomic';
 import { engine } from './0-breadcrumbs-info.stories';
 
 export default {

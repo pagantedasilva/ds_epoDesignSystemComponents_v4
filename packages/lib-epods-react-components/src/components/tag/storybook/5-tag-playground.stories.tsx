@@ -4,7 +4,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { storiesOf } from '@storybook/react';
 import { action } from '@storybook/addon-actions';
 import { boolean, number, select, text } from '@storybook/addon-knobs';
-import { VARIANT, KIND } from 'baseui/tag';
+import { VARIANT } from 'baseui/tag';
 import { ICONS } from 'components/icon/svg';
 
 import { engine } from './0-tag-base.stories';

@@ -1,4 +1,5 @@
 module.exports = {
+	// TODO: test babel parser
 	parser: '@typescript-eslint/parser', // Specifies the ESLint parser,
 	parserOptions: {
 		// ecmaVersion: 2018, // Allows for the parsing of modern ECMAScript features
@@ -34,7 +35,7 @@ module.exports = {
 		'react-hooks/rules-of-hooks': 'error',
 		'react-hooks/exhaustive-deps': 'warn',
 		'react/display-name': 'off',
-		'react/prop-types': 'off'
+		'react/prop-types': 'off',
 	},
 	plugins: [
 		'react',
