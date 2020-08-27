@@ -6,7 +6,7 @@ export interface IOpenInterface {
 }
 
 // // Dummy and Smart shared props
-interface ISharedOwnProps {
+export interface ISharedOwnProps {
 	kind?: string | undefined;
 	text: string;
 	duration?: number | string;
@@ -28,22 +28,22 @@ export type ISmartProps = ISmartOwnProps & ISharedProps;
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-interface ISmartOwnProps {
+export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 
-interface ISmartOwnState {
+export interface ISmartOwnState {
 	// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 }
 
-interface ISmartOwnStateToDummyProps {
+export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
 // // Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
-interface IDummyOwnProps {
+export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	engine?: StandardEngine;
 	theme?: string;
