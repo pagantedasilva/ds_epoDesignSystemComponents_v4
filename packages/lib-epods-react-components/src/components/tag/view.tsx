@@ -39,6 +39,9 @@ const View = (props: EpoType) => {
 										return { ...tagDefaultStyles, ...tagOutlinedStyles };
 									} else return tagDefaultStyles;
 								},
+								props: {
+									'data-qa': props.dataQA,
+								},
 							},
 							Action: {
 								style: tagActionStyles,

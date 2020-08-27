@@ -13,6 +13,7 @@ interface ISharedOwnProps {
 	onClick?: (e: Event, children?: ReactNode) => void;
 	onActionClick?: (e: Event, children?: ReactNode) => void;
 	children: React.ReactNode;
+	dataQA?: string;
 }
 
 // External libraries props shared between smart and dummy

@@ -1,6 +1,7 @@
 import { StandardEngine } from 'styletron-react';
+import { ReactNode } from 'react';
 
-export interface INavLink  {
+export interface INavLink {
 	to: string;
 	label: string;
 	exact?: boolean;
@@ -15,10 +16,10 @@ interface ISharedOwnProps {
 	iconBefore?: string;
 	iconAfter?: string;
 	url?: string;
-	children?: any;
+	children?: React.ReactNode;
 	tooltip?: object;
-	onClick?: (e?: any) => void;
-	id?: any;
+	onClick?: (e: Event, children?: ReactNode) => void;
+	id?: string;
 	name?: string;
 	for?: string;
 	collapsed?: boolean;
@@ -51,14 +52,7 @@ interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	engine?: StandardEngine;
 	theme?: string;
-	space?:
-		| 'm-0'
-		| 'm-xs'
-		| 'm-s'
-		| 'm-m'
-		| 'm-l'
-		| 'm-xl'
-		| 'm-auto';
+	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
 }
 
 // // Types for event handlings

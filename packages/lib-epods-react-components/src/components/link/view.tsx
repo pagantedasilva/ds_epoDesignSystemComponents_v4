@@ -1,25 +1,25 @@
 import React from 'react';
-import { linkBaseStyle, linkSideBarStyle, linkBaseStyleDisabled } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
 import { ThemeProvider } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Icon } from '../icon';
 import { Theme } from '../../themes/epo/ThemeProvider';
-import { Tooltip } from '../tooltip';
 import { withPermissionsProps } from '../../hoc';
+import { Icon } from '../icon';
+import { Tooltip } from '../tooltip';
 import { IDummyProps } from './types';
-// import { NavLink } from 'react-router-dom';
+import { linkBaseStyle, linkSideBarStyle, linkBaseStyleDisabled } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 const View = (props: EpoType) => {
-	const { allowed, displayMode, ...rest } = props;
+	const { allowed } = props;
 	const LinkComponent = () => {
 		if (allowed === false) {
 			return (
 				<ThemeProvider theme={Theme}>
 					{!props.tooltip &&
 						(props.navLink ? (
+							// TODO: if we not use NavLink property, remove
 							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 							<></>
 						) : (
@@ -29,7 +29,7 @@ const View = (props: EpoType) => {
 								$style={linkBaseStyleDisabled}
 								id={props.id}
 								tabIndex={0}
-								onClick={''}
+								onClick={props.onClick}
 							>
 								{props.iconBefore && <Icon icon={props.iconBefore} color="var(--epods--color-link)" />}
 								{props.label ? props.label : props.children}
@@ -38,6 +38,7 @@ const View = (props: EpoType) => {
 						))}
 					{props.tooltip &&
 						(props.navLink ? (
+							// TODO: if we not use NavLink property, remove
 							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 							<></>
 						) : (
@@ -48,11 +49,11 @@ const View = (props: EpoType) => {
 									$style={linkBaseStyleDisabled}
 									id={props.id}
 									tabIndex={0}
-									onClick={''}
+									onClick={props.onClick}
 								>
 									{props.iconBefore && (
 										<Icon icon={props.iconBefore} color="var(--epods--color-link)" />
-									)}
+									)}{' '}
 									{props.label ? props.label : props.children}
 									{props.iconAfter && (
 										<Icon icon={props.iconAfter} color="var(--epods--color-link)" />
@@ -67,6 +68,7 @@ const View = (props: EpoType) => {
 				<ThemeProvider theme={Theme}>
 					{!props.tooltip &&
 						(props.navLink ? (
+							// TODO: if we not use NavLink property, remove
 							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 							<></>
 						) : (
@@ -85,6 +87,7 @@ const View = (props: EpoType) => {
 						))}
 					{props.tooltip &&
 						(props.navLink ? (
+							// TODO: if we not use NavLink property, remove
 							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 							<></>
 						) : (
