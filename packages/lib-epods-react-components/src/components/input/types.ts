@@ -26,7 +26,7 @@ export type ISmartProps = ISmartOwnProps & ISharedProps;
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-interface ISmartOwnProps {
+export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 
