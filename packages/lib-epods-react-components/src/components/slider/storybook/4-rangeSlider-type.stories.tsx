@@ -9,10 +9,10 @@ export default {
 	title: 'Slider',
 	decorators: [withKnobs],
 };
-storiesOf('Slider', module).add('Range Slider Type', () => {
+storiesOf('Slider', module).add('Slider range type circle', () => {
 	return (
 		<StyletronProvider value={engine}>
-			<SliderExample min={0} max={100} value={[25, 75]} sliderType={false} />
+			<SliderExample min={0} max={100} value={[25, 75]} sliderType={'circle'} />
 		</StyletronProvider>
 	);
 });

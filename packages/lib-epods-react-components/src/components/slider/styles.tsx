@@ -30,6 +30,7 @@ export const sliderThumbStyleD = {
 	width: 'var(--epods--space-inset-strech-st)',
 	boxShadow: '0 0 5px -1px var(--epods--color-slider-box-shadow)',
 	zIndex: '0 !important',
+	backgroundColor: 'var(--epods--color-white)',
 };
 export const sliderThumbInnerStyle = {
 	width: '2px',

@@ -44,7 +44,6 @@ export const linkBaseStyleDisabled = {
 
 export const linkSideBarStyle = (collapsed: any) => {
 	return {
-		display: 'block',
 		padding: collapsed
 			? 'var(--epods--space-inset-s) var(--epods--space-inset-xl) var(--epods--space-inset-s) var(--epods--space-inset-m)'
 			: 'var(--epods--space-inset-s)  var(--epods--space-inset-m)',
@@ -53,6 +52,11 @@ export const linkSideBarStyle = (collapsed: any) => {
 		lineSize: 'var(--epods--line-height-h3)',
 		textDecoration: 'none',
 		color: 'var(--epods--color-brand-grey)',
+		display: 'flex',
+		alignItems: 'center',
+		whiteSpace: 'nowrap',
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
 		':hover': {
 			lineSize: 'var(--epods--line-height-breadcrumbs)',
 			cursor: 'pointer',
