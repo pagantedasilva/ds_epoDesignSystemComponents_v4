@@ -1,12 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState } from 'react';
 import { Textarea } from 'baseui/textarea';
-import { IDummyProps } from './types';
+import { IDummyProps, IOpenInterface } from './types';
 import { textareaBaseStyle, InputContainerFocused, InputContainerError, InputContainerPositive, InputContainerResizable } from './styles';
-
-interface IOpenInterface {
-	[index: string]: any;
-}
 
 const View = (props: IDummyProps & IOpenInterface) => {
 	const dataProps = { ...props };
