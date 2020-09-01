@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-sidebar-' });
-import { SideBar as EpoSidebar } from '../../..';
+import { SideBar, EpoSideBar } from '../';
 
 export default {
 	title: 'SideBar',
@@ -37,10 +37,54 @@ const content = [
 	{ name: 'info', label: 'Info', icon: 'info', tooltip: 'Info', URL: '#' },
 ];
 
-storiesOf('SideBar', module).add('SideBar Base', () => (
+storiesOf('SideBar', module)
+.addParameters({
+	info: {
+		disable: false,
+		propTables: [EpoSideBar],
+		inline: true,
+		source: false,
+		text: `
+		export const Demo = () => {
+
+			const content = [
+				{
+					name: 'search',
+					label: 'Dosier search',
+					icon: 'search',
+					tooltip: 'Dosier search',
+					URL: '#',
+					action: () => alert('Dosier Search'),
+				},
+				{
+					name: 'events',
+					label: 'Events',
+					icon: 'assessment',
+					tooltip: 'Events',
+					URL: '#',
+					action: () => alert('Events'),
+				},
+				{
+					name: 'warnings',
+					label: 'Warnings',
+					icon: 'warning',
+					tooltip: 'Warnings',
+					URL: '#',
+					action: () => alert('Warnings'),
+				},
+				{ name: 'info', label: 'Info', icon: 'info', tooltip: 'Info', URL: '#' },
+			];
+		
+			return (
+				<EpoSidebar items={content} isExpanded collapseButton  title="Title"></EpoSidebar>
+			);
+		};`,
+	},
+})
+.add('SideBar Base', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
-			<EpoSidebar items={content} collapseButton={false}></EpoSidebar>
+			<EpoSideBar items={content} isExpanded collapseButton  title="Title"></EpoSideBar>
 		</div>
 	</StyletronProvider>
 ));

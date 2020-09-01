@@ -12,12 +12,15 @@ export default {
 
 storiesOf('Input', module).add('Input with Error', () => (
 	<StyletronProvider value={engine}>
+	<div style={{ width: '400px', marginLeft: '40px' }}>
 		<EpoTextField
-			allowed={true}
+			
 			placeholder="Placeholder"
 			label="Input label"
 			errorMessage="Error Message"
 			iconAfter="search"
+			error
 		/>
+		</div>
 	</StyletronProvider>
 ));

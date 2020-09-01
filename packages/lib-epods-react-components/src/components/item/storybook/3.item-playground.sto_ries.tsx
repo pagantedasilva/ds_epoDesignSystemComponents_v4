@@ -5,7 +5,7 @@ import { Icon as EpoIcon } from '../../icon/index';
 import { Item as EpoItem } from '../index';
 //import { select } from '../.storybook/stories/Testing/item/@storybook/addon-knobs';
 
-import { engine } from './1.item-playground.stories';
+import { engine } from './1.item-playground.sto_ries';
 import { Button } from 'components/button/index';
 
 export default {

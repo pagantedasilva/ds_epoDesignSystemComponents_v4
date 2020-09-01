@@ -10,14 +10,8 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Input', module).add('Input with Error', () => (
+storiesOf('Input', module).add('Input with Label', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField
-			allowed={true}
-			placeholder="Placeholder"
-			label="Input label"
-			iconAfter="search"
-			caption="Caption"
-		/>
+		<EpoTextField  placeholder="Placeholder" label="Input label" />
 	</StyletronProvider>
 ));

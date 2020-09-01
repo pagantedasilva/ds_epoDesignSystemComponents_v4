@@ -4,9 +4,7 @@ import { View } from './view';
 import { withPermissionsProps } from '../../hoc/withPermissions';
 import { withStyletron } from '../../hoc/withStyletron';
 
-type EpoType = ISmartProps & withPermissionsProps;
-
-export const EpoSideBar = (props: EpoType) => {
+export const EpoSideBar = (props: ISmartProps) => {
 	return <View {...props} />;
 };
 

@@ -60,3 +60,13 @@ body .p-contextmenu .p-menu-separator {
   border: 1px solid #c8c8c8;
   border-width: 1px 0 0 0;
 }
+
+ul li.p-menuitem .p-submenu-icon.pi-caret-right:before {
+  font-family: "Material Icons";
+  content: 'chevron_right'
+}
+
+
+li.p-menuitem, li.p-menu-separator {
+  list-style: none;
+}

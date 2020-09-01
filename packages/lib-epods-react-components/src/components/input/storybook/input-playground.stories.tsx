@@ -1,57 +1,42 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Input as EpoTextField } from '../../..';
-import { State, Store } from '@sambego/storybook-state';
+import { EpoInput as EpoTextField } from '../../..';
 import { engine } from './1-input-base.stories';
-import { text, boolean, number, select } from '@storybook/addon-knobs';
+import { text, boolean, select } from '@storybook/addon-knobs';
+import { DocInput } from '../doc';
 
 export default {
 	title: 'Input',
 };
 
-const store = new Store({
-	value: '',
-});
-
-const textareaHandler = (e: any) => {
-	store.set({ value: e.target.value });
-};
 
 storiesOf('Input', module)
 	.addParameters({
-		info: { disable: false, propTables: [EpoTextField], inline: true },
+		info: { disable: false, propTables: [DocInput], inline: true },
 	})
 	.add('Input Playground', () => (
 		<StyletronProvider value={engine}>
-			<State store={store}>
-				{(state: any) => {
-					return (
-						<EpoTextField
-							allowed={boolean('allowed', true)}
-							displayMode={number('displayMode', 0)}
-							label={text('label', 'Input label')}
-							placeholder={text('placeholder', 'Placeholder')}
-							value={state.value}
-							onChange={textareaHandler}
-							required={boolean('required', true)}
-							iconBefore={text('iconBefore', '')}
-							iconAfter={text('iconAfter', '')}
-							caption={text('caption', '')}
-							size={select(
-								'size',
-								{
-									default: 'default',
-									large: 'large',
-									compact: 'compact',
-								},
-								'default',
-							)}
-							errorMessage={text('error', '')}
-							disabled={boolean('disabled', false)}
-						/>
-					);
-				}}
-			</State>
+		<div style={{ width: '400px', marginLeft: '40px' }}>
+			<EpoTextField
+				placeholder={text('placeholder', 'Placeholder')}
+				onChange={(_e:any) => console.log('change')}
+				error={boolean('error', false)}
+				positive={boolean('positive', false)}
+				required={boolean('required', false)}
+				iconBefore={text('iconBefore', 'search')}
+				iconAfter={text('iconAfter', 'settings')}
+				size={select(
+					'size',
+					{
+						default: 'default',
+						large: 'large',
+						compact: 'compact',
+					},
+					'default',
+				)}
+				disabled={boolean('disabled', false)}
+			/>
+			</div>
 		</StyletronProvider>
 	));
