@@ -11,6 +11,7 @@ export default {
 
 storiesOf('List', module).add('List base', () => (
 	<StyletronProvider value={engine}>
+	<h3>(Work in progress)</h3>
 		<EpoList
 			items={[
 				{ label: 'Item One', disabled: true },

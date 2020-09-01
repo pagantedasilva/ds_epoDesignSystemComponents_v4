@@ -32,6 +32,7 @@ const SSR_SUB_MENU = [
 
 storiesOf('List', module).add('List nested', () => (
 	<StyletronProvider value={engine}>
+		<h3>(Work in progress)</h3>
 		<NestedMenus>
 			<EpoList
 				items={FILE}

@@ -1,11 +1,10 @@
 export const iconBaseStyle = {
-	//height: "var(--epods--font-size-p)",
-	// verticalAlign: 'middle',
 	paddingTop: 'var(--epods--space-inset-xxs)',
 	paddingBottom: 'var(--epods--space-inset-xxs)',
 	paddingLeft: 'var(--epods--space-inset-xs)',
 	paddingRight: 'var(--epods--space-inset-xs)',
-	//fontSize: 'var(--epods--line-height-base-h4)',
+	display: 'flex',
+	alignItem: 'center',
 };
 
 export const tagIconStyle = {

@@ -6,6 +6,7 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-upload-' });
 import { State, Store } from '@sambego/storybook-state';
 import { boolean, number } from '@storybook/addon-knobs';
+import { DocUpload } from '../doc';
 
 export default {
 	title: 'Upload',
@@ -20,10 +21,39 @@ const logCancel = () => console.log('CANCEL');
 const logRetry = () => console.log('RETRY');
 
 storiesOf('Upload', module)
-	.addParameters({
-		info: { disable: false, propTables: [Upload], inline: false },
-	})
-	.add('Upload base', () => (
+.addParameters({
+	info: {
+		disable: false,
+		propTables: [DocUpload],
+		inline: true,
+		source: false,
+		text: `
+	export const Demo = () => {
+		const [progressAmount, setProgressAmount] = useState();
+	
+		useEffect(() => {
+			setProgressAmount('')
+		}, []);
+
+		return (
+			<Upload
+				onRetry={() => console.log('RETRY');}
+				onCancel={() => console.log('CANCEL');}
+				onDrop={(acceptedFiles: any, rejectedFiles: any) => {
+					// handle file upload...
+					console.log(acceptedFiles, rejectedFiles);
+				}}
+				// progressAmount is a number from 0 - 100 which indicates the percent of file transfer completed
+				progressAmount={progressAmount}
+				progressMessage={
+					state.progressAmount ? \`Uploading... \${progressAmount}% of 100%\` : ''
+				}
+			/>
+		);
+	};`,
+	},
+})
+.add('Upload base', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {

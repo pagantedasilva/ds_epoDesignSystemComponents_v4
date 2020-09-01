@@ -155,6 +155,7 @@ storiesOf('Dossier input', module)
 	})
 	.add('Dossier input base', () => (
 		<StyletronProvider value={engine}>
+		<h3>(Work in progress)</h3>
 			<DossierInput
 				// autoFocus={boolean('autoFocus', false, DS2)}
 				required={boolean('required', false, DS2)}

@@ -89,4 +89,4 @@ export const EpoTooltip: React.FC<ITooltip> = (props: ITooltip) => {
 	);
 };
 
-export const Tooltip = withPermissions(EpoTooltip);
+export const Tooltip = EpoTooltip;
