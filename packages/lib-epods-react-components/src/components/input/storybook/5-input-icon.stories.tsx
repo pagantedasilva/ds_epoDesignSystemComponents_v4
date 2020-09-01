@@ -12,6 +12,8 @@ export default {
 
 storiesOf('Input', module).add('Input with Icon Before', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField allowed={true} placeholder="Placeholder" label="Input label" iconBefore="search" />
+	<div style={{ width: '400px', marginLeft: '40px' }}>
+		<EpoTextField  placeholder="Placeholder" label="Input label" iconBefore="search" />
+		</div>
 	</StyletronProvider>
 ));

@@ -3,38 +3,12 @@ import { ISmartProps, ISmartState } from './types';
 import { withPermissionsProps } from '../../hoc/withPermissions';
 
 type PropsType = ISmartProps & withPermissionsProps;
-//export const DocInput: FC<ISmartProps & withPermissionsProps> = _props => (<></>);
 
 /**
- * The select and search controls allow the user to select an option or options.
- *
- * Select menus in Base hover atop of a selection menu while providing a simple list of options. Proper spacing, color, and a check-mark are clear indicators of a selection. Each menu is scrollable, if applicable.
- *
- * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
+ * An input enables a person to type in text information.
  */
-export class DocInput extends Component<IPropTypes, ISmartState> {
+export class DocInput extends Component<IInputPropTypes, ISmartState> {
 	static defaultProps = {
-		autoFocus: false,
-		backspaceRemoves: false,
-		clearable: false,
-		closeOnSelect: true,
-		creatable: false,
-		deleteRemoves: true,
-		disabled: false,
-		error: false,
-		positive: false,
-		escapeClearsValue: true,
-		isLoading: false,
-		startOpen: false,
-		multi: false,
-		placeholder: '',
-		required: false,
-		searchable: false,
-		size: 'default',
-		type: 'select',
-		allowed: true,
-		displayMode: 0,
-		denied: null,
 	};
 
 	render() {
@@ -42,217 +16,135 @@ export class DocInput extends Component<IPropTypes, ISmartState> {
 	}
 }
 
-interface IPropTypes {
+export interface IInputPropTypes {
 	/**
-	 * A11y properties
-	 * Sets the aria-label attribute.
+	 * Defines styles for inputs that are grouped with other controls.
 	 */
-	'aria-label': string;
+	// adjoined?: enum;
 	/**
-	 * A11y properties :: ...
+	 * Sets aria-describedby attribute.
 	 */
-	'aria-errormessage': string;
+	'aria-describedby'?: string;
 	/**
-	 * A11y properties
-	 * Sets the aria-describedby attribute.
+	 * Sets aria-label attribute.
 	 */
-	'aria-describedby': string;
+	'aria-label'?: string;
 	/**
-	 * A11y properties
-	 * Sets the aria-describedby attribute.
+	 * Sets aria-labelledby attribute.
 	 */
-	'aria-labelledby': string;
+	'aria-labelledby'?: string;
 	/**
-	 * Perissions
-	 * ...
+	 * Determines if browser should provide value suggestions.
 	 */
-	allowed: boolean;
+	autoComplete?: string;
 	/**
-	 * Perissions
-	 * ...
+	 * If true the input will be focused on the first mount.
 	 */
-	displayMode: 0 | 1;
+	autoFocus?: boolean;
 	/**
-	 * Perissions
-	 * ...
+	 * If true, clears the input when the Escape button is pressed with the input focused.
 	 */
-	denied: any;
+	clearOnEscape?: boolean;
 	/**
-	 * Visual aspect properties
-	 * Defines if the control is in error state.
+	 * If true, adds a clear value icon button to the end of the input container.
 	 */
-	error: boolean;
+	clearable?: boolean;
 	/**
-	 * Visual aspect properties
-	 * Defines if the control is in positive state.
+	 * Renders component in disabled state.
 	 */
-	positive: boolean;
+	disabled?: boolean;
 	/**
-	 * Visual aspect properties
-	 * Sets the placeholder.
+	 * An input helper rendered after and attached to the input field.
 	 */
-	placeholder: React.ReactNode | string;
+	//endEnhancer?: function;
+	iconAfter?: string;
 	/**
-	 * Visual aspect properties
-	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
+	 * Renders component in error state.
 	 */
-	size: 'default' | 'compact' | 'large' | null | undefined;
+	error?: boolean;
 	/**
-	 * Defines if select element is focused on the first mount.
+	 * Id attribute value to be added to the input element and as a label's for attribute value.
 	 */
-	autoFocus: boolean;
+	id?: string;
 	/**
-	 * Defines if options can be removed by pressing backspace.
+	 * A hint as to the type of data that might be entered by the user while editing the element or its contents.
 	 */
-	backspaceRemoves: boolean;
+	inputMode?: string;
 	/**
-	 * Defines if the select value can be cleared. If true a clear icon is rendered when a value is set.
+	 * A ref to access an input element.
 	 */
-	clearable: boolean;
+	inputRef?: any;
 	/**
-	 * Defines if the menu closes after a selection if made.
+	 * max value when used as input type=number
 	 */
-	closeOnSelect: boolean;
+	max?: string;
 	/**
-	 * Defines if new options can be created along with choosing existing options.
+	 * max number of characters accepted in the input element
 	 */
-	creatable: boolean;
+	maxLength?: number;
 	/**
-	 * Defines if options can be removed by pressing backspace.
+	 * min value when used as input type=number
 	 */
-	deleteRemoves: boolean;
+	min?: string;
 	/**
-	 * Defines if the control is disabled.
+	 * Name attribute.
 	 */
-	disabled: boolean;
+	name?: string;
 	/**
-	 * Defines if the value is cleared when escape is pressed and the dropdown is closed.
-	 */
-	escapeClearsValue: boolean;
-	/**
-	 * A custom method to filter options to be displayed in the dropdown.
-	 * Type: (_options: []) => _options,
-	 */
-	filterOptions: (_options: []) => any;
-	/**
-	 * Defines if currently selected options are filtered out in the dropdown options. Only for `multi` select.
-	 */
-	filterOutSelected: boolean;
-	/**
-	 * A custom method to get a display value for a dropdown option.
-	 * Type: ({option}) => option.label
-	 */
-	getOptionLabel: ({ option }: any) => any;
-	/**
-	 * A custom method to get a display value for a selected option.
-	 * Type: ({option}) => option.label
-	 */
-	getValueLabel: ({ option }: any) => any;
-	/**
-	 * Sets the id attribute of the internal input element. Allows for usage with labels.
-	 */
-	id: string;
-	/**
-	 * Defines if the select is in a loading (async) state.
-	 */
-	isLoading: boolean;
-	/**
-	 * Defines an option key name for a default label value.
-	 */
-	labelKey: string;
-	/**
-	 * If true, opens the dropdown when the select mounts.
-	 */
-	startOpen: boolean;
-	/**
-	 * Sets max height of the dropdown list.
-	 */
-	maxDropdownHeight: string;
-	/**
-	 * Where to mount the popover.
-	 * Type: ref
-	 */
-	mountNode: any;
-	/**
-	 * Defines if multiple options can be selected.
-	 */
-	multi: boolean;
-	/**
-	 * Message to be displayed if no options is found for a search query.
-	 * Type: ReactNode
-	 */
-	noResultsMsg: React.ReactNode;
-	/**
-	 * Status events
 	 * Called the onBlur event triggers.
-	 * Type: (_e: Event) => any
 	 */
-	onBlur: (_e: Event) => any;
+	onBlur?: (event: Event) => any;
 	/**
-	 * Defines if the input value is reset to an empty string when a blur event happens on the select.
+	 * Called when input value is changed.
 	 */
-	onBlurResetsInput: boolean;
-	/**
-	 * Change handler of the select to be called when a value is changed.
-	 * Type: (_params) => any,
-	 */
-	onChange: (_params: any) => any;
+	onChange?: (event: Event) => any;
 	/**
 	 * Called the onFocus event triggers.
-	 * Type: (_e: Event) => React.FocusEventHandler<HTMLElement>
 	 */
-	onFocus: (_e: Event) => React.FocusEventHandler<HTMLElement>;
+	onFocus?: (event: Event) => any;
 	/**
-	 * Change handler of the search input.
-	 * Type: (_e: Event) => React.FormEventHandler<HTMLInputElement>,
+	 * Called the onKeyDown event triggers.
 	 */
-	onInputChange: (_e: Event) => React.FormEventHandler<HTMLInputElement>;
+	onKeyDown?: (event: Event) => any;
 	/**
-	 * Defines if the input value is reset to an empty string when dropdown is closed.
+	 * Called the onKeyPress event triggers.
 	 */
-	onCloseResetsInput: boolean;
+	onKeyPress?: (event: Event) => any;
 	/**
-	 * Defines if the input value is reset to an empty string when a selection is made.
+	 * Called the onKeyUp event triggers.
 	 */
-	onSelectResetsInput: boolean;
+	onKeyUp?: (event: Event) => any;
 	/**
-	 * A function that is called when the dropdown opens.
-	 * Type: () => any,
+	 * A regex that is used to validate the value of the input on form submission.
 	 */
-	onOpen: () => any;
+	pattern?: string;
 	/**
-	 * A function that is called when the dropdown closes.
-	 * Type: () => any,
+	 * Input's placeholder.
 	 */
-	onClose: () => any;
+	placeholder?: string;
 	/**
-	 * Defines if the dropdown opens on a click event on the select.
+	 * Renders component in positive state.
 	 */
-	openOnClick: boolean;
+	positive?: boolean;
 	/**
-	 * Options to be displayed in the dropdown. If an option has a disabled prop value set to true it will be rendered as a disabled option in the dropdown.
+	 * Renders component in required state.
 	 */
-	options: any[];
+	required?: boolean;
 	/**
-	 * Defines if the select field is required to have a selection.
+	 * Renders component in provided size.
 	 */
-	required: boolean;
+	size?: 'small' | 'default' | 'large';
 	/**
-	 * Defines if the search functionality is enabled.
+	 * An input helper rendered before and attached to the input field.
 	 */
-	searchable: boolean;
+	//startEnhancer?: function;
+	iconBefore?: string;
 	/**
-	 * Defines type of the component to be in a select or search mode. When set to TYPE.search the search icon is rendered on the left and the select arrow icon is not rendered.
+	 * Input type attribute.
 	 */
-	type: 'select' | 'search';
+	type?: string;
 	/**
-	 * A current selected value(s). If a selected value has a clearableValue prop set to true it will be rendered as a disabled selected option that can't be cleared.
+	 * Input value attribute.
 	 */
-	value: any[];
-	/**
-	 * Defines a key name for an option's unique identifier value. The value of the 'valueKey' prop is used to identify what options are selected or removed from the selection, it also used for default filtering out the selected options from the dropdown list.
-	 */
-	valueKey: string;
+	value?: string;
 }
-
-export default DocInput;

@@ -91,7 +91,7 @@ const View = (props: EpoType & IOpenInterface) => {
 							>
 								{props.iconBefore && (
 									<Icon icon={props.iconBefore} color="var(--epods--color-brand-blue)" />
-								)}
+								)}{' '}
 								{props.label ? props.label : props.children}
 								{props.iconAfter && (
 									<Icon icon={props.iconAfter} color="var(--epods--color-brand-blue)" />
@@ -116,7 +116,7 @@ const View = (props: EpoType & IOpenInterface) => {
 								>
 									{props.iconBefore && (
 										<Icon icon={props.iconBefore} color="var(--epods--color-brand-blue)" />
-									)}
+									)}{' '}
 									{props.label ? props.label : props.children}
 									{props.iconAfter && (
 										<Icon icon={props.iconAfter} color="var(--epods--color-brand-blue)" />

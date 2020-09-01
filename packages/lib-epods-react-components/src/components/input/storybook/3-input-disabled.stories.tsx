@@ -12,6 +12,8 @@ export default {
 
 storiesOf('Input', module).add('Input Disabled', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField allowed={true} placeholder="Placeholder" label="Input label" disabled={true} />
+	<div style={{ width: '400px', marginLeft: '40px' }}>
+		<EpoTextField  placeholder="Placeholder" label="Input label" disabled={true} />
+		</div>
 	</StyletronProvider>
 ));
