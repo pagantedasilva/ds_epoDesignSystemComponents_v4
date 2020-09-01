@@ -1,25 +1,27 @@
 import React from 'react';
+import { linkBaseStyle, linkSideBarStyle, linkBaseStyleDisabled } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
 import { ThemeProvider } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme } from '../../themes/epo/ThemeProvider';
-import { withPermissionsProps } from '../../hoc';
 import { Icon } from '../icon';
+import { Theme } from '../../themes/epo/ThemeProvider';
 import { Tooltip } from '../tooltip';
-import { IDummyProps } from './types';
-import { linkBaseStyle, linkSideBarStyle, linkBaseStyleDisabled } from './styles';
+import { withPermissionsProps } from '../../hoc';
+import { IDummyProps, IOpenInterface } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View = (props: EpoType) => {
-	const { allowed } = props;
+// TODO: Review all component conditions and boilerplate code.
+
+const View = (props: EpoType & IOpenInterface) => {
+	const { allowed, displayMode, ...rest } = props;
 	const LinkComponent = () => {
 		if (allowed === false) {
 			return (
 				<ThemeProvider theme={Theme}>
 					{!props.tooltip &&
 						(props.navLink ? (
-							// TODO: if we not use NavLink property, remove
+							// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
 							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 							<></>
 						) : (
@@ -30,10 +32,11 @@ const View = (props: EpoType) => {
 								id={props.id}
 								tabIndex={0}
 								onClick={props.onClick}
+								title={props.title || props.label || ''}
 							>
 								{props.iconBefore && (
 									<Icon icon={props.iconBefore} color="var(--epods--color-brand-blue)" />
-								)}
+								)}{' '}
 								{props.label ? props.label : props.children}
 								{props.iconAfter && (
 									<Icon icon={props.iconAfter} color="var(--epods--color-brand-blue)" />
@@ -42,7 +45,7 @@ const View = (props: EpoType) => {
 						))}
 					{props.tooltip &&
 						(props.navLink ? (
-							// TODO: if we not use NavLink property, remove
+							// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
 							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 							<></>
 						) : (
@@ -54,6 +57,7 @@ const View = (props: EpoType) => {
 									id={props.id}
 									tabIndex={0}
 									onClick={props.onClick}
+									title={props.title || props.label || ''}
 								>
 									{props.iconBefore && (
 										<Icon icon={props.iconBefore} color="var(--epods--color-brand-blue)" />
@@ -72,7 +76,7 @@ const View = (props: EpoType) => {
 				<ThemeProvider theme={Theme}>
 					{!props.tooltip &&
 						(props.navLink ? (
-							// TODO: if we not use NavLink property, remove
+							// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
 							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 							<></>
 						) : (
@@ -83,6 +87,7 @@ const View = (props: EpoType) => {
 								id={props.id}
 								tabIndex={0}
 								onClick={props.onClick}
+								title={props.title || props.label || ''}
 							>
 								{props.iconBefore && (
 									<Icon icon={props.iconBefore} color="var(--epods--color-brand-blue)" />
@@ -95,7 +100,7 @@ const View = (props: EpoType) => {
 						))}
 					{props.tooltip &&
 						(props.navLink ? (
-							// TODO: if we not use NavLink property, remove
+							// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
 							// <NavLink {...props.navLink}>{props.navLink.label}</NavLink>
 							<></>
 						) : (
@@ -107,6 +112,7 @@ const View = (props: EpoType) => {
 									id={props.id}
 									tabIndex={0}
 									onClick={props.onClick}
+									title={props.title || props.label || ''}
 								>
 									{props.iconBefore && (
 										<Icon icon={props.iconBefore} color="var(--epods--color-brand-blue)" />

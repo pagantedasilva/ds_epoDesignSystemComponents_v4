@@ -1,7 +1,11 @@
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 
-export interface INavLink {
+export interface IOpenInterface {
+	[index: string]: any;
+}
+
+export interface INavLink  {
 	to: string;
 	label: string;
 	exact?: boolean;

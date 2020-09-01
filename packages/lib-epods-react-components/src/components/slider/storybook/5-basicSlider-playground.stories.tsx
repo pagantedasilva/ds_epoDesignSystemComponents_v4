@@ -13,7 +13,7 @@ storiesOf('Slider', module)
 	.addParameters({
 		info: { disable: false, propTables: [SliderExample], inline: true },
 	})
-	.add('Basic Slider Playground', () => {
+	.add('Slider playground', () => {
 		return (
 			<StyletronProvider value={engine}>
 				<SliderExample

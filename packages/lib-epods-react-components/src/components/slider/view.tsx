@@ -46,7 +46,7 @@ const SliderComponent = (props: any) => {
 						  ),
 					Thumb: {
 						style:
-							props.sliderType === 'custom'
+							props.sliderType === 'circle'
 								? sliderThumbCircle
 								: props.value[1]
 								? { style: sliderBaseStyle, ...sliderThumbStyleD }

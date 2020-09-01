@@ -2,11 +2,11 @@
 import React from 'react';
 import { ThemeProvider } from 'baseui';
 import { Theme } from '../../themes/epo/index';
-import { ISmartProps } from './types';
+import { ISmartProps, IOpenInterface } from './types';
 import View from './view';
 import { withPermissions } from '../../hoc/withPermissions';
 
-export const EpoTextarea = (props: ISmartProps) => {
+export const EpoTextarea = (props: ISmartProps & IOpenInterface) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<View {...props} />

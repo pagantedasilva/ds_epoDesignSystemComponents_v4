@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Shell, EpoShell } from '../../..';
+import { EpoShell as Shell } from '../';
 import { text, boolean, object } from '@storybook/addon-knobs';
 
 import { Client as Styletron } from 'styletron-engine-atomic';
@@ -15,10 +15,6 @@ const actions = [
 	{
 		icon: 'search',
 		action: () => console.log('Search dispathed'),
-	},
-	{
-		icon: 'error',
-		action: () => console.log('Help dispathed'),
 	},
 	{
 		icon: 'settings',
@@ -56,7 +52,7 @@ const menu = [
 
 storiesOf('Shell', module)
 	.addParameters({
-		info: { disable: false, inline: true, component: Shell, propTables: [EpoShell] },
+		info: { disable: false, inline: true, component: Shell, propTables: [Shell] },
 	})
 	.add('Shell', () => (
 		<StyletronProvider value={engine}>
