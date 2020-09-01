@@ -1,9 +1,0 @@
-{
-  "name": "@epo/css-framework-alpha",
-  "version": "0.2.2",
-  "description": "EPO Design System - SASS/CSS Framework Library",
-  "license": "ISC",
-  "private": true,
-  "sass": "sass/main.scss",
-  "style": "index.css"
-}
