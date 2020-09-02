@@ -41,6 +41,7 @@ export * from './upload/index';
 export * from './data-table/index';
 export * from './textarea/index';
 export * from './tabs-motion/index';
+export * from './tab-motion/index';
 export * from './item/index';
 export * from './item/doc';
 export * from './list/index';

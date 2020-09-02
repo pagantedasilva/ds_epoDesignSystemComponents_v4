@@ -8,4 +8,4 @@ class OCComponent<P> extends React.Component<P> {
 	}
 }
 
-export const CComponent = withPermissions(OCComponent);
+export const WithAuth = withPermissions(OCComponent);
