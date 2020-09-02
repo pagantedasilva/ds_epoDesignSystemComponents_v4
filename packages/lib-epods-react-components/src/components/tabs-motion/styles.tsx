@@ -47,7 +47,7 @@ export const IconContainerLeft = styled('div', {
 	position: 'absolute',
 	width: '40px',
 	height: '45px',
-	paddingTop: '12px',
+	paddingTop: '0',
 	background: 'transparent',
 	cursor: 'pointer',
 	left: 0,
@@ -60,7 +60,7 @@ export const IconContainerRight = styled('div', {
 	position: 'absolute',
 	width: '40px',
 	height: '45px',
-	paddingTop: '12px',
+	paddingTop: '0',
 	background: 'transparent',
 	cursor: 'pointer',
 	right: 0,
@@ -74,4 +74,6 @@ export const iconContainerButton = {
 	display: 'block',
 	cursor: 'pointer',
 	borderWidth: 0,
+	height: '100%',
+	width: '100%'
 };

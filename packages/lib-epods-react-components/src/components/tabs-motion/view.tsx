@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { Tabs } from 'baseui/tabs-motion';
-import { ThemeProvider } from 'baseui';
+import { useStyletron, ThemeProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { Theme } from '../../themes/epo/index';
 import { withPermissionsProps } from '../../hoc/withPermissions';
@@ -21,6 +21,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType) => {
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
 	const { orientation = 'horizontal', fill = 'default', initTab, ...rest } = props;
+	const [useCss] = useStyletron();
 
 	useEffect(() => {
 		setActiveKey(initTab || 0);
@@ -34,7 +35,7 @@ const View = (props: EpoType) => {
 					: props.arrows && (
 							<IconContainerLeft>
 								<button
-									style={iconContainerButton}
+									className={useCss(iconContainerButton)}
 									onClick={() => {
 										//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
 										setActiveKey(+activeKey === 0 ? activeKey : +activeKey - 1);
