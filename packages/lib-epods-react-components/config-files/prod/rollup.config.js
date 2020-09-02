@@ -122,7 +122,9 @@ export default {
 			globals: {
 				'react': 'React',
 				'react-dom': 'ReactDOM',
-				'prop-types': 'PropTypes'
+				'prop-types': 'PropTypes',
+				'styletron-react': 'styletronReact',
+				'styletron-engine-atomic': 'styletronEngineAtomic'
 			},
 		},
 	],
