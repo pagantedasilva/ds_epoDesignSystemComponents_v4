@@ -246,8 +246,8 @@ button:not(:disabled),
 }
 
 button:focus {
-  outline: 1px solid;
-  outline: 5px auto var(--epods--color-focus);
+  outline-width: 1px; 
+  outline-style: solid;
 }
 
 ::-moz-focus-inner {
