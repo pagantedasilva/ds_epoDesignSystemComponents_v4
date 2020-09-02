@@ -490,16 +490,16 @@ export const Theme = createTheme(
 			tabColor: '#066ae3',
 
 			// Notification
-			notificationPrimaryBackground: ColorPalette.primary50,
-			notificationPrimaryText: ColorPalette.primary500,
-			notificationInfoBackground: ColorPalette.accent50,
-			notificationInfoText: ColorPalette.accent500,
-			notificationPositiveBackground: ColorPalette.positive50,
-			notificationPositiveText: ColorPalette.positive500,
-			notificationWarningBackground: ColorPalette.warning50,
-			notificationWarningText: ColorPalette.warning500,
-			notificationNegativeBackground: ColorPalette.negative50,
-			notificationNegativeText: ColorPalette.negative500,
+			notificationPrimaryBackground: '#F6F6F6',
+			notificationPrimaryText: '#757575',
+			notificationInfoBackground: '#EEF3FE',
+			notificationInfoText: '#1E54B7',
+			notificationPositiveBackground: '#F0F9F4',
+			notificationPositiveText: '#368759',
+			notificationWarningBackground: '#FEF3EF',
+			notificationWarningText: '#B45427',
+			notificationNegativeBackground: '#FDF0EF',
+			notificationNegativeText: '#AE372A',
 
 			// Tag
 			...Tags,
@@ -514,12 +514,12 @@ export const Theme = createTheme(
 			tableFilterFooterBackground: '#F6F6F6',
 
 			// Toast
-			toastText: ColorPalette.white,
-			toastPrimaryBackground: ColorPalette.primary500,
-			toastInfoBackground: ColorPalette.accent500,
-			toastPositiveBackground: ColorPalette.positive500,
-			toastWarningBackground: ColorPalette.warning500,
-			toastNegativeBackground: ColorPalette.negative500,
+			toastText: '#182433',
+			toastPrimaryBackground: '#757575',
+			toastInfoBackground: '#ecf2f9',
+			toastPositiveBackground: '#ebf3e6',
+			toastWarningBackground: '#fff8e5',
+			toastNegativeBackground: '#fbefed',
 
 			// Spinner
 			spinnerTrackFill: '#333333',
