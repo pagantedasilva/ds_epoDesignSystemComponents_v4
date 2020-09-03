@@ -6,10 +6,10 @@ import { Input } from 'components/input';
 import { engine } from './1.formcontrol.info.stories';
 
 export default {
-	title: 'Item',
+	title: 'Form control',
 };
 
-storiesOf('Item', module).add('Item prefix', () => (
+storiesOf('Form control', module).add('Form-control variants', () => (
 	<StyletronProvider value={engine}>
 		<FormControl
 			label={() => "label"}

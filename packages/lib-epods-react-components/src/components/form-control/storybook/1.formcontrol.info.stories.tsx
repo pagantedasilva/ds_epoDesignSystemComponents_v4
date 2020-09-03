@@ -11,7 +11,7 @@ export default {
 	title: 'Form Control',
 };
 
-storiesOf('Item', module)
+storiesOf('Form control', module)
 .addParameters({
 	info: {
 		disable: false,
