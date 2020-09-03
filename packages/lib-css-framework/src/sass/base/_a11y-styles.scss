@@ -35,5 +35,9 @@
 	outline-color: var(--epods--color-focus);
 	outline-offset: -1px;
 	outline-style: solid;
-	outline-width: 3px;
+	outline-width: 2px;
+}
+
+.p-hidden-accessible {
+    opacity: 0;
 }
