@@ -1,0 +1,41 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import React from 'react';
+import { FormControl } from 'baseui/form-control';
+import { ThemeProvider } from 'baseui';
+import { Theme } from '../../themes/epo/index';
+import { IDummyProps } from './types';
+import { LabelBase, LabelRequiredDot, LabelRequiredDotError } from './styles';
+
+const View = (props: IDummyProps) => {
+	const { children, overrides, label, ...rest } = props;
+	let finalLabel = label;
+
+	if (props.required) {
+		if (props.error) {
+			finalLabel = <>{label}<LabelRequiredDotError>•</LabelRequiredDotError></>
+		} else {
+			finalLabel = <>{label}<LabelRequiredDot>•</LabelRequiredDot></>
+		}
+	}
+	return (
+		<ThemeProvider theme={Theme}>
+			<FormControl
+				{...rest}
+				label={finalLabel}
+				overrides={{
+					Label: {
+						style: () => {
+							return { 
+								...LabelBase
+							};
+						}
+					}
+				}}
+			>
+				{children}
+			</FormControl>
+		</ThemeProvider>
+	);
+};
+
+export default View;

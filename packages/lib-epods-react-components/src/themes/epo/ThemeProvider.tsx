@@ -532,6 +532,48 @@ export const Theme = createTheme(
 			tooltipText: ColorPalette.white,
 		},
 		typography: {
+			fontBaseP: {
+				fontFamily: 'var(--epods--font-secondary)',
+				fontSize: 'var(--epods--font-size-p)',
+				fontWeight: 'normal',
+				lineHeight: 'var(--epods--line-height-p)',
+			},
+			fontBaseH1: {
+				fontFamily: 'var(--epods--font-secondary)',
+				fontSize: 'var(--epods--font-size-h1)',
+				fontWeight: 'normal',
+				lineHeight: 'var(--epods--line-height-h1)',
+			},
+			fontBaseH2: {
+				fontFamily: 'var(--epods--font-secondary)',
+				fontSize: 'var(--epods--font-size-h2)',
+				fontWeight: 'normal',
+				lineHeight: 'var(--epods--line-height-h2)',
+			},
+			fontBaseH3: {
+				fontFamily: 'var(--epods--font-secondary)',
+				fontSize: 'var(--epods--font-size-h3)',
+				fontWeight: 'normal',
+				lineHeight: 'var(--epods--line-height-h3)',
+			},
+			fontBaseH4: {
+				fontFamily: 'var(--epods--font-secondary)',
+				fontSize: 'var(--epods--font-size-h4)',
+				fontWeight: 'normal',
+				lineHeight: 'var(--epods--line-height-h4)',
+			},
+			fontBaseH5: {
+				fontFamily: 'var(--epods--font-secondary)',
+				fontSize: 'var(--epods--font-size-h5)',
+				fontWeight: 'normal',
+				lineHeight: 'var(--epods--line-height-h5)',
+			},
+			fontBaseH6: {
+				fontFamily: 'var(--epods--font-secondary)',
+				fontSize: 'var(--epods--font-size-h6)',
+				fontWeight: 'normal',
+				lineHeight: 'var(--epods--line-height-h6)',
+			},
 			font100: {
 				fontFamily: 'var(--epods--font-secondary)',
 				fontSize: '12px',
