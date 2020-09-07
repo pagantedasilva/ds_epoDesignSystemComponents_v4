@@ -21,7 +21,7 @@ const ITEMS = Array.from({ length: 10 }, () => ({
 
 storiesOf('List', module).add('List base custom', () => (
 	<StyletronProvider value={engine}>
-	<h3>(Work in progress)</h3>
+		<h3>(Work in progress)</h3>
 		<EpoList
 			items={ITEMS}
 			onItemSelect={() => console.log('select')}

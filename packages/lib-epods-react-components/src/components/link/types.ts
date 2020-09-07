@@ -5,7 +5,7 @@ export interface IOpenInterface {
 	[index: string]: any;
 }
 
-export interface INavLink  {
+export interface INavLink {
 	to: string;
 	label: string;
 	exact?: boolean;

@@ -2,7 +2,13 @@
 import React, { useState } from 'react';
 import { Textarea } from 'baseui/textarea';
 import { IDummyProps, IOpenInterface } from './types';
-import { textareaBaseStyle, InputContainerFocused, InputContainerError, InputContainerPositive, InputContainerResizable } from './styles';
+import {
+	textareaBaseStyle,
+	InputContainerFocused,
+	InputContainerError,
+	InputContainerPositive,
+	InputContainerResizable,
+} from './styles';
 
 const View = (props: IDummyProps & IOpenInterface) => {
 	const dataProps = { ...props };

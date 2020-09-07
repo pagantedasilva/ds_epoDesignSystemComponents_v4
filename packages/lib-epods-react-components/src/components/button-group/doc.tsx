@@ -48,6 +48,11 @@ interface IPropTypes {
 	 * React key
 	 */
 	key?: number;
+
+	/**
+	 * Buttons size
+	 */
+	theme?: 'default' | 'small' | 'large';
 }
 
 export default DocButtonGroup;

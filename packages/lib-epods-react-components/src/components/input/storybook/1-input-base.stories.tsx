@@ -12,13 +12,13 @@ export default {
 };
 
 storiesOf('Input', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocInput],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocInput],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			const [value, setValue] = useState('Init value');
 		
@@ -28,10 +28,10 @@ storiesOf('Input', module)
 				<p><b>Value: </b> {value}</p>
 			);
 		};`,
-	},
-})
-.add('Input Base', () => (
-	<StyletronProvider value={engine}>
-		<Demo />
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Input Base', () => (
+		<StyletronProvider value={engine}>
+			<Demo />
+		</StyletronProvider>
+	));

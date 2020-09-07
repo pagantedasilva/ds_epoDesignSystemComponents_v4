@@ -38,13 +38,13 @@ const content = [
 ];
 
 storiesOf('SideBar', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [EpoSideBar],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [EpoSideBar],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 
 			const content = [
@@ -79,12 +79,12 @@ storiesOf('SideBar', module)
 				<EpoSidebar items={content} isExpanded collapseButton  title="Title"></EpoSidebar>
 			);
 		};`,
-	},
-})
-.add('SideBar Base', () => (
-	<StyletronProvider value={engine}>
-		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
-			<EpoSideBar items={content} isExpanded collapseButton  title="Title"></EpoSideBar>
-		</div>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('SideBar Base', () => (
+		<StyletronProvider value={engine}>
+			<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
+				<EpoSideBar items={content} isExpanded collapseButton title="Title"></EpoSideBar>
+			</div>
+		</StyletronProvider>
+	));

@@ -11,13 +11,13 @@ export default {
 };
 
 storiesOf('ProgressSteps', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocProgressSteps,DocStep],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocProgressSteps, DocStep],
+			inline: true,
+			source: false,
+			text: `
 		export const ProgressSteps = () => {
 			// Progress Steps
 			const [currentB, setCurrentB] = React.useState(0);
@@ -66,13 +66,13 @@ storiesOf('ProgressSteps', module)
 				</EpoProgressSteps>
 			);
 		};`,
-	},
-})
-.add('Progress Steps', () => (
-	<StyletronProvider value={engine}>
-		<ProgressSteps />
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Progress Steps', () => (
+		<StyletronProvider value={engine}>
+			<ProgressSteps />
+		</StyletronProvider>
+	));
 
 storiesOf('ProgressSteps', module).add('Numbered Progress Steps', () => (
 	<StyletronProvider value={engine}>

@@ -10,9 +10,7 @@ type PropsType = ISmartProps & withPermissionsProps;
  * Radios are used when only one choice may be selected in a series of options.
  */
 export class DocRadio extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -32,47 +30,58 @@ interface IPropTypes {
 	'aria-labelledby': string;
 	/**
 	 * How to position radio buttons in the group.
-	 */	
+	 */
+
 	align?: 'horizontal' | 'vertical' | undefined;
 	/**
 	 * Set to be focused (active) on selectedchecked radio.
-	 */	
+	 */
+
 	autoFocus?: boolean;
 	/**
 	 * Radios within the RadioGroup
-	 */	
+	 */
+
 	children?: ReactNode;
 	/**
 	 * Disabled all radio group from being changed. To disable some of radios provide disabled flag in each of them.
-	 */	
+	 */
+
 	disabled?: boolean;
 	/**
 	 * Sets radio group into error state.
-	 */	
+	 */
+
 	error?: boolean;
 	/**
 	 * String value for the name of RadioGroup, it is used to group buttons. If missed default is random ID string.
-	 */	
+	 */
+
 	name?: string;
 	/**
 	 * Called the onBlur event triggers.
-	 */	
+	 */
+
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
 	 * Handler for change events on trigger element.
-	 */	
+	 */
+
 	onChange?: React.ChangeEventHandler<HTMLInputElement>;
 	/**
 	 * Called the onFocus event triggers.
-	 */	
+	 */
+
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
 	 * Called when mouseEnter triggers.
-	 */	
+	 */
+
 	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
 	 * Called when mouseLeave triggers.
-	 */	
+	 */
+
 	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
 	 * Experimental onMouseDown event
@@ -88,11 +97,12 @@ interface IPropTypes {
 	// labelPlacement?: 'top' | 'right' | 'bottom' | 'left';
 	/**
 	 * Set if the control is required to be checked.
-	 */	
+	 */
+
 	required?: boolean;
 	/**
 	 * Passed to the input element value attribute
-	 */	
+	 */
+
 	value?: string;
-	
 }

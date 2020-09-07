@@ -1,3 +1,7 @@
+export const buttonStyles = () => {
+	return { borderRadius: '4px', overflow: 'hidden', display: 'inline-block' };
+};
+
 const getshape = (scale: any) => {
 	return {
 		WebkitBorderRadius: scale,

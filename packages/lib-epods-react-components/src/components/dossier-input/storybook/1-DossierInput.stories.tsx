@@ -174,7 +174,7 @@ storiesOf('Dossier input', module)
 	.add('Dossier input showcase', () => (
 		<>
 			<StyletronProvider value={engine}>
-		<h3>(Work in progress)</h3>
+				<h3>(Work in progress)</h3>
 				<State store={store}>
 					{(state: any) => {
 						return (

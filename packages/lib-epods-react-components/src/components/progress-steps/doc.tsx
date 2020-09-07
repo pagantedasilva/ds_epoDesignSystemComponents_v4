@@ -8,8 +8,7 @@ type PropsType = ISmartProps & withPermissionsProps;
 /**
  */
 export class DocProgressSteps extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -25,8 +24,7 @@ interface IPropTypes {
 /**
  */
 export class DocStep extends Component<IPropStepTypes, ISmartState> {
-	static defaultProps = {
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -39,4 +37,3 @@ interface IPropStepTypes {
 	 */
 	title?: string;
 }
-

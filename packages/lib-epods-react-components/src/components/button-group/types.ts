@@ -21,7 +21,7 @@ export interface ISmartState {}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	theme?: string;
+	theme?: 'default' | 'small' | 'large';
 	children?: any;
 	onClick?: (e?: any, index?: any) => void;
 	endEnhancer?: (e?: any) => void;
@@ -36,6 +36,8 @@ export interface ISharedOwnProps {
 	noMargin?: boolean;
 	noPadding?: boolean;
 	name?: string;
+	segmented?: boolean;
+
 	// Custom props shared between smart and dummy
 	// dossierCodesResult: string[];
 	// lastDossierCodesOpened: string[];
@@ -67,7 +69,6 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	engine?: StandardEngine;
-	theme?: string;
 	fit?: 'full-height' | 'full-width';
 	space?:
 		| 'm-0'

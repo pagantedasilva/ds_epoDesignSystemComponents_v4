@@ -12,8 +12,8 @@ export default {
 
 storiesOf('Input', module).add('Input with Icon After', () => (
 	<StyletronProvider value={engine}>
-	<div style={{ width: '400px', marginLeft: '40px' }}>
-		<EpoTextField  placeholder="Placeholder" label="Input label" iconAfter="search" />
+		<div style={{ width: '400px', marginLeft: '40px' }}>
+			<EpoTextField placeholder="Placeholder" label="Input label" iconAfter="search" />
 		</div>
 	</StyletronProvider>
 ));
