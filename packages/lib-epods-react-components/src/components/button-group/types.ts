@@ -36,6 +36,7 @@ export interface ISharedOwnProps {
 	noMargin?: boolean;
 	noPadding?: boolean;
 	name?: string;
+	toolbar?: boolean;
 	segmented?: boolean;
 
 	// Custom props shared between smart and dummy
