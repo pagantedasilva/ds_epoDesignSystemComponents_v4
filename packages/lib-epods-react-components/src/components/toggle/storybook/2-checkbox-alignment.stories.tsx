@@ -8,7 +8,7 @@ export default {
 	title: 'Checkbox',
 };
 
-storiesOf('Checkbox', module)
+storiesOf('Form/Checkbox', module)
 	.addParameters({ info: { disable: true } })
 	.add('Checkbox alignment', () => (
 		<StyletronProvider value={engine}>

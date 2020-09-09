@@ -11,7 +11,7 @@ export default {
 };
 
 //let expanded = false;
-storiesOf('Toggle', module)
+storiesOf('Form/Toggle', module)
 	.addParameters({
 		info: {
 			disable: false,

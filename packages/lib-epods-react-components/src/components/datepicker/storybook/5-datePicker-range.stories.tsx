@@ -9,7 +9,7 @@ export default {
 	title: 'DatePicker',
 };
 
-storiesOf('DatePicker', module).add('Date Picker Range', () => (
+storiesOf('Form/DatePicker', module).add('Date Picker Range', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<EpoDatepicker range></EpoDatepicker>

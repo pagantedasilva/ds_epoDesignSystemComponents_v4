@@ -14,11 +14,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Grouped options', () => (
+storiesOf('Form/Dropdown', module).add('Grouped options', () => (
 		<StyletronProvider value={engine}>
 			<FormControl
 				label={() => 'label'}

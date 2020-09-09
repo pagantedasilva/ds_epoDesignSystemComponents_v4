@@ -19,7 +19,7 @@ const data = [
 	{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
 ];
 
-storiesOf('DataTable', module)
+storiesOf('Information/DataTable', module)
 	.addParameters({
 		info: {
 			disable: false,

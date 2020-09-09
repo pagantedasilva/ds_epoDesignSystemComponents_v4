@@ -9,7 +9,7 @@ export default {
 	title: 'Feedback',
 };
 
-storiesOf('Feedback', module).add('Feedback autohide', () => (
+storiesOf('Overlays/Feedback', module).add('Feedback autohide', () => (
 	<StyletronProvider value={engine}>
 		{/* {renderFeedbacks} */}
 		<EpoFeedback text={'props: autohide'} kind="info" link={undefined} autohide />

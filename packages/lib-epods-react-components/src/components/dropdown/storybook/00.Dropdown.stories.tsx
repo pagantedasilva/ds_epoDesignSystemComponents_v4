@@ -7,13 +7,13 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-dropdown-' });
 
 export default {
-	title: 'Playground/Form/Dropdown',
+	title: 'Dropdown',
 	component: DocDropdown,
 };
 
 const value: any[] = [];
 
-storiesOf('Dropdown', module)
+storiesOf('Form/Dropdown', module)
 	.addParameters({
 		info: {
 			disable: false,

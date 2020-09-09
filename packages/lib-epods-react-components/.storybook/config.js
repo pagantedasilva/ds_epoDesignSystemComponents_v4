@@ -5,12 +5,13 @@ import { withA11y } from '@storybook/addon-a11y';
 import { addParameters } from '@storybook/react';
 import { DocsPage, DocsContainer } from '@storybook/addon-docs/blocks';
 import { host } from 'storybook-host';
-import '../../lib-css-framework/lib/index.min.css';
+import './css-framework/index.min.css';
 
 addDecorator(withInfo);
 // addon-info
 addParameters({
 	info: {
+		disable: true,
 		header: false, // Toggles display of header with component name and description
 		inline: false, // Displays info inline vs click button to view
 		source: false, // Displays the source of story Component
@@ -131,11 +132,11 @@ addParameters({
 
 addDecorator(
 	host({
-		width: '100%',
+		width: '80%',
 		padding: '16px',
 		display: 'flex',
 		align: 'left top',
-		height: '400px',
+		/* height: '400px', */
 	}),
 );
 

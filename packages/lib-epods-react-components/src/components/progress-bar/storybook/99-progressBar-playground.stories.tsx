@@ -11,7 +11,7 @@ export default {
 	title: 'ProgressBar',
 };
 
-storiesOf('ProgressBar', module)
+storiesOf('Information/ProgressBar', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocProgressBar], inline: true },
 	})

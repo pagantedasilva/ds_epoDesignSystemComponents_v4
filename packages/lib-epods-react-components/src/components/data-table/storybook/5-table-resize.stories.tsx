@@ -36,8 +36,5 @@ const data = [
 	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
-storiesOf('DataTable', module)
-	.addParameters({
-		info: { disable: false, propTables: [DataTable], inline: false },
-	})
+storiesOf('Information/DataTable', module)
 	.add('DataTable resize columns', () => <DataTableColResizeDemo value={data} />);

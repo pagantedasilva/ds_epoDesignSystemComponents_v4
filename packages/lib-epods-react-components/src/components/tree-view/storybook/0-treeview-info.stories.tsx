@@ -12,7 +12,7 @@ export default {
 	component: TreeView,
 };
 
-storiesOf('TreeView', module)
+storiesOf(' Navigation/TreeView', module)
 	.addParameters({
 		info: {
 			disable: false,

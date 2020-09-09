@@ -149,7 +149,7 @@ const DS1 = 'DOSSIER INPUT #1';
 
 const DS2 = 'DOSSIER INOUT #2';
 
-storiesOf('Dossier input', module)
+storiesOf('Search/Dossier input', module)
 	.addParameters({
 		info: { disable: false, inline: true, component: DossierInput, propTables: [DocDossierInput] },
 	})

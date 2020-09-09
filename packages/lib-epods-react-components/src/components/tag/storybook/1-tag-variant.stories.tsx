@@ -9,7 +9,7 @@ export default {
 	title: 'Tag',
 };
 
-storiesOf('Tag', module).add('Tag variants', () => (
+storiesOf('Information/Tag', module).add('Tag variants', () => (
 	<StyletronProvider value={engine}>
 		<Tag variant="light">light</Tag>
 		<Tag variant="solid">solid</Tag>

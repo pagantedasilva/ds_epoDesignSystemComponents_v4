@@ -37,7 +37,7 @@ const content = [
 	{ name: 'info', label: 'Info', icon: 'info', tooltip: 'Info', URL: '#' },
 ];
 
-storiesOf('SideBar', module)
+storiesOf('Navigation/SideBar', module)
 .addParameters({
 	info: {
 		disable: false,

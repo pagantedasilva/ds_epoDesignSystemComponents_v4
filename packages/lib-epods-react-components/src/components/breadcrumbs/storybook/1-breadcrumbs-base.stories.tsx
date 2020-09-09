@@ -17,12 +17,7 @@ const values = [{ label: 'Link 1', url: '#' }, { label: 'Link 2', url: '#' }, { 
 // const items = values.map((item, key) => <EpoLink key={Date.now() + '-' + key} {...item}></EpoLink>);
 
 // let expanded = false;
-storiesOf('Breadcrumbs', module)
-	.addParameters({
-		info: {
-			disable: true,
-		},
-	})
+storiesOf('Navigation/Breadcrumbs', module)
 	.add('Breadcrumb base', () => (
 		<StyletronProvider value={engine}>
 			<EpoBreadcrumbs items={values}>

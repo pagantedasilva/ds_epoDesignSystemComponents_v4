@@ -12,10 +12,7 @@ export default {
 	component: ButtonGroup,
 };
 
-storiesOf('ButtonGroup', module)
-	.addParameters({
-		info: { disable: false, propTables: [ButtonGroup], inline: false },
-	})
+storiesOf('Basics/ButtonGroup', module)
 	.add('ButtonGroup Base', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ padding: '8px', marginTop: '8px' }}>

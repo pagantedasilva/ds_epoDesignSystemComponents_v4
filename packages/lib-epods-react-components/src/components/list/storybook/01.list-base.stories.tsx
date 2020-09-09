@@ -9,7 +9,7 @@ export default {
 	title: 'List',
 };
 
-storiesOf('List', module).add('List base', () => (
+storiesOf('Experimental/List', module).add('List base', () => (
 	<StyletronProvider value={engine}>
 	<h3>(Work in progress)</h3>
 		<EpoList

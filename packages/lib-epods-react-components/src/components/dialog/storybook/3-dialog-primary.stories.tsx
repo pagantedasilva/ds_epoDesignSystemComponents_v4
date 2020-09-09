@@ -8,7 +8,7 @@ export default {
 	title: 'Dialog',
 };
 
-storiesOf('Dialog', module)
+storiesOf('Overlays/Dialog', module)
 	.addParameters({ info: { disable: true } })
 	.add('Dialog Primary', () => (
 		<StyletronProvider value={engine}>

@@ -11,7 +11,7 @@ export default {
 	component: DataTree,
 };
 
-storiesOf('DataTree', module)
+storiesOf('Information/DataTree', module)
 	.addParameters({
 		info: {
 			disable: false,

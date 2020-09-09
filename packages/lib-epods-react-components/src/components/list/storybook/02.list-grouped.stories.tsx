@@ -23,7 +23,7 @@ const ITEMS = {
 	],
 };
 
-storiesOf('List', module).add('List grouped', () => (
+storiesOf('Experimental/List', module).add('List grouped', () => (
 	<StyletronProvider value={engine}>
 	<h3>(Work in progress)</h3>
 		<EpoList

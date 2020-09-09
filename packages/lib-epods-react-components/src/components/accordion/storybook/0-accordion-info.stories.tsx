@@ -12,7 +12,7 @@ export default {
 	component: Accordion,
 };
 
-storiesOf('Accordion', module)
+storiesOf('Experimental/Accordion', module)
 	.addParameters({
 		info: {
 			disable: false,

@@ -10,10 +10,7 @@ export default {
 	component: DataTable,
 };
 
-storiesOf('DataTable', module)
-	.addParameters({
-		info: { disable: false, propTables: [DataTable], inline: false },
-	})
+storiesOf('Information/DataTable', module)
 	.add('DataTable template', () => (
 		<StyletronProvider value={engine}>
 			<DataTableTemplatingDemo />

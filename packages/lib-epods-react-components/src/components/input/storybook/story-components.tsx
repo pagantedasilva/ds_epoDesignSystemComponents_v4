@@ -6,7 +6,7 @@ export const Demo = () => {
 	const [value, setValue] = useState('Init value');
 
 	return (
-		<div style={{ width: '400px', marginLeft: '40px' }}>
+		<div>
 			<Input placeholder="Placeholder" value={value} onChange={(e: any) => setValue(e.target.value)} />
 			<br />
 			<p><b>Value: </b> {value}</p>

@@ -22,7 +22,7 @@ const radioHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Radio', module)
+storiesOf('Form/Radio', module)
 	.addParameters({
 		info: { disable: false, propTables: [RadioGroup], inline: false },
 	})

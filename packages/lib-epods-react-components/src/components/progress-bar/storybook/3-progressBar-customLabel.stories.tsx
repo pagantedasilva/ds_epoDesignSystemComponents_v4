@@ -9,7 +9,7 @@ export default {
 	title: 'ProgressBar',
 };
 
-storiesOf('ProgressBar', module).add('Progress Bar With Custom Label', () => (
+storiesOf('Information/ProgressBar', module).add('Progress Bar With Custom Label', () => (
 	<StyletronProvider value={engine}>
 		<EpoProgressBar
 			value={40}

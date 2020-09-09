@@ -8,7 +8,7 @@ export default {
 	title: 'Card',
 };
 
-storiesOf('Card', module).add('Card With Title', () => (
+storiesOf('Information/Card', module).add('Card With Title', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '350px' }}>
 			<EpoCard

@@ -13,7 +13,7 @@ export default {
 };
 
 // let expanded = false;
-storiesOf('Drawer', module)
+storiesOf('Overlays/Drawer', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocDrawer], inline: true },
 	})

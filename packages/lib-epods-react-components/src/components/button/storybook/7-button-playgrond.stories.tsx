@@ -10,11 +10,7 @@ export default {
 	title: 'Button',
 	component: Button,
 };
-storiesOf('Button', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocButton], inline: true },
-	})
-	.add('Button playground', () => (
+storiesOf('Basics/Button', module).add('Button playground', () => (
 		<StyletronProvider value={engine}>
 			<Button
 				allowed={boolean('allowed', true)}

@@ -11,7 +11,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Input', module)
+storiesOf('Form/Input', module)
 .addParameters({
 	info: {
 		disable: false,

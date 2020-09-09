@@ -27,11 +27,7 @@ const beforeOptions = {
 	),
 };
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Multi II', () => (
+storiesOf('Form/Dropdown', module).add('Multi II', () => (
 		<StyletronProvider value={engine}>
 			<FormControl
 				label={() => 'label'}

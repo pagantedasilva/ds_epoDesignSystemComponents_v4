@@ -13,7 +13,7 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Link', module)
+storiesOf('Navigation/Link', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocLink], inline: true },
 	})

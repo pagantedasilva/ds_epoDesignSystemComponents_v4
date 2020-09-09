@@ -60,11 +60,7 @@ const customValueLabel = ({ option }: any) => {
 	);
 };
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Custom options III', () => (
+storiesOf('Form/Dropdown', module).add('Custom options III', () => (
 		<StyletronProvider value={engine}>
 			<FormControl
 				label={() => 'label'}

@@ -10,8 +10,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Tabs Motion', module)
-	.addParameters({ info: { disable: true } })
+storiesOf('Navigation/Tabs Motion', module)
 	.add('Tabs Motion arrows', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '400px' }}>

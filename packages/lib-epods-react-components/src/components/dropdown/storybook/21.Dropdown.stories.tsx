@@ -15,11 +15,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Dropdown sizes', () => (
+storiesOf('Form/Dropdown', module).add('Dropdown sizes', () => (
 		<StyletronProvider value={engine}>
 			<EpoDropdown
 				size={SIZE.compact}

@@ -12,7 +12,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Tabs Motion', module)
+storiesOf('Navigation/Tabs Motion', module)
 	.addParameters({
 		info: {
 			disable: false,

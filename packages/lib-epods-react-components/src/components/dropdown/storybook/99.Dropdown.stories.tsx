@@ -29,11 +29,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Basic Dropdown', () => (
+storiesOf('Form/Dropdown', module).add('Basic Dropdown', () => (
 		<StyletronProvider value={engine}>
 			<FormControl
 				label={() => 'label'}

@@ -15,7 +15,7 @@ export default {
 	component: Panel,
 };
 
-storiesOf('Panel', module)
+storiesOf('Information/Panel', module)
 	.addParameters({
 		info: {
 			disable: false,

@@ -12,7 +12,7 @@ export default {
 	title: 'Toggle',
 };
 
-storiesOf('Toggle', module)
+storiesOf('Form/Toggle', module)
 	.addParameters({
 		info: {
 			disable: false,

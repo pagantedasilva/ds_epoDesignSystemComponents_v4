@@ -43,7 +43,7 @@ export interface Options {
     excludedPropTypes?: string[];
 }
  */
-storiesOf('Textarea', module)
+storiesOf('Form/Textarea', module)
 	.addParameters({
 		info: {
 			disable: false,

@@ -8,17 +8,13 @@ import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
 
 export default {
-	title: 'Playground/Form/Dropdown',
+	title: 'Form|Dropdown',
 	component: DocDropdown,
 };
 
 const value: any[] = [];
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Multi', () => (
+storiesOf('Form/Dropdown', module).add('Multi', () => (
 		<StyletronProvider value={engine}>
 			<FormControl
 				label={() => 'label'}

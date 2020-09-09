@@ -81,7 +81,7 @@ const initialData = [
 	},
 ];
 
-storiesOf('TreeView', module)
+storiesOf('Navigation/TreeView', module)
 	.addParameters({
 		info: { disable: false, propTables: [TreeView], inline: false },
 	})

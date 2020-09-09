@@ -16,7 +16,7 @@ const tooltip = {
 	position: 'right' as const,
 	iconBefore: 'info',
 };
-storiesOf('Tooltip', module).add('Tooltip Icons', () => (
+storiesOf('Overlays/Tooltip', module).add('Tooltip Icons', () => (
 	<StyletronProvider value={engine}>
 		<EpoButton theme="large" tooltip={tooltip}>
 			Icon Before

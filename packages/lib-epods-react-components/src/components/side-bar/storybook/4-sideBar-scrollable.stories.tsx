@@ -48,7 +48,7 @@ const content = [
 	},
 ];
 
-storiesOf('SideBar', module).add('SideBar Scrollable', () => (
+storiesOf('Navigation/SideBar', module).add('SideBar Scrollable', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 			<EpoSidebar items={content} isExpanded collapseButton scrollable></EpoSidebar>

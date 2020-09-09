@@ -11,7 +11,7 @@ export default {
 	title: 'Card',
 };
 
-storiesOf('Card', module)
+storiesOf('Information/Card', module)
 	.addParameters({
 		info: {
 			disable: false,

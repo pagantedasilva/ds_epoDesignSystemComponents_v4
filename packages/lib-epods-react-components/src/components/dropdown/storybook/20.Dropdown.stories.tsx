@@ -15,11 +15,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Dropdown status', () => (
+storiesOf('Form/Dropdown', module).add('Dropdown status', () => (
 		<StyletronProvider value={engine}>
 			<EpoDropdown
 				options={[

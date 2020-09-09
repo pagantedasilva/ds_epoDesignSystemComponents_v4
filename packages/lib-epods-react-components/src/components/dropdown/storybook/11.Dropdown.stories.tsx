@@ -3,8 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { text, boolean, select, number } from '@storybook/addon-knobs';
 import { Dropdown as EpoDropdown, DocDropdown } from '../../..';
-import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-dropdown-' });
+import { engine } from './00.Dropdown.stories';
 import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
 
@@ -13,11 +12,7 @@ export default {
 	component: DocDropdown,
 };
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Set index', () => (
+storiesOf('Form/Dropdown', module).add('Set index', () => (
 		<StyletronProvider value={engine}>
 			<EpoDropdown
 				options={[

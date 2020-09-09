@@ -9,11 +9,7 @@ export default {
 	component: Button,
 };
 
-storiesOf('Button', module)
-	.addParameters({
-		info: { disable: false, propTables: [Button], inline: false },
-	})
-	.add('Button icons', () => (
+storiesOf('Basics/Button', module).add('Button icons', () => (
 		<StyletronProvider value={engine}>
 			<Button iconBefore="warning">Before</Button>
 			<Button iconAfter="warning">After</Button>

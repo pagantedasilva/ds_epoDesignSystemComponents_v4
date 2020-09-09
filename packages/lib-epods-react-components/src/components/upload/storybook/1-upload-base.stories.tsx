@@ -20,7 +20,7 @@ const store = new Store({
 const logCancel = () => console.log('CANCEL');
 const logRetry = () => console.log('RETRY');
 
-storiesOf('Upload', module)
+storiesOf('Form/Upload', module)
 .addParameters({
 	info: {
 		disable: false,

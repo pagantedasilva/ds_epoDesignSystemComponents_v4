@@ -9,25 +9,14 @@ import { FormControl } from 'components/index';
 import { TYPE } from 'components/dropdown/types';
 
 export default {
-	title: 'Playground/Form/Dropdown',
+	title: 'Form|Dropdown',
 	component: DocDropdown,
 };
 
 const value: any[] = [];
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('With icon', () => (
+storiesOf('Form/Dropdown', module).add('With icon', () => (
 		<StyletronProvider value={engine}>
-			<FormControl
-				label={() => 'label'}
-				caption={() => 'caption'}
-				positive={boolean('positive', false, 'FormControl')}
-				error={boolean('error', false, 'FormControl')}
-				disabled={boolean('disabled', false, 'FormControl')}
-			>
 				<EpoDropdown
 					options={[
 						{ label: 'BAliceBlue', id: '#F0F8FF' },
@@ -52,17 +41,9 @@ storiesOf('Dropdown', module)
 					openOnClick={false}
 					//onChange={({value}) => setValue(value)}
 				/>
-			</FormControl>
 
 			<hr />
 
-			<FormControl
-				label={() => 'label'}
-				caption={() => 'caption'}
-				positive={boolean('positive', false, 'FormControl')}
-				error={boolean('error', false, 'FormControl')}
-				disabled={boolean('disabled', false, 'FormControl')}
-			>
 				<EpoDropdown
 					options={[
 						{ label: 'BAliceBlue', id: '#F0F8FF' },
@@ -85,6 +66,5 @@ storiesOf('Dropdown', module)
 					clearable={true}
 					//onChange={({value}) => setValue(value)}
 				/>
-			</FormControl>
 		</StyletronProvider>
 	));

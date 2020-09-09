@@ -15,8 +15,7 @@ export const Demo = () => {
 	return <Icon icon="search" />;
 };
 
-storiesOf('Tabs Motion', module)
-	.addParameters({ info: { disable: true } })
+storiesOf('Navigation/Tabs Motion', module)
 	.add('Tabs Motion disable', () => (
 		<StyletronProvider value={engine}>
 			<Tabs disabled>

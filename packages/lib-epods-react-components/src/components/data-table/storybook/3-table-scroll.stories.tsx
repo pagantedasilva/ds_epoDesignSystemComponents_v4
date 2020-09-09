@@ -55,11 +55,7 @@ const store = new Store({
 	],
 });
 
-storiesOf('DataTable', module)
-	.addParameters({
-		info: { disable: false, propTables: [DataTable], inline: false },
-	})
-	.add('DataTable scroll', () => (
+storiesOf('Information/DataTable', module).add('DataTable scroll', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {

@@ -25,11 +25,7 @@ const store = new Store({
 	],
 });
 
-storiesOf('DataTable', module)
-	.addParameters({
-		info: { disable: false, propTables: [DataTable], inline: false },
-	})
-	.add('DataTable sort', () => (
+storiesOf('Information/DataTable', module).add('DataTable sort', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {

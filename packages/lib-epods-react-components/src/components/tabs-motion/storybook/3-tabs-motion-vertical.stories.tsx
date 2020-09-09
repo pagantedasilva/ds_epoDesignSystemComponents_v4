@@ -10,8 +10,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Tabs Motion', module)
-	.addParameters({ info: { disable: true } })
+storiesOf('Navigation/Tabs Motion', module)
 	.add('Tabs Motion vertical', () => (
 		<StyletronProvider value={engine}>
 			<Tabs orientation={'vertical'}>

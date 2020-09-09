@@ -13,7 +13,7 @@ export default {
 const msg = 'You can save this operation on your personal action list';
 
 //let expanded = false;
-storiesOf('Notification', module)
+storiesOf('Overlays/Notification', module)
 	.addParameters({
 		info: {
 			disable: false,

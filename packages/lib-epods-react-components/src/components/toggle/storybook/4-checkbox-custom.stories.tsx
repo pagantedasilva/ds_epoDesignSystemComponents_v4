@@ -18,7 +18,7 @@ const store = new Store({
 	isIndeterminate: () => store.get('checkA') || store.get('checkB'),
 });
 
-storiesOf('Checkbox', module)
+storiesOf('Form/Checkbox', module)
 	.addParameters({
 		info: {
 			disable: true,

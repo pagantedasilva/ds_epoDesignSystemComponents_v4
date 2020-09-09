@@ -10,7 +10,7 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Panel', module).add('Panel Base', () => (
+storiesOf('Information/Panel', module).add('Panel Base', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<EpoPanel

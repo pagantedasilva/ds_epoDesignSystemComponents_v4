@@ -11,7 +11,7 @@ export default {
 };
 
 
-storiesOf('Input', module)
+storiesOf('Form/Input', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocInput], inline: true },
 	})

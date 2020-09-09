@@ -13,7 +13,7 @@ export default {
 	component: ButtonGroup,
 };
 
-storiesOf('ButtonGroup', module)
+storiesOf('Basics/ButtonGroup', module)
 	.addParameters({
 		info: {
 			disable: false,

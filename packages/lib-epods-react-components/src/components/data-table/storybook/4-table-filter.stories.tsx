@@ -108,11 +108,7 @@ const data = [
 
 // globalFilter={this.state.globalFilter}
 
-storiesOf('DataTable', module)
-	.addParameters({
-		info: { disable: false, propTables: [DataTable], inline: false },
-	})
-	.add('DataTable filter', () => (
+storiesOf('Information/DataTable', module).add('DataTable filter', () => (
 		<StyletronProvider value={engine}>
 			<>
 				<DataTableFilterDemo value={data}></DataTableFilterDemo>

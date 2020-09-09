@@ -36,11 +36,7 @@ const inputHandler = (e: any) => {
 	store.set({ options: nextOptions });
 };
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Creatable', () => (
+storiesOf('Form/Dropdown', module).add('Creatable', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {

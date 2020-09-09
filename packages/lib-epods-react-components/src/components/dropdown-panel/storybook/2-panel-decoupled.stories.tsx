@@ -12,7 +12,7 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Dropdown Panel', module)
+storiesOf('Information/DropdownPanel', module)
 	.addParameters({
 		info: {
 			disable: false,

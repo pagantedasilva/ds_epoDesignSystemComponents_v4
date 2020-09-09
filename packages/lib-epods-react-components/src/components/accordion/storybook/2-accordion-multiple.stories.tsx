@@ -12,12 +12,7 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Accordion', module)
-	.addParameters({
-		info: {
-			disable: true,
-		},
-	})
+storiesOf('Experimental/Accordion', module)
 	.add('Accordion multiple', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>

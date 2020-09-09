@@ -9,11 +9,7 @@ export default {
 	component: Button,
 };
 
-storiesOf('Button', module)
-	.addParameters({
-		info: { disable: false, propTables: [Button], inline: false },
-	})
-	.add('Button sizes', () => (
+storiesOf('Basics/Button', module).add('Button sizes', () => (
 		<StyletronProvider value={engine}>
 			<Button theme="small">Small</Button>
 			<Button>Default</Button>
