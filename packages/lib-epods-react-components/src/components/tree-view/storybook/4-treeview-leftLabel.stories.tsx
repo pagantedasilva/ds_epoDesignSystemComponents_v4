@@ -14,7 +14,6 @@ const data = [
 	{
 		id: 1,
 		name: 'Projects',
-		isExpanded: true,
 		leftLabel: (
 			<>
 				<Icon icon="edit"></Icon>
@@ -24,7 +23,6 @@ const data = [
 			{
 				id: 2,
 				name: 'EPO',
-				isExpanded: true,
 				leftLabel: (
 					<>
 						<Icon icon="menu"></Icon>
@@ -36,7 +34,6 @@ const data = [
 	{
 		id: 3,
 		name: 'Projects',
-		isExpanded: true,
 		leftLabel: (
 			<>
 				<Icon icon="search"></Icon>
@@ -47,7 +44,6 @@ const data = [
 			{
 				id: 4,
 				name: 'Design System',
-				isExpanded: true,
 				leftLabel: (
 					<>
 						<Icon icon="warning"></Icon>
@@ -76,7 +72,7 @@ storiesOf('TreeView', module)
 	.add('TreeView Left Label', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={data} indentGuides />
+				<TreeView initialData={data} />
 			</div>
 		</StyletronProvider>
 	));

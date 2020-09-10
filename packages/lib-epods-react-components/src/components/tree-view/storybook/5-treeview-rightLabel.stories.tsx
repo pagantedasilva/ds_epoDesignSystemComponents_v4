@@ -14,7 +14,6 @@ const data = [
 	{
 		id: 1,
 		name: 'Projects',
-		isExpanded: true,
 		rightLabel: (
 			<>
 				<EpoTag closeable={false} kind="negative" variant="solid">
@@ -27,7 +26,6 @@ const data = [
 			{
 				id: 2,
 				name: 'EPO',
-				isExpanded: true,
 				rightLabel: (
 					<>
 						<EpoTag closeable={false} kind="negative" variant="solid">
@@ -42,7 +40,6 @@ const data = [
 	{
 		id: 3,
 		name: 'Projects',
-		isExpanded: true,
 		rightLabel: (
 			<>
 				<EpoTag closeable={false} kind="negative" variant="solid">
@@ -55,7 +52,6 @@ const data = [
 			{
 				id: 4,
 				name: 'Design System',
-				isExpanded: true,
 				children: [
 					{
 						id: 5,
