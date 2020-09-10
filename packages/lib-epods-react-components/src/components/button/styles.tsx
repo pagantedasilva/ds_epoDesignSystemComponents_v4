@@ -478,21 +478,70 @@ export const buttonKinds = (props: any, isSelected: boolean) =>
 				},
 		  };
 
+const buttonIconKindPrimary = (props: any) => {
+	let varReturn = 'var(--epods--color-white)';
+	if (props.isSelected) {
+		varReturn = 'var(--epods--color-white)';
+	}
+	if (props.disabled) {
+		varReturn = 'var(--epods--color-white)';
+	}
+	return varReturn;
+};
+
+const buttonIconKindSecondary = (props: any) => {
+	let varReturn = 'var(--epods--color-primary)';
+	if (props.isSelected) {
+		varReturn = 'var(--epods--color-btn-secondary-active)';
+	}
+	if (props.disabled) {
+		varReturn = 'var(--epods--color-btn-secondary-disabled)';
+	}
+	return varReturn;
+};
+
+const buttonIconKindTertiary = (props: any) => {
+	let varReturn = 'var(--epods--color-primary)';
+	if (props.isSelected) {
+		varReturn = 'var(--epods--color-btn-secondary-active)';
+	}
+	if (props.disabled) {
+		varReturn = 'var(--epods--color-btn-secondary-disabled)';
+	}
+	return varReturn;
+};
+
+const buttonIconKindMinimal = (props: any) => {
+	let varReturn = 'var(--epods--color-progress-steps)';
+	if (props.isSelected) {
+		varReturn = 'var(--epods--color-progress-steps)';
+	}
+	if (props.disabled) {
+		varReturn = 'var(--epods--color-pill)';
+	}
+	return varReturn;
+};
+
+const buttonIconKindBlueBrand = (props: any) => {
+	let varReturn = 'var(--epods--color-brand-blue)';
+	if (props.isSelected) {
+		varReturn = 'var(--epods--color-white)';
+	}
+	if (props.disabled) {
+		varReturn = 'var(--epods--color-white)';
+	}
+	return varReturn;
+};
+
 export const buttonIconKinds = (props: any) =>
 	props.kind === 'primary'
-		? 'var(--epods--color-white)'
+		? buttonIconKindPrimary(props)
 		: props.kind === 'secondary'
-		? props.isSelected
-			? 'var(--epods--color-btn-secondary-active)'
-			: 'var(--epods--color-primary)'
+		? buttonIconKindSecondary(props)
 		: props.kind === 'tertiary'
-		? props.isSelected
-			? 'var(--epods--color-btn-secondary-active)'
-			: 'var(--epods--color-primary)'
+		? buttonIconKindTertiary(props)
 		: props.kind === 'minimal'
-		? 'var(--epods--color-progress-steps)'
+		? buttonIconKindMinimal(props)
 		: props.kind === 'bluebrand'
-		? props.isSelected
-			? 'white'
-			: 'var(--epods--color-brand-blue)'
+		? buttonIconKindBlueBrand(props)
 		: 'var(--epods--color-white)';

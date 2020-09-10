@@ -12,13 +12,13 @@ export default {
 	decorators: [withKnobs],
 };
 storiesOf('Slider', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocSlider],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocSlider],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			const [value, setValue] = React.useState([30]);
 			return (
@@ -29,12 +29,12 @@ storiesOf('Slider', module)
 				/>
 			);
 		};`,
-	},
-})
-.add('Slider base', () => {
-	return (
-		<StyletronProvider value={engine}>
-			<SliderExample min={0} max={100} value={[30]}  />
-		</StyletronProvider>
-	);
-});
+		},
+	})
+	.add('Slider base', () => {
+		return (
+			<StyletronProvider value={engine}>
+				<SliderExample min={0} max={100} value={[30]} />
+			</StyletronProvider>
+		);
+	});

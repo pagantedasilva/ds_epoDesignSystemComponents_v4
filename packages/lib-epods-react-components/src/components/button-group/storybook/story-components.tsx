@@ -14,9 +14,9 @@ export const Demo = () => {
 				console.log(index as any, index);
 			}}
 		>
-			<Button theme="bluebrand" iconBefore="edit"></Button>
-			<Button theme="bluebrand" iconBefore="search"></Button>
-			<Button theme="bluebrand" iconBefore="chat"></Button>
+			<Button iconBefore="edit"></Button>
+			<Button iconBefore="search"></Button>
+			<Button iconBefore="chat"></Button>
 		</ButtonGroup>
 	);
 };

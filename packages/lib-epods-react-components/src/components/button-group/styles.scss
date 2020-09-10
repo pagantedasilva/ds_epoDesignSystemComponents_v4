@@ -1,0 +1,23 @@
+div[data-epo="buttongroup"] button:not(:last-child),
+div[data-epo="toolbar-segmented"] button:not(:last-child),
+div[data-epo="toolbar"] button:not(:last-child) {
+    margin-right: 1px;
+    position: relative;
+}
+
+div[data-epo="toolbar-segmented"] button:not(:last-child):after {
+    content: '';
+    position: absolute;
+    width: 1px;
+    height: 100%;
+    top: 0;
+    right: -1px;
+    background: rgb(255,255,255);
+    background: linear-gradient(0deg, rgba(255,255,255,1) 10%, var(--epods--border-color) 10%, var(--epods--border-color) 90%, rgba(255,255,255,1) 90%);
+}
+
+#toolbar div[data-epo="toolbar"]:not(:last-child), 
+#toolbar div[data-epo="toolbar-segmented"]:not(:last-child) {
+    margin-right: 1px;
+    position: relative;
+}

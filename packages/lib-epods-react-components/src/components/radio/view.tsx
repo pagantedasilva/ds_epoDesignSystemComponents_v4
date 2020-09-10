@@ -9,7 +9,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 
 const View = (props: EpoType) => {
 	const { displayMode, allowed, disabled, onChange, value, name, items, overrides, ...rest } = props;
-	
+
 	const dataProps: IOpenInterface = { ...props };
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
@@ -27,7 +27,7 @@ const View = (props: EpoType) => {
 				{...rest}
 				overrides={{
 					Input: {
-						props: dataProps
+						props: dataProps,
 					},
 					RadioMarkInner: {
 						style: ({ $checked }) => {
@@ -100,9 +100,7 @@ const View = (props: EpoType) => {
 								RadioMarkOuter: {
 									style: ({ $checked, $isHovered, $isFocused }) => {
 										return {
-											boxShadow: $isFocused
-												? '0 0 0px 2px var(--epods--color-focus)'
-												: 'none',
+											boxShadow: $isFocused ? '0 0 0px 2px var(--epods--color-focus)' : 'none',
 											backgroundColor:
 												item.disabled || props.disabled
 													? '#dadee3'

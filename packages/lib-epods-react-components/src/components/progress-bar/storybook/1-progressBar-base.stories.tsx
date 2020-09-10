@@ -11,22 +11,22 @@ export default {
 };
 
 storiesOf('ProgressBar', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocProgressBar],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocProgressBar],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			return (
 				<EpoProgressBar value={40} />
 			);
 		};`,
-	},
-})
-.add('Progress Bar Base', () => (
-	<StyletronProvider value={engine}>
-		<EpoProgressBar value={40} />
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Progress Bar Base', () => (
+		<StyletronProvider value={engine}>
+			<EpoProgressBar value={40} />
+		</StyletronProvider>
+	));

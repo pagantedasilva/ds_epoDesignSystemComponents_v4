@@ -31,7 +31,7 @@ class SliderExample extends Component<any, any> {
 						value={this.state.value}
 						min={min}
 						max={max}
-						sliderType='circle'
+						sliderType="circle"
 						onChange={this.onChange}
 					/>
 				)}

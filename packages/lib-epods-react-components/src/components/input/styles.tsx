@@ -59,7 +59,7 @@ export const inputSizes = (props: any) => {
 	let paddingBottom = '0';
 
 	switch (props.size) {
-		case 'compact':		
+		case 'compact':
 			paddingTop = 'var(--epods--space-inset-xs)';
 			paddingBottom = 'var(--epods--space-inset-xs)';
 			paddingLeft = 'var(--epods--space-inset-s)';
@@ -70,7 +70,7 @@ export const inputSizes = (props: any) => {
 			paddingTop = 'var(--epods--space-inset-m)';
 			paddingBottom = 'var(--epods--space-inset-m)';
 			paddingLeft = 'var(--epods--space-inset-m)';
-			paddingRight = 'var(--epods--space-inset-m)';		
+			paddingRight = 'var(--epods--space-inset-m)';
 			break;
 
 		default:
@@ -89,9 +89,8 @@ export const inputSizes = (props: any) => {
 		paddingLeft = '0';
 	}
 
-	return {paddingTop, paddingBottom, paddingLeft, paddingRight}
-}
-
+	return { paddingTop, paddingBottom, paddingLeft, paddingRight };
+};
 
 export const RootFocusStyles = {
 	boxShadow: '0 0 0 1px var(--epods--color-focus) inset',
@@ -99,7 +98,7 @@ export const RootFocusStyles = {
 	borderBottomColor: 'var(--epods--color-focus)',
 	borderLeftColor: 'var(--epods--color-focus)',
 	borderRightColor: 'var(--epods--color-focus)',
-}
+};
 
 export const RootErrorStyles = {
 	backgroundColor: 'var(--epods--color-signal-error-background)',
@@ -116,7 +115,7 @@ export const RootErrorStyles = {
 	':hover': {
 		backgroundColor: 'rgba(221, 101, 75, 0.15)',
 	},
-}
+};
 
 export const RootPositiveStyles = {
 	backgroundColor: 'var(--epods--color-signal-success-background)',
@@ -125,7 +124,7 @@ export const RootPositiveStyles = {
 	borderBottomColor: 'var(--epods--color-signal-success)',
 	borderLeftColor: 'var(--epods--color-signal-success)',
 	borderRightColor: 'var(--epods--color-signal-success)',
-}
+};
 
 export const ForceRemoveBorders = {
 	boxShadow: 'none !important',
@@ -133,14 +132,14 @@ export const ForceRemoveBorders = {
 	borderBottomWidth: '0 !important',
 	borderRightWidth: '0 !important',
 	borderLeftWidth: '0 !important',
-}
+};
 
 export const RemovePaddings = {
 	paddingTop: '0px',
 	paddingBottom: '0px',
 	paddingLeft: '0px',
 	paddingRight: '0px',
-}
+};
 
 export const IconsInputStyles = {
 	color: 'black !important', // TODO: REVIEW, use color property of icon? is it really neccessary?
@@ -148,4 +147,4 @@ export const IconsInputStyles = {
 	paddingRight: 'var(--epods--space-inset-s)',
 	alignItems: 'center',
 	display: 'flex',
-}
+};
