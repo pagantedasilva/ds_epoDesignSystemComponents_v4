@@ -16,32 +16,11 @@ const data = [
 		id: 1,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
-			<>
-				<EpoTag closeable={false} kind="negative" variant="solid">
-					1
-				</EpoTag>
-				<span>40</span>
-			</>
-		),
-		leftLabel: (
-			<>
-				<Icon icon="check"></Icon>
-			</>
-		),
 		children: [
 			{
 				id: 2,
 				name: 'EPO',
 				isExpanded: true,
-				rightLabel: (
-					<>
-						<EpoTag closeable={false} kind="negative" variant="solid">
-							2
-						</EpoTag>
-						<span>80</span>
-					</>
-				),
 			},
 		],
 	},
@@ -49,24 +28,11 @@ const data = [
 		id: 3,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
-			<>
-				<EpoTag closeable={false} kind="negative" variant="solid">
-					3
-				</EpoTag>
-				<span>100</span>
-			</>
-		),
 		children: [
 			{
 				id: 4,
 				name: 'Design System',
 				isExpanded: true,
-				leftLabel: (
-					<>
-						<Icon icon="search"></Icon>
-					</>
-				),
 				children: [
 					{
 						id: 5,
