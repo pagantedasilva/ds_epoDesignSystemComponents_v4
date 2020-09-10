@@ -29,8 +29,7 @@ type PropsType = ISmartProps & withPermissionsProps;
 	The component is also optimized for iOS and Android devices.
  */
 export class DocSlider extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -67,7 +66,7 @@ interface IPropTypes {
 	 */
 	onFinalChange?: (e: Event) => any;
 	/**
-	 * 
+	 *
 	 */
 	sliderType?: string;
 }

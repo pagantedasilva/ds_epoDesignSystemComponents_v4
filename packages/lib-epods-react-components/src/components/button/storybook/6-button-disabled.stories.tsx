@@ -11,8 +11,6 @@ export default {
 
 storiesOf('Basics/Button', module).add('Button disabled', () => (
 		<StyletronProvider value={engine}>
-			<Button iconBefore="warning" disabled={true}>
-				Button
-			</Button>
+			<Button iconBefore="warning" disabled></Button>
 		</StyletronProvider>
 	));

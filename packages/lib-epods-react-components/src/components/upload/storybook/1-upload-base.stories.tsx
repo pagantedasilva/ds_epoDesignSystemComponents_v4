@@ -20,6 +20,7 @@ const store = new Store({
 const logCancel = () => console.log('CANCEL');
 const logRetry = () => console.log('RETRY');
 
+<<<<<<< HEAD
 storiesOf('Form/Upload', module)
 .addParameters({
 	info: {
@@ -28,6 +29,16 @@ storiesOf('Form/Upload', module)
 		inline: true,
 		source: false,
 		text: `
+=======
+storiesOf('Upload', module)
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocUpload],
+			inline: true,
+			source: false,
+			text: `
+>>>>>>> 6d726e43b1a4a6827fc84f1189a1c71ab5c62da5
 	export const Demo = () => {
 		const [progressAmount, setProgressAmount] = useState();
 	
@@ -51,9 +62,9 @@ storiesOf('Form/Upload', module)
 			/>
 		);
 	};`,
-	},
-})
-.add('Upload base', () => (
+		},
+	})
+	.add('Upload base', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {

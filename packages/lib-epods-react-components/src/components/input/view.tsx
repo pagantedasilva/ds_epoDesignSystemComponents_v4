@@ -1,7 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { Input as InputBW } from 'baseui/input';
 import { ThemeProvider } from 'baseui';
-import { inputBaseStyle, inputBackStyle, inputSizes, inputStyle, RootFocusStyles, RootErrorStyles, RootPositiveStyles, ForceRemoveBorders, IconsInputStyles, RemovePaddings } from './styles';
+import {
+	inputBaseStyle,
+	inputBackStyle,
+	inputSizes,
+	inputStyle,
+	RootFocusStyles,
+	RootErrorStyles,
+	RootPositiveStyles,
+	ForceRemoveBorders,
+	IconsInputStyles,
+	RemovePaddings,
+} from './styles';
 import { Theme } from '../../themes/epo/index';
 import { Icon } from '../icon';
 import { withPermissionsProps } from '../../hoc/withPermissions';
@@ -9,7 +20,8 @@ import { IDummyProps, IOpenInterface } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-export const View = (props: IOpenInterface) => { // TODO: strange error on using EpoType
+export const View = (props: IOpenInterface) => {
+	// TODO: strange error on using EpoType
 	const { label, caption, onChange, onBlur, ...rest } = props;
 	const [error, setError] = useState(false);
 	const [myDirty, setDirty] = useState(false);
@@ -69,8 +81,8 @@ export const View = (props: IOpenInterface) => { // TODO: strange error on using
 								};
 							},
 							props: {
-								...{ key:props.key }
-							}
+								...{ key: props.key },
+							},
 						},
 						InputContainer: {
 							style: {
@@ -87,12 +99,12 @@ export const View = (props: IOpenInterface) => { // TODO: strange error on using
 									...inputSizes(props),
 									...ForceRemoveBorders,
 								};
-							}, 
+							},
 							props: {
 								...dataProps,
 								...dataAria,
-								...{ name:props.name, id:props.id }
-							}
+								...{ name: props.name, id: props.id },
+							},
 						},
 						EndEnhancer: {
 							style: {

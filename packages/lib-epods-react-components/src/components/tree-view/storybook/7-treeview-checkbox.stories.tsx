@@ -11,20 +11,12 @@ export default {
 	component: TreeView,
 };
 
-const initialData = [
+const data = [
 	{
 		id: 1,
 		name: 'Projects',
 		isExpanded: true,
 		checked: true,
-		rightLabel: (
-			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					1
-				</EpoTag>
-				<span>40</span>
-			</>
-		),
 		leftLabel: (
 			<>
 				<Icon icon="check"></Icon>
@@ -36,14 +28,6 @@ const initialData = [
 				name: 'EPO',
 				checked: true,
 				isExpanded: false,
-				rightLabel: (
-					<>
-						<EpoTag closeable={false} type="solid" numberRed>
-							2
-						</EpoTag>
-						<span>80</span>
-					</>
-				),
 			},
 		],
 	},
@@ -51,14 +35,6 @@ const initialData = [
 		id: 3,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
-			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					3
-				</EpoTag>
-				<span>100</span>
-			</>
-		),
 		children: [
 			{
 				id: 4,
@@ -88,7 +64,7 @@ storiesOf('Navigation/TreeView', module)
 	.add('TreeView Checkbox', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData} indentGuides bold={2} checkbox />
+				<TreeView initialData={data} checkbox />
 			</div>
 		</StyletronProvider>
 	));

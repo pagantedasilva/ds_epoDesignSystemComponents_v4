@@ -11,6 +11,7 @@ export default {
 	title: 'Slider',
 	decorators: [withKnobs],
 };
+<<<<<<< HEAD
 storiesOf('Form/Slider', module)
 .addParameters({
 	info: {
@@ -19,6 +20,16 @@ storiesOf('Form/Slider', module)
 		inline: true,
 		source: false,
 		text: `
+=======
+storiesOf('Slider', module)
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocSlider],
+			inline: true,
+			source: false,
+			text: `
+>>>>>>> 6d726e43b1a4a6827fc84f1189a1c71ab5c62da5
 		export const Demo = () => {
 			const [value, setValue] = React.useState([30]);
 			return (
@@ -29,12 +40,12 @@ storiesOf('Form/Slider', module)
 				/>
 			);
 		};`,
-	},
-})
-.add('Slider base', () => {
-	return (
-		<StyletronProvider value={engine}>
-			<SliderExample min={0} max={100} value={[30]}  />
-		</StyletronProvider>
-	);
-});
+		},
+	})
+	.add('Slider base', () => {
+		return (
+			<StyletronProvider value={engine}>
+				<SliderExample min={0} max={100} value={[30]} />
+			</StyletronProvider>
+		);
+	});

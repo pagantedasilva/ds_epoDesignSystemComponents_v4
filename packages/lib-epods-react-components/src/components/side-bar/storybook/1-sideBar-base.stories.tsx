@@ -37,6 +37,7 @@ const content = [
 	{ name: 'info', label: 'Info', icon: 'info', tooltip: 'Info', URL: '#' },
 ];
 
+<<<<<<< HEAD
 storiesOf('Navigation/SideBar', module)
 .addParameters({
 	info: {
@@ -45,6 +46,16 @@ storiesOf('Navigation/SideBar', module)
 		inline: true,
 		source: false,
 		text: `
+=======
+storiesOf('SideBar', module)
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [EpoSideBar],
+			inline: true,
+			source: false,
+			text: `
+>>>>>>> 6d726e43b1a4a6827fc84f1189a1c71ab5c62da5
 		export const Demo = () => {
 
 			const content = [
@@ -79,12 +90,12 @@ storiesOf('Navigation/SideBar', module)
 				<EpoSidebar items={content} isExpanded collapseButton  title="Title"></EpoSidebar>
 			);
 		};`,
-	},
-})
-.add('SideBar Base', () => (
-	<StyletronProvider value={engine}>
-		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
-			<EpoSideBar items={content} isExpanded collapseButton  title="Title"></EpoSideBar>
-		</div>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('SideBar Base', () => (
+		<StyletronProvider value={engine}>
+			<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
+				<EpoSideBar items={content} isExpanded collapseButton title="Title"></EpoSideBar>
+			</div>
+		</StyletronProvider>
+	));

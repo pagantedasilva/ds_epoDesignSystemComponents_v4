@@ -8,8 +8,7 @@ type PropsType = ISmartProps & withPermissionsProps;
  * An input enables a person to type in text information.
  */
 export class DocInput extends Component<IInputPropTypes, ISmartState> {
-	static defaultProps = {
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;

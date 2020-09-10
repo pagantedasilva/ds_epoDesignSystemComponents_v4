@@ -21,25 +21,43 @@ storiesOf('Basics/ButtonGroup', module)
 			inline: true,
 			source: false,
 			text: `
-			export const Demo = () => {
-				return (
-					<ButtonGroup mode={'checkbox'}>
-						<Button theme="secondary" iconBefore="edit"></Button>
-						<Button theme="secondary" iconBefore="search"></Button>
-						<Button theme="secondary" iconBefore="chat"></Button>
-					</ButtonGroup>
-				);
-			};`,
+	<ButtonGroup mode='checkbox' theme='large'>
+		<Button iconBefore='edit'></Button>
+		<Button iconBefore='search'></Button>
+		<Button iconBefore='chat'></Button>
+	</ButtonGroup>
+			`,
 		},
 	})
-	.add('ButtonGroup Info', () => (
+	.add('ButtonGroup Base', () => (
 		<StyletronProvider value={engine}>
-			<div style={{ marginLeft: '40px' }}>
-				<ButtonGroup mode={'checkbox'}>
-					<Button theme="secondary" iconBefore="edit"></Button>
-					<Button theme="secondary" iconBefore="search"></Button>
-					<Button theme="secondary" iconBefore="chat"></Button>
-				</ButtonGroup>
+			<div style={{ padding: '8px', marginTop: '8px' }}>
+				<div>
+					<h3>Base</h3>
+					<ButtonGroup>
+						<Button>One</Button>
+						<Button>Two</Button>
+						<Button>Three</Button>
+					</ButtonGroup>{' '}
+					<ButtonGroup>
+						<Button iconBefore="edit"></Button>
+						<Button iconBefore="search"></Button>
+						<Button iconBefore="chat"></Button>
+					</ButtonGroup>
+				</div>
+				<div>
+					<h3>Disabled</h3>
+					<ButtonGroup disabled>
+						<Button>One</Button>
+						<Button>Two</Button>
+						<Button>Three</Button>
+					</ButtonGroup>{' '}
+					<ButtonGroup disabled>
+						<Button iconBefore="edit"></Button>
+						<Button iconBefore="search"></Button>
+						<Button iconBefore="chat"></Button>
+					</ButtonGroup>
+				</div>
 			</div>
 		</StyletronProvider>
 	));

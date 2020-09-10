@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import {  Input } from '../';
+import { Input } from '../';
 import { IInputPropTypes } from '../doc';
 
 export const Demo = () => {
@@ -9,7 +9,9 @@ export const Demo = () => {
 		<div>
 			<Input placeholder="Placeholder" value={value} onChange={(e: any) => setValue(e.target.value)} />
 			<br />
-			<p><b>Value: </b> {value}</p>
+			<p>
+				<b>Value: </b> {value}
+			</p>
 		</div>
 	);
 };

@@ -102,7 +102,6 @@ export const textareaSizes = (props: any) => {
 	}
 };
 
-
 export const InputContainerFocused = {
 	boxShadow: '0 0 0 1px var(--epods--color-focus) inset',
 	borderTopRightRadius: '4px',
@@ -141,6 +140,6 @@ export const InputContainerPositive = {
 };
 
 export const InputContainerResizable = {
-	maxWidth: '100%', 
+	maxWidth: '100%',
 	width: 'min-content',
 };
