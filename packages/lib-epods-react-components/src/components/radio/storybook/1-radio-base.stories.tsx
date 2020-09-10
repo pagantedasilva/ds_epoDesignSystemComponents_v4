@@ -24,13 +24,13 @@ const radioHandler = (e: any) => {
 };
 
 storiesOf('Radio', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocRadio],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocRadio],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			const [value, setValue] = useState(null);
 			return (
@@ -46,9 +46,9 @@ storiesOf('Radio', module)
 				></RadioGroup>
 			);
 		};`,
-	},
-})
-.add('RadioGroup base', () => (
+		},
+	})
+	.add('RadioGroup base', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {

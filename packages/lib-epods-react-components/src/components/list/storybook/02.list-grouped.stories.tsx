@@ -25,7 +25,7 @@ const ITEMS = {
 
 storiesOf('List', module).add('List grouped', () => (
 	<StyletronProvider value={engine}>
-	<h3>(Work in progress)</h3>
+		<h3>(Work in progress)</h3>
 		<EpoList
 			items={ITEMS}
 			onItemSelect={({ item }: any) => console.log(item)}

@@ -12,6 +12,6 @@ export default {
 
 storiesOf('Input', module).add('Input with Label', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField  placeholder="Placeholder" label="Input label" />
+		<EpoTextField placeholder="Placeholder" label="Input label" />
 	</StyletronProvider>
 ));

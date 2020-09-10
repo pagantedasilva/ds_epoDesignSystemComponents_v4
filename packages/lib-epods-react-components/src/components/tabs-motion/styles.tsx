@@ -75,5 +75,5 @@ export const iconContainerButton = {
 	cursor: 'pointer',
 	borderWidth: 0,
 	height: '100%',
-	width: '100%'
+	width: '100%',
 };

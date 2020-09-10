@@ -10,13 +10,13 @@ export default {
 // const renderContextMenus = icons.map((item, key) => <EpoContextMenu key={Date.now() + '-' + key} icon={item}></EpoContextMenu>);
 
 storiesOf('ContextMenu', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocContext],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocContext],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			const items = [
 				{
@@ -46,10 +46,10 @@ storiesOf('ContextMenu', module)
 				</>
 			);
 		};`,
-	},
-})
-.add('ContextMenu playground', () => (
-	<div>
-		<Demo></Demo>
-	</div>
-));
+		},
+	})
+	.add('ContextMenu playground', () => (
+		<div>
+			<Demo></Demo>
+		</div>
+	));

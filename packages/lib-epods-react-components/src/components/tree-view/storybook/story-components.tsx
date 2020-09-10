@@ -1,7 +1,7 @@
 import React from 'react';
 import { TreeView } from '../';
 
-const initialData = [
+const data = [
 	{
 		id: 1,
 		name: 'Projects',
@@ -38,7 +38,7 @@ const initialData = [
 export const Demo = () => {
 	return (
 		<div style={{ width: '400px', marginLeft: '40px' }}>
-			<TreeView initialData={initialData}></TreeView>
+			<TreeView initialData={data} />
 		</div>
 	);
 };

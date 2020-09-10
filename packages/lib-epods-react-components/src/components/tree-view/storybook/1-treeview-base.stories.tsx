@@ -9,7 +9,7 @@ export default {
 	component: TreeView,
 };
 
-const initialData = [
+const data = [
 	{
 		id: 1,
 		name: 'Projects',
@@ -45,7 +45,7 @@ storiesOf('TreeView', module)
 	.add('TreeView base', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData} onToggle={(node: any) => console.log(node)}></TreeView>
+				<TreeView initialData={data} onToggle={(node: any) => console.log(node)} />
 			</div>
 		</StyletronProvider>
 	));

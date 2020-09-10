@@ -12,13 +12,13 @@ export default {
 };
 
 storiesOf('Tooltip', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [StatefulTooltip],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [StatefulTooltip],
+			inline: true,
+			source: false,
+			text: `
 	export const Demo = () => {
 		return (			
 			<Tooltip content="Tooltips display short messages." position="right">
@@ -26,14 +26,14 @@ storiesOf('Tooltip', module)
 			</Tooltip>
 		);
 	};`,
-	},
-})
-.add('Tooltip In Text Base', () => (
-	<StyletronProvider value={engine}>
-		<BaseProvider theme={LightTheme}>
-			<Tooltip content="Tooltips display short messages." position="right">
-				Tooltip stateful example in texts
-			</Tooltip>
-		</BaseProvider>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Tooltip In Text Base', () => (
+		<StyletronProvider value={engine}>
+			<BaseProvider theme={LightTheme}>
+				<Tooltip content="Tooltips display short messages." position="right">
+					Tooltip stateful example in texts
+				</Tooltip>
+			</BaseProvider>
+		</StyletronProvider>
+	));

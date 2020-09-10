@@ -10,7 +10,7 @@ export default {
 	component: TreeView,
 };
 
-const initialData = [
+const data = [
 	{
 		id: 1,
 		name: 'Projects',
@@ -74,7 +74,7 @@ storiesOf('TreeView', module)
 	.add('TreeView Right Label', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData} indentGuides />
+				<TreeView initialData={data} indentGuides />
 			</div>
 		</StyletronProvider>
 	));

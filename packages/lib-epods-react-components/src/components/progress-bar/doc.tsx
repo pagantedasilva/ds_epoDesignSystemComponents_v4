@@ -7,7 +7,7 @@ type PropsType = ISmartProps & withPermissionsProps;
 
 /**
  * Indicates a wait time for actions - either within an experience flow or loading data.
- * 
+ *
  *	Accessibility
  *
  *    The progress bar always sets role="progressbar"
@@ -21,8 +21,7 @@ type PropsType = ISmartProps & withPermissionsProps;
  *       (value - MIN) * 100 / (MAX - MIN)
  */
 export class DocProgressBar extends Component<IPropTypes, ISmartState> {
-	static defaultProps = {
-	};
+	static defaultProps = {};
 
 	render() {
 		return <></>;
@@ -70,5 +69,4 @@ interface IPropTypes {
 	 * name attribute
 	 */
 	name?: string;
-		
 }

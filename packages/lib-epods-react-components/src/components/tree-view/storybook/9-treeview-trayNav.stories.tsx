@@ -10,7 +10,7 @@ export default {
 	title: 'TreeView',
 	component: TreeView,
 };
-const initialData = [
+const data = [
 	{
 		id: 1,
 		name: 'Menu option 1',
@@ -110,7 +110,7 @@ storiesOf('TreeView', module)
 	.add('TreeView Tray Navigation', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData} trayNavigation />
+				<TreeView initialData={data} trayNavigation />
 			</div>
 		</StyletronProvider>
 	));

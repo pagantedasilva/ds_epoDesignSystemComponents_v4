@@ -13,24 +13,24 @@ export default {
 };
 
 storiesOf('Tag', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocTag],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocTag],
+			inline: true,
+			source: false,
+			text: `
 	export const Demo = () => {
 		return (		
 			<Tag>default</Tag>
 			<Tag>long text inside the tag</Tag>
 		);
 	};`,
-	},
-})
-.add('Tag basic usage', () => (
-	<StyletronProvider value={engine}>
-		<Tag>default</Tag>
-		<Tag>long text inside the tag</Tag>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Tag basic usage', () => (
+		<StyletronProvider value={engine}>
+			<Tag>default</Tag>
+			<Tag>long text inside the tag</Tag>
+		</StyletronProvider>
+	));

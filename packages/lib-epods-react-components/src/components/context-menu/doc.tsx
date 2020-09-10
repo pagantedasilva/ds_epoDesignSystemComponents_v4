@@ -2,7 +2,7 @@ import React, { Component, ReactNode } from 'react';
 import { MenuItem } from 'primereact/components/menuitem/MenuItem';
 
 /**
- * 
+ *
  */
 export class DocContext extends Component<IPropTypes> {
 	static defaultProps = {
@@ -17,15 +17,14 @@ export class DocContext extends Component<IPropTypes> {
 }
 
 interface IPropTypes {
-    id?: string;
-    model?: MenuItem[];
-    style?: object;
-    className?: string;
-    global?: boolean;
-    autoZIndex?: boolean;
-    baseZIndex?: number;
-    appendTo?: any;
-    onShow?(e: Event): void;
-    onHide?(e: Event): void;
+	id?: string;
+	model?: MenuItem[];
+	style?: object;
+	className?: string;
+	global?: boolean;
+	autoZIndex?: boolean;
+	baseZIndex?: number;
+	appendTo?: any;
+	onShow?(e: Event): void;
+	onHide?(e: Event): void;
 }
-
