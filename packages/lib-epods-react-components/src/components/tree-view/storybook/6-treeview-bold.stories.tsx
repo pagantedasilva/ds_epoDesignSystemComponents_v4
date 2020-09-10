@@ -18,7 +18,7 @@ const initialData = [
 		isExpanded: true,
 		rightLabel: (
 			<>
-				<EpoTag closeable={false} type="solid" numberRed>
+				<EpoTag closeable={false} kind="negative" variant="solid">
 					1
 				</EpoTag>
 				<span>40</span>
@@ -36,7 +36,7 @@ const initialData = [
 				isExpanded: true,
 				rightLabel: (
 					<>
-						<EpoTag closeable={false} type="solid" numberRed>
+						<EpoTag closeable={false} kind="negative" variant="solid">
 							2
 						</EpoTag>
 						<span>80</span>
@@ -51,7 +51,7 @@ const initialData = [
 		isExpanded: true,
 		rightLabel: (
 			<>
-				<EpoTag closeable={false} type="solid" numberRed>
+				<EpoTag closeable={false} kind="negative" variant="solid">
 					3
 				</EpoTag>
 				<span>100</span>
@@ -85,7 +85,7 @@ storiesOf('TreeView', module)
 	.add('TreeView Bold', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData} indentGuides bold={2} />
+				<TreeView initialData={initialData} bold={2} />
 			</div>
 		</StyletronProvider>
 	));

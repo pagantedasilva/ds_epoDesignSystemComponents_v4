@@ -1,9 +1,8 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { TreeView } from '../../..';
+import { TreeView, Icon } from '../../..';
 import { Tag as EpoTag } from '../../..';
-import { Icon } from '../../..';
 import { engine } from './0-treeview-info.stories';
 
 export default {
@@ -16,17 +15,9 @@ const initialData = [
 		id: 1,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
-			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					1
-				</EpoTag>
-				<span>40</span>
-			</>
-		),
 		leftLabel: (
 			<>
-				<Icon icon="check"></Icon>
+				<Icon icon="edit"></Icon>
 			</>
 		),
 		children: [
@@ -34,12 +25,9 @@ const initialData = [
 				id: 2,
 				name: 'EPO',
 				isExpanded: true,
-				rightLabel: (
+				leftLabel: (
 					<>
-						<EpoTag closeable={false} type="solid" numberRed>
-							2
-						</EpoTag>
-						<span>80</span>
+						<Icon icon="menu"></Icon>
 					</>
 				),
 			},
@@ -49,14 +37,12 @@ const initialData = [
 		id: 3,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
+		leftLabel: (
 			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					3
-				</EpoTag>
-				<span>100</span>
+				<Icon icon="search"></Icon>
 			</>
 		),
+
 		children: [
 			{
 				id: 4,
@@ -64,13 +50,18 @@ const initialData = [
 				isExpanded: true,
 				leftLabel: (
 					<>
-						<Icon icon="search"></Icon>
+						<Icon icon="warning"></Icon>
 					</>
 				),
 				children: [
 					{
 						id: 5,
 						name: 'Dev',
+						leftLabel: (
+							<>
+								<Icon icon="edit"></Icon>
+							</>
+						),
 					},
 				],
 			},

@@ -3,6 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { TreeView } from '../../..';
 import { Tag as EpoTag } from '../../..';
+import { Icon } from '../../..';
 import { engine } from './0-treeview-info.stories';
 
 export default {
@@ -15,27 +16,18 @@ const initialData = [
 		id: 1,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
+		checked: true,
+		leftLabel: (
 			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					1
-				</EpoTag>
-				<span>40</span>
+				<Icon icon="check"></Icon>
 			</>
 		),
 		children: [
 			{
 				id: 2,
-				name: 'EPO',
-				isExpanded: true,
-				rightLabel: (
-					<>
-						<EpoTag closeable={false} type="solid" numberRed>
-							2
-						</EpoTag>
-						<span>80</span>
-					</>
-				),
+				name: 'EPO- The purpose of these examples is to support teachers',
+				checked: true,
+				isExpanded: false,
 			},
 		],
 	},
@@ -43,23 +35,21 @@ const initialData = [
 		id: 3,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
-			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					3
-				</EpoTag>
-				<span>100</span>
-			</>
-		),
 		children: [
 			{
 				id: 4,
-				name: 'Design System',
+				name: 'Design System - The purpose of these examples is to support teachers',
 				isExpanded: true,
+				leftLabel: (
+					<>
+						<Icon icon="search"></Icon>
+					</>
+				),
 				children: [
 					{
 						id: 5,
-						name: 'Dev',
+						name: 'Dev- The purpose of these examples is to support teachers',
+						checked: true,
 					},
 				],
 			},
@@ -71,10 +61,10 @@ storiesOf('TreeView', module)
 	.addParameters({
 		info: { disable: false, propTables: [TreeView], inline: false },
 	})
-	.add('TreeView Right Label', () => (
+	.add('TreeView ellipsis', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData} indentGuides />
+				<TreeView initialData={initialData} />
 			</div>
 		</StyletronProvider>
 	));

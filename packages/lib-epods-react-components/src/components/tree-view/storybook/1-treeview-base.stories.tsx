@@ -29,7 +29,7 @@ const initialData = [
 				name: 'Design System',
 				children: [
 					{
-						id: 5,
+						id: 56,
 						name: 'Dev',
 					},
 				],
@@ -45,7 +45,7 @@ storiesOf('TreeView', module)
 	.add('TreeView base', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData}></TreeView>
+				<TreeView initialData={initialData} onToggle={(node: any) => console.log(node)}></TreeView>
 			</div>
 		</StyletronProvider>
 	));

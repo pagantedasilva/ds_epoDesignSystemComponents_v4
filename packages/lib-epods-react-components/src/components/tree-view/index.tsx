@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ISmartProps } from './types';
 import View from './view';
 import { withPermissions } from '../../hoc/withPermissions';
 import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
 import { Toggle } from '../toggle';
-import { labelStyle } from './styles';
+import { labelStyle, textStyle } from './styles';
 
 type EpoType = Omit<ISmartProps, 'data'>;
 
@@ -17,6 +17,8 @@ export const EpoTreeView = (props: EpoType) => {
 		paddingRight: '5px',
 	});
 	const extraLabel = (node: TreeNode) => {
+		// eslint-disable-next-line react-hooks/rules-of-hooks
+		const [value, setValue] = useState(node.checked) as any;
 		let fontWeight = 'normal' as any;
 		switch (bold) {
 			case 0:
@@ -35,10 +37,17 @@ export const EpoTreeView = (props: EpoType) => {
 		}
 		return (
 			<>
-				{checkbox ? <Toggle checkmarkType="checkbox" text="Checkbox" checked={node.checked}></Toggle> : null}
+				{checkbox ? (
+					<Toggle
+						checkmarkType="checkbox"
+						text="Checkbox"
+						checked={value}
+						onChange={(e: any) => setValue(e.target.checked)}
+					/>
+				) : null}
 				<Label style={labelStyle}>
 					<span>{node.leftLabel}</span>
-					<span style={{ flexGrow: 1, fontWeight: fontWeight }}>{node.name}</span>
+					<span style={textStyle(fontWeight)}>{node.name}</span>
 					<span style={{ alignItems: 'center', display: 'flex' }}>{node.rightLabel}</span>
 				</Label>
 			</>
