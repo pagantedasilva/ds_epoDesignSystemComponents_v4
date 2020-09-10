@@ -11,37 +11,16 @@ export default {
 	component: TreeView,
 };
 
-const initialData = [
+const data = [
 	{
 		id: 1,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
-			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					1
-				</EpoTag>
-				<span>40</span>
-			</>
-		),
-		leftLabel: (
-			<>
-				<Icon icon="check"></Icon>
-			</>
-		),
 		children: [
 			{
 				id: 2,
 				name: 'EPO',
 				isExpanded: true,
-				rightLabel: (
-					<>
-						<EpoTag closeable={false} type="solid" numberRed>
-							2
-						</EpoTag>
-						<span>80</span>
-					</>
-				),
 			},
 		],
 	},
@@ -49,24 +28,11 @@ const initialData = [
 		id: 3,
 		name: 'Projects',
 		isExpanded: true,
-		rightLabel: (
-			<>
-				<EpoTag closeable={false} type="solid" numberRed>
-					3
-				</EpoTag>
-				<span>100</span>
-			</>
-		),
 		children: [
 			{
 				id: 4,
 				name: 'Design System',
 				isExpanded: true,
-				leftLabel: (
-					<>
-						<Icon icon="search"></Icon>
-					</>
-				),
 				children: [
 					{
 						id: 5,
@@ -85,7 +51,7 @@ storiesOf('TreeView', module)
 	.add('TreeView Bold', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData} indentGuides bold={2} />
+				<TreeView initialData={data} bold={2} />
 			</div>
 		</StyletronProvider>
 	));

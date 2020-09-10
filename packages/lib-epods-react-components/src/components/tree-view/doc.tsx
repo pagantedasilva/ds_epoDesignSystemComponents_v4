@@ -60,6 +60,10 @@ interface IPropTypes {
 	 * Add checkboxes to every Label
 	 */
 	checkbox?: boolean;
+	/**
+	 * Tray navigation variant
+	 */
+	trayNavigation?: boolean;
 }
 
 export default DocTreeView;

@@ -14,7 +14,9 @@ export interface ITreeNodeEPO {
 	leftLabel?: ReactNode;
 }
 // // Dummy and Smart shared props
-export interface ISharedOwnProps {}
+export interface ISharedOwnProps {
+	trayNavigation?: boolean;
+}
 
 export type ISharedExternalProps = TreeViewProps; // External libraries props shared between smart and dummy
 

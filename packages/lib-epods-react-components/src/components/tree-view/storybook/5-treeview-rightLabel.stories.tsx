@@ -10,14 +10,13 @@ export default {
 	component: TreeView,
 };
 
-const initialData = [
+const data = [
 	{
 		id: 1,
 		name: 'Projects',
-		isExpanded: true,
 		rightLabel: (
 			<>
-				<EpoTag closeable={false} type="solid" numberRed>
+				<EpoTag closeable={false} kind="negative" variant="solid">
 					1
 				</EpoTag>
 				<span>40</span>
@@ -27,10 +26,9 @@ const initialData = [
 			{
 				id: 2,
 				name: 'EPO',
-				isExpanded: true,
 				rightLabel: (
 					<>
-						<EpoTag closeable={false} type="solid" numberRed>
+						<EpoTag closeable={false} kind="negative" variant="solid">
 							2
 						</EpoTag>
 						<span>80</span>
@@ -42,10 +40,9 @@ const initialData = [
 	{
 		id: 3,
 		name: 'Projects',
-		isExpanded: true,
 		rightLabel: (
 			<>
-				<EpoTag closeable={false} type="solid" numberRed>
+				<EpoTag closeable={false} kind="negative" variant="solid">
 					3
 				</EpoTag>
 				<span>100</span>
@@ -55,7 +52,6 @@ const initialData = [
 			{
 				id: 4,
 				name: 'Design System',
-				isExpanded: true,
 				children: [
 					{
 						id: 5,
@@ -74,7 +70,7 @@ storiesOf('TreeView', module)
 	.add('TreeView Right Label', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={initialData} indentGuides />
+				<TreeView initialData={data} indentGuides />
 			</div>
 		</StyletronProvider>
 	));
