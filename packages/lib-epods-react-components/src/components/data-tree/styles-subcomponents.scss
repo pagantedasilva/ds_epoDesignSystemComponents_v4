@@ -1,0 +1,183 @@
+.p-checkbox {
+    display: inline-block;
+    cursor: pointer;
+    vertical-align: middle;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+}
+
+.p-checkbox .p-checkbox-box {
+    line-height: 1.125em;
+    -moz-border-radius: var(--epods--border-radius);
+    -webkit-border-radius: var(--epods--border-radius);
+    border-radius: var(--epods--border-radius);
+    text-align: center;
+}
+
+.p-checkbox .p-checkbox-icon {
+    display: block;
+}
+
+.p-checkbox-label {
+    vertical-align: middle;  
+}
+
+.p-checkbox + label {
+    vertical-align: middle;
+}
+
+body .p-checkbox {
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    position: relative;
+  }
+  body .p-checkbox .p-checkbox-box {
+    border: 0px solid var(--epods--color-toggle-inactive);
+    background-color: var(--epods--color-toggle-inactive);
+    width: 18px;
+    height: 18px;
+    top: 0;
+    position: absolute;
+  }
+  /* body .p-checkbox .p-checkbox-box:not(.p-disabled):hover {
+    border-color: #212121;
+  } */
+  body .p-checkbox .p-checkbox-box:not(.p-disabled).p-focus {
+    outline: 0 none;
+    outline-offset: 0;
+    -webkit-box-shadow: 0 0 0 0.2em #8dcdff;
+    -moz-box-shadow: 0 0 0 0.2em #8dcdff;
+    box-shadow: 0 0 0 0.2em #8dcdff;
+    border-color: var(--epods--color-primary);
+  }
+  body .p-checkbox .p-checkbox-box.p-highlight {
+    border-color: var(--epods--color-primary);
+    background-color: var(--epods--color-primary);
+    color: var(--epods--color-white);
+  }
+  body .p-checkbox .p-checkbox-box.p-highlight:not(.p-disabled):hover {
+    border-color: var(--epods--color-background-btn-primary-active-hover);
+    background-color: var(--epods--color-background-btn-primary-active-hover);
+    color: var(--epods--color-white);
+  }
+  body .p-checkbox .p-checkbox-box .p-checkbox-icon {
+    overflow: hidden;
+    position: relative;
+    font-size: 18px;
+  }
+  body .p-checkbox-label {
+    margin: 0 0 0 0.5em;
+  }
+
+
+  
+.p-radiobutton {
+    display:inline-block;
+    cursor: pointer;
+    vertical-align: middle;
+    margin-right: .25em;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+}
+
+.p-radiobutton .p-radiobutton-box {
+    width: 1.125em;
+    height: 1.125em;
+    line-height: 1.125em;
+    -moz-border-radius: 100%;
+    -webkit-border-radius: 100%;
+    border-radius: 100%;
+    text-align: center;
+    position: relative;
+}
+
+.p-radiobutton .p-radiobutton-icon {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 0.6em;
+    height: 0.6em;
+    margin-top: -.5em;
+    margin-left: -.5em;
+}
+ 
+.p-radiobutton + label {
+    vertical-align: middle;
+}
+
+body .p-radiobutton {
+    display: inline-block;
+    vertical-align: middle;
+    margin: 0;
+    width: 18px;
+    height: 18px;
+    position: relative;
+  }
+  body .p-radiobutton .p-radiobutton-box {
+    border: 1px solid var(--epods--color-toggle-inactive);
+    background-color: var(--epods--color-toggle-inactive);
+    width: 18px;
+    height: 18px;
+    text-align: center;
+    top: 0;
+    position: absolute;
+    -moz-transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    -o-transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    -webkit-transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+  }
+  /* body .p-radiobutton .p-radiobutton-box:not(.p-disabled):not(.p-highlight):hover {
+    border-color: #212121;
+  } */
+  body .p-radiobutton .p-radiobutton-box:not(.p-disabled).p-focus {
+    outline: 0 none;
+    outline-offset: 0;
+    -webkit-box-shadow: 0 0 0 0.2em #8dcdff;
+    -moz-box-shadow: 0 0 0 0.2em #8dcdff;
+    box-shadow: 0 0 0 0.2em #8dcdff;
+    border-color: #007ad9;
+  }
+  body .p-radiobutton .p-radiobutton-box.p-highlight {
+    border-color: #007ad9;
+    background-color: #007ad9;
+    color: var(--epods--color-white);
+  }
+  body .p-radiobutton .p-radiobutton-box.p-highlight .p-radiobutton-icon {
+    background-color: var(--epods--color-white);
+  }
+  body .p-radiobutton .p-radiobutton-box.p-highlight:not(.p-disabled):hover {
+    border-color: var(--epods--color-background-btn-primary-active-hover);
+    background-color: var(--epods--color-background-btn-primary-active-hover);
+    color: var(--epods--color-white);
+  }
+  body .p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
+    background: transparent;
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    margin-left: -5px;
+    margin-top: -5px;
+    -moz-transition: background-color 0.2s;
+    -o-transition: background-color 0.2s;
+    -webkit-transition: background-color 0.2s;
+    transition: background-color 0.2s;
+    -moz-border-radius: 50%;
+    -webkit-border-radius: 50%;
+    border-radius: 50%;
+  }
+  body .p-radiobutton .p-radiobutton-box .p-radiobutton-icon:before {
+    display: none;
+  }
+  body .p-radiobutton-label {
+    margin: 0 0 0 0.5em;
+  }

@@ -1,0 +1,67 @@
+import React, { Component } from 'react';
+import { ISmartProps, ISmartState } from './types';
+import { withPermissionsProps } from '../../hoc/withPermissions';
+
+type PropsType = ISmartProps & withPermissionsProps;
+
+/**
+ * The DataTree is used to display a hierarchical list of items.
+ *
+ * The select and search controls allow the user to select an option or options.
+ *
+ * Select menus in Base hover atop of a selection menu while providing a simple list of options. Proper spacing, color, and a check-mark are clear indicators of a selection. Each menu is scrollable, if applicable.
+ *
+ * Note: by default, id and label are default properties that Select components look for in options array objects. To adapt to custom properties, use the labelKey and valueKey to override the defaults.
+ */
+export class DocDataTree extends Component<IPropTypes, ISmartState> {
+	static defaultProps = {
+		// indentGuides: false,
+		// bold: 0,
+		// checkbox: false,
+	};
+
+	render() {
+		return <></>;
+	}
+}
+
+interface IPropTypes {
+	/**
+	 * Tree View data structure.
+	 */
+	// data: TreeNode[];
+	/**
+	 * Let's you set a custom mapping node => id function.
+	 */
+	// getId?: (node: TreeNode) => number | string;
+	/**
+	 * Displays indent guides
+	 */
+	// indentGuides?: boolean;
+	/**
+	 * Called every time an tree item is clicked.
+	 */
+	// onToggle?: (node: TreeNode) => void;
+	/**
+	 * Lets you customize all aspects of the component.
+	 */
+	// overrides?: DataTreeOverrides;
+	/**
+	 * Renders all tab content for SEO purposes regardless of tab active state.
+	 */
+	// renderAll?: boolean;
+	/**
+	 * Set bold option (0: no bolds, 1: all bold, 2: only parents bold)
+	 */
+	// bold?: number;
+	/**
+	 * Add checkboxes to every Label
+	 */
+	// checkbox?: boolean;
+	/**
+	 * Tray navigation variant
+	 */
+	// trayNavigation?: boolean;
+}
+
+export default DocDataTree;

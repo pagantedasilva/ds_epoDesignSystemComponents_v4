@@ -8,3 +8,32 @@
     font-family: "Material Icons";
     content: 'chevron_right'
 }
+
+.p-paginator-icon.pi.pi-caret-right:before {
+    font-family: "Material Icons";
+    content: 'chevron_right'
+}
+
+.p-paginator-icon.pi.pi-step-backward:before {
+    font-family: "Material Icons";
+    content: 'first_page'
+}
+
+.p-paginator-icon.pi.pi-caret-left:before {
+    font-family: "Material Icons";
+    content: 'chevron_left'
+}
+
+.p-paginator-icon.pi.pi-step-forward:before {
+    font-family: "Material Icons";
+    content: 'last_page'
+}
+
+.p-checkbox-icon.p-c.pi.pi-minus:before {
+    font-family: "Material Icons";
+    content: 'remove'
+}
+.p-treetable-loading-icon.pi-spin.pi.pi-spinner:before {
+    font-family: "Material Icons";
+    content: 'rotate_right'
+}

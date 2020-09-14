@@ -5,7 +5,7 @@ import { withPermissions } from '../../hoc/withPermissions';
 
 export const EpoDataTree = (props: ISmartProps) => {
 	const { ...rest } = props;
-	return <View {...rest} />;
+	return <View ref={props.forwardedRef} {...rest} />;
 };
 
 export const DataTree = withPermissions(EpoDataTree);

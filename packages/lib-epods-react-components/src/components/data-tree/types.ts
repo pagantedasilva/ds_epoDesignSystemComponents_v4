@@ -283,6 +283,10 @@ export interface ISharedExternalProps {
 	 * Callback to invoke when a context menu is clicked.
 	 */
 	onContextMenu?(e: { originalEvent: Event; node: any }): void;
+	/**
+	 *
+	 */
+	forwardedRef?: any;
 } // = DataTreeProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
