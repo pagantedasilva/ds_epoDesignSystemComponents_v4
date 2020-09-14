@@ -14,38 +14,38 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Form/Dropdown', module).add('Multi', () => (
-		<StyletronProvider value={engine}>
-			<FormControl
-				label={() => 'label'}
-				caption={() => 'caption'}
-				positive={boolean('positive', false, 'FormControl')}
-				error={boolean('error', false, 'FormControl')}
-				disabled={boolean('disabled', false, 'FormControl')}
-			>
-				<EpoDropdown
-					options={[
-						{ label: 'BAliceBlue', id: '#F0F8FF' },
-						{ label: 'AntiqueWhite', id: '#FAEBD7' },
-						{ label: 'Aqua', id: '#00FFFF' },
-						{ label: 'Aquamarine', id: '#7FFFD4' },
-						{ label: 'Azure', id: '#F0FFFF' },
-						{ label: 'Beige', id: '#F5F5DC' },
-					]}
-					value={value}
-					onChange={action('dropdown-onChange')}
-					onInputChange={action('dropdown-onInputChange')}
-					onOpen={action('dropdown-onOpen')}
-					onClose={action('dropdown-onClose')}
-					labelKey="label"
-					valueKey="id"
-					searchable={false}
-					clearable={false}
-					multi={true}
-					filterOutSelected={true}
-					closeOnSelect={true}
-					//onChange={({value}) => setValue(value)}
-				/>
-			</FormControl>
-		</StyletronProvider>
-	));
+storiesOf('Form/Dropdown/Examples', module).add('Multi', () => (
+	<StyletronProvider value={engine}>
+		<FormControl
+			label={() => 'label'}
+			caption={() => 'caption'}
+			positive={boolean('positive', false, 'FormControl')}
+			error={boolean('error', false, 'FormControl')}
+			disabled={boolean('disabled', false, 'FormControl')}
+		>
+			<EpoDropdown
+				options={[
+					{ label: 'BAliceBlue', id: '#F0F8FF' },
+					{ label: 'AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+					{ label: 'Azure', id: '#F0FFFF' },
+					{ label: 'Beige', id: '#F5F5DC' },
+				]}
+				value={value}
+				onChange={action('dropdown-onChange')}
+				onInputChange={action('dropdown-onInputChange')}
+				onOpen={action('dropdown-onOpen')}
+				onClose={action('dropdown-onClose')}
+				labelKey="label"
+				valueKey="id"
+				searchable={false}
+				clearable={false}
+				multi={true}
+				filterOutSelected={true}
+				closeOnSelect={true}
+				//onChange={({value}) => setValue(value)}
+			/>
+		</FormControl>
+	</StyletronProvider>
+));

@@ -40,7 +40,7 @@ const content = [
 	},
 ];
 
-storiesOf('Navigation/SideBar', module)
+storiesOf('Navigation/SideBar/Examples', module)
 	.addParameters({
 		info: { disable: false, propTables: [EpoSidebar], inline: true },
 	})

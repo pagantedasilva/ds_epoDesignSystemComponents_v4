@@ -15,22 +15,22 @@ export default {
 const value: any[] = [];
 
 storiesOf('Form/Dropdown/Drupal', module).add('grouped', () => (
-		<StyletronProvider value={engine}>
-			<EpoDropdown
-				preset={'select'}
-				options={{
-					__ungrouped: [],
-					Blueish: [
-						{ label: 'AliceBlue', id: '#F0F8FF' },
-						{ label: 'Aqua', id: '#00FFFF' },
-						{ label: 'Aquamarine', id: '#7FFFD4' },
-					],
-					Whiteish: [
-						{ label: 'AntiqueWhite', id: '#FAEBD7' },
-						{ label: 'Azure', id: '#F0FFFF' },
-						{ label: 'Beige', id: '#F5F5DC' },
-					],
-				}}
-			/>
-		</StyletronProvider>
-	));
+	<StyletronProvider value={engine}>
+		<EpoDropdown
+			preset={'select'}
+			options={{
+				__ungrouped: [],
+				Blueish: [
+					{ label: 'AliceBlue', id: '#F0F8FF' },
+					{ label: 'Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+				],
+				Whiteish: [
+					{ label: 'AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Azure', id: '#F0FFFF' },
+					{ label: 'Beige', id: '#F5F5DC' },
+				],
+			}}
+		/>
+	</StyletronProvider>
+));

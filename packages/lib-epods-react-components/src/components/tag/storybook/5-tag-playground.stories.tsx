@@ -18,7 +18,7 @@ export default {
 
 export const KINDS = ['neutral', 'primary', 'accent', 'positive', 'warning', 'negative'];
 
-storiesOf('Information/Tag', module)
+storiesOf('Information/Tag/Examples', module)
 	.addParameters({
 		info: {
 			propTables: [DocTag],

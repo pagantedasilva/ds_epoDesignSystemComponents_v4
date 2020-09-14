@@ -41,12 +41,12 @@ export const presets = {
 		placeholder: '',
 		itemBefore: {
 			default: (
-				<span style={{ paddingRight: '8px' }}>
+				<span style={{ paddingRight: '8px', display: 'flex' }}>
 					<Icon icon="check" color="transparent" />
 				</span>
 			),
 			selected: (
-				<span style={{ paddingRight: '8px' }}>
+				<span style={{ paddingRight: '8px', display: 'flex' }}>
 					<Icon icon="check" color="var(--epods--color-primary)" />
 				</span>
 			),

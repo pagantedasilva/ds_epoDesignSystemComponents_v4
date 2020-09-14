@@ -29,14 +29,13 @@ const values = [
 // const items = values.map((item, key) => <EpoLink key={Date.now() + '-' + key} {...item}></EpoLink>);
 
 // let expanded = false;
-storiesOf('Navigation/Breadcrumbs', module)
-	.add('Breadcrumb collapsed', () => (
-		<StyletronProvider value={engine}>
-			<EpoBreadcrumbs items={values} collapse>
-				<Link url="#parent" iconBefore="home"></Link>
-			</EpoBreadcrumbs>
-			<br />
-			<br />
-			<EpoBreadcrumbs items={values} collapse></EpoBreadcrumbs>
-		</StyletronProvider>
-	));
+storiesOf('Navigation/Breadcrumbs/Examples', module).add('Breadcrumb collapsed', () => (
+	<StyletronProvider value={engine}>
+		<EpoBreadcrumbs items={values} collapse>
+			<Link url="#parent" iconBefore="home"></Link>
+		</EpoBreadcrumbs>
+		<br />
+		<br />
+		<EpoBreadcrumbs items={values} collapse></EpoBreadcrumbs>
+	</StyletronProvider>
+));

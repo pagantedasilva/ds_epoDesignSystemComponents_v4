@@ -12,7 +12,6 @@ export default {
 	component: DocDropdown,
 };
 
-
 const beforeOptions = {
 	default: (
 		<span style={{ paddingRight: '8px', display: 'flex' }}>
@@ -27,17 +26,17 @@ const beforeOptions = {
 };
 
 storiesOf('Form/Dropdown/Drupal', module).add('custom based on status', () => (
-		<StyletronProvider value={engine}>
-			<EpoDropdown
-				preset={'select'}
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-				itemBefore={beforeOptions}
-			/>
-		</StyletronProvider>
-	));
+	<StyletronProvider value={engine}>
+		<EpoDropdown
+			preset={'select'}
+			options={[
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+			itemBefore={beforeOptions}
+		/>
+	</StyletronProvider>
+));

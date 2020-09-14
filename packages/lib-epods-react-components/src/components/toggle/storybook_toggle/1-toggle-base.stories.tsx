@@ -26,7 +26,7 @@ storiesOf('Form/Toggle', module)
 		};`,
 		},
 	})
-	.add('Toggle base', () => (
+	.add('Toggle info', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '40%' }}>
 				<ToggleExample checkmarkType="toggle" type="yesno" text="Toggle" />

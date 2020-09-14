@@ -25,6 +25,9 @@ export interface ISmartState {}
 export interface ISharedOwnProps {
 	stripped?: boolean;
 	greyHeader?: boolean;
+	columns?: { field: string; header: string }[] | undefined;
+	hideColumns?: 'header' | 'footer';
+	children?: any;
 	// label: string;
 	// items: { label: string; value: string }[];
 	// Custom props shared between smart and dummy

@@ -41,7 +41,7 @@ export const EpoDropdown = (props: ISmartProps & IOpenInterface) => {
 		setSearchText(text);
 		setDirty(true);
 
-		props.preset == 'creatable' && inputHandlerCreatablePreset(params.value);
+		props.preset == 'creatable'; // TODO: add this in a new property && inputHandlerCreatablePreset(params.value);
 
 		if (isValid && onChange) onChange(params);
 	};

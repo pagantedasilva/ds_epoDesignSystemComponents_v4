@@ -15,15 +15,15 @@ export default {
 const value: any[] = [];
 
 storiesOf('Form/Dropdown/Drupal', module).add('FormControl', () => (
-		<StyletronProvider value={engine}>
-			<FormControl
-				label={'label'}
-				caption={() => 'caption'}
-				positive={false}
-				error={false}
-				disabled={false}
-				required={true}
-			>
+	<StyletronProvider value={engine}>
+		<FormControl
+			label={'label'}
+			caption={() => 'caption'}
+			positive={false}
+			error={false}
+			disabled={false}
+			required={true}
+		>
 			<EpoDropdown
 				preset={'select'}
 				options={[
@@ -34,6 +34,6 @@ storiesOf('Form/Dropdown/Drupal', module).add('FormControl', () => (
 					{ label: 'Beige', id: '#F5F5DC' },
 				]}
 			/>
-			</FormControl>
-		</StyletronProvider>
-	));
+		</FormControl>
+	</StyletronProvider>
+));

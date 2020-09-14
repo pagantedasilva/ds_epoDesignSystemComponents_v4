@@ -9,12 +9,9 @@ export default {
 	component: Button,
 };
 
-storiesOf('Basics/Button', module).add('Button themes', () => (
-		<StyletronProvider value={engine}>
-			<Button>Primary</Button>
-			<Button theme="secondary">Secondary</Button>
-			<Button theme="tertiary">Tertiary</Button>
-			<Button theme="minimal">Minimal</Button>
-			<Button theme="bluebrand">bluebrand</Button>
-		</StyletronProvider>
-	));
+storiesOf('Basics/Button/Examples', module).add('Button themes', () => (
+	<StyletronProvider value={engine}>
+		<Button>Primary</Button> <Button theme="secondary">Secondary</Button> <Button theme="tertiary">Tertiary</Button>{' '}
+		<Button theme="minimal">Minimal</Button> <Button theme="bluebrand">bluebrand</Button>
+	</StyletronProvider>
+));

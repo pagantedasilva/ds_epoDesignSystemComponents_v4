@@ -13,7 +13,7 @@ export default {
 
 const variants = Object.keys(VARIANT) as (keyof VARIANT)[];
 
-storiesOf('Information/Tag', module)
+storiesOf('Information/Tag/Examples', module)
 	.addParameters({
 		info: {
 			source: false,

@@ -11,7 +11,7 @@ export default {
 	title: 'Feedback',
 };
 
-storiesOf('Overlays/Feedback', module)
+storiesOf('Overlays/Feedback/Examples', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocFeedback], inline: true },
 	})

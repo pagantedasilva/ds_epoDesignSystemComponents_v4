@@ -11,7 +11,7 @@ export default {
 	title: 'Tooltip',
 };
 
-storiesOf('Overlays/Tooltip', module)
+storiesOf('Overlays/Tooltip/Examples', module)
 	.addParameters({
 		info: { disable: false, propTables: [EpoButton], inline: true },
 	})

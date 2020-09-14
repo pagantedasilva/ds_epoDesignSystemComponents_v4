@@ -63,14 +63,10 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView', module)
-	.addParameters({
-		info: { disable: false, propTables: [TreeView], inline: false },
-	})
-	.add('TreeView Right Label', () => (
-		<StyletronProvider value={engine}>
-			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={data} indentGuides />
-			</div>
-		</StyletronProvider>
-	));
+storiesOf('Navigation/TreeView/Examples', module).add('TreeView Right Label', () => (
+	<StyletronProvider value={engine}>
+		<div style={{ maxWidth: '400px' }}>
+			<TreeView initialData={data} indentGuides />
+		</div>
+	</StyletronProvider>
+));

@@ -41,14 +41,10 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView', module)
-	.addParameters({
-		info: { disable: false, propTables: [TreeView], inline: false },
-	})
-	.add('TreeView Expanded', () => (
-		<StyletronProvider value={engine}>
-			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={data} />
-			</div>
-		</StyletronProvider>
-	));
+storiesOf('Navigation/TreeView/Examples', module).add('TreeView Expanded', () => (
+	<StyletronProvider value={engine}>
+		<div style={{ maxWidth: '400px' }}>
+			<TreeView initialData={data} />
+		</div>
+	</StyletronProvider>
+));

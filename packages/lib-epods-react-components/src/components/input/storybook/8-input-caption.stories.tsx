@@ -10,7 +10,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input', module).add('Input with FormControl', () => (
+storiesOf('Form/Input/Examples', module).add('Input with FormControl', () => (
 	<StyletronProvider value={engine}>
 		<FormControl
 			label={'label'}
@@ -20,11 +20,7 @@ storiesOf('Form/Input', module).add('Input with FormControl', () => (
 			disabled={false}
 			required={true}
 		>
-			<EpoTextField
-				
-				placeholder="Placeholder"
-				iconAfter="search"
-			/>
+			<EpoTextField placeholder="Placeholder" iconAfter="search" />
 		</FormControl>
 	</StyletronProvider>
 ));

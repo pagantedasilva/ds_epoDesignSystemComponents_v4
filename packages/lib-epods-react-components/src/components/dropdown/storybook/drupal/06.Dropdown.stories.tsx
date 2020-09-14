@@ -15,32 +15,32 @@ export default {
 const value: any[] = [];
 
 storiesOf('Form/Dropdown/Drupal', module).add('custom icons', () => (
-		<StyletronProvider value={engine}>
-			<EpoDropdown
-				preset={'creatable'}
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-				icon="chat"
-				openOnClick={false}
-			/>
+	<StyletronProvider value={engine}>
+		<EpoDropdown
+			preset={'creatable'}
+			options={[
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+			icon="chat"
+			openOnClick={false}
+		/>
 
 		<hr />
 
-			<EpoDropdown
-				preset={'creatable'}
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-				iconButton="chat"
-			/>
-		</StyletronProvider>
-	));
+		<EpoDropdown
+			preset={'creatable'}
+			options={[
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+			iconButton="chat"
+		/>
+	</StyletronProvider>
+));

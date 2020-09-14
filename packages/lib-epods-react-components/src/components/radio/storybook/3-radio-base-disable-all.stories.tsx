@@ -21,32 +21,28 @@ const radioHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Form/Radio', module)
-	.addParameters({
-		info: { disable: false, propTables: [RadioGroup], inline: false },
-	})
-	.add('RadioGroup disable all', () => (
-		<StyletronProvider value={engine}>
-			<State store={store}>
-				{(state: any) => {
-					return (
-						<RadioGroup
-							label="Label:"
-							name="option"
-							value={state.value}
-							onChange={radioHandler}
-							allowed={boolean('allowed', true)}
-							displayMode={number('mode', 0)}
-							denied={<Icon icon="warning" />}
-							disabled={true}
-							items={[
-								{ label: 'label 001', value: '1', description: 'Description' },
-								{ label: 'label 002', value: '2', disabled: true },
-								{ label: 'label 003', value: '3' },
-							]}
-						></RadioGroup>
-					);
-				}}
-			</State>
-		</StyletronProvider>
-	));
+storiesOf('Form/Radio/Examples', module).add('RadioGroup disable all', () => (
+	<StyletronProvider value={engine}>
+		<State store={store}>
+			{(state: any) => {
+				return (
+					<RadioGroup
+						label="Label:"
+						name="option"
+						value={state.value}
+						onChange={radioHandler}
+						allowed={boolean('allowed', true)}
+						displayMode={number('mode', 0)}
+						denied={<Icon icon="warning" />}
+						disabled={true}
+						items={[
+							{ label: 'label 001', value: '1', description: 'Description' },
+							{ label: 'label 002', value: '2', disabled: true },
+							{ label: 'label 003', value: '3' },
+						]}
+					></RadioGroup>
+				);
+			}}
+		</State>
+	</StyletronProvider>
+));

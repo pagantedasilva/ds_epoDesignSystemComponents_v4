@@ -25,26 +25,26 @@ const beforeOptions = (color: string) => {
 };
 
 storiesOf('Form/Dropdown/Drupal', module).add('custom based on option info', () => (
-		<StyletronProvider value={engine}>
-			<EpoDropdown
-				preset={'select'}
-				itemBefore={true}				
-				options={[
-					{
-						label: 'BAliceBlue',
-						id: '#F0F8FF',
-						before: <span style={beforeOptions('#F0F8FF')}></span>,
-					},
-					{
-						label: 'AntiqueWhite',
-						id: '#FAEBD7',
-						before: <span style={beforeOptions('#FAEBD7')}></span>,
-					},
-					{ label: 'Aqua', id: '#00FFFF', before: <span style={beforeOptions('#00FFFF')}></span> },
-					{ label: 'Aquamarine', id: '#7FFFD4', before: <span style={beforeOptions('#7FFFD4')}></span> },
-					{ label: 'Azure', id: '#F0FFFF', before: <span style={beforeOptions('#F0FFFF')}></span> },
-					{ label: 'Beige', id: '#F5F5DC', before: <span style={beforeOptions('#F5F5DC')}></span> },
-				]}
-			/>
-		</StyletronProvider>
-	));
+	<StyletronProvider value={engine}>
+		<EpoDropdown
+			preset={'select'}
+			itemBefore={true}
+			options={[
+				{
+					label: 'BAliceBlue',
+					id: '#F0F8FF',
+					before: <span style={beforeOptions('#F0F8FF')}></span>,
+				},
+				{
+					label: 'AntiqueWhite',
+					id: '#FAEBD7',
+					before: <span style={beforeOptions('#FAEBD7')}></span>,
+				},
+				{ label: 'Aqua', id: '#00FFFF', before: <span style={beforeOptions('#00FFFF')}></span> },
+				{ label: 'Aquamarine', id: '#7FFFD4', before: <span style={beforeOptions('#7FFFD4')}></span> },
+				{ label: 'Azure', id: '#F0FFFF', before: <span style={beforeOptions('#F0FFFF')}></span> },
+				{ label: 'Beige', id: '#F5F5DC', before: <span style={beforeOptions('#F5F5DC')}></span> },
+			]}
+		/>
+	</StyletronProvider>
+));

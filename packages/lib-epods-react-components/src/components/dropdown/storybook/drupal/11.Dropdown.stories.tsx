@@ -25,41 +25,41 @@ const beforeOptions = (color: string) => {
 };
 
 storiesOf('Form/Dropdown/Drupal', module).add('status', () => (
-		<StyletronProvider value={engine}>
-			<EpoDropdown
-				preset={'select'}
-				positive={true}
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-			/>
-			<br />
-			<EpoDropdown
-				preset={'select'}
-				error={true}
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-			/>
-			<br />
-			<EpoDropdown
-				preset={'select'}
-				disabled
-				options={[
-					{ label: 'AntiqueWhite', id: '#FAEBD7' },
-					{ label: 'Aqua', id: '#00FFFF' },
-					{ label: 'Aquamarine', id: '#7FFFD4' },
-					{ label: 'Azure', id: '#F0FFFF' },
-					{ label: 'Beige', id: '#F5F5DC' },
-				]}
-			/>
-		</StyletronProvider>
-	));
+	<StyletronProvider value={engine}>
+		<EpoDropdown
+			preset={'select'}
+			positive={true}
+			options={[
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+		/>
+		<br />
+		<EpoDropdown
+			preset={'select'}
+			error={true}
+			options={[
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+		/>
+		<br />
+		<EpoDropdown
+			preset={'select'}
+			disabled
+			options={[
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+		/>
+	</StyletronProvider>
+));

@@ -1,7 +1,6 @@
 import { styled } from 'styletron-react';
 import { Theme } from '../../themes/epo/index';
 
-
 export const LabelRequiredDotError = styled('span', {
 	width: '1em',
 	textAlign: 'center',
@@ -19,5 +18,5 @@ export const LabelRequiredDot = styled('span', {
 export const LabelBase = {
 	fontFamily: Theme.typography.fontBaseP.fontFamily,
 	fontSize: Theme.typography.fontBaseP.fontSize,
-	lineHeight: Theme.typography.fontBaseP.lineHeight 
+	lineHeight: Theme.typography.fontBaseP.lineHeight,
 };

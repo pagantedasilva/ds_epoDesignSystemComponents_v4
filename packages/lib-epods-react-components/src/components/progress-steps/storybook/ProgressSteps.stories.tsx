@@ -10,17 +10,7 @@ export default {
 	title: 'ProgressSteps',
 };
 
-<<<<<<< HEAD
 storiesOf('Navigation/ProgressSteps', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocProgressSteps,DocStep],
-		inline: true,
-		source: false,
-		text: `
-=======
-storiesOf('ProgressSteps', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -28,7 +18,6 @@ storiesOf('ProgressSteps', module)
 			inline: true,
 			source: false,
 			text: `
->>>>>>> 6d726e43b1a4a6827fc84f1189a1c71ab5c62da5
 		export const ProgressSteps = () => {
 			// Progress Steps
 			const [currentB, setCurrentB] = React.useState(0);

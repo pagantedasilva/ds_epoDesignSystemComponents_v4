@@ -10,12 +10,7 @@ export default {
 	title: 'Input',
 };
 
-<<<<<<< HEAD
-
-storiesOf('Form/Input', module)
-=======
-storiesOf('Input', module)
->>>>>>> 6d726e43b1a4a6827fc84f1189a1c71ab5c62da5
+storiesOf('Form/Input/Examples', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocInput], inline: true },
 	})

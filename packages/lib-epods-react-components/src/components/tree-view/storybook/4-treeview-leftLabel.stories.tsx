@@ -65,14 +65,10 @@ const data = [
 	},
 ];
 
-storiesOf('TreeView', module)
-	.addParameters({
-		info: { disable: false, propTables: [TreeView], inline: false },
-	})
-	.add('TreeView Left Label', () => (
-		<StyletronProvider value={engine}>
-			<div style={{ maxWidth: '400px' }}>
-				<TreeView initialData={data} />
-			</div>
-		</StyletronProvider>
-	));
+storiesOf('Navigation/TreeView/Examples', module).add('TreeView Left Label', () => (
+	<StyletronProvider value={engine}>
+		<div style={{ maxWidth: '400px' }}>
+			<TreeView initialData={data} />
+		</div>
+	</StyletronProvider>
+));

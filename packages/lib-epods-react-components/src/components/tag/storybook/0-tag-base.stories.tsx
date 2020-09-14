@@ -12,17 +12,7 @@ export default {
 	title: 'Tag',
 };
 
-<<<<<<< HEAD
 storiesOf('Information/Tag', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocTag],
-		inline: true,
-		source: false,
-		text: `
-=======
-storiesOf('Tag', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -30,7 +20,6 @@ storiesOf('Tag', module)
 			inline: true,
 			source: false,
 			text: `
->>>>>>> 6d726e43b1a4a6827fc84f1189a1c71ab5c62da5
 	export const Demo = () => {
 		return (		
 			<Tag>default</Tag>

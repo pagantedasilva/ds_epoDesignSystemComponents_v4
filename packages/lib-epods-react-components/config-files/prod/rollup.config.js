@@ -42,9 +42,10 @@ export default {
 				// of a module in node_modules
 				// 'react-is': ['isValidElementType'],
 				'../../node_modules/primereact/column.js': ['Column'],
+				'../../node_modules/primereact/columngroup.js': ['ColumnGroup'],
+				'../../node_modules/primereact/row.js': ['Row'],
 				'../../node_modules/primereact/treetable.js': ['TreeTable'],
 				'../../node_modules/primereact/datatable.js': ['DataTable'],
-				'../../node_modules/primereact/column.js': ['Column'],
 				'../../node_modules/react-is/index.js': ['isValidElementType'],
 				'../../node_modules/prop-types/index.js': [
 					'array',

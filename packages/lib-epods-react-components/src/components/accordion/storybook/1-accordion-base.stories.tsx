@@ -12,15 +12,14 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Experimental/Accordion', module)
-	.add('Accordion base', () => (
-		<StyletronProvider value={engine}>
-			<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
-				<Accordion onChange={({ expanded }: any) => console.log(expanded)}>
-					<Panel title="Panel 1">Content 1</Panel>
-					<Panel title="Panel 2">Content 2</Panel>
-					<Panel title="Panel 3">Content 3</Panel>
-				</Accordion>
-			</div>
-		</StyletronProvider>
-	));
+storiesOf('Experimental/Accordion/Examples', module).add('Accordion base', () => (
+	<StyletronProvider value={engine}>
+		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
+			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>
+				<Panel title="Panel 1">Content 1</Panel>
+				<Panel title="Panel 2">Content 2</Panel>
+				<Panel title="Panel 3">Content 3</Panel>
+			</Accordion>
+		</div>
+	</StyletronProvider>
+));

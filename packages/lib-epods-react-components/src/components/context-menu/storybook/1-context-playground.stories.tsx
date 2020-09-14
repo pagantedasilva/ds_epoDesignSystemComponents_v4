@@ -9,17 +9,7 @@ export default {
 
 // const renderContextMenus = icons.map((item, key) => <EpoContextMenu key={Date.now() + '-' + key} icon={item}></EpoContextMenu>);
 
-<<<<<<< HEAD:packages/lib-epods-react-components/src/components/context-menu/storybook/1-context-playground.stories.tsx
 storiesOf('Experimental/ContextMenu', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocContext],
-		inline: true,
-		source: false,
-		text: `
-=======
-storiesOf('ContextMenu', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -27,7 +17,6 @@ storiesOf('ContextMenu', module)
 			inline: true,
 			source: false,
 			text: `
->>>>>>> 6d726e43b1a4a6827fc84f1189a1c71ab5c62da5:packages/lib-epods-react-components/src/components/context-menu/storybook/1-context-playground.sto_ries.tsx
 		export const Demo = () => {
 			const items = [
 				{

@@ -5,17 +5,10 @@ import { IDummyProps, ISmartState } from './types';
 import { Theme } from '../../themes/epo/index';
 
 const View = (props: IDummyProps) => {
+	const { overrides, ...rest } = props;
 	return (
 		<ThemeProvider theme={Theme}>
-			<FileUploader
-				onCancel={props.onCancel}
-				onRetry={props.onRetry}
-				onDrop={props.onDrop}
-				// progressAmount is a number from 0 - 100 which indicates the percent of file transfer completed
-				progressAmount={props.progressAmount}
-				progressMessage={props.progressAmount ? `Uploading... ${props.progressAmount}% of 100%` : ''}
-				errorMessage={props.errorMessage}
-			/>
+			<FileUploader {...rest} />
 		</ThemeProvider>
 	);
 };

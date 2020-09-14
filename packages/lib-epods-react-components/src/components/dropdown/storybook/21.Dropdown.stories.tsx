@@ -9,59 +9,59 @@ import { FormControl } from 'components/index';
 import { SIZE } from 'components/dropdown/types';
 
 export default {
-	title: 'Playground/Form/Dropdown',
+	title: 'Playground/Form/Dropdown/Examples',
 	component: DocDropdown,
 };
 
 const value: any[] = [];
 
-storiesOf('Form/Dropdown', module).add('Dropdown sizes', () => (
-		<StyletronProvider value={engine}>
-			<EpoDropdown
-				size={SIZE.compact}
-				options={[
-					{ id: 'AliceBlue', color: '#F0F8FF' },
-					{ id: 'AntiqueWhite', color: '#FAEBD7' },
-					{ id: 'Aqua', color: '#00FFFF' },
-					{ id: 'Aquamarine', color: '#7FFFD4' },
-					{ id: 'Azure', color: '#F0FFFF' },
-					{ id: 'Beige', color: '#F5F5DC' },
-				]}
-				labelKey="id"
-				valueKey="color"
-				searchable={false}
-				clearable={false}
-			/>
-			<br />
-			<EpoDropdown
-				options={[
-					{ id: 'AliceBlue', color: '#F0F8FF' },
-					{ id: 'AntiqueWhite', color: '#FAEBD7' },
-					{ id: 'Aqua', color: '#00FFFF' },
-					{ id: 'Aquamarine', color: '#7FFFD4' },
-					{ id: 'Azure', color: '#F0FFFF' },
-					{ id: 'Beige', color: '#F5F5DC' },
-				]}
-				labelKey="id"
-				valueKey="color"
-				searchable={false}
-				clearable={false}
-			/>
-			<br />
-			<EpoDropdown
-				size={SIZE.large}
-				options={[
-					{ id: 'AliceBlue', color: '#F0F8FF' },
-					{ id: 'AntiqueWhite', color: '#FAEBD7' },
-					{ id: 'Aqua', color: '#00FFFF' },
-					{ id: 'Aquamarine', color: '#7FFFD4' },
-					{ id: 'Azure', color: '#F0FFFF' },
-					{ id: 'Beige', color: '#F5F5DC' },
-				]}
-				labelKey="id"
-				valueKey="color"
-				searchable={false}
-				clearable={false}
-			/>
-		</StyletronProvider>
-	));
+storiesOf('Form/Dropdown/Examples', module).add('Dropdown sizes', () => (
+	<StyletronProvider value={engine}>
+		<EpoDropdown
+			size={SIZE.compact}
+			options={[
+				{ id: 'AliceBlue', color: '#F0F8FF' },
+				{ id: 'AntiqueWhite', color: '#FAEBD7' },
+				{ id: 'Aqua', color: '#00FFFF' },
+				{ id: 'Aquamarine', color: '#7FFFD4' },
+				{ id: 'Azure', color: '#F0FFFF' },
+				{ id: 'Beige', color: '#F5F5DC' },
+			]}
+			labelKey="id"
+			valueKey="color"
+			searchable={false}
+			clearable={false}
+		/>
+		<br />
+		<EpoDropdown
+			options={[
+				{ id: 'AliceBlue', color: '#F0F8FF' },
+				{ id: 'AntiqueWhite', color: '#FAEBD7' },
+				{ id: 'Aqua', color: '#00FFFF' },
+				{ id: 'Aquamarine', color: '#7FFFD4' },
+				{ id: 'Azure', color: '#F0FFFF' },
+				{ id: 'Beige', color: '#F5F5DC' },
+			]}
+			labelKey="id"
+			valueKey="color"
+			searchable={false}
+			clearable={false}
+		/>
+		<br />
+		<EpoDropdown
+			size={SIZE.large}
+			options={[
+				{ id: 'AliceBlue', color: '#F0F8FF' },
+				{ id: 'AntiqueWhite', color: '#FAEBD7' },
+				{ id: 'Aqua', color: '#00FFFF' },
+				{ id: 'Aquamarine', color: '#7FFFD4' },
+				{ id: 'Azure', color: '#F0FFFF' },
+				{ id: 'Beige', color: '#F5F5DC' },
+			]}
+			labelKey="id"
+			valueKey="color"
+			searchable={false}
+			clearable={false}
+		/>
+	</StyletronProvider>
+));

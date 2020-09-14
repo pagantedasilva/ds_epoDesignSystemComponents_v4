@@ -10,19 +10,18 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion', module)
-	.add('Tabs Motion default active tab', () => (
-		<StyletronProvider value={engine}>
-			<Tabs initTab={2}>
-				<Tab title="001">Content 1</Tab>
-				<Tab title="002">Content 2</Tab>
-				<Tab title="003">Content 3</Tab>
-				<Tab title="004">Content 4</Tab>
-			</Tabs>
-			<br />
-			<br />
-			<br />
-			<h2>Props:</h2>
-			&lt;Tabs initTab=2 /&gt;
-		</StyletronProvider>
-	));
+storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion default active tab', () => (
+	<StyletronProvider value={engine}>
+		<Tabs initTab={2}>
+			<Tab title="001">Content 1</Tab>
+			<Tab title="002">Content 2</Tab>
+			<Tab title="003">Content 3</Tab>
+			<Tab title="004">Content 4</Tab>
+		</Tabs>
+		<br />
+		<br />
+		<br />
+		<h2>Props:</h2>
+		&lt;Tabs initTab=2 /&gt;
+	</StyletronProvider>
+));

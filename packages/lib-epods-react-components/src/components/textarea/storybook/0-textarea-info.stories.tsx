@@ -55,12 +55,12 @@ storiesOf('Form/Textarea', module)
 				aria-label="string"
 				aria-labelledby="string"
 				aria-describedby="string"
-				onBlur={(e:any) => console.info("onBlur: ", e)}
-				onChange={(e:any) => console.info("onChange: ", e)}
-				onKeyDown={(e:any) => console.info("onKeyDown: ", e)}
-				onKeyPress={(e:any) => console.info("onKeyPress: ", e)}
-				onKeyUp={(e:any) => console.info("onKeyUp: ", e)}
-				onFocus={(e:any) => console.info("onFocus: ", e)}
+				onBlur={(e: any) => console.info('onBlur: ', e)}
+				onChange={(e: any) => console.info('onChange: ', e)}
+				onKeyDown={(e: any) => console.info('onKeyDown: ', e)}
+				onKeyPress={(e: any) => console.info('onKeyPress: ', e)}
+				onKeyUp={(e: any) => console.info('onKeyUp: ', e)}
+				onFocus={(e: any) => console.info('onFocus: ', e)}
 			/>
 		</StyletronProvider>
 	));

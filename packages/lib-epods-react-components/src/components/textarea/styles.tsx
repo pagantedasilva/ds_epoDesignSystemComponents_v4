@@ -21,6 +21,17 @@ export const textareaBaseStyle = (_props: any) => {
 	};
 };
 
+export const textareaBaseFontStyle = () => {
+	return {
+		fontFamily: 'var(--epods--font-secondary)',
+		fontSize: 'var(--epods--font-size-p)',
+		fontWeight: 'normal' as 'normal',
+		lineHeight: 'var(--epods--line-height-p)',
+		fontColor: 'var(--epods--color-progress-steps)',
+		color: 'var(--epods--color-progress-steps)',
+	};
+};
+
 export const textareaSizes = (props: any) => {
 	if (!props.iconAfter && !props.iconBefore) {
 		return props.size === 'compact'

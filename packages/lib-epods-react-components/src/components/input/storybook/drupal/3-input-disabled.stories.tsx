@@ -10,12 +10,12 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Drupal/Input', module).add('Input variants', () => (
+storiesOf('Form/Input/Drupal', module).add('Input variants', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField  placeholder="Placeholder" label="Input label" disabled={true} />
+		<EpoTextField placeholder="Placeholder" label="Input label" disabled={true} />
 		<br />
-		<EpoTextField  placeholder="Placeholder" label="Input label" positive={true} />
+		<EpoTextField placeholder="Placeholder" label="Input label" positive={true} />
 		<br />
-		<EpoTextField  placeholder="Placeholder" label="Input label" error={true} />
+		<EpoTextField placeholder="Placeholder" label="Input label" error={true} />
 	</StyletronProvider>
 ));

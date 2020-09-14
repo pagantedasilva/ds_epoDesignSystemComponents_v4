@@ -35,7 +35,7 @@ const content = [
 	},
 ];
 
-storiesOf('Navigation/SideBar', module).add('SideBar Align Items', () => (
+storiesOf('Navigation/SideBar/Examples', module).add('SideBar Align Items', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 			<EpoSidebar

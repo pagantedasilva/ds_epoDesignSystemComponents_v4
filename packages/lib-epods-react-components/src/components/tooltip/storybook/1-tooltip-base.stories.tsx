@@ -11,17 +11,7 @@ export default {
 	title: 'Tooltip',
 };
 
-<<<<<<< HEAD
 storiesOf('Overlays/Tooltip', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [StatefulTooltip],
-		inline: true,
-		source: false,
-		text: `
-=======
-storiesOf('Tooltip', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -29,7 +19,6 @@ storiesOf('Tooltip', module)
 			inline: true,
 			source: false,
 			text: `
->>>>>>> 6d726e43b1a4a6827fc84f1189a1c71ab5c62da5
 	export const Demo = () => {
 		return (			
 			<Tooltip content="Tooltips display short messages." position="right">

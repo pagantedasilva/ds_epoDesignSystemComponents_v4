@@ -9,7 +9,7 @@ export default {
 	title: 'Feedback',
 };
 
-storiesOf('Overlays/Feedback', module).add('Feedback with link', () => (
+storiesOf('Overlays/Feedback/Examples', module).add('Feedback with link', () => (
 	<StyletronProvider value={engine}>
 		{/* {renderFeedbacks} */}
 		<EpoFeedback

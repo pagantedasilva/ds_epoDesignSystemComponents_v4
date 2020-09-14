@@ -10,8 +10,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Drupal/Input', module)
-.add('Input Base', () => (
+storiesOf('Form/Input/Drupal', module).add('Input Base', () => (
 	<StyletronProvider value={engine}>
 		<Demo />
 	</StyletronProvider>

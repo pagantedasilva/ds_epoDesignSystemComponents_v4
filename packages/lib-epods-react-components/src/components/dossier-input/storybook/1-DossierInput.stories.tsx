@@ -167,7 +167,7 @@ const DInput = (props: any & { notify: any }) => {
 	);
 };
 
-storiesOf('Search/Dossier input', module)
+storiesOf('Search/DossierInput', module)
 	.addParameters({
 		info: { disable: true, inline: true, component: DInput, propTables: [DocDossierInput] },
 	})

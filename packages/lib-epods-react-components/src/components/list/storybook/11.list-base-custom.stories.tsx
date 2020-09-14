@@ -19,7 +19,7 @@ const ITEMS = Array.from({ length: 10 }, () => ({
 	icon: Search,
 }));
 
-storiesOf('Experimental/List', module).add('List base custom', () => (
+storiesOf('Experimental/List/Examples', module).add('List base custom', () => (
 	<StyletronProvider value={engine}>
 		<h3>(Work in progress)</h3>
 		<EpoList

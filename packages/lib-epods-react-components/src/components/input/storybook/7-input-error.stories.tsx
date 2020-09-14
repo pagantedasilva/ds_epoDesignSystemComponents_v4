@@ -10,7 +10,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input', module).add('Input with Error', () => (
+storiesOf('Form/Input/Examples', module).add('Input with Error', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<EpoTextField
