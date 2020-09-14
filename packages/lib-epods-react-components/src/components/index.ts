@@ -50,3 +50,5 @@ export * from './form-control';
 export * from './tree-view/index';
 
 export { Column } from 'primereact/column';
+export { ColumnGroup } from 'primereact/columngroup';
+export { Row } from 'primereact/row';

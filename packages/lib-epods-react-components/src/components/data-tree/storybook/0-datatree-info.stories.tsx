@@ -1,10 +1,12 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { DataTree, EpoDataTree } from '../..';
+import { DataTree } from '../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-table-' });
-import { TreeTableDemo } from './story-components';
+import DocDataTree from '../doc';
+import { Demo } from './story-components';
+
+export const engine = new Styletron({ prefix: 'epo-datatree-' });
 
 export default {
 	title: 'DataTree',
@@ -15,7 +17,7 @@ storiesOf('DataTree', module)
 	.addParameters({
 		info: {
 			disable: false,
-			propTables: [EpoDataTree],
+			propTables: [DocDataTree],
 			inline: true,
 			source: false,
 			text: `
@@ -61,8 +63,8 @@ storiesOf('DataTree', module)
 		};`,
 		},
 	})
-	.add('DataTree base', () => (
+	.add('DataTree info', () => (
 		<StyletronProvider value={engine}>
-			<TreeTableDemo />
+			<Demo />
 		</StyletronProvider>
 	));
