@@ -48,6 +48,7 @@ export * from './list/index';
 export * from './item/doc';
 export * from './form-control';
 export * from './tree-view/index';
+export * from './context-menu/index';
 
 export { Column } from 'primereact/column';
 export { ColumnGroup } from 'primereact/columngroup';

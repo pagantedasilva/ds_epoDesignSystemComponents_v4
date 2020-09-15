@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { DataTree, Column, Input, Dropdown } from '../../..';
+import { DataTree, Column } from '../../..';
 import { engine } from './0-datatree-info.stories';
 
 export default {

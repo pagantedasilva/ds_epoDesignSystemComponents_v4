@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { DocFormControl } from '../doc';
-import {FormControl} from '..';
+import { FormControl } from '..';
 import { Input } from 'components/input';
 export const engine = new Styletron({ prefix: 'epo-fcontrol-' });
 
@@ -12,13 +12,13 @@ export default {
 };
 
 storiesOf('Form control', module)
-.addParameters({
-	info: {
-		disable: false,
-		propTables: [DocFormControl],
-		inline: true,
-		source: false,
-		text: `
+	.addParameters({
+		info: {
+			disable: false,
+			propTables: [DocFormControl],
+			inline: true,
+			source: false,
+			text: `
 		export const Demo = () => {
 			const [value, setValue] = useState('Init value');
 		
@@ -32,16 +32,12 @@ storiesOf('Form control', module)
 				</FormControl>
 			);
 		};`,
-	},
-})
-.add('Form-control info', () => (
-	<StyletronProvider value={engine}>
-		<FormControl
-			label={"label"}
-			caption={() => "caption"}
-			required
-		>
-			<Input />
-		</FormControl>
-	</StyletronProvider>
-));
+		},
+	})
+	.add('Form-control info', () => (
+		<StyletronProvider value={engine}>
+			<FormControl label={'label'} caption={() => 'caption'} required>
+				<Input />
+			</FormControl>
+		</StyletronProvider>
+	));
