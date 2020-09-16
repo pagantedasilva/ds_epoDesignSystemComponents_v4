@@ -23,11 +23,7 @@ const dataCars = [
 ];
 
 export const DataTableSelectionDemo = () => {
-	const [selectedCar1, setSelectedCar1] = useState(null);
-	const [selectedCar2, setSelectedCar2] = useState(null);
 	const [selectedCars1, setSelectedCars1] = useState(null);
-	const [selectedCars2, setSelectedCars2] = useState(null);
-	const [selectedCars3, setSelectedCars3] = useState(null);
 
 	const displaySelection = (data: any) => {
 		if (!data || data.length === 0) {
@@ -64,13 +60,6 @@ export const DataTableSelectionDemo = () => {
 				<Column field="brand" header="Brand" />
 				<Column field="color" header="Color" />
 			</DataTable>
-			<br />
-			<h2>Multiple Selection</h2>
-			<p>
-				In multiple mode, selection binding should be an array. For touch enabled devices, selection is managed
-				by tapping and for other devices metakey or shiftkey are required. Setting metaKeySelection property as
-				false enables multiple selection without meta key.
-			</p>
 		</div>
 	);
 };

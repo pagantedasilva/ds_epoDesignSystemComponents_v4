@@ -8,7 +8,8 @@ body .p-datatable .p-datatable-footer {
 }
 body .p-datatable .p-datatable-header {
   border-bottom: 0 none;
-  font-weight: 700;
+  font-weight: 100;
+  font-family: var(--epods--font-secondary-bold);
   -moz-border-radius-topleft: var(--epods--border-radius);
   -webkit-border-top-left-radius: var(--epods--border-radius);
   border-top-left-radius: var(--epods--border-radius);
@@ -18,7 +19,8 @@ body .p-datatable .p-datatable-header {
 }
 body .p-datatable .p-datatable-footer {
   border-top: 0 none;
-  font-weight: 700;
+  font-weight: 100;
+  font-family: var(--epods--font-secondary-bold);
   -moz-border-radius-bottomleft: var(--epods--border-radius);
   -webkit-border-bottom-left-radius: var(--epods--border-radius);
   border-bottom-left-radius: var(--epods--border-radius);
@@ -29,7 +31,8 @@ body .p-datatable .p-datatable-footer {
 body .p-datatable .p-datatable-thead > tr > th {
   padding: var(--epods--space-inset-base-s) var(--epods--space-inset-base-s);
   border: 1px solid var(--epods--border-color);
-  font-weight: 700;
+  font-weight: 100;
+  font-family: var(--epods--font-secondary-bold);
   color: var(--epods--color-brand-grey);
   /* background-color: var(--epods--color-tag-light); */
   text-align: left;
@@ -42,7 +45,8 @@ body .epods-datatable-gray .p-datatable .p-datatable-thead > tr > th {
 body .p-datatable .p-datatable-tfoot > tr > td {
   padding: var(--epods--space-inset-base-xs) var(--epods--space-inset-base-s);
   border: 1px solid var(--epods--border-color);
-  font-weight: 700;
+  font-weight: 100;
+  font-family: var(--epods--font-secondary-bold);
   color: var(--epods--color-brand-grey);
   /*background-color: var(--epods--color-light-grey);*/
   text-align: left;
@@ -92,8 +96,8 @@ body .p-datatable .p-sortable-column.p-highlight .p-sortable-column-icon {
   color: var(--epods--color-primary);
 }
 body .p-datatable .p-editable-column input {
-  font-size: 14px;
-  font-family: "Open Sans", "Helvetica Neue", sans-serif;
+  //font-size: 14px;
+  //font-family: "Open Sans", "Helvetica Neue", sans-serif;
 }
 body .p-datatable .p-row-editor-init {
   -moz-transition: background-color 0.2s, box-shadow 0.2s;

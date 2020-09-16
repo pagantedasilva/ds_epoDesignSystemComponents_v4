@@ -119,7 +119,7 @@ const data = [
 	},
 ];
 
-storiesOf('DataTree', module)
+storiesOf('Information/DataTree/Examples', module)
 	.addParameters({
 		info: { disable: false, propTables: [DataTree], inline: false },
 	})

@@ -23,11 +23,7 @@ const dataCars = [
 ];
 
 export const DataTableSelectionDemo = () => {
-	const [selectedCar1, setSelectedCar1] = useState(null);
-	const [selectedCar2, setSelectedCar2] = useState(null);
-	const [selectedCars1, setSelectedCars1] = useState(null);
 	const [selectedCars2, setSelectedCars2] = useState(null);
-	const [selectedCars3, setSelectedCars3] = useState(null);
 
 	const displaySelection = (data: any) => {
 		if (!data || data.length === 0) {

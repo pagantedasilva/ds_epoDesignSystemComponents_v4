@@ -683,3 +683,12 @@ input.p-dropdown-label  {
     background-color: rgba(0, 0, 0, 0.03); }
   .p-input-filled .p-dropdown:not(.p-disabled).p-focus {
     background-color: rgba(0, 0, 0, 0.03); }
+
+
+    /***************** EXPAND ROW BUTTON ******************/
+    body .p-datatable .p-datatable-tbody > tr > td .p-row-toggler {
+      height: 20px;
+      width: 30px;
+      border-radius: 4px;
+      display: inline-flex;
+    }    

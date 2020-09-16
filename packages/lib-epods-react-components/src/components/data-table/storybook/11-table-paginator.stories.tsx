@@ -16,7 +16,7 @@ const DataTableHideDemo = (props: any) => {
 
 	useEffect(() => {
 		setProducts(props.value);
-	}, []); // eslint-disable-line react-hooks/exhaustive-deps
+	}, []);
 
 	const paginatorLeft = (
 		<>

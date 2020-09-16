@@ -13,11 +13,10 @@ export default {
 
 const DataTableHideDemo = (props: any) => {
 	const [cars, setCars] = useState([]);
-	const [expandedRowGroups, setexpandedRowGroups] = useState([]);
 
 	useEffect(() => {
 		setCars(props.value);
-	}, []); // eslint-disable-line react-hooks/exhaustive-deps
+	}, []);
 
 	const headerTemplate = (data: any) => {
 		return (
@@ -53,33 +52,6 @@ const DataTableHideDemo = (props: any) => {
 		);
 	};
 
-	const representativeBodyTemplate = (data: any) => {
-		return (
-			<>
-				<span
-					style={{
-						width: '16px',
-						height: '16px',
-						background: data.color,
-						marginRight: '8px',
-						display: 'inline-block',
-						borderRadius: '4px',
-						opacity: '0.6',
-					}}
-				></span>
-				<span>{data.color}</span>
-			</>
-		);
-	};
-
-	const onRowGroupExpand = (_event: any) => {
-		//toast.show({ severity: 'info', summary: 'Row Group Expanded', detail: 'Value: ' + event.data.color, life: 3000 });
-	};
-
-	const onRowGroupCollapse = (_event: any) => {
-		//toast.show({ severity: 'success', summary: 'Row Group Collapsed', detail: 'Value: ' + event.data.color, life: 3000 });
-	};
-
 	const calculateCarTotal = (name: any) => {
 		let total = 0;
 
@@ -97,8 +69,6 @@ const DataTableHideDemo = (props: any) => {
 	return (
 		<div>
 			<div className="card">
-				<h5>Subheader Grouping</h5>
-				<p>Group cars by their representative.</p>
 				<DataTable
 					value={cars}
 					rowGroupMode="subheader"
@@ -111,55 +81,6 @@ const DataTableHideDemo = (props: any) => {
 					rowGroupFooterTemplate={footerTemplate}
 				>
 					<Column field="color" header="Color"></Column>
-					<Column field="brand" header="Name"></Column>
-					<Column field="year" header="Year"></Column>
-					<Column field="vin" header="Vin"></Column>
-				</DataTable>
-			</div>
-
-			<div className="card">
-				<h5>Expandable Row Groups</h5>
-				<p>Group cars by their representative.</p>
-				<DataTable
-					value={cars}
-					rowGroupMode="subheader"
-					groupField="color"
-					greyHeader
-					sortMode="single"
-					sortField="color"
-					sortOrder={1}
-					expandableRowGroups
-					expandedRows={expandedRowGroups}
-					onRowToggle={(e: any) => setexpandedRowGroups(e.data)}
-					onRowExpand={onRowGroupExpand}
-					onRowCollapse={onRowGroupCollapse}
-					rowGroupHeaderTemplate={headerTemplate}
-					rowGroupFooterTemplate={footerTemplate}
-				>
-					<Column field="color" header="Color"></Column>
-					<Column field="brand" header="Name"></Column>
-					<Column field="year" header="Year"></Column>
-					<Column field="vin" header="Vin"></Column>
-				</DataTable>
-			</div>
-
-			<div className="card">
-				<h5>RowSpan Grouping</h5>
-				<DataTable
-					value={cars}
-					rowGroupMode="rowspan"
-					groupField="color"
-					greyHeader
-					sortMode="single"
-					sortField="color"
-					sortOrder={1}
-				>
-					<Column
-						header="#"
-						headerStyle={{ width: '3em' }}
-						body={(_data: any, props: any) => props.rowIndex + 1}
-					></Column>
-					<Column field="color" header="Color" body={representativeBodyTemplate}></Column>
 					<Column field="brand" header="Name"></Column>
 					<Column field="year" header="Year"></Column>
 					<Column field="vin" header="Vin"></Column>
