@@ -30,8 +30,8 @@ const View = (props: IDummyProps) => {
 		<ThemeProvider theme={Theme}>
 			<FormControl
 				{...rest}
-					label={finalLabel || <>&nbsp;</>}
-					overrides={{
+				label={finalLabel || <>&nbsp;</>}
+				overrides={{
 					Label: {
 						style: () => {
 							return {

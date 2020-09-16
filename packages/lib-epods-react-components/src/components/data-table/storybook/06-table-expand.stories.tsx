@@ -51,19 +51,19 @@ storiesOf('Information/DataTable/Examples', module).add('DataTable expand rows',
 		<State store={store}>
 			{(state: any) => {
 				return (
-		<DataTable
-			value={state.data}
-			expandedRows={state.expandedRows}
-			onRowToggle={(e: any) => expandHandler(e)}
-			rowExpansionTemplate={rowExpansionTemplate}
-			dataKey="vin"
-		>
-			<Column expander={true} style={{ width: '3em' }} />
-			<Column field="vin" header="Vin" />
-			<Column field="year" header="Year" />
-			<Column field="brand" header="Brand" />
-			<Column field="color" header="Color" />
-		</DataTable>
+					<DataTable
+						value={state.data}
+						expandedRows={state.expandedRows}
+						onRowToggle={(e: any) => expandHandler(e)}
+						rowExpansionTemplate={rowExpansionTemplate}
+						dataKey="vin"
+					>
+						<Column expander={true} style={{ width: '3em' }} />
+						<Column field="vin" header="Vin" />
+						<Column field="year" header="Year" />
+						<Column field="brand" header="Brand" />
+						<Column field="color" header="Color" />
+					</DataTable>
 				);
 			}}
 		</State>

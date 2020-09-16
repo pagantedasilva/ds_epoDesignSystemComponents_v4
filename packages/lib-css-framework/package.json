@@ -1,13 +1,13 @@
 {
   "name": "@epo/css-framework-alpha",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "EPO Design System - SASS/CSS Framework Library",
   "author": "Maximiliano Tomasello <maximiliano.tomasello@everis.com>",
   "main": "index.js",
   "private": false,
   "publishConfig": {
     "registry": "https://steps.everis.com/nexus/repository/EPODS.npm.hosted"
-  },
+  }, 
   "scripts": {
     "build-prod": "rollup --config config-files/prod/rollup.config.js",
     "build-dev": "rollup --config config-files/dev/rollup.config.js",

@@ -140,46 +140,36 @@ export const Table = () => {
 
 	return (
 		<div>
-			
-
 			<div className="space-inset-xs epo-flex justify-content-between align-items-center">
 				<h3 className="m-0">Select filters</h3>
 				<div className="epo-flex align-items-center">
 					<ButtonGroup mode="checkbox" theme="small">
-						<Button  iconBefore="filter"></Button>
+						<Button iconBefore="filter"></Button>
 					</ButtonGroup>
 					<div className="ml-xs">
 						<Badge color="green">5</Badge>
 					</div>
 				</div>
-			</div> 
+			</div>
 			<div className="space-inset-xs ">
-			<DropdownPanel expanded={true} title="Panel 1 and 2">
+				<DropdownPanel expanded={true} title="Panel 1 and 2">
 					<div className="epo-row">
 						<div className="col-xs-3">
-							<Dropdown
-								placeholder="App Type"
-							/>
+							<Dropdown placeholder="App Type" />
 						</div>
 						<div className="col-xs-3">
-							<Dropdown
-								placeholder="Task name"
-							/>
+							<Dropdown placeholder="Task name" />
 						</div>
 						<div className="col-xs-3">
-							<Dropdown
-								placeholder="Task type"
-							/>
+							<Dropdown placeholder="Task type" />
 						</div>
 						<div className="col-xs-3">
-							<Dropdown
-								placeholder="Proced. language"
-							/>
+							<Dropdown placeholder="Proced. language" />
 						</div>
 					</div>
-						<hr />
+					<hr />
 					{/* Tags filters */}
-					<div >
+					<div>
 						<div className="space-inset-xs epo-flex justify-content-between align-items-center">
 							<div className="epo-col">
 								{/* {Object.keys(state).map((key, idx) => {
@@ -201,12 +191,9 @@ export const Table = () => {
 										</>
 									);
 								})} */}
-												<Tag
-													type="outlined"
-													numberGreen
-												>
-													OB-124324
-												</Tag>
+								<Tag type="outlined" numberGreen>
+									OB-124324
+								</Tag>
 							</div>
 							<Button>Clear</Button>
 						</div>
@@ -217,7 +204,7 @@ export const Table = () => {
 			<div className="space-inset-xs bg-secondary epo-flex justify-content-between align-items-center">
 				<span className="ml-xs">Showing 60 results</span>
 				<ButtonGroup mode="checkbox" theme="small">
-					<Button  iconBefore="settings"></Button>
+					<Button iconBefore="settings"></Button>
 				</ButtonGroup>
 			</div>
 			<DataTable

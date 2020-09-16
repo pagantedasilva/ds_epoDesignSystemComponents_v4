@@ -7,7 +7,6 @@ import React, { useState, useReducer } from 'react';
 import { DataPanelFilter } from './DataMD';
 import { Table } from './Table';
 
-
 const intitialStateFilter = {
 	appType: '',
 	taskName: '',
@@ -100,7 +99,7 @@ export const PanelFilter = (_props: any) => {
 	};
 
 	const itemHeaderSelected = (e: any) => {
-		let name = e.detail.value.name;
+		const name = e.detail.value.name;
 		name === 'firstName' && setFirsnameHeader(!activeFirstName);
 		name === 'lastName' && setLastNameHeader(!activeLastName);
 		name === 'location' && setLocationHeader(!activeLocation);
@@ -112,23 +111,23 @@ export const PanelFilter = (_props: any) => {
 		}
 	};
 	return (
-			<div>
-				{/* Grid table */}
-				<Table />
-				<div className="mt-l">
-					<div className="epo-flex align-items-end">
-						<Button theme="secondary" disabled={!tableData.selectedItems.length} onClick={removeSelected}>
-							Remove selected ({tableData.selectedItems.length})
-						</Button>
-						<Button
-							theme="secondary"
-							disabled={!(tableData.users.length < DataPanelFilter.length)}
-							onClick={restoreData}
-						>
-							Submit data
-						</Button>
-					</div>
+		<div>
+			{/* Grid table */}
+			<Table />
+			<div className="mt-l">
+				<div className="epo-flex align-items-end">
+					<Button theme="secondary" disabled={!tableData.selectedItems.length} onClick={removeSelected}>
+						Remove selected ({tableData.selectedItems.length})
+					</Button>
+					<Button
+						theme="secondary"
+						disabled={!(tableData.users.length < DataPanelFilter.length)}
+						onClick={restoreData}
+					>
+						Submit data
+					</Button>
 				</div>
 			</div>
+		</div>
 	);
 };
