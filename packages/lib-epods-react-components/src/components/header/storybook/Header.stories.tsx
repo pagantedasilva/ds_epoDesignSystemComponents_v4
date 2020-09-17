@@ -92,6 +92,7 @@ storiesOf('Patterns/Header', module)
 					left3Section={<Link>Menu</Link>}
 					centerSection={<Link>Menu</Link>}
 					rightSection={<Link>Logout</Link>}
+					right2Section={<Link>link</Link>}
 				/>
 			);
 		};`,
@@ -113,6 +114,7 @@ storiesOf('Patterns/Header', module)
 					left3Section={<Link>Menu</Link>}
 					centerSection={<Link>Menu</Link>}
 					rightSection={<Link>Logout</Link>}
+					right2Section={<Link>link</Link>}
 				/>
 			</div>
 		</StyletronProvider>

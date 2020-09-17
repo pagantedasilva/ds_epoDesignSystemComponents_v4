@@ -132,8 +132,8 @@ addParameters({
 
 addDecorator(
 	host({
-		width: '100%',
-		height: '100%',
+		width: '90%',
+		height: '95%',
 		padding: '16px',
 		display: 'flex',
 		align: 'left top',

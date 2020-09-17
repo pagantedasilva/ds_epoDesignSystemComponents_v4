@@ -9,7 +9,7 @@ import { presets } from './presets';
 export const EpoDropdown = (props: ISmartProps & IOpenInterface) => {
 	const { onChange, onInputChange, onBlur, onFocus, ...rest } = props;
 
-	const [value, setValue] = useState<ISmartState['value']>([]);
+	const [value, setValue] = useState<ISmartState['value']>(props.value);
 	const [isBlurred, setBlurred] = useState<ISmartState['isBlurred']>(false);
 	const [isFocused, setFocused] = useState<ISmartState['isBlurred']>(false);
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
