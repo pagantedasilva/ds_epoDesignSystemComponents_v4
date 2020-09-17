@@ -11,7 +11,7 @@ export default {
 	title: 'Dialog',
 };
 
-storiesOf('Dialog', module)
+storiesOf('Overlays/Dialog', module)
 	.addParameters({
 		info: {
 			disable: false,

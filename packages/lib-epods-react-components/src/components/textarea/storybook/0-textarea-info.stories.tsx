@@ -23,28 +23,7 @@ const textareaHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-/*
- * 
-export interface Options {
-    text?: string;
-    header?: boolean;
-    inline?: boolean;
-    source?: boolean;
-    propTables?: Array<ComponentType<any>> | false;
-    propTablesExclude?: Array<ComponentType<any>>;
-    styles?: object;
-    components?: {
-        [key: string]: ComponentType<any>
-    };
-    maxPropsIntoLine?: number;
-    maxPropObjectKeys?: number;
-    maxPropArrayLength?: number;
-    maxPropStringLength?: number;
-    TableComponent?: ComponentType<TableComponentOptionProps>;
-    excludedPropTypes?: string[];
-}
- */
-storiesOf('Textarea', module)
+storiesOf('Form/Textarea', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -57,7 +36,7 @@ storiesOf('Textarea', module)
 	.add('Textarea info', () => (
 		<StyletronProvider value={engine}>
 			<View
-				/* resizable={boolean('resizable', false)}
+				resizable={boolean('resizable', false)}
 				clearable={boolean('clearable', false)}
 				required={boolean('required', false)}
 				disabled={boolean('disabled', false)}
@@ -67,7 +46,7 @@ storiesOf('Textarea', module)
 				displayMode={number('mode', 1)}
 				denied={<Icon icon="warning" />}
 				placeholder="Write a letter"
-				value={text('value', 'Hello...')} */
+				value={text('value', 'Hello...')}
 				data-attr="Apareces"
 				name="textarea"
 				id="T-001"
@@ -76,12 +55,12 @@ storiesOf('Textarea', module)
 				aria-label="string"
 				aria-labelledby="string"
 				aria-describedby="string"
-				onBlur={action('textarea-onBlur')}
-				onChange={action('textarea-onChange')}
-				onKeyDown={action('textarea-onKeyDown')}
-				onKeyPress={action('textarea-onKeyPress')}
-				onKeyUp={action('textarea-onKeyUp')}
-				onFocus={action('textarea-onFocus')}
+				onBlur={(e: any) => console.info('onBlur: ', e)}
+				onChange={(e: any) => console.info('onChange: ', e)}
+				onKeyDown={(e: any) => console.info('onKeyDown: ', e)}
+				onKeyPress={(e: any) => console.info('onKeyPress: ', e)}
+				onKeyUp={(e: any) => console.info('onKeyUp: ', e)}
+				onFocus={(e: any) => console.info('onFocus: ', e)}
 			/>
 		</StyletronProvider>
 	));

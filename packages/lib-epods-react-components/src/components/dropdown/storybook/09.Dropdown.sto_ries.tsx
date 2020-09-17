@@ -10,7 +10,7 @@ import { TYPE } from 'components/dropdown/types';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
-	title: 'Playground/Form/Dropdown',
+	title: 'Playground/Form/Dropdown/Examples',
 	component: DocDropdown,
 };
 
@@ -36,39 +36,35 @@ const inputHandler = (e: any) => {
 	store.set({ options: nextOptions });
 };
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Creatable', () => (
-		<StyletronProvider value={engine}>
-			<State store={store}>
-				{(state: any) => {
-					return (
-						<FormControl
-							label={() => 'label'}
-							caption={() => 'caption'}
-							positive={boolean('positive', false, 'FormControl')}
-							error={boolean('error', false, 'FormControl')}
-							disabled={boolean('disabled', false, 'FormControl')}
-						>
-							<EpoDropdown
-								options={state.options}
-								value={value}
-								// onChange={action('dropdown-onChange')}
-								onInputChange={action('dropdown-onInputChange')}
-								onOpen={action('dropdown-onOpen')}
-								onClose={action('dropdown-onClose')}
-								labelKey="label"
-								valueKey="id"
-								type={TYPE.search}
-								clearable={true}
-								creatable={true}
-								onChange={({ value }: any) => inputHandler(value)}
-							/>
-						</FormControl>
-					);
-				}}
-			</State>
-		</StyletronProvider>
-	));
+storiesOf('Form/Dropdown/Examples', module).add('Creatable', () => (
+	<StyletronProvider value={engine}>
+		<State store={store}>
+			{(state: any) => {
+				return (
+					<FormControl
+						label={() => 'label'}
+						caption={() => 'caption'}
+						positive={boolean('positive', false, 'FormControl')}
+						error={boolean('error', false, 'FormControl')}
+						disabled={boolean('disabled', false, 'FormControl')}
+					>
+						<EpoDropdown
+							options={state.options}
+							value={value}
+							// onChange={action('dropdown-onChange')}
+							onInputChange={action('dropdown-onInputChange')}
+							onOpen={action('dropdown-onOpen')}
+							onClose={action('dropdown-onClose')}
+							labelKey="label"
+							valueKey="id"
+							type={TYPE.search}
+							clearable={true}
+							creatable={true}
+							onChange={({ value }: any) => inputHandler(value)}
+						/>
+					</FormControl>
+				);
+			}}
+		</State>
+	</StyletronProvider>
+));

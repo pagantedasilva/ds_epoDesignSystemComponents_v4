@@ -9,14 +9,17 @@ export default {
 	component: Button,
 };
 
-storiesOf('Button', module)
-	.addParameters({
-		info: { disable: false, propTables: [Button], inline: false },
-	})
-	.add('Button sizes', () => (
-		<StyletronProvider value={engine}>
-			<Button theme="small">Small</Button>
-			<Button>Default</Button>
-			<Button theme="large">Large</Button>
-		</StyletronProvider>
-	));
+storiesOf('Basics/Button/Examples', module).add('Button sizes', () => (
+	<StyletronProvider value={engine}>
+		<Button theme="small">Primary</Button> <Button theme="secondary small">Secondary</Button>{' '}
+		<Button theme="tertiary small">Tertiary</Button> <Button theme="minimal small">Minimal</Button>{' '}
+		<Button theme="bluebrand small">bluebrand</Button>
+		<br />
+		<Button>Primary</Button> <Button theme="secondary">Secondary</Button> <Button theme="tertiary">Tertiary</Button>{' '}
+		<Button theme="minimal">Minimal</Button> <Button theme="bluebrand">bluebrand</Button>
+		<br />
+		<Button theme="large">Primary</Button> <Button theme="secondary large">Secondary</Button>{' '}
+		<Button theme="tertiary large">Tertiary</Button> <Button theme="minimal large">Minimal</Button>{' '}
+		<Button theme="bluebrand large">bluebrand</Button>
+	</StyletronProvider>
+));

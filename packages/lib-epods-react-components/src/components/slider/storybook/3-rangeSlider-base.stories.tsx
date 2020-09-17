@@ -9,7 +9,7 @@ export default {
 	title: 'Slider',
 	decorators: [withKnobs],
 };
-storiesOf('Slider', module).add('Slider range base', () => {
+storiesOf('Form/Slider/Examples', module).add('Slider range base', () => {
 	return (
 		<StyletronProvider value={engine}>
 			<SliderExample min={0} max={100} value={[25, 75]} />

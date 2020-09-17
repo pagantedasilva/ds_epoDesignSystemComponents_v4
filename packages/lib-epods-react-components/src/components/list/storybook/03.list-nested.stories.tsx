@@ -30,7 +30,7 @@ const SSR_SUB_MENU = [
 	{ label: 'Closed' },
 ];
 
-storiesOf('List', module).add('List nested', () => (
+storiesOf('Experimental/List/Examples', module).add('List nested', () => (
 	<StyletronProvider value={engine}>
 		<h3>(Work in progress)</h3>
 		<NestedMenus>

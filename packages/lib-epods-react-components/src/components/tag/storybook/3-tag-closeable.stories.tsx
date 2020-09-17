@@ -14,7 +14,7 @@ export default {
 
 const variants = Object.keys(VARIANT) as (keyof VARIANT)[];
 
-storiesOf('Tag', module)
+storiesOf('Information/Tag/Examples', module)
 	.addParameters({
 		info: {
 			propTables: [DocTag],

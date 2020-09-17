@@ -11,24 +11,34 @@ const View = (props: IDummyProps) => {
 
 	if (props.required) {
 		if (props.error) {
-			finalLabel = <>{label}<LabelRequiredDotError>•</LabelRequiredDotError></>
+			finalLabel = (
+				<>
+					{label}
+					<LabelRequiredDotError>•</LabelRequiredDotError>
+				</>
+			);
 		} else {
-			finalLabel = <>{label}<LabelRequiredDot>•</LabelRequiredDot></>
+			finalLabel = (
+				<>
+					{label}
+					<LabelRequiredDot>•</LabelRequiredDot>
+				</>
+			);
 		}
 	}
 	return (
 		<ThemeProvider theme={Theme}>
 			<FormControl
 				{...rest}
-				label={finalLabel}
+				label={finalLabel || <>&nbsp;</>}
 				overrides={{
 					Label: {
 						style: () => {
-							return { 
-								...LabelBase
+							return {
+								...LabelBase,
 							};
-						}
-					}
+						},
+					},
 				}}
 			>
 				{children}

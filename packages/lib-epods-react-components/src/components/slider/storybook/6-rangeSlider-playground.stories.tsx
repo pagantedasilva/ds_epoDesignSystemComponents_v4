@@ -11,7 +11,7 @@ export default {
 	title: 'Slider',
 	decorators: [withKnobs],
 };
-storiesOf('Slider', module)
+storiesOf('Form/Slider/Examples', module)
 	.addParameters({
 		info: { disable: false, propTables: [SliderExample], inline: true },
 	})

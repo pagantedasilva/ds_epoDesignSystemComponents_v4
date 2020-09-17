@@ -35,7 +35,7 @@ const content = [
 	},
 ];
 
-storiesOf('SideBar', module).add('SideBar Item Selected', () => (
+storiesOf('Navigation/SideBar/Examples', module).add('SideBar Item Selected', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 			<EpoSidebar items={content} isExpanded collapseButton title="Title" itemSelected="warnings"></EpoSidebar>

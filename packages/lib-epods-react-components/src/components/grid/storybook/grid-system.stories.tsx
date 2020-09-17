@@ -70,7 +70,7 @@ const content = [
 	},
 ];
 
-storiesOf('Grid', module).add('Grid System', () => (
+storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 	<StyletronProvider value={engine}>
 		<div className="epo-grid-fluid">
 			<div className="epo-row">

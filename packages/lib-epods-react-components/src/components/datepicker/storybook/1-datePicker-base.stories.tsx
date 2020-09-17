@@ -10,7 +10,7 @@ export default {
 	title: 'DatePicker',
 };
 
-storiesOf('DatePicker', module)
+storiesOf('Form/DatePicker', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -27,8 +27,6 @@ storiesOf('DatePicker', module)
 	})
 	.add('Date Picker Base', () => (
 		<StyletronProvider value={engine}>
-			<div style={{ width: '400px', margin: '25px', marginTop: '25px', zIndex: 99999, position: 'relative' }}>
-				<EpoDatepicker></EpoDatepicker>
-			</div>
+			<EpoDatepicker></EpoDatepicker>
 		</StyletronProvider>
 	));

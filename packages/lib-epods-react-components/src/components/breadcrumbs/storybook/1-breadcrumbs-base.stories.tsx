@@ -17,17 +17,11 @@ const values = [{ label: 'Link 1', url: '#' }, { label: 'Link 2', url: '#' }, { 
 // const items = values.map((item, key) => <EpoLink key={Date.now() + '-' + key} {...item}></EpoLink>);
 
 // let expanded = false;
-storiesOf('Breadcrumbs', module)
-	.addParameters({
-		info: {
-			disable: true,
-		},
-	})
-	.add('Breadcrumb base', () => (
-		<StyletronProvider value={engine}>
-			<EpoBreadcrumbs items={values}>
-				{/* {items} */}
-				{/* <span>Current</span> */}
-			</EpoBreadcrumbs>
-		</StyletronProvider>
-	));
+storiesOf('Navigation/Breadcrumbs/Examples', module).add('Breadcrumb base', () => (
+	<StyletronProvider value={engine}>
+		<EpoBreadcrumbs items={values}>
+			{/* {items} */}
+			{/* <span>Current</span> */}
+		</EpoBreadcrumbs>
+	</StyletronProvider>
+));

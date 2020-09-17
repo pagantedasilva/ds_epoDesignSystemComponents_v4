@@ -14,46 +14,43 @@ export class DocFormControl extends Component<IPropTypes, FormControlState> {
 }
 
 interface IPropTypes {
-
 	/**
 	 * A caption rendered below the input field.
 	 */
-	caption?: () => ReactNode
-		
+	caption?: () => ReactNode;
+
 	/**
 	 * Content wrapped by FormControl.
 	 */
-	children?: ReactNode
-		
+	children?: ReactNode;
+
 	/**
 	 * Displays label in light gray color if true.
 	 */
-	disabled?: boolean
-		
+	disabled?: boolean;
+
 	/**
 	 * Error state of the input. If an error prop passed it will be rendered in place of caption as an error message.
 	 */
-	error?: () => ReactNode
-		
+	error?: () => ReactNode;
+
 	/**
 	 * The id of the related form element. Defaults to the id property of the child, if any.
 	 */
-	htmlFor?: string
-		
+	htmlFor?: string;
+
 	/**
 	 * A label rendered above the input field.
 	 */
-	label?: string
-		
+	label?: string;
+
 	/**
 	 * Positive state of the input. If an error prop passed it will be rendered in place of positive as an error message.
 	 */
-	positive?: () => ReactNode
-		
+	positive?: () => ReactNode;
+
 	/**
 	 * Add a required indicator at the end of the label.
 	 */
-	required?: boolean
-		
-
+	required?: boolean;
 }

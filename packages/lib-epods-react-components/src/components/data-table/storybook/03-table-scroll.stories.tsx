@@ -1,0 +1,78 @@
+import * as React from 'react';
+import { storiesOf } from '@storybook/react';
+import { DataTable, Column } from '../../..';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { engine } from './00-table-info.stories';
+import { State, Store } from '@sambego/storybook-state';
+
+export default {
+	title: 'DataTable',
+	component: DataTable,
+};
+
+const store = new Store({
+	data: [
+		{ brand: 'VW', year: 2012, color: 'Orange' },
+		{ brand: 'Audi', year: 2011, color: 'Black' },
+		{ brand: 'Renault', year: 2005, color: 'Gray' },
+		{ brand: 'BMW', year: 2003, color: 'Blue' },
+		{ brand: 'Mercedes', year: 1995, color: 'Orange' },
+		{ brand: 'Volvo', year: 2005, color: 'Black' },
+		{ brand: 'Honda', year: 2012, color: 'Yellow' },
+		{ brand: 'Jaguar', year: 2013, color: 'Orange' },
+		{ brand: 'Ford', year: 2000, color: 'Black' },
+		{ brand: 'Fiat', year: 2013, color: 'Red' },
+		{ brand: 'VW', year: 2012, color: 'Orange' },
+		{ brand: 'Audi', year: 2011, color: 'Black' },
+		{ brand: 'Renault', year: 2005, color: 'Gray' },
+		{ brand: 'BMW', year: 2003, color: 'Blue' },
+		{ brand: 'Mercedes', year: 1995, color: 'Orange' },
+		{ brand: 'Volvo', year: 2005, color: 'Black' },
+		{ brand: 'Honda', year: 2012, color: 'Yellow' },
+		{ brand: 'Jaguar', year: 2013, color: 'Orange' },
+		{ brand: 'Ford', year: 2000, color: 'Black' },
+		{ brand: 'Fiat', year: 2013, color: 'Red' },
+		{ brand: 'VW', year: 2012, color: 'Orange' },
+		{ brand: 'Audi', year: 2011, color: 'Black' },
+		{ brand: 'Renault', year: 2005, color: 'Gray' },
+		{ brand: 'BMW', year: 2003, color: 'Blue' },
+		{ brand: 'Mercedes', year: 1995, color: 'Orange' },
+		{ brand: 'Volvo', year: 2005, color: 'Black' },
+		{ brand: 'Honda', year: 2012, color: 'Yellow' },
+		{ brand: 'Jaguar', year: 2013, color: 'Orange' },
+		{ brand: 'Ford', year: 2000, color: 'Black' },
+		{ brand: 'Fiat', year: 2013, color: 'Red' },
+		{ brand: 'VW', year: 2012, color: 'Orange' },
+		{ brand: 'Audi', year: 2011, color: 'Black' },
+		{ brand: 'Renault', year: 2005, color: 'Gray' },
+		{ brand: 'BMW', year: 2003, color: 'Blue' },
+		{ brand: 'Mercedes', year: 1995, color: 'Orange' },
+		{ brand: 'Volvo', year: 2005, color: 'Black' },
+		{ brand: 'Honda', year: 2012, color: 'Yellow' },
+		{ brand: 'Jaguar', year: 2013, color: 'Orange' },
+		{ brand: 'Ford', year: 2000, color: 'Black' },
+		{ brand: 'Fiat', year: 2013, color: 'Red' },
+	],
+});
+
+storiesOf('Information/DataTable/Examples', module).add('DataTable scroll', () => (
+	<StyletronProvider value={engine}>
+		<State store={store}>
+			{(state: any) => {
+				return (
+					<DataTable
+						header="Horizontal and Vertical"
+						value={state.data}
+						scrollable={true}
+						scrollHeight="200px"
+						style={{ width: '600px' }}
+					>
+						<Column field="year" header="Year" style={{ width: '350px' }} />
+						<Column field="brand" header="Brand" style={{ width: '350px' }} />
+						<Column field="color" header="Color" style={{ width: '350px' }} />
+					</DataTable>
+				);
+			}}
+		</State>
+	</StyletronProvider>
+));

@@ -10,7 +10,7 @@ export default {
 	title: 'Feedback',
 };
 
-storiesOf('Feedback', module)
+storiesOf('Overlays/Feedback', module)
 	.addParameters({
 		info: {
 			disable: false,

@@ -1,0 +1,61 @@
+import React from 'react';
+import { Table } from './Table';
+import { SideBar, Breadcrumbs, Link } from 'index';
+import MasterD from './MasterD';
+
+const Main: React.FC = () => {
+	const content = [
+		{
+			name: 'search',
+			label: 'Dosier search',
+			icon: 'search',
+			tooltip: 'Dosier search',
+			URL: '#',
+			action: () => alert('Dosier Search'),
+		},
+		{
+			name: 'events',
+			label: 'Events',
+			icon: 'assessment',
+			tooltip: 'Events',
+			URL: '#',
+			action: () => alert('Events'),
+		},
+		{
+			name: 'warnings',
+			label: 'Warnings',
+			icon: 'warning',
+			tooltip: 'Warnings',
+			URL: '#',
+			action: () => alert('Warnings'),
+		},
+	];
+
+	return (
+		<div className="epo-flex" style={{ height: '100%' }}>
+			<div className="border-right">
+				<SideBar items={content} isExpanded collapseButton scrollable></SideBar>
+			</div>
+			<div className="epo-col" style={{ overflowY: 'auto' }}>
+				<div className="epo-grid-flow">
+					<div className="epo-row">
+						<div className="col-xs-12 space-inset-m">
+							<Breadcrumbs>
+								<Link>Home</Link>
+								<Link>Home</Link>
+								<Link>Home</Link>
+							</Breadcrumbs>
+						</div>
+
+						<div className="col-xs-12  space-inset-m">
+							<h1>Header 1</h1>
+							<MasterD />
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	);
+};
+
+export default Main;

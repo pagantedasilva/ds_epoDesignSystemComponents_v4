@@ -56,6 +56,10 @@ export interface ISharedOwnProps {
 	 */
 	rightSection?: ReactNode;
 	/**
+	 * right empty section width, next to actions
+	 */
+	right2Section?: ReactNode;
+	/**
 	 * whether the drawer is rendered
 	 */
 	isOpenDrawer?: boolean;

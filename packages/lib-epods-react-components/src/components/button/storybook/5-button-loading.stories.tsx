@@ -9,14 +9,8 @@ export default {
 	component: Button,
 };
 
-storiesOf('Button', module)
-	.addParameters({
-		info: { disable: false, propTables: [Button], inline: false },
-	})
-	.add('Button loading', () => (
-		<StyletronProvider value={engine}>
-			<Button iconBefore="warning" isLoading={true}>
-				Button
-			</Button>
-		</StyletronProvider>
-	));
+storiesOf('Basics/Button/Examples', module).add('Button loading', () => (
+	<StyletronProvider value={engine}>
+		<Button isLoading={true}>Button</Button> <Button isLoading={true} />
+	</StyletronProvider>
+));

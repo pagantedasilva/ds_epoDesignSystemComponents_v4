@@ -19,16 +19,10 @@ const values = [
 // const items = values.map((item, key) => <EpoLink key={Date.now() + '-' + key} {...item}></EpoLink>);
 
 // let expanded = false;
-storiesOf('Breadcrumbs', module)
-	.addParameters({
-		info: {
-			disable: true,
-		},
-	})
-	.add('Breadcrumb Icon', () => (
-		<StyletronProvider value={engine}>
-			<EpoBreadcrumbs items={values}>
-				<EpoLink url="#parent" iconBefore="home"></EpoLink>
-			</EpoBreadcrumbs>
-		</StyletronProvider>
-	));
+storiesOf('Navigation/Breadcrumbs/Examples', module).add('Breadcrumb Icon', () => (
+	<StyletronProvider value={engine}>
+		<EpoBreadcrumbs items={values}>
+			<EpoLink url="#parent" iconBefore="home"></EpoLink>
+		</EpoBreadcrumbs>
+	</StyletronProvider>
+));

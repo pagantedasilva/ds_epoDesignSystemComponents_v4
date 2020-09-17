@@ -10,10 +10,9 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Tabs Motion', module)
+storiesOf('Navigation/Tabs Motion/Examples', module)
 	.addParameters({
 		info: {
-			disable: false,
 			propTables: [DocTabs],
 			inline: true,
 			source: false,

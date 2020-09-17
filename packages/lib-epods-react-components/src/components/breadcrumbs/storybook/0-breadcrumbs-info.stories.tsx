@@ -12,7 +12,7 @@ export default {
 	component: Breadcrumbs,
 };
 
-storiesOf('Breadcrumbs', module)
+storiesOf('Navigation/Breadcrumbs', module)
 	.addParameters({
 		info: {
 			disable: false,

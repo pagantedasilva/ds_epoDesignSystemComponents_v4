@@ -11,7 +11,7 @@ import ToggleExample from '../../toggle/storybook_toggle/ToggleExample';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
-	title: 'Playground/Form/Dropdown',
+	title: 'Playground/Form/Dropdown/Examples',
 	component: DocDropdown,
 };
 
@@ -148,44 +148,40 @@ const summary = (e: any) => {
 	store.set({ summary: e.value?.length + ' colour(s) selected, ' + findIndex + ' favourite colour(s)' });
 };
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Multi II.V', () => (
-		<StyletronProvider value={engine}>
-			<State store={store}>
-				{(state: any) => {
-					return (
-						<FormControl
-							label={() => 'label'}
-							caption={() => 'caption'}
-							positive={boolean('positive', false, 'FormControl')}
-							error={boolean('error', false, 'FormControl')}
-							disabled={boolean('disabled', false, 'FormControl')}
-						>
-							<EpoDropdown
-								options={state.options}
-								value={state.value}
-								onChange={(e: any) => summary(e)}
-								onInputChange={action('dropdown-onInputChange')}
-								onOpen={action('dropdown-onOpen')}
-								onClose={action('dropdown-onClose')}
-								labelKey="label"
-								valueKey="id"
-								searchable={true}
-								clearable={false}
-								multi={true}
-								filterOutSelected={false}
-								closeOnSelect={false}
-								placeholder=""
-								itemBefore={beforeOptions}
-								textMultiSummary={state.summary}
-								//onChange={({value}) => setValue(value)}
-							/>
-						</FormControl>
-					);
-				}}
-			</State>
-		</StyletronProvider>
-	));
+storiesOf('Form/Dropdown/Examples', module).add('Multi II.V', () => (
+	<StyletronProvider value={engine}>
+		<State store={store}>
+			{(state: any) => {
+				return (
+					<FormControl
+						label={() => 'label'}
+						caption={() => 'caption'}
+						positive={boolean('positive', false, 'FormControl')}
+						error={boolean('error', false, 'FormControl')}
+						disabled={boolean('disabled', false, 'FormControl')}
+					>
+						<EpoDropdown
+							options={state.options}
+							value={state.value}
+							onChange={(e: any) => summary(e)}
+							onInputChange={action('dropdown-onInputChange')}
+							onOpen={action('dropdown-onOpen')}
+							onClose={action('dropdown-onClose')}
+							labelKey="label"
+							valueKey="id"
+							searchable={true}
+							clearable={false}
+							multi={true}
+							filterOutSelected={false}
+							closeOnSelect={false}
+							placeholder=""
+							itemBefore={beforeOptions}
+							textMultiSummary={state.summary}
+							//onChange={({value}) => setValue(value)}
+						/>
+					</FormControl>
+				);
+			}}
+		</State>
+	</StyletronProvider>
+));

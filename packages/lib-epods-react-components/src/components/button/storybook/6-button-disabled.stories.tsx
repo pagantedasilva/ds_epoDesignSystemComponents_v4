@@ -9,12 +9,20 @@ export default {
 	component: Button,
 };
 
-storiesOf('Button', module)
-	.addParameters({
-		info: { disable: false, propTables: [Button], inline: false },
-	})
-	.add('Button disabled', () => (
-		<StyletronProvider value={engine}>
-			<Button iconBefore="warning" disabled></Button>
-		</StyletronProvider>
-	));
+storiesOf('Basics/Button/Examples', module).add('Button disabled', () => (
+	<StyletronProvider value={engine}>
+		<Button disabled>Primary</Button>{' '}
+		<Button disabled theme="secondary">
+			Secondary
+		</Button>{' '}
+		<Button disabled theme="tertiary">
+			Tertiary
+		</Button>{' '}
+		<Button disabled theme="minimal">
+			Minimal
+		</Button>{' '}
+		<Button disabled theme="bluebrand">
+			bluebrand
+		</Button>
+	</StyletronProvider>
+));

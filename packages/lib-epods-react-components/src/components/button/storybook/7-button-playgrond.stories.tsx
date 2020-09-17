@@ -10,62 +10,58 @@ export default {
 	title: 'Button',
 	component: Button,
 };
-storiesOf('Button', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocButton], inline: true },
-	})
-	.add('Button playground', () => (
-		<StyletronProvider value={engine}>
-			<Button
-				allowed={boolean('allowed', true)}
-				displayMode={number('mode', 0)}
-				ariaLabel={text('ariaLabel', 'Primary')}
-				//tooltip={object('tooltip', { content: 'I am a tooltip text' })}
-				isLoading={boolean('isLoading', false)}
-				disabled={boolean('disabled', false)}
-				isSelected={boolean('isSelected', false)}
-				onFocus={(_e: any) => {
-					console.log('onFocus event');
-				}}
-				onBlur={(_e: any) => {
-					console.log('onBlur event');
-				}}
-				id="button-id"
-				name="button-name"
-				key={1}
-				data-attr="data attribute"
-				iconBefore={select(
-					'iconBefore',
-					{
-						None: '',
-						Warning: 'warning',
-					},
-					'',
-				)}
-				iconAfter={select(
-					'iconAfter',
-					{
-						None: '',
-						Warning: 'warning',
-					},
-					'',
-				)}
-				theme={select(
-					'theme',
-					{
-						Primary: 'primary',
-						Secondary: 'secondary',
-						Tertiary: 'tertiary',
-						Minimal: 'minimal',
-						'Blue brand': 'bluebrand',
-					},
-					'normal primary',
-				)}
-				// onClick?: (e?: any) => void;
-				// name?: string;
-			>
-				{text('text', 'Primary')}
-			</Button>
-			<p id="action-result"></p>
-		</StyletronProvider>
-	));
+storiesOf('Basics/Button/Examples', module).add('Button playground', () => (
+	<StyletronProvider value={engine}>
+		<Button
+			allowed={boolean('allowed', true)}
+			displayMode={number('mode', 0)}
+			ariaLabel={text('ariaLabel', 'Primary')}
+			//tooltip={object('tooltip', { content: 'I am a tooltip text' })}
+			isLoading={boolean('isLoading', false)}
+			disabled={boolean('disabled', false)}
+			isSelected={boolean('isSelected', false)}
+			onFocus={(_e: any) => {
+				console.log('onFocus event');
+			}}
+			onBlur={(_e: any) => {
+				console.log('onBlur event');
+			}}
+			id="button-id"
+			name="button-name"
+			key={1}
+			data-attr="data attribute"
+			iconBefore={select(
+				'iconBefore',
+				{
+					None: '',
+					Warning: 'warning',
+				},
+				'',
+			)}
+			iconAfter={select(
+				'iconAfter',
+				{
+					None: '',
+					Warning: 'warning',
+				},
+				'',
+			)}
+			theme={select(
+				'theme',
+				{
+					Primary: 'primary',
+					Secondary: 'secondary',
+					Tertiary: 'tertiary',
+					Minimal: 'minimal',
+					'Blue brand': 'bluebrand',
+				},
+				'normal primary',
+			)}
+			// onClick?: (e?: any) => void;
+			// name?: string;
+		>
+			{text('text', 'Primary')}
+		</Button>
+		<p id="action-result"></p>
+	</StyletronProvider>
+));

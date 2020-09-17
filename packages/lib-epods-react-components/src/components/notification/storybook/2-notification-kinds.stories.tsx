@@ -42,6 +42,6 @@ const notification = notificationObject.map((item, key) => (
 ));
 
 //let expanded = false;
-storiesOf('Notification', module).add('Notification kinds', () => (
+storiesOf('Overlays/Notification/Examples', module).add('Notification kinds', () => (
 	<StyletronProvider value={engine}>{notification}</StyletronProvider>
 ));

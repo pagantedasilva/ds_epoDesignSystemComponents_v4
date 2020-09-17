@@ -10,7 +10,7 @@ export default {
 	title: 'ProgressSteps',
 };
 
-storiesOf('ProgressSteps', module)
+storiesOf('Navigation/ProgressSteps', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -74,7 +74,7 @@ storiesOf('ProgressSteps', module)
 		</StyletronProvider>
 	));
 
-storiesOf('ProgressSteps', module).add('Numbered Progress Steps', () => (
+storiesOf('Navigation/ProgressSteps', module).add('Numbered Progress Steps', () => (
 	<StyletronProvider value={engine}>
 		<NumberedSteps />
 	</StyletronProvider>

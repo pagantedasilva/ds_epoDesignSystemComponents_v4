@@ -8,7 +8,7 @@ export default {
 	title: 'Drawer',
 };
 
-storiesOf('Drawer', module).add('Drawer Bottom', () => (
+storiesOf('Overlays/Drawer/Examples', module).add('Drawer Bottom', () => (
 	<StyletronProvider value={engine}>
 		<DrawerExample type="bottom" />
 	</StyletronProvider>

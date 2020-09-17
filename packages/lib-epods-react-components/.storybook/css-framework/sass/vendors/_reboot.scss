@@ -245,8 +245,9 @@ button:not(:disabled),
 	cursor: pointer;
 }
 
-button:focus {
-	outline: 2px dotted;
+button:focus, button::-moz-focus-inner {
+  outline-width: 2px; 
+  outline-style: solid !important; // TODO: important because of firefox
 }
 
 ::-moz-focus-inner {

@@ -1,10 +1,113 @@
 
-.p-treetable-toggler i.pi.pi-chevron-down:before {
+body .p-treetable-toggler-icon.pi.pi-chevron-down:before {
     font-family: "Material Icons";
     content: 'expand_more'
 }
 
-.p-treetable-toggler i.pi.pi-chevron-right:before {
+body .pi.pi-chevron-right:before {
     font-family: "Material Icons";
     content: 'chevron_right'
+}
+
+.p-paginator-icon.pi.pi-angle-right:before {
+    font-family: "Material Icons";
+    content: 'chevron_right'
+}
+
+.p-paginator-icon.pi.pi-angle-double-left:before {
+    font-family: "Material Icons";
+    content: 'first_page'
+}
+
+.p-paginator-icon.pi.pi-angle-left:before {
+    font-family: "Material Icons";
+    content: 'chevron_left'
+}
+
+.p-paginator-icon.pi.pi-angle-double-right:before {
+    font-family: "Material Icons";
+    content: 'last_page'
+}
+
+.p-checkbox-icon.p-c.pi.pi-minus:before {
+    font-family: "Material Icons";
+    content: 'remove'
+}
+.p-treetable-loading-icon.pi-spin.pi.pi-spinner:before {
+    font-family: "Material Icons";
+    content: 'rotate_right'
+}
+/****/
+.treetable-responsive-demo {
+    .sm-visible {
+        display: none;
+    }
+
+    @media screen and (max-width: 40em) {
+        .sm-invisible {
+            display: none;
+        }
+
+        .sm-visible {
+            display: inline;
+            margin-right: .5rem;
+        }
+    }
+}
+
+.treetable-editing-demo {
+    .p-treetable .p-treetable-tbody > tr > td.p-cell-editing {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+.p-contextmenu {
+    position: absolute;
+}
+
+.p-contextmenu ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.p-contextmenu .p-submenu-list {
+    position: absolute;
+    min-width: 100%;
+    z-index: 1;
+}
+
+.p-contextmenu .p-component {
+    background-color: red;
+}
+
+.p-contextmenu .p-menuitem-link {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    overflow: hidden;
+    position: relative;
+}
+
+.p-contextmenu .p-menuitem-text {
+    line-height: 1;
+}
+
+.p-contextmenu .p-menuitem {
+    position: relative;
+}
+
+.p-contextmenu .p-menuitem-link .p-submenu-icon {
+    margin-left: auto;
+}
+
+.p-contextmenu-enter {
+    opacity: 0;
+}
+
+.p-contextmenu-enter-active {
+    opacity: 1;
+    transition: opacity 250ms;
 }

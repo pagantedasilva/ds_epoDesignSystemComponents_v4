@@ -3,7 +3,7 @@ import { Theme } from 'themes/epo';
 export const BadgeStyles = (color: string) => {
 	return {
 		borderRadius: 'var(--epods--border-radius-badge)',
-		padding: '2px 6px',
+		padding: '2px var(--epods--space-inset-s)',
 		backgroundColor:
 			color === 'red'
 				? Theme.colors.backgroundNegative

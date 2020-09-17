@@ -8,6 +8,7 @@ import {
 	InputContainerError,
 	InputContainerPositive,
 	InputContainerResizable,
+	textareaBaseFontStyle,
 } from './styles';
 
 const View = (props: IDummyProps & IOpenInterface) => {
@@ -20,6 +21,27 @@ const View = (props: IDummyProps & IOpenInterface) => {
 
 	const { clearable = false, required = false, error = false, positive = false, overrides, ...rest } = props;
 
+	const resizableOverrides = () => {
+		if (props.resizable) {
+			return {
+				maxHeight: '300px',
+				minHeight: '100px',
+				minWidth: '300px',
+				width: '100vw', // fill all available space up to parent max-width
+				resize: 'both',
+				boxShadow: 'none',
+				border: '0',
+				background: 'transparent',
+			};
+		}
+
+		return {
+			boxShadow: 'none',
+			border: '0',
+			background: 'transparent',
+		};
+	};
+
 	return (
 		<Textarea
 			clearable={clearable}
@@ -30,22 +52,12 @@ const View = (props: IDummyProps & IOpenInterface) => {
 			overrides={{
 				Input: {
 					props: dataProps,
-					style: props.resizable
-						? {
-								maxHeight: '300px',
-								minHeight: '100px',
-								minWidth: '300px',
-								width: '100vw', // fill all available space up to parent max-width
-								resize: 'both',
-								boxShadow: 'none',
-								border: '0',
-								background: 'transparent',
-						  }
-						: {
-								boxShadow: 'none',
-								border: '0',
-								background: 'transparent',
-						  },
+					style: () => {
+						return {
+							...(resizableOverrides() as any),
+							...textareaBaseFontStyle(),
+						};
+					},
 				},
 				InputContainer: {
 					style: ({ $isFocused, $error, $positive }) => {

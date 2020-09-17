@@ -91,6 +91,24 @@ export const View = (props: IDummyProps) => {
 				<StyledActionsSection>
 					<StyledCenterInternalSection>
 						<div>
+							{ props.right2Section }
+						</div>
+						<div>
+							{props.right2Section && (
+								<div
+									style={{
+										borderLeft: '1px solid #c2c2c2',
+										height: '25px',
+										display: 'block',
+										width: '1px',
+										margin: '0 8px',
+									}}
+								>
+									{' '}
+								</div>
+							)}
+						</div>
+						<div>
 							{props.headerActions &&
 								props.headerActions.map((item: any, index: number) => (
 									<Button

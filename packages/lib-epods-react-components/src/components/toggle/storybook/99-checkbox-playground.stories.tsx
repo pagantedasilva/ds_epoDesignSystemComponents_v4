@@ -10,7 +10,7 @@ export default {
 	title: 'Checkbox',
 };
 
-storiesOf('Checkbox', module)
+storiesOf('Form/Checkbox/Examples', module)
 	.addParameters({
 		info: {
 			disable: false,

@@ -6,7 +6,7 @@ export const localeDropdown = (props: IDummyProps) => {
 				select: {
 					noResultsMsg: 'No options found',
 					placeholder: 'Search...',
-					create: 'Create new option',
+					create: 'Search new option',
 				},
 		  }
 		: {};

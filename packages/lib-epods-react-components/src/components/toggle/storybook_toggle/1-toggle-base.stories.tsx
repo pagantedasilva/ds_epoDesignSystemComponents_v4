@@ -11,7 +11,7 @@ export default {
 };
 
 //let expanded = false;
-storiesOf('Toggle', module)
+storiesOf('Form/Toggle', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -26,7 +26,7 @@ storiesOf('Toggle', module)
 		};`,
 		},
 	})
-	.add('Toggle base', () => (
+	.add('Toggle info', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '40%' }}>
 				<ToggleExample checkmarkType="toggle" type="yesno" text="Toggle" />

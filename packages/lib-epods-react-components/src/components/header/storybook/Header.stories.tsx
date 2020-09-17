@@ -39,7 +39,7 @@ const users = [
 	{ name: 'events', label: 'Events', icon: 'extension' },
 	{ name: 'oustanding', label: 'Outstanding', icon: 'folder', tooltip: 'Outstanding' },
 ];
-storiesOf('Header', module)
+storiesOf('Patterns/Header', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -92,6 +92,7 @@ storiesOf('Header', module)
 					left3Section={<Link>Menu</Link>}
 					centerSection={<Link>Menu</Link>}
 					rightSection={<Link>Logout</Link>}
+					right2Section={<Link>link</Link>}
 				/>
 			);
 		};`,
@@ -113,6 +114,7 @@ storiesOf('Header', module)
 					left3Section={<Link>Menu</Link>}
 					centerSection={<Link>Menu</Link>}
 					rightSection={<Link>Logout</Link>}
+					right2Section={<Link>link</Link>}
 				/>
 			</div>
 		</StyletronProvider>

@@ -10,10 +10,8 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Input', module).add('Input Disabled', () => (
+storiesOf('Form/Input/Examples', module).add('Input Disabled', () => (
 	<StyletronProvider value={engine}>
-		<div style={{ width: '400px', marginLeft: '40px' }}>
-			<EpoTextField placeholder="Placeholder" label="Input label" disabled={true} />
-		</div>
+		<EpoTextField placeholder="Placeholder" label="Input label" disabled={true} />
 	</StyletronProvider>
 ));

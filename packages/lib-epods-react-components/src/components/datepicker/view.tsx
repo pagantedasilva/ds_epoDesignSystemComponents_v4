@@ -16,6 +16,7 @@ import {
 	WeekdayHeaderStyles,
 	DayStyles,
 } from './styles';
+import './styles.scss';
 
 type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType) => {

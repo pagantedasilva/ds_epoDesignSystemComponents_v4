@@ -8,7 +8,7 @@ import { action } from '@storybook/addon-actions';
 import { FormControl } from 'components/index';
 
 export default {
-	title: 'Playground/Form/Dropdown',
+	title: 'Playground/Form/Dropdown/Examples',
 	component: DocDropdown,
 };
 
@@ -60,88 +60,84 @@ const customValueLabel = ({ option }: any) => {
 	);
 };
 
-storiesOf('Dropdown', module)
-	.addParameters({
-		info: { disable: false, propTables: [DocDropdown], inline: false },
-	})
-	.add('Custom options III', () => (
-		<StyletronProvider value={engine}>
-			<FormControl
-				label={() => 'label'}
-				caption={() => 'caption'}
-				positive={boolean('positive', false, 'FormControl')}
-				error={boolean('error', false, 'FormControl')}
-				disabled={boolean('disabled', false, 'FormControl')}
-			>
-				<EpoDropdown
-					options={[
-						{
-							label: 'BAliceBlue',
-							id: '#F0F8FF',
-							after: (
-								<>
-									<span style={afterOptions('#F0F8FF')}></span> #00FFFF
-								</>
-							),
-						},
-						{
-							label: 'AntiqueWhite',
-							id: '#FAEBD7',
-							after: (
-								<>
-									<span style={afterOptions('#FAEBD7')}></span> #00FFFF
-								</>
-							),
-						},
-						{
-							label: 'Aqua',
-							id: '#00FFFF',
-							after: (
-								<>
-									<span style={afterOptions('#00FFFF')}></span> #00FFFF
-								</>
-							),
-						},
-						{
-							label: 'Aquamarine',
-							id: '#7FFFD4',
-							after: (
-								<>
-									<span style={afterOptions('#7FFFD4')}></span> #7FFFD4
-								</>
-							),
-						},
-						{
-							label: 'Azure',
-							id: '#F0FFFF',
-							after: (
-								<>
-									<span style={afterOptions('#F0FFFF')}></span> #F0FFFF
-								</>
-							),
-						},
-						{
-							label: 'Beige',
-							id: '#F5F5DC',
-							after: (
-								<>
-									<span style={afterOptions('#F5F5DC')}></span> #F5F5DC
-								</>
-							),
-						},
-					]}
-					value={value}
-					onChange={action('dropdown-onChange')}
-					onInputChange={action('dropdown-onInputChange')}
-					onOpen={action('dropdown-onOpen')}
-					onClose={action('dropdown-onClose')}
-					labelKey="label"
-					valueKey="id"
-					searchable={false}
-					clearable={false}
-					itemBefore={beforeOptions}
-					getValueLabel={customValueLabel}
-				/>
-			</FormControl>
-		</StyletronProvider>
-	));
+storiesOf('Form/Dropdown/Examples', module).add('Custom options III', () => (
+	<StyletronProvider value={engine}>
+		<FormControl
+			label={() => 'label'}
+			caption={() => 'caption'}
+			positive={boolean('positive', false, 'FormControl')}
+			error={boolean('error', false, 'FormControl')}
+			disabled={boolean('disabled', false, 'FormControl')}
+		>
+			<EpoDropdown
+				options={[
+					{
+						label: 'BAliceBlue',
+						id: '#F0F8FF',
+						after: (
+							<>
+								<span style={afterOptions('#F0F8FF')}></span> #00FFFF
+							</>
+						),
+					},
+					{
+						label: 'AntiqueWhite',
+						id: '#FAEBD7',
+						after: (
+							<>
+								<span style={afterOptions('#FAEBD7')}></span> #00FFFF
+							</>
+						),
+					},
+					{
+						label: 'Aqua',
+						id: '#00FFFF',
+						after: (
+							<>
+								<span style={afterOptions('#00FFFF')}></span> #00FFFF
+							</>
+						),
+					},
+					{
+						label: 'Aquamarine',
+						id: '#7FFFD4',
+						after: (
+							<>
+								<span style={afterOptions('#7FFFD4')}></span> #7FFFD4
+							</>
+						),
+					},
+					{
+						label: 'Azure',
+						id: '#F0FFFF',
+						after: (
+							<>
+								<span style={afterOptions('#F0FFFF')}></span> #F0FFFF
+							</>
+						),
+					},
+					{
+						label: 'Beige',
+						id: '#F5F5DC',
+						after: (
+							<>
+								<span style={afterOptions('#F5F5DC')}></span> #F5F5DC
+							</>
+						),
+					},
+				]}
+				value={value}
+				onChange={action('dropdown-onChange')}
+				onInputChange={action('dropdown-onInputChange')}
+				onOpen={action('dropdown-onOpen')}
+				onClose={action('dropdown-onClose')}
+				labelKey="label"
+				valueKey="id"
+				searchable={false}
+				clearable={false}
+				itemBefore={beforeOptions}
+				getValueLabel={customValueLabel}
+			/>
+		</FormControl>
+	</StyletronProvider>
+));

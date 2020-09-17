@@ -9,13 +9,9 @@ export default {
 	component: Button,
 };
 
-storiesOf('Button', module)
-	.addParameters({
-		info: { disable: false, propTables: [Button], inline: false },
-	})
-	.add('Button icons', () => (
-		<StyletronProvider value={engine}>
-			<Button iconBefore="warning">Before</Button>
-			<Button iconAfter="warning">After</Button>
-		</StyletronProvider>
-	));
+storiesOf('Basics/Button/Examples', module).add('Button icons', () => (
+	<StyletronProvider value={engine}>
+		<Button iconBefore="warning">Before</Button> <Button iconAfter="check">After</Button>{' '}
+		<Button iconBefore="search" />
+	</StyletronProvider>
+));
