@@ -11,20 +11,6 @@ export default {
 };
 
 storiesOf('Form/DatePicker', module)
-	.addParameters({
-		info: {
-			disable: false,
-			propTables: [DocDatepicker],
-			inline: true,
-			source: false,
-			text: `
-		export const Demo = () => {
-			return (
-				<Datepicker></Datepicker>
-			);
-		};`,
-		},
-	})
 	.add('Date Picker Base', () => (
 		<StyletronProvider value={engine}>
 			<EpoDatepicker></EpoDatepicker>

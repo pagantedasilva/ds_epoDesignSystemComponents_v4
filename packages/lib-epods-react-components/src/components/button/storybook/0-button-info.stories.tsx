@@ -11,7 +11,7 @@ export default {
 	component: Button,
 };
 
-storiesOf('Doc|Basics|Button', module)
+storiesOf('Doc|Basics', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -26,7 +26,7 @@ storiesOf('Doc|Basics|Button', module)
 		};`,
 		},
 	})
-	.add('Button info', () => (
+	.add('Button', () => (
 		<StyletronProvider value={engine}>
 			<Button>Primary</Button>
 		</StyletronProvider>

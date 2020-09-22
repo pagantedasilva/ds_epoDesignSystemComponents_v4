@@ -11,7 +11,7 @@ export default {
 	title: 'Icon',
 };
 
-storiesOf('Basics/sIcon', module)
+storiesOf('Doc|Basics', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -26,7 +26,7 @@ storiesOf('Basics/sIcon', module)
 		};`,
 		},
 	})
-	.add('Icon playground', () => (
+	.add('Icon', () => (
 		<StyletronProvider value={engine}>
 			<Icon
 				icon={select(

@@ -13,7 +13,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Form/Dropdown', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -77,7 +77,7 @@ storiesOf('Form/Dropdown', module)
 			};`,
 		},
 	})
-	.add('Info', () => (
+	.add('Dropdown', () => (
 		<StyletronProvider value={engine}>
 			<h2>Dropdown presets:</h2>
 			<h3>select</h3>

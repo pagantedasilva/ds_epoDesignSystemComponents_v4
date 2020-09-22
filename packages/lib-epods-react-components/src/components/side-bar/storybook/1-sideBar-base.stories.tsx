@@ -37,7 +37,7 @@ const content = [
 	{ name: 'info', label: 'Info', icon: 'info', tooltip: 'Info', URL: '#' },
 ];
 
-storiesOf('Navigation/SideBar', module)
+storiesOf('Doc|Navigation', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -81,7 +81,7 @@ storiesOf('Navigation/SideBar', module)
 		};`,
 		},
 	})
-	.add('SideBar Base', () => (
+	.add('SideBar', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 				<EpoSideBar items={content} isExpanded collapseButton title="Title"></EpoSideBar>

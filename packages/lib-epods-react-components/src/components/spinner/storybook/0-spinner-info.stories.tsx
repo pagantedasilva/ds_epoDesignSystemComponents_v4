@@ -11,7 +11,7 @@ export default {
 	title: 'Spinner',
 	decorators: [withKnobs],
 };
-storiesOf('Overlays/Spinner', module)
+storiesOf('Doc|Overlays', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -26,7 +26,7 @@ storiesOf('Overlays/Spinner', module)
 		};`,
 		},
 	})
-	.add('Spinner info', () => {
+	.add('Spinner', () => {
 		return (
 			<StyletronProvider value={engine}>
 				<Spinner />

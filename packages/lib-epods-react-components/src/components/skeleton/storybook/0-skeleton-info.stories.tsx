@@ -9,7 +9,7 @@ import { Skeleton } from '..';
 export default {
 	title: 'Skeleton',
 };
-storiesOf('Overlays/Skeleton', module)
+storiesOf('Doc|Overlays', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -24,7 +24,7 @@ storiesOf('Overlays/Skeleton', module)
 		};`,
 		},
 	})
-	.add('Skeleton info', () => {
+	.add('Skeleton', () => {
 		return (
 			<StyletronProvider value={engine}>
 				<Skeleton height="100px" width="200px" />

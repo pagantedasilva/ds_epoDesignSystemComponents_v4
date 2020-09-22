@@ -23,7 +23,7 @@ const textareaHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Form/Textarea', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -33,7 +33,7 @@ storiesOf('Form/Textarea', module)
 			source: true,
 		},
 	})
-	.add('Textarea info', () => (
+	.add('Textarea', () => (
 		<StyletronProvider value={engine}>
 			<View
 				resizable={boolean('resizable', false)}

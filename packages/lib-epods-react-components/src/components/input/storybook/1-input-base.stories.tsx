@@ -11,7 +11,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -30,7 +30,7 @@ storiesOf('Form/Input', module)
 		};`,
 		},
 	})
-	.add('Input Base', () => (
+	.add('Input', () => (
 		<StyletronProvider value={engine}>
 			<Demo />
 		</StyletronProvider>

@@ -10,7 +10,7 @@ export default {
 	title: 'ProgressBar',
 };
 
-storiesOf('Information/ProgressBar', module)
+storiesOf('Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -25,7 +25,7 @@ storiesOf('Information/ProgressBar', module)
 		};`,
 		},
 	})
-	.add('Progress Bar Base', () => (
+	.add('ProgressBar', () => (
 		<StyletronProvider value={engine}>
 			<EpoProgressBar value={40} />
 		</StyletronProvider>

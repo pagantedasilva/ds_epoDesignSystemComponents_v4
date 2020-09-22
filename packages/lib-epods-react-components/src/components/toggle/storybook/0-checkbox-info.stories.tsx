@@ -9,7 +9,7 @@ export default {
 	title: 'Checkbox',
 };
 
-storiesOf('Form/Checkbox', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -31,7 +31,7 @@ storiesOf('Form/Checkbox', module)
 		};`,
 		},
 	})
-	.add('Checkbox info', () => (
+	.add('Checkbox', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '40%' }}>
 				<Checkbox>Checkbox</Checkbox>

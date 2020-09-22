@@ -11,7 +11,7 @@ export default {
 	title: 'Dialog',
 };
 
-storiesOf('Overlays/Dialog', module)
+storiesOf('Doc|Overlays', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -40,7 +40,7 @@ storiesOf('Overlays/Dialog', module)
 		};`,
 		},
 	})
-	.add('Dialog info', () => (
+	.add('Dialog', () => (
 		<StyletronProvider value={engine}>
 			<DemoDialog />
 		</StyletronProvider>

@@ -11,7 +11,7 @@ export default {
 	title: 'Card',
 };
 
-storiesOf('Information/Card', module)
+storiesOf('Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -35,7 +35,7 @@ storiesOf('Information/Card', module)
 		};`,
 		},
 	})
-	.add('Card Info', () => (
+	.add('Card', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '450px' }}>
 				<EpoCard

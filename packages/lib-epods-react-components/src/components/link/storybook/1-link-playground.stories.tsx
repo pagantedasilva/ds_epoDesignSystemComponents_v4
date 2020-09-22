@@ -13,7 +13,7 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Navigation/Link', module)
+storiesOf('Doc|Navigation', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocLink], inline: true },
 	})
@@ -31,7 +31,7 @@ storiesOf('Navigation/Link', module)
 			};`,
 		},
 	})
-	.add('Link info', () => (
+	.add('Link', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 				<Link

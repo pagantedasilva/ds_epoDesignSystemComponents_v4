@@ -11,7 +11,7 @@ export default {
 	title: 'Badge',
 };
 
-storiesOf('Information/Badge', module)
+storiesOf('Doc|Information', module)
 	.addParameters({
 		info: {
 			propTables: [DocBadge],
@@ -21,7 +21,7 @@ storiesOf('Information/Badge', module)
 			<Badge color="primary">100</Badge>`,
 		},
 	})
-	.add('Badge basic usage', () => (
+	.add('Badge', () => (
 		<StyletronProvider value={engine}>
 			<Badge color="red">5</Badge> <Badge color="green">20</Badge> <Badge color="primary">100</Badge>{' '}
 		</StyletronProvider>

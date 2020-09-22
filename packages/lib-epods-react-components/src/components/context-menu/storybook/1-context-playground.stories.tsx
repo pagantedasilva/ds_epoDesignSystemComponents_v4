@@ -48,7 +48,7 @@ storiesOf('Experimental/ContextMenu', module)
 		};`,
 		},
 	})
-	.add('ContextMenu playground', () => (
+	.add('ContextMenu', () => (
 		<div>
 			<Demo></Demo>
 		</div>

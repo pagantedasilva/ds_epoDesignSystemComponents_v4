@@ -13,7 +13,7 @@ export default {
 	component: ButtonGroup,
 };
 
-storiesOf('Basics/ButtonGroup', module)
+storiesOf('Doc|Basics', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -29,7 +29,7 @@ storiesOf('Basics/ButtonGroup', module)
 			`,
 		},
 	})
-	.add('ButtonGroup Base', () => (
+	.add('ButtonGroup', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ padding: '8px', marginTop: '8px' }}>
 				<div>

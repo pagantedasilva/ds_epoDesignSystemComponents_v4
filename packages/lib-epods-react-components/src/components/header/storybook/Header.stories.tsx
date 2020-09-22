@@ -39,7 +39,7 @@ const users = [
 	{ name: 'events', label: 'Events', icon: 'extension' },
 	{ name: 'oustanding', label: 'Outstanding', icon: 'folder', tooltip: 'Outstanding' },
 ];
-storiesOf('Patterns/Header', module)
+storiesOf('Patterns|Header', module)
 	.addParameters({
 		info: {
 			disable: false,

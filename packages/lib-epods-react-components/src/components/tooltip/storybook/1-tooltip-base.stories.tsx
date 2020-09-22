@@ -11,7 +11,7 @@ export default {
 	title: 'Tooltip',
 };
 
-storiesOf('Overlays/Tooltip', module)
+storiesOf('Doc|Overlays', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -28,7 +28,7 @@ storiesOf('Overlays/Tooltip', module)
 	};`,
 		},
 	})
-	.add('Tooltip In Text Base', () => (
+	.add('Tooltip', () => (
 		<StyletronProvider value={engine}>
 			<BaseProvider theme={LightTheme}>
 				<Tooltip content="Tooltips display short messages." position="right">

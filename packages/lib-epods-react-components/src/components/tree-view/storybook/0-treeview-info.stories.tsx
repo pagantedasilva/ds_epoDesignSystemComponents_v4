@@ -12,7 +12,7 @@ export default {
 	component: TreeView,
 };
 
-storiesOf(' Navigation/TreeView', module)
+storiesOf('Doc|Navigation', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -27,7 +27,7 @@ storiesOf(' Navigation/TreeView', module)
 		};`,
 		},
 	})
-	.add('TreeView info', () => (
+	.add('TreeView', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
 				<Demo />
