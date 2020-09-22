@@ -3,10 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { RadioGroup, Icon, FormControl } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { State, Store } from '@sambego/storybook-state';
-import { boolean, number } from '@storybook/addon-knobs';
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { DocRadio } from '../doc';
-export const engine = new Styletron({ prefix: 'epo-radio-' });
+import { engine } from './0-radio-info.stories';
 
 export default {
 	title: 'Radio',

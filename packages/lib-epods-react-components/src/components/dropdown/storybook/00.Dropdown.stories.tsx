@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { text, boolean, select, number } from '@storybook/addon-knobs';
+import { text, boolean, select, number, object, array } from '@storybook/addon-knobs';
 import { Dropdown as EpoDropdown, DocDropdown } from '../../..';
 import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-dropdown-' });
@@ -86,6 +86,7 @@ storiesOf('Form/Dropdown', module)
 				name="name"
 				id="id"
 				preset={'select'}
+				value={object("Value", [{ label: 'Aquamarine', id: '#7FFFD4' },{ label: 'Aqua', id: '#00FFFF' }])}
 				options={[
 					{ label: 'AntiqueWhite', id: '#FAEBD7' },
 					{ label: 'Aqua', id: '#00FFFF' },

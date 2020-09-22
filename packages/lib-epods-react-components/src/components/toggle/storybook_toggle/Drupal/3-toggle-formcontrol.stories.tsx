@@ -5,7 +5,7 @@ import ToggleExample from '../ToggleExample';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { DocCheckbox as DocToggle } from '../../doc';
 import { FormControl } from 'components/form-control';
-export const engine = new Styletron({ prefix: 'epo-toggle-' });
+import { engine } from '../1-toggle-base.stories';
 
 export default {
 	title: 'Toggle',

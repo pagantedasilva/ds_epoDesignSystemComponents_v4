@@ -2,11 +2,10 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { select } from '@storybook/addon-knobs';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Client as Styletron } from 'styletron-engine-atomic';
 import { Badge } from '../index';
 import DocBadge from '../doc';
 
-export const engine = new Styletron({ prefix: 'epo-badge-' });
+import {engine} from './0-badge-base.stories'
 export const Colors = ['red', 'green', 'primary'];
 
 export default {

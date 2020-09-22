@@ -34,6 +34,10 @@ export const EpoDropdown = (props: ISmartProps & IOpenInterface) => {
 		setIsValidFormat(isValid);
 	}, [value, searchText, isBlurred, props.required]);
 
+	useEffect(() => {
+		setValue(props.value);
+	}, [props.value]);
+
 	const onChangeHandler: ISmartProps['onChange'] = (params: FirstArgument<ISmartProps['onChange']>) => {
 		const text = params.value && params.value.length ? params.value[0].label : '';
 		const isValid = isFormatValid(text);

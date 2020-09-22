@@ -11,7 +11,7 @@ export default {
 	component: Button,
 };
 
-storiesOf('Basics/Button', module)
+storiesOf('Doc|Basics|Button', module)
 	.addParameters({
 		info: {
 			disable: false,

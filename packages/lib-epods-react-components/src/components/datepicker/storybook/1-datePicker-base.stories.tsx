@@ -4,7 +4,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { Datepicker as EpoDatepicker } from '../../..';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { DocDatepicker } from '../doc';
-export const engine = new Styletron({ prefix: 'epo-datepicker-' });
+import {engine} from './0-datePicker-info.stories'
 
 export default {
 	title: 'DatePicker',
