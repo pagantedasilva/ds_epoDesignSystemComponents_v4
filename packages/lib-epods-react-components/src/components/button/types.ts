@@ -27,7 +27,7 @@ export interface ISharedOwnProps {
 	href?: string;
 	target?: string;
 	children?: React.ReactNode;
-	kind?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand';
+	kind?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab';
 	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => any;
 	// shape?: SHAPE[keyof SHAPE];
 	size?: 'compact' | 'default' | 'large';

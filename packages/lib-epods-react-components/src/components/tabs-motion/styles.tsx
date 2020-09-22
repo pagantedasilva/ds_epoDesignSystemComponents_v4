@@ -16,7 +16,7 @@ export const tabHighlightStyles = (props: any) => {
 			margin: '0 auto',
 			left: props?.orientation === 'vertical' ? '0' : '50%',
 			transform: 'translate(-50%, 50%)',
-			bottom: props?.orientation === 'vertical' ? '50%' : '0',
+			bottom: props?.orientation === 'vertical' ? '50%' : '1px',
 		},
 	};
 };
@@ -33,6 +33,7 @@ export const tabListStyles = ({ arrows }: any) => {
 		marginRight: arrows ? '40px' : '0px',
 		overflow: 'hidden',
 		justifyContent: 'flex-start',
+		paddingBottom: '0px'
 	};
 };
 

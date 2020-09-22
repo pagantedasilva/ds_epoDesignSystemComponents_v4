@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { ISmartProps } from './types';
 import View from './view';
 
@@ -22,6 +22,14 @@ export const ButtonGroup = (props: EpoType) => {
 		}
 		props.onClick && props.onClick(event, index);
 	};
+
+	useEffect(() => {
+		if (props.mode == "checkbox") {
+			setCheckboxSelected(props.selected as any);
+		} else {
+			setRadioSelected(props.selected as any);
+		}
+	}, [props.selected]);
 
 	if (props.mode == 'radio') {
 		return (
