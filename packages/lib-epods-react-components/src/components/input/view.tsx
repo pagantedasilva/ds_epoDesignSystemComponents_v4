@@ -81,7 +81,7 @@ export const View = (props: IOpenInterface) => {
 								};
 							},
 							props: {
-								...{ key: props.key },
+								...{ key: props.key, className: props.spacing },
 							},
 						},
 						InputContainer: {

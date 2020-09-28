@@ -65,6 +65,7 @@ const View = (props: EpoType & IOpenInterface) => {
 							props: {
 								id: props.id,
 								...dataProps,
+								className: props.spacing,
 							},
 						},
 						Body: {

@@ -32,6 +32,7 @@ export interface ISharedOwnProps {
 	// shape?: SHAPE[keyof SHAPE];
 	size?: 'compact' | 'default' | 'large';
 	type?: 'submit' | 'reset' | 'button';
+	spacing?: string;
 }
 
 type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy

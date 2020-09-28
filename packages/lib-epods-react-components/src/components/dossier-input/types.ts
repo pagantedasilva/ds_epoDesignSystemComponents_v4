@@ -24,6 +24,7 @@ export interface ISharedOwnProps {
 	loading: boolean;
 	keepSelected: boolean;
 	lazyOptions?: { label: string; id: string }[];
+	spacing?: string;
 	// Custom props shared between smart and dummy
 	// dossierCodesResult: string[];
 	// lastDossierCodesOpened: string[];

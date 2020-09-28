@@ -43,39 +43,41 @@ const View = (props: IDummyProps & IOpenInterface) => {
 	};
 
 	return (
-		<Textarea
-			clearable={clearable}
-			required={required}
-			error={error}
-			positive={positive}
-			{...rest}
-			overrides={{
-				Input: {
-					props: dataProps,
-					style: () => {
-						return {
-							...(resizableOverrides() as any),
-							...textareaBaseFontStyle(),
-						};
+		<div className={props.spacing}>
+			<Textarea
+				clearable={clearable}
+				required={required}
+				error={error}
+				positive={positive}
+				{...rest}
+				overrides={{
+					Input: {
+						props: { ...dataProps },
+						style: () => {
+							return {
+								...(resizableOverrides() as any),
+								...textareaBaseFontStyle(),
+							};
+						},
 					},
-				},
-				InputContainer: {
-					style: ({ $isFocused, $error, $positive }) => {
-						const focusCtrl = $isFocused ? InputContainerFocused : {};
-						const errorCtrl = $error ? InputContainerError : {};
-						const positiveCtrl = $positive ? InputContainerPositive : {};
-						const resizable = props.resizable ? InputContainerResizable : {};
-						return {
-							...textareaBaseStyle(props),
-							...errorCtrl,
-							...positiveCtrl,
-							...focusCtrl,
-							...resizable,
-						};
+					InputContainer: {
+						style: ({ $isFocused, $error, $positive }) => {
+							const focusCtrl = $isFocused ? InputContainerFocused : {};
+							const errorCtrl = $error ? InputContainerError : {};
+							const positiveCtrl = $positive ? InputContainerPositive : {};
+							const resizable = props.resizable ? InputContainerResizable : {};
+							return {
+								...textareaBaseStyle(props),
+								...errorCtrl,
+								...positiveCtrl,
+								...focusCtrl,
+								...resizable,
+							};
+						},
 					},
-				},
-			}}
-		/>
+				}}
+			/>
+		</div>
 	);
 };
 

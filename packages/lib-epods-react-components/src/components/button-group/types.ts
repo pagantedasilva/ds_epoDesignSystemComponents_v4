@@ -38,7 +38,7 @@ export interface ISharedOwnProps {
 	name?: string;
 	toolbar?: boolean;
 	segmented?: boolean;
-
+	spacing?: string;
 	// Custom props shared between smart and dummy
 	// dossierCodesResult: string[];
 	// lastDossierCodesOpened: string[];

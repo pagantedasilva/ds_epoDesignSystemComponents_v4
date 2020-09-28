@@ -5,6 +5,7 @@ import { StandardEngine } from 'styletron-react';
 export interface ISharedOwnProps {
 	sliderType?: 'circle' | 'default';
 	name?: string;
+	spacing?: string;
 }
 
 type ISharedExternalProps = SliderProps; // External libraries props shared between smart and dummy

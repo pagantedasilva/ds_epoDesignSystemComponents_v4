@@ -25,6 +25,7 @@ const View = (props: IDummyProps) => {
 						props: {
 							...{
 								'data-epo': dataEpoAttr,
+								className: props.spacing,
 							},
 						},
 					},

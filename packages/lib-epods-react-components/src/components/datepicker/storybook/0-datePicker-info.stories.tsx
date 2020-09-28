@@ -28,7 +28,7 @@ storiesOf('Form/DatePicker', module)
 	.add('Date Picker Info', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '400px', margin: '25px', marginTop: '25px', zIndex: 99999, position: 'relative' }}>
-				<EpoDatepicker></EpoDatepicker>
+				<EpoDatepicker spacing="m-l"></EpoDatepicker>
 			</div>
 		</StyletronProvider>
 	));

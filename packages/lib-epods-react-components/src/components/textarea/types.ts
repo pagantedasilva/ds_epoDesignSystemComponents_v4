@@ -8,6 +8,7 @@ export interface IOpenInterface {
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	resizable?: boolean;
+	spacing?: string;
 }
 
 type ISharedExternalProps = TextareaProps; // External libraries props shared between smart and dummy

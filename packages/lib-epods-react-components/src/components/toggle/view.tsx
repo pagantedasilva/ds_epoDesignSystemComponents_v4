@@ -36,6 +36,7 @@ const CheckboxComponent = (props: EpoType) => {
 				overrides={{
 					Root: {
 						style: toggleBaseStyle,
+						props: { className: props.spacing },
 					},
 					Label: {
 						style: toggleLabel(props),

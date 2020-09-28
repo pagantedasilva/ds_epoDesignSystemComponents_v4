@@ -10,6 +10,7 @@ export interface ISharedOwnProps {
 	label: string;
 	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
 	align?: 'horizontal' | 'vertical' | undefined;
+	spacing?: string;
 }
 
 type ISharedExternalProps = RadioProps; // External libraries props shared between smart and dummy

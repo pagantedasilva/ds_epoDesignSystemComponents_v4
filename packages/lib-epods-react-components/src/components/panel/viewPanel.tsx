@@ -47,6 +47,7 @@ export const ViewPanel = (props: EpoType & IOpenInterface) => {
 			aria-label={props['aria-label']}
 			aria-describedby={props['aria-describedby']}
 			aria-labelledby={props['aria-labelledby']}
+			className={props.spacing}
 		>
 			<Panel
 				{...rest}

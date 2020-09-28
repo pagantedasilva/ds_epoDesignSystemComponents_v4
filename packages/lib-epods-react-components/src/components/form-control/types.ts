@@ -12,6 +12,7 @@ export interface ISmartState {}
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	required?: boolean;
+	spacing?: string;
 }
 
 type ISharedExternalProps = FormControlProps; // External libraries props shared between smart and dummy

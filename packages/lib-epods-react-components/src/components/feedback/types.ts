@@ -17,6 +17,7 @@ export interface ISharedOwnProps {
 		action?: (e?: any) => void;
 	};
 	name?: string;
+	spacing?: string;
 }
 
 type ISharedExternalProps = ToastProps; // External libraries props shared between smart and dummy

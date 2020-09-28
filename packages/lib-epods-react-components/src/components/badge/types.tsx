@@ -9,4 +9,5 @@ export interface IBadgeProps {
 	ariaLabelledby?: string;
 	color?: keyof IBadgeColors;
 	children: string;
+	spacing?: string;
 }

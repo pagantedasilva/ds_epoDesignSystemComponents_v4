@@ -14,6 +14,7 @@ export interface ISharedOwnProps {
 	onActionClick?: (e: Event, children?: ReactNode) => void;
 	children: React.ReactNode;
 	dataQA?: string;
+	spacing?: string;
 }
 
 // External libraries props shared between smart and dummy

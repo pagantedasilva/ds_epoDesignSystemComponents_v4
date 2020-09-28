@@ -28,6 +28,7 @@ export interface ISharedOwnProps {
 	noMargin?: boolean;
 	fullHeight?: boolean;
 	name?: string;
+	spacing?: string;
 }
 
 type ISharedExternalProps = CardProps; // External libraries props shared between smart and dummy

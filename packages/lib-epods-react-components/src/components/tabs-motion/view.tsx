@@ -29,7 +29,7 @@ const View = (props: EpoType) => {
 
 	return (
 		<ThemeProvider theme={Theme}>
-			<div style={{ position: 'relative' }}>
+			<div style={{ position: 'relative' }} className={props.spacing}>
 				{orientation === 'vertical'
 					? null
 					: props.arrows && (

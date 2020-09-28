@@ -19,6 +19,7 @@ export interface ISharedOwnProps {
 	id?: string;
 	key?: number;
 	children: ReactNode;
+	spacing?: string;
 }
 
 type ISharedExternalProps = CheckboxProps; // External libraries props shared between smart and dummy

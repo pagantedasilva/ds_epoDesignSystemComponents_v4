@@ -33,6 +33,7 @@ export interface ISharedOwnProps {
 	itemAfter?: any;
 	textMultiSummary?: string;
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
+	spacing?: string;
 	// Custom props shared between smart and dummy
 }
 

@@ -28,6 +28,7 @@ export interface ISharedOwnProps {
 	required?: boolean;
 	name?: string;
 	clearable?: any;
+	spacing?: string;
 }
 
 type ISharedExternalProps = DatepickerProps; // External libraries props shared between smart and dummy

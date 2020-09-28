@@ -19,6 +19,7 @@ export interface ISharedOwnProps {
 	onAction?: (e?: Event) => void;
 	multiple?: boolean;
 	id?: string;
+	spacing?: string;
 }
 
 type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy

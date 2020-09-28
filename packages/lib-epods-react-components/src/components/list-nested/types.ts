@@ -10,6 +10,7 @@ import { StandardEngine } from 'styletron-react';
 // Custom props shared between smart and dummy
 export interface ISharedOwnProps {
 	items?: { label: string }[];
+	spacing?: string;
 }
 
 // External libraries props shared between smart and dummy

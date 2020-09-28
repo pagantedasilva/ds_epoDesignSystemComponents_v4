@@ -31,6 +31,7 @@ export interface ISharedOwnProps {
 	getProgressLabel?: object;
 	barType?: string;
 	name?: string;
+	spacing?: string;
 	// Custom props shared between smart and dummy
 	// dossierCodesResult: string[];
 	// lastDossierCodesOpened: string[];

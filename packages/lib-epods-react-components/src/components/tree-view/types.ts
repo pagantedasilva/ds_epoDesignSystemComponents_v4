@@ -16,6 +16,7 @@ export interface ITreeNodeEPO {
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	trayNavigation?: boolean;
+	spacing?: string;
 }
 
 export type ISharedExternalProps = TreeViewProps; // External libraries props shared between smart and dummy

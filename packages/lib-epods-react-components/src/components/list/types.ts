@@ -11,6 +11,7 @@ import { StandardEngine } from 'styletron-react';
 export interface ISharedOwnProps {
 	items?: { label: string; disabled?: boolean; href?: string }[] | any;
 	onItemSelect?: any;
+	spacing?: string;
 }
 
 // External libraries props shared between smart and dummy

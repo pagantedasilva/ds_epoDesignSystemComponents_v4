@@ -14,6 +14,7 @@ export interface ISharedOwnProps {
 	iconAfter?: string;
 	type?: string;
 	name?: any;
+	spacing?: string;
 }
 
 // External libraries props shared between smart and dummy

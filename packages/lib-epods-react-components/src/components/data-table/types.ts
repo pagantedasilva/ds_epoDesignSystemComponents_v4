@@ -28,6 +28,7 @@ export interface ISharedOwnProps {
 	columns?: { field: string; header: string }[] | undefined;
 	hideColumns?: 'header' | 'footer';
 	children?: any;
+	spacing?: string;
 	// label: string;
 	// items: { label: string; value: string }[];
 	// Custom props shared between smart and dummy
