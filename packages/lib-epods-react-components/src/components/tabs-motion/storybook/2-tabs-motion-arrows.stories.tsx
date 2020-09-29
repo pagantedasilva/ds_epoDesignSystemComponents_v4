@@ -13,7 +13,7 @@ export default {
 storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion arrows', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px' }}>
-			<Tabs arrows>
+			<Tabs arrows reverse>
 				<Tab title="001">Content 1</Tab>
 				<Tab title="002">Content 2</Tab>
 				<Tab title="003">Content 3</Tab>

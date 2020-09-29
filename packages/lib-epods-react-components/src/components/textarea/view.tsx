@@ -12,10 +12,17 @@ import {
 } from './styles';
 
 const View = (props: IDummyProps & IOpenInterface) => {
-	const dataProps = { ...props };
+	
+	const dataProps: IOpenInterface = { ...props };
+	const dataAria: IOpenInterface = { ...props };
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
+		}
+	});
+	Object.keys(dataAria).map(function(key, _index) {
+		if (!key.startsWith('aria-')) {
+			delete dataAria[key];
 		}
 	});
 
@@ -51,7 +58,11 @@ const View = (props: IDummyProps & IOpenInterface) => {
 			{...rest}
 			overrides={{
 				Input: {
-					props: dataProps,
+					props: {
+						...dataProps,
+						...dataAria,
+						tabindex: props.tabindex || 0
+					},
 					style: () => {
 						return {
 							...(resizableOverrides() as any),

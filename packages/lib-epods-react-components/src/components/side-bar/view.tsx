@@ -66,9 +66,11 @@ export const View = (props: EpoType) => {
 							</div>
 						)}
 					</div>
+					<div role="menu">
 					{props.items &&
 						props.items.map((item, index) =>
 							item.itemsGroup ? (
+								<li  role="none">
 								<React.Fragment key={index}>
 									<hr style={separator} />
 									{item.itemsGroup.map(item => (
@@ -80,6 +82,7 @@ export const View = (props: EpoType) => {
 											onKeyDown={(e: any) => handleKeyDown(e, item)}
 										>
 											<Link
+												role="menuitem"
 												for={'sideBar'}
 												collapsed={collapsed}
 												iconBefore={item.icon}
@@ -98,7 +101,9 @@ export const View = (props: EpoType) => {
 									))}
 									<hr style={separator} />
 								</React.Fragment>
+								</li>
 							) : (
+								<li  role="none">
 								<Item
 									style={selected === item.name ? sidebarItemSelected : sidebarItem}
 									key={item.name}
@@ -107,6 +112,7 @@ export const View = (props: EpoType) => {
 									tabIndex={index + 1}
 								>
 									<Link
+									 	role="menuitem"
 										for={'sideBar'}
 										collapsed={collapsed}
 										iconBefore={item.icon}
@@ -122,8 +128,10 @@ export const View = (props: EpoType) => {
 										}
 									/>
 								</Item>
+								</li>
 							),
 						)}
+					</div>
 					{props.children}
 				</div>
 				{collapseButton !== false && (

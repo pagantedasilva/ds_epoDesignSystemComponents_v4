@@ -17,16 +17,30 @@ import {
 	toggleUnCheck,
 	toggleTgTrackDisabled,
 } from './styles';
-import { IDummyProps } from './types';
+import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from 'hoc';
 import { checkboxOverride } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
+declare const me: EpoType;
 
-const CheckboxComponent = (props: EpoType) => {
+const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 	const positive = props.literalType === 'onoff' || props['literalType'] === 'onoff' ? 'On' : 'Yes';
 	const negative = props.literalType === 'onoff' || props['literalType'] === 'onoff' ? 'Off' : 'No';
 	const [useCss] = useStyletron();
+
+	const dataProps: IOpenInterface = { ...props };
+	const dataAria: IOpenInterface = { ...props };
+	Object.keys(dataProps).map(function(key, _index) {
+		if (!key.startsWith('data-')) {
+			delete dataProps[key];
+		}
+	});
+	Object.keys(dataAria).map(function(key, _index) {
+		if (!key.startsWith('aria-')) {
+			delete dataAria[key];
+		}
+	});
 
 	return (
 		<ThemeProvider theme={Theme}>
@@ -57,6 +71,11 @@ const CheckboxComponent = (props: EpoType) => {
 								margin: 'calc(calc(var(--epods--line-height-h2) - 18px) / 2) 0',
 							};
 						},
+						props: {
+							...dataProps,
+							...dataAria,
+							tabindex: props.tabindex || 0
+						}
 					},
 					ToggleInner: {
 						style: toggleTgInner,

@@ -28,6 +28,6 @@ storiesOf('Doc|Basics', module)
 	})
 	.add('Button', () => (
 		<StyletronProvider value={engine}>
-			<Button>Primary</Button>
+			<Button className="manu">Primary</Button>
 		</StyletronProvider>
 	));

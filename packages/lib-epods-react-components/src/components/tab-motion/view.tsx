@@ -7,6 +7,7 @@ import { withPermissionsProps } from '../../hoc/withPermissions';
 import { tabStyles } from './styles';
 import { Button } from 'components/button';
 import { Icon } from 'components/icon';
+import './styles.scss';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -22,35 +23,16 @@ const View = (props: EpoType) => {
 			return (
 			<Tab
 				{...rest}
-				artwork={'asdfasdf'}
 				overrides={{
-					TabPanel: {
-						style: () => {
-							return {
-								color: 'red'
-							};
-						},
-					},
+					TabPanel: {},
 					Tab: {
-						style: () => {
-							return {
-								...tabStyles(false),
-								color: 'red'
-							};
-						},
-						
-						props: {
-							overrides: {
-								Root: {
-									style: () => {
-										return {
-											color: 'red'
-										};
-									},
-								},
-							},
-						},
-					},
+					  style: () => {
+						return { 
+						  // TODO: not working in the current BaseWeb version
+						  // once it is done remove styles.scss
+						};
+					  }
+					}
 				}}
 			>
 				{props.allowed ? children : null}

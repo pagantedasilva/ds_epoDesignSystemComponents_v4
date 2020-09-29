@@ -22,6 +22,7 @@ export interface ISharedOwnProps {
 	fill?: string;
 	arrows?: boolean;
 	initTab?: number;
+	reverse?: boolean; 
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}

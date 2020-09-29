@@ -9,42 +9,68 @@ import {
 	tabHighlightStyles,
 	tabBorderStyles,
 	tabListStyles,
-	IconContainerLeft,
-	IconContainerRight,
-	iconContainerButton,
+	iconContainerButton, 
+	tabRootStyles, IconContainerF
 } from './styles';
 import { Icon } from '../icon';
-import './styles.scss';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 const View = (props: EpoType) => {
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
-	const { orientation = 'horizontal', fill = 'default', initTab, ...rest } = props;
+	const [colorIconLeft, setColorIconLeft] = React.useState<React.Key>('rgba(28, 46, 69, 0.61)');
+	const [colorIconRight, setColorIconRight] = React.useState<React.Key>('rgba(28, 46, 69, 0.61)');
+	const { orientation = 'horizontal', fill = 'default', initTab, reverse, ...rest } = props;
 	const [useCss] = useStyletron();
+	const [css, theme]: any = useStyletron();
+	const IconRight = IconContainerF(props, 'right');
+	const IconLeft = IconContainerF(props, 'left');
 
 	useEffect(() => {
-		setActiveKey(initTab || 0);
+		let defaultInitTab = 1;
+		if (props.items) {
+			defaultInitTab = 0;
+		}
+
+		setActiveKey(initTab || defaultInitTab);
 	}, []); // eslint-disable-line react-hooks/exhaustive-deps
 
+	useEffect(() => {
+		props.initTab && setActiveKey(props.initTab);
+	}, [props.initTab]);
+
+	const getMax = () => {
+		let max = 0;
+		if (props.items) {
+			max = props.items.length - 1
+		} else {
+			for (let child in props.children as any){
+				max++
+			}
+		}
+		return max;
+	}
+
+
 	return (
-		<ThemeProvider theme={Theme}>
 			<div style={{ position: 'relative' }}>
 				{orientation === 'vertical'
 					? null
 					: props.arrows && (
-							<IconContainerLeft>
-								<button
-									className={useCss(iconContainerButton)}
-									onClick={() => {
-										//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
-										setActiveKey(+activeKey === 0 ? activeKey : +activeKey - 1);
-									}}
-								>
-									<Icon icon="chevron_left" />
-								</button>
-							</IconContainerLeft>
-					  )}
+						<IconLeft>
+							<button
+								onMouseEnter={() => setColorIconLeft(theme.colors.tabColorHover)}
+								onMouseLeave={() => setColorIconLeft(theme.colors.tabColor)} 
+								className={css(iconContainerButton)}
+								onClick={() => {
+									console.log("activekey :: ", " " + getMax(), " " + activeKey)
+									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
+								}}
+							>
+								<Icon size={theme.colors.iconSizeM} color={colorIconLeft} icon="chevron_left" />
+							</button>
+						</IconLeft>
+					)}
 				<div>
 					<Tabs
 						activeKey={activeKey}
@@ -54,28 +80,30 @@ const View = (props: EpoType) => {
 						{...rest}
 						overrides={{
 							Root: {
-								style: () => {
-									return {};
+								style: ({$theme}) => {
+									return {
+										...tabRootStyles(!!reverse, orientation, $theme)
+									} as any
 								},
 							},
 							TabBorder: {
-								style: () => {
+								style: ({$theme}) => {
 									return {
-										...tabBorderStyles(props),
+										...tabBorderStyles(props, $theme),
 									};
 								},
 							},
 							TabHighlight: {
-								style: () => {
+								style: ({$theme}) => {
 									return {
-										...tabHighlightStyles(props),
+										...tabHighlightStyles(props, $theme),
 									} as {};
 								},
 							},
 							TabList: {
-								style: () => {
+								style: ({$theme}) => {
 									return {
-										...tabListStyles(props),
+										...tabListStyles(props, $theme),
 									};
 								},
 							},
@@ -98,20 +126,22 @@ const View = (props: EpoType) => {
 				{orientation === 'vertical'
 					? null
 					: props.arrows && (
-							<IconContainerRight>
+							<IconRight reverse>
 								<button
+									onMouseEnter={() => setColorIconRight('#1C3554')}
+									onMouseLeave={() => setColorIconRight('rgba(28, 46, 69, 0.61)')} 
 									style={iconContainerButton}
 									onClick={() => {
-										//TODO: setActiveKey(+activeKey === 0 ? props.items.length - 1 : +activeKey - 1);
-										setActiveKey(+activeKey + 1);
+
+										console.log("activekey :: ", " " + getMax(), " " + activeKey)
+										setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 									}}
 								>
-									<Icon icon="chevron_right" />
+									<Icon size={"var(--epods--icon-size-medium)"} color={colorIconRight} icon="chevron_right" />
 								</button>
-							</IconContainerRight>
+							</IconRight>
 					  )}
 			</div>
-		</ThemeProvider>
 	);
 };
 

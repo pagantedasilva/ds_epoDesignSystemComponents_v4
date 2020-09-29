@@ -315,7 +315,7 @@ export const Theme = createTheme(
 			buttonSecondarySpinnerBackground: '#CBCBCB',
 
 			buttonTertiaryFill: 'transparent',
-			buttonTertiaryText: ColorPalette.black,
+			buttonTertiaryText: '#1C2E45',
 			buttonTertiaryHover: 'transparent',
 			buttonTertiaryActive: '#EEEEEE',
 			buttonTertiarySelectedFill: 'transparent',
@@ -324,7 +324,7 @@ export const Theme = createTheme(
 			buttonTertiarySpinnerBackground: '#CBCBCB',
 
 			buttonMinimalFill: 'transparent',
-			buttonMinimalText: ColorPalette.primary,
+			buttonMinimalText: "#1C2E45",
 			buttonMinimalHover: 'transparent',
 			buttonMinimalActive: 'transparent',
 			buttonMinimalSelectedFill: 'transparent',
@@ -375,6 +375,13 @@ export const Theme = createTheme(
 			fileUploaderBorderColorActive: ColorPalette.black,
 			fileUploaderBorderColorDefault: '#CBCBCB',
 			fileUploaderMessageColor: '#AFAFAF',
+
+			// Icon
+			iconSizeXS: '16px',
+			iconSizeS: '20px',
+			iconSizeM: '24px',
+			iconSizeL: '36px',
+			iconSizeXL: '42px',
 
 			// Links
 			linkText: ColorPalette.black,
@@ -486,8 +493,14 @@ export const Theme = createTheme(
 			headerNavigationFill: 'transparent',
 
 			// Tab
-			tabBarFill: 'transparent',
-			tabColor: '#066ae3',
+			tabBarFill: 'white',
+			tabColor: 'rgba(28, 46, 69, 0.61)',
+			tabColorActive: 'var(--epods--color-primary)',
+			tabColorHover: '#1C3554',
+			tabColorDisabled: 'rgba(28, 46, 69, 0.35)',
+			tabMarkSize: '2px',
+			tabMarkLength: '141px',
+			
 
 			// Notification
 			notificationPrimaryBackground: '#F6F6F6',
@@ -693,7 +706,7 @@ export const Theme = createTheme(
 			scale300: '8px',
 			scale400: '10px',
 			scale500: '12px', // base?
-			scale550: '14px',
+			scale550: '8px', // Button
 			scale600: '16px', // base
 			scale650: '18px',
 			scale700: '20px',

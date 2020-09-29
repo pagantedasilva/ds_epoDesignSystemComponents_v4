@@ -6,7 +6,7 @@ import { Theme } from '../../themes/epo/index';
 import { EpoInput } from '../input';
 import matching from './datepickerCore';
 import { withPermissionsProps } from '../../hoc';
-import { IDummyProps } from './types';
+import { IDummyProps, IOpenInterface } from './types';
 import {
 	CalendarHeaderStyles,
 	MonthHeaderStyles,
@@ -19,11 +19,24 @@ import {
 import './styles.scss';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const View = (props: EpoType) => {
+const View = (props: EpoType & IOpenInterface) => {
 	const [value, setValue] = React.useState([new Date()]);
 	const { overrides, ...rest } = props;
 
 	const newProps = matching(rest);
+
+	const dataProps: IOpenInterface = { ...props };
+	const dataAria: IOpenInterface = { ...props };
+	Object.keys(dataProps).map(function(key, _index) {
+		if (!key.startsWith('data-')) {
+			delete dataProps[key];
+		}
+	});
+	Object.keys(dataAria).map(function(key, _index) {
+		if (!key.startsWith('aria-')) {
+			delete dataAria[key];
+		}
+	});
 
 	const DatepickerComponent = () => {
 		return (
@@ -37,7 +50,7 @@ const View = (props: EpoType) => {
 					overrides={{
 						Input: {
 							component: EpoInput,
-							props: { placeholder: 'dd.mm.yyyy' },
+							props: { ...dataProps, ...dataAria, placeholder: 'dd.mm.yyyy', tabindex: props.tabindex || 0 },
 						},
 						CalendarHeader: {
 							style: () => {

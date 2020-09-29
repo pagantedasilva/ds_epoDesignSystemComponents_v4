@@ -27,6 +27,26 @@ const content = [
 		action: () => alert('Events'),
 	},
 	{
+		itemsGroup: [
+			{
+				name: 'search2',
+				label: 'Dosier search',
+				icon: 'search',
+				tooltip: 'Dosier search',
+				URL: '#',
+				action: () => alert('Dosier Search'),
+			},
+			{
+				name: 'events2',
+				label: 'Events',
+				icon: 'assessment',
+				tooltip: 'Events',
+				URL: '#',
+				action: () => alert('Events'),
+			},
+		],
+	},
+	{
 		name: 'warnings',
 		label: 'Warnings',
 		icon: 'warning',
@@ -64,6 +84,7 @@ storiesOf('Doc|Navigation', module)
 					URL: '#',
 					action: () => alert('Events'),
 				},
+				{ separator: true },
 				{
 					name: 'warnings',
 					label: 'Warnings',

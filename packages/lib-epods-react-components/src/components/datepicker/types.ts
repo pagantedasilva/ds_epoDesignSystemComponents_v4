@@ -7,6 +7,10 @@ export const SIZE = {
 	large: 'large',
 };
 
+export interface IOpenInterface {
+	[index: string]: any;
+}
+
 export interface ISmartState {}
 
 // // Dummy and Smart shared props
