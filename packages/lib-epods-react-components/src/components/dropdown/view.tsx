@@ -182,10 +182,10 @@ const View = (props: IDummyProps & IOpenInterface) => {
 								},
 								props: {
 									overrides: {
-										Root: {
+										Body: {
 											style: () => {
 												return {
-													// border: '2px dotted blue',
+													zIndex: 99,
 												};
 											},
 										},
