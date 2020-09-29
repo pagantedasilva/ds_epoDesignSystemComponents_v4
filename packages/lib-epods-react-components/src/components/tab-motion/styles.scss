@@ -11,6 +11,10 @@
     background-color: white;
     color: #1C3554;
 }
+[data-baseweb="tab-list"] button[data-baseweb="tab"]:disabled {
+    background-color: white;
+    color: rgba(28, 53, 84, 0.26);
+}
 [data-baseweb="tab-list"] button[data-baseweb="tab"][aria-selected="true"] {
     background-color: white;
     color: var(--epods--color-primary);
