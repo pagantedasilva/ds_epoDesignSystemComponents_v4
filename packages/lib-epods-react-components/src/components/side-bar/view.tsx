@@ -130,6 +130,68 @@ export const View = (props: EpoType) => {
 					<>
 						<div style={sidebarSeparator} />
 						<div style={sidebarFooter}>
+							{props.bottomItems &&
+								props.bottomItems.map((bottomItem, index) =>
+									bottomItem.itemsGroup ? (
+										<React.Fragment key={index}>
+											<hr style={separator} />
+											{bottomItem.itemsGroup.map(bottomItem => (
+												<Item
+													style={
+														selected === bottomItem.name ? sidebarItemSelected : sidebarItem
+													}
+													key={bottomItem.name}
+													onClick={() =>
+														bottomItem.name ? setSelected(bottomItem.name) : null
+													}
+													tabIndex={index + 1}
+													onKeyDown={(e: any) => handleKeyDown(e, bottomItem)}
+												>
+													<Link
+														for={'sideBar'}
+														collapsed={collapsed}
+														iconBefore={bottomItem.icon}
+														label={!collapsed ? '' : bottomItem.label}
+														url={bottomItem.url}
+														onClick={bottomItem.action}
+														allowed={!(bottomItem.allowed === false)}
+														displayMode={bottomItem.displayMode}
+														tooltip={
+															!props.scrollable && bottomItem.tooltip
+																? { content: bottomItem.tooltip, position: 'right' }
+																: undefined
+														}
+													/>
+												</Item>
+											))}
+											<hr style={separator} />
+										</React.Fragment>
+									) : (
+										<Item
+											style={selected === bottomItem.name ? sidebarItemSelected : sidebarItem}
+											key={bottomItem.name}
+											onClick={() => (bottomItem.name ? setSelected(bottomItem.name) : null)}
+											onKeyDown={(e: any) => handleKeyDown(e, bottomItem)}
+											tabIndex={index + 1}
+										>
+											<Link
+												for={'sideBar'}
+												collapsed={collapsed}
+												iconBefore={bottomItem.icon}
+												label={!collapsed ? '' : bottomItem.label}
+												url={bottomItem.url}
+												onClick={bottomItem.action}
+												allowed={!(bottomItem.allowed === false)}
+												displayMode={bottomItem.displayMode}
+												tooltip={
+													!props.scrollable && bottomItem.tooltip
+														? { content: bottomItem.tooltip, position: 'right' }
+														: undefined
+												}
+											/>
+										</Item>
+									),
+								)}
 							<Item
 								style={sidebarItem}
 								onClick={() => collapseHandler(!collapsed)}
