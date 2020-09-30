@@ -1,20 +1,44 @@
 export const sidebarWrapperCollapsed = {
-	display: 'var(--epods--property-inline-block)',
-	position: 'var(--epods--property-position-relative)' as 'relative',
+	display: 'flex',
+	flexFlow: 'column nowrap',
+	justifyContent: 'space-between',
 	backgroundColor: 'var(--epods--color-white)',
-	height: '100%',
 	width: 'var(--epods--property-fit-content)',
-	top: 0,
+	height: '100%',
+};
+
+export const sidebarTitle = {
+	flexGrow: 0,
+};
+
+export const sidebarTopItems = {
+	flexGrow: 1,
+	maxHeight: '100%',
+	overflow: 'hidden',
+};
+
+export const sidebarTopList = {
+	minHeight: '100%',
+	maxHeight: '100%',
+	overflow: 'auto',
+};
+
+export const sidebarBottomItems = {
+	flexGrow: 0,
+	borderTop: '1px solid #f2f2f2',
+};
+
+export const sidbarCollapse = {
+	borderTop: '1px solid #f2f2f2',
 };
 
 export const sidebarWrapperExpanded = (widthExpanded: any, alignItems: any) => {
 	return {
-		display: 'var(--epods--property-inline-block)',
-		position: 'var(--epods--property-position-relative)' as 'relative',
+		display: 'flex',
+		flexFlow: 'column nowrap',
 		backgroundColor: 'var(--epods--color-white)',
 		width: widthExpanded ? widthExpanded : 'var(--epods--property-fit-content)',
 		height: '100%',
-		top: 0,
 		textAlign: alignItems,
 	};
 };
@@ -34,12 +58,6 @@ export const sidebarContent = (scrollable: any) => {
 export const sidebarHeader = {
 	width: ' 100%',
 	botton: '0',
-};
-
-export const sidebarFooter = {
-	position: 'var(--epods--property-position-absolute)' as 'absolute',
-	width: '100%',
-	bottom: '0',
 };
 
 export const sidebarItem = {

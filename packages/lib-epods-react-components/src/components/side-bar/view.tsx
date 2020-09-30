@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useEffect } from 'react';
 import {
-	sidebarFooter,
 	sidebarWrapperCollapsed,
 	sidebarItem,
 	sidebarWrapperExpanded,
@@ -11,13 +10,18 @@ import {
 	sidebarSeparator,
 	title,
 	separator,
+	sidebarTopItems,
+	sidebarBottomItems,
+	sidebarTopList,
+	sidbarCollapse,
+	sidebarTitle,
 } from './styles';
 import { ThemeProvider } from 'baseui';
 import { Theme } from '../../themes/epo/index';
 import { Link } from '../link';
 import { styled } from 'styletron-react';
 import { withPermissionsProps } from '../../hoc';
-import { IDummyProps } from './types';
+import { IDummyProps, IItem } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -44,6 +48,70 @@ export const View = (props: EpoType) => {
 			return item.action();
 		}
 	};
+
+	const listItems = (items: IItem[] | undefined) => {
+		return (
+			items &&
+			items.map((item, index) =>
+				item.itemsGroup ? (
+					<React.Fragment key={index}>
+						<hr style={separator} />
+						{item.itemsGroup.map(item => (
+							<Item
+								style={selected === item.name ? sidebarItemSelected : sidebarItem}
+								key={item.name}
+								onClick={() => (item.name ? setSelected(item.name) : null)}
+								tabIndex={index + 1}
+								onKeyDown={(e: any) => handleKeyDown(e, item)}
+							>
+								<Link
+									for={'sideBar'}
+									collapsed={collapsed}
+									iconBefore={item.icon}
+									label={!collapsed ? '' : item.label}
+									url={item.url}
+									onClick={item.action}
+									allowed={!(item.allowed === false)}
+									displayMode={item.displayMode}
+									tooltip={
+										!props.scrollable && item.tooltip
+											? { content: item.tooltip, position: 'right' }
+											: undefined
+									}
+								/>
+							</Item>
+						))}
+						<hr style={separator} />
+					</React.Fragment>
+				) : (
+					<Item
+						style={selected === item.name ? sidebarItemSelected : sidebarItem}
+						key={item.name}
+						onClick={() => (item.name ? setSelected(item.name) : null)}
+						onKeyDown={(e: any) => handleKeyDown(e, item)}
+						tabIndex={index + 1}
+					>
+						<Link
+							for={'sideBar'}
+							collapsed={collapsed}
+							iconBefore={item.icon}
+							label={!collapsed ? '' : item.label}
+							url={item.url}
+							onClick={item.action}
+							allowed={!(item.allowed === false)}
+							displayMode={item.displayMode}
+							tooltip={
+								!props.scrollable && item.tooltip
+									? { content: item.tooltip, position: 'right' }
+									: undefined
+							}
+						/>
+					</Item>
+				),
+			)
+		);
+	};
+
 	const Item = styled('div', {
 		':hover': {
 			background: ' #f4f4f4',
@@ -57,79 +125,24 @@ export const View = (props: EpoType) => {
 				style={collapsed ? sidebarWrapperExpanded(widthExpanded, alignItems) : sidebarWrapperCollapsed}
 				/* {...rest} */
 			>
-				<div style={sidebarContent(props.scrollable)}>
-					<div style={sidebarHeader}>
-						{collapsed && props.title && (
-							<div>
-								<h4 style={title}>{props.title}</h4>
-								<hr style={separator} />
-							</div>
-						)}
-					</div>
-					{props.items &&
-						props.items.map((item, index) =>
-							item.itemsGroup ? (
-								<React.Fragment key={index}>
-									<hr style={separator} />
-									{item.itemsGroup.map(item => (
-										<Item
-											style={selected === item.name ? sidebarItemSelected : sidebarItem}
-											key={item.name}
-											onClick={() => (item.name ? setSelected(item.name) : null)}
-											tabIndex={index + 1}
-											onKeyDown={(e: any) => handleKeyDown(e, item)}
-										>
-											<Link
-												for={'sideBar'}
-												collapsed={collapsed}
-												iconBefore={item.icon}
-												label={!collapsed ? '' : item.label}
-												url={item.url}
-												onClick={item.action}
-												allowed={!(item.allowed === false)}
-												displayMode={item.displayMode}
-												tooltip={
-													!props.scrollable && item.tooltip
-														? { content: item.tooltip, position: 'right' }
-														: undefined
-												}
-											/>
-										</Item>
-									))}
-									<hr style={separator} />
-								</React.Fragment>
-							) : (
-								<Item
-									style={selected === item.name ? sidebarItemSelected : sidebarItem}
-									key={item.name}
-									onClick={() => (item.name ? setSelected(item.name) : null)}
-									onKeyDown={(e: any) => handleKeyDown(e, item)}
-									tabIndex={index + 1}
-								>
-									<Link
-										for={'sideBar'}
-										collapsed={collapsed}
-										iconBefore={item.icon}
-										label={!collapsed ? '' : item.label}
-										url={item.url}
-										onClick={item.action}
-										allowed={!(item.allowed === false)}
-										displayMode={item.displayMode}
-										tooltip={
-											!props.scrollable && item.tooltip
-												? { content: item.tooltip, position: 'right' }
-												: undefined
-										}
-									/>
-								</Item>
-							),
-						)}
-					{props.children}
+				<div style={sidebarTitle}>
+					{collapsed && props.title && (
+						<div>
+							<h4 style={title}>{props.title}</h4>
+							<hr style={separator} />
+						</div>
+					)}
 				</div>
-				{collapseButton !== false && (
-					<>
-						<div style={sidebarSeparator} />
-						<div style={sidebarFooter}>
+				<div id="top" style={sidebarTopItems}>
+					<div id="list" style={sidebarTopList}>
+						{listItems(props.items)}
+						{props.children}
+					</div>
+				</div>
+				<div id="bottom" style={sidebarBottomItems}>
+					{listItems(props.bottomItems)}
+					{collapseButton !== false && (
+						<div style={sidbarCollapse}>
 							<Item
 								style={sidebarItem}
 								onClick={() => collapseHandler(!collapsed)}
@@ -143,8 +156,8 @@ export const View = (props: EpoType) => {
 								/>
 							</Item>
 						</div>
-					</>
-				)}
+					)}
+				</div>
 			</div>
 		</ThemeProvider>
 	);
