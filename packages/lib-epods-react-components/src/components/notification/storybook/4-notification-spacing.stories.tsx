@@ -18,7 +18,7 @@ const msg = 'You can save this operation on your personal action list';
 storiesOf('Overlays/Notification/Examples', module).add('Notification spacing', () => (
 	<StyletronProvider value={engine}>
 		<EpoNotification
-			spacing="m-l"
+			spacing="space-inset-l"
 			kind="info"
 			text={msg}
 			link={{ text: 'This is a link', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}

@@ -14,7 +14,7 @@ storiesOf('Information/Panel/Examples', module).add('Panel Spacing', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<EpoPanel
-				spacing="m-l"
+				spacing="space-inset-l"
 				disabled={false}
 				key="1"
 				onChange={(e: any) => console.log('onChange', e)}

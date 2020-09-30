@@ -11,7 +11,7 @@ export default {
 
 storiesOf('Basics/Button/Examples', module).add('Button spacing', () => (
 	<StyletronProvider value={engine}>
-		<Button disabled spacing="m-l">
+		<Button disabled spacing="space-stack-l">
 			Primary
 		</Button>{' '}
 		<Button disabled theme="secondary">

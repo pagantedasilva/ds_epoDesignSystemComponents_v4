@@ -12,7 +12,7 @@ export default {
 storiesOf('Form/Slider/Examples', module).add('Slider spacing', () => {
 	return (
 		<StyletronProvider value={engine}>
-			<SliderExample min={0} max={100} value={[30]} spacing="m-l" />
+			<SliderExample min={0} max={100} value={[30]} spacing="space-inset-l" />
 		</StyletronProvider>
 	);
 });

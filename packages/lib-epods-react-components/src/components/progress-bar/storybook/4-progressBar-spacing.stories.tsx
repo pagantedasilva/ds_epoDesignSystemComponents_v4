@@ -27,6 +27,6 @@ storiesOf('Information/ProgressBar', module)
 	})
 	.add('Progress Bar Spacing', () => (
 		<StyletronProvider value={engine}>
-			<EpoProgressBar value={40} spacing="m-l" />
+			<EpoProgressBar value={40} spacing="space-inset-l" />
 		</StyletronProvider>
 	));

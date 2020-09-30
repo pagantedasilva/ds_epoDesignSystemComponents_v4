@@ -12,7 +12,7 @@ export default {
 storiesOf('Overlays/Feedback/Examples', module).add('Feedback spacing', () => (
 	<StyletronProvider value={engine}>
 		{/* {renderFeedbacks} */}
-		<EpoFeedback text={'props: autohide'} kind="info" link={undefined} autohide spacing="m-l" />
+		<EpoFeedback text={'props: autohide'} kind="info" link={undefined} autohide spacing="space-inset-l" />
 		<br />
 		<EpoFeedback text={'props: autohide'} kind="negative" link={undefined} autohide />
 		<br />

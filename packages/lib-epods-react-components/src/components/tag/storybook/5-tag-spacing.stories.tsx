@@ -30,7 +30,7 @@ storiesOf('Information/Tag/Examples', module)
 	})
 	.add('Tag spacing', () => (
 		<StyletronProvider value={engine}>
-			<Tag spacing="m-l">default</Tag>
+			<Tag spacing="space-inset-l">default</Tag>
 			<Tag>long text inside the tag</Tag>
 		</StyletronProvider>
 	));

@@ -12,7 +12,7 @@ export default {
 
 storiesOf('Form/Checkbox/Examples', module).add('Checkbox spacing', () => (
 	<StyletronProvider value={engine}>
-		<Checkbox spacing="m-l">Checkbox</Checkbox>
+		<Checkbox spacing="space-inset-l">Checkbox</Checkbox>
 		<Checkbox checked>Checkbox</Checkbox>
 		<Checkbox isIndeterminate>Checkbox</Checkbox>
 	</StyletronProvider>

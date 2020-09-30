@@ -12,7 +12,7 @@ storiesOf('Information/Card/Examples', module).add('Card Spacing', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '350px' }}>
 			<EpoCard
-				spacing="m-l"
+				spacing="space-inset-l"
 				image="https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg"
 				// onAction?: (e?: any) => void;
 			>

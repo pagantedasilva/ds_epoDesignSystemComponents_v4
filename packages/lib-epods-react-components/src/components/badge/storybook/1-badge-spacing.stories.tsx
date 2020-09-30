@@ -23,7 +23,7 @@ storiesOf('Information/Badge', module)
 	})
 	.add('Badge spacing', () => (
 		<StyletronProvider value={engine}>
-			<Badge color="red" spacing="m-l">
+			<Badge color="red" spacing="space-inset-l">
 				5
 			</Badge>{' '}
 			<Badge color="green">20</Badge> <Badge color="primary">100</Badge>{' '}

@@ -18,7 +18,7 @@ storiesOf('Basics/ButtonGroup/Examples', module).add('ButtonGroup Spacing', () =
 			<div>
 				<h3>Size variants</h3>
 				<h4>Default size</h4>
-				<ButtonGroup spacing="m-l">
+				<ButtonGroup spacing="space-inset-l">
 					<Button>One</Button>
 					<Button>Two</Button>
 					<Button>Three</Button>

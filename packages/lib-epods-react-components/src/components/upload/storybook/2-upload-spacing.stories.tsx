@@ -59,7 +59,7 @@ storiesOf('Form/Upload', module)
 				{(state: any) => {
 					return (
 						<Upload
-							spacing="m-l"
+							spacing="space-inset-l"
 							// errorMessage={'ERROR MSG'}
 							allowed={boolean('allowed', true)}
 							displayMode={number('mode', 0)}

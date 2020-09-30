@@ -29,7 +29,7 @@ storiesOf('Form/Radio', module).add('RadioGroup spacing', () => (
 			{(state: any) => {
 				return (
 					<RadioGroup
-						spacing="m-l"
+						spacing="space-inset-l"
 						label="Label:"
 						name="option"
 						items={[

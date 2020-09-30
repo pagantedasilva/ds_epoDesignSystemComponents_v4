@@ -27,7 +27,7 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea spacing', () => (
 			{(state: any) => {
 				return (
 					<>
-						<View value={state.value} onChange={textareaHandler} spacing="m-l" />
+						<View value={state.value} onChange={textareaHandler} spacing="space-inset-l" />
 						<p>Value: {state.value}</p>
 					</>
 				);

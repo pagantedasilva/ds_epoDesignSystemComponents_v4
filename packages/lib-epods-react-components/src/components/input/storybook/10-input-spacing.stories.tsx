@@ -12,7 +12,7 @@ export default {
 
 storiesOf('Form/Input/Examples', module).add('Input Spacing', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField placeholder="compact" label="Input compact" size="compact" spacing="m-l" />
+		<EpoTextField placeholder="compact" label="Input compact" size="compact" spacing="space-inset-l" />
 		<br />
 		<EpoTextField placeholder="default" label="Input default" size="default" />
 		<br />

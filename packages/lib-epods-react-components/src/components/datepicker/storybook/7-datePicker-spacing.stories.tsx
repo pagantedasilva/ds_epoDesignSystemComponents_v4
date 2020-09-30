@@ -11,6 +11,6 @@ export default {
 
 storiesOf('Form/DatePicker/Examples', module).add('Date Picker spacing', () => (
 	<StyletronProvider value={engine}>
-		<EpoDatepicker clearable spacing="m-l"></EpoDatepicker>
+		<EpoDatepicker clearable spacing="space-inset-l"></EpoDatepicker>
 	</StyletronProvider>
 ));

@@ -17,7 +17,7 @@ export const Demo = () => {
 
 storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion spacing', () => (
 	<StyletronProvider value={engine}>
-		<Tabs spacing="m-l">
+		<Tabs spacing="space-inset-l">
 			<Tab title="001">Content 1</Tab>
 			<Tab title="002">Content 2</Tab>
 			<Tab title="003">Content 3</Tab>
