@@ -20,6 +20,9 @@ const View = (props: EpoType) => {
 					{...newProps}
 					disabled={props.allowed === false}
 					overrides={{
+						Root: {
+							props: { className: props.spacing },
+						},
 						BarProgress: props.barType === 'thick' && {
 							style: () => {
 								return {

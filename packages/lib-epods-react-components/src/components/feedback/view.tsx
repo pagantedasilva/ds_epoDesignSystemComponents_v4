@@ -58,56 +58,58 @@ const View = (props: EpoType) => {
 	const FeedbackComponent = () => {
 		return (
 			<ThemeProvider theme={Theme}>
-				<Toast
-					{...props}
-					kind={kindToast}
-					autoHideDuration={d}
-					overrides={{
-						Body: {
-							style: snackbarBaseStyle(kindToast),
-						},
-						CloseIcon: {
-							style: snackbarCloseStyle,
-						},
-					}}
-				>
-					<span style={snackbarBodyStyle}>
-						<span style={snackbarIconStyle}>
-							<Icon icon={kindIcon} color={colorIcon}></Icon>
-						</span>
-						<span style={snackbarTextStyle}>{props.text}</span>
+				<div className={props.spacing}>
+					<Toast
+						{...props}
+						kind={kindToast}
+						autoHideDuration={d}
+						overrides={{
+							Body: {
+								style: snackbarBaseStyle(kindToast),
+							},
+							CloseIcon: {
+								style: snackbarCloseStyle,
+							},
+						}}
+					>
+						<span style={snackbarBodyStyle}>
+							<span style={snackbarIconStyle}>
+								<Icon icon={kindIcon} color={colorIcon}></Icon>
+							</span>
+							<span style={snackbarTextStyle}>{props.text}</span>
 
-						{props.link &&
-							props.link.url &&
-							!props.link.action &&
-							(props.displayMode === 2 && props.allowed === false ? null : (
-								<span style={snackbarLinkStyle}>
-									<Link
-										url={props.link.url}
-										allowed={allowed}
-										displayMode={displayMode}
-										denied={denied}
-									>
-										{props.link.text}
-									</Link>
-								</span>
-							))}
-						{props.link &&
-							props.link.action &&
-							(props.displayMode === 2 && props.allowed === false ? null : (
-								<span style={snackbarLinkStyle}>
-									<Link
-										onClick={props.link.action}
-										allowed={allowed}
-										displayMode={displayMode}
-										denied={denied}
-									>
-										{props.link.text}
-									</Link>
-								</span>
-							))}
-					</span>
-				</Toast>
+							{props.link &&
+								props.link.url &&
+								!props.link.action &&
+								(props.displayMode === 2 && props.allowed === false ? null : (
+									<span style={snackbarLinkStyle}>
+										<Link
+											url={props.link.url}
+											allowed={allowed}
+											displayMode={displayMode}
+											denied={denied}
+										>
+											{props.link.text}
+										</Link>
+									</span>
+								))}
+							{props.link &&
+								props.link.action &&
+								(props.displayMode === 2 && props.allowed === false ? null : (
+									<span style={snackbarLinkStyle}>
+										<Link
+											onClick={props.link.action}
+											allowed={allowed}
+											displayMode={displayMode}
+											denied={denied}
+										>
+											{props.link.text}
+										</Link>
+									</span>
+								))}
+						</span>
+					</Toast>
+				</div>
 			</ThemeProvider>
 		);
 	};

@@ -64,7 +64,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<LocaleProvider locale={localeDropdown(props)}>
-				<div style={{ display: 'flex' }}>
+				<div style={{ display: 'flex' }} className={props.spacing}>
 					<Select
 						{...props}
 						error={error}

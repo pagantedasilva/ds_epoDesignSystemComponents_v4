@@ -40,6 +40,7 @@ const View = (props: EpoType) => {
 								// ...overridesBaseButton
 							};
 						},
+						props: { className: props.spacing },
 					},
 					LoadingSpinner: {
 						style: () => {

@@ -1,0 +1,1 @@
+(window.webpackJsonp=window.webpackJsonp||[]).push([[0],{0:function(n,o,t){t(477),t(623),n.exports=t(1058)},1:function(n,o){},623:function(n,o,t){"use strict";t.r(o);t(346),t(885),t(995),t(1025),t(1028),t(1053);var i=t(71);let e=!0;t.n(i).a.register("my-organisation/my-addon",n=>{n.onStory((o,t)=>{e&&(e=!1,n.selectStory("Button","Button info"))})})}},[[0,1,2]]]);

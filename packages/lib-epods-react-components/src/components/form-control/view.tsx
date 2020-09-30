@@ -28,21 +28,23 @@ const View = (props: IDummyProps) => {
 	}
 	return (
 		<ThemeProvider theme={Theme}>
-			<FormControl
-				{...rest}
-				label={finalLabel || <>&nbsp;</>}
-				overrides={{
-					Label: {
-						style: () => {
-							return {
-								...LabelBase,
-							};
+			<div className={props.spacing}>
+				<FormControl
+					{...rest}
+					label={finalLabel || <>&nbsp;</>}
+					overrides={{
+						Label: {
+							style: () => {
+								return {
+									...LabelBase,
+								};
+							},
 						},
-					},
-				}}
-			>
-				{children}
-			</FormControl>
+					}}
+				>
+					{children}
+				</FormControl>
+			</div>
 		</ThemeProvider>
 	);
 };
