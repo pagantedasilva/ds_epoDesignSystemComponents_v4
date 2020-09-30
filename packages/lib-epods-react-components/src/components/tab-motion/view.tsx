@@ -4,9 +4,7 @@ import { ThemeProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { Theme } from '../../themes/epo/index';
 import { withPermissionsProps } from '../../hoc/withPermissions';
-import { tabStyles } from './styles';
 import { Button } from 'components/button';
-import { Icon } from 'components/icon';
 import './styles.scss';
 
 type EpoType = IDummyProps & withPermissionsProps;

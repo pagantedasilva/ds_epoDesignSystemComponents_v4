@@ -508,7 +508,7 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 					: 'var(--epods--color-background-btn-secondary-hover)',
 		},
 		':active': {
-			color: 'white !important',
+			color: 'white',
 			backgroundColor: 'var(--epods--color-link-current)',
 		},
 		':disabled': {
@@ -529,7 +529,7 @@ const buttonThemeTab = (props: any, isSelected: boolean) => {
 			color: 'var(--epods--tab-color-hover)',
 		},
 		':active': {
-			color: 'var(--epods--tab-color-active) !important',
+			color: 'var(--epods--tab-color-active)',
 		},
 		':disabled': {
 			cursor: 'default',
