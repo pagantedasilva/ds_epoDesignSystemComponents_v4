@@ -45,43 +45,20 @@ export const View = (props: IDummyProps) => {
 				</StyledTitleSection>
 				<StyledLeftSection>
 					<StyledCenterInternalSection>
-						<div style={{ height: '25px', display: 'block', width: '1px', margin: '0 8px' }}> </div>
 						{props.leftSection}
 					</StyledCenterInternalSection>
 				</StyledLeftSection>
 				{props.left2Section && (
 					<StyledLeftSection>
 						<StyledCenterInternalSection>
-							<div
-								style={{
-									borderLeft: '1px solid #c2c2c2',
-									height: '25px',
-									display: 'block',
-									width: '1px',
-									margin: '0 8px',
-								}}
-							>
-								{' '}
-							</div>
-							<div>{props.left2Section}</div>
+						{props.left2Section}
 						</StyledCenterInternalSection>
 					</StyledLeftSection>
 				)}
 				{props.left3Section && (
 					<StyledLeftSection>
 						<StyledCenterInternalSection>
-							<div
-								style={{
-									borderLeft: '1px solid #c2c2c2',
-									height: '25px',
-									display: 'block',
-									width: '1px',
-									margin: '0 8px',
-								}}
-							>
-								{' '}
-							</div>
-							<div>{props.left3Section}</div>
+							{props.left3Section}
 						</StyledCenterInternalSection>
 					</StyledLeftSection>
 				)}
@@ -90,24 +67,7 @@ export const View = (props: IDummyProps) => {
 				</StyledCenterSection>
 				<StyledActionsSection>
 					<StyledCenterInternalSection>
-						<div>
-							{ props.right2Section }
-						</div>
-						<div>
-							{props.right2Section && (
-								<div
-									style={{
-										borderLeft: '1px solid #c2c2c2',
-										height: '25px',
-										display: 'block',
-										width: '1px',
-										margin: '0 8px',
-									}}
-								>
-									{' '}
-								</div>
-							)}
-						</div>
+						{ props.right2Section }
 						<div>
 							{props.headerActions &&
 								props.headerActions.map((item: any, index: number) => (

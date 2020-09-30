@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Header, EpoHeader, Link } from '../../..';
+import { Header, EpoHeader, Link, ButtonGroup, Button } from '../../..';
 import { text, boolean, object } from '@storybook/addon-knobs';
 import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-header-' });
@@ -109,12 +109,33 @@ storiesOf('Patterns|Header', module)
 					drawerItems={users}
 					isOpenDrawer={boolean('isOpenDrawer', false)}
 					drawerItemSelected={text('drawerItemSelected', 'events')}
-					leftSection={<Link>Menu</Link>}
-					left2Section={<Link>Menu</Link>}
-					left3Section={<Link>Menu</Link>}
+					leftSection={
+						<ButtonGroup mode={'checkbox'}>
+							<Button>One</Button>
+							<Button>Two</Button>
+							<Button>Three</Button>
+						</ButtonGroup>
+					}
+					left2Section={
+						<ButtonGroup mode={'checkbox'}>
+							<Button>One</Button>
+							<Button>Three</Button>
+						</ButtonGroup>
+					}
+					left3Section={
+						<ButtonGroup mode={'checkbox'}>
+							<Button>One</Button>
+							<Button>Three</Button>
+						</ButtonGroup>
+					}
 					centerSection={<Link>Menu</Link>}
 					rightSection={<Link>Logout</Link>}
-					right2Section={<Link>link</Link>}
+					right2Section={					
+						<ButtonGroup mode={'checkbox'}>
+							<Button>One</Button>
+							<Button>Three</Button>
+						</ButtonGroup>
+					}
 				/>
 			</div>
 		</StyletronProvider>
