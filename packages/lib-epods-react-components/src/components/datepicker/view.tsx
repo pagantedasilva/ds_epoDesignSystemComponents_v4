@@ -41,54 +41,56 @@ const View = (props: EpoType & IOpenInterface) => {
 	const DatepickerComponent = () => {
 		return (
 			<BaseProvider theme={Theme}>
-				<Datepicker
-					{...props}
-					formatString="dd.MM.yyyy"
-					mask="99.99.9999"
-					value={value}
-					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
-					overrides={{
-						Input: {
-							component: EpoInput,
-							props: { ...dataProps, ...dataAria, placeholder: 'dd.mm.yyyy', tabindex: props.tabindex || 0 },
-						},
-						CalendarHeader: {
-							style: () => {
-								return CalendarHeaderStyles;
+				<div className={props.spacing}>
+					<Datepicker
+						{...props}
+						formatString="dd.MM.yyyy"
+						mask="99.99.9999"
+						value={value}
+						onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+						overrides={{
+							Input: {
+								component: EpoInput,
+								props: { ...dataProps, ...dataAria, placeholder: 'dd.mm.yyyy', tabindex: props.tabindex || 0 },
 							},
-						},
-						MonthHeader: {
-							style: () => {
-								return MonthHeaderStyles;
+							CalendarHeader: {
+								style: () => {
+									return CalendarHeaderStyles;
+								},
 							},
-						},
-						MonthYearSelectButton: {
-							style: () => {
-								return MonthYearSelectButtonStyles;
+							MonthHeader: {
+								style: () => {
+									return MonthHeaderStyles;
+								},
 							},
-						},
-						NextButton: {
-							style: () => {
-								return NextButtonStyles;
+							MonthYearSelectButton: {
+								style: () => {
+									return MonthYearSelectButtonStyles;
+								},
 							},
-						},
-						PrevButton: {
-							style: () => {
-								return PrevButtonStyles;
+							NextButton: {
+								style: () => {
+									return NextButtonStyles;
+								},
 							},
-						},
-						WeekdayHeader: {
-							style: () => {
-								return WeekdayHeaderStyles;
+							PrevButton: {
+								style: () => {
+									return PrevButtonStyles;
+								},
 							},
-						},
-						Day: {
-							style: ({ $isHighlighted, $selected, $isHovered }) => {
-								return DayStyles($isHighlighted, $selected, $isHovered);
+							WeekdayHeader: {
+								style: () => {
+									return WeekdayHeaderStyles;
+								},
 							},
-						},
-					}}
-				/>
+							Day: {
+								style: ({ $isHighlighted, $selected, $isHovered }) => {
+									return DayStyles($isHighlighted, $selected, $isHovered);
+								},
+							},
+						}}
+					/>
+				</div>
 			</BaseProvider>
 		);
 	};

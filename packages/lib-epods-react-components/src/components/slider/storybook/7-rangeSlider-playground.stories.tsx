@@ -4,7 +4,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import SliderExample from './SliderExample';
 import { engine } from './1-basicSlider-base.stories';
 import { withKnobs, boolean, number, text } from '@storybook/addon-knobs';
-import { Slider } from '../';
+import { Slider } from '..';
 import { Icon } from 'components/icon/view';
 
 export default {

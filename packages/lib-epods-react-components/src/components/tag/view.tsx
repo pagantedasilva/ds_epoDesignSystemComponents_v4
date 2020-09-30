@@ -41,6 +41,7 @@ const View = (props: EpoType) => {
 								},
 								props: {
 									'data-qa': props.dataQA,
+									className: props.spacing,
 								},
 							},
 							Action: {

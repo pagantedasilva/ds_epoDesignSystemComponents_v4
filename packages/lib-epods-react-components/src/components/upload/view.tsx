@@ -8,7 +8,9 @@ const View = (props: IDummyProps) => {
 	const { overrides, ...rest } = props;
 	return (
 		<ThemeProvider theme={Theme}>
-			<FileUploader {...rest} />
+			<div className={props.spacing}>
+				<FileUploader {...rest} />
+			</div>
 		</ThemeProvider>
 	);
 };

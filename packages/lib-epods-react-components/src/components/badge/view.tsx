@@ -13,6 +13,7 @@ export const View = (props: IBadgeProps) => {
 				aria-label={props.ariaLabel || props.children}
 				aria-labelledby={ariaLabelledby}
 				style={BadgeStyles(color)}
+				className={props.spacing}
 			>
 				{props.children}
 			</span>

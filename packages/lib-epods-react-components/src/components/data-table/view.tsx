@@ -13,7 +13,8 @@ const View = (props: IDummyProps) => {
 	const { value, stripped = false, greyHeader = false, ...rest } = props;
 	const [useCss] = useStyletron();
 	let tableStyles = greyHeader ? 'epods-datatable-gray ' : '';
-	tableStyles = stripped ? tableStyles + 'epods-datatable-striped' : tableStyles;
+	tableStyles = stripped ? tableStyles + 'epods-datatable-striped ' : tableStyles;
+	tableStyles = props.spacing ? tableStyles + props.spacing : tableStyles;
 	return (
 		<div className={tableStyles}>
 			<DataTable value={value || []} {...rest}></DataTable>

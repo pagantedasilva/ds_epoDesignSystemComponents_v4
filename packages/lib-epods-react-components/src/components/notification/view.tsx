@@ -70,53 +70,55 @@ const View = (props: EpoType) => {
 	const NotificationComponent = () => (
 		<>
 			<ThemeProvider theme={Theme}>
-				<ToastBW
-					{...props}
-					autoHideDuration={d}
-					kind={kindNotification}
-					overrides={{
-						Body: {
-							style: notificationBaseStyle(kindNotification),
-						},
-						CloseIcon: {
-							style: notificationCloseStyle,
-						},
-					}}
-				>
-					<span style={notificationBodyStyle}>
-						<span style={notificationIconHeaderStyle}>
-							<Icon icon={kindIcon} for="notification" color={colorIcon} />
+				<div className={props.spacing}>
+					<ToastBW
+						{...props}
+						autoHideDuration={d}
+						kind={kindNotification}
+						overrides={{
+							Body: {
+								style: notificationBaseStyle(kindNotification),
+							},
+							CloseIcon: {
+								style: notificationCloseStyle,
+							},
+						}}
+					>
+						<span style={notificationBodyStyle}>
+							<span style={notificationIconHeaderStyle}>
+								<Icon icon={kindIcon} for="notification" color={colorIcon} />
+							</span>
+							<span style={notificationTextStyle}>{props.text}</span>
 						</span>
-						<span style={notificationTextStyle}>{props.text}</span>
-					</span>
 
-					{props.link &&
-						props.link.url &&
-						!props.link.action &&
-						(props.displayMode === 2 && props.allowed === false ? null : (
-							<div style={{ textAlign: 'right', marginRight: '-25px' }}>
-								<Link
-									url={props.link.url}
-									allowed={!(props.allowed === false && props.displayMode === 0)}
-								>
-									{props.link.text}
-								</Link>
-							</div>
-						))}
+						{props.link &&
+							props.link.url &&
+							!props.link.action &&
+							(props.displayMode === 2 && props.allowed === false ? null : (
+								<div style={{ textAlign: 'right', marginRight: '-25px' }}>
+									<Link
+										url={props.link.url}
+										allowed={!(props.allowed === false && props.displayMode === 0)}
+									>
+										{props.link.text}
+									</Link>
+								</div>
+							))}
 
-					{props.link &&
-						props.link.action &&
-						(props.displayMode === 2 && props.allowed === false ? null : (
-							<div style={{ textAlign: 'right', marginRight: '-25px' }}>
-								<Link
-									onClick={props.link.action}
-									allowed={!(props.allowed === false && props.displayMode === 0)}
-								>
-									{props.link.text}
-								</Link>
-							</div>
-						))}
-				</ToastBW>
+						{props.link &&
+							props.link.action &&
+							(props.displayMode === 2 && props.allowed === false ? null : (
+								<div style={{ textAlign: 'right', marginRight: '-25px' }}>
+									<Link
+										onClick={props.link.action}
+										allowed={!(props.allowed === false && props.displayMode === 0)}
+									>
+										{props.link.text}
+									</Link>
+								</div>
+							))}
+					</ToastBW>
+				</div>
 			</ThemeProvider>
 		</>
 	);

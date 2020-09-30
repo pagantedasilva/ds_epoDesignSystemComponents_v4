@@ -31,7 +31,7 @@ const View = (props: IDummyProps) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<LocaleProvider locale={localeDossier}>
-				<div style={{ display: 'flex' }}>
+				<div style={{ display: 'flex' }} className={props.spacing}>
 					<Select
 						{...props}
 						error={error}
