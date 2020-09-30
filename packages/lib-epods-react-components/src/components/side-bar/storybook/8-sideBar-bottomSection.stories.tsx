@@ -25,6 +25,110 @@ const content = [
 		URL: '#',
 		action: () => alert('Warnings'),
 	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'events',
+		label: 'events',
+		icon: 'events',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
+	{
+		name: 'ahroias',
+		label: 'ahroias',
+		icon: 'ahroias',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
+	},
 ];
 const bottomContent = [
 	{
@@ -47,7 +151,7 @@ const bottomContent = [
 
 storiesOf('Navigation/SideBar/Examples', module).add('SideBar Bottom Section', () => (
 	<StyletronProvider value={engine}>
-		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
+		<div style={{ width: '600px', height: '600px', backgroundColor: '#f2f2f2' }}>
 			<EpoSidebar
 				items={content}
 				bottomItems={bottomContent}
