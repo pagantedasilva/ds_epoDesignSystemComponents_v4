@@ -31,6 +31,7 @@ export interface ISmartState {}
 interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
 	items: IItem[] | undefined;
+	bottomItems?: IItem[] | undefined;
 	children?: ReactNode;
 	title?: string;
 	name?: string;
