@@ -11,20 +11,17 @@ export default {
 
 storiesOf('Basics/Button/Examples', module).add('Button spacing', () => (
 	<StyletronProvider value={engine}>
-		<Button disabled spacing="space-stack-l">
+		<Button spacing="space-inline-s">
 			Primary
-		</Button>{' '}
-		<Button disabled theme="secondary">
+		</Button>
+		<Button theme="secondary" spacing="space-inline-m">
 			Secondary
-		</Button>{' '}
-		<Button disabled theme="tertiary">
+		</Button>
+		<Button theme="tertiary" spacing="space-inline-l">
 			Tertiary
-		</Button>{' '}
-		<Button disabled theme="minimal">
+		</Button>
+		<Button theme="minimal">
 			Minimal
-		</Button>{' '}
-		<Button disabled theme="bluebrand">
-			bluebrand
 		</Button>
 	</StyletronProvider>
 ));
