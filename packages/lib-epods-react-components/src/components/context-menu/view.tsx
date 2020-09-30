@@ -1,13 +1,39 @@
-import React, { useRef } from 'react';
-import { ContextMenu, ContextMenuProps } from 'primereact/contextmenu';
+import React, { useEffect, useRef, useState } from 'react';
 import './styles.scss';
 import './styles-theme.scss';
+import { Theme } from 'themes/epo';
+import { BaseProvider } from 'baseui';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const View = (props: any) => {
-	const cm = useRef<any>(null);
+import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu } from 'react-contextmenu';
 
-	return <ContextMenu {...props} />;
+export const ContextMenuView = (props: any) => {
+	return (
+		<BaseProvider theme={Theme}>
+			<ContextMenu {...props}>{props.children}</ContextMenu>
+		</BaseProvider>
+	);
 };
 
-export default View;
+export const ContextMenuTriggerView = (props: any) => {
+	return (
+		<BaseProvider theme={Theme}>
+			<ContextMenuTrigger {...props}>{props.children}</ContextMenuTrigger>
+		</BaseProvider>
+	);
+};
+
+export const MenuItemView = (props: any) => {
+	return (
+		<BaseProvider theme={Theme}>
+			<MenuItem {...props}>{props.children}</MenuItem>
+		</BaseProvider>
+	);
+};
+
+export const SubMenuView = (props: any) => {
+	return (
+		<BaseProvider theme={Theme}>
+			<SubMenu {...props}>{props.children}</SubMenu>
+		</BaseProvider>
+	);
+};
