@@ -11,7 +11,7 @@ export default {
 	title: 'Slider',
 	decorators: [withKnobs],
 };
-storiesOf('Form/Slider', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -31,7 +31,7 @@ storiesOf('Form/Slider', module)
 		};`,
 		},
 	})
-	.add('Slider base', () => {
+	.add('Slider', () => {
 		return (
 			<StyletronProvider value={engine}>
 				<SliderExample min={0} max={100} value={[30]} />

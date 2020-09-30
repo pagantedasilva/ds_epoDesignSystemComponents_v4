@@ -4,6 +4,10 @@ import { ReactNode } from 'react';
 
 export interface ISmartState {}
 
+export interface IOpenInterface {
+	[index: string]: any;
+}
+
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	// Custom props shared between smart and dummy

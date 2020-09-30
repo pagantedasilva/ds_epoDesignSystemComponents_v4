@@ -20,7 +20,7 @@ const store = new Store({
 const logCancel = () => console.log('CANCEL');
 const logRetry = () => console.log('RETRY');
 
-storiesOf('Form/Upload', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -53,7 +53,7 @@ storiesOf('Form/Upload', module)
 	};`,
 		},
 	})
-	.add('Upload info', () => (
+	.add('Upload', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {

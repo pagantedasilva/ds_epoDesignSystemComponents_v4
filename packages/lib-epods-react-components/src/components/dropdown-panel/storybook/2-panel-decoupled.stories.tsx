@@ -12,7 +12,7 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Information/DropdownPanel', module)
+storiesOf('Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -42,7 +42,7 @@ storiesOf('Information/DropdownPanel', module)
 		}`,
 		},
 	})
-	.add('Dropdown Panel base', () => (
+	.add('DropdownPanel', () => (
 		<StyletronProvider value={engine}>
 			<Demo></Demo>
 		</StyletronProvider>

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Icon, RadioGroup } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from './1-radio-base.stories';
+import { engine } from './0-radio-info.stories';
 import { State, Store } from '@sambego/storybook-state';
 import { boolean, number } from '@storybook/addon-knobs';
 

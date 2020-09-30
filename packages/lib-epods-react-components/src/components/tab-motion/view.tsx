@@ -4,9 +4,14 @@ import { ThemeProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { Theme } from '../../themes/epo/index';
 import { withPermissionsProps } from '../../hoc/withPermissions';
-import { tabStyles } from './styles';
+import { Button } from 'components/button';
+import './styles.scss';
 
 type EpoType = IDummyProps & withPermissionsProps;
+
+const TabButton = (props: any) => {
+	return (<Button theme="tab" {...props}></Button>)
+}
 
 const View = (props: EpoType) => {
 	const { overrides, children, ...rest } = props;
@@ -17,18 +22,15 @@ const View = (props: EpoType) => {
 			<Tab
 				{...rest}
 				overrides={{
-					TabPanel: {
-						style: () => {
-							return {};
-						},
-					},
+					TabPanel: {},
 					Tab: {
-						style: () => {
-							return {
-								...tabStyles(false),
-							};
-						},
-					},
+					  style: () => {
+						return { 
+						  // TODO: not working in the current BaseWeb version
+						  // once it is done remove styles.scss
+						};
+					  }
+					}
 				}}
 			>
 				{props.allowed ? children : null}

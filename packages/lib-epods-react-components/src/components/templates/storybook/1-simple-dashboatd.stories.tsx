@@ -11,7 +11,7 @@ export default {
 
 // const renderIcons = icons.map((item, key) => <EpoIcon key={Date.now() + '-' + key} icon={item}></EpoIcon>);
 
-storiesOf('Templates/Templates', module).add('Simple dashboard', () => (
+storiesOf('Templates|Templates', module).add('Simple dashboard', () => (
 	<StyletronProvider value={engine}>
 		<App />
 	</StyletronProvider>

@@ -1,9 +1,0 @@
-[data-baseweb="tab-list"] button {
-    flex-shrink: 0;
-    font-family: var(--epods--font-secondary);
-    font-size: var(--epods--font-size-p);
-}
-
-[data-baseweb="tab-list"] button[aria-selected="true"] {
-    color: var(--epods--color-primary)
-}

@@ -11,7 +11,7 @@ export default {
 	title: 'Form Control',
 };
 
-storiesOf('Experimental/Form control', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -34,7 +34,7 @@ storiesOf('Experimental/Form control', module)
 		};`,
 		},
 	})
-	.add('Form-control info', () => (
+	.add('FormControl', () => (
 		<StyletronProvider value={engine}>
 			<FormControl label={'label'} caption={() => 'caption'} required>
 				<Input />

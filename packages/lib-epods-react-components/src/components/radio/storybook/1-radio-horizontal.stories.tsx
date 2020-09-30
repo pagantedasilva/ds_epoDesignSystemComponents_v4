@@ -5,7 +5,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { State, Store } from '@sambego/storybook-state';
 import { boolean, number } from '@storybook/addon-knobs';
 import { ALIGN } from 'baseui/radio';
-import { engine } from './1-radio-base.stories';
+import { engine } from './0-radio-info.stories';
 
 export default {
 	title: 'Radio',

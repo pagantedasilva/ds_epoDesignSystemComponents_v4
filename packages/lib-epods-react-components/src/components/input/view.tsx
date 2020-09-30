@@ -103,7 +103,7 @@ export const View = (props: IOpenInterface) => {
 							props: {
 								...dataProps,
 								...dataAria,
-								...{ name: props.name, id: props.id },
+								...{ name: props.name, id: props.id, tabindex: props.tabindex || 0 },
 							},
 						},
 						EndEnhancer: {

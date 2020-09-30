@@ -12,7 +12,7 @@ export default {
 };
 
 // let expanded = false;
-storiesOf('Overlays/Drawer', module)
+storiesOf('Doc|Overlays', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -39,7 +39,7 @@ storiesOf('Overlays/Drawer', module)
 		};`,
 		},
 	})
-	.add('Drawer info', () => (
+	.add('Drawer', () => (
 		<StyletronProvider value={engine}>
 			<DemoDrawer />
 		</StyletronProvider>

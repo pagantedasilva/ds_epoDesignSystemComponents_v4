@@ -12,7 +12,7 @@ export default {
 	title: 'Tag',
 };
 
-storiesOf('Information/Tag', module)
+storiesOf('Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -28,7 +28,7 @@ storiesOf('Information/Tag', module)
 	};`,
 		},
 	})
-	.add('Tag basic usage', () => (
+	.add('Tag', () => (
 		<StyletronProvider value={engine}>
 			<Tag>default</Tag>
 			<Tag>long text inside the tag</Tag>

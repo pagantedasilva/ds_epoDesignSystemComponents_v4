@@ -13,7 +13,7 @@ export default {
 const msg = 'You can save this operation on your personal action list';
 
 //let expanded = false;
-storiesOf('Overlays/Notification', module)
+storiesOf('Doc|Overlays', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -30,7 +30,7 @@ storiesOf('Overlays/Notification', module)
 		};`,
 		},
 	})
-	.add('Notification info', () => (
+	.add('Notification', () => (
 		<StyletronProvider value={engine}>
 			<EpoNotification kind="info" text={msg}></EpoNotification>
 		</StyletronProvider>

@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Datepicker as EpoDatepicker, FormControl } from '../../..';
 
-import { engine } from './1-datePicker-base.stories';
+import {engine} from './0-datePicker-info.stories'
 
 export default {
 	title: 'DatePicker',

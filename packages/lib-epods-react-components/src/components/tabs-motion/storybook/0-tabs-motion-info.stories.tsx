@@ -12,7 +12,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion', module)
+storiesOf('Doc|Navigation', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -31,7 +31,7 @@ storiesOf('Navigation/Tabs Motion', module)
 		};`,
 		},
 	})
-	.add('Tabs Motion base', () => (
+	.add('Tabs', () => (
 		<StyletronProvider value={engine}>
 			<Tabs>
 				<Tab title="First">Content 1</Tab>

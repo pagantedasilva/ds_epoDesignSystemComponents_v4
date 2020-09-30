@@ -13,7 +13,7 @@ export default {
 	component: DataTree,
 };
 
-storiesOf('Information/DataTree', module)
+storiesOf('Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -63,7 +63,7 @@ storiesOf('Information/DataTree', module)
 		};`,
 		},
 	})
-	.add('DataTree info', () => (
+	.add('DataTree', () => (
 		<StyletronProvider value={engine}>
 			<Demo />
 		</StyletronProvider>

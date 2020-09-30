@@ -19,7 +19,7 @@ const data = [
 	{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
 ];
 
-storiesOf('Information/DataTable', module)
+storiesOf('Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -46,7 +46,7 @@ storiesOf('Information/DataTable', module)
 		};`,
 		},
 	})
-	.add('DataTable info', () => (
+	.add('DataTable', () => (
 		<StyletronProvider value={engine}>
 			<DataTable value={data}>
 				<Column field="vin" header="Vin" />

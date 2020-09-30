@@ -12,7 +12,7 @@ export default {
 	component: Breadcrumbs,
 };
 
-storiesOf('Navigation/Breadcrumbs', module)
+storiesOf('Doc|Navigation', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -41,7 +41,7 @@ storiesOf('Navigation/Breadcrumbs', module)
 			};`,
 		},
 	})
-	.add('Breadcrumbs info', () => (
+	.add('Breadcrumbs', () => (
 		<StyletronProvider value={engine}>
 			<Demo />
 		</StyletronProvider>

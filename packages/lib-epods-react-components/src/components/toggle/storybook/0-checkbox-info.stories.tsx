@@ -9,7 +9,7 @@ export default {
 	title: 'Checkbox',
 };
 
-storiesOf('Form/Checkbox', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -19,7 +19,7 @@ storiesOf('Form/Checkbox', module)
 			text: `
 		export const Demo = () => {
 			return (
-				<Checkbox>Checkbox</Checkbox>
+				<Checkbox tabindex={10}>Checkbox</Checkbox>
 				<Checkbox checked>Checkbox</Checkbox>
 				<Checkbox isIndeterminate>Checkbox</Checkbox>
 				<Checkbox disabled>Checkbox</Checkbox>
@@ -31,12 +31,12 @@ storiesOf('Form/Checkbox', module)
 		};`,
 		},
 	})
-	.add('Checkbox info', () => (
+	.add('Checkbox', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '40%' }}>
-				<Checkbox>Checkbox</Checkbox>
-				<Checkbox checked>Checkbox</Checkbox>
-				<Checkbox isIndeterminate>Checkbox</Checkbox>
+				<Checkbox tabindex={1}>Checkbox</Checkbox>
+				<Checkbox tabindex={3} checked>Checkbox</Checkbox>
+				<Checkbox tabindex={2} isIndeterminate>Checkbox</Checkbox>
 				<Checkbox disabled>Checkbox</Checkbox>
 				<Checkbox disabled checked>
 					Checkbox
@@ -44,8 +44,8 @@ storiesOf('Form/Checkbox', module)
 				<Checkbox disabled isIndeterminate>
 					Checkbox
 				</Checkbox>
-				<Checkbox error>Checkbox</Checkbox>
-				<Checkbox positive>Checkbox</Checkbox>
+				<Checkbox  tabindex={5} error>Checkbox</Checkbox>
+				<Checkbox tabindex={4} positive>Checkbox</Checkbox>
 			</div>
 		</StyletronProvider>
 	));

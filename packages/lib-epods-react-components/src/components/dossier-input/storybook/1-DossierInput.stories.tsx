@@ -167,11 +167,11 @@ const DInput = (props: any & { notify: any }) => {
 	);
 };
 
-storiesOf('Search/DossierInput', module)
+storiesOf('Patterns|Tests', module)
 	.addParameters({
 		info: { disable: true, inline: true, component: DInput, propTables: [DocDossierInput] },
 	})
-	.add('Dossier input showcase', () => (
+	.add('DossierInput', () => (
 		<>
 			<StyletronProvider value={engine}>
 				<h3>(Work in progress)</h3>

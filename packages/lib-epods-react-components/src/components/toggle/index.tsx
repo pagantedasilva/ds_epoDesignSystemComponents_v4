@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
-import { ISmartProps, ISmartOwnStateToDummyProps, ISmartOwnProps, ISharedOwnProps, IDummyProps } from './types';
+import { ISmartProps, ISmartOwnStateToDummyProps, ISmartOwnProps, ISharedOwnProps, IDummyProps, IOpenInterface } from './types';
 import { FirstArgument } from 'utils/types/Misc';
 import View from './view';
 import { withPermissions } from 'hoc';
 
-export const EpoToggle = (props: ISmartProps) => {
+export const EpoToggle = (props: ISmartProps & IOpenInterface) => {
 	const { onFocus, onBlur, ...rest } = props;
 	const [isFocused, setFocused] = useState<ISmartOwnStateToDummyProps['isFocused']>(false);
 

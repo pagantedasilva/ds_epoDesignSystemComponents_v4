@@ -23,7 +23,7 @@ const radioHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Form/Radio', module)
+storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -48,7 +48,7 @@ storiesOf('Form/Radio', module)
 		};`,
 		},
 	})
-	.add('RadioGroup info', () => (
+	.add('RadioButton', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {

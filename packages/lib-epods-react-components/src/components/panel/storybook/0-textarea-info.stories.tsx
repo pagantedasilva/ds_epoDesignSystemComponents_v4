@@ -15,7 +15,7 @@ export default {
 	component: Panel,
 };
 
-storiesOf('Information/Panel', module)
+storiesOf('Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -25,7 +25,7 @@ storiesOf('Information/Panel', module)
 			source: true,
 		},
 	})
-	.add('Panel info', () => (
+	.add('Panel', () => (
 		<StyletronProvider value={engine}>
 			<Panel
 				key="1"

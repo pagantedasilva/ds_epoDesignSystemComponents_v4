@@ -31,7 +31,7 @@ storiesOf('Experimental/Accordion', module)
 			};`,
 		},
 	})
-	.add('Accordion info', () => (
+	.add('Accordion', () => (
 		<StyletronProvider value={engine}>
 			<Demo />
 		</StyletronProvider>

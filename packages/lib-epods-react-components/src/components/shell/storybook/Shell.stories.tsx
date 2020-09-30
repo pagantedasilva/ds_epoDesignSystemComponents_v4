@@ -50,7 +50,7 @@ const menu = [
 	{ name: 'oustanding_', label: 'Outstanding', icon: 'folder', tooltip: 'Outstanding' },
 ];
 
-storiesOf('Patterns/Shell', module)
+storiesOf('Patterns|Shell', module)
 	.addParameters({
 		info: { disable: false, inline: true, component: Shell, propTables: [Shell] },
 	})
