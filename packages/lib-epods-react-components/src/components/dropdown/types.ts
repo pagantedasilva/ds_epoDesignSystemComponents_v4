@@ -34,16 +34,6 @@ export interface ISharedOwnProps {
 	textMultiSummary?: string;
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
 	spacing?:
-		| 'space-inset-xs'
-		| 'space-inset-s'
-		| 'space-inset-m'
-		| 'space-inset-l'
-		| 'space-inset-xl'
-		| 'space-inset-squish-s'
-		| 'space-inset-squish-m'
-		| 'space-inset-squish-l'
-		| 'space-inset-strech-s'
-		| 'space-inset-strech-m'
 		| 'space-stack-xs'
 		| 'space-stack-s'
 		| 'space-stack-m'
