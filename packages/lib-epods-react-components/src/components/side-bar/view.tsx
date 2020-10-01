@@ -65,6 +65,7 @@ export const View = (props: EpoType) => {
 								onKeyDown={(e: any) => handleKeyDown(e, item)}
 							>
 								<Link
+									bold
 									for={'sideBar'}
 									collapsed={collapsed}
 									iconBefore={item.icon}
@@ -134,7 +135,7 @@ export const View = (props: EpoType) => {
 					)}
 				</div>
 				<div id="top" style={sidebarTopItems}>
-					<div id="list" style={sidebarTopList}>
+					<div id="list" style={sidebarTopList(!collapsed)}>
 						{listItems(props.items)}
 						{props.children}
 					</div>

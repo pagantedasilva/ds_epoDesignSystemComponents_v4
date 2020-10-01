@@ -108,7 +108,7 @@ const DataTableColGroupDemo = (props: any) => {
 
 // globalFilter={globalFilter}
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable Column Grouping', () => (
+storiesOf('Information/DataTable', module).add('DataTable Column Grouping', () => (
 	<StyletronProvider value={engine}>
 		<>
 			<DataTableColGroupDemo value={sales}></DataTableColGroupDemo>

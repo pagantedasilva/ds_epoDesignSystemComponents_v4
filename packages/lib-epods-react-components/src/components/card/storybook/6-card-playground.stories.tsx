@@ -9,7 +9,7 @@ export default {
 	title: 'Card',
 };
 
-storiesOf('Information/Card/Examples', module)
+storiesOf('Playground|Information/Card', module)
 	.addParameters({
 		info: { disable: false, propTables: [EpoCard], inline: true },
 	})

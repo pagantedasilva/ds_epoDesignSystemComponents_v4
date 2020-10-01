@@ -9,7 +9,7 @@ export default {
 	component: Button,
 };
 
-storiesOf('Basics/Button/Examples', module).add('Button icons', () => (
+storiesOf('Basics/Button', module).add('Button icons', () => (
 	<StyletronProvider value={engine}>
 		<Button iconBefore="warning">Before</Button> <Button iconAfter="check">After</Button>{' '}
 		<Button iconBefore="search" />

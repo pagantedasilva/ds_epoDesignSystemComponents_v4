@@ -23,7 +23,7 @@ const data = [
 	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable sizes', () => (
+storiesOf('Information/DataTable', module).add('DataTable sizes', () => (
 	<StyletronProvider value={engine}>
 		<DataTable value={data} greyHeader header="Small Table" className="p-datatable-sm">
 			<Column field="vin" header="Vin" />

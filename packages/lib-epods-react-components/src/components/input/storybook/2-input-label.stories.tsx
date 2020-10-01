@@ -10,7 +10,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input/Examples', module).add('clearable', () => (
+storiesOf('Form/Input', module).add('clearable', () => (
 	<StyletronProvider value={engine}>
 		<EpoTextField placeholder="Placeholder" clearable />
 	</StyletronProvider>

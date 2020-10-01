@@ -38,7 +38,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView/Examples', module).add('TreeView base', () => (
+storiesOf('Navigation/TreeView', module).add('TreeView base', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} onToggle={(node: any) => console.log(node)} />

@@ -13,7 +13,7 @@ export default {
 };
 
 // let expanded = false;
-storiesOf('Overlays/Drawer/Examples', module)
+storiesOf('Playground|Overlays/Drawer', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocDrawer], inline: true },
 	})

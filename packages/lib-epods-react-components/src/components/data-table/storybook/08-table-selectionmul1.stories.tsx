@@ -64,7 +64,7 @@ export const DataTableSelectionDemo = () => {
 	);
 };
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable Multiple Selection', () => (
+storiesOf('Information/DataTable', module).add('DataTable Multiple Selection', () => (
 	<StyletronProvider value={engine}>
 		<DataTableSelectionDemo />
 	</StyletronProvider>

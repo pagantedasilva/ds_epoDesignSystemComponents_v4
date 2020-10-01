@@ -10,7 +10,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion vertical', () => (
+storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion vertical', () => (
 	<StyletronProvider value={engine}>
 		<Tabs orientation={'vertical'}>
 			<Tab title="001">Content 1</Tab>

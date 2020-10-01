@@ -10,7 +10,7 @@ export default {
 	component: DataTable,
 };
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable template', () => (
+storiesOf('Information/DataTable', module).add('DataTable template', () => (
 	<StyletronProvider value={engine}>
 		<DataTableTemplatingDemo />
 	</StyletronProvider>

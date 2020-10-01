@@ -10,7 +10,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input/Examples', module).add('Input with FormControl', () => (
+storiesOf('Form/Input', module).add('Input with FormControl', () => (
 	<StyletronProvider value={engine}>
 		<FormControl
 			label={'label'}

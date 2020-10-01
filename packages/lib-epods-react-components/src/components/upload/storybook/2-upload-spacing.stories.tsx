@@ -23,7 +23,7 @@ const logRetry = () => console.log('RETRY');
 storiesOf('Form/Upload', module)
 	.addParameters({
 		info: {
-			disable: false,
+			disable: true,
 			propTables: [DocUpload],
 			inline: true,
 			source: false,
@@ -53,13 +53,13 @@ storiesOf('Form/Upload', module)
 	};`,
 		},
 	})
-	.add('Upload spacing', () => (
+	.add('Spacing|Upload spacing', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {
 					return (
 						<Upload
-							spacing="space-inset-l"
+							spacing="ml-xl"
 							// errorMessage={'ERROR MSG'}
 							allowed={boolean('allowed', true)}
 							displayMode={number('mode', 0)}

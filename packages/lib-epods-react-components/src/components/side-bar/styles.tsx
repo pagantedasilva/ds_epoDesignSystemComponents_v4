@@ -17,10 +17,12 @@ export const sidebarTopItems = {
 	overflow: 'hidden',
 };
 
-export const sidebarTopList = {
-	minHeight: '100%',
-	maxHeight: '100%',
-	overflow: 'auto',
+export const sidebarTopList = (collapsed: boolean) => {
+	return {
+		minHeight: '100%',
+		maxHeight: '100%',
+		overflow: collapsed ? 'hidden' : 'auto',
+	}
 };
 
 export const sidebarBottomItems = {
@@ -84,4 +86,5 @@ export const separator = {
 	width: '100%',
 	border: ' solid 1px #dddddd',
 	margin: '0px 0px',
+	borderWidth: '1px 0 0 0'
 };

@@ -32,16 +32,6 @@ export interface ISharedOwnProps {
 	barType?: string;
 	name?: string;
 	spacing?:
-		| 'space-inset-xs'
-		| 'space-inset-s'
-		| 'space-inset-m'
-		| 'space-inset-l'
-		| 'space-inset-xl'
-		| 'space-inset-squish-s'
-		| 'space-inset-squish-m'
-		| 'space-inset-squish-l'
-		| 'space-inset-strech-s'
-		| 'space-inset-strech-m'
 		| 'space-stack-xs'
 		| 'space-stack-s'
 		| 'space-stack-m'
@@ -51,41 +41,7 @@ export interface ISharedOwnProps {
 		| 'space-inline-s'
 		| 'space-inline-m'
 		| 'space-inline-l'
-		| 'space-inline-xl';
-	// Custom props shared between smart and dummy
-	// dossierCodesResult: string[];
-	// lastDossierCodesOpened: string[];
-	// onOpen: React.MouseEventHandler<HTMLButtonElement>;
-	// onSearchInputChanged: (dossierCode: string) => any;
-}
-
-// type ISharedExternalProps = ; // External libraries props shared between smart and dummy
-
-type ISharedProps = ISharedOwnProps;
-
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
-
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
-
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
-
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
-
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	fit?: 'full-height' | 'full-width';
-	space?:
+		| 'space-inline-xl'
 		| 'm-0'
 		| 'm-xs'
 		| 'm-s'
@@ -170,6 +126,40 @@ export interface IDummyOwnProps {
 		| 'ml-n-m'
 		| 'ml-n-l'
 		| 'ml-n-xl';
+	// Custom props shared between smart and dummy
+	// dossierCodesResult: string[];
+	// lastDossierCodesOpened: string[];
+	// onOpen: React.MouseEventHandler<HTMLButtonElement>;
+	// onSearchInputChanged: (dossierCode: string) => any;
+}
+
+// type ISharedExternalProps = ; // External libraries props shared between smart and dummy
+
+type ISharedProps = ISharedOwnProps;
+
+// // Smart Component types
+export type ISmartProps = ISmartOwnProps & ISharedProps;
+// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+export interface ISmartOwnProps {
+	// Props to pass and be only used by smart component
+}
+
+// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+
+export interface ISmartOwnStateToDummyProps {
+	// Smart state to be passed to dummy through its props
+}
+
+// // Dummy Component types
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+
+export interface IDummyOwnProps {
+	// Props needed only by the dummy component
+	engine?: StandardEngine;
+	theme?: string;
+	fit?: 'full-height' | 'full-width';
+
 }
 
 // // Types for event handlings

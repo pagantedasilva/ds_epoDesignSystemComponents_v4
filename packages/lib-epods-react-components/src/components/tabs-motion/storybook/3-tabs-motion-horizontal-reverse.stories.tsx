@@ -10,7 +10,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion horizontal reverse', () => (
+storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion horizontal reverse', () => (
 	<StyletronProvider value={engine}>
 		<Tabs reverse>
 			<Tab title="001">Content 1</Tab>

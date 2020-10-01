@@ -15,9 +15,9 @@ export const Demo = () => {
 	return <Icon icon="search" />;
 };
 
-storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion spacing', () => (
+storiesOf('Spacing|Navigation/Tabs Motion', module).add('Tabs Motion spacing', () => (
 	<StyletronProvider value={engine}>
-		<Tabs spacing="space-inset-l">
+		<Tabs spacing="m-xl">
 			<Tab title="001">Content 1</Tab>
 			<Tab title="002">Content 2</Tab>
 			<Tab title="003">Content 3</Tab>

@@ -10,7 +10,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion fill', () => (
+storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion fill', () => (
 	<StyletronProvider value={engine}>
 		<Tabs fill={'fixed'}>
 			<Tab title="001">Content 1</Tab>

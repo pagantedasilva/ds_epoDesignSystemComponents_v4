@@ -20,7 +20,7 @@ const radioHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Form/Radio/Examples', module).add('Formcontrol', () => (
+storiesOf('Form/Radio', module).add('Formcontrol', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {

@@ -9,7 +9,7 @@ export default {
 	title: 'Dialog',
 };
 
-storiesOf('Overlays/Dialog/Examples', module)
+storiesOf('Playground|Overlays/Dialog', module)
 	.addParameters({
 		info: { disable: false, propTables: [EpoDialog], inline: true },
 	})

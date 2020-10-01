@@ -17,7 +17,7 @@ const store = new Store({
 	isIndeterminate: () => store.get('checkA') || store.get('checkB'),
 });
 
-storiesOf('Form/Checkbox/Examples', module).add('Checkbox Group', () => (
+storiesOf('Form/Checkbox', module).add('Checkbox Group', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {

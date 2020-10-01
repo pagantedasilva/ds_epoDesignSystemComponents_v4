@@ -12,7 +12,7 @@ export default {
 	title: 'Item',
 };
 
-storiesOf('Experimental/Item/Examples', module).add('Item sufix', () => (
+storiesOf('Experimental/Item', module).add('Item sufix', () => (
 	<StyletronProvider value={engine}>
 		<EpoItem
 			artwork={() => <EpoIcon icon="check" />}

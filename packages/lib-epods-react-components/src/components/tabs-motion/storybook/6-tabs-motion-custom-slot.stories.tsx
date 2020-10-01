@@ -16,7 +16,7 @@ export const Demo = () => {
 	return <Icon color="rgba(28, 46, 69, 0.61)" icon="search" />;
 };
 
-storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion customizable slot', () => (
+storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion customizable slot', () => (
 	<StyletronProvider value={engine}>
 		<Tabs>
 			<Tab title="001">Content 1</Tab>

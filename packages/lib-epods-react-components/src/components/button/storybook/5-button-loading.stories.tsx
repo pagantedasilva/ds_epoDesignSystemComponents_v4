@@ -9,7 +9,7 @@ export default {
 	component: Button,
 };
 
-storiesOf('Basics/Button/Examples', module).add('Button loading', () => (
+storiesOf('Basics/Button', module).add('Button loading', () => (
 	<StyletronProvider value={engine}>
 		<Button isLoading={true}>Button</Button> <Button isLoading={true} />
 	</StyletronProvider>

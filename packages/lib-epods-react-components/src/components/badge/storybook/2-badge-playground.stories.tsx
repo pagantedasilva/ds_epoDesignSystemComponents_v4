@@ -12,7 +12,7 @@ export default {
 	title: 'Badge',
 };
 
-storiesOf('Information/Badge/Examples', module)
+storiesOf('Information/Badge', module)
 	.addParameters({
 		info: {
 			propTables: [DocBadge],

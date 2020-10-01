@@ -23,7 +23,7 @@ const data = [
 	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable variants', () => (
+storiesOf('Information/DataTable', module).add('DataTable variants', () => (
 	<StyletronProvider value={engine}>
 		<DataTable value={data} greyHeader>
 			<Column field="vin" header="Vin" />

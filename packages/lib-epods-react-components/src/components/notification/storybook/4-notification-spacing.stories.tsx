@@ -15,10 +15,10 @@ export default {
 const msg = 'You can save this operation on your personal action list';
 
 //let expanded = false;
-storiesOf('Overlays/Notification/Examples', module).add('Notification spacing', () => (
+storiesOf('Spacing|Overlays/Notification', module).add('Notification spacing', () => (
 	<StyletronProvider value={engine}>
 		<EpoNotification
-			spacing="space-inset-l"
+			spacing="ml-n-xl"
 			kind="info"
 			text={msg}
 			link={{ text: 'This is a link', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}

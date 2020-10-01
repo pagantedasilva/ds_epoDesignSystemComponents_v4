@@ -103,7 +103,7 @@ const data = [
 		],
 	},
 ];
-storiesOf('Navigation/TreeView/Examples', module).add('TreeView Tray Navigation', () => (
+storiesOf('Navigation/TreeView', module).add('TreeView Tray Navigation', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} trayNavigation />

@@ -29,7 +29,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Form/Dropdown/Examples', module).add('Basic Dropdown', () => (
+storiesOf('Form/Dropdown', module).add('Basic Dropdown', () => (
 	<StyletronProvider value={engine}>
 		<FormControl
 			label={() => 'label'}

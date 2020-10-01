@@ -9,7 +9,7 @@ export default {
 	title: 'DatePicker',
 };
 
-storiesOf('Form/DatePicker/Examples', module).add('Date Picker Min Date', () => (
+storiesOf('Form/DatePicker', module).add('Date Picker Min Date', () => (
 	<StyletronProvider value={engine}>
 		<EpoDatepicker minDate={new Date('2020-10-21')}></EpoDatepicker>
 	</StyletronProvider>

@@ -9,7 +9,7 @@ export default {
 	title: 'Form control',
 };
 
-storiesOf('Experimental/Form control/Examples', module).add('Form-control variants', () => (
+storiesOf('Experimental/Form control', module).add('Form-control variants', () => (
 	<StyletronProvider value={engine}>
 		<FormControl label={() => 'label'} error={() => 'error caption'}>
 			<Input />

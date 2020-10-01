@@ -15,7 +15,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Form/Dropdown/Examples', module).add('Dropdown status', () => (
+storiesOf('Form/Dropdown', module).add('Dropdown status', () => (
 	<StyletronProvider value={engine}>
 		<EpoDropdown
 			options={[

@@ -67,7 +67,7 @@ const ContextMenuDemo = () => {
 	);
 };
 
-storiesOf('Experimental/ContextMenu/Examples', module)
+storiesOf('Experimental/ContextMenu', module)
 	.addParameters({
 		info: { disable: false, propTables: [ContextMenu], inline: false },
 	})

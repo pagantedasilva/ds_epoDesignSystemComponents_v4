@@ -15,7 +15,7 @@ export const Demo = () => {
 	return <Icon icon="search" />;
 };
 
-storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion disable', () => (
+storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion disable', () => (
 	<StyletronProvider value={engine}>
 		<Tabs disabled>
 			<Tab title="001">Content 1</Tab>

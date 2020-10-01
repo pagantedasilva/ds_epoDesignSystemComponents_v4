@@ -36,7 +36,7 @@ const inputHandler = (e: any) => {
 	store.set({ options: nextOptions });
 };
 
-storiesOf('Form/Dropdown/Examples', module).add('Creatable', () => (
+storiesOf('Form/Dropdown', module).add('Creatable', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {

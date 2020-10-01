@@ -10,7 +10,7 @@ export default {
 	title: 'Button',
 	component: Button,
 };
-storiesOf('Basics/Button/Examples', module).add('Button playground', () => (
+storiesOf('Playground|Basics/Button', module).add('Button playground', () => (
 	<StyletronProvider value={engine}>
 		<Button
 			allowed={boolean('allowed', true)}

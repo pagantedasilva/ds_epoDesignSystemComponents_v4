@@ -7,7 +7,7 @@ import { engine } from './0-spinner-info.stories';
 export default {
 	title: 'Slider',
 };
-storiesOf('Overlays/Spinner/Examples', module).add('Slider color', () => {
+storiesOf('Overlays/Spinner', module).add('Slider color', () => {
 	return (
 		<StyletronProvider value={engine}>
 			<Spinner color="red" />

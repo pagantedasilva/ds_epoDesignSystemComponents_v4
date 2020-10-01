@@ -46,7 +46,7 @@ const expandHandler = (e: any) => {
 	store.set({ expandedRows: e.data });
 };
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable expand rows', () => (
+storiesOf('Information/DataTable', module).add('DataTable expand rows', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {

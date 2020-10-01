@@ -12,7 +12,7 @@ export default {
 	component: DocDropdown,
 };
 
-storiesOf('Form/Dropdown/Examples', module).add('Set index', () => (
+storiesOf('Form/Dropdown', module).add('Set index', () => (
 	<StyletronProvider value={engine}>
 		<EpoDropdown
 			options={[

@@ -35,17 +35,19 @@ const content = [
 	},
 ];
 
-storiesOf('Navigation/SideBar/Examples', module).add('SideBar Align Items', () => (
+storiesOf('Navigation/SideBar', module).add('SideBar Align Items', () => (
 	<StyletronProvider value={engine}>
-		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
-			<EpoSidebar
-				items={content}
-				isExpanded
-				collapseButton
-				title="Title"
-				itemSelected="warnings"
-				alignItems="center"
-			></EpoSidebar>
+		<div style={{ width: '600px', height: '600px', backgroundColor: '#f9f9f9', border: '1px solid #f2f2f2', display: 'flex' }}>
+			<div>
+				<EpoSidebar
+					items={content}
+					isExpanded
+					collapseButton
+					title="Title"
+					itemSelected="warnings"
+					alignItems="center"
+				></EpoSidebar>
+			</div>
 		</div>
 	</StyletronProvider>
 ));

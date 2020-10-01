@@ -77,7 +77,7 @@ const data = [
 
 // globalFilter={globalFilter}
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable RowSpan Grouping', () => (
+storiesOf('Information/DataTable', module).add('DataTable RowSpan Grouping', () => (
 	<StyletronProvider value={engine}>
 		<>
 			<DataTableHideDemo value={data}></DataTableHideDemo>

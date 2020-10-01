@@ -21,13 +21,13 @@ const textareaHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Form/Textarea/Drupal', module).add('Textarea spacing', () => (
+storiesOf('Spacing|Form/Textarea/Drupal', module).add('Textarea spacing', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {
 				return (
 					<>
-						<View value={state.value} onChange={textareaHandler} spacing="space-inset-l" />
+						<View value={state.value} onChange={textareaHandler} spacing="m-xl" />
 						<p>Value: {state.value}</p>
 					</>
 				);

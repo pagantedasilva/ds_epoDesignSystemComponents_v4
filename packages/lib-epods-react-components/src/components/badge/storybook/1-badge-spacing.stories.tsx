@@ -11,7 +11,7 @@ export default {
 	title: 'Badge',
 };
 
-storiesOf('Information/Badge', module)
+storiesOf('Spacing|Information/Badge', module)
 	.addParameters({
 		info: {
 			propTables: [DocBadge],
@@ -23,7 +23,7 @@ storiesOf('Information/Badge', module)
 	})
 	.add('Badge spacing', () => (
 		<StyletronProvider value={engine}>
-			<Badge color="red" spacing="space-inset-l">
+			<Badge color="red" spacing="mr-xl">
 				5
 			</Badge>{' '}
 			<Badge color="green">20</Badge> <Badge color="primary">100</Badge>{' '}
