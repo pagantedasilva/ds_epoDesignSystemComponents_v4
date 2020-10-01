@@ -23,13 +23,13 @@ const radioHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Form/Radio', module).add('RadioGroup spacing', () => (
+storiesOf('Spacing|Form/Radio', module).add('RadioGroup spacing', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {
 				return (
 					<RadioGroup
-						spacing="space-inset-l"
+						spacing="m-xl"
 						label="Label:"
 						name="option"
 						items={[

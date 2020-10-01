@@ -62,6 +62,7 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 								if (item.home) {
 									return (
 										<Link
+											removeUnderline
 											allowed={item.allowed}
 											displayMode={item.displayMode}
 											key={index}

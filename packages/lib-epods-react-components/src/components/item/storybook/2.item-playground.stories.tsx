@@ -11,7 +11,7 @@ export default {
 	title: 'Item',
 };
 
-storiesOf('Experimental/Item/Examples', module).add('Item prefix', () => (
+storiesOf('Experimental/Item', module).add('Item prefix', () => (
 	<StyletronProvider value={engine}>
 		<ul>
 			<EpoItem artwork={() => <EpoIcon icon="check" size="42px" />} endEnhancer={() => <EpoIcon icon="check" />}>

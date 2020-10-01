@@ -55,7 +55,7 @@ const store = new Store({
 	],
 });
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable scroll', () => (
+storiesOf('Information/DataTable', module).add('DataTable scroll', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {

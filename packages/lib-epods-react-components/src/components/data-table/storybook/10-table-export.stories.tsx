@@ -60,7 +60,7 @@ const data = [
 
 // globalFilter={this.state.globalFilter}
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable export', () => (
+storiesOf('Information/DataTable', module).add('DataTable export', () => (
 	<StyletronProvider value={engine}>
 		<>
 			<DataTableHideDemo value={data}></DataTableHideDemo>

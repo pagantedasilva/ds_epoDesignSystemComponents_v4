@@ -15,7 +15,7 @@ const tooltip: ITooltip = {
 	content: 'Tooltips display short messages',
 	position: 'right',
 };
-storiesOf('Overlays/Tooltip/Examples', module).add('Tooltip In Buttons Base', () => (
+storiesOf('Overlays/Tooltip', module).add('Tooltip In Buttons Base', () => (
 	<StyletronProvider value={engine}>
 		<EpoButton theme="large" tooltip={tooltip}>
 			Hover here

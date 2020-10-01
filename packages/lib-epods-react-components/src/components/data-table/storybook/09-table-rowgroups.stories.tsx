@@ -105,7 +105,7 @@ const data = [
 
 // globalFilter={globalFilter}
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable Subheader Grouping', () => (
+storiesOf('Information/DataTable', module).add('DataTable Subheader Grouping', () => (
 	<StyletronProvider value={engine}>
 		<>
 			<DataTableHideDemo value={data}></DataTableHideDemo>

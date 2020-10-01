@@ -12,7 +12,7 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Experimental/Accordion/Examples', module).add('Accordion base', () => (
+storiesOf('Experimental/Accordion', module).add('Accordion base', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>

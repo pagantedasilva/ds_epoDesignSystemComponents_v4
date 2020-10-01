@@ -63,7 +63,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView/Examples', module).add('TreeView Right Label', () => (
+storiesOf('Navigation/TreeView', module).add('TreeView Right Label', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} indentGuides />

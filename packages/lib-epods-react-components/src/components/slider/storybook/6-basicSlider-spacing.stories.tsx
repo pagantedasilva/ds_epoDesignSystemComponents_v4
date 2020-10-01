@@ -9,10 +9,10 @@ export default {
 	title: 'Slider',
 	decorators: [withKnobs],
 };
-storiesOf('Form/Slider/Examples', module).add('Slider spacing', () => {
+storiesOf('Spacing|Form/Slider', module).add('Slider spacing', () => {
 	return (
 		<StyletronProvider value={engine}>
-			<SliderExample min={0} max={100} value={[30]} spacing="space-inset-l" />
+			<SliderExample min={0} max={100} value={[30]} spacing="mx-xl" />
 		</StyletronProvider>
 	);
 });

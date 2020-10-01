@@ -7,7 +7,7 @@ import { engine } from './0-skeleton-info.stories';
 export default {
 	title: 'Skeleton',
 };
-storiesOf('Overlays/Skeleton/Examples', module).add('Skeleton border radius', () => {
+storiesOf('Overlays/Skeleton', module).add('Skeleton border radius', () => {
 	return (
 		<StyletronProvider value={engine}>
 			<Skeleton borderRadius="20px" height="100px" width="200px" />

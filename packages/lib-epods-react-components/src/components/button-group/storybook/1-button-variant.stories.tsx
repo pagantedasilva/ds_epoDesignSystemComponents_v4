@@ -12,7 +12,7 @@ export default {
 	component: ButtonGroup,
 };
 
-storiesOf('Basics/ButtonGroup/Examples', module).add('ButtonGroup Variant', () => (
+storiesOf('Basics/ButtonGroup', module).add('ButtonGroup Variant', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ padding: '8px', marginTop: '8px' }}>
 			<div>

@@ -10,7 +10,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion/Examples', module)
+storiesOf('Navigation/Tabs Motion', module)
 	.addParameters({
 		info: {
 			propTables: [DocTabs],

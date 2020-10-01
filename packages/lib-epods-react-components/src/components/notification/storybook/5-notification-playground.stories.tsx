@@ -15,7 +15,7 @@ export default {
 const msg = 'You can save this operation on your personal action list';
 
 //let expanded = false;
-storiesOf('Overlays/Notification/Examples', module)
+storiesOf('Playground|Overlays/Notification', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocNotification], inline: true },
 	})

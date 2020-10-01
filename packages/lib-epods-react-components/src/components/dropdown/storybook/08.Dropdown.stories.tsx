@@ -14,7 +14,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Form/Dropdown/Examples', module).add('Grouped options', () => (
+storiesOf('Form/Dropdown', module).add('Grouped options', () => (
 	<StyletronProvider value={engine}>
 		<FormControl
 			label={() => 'label'}

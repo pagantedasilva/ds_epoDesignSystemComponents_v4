@@ -72,7 +72,7 @@ const PopoverDemo = () => {
 	);
 };
 
-storiesOf('Experimental/Popover/Examples', module)
+storiesOf('Experimental/Popover', module)
 	.addParameters({
 		info: { disable: false, propTables: [Popover], inline: false },
 	})

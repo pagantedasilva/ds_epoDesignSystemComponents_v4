@@ -155,7 +155,7 @@ const data = [
 	{ key: '6', data: { brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' } },
 ];
 
-storiesOf('Information/DataTree/Examples', module)
+storiesOf('Information/DataTree', module)
 	.addParameters({
 		info: { disable: false, propTables: [DataTree], inline: false },
 	})

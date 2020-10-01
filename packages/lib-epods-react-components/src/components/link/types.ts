@@ -28,6 +28,8 @@ export interface ISharedOwnProps {
 	for?: string;
 	collapsed?: boolean;
 	navLink?: INavLink;
+	removeUnderline?: boolean;
+	bold?: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

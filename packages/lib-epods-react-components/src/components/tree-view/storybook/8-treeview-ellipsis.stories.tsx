@@ -57,7 +57,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView/Examples', module).add('TreeView ellipsis', () => (
+storiesOf('Navigation/TreeView', module).add('TreeView ellipsis', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} />

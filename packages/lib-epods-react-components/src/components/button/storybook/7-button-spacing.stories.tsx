@@ -9,7 +9,7 @@ export default {
 	component: Button,
 };
 
-storiesOf('Basics/Button/Examples', module).add('Button spacing', () => (
+storiesOf('Spacing|Basics/Button', module).add('Button spacing', () => (
 	<StyletronProvider value={engine}>
 		<Button spacing="space-inline-s">
 			Primary

@@ -36,6 +36,6 @@ const data = [
 	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable resize columns', () => (
+storiesOf('Information/DataTable', module).add('DataTable resize columns', () => (
 	<DataTableColResizeDemo value={data} />
 ));

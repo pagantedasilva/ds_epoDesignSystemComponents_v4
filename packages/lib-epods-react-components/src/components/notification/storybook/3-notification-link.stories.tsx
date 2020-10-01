@@ -15,7 +15,7 @@ export default {
 const msg = 'You can save this operation on your personal action list';
 
 //let expanded = false;
-storiesOf('Overlays/Notification/Examples', module).add('Notification with link', () => (
+storiesOf('Overlays/Notification', module).add('Notification with link', () => (
 	<StyletronProvider value={engine}>
 		<EpoNotification
 			kind="info"

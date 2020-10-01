@@ -29,7 +29,7 @@ const values = [
 // const items = values.map((item, key) => <EpoLink key={Date.now() + '-' + key} {...item}></EpoLink>);
 
 // let expanded = false;
-storiesOf('Navigation/Breadcrumbs/Examples', module).add('Breadcrumb collapsed', () => (
+storiesOf('Navigation/Breadcrumbs', module).add('Breadcrumb collapsed', () => (
 	<StyletronProvider value={engine}>
 		<EpoBreadcrumbs items={values} collapse>
 			<Link url="#parent" iconBefore="home"></Link>

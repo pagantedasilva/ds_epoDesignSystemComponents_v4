@@ -27,7 +27,7 @@ const beforeOptions = {
 	),
 };
 
-storiesOf('Form/Dropdown/Examples', module).add('Custom options', () => (
+storiesOf('Form/Dropdown', module).add('Custom options', () => (
 	<StyletronProvider value={engine}>
 		<FormControl
 			label={() => 'label'}

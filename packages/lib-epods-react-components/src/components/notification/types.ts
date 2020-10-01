@@ -26,37 +26,7 @@ export interface ISharedOwnProps {
 		| 'space-inline-s'
 		| 'space-inline-m'
 		| 'space-inline-l'
-		| 'space-inline-xl';
-}
-
-type ISharedExternalProps = ToastProps; // External libraries props shared between smart and dummy
-
-type ISharedProps = ISharedOwnProps & Omit<ISharedExternalProps, 'kind'>;
-
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
-
-export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
-
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
-
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
-
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
-
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	fit?: 'full-height' | 'full-width';
-	space?:
+		| 'space-inline-xl'
 		| 'm-0'
 		| 'm-xs'
 		| 'm-s'
@@ -141,6 +111,36 @@ export interface IDummyOwnProps {
 		| 'ml-n-m'
 		| 'ml-n-l'
 		| 'ml-n-xl';
+}
+
+type ISharedExternalProps = ToastProps; // External libraries props shared between smart and dummy
+
+type ISharedProps = ISharedOwnProps & Omit<ISharedExternalProps, 'kind'>;
+
+// // Smart Component types
+export type ISmartProps = ISmartOwnProps & ISharedProps;
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+export interface ISmartOwnProps {
+	// Props to pass and be only used by smart component
+}
+
+export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+
+export interface ISmartOwnStateToDummyProps {
+	// Smart state to be passed to dummy through its props
+}
+
+// // Dummy Component types
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+
+export interface IDummyOwnProps {
+	// Props needed only by the dummy component
+	engine?: StandardEngine;
+	theme?: string;
+	fit?: 'full-height' | 'full-width';
+
 }
 
 // // Types for event handlings

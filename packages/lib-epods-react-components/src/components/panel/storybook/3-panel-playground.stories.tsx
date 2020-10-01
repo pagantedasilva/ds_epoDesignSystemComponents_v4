@@ -10,7 +10,7 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Information/Panel/Examples', module)
+storiesOf('Playground|Information/Panel', module)
 	.addParameters({
 		info: { disable: false, propTables: [Panel], inline: true },
 	})

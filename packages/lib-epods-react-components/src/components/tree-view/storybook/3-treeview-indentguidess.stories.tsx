@@ -41,7 +41,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView/Examples', module).add('TreeView Indent Guides', () => (
+storiesOf('Navigation/TreeView', module).add('TreeView Indent Guides', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} indentGuides />

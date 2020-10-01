@@ -50,7 +50,7 @@ const data = [
 
 // globalFilter={this.state.globalFilter}
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable dinamic columns', () => (
+storiesOf('Information/DataTable', module).add('DataTable dinamic columns', () => (
 	<StyletronProvider value={engine}>
 		<>
 			<DataTableHideDemo value={data}></DataTableHideDemo>

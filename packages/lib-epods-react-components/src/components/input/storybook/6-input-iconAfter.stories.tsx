@@ -10,7 +10,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input/Examples', module).add('Input with Icon After', () => (
+storiesOf('Form/Input', module).add('Input with Icon After', () => (
 	<StyletronProvider value={engine}>
 		<EpoTextField placeholder="Placeholder" label="Input label" iconAfter="search" />
 	</StyletronProvider>

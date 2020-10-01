@@ -10,7 +10,7 @@ export default {
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion/Examples', module).add('Tabs Motion arrows', () => (
+storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion arrows', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px' }}>
 			<Tabs arrows reverse>

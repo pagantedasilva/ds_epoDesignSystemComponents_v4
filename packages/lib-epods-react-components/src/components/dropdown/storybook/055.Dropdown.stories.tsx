@@ -60,7 +60,7 @@ const customValueLabel = ({ option }: any) => {
 	);
 };
 
-storiesOf('Form/Dropdown/Examples', module).add('Custom options III', () => (
+storiesOf('Form/Dropdown', module).add('Custom options III', () => (
 	<StyletronProvider value={engine}>
 		<FormControl
 			label={() => 'label'}

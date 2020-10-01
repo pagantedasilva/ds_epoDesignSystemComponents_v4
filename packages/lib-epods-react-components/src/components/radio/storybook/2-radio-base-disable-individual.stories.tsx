@@ -21,7 +21,7 @@ const radioHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Form/Radio/Examples', module).add('RadioGroup disable individual', () => (
+storiesOf('Form/Radio', module).add('RadioGroup disable individual', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {

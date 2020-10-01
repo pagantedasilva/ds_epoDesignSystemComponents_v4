@@ -10,9 +10,9 @@ export default {
 	title: 'Checkbox',
 };
 
-storiesOf('Form/Checkbox/Examples', module).add('Checkbox spacing', () => (
+storiesOf('Spacing|Form/Checkbox', module).add('Checkbox spacing', () => (
 	<StyletronProvider value={engine}>
-		<Checkbox spacing="space-inset-l">Checkbox</Checkbox>
+		<Checkbox spacing="mb-xl">Checkbox</Checkbox>
 		<Checkbox checked>Checkbox</Checkbox>
 		<Checkbox isIndeterminate>Checkbox</Checkbox>
 	</StyletronProvider>

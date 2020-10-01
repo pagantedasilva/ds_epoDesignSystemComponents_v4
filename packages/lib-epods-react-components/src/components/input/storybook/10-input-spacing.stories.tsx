@@ -10,9 +10,9 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input/Examples', module).add('Input Spacing', () => (
+storiesOf('Spacing|Form/Input', module).add('Input Spacing', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField placeholder="compact" label="Input compact" size="compact" spacing="space-inset-l" />
+		<EpoTextField placeholder="compact" label="Input compact" size="compact" spacing="mb-xl" />
 		<br />
 		<EpoTextField placeholder="default" label="Input default" size="default" />
 		<br />

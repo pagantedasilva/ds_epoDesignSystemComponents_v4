@@ -10,7 +10,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input/Examples', module).add('Input Sizes', () => (
+storiesOf('Form/Input', module).add('Input Sizes', () => (
 	<StyletronProvider value={engine}>
 		<EpoTextField placeholder="compact" label="Input compact" size="compact" />
 		<br />

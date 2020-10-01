@@ -9,7 +9,7 @@ export default {
 	title: 'DatePicker',
 };
 
-storiesOf('Form/DatePicker/Examples', module).add('Date Picker Max Date', () => (
+storiesOf('Form/DatePicker', module).add('Date Picker Max Date', () => (
 	<StyletronProvider value={engine}>
 		<EpoDatepicker maxDate={new Date('2020-10-21')}></EpoDatepicker>
 	</StyletronProvider>

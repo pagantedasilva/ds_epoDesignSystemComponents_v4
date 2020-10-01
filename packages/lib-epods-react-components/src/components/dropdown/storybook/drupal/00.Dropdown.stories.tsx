@@ -17,7 +17,7 @@ const value: any[] = [];
 storiesOf('Form/Dropdown/Drupal', module).add('Spacing', () => (
 	<StyletronProvider value={engine}>
 		<EpoDropdown
-			spacing="space-inset-l"
+			spacing="mt-xl"
 			options={[
 				{ label: 'AntiqueWhite', id: '#FAEBD7' },
 				{ label: 'Aqua', id: '#00FFFF' },

@@ -7,7 +7,7 @@ import { engine } from './0-skeleton-info.stories';
 export default {
 	title: 'Skeleton',
 };
-storiesOf('Overlays/Skeleton/Examples', module).add('Skeleton base', () => {
+storiesOf('Overlays/Skeleton', module).add('Skeleton base', () => {
 	return (
 		<StyletronProvider value={engine}>
 			<Skeleton height="100px" width="200px" />

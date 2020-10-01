@@ -381,7 +381,7 @@ const footerGroup = (
 		</Row>
 	</ColumnGroup>
 );
-storiesOf('Information/DataTree/Examples', module)
+storiesOf('Information/DataTree', module)
 	.addParameters({
 		info: { disable: false, propTables: [DataTree], inline: false },
 	})

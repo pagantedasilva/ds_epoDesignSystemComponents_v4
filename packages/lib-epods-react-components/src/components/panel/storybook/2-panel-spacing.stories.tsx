@@ -10,11 +10,11 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Information/Panel/Examples', module).add('Panel Spacing', () => (
+storiesOf('Spacing|Information/Panel', module).add('Panel Spacing', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<EpoPanel
-				spacing="space-inset-l"
+				spacing="mt-xl"
 				disabled={false}
 				key="1"
 				onChange={(e: any) => console.log('onChange', e)}

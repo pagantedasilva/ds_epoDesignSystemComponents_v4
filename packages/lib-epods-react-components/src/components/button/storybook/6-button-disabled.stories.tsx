@@ -9,7 +9,7 @@ export default {
 	component: Button,
 };
 
-storiesOf('Basics/Button/Examples', module).add('Button disabled', () => (
+storiesOf('Basics/Button', module).add('Button disabled', () => (
 	<StyletronProvider value={engine}>
 		<Button disabled>Primary</Button>{' '}
 		<Button disabled theme="secondary">

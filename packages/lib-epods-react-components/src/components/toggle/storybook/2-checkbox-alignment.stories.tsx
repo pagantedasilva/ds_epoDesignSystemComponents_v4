@@ -8,7 +8,7 @@ export default {
 	title: 'Checkbox',
 };
 
-storiesOf('Form/Checkbox/Examples', module).add('Checkbox alignment', () => (
+storiesOf('Form/Checkbox', module).add('Checkbox alignment', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '40%' }}>
 			<div style={{ display: 'flex', alignItems: 'end', flexDirection: 'column', width: '250px' }}>

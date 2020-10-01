@@ -12,13 +12,13 @@ export default {
 	component: ButtonGroup,
 };
 
-storiesOf('Basics/ButtonGroup/Examples', module).add('ButtonGroup Spacing', () => (
+storiesOf('Spacing|Basics/ButtonGroup', module).add('ButtonGroup Spacing', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ padding: '8px', marginTop: '8px' }}>
 			<div>
 				<h3>Size variants</h3>
 				<h4>Default size</h4>
-				<ButtonGroup spacing="space-inset-l">
+				<ButtonGroup spacing="space-inline-l">
 					<Button>One</Button>
 					<Button>Two</Button>
 					<Button>Three</Button>

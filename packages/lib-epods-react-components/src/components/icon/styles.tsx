@@ -7,6 +7,15 @@ export const iconBaseStyle = {
 	alignItem: 'center',
 };
 
+export const sidebarIconStyle = {
+	paddingTop: 'var(--epods--space-inset-xxs)',
+	paddingBottom: 'var(--epods--space-inset-xxs)',
+	paddingLeft: 'var(--epods--space-inset-xs)',
+	paddingRight: 'var(--epods--space-inset-m)',
+	display: 'flex',
+	alignItem: 'center',
+};
+
 export const tagIconStyle = {
 	lineHeight: '100%',
 	verticalAlign: 'sub',
@@ -110,6 +119,11 @@ export const svgStyles = (props: any) => {
 			iconStyles = dialogIconStyle;
 			iconSize = 'var(--epods--icon-size-large)';
 			iconColor = 'var(--epods--color-brand-grey)';
+			break;
+
+		case 'sidebar':
+			iconStyles = sidebarIconStyle;
+			iconSize = 'var(--epods--icon-size-small)';
 			break;
 
 		default:

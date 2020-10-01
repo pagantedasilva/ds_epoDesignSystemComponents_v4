@@ -44,7 +44,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView/Examples', module).add('TreeView Bold', () => (
+storiesOf('Navigation/TreeView', module).add('TreeView Bold', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} bold={2} />

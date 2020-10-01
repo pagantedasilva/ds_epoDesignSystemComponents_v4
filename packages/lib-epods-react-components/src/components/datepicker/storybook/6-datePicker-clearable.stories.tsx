@@ -9,7 +9,7 @@ export default {
 	title: 'DatePicker',
 };
 
-storiesOf('Form/DatePicker/Examples', module).add('Date Picker clearable', () => (
+storiesOf('Form/DatePicker', module).add('Date Picker clearable', () => (
 	<StyletronProvider value={engine}>
 		<EpoDatepicker clearable></EpoDatepicker>
 	</StyletronProvider>

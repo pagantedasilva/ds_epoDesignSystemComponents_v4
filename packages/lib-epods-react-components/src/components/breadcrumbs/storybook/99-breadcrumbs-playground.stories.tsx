@@ -36,7 +36,7 @@ const values = [
 // const items = values.map((item, key) => <EpoLink key={Date.now() + '-' + key} {...item}></EpoLink>);
 
 // let expanded = false;
-storiesOf('Navigation/Breadcrumbs/Examples', module)
+storiesOf('Playground|Navigation/Breadcrumbs', module)
 	.addParameters({
 		info: { disable: false, propTables: [], inline: true },
 	})

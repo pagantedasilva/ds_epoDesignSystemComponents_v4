@@ -56,7 +56,7 @@ const content = [
 	{ name: 'info', label: 'Info', icon: 'info', tooltip: 'Info', URL: '#', action: () => alert('Info') },
 ];
 
-storiesOf('Navigation/SideBar/Examples', module).add('SideBar Expanded', () => (
+storiesOf('Navigation/SideBar', module).add('SideBar Expanded', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 			<EpoSidebar items={content} isExpanded collapseButton={false}></EpoSidebar>

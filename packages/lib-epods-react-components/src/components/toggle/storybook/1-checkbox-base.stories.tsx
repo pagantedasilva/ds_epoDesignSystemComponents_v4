@@ -10,7 +10,7 @@ export default {
 	title: 'Checkbox',
 };
 
-storiesOf('Form/Checkbox/Examples', module).add('Checkbox base', () => (
+storiesOf('Form/Checkbox', module).add('Checkbox base', () => (
 	<StyletronProvider value={engine}>
 		<Checkbox>Checkbox</Checkbox>
 		<Checkbox checked>Checkbox</Checkbox>

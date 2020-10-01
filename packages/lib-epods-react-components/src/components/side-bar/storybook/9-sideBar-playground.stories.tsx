@@ -40,23 +40,25 @@ const content = [
 	},
 ];
 
-storiesOf('Navigation/SideBar/Examples', module)
+storiesOf('Playground|Navigation/SideBar', module)
 	.addParameters({
 		info: { disable: false, propTables: [EpoSidebar], inline: true },
 	})
 	.add('SideBar Playground', () => (
 		<StyletronProvider value={engine}>
-			<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
-				<EpoSidebar
-					items={object('items', content)}
-					isExpanded={boolean('isExpanded', true)}
-					title={text('title', 'Title')}
-					itemSelected={text('itemSelected', 'warnings')}
-					alignItems={text('alignItems', '')}
-					widthExpanded={text('widthExpanded', '')}
-					collapseButton={boolean('collapseButton', true)}
-					scrollable={boolean('scrollable', true)}
-				></EpoSidebar>
+			<div style={{ width: '600px', height: '600px', backgroundColor: '#f9f9f9', border: '1px solid #f2f2f2', display: 'flex' }}>
+				<div>
+					<EpoSidebar
+						items={object('items', content)}
+						isExpanded={boolean('isExpanded', true)}
+						title={text('title', 'Title')}
+						itemSelected={text('itemSelected', 'warnings')}
+						alignItems={text('alignItems', '')}
+						widthExpanded={text('widthExpanded', '')}
+						collapseButton={boolean('collapseButton', true)}
+						scrollable={boolean('scrollable', true)}
+					></EpoSidebar>
+				</div>
 			</div>
 		</StyletronProvider>
 	));

@@ -12,7 +12,7 @@ export default {
 	title: 'Tag',
 };
 
-storiesOf('Information/Tag/Examples', module)
+storiesOf('Spacing|Information/Tag', module)
 	.addParameters({
 		info: {
 			disable: false,
@@ -30,7 +30,7 @@ storiesOf('Information/Tag/Examples', module)
 	})
 	.add('Tag spacing', () => (
 		<StyletronProvider value={engine}>
-			<Tag spacing="space-inset-l">default</Tag>
+			<Tag spacing="mr-xl">default</Tag>
 			<Tag>long text inside the tag</Tag>
 		</StyletronProvider>
 	));

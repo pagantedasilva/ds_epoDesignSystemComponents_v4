@@ -10,7 +10,7 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input/Examples', module)
+storiesOf('Playground|Form/Input', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocInput], inline: true },
 	})

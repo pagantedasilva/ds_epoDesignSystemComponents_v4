@@ -10,7 +10,7 @@ export default {
 	title: 'Tag',
 };
 
-storiesOf('Information/Tag/Examples', module)
+storiesOf('Information/Tag', module)
 	.addParameters({
 		info: {
 			propTables: [DocTag],

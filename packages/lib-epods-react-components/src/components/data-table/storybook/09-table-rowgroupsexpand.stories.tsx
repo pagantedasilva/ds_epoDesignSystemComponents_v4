@@ -117,7 +117,7 @@ const data = [
 
 // globalFilter={globalFilter}
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable Expandable Row Groups', () => (
+storiesOf('Information/DataTable', module).add('DataTable Expandable Row Groups', () => (
 	<StyletronProvider value={engine}>
 		<>
 			<DataTableHideDemo value={data}></DataTableHideDemo>

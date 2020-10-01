@@ -14,7 +14,7 @@ export default {
 
 const value: any[] = [];
 
-storiesOf('Form/Dropdown/Examples', module)
+storiesOf('Form/Dropdown', module)
 	.addParameters({
 		info: { disable: false, propTables: [DocDropdown], inline: false },
 	})

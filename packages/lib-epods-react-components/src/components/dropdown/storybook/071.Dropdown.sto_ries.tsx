@@ -148,7 +148,7 @@ const summary = (e: any) => {
 	store.set({ summary: e.value?.length + ' colour(s) selected, ' + findIndex + ' favourite colour(s)' });
 };
 
-storiesOf('Form/Dropdown/Examples', module).add('Multi II.V', () => (
+storiesOf('Form/Dropdown', module).add('Multi II.V', () => (
 	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {

@@ -130,7 +130,7 @@ const DataTableFilterDemo2 = (props: any) => {
 	);
 };
 
-storiesOf('Information/DataTable/Examples', module).add('DataTable filter', () => (
+storiesOf('Information/DataTable', module).add('DataTable filter', () => (
 	<StyletronProvider value={engine}>
 		<>
 			<DataTableFilterDemo2 value={data}></DataTableFilterDemo2>

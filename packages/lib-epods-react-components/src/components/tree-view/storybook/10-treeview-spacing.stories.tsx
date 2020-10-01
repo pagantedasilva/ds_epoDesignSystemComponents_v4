@@ -38,10 +38,10 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView/Examples', module).add('TreeView spacing', () => (
+storiesOf('Spacing|Navigation/TreeView', module).add('TreeView spacing', () => (
 	<StyletronProvider value={engine}>
 		<div style={{ maxWidth: '400px' }}>
-			<TreeView initialData={data} onToggle={(node: any) => console.log(node)} spacing="space-inset-l" />
+			<TreeView initialData={data} onToggle={(node: any) => console.log(node)} spacing="mt-xl" />
 		</div>
 	</StyletronProvider>
 ));
