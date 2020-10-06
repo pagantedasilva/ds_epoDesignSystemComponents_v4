@@ -1,10 +1,9 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-popover-info.stories';
-import { Checkbox, Popover, EpoList, RadioGroup, Slider } from '../../..';
-import { Button, Input } from 'index';
-import { Block } from 'baseui/block';
+import { Popover, RadioGroup, Slider } from '../../..';
+import { Button } from 'index';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { PLACEMENT } from 'baseui/popover';
 

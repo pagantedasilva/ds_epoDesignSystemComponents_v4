@@ -16,11 +16,11 @@
 8 silly getExecOpts C:\Dev\epo-designsystem-components\packages\lib-epods-react-components undefined
 9 error MaxBufferError: stderr maxBuffer exceeded
 9 error     at PassThrough.<anonymous> (C:\Dev\epo-designsystem-components\node_modules\@lerna\child-process\node_modules\get-stream\index.js:41:19)
-9 error     at PassThrough.emit (events.js:326:22)
-9 error     at addChunk (_stream_readable.js:303:12)
-9 error     at readableAddChunk (_stream_readable.js:275:11)
-9 error     at PassThrough.Readable.push (_stream_readable.js:218:10)
-9 error     at PassThrough.Transform.push (_stream_transform.js:166:32)
-9 error     at PassThrough.afterTransform (_stream_transform.js:101:10)
+9 error     at PassThrough.emit (events.js:322:22)
+9 error     at addChunk (_stream_readable.js:286:12)
+9 error     at readableAddChunk (_stream_readable.js:264:11)
+9 error     at PassThrough.Readable.push (_stream_readable.js:209:10)
+9 error     at PassThrough.Transform.push (_stream_transform.js:152:32)
+9 error     at PassThrough.afterTransform (_stream_transform.js:96:10)
 9 error     at PassThrough._transform (_stream_passthrough.js:46:3)
 9 error     at PassThrough.Transform._read (_stream_transform.js:191:10)
