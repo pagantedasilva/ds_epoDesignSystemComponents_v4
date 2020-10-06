@@ -62,7 +62,6 @@ const PopoverDemo = () => {
 												items={SSR_SUB_MENU}
 												overrides={{
 													List: { style: { width: '200px' } },
-													//Option: { props: { size: 'compact' } },
 												}}
 											/>
 										);
@@ -73,7 +72,6 @@ const PopoverDemo = () => {
 												items={SERVER_SUB_MENU}
 												overrides={{
 													List: { style: { width: '200px' } },
-													//Option: { props: { size: 'compact' } },
 												}}
 											/>
 										);
