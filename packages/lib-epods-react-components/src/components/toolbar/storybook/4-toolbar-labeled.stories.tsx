@@ -12,11 +12,11 @@ export default {
 
 storiesOf('Basics/Toolbar', module).add('Toolbar labeled', () => (
 	<StyletronProvider value={engine}>
-		<Toolbar>
+		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio" labeled>
 				<Button iconBefore="chat" label="Chat" />
 			</ButtonGroup>
-		</Toolbar>{' '}
+		</Toolbar>
 		<Toolbar>
 			<ButtonGroup mode="radio" labeled>
 				<Button iconBefore="edit" label="Edit" />

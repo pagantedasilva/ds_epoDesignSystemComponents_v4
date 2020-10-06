@@ -13,7 +13,7 @@ type EpoType = IDummyProps;
 const View = (props: EpoType) => {
 	return (
 		<ThemeProvider theme={Theme}>
-			<Toolbar data-epo="toolbar-group">
+			<Toolbar data-epo="toolbar-group" className={props.spacing}>
 				{React.Children.map(props.children, item => {
 					return React.cloneElement(item, { toolbar });
 				})}

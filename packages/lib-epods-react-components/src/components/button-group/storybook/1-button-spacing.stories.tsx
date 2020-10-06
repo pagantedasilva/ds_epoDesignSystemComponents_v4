@@ -22,7 +22,7 @@ storiesOf('Spacing|Basics/ButtonGroup', module).add('ButtonGroup Spacing', () =>
 					<Button>One</Button>
 					<Button>Two</Button>
 					<Button>Three</Button>
-				</ButtonGroup>{' '}
+				</ButtonGroup>
 				<ButtonGroup>
 					<Button iconBefore="chevron_left"></Button>
 					<Button iconBefore="chevron_right"></Button>

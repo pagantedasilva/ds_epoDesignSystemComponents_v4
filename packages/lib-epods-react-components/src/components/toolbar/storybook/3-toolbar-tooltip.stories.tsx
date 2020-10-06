@@ -23,11 +23,11 @@ const tooltip2: ITooltip = {
 };
 storiesOf('Basics/Toolbar', module).add('Toolbar Tooltip', () => (
 	<StyletronProvider value={engine}>
-		<Toolbar>
+		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio">
 				<Button iconBefore="edit" tooltip={tooltip0}></Button>
 			</ButtonGroup>
-		</Toolbar>{' '}
+		</Toolbar>
 		<Toolbar>
 			<ButtonGroup mode="radio">
 				<Button iconBefore="hdr_on" tooltip={tooltip1}></Button>

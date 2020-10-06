@@ -16,11 +16,11 @@ export default {
 
 storiesOf('Basics/Toolbar', module).add('Toolbar disabled', () => (
 	<StyletronProvider value={engine}>
-		<Toolbar>
+		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio" disabled>
 				<Button iconBefore="pause"></Button>
 			</ButtonGroup>
-		</Toolbar>{' '}
+		</Toolbar>
 		<Toolbar>
 			<ButtonGroup mode="radio">
 				<Button iconBefore="location_on" disablded></Button>
