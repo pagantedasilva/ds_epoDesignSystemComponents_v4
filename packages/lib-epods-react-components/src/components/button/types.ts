@@ -32,6 +32,7 @@ export interface ISharedOwnProps {
 	// shape?: SHAPE[keyof SHAPE];
 	size?: 'compact' | 'default' | 'large';
 	type?: 'submit' | 'reset' | 'button';
+	for?: 'buttongroups';
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'
@@ -158,6 +159,7 @@ export interface IDummyOwnProps {
 	theme?: string;
 	fit?: 'full-height' | 'full-width';
 	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
+	label?: SVGAnimatedString;
 }
 
 // // Types for event handlings

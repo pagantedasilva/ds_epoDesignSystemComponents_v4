@@ -24,9 +24,8 @@ storiesOf('Spacing|Basics/ButtonGroup', module).add('ButtonGroup Spacing', () =>
 					<Button>Three</Button>
 				</ButtonGroup>{' '}
 				<ButtonGroup>
-					<Button iconBefore="edit"></Button>
-					<Button iconBefore="search"></Button>
-					<Button iconBefore="chat"></Button>
+					<Button iconBefore="chevron_left"></Button>
+					<Button iconBefore="chevron_right"></Button>
 				</ButtonGroup>
 			</div>
 		</div>

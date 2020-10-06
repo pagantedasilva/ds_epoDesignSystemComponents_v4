@@ -18,7 +18,7 @@ storiesOf('Basics/ButtonGroup', module).add('ButtonGroup Sizes', () => (
 			<div>
 				<h3>Size variants</h3>
 				<h4>Default size</h4>
-				<ButtonGroup mode={'checkbox'}>
+				<ButtonGroup mode={'checkbox'} selected={[1]}>
 					<Button>One</Button>
 					<Button>Two</Button>
 					<Button>Three</Button>

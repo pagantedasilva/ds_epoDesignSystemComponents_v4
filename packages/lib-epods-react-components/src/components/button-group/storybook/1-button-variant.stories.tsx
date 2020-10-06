@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/label-has-associated-control */
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { ButtonGroup } from '../../..';
@@ -17,12 +18,12 @@ storiesOf('Basics/ButtonGroup', module).add('ButtonGroup Variant', () => (
 		<div style={{ padding: '8px', marginTop: '8px' }}>
 			<div>
 				<h3>Checkbox variant</h3>
-				<ButtonGroup mode="checkbox">
+				<ButtonGroup mode={'checkbox'} selected={[1]}>
 					<Button>One</Button>
 					<Button>Two</Button>
 					<Button>Three</Button>
 				</ButtonGroup>{' '}
-				<ButtonGroup mode="checkbox">
+				<ButtonGroup mode={'checkbox'} selected={[1]}>
 					<Button iconBefore="edit"></Button>
 					<Button iconBefore="search"></Button>
 					<Button iconBefore="chat"></Button>

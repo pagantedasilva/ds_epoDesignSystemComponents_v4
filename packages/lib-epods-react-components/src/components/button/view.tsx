@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
 import { ThemeProvider } from 'baseui';
@@ -13,6 +13,7 @@ const View = (props: EpoType) => {
 	// const { overrides, ...rest } = props
 	// const overridesBaseButton = (overrides && overrides.BaseButton && overrides.BaseButton.style) ? overrides.BaseButton.style : {}
 
+	const [isHover, setHover] = useState<boolean | null>(null);
 	const tooltipProps = { ...props, ...{ tabIndex: 0 } };
 	const newProps = matching(tooltipProps);
 
@@ -22,6 +23,8 @@ const View = (props: EpoType) => {
 		<ThemeProvider theme={Theme}>
 			<ButtonWC
 				{...newProps}
+				onMouseEnter={() => setHover(true)}
+				onMouseLeave={() => setHover(false)}
 				overrides={{
 					root: {
 						style: () => {
@@ -37,7 +40,7 @@ const View = (props: EpoType) => {
 								...buttonSizes(newProps, props, childrenText),
 								...buttonKinds(newProps, isSelected),
 								...shapes(props),
-								// ...overridesBaseButton
+								position: 'relative',
 							};
 						},
 						props: { className: props.spacing },
@@ -58,16 +61,40 @@ const View = (props: EpoType) => {
 			>
 				{props.iconBefore != undefined && (
 					<Icon
-						color={buttonIconKinds(newProps)}
+						color={buttonIconKinds(newProps, isHover)}
 						icon={props.iconBefore}
-						for={!childrenText && !props.iconAfter && !props.text ? 'onlyIconButton' : 'buttonBefore'}
+						for={
+							!childrenText && !props.iconAfter && !props.text
+								? 'onlyIconButton'
+								: props.for == 'buttongroups'
+								? 'onlyIconButton'
+								: 'buttonBefore'
+						}
 					/>
+				)}
+				{props.label && (
+					<label
+						style={{
+							position: 'absolute',
+							top:
+								'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) + 10px)',
+							width: '100%',
+							color: '#404955',
+							fontFamily: 'var(--epods--font-secondary)',
+							fontSize: 'var(--epods--font-size-h6)', //font-size toolbar label
+							lineHeight: 'var(--epods--line-height-h6)',
+							maxHeight: '35px',
+							overflow: 'hidden',
+						}}
+					>
+						{props.label}
+					</label>
 				)}
 				{props.children}
 				{props.text && props.text}
 				{props.iconAfter && (
 					<Icon
-						color={buttonIconKinds(newProps)}
+						color={buttonIconKinds(newProps, isHover)}
 						icon={props.iconAfter}
 						for={!childrenText && !props.iconBefore && !props.text ? 'onlyIconButton' : 'buttonAfter'}
 					/>

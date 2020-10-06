@@ -1,0 +1,32 @@
+import * as React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Toolbar, ButtonGroup, Button, Popover, EpoList, Icon, Slider, ITooltip } from '../../..';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { engine } from './0-toolbar-info.stories';
+import { SplitButton } from '../view';
+
+export default {
+	title: 'Toolbar',
+	component: Toolbar,
+};
+
+storiesOf('Basics/Toolbar', module).add('Toolbar labeled', () => (
+	<StyletronProvider value={engine}>
+		<Toolbar>
+			<ButtonGroup mode="radio" labeled>
+				<Button iconBefore="chat" label="Chat" />
+			</ButtonGroup>
+		</Toolbar>{' '}
+		<Toolbar>
+			<ButtonGroup mode="radio" labeled>
+				<Button iconBefore="edit" label="Edit" />
+				<Button iconBefore="search" label="Search" />
+				<Button iconBefore="chat" label="Chat" />
+			</ButtonGroup>
+			<ButtonGroup mode="radio" labeled>
+				<Button iconBefore="hdr_on" label="HDR ON"></Button>
+				<Button iconBefore="hdr_off" label="HDR OFF"></Button>
+			</ButtonGroup>
+		</Toolbar>
+	</StyletronProvider>
+));
