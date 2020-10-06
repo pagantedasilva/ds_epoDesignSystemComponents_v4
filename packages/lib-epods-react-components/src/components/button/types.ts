@@ -29,7 +29,6 @@ export interface ISharedOwnProps {
 	children?: React.ReactNode;
 	kind?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab';
 	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => any;
-	// shape?: SHAPE[keyof SHAPE];
 	size?: 'compact' | 'default' | 'large';
 	type?: 'submit' | 'reset' | 'button';
 	for?: 'buttongroups';
