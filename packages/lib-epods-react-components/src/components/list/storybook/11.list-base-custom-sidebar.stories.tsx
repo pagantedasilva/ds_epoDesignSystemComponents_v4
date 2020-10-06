@@ -59,9 +59,7 @@ storiesOf('Experimental/List', module).add('List base custom sidebar', () => (
 										artwork={() => props.item.icon}
 										artworkSize={ARTWORK_SIZES.SMALL}
 									>
-										<ListItemLabel>
-											{props.item.title}
-										</ListItemLabel>
+										<ListItemLabel>{props.item.title}</ListItemLabel>
 									</MenuAdapter>
 								)),
 							},

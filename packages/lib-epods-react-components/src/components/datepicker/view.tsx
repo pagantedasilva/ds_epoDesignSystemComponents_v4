@@ -51,7 +51,12 @@ const View = (props: EpoType & IOpenInterface) => {
 						overrides={{
 							Input: {
 								component: EpoInput,
-								props: { ...dataProps, ...dataAria, placeholder: 'dd.mm.yyyy', tabindex: props.tabindex || 0 },
+								props: {
+									...dataProps,
+									...dataAria,
+									placeholder: 'dd.mm.yyyy',
+									tabindex: props.tabindex || 0,
+								},
 							},
 							CalendarHeader: {
 								style: () => {

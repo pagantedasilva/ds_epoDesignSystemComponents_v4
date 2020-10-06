@@ -10,8 +10,8 @@ import './styles.scss';
 type EpoType = IDummyProps & withPermissionsProps;
 
 const TabButton = (props: any) => {
-	return (<Button theme="tab" {...props}></Button>)
-}
+	return <Button theme="tab" {...props}></Button>;
+};
 
 const View = (props: EpoType) => {
 	const { overrides, children, ...rest } = props;
@@ -24,13 +24,13 @@ const View = (props: EpoType) => {
 				overrides={{
 					TabPanel: {},
 					Tab: {
-					  style: () => {
-						return { 
-						  // TODO: not working in the current BaseWeb version
-						  // once it is done remove styles.scss
-						};
-					  }
-					}
+						style: () => {
+							return {
+								// TODO: not working in the current BaseWeb version
+								// once it is done remove styles.scss
+							};
+						},
+					},
 				}}
 			>
 				{props.allowed ? children : null}

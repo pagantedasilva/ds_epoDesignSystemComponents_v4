@@ -62,7 +62,6 @@ export interface IDummyOwnProps {
 	engine?: StandardEngine;
 	theme?: string;
 	fit?: 'full-height' | 'full-width';
-
 }
 
 // // Types for event handlings

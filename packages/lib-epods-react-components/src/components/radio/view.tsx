@@ -25,7 +25,6 @@ const View = (props: EpoType & IOpenInterface) => {
 
 	return displayMode === 1 && allowed === false ? null : (
 		<ThemeProvider theme={Theme}>
-
 			<div className={props.spacing}>
 				<RadioGroup
 					disabled={disabled || allowed === false}
@@ -36,9 +35,9 @@ const View = (props: EpoType & IOpenInterface) => {
 					overrides={{
 						Input: {
 							props: {
-								...dataProps, 
+								...dataProps,
 								...dataAria,
-								tabindex: props.tabindex || 0
+								tabindex: props.tabindex || 0,
 							},
 						},
 						RadioMarkInner: {

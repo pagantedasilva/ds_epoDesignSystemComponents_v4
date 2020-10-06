@@ -46,7 +46,15 @@ storiesOf('Playground|Navigation/SideBar', module)
 	})
 	.add('SideBar Playground', () => (
 		<StyletronProvider value={engine}>
-			<div style={{ width: '600px', height: '600px', backgroundColor: '#f9f9f9', border: '1px solid #f2f2f2', display: 'flex' }}>
+			<div
+				style={{
+					width: '600px',
+					height: '600px',
+					backgroundColor: '#f9f9f9',
+					border: '1px solid #f2f2f2',
+					display: 'flex',
+				}}
+			>
 				<div>
 					<EpoSidebar
 						items={object('items', content)}

@@ -13,31 +13,33 @@ export const EpoDataTable = (props: ISmartProps) => {
 	const onColumnToggle = (event: any) => {
 		const selectedColumns = event.value;
 		const orderedSelectedColumns =
-			columns && columns.filter((col: any) => selectedColumns.some((sCol: any) => { 	
-				console.log(col, sCol);
-				return sCol.id === col.field ;
-			}));
+			columns &&
+			columns.filter((col: any) =>
+				selectedColumns.some((sCol: any) => {
+					console.log(col, sCol);
+					return sCol.id === col.field;
+				}),
+			);
 
-
-			
-		 const lala = selectedColumns?.map((value:any) => {
-			return {id: value.field, label: value.header}
-		})
+		const lala = selectedColumns?.map((value: any) => {
+			return { id: value.field, label: value.header };
+		});
 
 		setSelectedColumns(orderedSelectedColumns);
 	};
 
 	const headerContent = (
 		<div style={{ textAlign: 'left', width: '20em' }}>
-			<Dropdown 
-				preset="multi"					
-				onChange={(e:any) => onColumnToggle(e)}		
-				value={selectedColumns?.map((value) => {
-					return {id: value.field, label: value.header}
+			<Dropdown
+				preset="multi"
+				onChange={(e: any) => onColumnToggle(e)}
+				value={selectedColumns?.map(value => {
+					return { id: value.field, label: value.header };
 				})}
-				options={ columns?.map((value) => {
-					return {id: value.field, label: value.header}
-				})}	 />
+				options={columns?.map(value => {
+					return { id: value.field, label: value.header };
+				})}
+			/>
 		</div>
 	);
 

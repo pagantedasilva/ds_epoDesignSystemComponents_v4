@@ -10,8 +10,6 @@ type EpoType = ISmartProps;
 export const EpoButton = (props: EpoType & IOpenInterface) => {
 	const { onClick, ...rest } = props;
 
-	
-
 	const onClickHandler = (event: Event) => {
 		if (onClick) onClick(event as any);
 	};

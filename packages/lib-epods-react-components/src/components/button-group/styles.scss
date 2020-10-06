@@ -10,18 +10,6 @@ div[data-epo="toolbar-group"] div[data-epo="buttongroup"] button:not(:last-child
     margin-right: -1px !important;
 }
 
-
-// div[data-epo="toolbar-group"] div[data-epo="buttongroup"]:first-child button:first-child,
-// div[data-epo="toolbar-group"] div[data-epo="buttongroup"]:first-child span:first-child button {
-//     border-radius: 4px 0 0 4px !important;
-// }
-
-// div[data-epo="toolbar-group"] div[data-epo="buttongroup"]:last-child button:last-child ,
-// div[data-epo="toolbar-group"] div[data-epo="buttongroup"]:last-child span:last-child button {
-//     border-radius: 0 4px 4px 0 !important;
-// }
-
-
 div[data-epo="toolbar-group"] div[data-epo="buttongroup"]:first-child > button:first-child,
 div[data-epo="toolbar-group"] div[data-epo="buttongroup"]:first-child span:first-child button{
     border-top-left-radius: 4px ;
