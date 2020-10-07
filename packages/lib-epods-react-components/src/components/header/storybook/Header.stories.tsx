@@ -130,7 +130,7 @@ storiesOf('Patterns|Header', module)
 					}
 					centerSection={<Link>Menu</Link>}
 					rightSection={<Link>Logout</Link>}
-					right2Section={					
+					right2Section={
 						<ButtonGroup mode={'checkbox'}>
 							<Button>One</Button>
 							<Button>Three</Button>

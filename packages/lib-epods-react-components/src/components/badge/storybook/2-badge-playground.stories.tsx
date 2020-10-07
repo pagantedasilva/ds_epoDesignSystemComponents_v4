@@ -5,7 +5,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { Badge } from '../index';
 import DocBadge from '../doc';
 
-import {engine} from './0-badge-base.stories'
+import { engine } from './0-badge-base.stories';
 export const Colors = ['red', 'green', 'primary'];
 
 export default {

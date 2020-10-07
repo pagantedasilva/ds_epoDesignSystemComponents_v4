@@ -12,7 +12,6 @@ import {
 } from './styles';
 
 const View = (props: IDummyProps & IOpenInterface) => {
-	
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
 	Object.keys(dataProps).map(function(key, _index) {
@@ -62,7 +61,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 						props: {
 							...dataProps,
 							...dataAria,
-							tabindex: props.tabindex || 0
+							tabindex: props.tabindex || 0,
 						},
 						style: () => {
 							return {

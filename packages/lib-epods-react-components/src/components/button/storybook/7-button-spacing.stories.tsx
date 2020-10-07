@@ -11,17 +11,13 @@ export default {
 
 storiesOf('Spacing|Basics/Button', module).add('Button spacing', () => (
 	<StyletronProvider value={engine}>
-		<Button spacing="space-inline-s">
-			Primary
-		</Button>
+		<Button spacing="space-inline-s">Primary</Button>
 		<Button theme="secondary" spacing="space-inline-m">
 			Secondary
 		</Button>
 		<Button theme="tertiary" spacing="space-inline-l">
 			Tertiary
 		</Button>
-		<Button theme="minimal">
-			Minimal
-		</Button>
+		<Button theme="minimal">Minimal</Button>
 	</StyletronProvider>
 ));

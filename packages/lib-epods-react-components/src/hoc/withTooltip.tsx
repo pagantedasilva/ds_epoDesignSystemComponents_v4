@@ -70,7 +70,11 @@ export const withTooltip = (WrapperComponent: any) => {
 							Inner: {
 								style: tooltipBaseStyle,
 							},
-							Body: {},
+							Body: {
+								style: {
+									zIndex: 9,
+								},
+							},
 							Arrow: {
 								style: tooltipArrow,
 							},

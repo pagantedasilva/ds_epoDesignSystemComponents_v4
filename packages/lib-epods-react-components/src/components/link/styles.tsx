@@ -20,7 +20,7 @@ export const linkBaseStyle = (props: any) => {
 			},
 		},
 		outlineColor: 'var(--epods--color-focus) !important',
-	}
+	};
 };
 
 export const linkBaseStyleDisabled = {

@@ -86,7 +86,10 @@ storiesOf('Doc|Form', module)
 				name="name"
 				id="id"
 				preset={'select'}
-				value={object("Value", [{ label: 'Aquamarine', id: '#7FFFD4' },{ label: 'Aqua', id: '#00FFFF' }])}
+				value={object('Value', [
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+					{ label: 'Aqua', id: '#00FFFF' },
+				])}
 				options={[
 					{ label: 'AntiqueWhite', id: '#FAEBD7' },
 					{ label: 'Aqua', id: '#00FFFF' },

@@ -7,15 +7,15 @@
 0 silly argv   script: 'storybook'
 0 silly argv }
 1 notice cli v3.22.1
-2 verbose rootPath C:\Dev\epo-designsystem-components
+2 verbose rootPath C:\Users\dgrandea\web-apps\EPO\epo_repo\epo-ds-library\epo-designsystem-components
 3 info versioning independent
 4 notice filter including "@epo/epods-react-components-alpha"
 5 info filter [ '@epo/epods-react-components-alpha' ]
 6 info Executing command in 1 package: "npm run storybook"
 7 silly npmRunScript.stream [ 'storybook', [], '@epo/epods-react-components-alpha' ]
-8 silly getExecOpts C:\Dev\epo-designsystem-components\packages\lib-epods-react-components undefined
+8 silly getExecOpts C:\Users\dgrandea\web-apps\EPO\epo_repo\epo-ds-library\epo-designsystem-components\packages\lib-epods-react-components undefined
 9 error MaxBufferError: stderr maxBuffer exceeded
-9 error     at PassThrough.<anonymous> (C:\Dev\epo-designsystem-components\node_modules\@lerna\child-process\node_modules\get-stream\index.js:41:19)
+9 error     at PassThrough.<anonymous> (C:\Users\dgrandea\web-apps\EPO\epo_repo\epo-ds-library\epo-designsystem-components\node_modules\@lerna\child-process\node_modules\get-stream\index.js:41:19)
 9 error     at PassThrough.emit (events.js:326:22)
 9 error     at addChunk (_stream_readable.js:303:12)
 9 error     at readableAddChunk (_stream_readable.js:275:11)
@@ -23,4 +23,4 @@
 9 error     at PassThrough.Transform.push (_stream_transform.js:166:32)
 9 error     at PassThrough.afterTransform (_stream_transform.js:101:10)
 9 error     at PassThrough._transform (_stream_passthrough.js:46:3)
-9 error     at PassThrough.Transform._read (_stream_transform.js:191:10)
+9 error     at PassThrough.Transform._read (_stream_transform.js:205:10)

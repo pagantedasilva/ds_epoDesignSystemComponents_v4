@@ -2,7 +2,7 @@ import React from 'react';
 import { Header } from '../../header';
 import Main from './Main';
 import { actions } from './Data';
-import './App.css';
+// import './App.css';
 
 // TODO: need to define templates
 // NOTE: to developers: if you copy the entire file please uncomment this line.

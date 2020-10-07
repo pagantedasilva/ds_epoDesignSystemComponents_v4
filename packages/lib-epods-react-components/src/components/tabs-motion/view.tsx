@@ -9,8 +9,9 @@ import {
 	tabHighlightStyles,
 	tabBorderStyles,
 	tabListStyles,
-	iconContainerButton, 
-	tabRootStyles, IconContainerF
+	iconContainerButton,
+	tabRootStyles,
+	IconContainerF,
 } from './styles';
 import { Icon } from '../icon';
 
@@ -42,15 +43,14 @@ const View = (props: EpoType) => {
 	const getMax = () => {
 		let max = 0;
 		if (props.items) {
-			max = props.items.length - 1
+			max = props.items.length - 1;
 		} else {
-			for (let child in props.children as any){
-				max++
+			for (const child in props.children as any) {
+				max++;
 			}
 		}
 		return max;
-	}
-
+	};
 
 	return (
 		<ThemeProvider theme={Theme}>
@@ -58,20 +58,20 @@ const View = (props: EpoType) => {
 				{orientation === 'vertical'
 					? null
 					: props.arrows && (
-						<IconLeft>
-							<button
-								onMouseEnter={() => setColorIconLeft(theme.colors.tabColorHover)}
-								onMouseLeave={() => setColorIconLeft(theme.colors.tabColor)} 
-								className={css(iconContainerButton)}
-								onClick={() => {
-									console.log("activekey :: ", " " + getMax(), " " + activeKey)
-									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
-								}}
-							>
-								<Icon size={theme.colors.iconSizeM} color={colorIconLeft} icon="chevron_left" />
-							</button>
-						</IconLeft>
-					)}
+							<IconLeft>
+								<button
+									onMouseEnter={() => setColorIconLeft(theme.colors.tabColorHover)}
+									onMouseLeave={() => setColorIconLeft(theme.colors.tabColor)}
+									className={css(iconContainerButton)}
+									onClick={() => {
+										console.log('activekey :: ', ' ' + getMax(), ' ' + activeKey);
+										setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
+									}}
+								>
+									<Icon size={theme.colors.iconSizeM} color={colorIconLeft} icon="chevron_left" />
+								</button>
+							</IconLeft>
+					  )}
 				<div>
 					<Tabs
 						activeKey={activeKey}
@@ -81,28 +81,28 @@ const View = (props: EpoType) => {
 						{...rest}
 						overrides={{
 							Root: {
-								style: ({$theme}) => {
+								style: ({ $theme }) => {
 									return {
-										...tabRootStyles(!!reverse, orientation, $theme)
-									} as any
+										...tabRootStyles(!!reverse, orientation, $theme),
+									} as any;
 								},
 							},
 							TabBorder: {
-								style: ({$theme}) => {
+								style: ({ $theme }) => {
 									return {
 										...tabBorderStyles(props, $theme),
 									};
 								},
 							},
 							TabHighlight: {
-								style: ({$theme}) => {
+								style: ({ $theme }) => {
 									return {
 										...tabHighlightStyles(props, $theme),
 									} as {};
 								},
 							},
 							TabList: {
-								style: ({$theme}) => {
+								style: ({ $theme }) => {
 									return {
 										...tabListStyles(props, $theme),
 									};
@@ -130,15 +130,18 @@ const View = (props: EpoType) => {
 							<IconRight reverse>
 								<button
 									onMouseEnter={() => setColorIconRight('#1C3554')}
-									onMouseLeave={() => setColorIconRight('rgba(28, 46, 69, 0.61)')} 
+									onMouseLeave={() => setColorIconRight('rgba(28, 46, 69, 0.61)')}
 									style={iconContainerButton}
 									onClick={() => {
-
-										console.log("activekey :: ", " " + getMax(), " " + activeKey)
+										console.log('activekey :: ', ' ' + getMax(), ' ' + activeKey);
 										setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 									}}
 								>
-									<Icon size={"var(--epods--icon-size-medium)"} color={colorIconRight} icon="chevron_right" />
+									<Icon
+										size={'var(--epods--icon-size-medium)'}
+										color={colorIconRight}
+										icon="chevron_right"
+									/>
 								</button>
 							</IconRight>
 					  )}

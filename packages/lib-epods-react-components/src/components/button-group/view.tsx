@@ -8,15 +8,10 @@ import './styles.scss';
 
 type EpoType = IDummyProps;
 const View = (props: EpoType) => {
-	const { overrides, children, toolbar, segmented, ...rest } = props;
-	const theme = toolbar ? `bluebrand ${props.theme}` : `secondary ${props.theme}`;
-	let dataEpoAttr = 'buttongroup';
-	if (toolbar) {
-		dataEpoAttr = 'toolbar';
-	}
-	if (segmented) {
-		dataEpoAttr = 'toolbar-segmented';
-	}
+	const { children, toolbar, labeled, ...rest } = props;
+	const theme = toolbar ? `outline ${props.theme}` : `secondary ${props.theme}`;
+	const dataEpoAttr = 'buttongroup';
+
 	return (
 		<ThemeProvider theme={Theme}>
 			<ButtonGroupWC
@@ -25,7 +20,7 @@ const View = (props: EpoType) => {
 					Root: {
 						style: () => {
 							return {
-								...groupStyles(!!toolbar),
+								...groupStyles(!!toolbar, !!labeled),
 							};
 						},
 						props: {
@@ -38,7 +33,7 @@ const View = (props: EpoType) => {
 				}}
 			>
 				{React.Children.map(children, item => {
-					return React.cloneElement(item, { theme: theme, toolbar: !!toolbar });
+					return React.cloneElement(item, { theme: theme });
 				})}
 			</ButtonGroupWC>
 		</ThemeProvider>

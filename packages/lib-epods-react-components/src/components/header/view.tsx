@@ -44,22 +44,16 @@ export const View = (props: IDummyProps) => {
 					<StyledTitle>{props.appName}</StyledTitle>
 				</StyledTitleSection>
 				<StyledLeftSection>
-					<StyledCenterInternalSection>
-						{props.leftSection}
-					</StyledCenterInternalSection>
+					<StyledCenterInternalSection>{props.leftSection}</StyledCenterInternalSection>
 				</StyledLeftSection>
 				{props.left2Section && (
 					<StyledLeftSection>
-						<StyledCenterInternalSection>
-						{props.left2Section}
-						</StyledCenterInternalSection>
+						<StyledCenterInternalSection>{props.left2Section}</StyledCenterInternalSection>
 					</StyledLeftSection>
 				)}
 				{props.left3Section && (
 					<StyledLeftSection>
-						<StyledCenterInternalSection>
-							{props.left3Section}
-						</StyledCenterInternalSection>
+						<StyledCenterInternalSection>{props.left3Section}</StyledCenterInternalSection>
 					</StyledLeftSection>
 				)}
 				<StyledCenterSection>
@@ -67,7 +61,7 @@ export const View = (props: IDummyProps) => {
 				</StyledCenterSection>
 				<StyledActionsSection>
 					<StyledCenterInternalSection>
-						{ props.right2Section }
+						{props.right2Section}
 						<div>
 							{props.headerActions &&
 								props.headerActions.map((item: any, index: number) => (

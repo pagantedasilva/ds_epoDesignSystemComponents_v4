@@ -197,17 +197,25 @@ storiesOf('Doc|Navigation', module)
 	})
 	.add('SideBar', () => (
 		<StyletronProvider value={engine}>
-		<div style={{ width: '600px', height: '600px', backgroundColor: '#f9f9f9', border: '1px solid #f2f2f2', display: 'flex' }}>
-			<div>
-				<EpoSideBar
-					items={content}
-					bottomItems={bottomContent}
-					isExpanded
-					collapseButton
-					title="Title"
-					itemSelected="search"
-				></EpoSideBar>
+			<div
+				style={{
+					width: '600px',
+					height: '600px',
+					backgroundColor: '#f9f9f9',
+					border: '1px solid #f2f2f2',
+					display: 'flex',
+				}}
+			>
+				<div>
+					<EpoSideBar
+						items={content}
+						bottomItems={bottomContent}
+						isExpanded
+						collapseButton
+						title="Title"
+						itemSelected="search"
+					></EpoSideBar>
+				</div>
 			</div>
-		</div>
 		</StyletronProvider>
 	));
