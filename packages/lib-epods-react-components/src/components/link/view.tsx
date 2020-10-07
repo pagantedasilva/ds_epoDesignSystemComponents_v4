@@ -90,7 +90,11 @@ const View = (props: EpoType & IOpenInterface) => {
 								title={props.title || props.label || ''}
 							>
 								{props.iconBefore && (
-									<Icon for={props.for === 'sidebar' ? 'sidebar' : undefined} icon={props.iconBefore} color="var(--epods--color-brand-blue)" />
+									<Icon
+										for={props.for === 'sidebar' ? 'sidebar' : undefined}
+										icon={props.iconBefore}
+										color="var(--epods--color-brand-blue)"
+									/>
 								)}{' '}
 								{props.label ? props.label : props.children}
 								{props.iconAfter && (
@@ -115,7 +119,11 @@ const View = (props: EpoType & IOpenInterface) => {
 									title={props.title || props.label || ''}
 								>
 									{props.iconBefore && (
-										<Icon for={props.for === 'sidebar' ? 'sidebar' : undefined} icon={props.iconBefore} color="var(--epods--color-brand-blue)" />
+										<Icon
+											for={props.for === 'sidebar' ? 'sidebar' : undefined}
+											icon={props.iconBefore}
+											color="var(--epods--color-brand-blue)"
+										/>
 									)}{' '}
 									{props.label ? props.label : props.children}
 									{props.iconAfter && (

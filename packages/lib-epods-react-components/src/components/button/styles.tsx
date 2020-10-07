@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-use-before-define */
 const getshape = (scale: any) => {
 	return {
 		borderBottomLeftRadius: scale,
@@ -297,13 +298,15 @@ export const buttonKinds = (props: any, isSelected: boolean) =>
 		: props.kind === 'secondary'
 		? buttonThemeSecondary(props, isSelected)
 		: props.kind === 'tertiary'
-		? buttonThemeTertiary(props, isSelected) 
+		? buttonThemeTertiary(props, isSelected)
 		: props.kind === 'minimal'
-		? buttonThemeMinimal(props, isSelected) 
+		? buttonThemeMinimal(props, isSelected)
 		: props.kind === 'bluebrand'
-		? buttonThemeBluebrand(props, isSelected)  
+		? buttonThemeBluebrand(props, isSelected)
+		: props.kind === 'outline'
+		? buttonThemeOutline(props, isSelected)
 		: props.kind === 'tab'
-		? buttonThemeTab(props, isSelected)  
+		? buttonThemeTab(props, isSelected)
 		: buttonThemePrimary(props, isSelected);
 
 const buttonIconKindPrimary = (props: any) => {
@@ -360,8 +363,19 @@ const buttonIconKindBlueBrand = (props: any) => {
 	}
 	return varReturn;
 };
+const buttonIconKindOutline = (props: any, isHover: any) => {
+	let varReturn = 'var(--epods--color-outline)';
+	if (props.isSelected) {
+		varReturn = 'var(--epods--color-primary)';
+	}
+	if (props.disabled) {
+		varReturn = 'var(--epods--color-btn-outline-disabled)';
+	}
+	if (isHover) varReturn = 'var(--epods--color-background-btn-outline-hover)';
+	return varReturn;
+};
 
-export const buttonIconKinds = (props: any) =>
+export const buttonIconKinds = (props: any, isHover: any) =>
 	props.kind === 'primary'
 		? buttonIconKindPrimary(props)
 		: props.kind === 'secondary'
@@ -372,9 +386,9 @@ export const buttonIconKinds = (props: any) =>
 		? buttonIconKindMinimal(props)
 		: props.kind === 'bluebrand'
 		? buttonIconKindBlueBrand(props)
+		: props.kind === 'outline'
+		? buttonIconKindOutline(props, isHover)
 		: 'var(--epods--color-white)';
-
-
 
 const buttonThemePrimary = (props: any, isSelected: boolean) => {
 	return {
@@ -402,9 +416,8 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			cursor: 'default',
 		},
 		':focus': buttonFocus,
-  }
-}
-
+	};
+};
 
 const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 	return {
@@ -433,20 +446,14 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 			cursor: 'default',
 		},
 		':focus': buttonFocus,
-  }
-}
-
+	};
+};
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor:
-			props.isSelected || isSelected
-				? 'var(--epods--color-background-btn-secondary-hover)'
-				: 'transparent',
-		color:
-			props.isSelected || isSelected
-				? 'var(--epods--color-btn-link-active)'
-				: 'var(--epods--color-primary)',
+			props.isSelected || isSelected ? 'var(--epods--color-background-btn-secondary-hover)' : 'transparent',
+		color: props.isSelected || isSelected ? 'var(--epods--color-btn-link-active)' : 'var(--epods--color-primary)',
 		fontSize: 'var(--epods--font-size-p)',
 		':hover': {
 			color: 'var(--epods--color-btn-link-hover)',
@@ -464,9 +471,8 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 			// textDecoration: "none"
 		},
 		':focus': buttonFocus,
-  }
-}
-
+	};
+};
 
 const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 	return {
@@ -491,9 +497,8 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 			// textDecoration: "none"
 		},
 		':focus': buttonFocus,
-  }
-}
-
+	};
+};
 
 const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 	return {
@@ -516,9 +521,33 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 			color: 'var(--epods--color-btn-link-disabled)',
 		},
 		':focus': buttonFocus,
-  }
-}
+	};
+};
 
+const buttonThemeOutline = (props: any, isSelected: boolean) => {
+	return {
+		border: '1px solid var(--epods--border-color)',
+		borderRadius: '0px',
+		marginRight: '0px',
+		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-btn-outline-active)' : 'white',
+		fontSize: 'var(--epods--font-size-p)',
+		zIndex: props.isSelected || isSelected ? 1 : 0,
+		':hover': {
+			backgroundColor: 'var(--epods--border-color)',
+		},
+		':active': {
+			backgroundColor: 'var(--epods--color-btn-outline-active)',
+		},
+		':disabled': {
+			cursor: 'default',
+			backgroundColor: 'white',
+			':hover': {
+				backgroundColor: 'white',
+			},
+		},
+		':focus': buttonFocus,
+	};
+};
 
 const buttonThemeTab = (props: any, isSelected: boolean) => {
 	return {
@@ -536,12 +565,12 @@ const buttonThemeTab = (props: any, isSelected: boolean) => {
 			color: 'var(--epods--tab-color-disabled)',
 		},
 		':focus': buttonFocus,
-  }
-}
+	};
+};
 
 const buttonFocus = {
 	outlineColor: 'var(--epods--color-focus)',
 	outlineOffset: '-3px',
 	outlineStyle: 'solid',
 	outlineWidth: '2px',
-}
+};

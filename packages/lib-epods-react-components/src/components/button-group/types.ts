@@ -38,6 +38,7 @@ export interface ISharedOwnProps {
 	name?: string;
 	toolbar?: boolean;
 	segmented?: boolean;
+	labeled?: boolean;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'
@@ -165,7 +166,6 @@ export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	engine?: StandardEngine;
 	fit?: 'full-height' | 'full-width';
-
 }
 
 // // Types for event handlings

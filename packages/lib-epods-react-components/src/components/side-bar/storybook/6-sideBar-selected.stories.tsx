@@ -37,9 +37,23 @@ const content = [
 
 storiesOf('Navigation/SideBar', module).add('SideBar Item Selected', () => (
 	<StyletronProvider value={engine}>
-		<div style={{ width: '600px', height: '600px', backgroundColor: '#f9f9f9', border: '1px solid #f2f2f2', display: 'flex' }}>
+		<div
+			style={{
+				width: '600px',
+				height: '600px',
+				backgroundColor: '#f9f9f9',
+				border: '1px solid #f2f2f2',
+				display: 'flex',
+			}}
+		>
 			<div>
-				<EpoSidebar items={content} isExpanded collapseButton title="Title" itemSelected="warnings"></EpoSidebar>
+				<EpoSidebar
+					items={content}
+					isExpanded
+					collapseButton
+					title="Title"
+					itemSelected="warnings"
+				></EpoSidebar>
 			</div>
 		</div>
 	</StyletronProvider>

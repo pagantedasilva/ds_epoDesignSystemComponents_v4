@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Datepicker as EpoDatepicker, Icon } from '../../..';
 import { boolean, number } from '@storybook/addon-knobs';
-import {engine} from './0-datePicker-info.stories'
+import { engine } from './0-datePicker-info.stories';
 
 export default {
 	title: 'DatePicker',

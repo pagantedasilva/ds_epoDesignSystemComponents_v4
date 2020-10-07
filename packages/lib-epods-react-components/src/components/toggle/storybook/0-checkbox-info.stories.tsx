@@ -35,8 +35,12 @@ storiesOf('Doc|Form', module)
 		<StyletronProvider value={engine}>
 			<div style={{ width: '40%' }}>
 				<Checkbox tabindex={1}>Checkbox</Checkbox>
-				<Checkbox tabindex={3} checked>Checkbox</Checkbox>
-				<Checkbox tabindex={2} isIndeterminate>Checkbox</Checkbox>
+				<Checkbox tabindex={3} checked>
+					Checkbox
+				</Checkbox>
+				<Checkbox tabindex={2} isIndeterminate>
+					Checkbox
+				</Checkbox>
 				<Checkbox disabled>Checkbox</Checkbox>
 				<Checkbox disabled checked>
 					Checkbox
@@ -44,8 +48,12 @@ storiesOf('Doc|Form', module)
 				<Checkbox disabled isIndeterminate>
 					Checkbox
 				</Checkbox>
-				<Checkbox  tabindex={5} error>Checkbox</Checkbox>
-				<Checkbox tabindex={4} positive>Checkbox</Checkbox>
+				<Checkbox tabindex={5} error>
+					Checkbox
+				</Checkbox>
+				<Checkbox tabindex={4} positive>
+					Checkbox
+				</Checkbox>
 			</div>
 		</StyletronProvider>
 	));

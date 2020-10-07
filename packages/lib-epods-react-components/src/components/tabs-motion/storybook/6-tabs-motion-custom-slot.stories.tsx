@@ -12,7 +12,11 @@ export default {
 };
 
 export const Demo = () => {
-	return <i className="material-icons icon-s" style={{paddingTop: '2px'}}>search</i>
+	return (
+		<i className="material-icons icon-s" style={{ paddingTop: '2px' }}>
+			search
+		</i>
+	);
 	return <Icon color="rgba(28, 46, 69, 0.61)" icon="search" />;
 };
 

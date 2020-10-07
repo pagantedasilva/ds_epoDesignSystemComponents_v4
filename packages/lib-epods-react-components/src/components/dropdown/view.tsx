@@ -218,7 +218,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 									...dataAria,
 									name: props.name,
 									readonly: props.multi && props.searchable ? true : undefined,
-									tabindex: props.tabindex || 0
+									tabindex: props.tabindex || 0,
 								},
 							},
 							InputContainer: {
@@ -231,7 +231,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 												...dataAria,
 												name: props.name,
 												// TODO check :: readonly: props.multi && props.searchable ? true : undefined,
-												tabindex: props.tabindex || 0
+												tabindex: props.tabindex || 0,
 										  },
 								},
 							},

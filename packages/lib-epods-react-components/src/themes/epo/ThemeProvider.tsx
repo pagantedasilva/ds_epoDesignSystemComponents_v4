@@ -13,6 +13,7 @@ export const CloseIcon = (props: IIconSVG) => {
 export const ColorPalette = {
 	colorPrimary: 'var(--epods--color-primary)',
 	colorSecondary: 'var(--epods--color-secondary)',
+	colorOutline: 'var(--epods--color-outline)',
 
 	// Primary Palette
 	primary: 'var(--epods--color-primary)',
@@ -314,6 +315,11 @@ export const Theme = createTheme(
 			buttonSecondarySpinnerForeground: '#333333',
 			buttonSecondarySpinnerBackground: '#CBCBCB',
 
+			buttonOutlineFill: 'var(--epods--color-background-btn-outline)',
+			buttonOutlineHover: 'var(--epods--color-background-btn-outline-hover)',
+			buttonOutlineActive: 'var(--epods--color-btn-outline-active)',
+			buttonOutlineDisabledFill: 'var(--epods--color-btn-outline-disabledd)',
+
 			buttonTertiaryFill: 'transparent',
 			buttonTertiaryText: '#1C2E45',
 			buttonTertiaryHover: 'transparent',
@@ -324,7 +330,7 @@ export const Theme = createTheme(
 			buttonTertiarySpinnerBackground: '#CBCBCB',
 
 			buttonMinimalFill: 'transparent',
-			buttonMinimalText: "#1C2E45",
+			buttonMinimalText: '#1C2E45',
 			buttonMinimalHover: 'transparent',
 			buttonMinimalActive: 'transparent',
 			buttonMinimalSelectedFill: 'transparent',
@@ -500,7 +506,6 @@ export const Theme = createTheme(
 			tabColorDisabled: 'rgba(28, 53, 84, 0.26)',
 			tabMarkSize: '2px',
 			tabMarkLength: '141px',
-			
 
 			// Notification
 			notificationPrimaryBackground: '#F6F6F6',

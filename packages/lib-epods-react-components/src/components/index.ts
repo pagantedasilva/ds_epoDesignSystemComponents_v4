@@ -51,6 +51,7 @@ export * from './badge';
 export * from './tree-view/index';
 export * from './context-menu/index';
 export * from './popover/index';
+export * from './toolbar/index';
 
 export { Column } from 'primereact/column';
 export { ColumnGroup } from 'primereact/columngroup';

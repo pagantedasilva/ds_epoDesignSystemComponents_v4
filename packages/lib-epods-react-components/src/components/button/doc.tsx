@@ -93,7 +93,7 @@ interface IPropTypes {
 	/**
 	 *
 	 */
-	kind?: 'primary' | 'secundary' | 'tertiary' | 'minimal' | 'bluebrand';
+	kind?: 'primary' | 'secundary' | 'tertiary' | 'minimal' | 'bluebrand' | 'outline';
 	/**
 	 *
 	 */

@@ -23,6 +23,7 @@ storiesOf('Basics/Button', module).add('Button disabled', () => (
 		</Button>{' '}
 		<Button disabled theme="bluebrand">
 			bluebrand
-		</Button>
+		</Button>{' '}
+		<Button disabled iconBefore="edit" />
 	</StyletronProvider>
 ));

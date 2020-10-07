@@ -75,8 +75,8 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 						props: {
 							...dataProps,
 							...dataAria,
-							tabindex: props.tabindex || 0
-						}
+							tabindex: props.tabindex || 0,
+						},
 					},
 					ToggleInner: {
 						style: toggleTgInner,
