@@ -6,6 +6,8 @@ import { Popover, EpoList, Icon } from '../../..';
 import { Button } from 'index';
 import { PLACEMENT } from 'baseui/popover';
 import { nestedItem } from '../styles';
+import { NestedList } from 'components/list-nested';
+
 export default {
 	title: 'Popover',
 	component: Popover,
@@ -48,40 +50,42 @@ const PopoverDemo = () => {
 			// eslint-disable-next-line jsx-a11y/no-autofocus
 			autoFocus
 			content={() => (
-				<EpoList
-					items={FILE}
-					renderAll
-					overrides={{
-						List: { style: { width: '350px', overflow: 'auto' } },
-						Option: {
-							props: {
-								getChildMenu: (item: { label: ReactNode }) => {
-									if (item.label === SSR) {
-										return (
-											<EpoList
-												items={SSR_SUB_MENU}
-												overrides={{
-													List: { style: { width: '200px' } },
-												}}
-											/>
-										);
-									}
-									if (item.label === SERVER) {
-										return (
-											<EpoList
-												items={SERVER_SUB_MENU}
-												overrides={{
-													List: { style: { width: '200px' } },
-												}}
-											/>
-										);
-									}
-									return undefined;
+				<NestedList>
+					<EpoList
+						items={FILE}
+						renderAll
+						overrides={{
+							List: { style: { width: '350px', overflow: 'auto' } },
+							Option: {
+								props: {
+									getChildMenu: (item: { label: ReactNode }) => {
+										if (item.label === SSR) {
+											return (
+												<EpoList
+													items={SSR_SUB_MENU}
+													overrides={{
+														List: { style: { width: '200px' } },
+													}}
+												/>
+											);
+										}
+										if (item.label === SERVER) {
+											return (
+												<EpoList
+													items={SERVER_SUB_MENU}
+													overrides={{
+														List: { style: { width: '200px' } },
+													}}
+												/>
+											);
+										}
+										return undefined;
+									},
 								},
 							},
-						},
-					}}
-				/>
+						}}
+					/>
+				</NestedList>
 			)}
 		>
 			<Button theme="primary">Click me</Button>
