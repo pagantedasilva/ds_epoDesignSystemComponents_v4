@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { ReactNode } from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-popover-info.stories';
@@ -55,7 +55,7 @@ const PopoverDemo = () => {
 						List: { style: { width: '350px', overflow: 'auto' } },
 						Option: {
 							props: {
-								getChildMenu: (item: { label: any }) => {
+								getChildMenu: (item: { label: ReactNode }) => {
 									if (item.label === SSR) {
 										return (
 											<EpoList
