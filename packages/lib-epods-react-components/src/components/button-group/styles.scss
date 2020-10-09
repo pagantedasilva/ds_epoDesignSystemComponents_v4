@@ -3,6 +3,7 @@ div[data-epo="buttongroup"] button:not(:last-child) {
     position: relative;
 }
 
+div[data-epo="toolbar-group"] div[data-epo="buttongroup"] span:not(:first-child),
 div[data-epo="toolbar-group"] div[data-epo="buttongroup"]:not(:first-child) {
     margin-left: -1px;
 }

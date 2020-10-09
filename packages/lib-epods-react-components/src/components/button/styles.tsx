@@ -70,7 +70,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				height:
 					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 				minWidth:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+					(initProps.for === 'buttongroups')
+					? 'var(--epods--toolbar-button-width)'
+					: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 		  }
 		: props.size === 'compact'
 		? {
@@ -121,7 +123,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				height:
 					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs))',
 				minWidth:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs))',
+					(initProps.for === 'buttongroups')
+					? 'var(--epods--toolbar-button-width)'
+					: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs))',
 		  }
 		: props.size === 'default'
 		? {
@@ -172,7 +176,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				height:
 					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 				minWidth:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+					(initProps.for === 'buttongroups')
+					? 'var(--epods--toolbar-button-width)'
+					: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 		  }
 		: props.size === 'large'
 		? {
@@ -223,7 +229,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				height:
 					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-m) + var(--epods--space-inset-m))',
 				minWidth:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-m) + var(--epods--space-inset-m))',
+					(initProps.for === 'buttongroups')
+					? 'var(--epods--toolbar-button-width)'
+					: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-m) + var(--epods--space-inset-m))',
 		  }
 		: {
 				paddingTop: 'var(--epods--space-inset-s)',
@@ -273,7 +281,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				height:
 					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 				minWidth:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+					(initProps.for === 'buttongroups')
+					? 'var(--epods--toolbar-button-width)'
+					: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 		  };
 
 export const shapes = (props: any) => {
