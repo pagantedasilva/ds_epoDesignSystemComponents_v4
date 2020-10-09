@@ -1,9 +1,11 @@
 import React from 'react';
-import { IPopover } from './types';
+import { IPopoverProps, IOpenInterface } from './types';
 import View from './view';
 import { withPermissions } from '../../hoc/withPermissions';
 
-export const EpoPopover: React.FC<IPopover> = (props: any) => {
+type EpoType = IPopoverProps;
+
+export const EpoPopover = (props: EpoType & IOpenInterface) => {
 	const { ...rest } = props;
 
 	return <View {...rest} />;

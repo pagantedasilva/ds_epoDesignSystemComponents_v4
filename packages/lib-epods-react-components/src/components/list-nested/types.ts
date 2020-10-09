@@ -1,4 +1,4 @@
-import { MenuProps } from 'baseui/menu';
+import { NestedMenuProps } from 'baseui/menu';
 import { StandardEngine } from 'styletron-react';
 
 /**
@@ -108,7 +108,7 @@ export interface ISharedOwnProps {
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = MenuProps;
+type ISharedExternalProps = NestedMenuProps;
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 /**

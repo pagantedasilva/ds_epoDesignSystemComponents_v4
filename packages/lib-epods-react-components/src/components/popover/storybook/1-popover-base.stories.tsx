@@ -1,17 +1,28 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { ReactNode } from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-popover-info.stories';
-import { Popover, EpoList } from '../../..';
-import { Button, Input } from 'index';
+import { Popover, EpoList, Icon } from '../../..';
+import { Button } from 'index';
 import { PLACEMENT } from 'baseui/popover';
+import { nestedItem } from '../styles';
+import { NestedList } from 'components/list-nested';
+
 export default {
 	title: 'Popover',
 	component: Popover,
 };
 
-const SSR = 'Rendered ->';
-const SERVER = 'Server ->';
+const SSR = (
+	<span style={nestedItem}>
+		Rendered <Icon icon="navigate_next" />
+	</span>
+);
+const SERVER = (
+	<span style={nestedItem}>
+		Server <Icon icon="navigate_next" />
+	</span>
+);
 const FILE = [{ label: SERVER }, { label: 'Side' }, { label: 'Up' }, { label: SSR }];
 const SERVER_SUB_MENU = [
 	{ label: 'DKR130' },
@@ -39,42 +50,42 @@ const PopoverDemo = () => {
 			// eslint-disable-next-line jsx-a11y/no-autofocus
 			autoFocus
 			content={() => (
-				<EpoList
-					items={FILE}
-					renderAll
-					overrides={{
-						List: { style: { width: '350px', overflow: 'auto' } },
-						Option: {
-							props: {
-								getChildMenu: (item: { label: string }) => {
-									if (item.label === SSR) {
-										return (
-											<EpoList
-												items={SSR_SUB_MENU}
-												overrides={{
-													List: { style: { width: '200px' } },
-													//Option: { props: { size: 'compact' } },
-												}}
-											/>
-										);
-									}
-									if (item.label === SERVER) {
-										return (
-											<EpoList
-												items={SERVER_SUB_MENU}
-												overrides={{
-													List: { style: { width: '200px' } },
-													//Option: { props: { size: 'compact' } },
-												}}
-											/>
-										);
-									}
-									return undefined;
+				<NestedList>
+					<EpoList
+						items={FILE}
+						renderAll
+						overrides={{
+							List: { style: { width: '350px', overflow: 'auto' } },
+							Option: {
+								props: {
+									getChildMenu: (item: { label: ReactNode }) => {
+										if (item.label === SSR) {
+											return (
+												<EpoList
+													items={SSR_SUB_MENU}
+													overrides={{
+														List: { style: { width: '200px' } },
+													}}
+												/>
+											);
+										}
+										if (item.label === SERVER) {
+											return (
+												<EpoList
+													items={SERVER_SUB_MENU}
+													overrides={{
+														List: { style: { width: '200px' } },
+													}}
+												/>
+											);
+										}
+										return undefined;
+									},
 								},
 							},
-						},
-					}}
-				/>
+						}}
+					/>
+				</NestedList>
 			)}
 		>
 			<Button theme="primary">Click me</Button>

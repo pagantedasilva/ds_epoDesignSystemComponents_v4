@@ -3,8 +3,8 @@ import React from 'react';
 import { ISmartProps } from './types';
 import View from './view';
 
-export const EpoList = (props: ISmartProps) => {
+const EpoList = (props: ISmartProps) => {
 	return <View {...props} />;
 };
 
-export const List = EpoList;
+export const NestedList = EpoList;
