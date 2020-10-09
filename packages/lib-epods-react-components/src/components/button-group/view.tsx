@@ -26,7 +26,7 @@ const View = (props: EpoType) => {
 						props: {
 							...{
 								'data-epo': dataEpoAttr,
-								className: props.spacing,
+								className: `${props.spacing} buttongroup`,
 							},
 						},
 					},
