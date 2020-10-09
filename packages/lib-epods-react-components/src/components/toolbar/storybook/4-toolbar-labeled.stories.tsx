@@ -1,9 +1,8 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Toolbar, ButtonGroup, Button, Popover, EpoList, Icon, Slider, ITooltip } from '../../..';
+import { Toolbar, ButtonGroup, Button} from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-toolbar-info.stories';
-import { SplitButton } from '../view';
 
 export default {
 	title: 'Toolbar',

@@ -26,14 +26,14 @@ const View = (props: EpoType) => {
 						props: {
 							...{
 								'data-epo': dataEpoAttr,
-								className: props.spacing,
+								className: `${props.spacing} buttongroup`,
 							},
 						},
 					},
 				}}
 			>
 				{React.Children.map(children, item => {
-					return React.cloneElement(item, { theme: theme });
+					return React.cloneElement(item, { theme: theme, for:'buttongroups' });
 				})}
 			</ButtonGroupWC>
 		</ThemeProvider>
