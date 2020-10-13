@@ -4,7 +4,7 @@ import DrawerExample from './DrawerExample';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { select, boolean } from '@storybook/addon-knobs';
 
-import { engine } from './1-drawer-right.stories';
+import { engine } from './0-drawer-base.stories';
 import { Drawer } from '..';
 import { DocDrawer } from '../doc';
 

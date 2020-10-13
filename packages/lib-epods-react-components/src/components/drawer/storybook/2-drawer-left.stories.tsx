@@ -2,7 +2,7 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import DrawerExample from './DrawerExample';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from './1-drawer-right.stories';
+import { engine } from './0-drawer-base.stories';
 
 export default {
 	title: 'Drawer',

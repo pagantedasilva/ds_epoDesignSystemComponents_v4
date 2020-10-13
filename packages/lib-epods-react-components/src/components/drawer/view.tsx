@@ -1,6 +1,6 @@
 import React from 'react';
 import { Drawer as DrawerBW } from 'baseui/drawer';
-import { ThemeProvider } from 'baseui';
+import { BaseProvider } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { drawerCloseStyle, drawerBodyStyle } from './styles';
 import { Theme } from '../../themes/epo/index';
@@ -49,7 +49,7 @@ const View = (props: EpoType) => {
 	};
 	const DrawerComponent = () => {
 		return (
-			<ThemeProvider theme={Theme}>
+			<BaseProvider theme={Theme}>
 				<DrawerBW
 					{...props}
 					overrides={{
@@ -69,7 +69,7 @@ const View = (props: EpoType) => {
 					{createTitle()}
 					{props.children}
 				</DrawerBW>
-			</ThemeProvider>
+			</BaseProvider>
 		);
 	};
 

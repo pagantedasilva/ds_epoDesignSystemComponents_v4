@@ -14,7 +14,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 // TODO: Review all component conditions and boilerplate code.
 
 const View = (props: EpoType & IOpenInterface) => {
-	const { allowed, displayMode, ...rest } = props;
+	const { allowed, iconColor = 'var(--epods--color-brand-blue)' } = props;
 	const LinkComponent = () => {
 		if (allowed === false) {
 			return (
@@ -34,13 +34,9 @@ const View = (props: EpoType & IOpenInterface) => {
 								onClick={props.onClick}
 								title={props.title || props.label || ''}
 							>
-								{props.iconBefore && (
-									<Icon icon={props.iconBefore} color="var(--epods--color-brand-blue)" />
-								)}{' '}
+								{props.iconBefore && <Icon icon={props.iconBefore} color={iconColor} />}{' '}
 								{props.label ? props.label : props.children}
-								{props.iconAfter && (
-									<Icon icon={props.iconAfter} color="var(--epods--color-brand-blue)" />
-								)}
+								{props.iconAfter && <Icon icon={props.iconAfter} color={iconColor} />}
 							</LinkBW>
 						))}
 					{props.tooltip &&
