@@ -15,14 +15,5 @@ storiesOf('Information/Tag', module).add('Tag variants', () => (
 		<Tag variant="solid">solid</Tag>
 		<Tag variant="outlined">outlined</Tag>
 		{/* TODO: change to mdx documentation */}
-		<br />
-		<br />
-		<br />
-		<h2>Props:</h2>
-		&lt;Tag variant=`light` /&gt;
-		<br />
-		&lt;Tag variant=`solid` /&gt;
-		<br />
-		&lt;Tag variant=`outlined` /&gt;
 	</StyletronProvider>
 ));
