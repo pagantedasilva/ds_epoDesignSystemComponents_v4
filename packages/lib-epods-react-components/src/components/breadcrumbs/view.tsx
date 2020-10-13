@@ -2,7 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { Breadcrumbs as BreadcrumbsBW } from 'baseui/breadcrumbs';
 import { ThemeProvider } from 'baseui';
 import { Theme } from '../../themes/epo/index';
-import { BreadcrumbsStylesListItems, breadcrumbsBaseStyle, breadcrumbsSeparatorStyle } from './styles';
+import {
+	BreadcrumbsStylesListItems,
+	breadcrumbsBaseStyle,
+	breadcrumbsSeparatorStyle,
+	BreadcrumbsStylesList,
+} from './styles';
 import { Link } from '../link';
 import { withPermissionsProps } from '../../hoc';
 
@@ -39,9 +44,14 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 				<BreadcrumbsBW
 					overrides={{
 						ListItem: {
-							style: ({ $itemIndex }) => {
-								if ($itemIndex === 0 || $itemIndex === 1) return {};
+							style: () => {
+								// if ($itemIndex === 0 || $itemIndex === 1) return {};
 								return { ...BreadcrumbsStylesListItems };
+							},
+						},
+						List: {
+							style: () => {
+								return { ...BreadcrumbsStylesList };
 							},
 						},
 						Root: {
@@ -66,7 +76,8 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 											allowed={item.allowed}
 											displayMode={item.displayMode}
 											key={index}
-											iconBefore={'home'}
+											iconBefore="home"
+											iconColor={Theme.colors.linkIconColor}
 											url={item.home}
 										/>
 									);

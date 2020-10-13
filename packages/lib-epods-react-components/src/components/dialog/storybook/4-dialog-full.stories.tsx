@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from './1-dialog-base.stories';
+import { engine } from './0-dialog-base.stories';
 import { Dialog } from '../../..';
 
 export default {

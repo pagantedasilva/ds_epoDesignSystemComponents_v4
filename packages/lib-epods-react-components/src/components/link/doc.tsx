@@ -63,4 +63,8 @@ interface IPropTypes {
 		activeStyle?: {};
 		activeClassName?: string;
 	};
+	/**
+	 * set color of the icon
+	 */
+	iconColor?: string;
 }

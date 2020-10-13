@@ -390,10 +390,11 @@ export const Theme = createTheme(
 			iconSizeXL: '42px',
 
 			// Links
-			linkText: ColorPalette.black,
-			linkVisited: '#333333',
-			linkHover: '#545454',
-			linkActive: '#757575',
+			linkText: 'var(--epods--color-link)',
+			linkVisited: 'var(--epods--color-btn-link-hover)',
+			linkHover: 'var(--epods--color-btn-link-hover)',
+			linkActive: 'var(--epods--color-link-current)',
+			linkIconColor: 'var(--epods--color-link)',
 
 			shadowFocus: 'rgba(39, 110, 241, 0.32)',
 			shadowError: 'rgba(229, 73, 55, 0.32)',

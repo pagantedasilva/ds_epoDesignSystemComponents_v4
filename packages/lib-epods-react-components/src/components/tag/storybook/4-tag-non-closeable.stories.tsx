@@ -63,6 +63,7 @@ storiesOf('Information/Tag', module)
 						error
 					</Tag>
 					<br />
+					<br />
 				</React.Fragment>
 			))}
 		</StyletronProvider>
