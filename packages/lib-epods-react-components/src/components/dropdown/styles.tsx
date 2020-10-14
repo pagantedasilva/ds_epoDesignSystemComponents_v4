@@ -19,6 +19,18 @@ export const dropdownFontStyles = (_props: IDummyProps) => {
 };
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
+export const dropdownInputBadge = (_props: IDummyProps) => {
+	if (_props.badge) {
+		return {
+			display: 'flex',
+			justifyContent: 'flex-end',
+		};
+	} else {
+		return {};
+	}
+};
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const dropdownSizeStyles = (props: any, _isMulti: any) => {
 	return props.size === 'compact'
 		? _isMulti

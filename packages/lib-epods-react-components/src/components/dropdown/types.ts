@@ -33,6 +33,7 @@ export interface ISharedOwnProps {
 	itemAfter?: any;
 	textMultiSummary?: string;
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
+	badge?: boolean;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'
