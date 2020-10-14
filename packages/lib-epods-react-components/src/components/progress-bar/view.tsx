@@ -23,11 +23,17 @@ const View = (props: EpoType) => {
 						Root: {
 							props: { className: props.spacing },
 						},
-						BarProgress: props.barType === 'thick' && {
+						BarProgress: {
 							style: () => {
-								return {
-									...barProgressStyle(props.value),
-								};
+								if (props.barType === 'thick') {
+									return {
+										...barProgressStyle(props.value),
+									};
+								} else if (props.barcolor) {
+									return {
+										backgroundColor: props.barcolor,
+									};
+								}
 							},
 						},
 						Bar: props.barType === 'thick' && {
