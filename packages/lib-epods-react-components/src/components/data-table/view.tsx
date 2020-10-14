@@ -15,6 +15,7 @@ const View = (props: IDummyProps) => {
 	let tableStyles = greyHeader ? 'epods-datatable-gray ' : '';
 	tableStyles = stripped ? tableStyles + 'epods-datatable-striped ' : tableStyles;
 	tableStyles = props.spacing ? tableStyles + props.spacing : tableStyles;
+	tableStyles = props.justifyCenterHeader ? tableStyles + 'epods-datatable-justifyCenter ' : tableStyles;
 	return (
 		<div className={tableStyles}>
 			<DataTable value={value || []} {...rest}></DataTable>

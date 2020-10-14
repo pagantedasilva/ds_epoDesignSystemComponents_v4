@@ -38,5 +38,12 @@ storiesOf('Information/DataTable', module).add('DataTable variants', () => (
 			<Column field="brand" header="Brand" />
 			<Column field="color" header="Color" />
 		</DataTable>
+		<br />
+		<DataTable value={data} greyHeader stripped justifyCenterHeader>
+			<Column field="vin" header="Vin" />
+			<Column field="year" header="Year" />
+			<Column field="brand" header="Brand" />
+			<Column field="color" header="Color" />
+		</DataTable>
 	</StyletronProvider>
 ));

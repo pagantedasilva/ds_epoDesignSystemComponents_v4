@@ -249,3 +249,7 @@ body .p-datatable .p-datatable-footer {
 body .epods-datatable-gray .p-datatable .p-datatable-footer {
   background: #f8f9fa;
 }
+
+body .epods-datatable-justifyCenter .p-datatable .p-datatable-thead > tr > th {
+  text-align: center;
+}
