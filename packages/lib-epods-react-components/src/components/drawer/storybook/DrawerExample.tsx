@@ -1,41 +1,33 @@
-import React, { Component } from 'react';
+import React, { useState } from 'react';
 import { Button as EpoButton } from '../../..';
 import { Drawer as EpoDrawer } from '../../..';
 
-class DrawerExample extends Component<any, any> {
-	constructor(props: any) {
-		super(props);
-		this.state = {
-			openDrawer: false,
-		};
-	}
+function DrawerExample(props: any) {
+	const [openDrawer, setOpenDrawer] = useState(false);
+	const { type } = props;
 
-	render() {
-		const { type } = this.props;
-		const { openDrawer } = this.state;
-		return (
-			<div>
-				<EpoButton
-					onClick={() => {
-						this.setState({ openDrawer: true });
-					}}
-				>
-					{`Open Drawer ${type}`}
-				</EpoButton>
+	return (
+		<div>
+			<EpoButton
+				onClick={() => {
+					setOpenDrawer(true);
+				}}
+			>
+				{`Open Drawer ${type}`}
+			</EpoButton>
 
-				<EpoDrawer
-					anchor={type}
-					title={`Drawer on ${type}`}
-					isOpen={openDrawer}
-					onClose={() => {
-						this.setState({ openDrawer: false });
-					}}
-				>
-					<p>Content</p>
-				</EpoDrawer>
-			</div>
-		);
-	}
+			<EpoDrawer
+				anchor={type}
+				title={`Drawer on ${type}`}
+				isOpen={openDrawer}
+				onClose={() => {
+					setOpenDrawer(false);
+				}}
+			>
+				<p>Content</p>
+			</EpoDrawer>
+		</div>
+	);
 }
 
 export default DrawerExample;
