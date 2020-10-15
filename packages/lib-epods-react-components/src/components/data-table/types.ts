@@ -28,6 +28,7 @@ export interface ISharedOwnProps {
 	columns?: { field: string; header: string }[] | undefined;
 	hideColumns?: 'header' | 'footer';
 	children?: any;
+	justifyCenterHeader?: boolean;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'
