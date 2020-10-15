@@ -124,6 +124,7 @@ storiesOf('Doc|Form', module)
 					{ label: 'Azure', id: '#F0FFFF' },
 					{ label: 'Beige', id: '#F5F5DC' },
 				]}
+				badge={true}
 			/>
 			<br />
 			<h3>multi-tags</h3>

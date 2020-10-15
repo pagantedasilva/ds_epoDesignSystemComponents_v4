@@ -14,6 +14,7 @@ import {
 	dossierInputSearchIconContainerStyles,
 	dropdownPaddingComboStyles,
 	dossierInputDropdownListItemStyles,
+	dropdownInputBadge,
 } from './styles';
 import { Icon } from '../icon';
 import { localeDropdown } from './i18n';
@@ -111,6 +112,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 										...dropdownFontStyles(props),
 										...dropdownPaddingStyles(props, $multi),
 										...dropdownPaddingComboStyles(props),
+										...dropdownInputBadge(props),
 										...{ alignContent: 'center', position: 'relative' },
 										cursor: props.multi && props.searchable ? 'pointer' : undefined,
 									};
@@ -223,6 +225,9 @@ const View = (props: IDummyProps & IOpenInterface) => {
 							},
 							InputContainer: {
 								...multiSumaryDropdown(props),
+								style: () => {
+									return {};
+								},
 								...{
 									props: props.searchable
 										? {}

@@ -1,3 +1,4 @@
+import { Badge } from 'components/badge';
 import React from 'react';
 
 export const multiSumaryDropdown = (props: any) => {
@@ -7,7 +8,11 @@ export const multiSumaryDropdown = (props: any) => {
 				return (
 					<div>
 						{props.textMultiSummary && props.textMultiSummary}
-						{!props.textMultiSummary && props.value?.length + ' item(s) selected  '}
+						{props.badge
+							? !props.textMultiSummary && (
+									<Badge color="red"> {props.value?.length ? props.value?.length : 0} </Badge>
+							  )
+							: !props.textMultiSummary && props.value?.length + ' item(s) selected  '}
 						{_props?.children}
 					</div>
 				);
