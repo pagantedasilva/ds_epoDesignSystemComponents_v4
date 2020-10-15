@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { ProgressBar as EpoProgressBar } from '../../..';
+import { ProgressBar } from '../../..';
 
 import { engine } from './1-progressBar-base.stories';
 import { boolean, number, select } from '@storybook/addon-knobs';
@@ -17,7 +17,7 @@ storiesOf('Playground|Information/ProgressBar', module)
 	})
 	.add('Progress Bar Playground', () => (
 		<StyletronProvider value={engine}>
-			<EpoProgressBar
+			<ProgressBar
 				value={number('value', 40)}
 				barType={select(
 					'barType',
