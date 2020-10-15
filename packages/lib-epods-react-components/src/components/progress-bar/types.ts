@@ -31,6 +31,7 @@ export interface ISharedOwnProps {
 	getProgressLabel?: object;
 	barType?: string;
 	name?: string;
+	barcolor?: string;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'
