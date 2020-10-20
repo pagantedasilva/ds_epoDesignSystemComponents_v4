@@ -7,7 +7,6 @@ const Toolbar = styled('div', {
 	display: 'inline-flex',
 });
 
-
 type EpoType = IDummyProps;
 const View = (props: EpoType) => {
 	return (
