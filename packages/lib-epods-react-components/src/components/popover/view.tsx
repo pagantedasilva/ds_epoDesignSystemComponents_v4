@@ -51,11 +51,7 @@ const View = (props: EpoType) => {
 					},
 				}}
 			>
-				{props.leftClick ? (
-					<span>
-						<span onClick={event => onclickButton(event)}>{props.children}</span>
-					</span>
-				) : (
+				{props.rightClick ? (
 					<span
 						onContextMenu={event => {
 							event.preventDefault();
@@ -63,6 +59,10 @@ const View = (props: EpoType) => {
 						}}
 					>
 						{props.children}
+					</span>
+				) : (
+					<span>
+						<span onClick={event => onclickButton(event)}>{props.children}</span>
 					</span>
 				)}
 			</Popover>

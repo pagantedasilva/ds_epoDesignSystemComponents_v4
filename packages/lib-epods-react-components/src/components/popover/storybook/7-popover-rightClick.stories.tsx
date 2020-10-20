@@ -30,7 +30,7 @@ const PopoverDemo = () => {
 		<Popover
 			showArrow
 			placement={PLACEMENT.bottom}
-			leftClick
+			rightClick
 			content={() => (
 				<div style={{ padding: '20px' }}>
 					<div>
@@ -71,7 +71,7 @@ storiesOf('Experimental/Popover', module)
 	.addParameters({
 		info: { disable: false, propTables: [Popover], inline: false },
 	})
-	.add('Popover Left Click', () => (
+	.add('Popover Right Click', () => (
 		<StyletronProvider value={engine}>
 			<PopoverDemo></PopoverDemo>
 		</StyletronProvider>
