@@ -15,6 +15,7 @@ export const EpoIcon: React.FC<IIcon> = (props: IIcon) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			{ICONS.hasOwnProperty(props.icon) && (
+				//TODO: Review paddings icon + text
 				<span style={svgOptions.iconStyles}>
 					<SvgIcon
 						for={props.for}

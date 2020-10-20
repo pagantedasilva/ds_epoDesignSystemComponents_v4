@@ -62,6 +62,9 @@ export const buttonOnlyIconStyle = {
 	paddingLeft: '0',
 	paddingRight: '0',
 	//fontSize: '18px',
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'center',
 };
 
 export const notificationIconStyle = {

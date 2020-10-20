@@ -4,7 +4,7 @@ import { IIconSVG } from './types';
 import { useStyletron } from 'baseui';
 
 export const Icon = (props: IIconSVG) => {
-	const { size = '20', color = '#333' } = props;
+	const { size = '20px', color = '#333' } = props;
 	const [useCss] = useStyletron();
 	const styles = {
 		svg: {
