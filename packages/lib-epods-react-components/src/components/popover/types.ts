@@ -20,7 +20,7 @@ export interface ISharedOwnProps {
 	size?: string;
 	color?: string;
 	theme?: 'default' | 'tooltip' | undefined;
-	leftClick?: boolean;
+	rightClick?: boolean;
 }
 
 type ISharedExternalProps = PopoverProps; // External libraries props shared between smart and dummy
