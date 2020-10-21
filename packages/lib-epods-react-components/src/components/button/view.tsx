@@ -63,6 +63,11 @@ const View = (props: EpoType) => {
 					<Icon
 						color={buttonIconKinds(newProps, isHover)}
 						icon={props.iconBefore}
+						size={
+							props.for == 'buttongroups'
+								? 'var(--epods--icon-toolbar-size)'
+								: 'var(--epods--icon-size-small)'
+						}
 						for={
 							!childrenText && !props.iconAfter && !props.text
 								? 'onlyIconButton'

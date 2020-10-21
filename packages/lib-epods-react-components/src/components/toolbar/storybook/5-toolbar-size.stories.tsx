@@ -4,7 +4,6 @@ import { Toolbar, ButtonGroup, Button } from '../../..';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-toolbar-info.stories';
 
-
 export default {
 	title: 'Toolbar',
 	component: Toolbar,
@@ -20,7 +19,8 @@ storiesOf('Basics/Toolbar', module).add('Toolbar size', () => (
 				<Button iconBefore="image"></Button>
 			</ButtonGroup>
 		</Toolbar>
-		<br /><br />
+		<br />
+		<br />
 		<h3>Default size</h3>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio" theme="default">
@@ -28,7 +28,8 @@ storiesOf('Basics/Toolbar', module).add('Toolbar size', () => (
 				<Button iconBefore="zoom_out"></Button>
 			</ButtonGroup>
 		</Toolbar>
-		<br /><br />
+		<br />
+		<br />
 		<h3>Large size</h3>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio" theme="large">

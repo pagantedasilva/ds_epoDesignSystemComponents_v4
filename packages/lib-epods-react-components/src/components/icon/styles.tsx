@@ -23,7 +23,6 @@ export const tagIconStyle = {
 	paddingBottom: '0',
 	paddingLeft: '0',
 	paddingRight: '0',
-	//fontSize: 'var(--epods--line-height-base-h4)',
 	marginTop: '-1px',
 };
 
@@ -33,7 +32,6 @@ export const buttonIconStyle = {
 	paddingBottom: '0',
 	paddingLeft: 'var(--epods--space-inset-xs)',
 	paddingRight: 'var(--epods--space-inset-xs)',
-	//fontSize: '18px',
 };
 
 export const buttonIconStyleBefore = {
@@ -42,7 +40,6 @@ export const buttonIconStyleBefore = {
 	paddingBottom: '0',
 	paddingLeft: 'var(--epods--space-inset-xs)',
 	paddingRight: 'var(--epods--space-inset-s)',
-	//fontSize: '18px',
 };
 
 export const buttonIconStyleAfter = {
@@ -51,21 +48,19 @@ export const buttonIconStyleAfter = {
 	paddingBottom: '0',
 	paddingLeft: 'var(--epods--space-inset-s)',
 	paddingRight: 'var(--epods--space-inset-xs)',
-	//fontSize: '18px',
 };
 
 export const buttonOnlyIconStyle = {
-	// height: 'auto',
-	// verticalAlign: 'middle',
 	paddingTop: '0',
 	paddingBottom: '0',
 	paddingLeft: '0',
 	paddingRight: '0',
-	//fontSize: '18px',
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'center',
 };
 
 export const notificationIconStyle = {
-	//fontSize: '50px',
 	lineHeight: '50px',
 };
 
@@ -75,7 +70,6 @@ export const dialogIconStyle = {
 	paddingBottom: '0px',
 	paddingLeft: '0',
 	paddingRight: 'var(--epods--space-inset-m)',
-	//fontSize: 'var(--epods--line-height-base-h3)',
 	margin: '0',
 	lineHeight: 'var(--epods--line-height-h3)',
 };

@@ -33,7 +33,7 @@ const View = (props: EpoType) => {
 				}}
 			>
 				{React.Children.map(children, item => {
-					return React.cloneElement(item, { theme: theme, for:'buttongroups' });
+					return React.cloneElement(item, { theme: theme, for: 'buttongroups' });
 				})}
 			</ButtonGroupWC>
 		</ThemeProvider>
