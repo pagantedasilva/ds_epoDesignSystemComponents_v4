@@ -701,6 +701,11 @@
     --epods--line-height-link: 20px;
     --epods--line-height-pre: 24px;
 
+    /***/
+		/* SideBar */
+		/* ------------------------- */
+		--epods--sidebar-item-height: 48px;
+
   }
 
   // laptop variables
@@ -851,6 +856,11 @@
     --epods--line-height-link: 26px;
     --epods--line-height-pre: 24px;
 
+    /***/
+		/* SideBar */
+		/* ------------------------- */
+		--epods--sidebar-item-height: 50px;
+
   }
 
   // desktop variables
@@ -931,6 +941,11 @@
     /* ------------------------- */
     --epods--toolbar-button-width : 50px;
     --epods--icon-toolbar-size : 24px;
+
+    /***/
+		/* SideBar */
+		/* ------------------------- */
+		--epods--sidebar-item-height: 57px;
   }
 
   // ultrawide variables

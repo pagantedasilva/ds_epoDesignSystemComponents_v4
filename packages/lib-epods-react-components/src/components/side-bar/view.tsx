@@ -26,7 +26,15 @@ import { IDummyProps, IItem } from './types';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
-	const { itemSelected, isExpanded, widthExpanded, alignItems, collapseButton, onExpand, ...rest } = props;
+	const {
+		itemSelected,
+		isExpanded,
+		widthExpanded = 'var(--epods--sidebar-width)',
+		alignItems,
+		collapseButton,
+		onExpand,
+		...rest
+	} = props;
 	const [selected, setSelected] = React.useState(itemSelected);
 	const [collapsed, setCollapsed] = React.useState(isExpanded);
 
