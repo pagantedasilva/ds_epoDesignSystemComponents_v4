@@ -386,6 +386,18 @@
 	$ultrawide-4k-xxxl: 3840px;
 	$super-ultrawide-5k-xxxl2: 5120px;
 
+	/***/
+	/* Header */
+	/* ------------------------- */
+	--epods-header-height: 60px;
+
+	/***/
+	/* SideBar */
+	/* ------------------------- */
+	--epods--sidebar-item-height: 57px;
+	--epods--sidebar-width: 292px;
+	--epods--sidebar-width-collapsed: 108px;
+
 	// smartphone-xs variables
 	@media screen and (min-width: 0) {
 		--conversion-ratio: 0.8;

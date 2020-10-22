@@ -71,6 +71,10 @@ export interface ISharedOwnProps {
 	 * key of the sidebar elements selected by default
 	 */
 	drawerItemSelected?: string;
+	/**
+	 * Set the title div width
+	 */
+	titleWidth?: string;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
