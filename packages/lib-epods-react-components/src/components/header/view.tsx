@@ -83,6 +83,7 @@ export const View = (props: IDummyProps) => {
 						isOpen={isOpenDrawer}
 						anchor={'left'}
 						title={props.appName}
+						showBackdrop={props.drawerShowBackdrop}
 					>
 						<Separator />
 						<h4>{props.drawerTitle}</h4>

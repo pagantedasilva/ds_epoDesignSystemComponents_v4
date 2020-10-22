@@ -71,6 +71,10 @@ export interface ISharedOwnProps {
 	 * key of the sidebar elements selected by default
 	 */
 	drawerItemSelected?: string;
+	/**
+	 * Whether the backdrop should be shown.
+	 */
+	drawerShowBackdrop?: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
