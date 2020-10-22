@@ -75,6 +75,10 @@ export interface ISharedOwnProps {
 	 * Set the title div width
 	 */
 	titleWidth?: string;
+	/**
+	 * Whether the backdrop should be shown.
+	 */
+	drawerShowBackdrop?: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
