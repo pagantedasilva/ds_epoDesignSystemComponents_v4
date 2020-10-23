@@ -15,7 +15,6 @@ export const StyledHeader: StyletronComponent<any> = styled('header', {
 });
 
 export const StyledTitleSection = (width: string | undefined) => {
-	console.log(width);
 	return {
 		display: 'var(--epods--property-flex)',
 		alignItems: 'var(--epods--property-center)',
@@ -43,17 +42,11 @@ export const StyledCenterInternalSection: StyletronComponent<any> = styled('div'
 	alignItems: 'center',
 });
 
-export const StyledLeftSection: StyletronComponent<any> = styled('div', {
-	marginRight: 'var(--epods--space-inset-m)',
-});
+export const StyledLeftSection: StyletronComponent<any> = styled('div', {});
 
-export const StyledLeft2Section: StyletronComponent<any> = styled('div', {
-	marginRight: 'var(--epods--space-inset-m)',
-});
+export const StyledLeft2Section: StyletronComponent<any> = styled('div', {});
 
-export const StyledLeft3Section: StyletronComponent<any> = styled('div', {
-	marginRight: 'var(--epods--space-inset-m)',
-});
+export const StyledLeft3Section: StyletronComponent<any> = styled('div', {});
 
 export const Separator: StyletronComponent<any> = styled('hr', {
 	border: 'solid 1px #c0c5c7',

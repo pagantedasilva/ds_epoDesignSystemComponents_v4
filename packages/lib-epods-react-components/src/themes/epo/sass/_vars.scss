@@ -715,7 +715,9 @@
     /***/
 		/* SideBar */
 		/* ------------------------- */
-    --epods--sidebar-item-height: 48px;
+		--epods--sidebar-item-height: 48px;
+		--epods--sidebar-width: 202px;
+		--epods--sidebar-width-collapsed: 87px;
     
 
 
@@ -873,6 +875,8 @@
 		/* SideBar */
 		/* ------------------------- */
 		--epods--sidebar-item-height: 50px;
+		--epods--sidebar-width: 202px;
+		--epods--sidebar-width-collapsed: 85px;
 
   }
 
@@ -959,6 +963,8 @@
 		/* SideBar */
 		/* ------------------------- */
 		--epods--sidebar-item-height: 57px;
+		--epods--sidebar-width: 292px;
+		--epods--sidebar-width-collapsed: 108px;
 
   }
 
