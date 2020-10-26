@@ -398,17 +398,22 @@
   $ultrawide-4k-xxxl: 3840px;
   $super-ultrawide-5k-xxxl2: 5120px;
 
-  /***/
-  /* Header */
-  /* ------------------------- */
-  --epods-header-height: 60px;
-  
-  /* SideBar */
-  /* ------------------------- */
-  --epods--sidebar-item-height: 57px;
-  --epods--sidebar-width: 292px;
-  --epods--sidebar-width-collapsed: 108px;
+ /***/
+	/* Header */
+	/* ------------------------- */
+	--epods-header-height: 60px;
+	--epods--color-header-navigation-disabled: #6B889B;
+	--epods--color-header-navigation-focus: #F6F9FC; 
 
+	/***/
+	/* SideBar */
+	/* ------------------------- */
+	--epods--sidebar-item-height: 57px;
+	--epods--sidebar-width: 292px;
+	--epods--sidebar-width-collapsed: 108px;
+	--epods--color-sidebar-selected-border-left: #e8f2fd;
+	--epods--color-sidebar-selected-border-right: #94bdf9;
+	
   // smartphone-xs variables
   @media screen and (min-width: 0) {
     --conversion-ratio: 0.8;

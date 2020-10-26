@@ -75,9 +75,9 @@ export const sidebarItem = (collapsed: boolean | undefined) => {
 
 export const sidebarItemSelected = (collapsed: boolean | undefined) => {
 	return {
-		background: '#e8f2fd',
-		borderLeft: '4px solid #e8f2fd',
-		borderRight: '4px solid #94bdf9',
+		background: 'var(--epods--color-sidebar-selected-border-left)',
+		borderLeft: '4px solid var(--epods--color-sidebar-selected-border-left)',
+		borderRight: '4px solid var(--epods--color-sidebar-selected-border-right)',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
 		paddingLeft: collapsed ? '--epods--line-height-h2' : '',

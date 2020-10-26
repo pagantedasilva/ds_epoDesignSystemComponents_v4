@@ -1,15 +1,12 @@
 import React from 'react';
 import { ButtonGroup as ButtonGroupWC } from 'baseui/button-group';
-import { styled, ThemeProvider } from 'baseui';
+import { ThemeProvider } from 'baseui';
 import { Theme } from '../../themes/epo/index';
 import { IDummyProps } from './types';
 import { groupStyles } from './styles';
 import './styles.scss';
 
 type EpoType = IDummyProps;
-const NavigationStyle = styled('div', {
-	backgroundColor: 'blue',
-});
 
 const View = (props: EpoType) => {
 	const { children, toolbar, labeled, ...rest } = props;

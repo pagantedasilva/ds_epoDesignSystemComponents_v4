@@ -606,17 +606,16 @@ const buttonThemeTab = (props: any, isSelected: boolean) => {
 
 const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 	return {
-		backgroundColor: props.isSelected || isSelected ? '#F6F9FC' : 'transparent',
+		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-header-navigation-focus)' : 'transparent',
 		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
 		border: 'none',
 		borderRadius: '0px',
 		fontSize: 'var(--epods--font-size-p)',
 		':hover': {
-			backgroundColor: '#F6F9FC',
-			color: 'var(--epods--tab-color-hover)',
+			backgroundColor: 'var(--epods--color-header-navigation-focus)',
 		},
 		':active': {
-			backgroundColor: '#F6F9FC',
+			backgroundColor: 'var(--epods--color-header-navigation-focus)',
 			color: 'var(--epods--tab-color-active)',
 		},
 		':disabled': {
@@ -625,7 +624,7 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 			color: 'var(--epods--tab-color-disabled)',
 		},
 		':focus': {
-			outlineColor: '#F6F9FC',
+			outlineColor: 'var(--epods--color-header-navigation-focus)',
 			outlineStyle: 'solid',
 			outlineWidth: '2px',
 		},
@@ -633,12 +632,12 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 };
 
 const buttonIconKindNavigation = (props: any) => {
-	let varReturn = '#6B889B';
+	let varReturn = 'var(--epods--color-header-navigation-disabled)';
 	if (props.isSelected) {
 		varReturn = 'var(--epods--color-primary)';
 	}
 	if (props.disabled) {
-		varReturn = '#6B889B';
+		varReturn = 'var(--epods--color-header-navigation-disabled)';
 	}
 	return varReturn;
 };
