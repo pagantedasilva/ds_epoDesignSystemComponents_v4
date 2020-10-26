@@ -1,3 +1,5 @@
+import { NONAME } from 'dns';
+
 /* eslint-disable @typescript-eslint/no-use-before-define */
 const getshape = (scale: any) => {
 	return {
@@ -69,7 +71,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				width: '100%',
 				height:
 					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-height)'
+						? initProps.navigationStyle
+							? '100%'
+							: 'var(--epods--toolbar-button-height)'
 						: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 				minWidth:
 					initProps.for === 'buttongroups'
@@ -124,7 +128,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 						: 'var(--epods--space-inset-s)',
 				height:
 					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-height)'
+						? initProps.navigationStyle
+							? '100%'
+							: 'var(--epods--toolbar-button-height)'
 						: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs))',
 				minWidth:
 					initProps.for === 'buttongroups'
@@ -179,7 +185,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 						: 'var(--epods--space-inset-m)',
 				height:
 					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-height)'
+						? initProps.navigationStyle
+							? '100%'
+							: 'var(--epods--toolbar-button-height)'
 						: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 				minWidth:
 					initProps.for === 'buttongroups'
@@ -234,7 +242,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 						: 'var(--epods--space-inset-l)',
 				height:
 					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-height)'
+						? initProps.navigationStyle
+							? '100%'
+							: 'var(--epods--toolbar-button-height)'
 						: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-m) + var(--epods--space-inset-m))',
 				minWidth:
 					initProps.for === 'buttongroups'
@@ -288,7 +298,9 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 						: 'var(--epods--space-inset-m)',
 				height:
 					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-height)'
+						? initProps.navigationStyle
+							? '100%'
+							: 'var(--epods--toolbar-button-height)'
 						: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 				minWidth:
 					initProps.for === 'buttongroups'
@@ -312,8 +324,10 @@ export const shapes = (props: any) => {
 		: { ...getshape('4px') };
 };
 
-export const buttonKinds = (props: any, isSelected: boolean) =>
-	props.kind === 'primary'
+export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) =>
+	navigationStyle
+		? buttonThemeNavigation(props, isSelected)
+		: props.kind === 'primary'
 		? buttonThemePrimary(props, isSelected)
 		: props.kind === 'secondary'
 		? buttonThemeSecondary(props, isSelected)
@@ -395,8 +409,10 @@ const buttonIconKindOutline = (props: any, isHover: any) => {
 	return varReturn;
 };
 
-export const buttonIconKinds = (props: any, isHover: any) =>
-	props.kind === 'primary'
+export const buttonIconKinds = (props: any, isHover: any, navigationStyle: boolean | undefined) =>
+	navigationStyle
+		? buttonIconKindNavigation(props)
+		: props.kind === 'primary'
 		? buttonIconKindPrimary(props)
 		: props.kind === 'secondary'
 		? buttonIconKindSecondary(props)
@@ -586,6 +602,45 @@ const buttonThemeTab = (props: any, isSelected: boolean) => {
 		},
 		':focus': buttonFocus,
 	};
+};
+
+const buttonThemeNavigation = (props: any, isSelected: boolean) => {
+	return {
+		backgroundColor: props.isSelected || isSelected ? '#F6F9FC' : 'transparent',
+		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
+		border: 'none',
+		borderRadius: '0px',
+		fontSize: 'var(--epods--font-size-p)',
+		':hover': {
+			backgroundColor: '#F6F9FC',
+			color: 'var(--epods--tab-color-hover)',
+		},
+		':active': {
+			backgroundColor: '#F6F9FC',
+			color: 'var(--epods--tab-color-active)',
+		},
+		':disabled': {
+			backgroundColor: 'transparent',
+			cursor: 'default',
+			color: 'var(--epods--tab-color-disabled)',
+		},
+		':focus': {
+			outlineColor: '#F6F9FC',
+			outlineStyle: 'solid',
+			outlineWidth: '2px',
+		},
+	};
+};
+
+const buttonIconKindNavigation = (props: any) => {
+	let varReturn = '#6B889B';
+	if (props.isSelected) {
+		varReturn = 'var(--epods--color-primary)';
+	}
+	if (props.disabled) {
+		varReturn = '#6B889B';
+	}
+	return varReturn;
 };
 
 const buttonFocus = {

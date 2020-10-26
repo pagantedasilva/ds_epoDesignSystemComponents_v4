@@ -42,6 +42,19 @@ storiesOf('Basics/ButtonGroup', module).add('ButtonGroup Variant', () => (
 					<Button iconBefore="chat"></Button>
 				</ButtonGroup>
 			</div>
+			<div>
+				<h3>Navigation variant</h3>
+				<ButtonGroup spacing="mr-xs" mode="radio" navigationStyle>
+					<Button>One</Button>
+					<Button>Two</Button>
+					<Button>Three</Button>
+				</ButtonGroup>
+				<ButtonGroup mode="radio" navigationStyle>
+					<Button iconBefore="edit"></Button>
+					<Button iconBefore="search"></Button>
+					<Button iconBefore="chat"></Button>
+				</ButtonGroup>
+			</div>
 		</div>
 	</StyletronProvider>
 ));

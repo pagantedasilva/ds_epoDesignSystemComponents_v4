@@ -39,6 +39,7 @@ export interface ISharedOwnProps {
 	toolbar?: boolean;
 	segmented?: boolean;
 	labeled?: boolean;
+	navigationStyle?: boolean;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'
