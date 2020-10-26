@@ -26,21 +26,21 @@ import { IDummyProps, IItem } from './types';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
-	const { itemSelected, isExpanded, widthExpanded, alignItems, collapseButton, onExpand, ...rest } = props;
-	const [selected, setSelected] = React.useState(itemSelected);
-	const [collapsed, setCollapsed] = React.useState(isExpanded);
+	const { widthExpanded = 'var(--epods--sidebar-width)', ...rest } = props;
+	const [selected, setSelected] = React.useState(props.itemSelected);
+	const [collapsed, setCollapsed] = React.useState(props.isExpanded);
 
 	const collapseHandler = (isExpanded: boolean | undefined) => {
 		setCollapsed(isExpanded);
-		onExpand && onExpand(isExpanded || false);
+		props.onExpand && props.onExpand(isExpanded || false);
 	};
 
 	useEffect(() => {
-		collapseHandler(isExpanded);
-		setSelected(itemSelected);
+		collapseHandler(props.isExpanded);
+		setSelected(props.itemSelected);
 		// TODO: fix lint error, disabled for the moment
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isExpanded, itemSelected]);
+	}, [props.isExpanded, props.itemSelected]);
 
 	const handleKeyDown = (e: any, item: any) => {
 		if (e.key === 'Enter') {
@@ -58,7 +58,7 @@ export const View = (props: EpoType) => {
 						<hr style={separator} />
 						{item.itemsGroup.map(item => (
 							<Item
-								style={selected === item.name ? sidebarItemSelected : sidebarItem}
+								style={selected === item.name ? sidebarItemSelected(collapsed) : sidebarItem(collapsed)}
 								key={item.name}
 								onClick={() => (item.name ? setSelected(item.name) : null)}
 								tabIndex={index + 1}
@@ -86,7 +86,7 @@ export const View = (props: EpoType) => {
 					</React.Fragment>
 				) : (
 					<Item
-						style={selected === item.name ? sidebarItemSelected : sidebarItem}
+						style={selected === item.name ? sidebarItemSelected(collapsed) : sidebarItem(collapsed)}
 						key={item.name}
 						onClick={() => (item.name ? setSelected(item.name) : null)}
 						onKeyDown={(e: any) => handleKeyDown(e, item)}
@@ -123,7 +123,7 @@ export const View = (props: EpoType) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<div
-				style={collapsed ? sidebarWrapperExpanded(widthExpanded, alignItems) : sidebarWrapperCollapsed}
+				style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}
 				/* {...rest} */
 			>
 				<div style={sidebarTitle}>
@@ -142,10 +142,10 @@ export const View = (props: EpoType) => {
 				</div>
 				<div id="bottom" style={sidebarBottomItems}>
 					{listItems(props.bottomItems)}
-					{collapseButton !== false && (
+					{props.collapseButton !== false && (
 						<div style={sidbarCollapse}>
 							<Item
-								style={sidebarItem}
+								style={sidebarItem(collapsed)}
 								onClick={() => collapseHandler(!collapsed)}
 								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
 								tabIndex={props.items && props.items.length + 1}

@@ -38,7 +38,7 @@ const View = (props: EpoType) => {
 							return {
 								...buttonBaseStyle(props),
 								...buttonSizes(newProps, props, childrenText),
-								...buttonKinds(newProps, isSelected),
+								...buttonKinds(newProps, isSelected, props.navigationStyle),
 								...shapes(props),
 								position: 'relative',
 							};
@@ -61,13 +61,8 @@ const View = (props: EpoType) => {
 			>
 				{props.iconBefore != undefined && (
 					<Icon
-						color={buttonIconKinds(newProps, isHover)}
+						color={buttonIconKinds(newProps, isHover, props.navigationStyle)}
 						icon={props.iconBefore}
-						size={
-							props.for == 'buttongroups'
-								? 'var(--epods--icon-toolbar-size)'
-								: 'var(--epods--icon-size-small)'
-						}
 						for={
 							!childrenText && !props.iconAfter && !props.text
 								? 'onlyIconButton'
@@ -99,7 +94,7 @@ const View = (props: EpoType) => {
 				{props.text && props.text}
 				{props.iconAfter && (
 					<Icon
-						color={buttonIconKinds(newProps, isHover)}
+						color={buttonIconKinds(newProps, isHover, props.navigationStyle)}
 						icon={props.iconAfter}
 						for={!childrenText && !props.iconBefore && !props.text ? 'onlyIconButton' : 'buttonAfter'}
 					/>

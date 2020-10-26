@@ -72,6 +72,10 @@ export interface ISharedOwnProps {
 	 */
 	drawerItemSelected?: string;
 	/**
+	 * Set the title div width
+	 */
+	titleWidth?: string;
+	/**
 	 * Whether the backdrop should be shown.
 	 */
 	drawerShowBackdrop?: boolean;

@@ -32,6 +32,7 @@ export interface ISharedOwnProps {
 	size?: 'compact' | 'default' | 'large';
 	type?: 'submit' | 'reset' | 'button';
 	for?: 'buttongroups';
+	navigationStyle?: boolean;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'

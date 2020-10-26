@@ -33,7 +33,7 @@ export const View = (props: IDummyProps) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<StyledHeader>
-				<StyledTitleSection>
+				<div style={StyledTitleSection('var(--epods--sidebar-width)')}>
 					{props.isDrawer && (
 						<Button
 							iconAfter={width > 1279 ? 'apps' : 'menu'}
@@ -42,7 +42,7 @@ export const View = (props: IDummyProps) => {
 						></Button>
 					)}
 					<StyledTitle>{props.appName}</StyledTitle>
-				</StyledTitleSection>
+				</div>
 				<StyledLeftSection>
 					<StyledCenterInternalSection>{props.leftSection}</StyledCenterInternalSection>
 				</StyledLeftSection>

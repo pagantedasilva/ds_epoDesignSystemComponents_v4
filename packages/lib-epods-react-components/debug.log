@@ -41,3 +41,4 @@
 [0807/132204.679:ERROR:process_reader_win.cc(151)] SuspendThread: Acceso denegado. (0x5)
 [0807/132204.679:ERROR:process_reader_win.cc(123)] NtOpenThread: {Acceso denegado} Un proceso ha solicitado acceso a un objeto, pero no se le han concedido esos derechos de acceso. (0xc0000022)
 [0807/132204.679:ERROR:exception_snapshot_win.cc(98)] thread ID 18224 not found in process
+[1026/093151.414:ERROR:directory_reader_win.cc(43)] FindFirstFile: El sistema no puede encontrar la ruta especificada. (0x3)
