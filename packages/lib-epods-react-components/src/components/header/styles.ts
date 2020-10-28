@@ -16,7 +16,7 @@ export const StyledHeader: StyletronComponent<any> = styled('header', {
 
 export const StyledTitleSection = () => {
 	return {
-		marginRight: 'var(--epods--space-inset-strech-mt)',
+		marginRight: 'var(--epods--space-inset-base-m)',
 		display: 'var(--epods--property-flex)',
 		alignItems: 'var(--epods--property-center)',
 	};
@@ -24,8 +24,6 @@ export const StyledTitleSection = () => {
 
 export const StyledTitleContainer = () => {
 	return {
-		marginLeft: 'var(--epods--space-inset-base-m)',
-		marginRight: 'var(--epods--space-inset-base-m)',
 		display: 'var(--epods--property-flex)',
 		alignItems: 'var(--epods--property-center)',
 	};
