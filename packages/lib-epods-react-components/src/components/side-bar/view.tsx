@@ -14,7 +14,7 @@ import {
 	sidebarTitle,
 } from './styles';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../themes/epo/index';
+import { Theme } from 'themes/epo';
 import { Link } from '../link';
 import { styled } from 'styletron-react';
 import { withPermissionsProps } from '../../hoc';
@@ -53,9 +53,6 @@ export const View = (props: EpoType) => {
 			borderRight: '4px solid var(--epods--color-sidebar-hover)',
 		},
 	});
-	useEffect(() => {
-		console.log('hover: ', hoverItem);
-	}, [hoverItem]);
 
 	const listItems = (items: IItem[] | undefined) => {
 		return (
