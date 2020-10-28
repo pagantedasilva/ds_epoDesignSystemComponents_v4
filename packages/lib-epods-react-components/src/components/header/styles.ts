@@ -14,13 +14,29 @@ export const StyledHeader: StyletronComponent<any> = styled('header', {
 	height: 'var(--epods-header-height)',
 });
 
-export const StyledTitleSection = (width: string | undefined) => {
+export const StyledTitleSection = () => {
 	return {
+		marginRight: 'var(--epods--space-inset-strech-mt)',
 		display: 'var(--epods--property-flex)',
 		alignItems: 'var(--epods--property-center)',
-		width: width ? width : 'auto',
 	};
 };
+
+export const StyledTitleContainer = () => {
+	return {
+		marginLeft: 'var(--epods--space-inset-base-m)',
+		marginRight: 'var(--epods--space-inset-base-m)',
+		display: 'var(--epods--property-flex)',
+		alignItems: 'var(--epods--property-center)',
+	};
+};
+
+export const StyledLeftSections: StyletronComponent<any> = styled('div', {
+	display: 'var(--epods--property-flex)',
+	whiteSpace: 'nowrap',
+	overflow: 'hidden',
+	textOverflow: 'ellipsis',
+});
 
 export const StyledTitle: StyletronComponent<any> = styled('h4', {
 	margin: '0',
@@ -28,10 +44,16 @@ export const StyledTitle: StyletronComponent<any> = styled('h4', {
 
 export const StyledActionsSection: StyletronComponent<any> = styled('div', {
 	display: 'flex',
+	whiteSpace: 'nowrap',
+	overflow: 'hidden',
+	textOverflow: 'ellipsis',
 });
 
 export const StyledCenterSection: StyletronComponent<any> = styled('div', {
 	flex: '1 1 auto',
+	whiteSpace: 'nowrap',
+	overflow: 'hidden',
+	textOverflow: 'ellipsis',
 });
 export const StyledCenterInternalSection: StyletronComponent<any> = styled('div', {
 	display: 'flex',
