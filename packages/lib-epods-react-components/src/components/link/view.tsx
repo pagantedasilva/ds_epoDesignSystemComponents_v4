@@ -34,7 +34,7 @@ const View = (props: EpoType & IOpenInterface) => {
 								onClick={props.onClick}
 								title={props.title || props.label || ''}
 							>
-								{props.iconBefore && <Icon for={props.for} icon={props.iconBefore} color={iconColor} />}{' '}
+								{props.iconBefore && <Icon for={props.for} icon={props.iconBefore} color={iconColor} />}
 								{props.label ? props.label : props.children}
 								{props.iconAfter && <Icon icon={props.iconAfter} color={iconColor} />}
 							</LinkBW>
@@ -61,7 +61,7 @@ const View = (props: EpoType & IOpenInterface) => {
 											icon={props.iconBefore}
 											color="var(--epods--color-brand-blue)"
 										/>
-									)}{' '}
+									)}
 									{props.label ? props.label : props.children}
 									{props.iconAfter && (
 										<Icon icon={props.iconAfter} color="var(--epods--color-brand-blue)" />
@@ -94,7 +94,7 @@ const View = (props: EpoType & IOpenInterface) => {
 										for={props.for}
 										size={props.for === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : null}
 										icon={props.iconBefore}
-										color="var(--epods--color-brand-blue)"
+										color={iconColor}
 									/>
 								)}
 								{props.label ? props.label : props.children}
@@ -124,7 +124,7 @@ const View = (props: EpoType & IOpenInterface) => {
 											for={props.for}
 											size={props.for === 'sideBar' ? '24px' : null}
 											icon={props.iconBefore}
-											color="var(--epods--color-brand-blue)"
+											color={iconColor}
 										/>
 									)}
 									{props.label ? props.label : props.children}

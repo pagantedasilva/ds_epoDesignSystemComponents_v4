@@ -12,7 +12,7 @@ export default {
 const content = [
 	{
 		name: 'search',
-		label: 'Dosier search asdfasd fasdf asdfasd ',
+		label: 'Dosier: this is a long section ',
 		icon: 'search',
 		tooltip: 'Dosier search',
 		URL: '#',

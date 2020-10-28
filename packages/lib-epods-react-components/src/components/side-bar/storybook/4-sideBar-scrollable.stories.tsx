@@ -158,7 +158,7 @@ storiesOf('Navigation/SideBar', module).add('SideBar scrollable', () => (
 				display: 'flex',
 			}}
 		>
-			<div>
+			<div style={{ width: '250px' }}>
 				<EpoSidebar items={content} isExpanded collapseButton title="Title" itemSelected="search"></EpoSidebar>
 			</div>
 		</div>
