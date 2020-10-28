@@ -39,54 +39,31 @@ export const sidebarWrapperExpanded = (alignItems: any) => {
 		display: 'flex',
 		flexFlow: 'column nowrap',
 		backgroundColor: 'var(--epods--color-white)',
-		width: 'var(--epods--sidebar-width)',
+		width: '100%',
 		height: '100%',
 		textAlign: alignItems,
 	};
 };
 
-export const sidebarContent = (scrollable: any) => {
-	return {
-		overflowY: scrollable
-			? ('var(--epods--property-auto)' as 'auto')
-			: ('var(--epods--property-hidden)' as 'hidden'),
-		overflowX: 'var(--epods--property-hidden)' as 'hidden',
-		position: 'var(--epods--property-position-relative)' as 'relative',
-		width: '100%',
-		maxHeight: 'calc(100% - 30px)',
-	};
-};
-
-export const sidebarHeader = {
-	width: ' 100%',
-	botton: '0',
-};
-
 export const sidebarItem = (collapsed: boolean | undefined) => {
 	return {
-		borderLeft: '4px solid transparent',
 		borderRight: '4px solid transparent',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
-		paddingLeft: collapsed ? '--epods--line-height-h2' : '',
 		justifyContent: collapsed ? '' : 'center',
+		alignItems: 'center',
 	};
 };
 
 export const sidebarItemSelected = (collapsed: boolean | undefined) => {
 	return {
 		background: 'var(--epods--color-sidebar-selected-border-left)',
-		borderLeft: '4px solid var(--epods--color-sidebar-selected-border-left)',
 		borderRight: '4px solid var(--epods--color-sidebar-selected-border-right)',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
-		paddingLeft: collapsed ? '--epods--line-height-h2' : '',
 		justifyContent: collapsed ? '' : 'center',
+		alignItems: 'center',
 	};
-};
-
-export const sidebarSeparator = {
-	height: '33px',
 };
 
 export const title = {

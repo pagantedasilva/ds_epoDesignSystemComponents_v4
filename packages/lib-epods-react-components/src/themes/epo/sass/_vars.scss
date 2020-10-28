@@ -410,7 +410,7 @@
 	/* ------------------------- */
 	--epods--sidebar-item-height: 57px;
 	--epods--sidebar-width: 292px;
-	--epods--sidebar-width-collapsed: 108px;
+	--epods--sidebar-width-collapsed: 96px;
 	--epods--color-sidebar-selected-border-left: #e8f2fd;
 	--epods--color-sidebar-selected-border-right: #94bdf9;
 	
@@ -492,6 +492,12 @@
     /* ------------------------- */
     --epods--toolbar-button-width : 40px;
     --epods--icon-toolbar-size : 20px;
+
+    /***/
+    /* Icon Sidebar */
+    /* ------------------------- */
+    --epods--icon-size-sidebar: 20px;
+
   }
 
   // smartphone-sm variables
@@ -722,8 +728,6 @@
 		/* ------------------------- */
 		--epods--sidebar-item-height: 48px;
 		--epods--sidebar-width: 202px;
-		--epods--sidebar-width-collapsed: 87px;
-    
 
 
   }
@@ -880,9 +884,11 @@
 		/* SideBar */
 		/* ------------------------- */
 		--epods--sidebar-item-height: 50px;
-		--epods--sidebar-width: 202px;
-		--epods--sidebar-width-collapsed: 85px;
-
+    --epods--sidebar-width: 202px;
+        /***/
+    /* Icon Sidebar */
+    /* ------------------------- */
+    --epods--icon-size-sidebar: 24px;
   }
 
   // desktop variables
@@ -969,7 +975,6 @@
 		/* ------------------------- */
 		--epods--sidebar-item-height: 57px;
 		--epods--sidebar-width: 292px;
-		--epods--sidebar-width-collapsed: 108px;
 
   }
 

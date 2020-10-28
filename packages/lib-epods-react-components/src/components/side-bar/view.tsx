@@ -4,10 +4,7 @@ import {
 	sidebarWrapperCollapsed,
 	sidebarItem,
 	sidebarWrapperExpanded,
-	sidebarContent,
 	sidebarItemSelected,
-	sidebarHeader,
-	sidebarSeparator,
 	title,
 	separator,
 	sidebarTopItems,
@@ -26,7 +23,6 @@ import { IDummyProps, IItem } from './types';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
-	const { widthExpanded = 'var(--epods--sidebar-width)', ...rest } = props;
 	const [selected, setSelected] = React.useState(props.itemSelected);
 	const [collapsed, setCollapsed] = React.useState(props.isExpanded);
 
@@ -49,6 +45,13 @@ export const View = (props: EpoType) => {
 		}
 	};
 
+	const Item = styled('div', {
+		':hover': {
+			background: ' #f4f4f4',
+			borderRight: '4px solid #f4f4f4',
+		},
+	});
+
 	const listItems = (items: IItem[] | undefined) => {
 		return (
 			items &&
@@ -66,7 +69,7 @@ export const View = (props: EpoType) => {
 							>
 								<Link
 									bold
-									for={'sideBar'}
+									for="sideBar"
 									collapsed={collapsed}
 									iconBefore={item.icon}
 									label={!collapsed ? '' : item.label}
@@ -93,7 +96,7 @@ export const View = (props: EpoType) => {
 						tabIndex={index + 1}
 					>
 						<Link
-							for={'sideBar'}
+							for="sideBar"
 							collapsed={collapsed}
 							iconBefore={item.icon}
 							label={!collapsed ? '' : item.label}
@@ -113,19 +116,9 @@ export const View = (props: EpoType) => {
 		);
 	};
 
-	const Item = styled('div', {
-		':hover': {
-			background: ' #f4f4f4',
-			borderLeft: '4px solid #f4f4f4',
-			borderRight: '4px solid #f4f4f4',
-		},
-	});
 	return (
 		<ThemeProvider theme={Theme}>
-			<div
-				style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}
-				/* {...rest} */
-			>
+			<div style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}>
 				<div style={sidebarTitle}>
 					{collapsed && props.title && (
 						<div>
@@ -151,8 +144,8 @@ export const View = (props: EpoType) => {
 								tabIndex={props.items && props.items.length + 1}
 							>
 								<Link
-									for={'sideBar'}
-									iconBefore={'compare_arrows'}
+									for="sideBar"
+									iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
 									label={!collapsed ? '' : 'Collapse'}
 								/>
 							</Item>

@@ -7,9 +7,6 @@ export const SideBarMixins = (Superclass: any) =>
 				? (this.componentProperties.alignItems = this.getAttribute('align-items'))
 				: null;
 			this.hasAttribute('title') ? (this.componentProperties.title = this.getAttribute('title')) : null;
-			this.hasAttribute('width-expanded')
-				? (this.componentProperties.widthExpanded = this.getAttribute('width-expanded'))
-				: null;
 			this.hasAttribute('scrollable') ? (this.componentProperties.scrollable = true) : null;
 			this.hasAttribute('item-selected')
 				? (this.componentProperties.itemSelected = this.getAttribute('item-selected'))
@@ -60,15 +57,7 @@ export const SideBarMixins = (Superclass: any) =>
 			this.componentProperties.collapseButton = newValue;
 			this.renderComponent();
 		}
-		//widthExpanded
-		get widthExpanded(): void {
-			return this.componentProperties.widthExpanded;
-		}
 
-		set widthExpanded(newValue) {
-			this.componentProperties.widthExpanded = newValue;
-			this.renderComponent();
-		}
 		//isExpanded
 		get isExpanded(): void {
 			return this.componentProperties.isExpanded;

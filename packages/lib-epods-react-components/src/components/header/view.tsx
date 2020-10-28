@@ -90,7 +90,6 @@ export const View = (props: IDummyProps) => {
 						<SideBar
 							items={props.drawerItems}
 							itemSelected={props.drawerItemSelected}
-							widthExpanded="100%"
 							isExpanded={true}
 							collapseButton={false}
 						/>
