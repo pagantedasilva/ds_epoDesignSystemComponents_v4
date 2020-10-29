@@ -4,10 +4,7 @@ import {
 	sidebarWrapperCollapsed,
 	sidebarItem,
 	sidebarWrapperExpanded,
-	sidebarContent,
 	sidebarItemSelected,
-	sidebarHeader,
-	sidebarSeparator,
 	title,
 	separator,
 	sidebarTopItems,
@@ -17,7 +14,7 @@ import {
 	sidebarTitle,
 } from './styles';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../themes/epo/index';
+import { Theme } from 'themes/epo';
 import { Link } from '../link';
 import { styled } from 'styletron-react';
 import { withPermissionsProps } from '../../hoc';
@@ -26,9 +23,10 @@ import { IDummyProps, IItem } from './types';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
-	const { widthExpanded = 'var(--epods--sidebar-width)', ...rest } = props;
 	const [selected, setSelected] = React.useState(props.itemSelected);
 	const [collapsed, setCollapsed] = React.useState(props.isExpanded);
+	const [hoverCollapsed, setHoverCollapsed] = React.useState(false);
+	const [hoverItem, setHover] = React.useState<any>({ status: false, item: '' });
 
 	const collapseHandler = (isExpanded: boolean | undefined) => {
 		setCollapsed(isExpanded);
@@ -49,6 +47,13 @@ export const View = (props: EpoType) => {
 		}
 	};
 
+	const Item = styled('div', {
+		':hover': {
+			background: 'var(--epods--color-sidebar-hover)',
+			borderRight: '4px solid var(--epods--color-sidebar-hover)',
+		},
+	});
+
 	const listItems = (items: IItem[] | undefined) => {
 		return (
 			items &&
@@ -63,10 +68,12 @@ export const View = (props: EpoType) => {
 								onClick={() => (item.name ? setSelected(item.name) : null)}
 								tabIndex={index + 1}
 								onKeyDown={(e: any) => handleKeyDown(e, item)}
+								onMouseEnter={() => setHover({ status: true, item: item.name })}
+								onMouseLeave={() => setHover({ status: false, item: item.name })}
 							>
 								<Link
 									bold
-									for={'sideBar'}
+									for="sideBar"
 									collapsed={collapsed}
 									iconBefore={item.icon}
 									label={!collapsed ? '' : item.label}
@@ -74,6 +81,11 @@ export const View = (props: EpoType) => {
 									onClick={item.action}
 									allowed={!(item.allowed === false)}
 									displayMode={item.displayMode}
+									iconColor={
+										hoverItem.status && hoverItem.item === item.name
+											? 'var(--epods--color-background-btn-outline-hover)'
+											: 'var(--epods--color-brand-blue)'
+									}
 									tooltip={
 										!props.scrollable && item.tooltip
 											? { content: item.tooltip, position: 'right' }
@@ -91,9 +103,11 @@ export const View = (props: EpoType) => {
 						onClick={() => (item.name ? setSelected(item.name) : null)}
 						onKeyDown={(e: any) => handleKeyDown(e, item)}
 						tabIndex={index + 1}
+						onMouseEnter={() => setHover({ status: true, item: item.name })}
+						onMouseLeave={() => setHover({ status: false, item: item.name })}
 					>
 						<Link
-							for={'sideBar'}
+							for="sideBar"
 							collapsed={collapsed}
 							iconBefore={item.icon}
 							label={!collapsed ? '' : item.label}
@@ -101,6 +115,11 @@ export const View = (props: EpoType) => {
 							onClick={item.action}
 							allowed={!(item.allowed === false)}
 							displayMode={item.displayMode}
+							iconColor={
+								hoverItem.status && hoverItem.item == item.name
+									? 'var(--epods--color-background-btn-outline-hover)'
+									: 'var(--epods--color-brand-blue)'
+							}
 							tooltip={
 								!props.scrollable && item.tooltip
 									? { content: item.tooltip, position: 'right' }
@@ -113,19 +132,9 @@ export const View = (props: EpoType) => {
 		);
 	};
 
-	const Item = styled('div', {
-		':hover': {
-			background: ' #f4f4f4',
-			borderLeft: '4px solid #f4f4f4',
-			borderRight: '4px solid #f4f4f4',
-		},
-	});
 	return (
 		<ThemeProvider theme={Theme}>
-			<div
-				style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}
-				/* {...rest} */
-			>
+			<div style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}>
 				<div style={sidebarTitle}>
 					{collapsed && props.title && (
 						<div>
@@ -149,11 +158,19 @@ export const View = (props: EpoType) => {
 								onClick={() => collapseHandler(!collapsed)}
 								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
 								tabIndex={props.items && props.items.length + 1}
+								onMouseEnter={() => setHoverCollapsed(true)}
+								onMouseLeave={() => setHoverCollapsed(false)}
 							>
 								<Link
-									for={'sideBar'}
-									iconBefore={'compare_arrows'}
+									for="sideBar"
+									collapsed={collapsed}
+									iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
 									label={!collapsed ? '' : 'Collapse'}
+									iconColor={
+										hoverCollapsed
+											? 'var(--epods--color-background-btn-outline-hover)'
+											: 'var(--epods--color-brand-blue)'
+									}
 								/>
 							</Item>
 						</div>

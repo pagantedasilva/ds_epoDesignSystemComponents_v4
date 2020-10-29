@@ -41,7 +41,6 @@
 |-----------------|:---------------------------------------------------------------------------------------------------------------------:|--------:|
 | title           |                                               The title of the sidebar                                                |  string |
 | is-expanded     |                                     If it is true the sidebar changes to expanded                                     | Boolean |
-| width-expanded  |                                   The percentage of the parent container to be used                                   |  string |
 | align-items     |                     The alignment of the elements when the sidebar is expanded (default "right")                      |  string |
 | collapse-button |                                    If it is false the collapsed button disappears                                     | Boolean |
 | scrollable      | If the main container is too small to show all the elements, the component adds a scroll bar (the tooltips disappear) | Boolean |
@@ -51,7 +50,6 @@
 |----------------|:----------------------------------------------------------------------------:|-----------:|
 | item           |                               *Array of items                                | objects [] |
 | isExpanded     |                If it is true the sidebar changes to expanded                 |    Boolean |
-| widthExpanded  |              The percentage of the parent container to be used               |     string |
 | alignItems     | The alignment of the elements when the sidebar is expanded (default "right") |     string |
 | collapseButton |                If it is false the collapsed button disappears                |    Boolean |
 | itemSelected   |                          The name of selected item                           |     string |

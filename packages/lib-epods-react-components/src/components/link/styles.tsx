@@ -47,9 +47,9 @@ export const linkBaseStyleDisabled = {
 
 export const linkSideBarStyle = (collapsed: any) => {
 	return {
-		padding: collapsed
-			? 'var(--epods--space-inset-s) var(--epods--space-inset-xl) var(--epods--space-inset-s) var(--epods--space-inset-m)'
-			: 'var(--epods--space-inset-s)  var(--epods--space-inset-m)',
+		paddingTop: 'var(--epods--space-inset-s)',
+		paddingBottom: 'var(--epods--space-inset-s)',
+		paddingRight: collapsed ? 'var(--epods--space-inset-s)' : null,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineSize: 'var(--epods--line-height-h3)',
@@ -57,10 +57,8 @@ export const linkSideBarStyle = (collapsed: any) => {
 		color: 'var(--epods--color-brand-grey)',
 		display: 'flex',
 		alignItems: 'center',
-		whiteSpace: 'nowrap',
-		overflow: 'hidden',
-		textOverflow: 'ellipsis',
-		paddingLeft: '6px',
+		justifyContent: 'center',
+		width: '100%',
 		':hover': {
 			lineSize: 'var(--epods--line-height-breadcrumbs)',
 			cursor: 'pointer',
@@ -76,4 +74,11 @@ export const linkSideBarStyle = (collapsed: any) => {
 			},
 		},
 	};
+};
+export const containerLinkSidebarExpanded = () => {
+	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' };
+};
+
+export const labelLinkSidebar = () => {
+	return { whiteSpace: 'nowrap' as 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
 };

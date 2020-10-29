@@ -10,10 +10,8 @@ export const iconBaseStyle = {
 export const sidebarIconStyle = {
 	paddingTop: 'var(--epods--space-inset-xxs)',
 	paddingBottom: 'var(--epods--space-inset-xxs)',
-	paddingLeft: 'var(--epods--space-inset-xs)',
+	paddingLeft: 'var(--epods--space-inset-m)',
 	paddingRight: 'var(--epods--space-inset-m)',
-	display: 'flex',
-	alignItem: 'center',
 };
 
 export const tagIconStyle = {
@@ -115,7 +113,7 @@ export const svgStyles = (props: any) => {
 			iconColor = 'var(--epods--color-brand-grey)';
 			break;
 
-		case 'sidebar':
+		case 'sideBar':
 			iconStyles = sidebarIconStyle;
 			iconSize = 'var(--epods--icon-size-small)';
 			break;

@@ -34,7 +34,6 @@ export const View = (props: IDummyProps) => {
 							title={props.menuTitle}
 							itemSelected={props.menuItemSelected}
 							alignItems={props.menuAlignItems}
-							widthExpanded={props.menuWidthExpanded}
 							collapseButton={props.menuCollapseButton}
 							scrollable={props.menuScrollable}
 						/>

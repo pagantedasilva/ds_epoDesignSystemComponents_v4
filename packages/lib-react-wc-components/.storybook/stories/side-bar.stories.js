@@ -26,7 +26,6 @@ export const SideBar = () => {
 	sideBar.title = text('title', 'Menu');
 	sideBar.isExpanded = boolean('isExpanded', false);
 	sideBar.collapseButton = boolean('collapseButton', true);
-	sideBar.widthExpanded = text('widthExpanded', '');
 	sideBar.alignItems = text('alignItems', '');
 	sideBar.itemSelected = text('itemSelected', 'dosier');
 	container.appendChild(sideBar);

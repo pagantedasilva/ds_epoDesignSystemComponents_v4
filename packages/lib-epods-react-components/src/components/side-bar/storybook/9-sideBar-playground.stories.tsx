@@ -12,7 +12,7 @@ export default {
 const content = [
 	{
 		name: 'search',
-		label: 'Dosier search',
+		label: 'Dosier: this is a long section ',
 		icon: 'search',
 		tooltip: 'Dosier search',
 		URL: '#',
@@ -20,23 +20,27 @@ const content = [
 	},
 	{
 		name: 'events',
-		label: 'False - 0',
+		label: 'Fase - 0',
 		icon: 'assessment',
 		tooltip: 'Events',
 		URL: '#',
 		action: () => alert('Events'),
-		allowed: false,
-		displayMode: 0,
 	},
 	{
 		name: 'warnings',
-		label: 'False - 1',
+		label: 'Fase - 1',
 		icon: 'warning',
 		tooltip: 'Warnings',
 		URL: '#',
 		action: () => alert('Warnings'),
-		allowed: false,
-		displayMode: 1,
+	},
+	{
+		name: 'warnings2',
+		label: 'Fase - This is a long fase',
+		icon: 'warning',
+		tooltip: 'Warnings',
+		URL: '#',
+		action: () => alert('Warnings'),
 	},
 ];
 
@@ -55,14 +59,13 @@ storiesOf('Playground|Navigation/SideBar', module)
 					display: 'flex',
 				}}
 			>
-				<div>
+				<div style={{ width: '150px' }}>
 					<EpoSidebar
 						items={object('items', content)}
 						isExpanded={boolean('isExpanded', true)}
 						title={text('title', 'Title')}
 						itemSelected={text('itemSelected', 'warnings')}
 						alignItems={text('alignItems', '')}
-						widthExpanded={text('widthExpanded', '')}
 						collapseButton={boolean('collapseButton', true)}
 						scrollable={boolean('scrollable', true)}
 					></EpoSidebar>

@@ -8,7 +8,6 @@ const attrSideBar = [
 	'items',
 	'name',
 	'isExpanded',
-	'widthExpanded',
 	'alignItems',
 	'collapseButton',
 	'scrollable',

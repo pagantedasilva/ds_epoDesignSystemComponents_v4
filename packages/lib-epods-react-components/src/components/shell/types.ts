@@ -24,7 +24,6 @@ export interface ISharedOwnProps {
 	menuTitle?: string;
 	menuItemSelected?: string;
 	menuAlignItems?: string;
-	menuWidthExpanded?: string;
 	menuCollapseButton?: boolean;
 	menuScrollable?: boolean;
 	children?: any;

@@ -1,5 +1,3 @@
-import { NONAME } from 'dns';
-
 /* eslint-disable @typescript-eslint/no-use-before-define */
 const getshape = (scale: any) => {
 	return {
@@ -562,8 +560,22 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 
 const buttonThemeOutline = (props: any, isSelected: boolean) => {
 	return {
-		border: '1px solid var(--epods--border-color)',
-		borderRadius: '0px',
+		borderTopWidth: '1px',
+		borderBottomWidth: '1px',
+		borderLeftWidth: '1px',
+		borderRightWidth: '1px',
+		borderTopStyle: 'solid',
+		borderBottomStyle: 'solid',
+		borderLeftStyle: 'solid',
+		borderRightStyle: 'solid',
+		borderTopColor: 'var(--epods--border-color)',
+		borderBottomColor: 'var(--epods--border-color)',
+		borderRightColor: 'var(--epods--border-color)',
+		borderLeftColor: 'var(--epods--border-color)',
+		borderTopRadius: '0px',
+		borderBottomRadius: '0px',
+		borderLeftRadius: '0px',
+		borderRightRadius: '0px',
 		marginRight: '0px',
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-btn-outline-active)' : 'white',
 		fontSize: 'var(--epods--font-size-p)',

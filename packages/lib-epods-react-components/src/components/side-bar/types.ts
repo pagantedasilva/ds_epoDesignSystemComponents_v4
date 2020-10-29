@@ -1,5 +1,3 @@
-import { SelectProps } from 'baseui/select';
-// import { StandardEngine } from 'styletron-react';
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 
@@ -36,7 +34,6 @@ interface ISharedOwnProps {
 	title?: string;
 	name?: string;
 	isExpanded?: boolean;
-	widthExpanded?: string;
 	alignItems?: string;
 	collapseButton?: boolean;
 	scrollable?: boolean;
