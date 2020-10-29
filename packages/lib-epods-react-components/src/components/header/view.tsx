@@ -6,12 +6,14 @@ import { Theme } from '../../themes/epo/ThemeProvider';
 import {
 	StyledHeader,
 	StyledTitleSection,
+	StyledTitleContainer,
 	StyledActionsSection,
 	StyledTitle,
 	StyledCenterSection,
 	StyledLeftSection,
 	Separator,
 	StyledCenterInternalSection,
+	StyledLeftSections,
 } from './styles';
 import { IDummyProps } from './types';
 import { SideBar } from '../side-bar';
@@ -33,29 +35,34 @@ export const View = (props: IDummyProps) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<StyledHeader>
-				<div style={StyledTitleSection('var(--epods--sidebar-width)')}>
+				<div style={StyledTitleSection()}>
 					{props.isDrawer && (
 						<Button
 							iconAfter={width > 1279 ? 'apps' : 'menu'}
-							theme="small minimal"
+							theme="minimal"
 							onClick={() => handleStateDrawer(true)}
+							spacing="m-m"
 						></Button>
 					)}
-					<StyledTitle>{props.appName}</StyledTitle>
+					<div style={StyledTitleContainer()}>
+						<StyledTitle>{props.appName}</StyledTitle>
+					</div>
 				</div>
-				<StyledLeftSection>
-					<StyledCenterInternalSection>{props.leftSection}</StyledCenterInternalSection>
-				</StyledLeftSection>
-				{props.left2Section && (
+				<StyledLeftSections>
 					<StyledLeftSection>
-						<StyledCenterInternalSection>{props.left2Section}</StyledCenterInternalSection>
+						<StyledCenterInternalSection>{props.leftSection}</StyledCenterInternalSection>
 					</StyledLeftSection>
-				)}
-				{props.left3Section && (
-					<StyledLeftSection>
-						<StyledCenterInternalSection>{props.left3Section}</StyledCenterInternalSection>
-					</StyledLeftSection>
-				)}
+					{props.left2Section && (
+						<StyledLeftSection>
+							<StyledCenterInternalSection>{props.left2Section}</StyledCenterInternalSection>
+						</StyledLeftSection>
+					)}
+					{props.left3Section && (
+						<StyledLeftSection>
+							<StyledCenterInternalSection>{props.left3Section}</StyledCenterInternalSection>
+						</StyledLeftSection>
+					)}
+				</StyledLeftSections>
 				<StyledCenterSection>
 					<StyledCenterInternalSection>{props.centerSection}</StyledCenterInternalSection>
 				</StyledCenterSection>
