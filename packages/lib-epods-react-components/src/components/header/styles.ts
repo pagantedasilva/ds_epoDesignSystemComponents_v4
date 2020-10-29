@@ -6,7 +6,7 @@ export const StyledHeader: StyletronComponent<any> = styled('header', {
 	backgroundColor: 'var(--epods--color-white)',
 	width: '100%',
 	border: 'solid 1px #d2d2d2',
-	display: 'flex',
+	display: 'var(--epods--property-flex)',
 	flexFlow: 'row nowrap',
 	justifyContent: 'flex-start',
 	alignContent: 'center',
@@ -14,11 +14,18 @@ export const StyledHeader: StyletronComponent<any> = styled('header', {
 	height: 'var(--epods-header-height)',
 });
 
-export const StyledTitleSection = (width: string | undefined) => {
+export const StyledTitleSection = () => {
+	return {
+		marginRight: 'var(--epods--space-inset-base-m)',
+		display: 'var(--epods--property-flex)',
+		alignItems: 'var(--epods--property-center)',
+	};
+};
+
+export const StyledTitleContainer = () => {
 	return {
 		display: 'var(--epods--property-flex)',
 		alignItems: 'var(--epods--property-center)',
-		width: width ? width : 'auto',
 	};
 };
 
@@ -26,27 +33,26 @@ export const StyledTitle: StyletronComponent<any> = styled('h4', {
 	margin: '0',
 });
 
-export const StyledActionsSection: StyletronComponent<any> = styled('div', {
-	display: 'flex',
+export const StyledRightSection: StyletronComponent<any> = styled('div', {
+	display: 'var(--epods--property-flex)',
 });
+
+export const StyledCenterInternalSection = (justifyCenterSection: boolean | undefined) => {
+	return {
+		display: 'var(--epods--property-flex)',
+		justifyContent: justifyCenterSection ? 'center' : 'flex-start',
+	};
+};
 
 export const StyledCenterSection: StyletronComponent<any> = styled('div', {
 	flex: '1 1 auto',
-});
-export const StyledCenterInternalSection: StyletronComponent<any> = styled('div', {
-	display: 'flex',
-	flexFlow: 'row nowrap',
-	justifyContent: 'center',
-	alignContent: 'center',
-	textAlign: 'center',
-	alignItems: 'center',
+	whiteSpace: 'nowrap',
+	overflow: 'hidden',
 });
 
-export const StyledLeftSection: StyletronComponent<any> = styled('div', {});
-
-export const StyledLeft2Section: StyletronComponent<any> = styled('div', {});
-
-export const StyledLeft3Section: StyletronComponent<any> = styled('div', {});
+export const StyledCenterInternalRightSection: StyletronComponent<any> = styled('div', {
+	display: 'var(--epods--property-flex)',
+});
 
 export const Separator: StyletronComponent<any> = styled('hr', {
 	border: 'solid 1px #c0c5c7',

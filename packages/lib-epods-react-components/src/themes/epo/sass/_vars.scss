@@ -410,9 +410,9 @@
 	/* ------------------------- */
 	--epods--sidebar-item-height: 57px;
 	--epods--sidebar-width: 292px;
-	--epods--sidebar-width-collapsed: 108px;
 	--epods--color-sidebar-selected-border-left: #e8f2fd;
-	--epods--color-sidebar-selected-border-right: #94bdf9;
+  --epods--color-sidebar-selected-border-right: #94bdf9;
+  --epods--sidebar-width-collapsed: 96px;
 	
   // smartphone-xs variables
   @media screen and (min-width: 0) {
@@ -722,8 +722,7 @@
 		/* ------------------------- */
 		--epods--sidebar-item-height: 48px;
 		--epods--sidebar-width: 202px;
-		--epods--sidebar-width-collapsed: 87px;
-    
+   
 
 
   }
@@ -881,7 +880,6 @@
 		/* ------------------------- */
 		--epods--sidebar-item-height: 50px;
 		--epods--sidebar-width: 202px;
-		--epods--sidebar-width-collapsed: 85px;
 
   }
 
@@ -969,8 +967,6 @@
 		/* ------------------------- */
 		--epods--sidebar-item-height: 57px;
 		--epods--sidebar-width: 292px;
-		--epods--sidebar-width-collapsed: 108px;
-
   }
 
   // ultrawide variables

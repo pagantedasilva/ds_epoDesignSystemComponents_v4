@@ -6,12 +6,13 @@ import { Theme } from '../../themes/epo/ThemeProvider';
 import {
 	StyledHeader,
 	StyledTitleSection,
-	StyledActionsSection,
+	StyledTitleContainer,
 	StyledTitle,
 	StyledCenterSection,
-	StyledLeftSection,
 	Separator,
 	StyledCenterInternalSection,
+	StyledRightSection,
+	StyledCenterInternalRightSection,
 } from './styles';
 import { IDummyProps } from './types';
 import { SideBar } from '../side-bar';
@@ -33,50 +34,27 @@ export const View = (props: IDummyProps) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<StyledHeader>
-				<div style={StyledTitleSection('var(--epods--sidebar-width)')}>
+				<div style={StyledTitleSection()}>
 					{props.isDrawer && (
 						<Button
 							iconAfter={width > 1279 ? 'apps' : 'menu'}
-							theme="small minimal"
+							theme="minimal"
 							onClick={() => handleStateDrawer(true)}
+							spacing="m-m"
 						></Button>
 					)}
-					<StyledTitle>{props.appName}</StyledTitle>
+					<div style={StyledTitleContainer()}>
+						<StyledTitle>{props.appName}</StyledTitle>
+					</div>
 				</div>
-				<StyledLeftSection>
-					<StyledCenterInternalSection>{props.leftSection}</StyledCenterInternalSection>
-				</StyledLeftSection>
-				{props.left2Section && (
-					<StyledLeftSection>
-						<StyledCenterInternalSection>{props.left2Section}</StyledCenterInternalSection>
-					</StyledLeftSection>
-				)}
-				{props.left3Section && (
-					<StyledLeftSection>
-						<StyledCenterInternalSection>{props.left3Section}</StyledCenterInternalSection>
-					</StyledLeftSection>
-				)}
 				<StyledCenterSection>
-					<StyledCenterInternalSection>{props.centerSection}</StyledCenterInternalSection>
+					<div style={StyledCenterInternalSection(props.justifyCenterSection)}>{props.centerSection}</div>
 				</StyledCenterSection>
-				<StyledActionsSection>
-					<StyledCenterInternalSection>
-						{props.right2Section}
-						<div>
-							{props.headerActions &&
-								props.headerActions.map((item: any, index: number) => (
-									<Button
-										key={index}
-										aria-label={item.icon}
-										theme="minimal small"
-										iconAfter={item.icon}
-										onClick={item.action}
-									></Button>
-								))}
-						</div>
+				<StyledRightSection>
+					<StyledCenterInternalRightSection>
 						<div>{props.rightSection}</div>
-					</StyledCenterInternalSection>
-				</StyledActionsSection>
+					</StyledCenterInternalRightSection>
+				</StyledRightSection>
 				{props.isDrawer && (
 					<Drawer
 						onClose={() => handleStateDrawer(false)}

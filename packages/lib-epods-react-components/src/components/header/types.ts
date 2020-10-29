@@ -32,22 +32,6 @@ export interface ISharedOwnProps {
 	 */
 	drawerChildren?: ReactNode;
 	/**
-	 * Right actions of the header
-	 */
-	headerActions?: ActionType[] | undefined;
-	/**
-	 * left empty section
-	 */
-	leftSection?: ReactNode;
-	/**
-	 * left empty section width a separator
-	 */
-	left2Section?: ReactNode;
-	/**
-	 * left empty section width a separator
-	 */
-	left3Section?: ReactNode;
-	/**
 	 * center empty section width
 	 */
 	centerSection?: ReactNode;
@@ -55,10 +39,6 @@ export interface ISharedOwnProps {
 	 * right empty section width, next to actions
 	 */
 	rightSection?: ReactNode;
-	/**
-	 * right empty section width, next to actions
-	 */
-	right2Section?: ReactNode;
 	/**
 	 * whether the drawer is rendered
 	 */
@@ -79,6 +59,10 @@ export interface ISharedOwnProps {
 	 * Whether the backdrop should be shown.
 	 */
 	drawerShowBackdrop?: boolean;
+	/**
+	 * JustifyCenterSection into the center
+	 */
+	justifyCenterSection?: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
