@@ -18,15 +18,17 @@ storiesOf('Spacing|Basics/ButtonGroup', module).add('ButtonGroup Spacing', () =>
 			<div>
 				<h3>Size variants</h3>
 				<h4>Default size</h4>
-				<ButtonGroup spacing="space-inline-l">
-					<Button>One</Button>
-					<Button>Two</Button>
-					<Button>Three</Button>
-				</ButtonGroup>
-				<ButtonGroup>
-					<Button iconBefore="chevron_left"></Button>
-					<Button iconBefore="chevron_right"></Button>
-				</ButtonGroup>
+				<div style={{ display: 'flex' }}>
+					<ButtonGroup spacing="space-inline-l">
+						<Button>One</Button>
+						<Button>Two</Button>
+						<Button>Three</Button>
+					</ButtonGroup>
+					<ButtonGroup>
+						<Button iconBefore="chevron_left"></Button>
+						<Button iconBefore="chevron_right"></Button>
+					</ButtonGroup>
+				</div>
 			</div>
 		</div>
 	</StyletronProvider>

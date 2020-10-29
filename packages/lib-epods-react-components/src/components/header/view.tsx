@@ -7,13 +7,12 @@ import {
 	StyledHeader,
 	StyledTitleSection,
 	StyledTitleContainer,
-	StyledActionsSection,
 	StyledTitle,
 	StyledCenterSection,
-	StyledLeftSection,
 	Separator,
 	StyledCenterInternalSection,
-	StyledLeftSections,
+	StyledRightSection,
+	StyledCenterInternalRightSection,
 } from './styles';
 import { IDummyProps } from './types';
 import { SideBar } from '../side-bar';
@@ -48,42 +47,14 @@ export const View = (props: IDummyProps) => {
 						<StyledTitle>{props.appName}</StyledTitle>
 					</div>
 				</div>
-				<StyledLeftSections>
-					<StyledLeftSection>
-						<StyledCenterInternalSection>{props.leftSection}</StyledCenterInternalSection>
-					</StyledLeftSection>
-					{props.left2Section && (
-						<StyledLeftSection>
-							<StyledCenterInternalSection>{props.left2Section}</StyledCenterInternalSection>
-						</StyledLeftSection>
-					)}
-					{props.left3Section && (
-						<StyledLeftSection>
-							<StyledCenterInternalSection>{props.left3Section}</StyledCenterInternalSection>
-						</StyledLeftSection>
-					)}
-				</StyledLeftSections>
 				<StyledCenterSection>
-					<StyledCenterInternalSection>{props.centerSection}</StyledCenterInternalSection>
+					<div style={StyledCenterInternalSection(props.justifyCenterSection)}>{props.centerSection}</div>
 				</StyledCenterSection>
-				<StyledActionsSection>
-					<StyledCenterInternalSection>
-						{props.right2Section}
-						<div>
-							{props.headerActions &&
-								props.headerActions.map((item: any, index: number) => (
-									<Button
-										key={index}
-										aria-label={item.icon}
-										theme="minimal small"
-										iconAfter={item.icon}
-										onClick={item.action}
-									></Button>
-								))}
-						</div>
+				<StyledRightSection>
+					<StyledCenterInternalRightSection>
 						<div>{props.rightSection}</div>
-					</StyledCenterInternalSection>
-				</StyledActionsSection>
+					</StyledCenterInternalRightSection>
+				</StyledRightSection>
 				{props.isDrawer && (
 					<Drawer
 						onClose={() => handleStateDrawer(false)}
