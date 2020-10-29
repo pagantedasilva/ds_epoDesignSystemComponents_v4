@@ -206,7 +206,12 @@ storiesOf('Doc|Navigation', module)
 					display: 'flex',
 				}}
 			>
-				<div>
+				<div
+					style={{
+						width: '150px',
+						display: 'flex',
+					}}
+				>
 					<EpoSideBar
 						items={content}
 						bottomItems={bottomContent}

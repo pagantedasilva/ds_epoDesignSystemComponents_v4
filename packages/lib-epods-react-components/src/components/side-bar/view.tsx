@@ -163,6 +163,7 @@ export const View = (props: EpoType) => {
 							>
 								<Link
 									for="sideBar"
+									collapsed={collapsed}
 									iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
 									label={!collapsed ? '' : 'Collapse'}
 									iconColor={

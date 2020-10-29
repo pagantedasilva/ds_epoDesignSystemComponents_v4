@@ -55,9 +55,10 @@ export const linkSideBarStyle = (collapsed: any) => {
 		lineSize: 'var(--epods--line-height-h3)',
 		textDecoration: 'none',
 		color: 'var(--epods--color-brand-grey)',
-		whiteSpace: 'nowrap',
-		overflow: 'hidden',
-		textOverflow: 'ellipsis',
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center',
+		width: '100%',
 		':hover': {
 			lineSize: 'var(--epods--line-height-breadcrumbs)',
 			cursor: 'pointer',
@@ -73,4 +74,11 @@ export const linkSideBarStyle = (collapsed: any) => {
 			},
 		},
 	};
+};
+export const containerLinkSidebarExpanded = () => {
+	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' };
+};
+
+export const labelLinkSidebar = () => {
+	return { whiteSpace: 'nowrap' as 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
 };

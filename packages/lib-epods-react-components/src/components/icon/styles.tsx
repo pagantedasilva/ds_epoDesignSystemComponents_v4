@@ -12,7 +12,6 @@ export const sidebarIconStyle = {
 	paddingBottom: 'var(--epods--space-inset-xxs)',
 	paddingLeft: 'var(--epods--space-inset-m)',
 	paddingRight: 'var(--epods--space-inset-m)',
-	float: 'left' as 'left',
 };
 
 export const tagIconStyle = {
