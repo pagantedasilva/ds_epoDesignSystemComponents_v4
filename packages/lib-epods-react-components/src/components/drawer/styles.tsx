@@ -2,8 +2,11 @@ export const drawerCloseStyle = (props: any) => {
 	const data = {
 		width: 'var(--epods--font-size-base-h1)',
 		height: 'var(--epods--size-drawer-42)',
-		borderStyle: 'var(--epods--property-none)',
-		fill: 'var(--epods--color-progress-steps)', //"var(--epods--color-drawer)",
+		borderTopStyle: 'var(--epods--property-none)',
+		borderBottomStyle: 'var(--epods--property-none)',
+		borderRightStyle: 'var(--epods--property-none)',
+		borderLeftStyle: 'var(--epods--property-none)',
+		fill: 'var(--epods--color-progress-steps)',
 		':hover': {
 			fill: 'var(--epods--color-drawer)',
 		},
