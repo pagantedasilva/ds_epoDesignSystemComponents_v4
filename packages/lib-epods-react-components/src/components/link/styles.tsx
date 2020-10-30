@@ -80,5 +80,10 @@ export const containerLinkSidebarExpanded = () => {
 };
 
 export const labelLinkSidebar = () => {
-	return { whiteSpace: 'nowrap' as 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
+	return {
+		whiteSpace: 'nowrap' as 'nowrap',
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
+		lineHeight: 'var(--epods--font-size-p)',
+	};
 };
