@@ -620,8 +620,10 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-header-navigation-focus)' : 'transparent',
 		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
-		border: 'none',
-		borderRadius: '0px',
+		borderTopRadius: '0px',
+		borderBottomRadius: '0px',
+		borderRightRadius: '0px',
+		borderLeftRadius: '0px',
 		fontSize: 'var(--epods--font-size-p)',
 		':hover': {
 			backgroundColor: 'var(--epods--color-header-navigation-focus)',
