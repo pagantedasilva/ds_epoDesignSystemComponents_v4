@@ -84,6 +84,6 @@ export const labelLinkSidebar = () => {
 		whiteSpace: 'nowrap' as 'nowrap',
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
-		lineHeight: 'var(--epods--font-size-p)',
+		lineHeight: 'var(--epods--font-size-base-h4)',
 	};
 };
