@@ -620,8 +620,6 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-header-navigation-focus)' : 'transparent',
 		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
-		marginTop: '1px',
-		marginBottom: '1px',
 		flexGrow: '0',
 		flexShrink: '0',
 		flexBasis: 'var(--epods-button-theme-navigation-width)',

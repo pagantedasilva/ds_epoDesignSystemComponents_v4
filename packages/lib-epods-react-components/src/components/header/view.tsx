@@ -40,7 +40,6 @@ export const View = (props: IDummyProps) => {
 							iconAfter={width > 1279 ? 'apps' : 'menu'}
 							theme="minimal"
 							onClick={() => handleStateDrawer(true)}
-							spacing="m-m"
 							navigationStyle
 						></Button>
 					)}
