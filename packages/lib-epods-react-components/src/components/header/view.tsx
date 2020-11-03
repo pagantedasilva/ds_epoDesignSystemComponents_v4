@@ -41,6 +41,7 @@ export const View = (props: IDummyProps) => {
 							theme="minimal"
 							onClick={() => handleStateDrawer(true)}
 							spacing="m-m"
+							navigationStyle
 						></Button>
 					)}
 					<div style={StyledTitleContainer()}>

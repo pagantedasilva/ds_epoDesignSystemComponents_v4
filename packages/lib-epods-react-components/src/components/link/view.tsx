@@ -145,7 +145,9 @@ const View = (props: EpoType & IOpenInterface) => {
 										{props.iconBefore && (
 											<Icon
 												for={props.for}
-												size={props.for === 'sideBar' ? '24px' : null}
+												size={
+													props.for === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : null
+												}
 												icon={props.iconBefore}
 												color={iconColor}
 											/>

@@ -403,7 +403,9 @@
 	/* ------------------------- */
 	--epods-header-height: 60px;
 	--epods--color-header-navigation-disabled: #6B889B;
-	--epods--color-header-navigation-focus: #F6F9FC; 
+  --epods--color-header-navigation-focus: #F6F9FC; 
+  --epods-button-theme-navigation-width: 60px;
+  --epods-button-theme-navigation-height: 58px;
 
 	/***/
 	/* SideBar */
@@ -498,6 +500,8 @@
     /* Icon Sidebar */
     /* ------------------------- */
     --epods--icon-size-sidebar: 20px;
+    --epods--padding-sidedebar-icon: 18px;
+    --epods--padding-header: 16px;
 
   }
 
@@ -890,6 +894,7 @@
     /* Icon Sidebar */
     /* ------------------------- */
     --epods--icon-size-sidebar: 24px;
+    --epods--padding-sidedebar-icon: 16px;
   }
 
   // desktop variables

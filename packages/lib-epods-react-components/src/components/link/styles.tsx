@@ -50,6 +50,7 @@ export const linkSideBarStyle = (collapsed: any) => {
 		paddingTop: 'var(--epods--space-inset-s)',
 		paddingBottom: 'var(--epods--space-inset-s)',
 		paddingRight: collapsed ? 'var(--epods--space-inset-s)' : null,
+		paddingLeft: collapsed ? 'var(--epods--font-size-base-h4)' : null,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineSize: 'var(--epods--line-height-h3)',
