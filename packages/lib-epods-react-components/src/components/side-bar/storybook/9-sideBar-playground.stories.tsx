@@ -64,7 +64,6 @@ storiesOf('Playground|Navigation/SideBar', module)
 						items={object('items', content)}
 						bottomItems={content}
 						isExpanded={boolean('isExpanded', true)}
-						// title={text('title', 'Title')}
 						itemSelected={text('itemSelected', 'warnings')}
 						alignItems={text('alignItems', '')}
 						collapseButton={boolean('collapseButton', true)}
