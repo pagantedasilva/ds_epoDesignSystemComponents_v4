@@ -10,8 +10,8 @@ export const iconBaseStyle = {
 export const sidebarIconStyle = {
 	paddingTop: 'var(--epods--space-inset-xxs)',
 	paddingBottom: 'var(--epods--space-inset-xxs)',
-	paddingLeft: 'var(--epods--padding-sidedebar-icon)',
-	paddingRight: 'var(--epods--padding-sidedebar-icon)',
+	paddingLeft: 'var(--epods--padding-sidebar-icon)',
+	paddingRight: 'var(--epods--padding-sidebar-icon)',
 };
 
 export const tagIconStyle = {
