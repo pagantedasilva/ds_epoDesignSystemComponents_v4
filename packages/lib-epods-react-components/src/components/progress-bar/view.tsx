@@ -33,6 +33,10 @@ const View = (props: EpoType) => {
 									return {
 										backgroundColor: props.barcolor,
 									};
+								} else {
+									return {
+										backgroundColor: 'var(--epods--color-primary)',
+									};
 								}
 							},
 						},
