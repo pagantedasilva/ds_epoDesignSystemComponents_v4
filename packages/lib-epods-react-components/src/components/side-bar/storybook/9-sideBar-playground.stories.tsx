@@ -53,7 +53,7 @@ storiesOf('Playground|Navigation/SideBar', module)
 			<div
 				style={{
 					width: '600px',
-					height: '600px',
+					height: '500px',
 					backgroundColor: '#f9f9f9',
 					border: '1px solid #f2f2f2',
 					display: 'flex',
@@ -62,8 +62,8 @@ storiesOf('Playground|Navigation/SideBar', module)
 				<div style={{ width: '150px' }}>
 					<EpoSidebar
 						items={object('items', content)}
+						bottomItems={content}
 						isExpanded={boolean('isExpanded', true)}
-						title={text('title', 'Title')}
 						itemSelected={text('itemSelected', 'warnings')}
 						alignItems={text('alignItems', '')}
 						collapseButton={boolean('collapseButton', true)}

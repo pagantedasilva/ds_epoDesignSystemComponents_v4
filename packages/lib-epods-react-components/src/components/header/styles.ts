@@ -1,7 +1,7 @@
 import { styled, StyletronComponent } from 'styletron-react';
 
 export const StyledHeader: StyletronComponent<any> = styled('header', {
-	padding: 'var(--epods--space-inset-s) var(--epods--space-inset-m)',
+	padding: 'var(--epods--space-inset-s) var(--epods--padding-header)',
 	boxSizing: 'border-box',
 	backgroundColor: 'var(--epods--color-white)',
 	width: '100%',
@@ -31,6 +31,7 @@ export const StyledTitleContainer = () => {
 
 export const StyledTitle: StyletronComponent<any> = styled('h4', {
 	margin: '0',
+	fontFamily: 'var(--epods--font-secondary-semibold)',
 });
 
 export const StyledRightSection: StyletronComponent<any> = styled('div', {
