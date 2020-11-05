@@ -41,6 +41,7 @@ export default {
 				// of a module in node_modules
 				'../../node_modules/primereact/datatable.js': ['DataTable'],
 				'../../node_modules/primereact/column.js': ['Column'],
+				'../../node_modules/primereact/fileupload.js': ['FileUpload'],
 				'../../node_modules/react-is/index.js': ['isValidElementType'],
 				'../../node_modules/prop-types/index.js': [
 					'array',

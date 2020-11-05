@@ -46,6 +46,7 @@ export default {
 				'../../node_modules/primereact/row.js': ['Row'],
 				'../../node_modules/primereact/treetable.js': ['TreeTable'],
 				'../../node_modules/primereact/datatable.js': ['DataTable'],
+				'../../node_modules/primereact/fileupload.js': ['FileUpload'],
 				'../../node_modules/primereact/contextmenu.js': ['ContextMenu'],
 				'../../node_modules/react-is/index.js': ['isValidElementType'],
 				'../../node_modules/prop-types/index.js': [

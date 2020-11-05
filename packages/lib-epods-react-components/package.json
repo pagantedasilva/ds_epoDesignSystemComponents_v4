@@ -61,7 +61,7 @@
 		"baseui": "9.95.1",
 		"classnames": "^2.2.6",
 		"primeicons": "^4.0.0",
-		"primereact": "^5.0.0-rc.1",
+		"primereact": "^5.0.1",
 		"react-contextmenu": "2.14.0",
 		"react-children-utilities": "^2.0.13",
 		"react-transition-group": "^4.4.1",
