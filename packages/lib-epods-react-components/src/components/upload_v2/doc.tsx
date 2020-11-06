@@ -11,8 +11,6 @@ type PropsType = ISmartProps & withPermissionsProps;
 export class DocUpload extends Component<IPropTypes, ISmartState> {
 	static defaultProps = {
 		id: null,
-		// value: null,
-		// header: null,
 	};
 
 	render() {
