@@ -9,6 +9,13 @@ const users = [
 	{ email: 'jh@email.com', tlf: '678846475', last: 'Gray', first: 'Jhon' },
 	{ email: 'pr@email.com', tlf: '655546475', last: 'Cranch', first: 'Peter' },
 ];
+const dataTable = [
+	{ app: 'management', language: 'cobol', month: 'january', task: 't1' },
+	{ app: 'insurance', language: 'perl', month: 'february', task: 't2' },
+	{ app: 'management', language: 'java', month: 'january', task: 't3' },
+	{ app: 'insurance', language: 'cobol', month: 'july', task: 't2' },
+];
+
 
 const displaySelection = (data: any) => {
 	if (!data || data.length === 0) {
@@ -24,7 +31,7 @@ const displaySelection = (data: any) => {
 		return (
 			<div className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center">
 				<div>
-					Selected {data.length} of {users.length} users
+					Selected {data.length} of {dataTable.length} task
 				</div>
 				<div>
 					<Button theme="secondary" iconBefore="settings"></Button>
@@ -64,8 +71,8 @@ const SearchNavigation = () => {
 							preset={'select'}
 							placeHolder="App type..."
 							options={[
-								{ label: 'Management', id: 'app1' },
-								{ label: 'Insurance', id: 'app2' },
+								{ label: 'Management', id: 'management' },
+								{ label: 'Insurance', id: 'insurance' },
 							]}
 							value={app}
 							onChange={({ value }: any) => setApp(value[0])}
@@ -99,8 +106,8 @@ const SearchNavigation = () => {
 						<Dropdown
 							preset={'select'}
 							options={[
-								{ label: 'January', id: 'ja' },
-								{ label: 'February', id: 'feb' },
+								{ label: 'January', id: 'january' },
+								{ label: 'February', id: 'february' },
 								{ label: 'July', id: 'july' },
 							]}
 							value={month}
@@ -125,16 +132,16 @@ const SearchNavigation = () => {
 			</DropdownPanel>
 			<div>
 				<DataTable
-					value={users}
+					value={dataTable}
 					header={displaySelection(usersSelected)}
 					selection={usersSelected}
 					onSelectionChange={(e: any) => setUsers(e.value)}
 				>
 					<Column selectionMode="multiple" style={{ width: '3em' }} />
-					<Column field="first" header="First name" />
-					<Column field="last" header="Last name" />
-					<Column field="email" header="email" />
-					<Column field="tlf" header="Telephone" />
+					<Column field="app" header="App"/>
+					<Column field="language" header="Language" />
+					<Column field="month" header="Month" />
+					<Column field="task" header="Task" />
 				</DataTable>
 			</div>
 		</div>
