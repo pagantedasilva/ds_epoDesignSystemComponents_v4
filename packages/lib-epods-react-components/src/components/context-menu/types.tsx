@@ -1,5 +1,4 @@
 import { StandardEngine } from 'styletron-react';
-// import { MenuItemProps, ConnectMenuProps, ContextMenuTriggerProps, SubMenuProps } from 'react-contextmenu';
 
 export interface IOpenInterface {
 	[index: string]: any;
@@ -104,8 +103,6 @@ export interface ISharedOwnProps {
 		| 'ml-n-l'
 		| 'ml-n-xl';
 }
-
-// type ISharedExternalProps = MenuItemProps & ConnectMenuProps & ContextMenuTriggerProps & SubMenuProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps; //& ISharedExternalProps;
 
