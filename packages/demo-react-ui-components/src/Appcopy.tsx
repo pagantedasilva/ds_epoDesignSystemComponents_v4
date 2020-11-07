@@ -1,9 +1,8 @@
 import React from 'react';
 import '@epo/css-framework-alpha/lib/index.min.css';
-import { Link } from '../../lib-epods-react-components/src/components/link';
-import { Header } from '../../lib-epods-react-components/src/components/header';
 
 import Main from './Main';
+import { Header, Link } from '@epo/epods-react-components-alpha';
 export const actions = [
 	{
 		icon: 'search',
@@ -78,45 +77,43 @@ export const content = [
 const App = () => {
 	return (
 		// TODO: fix parser error
-		<>
-			<div className="epo-grid-fluid epo-flex-flow-column">
-				<div className="epo-row">
-					<Header
-						appName={'EPO Product'}
-						headerActions={actions}
-						isDrawer={true}
-						drawerTitle={'Management tools'}
-						drawerItems={users}
-						isOpenDrawer={false}
-						drawerItemSelected={'events'}
-						leftSection={<Link>Menu</Link>}
-						left2Section={<Link>Menu</Link>}
-						left3Section={<Link>Menu</Link>}
-						centerSection={<Link>Menu</Link>}
-						rightSection={<Link>Logout</Link>}
-					/>
-				</div>
-				<div className="epo-row epo-flex-grow">
-					<Main />
-				</div>
-				<div className="epo-row">
-					<Header
-						appName={'EPO Product'}
-						headerActions={actions}
-						isDrawer={true}
-						drawerTitle={'Management tools'}
-						drawerItems={users}
-						isOpenDrawer={false}
-						drawerItemSelected={'events'}
-						leftSection={<Link>Menu</Link>}
-						left2Section={<Link>Menu</Link>}
-						left3Section={<Link>Menu</Link>}
-						centerSection={<Link>Menu</Link>}
-						rightSection={<Link>Logout</Link>}
-					/>
-				</div>
+		<div className="epo-grid-fluid epo-flex-flow-column">
+			<div className="epo-row">
+				<Header
+					appName={'EPO Product'}
+					headerActions={actions}
+					isDrawer={true}
+					drawerTitle={'Management tools'}
+					drawerItems={users}
+					isOpenDrawer={false}
+					drawerItemSelected={'events'}
+					leftSection={<Link>Menu</Link>}
+					left2Section={<Link>Menu</Link>}
+					left3Section={<Link>Menu</Link>}
+					centerSection={<Link>Menu</Link>}
+					rightSection={<Link>Logout</Link>}
+				/>
 			</div>
-		</>
+			<div className="epo-row epo-flex-grow">
+				<Main />
+			</div>
+			<div className="epo-row">
+				<Header
+					appName={'EPO Product'}
+					headerActions={actions}
+					isDrawer={true}
+					drawerTitle={'Management tools'}
+					drawerItems={users}
+					isOpenDrawer={false}
+					drawerItemSelected={'events'}
+					leftSection={<Link>Menu</Link>}
+					left2Section={<Link>Menu</Link>}
+					left3Section={<Link>Menu</Link>}
+					centerSection={<Link>Menu</Link>}
+					rightSection={<Link>Logout</Link>}
+				/>
+			</div>
+		</div>
 	);
 };
 
