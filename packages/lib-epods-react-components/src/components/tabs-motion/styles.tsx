@@ -49,16 +49,29 @@ export const tabBorderStyles = (props: any, _$theme: any) => {
 		width: props?.orientation === 'vertical' ? '1px' : 'inherit',
 	};
 };
-export const tabListStyles = ({ arrows }: any, _$theme: any) => {
-	return {
-		marginBottom: '0px',
-		marginLeft: arrows ? '40px' : '0px',
-		marginRight: arrows ? '40px' : '0px',
-		overflow: 'hidden',
-		justifyContent: 'flex-start',
-		paddingBottom: '0px',
-		paddingRight: '0px',
-	};
+export const tabListStyles = ({ arrows, headerColor }: any, _$theme: any) => {
+	if (headerColor) {
+		return {
+			marginBottom: '0px',
+			marginLeft: arrows ? '40px' : '0px',
+			marginRight: arrows ? '40px' : '0px',
+			overflow: 'hidden',
+			justifyContent: 'flex-start',
+			paddingBottom: '0px',
+			paddingRight: '0px',
+			backgroundColor: 'var(--epods--color-secondary)',
+		};
+	} else {
+		return {
+			marginBottom: '0px',
+			marginLeft: arrows ? '40px' : '0px',
+			marginRight: arrows ? '40px' : '0px',
+			overflow: 'hidden',
+			justifyContent: 'flex-start',
+			paddingBottom: '0px',
+			paddingRight: '0px',
+		};
+	}
 };
 
 export const IconContainerF = (props: any, pos: string) => {

@@ -23,6 +23,7 @@ export interface ISharedOwnProps {
 	arrows?: boolean;
 	initTab?: number;
 	reverse?: boolean;
+	headerColor?: boolean;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'
