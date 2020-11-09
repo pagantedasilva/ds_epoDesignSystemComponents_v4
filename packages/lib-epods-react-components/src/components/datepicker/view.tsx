@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import { Datepicker, StatefulDatepicker } from 'baseui/datepicker';
-import { ThemeProvider, BaseProvider } from 'baseui';
+import { Datepicker } from 'baseui/datepicker';
+import { BaseProvider } from 'baseui';
 import { Theme } from '../../themes/epo/index';
 import { EpoInput } from '../input';
 import matching from './datepickerCore';
@@ -39,6 +39,7 @@ const View = (props: EpoType & IOpenInterface) => {
 	});
 
 	const DatepickerComponent = () => {
+		props.onChange && props.onChange({ date: value });
 		return (
 			<BaseProvider theme={Theme}>
 				<div className={props.spacing}>
@@ -47,7 +48,7 @@ const View = (props: EpoType & IOpenInterface) => {
 						formatString="dd.MM.yyyy"
 						mask="99.99.9999"
 						value={value}
-						onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+						onChange={props.onChange && (({ date }) => setValue(Array.isArray(date) ? date : [date]))}
 						overrides={{
 							Input: {
 								component: EpoInput,
