@@ -3,19 +3,12 @@ import { Badge, Button, Column, DataTable, Dialog, Dropdown, DropdownPanel, Inpu
 
 import '@epo/css-framework-alpha/lib/index.min.css';
 
-const users = [
-	{ email: 'mr@email.com', tlf: '685555475', last: 'Curtis', first: 'Mary' },
-	{ email: 'pol@email.com', tlf: '612896475', last: 'Stevens', first: 'Pol' },
-	{ email: 'jh@email.com', tlf: '678846475', last: 'Gray', first: 'Jhon' },
-	{ email: 'pr@email.com', tlf: '655546475', last: 'Cranch', first: 'Peter' },
-];
 const dataTable = [
-	{ app: 'management', language: 'cobol', month: 'january', task: 't1' },
-	{ app: 'insurance', language: 'perl', month: 'february', task: 't2' },
-	{ app: 'management', language: 'java', month: 'january', task: 't3' },
-	{ app: 'insurance', language: 'cobol', month: 'july', task: 't2' },
+	{ app: 'Management', language: 'Cobol', month: 'January', task: 'Task1' },
+	{ app: 'Insurance', language: 'Perl', month: 'February', task: 'Task2' },
+	{ app: 'Management', language: 'Java', month: 'January', task: 'Task3' },
+	{ app: 'Insurance', language: 'Cobol', month: 'July', task: 'Task2' },
 ];
-
 
 const displaySelection = (data: any) => {
 	if (!data || data.length === 0) {
@@ -48,7 +41,13 @@ const SearchNavigation = () => {
 	const [task, setTask] = useState<any>([]);
 	const [isExpanded, setExpanded] = useState(true);
 	const [usersSelected, setUsers] = useState([]);
+	const [filters, setFilters] = useState<any>([]);
+	const [lastFilter, setLastFilter] = useState<any>('');
 
+	const handleClear = () => {
+		setFilters([]);
+		setLastFilter('');
+	};
 	return (
 		<div>
 			<div className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center">
@@ -61,7 +60,7 @@ const SearchNavigation = () => {
 						iconBefore="filter_list"
 						onClick={() => setExpanded(!isExpanded)}
 					></Button>
-					<Badge color="green">5</Badge>
+					<Badge color="green">{filters.length}</Badge>
 				</div>
 			</div>
 			<DropdownPanel expanded={isExpanded} title="Panel 1 and 2">
@@ -75,19 +74,15 @@ const SearchNavigation = () => {
 								{ label: 'Insurance', id: 'insurance' },
 							]}
 							value={app}
-							onChange={({ value }: any) => setApp(value[0])}
-						/>
-					</div>
-					<div style={{ width: '200px', padding: '10px' }}>
-						<Dropdown
-							preset={'select'}
-							options={[
-								{ label: 'Task 1', id: 't1' },
-								{ label: 'Task 2', id: 't2' },
-								{ label: 'Task 3', id: 't3' },
-							]}
-							value={task}
-							onChange={({ value }: any) => setTask(value[0])}
+							onChange={({ value }: any) => {
+								let exist = false;
+								filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
+								if (!exist) {
+									setApp((app: any) => [...app, value[0]]);
+									setFilters((filters: any) => [...filters, value[0]]);
+									setLastFilter(value[0].label);
+								}
+							}}
 						/>
 					</div>
 					<div style={{ width: '200px', padding: '10px' }}>
@@ -99,7 +94,15 @@ const SearchNavigation = () => {
 								{ label: 'Java', id: 'java' },
 							]}
 							value={language}
-							onChange={({ value }: any) => setLanguage(value[0])}
+							onChange={({ value }: any) => {
+								let exist = false;
+								filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
+								if (!exist) {
+									setLanguage((language: any) => [...language, value[0]]);
+									setFilters((filters: any) => [...filters, value[0]]);
+									setLastFilter(value[0].label);
+								}
+							}}
 						/>
 					</div>
 					<div style={{ width: '200px', padding: '10px' }}>
@@ -111,22 +114,54 @@ const SearchNavigation = () => {
 								{ label: 'July', id: 'july' },
 							]}
 							value={month}
-							onChange={({ value }: any) => setMonth(value[0])}
+							onChange={({ value }: any) => {
+								let exist = false;
+								filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
+								if (!exist) {
+									setMonth((month: any) => [...month, value[0]]);
+									setFilters((filters: any) => [...filters, value[0]]);
+									setLastFilter(value[0].label);
+								}
+							}}
+						/>
+					</div>
+					<div style={{ width: '200px', padding: '10px' }}>
+						<Dropdown
+							preset={'select'}
+							options={[
+								{ label: 'Task 1', id: 't1' },
+								{ label: 'Task 2', id: 't2' },
+								{ label: 'Task 3', id: 't3' },
+							]}
+							value={task}
+							onChange={({ value }: any) => {
+								let exist = false;
+								filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
+								if (!exist) {
+									setTask((task: any) => [...task, value[0]]);
+									setFilters((filters: any) => [...filters, value[0]]);
+									setLastFilter(value[0].label);
+								}
+							}}
 						/>
 					</div>
 				</div>
-				<hr />	
+				<hr />
 				<div className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center">
 					<div
 						className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center"
 						style={{ padding: '10px' }}
 					>
-						<Tag variant="solid" kind="positive">
-							Cobol
-						</Tag>
+						{filters.map((item: any) => (
+							<Tag key={item.id} variant="solid" kind="positive">
+								{item.label}
+							</Tag>
+						))}
 					</div>
 					<div>
-						<Button theme="primary">All filters</Button>
+						<Button theme="secondary" onClick={handleClear}>
+							Clear
+						</Button>
 					</div>
 				</div>
 			</DropdownPanel>
@@ -135,10 +170,11 @@ const SearchNavigation = () => {
 					value={dataTable}
 					header={displaySelection(usersSelected)}
 					selection={usersSelected}
+					globalFilter={lastFilter}
 					onSelectionChange={(e: any) => setUsers(e.value)}
 				>
 					<Column selectionMode="multiple" style={{ width: '3em' }} />
-					<Column field="app" header="App"/>
+					<Column field="app" header="App" />
 					<Column field="language" header="Language" />
 					<Column field="month" header="Month" />
 					<Column field="task" header="Task" />
