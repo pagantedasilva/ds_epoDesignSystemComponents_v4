@@ -34,6 +34,7 @@ const View = (props: EpoType & IOpenInterface) => {
 							<LinkBW
 								key={1} // TODO: is it really neccessary?
 								href={props.url}
+								target={props.target}
 								$style={linkBaseStyleDisabled}
 								id={props.id}
 								tabIndex={0}
@@ -55,6 +56,7 @@ const View = (props: EpoType & IOpenInterface) => {
 								<LinkBW
 									key={25}
 									href={props.url}
+									target={props.target}
 									$style={linkBaseStyleDisabled}
 									id={props.id}
 									tabIndex={0}
@@ -89,6 +91,7 @@ const View = (props: EpoType & IOpenInterface) => {
 							<LinkBW
 								key={1}
 								href={props.url}
+								target={props.target}
 								$style={props.for === 'sideBar' ? linkSideBarStyle(props.collapsed) : linkBaseStyle}
 								id={props.id}
 								tabIndex={0}
@@ -129,6 +132,7 @@ const View = (props: EpoType & IOpenInterface) => {
 								<LinkBW
 									key={25}
 									href={props.url}
+									target={props.target}
 									$style={props.for === 'sideBar' ? linkSideBarStyle(props.collapsed) : linkBaseStyle}
 									id={props.id}
 									tabIndex={0}
