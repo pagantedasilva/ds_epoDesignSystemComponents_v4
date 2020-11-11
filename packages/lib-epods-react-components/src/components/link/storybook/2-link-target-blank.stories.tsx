@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/tabindex-no-positive */
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
@@ -35,6 +36,7 @@ storiesOf('Doc|Navigation', module)
 		<StyletronProvider value={engine}>
 			<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 				<Link url="#" label="Link text" allowed={true} target="_blank" />
+				<Link url="#" label="Link text" allowed={true} tabIndex={'2'} />
 			</div>
 		</StyletronProvider>
 	));

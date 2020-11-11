@@ -50,27 +50,19 @@ export const tabBorderStyles = (props: any, _$theme: any) => {
 	};
 };
 export const tabListStyles = ({ arrows, headerColor }: any, _$theme: any) => {
+	const base = {
+		marginBottom: '0px',
+		marginLeft: arrows ? '40px' : '0px',
+		marginRight: arrows ? '40px' : '0px',
+		overflow: 'hidden',
+		justifyContent: 'flex-start',
+		paddingBottom: '0px',
+		paddingRight: '0px',
+	};
 	if (headerColor) {
-		return {
-			marginBottom: '0px',
-			marginLeft: arrows ? '40px' : '0px',
-			marginRight: arrows ? '40px' : '0px',
-			overflow: 'hidden',
-			justifyContent: 'flex-start',
-			paddingBottom: '0px',
-			paddingRight: '0px',
-			backgroundColor: 'var(--epods--color-secondary)',
-		};
+		return { ...base, backgroundColor: 'var(--epods--color-secondary)' };
 	} else {
-		return {
-			marginBottom: '0px',
-			marginLeft: arrows ? '40px' : '0px',
-			marginRight: arrows ? '40px' : '0px',
-			overflow: 'hidden',
-			justifyContent: 'flex-start',
-			paddingBottom: '0px',
-			paddingRight: '0px',
-		};
+		return base;
 	}
 };
 
