@@ -32,6 +32,7 @@ export interface ISharedOwnProps {
 	bold?: boolean;
 	//REVIEW: type for var colors
 	iconColor?: string;
+	target?: string;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

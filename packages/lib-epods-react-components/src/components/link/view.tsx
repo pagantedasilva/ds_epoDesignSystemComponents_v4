@@ -35,10 +35,9 @@ const View = (props: EpoType & IOpenInterface) => {
 								key={1} // TODO: is it really neccessary?
 								href={props.url}
 								$style={linkBaseStyleDisabled}
-								id={props.id}
 								tabIndex={0}
-								onClick={props.onClick}
 								title={props.title || props.label || ''}
+								{...props}
 							>
 								{props.iconBefore && <Icon for={props.for} icon={props.iconBefore} color={iconColor} />}
 								{props.label ? props.label : props.children}
@@ -53,13 +52,12 @@ const View = (props: EpoType & IOpenInterface) => {
 						) : (
 							<Tooltip key={2} {...props.tooltip}>
 								<LinkBW
-									key={25}
 									href={props.url}
 									$style={linkBaseStyleDisabled}
-									id={props.id}
+									key={25}
 									tabIndex={0}
-									onClick={props.onClick}
 									title={props.title || props.label || ''}
+									{...props}
 								>
 									{props.iconBefore && (
 										<Icon
@@ -90,10 +88,9 @@ const View = (props: EpoType & IOpenInterface) => {
 								key={1}
 								href={props.url}
 								$style={props.for === 'sideBar' ? linkSideBarStyle(props.collapsed) : linkBaseStyle}
-								id={props.id}
 								tabIndex={0}
-								onClick={props.onClick}
 								title={props.title || props.label || ''}
+								{...props}
 							>
 								<div
 									style={
@@ -130,10 +127,9 @@ const View = (props: EpoType & IOpenInterface) => {
 									key={25}
 									href={props.url}
 									$style={props.for === 'sideBar' ? linkSideBarStyle(props.collapsed) : linkBaseStyle}
-									id={props.id}
 									tabIndex={0}
-									onClick={props.onClick}
 									title={props.title || props.label || ''}
+									{...props}
 								>
 									<div
 										style={

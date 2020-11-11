@@ -2,7 +2,7 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Datepicker as EpoDatepicker, Icon } from '../../..';
-import { boolean, number } from '@storybook/addon-knobs';
+import { boolean, number, object } from '@storybook/addon-knobs';
 import { engine } from './0-datePicker-info.stories';
 
 export default {
@@ -19,6 +19,7 @@ storiesOf('Playground|Form/DatePicker', module).add('Date Picker Playground', ()
 				clearable={boolean('clearable', true)}
 				range={boolean('range', true)}
 				disabled={boolean('disabled', false)}
+				value={object('value', [new Date('1996-05-18'), new Date('1996-06-18')])}
 			></EpoDatepicker>
 		</div>
 	</StyletronProvider>

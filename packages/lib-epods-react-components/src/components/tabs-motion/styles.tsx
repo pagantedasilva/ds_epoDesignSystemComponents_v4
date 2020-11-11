@@ -49,8 +49,8 @@ export const tabBorderStyles = (props: any, _$theme: any) => {
 		width: props?.orientation === 'vertical' ? '1px' : 'inherit',
 	};
 };
-export const tabListStyles = ({ arrows }: any, _$theme: any) => {
-	return {
+export const tabListStyles = ({ arrows, headerColor }: any, _$theme: any) => {
+	const base = {
 		marginBottom: '0px',
 		marginLeft: arrows ? '40px' : '0px',
 		marginRight: arrows ? '40px' : '0px',
@@ -59,6 +59,11 @@ export const tabListStyles = ({ arrows }: any, _$theme: any) => {
 		paddingBottom: '0px',
 		paddingRight: '0px',
 	};
+	if (headerColor) {
+		return { ...base, backgroundColor: 'var(--epods--color-secondary)' };
+	} else {
+		return base;
+	}
 };
 
 export const IconContainerF = (props: any, pos: string) => {
