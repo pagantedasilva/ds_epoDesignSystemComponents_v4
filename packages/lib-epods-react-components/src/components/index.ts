@@ -52,6 +52,7 @@ export * from './tree-view/index';
 export * from './context-menu/index';
 export * from './popover/index';
 export * from './toolbar/index';
+export * from './upload_v2/index';
 
 export { Column } from 'primereact/column';
 export { ColumnGroup } from 'primereact/columngroup';

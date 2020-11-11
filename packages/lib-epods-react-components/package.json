@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-alpha",
-	"version": "0.2.23",
+	"version": "0.2.24",
 	"description": "EPO Design System - React UI components library",
 	"author": "Maximiliano Tomasello <maximiliano.tomasello@everis.com>",
 	"homepage": "",
@@ -61,8 +61,8 @@
 		"baseui": "9.95.1",
 		"classnames": "^2.2.6",
 		"primeicons": "^4.0.0",
-		"primereact": "^5.0.0-rc.1",
 		"react-contextmenu": "2.11.0",
+		"primereact": "^5.0.1",
 		"react-children-utilities": "^2.0.13",
 		"react-transition-group": "^4.4.1",
 		"styletron-engine-atomic": "^1.4.3",

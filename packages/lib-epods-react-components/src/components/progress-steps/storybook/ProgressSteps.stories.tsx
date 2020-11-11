@@ -2,9 +2,8 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { ProgressSteps, NumberedSteps } from './StepsExample';
-import { Client as Styletron } from 'styletron-engine-atomic';
 import { DocProgressSteps, DocStep } from '../doc';
-export const engine = new Styletron({ prefix: 'epo-psteps-' });
+import { engine } from './ProgressSteps_base.stories';
 
 export default {
 	title: 'ProgressSteps',
@@ -73,9 +72,3 @@ storiesOf('Doc|Navigation', module)
 			<ProgressSteps />
 		</StyletronProvider>
 	));
-
-storiesOf('Navigation/ProgressSteps', module).add('Numbered Progress Steps', () => (
-	<StyletronProvider value={engine}>
-		<NumberedSteps />
-	</StyletronProvider>
-));

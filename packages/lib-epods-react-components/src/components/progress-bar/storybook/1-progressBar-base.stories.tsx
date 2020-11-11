@@ -10,21 +10,7 @@ export default {
 	title: 'ProgressBar',
 };
 
-storiesOf('Doc|Information', module)
-	.addParameters({
-		info: {
-			disable: false,
-			propTables: [DocProgressBar],
-			inline: true,
-			source: false,
-			text: `
-		export const Demo = () => {
-			return (
-				<ProgressBar value={40} />
-			);
-		};`,
-		},
-	})
+storiesOf('Information/ProgressBar', module)
 	.add('ProgressBar', () => (
 		<StyletronProvider value={engine}>
 			<ProgressBar value={40} />

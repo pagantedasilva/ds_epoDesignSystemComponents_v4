@@ -31,10 +31,5 @@ storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion customizable slot',
 			<Tab title="004">Content 4</Tab>
 			<Tab title="005">Content 5</Tab>
 		</Tabs>
-		<br />
-		<br />
-		<br />
-		<h2>Props:</h2>
-		&lt;Tabs&gt; &lt;Tab artwork=ReactNodeTag /&gt; &lt;/Tabs&gt;
 	</StyletronProvider>
 ));

@@ -34,10 +34,5 @@ storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion arrows', () => (
 				<Tab title="018">Content 18</Tab>
 			</Tabs>
 		</div>
-		<br />
-		<br />
-		<br />
-		<h2>Props:</h2>
-		&lt;Tabs arrows=true /&gt;
 	</StyletronProvider>
 ));

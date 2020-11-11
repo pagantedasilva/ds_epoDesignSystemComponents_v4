@@ -45,7 +45,6 @@ storiesOf('Navigation/Tabs Motion', module)
 	.add('Tabs Motion JSON', () => (
 		<StyletronProvider value={engine}>
 			<Tabs
-				headerColor
 				items={[
 					{
 						content: 'Content Tab Link 000',
