@@ -10,6 +10,6 @@ export default {
 
 storiesOf('Form/DatePicker', module).add('Date Picker Base', () => (
 	<StyletronProvider value={engine}>
-		<EpoDatepicker onChange={() => alert('onChange')}></EpoDatepicker>
+		<EpoDatepicker></EpoDatepicker>
 	</StyletronProvider>
 ));

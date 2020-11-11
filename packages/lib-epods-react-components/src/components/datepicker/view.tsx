@@ -20,8 +20,8 @@ import './styles.scss';
 
 type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType & IOpenInterface) => {
-	const [value, setValue] = React.useState([new Date()]);
-	const { overrides, ...rest } = props;
+	const [value, setValue] = React.useState(props.value);
+	const { overrides, range, ...rest } = props;
 
 	const newProps = matching(rest);
 
@@ -46,16 +46,17 @@ const View = (props: EpoType & IOpenInterface) => {
 					<Datepicker
 						{...props}
 						formatString="dd.MM.yyyy"
-						mask="99.99.9999"
+						mask={range ? '99.99.9999 - 99.99.9999' : '99.99.9999'}
+						range={range}
 						value={value}
-						onChange={props.onChange && (({ date }) => setValue(Array.isArray(date) ? date : [date]))}
+						onChange={props.onChange || (({ date }) => setValue(Array.isArray(date) ? date : [date]))}
 						overrides={{
 							Input: {
 								component: EpoInput,
 								props: {
 									...dataProps,
 									...dataAria,
-									placeholder: 'dd.mm.yyyy',
+									placeholder: range ? 'dd.mm.yyyy - dd.mm.yyyy' : 'dd.mm.yyyy',
 									tabindex: props.tabindex || 0,
 								},
 							},
