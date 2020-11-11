@@ -9,7 +9,7 @@ import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu } from 'react-contex
 export const ContextMenuView = (props: any) => {
 	return (
 		<BaseProvider theme={Theme}>
-			<ContextMenu {...props}>{props.children}</ContextMenu>
+			<ContextMenu {...props} />
 		</BaseProvider>
 	);
 };
@@ -17,23 +17,10 @@ export const ContextMenuView = (props: any) => {
 export const ContextMenuTriggerView = (props: any) => {
 	return (
 		<BaseProvider theme={Theme}>
-			<ContextMenuTrigger {...props}>{props.children}</ContextMenuTrigger>
+			<ContextMenuTrigger {...props} />
 		</BaseProvider>
 	);
 };
+export const MenuItemView: any = MenuItem;
 
-export const MenuItemView = (props: any) => {
-	return (
-		<BaseProvider theme={Theme}>
-			<MenuItem {...props}>{props.children}</MenuItem>
-		</BaseProvider>
-	);
-};
-
-export const SubMenuView = (props: any) => {
-	return (
-		<BaseProvider theme={Theme}>
-			<SubMenu {...props}>{props.children}</SubMenu>
-		</BaseProvider>
-	);
-};
+export const SubMenuView: any = SubMenu;
