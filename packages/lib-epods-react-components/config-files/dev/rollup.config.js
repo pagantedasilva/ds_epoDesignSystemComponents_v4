@@ -9,7 +9,7 @@ const commonJs = require('rollup-plugin-commonjs');
 const copy = require('rollup-plugin-copy');
 const pkg = require('../../package.json');
 
-const distFolder = 'lib/';
+const distFolder = 'lib';
 
 export default {
 	input: 'src/index.ts',
@@ -68,7 +68,7 @@ export default {
 			objectHashIgnoreUnknownHack: true,
 		}),
 		copy({
-			targets: [{ src: 'src/themes/epo/assets', dest: 'lib' }],
+			targets: [{ src: 'src/themes/epo/assets/', dest: distFolder }],
 			hook: 'writeBundle',
 		}),
 		resolveTypescriptPaths(),
@@ -88,11 +88,11 @@ export default {
 		}),
 	],
 	output: [
-		{
-			name: pkg.name,
-			file: pkg.main,
-			format: 'umd',
-		},
+		// {
+		// 	name: pkg.name,
+		// 	file: pkg.main,
+		// 	format: 'umd',
+		// },
 		{
 			file: pkg.module,
 			format: 'es',
