@@ -2,9 +2,8 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { ProgressBar } from '../../..';
-import { Client as Styletron } from 'styletron-engine-atomic';
 import { DocProgressBar } from '../doc';
-export const engine = new Styletron({ prefix: 'epo-pbar-' });
+import { engine } from './1-progressBar-base.stories';
 
 export default {
 	title: 'ProgressBar',

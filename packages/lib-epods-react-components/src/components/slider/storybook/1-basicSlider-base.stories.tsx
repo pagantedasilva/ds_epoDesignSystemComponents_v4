@@ -11,26 +11,7 @@ export default {
 	title: 'Slider',
 	decorators: [withKnobs],
 };
-storiesOf('Doc|Form', module)
-	.addParameters({
-		info: {
-			disable: false,
-			propTables: [DocSlider],
-			inline: true,
-			source: false,
-			text: `
-		export const Demo = () => {
-			const [value, setValue] = React.useState([30]);
-			return (
-				<Slider
-					min={0} max={100}
-					value={value}
-					onChange={({ value }) => value && setValue(value)}
-				/>
-			);
-		};`,
-		},
-	})
+storiesOf('Form/Slider', module)
 	.add('Slider', () => {
 		return (
 			<StyletronProvider value={engine}>

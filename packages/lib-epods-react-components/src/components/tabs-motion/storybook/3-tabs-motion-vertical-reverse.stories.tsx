@@ -18,10 +18,5 @@ storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion vertical reverse', 
 			<Tab title="003">Content 3</Tab>
 			<Tab title="004">Content 4</Tab>
 		</Tabs>
-		<br />
-		<br />
-		<br />
-		<h2>Props:</h2>
-		&lt;Tabs orientation=vertical /&gt;
 	</StyletronProvider>
 ));
