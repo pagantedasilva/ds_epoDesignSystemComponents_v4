@@ -59,7 +59,7 @@ export default {
 			objectHashIgnoreUnknownHack: true,
 		}),
 		copy({
-			targets: [{ src: 'src/themes/epo/assets', dest: 'lib/assets' }],
+			targets: [{ src: 'src/themes/epo/assets/', dest: 'lib/' }],
 			hook: 'writeBundle',
 		}),
 		resolveTypescriptPaths(),
@@ -74,16 +74,16 @@ export default {
 		}),
 	],
 	output: [
-		{
-			name: pkg.name,
-			file: pkg.main,
-			format: 'umd',
-			globals: {
-				react: 'React',
-				'react-dom': 'ReactDOM',
-				'prop-types': 'PropTypes',
-			},
-		},
+		// {
+		// 	name: pkg.name,
+		// 	file: pkg.main,
+		// 	format: 'umd',
+		// 	globals: {
+		// 		react: 'React',
+		// 		'react-dom': 'ReactDOM',
+		// 		'prop-types': 'PropTypes',
+		// 	},
+		// },
 		{
 			file: pkg.module,
 			format: 'es',

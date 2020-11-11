@@ -38,10 +38,18 @@ storiesOf('Playground|Overlays/Drawer', module)
 						full: 'full',
 						auto: 'auto',
 					},
-					'left',
+					'auto',
 				)}
 			>
-				<p>Content</p>
+				<div style={{width: select(
+					'sizeContent',
+					{
+						'100': '100px',
+						'200': '200px',
+						'600': '600px',
+					},
+					'100',
+				)}}>Content</div>
 			</Drawer>
 		</StyletronProvider>
 	));
