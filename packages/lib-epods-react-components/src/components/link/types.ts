@@ -25,7 +25,7 @@ export interface ISharedOwnProps {
 	onClick?: (e: Event, children?: ReactNode) => void;
 	id?: string;
 	name?: string;
-	for?: string;
+	htmlFor?: string;
 	collapsed?: boolean;
 	navLink?: INavLink;
 	removeUnderline?: boolean;

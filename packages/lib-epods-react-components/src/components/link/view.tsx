@@ -20,7 +20,17 @@ type EpoType = IDummyProps & withPermissionsProps;
 // TODO: Review all component conditions and boilerplate code.
 
 const View = (props: EpoType & IOpenInterface) => {
-	const { allowed, iconColor = 'var(--epods--color-brand-blue)', iconBefore, iconAfter, ...rest } = props;
+	const {
+		allowed,
+		iconColor = 'var(--epods--color-brand-blue)',
+		iconBefore,
+		iconAfter,
+		displayMode,
+		collapsed,
+		bold,
+		htmlFor,
+		...rest
+	} = props;
 	const LinkComponent = () => {
 		if (allowed === false) {
 			return (
@@ -39,7 +49,7 @@ const View = (props: EpoType & IOpenInterface) => {
 								title={props.title || props.label || ''}
 								{...rest}
 							>
-								{iconBefore && <Icon for={props.for} icon={iconBefore} color={iconColor} />}
+								{iconBefore && <Icon for={htmlFor} icon={iconBefore} color={iconColor} />}
 								{props.label ? props.label : props.children}
 								{iconAfter && <Icon icon={iconAfter} color={iconColor} />}
 							</LinkBW>
@@ -60,11 +70,7 @@ const View = (props: EpoType & IOpenInterface) => {
 									{...rest}
 								>
 									{iconBefore && (
-										<Icon
-											for={props.for}
-											icon={iconBefore}
-											color="var(--epods--color-brand-blue)"
-										/>
+										<Icon for={htmlFor} icon={iconBefore} color="var(--epods--color-brand-blue)" />
 									)}
 									{props.label ? props.label : props.children}
 									{iconAfter && <Icon icon={iconAfter} color="var(--epods--color-brand-blue)" />}
@@ -85,27 +91,25 @@ const View = (props: EpoType & IOpenInterface) => {
 							<LinkBW
 								key={props.key || 1}
 								href={props.url}
-								$style={props.for === 'sideBar' ? linkSideBarStyle(props.collapsed) : linkBaseStyle}
+								$style={htmlFor === 'sideBar' ? linkSideBarStyle(collapsed) : linkBaseStyle}
 								tabIndex={props.tabIndex || 0}
 								title={props.title || props.label || ''}
 								{...rest}
 							>
 								<div
 									style={
-										props.for === 'sideBar' && props.collapsed
-											? containerLinkSidebarExpanded()
-											: undefined
+										htmlFor === 'sideBar' && collapsed ? containerLinkSidebarExpanded() : undefined
 									}
 								>
 									{iconBefore && (
 										<Icon
-											for={props.for}
-											size={props.for === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : null}
+											for={htmlFor}
+											size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : null}
 											icon={iconBefore}
 											color={iconColor}
 										/>
 									)}
-									<div style={props.for === 'sideBar' ? labelLinkSidebar() : undefined}>
+									<div style={htmlFor === 'sideBar' ? labelLinkSidebar() : undefined}>
 										{props.label ? props.label : props.children}
 									</div>
 									{iconAfter && <Icon icon={iconAfter} color="var(--epods--color-brand-blue)" />}
@@ -122,29 +126,27 @@ const View = (props: EpoType & IOpenInterface) => {
 								<LinkBW
 									key={props.key || 25}
 									href={props.url}
-									$style={props.for === 'sideBar' ? linkSideBarStyle(props.collapsed) : linkBaseStyle}
+									$style={htmlFor === 'sideBar' ? linkSideBarStyle(collapsed) : linkBaseStyle}
 									tabIndex={props.tabIndex || 0}
 									title={props.title || props.label || ''}
 									{...rest}
 								>
 									<div
 										style={
-											props.for === 'sideBar' && props.collapsed
+											htmlFor === 'sideBar' && collapsed
 												? containerLinkSidebarExpanded()
 												: undefined
 										}
 									>
 										{iconBefore && (
 											<Icon
-												for={props.for}
-												size={
-													props.for === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : null
-												}
+												for={htmlFor}
+												size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : null}
 												icon={iconBefore}
 												color={iconColor}
 											/>
 										)}
-										<div style={props.for === 'sideBar' ? labelLinkSidebar() : undefined}>
+										<div style={htmlFor === 'sideBar' ? labelLinkSidebar() : undefined}>
 											{props.label ? props.label : props.children}
 										</div>
 										{iconAfter && <Icon icon={iconAfter} color="var(--epods--color-brand-blue)" />}
@@ -160,12 +162,12 @@ const View = (props: EpoType & IOpenInterface) => {
 	return (
 		<>
 			{props.engine ? (
-				allowed === false && props.displayMode === 1 ? null : (
+				allowed === false && displayMode === 1 ? null : (
 					<StyletronProvider value={props.engine}>
 						<LinkComponent />
 					</StyletronProvider>
 				)
-			) : allowed === false && props.displayMode === 1 ? null : (
+			) : allowed === false && displayMode === 1 ? null : (
 				<LinkComponent />
 			)}
 		</>
