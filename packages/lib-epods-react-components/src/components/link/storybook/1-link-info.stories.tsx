@@ -33,6 +33,6 @@ storiesOf('Doc|Navigation', module)
 	})
 	.add('Link', () => (
 		<StyletronProvider value={engine}>
-				<Link url={'#'} label={'Link text'} />
+			<Link url={'#'} label={'Link text'} iconBefore="search" iconAfter="warning" iconColor="blue" />
 		</StyletronProvider>
 	));
