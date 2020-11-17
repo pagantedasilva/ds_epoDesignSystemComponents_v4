@@ -238,6 +238,11 @@ button,
 	-webkit-appearance: button;
 }
 
+button::-moz-focus-inner {
+	outline-width: 2px;
+	outline-style: solid !important; // TODO: important because of firefox
+}
+
 button:not(:disabled),
 [type='button']:not(:disabled),
 [type='reset']:not(:disabled),
@@ -245,9 +250,9 @@ button:not(:disabled),
 	cursor: pointer;
 }
 
-button:focus, button::-moz-focus-inner {
-  outline-width: 2px; 
-  outline-style: solid !important; // TODO: important because of firefox
+button:focus {
+	outline-width: 2px;
+	outline-style: solid !important; // TODO: important because of firefox
 }
 
 ::-moz-focus-inner {

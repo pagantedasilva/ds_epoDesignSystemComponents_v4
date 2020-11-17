@@ -1,7 +1,7 @@
 import React from 'react';
 import { createTheme, lightThemePrimitives } from 'baseui';
-import { EpoIcon } from 'components/icon';
-import { IIconSVG } from 'components/icon/types';
+import { EpoIcon } from '../../components/icon'
+import { IIconSVG } from '../../components/icon/types';
 
 /** REVIEW: render needed because icon tag cannot be overrided using theme **/
 export const CloseIcon = (props: IIconSVG) => {
