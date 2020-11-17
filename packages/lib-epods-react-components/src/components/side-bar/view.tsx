@@ -73,7 +73,7 @@ export const View = (props: EpoType) => {
 							>
 								<Link
 									bold
-									for="sideBar"
+									htmlFor="sideBar"
 									collapsed={collapsed}
 									iconBefore={item.icon}
 									label={!collapsed ? '' : item.label}
@@ -107,7 +107,7 @@ export const View = (props: EpoType) => {
 						onMouseLeave={() => setHover({ status: false, item: item.name })}
 					>
 						<Link
-							for="sideBar"
+							htmlFor="sideBar"
 							collapsed={collapsed}
 							iconBefore={item.icon}
 							label={!collapsed ? '' : item.label}
@@ -162,7 +162,7 @@ export const View = (props: EpoType) => {
 								onMouseLeave={() => setHoverCollapsed(false)}
 							>
 								<Link
-									for="sideBar"
+									htmlFor="sideBar"
 									collapsed={collapsed}
 									iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
 									label={!collapsed ? '' : 'Collapse'}
