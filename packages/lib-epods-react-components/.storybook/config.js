@@ -5,7 +5,7 @@ import { withA11y } from '@storybook/addon-a11y';
 import { addParameters } from '@storybook/react';
 import { DocsPage, DocsContainer } from '@storybook/addon-docs/blocks';
 import { host } from 'storybook-host';
-import './css-framework/index.min.css';
+import '@epo/css-framework-alpha/lib/index.min.css';
 
 addDecorator(withInfo);
 // addon-info
