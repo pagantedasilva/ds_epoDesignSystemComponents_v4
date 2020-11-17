@@ -61,7 +61,6 @@ export const View = (props: IOpenInterface) => {
 
 	return (
 		<ThemeProvider theme={Theme}>
-			<div>
 				<InputBW
 					{...props}
 					onChange={onChangeHandler}
@@ -123,7 +122,6 @@ export const View = (props: IOpenInterface) => {
 					endEnhancer={props.iconAfter && <Icon icon={props.iconAfter} />}
 					startEnhancer={props.iconBefore && <Icon icon={props.iconBefore} />}
 				/>
-			</div>
 		</ThemeProvider>
 	);
 };

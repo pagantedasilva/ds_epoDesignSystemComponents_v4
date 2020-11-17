@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Dialog, Input , Dropdown} from 'index';
+import { Button, Dialog, Input, Dropdown } from 'index';
 
 import '@epo/css-framework-alpha/lib/index.min.css';
 
@@ -9,29 +9,30 @@ const SearchInputCombined = () => {
 	const [isOpenDialog, setIsOpenDialog] = useState(false);
 
 	return (
-		<div className="epo-flex">
-			<div style={{ minWidth: '200px' }}>
-				<Input
-					value={input}
-					onChange={(e: any) => setInput(e.target.value)}
-					placeholder="Search place holder"
-					clearable
-				/>
-			</div>
-			<div style={{ minWidth: '200px' }}>
-				<Dropdown
-					preset={'select'}
-					options={[
-						{ label: 'Section 1', id: 's1' },
-						{ label: 'Section 2', id: 's2' },
-						{ label: 'Section 3', id: 's3' },
-					]}
-					value={search}
-					onChange={({ value }: any) => setSearch(value[0])}
-				/>
-			</div>
-			<div>
-				<Button noMargin iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
+		<>
+			<div className="epo-flex">
+				<div style={{ minWidth: '200px', flexGrow: 1 }} className="mr-xs">
+					<Input
+						value={input}
+						onChange={(e: any) => setInput(e.target.value)}
+						placeholder="Search place holder"
+						clearable
+					/>
+				</div>
+				<div style={{ minWidth: '200px', flexGrow: 1 }} className="mr-xs">
+					<Dropdown
+						preset={'select'}
+						options={[
+							{ label: 'Section 1', id: 's1' },
+							{ label: 'Section 2', id: 's2' },
+							{ label: 'Section 3', id: 's3' },
+						]}
+						onChange={({ value }: any) => setSearch(value[0])}
+					/>
+					</div>
+				<div>
+					<Button noMargin iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
+				</div>
 			</div>
 			<Dialog
 				onCancelButton={() => {
@@ -54,7 +55,7 @@ const SearchInputCombined = () => {
 					</div>
 				</div>
 			</Dialog>
-		</div>
+		</>
 	);
 };
 export default SearchInputCombined;

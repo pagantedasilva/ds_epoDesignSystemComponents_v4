@@ -208,7 +208,7 @@ storiesOf('Doc|Navigation', module)
 			>
 				<div
 					style={{
-						width: '150px',
+						width: '220px',
 						display: 'flex',
 					}}
 				>

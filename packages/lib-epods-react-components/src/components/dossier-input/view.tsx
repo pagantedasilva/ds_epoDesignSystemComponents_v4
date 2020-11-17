@@ -1,6 +1,6 @@
 import React from 'react';
 import { Select } from 'baseui/select';
-import { ThemeProvider } from 'baseui';
+import { BaseProvider, ThemeProvider } from 'baseui';
 import { LocaleProvider } from 'baseui';
 
 import { IDummyProps } from './types';
@@ -29,7 +29,7 @@ const View = (props: IDummyProps) => {
 	} = props;
 
 	return (
-		<ThemeProvider theme={Theme}>
+		<BaseProvider theme={Theme}>
 			<LocaleProvider locale={localeDossier}>
 				<div style={{ display: 'flex' }} className={props.spacing}>
 					<Select
@@ -87,7 +87,7 @@ const View = (props: IDummyProps) => {
 					/>
 				</div>
 			</LocaleProvider>
-		</ThemeProvider>
+		</BaseProvider>
 	);
 };
 

@@ -11,7 +11,7 @@ export default {
 	title: 'Icon',
 };
 
-storiesOf('Doc|Basics', module)
+storiesOf('Basics/Icon', module)
 	.addParameters({
 		info: {
 			disable: false,
