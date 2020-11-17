@@ -20,7 +20,7 @@ storiesOf('Form/Input', module).add('Input with FormControl', () => (
 			disabled={false}
 			required={true}
 		>
-			<EpoTextField placeholder="Placeholder" iconAfter="search" />
+			<EpoTextField placeholder="Placeholder" iconAfter="search" id="MarcusID" />
 		</FormControl>
 	</StyletronProvider>
 ));
