@@ -45,39 +45,39 @@ function reducer(state: any, { field, value }: any) {
 
 export const Form = () => {
 	const [state, dispatch] = useReducer(reducer, initialState);
-	const onChange = (e: any, type: string | null = null) => {
-		if (type == 'birth' || type == 'experience' || type == 'terms') dispatch({ field: type, value: e });
-		else if (type == 'feedback_ren') dispatch({ field: 'feedback', value: { ...feedback, ren: !feedback.ren } });
-		else if (type == 'feedback_rec') dispatch({ field: 'feedback', value: { ...feedback, rec: !feedback.rec } });
-		else if (type == 'feedback_redu') dispatch({ field: 'feedback', value: { ...feedback, redu: !feedback.redu } });
-		else if (type == 'feedback_aca') dispatch({ field: 'feedback', value: { ...feedback, aca: !feedback.aca } });
-		else if (type == 'feedback_ag') dispatch({ field: 'feedback', value: { ...feedback, ag: !feedback.ag } });
-		else if (type == 'feedback')
-			if (!feedback.all)
-				dispatch({
-					field: type,
-					value: {
-						all: true,
-						ren: true,
-						rec: true,
-						redu: true,
-						aca: true,
-						ag: true,
-					},
-				});
-			else
-				dispatch({
-					field: type,
-					value: {
-						all: false,
-						ren: false,
-						rec: false,
-						redu: false,
-						aca: false,
-						ag: false,
-					},
-				});
-		else dispatch({ field: e.target.name, value: e.target.value });
+	const onChange = (_e: any, _type: string | null = null) => {
+		// if (type == 'birth' || type == 'experience' || type == 'terms') dispatch({ field: type, value: e });
+		// else if (type == 'feedback_ren') dispatch({ field: 'feedback', value: { ...feedback, ren: !feedback.ren } });
+		// else if (type == 'feedback_rec') dispatch({ field: 'feedback', value: { ...feedback, rec: !feedback.rec } });
+		// else if (type == 'feedback_redu') dispatch({ field: 'feedback', value: { ...feedback, redu: !feedback.redu } });
+		// else if (type == 'feedback_aca') dispatch({ field: 'feedback', value: { ...feedback, aca: !feedback.aca } });
+		// else if (type == 'feedback_ag') dispatch({ field: 'feedback', value: { ...feedback, ag: !feedback.ag } });
+		// else if (type == 'feedback')
+		// 	if (!feedback.all)
+		// 		dispatch({
+		// 			field: type,
+		// 			value: {
+		// 				all: true,
+		// 				ren: true,
+		// 				rec: true,
+		// 				redu: true,
+		// 				aca: true,
+		// 				ag: true,
+		// 			},
+		// 		});
+		// 	else
+		// 		dispatch({
+		// 			field: type,
+		// 			value: {
+		// 				all: false,
+		// 				ren: false,
+		// 				rec: false,
+		// 				redu: false,
+		// 				aca: false,
+		// 				ag: false,
+		// 			},
+		// 		});
+		// else dispatch({ field: e.target.name, value: e.target.value });
 	};
 	const [isOpenDialog, setIsOpenDialog] = React.useState(false);
 
@@ -126,12 +126,7 @@ export const Form = () => {
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="Date of birth" required>
-							<Datepicker
-								name="birth"
-								value={birth}
-								required
-								onChange={(date: any) => onChange(date, 'birth')}
-							></Datepicker>
+							<Datepicker name="birth" required></Datepicker>
 						</FormControl>
 					</div>
 					<div className="space-stack-l col-xs-8">
@@ -140,10 +135,11 @@ export const Form = () => {
 								name="gender"
 								required
 								placeholder="Select an option"
-								items={['Male', 'Female']}
+								options={[
+									{ label: 'Male', id: 'male' },
+									{ label: 'Female', id: 'female' },
+								]}
 								style={{ width: '192px' }}
-								onValueChanged={onChange}
-								value={gender}
 							/>
 						</FormControl>
 					</div>
@@ -174,11 +170,14 @@ export const Form = () => {
 								name="country"
 								label="Country"
 								placeholder="Select from the list"
-								items={['Spain', 'France', 'Netherland', 'Brazil']}
+								options={[
+									{ label: 'Spain', id: 'spain' },
+									{ label: 'France', id: 'france' },
+									{ label: 'Netherland', id: 'netherland' },
+									{ label: 'Brazil', id: 'brazil' },
+								]}
 								style={{ width: '192px' }}
 								required
-								onValueChanged={onChange}
-								value={country}
 							/>
 						</FormControl>
 					</div>
@@ -225,14 +224,7 @@ export const Form = () => {
 				</div>
 				<div className="epo-row">
 					<div className="col-xs-12">
-						<Slider
-							name={experience}
-							min={0}
-							max={100}
-							step={10}
-							value={experience}
-							onChange={({ value }: any) => onChange(value, 'experience')}
-						/>
+						<Slider name={experience} min={0} max={100} step={10} value={[30]} />
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="How did you know from us?">
