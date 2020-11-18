@@ -64,7 +64,7 @@ const SearchNavigation = () => {
 				</div>
 			</div>
 			<DropdownPanel expanded={isExpanded} title="Panel 1 and 2">
-				<div className="epo-flex epo-flex-wrap epo-flex-justify-between">
+				<div className="epo-flex epo-flex-wrap epo-flex-justify-start">
 					<div style={{ width: '200px', padding: '10px' }}>
 						<Dropdown
 							preset={'select'}

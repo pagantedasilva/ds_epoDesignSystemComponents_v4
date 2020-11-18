@@ -10,17 +10,14 @@ const SearchInput = () => {
 	return (
 		<>
 			<div className="epo-flex">
-				<div>
-					<Input
-						value={input}
-						onChange={(e: any) => setInput(e.target.value)}
-						placeholder="Search place holder"
-						clearable
-					/>
-				</div>
-				<div>
-					<Button noMargin iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
-				</div>
+				<Input
+					value={input}
+					onChange={(e: any) => setInput(e.target.value)}
+					placeholder="Search place holder"
+					spacing="mr-xs"
+					clearable
+				/>
+				<Button noMargin iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
 			</div>
 			<Dialog
 				onCancelButton={() => setIsOpenDialog(false)}

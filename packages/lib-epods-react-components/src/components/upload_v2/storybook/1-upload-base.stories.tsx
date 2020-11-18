@@ -11,6 +11,6 @@ export default {
 
 storiesOf('Information/FileUpload', module)
 	.addParameters({
-		info: { disable: false, propTables: [FileUpload], inline: false },
+		info: { disable: true, propTables: [FileUpload], inline: false },
 	})
 	.add('FileUpload base', () => <FileUpload name="demo" url="./upload"></FileUpload>);
