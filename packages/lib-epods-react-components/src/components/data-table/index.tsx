@@ -60,7 +60,7 @@ export const EpoDataTable = (props: ISmartProps) => {
 		});
 
 	return (
-		<View {...newProps}>
+		<View ref={props.forwardedRef} {...newProps}>
 			{props.children}
 			{columnComponents && columnComponents}
 		</View>

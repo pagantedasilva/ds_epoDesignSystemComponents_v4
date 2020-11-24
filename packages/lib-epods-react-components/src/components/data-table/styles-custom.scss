@@ -3,6 +3,11 @@
     content: 'search'
 }
 
+.pi.pi-bars:before {
+    font-family: "Material Icons";
+    content: 'reorder'
+}
+
 .p-row-toggler-icon.pi.pi-chevron-down:before {
     font-family: "Material Icons";
     content: 'expand_more'

@@ -535,6 +535,10 @@ export interface ISharedExternalProps {
 	 * Callback to invoke table state is restored.
 	 */
 	onStateRestore?(state: any): void;
+	/**
+	 *
+	 */
+	forwardedRef?: any;
 } // = DataTableProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
