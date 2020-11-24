@@ -41,9 +41,9 @@ module.exports = ({ config, mode }) => {
 				},
 			}, */
 			// require.resolve("react-docgen-typescript-loader")
-			{
+			/* {
 				loader: require.resolve('react-docgen-typescript-loader'),
-			},
+			}, */
 		],
 	});
 

@@ -10,8 +10,8 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Input', module).add('Input with caption', () => (
+storiesOf('Form/Input', module).add('readonly', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField placeholder="Placeholder" label="Input label" iconAfter="search" caption="Caption" />
+		<EpoTextField placeholder="Placeholder" aria-label="Read-only input" readonly name="manu"/>
 	</StyletronProvider>
 ));

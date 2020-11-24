@@ -36,6 +36,9 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea status', () => (
 						<View disabled value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
 						<br />
+						<View readonly value={state.value} onChange={textareaHandler} />
+						<p>Value: {state.value}</p>
+						<br />
 					</>
 				);
 			}}

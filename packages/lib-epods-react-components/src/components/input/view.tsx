@@ -11,7 +11,8 @@ import {
 	RootPositiveStyles,
 	ForceRemoveBorders,
 	IconsInputStyles,
-	RemovePaddings,
+	RemovePaddings, 
+	RootReadonlyStyles, RootDisabledStyles
 } from './styles';
 import { Theme } from '../../themes/epo/index';
 import { Icon } from '../icon';
@@ -72,17 +73,24 @@ export const View = (props: IOpenInterface) => {
 								const focusCtrl = $isFocused ? RootFocusStyles : {};
 								const errorCtrl = $error || error ? RootErrorStyles : {};
 								const positiveCtrl = $positive ? RootPositiveStyles : {};
+								const readonlyCtrl = props.readonly ? RootReadonlyStyles : {};
+								const disabledCtrl = props.disabled ? RootDisabledStyles : {};
 								return {
-									...inputBaseStyle(props),
+									...inputBaseStyle(props, $isFocused),
 									...errorCtrl,
 									...positiveCtrl,
 									...focusCtrl,
+									...readonlyCtrl,
+									...disabledCtrl
 								};
 							},
 							props: {
 								...{ key: props.key, className: props.spacing },
 							},
 						},
+						/* ClearIcon: {
+							component: () => <Icon icon="search" tabIndex={0} />,
+						}, */
 						InputContainer: {
 							style: {
 								...inputBackStyle,
@@ -102,7 +110,8 @@ export const View = (props: IOpenInterface) => {
 							props: {
 								...dataProps,
 								...dataAria,
-								...{ name: props.name, id: props.id, tabindex: props.tabindex || 0 },
+								...{ 
+									name: props.name, id: props.id, readonly: props.readonly ? "readonly" : false, tabindex: props.tabindex || 0 },
 							},
 						},
 						EndEnhancer: {
@@ -119,8 +128,8 @@ export const View = (props: IOpenInterface) => {
 						},
 					}}
 					placeholder={props.placeholder}
-					endEnhancer={props.iconAfter && <Icon icon={props.iconAfter} />}
-					startEnhancer={props.iconBefore && <Icon icon={props.iconBefore} />}
+					endEnhancer={props.iconAfter && <Icon icon={props.iconAfter} color="#5E7C8F" />}
+					startEnhancer={props.iconBefore && <Icon icon={props.iconBefore} color="#5E7C8F" />}
 				/>
 		</ThemeProvider>
 	);

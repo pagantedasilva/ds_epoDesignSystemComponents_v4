@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-export const textareaBaseStyle = (_props: any) => {
+export const textareaBaseStyle = (_props: any, isFocused: boolean) => {
 	return {
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--font-size-p)',
@@ -8,15 +8,16 @@ export const textareaBaseStyle = (_props: any) => {
 		lineHeight: 'var(--epods--line-height-base-p)',
 		fontColor: 'var(--epods--color-progress-steps)',
 		color: 'var(--epods--color-progress-steps)',
-		borderTopRightRadius: 'var(--epods--space-inset-base-xs)',
-		borderBottomRightRadius: 'var(--epods--space-inset-base-xs)',
-		borderTopLeftRadius: 'var(--epods--space-inset-base-xs)',
-		borderBottomLeftRadius: 'var(--epods--space-inset-base-xs)',
+		borderTopRightRadius: '4px',
+		borderBottomRightRadius: '4px',
+		borderTopLeftRadius: '4px',
+		borderBottomLeftRadius: '4px',
 		borderWidth: '1px',
 		borderStyle: 'solid',
-		borderColor: '#adadad',
+		borderColor: '#CBD0D6',
 		':hover': {
-			backgroundColor: '#f2f2f2',
+			backgroundColor: 'var(--epods--color-white)',
+			borderColor: isFocused ? 'var(--epods--color-focus)' : '#404955' // TODO: New color , waiting for variables definition
 		},
 	};
 };
@@ -120,6 +121,9 @@ export const InputContainerFocused = {
 	borderTopLeftRadius: '4px',
 	borderBottomLeftRadius: '4px',
 	borderColor: 'var(--epods--color-focus)',
+	':hover': {
+		borderColor: 'var(--epods--color-focus)'
+	}
 };
 
 export const InputContainerError = {
@@ -148,6 +152,35 @@ export const InputContainerPositive = {
 	borderTopLeftRadius: '4px',
 	borderBottomLeftRadius: '4px',
 	borderColor: 'var(--epods--color-signal-success)',
+	':hover': {
+		borderColor: 'var(--epods--color-signal-success)',
+	}
+};
+
+export const TextReadonlyStyles = {
+	backgroundColor: '#F3F5F7',
+	boxShadow: '0 0 0 0 transparent inset',
+	borderTopColor: '#CBD0D6',
+	borderBottomColor: '#CBD0D6',
+	borderLeftColor: '#CBD0D6',
+	borderRightColor: '#CBD0D6',
+	':hover': {
+		backgroundColor: '#F3F5F7',
+		borderColor: '#CBD0D6' // TODO: New color , waiting for variables definition
+	},
+};
+
+export const TextDisabledStyles = {
+	backgroundColor: '#fff',
+	boxShadow: '0 0 0 0 transparent inset',
+	borderTopColor: '#CBD0D6',
+	borderBottomColor: '#CBD0D6',
+	borderLeftColor: '#CBD0D6',
+	borderRightColor: '#CBD0D6',
+	':hover': {
+		backgroundColor: '#fff',
+		borderColor: '#CBD0D6' // TODO: New color , waiting for variables definition
+	},
 };
 
 export const InputContainerResizable = {

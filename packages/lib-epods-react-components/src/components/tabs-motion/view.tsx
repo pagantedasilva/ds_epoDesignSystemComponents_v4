@@ -60,6 +60,8 @@ const View = (props: EpoType) => {
 					: props.arrows && (
 							<IconLeft>
 								<button
+									tabIndex={0}
+									role="button"
 									onMouseEnter={() => setColorIconLeft(theme.colors.tabColorHover)}
 									onMouseLeave={() => setColorIconLeft(theme.colors.tabColor)}
 									className={css(iconContainerButton)}
@@ -129,6 +131,8 @@ const View = (props: EpoType) => {
 					: props.arrows && (
 							<IconRight reverse>
 								<button
+									tabIndex={0}
+									role="button"
 									onMouseEnter={() => setColorIconRight('#1C3554')}
 									onMouseLeave={() => setColorIconRight('rgba(28, 46, 69, 0.61)')}
 									style={iconContainerButton}

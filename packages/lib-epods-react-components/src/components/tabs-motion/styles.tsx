@@ -75,7 +75,7 @@ export const IconContainerF = (props: any, pos: string) => {
 				position: $theme?.tab?.icon?.position || 'absolute',
 				width: '40px',
 				height:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 				paddingTop: '0',
 				background: 'transparent',
 				cursor: 'pointer',
@@ -92,7 +92,7 @@ export const iconContainerButton = {
 	display: 'block',
 	cursor: 'pointer',
 	borderWidth: 0,
-	height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+	height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 	width: '100%',
 	paddingLeft: '4px',
 };
@@ -103,7 +103,7 @@ export const iconContainerButton = {
 		display: 'block',
 		cursor: 'pointer',
 		borderWidth: 0,
-		height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+		height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 		width: '100%',
 		paddingLeft: '4px'
 	};

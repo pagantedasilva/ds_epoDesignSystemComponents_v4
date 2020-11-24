@@ -46,11 +46,11 @@ export const dropdownSizeStyles = (props: any, _isMulti: any) => {
 		? _isMulti
 			? {
 					minHeight:
-						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 			  }
 			: {
 					height:
-						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+						'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 			  }
 		: props.size === 'large'
 		? _isMulti
@@ -65,11 +65,11 @@ export const dropdownSizeStyles = (props: any, _isMulti: any) => {
 		: _isMulti
 		? {
 				minHeight:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 		  }
 		: {
 				height:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 		  };
 };
 
@@ -253,7 +253,7 @@ export const dossierInputSearchIconContainerStyles = () => {
 		left: '0px',
 		cursor: 'pointer',
 		zIndex: 0,
-		height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+		height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 		padding: '0 var(--epods--space-inset-s)',
 		backgroundColor: 'var(--epods--color-primary)',
 		color: 'var(--epods--color-white)',

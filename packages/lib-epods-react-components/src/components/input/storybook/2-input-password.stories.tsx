@@ -10,8 +10,8 @@ export default {
 	title: 'Input',
 };
 
-storiesOf('Form/Input', module).add('clearable', () => (
+storiesOf('Form/Input', module).add('password', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField placeholder="Placeholder" clearable />
+		<EpoTextField placeholder="Placeholder" clearable aria-label="Real label" type="password" />
 	</StyletronProvider>
 ));
