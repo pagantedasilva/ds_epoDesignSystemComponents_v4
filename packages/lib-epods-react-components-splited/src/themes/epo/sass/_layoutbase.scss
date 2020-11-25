@@ -1,0 +1,50 @@
+// fonts
+// @include font-face(opensans-regular, '../assets/fonts/Open_Sans/regular');
+// @include font-face(opensans-semibold, '../assets/fonts/Open_Sans/semibold');
+// @include font-face(opensans-bold, '../assets/fonts/Open_Sans/bold');
+// @include font-face(sourcesanspro-regular, '../assets/fonts/Source_Sans_Pro/regular');
+// @include font-face(sourcesanspro-semibold, '../assets/fonts/Source_Sans_Pro/semibold');
+// @include font-face(sourcesanspro-bold, '../assets/fonts/Source_Sans_Pro/bold');
+// @include font-face(droidsansmono, '../assets/fonts/Droid_Sans_Mono/mono');
+
+html {
+	body {
+		margin: 0 auto;
+		font-size: calc(var(--epods--font-size-base-p) * 0.875);
+		font-family: 'opensans-regular', Arial, Helvetica, sans-serif;
+	}
+}
+
+html,
+body {
+	height: 100%;
+}
+
+.material-icons {
+	font-family: 'Material Icons';
+	font-weight: normal;
+	font-style: normal;
+	display: inline-block;
+	line-height: 1;
+	text-transform: none;
+	letter-spacing: normal;
+	word-wrap: normal;
+	white-space: nowrap;
+	direction: ltr;
+	vertical-align: -0.5rem;
+	/* Support for all WebKit browsers. */
+	-webkit-font-smoothing: antialiased;
+	/* Support for Safari and Chrome. */
+	text-rendering: optimizeLegibility;
+
+	/* Support for Firefox. */
+	-moz-osx-font-smoothing: grayscale;
+
+	/* Support for IE. */
+	font-feature-settings: 'liga';
+}
+
+/* TODO: tmp solution untill all components have thheir own implementation of the focus*/
+* {
+	outline-color: var(--epods--color-focus) !important;
+}

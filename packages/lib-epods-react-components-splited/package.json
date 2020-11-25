@@ -1,0 +1,56 @@
+{
+  "name": "@epo/epods-react-components-beta",
+  "version": "0.2.30",
+	"private": false,
+  "main": "build/index.js",
+  "files": [
+    "build"
+  ],
+  "types": "build/index.d.ts",
+  "description": "EPO Design System - React UI components library",
+  "scripts": {
+    "build": "rollup -c",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "storybook": "start-storybook -p 6006",
+    "build-storybook": "build-storybook",
+    "generate": "node ./util/create-component",
+    "prepublishOnly": "npm run build",
+		"lint": "eslint ./** --color --quiet --fix --no-error-on-unmatched-pattern"
+  },
+  "repository": {
+    "type": "git",
+    "url": "ssh://git@bitbucket-p.internal.epo.org:7999/common/epo-designsystem-components.git"
+  },
+  "keywords": [
+    "React",
+    "Component",
+    "Library",
+    "Rollup",
+    "Typescript",
+    "Sass",
+    "Storybook"
+  ],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": ""
+  },
+  "homepage": "https://batavia.internal.epo.org/designsystemmaster",
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0",
+		"styletron-engine-atomic": "^1.4.3",
+		"styletron-react": "^5.2.6"
+  },
+  "dependencies": {
+    "baseui": "9.95.1",
+    "rollup-plugin-sass": "^1.2.2",
+		"classnames": "^2.2.6",
+		"primeicons": "^4.0.0",
+		"react-contextmenu": "2.11.0",
+		"primereact": "^5.0.1",
+		"react-children-utilities": "^2.0.13",
+		"react-transition-group": "^4.4.1"
+  }
+}
