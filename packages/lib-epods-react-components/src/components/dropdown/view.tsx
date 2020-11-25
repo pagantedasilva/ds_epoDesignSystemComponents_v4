@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Select } from 'baseui/select';
 import { ThemeProvider } from 'baseui';
 import { LocaleProvider } from 'baseui';
@@ -22,6 +22,7 @@ import { tagOverrideDropdown, multiSumaryDropdown } from './overrides';
 
 const View = (props: IDummyProps & IOpenInterface) => {
 	const { error, backspaceRemoves = false, icon = 'search', iconButton, labelKey = 'label', valueKey = 'id' } = props;
+	const [value, setValue] = React.useState(props.value);
 
 	const getLabel = ({ option }: any) => {
 		if (props.value && props.value.find((element: any) => element.id == option.id)) {
@@ -49,6 +50,10 @@ const View = (props: IDummyProps & IOpenInterface) => {
 		}
 	};
 
+	useEffect(() => {
+		setValue(props.value)
+	}, [props.value]);
+
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
 	Object.keys(dataProps).map(function(key, _index) {
@@ -61,6 +66,12 @@ const View = (props: IDummyProps & IOpenInterface) => {
 			delete dataAria[key];
 		}
 	});
+
+	const onChangeHandler = (e: any) => {
+		console.log(e);
+		setValue(e.value)
+		props.onChange && props.onChange(e);
+	}
 
 	return (
 		<ThemeProvider theme={Theme}>
@@ -75,6 +86,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 						//getValueLabel={(props.itemBefore || props.itemAfter) && getLabel}
 						labelKey={labelKey}
 						valueKey={valueKey}
+						onChange={(e: any) => onChangeHandler(e)}
 						overrides={{
 							ControlContainer: {
 								style: ({ $isFocused, $error, $positive, $multi }) => {
@@ -119,7 +131,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 								},
 							},
 							SelectArrow: {
-								component: () => <Icon icon="keyboard_arrow_down" for="tag" />,
+								component: () => <span style={{display: 'block', height: '20px'}}><Icon icon="keyboard_arrow_down" color="#5E7C8F" size="22px" /></span>, // new variable color for the new definition
 							},
 							Root: {
 								style: () => {
@@ -176,6 +188,33 @@ const View = (props: IDummyProps & IOpenInterface) => {
 									};
 								},
 							},
+							ClearIcon: {
+								style: () => {
+									return {
+										position: 'relative',
+										zIndex: 2,
+										paddingRight: '18px', // Trick to hide the original icon
+									}
+								},
+								props: {
+									tabIndex: 0
+								}						
+							}, 
+							IconsContainer: {
+								style: () => {
+									return {
+										':before': {
+											content: (props.clearable && value && value?.length > 0) ? "'close' !important": '',
+											fontFamily: 'Material Icons',
+											display: 'block',
+											position: 'absolute',
+											zIndex: 1,
+											color: '#5E7C8F',
+											fontSize: '18px',
+										}
+									}
+								}
+							},
 							Popover: {
 								style: () => {
 									return {
@@ -199,16 +238,17 @@ const View = (props: IDummyProps & IOpenInterface) => {
 									return {};
 								},
 							},
-							ClearIcon: {
+							/* ClearIcon: {
 								style: () => {
 									return {};
 								},
-							},
-							IconsContainer: {
+								component: () => <Icon icon="close" />
+							}, */
+							/* IconsContainer: {
 								style: () => {
 									return {};
 								},
-							},
+							}, */
 							Input: {
 								style: () => {
 									return {

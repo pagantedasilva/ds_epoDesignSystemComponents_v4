@@ -20,7 +20,7 @@ storiesOf('Doc|Form', module)
 			text: `
 		export const Demo = () => {
 			return (
-				<Datepicker></Datepicker>
+				<Datepicker clearable></Datepicker>
 			);
 		};`,
 		},
@@ -28,7 +28,7 @@ storiesOf('Doc|Form', module)
 	.add('DatePicker', () => (
 		<StyletronProvider value={engine}>
 			<div style={{ width: '400px', margin: '25px', marginTop: '25px', zIndex: 99999, position: 'relative' }}>
-				<EpoDatepicker></EpoDatepicker>
+				<EpoDatepicker clearable></EpoDatepicker>
 			</div>
 		</StyletronProvider>
 	));

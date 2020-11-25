@@ -3,6 +3,11 @@
     content: 'search'
 }
 
+.pi.pi-bars:before {
+    font-family: "Material Icons";
+    content: 'reorder'
+}
+
 .p-row-toggler-icon.pi.pi-chevron-down:before {
     font-family: "Material Icons";
     content: 'expand_more'
@@ -41,7 +46,7 @@ button.p-row-toggler.p-link {
 
 input.p-inputtext.p-column-filter {
     height: calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px);
-    border: 1px solid rgb(173, 173, 173);
+    border: 1px solid #CBD0D6;
     border-radius: 4px;
     padding: var(--epods--space-inset-s);
 }
@@ -53,7 +58,8 @@ input.p-inputtext.p-column-filter:focus {
 }
 
 input.p-inputtext.p-column-filter:hover {
-    background: rgb(242, 242, 242);
+    background: #fff;
+    border: 1px solid #404955;
 }
 
 .p-checkbox-icon.pi.pi-check:before {

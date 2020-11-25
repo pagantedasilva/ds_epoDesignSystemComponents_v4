@@ -88,9 +88,6 @@ export const View = (props: IOpenInterface) => {
 								...{ key: props.key, className: props.spacing },
 							},
 						},
-						/* ClearIcon: {
-							component: () => <Icon icon="search" tabIndex={0} />,
-						}, */
 						InputContainer: {
 							style: {
 								...inputBackStyle,
@@ -113,6 +110,31 @@ export const View = (props: IOpenInterface) => {
 								...{ 
 									name: props.name, id: props.id, readonly: props.readonly ? "readonly" : false, tabindex: props.tabindex || 0 },
 							},
+						},
+						ClearIcon: {
+							style: () => {
+								return {
+									position: 'relative',
+									zIndex: 2,
+									paddingRight: '18px' // Trick to hide the original icon
+								}
+							}							
+						}, 
+						ClearIconContainer: {
+							style: () => {
+								return {
+									paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+									':before': {
+										content: "'close' !important",
+										fontFamily: 'Material Icons',
+										display: 'block',
+										position: 'absolute',
+										zIndex: 1,
+										color: '#5E7C8F',
+										fontSize: '18px',
+									}
+								}
+							}
 						},
 						EndEnhancer: {
 							style: {

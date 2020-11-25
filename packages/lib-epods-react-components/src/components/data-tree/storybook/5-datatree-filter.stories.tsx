@@ -55,9 +55,12 @@ const DataTableFilterDemo = (props: any) => {
 	};
 
 	const onColorChange = (event: any) => {
+		console.log(event);
 		if (event.value.length == 0) {
+			console.log('if', dt);
 			dt.current.filter([], 'color', 'equals');
 		} else {
+			console.log('else', dt);
 			dt.current.filter(event.value[0].id, 'color', 'equals');
 			setSelectedColors([event.value[0]]);
 		}

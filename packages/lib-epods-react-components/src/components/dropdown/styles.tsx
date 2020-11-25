@@ -181,6 +181,7 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderRightColor: 'var(--epods--color-focus)',
 				':hover': {
 					backgroundColor: '#f2f2f2',
+					borderColor: 'var(--epods--color-focus)',
 				},
 		  }
 		: $error
@@ -202,6 +203,7 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderRightColor: 'var(--epods--color-signal-error)',
 				':hover': {
 					backgroundColor: 'var(--epods--color-signal-error-background-hover)',
+					borderColor: 'var(--epods--color-signal-error)',
 				},
 		  }
 		: $positive
@@ -223,6 +225,7 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderRightColor: 'var(--epods--color-signal-success)',
 				':hover': {
 					backgroundColor: 'var(--epods--color-signal-success-background-hover)',
+					borderColor: 'var(--epods--color-signal-success)',
 				},
 		  }
 		: {
@@ -237,12 +240,13 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 				borderRightWidth: '1px',
 				borderLeftWidth: '1px',
 				//borderStyle: 'solid',
-				borderTopColor: 'rgb(173, 173, 173)',
-				borderBottomColor: 'rgb(173, 173, 173)',
-				borderLeftColor: 'rgb(173, 173, 173)',
-				borderRightColor: 'rgb(173, 173, 173)',
+				borderTopColor: '#CBD0D6',
+				borderBottomColor: '#CBD0D6',
+				borderLeftColor: '#CBD0D6',
+				borderRightColor: '#CBD0D6',
 				':hover': {
-					backgroundColor: '#f2f2f2',
+					backgroundColor: '#fff',
+					borderColor: '#404955',
 				},
 		  };
 };
