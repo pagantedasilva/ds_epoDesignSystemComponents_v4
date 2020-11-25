@@ -54,8 +54,8 @@
 	"devDependencies": {
 		"@babel/core": "^7.10.3",
 		"@epo/css-framework-alpha": "*",
-		"@rollup/plugin-json": "^4.0.1",
 		"@rollup/plugin-commonjs": "^11.1.0",
+		"@rollup/plugin-json": "^4.0.1",
 		"@sambego/storybook-state": "^2.0.1",
 		"@storybook/addon-a11y": "^5.3.18",
 		"@storybook/addon-actions": "^5.3.18",
@@ -129,10 +129,10 @@
 		"rollup-plugin-node-builtins": "^2.1.2",
 		"rollup-plugin-node-globals": "^1.4.0",
 		"rollup-plugin-node-resolve": "^5.2.0",
+		"rollup-plugin-peer-deps-external": "^2.2.0",
 		"rollup-plugin-postcss": "^2.0.3",
 		"rollup-plugin-scss": "^1.0.2",
 		"rollup-plugin-typescript-paths": "^1.2.0",
-		"rollup-plugin-peer-deps-external": "^2.2.0",
 		"rollup-plugin-typescript2": "^0.27.0",
 		"sass-loader": "^8.0.0",
 		"storybook-host": "^5.1.0",
@@ -141,7 +141,8 @@
 		"stylelint-scss": "^3.13.0",
 		"styletron-engine-atomic": "^1.4.3",
 		"ts-jest": "^24.2.0",
-		"typescript": "3.7.5"
+		"typescript": "3.7.5",
+		"webpack-bundle-analyzer": "^4.1.0"
 	},
 	"dependencies": {
 		"all": "0.0.0",

@@ -7,7 +7,6 @@ import { ICONS } from './svg';
 import { Icon as SvgIcon } from './view';
 import { withStyletron } from '../hoc/withStyletron';
 import { withPermissions } from '../hoc/withPermissions';
-import { withTooltip } from '../hoc/withTooltip';
 
 export const EpoIcon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
@@ -30,5 +29,5 @@ export const EpoIcon: React.FC<IIcon> = (props: IIcon) => {
 };
 
 export const PIcon = withPermissions(EpoIcon);
-export const Icon = withTooltip(PIcon);
+export const Icon = PIcon; // withTooltip(PIcon); // Circular dependencies are returning errors in this new architecture
 export const StIcon = withStyletron(Icon);

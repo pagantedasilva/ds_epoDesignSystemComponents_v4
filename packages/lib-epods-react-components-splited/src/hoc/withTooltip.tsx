@@ -2,7 +2,7 @@ import * as React from 'react';
 import { StandardEngine, Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { EpoTooltip, ITooltip } from '../Tooltip';
-import { Icon } from '../Icon';
+import { EpoIcon } from '../Icon';
 import { tooltipBaseStyle, tooltipArrow } from '../Tooltip/styles';
 import { StatefulTooltip } from 'baseui/tooltip';
 import { withPermissionsProps } from '.';
@@ -51,9 +51,9 @@ export const withTooltip = (WrapperComponent: any) => {
 			const tooltipContent = () => {
 				return (
 					<span>
-						{tooltip?.iconBefore && <Icon icon={tooltip.iconBefore} />}
+						{tooltip?.iconBefore && <EpoIcon icon={tooltip.iconBefore} />}
 						{tooltip?.content}
-						{tooltip?.iconAfter && <Icon icon={tooltip.iconAfter} />}
+						{tooltip?.iconAfter && <EpoIcon icon={tooltip.iconAfter} />}
 					</span>
 				);
 			};

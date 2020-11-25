@@ -4,11 +4,14 @@ import typescript from "rollup-plugin-typescript2";
 import sass from "rollup-plugin-sass";
 import copy from "rollup-plugin-copy";
 
+const clear = require('rollup-plugin-clear');
+const distFolder = 'build';
+
 export default {
   input: ["src/index.ts", "src/TestComponent/index.ts", "src/Icon/index.tsx"],
   output: [
     {
-      dir: "build",
+      dir: distFolder,
       format: "cjs",
       sourcemap: true
     }
@@ -17,7 +20,10 @@ export default {
   plugins: [
     peerDepsExternal(),
     commonjs(),
-    typescript({ useTsconfigDeclarationDir: true }),
+    typescript({ 
+      clean: true, 
+      useTsconfigDeclarationDir: true 
+    }),
     sass({
       insert: true
     }),
@@ -25,15 +31,19 @@ export default {
       targets: [
         {
           src: "src/variables.scss",
-          dest: "build",
+          dest: distFolder,
           rename: "variables.scss"
         },
         {
           src: "src/typography.scss",
-          dest: "build",
+          dest: distFolder,
           rename: "typography.scss"
         }
       ]
-    })
+    }),
+		clear({
+			targets: [distFolder], // required, point out which directories should be cleared.
+			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+		}),
   ]
 };
