@@ -257,7 +257,8 @@ export const dossierInputSearchIconContainerStyles = () => {
 		left: '0px',
 		cursor: 'pointer',
 		zIndex: 0,
-		height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
+		height:
+			'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 		padding: '0 var(--epods--space-inset-s)',
 		backgroundColor: 'var(--epods--color-primary)',
 		color: 'var(--epods--color-white)',

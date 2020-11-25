@@ -98,8 +98,7 @@ export interface ISharedOwnProps {
 		| 'ml-n-xl';
 }
 
-
-type ISharedProps = ISharedOwnProps ;
+type ISharedProps = ISharedOwnProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

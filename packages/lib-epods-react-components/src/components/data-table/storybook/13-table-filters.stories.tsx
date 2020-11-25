@@ -96,20 +96,22 @@ const DataTableExample = (props: any) => {
 		return value === filter;
 	};
 	const onDateChange = (event: any) => {
-		console.log("DATEPICKER CHANGE :: ", JSON.stringify(event.date), event.date, event.date instanceof Date);
-		console.log("qwre")
+		console.log('DATEPICKER CHANGE :: ', JSON.stringify(event.date), event.date, event.date instanceof Date);
+		console.log('qwre');
 		//if (initialised) {
-			if (event.date instanceof Date) {
-				const date = formatDate(event.date);
-				// setSelectedDate(date);
-				dt?.current?.filter(date, 'date', 'custom');
-			} else {
-				// setSelectedDate([]);
-				dt?.current?.filter([], 'date', 'custom');
-			}
+		if (event.date instanceof Date) {
+			const date = formatDate(event.date);
+			// setSelectedDate(date);
+			dt?.current?.filter(date, 'date', 'custom');
+		} else {
+			// setSelectedDate([]);
+			dt?.current?.filter([], 'date', 'custom');
+		}
 		//}
 	};
-	const dateFilter = <Datepicker clearable onChange={(change: any) => onDateChange(change)} onClose={() => console.log("asdf")} />;
+	const dateFilter = (
+		<Datepicker clearable onChange={(change: any) => onDateChange(change)} onClose={() => console.log('asdf')} />
+	);
 	return (
 		<div className="datatable-responsive-demo">
 			<div className="card">

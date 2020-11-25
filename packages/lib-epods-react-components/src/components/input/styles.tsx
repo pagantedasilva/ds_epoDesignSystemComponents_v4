@@ -16,7 +16,7 @@ export const inputBaseStyle = (props: any, isFocused: boolean) => {
 		borderColor: '#CBD0D6', //TODO: check all form components: 'var(--epods--border-color-input)',
 		':hover': {
 			backgroundColor: 'var(--epods--color-white)',
-			borderColor: isFocused ? 'var(--epods--color-focus)' : '#404955' // TODO: New color , waiting for variables definition
+			borderColor: isFocused ? 'var(--epods--color-focus)' : '#404955', // TODO: New color , waiting for variables definition
 		},
 
 		height:
@@ -51,7 +51,7 @@ export const inputStyle = {
 	backgroundColor: 'transparent',
 	fontColor: 'var(--epods--color-progress-steps)',
 	color: 'var(--epods--color-progress-steps)',
-	height: '100%'
+	height: '100%',
 };
 
 export const inputSizes = (props: any) => {
@@ -144,7 +144,7 @@ export const RootReadonlyStyles = {
 	borderRightColor: '#CBD0D6',
 	':hover': {
 		backgroundColor: '#F3F5F7',
-		borderColor: '#CBD0D6' // TODO: New color , waiting for variables definition
+		borderColor: '#CBD0D6', // TODO: New color , waiting for variables definition
 	},
 };
 
@@ -157,10 +157,9 @@ export const RootDisabledStyles = {
 	borderRightColor: '#CBD0D6',
 	':hover': {
 		backgroundColor: '#fff',
-		borderColor: '#CBD0D6' // TODO: New color , waiting for variables definition
+		borderColor: '#CBD0D6', // TODO: New color , waiting for variables definition
 	},
 };
-
 
 export const ForceRemoveBorders = {
 	boxShadow: 'none !important',

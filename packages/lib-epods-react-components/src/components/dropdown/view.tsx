@@ -51,7 +51,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 	};
 
 	useEffect(() => {
-		setValue(props.value)
+		setValue(props.value);
 	}, [props.value]);
 
 	const dataProps: IOpenInterface = { ...props };
@@ -69,9 +69,9 @@ const View = (props: IDummyProps & IOpenInterface) => {
 
 	const onChangeHandler = (e: any) => {
 		console.log(e);
-		setValue(e.value)
+		setValue(e.value);
 		props.onChange && props.onChange(e);
-	}
+	};
 
 	return (
 		<ThemeProvider theme={Theme}>
@@ -131,7 +131,11 @@ const View = (props: IDummyProps & IOpenInterface) => {
 								},
 							},
 							SelectArrow: {
-								component: () => <span style={{display: 'block', height: '20px'}}><Icon icon="keyboard_arrow_down" color="#5E7C8F" size="22px" /></span>, // new variable color for the new definition
+								component: () => (
+									<span style={{ display: 'block', height: '20px' }}>
+										<Icon icon="keyboard_arrow_down" color="#5E7C8F" size="22px" />
+									</span>
+								), // new variable color for the new definition
 							},
 							Root: {
 								style: () => {
@@ -194,26 +198,29 @@ const View = (props: IDummyProps & IOpenInterface) => {
 										position: 'relative',
 										zIndex: 2,
 										paddingRight: '18px', // Trick to hide the original icon
-									}
+									};
 								},
 								props: {
-									tabIndex: 0
-								}						
-							}, 
+									tabIndex: 0,
+								},
+							},
 							IconsContainer: {
 								style: () => {
 									return {
 										':before': {
-											content: (props.clearable && value && value?.length > 0) ? "'close' !important": '',
+											content:
+												props.clearable && value && value?.length > 0
+													? "'close' !important"
+													: '',
 											fontFamily: 'Material Icons',
 											display: 'block',
 											position: 'absolute',
 											zIndex: 1,
 											color: '#5E7C8F',
 											fontSize: '18px',
-										}
-									}
-								}
+										},
+									};
+								},
 							},
 							Popover: {
 								style: () => {

@@ -11,8 +11,9 @@ import {
 	RootPositiveStyles,
 	ForceRemoveBorders,
 	IconsInputStyles,
-	RemovePaddings, 
-	RootReadonlyStyles, RootDisabledStyles
+	RemovePaddings,
+	RootReadonlyStyles,
+	RootDisabledStyles,
 } from './styles';
 import { Theme } from '../../themes/epo/index';
 import { Icon } from '../icon';
@@ -62,97 +63,101 @@ export const View = (props: IOpenInterface) => {
 
 	return (
 		<ThemeProvider theme={Theme}>
-				<InputBW
-					{...props}
-					onChange={onChangeHandler}
-					onBlur={onBlurHandler}
-					error={error || props.error}
-					overrides={{
-						Root: {
-							style: ({ $isFocused, $error, $positive }) => {
-								const focusCtrl = $isFocused ? RootFocusStyles : {};
-								const errorCtrl = $error || error ? RootErrorStyles : {};
-								const positiveCtrl = $positive ? RootPositiveStyles : {};
-								const readonlyCtrl = props.readonly ? RootReadonlyStyles : {};
-								const disabledCtrl = props.disabled ? RootDisabledStyles : {};
-								return {
-									...inputBaseStyle(props, $isFocused),
-									...errorCtrl,
-									...positiveCtrl,
-									...focusCtrl,
-									...readonlyCtrl,
-									...disabledCtrl
-								};
-							},
-							props: {
-								...{ key: props.key, className: props.spacing },
-							},
+			<InputBW
+				{...props}
+				onChange={onChangeHandler}
+				onBlur={onBlurHandler}
+				error={error || props.error}
+				overrides={{
+					Root: {
+						style: ({ $isFocused, $error, $positive }) => {
+							const focusCtrl = $isFocused ? RootFocusStyles : {};
+							const errorCtrl = $error || error ? RootErrorStyles : {};
+							const positiveCtrl = $positive ? RootPositiveStyles : {};
+							const readonlyCtrl = props.readonly ? RootReadonlyStyles : {};
+							const disabledCtrl = props.disabled ? RootDisabledStyles : {};
+							return {
+								...inputBaseStyle(props, $isFocused),
+								...errorCtrl,
+								...positiveCtrl,
+								...focusCtrl,
+								...readonlyCtrl,
+								...disabledCtrl,
+							};
 						},
-						InputContainer: {
-							style: {
+						props: {
+							...{ key: props.key, className: props.spacing },
+						},
+					},
+					InputContainer: {
+						style: {
+							...inputBackStyle,
+							...RemovePaddings,
+							...ForceRemoveBorders,
+						},
+					},
+					Input: {
+						style: () => {
+							return {
 								...inputBackStyle,
-								...RemovePaddings,
+								...inputStyle,
+								...inputSizes(props),
 								...ForceRemoveBorders,
+							};
+						},
+						props: {
+							...dataProps,
+							...dataAria,
+							...{
+								name: props.name,
+								id: props.id,
+								readonly: props.readonly ? 'readonly' : false,
+								tabindex: props.tabindex || 0,
 							},
 						},
-						Input: {
-							style: () => {
-								return {
-									...inputBackStyle,
-									...inputStyle,
-									...inputSizes(props),
-									...ForceRemoveBorders,
-								};
-							},
-							props: {
-								...dataProps,
-								...dataAria,
-								...{ 
-									name: props.name, id: props.id, readonly: props.readonly ? "readonly" : false, tabindex: props.tabindex || 0 },
-							},
+					},
+					ClearIcon: {
+						style: () => {
+							return {
+								position: 'relative',
+								zIndex: 2,
+								paddingRight: '18px', // Trick to hide the original icon
+							};
 						},
-						ClearIcon: {
-							style: () => {
-								return {
-									position: 'relative',
-									zIndex: 2,
-									paddingRight: '18px' // Trick to hide the original icon
-								}
-							}							
-						}, 
-						ClearIconContainer: {
-							style: () => {
-								return {
-									paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
-									':before': {
-										content: "'close' !important",
-										fontFamily: 'Material Icons',
-										display: 'block',
-										position: 'absolute',
-										zIndex: 1,
-										color: '#5E7C8F',
-										fontSize: '18px',
-									}
-								}
-							}
+					},
+					ClearIconContainer: {
+						style: () => {
+							return {
+								paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+								':before': {
+									content: "'close' !important",
+									fontFamily: 'Material Icons',
+									display: 'block',
+									position: 'absolute',
+									zIndex: 1,
+									color: '#5E7C8F',
+									fontSize: '18px',
+								},
+							};
 						},
-						EndEnhancer: {
-							style: {
-								...inputBackStyle,
-								...IconsInputStyles,
-							},
+					},
+					EndEnhancer: {
+						style: {
+							...inputBackStyle,
+							...IconsInputStyles,
 						},
-						StartEnhancer: {
-							style: {
-								...inputBackStyle,
-								...IconsInputStyles,
-							},
+					},
+					StartEnhancer: {
+						style: {
+							...inputBackStyle,
+							...IconsInputStyles,
 						},
-					}}
-					placeholder={props.placeholder}
-					endEnhancer={props.iconAfter && <Icon icon={props.iconAfter} color="#5E7C8F" />}
-					startEnhancer={props.iconBefore && <Icon icon={props.iconBefore} color="#5E7C8F" />}
-				/>
+					},
+				}}
+				placeholder={props.placeholder}
+				endEnhancer={props.iconAfter && <Icon icon={props.iconAfter} color="#5E7C8F" />}
+				startEnhancer={props.iconBefore && <Icon icon={props.iconBefore} color="#5E7C8F" />}
+			/>
 		</ThemeProvider>
 	);
 };

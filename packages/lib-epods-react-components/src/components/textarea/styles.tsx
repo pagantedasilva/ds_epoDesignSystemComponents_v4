@@ -17,7 +17,7 @@ export const textareaBaseStyle = (_props: any, isFocused: boolean) => {
 		borderColor: '#CBD0D6',
 		':hover': {
 			backgroundColor: 'var(--epods--color-white)',
-			borderColor: isFocused ? 'var(--epods--color-focus)' : '#404955' // TODO: New color , waiting for variables definition
+			borderColor: isFocused ? 'var(--epods--color-focus)' : '#404955', // TODO: New color , waiting for variables definition
 		},
 	};
 };
@@ -122,8 +122,8 @@ export const InputContainerFocused = {
 	borderBottomLeftRadius: '4px',
 	borderColor: 'var(--epods--color-focus)',
 	':hover': {
-		borderColor: 'var(--epods--color-focus)'
-	}
+		borderColor: 'var(--epods--color-focus)',
+	},
 };
 
 export const InputContainerError = {
@@ -154,7 +154,7 @@ export const InputContainerPositive = {
 	borderColor: 'var(--epods--color-signal-success)',
 	':hover': {
 		borderColor: 'var(--epods--color-signal-success)',
-	}
+	},
 };
 
 export const TextReadonlyStyles = {
@@ -166,7 +166,7 @@ export const TextReadonlyStyles = {
 	borderRightColor: '#CBD0D6',
 	':hover': {
 		backgroundColor: '#F3F5F7',
-		borderColor: '#CBD0D6' // TODO: New color , waiting for variables definition
+		borderColor: '#CBD0D6', // TODO: New color , waiting for variables definition
 	},
 };
 
@@ -179,7 +179,7 @@ export const TextDisabledStyles = {
 	borderRightColor: '#CBD0D6',
 	':hover': {
 		backgroundColor: '#fff',
-		borderColor: '#CBD0D6' // TODO: New color , waiting for variables definition
+		borderColor: '#CBD0D6', // TODO: New color , waiting for variables definition
 	},
 };
 

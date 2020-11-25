@@ -12,9 +12,8 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Navigation/Link', module)
-	.add('Link', () => (
-		<StyletronProvider value={engine}>
+storiesOf('Navigation/Link', module).add('Link', () => (
+	<StyletronProvider value={engine}>
 		<Link url={'#'} label={'Link text'} />
-		</StyletronProvider>
-	));
+	</StyletronProvider>
+));

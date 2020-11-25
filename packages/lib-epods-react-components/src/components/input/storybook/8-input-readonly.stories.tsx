@@ -12,6 +12,6 @@ export default {
 
 storiesOf('Form/Input', module).add('readonly', () => (
 	<StyletronProvider value={engine}>
-		<EpoTextField placeholder="Placeholder" aria-label="Read-only input" readonly name="manu"/>
+		<EpoTextField placeholder="Placeholder" aria-label="Read-only input" readonly name="manu" />
 	</StyletronProvider>
 ));

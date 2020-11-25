@@ -7,11 +7,30 @@ export const Demo = () => {
 
 	return (
 		<div>
-		<Input placeholder="Placeholder" clearable value={value} aria-label="Real label" onChange={(e: any) => setValue(e.target.value)} iconAfter="search" />
-		<br />
-			<Input placeholder="Placeholder"  value={value} aria-label="Real label" onChange={(e: any) => setValue(e.target.value)} iconAfter="search" />
+			<Input
+				placeholder="Placeholder"
+				clearable
+				value={value}
+				aria-label="Real label"
+				onChange={(e: any) => setValue(e.target.value)}
+				iconAfter="search"
+			/>
 			<br />
-			<Input placeholder="Placeholder" clearable value={value} aria-label="Real label" onChange={(e: any) => setValue(e.target.value)}  />
+			<Input
+				placeholder="Placeholder"
+				value={value}
+				aria-label="Real label"
+				onChange={(e: any) => setValue(e.target.value)}
+				iconAfter="search"
+			/>
+			<br />
+			<Input
+				placeholder="Placeholder"
+				clearable
+				value={value}
+				aria-label="Real label"
+				onChange={(e: any) => setValue(e.target.value)}
+			/>
 			<br />
 			<p>
 				<b>Value: </b> {value}

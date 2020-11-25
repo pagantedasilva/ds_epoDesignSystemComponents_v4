@@ -10,12 +10,11 @@ export default {
 	title: 'ProgressSteps',
 };
 
-storiesOf('Navigation/ProgressSteps', module)
-	.add('Progress steps', () => (
-		<StyletronProvider value={engine}>
-			<ProgressSteps />
-		</StyletronProvider>
-	));
+storiesOf('Navigation/ProgressSteps', module).add('Progress steps', () => (
+	<StyletronProvider value={engine}>
+		<ProgressSteps />
+	</StyletronProvider>
+));
 
 storiesOf('Navigation/ProgressSteps', module).add('Numbered steps', () => (
 	<StyletronProvider value={engine}>

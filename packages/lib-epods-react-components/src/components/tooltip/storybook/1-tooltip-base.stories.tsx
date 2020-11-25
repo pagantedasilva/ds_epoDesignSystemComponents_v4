@@ -11,13 +11,12 @@ export default {
 	title: 'Tooltip',
 };
 
-storiesOf('Overlays/Tooltip', module)
-	.add('Tooltip', () => (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={LightTheme}>
-				<Tooltip content="Tooltips display short messages." position="right">
-					Tooltip stateful example in texts
-				</Tooltip>
-			</BaseProvider>
-		</StyletronProvider>
-	));
+storiesOf('Overlays/Tooltip', module).add('Tooltip', () => (
+	<StyletronProvider value={engine}>
+		<BaseProvider theme={LightTheme}>
+			<Tooltip content="Tooltips display short messages." position="right">
+				Tooltip stateful example in texts
+			</Tooltip>
+		</BaseProvider>
+	</StyletronProvider>
+));

@@ -10,7 +10,6 @@ export default {
 	title: 'Patterns',
 };
 
-
 storiesOf('Patterns/Search input/Combined', module).add('Search input combined', () => (
 	<StyletronProvider value={engine}>
 		<SearchInputCombined />

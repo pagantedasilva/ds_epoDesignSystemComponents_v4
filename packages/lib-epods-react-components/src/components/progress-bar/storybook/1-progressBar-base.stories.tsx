@@ -10,9 +10,8 @@ export default {
 	title: 'ProgressBar',
 };
 
-storiesOf('Information/ProgressBar', module)
-	.add('ProgressBar', () => (
-		<StyletronProvider value={engine}>
-			<ProgressBar value={40} />
-		</StyletronProvider>
-	));
+storiesOf('Information/ProgressBar', module).add('ProgressBar', () => (
+	<StyletronProvider value={engine}>
+		<ProgressBar value={40} />
+	</StyletronProvider>
+));

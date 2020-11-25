@@ -45,10 +45,15 @@ const View = (props: EpoType & IOpenInterface) => {
 				<div className={props.spacing}>
 					<Datepicker
 						{...props}
-						formatString={props.timeSelectStart ? "dd.MM.yyyy hh:mm" : "dd.MM.yyyy"}
-						mask={ range 
-							? props.timeSelectStart ? '99.99.9999 99:99 - 99.99.9999 99:99' :  '99.99.9999 - 99.99.9999' : 
-							props.timeSelectStart ? '99.99.9999 99:99' : '99.99.9999'
+						formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
+						mask={
+							range
+								? props.timeSelectStart
+									? '99.99.9999 99:99 - 99.99.9999 99:99'
+									: '99.99.9999 - 99.99.9999'
+								: props.timeSelectStart
+								? '99.99.9999 99:99'
+								: '99.99.9999'
 						}
 						range={range}
 						value={value}
@@ -59,10 +64,14 @@ const View = (props: EpoType & IOpenInterface) => {
 								props: {
 									...dataProps,
 									...dataAria,
-									iconAfter: "today",
-									placeholder: range 
-										? props.timeSelectStart ? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm' : 'dd.mm.yyyy - dd.mm.yyyy' 
-										: props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy',
+									iconAfter: 'today',
+									placeholder: range
+										? props.timeSelectStart
+											? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
+											: 'dd.mm.yyyy - dd.mm.yyyy'
+										: props.timeSelectStart
+										? 'dd.mm.yyyy hh:mm'
+										: 'dd.mm.yyyy',
 									tabindex: props.tabindex || 0,
 								},
 							},

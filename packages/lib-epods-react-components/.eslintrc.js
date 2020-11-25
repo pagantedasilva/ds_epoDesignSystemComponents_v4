@@ -24,7 +24,7 @@ module.exports = {
 		// 'plugin:jest-formatting/recommended',
 		// 'plugin:prettier/recommended', // IMPORTANT: Make sure this is always the last configuration in the extends array. Enables eslint-plugin-prettier and displays prettier errors as ESLint errors.
 	],
-	// ignorePatterns: ['**/coverage', '**/lib', '**/node_modules', '**/*.md'],
+	ignorePatterns: ['**/coverage', '**/lib', '**/node_modules', '**/*.md', '**/build', '**/.out', '**/.storybook'],
 	rules: {
 		// Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs
 		// e.g. "@typescript-eslint/explicit-function-return-type": "off",

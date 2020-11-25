@@ -8,9 +8,9 @@ import {
 	InputContainerError,
 	InputContainerPositive,
 	InputContainerResizable,
-	textareaBaseFontStyle, 
-	TextReadonlyStyles, 
-	TextDisabledStyles
+	textareaBaseFontStyle,
+	TextReadonlyStyles,
+	TextDisabledStyles,
 } from './styles';
 import { Icon } from '../icon';
 
@@ -65,7 +65,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 							...dataProps,
 							...dataAria,
 							tabindex: props.tabindex || 0,
-							readonly: props.readonly ? "readonly" : false,
+							readonly: props.readonly ? 'readonly' : false,
 							/* overrides: {								
 								ClearIcon: {
 									component: () => <Icon icon="search" tabIndex={0} />,
