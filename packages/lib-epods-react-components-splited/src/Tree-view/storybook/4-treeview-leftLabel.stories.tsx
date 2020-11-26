@@ -1,0 +1,74 @@
+import React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { TreeView } from '../';
+import { Icon } from '../../Icon';
+import { engine } from './0-treeview-info.stories';
+
+export default {
+	title: 'TreeView',
+	component: TreeView,
+};
+
+const data = [
+	{
+		id: 1,
+		name: 'Projects',
+		leftLabel: (
+			<>
+				<Icon icon="edit"></Icon>
+			</>
+		),
+		children: [
+			{
+				id: 2,
+				name: 'EPO',
+				leftLabel: (
+					<>
+						<Icon icon="menu"></Icon>
+					</>
+				),
+			},
+		],
+	},
+	{
+		id: 3,
+		name: 'Projects',
+		leftLabel: (
+			<>
+				<Icon icon="search"></Icon>
+			</>
+		),
+
+		children: [
+			{
+				id: 4,
+				name: 'Design System',
+				leftLabel: (
+					<>
+						<Icon icon="warning"></Icon>
+					</>
+				),
+				children: [
+					{
+						id: 5,
+						name: 'Dev',
+						leftLabel: (
+							<>
+								<Icon icon="edit"></Icon>
+							</>
+						),
+					},
+				],
+			},
+		],
+	},
+];
+
+storiesOf('Navigation/TreeView', module).add('TreeView Left Label', () => (
+	<StyletronProvider value={engine}>
+		<div style={{ maxWidth: '400px' }}>
+			<TreeView initialData={data} />
+		</div>
+	</StyletronProvider>
+));

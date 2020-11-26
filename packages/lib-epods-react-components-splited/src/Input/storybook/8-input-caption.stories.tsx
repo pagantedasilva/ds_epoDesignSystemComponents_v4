@@ -1,7 +1,8 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Input as EpoTextField, FormControl } from '../';
+import { Input as EpoTextField } from '../';
+import { FormControl } from '../../Form-control';
 
 // const engine
 import { engine } from './1-input-base.stories';
