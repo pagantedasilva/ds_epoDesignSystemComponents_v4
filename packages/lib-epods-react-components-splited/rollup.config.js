@@ -9,7 +9,6 @@ const distFolder = 'build';
 
 export default {
 	input: [
-		'src/index.ts',
 		'src/TestComponent/index.ts',
 		'src/Accordion/index.tsx',
 		'src/Breadcrumbs/index.tsx',

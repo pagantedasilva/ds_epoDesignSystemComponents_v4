@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components-beta",
-  "version": "0.2.33",
+  "version": "0.2.34",
 	"private": false,
   "main": "build/index.js",
   "files": [
