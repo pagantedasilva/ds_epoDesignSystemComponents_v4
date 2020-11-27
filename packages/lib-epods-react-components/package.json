@@ -64,7 +64,7 @@
 		"@storybook/addons": "5.2.1",
 		"@storybook/core-events": "5.2.1",
 		"@storybook/html": "5.2.1",
-		"@storybook/react": "5.2.1",
+		"@storybook/react": "5.2.1"
 	},
 	"peerDependencies": {
 		"react": "^16.12.0",

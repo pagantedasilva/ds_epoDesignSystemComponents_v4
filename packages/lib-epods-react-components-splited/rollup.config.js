@@ -22,6 +22,7 @@ export default {
 		'src/Link/index.tsx',
 		'src/Panel/index.tsx',
 		'src/Tooltip/index.tsx',
+		'src/Datatable/index.tsx',
 	],
 	output: [
 		{

@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { ISmartProps, ISmartState, IOpenInterface } from './types';
 import View from './view';
-import { FirstArgument } from 'utils/types/Misc';
+import { FirstArgument } from '../utils/types/Misc';
 import { withPermissions } from '../hoc';
 import { presets } from './presets';
 
@@ -40,9 +40,9 @@ export const EpoDropdown = (props: ISmartProps & IOpenInterface) => {
 
 	const onChangeHandler: ISmartProps['onChange'] = (params: FirstArgument<ISmartProps['onChange']>) => {
 		const text = params.value && params.value.length ? params.value[0].label : '';
-		const isValid = isFormatValid(text);
+		const isValid = isFormatValid(text as any);
 		setValue([...params.value]);
-		setSearchText(text);
+		setSearchText(text as any);
 		setDirty(true);
 
 		props.preset == 'creatable'; // TODO: add this in a new property && inputHandlerCreatablePreset(params.value);

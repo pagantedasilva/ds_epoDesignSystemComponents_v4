@@ -1,2 +1,2 @@
 export { Spinner } from 'baseui/spinner';
-export { ISpinnerProps } from './doc';
+// export { ISpinnerProps } from './doc';

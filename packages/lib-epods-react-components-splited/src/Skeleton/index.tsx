@@ -2,7 +2,7 @@ import React from 'react';
 import { Skeleton as SkeletonUI } from 'baseui/skeleton';
 import { ISkeletonProps } from './doc';
 
-export { ISkeletonProps } from './doc';
+// export { ISkeletonProps } from './doc';
 
 /*
 export { Skeleton } from "baseui/skeleton";

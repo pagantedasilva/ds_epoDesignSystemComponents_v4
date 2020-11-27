@@ -4,7 +4,7 @@ import { expandBorderStyles } from 'baseui/styles';
 import { IPaginationProps } from './doc';
 import { Button } from '../Button';
 
-export { IPaginationProps } from './doc';
+// export { IPaginationProps } from './doc';
 
 /*
 export { Skeleton } from "baseui/skeleton";
