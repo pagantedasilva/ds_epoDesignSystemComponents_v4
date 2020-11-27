@@ -112,7 +112,7 @@ export const View = (props: IOpenInterface) => {
 								name: props.name,
 								id: props.id,
 								readonly: props.readonly ? 'readonly' : false,
-								tabindex: props.tabindex || 0,
+								tabIndex: props.tabIndex || 0,
 							},
 						},
 					},

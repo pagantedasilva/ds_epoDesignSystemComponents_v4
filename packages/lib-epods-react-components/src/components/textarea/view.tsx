@@ -64,7 +64,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 						props: {
 							...dataProps,
 							...dataAria,
-							tabindex: props.tabindex || 0,
+							tabIndex: props.tabIndex || 0,
 							readonly: props.readonly ? 'readonly' : false,
 							/* overrides: {								
 								ClearIcon: {

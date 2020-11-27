@@ -4,7 +4,7 @@ import { IDummyProps } from './types';
 import { FileUpload, FileUploadProps } from 'primereact/fileupload';
 import './styles.scss';
 //import styles from './styles.module.css';
-import { StyleSheet, css } from 'aphrodite';
+// import { StyleSheet, css } from 'aphrodite';
 import { Icon } from '../';
 import { Feedback } from '../';
 import { toaster, ToasterContainer } from 'baseui/toast';
