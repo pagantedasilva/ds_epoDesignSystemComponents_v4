@@ -1,0 +1,24 @@
+import React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { engine } from './0-dialog-base.stories';
+import { Dialog } from '../';
+
+export default {
+	title: 'Dialog',
+};
+
+storiesOf('Overlays/Dialog', module)
+	.addParameters({ info: { disable: true } })
+	.add('Dialog Basic', () => (
+		<StyletronProvider value={engine}>
+			<Dialog isOpen header="Dialog Header">
+				<h4>Props:</h4>
+				<p>
+					<ul>
+						<li>header=&quot;Dialog Header&quot;</li>
+					</ul>
+				</p>
+			</Dialog>
+		</StyletronProvider>
+	));

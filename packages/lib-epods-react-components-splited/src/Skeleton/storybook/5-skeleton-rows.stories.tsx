@@ -1,0 +1,16 @@
+import React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Skeleton } from '..';
+import { engine } from './0-skeleton-info.stories';
+
+export default {
+	title: 'Skeleton',
+};
+storiesOf('Overlays/Skeleton', module).add('Skeleton rows', () => {
+	return (
+		<StyletronProvider value={engine}>
+			<Skeleton rows={3} height="100px" width="200px" />
+		</StyletronProvider>
+	);
+});

@@ -1,0 +1,18 @@
+import React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Datepicker } from '../';
+import { FormControl } from '../../Form-control';
+import { engine } from './0-datePicker-info.stories';
+
+export default {
+	title: 'DatePicker',
+};
+
+storiesOf('Form/DatePicker', module).add('FormControl', () => (
+	<StyletronProvider value={engine}>
+		<FormControl label={'label'} caption={() => 'caption'}>
+			<Datepicker clearable></Datepicker>
+		</FormControl>
+	</StyletronProvider>
+));
