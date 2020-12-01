@@ -1,18 +1,33 @@
-import React, { useRef, useEffect, useState } from 'react';
+import React, { useRef, useEffect, useState, ReactNode } from 'react';
 import { storiesOf } from '@storybook/react';
 import { DataTable, Column } from '../';
 import { Datepicker } from '../../Datepicker';
 import { Dropdown } from '../../Dropdown';
-import { Tag} from '../../Tag';
+import { Tag } from '../../Tag';
 import { Button } from '../../Button';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './00-table-info.stories';
 import { Input } from '../../Input';
+import { Slider } from '../../Slider';
+import { NestedList } from '../../List-nested';
+import { EpoList } from '../../List';
+import { Popover } from '../../Popover';
+import { Icon } from '../../Icon';
+import { PLACEMENT } from 'baseui/popover';
+import { Checkbox } from '../../Toggle';
 
 export default {
 	title: 'DataTable',
 	component: DataTable,
 };
+
+const CHECKBOX = (
+	<span style={{ display: 'flex', justifyContent: 'space-between' }}>
+		Custom action <Icon icon="navigate_next" />
+	</span>
+);
+
+const FILE = [{ label: CHECKBOX }, { label: 'SERVER' }];
 
 const statuses = [
 	{ label: 'Unqualified', id: 'Unqualified' },
@@ -29,6 +44,7 @@ const DataTableExample = (props: any) => {
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
 	const [selectedStatus, setSelectedStatus] = useState<any>(null);
 	const [selectedDate, setSelectedDate] = useState([]);
+	const [checkboxChecked, setCheckboxChecked] = useState(false);
 
 	const dt = useRef<any>(null);
 
@@ -50,9 +66,54 @@ const DataTableExample = (props: any) => {
 	);
 	const actionTemplate = () => {
 		return (
-			<div>
-				<Button iconBefore="more_vert" theme="minimal"></Button>
-			</div>
+			<React.Fragment>
+				<div>
+					<Popover
+						placement={PLACEMENT.left}
+						returnFocus
+						// eslint-disable-next-line jsx-a11y/no-autofocus
+						autoFocus
+						content={() => (
+							<NestedList>
+								<EpoList
+									items={FILE}
+									renderAll
+									overrides={{
+										List: { style: { width: '350px', overflow: 'auto' } },
+										Option: {
+											props: {
+												getChildMenu: (item: { label: ReactNode }) => {
+													if (item.label === CHECKBOX) {
+														return (
+															<div
+																style={{
+																	padding: 'var(--epods--space-inset-base-l)',
+																}}
+															>
+																<Checkbox
+																	checked={checkboxChecked}
+																	onChange={() =>
+																		setCheckboxChecked(!checkboxChecked)
+																	}
+																>
+																	Custom action
+																</Checkbox>
+															</div>
+														);
+													}
+													return undefined;
+												},
+											},
+										},
+									}}
+								/>
+							</NestedList>
+						)}
+					>
+						<Button iconBefore="more_vert" theme="minimal"></Button>
+					</Popover>
+				</div>
+			</React.Fragment>
 		);
 	};
 	const tagTemplate = (rowData: any) => {
@@ -110,11 +171,12 @@ const DataTableExample = (props: any) => {
 					globalFilter={globalFilter}
 					emptyMessage="No records found"
 					className="p-datatable-responsive-demo"
-					selectionMode="multiple"
 					selection={selectedRows}
 					onSelectionChange={(e: any) => setSelectedRows(e.value)}
 				>
+					<Column selectionMode="multiple" style={{ width: '3rem', borderRight: 'none' }}></Column>
 					<Column
+						style={{ borderLeft: 'none' }}
 						field="name"
 						header="Name"
 						sortable={true}

@@ -1,6 +1,5 @@
 body .p-datatable .p-datatable-header,
 body .p-datatable .p-datatable-footer {
-/*   background-color: var(--epods--color-light-grey); */  
   color: var(--epods--color-brand-grey);
   border: 1px solid var(--epods--border-color);
   padding: var(--epods--space-inset-base-m) var(--epods--space-inset-base-m);
@@ -34,7 +33,6 @@ body .p-datatable .p-datatable-thead > tr > th {
   font-weight: 100;
   font-family: var(--epods--font-secondary-bold);
   color: var(--epods--color-brand-grey);
-  /* background-color: var(--epods--color-tag-light); */
   text-align: left;
 }
 
@@ -44,7 +42,6 @@ body .p-datatable .p-datatable-tfoot > tr > td {
   font-weight: 100;
   font-family: var(--epods--font-secondary-bold);
   color: var(--epods--color-brand-grey);
-  /*background-color: var(--epods--color-light-grey);*/
   text-align: left;
 }
 
@@ -194,10 +191,6 @@ body .p-datatable.p-datatable-hoverable-rows .p-datatable-tbody > tr:not(.p-high
 body .p-datatable .p-column-resizer-helper {
   background-color: var(--epods--color-primary);
 }
-/* body .epods-datatable-gray .p-datatable .p-datatable-scrollable-header,
-body .epods-datatable-gray .p-datatable .p-datatable-scrollable-footer {
-   background-color: var(--epods--color-light-grey);
-} */
 
 @media screen and (max-width: 40em) {
   body .p-datatable.p-datatable-responsive .p-paginator-top {
@@ -211,17 +204,15 @@ body .epods-datatable-gray .p-datatable .p-datatable-scrollable-footer {
   }
 }
 
-/* body .epods-datatable-gray .p-datatable .p-datatable-header {
-  background: var(--epods--color-tag-light);
-} */
-
-.p-datatable.p-datatable-sm .p-datatable-tbody > tr > td {
-  // padding: var(--epods--space-inset-base-m) var(--epods--space-inset-base-l) var(--epods--space-inset-base-m) var(--epods--space-inset-base-l) ;
+.p-datatable.p-datatable .p-datatable-tbody > tr > td {
   height: 40px;
 }
 
+.p-datatable.p-datatable-sm .p-datatable-tbody > tr > td {
+  height: 29px;
+}
+
 .p-datatable.p-datatable-lg .p-datatable-tbody > tr > td {
-  // padding: var(--epods--space-inset-base-m) var(--epods--space-inset-base-m);
   height: 64px;
 }
 
@@ -257,7 +248,6 @@ body .epods-datatable-gray .p-datatable .p-datatable-footer {
 body .epods-datatable-justifyCenter .p-datatable .p-datatable-thead > tr > th {
   text-align: center;
 }
-
 
 .datatable-responsive-demo .p-datatable-responsive-demo .p-datatable-tbody > tr > td .p-column-title {
   display: none;

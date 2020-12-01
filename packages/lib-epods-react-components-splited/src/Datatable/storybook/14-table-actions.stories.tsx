@@ -1,7 +1,7 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { storiesOf } from '@storybook/react';
 import { DataTable, Column } from '../';
-import { Tag} from '../../Tag';
+import { Tag } from '../../Tag';
 import { Button } from '../../Button';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './00-table-info.stories';
@@ -42,7 +42,7 @@ const DataTableExample = (props: any) => {
 				style={{
 					display: 'flex',
 					justifyContent: 'space-between',
-					padding: 'var(--epods--space-inset-base-m)',
+					padding: '0 var(--epods--space-inset-base-m) var(--epods--space-inset-base-m)',
 					alignItems: 'center',
 				}}
 			>
@@ -59,7 +59,7 @@ const DataTableExample = (props: any) => {
 				style={{
 					display: 'flex',
 					borderTop: '1px solid var(--epods--border-color)',
-					padding: 'var(--epods--space-inset-base-m)',
+					padding: 'var(--epods--space-inset-base-m) var(--epods--space-inset-base-m) 0',
 					alignItems: 'center',
 				}}
 			>
