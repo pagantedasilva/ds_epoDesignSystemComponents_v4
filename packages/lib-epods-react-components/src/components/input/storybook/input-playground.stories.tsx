@@ -23,6 +23,7 @@ storiesOf('Playground|Form/Input', module)
 					error={boolean('error', false)}
 					positive={boolean('positive', false)}
 					required={boolean('required', false)}
+					clearable={boolean('clearable', false)}
 					iconBefore={text('iconBefore', 'search')}
 					iconAfter={text('iconAfter', 'settings')}
 					size={select(

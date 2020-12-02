@@ -13,4 +13,8 @@ storiesOf('Information/FileUpload', module)
 	.addParameters({
 		info: { disable: true, propTables: [FileUpload], inline: false },
 	})
-	.add('FileUpload base', () => <FileUpload name="demo" url="./upload"></FileUpload>);
+	.add('FileUpload base', () => (
+		<StyletronProvider value={engine}>
+			<FileUpload name="demo" url="./"></FileUpload>
+		</StyletronProvider>
+	));

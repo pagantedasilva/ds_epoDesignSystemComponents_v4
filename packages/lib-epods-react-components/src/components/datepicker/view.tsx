@@ -45,8 +45,16 @@ const View = (props: EpoType & IOpenInterface) => {
 				<div className={props.spacing}>
 					<Datepicker
 						{...props}
-						formatString="dd.MM.yyyy"
-						mask={range ? '99.99.9999 - 99.99.9999' : '99.99.9999'}
+						formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
+						mask={
+							range
+								? props.timeSelectStart
+									? '99.99.9999 99:99 - 99.99.9999 99:99'
+									: '99.99.9999 - 99.99.9999'
+								: props.timeSelectStart
+								? '99.99.9999 99:99'
+								: '99.99.9999'
+						}
 						range={range}
 						value={value}
 						onChange={props.onChange || (({ date }) => setValue(Array.isArray(date) ? date : [date]))}
@@ -56,8 +64,15 @@ const View = (props: EpoType & IOpenInterface) => {
 								props: {
 									...dataProps,
 									...dataAria,
-									placeholder: range ? 'dd.mm.yyyy - dd.mm.yyyy' : 'dd.mm.yyyy',
-									tabindex: props.tabindex || 0,
+									iconAfter: 'today',
+									placeholder: range
+										? props.timeSelectStart
+											? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
+											: 'dd.mm.yyyy - dd.mm.yyyy'
+										: props.timeSelectStart
+										? 'dd.mm.yyyy hh:mm'
+										: 'dd.mm.yyyy',
+									tabIndex: props.tabIndex || 0,
 								},
 							},
 							CalendarHeader: {

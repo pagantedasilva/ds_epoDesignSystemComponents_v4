@@ -23,7 +23,7 @@ storiesOf('Doc|Form', module)
 			const [value, setValue] = useState('Init value');
 		
 			return (
-				<Input placeholder="Placeholder" value={value} onChange={(e: any) => setValue(e.target.value)} />
+				<Input placeholder="Placeholder" clearable value={value} aria-label="Real label" onChange={(e: any) => setValue(e.target.value)} />
 				<br />
 				<p><b>Value: </b> {value}</p>
 			);

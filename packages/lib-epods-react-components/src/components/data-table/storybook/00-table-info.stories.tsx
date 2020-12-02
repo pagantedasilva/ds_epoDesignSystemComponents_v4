@@ -48,7 +48,7 @@ storiesOf('Doc|Information', module)
 	})
 	.add('DataTable', () => (
 		<StyletronProvider value={engine}>
-			<DataTable value={data}>
+			<DataTable value={data} onClickRow={(e: any) => console.log(e)}>
 				<Column field="vin" header="Vin" />
 				<Column field="year" header="Year" />
 				<Column field="brand" header="Brand" />

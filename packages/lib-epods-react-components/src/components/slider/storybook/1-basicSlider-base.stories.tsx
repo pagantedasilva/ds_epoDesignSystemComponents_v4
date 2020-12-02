@@ -11,11 +11,10 @@ export default {
 	title: 'Slider',
 	decorators: [withKnobs],
 };
-storiesOf('Form/Slider', module)
-	.add('Slider', () => {
-		return (
-			<StyletronProvider value={engine}>
-				<SliderExample min={0} max={100} value={[30]} />
-			</StyletronProvider>
-		);
-	});
+storiesOf('Form/Slider', module).add('Slider', () => {
+	return (
+		<StyletronProvider value={engine}>
+			<SliderExample min={0} max={100} value={[30]} />
+		</StyletronProvider>
+	);
+});

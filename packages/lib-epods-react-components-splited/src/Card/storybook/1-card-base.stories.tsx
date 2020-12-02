@@ -1,0 +1,21 @@
+import * as React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Card } from '../';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { engine } from './0-card-info.stories';
+
+export default {
+	title: 'Card',
+};
+
+storiesOf('Information/Card', module).add('Card Base', () => (
+	<StyletronProvider value={engine}>
+		<div style={{ width: '350px' }}>
+			<Card>
+				<p>
+					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl
+				</p>
+			</Card>
+		</div>
+	</StyletronProvider>
+));

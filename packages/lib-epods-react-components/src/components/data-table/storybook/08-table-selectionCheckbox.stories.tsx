@@ -19,7 +19,7 @@ const dataCars = [
 	{ brand: 'Honda', year: 2012, color: 'Yellow', vin: 'g43gr' },
 	{ brand: 'Jaguar', year: 2013, color: 'Orange', vin: 'greg34' },
 	{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
-	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
+	{ brand: 'Pol', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
 export const DataTableSelectionDemo = () => {

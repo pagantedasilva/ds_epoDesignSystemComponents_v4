@@ -29,7 +29,7 @@ const SearchInputCombined = () => {
 						]}
 						onChange={({ value }: any) => setSearch(value[0])}
 					/>
-					</div>
+				</div>
 				<div>
 					<Button noMargin iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
 				</div>

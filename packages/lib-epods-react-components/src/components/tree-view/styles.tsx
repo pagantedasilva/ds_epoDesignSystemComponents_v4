@@ -4,7 +4,7 @@ export const labelStyle = {
 	fontSize: 'var(--epods--font-size-p)',
 	fontFamily: 'var(--epods--font-secondary)',
 	color: 'var(--epods--color-tree-view-label)',
-	height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
+	height: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 	width: 'calc(100% - 100px)',
 };
 

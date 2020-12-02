@@ -1,6 +1,6 @@
-import React, { useState, forwardRef } from 'react';
+import React, { forwardRef } from 'react';
 
-import { IDummyProps, ISmartState } from './types';
+import { IDummyProps } from './types';
 import { TreeTable } from 'primereact/treetable';
 import './styles.scss';
 import './styles-theme.scss';

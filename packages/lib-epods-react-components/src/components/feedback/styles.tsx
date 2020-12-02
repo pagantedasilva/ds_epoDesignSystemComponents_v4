@@ -26,8 +26,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		borderTopLeftRadius: 'var(--epods--space-inset-xs)',
 		borderBottomRightRadius: 'var(--epods--space-inset-xs)',
 		borderBottomLeftRadius: 'var(--epods--space-inset-xs)',
-		boxShadow:
-			'0 var(--epods--border-width-input) var(--epods--space-inset-xxs) 0 var(--epods--color-border-snackbar), 0 0 0 var(--epods--border-width-input) var(--epods--color-border-snackbar-2)',
+		boxShadow: '0px 0px 0px 1px rgba(63, 63, 68, 0.07), 0px 1px 3px rgba(63, 63, 68, 0.12)', // New Color for the new variablbe set
 		alignItems: 'var(--epods--property-center)',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--font-size-p)',
@@ -49,7 +48,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 };
 
 export const snackbarTextStyle = {
-	fontFamily: 'var(--epods--font-secondary)',
+	fontFamily: 'var(--epods--font-secondary-semibold)',
 	fontSize: 'var(--epods--font-size-p)',
 	display: 'var(--epods--property-display-inline)',
 	flexDirection: 'row' as 'row',
@@ -97,14 +96,14 @@ export const snackbarLinkStyle = {
 };
 
 export const snackbarCloseStyle = {
-	color: 'var(--epods--color-drawer)',
-	fill: 'var(--epods--color-progress-steps)',
-	width: 'var(--epods--font-size-base-h1)',
-	height: 'var(--epods--size-drawer-42)',
+	color: '#5E7C8F', // new definition? neutral / brand blue (steel)
+	fill: '#5E7C8F', // new definition? neutral / brand blue (steel)
+	width: '32px',
+	height: '32px',
 	marginTop: 'var(--epods--space-inset-s)',
 	marginBottom: 'var(--epods--space-inset-s)',
 	marginLeft: 'var(--epods--space-inset-s)',
-	marginRight: 'var(--epods--space-inset-xs)',
+	marginRight: 'var(--epods--space-inset-s)',
 	paddingTop: '0px',
 	paddingBottom: '0px',
 	paddingLeft: '0px',

@@ -86,6 +86,7 @@ storiesOf('Doc|Form', module)
 				name="name"
 				id="id"
 				preset={'select'}
+				clearable
 				value={object('Value', [
 					{ label: 'Aquamarine', id: '#7FFFD4' },
 					{ label: 'Aqua', id: '#00FFFF' },
@@ -117,6 +118,7 @@ storiesOf('Doc|Form', module)
 			<h3>multi</h3>
 			<EpoDropdown
 				preset={'multi'}
+				clearable
 				options={[
 					{ label: 'AntiqueWhite', id: '#FAEBD7' },
 					{ label: 'Aqua', id: '#00FFFF' },
@@ -130,6 +132,7 @@ storiesOf('Doc|Form', module)
 			<h3>multi-tags</h3>
 			<EpoDropdown
 				preset={'multi-tags'}
+				clearable
 				options={[
 					{ label: 'AntiqueWhite', id: '#FAEBD7' },
 					{ label: 'Aqua', id: '#00FFFF' },
@@ -142,6 +145,7 @@ storiesOf('Doc|Form', module)
 			<h3>creatable</h3>
 			<EpoDropdown
 				preset={'creatable'}
+				clearable
 				options={[
 					{ label: 'AntiqueWhite', id: '#FAEBD7' },
 					{ label: 'Aqua', id: '#00FFFF' },

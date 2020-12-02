@@ -1,0 +1,49 @@
+import * as React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Toolbar } from '../';
+import { ButtonGroup } from '../../Button-group';
+import { Button } from '../../Button';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { engine } from './0-toolbar-info.stories';
+
+export default {
+	title: 'Toolbar',
+	component: Toolbar,
+};
+
+storiesOf('Basics/Toolbar', module).add('Toolbar size', () => (
+	<StyletronProvider value={engine}>
+		<h3>Small size</h3>
+		<Toolbar spacing="mr-xs">
+			<ButtonGroup mode="checkbox" selected={[1]} theme="small">
+				<Button iconBefore="library_music"></Button>
+				<Button iconBefore="landscape"></Button>
+				<Button iconBefore="image"></Button>
+			</ButtonGroup>
+		</Toolbar>
+		<br />
+		<br />
+		<h3>Default size</h3>
+		<Toolbar spacing="mr-xs">
+			<ButtonGroup mode="radio" theme="default">
+				<Button iconBefore="zoom_in"></Button>
+				<Button iconBefore="zoom_out"></Button>
+			</ButtonGroup>
+		</Toolbar>
+		<br />
+		<br />
+		<h3>Large size</h3>
+		<Toolbar spacing="mr-xs">
+			<ButtonGroup mode="radio" theme="large">
+				<Button iconBefore="pause"></Button>
+				<Button iconBefore="play_arrow"></Button>
+				<Button iconBefore="stop"></Button>
+			</ButtonGroup>
+			<ButtonGroup mode="radio" theme="large">
+				<Button iconBefore="location_on"></Button>
+				<Button iconBefore="album"></Button>
+				<Button iconBefore="email"></Button>
+			</ButtonGroup>
+		</Toolbar>
+	</StyletronProvider>
+));

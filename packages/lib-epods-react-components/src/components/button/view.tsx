@@ -77,7 +77,7 @@ const View = (props: EpoType) => {
 						style={{
 							position: 'absolute',
 							top:
-								'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) + 10px)',
+								'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px + 10px)',
 							width: '100%',
 							color: '#404955',
 							fontFamily: 'var(--epods--font-secondary)',
