@@ -1,0 +1,31 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Tag component.
+// -----------------------------------------------------------------------------
+:root {
+	/***/
+	/* Tag colors */
+	/* ------------------------- */
+	--epods--color-tag-outline: #fff;
+	--epods--color-tag-outline-border: rgba(24, 39, 56, 0.94);
+	--epods--color-tag-hover: #eee;
+	--epods--color-tag-light-border: rgba(24, 39, 56, 0.94);
+	--epods--color-tag--active: #cdcfd2;
+	--epods--color-tag-light: #f6f6f6;
+	--epods--color-tag-default: #363f4b;
+	--epods--color-tag-default-hover: #7d8289;
+	--epods--color-tag-default-active: #606771;
+	--epods--color-tag-default-action: #777d86;
+	--epods--color-tag-font-default: rgba(24, 39, 56, 0.94);
+	--epods--color-tag-text-hover: #fff;
+	--epods--color-tag-default-disabled: rgba(54, 63, 75, 0.1);
+	--epods--color-tag-default-text-disabled: #b3bec5;
+	--epods--color-tag-font-solid: rgba(255, 255, 255, 0.94);
+
+	--epods--color-tag-hover: #eee;
+	--epods--color-tag-outline-border: rgba(24, 39, 56, 0.94);
+	--epods--color-tag-light-border: rgba(24, 39, 56, 0.94);
+	--epods-color-tag-outline-border-disabled: #e1e2e4;
+	--epods--color-tag-active: #cdcfd2;
+	--epods--color-tag-light: #f6f6f6;
+	--epods--color-tag-accent-hover: rgba(113, 169, 239, 0.5);
+}

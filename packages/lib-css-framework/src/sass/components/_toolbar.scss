@@ -1,0 +1,20 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Toolbar component.
+// -----------------------------------------------------------------------------
+:root {
+	/***/
+	/* Toolbar */
+	--epods--toolbar-button-height: 36px;
+
+	// smartphone-xs variables
+	@media screen and (min-width: 0) {
+		--epods--toolbar-button-width: 40px;
+		--epods--icon-toolbar-size: 20px;
+	}
+
+	// desktop variables
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+		--epods--toolbar-button-width: 50px;
+		--epods--icon-toolbar-size: 24px;
+	}
+}

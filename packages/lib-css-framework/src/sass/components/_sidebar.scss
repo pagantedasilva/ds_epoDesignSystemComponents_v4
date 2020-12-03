@@ -1,0 +1,48 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the SideBar component.
+// -----------------------------------------------------------------------------
+:root {
+	/***/
+	/* SideBar */
+	/* ------------------------- */
+	--epods--sidebar-item-height: 57px;
+	--epods--sidebar-width: 292px;
+	--epods--sidebar-width-collapsed: 96px;
+	--epods--color-sidebar-selected-border-left: #e8f2fd;
+	--epods--color-sidebar-selected-border-right: #94bdf9;
+	--epods--color-sidebar-hover: #cbd0d6;
+
+	// smartphone-xs variables
+	@media screen and (min-width: 0) {
+		/***/
+		/* Icon Sidebar */
+		/* ------------------------- */
+		--epods--icon-size-sidebar: 20px;
+	}
+
+	// tablet-lg variables
+	@media screen and (min-width: $tablet-landscape-lg-min) and (orientation: landscape) {
+		--epods--sidebar-item-height: 48px;
+		--epods--sidebar-width: 202px;
+	}
+
+	// laptop-xl2 variables
+	@media screen and (min-width: $epo-laptop-xl2-min) {
+		/***/
+		/* SideBar */
+		/* ------------------------- */
+		--epods--sidebar-item-height: 50px;
+		--epods--sidebar-width: 202px;
+		/***/
+		/* Icon Sidebar */
+		/* ------------------------- */
+		--epods--icon-size-sidebar: 24px;
+		--epods--padding-sidebar-icon: 16px;
+	}
+
+	// desktop variables
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+		--epods--sidebar-item-height: 57px;
+		--epods--sidebar-width: 292px;
+	}
+}
