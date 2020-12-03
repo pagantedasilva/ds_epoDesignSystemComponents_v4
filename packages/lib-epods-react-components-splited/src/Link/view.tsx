@@ -10,7 +10,7 @@ import { StyledLink as LinkBW } from 'baseui/link';
 import { BaseProvider } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Icon } from '../';
-import { Theme } from '../themes/epo/ThemeProvider';
+import { Theme } from '../themes/epo/themeProvider/base/ThemeProvider';
 import { Tooltip } from '../Tooltip';
 import { withPermissionsProps } from '../hoc';
 import { IDummyProps, IOpenInterface } from './types';

@@ -1,5 +1,21 @@
-import React from 'react';
 import { createTheme, lightThemePrimitives } from 'baseui';
+import { Breadcrumbs } from '../components/breadcrumbs';
+import { Buttons } from '../components/button';
+import { Calendar } from '../components/calendar';
+import { Datepicker } from '../components/datepicker';
+import { FileUploader } from '../components/fileUploader';
+import { Icon } from '../components/icon';
+import { Input } from '../components/input';
+import { Link } from '../components/link';
+import { List } from '../components/list';
+import { Notifications } from '../components/notification';
+import { ProgressBar } from '../components/progressBar';
+import { ProgressSteps } from '../components/progressSteps';
+import { Tab } from '../components/tab';
+import { Tags } from '../components/TAG';
+import { Toast } from '../components/toast';
+import { Toggle } from '../components/toggle';
+import { Tooltip } from '../components/tooltip';
 
 export const ColorPalette = {
 	// Primary Palette
@@ -331,171 +347,6 @@ export const ColorPalette = {
 	primaryFontFamily: 'var(--epods--color-brand-grey)',
 };
 
-/**
- * REVIEW: Some variables need to be updated when final tag states will be defined
- */
-// Tag
-export const Tags = {
-	tagSolidRampUnit: '400',
-	tagSolidHoverRampUnit: '50',
-	tagSolidActiveRampUnit: '100',
-	tagSolidDisabledRampUnit: '50',
-	tagSolidFontRampUnit: '50',
-	tagSolidFontHoverRampUnit: '500',
-	tagLightRampUnit: '50',
-	tagLightHoverRampUnit: '100',
-	tagLightActiveRampUnit: '100',
-	tagLightDisabledRampUnit: '50',
-	tagLightFontRampUnit: '500',
-	tagLightFontHoverRampUnit: '500',
-	tagOutlinedRampUnit: '400',
-	tagOutlinedHoverRampUnit: '500',
-	tagOutlinedActiveRampUnit: '600',
-	tagOutlinedDisabledRampUnit: '50',
-	tagOutlinedFontRampUnit: '500',
-	tagOutlinedFontHoverRampUnit: '50',
-	tagFontDisabledRampUnit: '200',
-
-	tagNeutralSolidBackground: 'var(--epods--color-tag-default)',
-	tagNeutralSolidHover: 'var(--epods--color-tag-default-hover)',
-	tagNeutralSolidActive: 'var(--epods--color-tag-default-active)',
-	tagNeutralSolidDisabled: 'var(--epods--color-tag-default-disabled)',
-	tagNeutralSolidFont: 'var(--epods--color-tag-font-solid)',
-	tagNeutralSolidFontHover: 'var(--epods--color-tag-font-solid)',
-	tagNeutralLightBackground: 'var(--epods--color-tag-light)',
-	tagNeutralLightHover: 'var(--epods--color-tag-light)',
-	tagNeutralLightActive: 'var(--epods--color-tag-active)',
-	tagNeutralLightDisabled: 'var(--epods--color-tag-light)',
-	tagNeutralLightFont: 'var(--epods--color-tag-font-default)',
-	tagNeutralLightFontHover: 'var(--epods--color-tag-font-default)',
-	tagNeutralOutlinedBackground: 'var(--epods--color-tag-font-default)',
-	tagNeutralOutlinedHover: 'var(--epods--color-tag-default-action)',
-	tagNeutralOutlinedActive: 'var(--epods--color-tag-default-active)',
-	tagNeutralOutlinedDisabled: 'var(--epods--color-tag-default-disabled)',
-	tagNeutralOutlinedFont: 'var(--epods--color-tag-font-default)',
-	tagNeutralOutlinedFontHover: 'var(--epods--color-tag-font-default)',
-	tagNeutralFontDisabled: 'var(--epods--color-tag-default-text-disabled)',
-
-	tagPrimarySolidBackground: ColorPalette.primary,
-	tagPrimarySolidHover: 'var(--epods--color-background-btn-primary-hover)',
-	tagPrimarySolidActive: 'var(--epods--color-background-btn-primary-active)',
-	tagPrimarySolidDisabled: 'var(--epods--color-background-btn-primary-disabled)',
-	tagPrimarySolidFont: 'var(--epods--color-tag-font-solid)',
-	tagPrimarySolidFontHover: 'var(--epods--color-tag-font-solid)',
-	tagPrimaryLightBackground: ColorPalette.accent,
-	tagPrimaryLightHover: 'var(--epods--color-tag-hover)',
-	tagPrimaryLightActive: 'var(--epods--color-tag-active)',
-	tagPrimaryLightDisabled: 'var(--epods--color-background-btn-secondary-disabled)',
-	tagPrimaryLightFont: ColorPalette.primary,
-	tagPrimaryLightFontHover: ColorPalette.primary,
-	tagPrimaryOutlinedBackground: ColorPalette.accent,
-	tagPrimaryOutlinedHover: ColorPalette.accent,
-	tagPrimaryOutlinedActive: 'var(--epods--color-tag-active)',
-	tagPrimaryOutlinedDisabled: 'var(--epods--color-tag-default-disabled)',
-	tagPrimaryOutlinedFont: ColorPalette.primary,
-	tagPrimaryOutlinedFontHover: 'var(--epods--color-tag-font-default)',
-	tagPrimaryFontDisabled: 'var(--epods--color-tag-default-text-disabled)',
-
-	tagAccentSolidBackground: 'var(--epods--color-signal-info)',
-	tagAccentSolidHover: 'var(--epods--color-signal-info-text)',
-	tagAccentSolidActive: 'var(--epods--color-signal-info-background-hover)',
-	tagAccentSolidDisabled: 'var(--epods--color-signal-info-background-hover)',
-	tagAccentSolidFont: 'var(--epods--color-tag-font-solid)',
-	tagAccentSolidFontHover: 'var(--epods--color-tag-font-solid)',
-	tagAccentLightBackground: 'var(--epods--color-signal-info-background)',
-	tagAccentLightHover: 'var(--epods--color-signal-info-background-hover)',
-	tagAccentLightActive: 'var(--epods--color-signal-info-background)',
-	tagAccentLightDisabled: 'var(--epods--color-signal-info-background-hover)',
-	tagAccentLightFont: 'var(--epods--color-signal-info-text)',
-	tagAccentLightFontHover: 'var(--epods--color-signal-info-text)',
-	tagAccentOutlinedBackground: 'var(--epods--color-signal-info-stroke)',
-	tagAccentOutlinedHover: 'var(--epods--color-signal-info-stroke)',
-	tagAccentOutlinedActive: 'var(--epods--color-signal-info-background-hover)',
-	tagAccentOutlinedDisabled: 'var(--epods--color-tag-default-disabled)',
-	tagAccentOutlinedFont: 'var(--epods--color-signal-info-text)',
-	tagAccentOutlinedFontHover: 'var(--epods--color-signal-info-background-hover)',
-	tagAccentFontDisabled: 'var(--epods--color-signal-info)',
-
-	tagPositiveSolidBackground: 'var(--epods--color-signal-success)',
-	tagPositiveSolidHover: 'var(--epods--color-signal-success-text)',
-	tagPositiveSolidActive: 'var(--epods--color-signal-success-background-hover)',
-	tagPositiveSolidDisabled: 'var(--epods--color-signal-success-background)',
-	tagPositiveSolidFont: 'var(--epods--color-tag-font-solid)',
-	tagPositiveSolidFontHover: 'var(--epods--color-tag-font-solid)',
-	tagPositiveLightBackground: 'var(--epods--color-signal-success-background)',
-	tagPositiveLightHover: 'var(--epods--color-signal-success-background-hover)',
-	tagPositiveLightActive: 'var(--epods--color-signal-success-background)',
-	tagPositiveLightDisabled: 'var(--epods--color-signal-success-background)',
-	tagPositiveLightFont: 'var(--epods--color-signal-success-text)',
-	tagPositiveLightFontHover: 'var(--epods--color-signal-success-text)',
-	tagPositiveOutlinedBackground: 'var(--epods--color-signal-success-stroke)',
-	tagPositiveOutlinedHover: 'var(--epods--color-signal-success-stroke)',
-	tagPositiveOutlinedActive: 'var(--epods--color-signal-success-background-hover)',
-	tagPositiveOutlinedDisabled: 'var(--epods--color-signal-success-background)',
-	tagPositiveOutlinedFont: 'var(--epods--color-signal-success-text)',
-	tagPositiveOutlinedFontHover: 'var(--epods--color-signal-success-background)',
-	tagPositiveFontDisabled: 'var(--epods--color-signal-success)',
-
-	tagWarningSolidBackground: 'var(--epods--color-signal-warning)',
-	tagWarningSolidHover: 'var(--epods--color-signal-warning-text)',
-	tagWarningSolidActive: 'var(--epods--color-signal-warning-background-hover)',
-	tagWarningSolidDisabled: 'var(--epods--color-signal-warning-background)',
-	tagWarningSolidFont: 'var(--epods--color-tag-font-solid)',
-	tagWarningSolidFontHover: 'var(--epods--color-tag-font-solid)',
-	tagWarningLightBackground: 'var(--epods--color-signal-warning-background)',
-	tagWarningLightHover: 'var(--epods--color-signal-warning-background-hover)',
-	tagWarningLightActive: 'var(--epods--color-signal-warning-background)',
-	tagWarningLightDisabled: 'var(--epods--color-signal-warning-background)',
-	tagWarningLightFont: 'var(--epods--color-signal-warning-text)',
-	tagWarningLightFontHover: 'var(--epods--color-signal-warning-text)',
-	tagWarningOutlinedBackground: 'var(--epods--color-signal-warning-stroke)',
-	tagWarningOutlinedHover: 'var(--epods--color-signal-warning-stroke)',
-	tagWarningOutlinedActive: 'var(--epods--color-signal-warning-background-hover)',
-	tagWarningOutlinedDisabled: 'var(--epods--color-signal-warning-background)',
-	tagWarningOutlinedFont: 'var(--epods--color-signal-warning-text)',
-	tagWarningOutlinedFontHover: 'var(--epods--color-signal-warning-background)',
-	tagWarningFontDisabled: 'var(--epods--color-signal-warning)',
-
-	tagNegativeSolidBackground: 'var(--epods--color-signal-error)',
-	tagNegativeSolidHover: 'var(--epods--color-signal-error-text)',
-	tagNegativeSolidActive: 'var(--epods--color-signal-error-background)-hover)',
-	tagNegativeSolidDisabled: 'var(--epods--color-signal-error-background)',
-	tagNegativeSolidFont: 'var(--epods--color-tag-font-solid)',
-	tagNegativeSolidFontHover: 'var(--epods--color-tag-font-solid)',
-	tagNegativeLightBackground: 'var(--epods--color-signal-error-background)',
-	tagNegativeLightHover: 'var(--epods--color-signal-error-background)-hover)',
-	tagNegativeLightActive: 'var(--epods--color-signal-error-background)',
-	tagNegativeLightDisabled: 'var(--epods--color-signal-error-background)',
-	tagNegativeLightFont: 'var(--epods--color-signal-error-text)',
-	tagNegativeLightFontHover: 'var(--epods--color-signal-error-text)',
-	tagNegativeOutlinedBackground: 'var(--epods--color-signal-error-stroke)',
-	tagNegativeOutlinedHover: 'var(--epods--color-signal-error-stroke)',
-	tagNegativeOutlinedActive: 'var(--epods--color-signal-error-background)-hover)',
-	tagNegativeOutlinedDisabled: 'var(--epods--color-signal-error-background)',
-	tagNegativeOutlinedFont: 'var(--epods--color-signal-error-text)',
-	tagNegativeOutlinedFontHover: 'var(--epods--color-signal-error-text)',
-	tagNegativeFontDisabled: 'var(--epods--color-signal-error)',
-
-	tableHeadBackgroundColor: ColorPalette.white,
-	tableBackground: ColorPalette.white,
-	tableStripedBackground: '#F6F6F6',
-	tableFilter: '#AFAFAF',
-	tableFilterHeading: '#757575',
-	tableFilterBackground: ColorPalette.white,
-	tableFilterFooterBackground: '#F6F6F6',
-
-	toastText: '#182433',
-	toastPrimaryBackground: '#757575',
-	toastInfoBackground: '#ecf2f9',
-	toastPositiveBackground: '#ebf3e6',
-	toastWarningBackground: '#fff8e5',
-	toastNegativeBackground: '#fbefed',
-	spinnerTrackFill: '#333333',
-	progressbarTrackFill: '#333333',
-	tooltipBackground: ColorPalette.primary,
-	tooltipText: ColorPalette.white,
-};
-
 export const Theme = createTheme(
 	{
 		...lightThemePrimitives,
@@ -531,128 +382,12 @@ export const Theme = createTheme(
 			borderFocus: 'var(--epods--color-focus)',
 			borderError: '#D44333',
 
-			// Buttons
-			buttonPrimaryFill: ColorPalette.primary,
-			buttonPrimaryText: 'var(--epods--color-white)',
-			buttonPrimaryHover: 'var(--epods--color-background-btn-primary-hover)',
-			buttonPrimaryActive: 'var(--epods--color-background-btn-primary-active)',
-			buttonPrimarySelectedFill: 'var(--epods--color-background-btn-primary-active)',
-			buttonPrimarySelectedText: 'var(--epods--color-white)',
-			buttonPrimarySpinnerForeground: '#F6F6F6',
-			buttonPrimarySpinnerBackground: '#757575',
-
-			buttonSecondaryFill: 'var(--epods--color-background-btn-secondary)',
-			buttonSecondaryText: 'var(--epods--color-btn-secondary-active)',
-			buttonSecondaryHover: 'var(--epods--color-background-btn-secondary-hover)',
-			buttonSecondaryActive: 'var(--epods--color-background-btn-secondary-active)',
-			buttonSecondarySelectedFill: 'var(--epods--color-background-btn-secondary-active)',
-			buttonSecondarySelectedText: 'var(--epods--color-btn-secondary-active)',
-			buttonSecondarySpinnerForeground: '#333333',
-			buttonSecondarySpinnerBackground: '#CBCBCB',
-
-			buttonOutlineFill: 'var(--epods--color-background-btn-outline)',
-			buttonOutlineHover: 'var(--epods--color-background-btn-outline-hover)',
-			buttonOutlineActive: 'var(--epods--color-btn-outline-active)',
-			buttonOutlineDisabledFill: 'var(--epods--color-btn-outline-disabledd)',
-
-			buttonTertiaryFill: 'transparent',
-			buttonTertiaryText: '#1C2E45',
-			buttonTertiaryHover: 'transparent',
-			buttonTertiaryActive: '#EEEEEE',
-			buttonTertiarySelectedFill: 'transparent',
-			buttonTertiarySelectedText: ColorPalette.black,
-			buttonTertiarySpinnerForeground: '#333333',
-			buttonTertiarySpinnerBackground: '#CBCBCB',
-
-			buttonMinimalFill: 'transparent',
-			buttonMinimalText: '#1C2E45',
-			buttonMinimalHover: 'transparent',
-			buttonMinimalActive: 'transparent',
-			buttonMinimalSelectedFill: 'transparent',
-			buttonMinimalSelectedText: 'var(--epods--color-btn-link-active)',
-			buttonMinimalSpinnerForeground: '#333333',
-			buttonMinimalSpinnerBackground: '#CBCBCB',
-
-			buttonDisabledFill: 'var(--epods--color-background-btn-primary-disabled)',
-			buttonDisabledText: 'var(--epods--color-btn-primary-disabled)',
-			buttonDisabledSpinnerForeground: '#AFAFAF',
-			buttonDisabledSpinnerBackground: '#E2E2E2',
-
-			// Breadcrumbs
-			breadcrumbsText: '#333333',
-			breadcrumbsSeparatorFill: '#757575',
-
-			// Datepicker
-			datepickerBackground: ColorPalette.white,
-			datepickerDayFont: ColorPalette.black,
-			datepickerDayFontDisabled: '#CBCBCB',
-			datepickerDayPseudoSelected: '#EEEEEE',
-			datepickerDayPseudoHighlighted: '#E2E2E2',
-
-			// Calendar
-			calendarBackground: ColorPalette.white,
-			calendarForeground: ColorPalette.black,
-			calendarForegroundDisabled: '#CBCBCB',
-			calendarHeaderBackground: ColorPalette.primary,
-			calendarHeaderForeground: ColorPalette.white,
-			calendarHeaderBackgroundActive: '#333333',
-			calendarHeaderForegroundDisabled: '#757575',
-			calendarDayBackgroundPseudoSelected: '#EEEEEE',
-			calendarDayForegroundPseudoSelected: ColorPalette.black,
-			calendarDayBackgroundPseudoSelectedHighlighted: '#E2E2E2',
-			calendarDayForegroundPseudoSelectedHighlighted: ColorPalette.black,
-			calendarDayBackgroundSelected: ColorPalette.white,
-			calendarDayForegroundSelected: ColorPalette.black,
-			calendarDayBackgroundSelectedHighlighted: ColorPalette.black,
-			calendarDayForegroundSelectedHighlighted: ColorPalette.white,
-
 			// Combobox
 			comboboxListItemFocus: ColorPalette.mono200,
 			comboboxListItemHover: ColorPalette.mono300,
 
-			// FileUploader
-			fileUploaderBackgroundColor: '#F6F6F6',
-			fileUploaderBackgroundColorActive: '#F6F6F6',
-			fileUploaderBorderColorActive: ColorPalette.black,
-			fileUploaderBorderColorDefault: '#CBCBCB',
-			fileUploaderMessageColor: '#AFAFAF',
-
-			// Icon
-			iconSizeXS: '16px',
-			iconSizeS: '20px',
-			iconSizeM: '24px',
-			iconSizeL: '36px',
-			iconSizeXL: '42px',
-
-			// Links
-			linkText: 'var(--epods--color-link)',
-			linkVisited: 'var(--epods--color-btn-link-hover)',
-			linkHover: 'var(--epods--color-btn-link-hover)',
-			linkActive: 'var(--epods--color-link-current)',
-			linkIconColor: 'var(--epods--color-link)',
-
 			shadowFocus: 'rgba(39, 110, 241, 0.32)',
 			shadowError: 'rgba(229, 73, 55, 0.32)',
-
-			// List
-			listHeaderFill: ColorPalette.white,
-			listBodyFill: '#F6F6F6',
-			listIconFill: '#CBCBCB',
-			listBorder: '#CBCBCB',
-
-			// ProgressSteps
-			progressStepsCompletedText: ColorPalette.white,
-			progressStepsCompletedFill: ColorPalette.black,
-			progressStepsActiveText: ColorPalette.white,
-			progressStepsActiveFill: ColorPalette.primary,
-			progressStepsIconActiveFill: ColorPalette.black,
-
-			// Toggle
-			toggleFill: ColorPalette.white,
-			toggleFillChecked: ColorPalette.primary,
-			toggleFillDisabled: ColorPalette.mono600,
-			toggleTrackFill: ColorPalette.mono400,
-			toggleTrackFillDisabled: ColorPalette.mono300,
 
 			// Tick
 			tickFill: ColorPalette.white,
@@ -702,19 +437,6 @@ export const Theme = createTheme(
 			sliderBorderHover: ColorPalette.black,
 			sliderBorderDisabled: '#AFAFAF',
 
-			// Inputs
-			inputFill: '#EEEEEE',
-			inputFillError: '#FDF0EF',
-			inputFillDisabled: '#F6F6F6',
-			inputFillActive: '#F6F6F6',
-			inputFillPositive: '#F0F9F4',
-			inputTextDisabled: '#AFAFAF',
-			inputBorderError: '#F4AFA7',
-			inputBorderPositive: '#AEDDC2',
-			inputEnhancerFill: '#EEEEEE',
-			inputEnhancerFillDisabled: '#EEEEEE',
-			inputEnhancerTextDisabled: '#AFAFAF',
-
 			// Menu
 			menuFill: ColorPalette.white,
 			menuFillHover: '#F6F6F6',
@@ -734,56 +456,27 @@ export const Theme = createTheme(
 			// Header navigation
 			headerNavigationFill: 'transparent',
 
-			// Tab
-			tabBarFill: 'white',
-			tabColor: 'rgba(28, 46, 69, 0.61)',
-			tabColorActive: 'var(--epods--color-primary)',
-			tabColorHover: '#1C3554',
-			tabColorDisabled: 'rgba(28, 53, 84, 0.26)',
-			tabMarkSize: '2px',
-			tabMarkLength: '141px',
-
-			// Notification
-			notificationPrimaryBackground: '#F6F6F6',
-			notificationPrimaryText: '#757575',
-			notificationInfoBackground: '#EEF3FE',
-			notificationInfoText: '#1E54B7',
-			notificationPositiveBackground: '#F0F9F4',
-			notificationPositiveText: '#368759',
-			notificationWarningBackground: '#FEF3EF',
-			notificationWarningText: '#B45427',
-			notificationNegativeBackground: '#FDF0EF',
-			notificationNegativeText: '#AE372A',
-
-			// Tag
-			...Tags,
-
-			// Table
-			tableHeadBackgroundColor: ColorPalette.white,
-			tableBackground: ColorPalette.white,
-			tableStripedBackground: '#F6F6F6',
-			tableFilter: '#AFAFAF',
-			tableFilterHeading: '#757575',
-			tableFilterBackground: ColorPalette.white,
-			tableFilterFooterBackground: '#F6F6F6',
-
-			// Toast
-			toastText: '#182433',
-			toastPrimaryBackground: '#757575',
-			toastInfoBackground: '#ecf2f9',
-			toastPositiveBackground: '#ebf3e6',
-			toastWarningBackground: '#fff8e5',
-			toastNegativeBackground: '#fbefed',
-
 			// Spinner
 			spinnerTrackFill: '#333333',
 
-			// Progress bar
-			progressbarTrackFill: '#333333',
-
-			// Tooltip
-			tooltipBackground: ColorPalette.primary,
-			tooltipText: ColorPalette.white,
+			// Components
+			...Breadcrumbs,
+			...Buttons,
+			...Calendar,
+			...Datepicker,
+			...FileUploader,
+			...Icon,
+			...Input,
+			...Link,
+			...List,
+			...Notifications,
+			...ProgressBar,
+			...ProgressSteps,
+			...Tab,
+			...Tags,
+			...Toast,
+			...Toggle,
+			...Tooltip,
 		},
 		typography: {
 			fontBaseP: {
