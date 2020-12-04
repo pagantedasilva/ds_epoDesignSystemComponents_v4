@@ -1,22 +1,6 @@
 import { createTheme, lightThemePrimitives } from 'baseui';
 import { ColorPalette } from './themeProvider/base/colorPalette';
-import { Breadcrumbs } from './themeProvider/components/breadcrumbs';
-import { Buttons } from './themeProvider/components/button';
-import { Calendar } from './themeProvider/components/calendar';
-import { Datepicker } from './themeProvider/components/datepicker';
-import { FileUploader } from './themeProvider/components/fileUploader';
-import { Icon } from './themeProvider/components/icon';
-import { Input } from './themeProvider/components/input';
-import { Link } from './themeProvider/components/link';
-import { List } from './themeProvider/components/list';
-import { Notifications } from './themeProvider/components/notification';
-import { ProgressBar } from './themeProvider/components/progressBar';
-import { ProgressSteps } from './themeProvider/components/progressSteps';
-import { Tab } from './themeProvider/components/tab';
-import { Tags } from './themeProvider/components/tag';
-import { Toast } from './themeProvider/components/toast';
-import { Toggle } from './themeProvider/components/toggle';
-import { Tooltip } from './themeProvider/components/tooltip';
+import * as components from './ThemeProvider/components/index';
 
 export const Theme = createTheme(
 	{
@@ -131,23 +115,7 @@ export const Theme = createTheme(
 			spinnerTrackFill: '#333333',
 
 			// Components
-			...Breadcrumbs,
-			...Buttons,
-			...Calendar,
-			...Datepicker,
-			...FileUploader,
-			...Icon,
-			...Input,
-			...Link,
-			...List,
-			...Notifications,
-			...ProgressBar,
-			...ProgressSteps,
-			...Tab,
-			...Tags,
-			...Toast,
-			...Toggle,
-			...Tooltip,
+			...components,
 		},
 		typography: {
 			fontBaseP: {
