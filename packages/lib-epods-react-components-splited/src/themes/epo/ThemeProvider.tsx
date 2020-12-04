@@ -16,7 +16,8 @@ export const Theme = createTheme(
 		},
 		colors: {
 			...ColorPalette,
-
+			// Components
+			...components,
 			background: ColorPalette.white,
 			backgroundAlt: ColorPalette.white,
 			backgroundInv: ColorPalette.black,
@@ -113,9 +114,6 @@ export const Theme = createTheme(
 
 			// Spinner
 			spinnerTrackFill: '#333333',
-
-			// Components
-			...components,
 		},
 		typography: {
 			fontBaseP: {
