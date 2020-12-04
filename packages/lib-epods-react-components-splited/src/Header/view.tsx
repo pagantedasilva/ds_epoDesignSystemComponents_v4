@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Drawer } from '../Drawer';
 import { Button } from '../Button';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../themes/epo/themeProvider/base/ThemeProvider';
+import { Theme } from '../themes/epo/ThemeProvider';
 import {
 	StyledHeader,
 	StyledTitleSection,

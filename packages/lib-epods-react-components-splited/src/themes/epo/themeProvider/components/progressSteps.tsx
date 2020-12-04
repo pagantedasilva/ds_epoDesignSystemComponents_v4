@@ -1,4 +1,4 @@
-import { ColorPalette } from '../base/ThemeProvider';
+import { ColorPalette } from '../base/colorPalette';
 
 export const ProgressSteps = {
 	progressStepsCompletedText: ColorPalette.white,

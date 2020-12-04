@@ -1,6 +1,6 @@
 import React from 'react';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../themes/epo/themeProvider/base/ThemeProvider';
+import { Theme } from '../themes/epo/ThemeProvider';
 import { Header } from '../Header';
 import { SideBar } from '../Side-bar';
 import { Grid, HeaderSection, MenuSection, MainSection } from './styles';

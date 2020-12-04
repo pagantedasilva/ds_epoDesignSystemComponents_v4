@@ -1,4 +1,4 @@
-import { ColorPalette } from '../base/ThemeProvider';
+import { ColorPalette } from '../base/colorPalette';
 
 /**
  * REVIEW: Some variables need to be updated when final tag states will be defined

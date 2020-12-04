@@ -5,7 +5,7 @@ import { Tag, VARIANT } from 'baseui/tag';
 import { Delete } from 'baseui/icon';
 
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme } from '../themes/epo/themeProvider/base/ThemeProvider';
+import { Theme } from '../themes/epo/ThemeProvider';
 
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../hoc';
