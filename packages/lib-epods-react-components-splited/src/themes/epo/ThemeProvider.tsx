@@ -1,6 +1,6 @@
 import { createTheme, lightThemePrimitives } from 'baseui';
 import { ColorPalette } from './themeProvider/base/colorPalette';
-import * as components from './ThemeProvider/components/index';
+import * as components from './themeProvider/components/index';
 
 export const Theme = createTheme(
 	{
