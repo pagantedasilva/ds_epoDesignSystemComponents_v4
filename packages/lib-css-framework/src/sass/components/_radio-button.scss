@@ -1,0 +1,11 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the RadioButton component.
+// -----------------------------------------------------------------------------
+:root {
+	/***/
+	/* RadioButton colors */
+	/* ------------------------- */
+	--epods--radiobutton-background: rgba(28, 55, 89, 0.16);
+	--epods--radiobutton-background-hover: rgba(28, 55, 89, 0.25);
+	--epods--radiobutton-background-disabled: rgba(26, 57, 97, 0.1);
+}

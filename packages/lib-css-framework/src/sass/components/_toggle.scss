@@ -1,0 +1,85 @@
+// -----------------------------------------------------------------------------
+// This file contains all styles related to the Toggle component.
+// -----------------------------------------------------------------------------
+:root {
+	/***/
+	/* Toggle colors */
+	/* ------------------------- */
+	--epods--color-toggle-inactive: #7b7d80;
+	--epods--color-toggle-inactive-hover: #7b7d80;
+	--epods--color-toggle-disabled: #e1e5e7;
+	--epods--color-toggle-label: #172637;
+
+	/***/
+	/* Toggle */
+	/* ------------------------- */
+	--epods--min-width-toggle-track: calc(var(--epods--toggle-base-width) * 0.625);
+	--epods--min-height-toggle-track: calc(26px * 0.625);
+	--epods--min-toggle: calc(var(--epods--toggle-height-base-23) * 0.625);
+	--epods--toggle-base-width: 60px;
+	--epods--toggle-height-base-23: 23px;
+	--epods--toggle-radius-base-13: 13px;
+
+	// smartphone-xs variables
+	@media screen and (min-width: 0) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+
+	// smartphone-sm variables
+	@media screen and (min-width: $smartphone-plus-xs) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+
+	// tablet-md variables
+	@media screen and (min-width: $tablet-portrait-md) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+
+	// tablet-lg variables
+	@media screen and (min-width: $tablet-landscape-lg-min) and (orientation: landscape) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+
+	// laptop variables
+	@media screen and (min-width: $epo-laptop-small-xl-min) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+
+	// laptop-xl2 variables
+	@media screen and (min-width: $epo-laptop-xl2-min) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+
+	// desktop variables
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+
+	// ultrawide variables
+	@media screen and (min-width: $ultrawide-4k-xxxl) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+
+	// superultrawide variables
+	@media screen and (min-width: $super-ultrawide-5k-xxxl2) {
+		--epods--toggle-width: calc(var(--epods--toggle-base-width) * var(--conversion-ratio));
+		--epods--toggle-height-23: calc(var(--epods--toggle-height-base-23) * var(--conversion-ratio));
+		--epods--toggle-radius-13: calc(var(--epods--toggle-radius-base-13) * var(--conversion-ratio));
+	}
+}
