@@ -1,9 +1,9 @@
-import { ColorPalette } from '../base/colorPalette';
+import { ThemeColors } from '../theme-colors';
 
 export const ProgressSteps = {
-	progressStepsCompletedText: ColorPalette.white,
-	progressStepsCompletedFill: ColorPalette.black,
-	progressStepsActiveText: ColorPalette.white,
-	progressStepsActiveFill: ColorPalette.primary,
-	progressStepsIconActiveFill: ColorPalette.black,
+	progressStepsCompletedText: ThemeColors.white,
+	progressStepsCompletedFill: ThemeColors.black,
+	progressStepsActiveText: ThemeColors.white,
+	progressStepsActiveFill: ThemeColors.primary,
+	progressStepsIconActiveFill: ThemeColors.black,
 };

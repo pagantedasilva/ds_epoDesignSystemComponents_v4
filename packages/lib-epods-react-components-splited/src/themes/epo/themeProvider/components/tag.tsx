@@ -1,4 +1,4 @@
-import { ColorPalette } from '../base/colorPalette';
+import { ThemeColors } from '../theme-colors';
 
 /**
  * REVIEW: Some variables need to be updated when final tag states will be defined
@@ -44,23 +44,23 @@ export const Tags = {
 	tagNeutralOutlinedFontHover: 'var(--epods--color-tag-font-default)',
 	tagNeutralFontDisabled: 'var(--epods--color-tag-default-text-disabled)',
 
-	tagPrimarySolidBackground: ColorPalette.primary,
+	tagPrimarySolidBackground: ThemeColors.primary,
 	tagPrimarySolidHover: 'var(--epods--color-background-btn-primary-hover)',
 	tagPrimarySolidActive: 'var(--epods--color-background-btn-primary-active)',
 	tagPrimarySolidDisabled: 'var(--epods--color-background-btn-primary-disabled)',
 	tagPrimarySolidFont: 'var(--epods--color-tag-font-solid)',
 	tagPrimarySolidFontHover: 'var(--epods--color-tag-font-solid)',
-	tagPrimaryLightBackground: ColorPalette.accent,
+	tagPrimaryLightBackground: ThemeColors.accent,
 	tagPrimaryLightHover: 'var(--epods--color-tag-hover)',
 	tagPrimaryLightActive: 'var(--epods--color-tag-active)',
 	tagPrimaryLightDisabled: 'var(--epods--color-background-btn-secondary-disabled)',
-	tagPrimaryLightFont: ColorPalette.primary,
-	tagPrimaryLightFontHover: ColorPalette.primary,
-	tagPrimaryOutlinedBackground: ColorPalette.accent,
-	tagPrimaryOutlinedHover: ColorPalette.accent,
+	tagPrimaryLightFont: ThemeColors.primary,
+	tagPrimaryLightFontHover: ThemeColors.primary,
+	tagPrimaryOutlinedBackground: ThemeColors.accent,
+	tagPrimaryOutlinedHover: ThemeColors.accent,
 	tagPrimaryOutlinedActive: 'var(--epods--color-tag-active)',
 	tagPrimaryOutlinedDisabled: 'var(--epods--color-tag-default-disabled)',
-	tagPrimaryOutlinedFont: ColorPalette.primary,
+	tagPrimaryOutlinedFont: ThemeColors.primary,
 	tagPrimaryOutlinedFontHover: 'var(--epods--color-tag-font-default)',
 	tagPrimaryFontDisabled: 'var(--epods--color-tag-default-text-disabled)',
 
@@ -144,12 +144,12 @@ export const Tags = {
 	tagNegativeOutlinedFontHover: 'var(--epods--color-signal-error-text)',
 	tagNegativeFontDisabled: 'var(--epods--color-signal-error)',
 
-	tableHeadBackgroundColor: ColorPalette.white,
-	tableBackground: ColorPalette.white,
+	tableHeadBackgroundColor: ThemeColors.white,
+	tableBackground: ThemeColors.white,
 	tableStripedBackground: '#F6F6F6',
 	tableFilter: '#AFAFAF',
 	tableFilterHeading: '#757575',
-	tableFilterBackground: ColorPalette.white,
+	tableFilterBackground: ThemeColors.white,
 	tableFilterFooterBackground: '#F6F6F6',
 
 	toastText: '#182433',
@@ -160,6 +160,6 @@ export const Tags = {
 	toastNegativeBackground: '#fbefed',
 	spinnerTrackFill: '#333333',
 	progressbarTrackFill: '#333333',
-	tooltipBackground: ColorPalette.primary,
-	tooltipText: ColorPalette.white,
+	tooltipBackground: ThemeColors.primary,
+	tooltipText: ThemeColors.white,
 };

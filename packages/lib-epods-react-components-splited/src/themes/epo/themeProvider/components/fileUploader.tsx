@@ -1,9 +1,9 @@
-import { ColorPalette } from '../base/colorPalette';
+import { ThemeColors } from '../theme-colors';
 
 export const FileUploader = {
 	fileUploaderBackgroundColor: '#F6F6F6',
 	fileUploaderBackgroundColorActive: '#F6F6F6',
-	fileUploaderBorderColorActive: ColorPalette.black,
+	fileUploaderBorderColorActive: ThemeColors.black,
 	fileUploaderBorderColorDefault: '#CBCBCB',
 	fileUploaderMessageColor: '#AFAFAF',
 };

@@ -1,19 +1,19 @@
-import { ColorPalette } from '../base/colorPalette';
+import { ThemeColors } from '../theme-colors';
 
 export const Calendar = {
-	calendarBackground: ColorPalette.white,
-	calendarForeground: ColorPalette.black,
+	calendarBackground: ThemeColors.white,
+	calendarForeground: ThemeColors.black,
 	calendarForegroundDisabled: '#CBCBCB',
-	calendarHeaderBackground: ColorPalette.primary,
-	calendarHeaderForeground: ColorPalette.white,
+	calendarHeaderBackground: ThemeColors.primary,
+	calendarHeaderForeground: ThemeColors.white,
 	calendarHeaderBackgroundActive: '#333333',
 	calendarHeaderForegroundDisabled: '#757575',
 	calendarDayBackgroundPseudoSelected: '#EEEEEE',
-	calendarDayForegroundPseudoSelected: ColorPalette.black,
+	calendarDayForegroundPseudoSelected: ThemeColors.black,
 	calendarDayBackgroundPseudoSelectedHighlighted: '#E2E2E2',
-	calendarDayForegroundPseudoSelectedHighlighted: ColorPalette.black,
-	calendarDayBackgroundSelected: ColorPalette.white,
-	calendarDayForegroundSelected: ColorPalette.black,
-	calendarDayBackgroundSelectedHighlighted: ColorPalette.black,
-	calendarDayForegroundSelectedHighlighted: ColorPalette.white,
+	calendarDayForegroundPseudoSelectedHighlighted: ThemeColors.black,
+	calendarDayBackgroundSelected: ThemeColors.white,
+	calendarDayForegroundSelected: ThemeColors.black,
+	calendarDayBackgroundSelectedHighlighted: ThemeColors.black,
+	calendarDayForegroundSelectedHighlighted: ThemeColors.white,
 };

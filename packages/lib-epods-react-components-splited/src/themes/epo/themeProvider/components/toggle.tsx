@@ -1,9 +1,9 @@
-import { ColorPalette } from '../base/colorPalette';
+import { ThemeColors } from '../theme-colors';
 
 export const Toggle = {
-	toggleFill: ColorPalette.white,
-	toggleFillChecked: ColorPalette.primary,
-	toggleFillDisabled: ColorPalette.mono600,
-	toggleTrackFill: ColorPalette.mono400,
-	toggleTrackFillDisabled: ColorPalette.mono300,
+	toggleFill: ThemeColors.white,
+	toggleFillChecked: ThemeColors.primary,
+	toggleFillDisabled: ThemeColors.mono600,
+	toggleTrackFill: ThemeColors.mono400,
+	toggleTrackFillDisabled: ThemeColors.mono300,
 };
