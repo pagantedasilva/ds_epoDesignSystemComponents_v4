@@ -1,7 +1,7 @@
-import { ColorPalette } from '../base/colorPalette';
+import { Theme } from '../ThemeProvider';
 
 export const Buttons = {
-	buttonPrimaryFill: ColorPalette.primary,
+	buttonPrimaryFill: Theme.primary,
 	buttonPrimaryText: 'var(--epods--color-white)',
 	buttonPrimaryHover: 'var(--epods--color-background-btn-primary-hover)',
 	buttonPrimaryActive: 'var(--epods--color-background-btn-primary-active)',
@@ -29,7 +29,7 @@ export const Buttons = {
 	buttonTertiaryHover: 'transparent',
 	buttonTertiaryActive: '#EEEEEE',
 	buttonTertiarySelectedFill: 'transparent',
-	buttonTertiarySelectedText: ColorPalette.black,
+	buttonTertiarySelectedText: Theme.black,
 	buttonTertiarySpinnerForeground: '#333333',
 	buttonTertiarySpinnerBackground: '#CBCBCB',
 
@@ -47,3 +47,6 @@ export const Buttons = {
 	buttonDisabledSpinnerForeground: '#AFAFAF',
 	buttonDisabledSpinnerBackground: '#E2E2E2',
 };
+
+//Add here custom vars
+export const customButtons = {};

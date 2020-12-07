@@ -1,8 +1,8 @@
-import { ColorPalette } from '../base/colorPalette';
+import { Theme } from '../ThemeProvider';
 
 export const Datepicker = {
-	datepickerBackground: ColorPalette.white,
-	datepickerDayFont: ColorPalette.black,
+	datepickerBackground: Theme.white,
+	datepickerDayFont: Theme.black,
 	datepickerDayFontDisabled: '#CBCBCB',
 	datepickerDayPseudoSelected: '#EEEEEE',
 	datepickerDayPseudoHighlighted: '#E2E2E2',

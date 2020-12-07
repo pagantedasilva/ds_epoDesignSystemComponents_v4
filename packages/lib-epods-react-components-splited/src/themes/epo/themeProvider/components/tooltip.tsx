@@ -1,6 +1,6 @@
-import { ColorPalette } from '../base/colorPalette';
+import { Theme } from '../ThemeProvider';
 
 export const Tooltip = {
-	tooltipBackground: ColorPalette.primary,
-	tooltipText: ColorPalette.white,
+	tooltipBackground: Theme.primary,
+	tooltipText: Theme.white,
 };
