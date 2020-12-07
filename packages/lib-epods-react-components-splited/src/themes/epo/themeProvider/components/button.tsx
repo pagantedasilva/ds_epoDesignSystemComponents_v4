@@ -1,7 +1,7 @@
-import { Theme } from '../ThemeProvider';
+import { ThemeColors } from '../theme-colors';
 
 export const Buttons = {
-	buttonPrimaryFill: Theme.primary,
+	buttonPrimaryFill: ThemeColors.primary,
 	buttonPrimaryText: 'var(--epods--color-white)',
 	buttonPrimaryHover: 'var(--epods--color-background-btn-primary-hover)',
 	buttonPrimaryActive: 'var(--epods--color-background-btn-primary-active)',
@@ -29,7 +29,7 @@ export const Buttons = {
 	buttonTertiaryHover: 'transparent',
 	buttonTertiaryActive: '#EEEEEE',
 	buttonTertiarySelectedFill: 'transparent',
-	buttonTertiarySelectedText: Theme.black,
+	buttonTertiarySelectedText: ThemeColors.black,
 	buttonTertiarySpinnerForeground: '#333333',
 	buttonTertiarySpinnerBackground: '#CBCBCB',
 

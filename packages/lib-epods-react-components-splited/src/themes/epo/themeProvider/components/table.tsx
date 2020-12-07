@@ -1,11 +1,11 @@
-import { Theme } from '../ThemeProvider';
+import { ThemeColors } from '../theme-colors';
 
 export const Table = {
-	tableHeadBackgroundColor: Theme.white,
-	tableBackground: Theme.white,
+	tableHeadBackgroundColor: ThemeColors.white,
+	tableBackground: ThemeColors.white,
 	tableStripedBackground: '#F6F6F6',
 	tableFilter: '#AFAFAF',
 	tableFilterHeading: '#757575',
-	tableFilterBackground: Theme.white,
+	tableFilterBackground: ThemeColors.white,
 	tableFilterFooterBackground: '#F6F6F6',
 };
