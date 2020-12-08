@@ -1,9 +1,8 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Textarea } from '../../Textarea';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { State, Store } from '@sambego/storybook-state';
-import View from '../view';
+import {Textarea} from '../';
 import { engine } from './0-textarea-info.stories';
 
 export default {
@@ -25,7 +24,7 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea base', () => (
 			{(state: any) => {
 				return (
 					<>
-						<View value={state.value} onChange={textareaHandler} />
+						<Textarea value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
 					</>
 				);

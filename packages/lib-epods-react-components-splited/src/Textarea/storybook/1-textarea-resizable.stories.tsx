@@ -1,10 +1,9 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Textarea } from '../../Textarea';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-textarea-info.stories';
 import { State, Store } from '@sambego/storybook-state';
-import View from '../view';
+import {Textarea} from '../';
 
 export default {
 	title: 'Textarea',
@@ -25,7 +24,7 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea resizable', () => (
 			{(state: any) => {
 				return (
 					<>
-						<View resizable value={state.value} onChange={textareaHandler} />
+						<Textarea resizable value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
 					</>
 				);

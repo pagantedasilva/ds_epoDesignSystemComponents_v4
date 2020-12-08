@@ -1,10 +1,9 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Textarea } from '../../Textarea';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-textarea-info.stories';
 import { State, Store } from '@sambego/storybook-state';
-import View from '../view';
+import {Textarea} from '../';
 
 export default {
 	title: 'Textarea',
@@ -24,20 +23,23 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea status', () => (
 		<State store={store}>
 			{(state: any) => {
 				return (
-					<>
-						<View error value={state.value} onChange={textareaHandler} />
+					<div style={{padding: '16px'}}>
+						<Textarea value={state.value} onChange={textareaHandler} />
+						<p>Value: {state.value}</p>
+						<hr/>
+						<Textarea error value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
 						<br />
-						<View positive value={state.value} onChange={textareaHandler} />
+						<Textarea positive value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
 						<br />
-						<View disabled value={state.value} onChange={textareaHandler} />
+						<Textarea disabled value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
 						<br />
-						<View readonly value={state.value} onChange={textareaHandler} />
+						<Textarea readonly value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
 						<br />
-					</>
+					</div>
 				);
 			}}
 		</State>

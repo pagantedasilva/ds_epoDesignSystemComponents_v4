@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Textarea } from '../../Textarea';
 import { Icon } from '../../Icon';
 import { DocTextArea } from '../doc';
 import { Provider as StyletronProvider } from 'styletron-react';
@@ -8,7 +7,7 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-textarea-' });
 import { Store } from '@sambego/storybook-state';
 import { boolean, number, text } from '@storybook/addon-knobs';
-import View from '../view';
+import {Textarea} from '../';
 
 export default {
 	title: 'Textarea',
@@ -28,14 +27,14 @@ storiesOf('Doc|Form', module)
 		info: {
 			disable: false,
 			propTables: [DocTextArea],
-			components: { textarea: View },
+			components: { textarea: Textarea },
 			inline: true,
 			source: true,
 		},
 	})
 	.add('Textarea', () => (
 		<StyletronProvider value={engine}>
-			<View
+			<Textarea
 				resizable={boolean('resizable', false)}
 				clearable={boolean('clearable', false)}
 				required={boolean('required', false)}

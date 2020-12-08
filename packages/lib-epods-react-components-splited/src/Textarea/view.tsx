@@ -4,13 +4,8 @@ import { Textarea } from 'baseui/textarea';
 import { IDummyProps, IOpenInterface } from './types';
 import {
 	textareaBaseStyle,
-	InputContainerFocused,
-	InputContainerError,
-	InputContainerPositive,
-	InputContainerResizable,
 	textareaBaseFontStyle,
-	TextReadonlyStyles,
-	TextDisabledStyles,
+	InputEpoCustoms
 } from './styles';
 
 const View = (props: IDummyProps & IOpenInterface) => {
@@ -65,11 +60,6 @@ const View = (props: IDummyProps & IOpenInterface) => {
 							...dataAria,
 							tabIndex: props.tabIndex || 0,
 							readonly: props.readonly ? 'readonly' : false,
-							/* overrides: {								
-								ClearIcon: {
-									component: () => <Icon icon="search" tabIndex={0} />,
-								},
-							} */
 						},
 						style: () => {
 							return {
@@ -80,20 +70,11 @@ const View = (props: IDummyProps & IOpenInterface) => {
 					},
 					InputContainer: {
 						style: ({ $isFocused, $error, $positive }) => {
-							const focusCtrl = $isFocused ? InputContainerFocused : {};
-							const errorCtrl = $error ? InputContainerError : {};
-							const positiveCtrl = $positive ? InputContainerPositive : {};
-							const readonlyCtrl = props.readonly ? TextReadonlyStyles : {};
-							const disabledCtrl = props.disabled ? TextDisabledStyles : {};
-							const resizable = props.resizable ? InputContainerResizable : {};
 							return {
+								...textareaBaseFontStyle(),
 								...textareaBaseStyle(props, $isFocused),
-								...errorCtrl,
-								...positiveCtrl,
-								...focusCtrl,
-								...readonlyCtrl,
-								...disabledCtrl,
-								...resizable,
+								...InputEpoCustoms($isFocused, $error, $positive, props)
+								
 							};
 						},
 					},

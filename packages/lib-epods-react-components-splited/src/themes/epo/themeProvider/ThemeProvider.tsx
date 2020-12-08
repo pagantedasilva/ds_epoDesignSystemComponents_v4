@@ -12,7 +12,7 @@ const primitives = {
 		large: 1136,
 	},
 };
-console.log("HOLA:: ", {...components})
+
 const overrides = {
 	colors: {
 		...ThemeColors,
@@ -21,6 +21,8 @@ const overrides = {
 		...components.customButtons,
 		...components.Toggle,
 		...components.CustomToggle,
+		...components.Input,
+		...components.CustomTextareaColors,
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
 		backgroundInv: ThemeColors.black,
