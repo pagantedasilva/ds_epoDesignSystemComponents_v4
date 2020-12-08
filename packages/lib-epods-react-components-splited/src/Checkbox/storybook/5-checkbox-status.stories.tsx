@@ -4,6 +4,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { Checkbox } from '..';
 import { DocCheckbox } from '../doc';
 import { engine } from './1-checkbox-base.stories';
+import  '../../../build/Css-framework-base/'
 
 export default {
 	title: 'Checkbox',

@@ -14,13 +14,18 @@ const primitives = {
 };
 
 const overrides = {
+	components: {
+		checkbox: {
+			...components.CustomToggle,
+		}
+	},
 	colors: {
 		...ThemeColors,
 		// Components
 		...components.Buttons,
 		...components.customButtons,
 		...components.Toggle,
-		...components.CustomToggle,
+		...components.CustomToggleColors,
 		...components.Input,
 		...components.CustomTextareaColors,
 		background: ThemeColors.white,
