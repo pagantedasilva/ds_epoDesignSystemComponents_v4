@@ -3,7 +3,7 @@ import React from 'react';
 import { FileUpload, FileUploadProps } from 'primereact/fileupload';
 import './styles.scss';
 //import styles from './styles.module.css';
-import { Icon } from '../';
+import { Icon } from '../Icon';
 import { Feedback } from '../Feedback';
 import { BaseProvider, useStyletron } from 'baseui';
 import { Theme } from '../themes/epo/index';

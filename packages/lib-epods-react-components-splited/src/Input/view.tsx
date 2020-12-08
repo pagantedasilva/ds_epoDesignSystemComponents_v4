@@ -14,7 +14,7 @@ import {
 	RemovePaddings,
 } from './styles';
 import { Theme } from '../themes/epo/index';
-import { Icon } from '../';
+import { Icon } from '../Icon';
 import { withPermissionsProps } from '../hoc/withPermissions';
 import { IDummyProps, IOpenInterface } from './types';
 

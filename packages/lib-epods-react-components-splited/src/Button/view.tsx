@@ -5,7 +5,7 @@ import { ThemeProvider } from 'baseui';
 import { Theme } from '../themes/epo/index';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds } from './styles';
 import matching from './buttonCore';
-import { Icon } from '../';
+import { Icon } from '../Icon';
 import { IDummyProps } from './types';
 
 type EpoType = IDummyProps;

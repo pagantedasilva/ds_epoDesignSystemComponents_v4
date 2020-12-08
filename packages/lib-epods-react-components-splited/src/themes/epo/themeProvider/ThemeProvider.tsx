@@ -12,12 +12,15 @@ const primitives = {
 		large: 1136,
 	},
 };
-
+console.log("HOLA:: ", {...components})
 const overrides = {
 	colors: {
 		...ThemeColors,
 		// Components
-		...components,
+		...components.Buttons,
+		...components.customButtons,
+		...components.Toggle,
+		...components.CustomToggle,
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
 		backgroundInv: ThemeColors.black,
@@ -46,7 +49,7 @@ const overrides = {
 		shadowError: 'rgba(229, 73, 55, 0.32)',
 
 		// Tick
-		tickFill: ThemeColors.white,
+/* 		tickFill: ThemeColors.white,
 		tickFillHover: '#F6F6F6',
 		tickFillActive: '#EEEEEE',
 		tickFillSelected: ThemeColors.primary,
@@ -67,7 +70,9 @@ const overrides = {
 
 		tickMarkFill: ThemeColors.white,
 		tickMarkFillError: ThemeColors.white,
-		tickMarkFillDisabled: '#AFAFAF',
+		tickMarkFillDisabled: '#AFAFAF', */
+		
+
 
 		// Slider/Toggle
 		sliderTrackFill: 'var(--epods--color-toggle-active-uncheck)',

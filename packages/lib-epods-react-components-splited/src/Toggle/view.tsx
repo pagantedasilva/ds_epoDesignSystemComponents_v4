@@ -5,7 +5,9 @@ import { Checkbox } from 'baseui/checkbox';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { useStyletron, ThemeProvider } from 'baseui';
 import { Theme } from '../themes/epo';
-
+import { styled } from 'baseui';
+import { withStyle } from 'baseui';
+import { StyledBaseButton } from 'baseui/button';
 import {
 	toggleBaseStyle,
 	toggle,
@@ -18,25 +20,22 @@ import {
 	toggleTgTrackDisabled,
 } from './styles';
 import { IDummyProps, IOpenInterface } from './types';
-import { withPermissionsProps } from 'hoc';
-import { checkboxOverride } from './overrides';
+import { withPermissionsProps } from '../hoc';
 
 type EpoType = IDummyProps & withPermissionsProps;
-declare const me: EpoType;
 
 const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 	const positive = props.literalType === 'onoff' || props['literalType'] === 'onoff' ? 'On' : 'Yes';
 	const negative = props.literalType === 'onoff' || props['literalType'] === 'onoff' ? 'Off' : 'No';
-	const [useCss] = useStyletron();
 
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
-	Object.keys(dataProps).map(function(key, _index) {
+	Object.keys(dataProps).map(function (key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
 		}
 	});
-	Object.keys(dataAria).map(function(key, _index) {
+	Object.keys(dataAria).map(function (key, _index) {
 		if (!key.startsWith('aria-')) {
 			delete dataAria[key];
 		}
@@ -46,7 +45,7 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 		<ThemeProvider theme={Theme}>
 			<Checkbox
 				{...props}
-				checkmarkType={props?.checkmarkType || ('toggle' as EpoType['checkmarkType'])}
+				checkmarkType="toggle"
 				overrides={{
 					Root: {
 						style: toggleBaseStyle,
@@ -75,7 +74,7 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 						props: {
 							...dataProps,
 							...dataAria,
-							tabindex: props.tabindex || 0,
+							tabIndex: props.tabIndex || 0,
 						},
 					},
 					ToggleInner: {
@@ -84,25 +83,10 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 							<span style={$checked ? toggleCheck : toggleUnCheck}>{$checked ? positive : negative}</span>
 						),
 					},
-					...checkboxOverride(props, useCss),
 				}}
 			/>
 		</ThemeProvider>
 	);
 };
 
-const View = (props: EpoType) => {
-	return (
-		<>
-			{props.engine ? (
-				<StyletronProvider value={props.engine}>
-					<CheckboxComponent {...props} />
-				</StyletronProvider>
-			) : (
-				<CheckboxComponent {...props} />
-			)}
-		</>
-	);
-};
-
-export default View;
+export default CheckboxComponent;

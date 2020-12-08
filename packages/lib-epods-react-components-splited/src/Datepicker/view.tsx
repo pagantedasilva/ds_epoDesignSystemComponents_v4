@@ -72,7 +72,7 @@ const View = (props: EpoType & IOpenInterface) => {
 										: props.timeSelectStart
 										? 'dd.mm.yyyy hh:mm'
 										: 'dd.mm.yyyy',
-									tabindex: props.tabindex || 0,
+									tabIndex: props.tabIndex || 0,
 								},
 							},
 							CalendarHeader: {

@@ -1,4 +1,4 @@
-/* eslint-disable jsx-a11y/tabindex-no-positive */
+/* eslint-disable jsx-a11y/tabIndex-no-positive */
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
