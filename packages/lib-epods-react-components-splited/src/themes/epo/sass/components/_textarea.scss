@@ -1,10 +1,6 @@
 /* Textarea */
 [data-epo="epo-textarea"] {
-	--epods--width-input: calc(var(--epods--line-height-h1) * 5);
-	--epods--color-font-input: rgba(28, 49, 74, 0.5);
-	--epods--line-height-input: 1.38;
 	--epods--border-width-input: 1px;
-	--epods--border-style-input: solid;
-	--epods--border-color-input: #cbd0d6;
+	--epods--focus-width-input: 2px;
 }
 

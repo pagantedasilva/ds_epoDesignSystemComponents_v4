@@ -25,5 +25,6 @@ export const CustomTextareaColors = {
 };
 
 export const CustomTextarea = {
-
+	inputBorderWidth: 'var(--epods--border-width-input)',
+	inputFocusWidth: 'var(--epods--focus-width-input)',
 };

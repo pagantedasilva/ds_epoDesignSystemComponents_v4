@@ -1,36 +1,31 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-export const textareaBaseStyle = (_props: any, isFocused: boolean) => {
+export const TextareaBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
 	return {
-		borderWidth: '1px',
-		borderBottomColor: '#CBD0D6',
-		borderTopColor: '#CBD0D6',
-		borderRightColor: '#CBD0D6',
-		borderLeftColor: '#CBD0D6',
+		borderWidth: $theme.components.textarea.inputBorderWidth,
+		borderBottomColor: $theme.colors.blueGrey100,
+		borderTopColor: $theme.colors.blueGrey100,
+		borderRightColor: $theme.colors.blueGrey100,
+		borderLeftColor: $theme.colors.blueGrey100,
 		':hover': {
-			borderColor: '#404955', // TODO: New color , waiting for variables definition
+			borderColor: $theme.colors.grey700,
 		},
 	};
 };
 
-export const textareaBaseFontStyle = () => {
+export const TextareaBaseFontStyle = ($theme) => {
 	return {
-		fontFamily: 'var(--epods--font-secondary)',
-		fontSize: 'var(--epods--font-size-p)',
-		fontWeight: 'normal' as 'normal',
-		lineHeight: 'var(--epods--line-height-p)',
-		color: 'var(--epods--color-progress-steps)',
+		...$theme.typography.fontBaseP,
+		color: $theme.colors.grey950,
 	};
 };
 
+export const TextareaEpoCustoms = ($theme, $isFocused, $error, $positive, props) => {
 
-export const InputEpoCustoms = ($isFocused, $error, $positive, props) => {
-
-	const focusCtrl = $isFocused ? InputContainerFocused($isFocused) : {};
-	const errorCtrl = $error ? InputContainerError($error) : {};
-	const positiveCtrl = $positive ? InputContainerPositive($positive) : {};
-	const readonlyCtrl = props.readonly ? TextReadonlyStyles : {};
-	const disabledCtrl = props.disabled ? TextDisabledStyles : {};
-	const resizable = props.resizable ? InputContainerResizable : {}
+	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
+	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
+	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
+	const readonlyCtrl = props.readonly ? TextareaReadonlyStyles($theme) : {};
+	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
+	const resizable = props.resizable ? TextareaContainerResizable : {}
 
 	return {
 		...focusCtrl,
@@ -42,51 +37,87 @@ export const InputEpoCustoms = ($isFocused, $error, $positive, props) => {
 	}
 };
 
-
-const InputContainerFocused = ($isFocused) => {
+export const TextareaDisabledInputStyles = ($theme, $disabled) => {
 	return {
-		boxShadow: $isFocused ? '0 0 0 2px var(--epods--color-focus)' : 'none',
-		borderBottomColor: '#CBD0D6',
-		borderTopColor: '#CBD0D6',
-		borderRightColor: '#CBD0D6',
-		borderLeftColor: '#CBD0D6',
+		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
+		boxShadow: 'none', // it shouldn't be manipulated by the theme provider
+		border: '0', // it shouldn't be manipulated by the theme provider
+		background: 'transparent', // it shouldn't be manipulated by the theme provider
+	}
+};
+
+export const TextareaInputResizable = (props) => {
+	// Values shouldn't be manipulated by the theme provider
+	if (props.resizable) {
+		return {
+			minHeight: '100px',
+			minWidth: '300px',
+			width: '100vw', // fill all available space up to parent max-width
+			resize: 'both',
+		};
+	}
+	return {};
+};
+
+export const TextareaSpacing = ($theme) => {
+	return {
+		paddingTop: '6px',
+		paddingBottom: '6px',
+		paddingLeft: '8px',
+		paddingRight:'18px'
 	}
 }
 
-const InputContainerError = ($error) => {
+const TextareaContainerFocused = ($theme, $isFocused) => {
 	return {
-		borderColor: $error ? 'var(--epods--color-deeporange-700)' : '#CBD0D6',
-		backgroundColor: $error ? 'var(--epods--color-deeporange-50)' : 'white',		
+		boxShadow: $isFocused ? '0 0 0 ' + $theme.components.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
+		borderBottomColor: $theme.colors.blueGrey100,
+		borderTopColor: $theme.colors.blueGrey100,
+		borderRightColor: $theme.colors.blueGrey100,
+		borderLeftColor: $theme.colors.blueGrey100,
 	}
 }
 
-const InputContainerPositive = ($positive) => {
+const TextareaContainerError = ($theme, $error) => {
 	return {
-		borderColor: $positive ? 'var(--epods--color-lightgreen-700)' : '#CBD0D6',
-		backgroundColor: $positive ? 'var(--epods--color-lightgreen-50)' : 'white',		
+		borderColor: $error ? $theme.colors.deepOrange700 : $theme.colors.blueGrey100,
+		backgroundColor: $error ? $theme.colors.deepOrange50 : $theme.colors.white,		
 	}
 }
 
-export const TextReadonlyStyles = {
-	backgroundColor: '#F3F5F7',
-	':hover': {
-		backgroundColor: '#F3F5F7',
-	},
+const TextareaContainerPositive = ($theme, $positive) => {
+	return {
+		borderColor: $positive ? $theme.colors.lightGreen700 : $theme.colors.blueGrey100,
+		backgroundColor: $positive ? $theme.colors.lightGreen50 : $theme.colors.white,		
+	}
+}
+
+const TextareaReadonlyStyles = ($theme) => {
+	return {
+		backgroundColor: $theme.colors.blueGrey50,
+		':hover': {
+			backgroundColor: $theme.colors.blueGrey50,
+		},
+	}
 };
 
-export const TextDisabledStyles = {
-	borderBottomColor: '#CBD0D6',
-	borderTopColor: '#CBD0D6',
-	borderRightColor: '#CBD0D6',
-	borderLeftColor: '#CBD0D6',
-	borderWidth: '1px',
-	backgroundColor: '#fff',
-	':hover': {
-		backgroundColor: '#fff',
-	},
+const TextareaDisabledStyles = ($theme) =>  {
+	return {
+		borderBottomColor: $theme.colors.blueGrey100,
+		borderTopColor: $theme.colors.blueGrey100,
+		borderRightColor: $theme.colors.blueGrey100,
+		borderLeftColor: $theme.colors.blueGrey100,
+		borderWidth: $theme.components.textarea.inputBorderWidth,
+		backgroundColor: $theme.colors.white,
+		color: $theme.colors.grey500,
+		':hover': {
+			backgroundColor: $theme.colors.white,
+		},
+	}
 };
 
-export const InputContainerResizable = {
-	maxWidth: '100%',
-	width: 'min-content',
+const TextareaContainerResizable = {
+	maxWidth: '100%', // it shouldn't be manipulated by the theme provider
+	width: 'min-content', // it shouldn't be manipulated by the theme provider
 };
+

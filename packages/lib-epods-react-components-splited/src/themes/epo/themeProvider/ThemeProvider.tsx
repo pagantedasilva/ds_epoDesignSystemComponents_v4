@@ -14,6 +14,11 @@ const primitives = {
 };
 
 const overrides = {
+	components: {
+		textarea: {
+			...components.CustomTextarea
+		},
+	},
 	colors: {
 		...ThemeColors,
 		// Components

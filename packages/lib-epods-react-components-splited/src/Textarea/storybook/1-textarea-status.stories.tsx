@@ -4,6 +4,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-textarea-info.stories';
 import { State, Store } from '@sambego/storybook-state';
 import {Textarea} from '../';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Textarea',
@@ -38,7 +39,20 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea status', () => (
 						<br />
 						<Textarea readonly value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
+						<hr />
+						<Textarea placeholder="Placeholder" value={state.value} onChange={textareaHandler} />
+						<p>Value: {state.value}</p>
+						<Textarea disabled placeholder="Placeholder" value={state.value} onChange={textareaHandler} />
+						<p>Value: {state.value}</p>
+						<hr />
+						<FormControl label={'label'} caption={() => 'Value: ' + state.value}>
+							<Textarea value={state.value} onChange={textareaHandler} />
+						</FormControl>
 						<br />
+						<FormControl disabled label={'label'} caption={() => 'Value: ' + state.value}>
+							<Textarea value={state.value} onChange={textareaHandler} />
+						</FormControl>
+						<hr/>
 					</div>
 				);
 			}}
