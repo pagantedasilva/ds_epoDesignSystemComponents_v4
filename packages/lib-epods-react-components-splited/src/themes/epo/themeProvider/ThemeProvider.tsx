@@ -14,11 +14,7 @@ const primitives = {
 };
 
 const overrides = {
-	components: {
-		checkbox: {
-			...components.CustomToggle,
-		}
-	},
+	...components.IconsOverwrite,
 	colors: {
 		...ThemeColors,
 		// Components
@@ -397,5 +393,8 @@ const baseTheme = createTheme(primitives, overrides);
 //TODO: Review typing interface
 export const Theme: any = {
 	...baseTheme,
+	checkbox: {
+		...components.CustomToggle,
+	}
 	//Add here custom colors and vars
 };

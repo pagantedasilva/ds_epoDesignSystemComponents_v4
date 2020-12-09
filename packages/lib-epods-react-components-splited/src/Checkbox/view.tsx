@@ -9,8 +9,9 @@ import { CheckboxCheckmark, CheckboxCustomIcon, CheckboxIcon, CheckboxInput, Che
 
 type EpoType = IDummyProps & withPermissionsProps;
 const CheckboxComponent = (props: EpoType & IOpenInterface) => {
-	const [css, theme] = useStyletron();
-	console.log("Custom theme not loaded :: ", theme)
+	// TODO: review that
+	// const [css, theme] = useStyletron();
+	// console.log("Custom theme not loaded :: ", theme)
 
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
@@ -52,13 +53,13 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 					Checkmark: {
 						component: props.checkmarkIcon
 							? ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked }) => {
-								//TODO: find a way of using: theme.components.checkbox.tickIconIndeterminate
 								return (
+									//TODO: find a way of using: 
+									// - theme.checkbox.tickIconFont
 									<CheckboxCustomIcon 
 										isFocused={$isFocused} 
 										disabled={$disabled} 
-										className="material-icons" 
-										// color={$checked ? props.checkmarkIconActive || 'black' : 'grey'}
+										className={'material-icons'}
 										checkmarkIconActive={props.checkmarkIconActive}
 										checked={$checked}>
 										{props.checkmarkIcon}
@@ -70,12 +71,15 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 						},
 						props: {
 							children: (
-								//TODO: find a way of using: theme.components.checkbox.tickIconIndeterminate
+								//TODO: find a way of using: 
+								// - theme.components.checkbox.tickIconIndeterminate
+								// - theme.components.checkbox.tickIconChecked
+								// - theme.checkbox.tickIconFont
 								<CheckboxIcon className="material-icons">
-									{props.isIndeterminate 
-										? 'remove'
-										: props.checked 
-											? 'check' 
+									{props.checked 
+										? 'checked'
+										: props.isIndeterminate 
+											? 'remove' 
 											: null}
 								</CheckboxIcon>)
 						}

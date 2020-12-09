@@ -33,7 +33,8 @@ export const CustomToggle = {
 	tickBorderWidth: '0',
 	tickSize: 'var(--epods--checkbox-size-base)',
 	tickIconChecked: 'check',
-	tickIconIndeterminate: 'remove'
+	tickIconIndeterminate: 'remove',
+	tickIconFont: 'material-icons'
 };
 
 export const CustomToggleColors = {

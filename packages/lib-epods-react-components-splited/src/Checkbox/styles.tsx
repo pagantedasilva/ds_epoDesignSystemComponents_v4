@@ -8,7 +8,7 @@ interface ICheckboxIcon {
 export const CheckboxIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
 	return {
 		color: $theme.colors.tickMarkFill,
-		fontSize: $theme.components.checkbox.tickSize,
+		fontSize: $theme.checkbox.tickSize,
 		verticalAlign: '0'
 	};
 });
@@ -37,7 +37,10 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>('i', ({ 
 export const CheckboxRoot = ($theme) => {
 	return {
 		alignItems: 'center',
-		margin: '0',
+		marginRight: '2px',
+		marginTop: 0,
+		marginBottom: 0,
+		marginLeft: '2px',
 		padding: '0'
 	}
 }
@@ -49,7 +52,7 @@ export const CheckboxLabel = ($theme, $disabled, $error, props) => {
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'var(--epods--property-ellipsis)',
 
-		lineHeight: 'var(--epods--line-height-h3)',
+		lineHeight: 'var(--epods--line-height-h3)', // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--font-size-p)',
 
@@ -66,8 +69,8 @@ export const CheckboxLabel = ($theme, $disabled, $error, props) => {
 export const CheckboxInput = ($theme) => {
 	return {
 		cursor: 'pointer',
-		height: $theme.components.checkbox.tickSize,
-		width: $theme.components.checkbox.tickSize,
+		height: $theme.checkbox.tickSize,
+		width: $theme.checkbox.tickSize,
 	};
 }
 
@@ -92,11 +95,15 @@ export const CheckboxCheckmark = ($theme, $isFocused, $isHovered, $isActive, $di
 	return {
 		...{
 			borderWidth: 0,
-			height: $theme.components.checkbox.tickSize,
-			width: $theme.components.checkbox.tickSize,
+			height: $theme.checkbox.tickSize,
+			width: $theme.checkbox.tickSize,
 			backgroundImage: 'none',
 			outline: 'none !important',
-			boxShadow: $isFocused ? '0 0 0 2px var(--epods--color-focus)' : 'none'
+			boxShadow: $isFocused ? '0 0 0 2px var(--epods--color-focus)' : 'none',
+			marginRight: 0,
+			marginTop: 0,
+			marginBottom: 0,
+			marginLeft: 0,
 		},
 		...positiveControl
 	}
