@@ -2,16 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Input as InputBW } from 'baseui/input';
 import { ThemeProvider } from 'baseui';
 import {
-	inputBaseStyle,
-	inputBackStyle,
-	inputSizes,
-	inputStyle,
-	RootFocusStyles,
-	RootErrorStyles,
-	RootPositiveStyles,
-	ForceRemoveBorders,
-	IconsInputStyles,
-	RemovePaddings,
+ InputEpoCustoms, InputBaseFontStyle, InputDisabledInputStyles
 } from './styles';
 import { Theme } from '../themes/epo/index';
 import { Icon } from '../Icon';
@@ -68,15 +59,10 @@ export const View = (props: IOpenInterface) => {
 					error={error || props.error}
 					overrides={{
 						Root: {
-							style: ({ $isFocused, $error, $positive }) => {
-								const focusCtrl = $isFocused ? RootFocusStyles : {};
-								const errorCtrl = $error || error ? RootErrorStyles : {};
-								const positiveCtrl = $positive ? RootPositiveStyles : {};
+							style: ({ $theme, $isFocused, $error, $positive }) => {
 								return {
-									...inputBaseStyle(props),
-									...errorCtrl,
-									...positiveCtrl,
-									...focusCtrl,
+									...InputBaseFontStyle($theme),
+									...InputEpoCustoms($theme, $isFocused, $error, $positive, props)
 								};
 							},
 							props: {
@@ -84,19 +70,20 @@ export const View = (props: IOpenInterface) => {
 							},
 						},
 						InputContainer: {
-							style: {
-								...inputBackStyle,
-								...RemovePaddings,
-								...ForceRemoveBorders,
+							style: ({$theme}) => {
+								return {
+									...InputBaseFontStyle($theme),
+								}
 							},
 						},
 						Input: {
-							style: () => {
+							style: ({$theme, $disabled}) => {
 								return {
-									...inputBackStyle,
+									...InputDisabledInputStyles($theme, ($disabled || props.disabled)),
+									/* ...inputBackStyle,
 									...inputStyle,
 									...inputSizes(props),
-									...ForceRemoveBorders,
+									...ForceRemoveBorders, */
 								};
 							},
 							props: {
@@ -107,14 +94,14 @@ export const View = (props: IOpenInterface) => {
 						},
 						EndEnhancer: {
 							style: {
-								...inputBackStyle,
-								...IconsInputStyles,
+								/* ...inputBackStyle,
+								...IconsInputStyles, */
 							},
 						},
 						StartEnhancer: {
 							style: {
-								...inputBackStyle,
-								...IconsInputStyles,
+								/* ...inputBackStyle,
+								...IconsInputStyles, */
 							},
 						},
 					}}

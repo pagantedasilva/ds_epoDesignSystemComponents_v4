@@ -1,10 +1,11 @@
 export const TextareaBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
+	console.log("THEME", $theme)
 	return {
-		borderWidth: $theme.components.textarea.inputBorderWidth,
-		borderBottomColor: $theme.colors.blueGrey100,
-		borderTopColor: $theme.colors.blueGrey100,
-		borderRightColor: $theme.colors.blueGrey100,
-		borderLeftColor: $theme.colors.blueGrey100,
+		borderWidth: $theme.textarea.inputBorderWidth,
+		borderBottomColor: $theme.colors.inputBorder,
+		borderTopColor: $theme.colors.inputBorder,
+		borderRightColor: $theme.colors.inputBorder,
+		borderLeftColor: $theme.colors.inputBorder,
 		':hover': {
 			borderColor: $theme.colors.grey700,
 		},
@@ -70,25 +71,25 @@ export const TextareaSpacing = ($theme) => {
 
 const TextareaContainerFocused = ($theme, $isFocused) => {
 	return {
-		boxShadow: $isFocused ? '0 0 0 ' + $theme.components.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
-		borderBottomColor: $theme.colors.blueGrey100,
-		borderTopColor: $theme.colors.blueGrey100,
-		borderRightColor: $theme.colors.blueGrey100,
-		borderLeftColor: $theme.colors.blueGrey100,
+		boxShadow: $isFocused ? '0 0 0 ' + $theme.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
+		borderBottomColor: $theme.colors.inputBorder,
+		borderTopColor: $theme.colors.inputBorder,
+		borderRightColor: $theme.colors.inputBorder,
+		borderLeftColor: $theme.colors.inputBorder,
 	}
 }
 
 const TextareaContainerError = ($theme, $error) => {
 	return {
-		borderColor: $error ? $theme.colors.deepOrange700 : $theme.colors.blueGrey100,
-		backgroundColor: $error ? $theme.colors.deepOrange50 : $theme.colors.white,		
+		borderColor: $error ? $theme.colors.inputBorderError : $theme.colors.inputBorder,
+		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,		
 	}
 }
 
 const TextareaContainerPositive = ($theme, $positive) => {
 	return {
-		borderColor: $positive ? $theme.colors.lightGreen700 : $theme.colors.blueGrey100,
-		backgroundColor: $positive ? $theme.colors.lightGreen50 : $theme.colors.white,		
+		borderColor: $positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder,
+		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,		
 	}
 }
 
@@ -103,11 +104,11 @@ const TextareaReadonlyStyles = ($theme) => {
 
 const TextareaDisabledStyles = ($theme) =>  {
 	return {
-		borderBottomColor: $theme.colors.blueGrey100,
-		borderTopColor: $theme.colors.blueGrey100,
-		borderRightColor: $theme.colors.blueGrey100,
-		borderLeftColor: $theme.colors.blueGrey100,
-		borderWidth: $theme.components.textarea.inputBorderWidth,
+		borderBottomColor: $theme.colors.inputBorder,
+		borderTopColor: $theme.colors.inputBorder,
+		borderRightColor: $theme.colors.inputBorder,
+		borderLeftColor: $theme.colors.inputBorder,
+		borderWidth: $theme.textarea.inputBorderWidth,
 		backgroundColor: $theme.colors.white,
 		color: $theme.colors.grey500,
 		':hover': {
