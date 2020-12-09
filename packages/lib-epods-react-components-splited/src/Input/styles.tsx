@@ -6,6 +6,9 @@ export const InputBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
 		borderTopColor: $theme.colors.inputBorder,
 		borderRightColor: $theme.colors.inputBorder,
 		borderLeftColor: $theme.colors.inputBorder,
+		borderRadius: '4px',		
+		borderStyle: 'solid',
+		margin: '2px',
 		':hover': {
 			borderColor: $theme.colors.grey700,
 		},
@@ -38,14 +41,15 @@ export const InputEpoCustoms = ($theme, $isFocused, $error, $positive, props) =>
 	}
 };
 
-export const InputDisabledInputStyles = ($theme, $disabled) => {
+// TODO: check if it is needed
+/* export const InputDisabledInputStyles = ($theme, $disabled) => {
 	return {
 		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
 		boxShadow: 'none', // it shouldn't be manipulated by the theme provider
 		border: '0', // it shouldn't be manipulated by the theme provider
 		background: 'transparent', // it shouldn't be manipulated by the theme provider
 	}
-};
+}; */
 
 export const InputInputResizable = (props) => {
 	// Values shouldn't be manipulated by the theme provider
@@ -122,3 +126,37 @@ const InputContainerResizable = {
 	width: 'min-content', // it shouldn't be manipulated by the theme provider
 };
 
+
+export const InputBaseSizes = (props: any) => {
+	return {
+		height:
+			props.size === 'compact' ? '18px'
+			: props.size === 'default' ? '28px'
+			: props.size === 'large' ? '42px'
+			: '28px',
+	};
+};
+
+export const ForceRemoveBorders = {
+	boxShadow: 'none !important',
+	borderTopWidth: '0 !important',
+	borderBottomWidth: '0 !important',
+	borderRightWidth: '0 !important',
+	borderLeftWidth: '0 !important',
+};
+
+export const IconBeforeInputStyles = {
+	color: '#5E7C8F !important', // TODO: REVIEW, use color property of icon? is it really neccessary?
+	paddingLeft: 'var(--epods--space-inset-s)',
+	paddingRight: '0',
+	alignItems: 'center',
+	display: 'flex',
+};
+
+export const IconAfterInputStyles = {
+	color: '#5E7C8F !important', // TODO: REVIEW, use color property of icon? is it really neccessary?
+	paddingLeft: '0',
+	paddingRight: 'var(--epods--space-inset-s)',
+	alignItems: 'center',
+	display: 'flex',
+};
