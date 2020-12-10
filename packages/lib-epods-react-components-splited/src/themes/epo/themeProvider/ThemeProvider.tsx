@@ -14,15 +14,14 @@ const primitives = {
 };
 
 const overrides = {
+	...components.IconsOverwrite,
 	colors: {
 		...ThemeColors,
 		// Components
 		...components.Buttons,
-		...components.customButtons,
 		...components.Toggle,
-		...components.CustomToggle,
+		...components.CustomToggleColors,
 		...components.Input,
-		...components.CustomTextareaColors,
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
 		backgroundInv: ThemeColors.black,
@@ -393,4 +392,17 @@ const baseTheme = createTheme(primitives, overrides);
 export const Theme: any = {
 	...baseTheme,
 	//Add here custom colors and vars
+	checkbox: {
+		...components.CustomToggle,
+	},
+	textarea: {
+		...components.CustomTextarea,
+		...components.CustomTextareaColors,
+	},
+	button: {
+		...components.customButtons,
+	},
+	toggle: {
+		...components.customButtons,
+	}
 };
