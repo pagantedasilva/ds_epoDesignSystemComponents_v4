@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { ISmartProps, ISmartState } from './types';
-import { withPermissionsProps } from '../../hoc/withPermissions';
+import { withPermissionsProps } from '../hoc/withPermissions';
 
 type PropsType = ISmartProps & withPermissionsProps;
 //export const DocDatepicker: FC<ISmartProps & withPermissionsProps> = _props => (<></>);

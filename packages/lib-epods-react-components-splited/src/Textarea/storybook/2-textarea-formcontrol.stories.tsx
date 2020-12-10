@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { FormControl } from '../../Form-control';
-import { Textarea } from '../../Textarea';
+// import { Textarea } from '../../Textarea';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { State, Store } from '@sambego/storybook-state';
-import View from '../view';
+import {Textarea} from '../';
 import { engine } from './0-textarea-info.stories';
 
 export default {
@@ -27,8 +27,9 @@ storiesOf('Form/Textarea/Drupal', module).add('Formcontrol', () => (
 				return (
 					<>
 						<FormControl label={'label'} caption={() => 'Value: ' + state.value}>
-							<View value={state.value} onChange={textareaHandler} />
+							<Textarea value={state.value} onChange={textareaHandler} />
 						</FormControl>
+							<Textarea value={state.value} onChange={textareaHandler} />
 					</>
 				);
 			}}

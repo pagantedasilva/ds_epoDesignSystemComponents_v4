@@ -3,7 +3,7 @@ import { OnChangeParams } from 'baseui/select';
 
 import { ISmartProps, ISmartState } from './types';
 import View from './view';
-import { FirstArgument } from 'utils/types/Misc';
+import { FirstArgument } from '../utils/types/Misc';
 import { withPermissions, withStyletron } from '../hoc';
 
 export const EpoDossierInput = (props: ISmartProps) => {
@@ -72,9 +72,9 @@ export const EpoDossierInput = (props: ISmartProps) => {
 	 */
 	const onChangeHandler: ISmartProps['onChange'] = (params: FirstArgument<ISmartProps['onChange']>) => {
 		const text = params.value && params.value.length ? params.value[0].label : '';
-		const isValid = isFormatValid(text);
+		const isValid = isFormatValid(text as string);
 		setValue([...params.value]);
-		setSearchText(text);
+		setSearchText(text as string);
 		text && isValid && updateLastest({ label: text, id: text });
 		setLazyOptions([]);
 

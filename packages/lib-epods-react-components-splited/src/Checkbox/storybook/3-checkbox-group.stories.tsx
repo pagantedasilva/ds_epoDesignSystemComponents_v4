@@ -4,7 +4,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './1-checkbox-base.stories';
 import { State, Store } from '@sambego/storybook-state';
-import { Checkbox, Toggle } from '../';
+import { Checkbox } from '../';
 
 export default {
 	title: 'Checkbox',

@@ -14,10 +14,14 @@ const primitives = {
 };
 
 const overrides = {
+	...components.IconsOverwrite,
 	colors: {
 		...ThemeColors,
 		// Components
-		...components,
+		...components.Buttons,
+		...components.Toggle,
+		...components.CustomToggleColors,
+		...components.Input,
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
 		backgroundInv: ThemeColors.black,
@@ -46,7 +50,7 @@ const overrides = {
 		shadowError: 'rgba(229, 73, 55, 0.32)',
 
 		// Tick
-		tickFill: ThemeColors.white,
+/* 		tickFill: ThemeColors.white,
 		tickFillHover: '#F6F6F6',
 		tickFillActive: '#EEEEEE',
 		tickFillSelected: ThemeColors.primary,
@@ -67,7 +71,9 @@ const overrides = {
 
 		tickMarkFill: ThemeColors.white,
 		tickMarkFillError: ThemeColors.white,
-		tickMarkFillDisabled: '#AFAFAF',
+		tickMarkFillDisabled: '#AFAFAF', */
+		
+
 
 		// Slider/Toggle
 		sliderTrackFill: 'var(--epods--color-toggle-active-uncheck)',
@@ -386,4 +392,17 @@ const baseTheme = createTheme(primitives, overrides);
 export const Theme: any = {
 	...baseTheme,
 	//Add here custom colors and vars
+	checkbox: {
+		...components.CustomToggle,
+	},
+	textarea: {
+		...components.CustomTextarea,
+		...components.CustomTextareaColors,
+	},
+	button: {
+		...components.customButtons,
+	},
+	toggle: {
+		...components.customButtons,
+	}
 };

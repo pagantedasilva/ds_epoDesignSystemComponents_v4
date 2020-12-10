@@ -1,129 +1,140 @@
-export const inputBaseStyle = (props: any) => {
+export const InputBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
+	console.log("THEME", $theme)
 	return {
-		fontFamily: 'var(--epods--font-secondary)',
-		fontSize: 'var(--epods--font-size-p)',
-		backgroundColor: 'var(--epods--color-white)',
-		fontWeight: 'normal' as 'normal',
-		lineHeight: 'var(--epods--line-height-base-p)',
-		fontColor: 'var(--epods--color-progress-steps)',
-		color: 'var(--epods--color-progress-steps)',
-		borderTopRightRadius: 'var(--epods--space-inset-base-xs)',
-		borderBottomRightRadius: 'var(--epods--space-inset-base-xs)',
-		borderTopLeftRadius: 'var(--epods--space-inset-base-xs)',
-		borderBottomLeftRadius: 'var(--epods--space-inset-base-xs)',
-		borderWidth: '1px',
+		borderWidth: $theme.textarea.inputBorderWidth,
+		borderBottomColor: $theme.colors.inputBorder,
+		borderTopColor: $theme.colors.inputBorder,
+		borderRightColor: $theme.colors.inputBorder,
+		borderLeftColor: $theme.colors.inputBorder,
+		borderRadius: '4px',		
 		borderStyle: 'solid',
-		borderColor: '#adadad', //TODO: check all form components: 'var(--epods--border-color-input)',
+		margin: '2px',
 		':hover': {
-			backgroundColor: '#f2f2f2', //TODO: check all form components: 'var(--epods--color-background-btn-secondary-hover)',
+			borderColor: $theme.colors.grey700,
 		},
-
-		height:
-			props.size === 'compact'
-				? 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-xs) + var(--epods--space-inset-xs))'
-				: props.size === 'default'
-				? 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))'
-				: props.size === 'large'
-				? 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-m) + var(--epods--space-inset-m))'
-				: 'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s))',
 	};
 };
 
-export const inputBackStyle = {
-	backgroundColor: 'transparent',
-	borderTopWidth: '0px',
-	borderBottomWidth: '0px',
-	borderLeftWidth: '0px',
-	borderRighttWidth: '0px',
-	fontSize: 'var(--epods--font-size-p)',
-	fontColor: 'var(--epods--color-progress-steps)',
-	color: 'var(--epods--color-progress-steps)',
-	paddingTop: 'calc(var(--epods--space-inset-s) - 1px)',
-	paddingBottom: 'calc(var(--epods--space-inset-s) - 2px)',
+export const InputBaseFontStyle = ($theme) => {
+	return {
+		...$theme.typography.fontBaseP,
+		color: $theme.colors.grey950,
+	};
 };
 
-export const inputStyle = {
-	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: 'var(--epods--font-size-p)',
-	fontWeight: 'normal' as 'normal',
-	lineHeight: 'var(--epods--line-height-base-p)',
-	backgroundColor: 'transparent',
-	fontColor: 'var(--epods--color-progress-steps)',
-	color: 'var(--epods--color-progress-steps)',
-};
+export const InputEpoCustoms = ($theme, $isFocused, $error, $positive, props) => {
 
-export const inputSizes = (props: any) => {
-	let paddingLeft = '0';
-	let paddingRight = '0';
-	let paddingTop = '0';
-	let paddingBottom = '0';
+	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
+	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
+	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
+	const readonlyCtrl = props.readonly ? InputReadonlyStyles($theme) : {};
+	const disabledCtrl = props.disabled ? InputDisabledStyles($theme) : {};
+	const resizable = props.resizable ? InputContainerResizable : {}
 
-	switch (props.size) {
-		case 'compact':
-			paddingTop = 'var(--epods--space-inset-xs)';
-			paddingBottom = 'var(--epods--space-inset-xs)';
-			paddingLeft = 'var(--epods--space-inset-s)';
-			paddingRight = 'var(--epods--space-inset-s)';
-			break;
-
-		case 'large':
-			paddingTop = 'var(--epods--space-inset-m)';
-			paddingBottom = 'var(--epods--space-inset-m)';
-			paddingLeft = 'var(--epods--space-inset-m)';
-			paddingRight = 'var(--epods--space-inset-m)';
-			break;
-
-		default:
-			paddingTop = 'calc(var(--epods--space-inset-s) - 1px)';
-			paddingBottom = 'calc(var(--epods--space-inset-s) - 2px)';
-			paddingLeft = 'var(--epods--space-inset-m)';
-			paddingRight = 'var(--epods--space-inset-m)';
-			break;
+	return {
+		...focusCtrl,
+		...errorCtrl,
+		...positiveCtrl,
+		...readonlyCtrl,
+		...disabledCtrl, 
+		...resizable,
 	}
+};
 
-	if (props.iconAfter) {
-		paddingRight = '0';
+// TODO: check if it is needed
+/* export const InputDisabledInputStyles = ($theme, $disabled) => {
+	return {
+		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
+		boxShadow: 'none', // it shouldn't be manipulated by the theme provider
+		border: '0', // it shouldn't be manipulated by the theme provider
+		background: 'transparent', // it shouldn't be manipulated by the theme provider
 	}
+}; */
 
-	if (props.iconBefore) {
-		paddingLeft = '0';
+export const InputInputResizable = (props) => {
+	// Values shouldn't be manipulated by the theme provider
+	if (props.resizable) {
+		return {
+			minHeight: '100px',
+			minWidth: '300px',
+			width: '100vw', // fill all available space up to parent max-width
+			resize: 'both',
+		};
 	}
-
-	return { paddingTop, paddingBottom, paddingLeft, paddingRight };
+	return {};
 };
 
-export const RootFocusStyles = {
-	boxShadow: '0 0 0 1px var(--epods--color-focus) inset',
-	borderTopColor: 'var(--epods--color-focus)',
-	borderBottomColor: 'var(--epods--color-focus)',
-	borderLeftColor: 'var(--epods--color-focus)',
-	borderRightColor: 'var(--epods--color-focus)',
+export const InputSpacing = ($theme) => {
+	return {
+		paddingTop: '6px',
+		paddingBottom: '6px',
+		paddingLeft: '8px',
+		paddingRight:'18px'
+	}
+}
+
+const InputContainerFocused = ($theme, $isFocused) => {
+	return {
+		boxShadow: $isFocused ? '0 0 0 ' + $theme.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
+		borderBottomColor: $theme.colors.inputBorder,
+		borderTopColor: $theme.colors.inputBorder,
+		borderRightColor: $theme.colors.inputBorder,
+		borderLeftColor: $theme.colors.inputBorder,
+	}
+}
+
+const InputContainerError = ($theme, $error) => {
+	return {
+		borderColor: $error ? $theme.colors.inputBorderError : $theme.colors.inputBorder,
+		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,		
+	}
+}
+
+const InputContainerPositive = ($theme, $positive) => {
+	return {
+		borderColor: $positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder,
+		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,		
+	}
+}
+
+const InputReadonlyStyles = ($theme) => {
+	return {
+		backgroundColor: $theme.colors.blueGrey50,
+		':hover': {
+			backgroundColor: $theme.colors.blueGrey50,
+		},
+	}
 };
 
-export const RootErrorStyles = {
-	backgroundColor: 'var(--epods--color-signal-error-background)',
-	boxShadow: '0 0 0 1px var(--epods--color-signal-error) inset',
-	borderTopWidth: '1px',
-	borderBottomWidth: '1px',
-	borderLeftWidth: '1px',
-	borderRighttWidth: '1px',
-	borderStyle: 'solid',
-	borderTopColor: 'var(--epods--color-signal-error)',
-	borderBottomColor: 'var(--epods--color-signal-error)',
-	borderLeftColor: 'var(--epods--color-signal-error)',
-	borderRightColor: 'var(--epods--color-signal-error)',
-	':hover': {
-		backgroundColor: 'rgba(221, 101, 75, 0.15)',
-	},
+const InputDisabledStyles = ($theme) =>  {
+	return {
+		borderBottomColor: $theme.colors.inputBorder,
+		borderTopColor: $theme.colors.inputBorder,
+		borderRightColor: $theme.colors.inputBorder,
+		borderLeftColor: $theme.colors.inputBorder,
+		borderWidth: $theme.textarea.inputBorderWidth,
+		backgroundColor: $theme.colors.white,
+		color: $theme.colors.grey500,
+		':hover': {
+			backgroundColor: $theme.colors.white,
+		},
+	}
 };
 
-export const RootPositiveStyles = {
-	backgroundColor: 'var(--epods--color-signal-success-background)',
-	boxShadow: '0 0 0 1px var(--epods--color-signal-success) inset',
-	borderTopColor: 'var(--epods--color-signal-success)',
-	borderBottomColor: 'var(--epods--color-signal-success)',
-	borderLeftColor: 'var(--epods--color-signal-success)',
-	borderRightColor: 'var(--epods--color-signal-success)',
+const InputContainerResizable = {
+	maxWidth: '100%', // it shouldn't be manipulated by the theme provider
+	width: 'min-content', // it shouldn't be manipulated by the theme provider
+};
+
+
+export const InputBaseSizes = (props: any) => {
+	return {
+		height:
+			props.size === 'compact' ? '18px'
+			: props.size === 'default' ? '28px'
+			: props.size === 'large' ? '42px'
+			: '28px',
+	};
 };
 
 export const ForceRemoveBorders = {
@@ -134,16 +145,17 @@ export const ForceRemoveBorders = {
 	borderLeftWidth: '0 !important',
 };
 
-export const RemovePaddings = {
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '0px',
-	paddingRight: '0px',
+export const IconBeforeInputStyles = {
+	color: '#5E7C8F !important', // TODO: REVIEW, use color property of icon? is it really neccessary?
+	paddingLeft: 'var(--epods--space-inset-s)',
+	paddingRight: '0',
+	alignItems: 'center',
+	display: 'flex',
 };
 
-export const IconsInputStyles = {
-	color: 'black !important', // TODO: REVIEW, use color property of icon? is it really neccessary?
-	paddingLeft: 'var(--epods--space-inset-s)',
+export const IconAfterInputStyles = {
+	color: '#5E7C8F !important', // TODO: REVIEW, use color property of icon? is it really neccessary?
+	paddingLeft: '0',
 	paddingRight: 'var(--epods--space-inset-s)',
 	alignItems: 'center',
 	display: 'flex',

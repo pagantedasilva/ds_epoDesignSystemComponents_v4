@@ -2,19 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { Input as InputBW } from 'baseui/input';
 import { ThemeProvider } from 'baseui';
 import {
-	inputBaseStyle,
-	inputBackStyle,
-	inputSizes,
-	inputStyle,
-	RootFocusStyles,
-	RootErrorStyles,
-	RootPositiveStyles,
-	ForceRemoveBorders,
-	IconsInputStyles,
-	RemovePaddings,
+ InputEpoCustoms, InputBaseFontStyle, InputBaseStyle, InputBaseSizes, IconBeforeInputStyles, ForceRemoveBorders, IconAfterInputStyles
 } from './styles';
 import { Theme } from '../themes/epo/index';
-import { Icon } from '../';
+import { Icon } from '../Icon';
 import { withPermissionsProps } from '../hoc/withPermissions';
 import { IDummyProps, IOpenInterface } from './types';
 
@@ -68,53 +59,85 @@ export const View = (props: IOpenInterface) => {
 					error={error || props.error}
 					overrides={{
 						Root: {
-							style: ({ $isFocused, $error, $positive }) => {
-								const focusCtrl = $isFocused ? RootFocusStyles : {};
-								const errorCtrl = $error || error ? RootErrorStyles : {};
-								const positiveCtrl = $positive ? RootPositiveStyles : {};
+							style: ({ $theme, $isFocused, $error, $positive }) => {
 								return {
-									...inputBaseStyle(props),
-									...errorCtrl,
-									...positiveCtrl,
-									...focusCtrl,
+									...InputBaseFontStyle($theme),
+									...InputBaseStyle($theme, props, $isFocused),
+									...InputEpoCustoms($theme, $isFocused, $error, $positive, props)
 								};
 							},
 							props: {
-								...{ key: props.key, className: props.spacing },
+								...{ 
+									className: props.className || props.spacing,
+									"data-epo": "epo-input",
+									key: props.key,
+									ref: props.ref,
+									id: props.id, 
+								},
 							},
 						},
 						InputContainer: {
-							style: {
-								...inputBackStyle,
-								...RemovePaddings,
-								...ForceRemoveBorders,
+							style: ({$theme}) => {
+								return {
+									...ForceRemoveBorders,
+									backgroundColor: 'transparent',
+								}
 							},
 						},
 						Input: {
-							style: () => {
+							style: ({$theme, $disabled}) => {
 								return {
-									...inputBackStyle,
-									...inputStyle,
-									...inputSizes(props),
-									...ForceRemoveBorders,
+									...InputBaseFontStyle($theme),
+									padding: '3px 8px',
+									... InputBaseSizes(props),
+									backgroundColor: 'transparent',
 								};
 							},
 							props: {
 								...dataProps,
 								...dataAria,
-								...{ name: props.name, id: props.id, tabIndex: props.tabIndex || 0 },
+								tabIndex: props.tabIndex || 0,
+								name: props.name, 
+								readonly: props.readonly ? 'readonly' : false,
+							},
+						},
+						ClearIcon: {
+							style: () => {
+								return {
+									position: 'relative',
+									zIndex: 2,
+									paddingRight: '18px', // Trick to hide the original icon
+								};
+							},
+						},
+						ClearIconContainer: {
+							style: () => {
+								return {
+									paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+									':before': {
+										content: "'close' !important",
+										fontFamily: 'Material Icons',
+										display: 'block',
+										position: 'absolute',
+										zIndex: 1,
+										color: '#5E7C8F',
+										fontSize: '18px',
+									},
+								};
 							},
 						},
 						EndEnhancer: {
 							style: {
-								...inputBackStyle,
-								...IconsInputStyles,
+								//...inputBackStyle,
+								...IconAfterInputStyles,
+								backgroundColor: 'transparent',
 							},
 						},
 						StartEnhancer: {
 							style: {
-								...inputBackStyle,
-								...IconsInputStyles,
+								//...inputBackStyle,
+								...IconBeforeInputStyles,
+								backgroundColor: 'transparent',
 							},
 						},
 					}}

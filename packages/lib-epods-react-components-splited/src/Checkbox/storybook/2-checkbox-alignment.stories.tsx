@@ -13,9 +13,7 @@ storiesOf('Form/Checkbox', module).add('Checkbox alignment', () => (
 		<div style={{ width: '40%' }}>
 			<div style={{ display: 'flex', alignItems: 'end', flexDirection: 'column', width: '250px' }}>
 				<Checkbox labelPlacement="left">Checkbox</Checkbox>
-				<br />
 				<Checkbox labelPlacement="left">Checkbox 002</Checkbox>
-				<br />
 				<Checkbox labelPlacement="left">CB</Checkbox>
 			</div>
 		</div>
