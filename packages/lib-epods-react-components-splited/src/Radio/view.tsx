@@ -13,6 +13,7 @@ const View = (props: EpoType & IOpenInterface) => {
 
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
+
 	Object.keys(dataProps).map(function (key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
@@ -37,7 +38,8 @@ const View = (props: EpoType & IOpenInterface) => {
 							className: props.className || props.spacing,
 							"data-epo": "epo-radio",
 							key: props.key,
-							ref: props.ref
+							ref: props.ref,
+							id: props.id
 						},
 					},
 					Label: {
@@ -53,8 +55,7 @@ const View = (props: EpoType & IOpenInterface) => {
 							...dataProps,
 							...dataAria,
 							tabIndex: props.tabIndex || 0,
-							role: props.role,
-							id: props.id
+							role: props.role
 						},
 					},
 					Description: {

@@ -11,4 +11,3 @@ export const EpoRadio = (props: EpoType) => {
 };
 
 export const RadioGroup = EpoRadio;
-//export const Radio = BuiRadio;
