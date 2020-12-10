@@ -404,5 +404,8 @@ export const Theme: any = {
 	},
 	toggle: {
 		...components.customButtons,
+	},
+	radio: {
+		...components.CustomRadio
 	}
 };

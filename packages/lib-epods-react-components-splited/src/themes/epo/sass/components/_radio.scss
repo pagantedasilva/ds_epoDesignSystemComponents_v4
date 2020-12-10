@@ -1,0 +1,92 @@
+/* Checkbox */
+[data-epo="epo-radio"] {
+    /* Colors */
+    --epods--radio-tickFill: var(--epods--color-bluegrey-50); // TODO: Preguntar a Marta : ThemeColors.blueGrey50,
+    --epods--radio-tickFillHover: var(--epods--color-bluegrey-100);
+    --epods--radio-tickFillActive: var(--epods--color-bluegrey-200); // TODO: not defined yet
+    --epods--radio-tickFillSelected: var(--epods--color-blue-a-700);
+    --epods--radio-tickFillSelectedHover: var(--epods--color-blue-600); // TODO: not defined yet
+    --epods--radio-tickFillSelectedHoverActive: var(--epods--color-blue-900); // TODO: not defined yet
+    --epods--radio-tickFillError: var(--epods--color-deeporange-50);
+    --epods--radio-tickFillErrorHover: var(--epods--color-deeporange-100); // TODO: not defined yet
+    --epods--radio-tickFillErrorHoverActive: var(--epods--color-deeporange-200); // TODO: not defined yet
+    --epods--radio-tickFillErrorSelected: var(--epods--color-deeporange-a-700); // TODO: not defined yet
+    --epods--radio-tickFillErrorSelectedHover: var(--epods--color-deeporange-600); // TODO: not defined yet
+    --epods--radio-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900); // TODO: not defined yet
+    --epods--radio-tickFillDisabled: var(--epods--color-bluegrey-50);
+    --epods--radio-tickBorder: var(--epods--color-bluegrey-50);
+    --epods--radio-tickBorderError: var(--epods--color-deeporange-50); // TODO: not defined yet
+    --epods--radio-tickMarkFill: var(--epods--color-white);
+    --epods--radio-tickMarkFillError: var(--epods--color-white);
+    --epods--radio-tickMarkFillDisabled: var(--epods--color-white);
+
+    /* Shapes */
+    --epods--radio-label-size: 16px;
+    --epods--radio-label-height: 24px;
+    --epods--radio-label-color: var(--epods--color-grey-900);
+    --epods--radio-label-padding: 8px;
+    --epods--radio-label-horizontal-padding: 16px;
+
+    --epods--radio-caption-size: 14px;
+    --epods--radio-caption-height: 18px;
+    --epods--radio-caption-color: var(--epods--color-grey-500);
+     // Autocalculated, not needd to include in mediaqueries
+     // - +2px bacauseof the margin of te focus
+     // TODO: validate
+    --epods--radio-caption-margin: calc(var(--epods--radio-outer-size) + var(--epods--radio-label-padding) + 2px);
+
+    --epods--radio-outer-size: 18px;
+    --epods--radio-inner-size: 6px;
+    
+    // BaseUI theme privider is using the checkbox css-var
+    --epods--checkbox-size-base: var(--epods--radio-outer-size); // Autocalculated, not needd to include in mediaqueries
+
+    
+	@media screen and (min-width: 300px) { // TODO why cannot use css-vars for min-width?
+        --epods--radio-label-size: 16px;
+        --epods--radio-label-height: 24px;
+        --epods--radio-label-color: var(--epods--color-grey-900);
+        --epods--radio-label-padding: 7px;
+        --epods--radio-label-horizontal-padding: 14px;
+    
+        --epods--radio-caption-size: 14px;
+        --epods--radio-caption-height: 18px;
+        --epods--radio-caption-color: var(--epods--color-grey-500);
+    
+        --epods--radio-outer-size: 18px;
+        --epods--radio-inner-size: 6px;
+    }
+
+	@media screen and (min-width: 1600px) { // TODO why cannot use css-vars for min-width?
+        --epods--radio-label-size: 16px;
+        --epods--radio-label-height: 24px;
+        --epods--radio-label-color: var(--epods--color-grey-900);
+        --epods--radio-label-padding: 8px;
+        --epods--radio-label-horizontal-padding: 16px;
+    
+        --epods--radio-caption-size: 14px;
+        --epods--radio-caption-height: 18px;
+        --epods--radio-caption-color: var(--epods--color-grey-500);
+    
+        --epods--radio-outer-size: 18px;
+        --epods--radio-inner-size: 6px;
+    }
+
+	@media screen and (min-width: 1921px) { // TODO why cannot use css-vars for min-width?
+        --epods--radio-label-size: 18px;
+        --epods--radio-label-height: 28px;
+        --epods--radio-label-color: var(--epods--color-grey-900);
+        --epods--radio-label-padding: 9px;
+        --epods--radio-label-horizontal-padding: 18px;
+
+        --epods--radio-caption-size: 15px;
+        --epods--radio-caption-height: 20px;
+        --epods--radio-caption-color: var(--epods--color-grey-500);
+
+        --epods--radio-outer-size: 18px;
+        --epods--radio-inner-size: 6px;
+    }
+}
+
+
+

@@ -8,7 +8,7 @@ import { DocRadio } from '../doc';
 export const engine = new Styletron({ prefix: 'epo-radio-' });
 
 export default {
-	title: 'Radio',
+	title: 'Radio group',
 	component: RadioGroup,
 };
 
@@ -47,7 +47,7 @@ storiesOf('Doc|Form', module)
 		};`,
 		},
 	})
-	.add('RadioButton', () => (
+	.add('RadioGroup', () => (
 		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {
