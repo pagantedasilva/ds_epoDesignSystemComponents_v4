@@ -4,7 +4,7 @@ import { BaseProvider } from 'baseui';
 import { Theme } from '../themes/epo';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../hoc';
-import { ChackboxCheckmark, CheckboxCustomIcon, CheckboxIcon, CheckboxInput, CheckboxLabel, CheckboxRoot } from './styles';
+import { CheckboxCheckmark, CheckboxCustomIcon, CheckboxIcon, CheckboxInput, CheckboxLabel, CheckboxRoot } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;
 const CheckboxComponent = (props: IOpenInterface) => {
@@ -30,8 +30,8 @@ const CheckboxComponent = (props: IOpenInterface) => {
                 {...props}
 				overrides={{
 					Root: {
-						style: () => {
-							return CheckboxRoot()
+						style: ({$theme}) => {
+							return CheckboxRoot($theme)
 						},
 						props: {
 							className: props.className || props.spacing,
@@ -58,9 +58,9 @@ const CheckboxComponent = (props: IOpenInterface) => {
 									</CheckboxCustomIcon>)
 							}
 							: undefined,
-						style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled }) => {
+						style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }) => {
 							return {
-                                ...ChackboxCheckmark($theme, $isFocused, $isHovered, $isActive, $disabled, props),
+                                ...CheckboxCheckmark($theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate, props),
                             }
 						},
 						props: {

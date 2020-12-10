@@ -30,7 +30,7 @@ export default {
 		'src/Feedback/index.tsx',
 		'src/Form-control/index.tsx',
 		'src/Header/index.tsx',
-		'src/Hoc/index.tsx',
+		'src/hoc/index.tsx',
 		'src/Icon/index.tsx',
 		'src/Input/index.tsx',
 		'src/Link/index.tsx',

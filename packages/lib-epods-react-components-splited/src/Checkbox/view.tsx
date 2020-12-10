@@ -5,7 +5,7 @@ import {useStyletron} from 'baseui';
 import { Theme } from '../themes/epo';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../hoc';
-import { CheckboxCheckmark, CheckboxCustomIcon, CheckboxIcon, CheckboxInput, CheckboxLabel, CheckboxRoot } from './styles';
+import { CheckboxCheckmark, CheckboxCustomIcon, CheckboxDescription, CheckboxIcon, CheckboxInput, CheckboxLabel, CheckboxRoot } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;
 const CheckboxComponent = (props: EpoType & IOpenInterface) => {
@@ -97,6 +97,7 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 					},
 				}}
 			/>
+			<CheckboxDescription disabled={props.disabled ? 'disabled' : undefined }>{props.description}</CheckboxDescription>
 		</BaseProvider>
 	);
 };

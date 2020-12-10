@@ -16,7 +16,7 @@ storiesOf('Form/Checkbox', module).add('Checkbox status', () => (
 		<Checkbox disabled checked>
 			disabled checked
 		</Checkbox>
-		<Checkbox disabled isIndeterminate>
+		<Checkbox disabled isIndeterminate description="asfasfasdfsda">
 			disabled isIndeterminate
 		</Checkbox>
 		<br />

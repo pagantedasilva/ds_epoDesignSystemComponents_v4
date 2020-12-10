@@ -1,5 +1,25 @@
 import { styled } from 'baseui';
 
+export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme }) => {
+	console.log("$themeee", $theme)
+	return {
+		marginLeft: $theme.checkbox.decriptionMargin,
+		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
+		alignItems: 'center',
+		/* overflow: 'var(--epods--property-hidden)',
+		whiteSpace: 'nowrap' as 'nowrap',
+		textOverflow: 'var(--epods--property-ellipsis)', */
+
+		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		fontFamily: 'var(--epods--font-secondary)',
+		fontSize: $theme.checkbox.descriptionSize,
+
+		color: $disabled
+			? $theme.colors.labelColorDisabled
+			: $theme.checkbox.decriptionColor,
+	};
+});
+
 interface ICheckboxIcon {
 	children: any,
 	className: string
@@ -58,11 +78,7 @@ export const CheckboxLabel = ($theme, $disabled, $error, props) => {
 
 		color: $disabled
 			? $theme.colors.labelColorDisabled
-			: props.positive
-				? $theme.colors.labelColorPositive
-				: $error || props.error
-					? $theme.colors.labelColorError
-					: $theme.colors.labelColor,
+			: $theme.colors.labelColor,
 	}
 }
 
@@ -75,36 +91,78 @@ export const CheckboxInput = ($theme) => {
 }
 
 export const CheckboxCheckmark = ($theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate, props) => {
-	let BG = ($checked || $isIndeterminate) 
+
+	const BG = $disabled
+			? ($checked || $isIndeterminate)
+				? {backgroundColor: $theme.colors.tickFillDisabledSelected}
+				: {backgroundColor: $theme.colors.tickFillDisabled}
+				: {};
+
+	let errorBG = ($checked || $isIndeterminate) 
+		? { backgroundColor: $theme.colors.tickFillErrorSelected } 
+		: { backgroundColor: $theme.colors.tickFillError}
+
+	errorBG = $isActive 
+		? { backgroundColor: $theme.colors.tickFillErrorActive } 
+		: errorBG
+
+	errorBG = $isHovered ? ($checked || $isIndeterminate)
+		? { backgroundColor: $theme.colors.tickFillErrorSelectedHover }
+		: { backgroundColor: $theme.colors.tickFillErrorHover }
+		: errorBG
+
+
+	let positiveBG = ($checked || $isIndeterminate) 
 		? { backgroundColor: $theme.colors.tickFillPositiveSelected } 
 		: { backgroundColor: $theme.colors.tickFillPositive}
-	BG = $isActive 
+
+	positiveBG = $isActive 
 		? { backgroundColor: $theme.colors.tickFillPositiveActive } 
-		: BG
-	BG = $isHovered ? ($checked || $isIndeterminate)
+		: positiveBG
+
+	positiveBG = $isHovered ? ($checked || $isIndeterminate)
 		? { backgroundColor: $theme.colors.tickFillPositiveSelectedHover }
 		: { backgroundColor: $theme.colors.tickFillPositiveHover }
-		: BG
+		: positiveBG
+
+	const errorBorder = ($checked || $isIndeterminate)
+		? {}
+		: $isHovered
+			? { borderWidth: '1px', borderColor: $theme.colors.tickFillErrorSelected, borderStyle: 'solid' }
+			: { borderWidth: '1px', borderColor: $theme.colors.tickFillErrorSelected, borderStyle: 'solid' }
+
+	const positiveBorder = ($checked || $isIndeterminate)
+		? {}
+		: $isHovered
+			? { borderWidth: '1px', borderColor: $theme.colors.tickFillPositiveSelected, borderStyle: 'solid' }
+			: { borderWidth: '1px', borderColor: $theme.colors.tickFillPositiveSelected, borderStyle: 'solid' }
+
+	const errorControl = props.error ? {
+		...errorBG,
+		...errorBorder,
+	} : {}
+
 	const positiveControl = props.positive ? {
-		...BG,
+		...positiveBG,
+		...positiveBorder,
 		color: $disabled
 			? $theme.colors.tickMarkFillDisabled
 			: $theme.colors.tickMarkFill,
-
 	} : {}
+
 	return {
-		...{
-			borderWidth: 0,
-			height: $theme.checkbox.tickSize,
-			width: $theme.checkbox.tickSize,
-			backgroundImage: 'none',
-			outline: 'none !important',
-			boxShadow: $isFocused ? '0 0 0 2px var(--epods--color-focus)' : 'none',
-			marginRight: 0,
-			marginTop: 0,
-			marginBottom: 0,
-			marginLeft: 0,
-		},
-		...positiveControl
+		borderWidth: 0,
+		height: $theme.checkbox.tickSize,
+		width: $theme.checkbox.tickSize,
+		backgroundImage: 'none',
+		outline: 'none !important',
+		boxShadow: $isFocused ? '0 0 0 2px var(--epods--color-focus)' : 'none',
+		marginRight: 0,
+		marginTop: 0,
+		marginBottom: 0,
+		marginLeft: 0,
+		...BG,
+		...positiveControl,
+		...errorControl
 	}
 }
