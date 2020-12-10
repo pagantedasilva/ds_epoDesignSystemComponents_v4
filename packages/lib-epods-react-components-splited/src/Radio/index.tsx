@@ -6,9 +6,7 @@ import { withPermissionsProps } from '../hoc/withPermissions';
 
 type EpoType = ISmartProps & withPermissionsProps;
 
-export const EpoRadio = (props: EpoType) => {
+export const Radio = (props: EpoType) => {
 	return <View {...props} />;
 };
 
-export const RadioGroup = EpoRadio;
-export const Radio = BuiRadio;

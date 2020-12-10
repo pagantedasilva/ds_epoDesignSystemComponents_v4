@@ -7,7 +7,7 @@ export interface IOpenInterface {
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	label: string;
+	label?: string;
 	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
 	align?: 'horizontal' | 'vertical' | undefined;
 	spacing?:

@@ -10,6 +10,7 @@ export * from './list';
 export * from './notification';
 export * from './progressBar';
 export * from './progressSteps';
+export * from './radio';
 export * from './tab';
 export * from './tag';
 export * from './toast';
