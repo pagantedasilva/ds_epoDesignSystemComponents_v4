@@ -1,21 +1,21 @@
 /* Checkbox */
 [data-epo="epo-radio"] {
     /* Colors */
-    --epods--checkbox-tickFill: var(--epods--color-bluegrey-50); // TODO: Preguntar a Marta : ThemeColors.blueGrey50,
+    --epods--checkbox-tickFill: var(--epods--color-bluegrey-50);
     --epods--checkbox-tickFillHover: var(--epods--color-bluegrey-100);
-    --epods--checkbox-tickFillActive: var(--epods--color-bluegrey-200); // TODO: not defined yet
+    --epods--checkbox-tickFillActive: var(--epods--color-bluegrey-200);
     --epods--checkbox-tickFillSelected: var(--epods--color-blue-a-700);
-    --epods--checkbox-tickFillSelectedHover: var(--epods--color-blue-600); // TODO: not defined yet
-    --epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-blue-900); // TODO: not defined yet
+    --epods--checkbox-tickFillSelectedHover: var(--epods--color-blue-600);
+    --epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-blue-900);
     --epods--checkbox-tickFillError: var(--epods--color-deeporange-50);
-    --epods--checkbox-tickFillErrorHover: var(--epods--color-deeporange-100); // TODO: not defined yet
-    --epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200); // TODO: not defined yet
-    --epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700); // TODO: not defined yet
-    --epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600); // TODO: not defined yet
-    --epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900); // TODO: not defined yet
+    --epods--checkbox-tickFillErrorHover: var(--epods--color-deeporange-100);
+    --epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
+    --epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
+    --epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
+    --epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900);
     --epods--checkbox-tickFillDisabled: var(--epods--color-bluegrey-50);
     --epods--checkbox-tickBorder: var(--epods--color-bluegrey-50);
-    --epods--checkbox-tickBorderError: var(--epods--color-deeporange-50); // TODO: not defined yet
+    --epods--checkbox-tickBorderError: var(--epods--color-deeporange-50);
     --epods--checkbox-tickMarkFill: var(--epods--color-white);
     --epods--checkbox-tickMarkFillError: var(--epods--color-white);
     --epods--checkbox-tickMarkFillDisabled: var(--epods--color-white);
