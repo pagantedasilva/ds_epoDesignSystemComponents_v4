@@ -3,7 +3,7 @@ import { withPermissions } from '../hoc/withPermissions';
 import { View } from './view';
 import { useWindowSize } from '../utils/hooks/hooks';
 import { ISmartProps } from './types';
-import { IItem } from '../side-bar/types';
+import { IItem } from '../Side-bar/types';
 
 export const EpoShell = (props: ISmartProps) => {
 	const [width] = useWindowSize();
