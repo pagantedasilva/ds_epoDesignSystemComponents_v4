@@ -29,13 +29,13 @@ storiesOf('Playground|Navigation/Link', module)
 	})
 	.add('Link', () => (
 		<StyletronProvider value={engine}>
-				<Link
-					url={text('URL', '#')}
-					label={text('Label', 'Link text')}
-					allowed={boolean('allowed', true)}
-					displayMode={number('mode', 0)}
-					denied={<Icon icon="warning" />}
-					onClick={action('clicked')}
-				/>
+			<Link
+				url={text('URL', '#')}
+				label={text('Label', 'Link text')}
+				allowed={boolean('allowed', true)}
+				displayMode={number('mode', 0)}
+				denied={<Icon icon="warning" />}
+				onClick={action('clicked')}
+			/>
 		</StyletronProvider>
 	));

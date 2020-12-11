@@ -54,7 +54,7 @@ export const DataTableSelectionDemo = () => {
 				footer={displaySelection(selectedCar1)}
 				selection={selectedCar1}
 				onSelectionChange={(e: any) => setSelectedCar1(e.value)}
-				onRowClick={(e: any) => console.log({...e.originalEvent.target})}
+				onRowClick={(e: any) => console.log({ ...e.originalEvent.target })}
 			>
 				<Column field="vin" header="Vin" />
 				<Column field="year" header="Year" />
@@ -66,7 +66,8 @@ export const DataTableSelectionDemo = () => {
 };
 
 storiesOf('Information/DataTable', module).add('DataTable Single selection', () => (
-	<StyletronProvider value={engine}>asdf
+	<StyletronProvider value={engine}>
+		asdf
 		<DataTableSelectionDemo />
 	</StyletronProvider>
 ));

@@ -2,7 +2,7 @@ import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { State, Store } from '@sambego/storybook-state';
-import {Textarea} from '../';
+import { Textarea } from '../';
 import { engine } from './0-textarea-info.stories';
 
 export default {

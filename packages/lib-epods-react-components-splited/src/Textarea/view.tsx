@@ -5,11 +5,13 @@ import { IDummyProps, IOpenInterface } from './types';
 import {
 	TextareaBaseStyle,
 	TextareaBaseFontStyle,
-	TextareaEpoCustoms, TextareaDisabledInputStyles, TextareaInputResizable, TextareaSpacing
+	TextareaEpoCustoms,
+	TextareaDisabledInputStyles,
+	TextareaInputResizable,
+	TextareaSpacing,
 } from './styles';
 
 const View = (props: IDummyProps & IOpenInterface) => {
-
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
 
@@ -41,31 +43,30 @@ const View = (props: IDummyProps & IOpenInterface) => {
 						tabIndex: props.tabIndex || 0,
 						readonly: props.readonly ? 'readonly' : false,
 					},
-					style: ({$theme, $disabled}) => {
+					style: ({ $theme, $disabled }) => {
 						return {
 							// Colors and status
 							...TextareaInputResizable(props),
 							...TextareaBaseFontStyle($theme),
-							...TextareaDisabledInputStyles($theme, ($disabled || props.disabled)),
+							...TextareaDisabledInputStyles($theme, $disabled || props.disabled),
 							// Spacing and sizes
-							...TextareaSpacing($theme)
+							...TextareaSpacing($theme),
 						};
 					},
 				},
 				InputContainer: {
 					props: {
 						className: props.className || props.spacing,
-						"data-epo": "epo-textarea",
+						'data-epo': 'epo-textarea',
 						key: props.key,
-						ref: props.ref
+						ref: props.ref,
 					},
 					style: ({ $theme, $isFocused, $error, $positive }) => {
 						return {
 							// Colors and status
 							...TextareaBaseFontStyle($theme),
 							...TextareaBaseStyle($theme, props, $isFocused),
-							...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props)
-							
+							...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props),
 						};
 					},
 				},

@@ -13,10 +13,9 @@ export default {
 	decorators: [withKnobs],
 };
 
-storiesOf('Navigation/Link', module)
-	.add('Link target blank and tabIndex', () => (
-		<StyletronProvider value={engine}>
-				<Link url="#" label="Link text" allowed={true} target="_blank" />
-				<Link url="#" label="Link text" allowed={true} tabIndex={'2'} />
-		</StyletronProvider>
-	));
+storiesOf('Navigation/Link', module).add('Link target blank and tabIndex', () => (
+	<StyletronProvider value={engine}>
+		<Link url="#" label="Link text" allowed={true} target="_blank" />
+		<Link url="#" label="Link text" allowed={true} tabIndex={'2'} />
+	</StyletronProvider>
+));

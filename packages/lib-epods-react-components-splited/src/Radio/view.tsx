@@ -4,7 +4,7 @@ import { BaseProvider } from 'baseui';
 import { IDummyProps, IOpenInterface } from './types';
 import { Theme } from '../themes/epo/index';
 import { withPermissionsProps } from '../hoc/withPermissions';
-import { RadioCheckmark, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
+import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -14,12 +14,13 @@ const View = (props: EpoType & IOpenInterface) => {
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
 
-	Object.keys(dataProps).map(function (key, _index) {
+	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
 		}
 	});
-	Object.keys(dataAria).map(function (key, _index) {
+	
+	Object.keys(dataAria).map(function(key, _index) {
 		if (!key.startsWith('aria-')) {
 			delete dataAria[key];
 		}
@@ -32,30 +33,30 @@ const View = (props: EpoType & IOpenInterface) => {
 				overrides={{
 					Root: {
 						style: ({ $theme }) => {
-							return RadioRoot($theme)
+							return RadioRoot($theme);
 						},
 						props: {
 							className: props.className || props.spacing,
-							"data-epo": "epo-radio",
+							'data-epo': 'epo-radio',
 							key: props.key,
 							ref: props.ref,
-							id: props.id
+							id: props.id,
 						},
 					},
 					Label: {
 						style: ({ $theme, $disabled, $error }) => {
-							return RadioLabel($theme, $disabled, $error, props)
+							return RadioLabel($theme, $disabled, $error, props);
 						},
 					},
 					Input: {
 						style: ({ $theme }) => {
-							return RadioInput($theme, props)
+							return RadioInput($theme, props);
 						},
 						props: {
 							...dataProps,
 							...dataAria,
 							tabIndex: props.tabIndex || 0,
-							role: props.role
+							role: props.role,
 						},
 					},
 					Description: {
@@ -65,19 +66,40 @@ const View = (props: EpoType & IOpenInterface) => {
 							};
 						},
 						props: {
-							"data-epo": "epo-radio",
-						}
+							'data-epo': 'epo-radio',
+						},
 					},
 					RadioMarkOuter: {
-						style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }) => {
-							return RadioCheckmark($theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate, props)
+						style: ({
+							$theme,
+							$isFocused,
+							$isHovered,
+							$isActive,
+							$disabled,
+							$checked,
+							$isIndeterminate,
+						}) => {
+							return RadioCheckmark(
+								$theme,
+								$isFocused,
+								$isHovered,
+								$isActive,
+								$disabled,
+								$checked,
+								$isIndeterminate,
+								props,
+							);
 						},
 					},
 					RadioMarkInner: {
-						style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }) => {
+						style: ({
+							$theme,
+							$disabled,
+							$checked,
+						}) => {
 							return {
-								display: $disabled ? 'none' : 'block'
-							}
+								...RadioCheckmarkInner($theme, $disabled, $checked)
+							};
 						},
 					},
 				}}

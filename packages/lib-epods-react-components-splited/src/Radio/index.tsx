@@ -9,4 +9,3 @@ type EpoType = ISmartProps & withPermissionsProps;
 export const Radio = (props: EpoType) => {
 	return <View {...props} />;
 };
-

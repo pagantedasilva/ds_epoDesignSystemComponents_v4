@@ -1,7 +1,7 @@
 import { styled } from 'baseui';
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme }) => {
-	console.log("$themeee", $theme)
+	console.log('$themeee', $theme);
 	return {
 		marginLeft: $theme.checkbox.decriptionMargin,
 		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
@@ -14,56 +14,59 @@ export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, 
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: $theme.checkbox.descriptionSize,
 
-		color: $disabled
-			? $theme.colors.labelColorDisabled
-			: $theme.checkbox.decriptionColor,
+		color: $disabled ? $theme.colors.labelColorDisabled : $theme.checkbox.decriptionColor,
 	};
 });
 
 interface ICheckboxIcon {
-	children: any,
-	className: string
+	children: any;
+	className: string;
 }
 
 export const CheckboxIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
 	return {
 		color: $theme.colors.tickMarkFill,
 		fontSize: $theme.checkbox.tickSize,
-		verticalAlign: '0'
+		verticalAlign: '0',
 	};
 });
 
 interface ICheckboxCustomIcon {
-	isFocused: boolean,
-	disabled: boolean,
-	children: any,
-	className: string,
-	checkmarkIconActive?: any,
-	checked?: boolean
+	isFocused: boolean;
+	disabled: boolean;
+	children: any;
+	className: string;
+	checkmarkIconActive?: any;
+	checked?: boolean;
 }
 
-export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>('i', ({ checked, checkmarkIconActive, isFocused, disabled, $theme }) => {
-	let colorStatus = checked ? checkmarkIconActive || $theme.colors.tickFillSelected : $theme.colors.tickFill
-	return {
-		color: disabled ? $theme.colors.tickFillDisabled : colorStatus,
-		fontSize: '22px',
-		lineHeight: 'var(--epods--line-height-h3)',
-		verticalAlign: '0',
-		cursor: 'pointer',
-		textShadow: isFocused ? '0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 3px var(--epods--color-focus), 0 0 3px var(--epods--color-focus)' : 'none'
-	};
-});
+export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
+	'i',
+	({ checked, checkmarkIconActive, isFocused, disabled, $theme }) => {
+		const colorStatus = checked ? checkmarkIconActive || $theme.colors.tickFillSelected : $theme.colors.tickFill;
+		return {
+			color: disabled ? $theme.colors.tickFillDisabled : colorStatus,
+			fontSize: '22px',
+			lineHeight: 'var(--epods--line-height-h3)',
+			verticalAlign: '0',
+			cursor: 'pointer',
+			textShadow: isFocused
+				? '0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 3px var(--epods--color-focus), 0 0 3px var(--epods--color-focus)'
+				: 'none',
+		};
+	},
+);
 
-export const CheckboxRoot = ($theme) => {
+export const CheckboxRoot = $theme => {
 	return {
 		alignItems: 'center',
 		marginRight: '2px',
 		marginTop: 0,
 		marginBottom: 0,
 		marginLeft: '2px',
-		padding: '0'
-	}
-}
+		padding: '0',
+	};
+};
 
 export const CheckboxLabel = ($theme, $disabled, $error, props) => {
 	return {
@@ -76,79 +79,88 @@ export const CheckboxLabel = ($theme, $disabled, $error, props) => {
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--font-size-p)',
 
-		color: $disabled
-			? $theme.colors.labelColorDisabled
-			: $theme.colors.labelColor,
-	}
-}
+		color: $disabled ? $theme.colors.labelColorDisabled : $theme.colors.labelColor,
+	};
+};
 
-export const CheckboxInput = ($theme) => {
+export const CheckboxInput = $theme => {
 	return {
 		cursor: 'pointer',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 	};
-}
+};
 
-export const CheckboxCheckmark = ($theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate, props) => {
-
+export const CheckboxCheckmark = (
+	$theme,
+	$isFocused,
+	$isHovered,
+	$isActive,
+	$disabled,
+	$checked,
+	$isIndeterminate,
+	props,
+) => {
 	const BG = $disabled
-			? ($checked || $isIndeterminate)
-				? {backgroundColor: $theme.colors.tickFillDisabledSelected}
-				: {backgroundColor: $theme.colors.tickFillDisabled}
-				: {};
+		? $checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillDisabledSelected }
+			: { backgroundColor: $theme.colors.tickFillDisabled }
+		: {};
 
-	let errorBG = ($checked || $isIndeterminate) 
-		? { backgroundColor: $theme.colors.tickFillErrorSelected } 
-		: { backgroundColor: $theme.colors.tickFillError}
+	let errorBG =
+		$checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillErrorSelected }
+			: { backgroundColor: $theme.colors.tickFillError };
 
-	errorBG = $isActive 
-		? { backgroundColor: $theme.colors.tickFillErrorActive } 
-		: errorBG
+	errorBG = $isActive ? { backgroundColor: $theme.colors.tickFillErrorActive } : errorBG;
 
-	errorBG = $isHovered ? ($checked || $isIndeterminate)
-		? { backgroundColor: $theme.colors.tickFillErrorSelectedHover }
-		: { backgroundColor: $theme.colors.tickFillErrorHover }
-		: errorBG
+	errorBG = $isHovered
+		? $checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillErrorSelectedHover }
+			: { backgroundColor: $theme.colors.tickFillErrorHover }
+		: errorBG;
 
+	let positiveBG =
+		$checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillPositiveSelected }
+			: { backgroundColor: $theme.colors.tickFillPositive };
 
-	let positiveBG = ($checked || $isIndeterminate) 
-		? { backgroundColor: $theme.colors.tickFillPositiveSelected } 
-		: { backgroundColor: $theme.colors.tickFillPositive}
+	positiveBG = $isActive ? { backgroundColor: $theme.colors.tickFillPositiveActive } : positiveBG;
 
-	positiveBG = $isActive 
-		? { backgroundColor: $theme.colors.tickFillPositiveActive } 
-		: positiveBG
+	positiveBG = $isHovered
+		? $checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillPositiveSelectedHover }
+			: { backgroundColor: $theme.colors.tickFillPositiveHover }
+		: positiveBG;
 
-	positiveBG = $isHovered ? ($checked || $isIndeterminate)
-		? { backgroundColor: $theme.colors.tickFillPositiveSelectedHover }
-		: { backgroundColor: $theme.colors.tickFillPositiveHover }
-		: positiveBG
-
-	const errorBorder = ($checked || $isIndeterminate)
-		? {}
-		: $isHovered
+	const errorBorder =
+		$checked || $isIndeterminate
+			? {}
+			: $isHovered
 			? { borderWidth: '1px', borderColor: $theme.colors.tickFillErrorSelected, borderStyle: 'solid' }
-			: { borderWidth: '1px', borderColor: $theme.colors.tickFillErrorSelected, borderStyle: 'solid' }
+			: { borderWidth: '1px', borderColor: $theme.colors.tickFillErrorSelected, borderStyle: 'solid' };
 
-	const positiveBorder = ($checked || $isIndeterminate)
-		? {}
-		: $isHovered
+	const positiveBorder =
+		$checked || $isIndeterminate
+			? {}
+			: $isHovered
 			? { borderWidth: '1px', borderColor: $theme.colors.tickFillPositiveSelected, borderStyle: 'solid' }
-			: { borderWidth: '1px', borderColor: $theme.colors.tickFillPositiveSelected, borderStyle: 'solid' }
+			: { borderWidth: '1px', borderColor: $theme.colors.tickFillPositiveSelected, borderStyle: 'solid' };
 
-	const errorControl = props.error ? {
-		...errorBG,
-		...errorBorder,
-	} : {}
+	const errorControl = props.error
+		? {
+				...errorBG,
+				...errorBorder,
+		  }
+		: {};
 
-	const positiveControl = props.positive ? {
-		...positiveBG,
-		...positiveBorder,
-		color: $disabled
-			? $theme.colors.tickMarkFillDisabled
-			: $theme.colors.tickMarkFill,
-	} : {}
+	const positiveControl = props.positive
+		? {
+				...positiveBG,
+				...positiveBorder,
+				color: $disabled ? $theme.colors.tickMarkFillDisabled : $theme.colors.tickMarkFill,
+		  }
+		: {};
 
 	return {
 		borderWidth: 0,
@@ -163,6 +175,6 @@ export const CheckboxCheckmark = ($theme, $isFocused, $isHovered, $isActive, $di
 		marginLeft: 0,
 		...BG,
 		...positiveControl,
-		...errorControl
-	}
-}
+		...errorControl,
+	};
+};

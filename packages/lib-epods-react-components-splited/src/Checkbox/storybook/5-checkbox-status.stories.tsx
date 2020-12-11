@@ -13,7 +13,7 @@ export default {
 storiesOf('Form/Checkbox', module).add('Checkbox status', () => (
 	<StyletronProvider value={engine}>
 		<Checkbox disabled>disabled</Checkbox>
-		<Checkbox disabled checked  description="asfasfasdfsda">
+		<Checkbox disabled checked description="asfasfasdfsda">
 			disabled checked
 		</Checkbox>
 		<Checkbox disabled isIndeterminate>
@@ -21,7 +21,7 @@ storiesOf('Form/Checkbox', module).add('Checkbox status', () => (
 		</Checkbox>
 		<br />
 		<Checkbox error>error</Checkbox>
-		<Checkbox error checked  description="asfasfasdfsda">
+		<Checkbox error checked description="asfasfasdfsda">
 			error checked
 		</Checkbox>
 		<Checkbox error isIndeterminate>
@@ -29,7 +29,7 @@ storiesOf('Form/Checkbox', module).add('Checkbox status', () => (
 		</Checkbox>
 		<br />
 		<Checkbox positive>positive</Checkbox>
-		<Checkbox positive checked  description="asfasfasdfsda">
+		<Checkbox positive checked description="asfasfasdfsda">
 			positive checked
 		</Checkbox>
 		<Checkbox positive isIndeterminate>

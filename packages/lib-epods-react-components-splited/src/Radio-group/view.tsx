@@ -15,12 +15,12 @@ const View = (props: EpoType & IOpenInterface) => {
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
 
-	Object.keys(dataProps).map(function (key, _index) {
+	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
 		}
 	});
-	Object.keys(dataAria).map(function (key, _index) {
+	Object.keys(dataAria).map(function(key, _index) {
 		if (!key.startsWith('aria-')) {
 			delete dataAria[key];
 		}
@@ -40,19 +40,19 @@ const View = (props: EpoType & IOpenInterface) => {
 							style: RadioGroupRoot(props),
 							props: {
 								className: props.className || props.spacing,
-								"data-epo": "epo-radio-group",
+								'data-epo': 'epo-radio-group',
 								key: props.key,
 								ref: props.ref,
 								...dataProps,
 								...dataAria,
-								id: props.id
-							}
-						}
+								id: props.id,
+							},
+						},
 					}}
 				>
 					{items &&
 						items.map((item, _index) => (
-							<Radio key={_index} {...item} disabled >
+							<Radio key={_index} {...item} disabled>
 								{item.label}
 							</Radio>
 						))}

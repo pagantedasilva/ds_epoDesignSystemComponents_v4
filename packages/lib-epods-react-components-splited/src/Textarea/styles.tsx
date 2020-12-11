@@ -1,5 +1,5 @@
 export const TextareaBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
-	console.log("THEME", $theme)
+	console.log('THEME', $theme);
 	return {
 		borderWidth: $theme.textarea.inputBorderWidth,
 		borderBottomColor: $theme.colors.inputBorder,
@@ -12,7 +12,7 @@ export const TextareaBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
 	};
 };
 
-export const TextareaBaseFontStyle = ($theme) => {
+export const TextareaBaseFontStyle = $theme => {
 	return {
 		...$theme.typography.fontBaseP,
 		color: $theme.colors.grey950,
@@ -20,22 +20,21 @@ export const TextareaBaseFontStyle = ($theme) => {
 };
 
 export const TextareaEpoCustoms = ($theme, $isFocused, $error, $positive, props) => {
-
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
 	const readonlyCtrl = props.readonly ? TextareaReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
-	const resizable = props.resizable ? TextareaContainerResizable : {}
+	const resizable = props.resizable ? TextareaContainerResizable : {};
 
 	return {
 		...focusCtrl,
 		...errorCtrl,
 		...positiveCtrl,
 		...readonlyCtrl,
-		...disabledCtrl, 
+		...disabledCtrl,
 		...resizable,
-	}
+	};
 };
 
 export const TextareaDisabledInputStyles = ($theme, $disabled) => {
@@ -44,10 +43,10 @@ export const TextareaDisabledInputStyles = ($theme, $disabled) => {
 		boxShadow: 'none', // it shouldn't be manipulated by the theme provider
 		border: '0', // it shouldn't be manipulated by the theme provider
 		background: 'transparent', // it shouldn't be manipulated by the theme provider
-	}
+	};
 };
 
-export const TextareaInputResizable = (props) => {
+export const TextareaInputResizable = props => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
@@ -60,14 +59,14 @@ export const TextareaInputResizable = (props) => {
 	return {};
 };
 
-export const TextareaSpacing = ($theme) => {
+export const TextareaSpacing = $theme => {
 	return {
 		paddingTop: '6px',
 		paddingBottom: '6px',
 		paddingLeft: '8px',
-		paddingRight:'18px'
-	}
-}
+		paddingRight: '18px',
+	};
+};
 
 const TextareaContainerFocused = ($theme, $isFocused) => {
 	return {
@@ -76,33 +75,33 @@ const TextareaContainerFocused = ($theme, $isFocused) => {
 		borderTopColor: $theme.colors.inputBorder,
 		borderRightColor: $theme.colors.inputBorder,
 		borderLeftColor: $theme.colors.inputBorder,
-	}
-}
+	};
+};
 
 const TextareaContainerError = ($theme, $error) => {
 	return {
 		borderColor: $error ? $theme.colors.inputBorderError : $theme.colors.inputBorder,
-		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,		
-	}
-}
+		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,
+	};
+};
 
 const TextareaContainerPositive = ($theme, $positive) => {
 	return {
 		borderColor: $positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder,
-		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,		
-	}
-}
+		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,
+	};
+};
 
-const TextareaReadonlyStyles = ($theme) => {
+const TextareaReadonlyStyles = $theme => {
 	return {
 		backgroundColor: $theme.colors.blueGrey50,
 		':hover': {
 			backgroundColor: $theme.colors.blueGrey50,
 		},
-	}
+	};
 };
 
-const TextareaDisabledStyles = ($theme) =>  {
+const TextareaDisabledStyles = $theme => {
 	return {
 		borderBottomColor: $theme.colors.inputBorder,
 		borderTopColor: $theme.colors.inputBorder,
@@ -114,11 +113,10 @@ const TextareaDisabledStyles = ($theme) =>  {
 		':hover': {
 			backgroundColor: $theme.colors.white,
 		},
-	}
+	};
 };
 
 const TextareaContainerResizable = {
 	maxWidth: '100%', // it shouldn't be manipulated by the theme provider
 	width: 'min-content', // it shouldn't be manipulated by the theme provider
 };
-

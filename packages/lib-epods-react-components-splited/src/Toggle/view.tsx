@@ -30,12 +30,12 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
-	Object.keys(dataProps).map(function (key, _index) {
+	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
 		}
 	});
-	Object.keys(dataAria).map(function (key, _index) {
+	Object.keys(dataAria).map(function(key, _index) {
 		if (!key.startsWith('aria-')) {
 			delete dataAria[key];
 		}

@@ -9,24 +9,24 @@ export const Toggle = {
 	toggleTrackFillDisabled: ThemeColors.mono300,
 
 	// From BaseUI web-page of checkbox
-	tickFill: 'var(--epods--color-bluegrey-100)', // TODO: Preguntar a Marta : ThemeColors.blueGrey50,
-	tickFillHover: 'var(--epods--color-bluegrey-50)',
-	tickFillActive: 'var(--epods--color-bluegrey-200)', // TODO: not defined yet
+	tickFill: 'var(--epods--checkbox-tickFill)', // TODO: Preguntar a Marta : ThemeColors.blueGrey50,
+	tickFillHover: 'var(--epods--checkbox-tickFillHover)',
+	tickFillActive: 'var(--epods--checkbox-tickFillActive)', // TODO: not defined yet
 	tickFillSelected: ThemeColors.primary,
-	tickFillSelectedHover: 'var(--epods--color-blue-600)', // TODO: not defined yet
-	tickFillSelectedHoverActive: 'var(--epods--color-blue-900)', // TODO: not defined yet
-	tickFillError: 'var(--epods--color-bluegrey-100)',
-	tickFillErrorHover: 'var(--epods--color-bluegrey-50)', // TODO: not defined yet
-	tickFillErrorHoverActive: 'var(--epods--color-bluegrey-200)', // TODO: not defined yet
-	tickFillErrorSelected: 'var(--epods--color-deeporange-700)', // TODO: not defined yet
-	tickFillErrorSelectedHover: 'var(--epods--color-deeporange-600)', // TODO: not defined yet
-	tickFillErrorSelectedHoverActive: 'var(--epods--color-deeporange-900)', // TODO: not defined yet
-	tickFillDisabled: 'var(--epods--color-bluegrey-50)',
-	tickBorder: 'var(--epods--color-bluegrey-100)',
-	tickBorderError: 'var(--epods--color-deeporange-100)', // TODO: not defined yet
+	tickFillSelectedHover: 'var(--epods--checkbox-tickFillSelectedHover)', // TODO: not defined yet
+	tickFillSelectedHoverActive: 'var(--epods--checkbox-tickFillSelectedHoverActive)', // TODO: not defined yet
+	tickFillError: 'var(--epods--checkbox-tickFillError)',
+	tickFillErrorHover: 'var(--epods--checkbox-tickFillErrorHover)', // TODO: not defined yet
+	tickFillErrorHoverActive: 'var(--epods--checkbox-tickFillErrorHoverActive)', // TODO: not defined yet
+	tickFillErrorSelected: 'var(--epods--checkbox-tickFillErrorSelected)', // TODO: not defined yet
+	tickFillErrorSelectedHover: 'var(--epods--checkbox-tickFillErrorSelectedHover)', // TODO: not defined yet
+	tickFillErrorSelectedHoverActive: 'var(--epods--checkbox-tickFillErrorSelectedHoverActive)', // TODO: not defined yet
+	tickFillDisabled: 'var(--epods--checkbox-tickFillDisabled)',
+	tickBorder: 'var(--epods--checkbox-tickBorder)',
+	tickBorderError: 'var(--epods--checkbox-tickBorderError)', // TODO: not defined yet
 	tickMarkFill: ThemeColors.white,
 	tickMarkFillError: ThemeColors.white,
-	tickMarkFillDisabled: ThemeColors.white
+	tickMarkFillDisabled: ThemeColors.white,
 };
 
 export const CustomToggle = {
@@ -43,7 +43,7 @@ export const CustomToggle = {
 	descriptionSize: 'var(--epods--checkbox-caption-size)',
 	descriptionHeight: 'var(--epods--checkbox-caption-height)',
 	decriptionMargin: 'var(--epods--checkbox-caption-margin)',
-	decriptionColor: 'var(--epods--checkbox-caption-color)'
+	decriptionColor: 'var(--epods--checkbox-caption-color)',
 };
 
 export const CustomToggleColors = {
@@ -63,5 +63,3 @@ export const CustomToggleColors = {
 	tickFillCustomIcon: 'grey', // TODO: tbd #
 	tickFillCustomIconChecked: 'black', // TODO: tbd #
 };
-
-

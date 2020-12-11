@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './0-textarea-info.stories';
 import { State, Store } from '@sambego/storybook-state';
-import {Textarea} from '../';
+import { Textarea } from '../';
 import { FormControl } from '../../Form-control';
 
 export default {
@@ -24,10 +24,10 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea status', () => (
 		<State store={store}>
 			{(state: any) => {
 				return (
-					<div style={{padding: '16px'}}>
+					<div style={{ padding: '16px' }}>
 						<Textarea value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
-						<hr/>
+						<hr />
 						<Textarea error value={state.value} onChange={textareaHandler} />
 						<p>Value: {state.value}</p>
 						<br />
@@ -52,7 +52,7 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea status', () => (
 						<FormControl disabled label={'label'} caption={() => 'Value: ' + state.value}>
 							<Textarea value={state.value} onChange={textareaHandler} />
 						</FormControl>
-						<hr/>
+						<hr />
 					</div>
 				);
 			}}

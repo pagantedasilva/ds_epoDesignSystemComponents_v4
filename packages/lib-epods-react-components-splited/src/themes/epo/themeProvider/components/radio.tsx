@@ -19,12 +19,11 @@ export const CustomRadio = {
 	descriptionSize: 'var(--epods--radio-caption-size)',
 	descriptionHeight: 'var(--epods--radio-caption-height)',
 	decriptionMargin: 'var(--epods--radio-caption-margin)',
-	decriptionColor: 'var(--epods--radio-caption-color)'
+	decriptionColor: 'var(--epods--radio-caption-color)',
+	tickFillDisabled: 'var(--epods--radio-tickFillDisabled)',
 };
 
 export const CustomRadioColors = {
 	// Uses the same as checkbox
 	// DO NOT OVERWRITE - Create custom
 };
-
-

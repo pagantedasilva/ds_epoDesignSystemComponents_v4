@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { storiesOf } from '@storybook/react';
 import { DataTable, Column } from '../';
-import {  Button } from '../../Button';
-import {  Dropdown } from '../../Dropdown';
-import {  Input } from '../../Input';
+import { Button } from '../../Button';
+import { Dropdown } from '../../Dropdown';
+import { Input } from '../../Input';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { engine } from './00-table-info.stories';
 import { State, Store } from '@sambego/storybook-state';

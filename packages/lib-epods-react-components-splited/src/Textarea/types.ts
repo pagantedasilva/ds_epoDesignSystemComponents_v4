@@ -24,7 +24,7 @@ export interface ISmartOwnProps {
 }
 
 // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-export interface ISmartOwnState {} 
+export interface ISmartOwnState {}
 
 export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props

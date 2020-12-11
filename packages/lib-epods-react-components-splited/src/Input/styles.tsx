@@ -1,12 +1,12 @@
 export const InputBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
-	console.log("THEME", $theme)
+	console.log('THEME', $theme);
 	return {
 		borderWidth: $theme.textarea.inputBorderWidth,
 		borderBottomColor: $theme.colors.inputBorder,
 		borderTopColor: $theme.colors.inputBorder,
 		borderRightColor: $theme.colors.inputBorder,
 		borderLeftColor: $theme.colors.inputBorder,
-		borderRadius: '4px',		
+		borderRadius: '4px',
 		borderStyle: 'solid',
 		margin: '2px',
 		':hover': {
@@ -15,7 +15,7 @@ export const InputBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
 	};
 };
 
-export const InputBaseFontStyle = ($theme) => {
+export const InputBaseFontStyle = $theme => {
 	return {
 		...$theme.typography.fontBaseP,
 		color: $theme.colors.grey950,
@@ -23,22 +23,21 @@ export const InputBaseFontStyle = ($theme) => {
 };
 
 export const InputEpoCustoms = ($theme, $isFocused, $error, $positive, props) => {
-
 	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
 	const readonlyCtrl = props.readonly ? InputReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled ? InputDisabledStyles($theme) : {};
-	const resizable = props.resizable ? InputContainerResizable : {}
+	const resizable = props.resizable ? InputContainerResizable : {};
 
 	return {
 		...focusCtrl,
 		...errorCtrl,
 		...positiveCtrl,
 		...readonlyCtrl,
-		...disabledCtrl, 
+		...disabledCtrl,
 		...resizable,
-	}
+	};
 };
 
 // TODO: check if it is needed
@@ -51,7 +50,7 @@ export const InputEpoCustoms = ($theme, $isFocused, $error, $positive, props) =>
 	}
 }; */
 
-export const InputInputResizable = (props) => {
+export const InputInputResizable = props => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
@@ -64,14 +63,14 @@ export const InputInputResizable = (props) => {
 	return {};
 };
 
-export const InputSpacing = ($theme) => {
+export const InputSpacing = $theme => {
 	return {
 		paddingTop: '6px',
 		paddingBottom: '6px',
 		paddingLeft: '8px',
-		paddingRight:'18px'
-	}
-}
+		paddingRight: '18px',
+	};
+};
 
 const InputContainerFocused = ($theme, $isFocused) => {
 	return {
@@ -80,33 +79,33 @@ const InputContainerFocused = ($theme, $isFocused) => {
 		borderTopColor: $theme.colors.inputBorder,
 		borderRightColor: $theme.colors.inputBorder,
 		borderLeftColor: $theme.colors.inputBorder,
-	}
-}
+	};
+};
 
 const InputContainerError = ($theme, $error) => {
 	return {
 		borderColor: $error ? $theme.colors.inputBorderError : $theme.colors.inputBorder,
-		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,		
-	}
-}
+		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,
+	};
+};
 
 const InputContainerPositive = ($theme, $positive) => {
 	return {
 		borderColor: $positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder,
-		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,		
-	}
-}
+		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,
+	};
+};
 
-const InputReadonlyStyles = ($theme) => {
+const InputReadonlyStyles = $theme => {
 	return {
 		backgroundColor: $theme.colors.blueGrey50,
 		':hover': {
 			backgroundColor: $theme.colors.blueGrey50,
 		},
-	}
+	};
 };
 
-const InputDisabledStyles = ($theme) =>  {
+const InputDisabledStyles = $theme => {
 	return {
 		borderBottomColor: $theme.colors.inputBorder,
 		borderTopColor: $theme.colors.inputBorder,
@@ -118,7 +117,7 @@ const InputDisabledStyles = ($theme) =>  {
 		':hover': {
 			backgroundColor: $theme.colors.white,
 		},
-	}
+	};
 };
 
 const InputContainerResizable = {
@@ -126,14 +125,16 @@ const InputContainerResizable = {
 	width: 'min-content', // it shouldn't be manipulated by the theme provider
 };
 
-
 export const InputBaseSizes = (props: any) => {
 	return {
 		height:
-			props.size === 'compact' ? '18px'
-			: props.size === 'default' ? '28px'
-			: props.size === 'large' ? '42px'
-			: '28px',
+			props.size === 'compact'
+				? '18px'
+				: props.size === 'default'
+				? '28px'
+				: props.size === 'large'
+				? '42px'
+				: '28px',
 	};
 };
 

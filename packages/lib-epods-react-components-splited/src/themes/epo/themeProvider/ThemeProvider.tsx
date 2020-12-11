@@ -50,7 +50,7 @@ const overrides = {
 		shadowError: 'rgba(229, 73, 55, 0.32)',
 
 		// Tick
-/* 		tickFill: ThemeColors.white,
+		/* 		tickFill: ThemeColors.white,
 		tickFillHover: '#F6F6F6',
 		tickFillActive: '#EEEEEE',
 		tickFillSelected: ThemeColors.primary,
@@ -72,8 +72,6 @@ const overrides = {
 		tickMarkFill: ThemeColors.white,
 		tickMarkFillError: ThemeColors.white,
 		tickMarkFillDisabled: '#AFAFAF', */
-		
-
 
 		// Slider/Toggle
 		sliderTrackFill: 'var(--epods--color-toggle-active-uncheck)',
@@ -406,6 +404,6 @@ export const Theme: any = {
 		...components.customButtons,
 	},
 	radio: {
-		...components.CustomRadio
-	}
+		...components.CustomRadio,
+	},
 };

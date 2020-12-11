@@ -67,9 +67,9 @@ export default {
 	plugins: [
 		peerDepsExternal(),
 		postcss({
-		  extract: false,
-		  modules: false,
-		  use: ['sass'],
+			extract: false,
+			modules: false,
+			use: ['sass'],
 		}),
 		commonjs(),
 		typescript({

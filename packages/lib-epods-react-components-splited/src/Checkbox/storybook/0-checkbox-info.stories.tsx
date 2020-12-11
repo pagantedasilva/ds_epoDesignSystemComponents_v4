@@ -55,10 +55,7 @@ storiesOf('Doc|Form', module)
 				<Checkbox tabIndex={4} positive>
 					Checkbox
 				</Checkbox>
-				<StatefulCheckbox 
-                	initialState={{checked: true, isIndeterminate: false}}>
-					Checkbox
-				</StatefulCheckbox>
+				<StatefulCheckbox initialState={{ checked: true, isIndeterminate: false }}>Checkbox</StatefulCheckbox>
 			</div>
 		</StyletronProvider>
 	));

@@ -15,14 +15,12 @@ export const Input = {
 	inputEnhancerFillDisabled: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerTextDisabled: '#AFAFAF', // TODO: dont know what it is
 	inputPlaceholder: 'var(--epods--color-grey-950)',
-	inputPlaceholderDisabled: 'var(--epods--color-grey-950)'
+	inputPlaceholderDisabled: 'var(--epods--color-grey-950)',
 };
 
-export const CustomInput = {
-};
+export const CustomInput = {};
 
-export const CustomTextareaColors = {
-};
+export const CustomTextareaColors = {};
 
 export const CustomTextarea = {
 	inputBorderWidth: 'var(--epods--border-width-input)',

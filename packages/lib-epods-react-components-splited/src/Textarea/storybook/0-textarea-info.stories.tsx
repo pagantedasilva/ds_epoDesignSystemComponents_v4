@@ -7,7 +7,7 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 export const engine = new Styletron({ prefix: 'epo-textarea-' });
 import { Store } from '@sambego/storybook-state';
 import { boolean, number, text } from '@storybook/addon-knobs';
-import {Textarea} from '../';
+import { Textarea } from '../';
 
 export default {
 	title: 'Textarea',

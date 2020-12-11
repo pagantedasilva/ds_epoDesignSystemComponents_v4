@@ -2,7 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Input as InputBW } from 'baseui/input';
 import { ThemeProvider } from 'baseui';
 import {
- InputEpoCustoms, InputBaseFontStyle, InputBaseStyle, InputBaseSizes, IconBeforeInputStyles, ForceRemoveBorders, IconAfterInputStyles
+	InputEpoCustoms,
+	InputBaseFontStyle,
+	InputBaseStyle,
+	InputBaseSizes,
+	IconBeforeInputStyles,
+	ForceRemoveBorders,
+	IconAfterInputStyles,
 } from './styles';
 import { Theme } from '../themes/epo/index';
 import { Icon } from '../Icon';
@@ -52,99 +58,99 @@ export const View = (props: IOpenInterface) => {
 
 	return (
 		<ThemeProvider theme={Theme}>
-				<InputBW
-					{...props}
-					onChange={onChangeHandler}
-					onBlur={onBlurHandler}
-					error={error || props.error}
-					overrides={{
-						Root: {
-							style: ({ $theme, $isFocused, $error, $positive }) => {
-								return {
-									...InputBaseFontStyle($theme),
-									...InputBaseStyle($theme, props, $isFocused),
-									...InputEpoCustoms($theme, $isFocused, $error, $positive, props)
-								};
+			<InputBW
+				{...props}
+				onChange={onChangeHandler}
+				onBlur={onBlurHandler}
+				error={error || props.error}
+				overrides={{
+					Root: {
+						style: ({ $theme, $isFocused, $error, $positive }) => {
+							return {
+								...InputBaseFontStyle($theme),
+								...InputBaseStyle($theme, props, $isFocused),
+								...InputEpoCustoms($theme, $isFocused, $error, $positive, props),
+							};
+						},
+						props: {
+							...{
+								className: props.className || props.spacing,
+								'data-epo': 'epo-input',
+								key: props.key,
+								ref: props.ref,
+								id: props.id,
 							},
-							props: {
-								...{ 
-									className: props.className || props.spacing,
-									"data-epo": "epo-input",
-									key: props.key,
-									ref: props.ref,
-									id: props.id, 
+						},
+					},
+					InputContainer: {
+						style: ({ $theme }) => {
+							return {
+								...ForceRemoveBorders,
+								backgroundColor: 'transparent',
+							};
+						},
+					},
+					Input: {
+						style: ({ $theme, $disabled }) => {
+							return {
+								...InputBaseFontStyle($theme),
+								padding: '3px 8px',
+								...InputBaseSizes(props),
+								backgroundColor: 'transparent',
+							};
+						},
+						props: {
+							...dataProps,
+							...dataAria,
+							tabIndex: props.tabIndex || 0,
+							name: props.name,
+							readonly: props.readonly ? 'readonly' : false,
+						},
+					},
+					ClearIcon: {
+						style: () => {
+							return {
+								position: 'relative',
+								zIndex: 2,
+								paddingRight: '18px', // Trick to hide the original icon
+							};
+						},
+					},
+					ClearIconContainer: {
+						style: () => {
+							return {
+								paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+								':before': {
+									content: "'close' !important",
+									fontFamily: 'Material Icons',
+									display: 'block',
+									position: 'absolute',
+									zIndex: 1,
+									color: '#5E7C8F',
+									fontSize: '18px',
 								},
-							},
+							};
 						},
-						InputContainer: {
-							style: ({$theme}) => {
-								return {
-									...ForceRemoveBorders,
-									backgroundColor: 'transparent',
-								}
-							},
+					},
+					EndEnhancer: {
+						style: {
+							//...inputBackStyle,
+							...IconAfterInputStyles,
+							backgroundColor: 'transparent',
 						},
-						Input: {
-							style: ({$theme, $disabled}) => {
-								return {
-									...InputBaseFontStyle($theme),
-									padding: '3px 8px',
-									... InputBaseSizes(props),
-									backgroundColor: 'transparent',
-								};
-							},
-							props: {
-								...dataProps,
-								...dataAria,
-								tabIndex: props.tabIndex || 0,
-								name: props.name, 
-								readonly: props.readonly ? 'readonly' : false,
-							},
+					},
+					StartEnhancer: {
+						style: {
+							//...inputBackStyle,
+							...IconBeforeInputStyles,
+							backgroundColor: 'transparent',
 						},
-						ClearIcon: {
-							style: () => {
-								return {
-									position: 'relative',
-									zIndex: 2,
-									paddingRight: '18px', // Trick to hide the original icon
-								};
-							},
-						},
-						ClearIconContainer: {
-							style: () => {
-								return {
-									paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
-									':before': {
-										content: "'close' !important",
-										fontFamily: 'Material Icons',
-										display: 'block',
-										position: 'absolute',
-										zIndex: 1,
-										color: '#5E7C8F',
-										fontSize: '18px',
-									},
-								};
-							},
-						},
-						EndEnhancer: {
-							style: {
-								//...inputBackStyle,
-								...IconAfterInputStyles,
-								backgroundColor: 'transparent',
-							},
-						},
-						StartEnhancer: {
-							style: {
-								//...inputBackStyle,
-								...IconBeforeInputStyles,
-								backgroundColor: 'transparent',
-							},
-						},
-					}}
-					placeholder={props.placeholder}
-					endEnhancer={props.iconAfter && <Icon icon={props.iconAfter} />}
-					startEnhancer={props.iconBefore && <Icon icon={props.iconBefore} />}
-				/>
+					},
+				}}
+				placeholder={props.placeholder}
+				endEnhancer={props.iconAfter && <Icon icon={props.iconAfter} />}
+				startEnhancer={props.iconBefore && <Icon icon={props.iconBefore} />}
+			/>
 		</ThemeProvider>
 	);
 };
