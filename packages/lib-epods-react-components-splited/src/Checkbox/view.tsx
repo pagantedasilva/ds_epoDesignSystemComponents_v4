@@ -61,19 +61,19 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 					Checkmark: {
 						component: props.checkmarkIcon
 							? ({ $theme, $isFocused, $disabled, $checked }) => {
-								return (
-									//TODO: find a way of using:
-									// - theme.checkbox.tickIconFont
-									<CheckboxCustomIcon
-										isFocused={$isFocused}
-										disabled={$disabled}
-										className={'material-icons'}
-										checkmarkIconActive={props.checkmarkIconActive}
-										checked={$checked}
-									>
-										{props.checkmarkIcon}
-									</CheckboxCustomIcon>
-								);
+									return (
+										//TODO: find a way of using:
+										// - theme.checkbox.tickIconFont
+										<CheckboxCustomIcon
+											isFocused={$isFocused}
+											disabled={$disabled}
+											className={'material-icons'}
+											checkmarkIconActive={props.checkmarkIconActive}
+											checked={$checked}
+										>
+											{props.checkmarkIcon}
+										</CheckboxCustomIcon>
+									);
 							  }
 							: undefined,
 						style: ({

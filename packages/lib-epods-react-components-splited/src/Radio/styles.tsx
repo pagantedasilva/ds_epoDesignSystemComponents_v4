@@ -110,11 +110,11 @@ export const RadioCheckmark = (
 
 	const mb = props.description ? { marginBottom: 0 } : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
 
-	const disabledBG = $disabled 
+	const disabledBG = $disabled
 		? $checked
-			? {background: $theme.radio.tickFillDisabled} 
-			: {background: $theme.colors.tickFill}
-		: {}
+			? { background: $theme.radio.tickFillDisabled }
+			: { background: $theme.colors.tickFill }
+		: {};
 
 	const errorControl = props.error
 		? {
@@ -138,18 +138,14 @@ export const RadioCheckmark = (
 		},
 		...defaultBG,
 		...errorControl,
-		...disabledBG
+		...disabledBG,
 	};
 };
 
-export const RadioCheckmarkInner = (
-	$theme,
-	$disabled,
-	$checked,
-) => {
-	return $disabled 
-	? $checked
-		? {background: $theme.colors.white} 
-		: {background: $theme.colors.tickFillDisabled}
-	: {}
-}
+export const RadioCheckmarkInner = ($theme, $disabled, $checked) => {
+	return $disabled
+		? $checked
+			? { background: $theme.colors.white }
+			: { background: $theme.colors.tickFillDisabled }
+		: {};
+};

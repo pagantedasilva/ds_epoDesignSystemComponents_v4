@@ -19,7 +19,7 @@ const View = (props: EpoType & IOpenInterface) => {
 			delete dataProps[key];
 		}
 	});
-	
+
 	Object.keys(dataAria).map(function(key, _index) {
 		if (!key.startsWith('aria-')) {
 			delete dataAria[key];
@@ -92,13 +92,9 @@ const View = (props: EpoType & IOpenInterface) => {
 						},
 					},
 					RadioMarkInner: {
-						style: ({
-							$theme,
-							$disabled,
-							$checked,
-						}) => {
+						style: ({ $theme, $disabled, $checked }) => {
 							return {
-								...RadioCheckmarkInner($theme, $disabled, $checked)
+								...RadioCheckmarkInner($theme, $disabled, $checked),
 							};
 						},
 					},

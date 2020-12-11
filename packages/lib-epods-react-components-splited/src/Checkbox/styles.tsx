@@ -30,7 +30,7 @@ export const CheckboxIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) =>
 		fontSize: $theme.checkbox.tickSize,
 		verticalAlign: '0',
 		marginTop: '-1px',
-		marginLeft: '-1px'
+		marginLeft: '-1px',
 	};
 });
 
