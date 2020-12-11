@@ -7,20 +7,20 @@ export const Radio = {
 
 export const CustomRadio = {
 	tickBorderWidth: '0',
-	tickSize: 'var(--epods--radio-size-base)',
+	tickSize: 'var(--epods--checkbox-size-base)',
 	tickIconChecked: 'check',
 	tickIconIndeterminate: 'remove',
 	tickIconFont: 'material-icons',
-	labelPadding: 'var(--epods--radio-label-padding)',
-	labelHPadding: 'var(--epods--radio-label-horizontal-padding)',
-	labelSize: 'var(--epods--radio-label-size)',
-	labelHeight: 'var(--epods--radio-label-height)',
-	labelColor: 'var(--epods--radio-label-color)',
-	descriptionSize: 'var(--epods--radio-caption-size)',
-	descriptionHeight: 'var(--epods--radio-caption-height)',
-	decriptionMargin: 'var(--epods--radio-caption-margin)',
-	decriptionColor: 'var(--epods--radio-caption-color)',
-	tickFillDisabled: 'var(--epods--radio-tickFillDisabled)',
+	labelPadding: 'var(--epods--checkbox-label-padding)',
+	labelHPadding: 'var(--epods--checkbox-label-horizontal-padding)',
+	labelSize: 'var(--epods--checkbox-label-size)',
+	labelHeight: 'var(--epods--checkbox-label-height)',
+	labelColor: 'var(--epods--checkbox-label-color)',
+	descriptionSize: 'var(--epods--checkbox-caption-size)',
+	descriptionHeight: 'var(--epods--checkbox-caption-height)',
+	decriptionMargin: 'var(--epods--checkbox-caption-margin)',
+	decriptionColor: 'var(--epods--checkbox-caption-color)',
+	tickFillDisabled: 'var(--epods--checkbox-tickFillDisabled)',
 };
 
 export const CustomRadioColors = {

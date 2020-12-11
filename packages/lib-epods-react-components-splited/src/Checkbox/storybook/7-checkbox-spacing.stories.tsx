@@ -1,9 +1,8 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Client as Styletron } from 'styletron-engine-atomic';
 import { Checkbox } from '..';
-export const engine = new Styletron({ prefix: 'epo-checkbox-' });
+import { engine } from './1-checkbox-base.stories';
 
 export default {
 	title: 'Checkbox',

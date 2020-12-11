@@ -5,6 +5,7 @@ export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, 
 	return {
 		marginLeft: $theme.checkbox.decriptionMargin,
 		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
+		marginRight: $theme.checkbox.labelHPadding,
 		alignItems: 'center',
 		/* overflow: 'var(--epods--property-hidden)',
 		whiteSpace: 'nowrap' as 'nowrap',
@@ -28,6 +29,8 @@ export const CheckboxIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) =>
 		color: $theme.colors.tickMarkFill,
 		fontSize: $theme.checkbox.tickSize,
 		verticalAlign: '0',
+		marginTop: '-1px',
+		marginLeft: '-1px'
 	};
 });
 
@@ -60,24 +63,25 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 export const CheckboxRoot = $theme => {
 	return {
 		alignItems: 'center',
-		marginRight: '2px',
 		marginTop: 0,
 		marginBottom: 0,
 		marginLeft: '2px',
 		padding: '0',
+		marginRight: $theme.checkbox.labelHPadding,
 	};
 };
 
 export const CheckboxLabel = ($theme, $disabled, $error, props) => {
 	return {
+		paddingLeft: $theme.checkbox.labelPadding,
 		alignItems: 'center',
 		overflow: 'var(--epods--property-hidden)',
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'var(--epods--property-ellipsis)',
 
-		lineHeight: 'var(--epods--line-height-h3)', // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-secondary)',
-		fontSize: 'var(--epods--font-size-p)',
+		fontSize: $theme.radio.labelSize,
 
 		color: $disabled ? $theme.colors.labelColorDisabled : $theme.colors.labelColor,
 	};
@@ -163,7 +167,8 @@ export const CheckboxCheckmark = (
 		: {};
 
 	return {
-		borderWidth: 0,
+		borderWidth: '1px',
+		borderColor: 'transparent',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 		backgroundImage: 'none',
