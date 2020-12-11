@@ -2,7 +2,8 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 
 import { Breadcrumbs } from '../../Breadcrumbs';
-import { Link, Icon } from '../../';
+import { Link } from '../../Link';
+import { Icon } from '../../Icon';
 import { Provider as StyletronProvider } from 'styletron-react';
 
 import { text } from '@storybook/addon-knobs';

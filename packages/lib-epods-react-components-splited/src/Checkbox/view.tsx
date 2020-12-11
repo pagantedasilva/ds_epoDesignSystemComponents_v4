@@ -97,7 +97,7 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 					},
 				}}
 			/>
-			<CheckboxDescription disabled={props.disabled ? 'disabled' : undefined }>{props.description}</CheckboxDescription>
+			<CheckboxDescription data-epo="epo-checkbox" disabled={props.disabled ? 'disabled' : undefined }>{props.description}</CheckboxDescription>
 		</BaseProvider>
 	);
 };

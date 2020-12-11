@@ -69,7 +69,7 @@ storiesOf('Form/Checkbox', module)
 										const target = e.target as HTMLInputElement;
 										store.set({ checkB: target.checked });
 									}}
-									checkmarkIcon="sta afh kasjdfhksdfkdsr"
+									checkmarkIcon="star"
 									checkmarkIconActive="orange"
 								/>
 							</div>

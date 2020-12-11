@@ -4,7 +4,7 @@ import { Provider as StyletronProvider } from 'styletron-react';
 import { Checkbox } from '..';
 import { DocCheckbox } from '../doc';
 import { engine } from './1-checkbox-base.stories';
-import  '../../../build/Css-framework-base/'
+// import  '../../../build/Css-framework-base/'
 
 export default {
 	title: 'Checkbox',
@@ -13,15 +13,15 @@ export default {
 storiesOf('Form/Checkbox', module).add('Checkbox status', () => (
 	<StyletronProvider value={engine}>
 		<Checkbox disabled>disabled</Checkbox>
-		<Checkbox disabled checked>
+		<Checkbox disabled checked  description="asfasfasdfsda">
 			disabled checked
 		</Checkbox>
-		<Checkbox disabled isIndeterminate description="asfasfasdfsda">
+		<Checkbox disabled isIndeterminate>
 			disabled isIndeterminate
 		</Checkbox>
 		<br />
 		<Checkbox error>error</Checkbox>
-		<Checkbox error checked>
+		<Checkbox error checked  description="asfasfasdfsda">
 			error checked
 		</Checkbox>
 		<Checkbox error isIndeterminate>
@@ -29,7 +29,7 @@ storiesOf('Form/Checkbox', module).add('Checkbox status', () => (
 		</Checkbox>
 		<br />
 		<Checkbox positive>positive</Checkbox>
-		<Checkbox positive checked>
+		<Checkbox positive checked  description="asfasfasdfsda">
 			positive checked
 		</Checkbox>
 		<Checkbox positive isIndeterminate>
