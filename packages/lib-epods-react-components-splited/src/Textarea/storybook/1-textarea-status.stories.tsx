@@ -24,38 +24,40 @@ storiesOf('Form/Textarea/Drupal', module).add('Textarea status', () => (
 		<State store={store}>
 			{(state: any) => {
 				return (
-					<div style={{ padding: '16px' }}>
-						<Textarea value={state.value} onChange={textareaHandler} />
-						<p>Value: {state.value}</p>
-						<hr />
-						<Textarea error value={state.value} onChange={textareaHandler} />
-						<p>Value: {state.value}</p>
+					<>
+						<h3>Default ButtonGroup</h3>
+						<div style={{ display: 'inline-block', width: '400px', marginRight: '16px' }}>
+							<FormControl caption={"Value:" + state.value} label="Default:">
+								<Textarea resizable placeholder="Placeholder" value={state.value} onChange={textareaHandler} />
+							</FormControl>
+						</div>
+						<div style={{ display: 'inline-block', width: '400px', marginRight: '16px' }}>
+							<FormControl caption={"Value:" + state.value} label="Error:" error>
+								<Textarea resizable placeholder="Placeholder"  value={state.value} onChange={textareaHandler} />
+							</FormControl>
+						</div>
+						<div style={{ display: 'inline-block', width: '400px', marginRight: '16px' }}>
+							<FormControl caption={"Value:" + state.value} label="Disabled:" disabled>
+								<Textarea resizable placeholder="Placeholder"  value={state.value} onChange={textareaHandler} />
+							</FormControl>
+						</div>
 						<br />
-						<Textarea positive value={state.value} onChange={textareaHandler} />
-						<p>Value: {state.value}</p>
-						<br />
-						<Textarea disabled value={state.value} onChange={textareaHandler} />
-						<p>Value: {state.value}</p>
-						<br />
-						<Textarea readonly value={state.value} onChange={textareaHandler} />
-						<p>Value: {state.value}</p>
 						<hr />
-						<Textarea placeholder="Placeholder" value={state.value} onChange={textareaHandler} />
-						<p>Value: {state.value}</p>
-						<Textarea disabled placeholder="Placeholder" value={state.value} onChange={textareaHandler} />
-						<p>Value: {state.value}</p>
-						<hr />
-						<FormControl label={'label'} caption={() => 'Value: ' + state.value}>
-							<Textarea value={state.value} onChange={textareaHandler} />
-						</FormControl>
 						<br />
-						<FormControl disabled label={'label'} caption={() => 'Value: ' + state.value}>
-							<Textarea value={state.value} onChange={textareaHandler} />
-						</FormControl>
-						<hr />
-					</div>
+						<h3>Default ButtonGroup</h3>
+						<div style={{ display: 'inline-block', width: '400px', marginRight: '16px' }}>
+							<FormControl caption={"Value:" + state.value} label="Readony:">
+								<Textarea resizable placeholder="Placeholder" readonly value={state.value} onChange={textareaHandler} />
+							</FormControl>
+						</div>
+						<div style={{ display: 'inline-block', width: '400px', marginRight: '16px' }}>
+							<FormControl caption={"Value:" + state.value} label="Positive:">
+								<Textarea resizable placeholder="Placeholder" positive value={state.value} onChange={textareaHandler} />
+							</FormControl>
+						</div>
+					</>
 				);
 			}}
-		</State>
-	</StyletronProvider>
+		</State >
+	</StyletronProvider >
 ));

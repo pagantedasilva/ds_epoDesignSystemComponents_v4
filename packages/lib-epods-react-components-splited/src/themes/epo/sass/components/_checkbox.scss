@@ -40,7 +40,6 @@
     
     --epods--checkbox-size-base: var(--epods--checkbox-outer-size); // Autocalculated, not needd to include in mediaqueries
 
-    
 	@media screen and (min-width: 300px) { // TODO why cannot use css-vars for min-width?
         --epods--checkbox-label-size: 16px;
         --epods--checkbox-label-height: 24px;

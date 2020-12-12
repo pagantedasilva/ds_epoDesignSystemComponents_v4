@@ -20,9 +20,18 @@ export const Input = {
 
 export const CustomInput = {};
 
-export const CustomTextareaColors = {};
+export const CustomTextareaColors = {
+	textareaTextColor: 'var(--epods--textarea-text-color)',
+	textareaPlaceholderColor: 'var(--epods--textarea-placeholder-color)',
+};
 
 export const CustomTextarea = {
 	inputBorderWidth: 'var(--epods--border-width-input)',
 	inputFocusWidth: 'var(--epods--focus-width-input)',
+	textSize: 'var(--epods--textarea-text-size)',
+	textHeight: 'var(--epods--textarea-text-height)',
+	paddingTop: 'var(--epods--textarea-padding-top)',
+	paddingBottom: 'var(--epods--textarea-padding-bottom)',
+	paddingRight: 'var(--epods--textarea-padding-right)',
+	paddingLeft: 'var(--epods--textarea-padding-left)',
 };

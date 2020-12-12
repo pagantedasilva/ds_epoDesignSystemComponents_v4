@@ -1,11 +1,14 @@
 export const TextareaBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
-	console.log('THEME', $theme);
 	return {
 		borderWidth: $theme.textarea.inputBorderWidth,
 		borderBottomColor: $theme.colors.inputBorder,
 		borderTopColor: $theme.colors.inputBorder,
 		borderRightColor: $theme.colors.inputBorder,
 		borderLeftColor: $theme.colors.inputBorder,
+		marginBottom:'2px',
+		marginTop:'2px',
+		marginRight:'2px',
+		marginLeft:'2px',
 		':hover': {
 			borderColor: $theme.colors.grey700,
 		},
@@ -14,7 +17,8 @@ export const TextareaBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
 
 export const TextareaBaseFontStyle = $theme => {
 	return {
-		...$theme.typography.fontBaseP,
+		size: $theme.textarea.textSize,
+		lineHeight: $theme.textarea.textHeight,
 		color: $theme.colors.grey950,
 	};
 };
@@ -61,10 +65,10 @@ export const TextareaInputResizable = props => {
 
 export const TextareaSpacing = $theme => {
 	return {
-		paddingTop: '6px',
-		paddingBottom: '6px',
-		paddingLeft: '8px',
-		paddingRight: '18px',
+		paddingTop: $theme.textarea.paddingTop,
+		paddingBottom: $theme.textarea.paddingBottom,
+		paddingLeft: $theme.textarea.paddingLeft,
+		paddingRight: $theme.textarea.paddingRight,
 	};
 };
 

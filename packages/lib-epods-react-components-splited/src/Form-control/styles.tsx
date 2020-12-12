@@ -31,7 +31,7 @@ export const LabelBase = ($theme, $disabled, $error, $positive) => {
 export const CaptionBase = ($theme, $disabled, $error, $positive) => {
 	return {
 		fontFamily: $theme.typography.fontBaseP.fontFamily,
-		// TODO :: fontSize: $theme.typography.fontBaseP.fontSize,
+		fontSize: '14px',
 		// TODO :: lineHeight: $theme.typography.fontBaseP.lineHeight,
 		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
 	};

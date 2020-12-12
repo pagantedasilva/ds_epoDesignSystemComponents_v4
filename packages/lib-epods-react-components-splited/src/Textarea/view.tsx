@@ -47,7 +47,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 						return {
 							// Colors and status
 							...TextareaInputResizable(props),
-							...TextareaBaseFontStyle($theme),
+							...TextareaBaseFontStyle($theme) as any,
 							...TextareaDisabledInputStyles($theme, $disabled || props.disabled),
 							// Spacing and sizes
 							...TextareaSpacing($theme),
