@@ -1,42 +1,41 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Textarea, Icon } from '../../..';
+import { Icon } from '../../Icon';
 import { DocTextArea } from '../doc';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
-export const engine = new Styletron({ prefix: 'epo-textarea-' });
-import { State, Store } from '@sambego/storybook-state';
-import { boolean, number, text } from '@storybook/addon-knobs';
-import { action } from '@storybook/addon-actions';
-import View from '../view';
+const engine = new Styletron({ prefix: 'epo-textarea-' });
+//import { Store } from '@sambego/storybook-state';
+//import { boolean, number, text } from '@storybook/addon-knobs';
+import { Textarea } from '../';
 
 export default {
 	title: 'Textarea',
 	component: Textarea,
 };
 
-const store = new Store({
+/* const store = new Store({
 	value: '',
-});
+}); */
 
-const textareaHandler = (e: any) => {
+/* const textareaHandler = (e: any) => {
 	store.set({ value: e.target.value });
-};
+}; */
 
 storiesOf('Doc|Form', module)
 	.addParameters({
 		info: {
 			disable: false,
 			propTables: [DocTextArea],
-			components: { textarea: View },
+			components: { textarea: Textarea },
 			inline: true,
 			source: true,
 		},
 	})
 	.add('Textarea', () => (
 		<StyletronProvider value={engine}>
-			<View
-				resizable={boolean('resizable', false)}
+			<Textarea
+				/* resizable={boolean('resizable', false)}
 				clearable={boolean('clearable', false)}
 				required={boolean('required', false)}
 				disabled={boolean('disabled', false)}
@@ -46,7 +45,7 @@ storiesOf('Doc|Form', module)
 				displayMode={number('mode', 1)}
 				denied={<Icon icon="warning" />}
 				placeholder="Write a letter"
-				value={text('value', 'Hello...')}
+				value={text('value', 'Hello...')} */
 				data-attr="Apareces"
 				name="textarea"
 				id="T-001"

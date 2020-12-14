@@ -1,15 +1,12 @@
 import React from 'react';
-import { svgStyles } from './styles';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../themes/epo/index';
+import { Theme } from '../../Themes/epo';
 import { IIcon } from './types';
 import { ICONS } from './svg';
 import { Icon as SvgIcon } from './view';
-import { withStyletron } from '../../hoc/withStyletron';
-import { withPermissions } from '../../hoc/withPermissions';
-import { withTooltip } from '../../hoc/withTooltip';
+import { svgStyles } from './styles';
 
-export const EpoIcon: React.FC<IIcon> = (props: IIcon) => {
+export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
 
 	return (
@@ -28,7 +25,3 @@ export const EpoIcon: React.FC<IIcon> = (props: IIcon) => {
 		</ThemeProvider>
 	);
 };
-
-export const PIcon = withPermissions(EpoIcon);
-export const Icon = withTooltip(PIcon);
-export const StIcon = withStyletron(Icon);

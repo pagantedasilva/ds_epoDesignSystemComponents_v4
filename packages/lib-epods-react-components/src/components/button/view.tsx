@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../themes/epo/index';
+import { Theme } from '../../Themes/epo';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds } from './styles';
 import matching from './buttonCore';
-import { Icon } from '../icon';
+import { Icon } from '../Icon';
 import { IDummyProps } from './types';
 
 type EpoType = IDummyProps;
@@ -43,7 +43,13 @@ const View = (props: EpoType) => {
 								position: 'relative',
 							};
 						},
-						props: { className: props.spacing },
+						props: { 
+							className: props.spacing,
+							ariaLabel: props.ariaLabel,
+							/// id: props.id,
+							name: props.name,
+							// ref: props.htmlRef
+						},
 					},
 					LoadingSpinner: {
 						style: () => {
@@ -77,7 +83,7 @@ const View = (props: EpoType) => {
 						style={{
 							position: 'absolute',
 							top:
-								'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px + 10px)',
+								'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) + 10px)',
 							width: '100%',
 							color: '#404955',
 							fontFamily: 'var(--epods--font-secondary)',

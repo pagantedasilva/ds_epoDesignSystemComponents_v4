@@ -7,6 +7,15 @@ export const iconBaseStyle = {
 	alignItem: 'center',
 };
 
+export const cleanIconStyle = {
+	paddingTop: '0',
+	paddingBottom: '0',
+	paddingLeft: '0',
+	paddingRight: '0',
+	display: 'flex',
+	alignItem: 'center',
+};
+
 export const sidebarIconStyle = {
 	paddingTop: 'var(--epods--space-inset-xxs)',
 	paddingBottom: 'var(--epods--space-inset-xxs)',
@@ -115,6 +124,11 @@ export const svgStyles = (props: any) => {
 
 		case 'sideBar':
 			iconStyles = sidebarIconStyle;
+			iconSize = 'var(--epods--icon-size-small)';
+			break;
+
+		case 'clean':
+			iconStyles = cleanIconStyle;
 			iconSize = 'var(--epods--icon-size-small)';
 			break;
 

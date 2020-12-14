@@ -7,13 +7,13 @@ export default create({
 	colorSecondary: '#066AE3',
 
 	// UI
-	appBg: 'white',
+	//appBg: 'white',
 	appContentBg: 'white',
 	appBorderColor: '#eeeeee',
 	appBorderRadius: 4,
 
 	// Typography
-	fontBase: 'var(--epods--font-secondary)',
+	// fontBase: 'var(--epods--font-secondary)',
 	fontCode: 'monospace',
 
 	// Text colors
@@ -31,7 +31,7 @@ export default create({
 	inputTextColor: '#066AE3',
 	inputBorderRadius: 4,
 
-	brandTitle: '',
+	brandTitle: 'EPO DS',
 	brandUrl: '',
 	brandImage: './logo_epo.png',
 });
