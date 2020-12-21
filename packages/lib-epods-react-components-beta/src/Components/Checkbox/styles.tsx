@@ -56,7 +56,7 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 	},
 );
 
-export const CheckboxRoot = $theme => {
+export const CheckboxRoot = ($theme: any) => {
 	return {
 		alignItems: 'center',
 		marginTop: 0,
@@ -67,7 +67,7 @@ export const CheckboxRoot = $theme => {
 	};
 };
 
-export const CheckboxLabel = ($theme, $disabled) => {
+export const CheckboxLabel = ($theme: any, $disabled: any) => {
 	return {
 		paddingLeft: $theme.checkbox.labelPadding,
 		alignItems: 'center',
@@ -83,7 +83,7 @@ export const CheckboxLabel = ($theme, $disabled) => {
 	};
 };
 
-export const CheckboxInput = $theme => {
+export const CheckboxInput = ($theme: any) => {
 	return {
 		cursor: 'pointer',
 		height: $theme.checkbox.tickSize,
@@ -92,14 +92,14 @@ export const CheckboxInput = $theme => {
 };
 
 export const CheckboxCheckmark = (
-	$theme,
-	$isFocused,
-	$isHovered,
-	$isActive,
-	$disabled,
-	$checked,
-	$isIndeterminate,
-	props,
+	$theme: any,
+	$isFocused: any,
+	$isHovered: any,
+	$isActive: any,
+	$disabled: any,
+	$checked: any,
+	$isIndeterminate: any,
+	props: any,
 ) => {
 	const BG = $disabled
 		? $checked || $isIndeterminate

@@ -1,5 +1,3 @@
-import { ThemeColors } from '../theme-colors';
-
 export const Radio = {
 	// Uses the same as checkbox
 	// DO NOT OVERWRITE - Create custom
@@ -18,8 +16,8 @@ export const CustomRadio = {
 	labelColor: 'var(--epods--checkbox-label-color)',
 	descriptionSize: 'var(--epods--checkbox-caption-size)',
 	descriptionHeight: 'var(--epods--checkbox-caption-height)',
-	decriptionMargin: 'var(--epods--checkbox-caption-margin)',
-	decriptionColor: 'var(--epods--checkbox-caption-color)',
+	descriptionMargin: 'var(--epods--checkbox-caption-margin)',
+	descriptionColor: 'var(--epods--checkbox-caption-color)',
 	tickFillDisabled: 'var(--epods--checkbox-tickFillDisabled)',
 };
 

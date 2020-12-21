@@ -20,8 +20,12 @@ const overrides = {
 		// Components
 		...components.Buttons,
 		...components.Toggle,
-		...components.CustomToggleColors,
 		...components.Input,
+		...components.Calendar,
+		...components.Tab,
+		...components.Link,
+		...components.Input,
+
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
 		backgroundInv: ThemeColors.black,
@@ -48,30 +52,6 @@ const overrides = {
 
 		shadowFocus: 'rgba(39, 110, 241, 0.32)',
 		shadowError: 'rgba(229, 73, 55, 0.32)',
-
-		// Tick
-		/* 		tickFill: ThemeColors.white,
-		tickFillHover: '#F6F6F6',
-		tickFillActive: '#EEEEEE',
-		tickFillSelected: ThemeColors.primary,
-		tickFillSelectedHover: ThemeColors.primary,
-		tickFillSelectedHoverActive: ThemeColors.primary,
-
-		tickFillError: '#FDF0EF',
-		tickFillErrorHover: '#FADBD7',
-		tickFillErrorHoverActive: '#F4AFA7',
-		tickFillErrorSelected: '#D44333',
-		tickFillErrorSelectedHover: '#AE372A',
-		tickFillErrorSelectedHoverActive: '#892C21',
-
-		tickFillDisabled: '#EEEEEE',
-
-		tickBorder: ThemeColors.primary,
-		tickBorderError: '#D44333',
-
-		tickMarkFill: ThemeColors.white,
-		tickMarkFillError: ThemeColors.white,
-		tickMarkFillDisabled: '#AFAFAF', */
 
 		// Slider/Toggle
 		sliderTrackFill: 'var(--epods--color-toggle-active-uncheck)',
@@ -397,13 +377,22 @@ export const Theme: any = {
 		...components.CustomTextarea,
 		...components.CustomTextareaColors,
 	},
+	input: {
+		...components.CustomInput,
+	},
 	button: {
 		...components.customButtons,
 	},
 	toggle: {
-		...components.customButtons,
+		...components.CustomToggleColors,
 	},
 	radio: {
 		...components.CustomRadio,
+	},
+	tab: {
+		...components.CustomTab,
+	},
+	dropdown: {
+		...components.CustomDropdown,
 	},
 };

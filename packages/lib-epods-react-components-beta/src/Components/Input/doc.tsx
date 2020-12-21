@@ -1,6 +1,6 @@
 import React, { Component } from 'react';
 import { ISmartProps, ISmartState } from './types';
-import { withPermissionsProps } from '../hoc/withPermissions';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
 type PropsType = ISmartProps & withPermissionsProps;
 

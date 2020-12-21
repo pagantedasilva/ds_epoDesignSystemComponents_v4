@@ -1,8 +1,8 @@
 import React from 'react';
 import { Checkbox } from 'baseui/checkbox';
-import { useStyletron, ThemeProvider } from 'baseui';
+import { useStyletron, BaseProvider } from 'baseui';
 import { IDummyProps, IOpenInterface } from './types';
-import { withPermissionsProps } from '../hoc';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import {
 	CheckboxCheckmark,
 	CheckboxCustomIcon,
@@ -12,7 +12,7 @@ import {
 	CheckboxLabel,
 	CheckboxRoot,
 } from './styles';
-import { Theme } from '../themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps & withPermissionsProps;
 const CheckboxComponent = (props: EpoType & IOpenInterface) => {
@@ -34,7 +34,8 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 	});
 
 	return (
-		<ThemeProvider theme={Theme}>
+		<BaseProvider theme={Theme}>
+			<div>
 			<Checkbox
 				{...props}
 				checkmarkType="default"
@@ -57,7 +58,7 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 					},
 					Checkmark: {
 						component: props.checkmarkIcon
-							? ({ $isFocused, $disabled, $checked }) => {
+							? ({ $isFocused, $disabled, $checked }: any) => {
 									return (
 										//TODO: find a way of using:
 										// - theme.checkbox.tickIconFont
@@ -97,7 +98,7 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 							children: (
 								//TODO: find a way of using:
 								// - theme.checkbox.tickIconFont (you need to put a const inside className "css(ConstName())")
-								<CheckboxIcon className={css(Theme.checkbox.tickIconFont)}>
+								<CheckboxIcon className={"material-icons"}>
 									{props.checked ? 'checked' : props.isIndeterminate ? 'remove' : null}
 								</CheckboxIcon>
 							),
@@ -119,7 +120,8 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 			<CheckboxDescription data-epo="epo-checkbox" disabled={props.disabled ? 'disabled' : undefined}>
 				{props.description}
 			</CheckboxDescription>
-		</ThemeProvider>
+			</div>
+		</BaseProvider>
 	);
 };
 

@@ -42,8 +42,8 @@ export const CustomToggle = {
 	labelColor: 'var(--epods--checkbox-label-color)',
 	descriptionSize: 'var(--epods--checkbox-caption-size)',
 	descriptionHeight: 'var(--epods--checkbox-caption-height)',
-	decriptionMargin: 'var(--epods--checkbox-caption-margin)',
-	decriptionColor: 'var(--epods--checkbox-caption-color)',
+	descriptionMargin: 'var(--epods--checkbox-caption-margin)',
+	descriptionColor: 'var(--epods--checkbox-caption-color)',
 };
 
 export const CustomToggleColors = {
@@ -56,10 +56,7 @@ export const CustomToggleColors = {
 	tickFillPositiveSelectedHover: 'var(--epods--color-lightgreen-600)', // TODO: not defined yet
 	tickFillPositiveSelectedHoverActive: 'var(--epods--color-lightgreen-900)', // TODO: not defined yet
 	tickBorderPositive: 'var(--epods--color-bluegrey-100)', // TODO: not defined yet
-	//labelColor: 'var(--epods--color-grey-950)',
 	labelColorDisabled: 'var(--epods--color-grey-500)',
-	//labelColorError: 'var(--epods--color-deeporange-900)',
-	//labelColorPositive: 'var(--epods--color-lightgreen-900)',
 	tickFillCustomIcon: 'grey', // TODO: tbd #
 	tickFillCustomIconChecked: 'black', // TODO: tbd #
 };

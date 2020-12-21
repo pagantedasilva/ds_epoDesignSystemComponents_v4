@@ -522,7 +522,7 @@ const buttonFocus = {
 	outlineWidth: '2px',
 };
 
-const onlyIcon = (childrenText, initProps) => {
+const onlyIcon = (childrenText: any, initProps: any) => {
 	return (
 		((!childrenText || childrenText == '') && !initProps.text && !initProps.iconBefore && initProps.iconAfter) ||
 		((!childrenText || childrenText == '') && !initProps.text && !initProps.iconAfter && initProps.iconBefore)

@@ -7,8 +7,8 @@ import {
 } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
 import { BaseProvider, useStyletron } from 'baseui';
-import { Theme } from '../themes/epo/themeProvider/ThemeProvider';
-import { withPermissionsProps } from '../hoc';
+import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps, IOpenInterface } from './types';
 
 

@@ -2,8 +2,8 @@ import React from 'react';
 import { Radio } from 'baseui/radio';
 import { BaseProvider } from 'baseui';
 import { IDummyProps, IOpenInterface } from './types';
-import { Theme } from '../themes/epo/index';
-import { withPermissionsProps } from '../hoc/withPermissions';
+import { Theme } from '../../Themes/epo/index';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;

@@ -4,13 +4,13 @@ import { Button as ButtonWC } from 'baseui/button';
 import { ThemeProvider } from 'baseui';
 import { Theme } from '../../Themes/epo';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds, ButtonText } from './styles';
-import matching from './buttonCore';
+import { matching } from './buttonCore';
 import { Icon } from '../Icon';
 import { IDummyProps } from './types';
-import { IOpenInterface } from '../../Utilities/SharedProps';
+import { IOpenInterface } from '../../Utilities/types/SharedProps';
 
 type EpoType = IDummyProps;
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const [isHover, setHover] = useState<boolean | null>(null);
 	const tooltipProps = { ...props, ...{ tabIndex: 0 } };
 	const newProps = matching(tooltipProps);
@@ -122,5 +122,3 @@ const View = (props: EpoType) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

@@ -2,9 +2,9 @@
 import React from 'react';
 import { Datepicker } from 'baseui/datepicker';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../themes/epo/index';
-import { EpoInput } from '../Input';
-import { withPermissionsProps } from '../hoc';
+import { Theme } from '../../Themes/epo/index';
+import { Input } from '../Input';
+import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps, IOpenInterface } from './types';
 import { WeekdayHeaderStyles, DayStyles, DatepickerSpacingGlobal, DatepickerSpacingWeek, DatepickerMothSelectorOption, MonthYearSelectIconContainer } from './styles';
 import './styles.scss';
@@ -67,7 +67,7 @@ const View = (props: EpoType & IOpenInterface) => {
 								style: () => ({backgroundColor: 'white'}),
 							},
 							Input: {
-								component: EpoInput,
+								component: Input,
 								props: {
 									...dataProps,
 									...dataAria,

@@ -21,7 +21,7 @@
 		"lib-css:build-dev": "lerna run build-dev --scope=@epo/css-framework-alpha --stream",
 		"lib-css:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-alpha --stream",
 		"lib-css:lint": "lerna run lint --scope=@epo/css-framework-alpha --stream",
-		"lib-react-ui-beta:build-prod": "lerna run build --scope=@epo/epods-react-components-next --stream",
+		"lib-react-ui-beta:build-prod": "lerna run :build --scope=@epo/epods-react-components-next --stream",
 		"lib-react-ui-beta:storybook": "lerna run storybook --scope=@epo/epods-react-components-next --stream",
 		"lib-react-ui-beta:test": "lerna run test --scope=@epo/epods-react-components-next --stream",
 		"lib-react-ui-beta:test:watch": "lerna run test:watch --scope=@epo/epods-react-components-next --stream",

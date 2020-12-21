@@ -2,8 +2,8 @@ import React from 'react';
 import { RadioGroup } from 'baseui/radio';
 import { BaseProvider } from 'baseui';
 import { IDummyProps, IOpenInterface } from './types';
-import { Theme } from '../themes/epo/index';
-import { withPermissionsProps } from '../hoc/withPermissions';
+import { Theme } from '../../Themes/epo/index';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Radio } from '../Radio';
 import { RadioGroupRoot } from './styles';
 

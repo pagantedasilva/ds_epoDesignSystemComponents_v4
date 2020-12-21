@@ -2,8 +2,8 @@ import React, { useEffect } from 'react';
 import { Tabs } from 'baseui/tabs-motion';
 import { BaseProvider, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../themes/epo/index';
-import { withPermissionsProps } from '../hoc/withPermissions';
+import { Theme } from '../../Themes/epo/index';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Tab } from '../Tab-motion';
 
 import {

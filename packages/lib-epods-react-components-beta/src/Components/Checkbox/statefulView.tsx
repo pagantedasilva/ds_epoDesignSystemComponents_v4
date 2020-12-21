@@ -1,9 +1,9 @@
 import React from 'react';
 import { StatefulCheckbox } from 'baseui/checkbox';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../themes/epo';
+import { Theme } from '../../Themes/epo';
 import { IDummyProps, IOpenInterface } from './types';
-import { withPermissionsProps } from '../hoc';
+import { withPermissionsProps } from '../../Utilities/hoc';
 import {
 	CheckboxCheckmark,
 	CheckboxCustomIcon,

@@ -1,14 +1,14 @@
 /* Checkbox */
 [data-epo="epo-checkbox"] {
 
-    --epods--checkbox-tickFill: var(--epods--color-bluegrey-50);
-    --epods--checkbox-tickFillHover: var(--epods--color-bluegrey-100);
+    --epods--checkbox-tickFill: var(--epods--color-bluegrey-100);
+    --epods--checkbox-tickFillHover: var(--epods--color-bluegrey-50);
     --epods--checkbox-tickFillActive: var(--epods--color-bluegrey-200);
     --epods--checkbox-tickFillSelected: var(--epods--color-blue-a-700);
     --epods--checkbox-tickFillSelectedHover: var(--epods--color-blue-600);
     --epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-blue-900);
-    --epods--checkbox-tickFillError: var(--epods--color-deeporange-50);
-    --epods--checkbox-tickFillErrorHover: var(--epods--color-deeporange-100);
+    --epods--checkbox-tickFillError: var(--epods--color-bluegrey-100);
+    --epods--checkbox-tickFillErrorHover: var(--epods--color-bluegrey-50);
     --epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
     --epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
     --epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);

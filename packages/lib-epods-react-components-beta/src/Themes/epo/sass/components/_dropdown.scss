@@ -1,0 +1,48 @@
+/* Checkbox */
+[data-epo="epo-dropdown"] {
+		/***/
+		/* Dropdown */
+		/* ------------------------- */
+		--epods--padding-topBottom-dropdown: 3px;
+		--epods--padding-left-dropdown: 8px;
+		--epods--height-dropdown: 30px;
+    
+
+    /* Shapes */
+    --epods--dropdrown_text-size: 16px;
+    --epods--dropdrown_text-height: 24px;
+    --epods--dropdrown_text-color: var(--epods--color-grey-900);
+ 
+  
+	@media screen and (min-width: 300px) { // TODO why cannot use css-vars for min-width?
+        --epods--dropdrown_text-size: 16px;
+        --epods--dropdrown_text-height: 24px;
+        --epods--dropdrown_text-color: var(--epods--color-grey-900);
+       
+    }
+
+	@media screen and (min-width: 1600px) { // TODO why cannot use css-vars for min-width?
+        --epods--dropdrown_text-size: 16px;
+        --epods--dropdrown_text-height: 24px;
+        --epods--dropdrown_text-color: var(--epods--color-grey-900);
+     
+    }
+
+	@media screen and (min-width: 1921px) { // TODO why cannot use css-vars for min-width?
+        --epods--dropdrown_text-size: 18px;
+        --epods--dropdrown_text-height: 28px;
+        --epods--dropdrown_text-color: var(--epods--color-grey-900);
+
+        
+		/***/
+		/* Dropdown */
+		/* ------------------------- */
+		--epods--padding-topBottom-dropdown: 4px;
+		--epods--padding-left-dropdown: 9px;
+		--epods--height-dropdown: 36px;
+       
+    }
+}
+
+
+

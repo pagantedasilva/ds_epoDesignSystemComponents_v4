@@ -1,7 +1,12 @@
 export const Link = {
-	linkText: 'var(--epods--color-link)',
-	linkVisited: 'var(--epods--color-btn-link-hover)',
-	linkHover: 'var(--epods--color-btn-link-hover)',
-	linkActive: 'var(--epods--color-link-current)',
-	linkIconColor: 'var(--epods--color-link)',
+	linkText: 'var(--epods--color-blue-a-700)',
+	linkVisited: 'var(--epods--color-deeppurple-400)',
+	linkHover: 'var(--epods--color-blue-800)',
+	linkActive: 'var(--epods--color-blue-900)',
+};
+
+export const CustomLink = {
+	linkTextSize: 'var(--epods--link-text-size)',
+	linkTextHeight: 'var(--epods--link-text-height)',
+	linkDisabled: 'var(--epods--color-link-text-disabled)',
 };

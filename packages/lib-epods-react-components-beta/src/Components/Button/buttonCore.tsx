@@ -1,6 +1,6 @@
 import JsonProp from './JsonProp';
 
-const matching = (props: any) => {
+export const matching = (props: any) => {
 	let newProps: any = {};
 	Object.keys(props).map((prop: any) => {
 		switch (prop) {
@@ -34,5 +34,3 @@ const matching = (props: any) => {
 	});
 	return newProps;
 };
-
-export default matching;

@@ -1,9 +1,15 @@
+import { ThemeColors } from '../theme-colors';
+import { ColorPalette } from '../../base/colorPalette';
+
 export const Tab = {
-	tabBarFill: 'white',
+	tabBarFill: ThemeColors.white,
 	tabColor: 'rgba(28, 46, 69, 0.61)',
-	tabColorActive: 'var(--epods--color-primary)',
-	tabColorHover: '#1C3554',
-	tabColorDisabled: 'rgba(28, 53, 84, 0.26)',
+};
+
+export const CustomTab = {
+	tabColorUnselected: ColorPalette.brandBlue,
+	tabColorHover: ColorPalette.blueGrey700,
+	tabColorSelected: ThemeColors.primary,
+	tabColorDisabled: ColorPalette.grey500,
 	tabMarkSize: '2px',
-	tabMarkLength: '141px',
 };

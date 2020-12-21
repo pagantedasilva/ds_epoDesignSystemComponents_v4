@@ -1,10 +1,9 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Button } from '../';
-import DocButton from '../doc';
+import { Button } from '../../';
+import DocButton from '../../doc';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Client as Styletron } from 'styletron-engine-atomic';
-const engine = new Styletron({ prefix: 'epo-bt-info-' });
+import { engine } from '../../../../../.storybook/StyletronEngine';
 
 export default {
 	title: 'Button',

@@ -2,8 +2,8 @@ import React from 'react';
 import { Tab, Tabs } from 'baseui/tabs';
 import { ThemeProvider, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../themes/epo/index';
-import { withPermissionsProps } from '../hoc/withPermissions';
+import { Theme } from '../../Themes/epo/index';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import './styles.scss';
 
 type EpoType = IDummyProps & withPermissionsProps;

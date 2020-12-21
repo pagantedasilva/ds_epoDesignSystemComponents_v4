@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React from 'react';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../themes/epo/index';
+import { Theme } from '../../Themes/epo/index';
 import { ISmartProps, IOpenInterface } from './types';
 import View from './view';
 

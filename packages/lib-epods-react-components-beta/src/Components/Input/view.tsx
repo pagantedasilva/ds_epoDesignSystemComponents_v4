@@ -12,9 +12,9 @@ import {
 	InputSpacing,
 	InputColorStyle,
 } from './styles';
-import { Theme } from '../themes/epo/index';
+import { Theme } from '../../Themes/epo/index';
 import { Icon } from '../Icon';
-import { withPermissionsProps } from '../hoc/withPermissions';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps, IOpenInterface } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
