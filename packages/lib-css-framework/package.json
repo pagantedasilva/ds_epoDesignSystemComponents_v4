@@ -12,7 +12,7 @@
     "build-prod": "rollup --config config-files/prod/rollup.config.js",
     "build-dev": "rollup --config config-files/dev/rollup.config.js",
     "build-dev:watch": "npm run build-dev -- -w",
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "echo \"Error: no test specified\"",
     "lint": "stylelint ./**/*.scss --fix",
     "prepublishOnly": "npm run build-prod"
   },
