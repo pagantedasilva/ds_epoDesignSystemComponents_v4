@@ -1,0 +1,30 @@
+//TODO: refactor the styles with css-in-jss using ThemeProvider vars
+[data-baseweb='tab-list'] {
+	button[data-baseweb='tab'] {
+		flex-shrink: 0;
+		background-color: transparent;
+		color: var(--epods--color-brand-blue);
+		font-family: var(--epods--font-secondary-semibold);
+		font-size: var(--epods--tab-font-size);
+		line-height: var(--epods--tab-height);
+		padding: var(--epods--tab-padding);
+		border-radius: 0;
+
+		&:hover {
+			background-color: var(--epods--color-white);
+			color: var(--epods--color-bluegrey-700);
+		}
+		&:disabled {
+			background-color: var(--epods--color-white);
+			color: var(--epods--color-grey-500);
+		}
+		&[aria-selected='true'] {
+			background-color: var(--epods--color-white);
+			color: var(--epods--color-primary);
+		}
+	}
+}
+[data-baseweb='artwork-container'] {
+	font-size: var(--epods--tab-icon-size);
+	margin-right: var(--epods--tab-icon-margin);
+}
