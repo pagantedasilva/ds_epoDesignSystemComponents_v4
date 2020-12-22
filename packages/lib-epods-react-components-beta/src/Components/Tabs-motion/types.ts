@@ -1,7 +1,7 @@
 import { TabsProps } from 'baseui/tabs';
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
-import { SpacingProp } from '../utils/types/SharedProps';
+import { SpacingProp } from ../../Utilities/types/SharedProps;
 
 export const TYPE = {
 	select: 'select',

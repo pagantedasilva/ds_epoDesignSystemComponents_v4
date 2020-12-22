@@ -1,4 +1,6 @@
-export const TextareaBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
+import { IDummyProps, IOpenInterface } from './types';
+
+export const TextareaBaseStyle = ($theme: any, _props: IDummyProps & IOpenInterface, _isFocused: boolean) => {
 	return {
 		borderWidth: $theme.textarea.inputBorderWidth,
 		borderBottomColor: $theme.colors.inputBorder,
@@ -15,7 +17,7 @@ export const TextareaBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
 	};
 };
 
-export const TextareaBaseFontStyle = $theme => {
+export const TextareaBaseFontStyle = ($theme: any) => {
 	return {
 		size: $theme.textarea.textSize,
 		lineHeight: $theme.textarea.textHeight,
@@ -23,7 +25,7 @@ export const TextareaBaseFontStyle = $theme => {
 	};
 };
 
-export const TextareaEpoCustoms = ($theme, $isFocused, $error, $positive, props) => {
+export const TextareaEpoCustoms = ($theme: any, $isFocused: boolean, $error: boolean, $positive: boolean, props: IDummyProps & IOpenInterface) => {
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
@@ -41,7 +43,7 @@ export const TextareaEpoCustoms = ($theme, $isFocused, $error, $positive, props)
 	};
 };
 
-export const TextareaDisabledInputStyles = ($theme, $disabled) => {
+export const TextareaDisabledInputStyles = ($theme: any, $disabled: boolean) => {
 	return {
 		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
 		boxShadow: 'none', // it shouldn't be manipulated by the theme provider
@@ -50,7 +52,7 @@ export const TextareaDisabledInputStyles = ($theme, $disabled) => {
 	};
 };
 
-export const TextareaInputResizable = props => {
+export const TextareaInputResizable = (props: IDummyProps & IOpenInterface) => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
@@ -63,7 +65,7 @@ export const TextareaInputResizable = props => {
 	return {};
 };
 
-export const TextareaSpacing = $theme => {
+export const TextareaSpacing = ($theme: any) => {
 	return {
 		paddingTop: $theme.textarea.paddingTop,
 		paddingBottom: $theme.textarea.paddingBottom,
@@ -72,7 +74,7 @@ export const TextareaSpacing = $theme => {
 	};
 };
 
-const TextareaContainerFocused = ($theme, $isFocused) => {
+const TextareaContainerFocused = ($theme: any, $isFocused: boolean) => {
 	return {
 		boxShadow: $isFocused ? '0 0 0 ' + $theme.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
 		borderBottomColor: $theme.colors.inputBorder,
@@ -82,21 +84,21 @@ const TextareaContainerFocused = ($theme, $isFocused) => {
 	};
 };
 
-const TextareaContainerError = ($theme, $error) => {
+const TextareaContainerError = ($theme: any, $error: boolean) => {
 	return {
 		borderColor: $error ? $theme.colors.inputBorderError : $theme.colors.inputBorder,
 		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,
 	};
 };
 
-const TextareaContainerPositive = ($theme, $positive) => {
+const TextareaContainerPositive = ($theme: any, $positive: boolean) => {
 	return {
 		borderColor: $positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder,
 		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,
 	};
 };
 
-const TextareaReadonlyStyles = $theme => {
+const TextareaReadonlyStyles = ($theme: any) => {
 	return {
 		backgroundColor: $theme.colors.blueGrey50,
 		':hover': {
@@ -105,7 +107,7 @@ const TextareaReadonlyStyles = $theme => {
 	};
 };
 
-const TextareaDisabledStyles = $theme => {
+const TextareaDisabledStyles = ($theme: any) => {
 	return {
 		borderBottomColor: $theme.colors.inputBorder,
 		borderTopColor: $theme.colors.inputBorder,

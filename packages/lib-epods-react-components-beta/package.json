@@ -14,12 +14,17 @@
     "react-scripts": "3.4.1",
     "styletron-engine-atomic": "^1.4.3",
     "styletron-react": "^5.2.6",
-    "typescript": "~3.7.2"
+    "typescript": "~3.7.2",
+		"classnames": "^2.2.6",
+		"primeicons": "^4.0.0",
+		"react-contextmenu": "2.11.0",
+		"primereact": "^5.0.1",
+		"react-children-utilities": "^2.0.13",
+		"react-transition-group": "^4.4.1"
   },
   "scripts": {
     ":build": "rollup -c",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
+    "test": "jest --coverage --env=jsdom --passWithNoTests",
     "storybook": "start-storybook",
     "build-storybook-docs": "build-storybook --docs"
   },
@@ -48,6 +53,9 @@
     "@storybook/addons": "^6.0.28",
     "@storybook/react": "^6.0.28",
     "@storybook/theming": "^6.0.28",
+    "@storybook/addon-a11y": "^6.0.28",
+    "@storybook/addon-viewport": "^6.0.28",
+    "@storybook/addon-links": "^6.0.28",
     "@sambego/storybook-state": "^2.0.1",
     "@testing-library/jest-dom": "^4.2.4",
     "@testing-library/react": "^9.3.2",

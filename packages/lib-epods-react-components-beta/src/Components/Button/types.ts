@@ -1,6 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { ButtonProps } from 'baseui/button';
-import { baseCustomProps, IOpenInterface, SpacingProp } from '../utils/types/SharedProps';
+import { baseCustomProps, IOpenInterface, SpacingProp } from '../../Utilities/types/SharedProps';
 
 export const SIZE = {
 	default: 'default',

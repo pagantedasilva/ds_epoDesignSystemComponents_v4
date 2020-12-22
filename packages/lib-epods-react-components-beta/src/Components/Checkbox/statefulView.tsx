@@ -48,12 +48,12 @@ const CheckboxComponent = (props: IOpenInterface) => {
 					},
 					Label: {
 						style: ({ $theme, $disabled, $error }) => {
-							return CheckboxLabel($theme, $disabled, $error, props);
+							return CheckboxLabel($theme, $disabled);
 						},
 					},
 					Checkmark: {
 						component: props.checkmarkIcon
-							? ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked }) => {
+							? ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked }: any) => {
 									return (
 										<CheckboxCustomIcon
 											isFocused={$isFocused}

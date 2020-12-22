@@ -26,7 +26,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 		}
 	});
 
-	const { clearable = false, required = false, error = false, positive = false, overrides, ...rest } = props;
+	const { clearable = false, required = false, error = false, positive = false, disabled = false, overrides, ...rest } = props;
 
 	return (
 		<Textarea
@@ -48,7 +48,7 @@ const View = (props: IDummyProps & IOpenInterface) => {
 							// Colors and status
 							...TextareaInputResizable(props),
 							...TextareaBaseFontStyle($theme) as any,
-							...TextareaDisabledInputStyles($theme, $disabled || props.disabled),
+							...TextareaDisabledInputStyles($theme, $disabled || disabled),
 							// Spacing and sizes
 							...TextareaSpacing($theme),
 						};

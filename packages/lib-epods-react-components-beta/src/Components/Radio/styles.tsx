@@ -1,4 +1,5 @@
 import { styled } from 'baseui';
+import { IDummyProps, ISmartProps } from './types';
 
 interface ICheckboxIcon {
 	children: any;
@@ -22,7 +23,7 @@ interface ICheckboxCustomIcon {
 	checked?: boolean;
 }
 
-export const RadioRoot = $theme => {
+export const RadioRoot = ($theme: any) => {
 	return {
 		alignItems: 'center',
 		marginRight: '2px',
@@ -33,7 +34,7 @@ export const RadioRoot = $theme => {
 	};
 };
 
-export const RadioLabel = ($theme, $disabled, props) => {
+export const RadioLabel = ($theme: any, $disabled: boolean, props: IDummyProps) => {
 	const mb = props.description ? {} : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
 	return {
 		...mb,
@@ -52,7 +53,7 @@ export const RadioLabel = ($theme, $disabled, props) => {
 	};
 };
 
-export const RadioDescription = $theme => {
+export const RadioDescription = ($theme: any) => {
 	return {
 		marginLeft: $theme.radio.descriptionMargin,
 		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
@@ -64,7 +65,7 @@ export const RadioDescription = $theme => {
 	};
 };
 
-export const RadioInput = ($theme, props) => {
+export const RadioInput = ($theme: any, props: IDummyProps) => {
 	const mb = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
 	return {
 		cursor: 'pointer',
@@ -87,14 +88,14 @@ export const RadioInput = ($theme, props) => {
  * @param props
  */
 export const RadioCheckmark = (
-	$theme,
-	$isFocused,
-	$isHovered,
-	$isActive,
-	$disabled,
-	$checked,
-	$isIndeterminate,
-	props,
+	$theme: any,
+	$isFocused: boolean,
+	$isHovered: boolean,
+	$isActive: boolean,
+	$disabled: boolean,
+	$checked: boolean,
+	$isIndeterminate: boolean,
+	props: IDummyProps,
 ) => {
 	// Default variant filling outter setup
 	let defaultBG =
@@ -106,7 +107,7 @@ export const RadioCheckmark = (
 
 	defaultBG = $checked ? { backgroundColor: $theme.colors.tickFillSelected } : defaultBG;
 
-	defaultBG = $checked & $isHovered ? { backgroundColor: $theme.colors.tickFillSelectedHover } : defaultBG;
+	defaultBG = $checked && $isHovered ? { backgroundColor: $theme.colors.tickFillSelectedHover } : defaultBG;
 
 	// Error variant filling outter setup
 	let ErrorBG = $checked
@@ -166,7 +167,7 @@ export const RadioCheckmark = (
 	};
 };
 
-export const RadioCheckmarkInner = ($theme, $disabled, $checked) => {
+export const RadioCheckmarkInner = ($theme: any, $disabled: boolean, $checked: boolean) => {
 	return $disabled
 		? $checked
 			? { backgroundColor: $theme.colors.white }

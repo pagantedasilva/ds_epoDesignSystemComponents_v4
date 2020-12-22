@@ -6,7 +6,7 @@ import { engine } from '../../../../.storybook/StyletronEngine';
 
 
 export default {
-    title: 'Components/Form/Link',
+    title: 'Components/Navigation/Link',
     component: Link,
     parameters: {
         actions: {

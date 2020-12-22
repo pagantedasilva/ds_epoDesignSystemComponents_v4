@@ -44,7 +44,7 @@ export interface IPropTypes<T> {
 	/**
 	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
 	 */
-	size?: 'default' | 'compact' | 'large' | null | undefined; // SIZE[keyof SIZE];
+	size?: "mini" | "default" | "compact" | "large" | undefined; // SIZE[keyof SIZE];
 	/**
 	 * Defines if select element is focused on the first mount.
 	 */

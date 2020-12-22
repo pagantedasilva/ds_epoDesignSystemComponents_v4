@@ -12,6 +12,6 @@ export default {
 storiesOf('Basics/Button', module).add('Button loading', () => (
 	<StyletronProvider value={engine}>
 		<Button isLoading={true}>Button</Button>
-		<Button isLoading={true} ariaLabel="Loading" />
+		<Button isLoading={true} aria-label="Loading" />
 	</StyletronProvider>
 ));

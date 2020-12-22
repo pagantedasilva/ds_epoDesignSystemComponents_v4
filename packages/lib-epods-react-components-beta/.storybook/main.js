@@ -14,6 +14,9 @@ module.exports = {
       '../src/Components/Textarea/**/*.stories.@(tsx|mdx)',
     ],
     addons: [
+      '@storybook/addon-links',
+      '@storybook/addon-viewport',
+      '@storybook/addon-a11y',
       '@storybook/addon-essentials',
       '@whitespace/storybook-addon-html', 
     ],

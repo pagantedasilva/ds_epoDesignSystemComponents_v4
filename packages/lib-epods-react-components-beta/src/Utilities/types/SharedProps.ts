@@ -1,10 +1,10 @@
 export interface baseCustomProps {
-	id: string,
-	name: string,
-	HtmlKey: any,
-	HtmlRef: any,
-	type: string,
-	tabIndex: string
+	id?: string,
+	name?: string,
+	HtmlKey?: any,
+	HtmlRef?: any,
+	type?: string,
+	tabIndex?: string
 }
 
 export interface IOpenInterface {

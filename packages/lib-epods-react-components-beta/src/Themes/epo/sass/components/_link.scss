@@ -1,25 +1,19 @@
 /* Link */
-[data-epo="epo-link"] {
+.epo-link {
+	--epods--link-text: 'var(--epods--color-blue-a-700)';
+	--epods--link-visited: 'var(--epods--color-deeppurple-400)';
+	--epods--link-hover: 'var(--epods--color-blue-800)';
+	--epods--link-active: 'var(--epods--color-blue-900)';
+	--epods--link-disabled: 'var(--epods--color-blue-200)';
+	--epods--link-text-height: 22px;
+	--epods--link-text-size: 16px;
+	--epods--link-icon-margin: 4px;
+	--epods--link-icon-size: 18px;
 
-	--epods--link-text: 'var(--epods--color-blue-a-700)',
-	--epods--link-visited: 'var(--epods--color-deeppurple-400)',
-	--epods--link-hover: 'var(--epods--color-blue-800)',
-	--epods--link-active: 'var(--epods--color-blue-900)',
-	--epods--link-disabled: 'var(--epods--color-blue-200)',
-
-	@media screen and (min-width: 300px) {
-        --epods--link-text-size: 16px;
-		--epods--link-text-height: 22px;
-    }
-
-	@media screen and (min-width: 1600px) {
-        --epods--link-text-size: 16px;
-		--epods--link-text-height: 22px;
-    }
-
-	@media screen and (min-width: 1921px) {
-        --epods--link-text-size: 18px;
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+		--epods--link-text-size: 18px;
 		--epods--link-text-height: 25px;
-    }
+		--epods--link-icon-margin: 5px;
+		--epods--link-icon-size: 20px;
+	}
 }
-

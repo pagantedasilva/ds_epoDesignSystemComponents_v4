@@ -11,6 +11,14 @@ export const linkBaseStory = {
 
 storiesOf('Navigation/Link', module).add('Link', () => (
 	<StyletronProvider value={engine}>
-		<Link url={'#'} label={'Link text'} iconBefore="edit" />
+		<h2>Default</h2>
+		<Link url={'#'} label={'Link text'} />
+		<hr />
+		<h2>Icon + text</h2>
+		<Link url={'#'} label={'Link text'} iconBefore="open_in_new" />
+		<hr />
+		<h2>Text + icon</h2>
+		<Link url={'#'} label={'Link text'} iconAfter="open_in_new" />
+		<hr />
 	</StyletronProvider>
 ));

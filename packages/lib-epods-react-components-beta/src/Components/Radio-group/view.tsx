@@ -51,7 +51,7 @@ const View = (props: EpoType & IOpenInterface) => {
 					}}
 				>
 					{items &&
-						items.map((item, _index) => (
+						items.map((item: any, _index: number) => ( //TODO: review 'any' type
 							<Radio key={_index} {...item}>
 								{item.label}
 							</Radio>

@@ -67,4 +67,9 @@ interface IPropTypes {
 	 * set color of the icon
 	 */
 	iconColor?: string;
+
+	/**
+	 * Disabled state for the link
+	 */
+	disabled?: boolean;
 }

@@ -26,6 +26,6 @@ export default {
 
 export const Info = (args: IPropTypes) => (
     <StyletronProvider value={engine}>
-        <Checkbox {...args}  >Checkbox label</Checkbox>
+        <Checkbox {...args} aria-label="Checkbox label" >Checkbox label</Checkbox>
     </StyletronProvider>
 )

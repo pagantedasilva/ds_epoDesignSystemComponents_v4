@@ -114,7 +114,7 @@ const View = (props: EpoType) => {
 					}}
 				>
 					{props.items &&
-						props.items.map((item, index) => {
+						props.items.map((item: any, index: number) => { // TODO: new interface for Item
 							index == activeKey;
 							return (
 								<Tab key={item.value} title={item.title}>

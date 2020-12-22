@@ -21,6 +21,6 @@ storiesOf('Basics/Button', module).add('Button disabled', () => (
 		<Button disabled theme="toggle">
 			Toggle
 		</Button>{' '}
-		<Button disabled iconBefore="edit" ariaLabel="action_name" />
+		<Button disabled iconBefore="edit" aria-label="action_name" />
 	</StyletronProvider>
 ));

@@ -45,6 +45,8 @@ interface IPropTypes {
 	 * The orientation of the tab component.
 	 */
 	orientation: 'vertical' | 'horizontal';
+
+	//TODO: this property is in use? if not remove.
 	/**
 	 * Renders all tab content for SEO purposes regardless of tab active state.
 	 */

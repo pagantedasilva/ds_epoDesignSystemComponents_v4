@@ -9,7 +9,7 @@ export const dropdownSpacingStyle = () => {
 	};
 };
 
-export const dropdownOptionStyle = ($theme, $selected, $isHighlighted, props) => {
+export const dropdownOptionStyle = ($theme: any, $selected: boolean, $isHighlighted: boolean, props: IDummyProps) => {
 	return {
 		backgroundColor: $selected
 			? props.multi
@@ -30,7 +30,7 @@ export const dropdownOptionStyle = ($theme, $selected, $isHighlighted, props) =>
 	};
 };
 
-export const dropdownFontStyles = $theme => {
+export const dropdownFontStyles = ($theme: any) => {
 	return {
 		fontSize: $theme.dropdown.dropdownTextSize,
 		lineHeight: $theme.dropdown.dropdownTextHeight,
@@ -50,7 +50,7 @@ export const dropdownInputBadge = (_props: IDummyProps) => {
 	}
 };
 
-export const dropdownSizeStyles = (_isMulti: any, $theme) => {
+export const dropdownSizeStyles = (_isMulti: boolean, $theme: any) => {
 	return _isMulti
 		? {
 			minHeight: $theme.dropdown.dropdownHeight,
@@ -60,7 +60,7 @@ export const dropdownSizeStyles = (_isMulti: any, $theme) => {
 		};
 };
 
-export const dropdownPaddingStyles = ($theme, props: any, _isMulti: any) => {
+export const dropdownPaddingStyles = ($theme: any, props: IDummyProps, _isMulti: boolean) => {
 	return props.size === 'compact'
 		? _isMulti
 			? {
@@ -110,7 +110,7 @@ export const dropdownPaddingStyles = ($theme, props: any, _isMulti: any) => {
 					};
 };
 
-export const dropdownPaddingComboStyles = ($theme, props: any) => {
+export const dropdownPaddingComboStyles = ($theme: any, props: IDummyProps) => {
 	return props.size === 'compact'
 		? props.type == 'search'
 			? {

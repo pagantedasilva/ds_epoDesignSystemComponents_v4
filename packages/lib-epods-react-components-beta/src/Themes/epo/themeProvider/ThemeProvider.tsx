@@ -395,4 +395,7 @@ export const Theme: any = {
 	dropdown: {
 		...components.CustomDropdown,
 	},
+	link: {
+		...components.CustomLink,
+	},
 };

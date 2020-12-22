@@ -1,4 +1,6 @@
-export const InputBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
+import { IDummyProps, ISmartProps } from './types';
+
+export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boolean) => {
 	return {
 		borderWidth: $theme.input.inputBorderWidth,
 		borderBottomColor: $theme.colors.inputBorder,
@@ -17,7 +19,7 @@ export const InputBaseStyle = ($theme, _props: any, _isFocused: boolean) => {
 	};
 };
 
-export const InputBaseFontStyle = $theme => {
+export const InputBaseFontStyle = ($theme: any) => {
 	return {
 		maxWidth: '100%',
 		minWidth: '0',
@@ -27,7 +29,7 @@ export const InputBaseFontStyle = $theme => {
 	};
 };
 
-export const InputSpacing = ($theme, props) => {
+export const InputSpacing = ($theme: any, props: IDummyProps) => {
 	return {
 		paddingTop: $theme.input.inputPaddingTopBottom,
 		paddingBottom: $theme.input.inputPaddingTopBottom,
@@ -35,7 +37,7 @@ export const InputSpacing = ($theme, props) => {
 	};
 };
 
-const InputContainerFocused = ($theme, $isFocused) => {
+const InputContainerFocused = ($theme: any, $isFocused: boolean) => {
 	return {
 		boxShadow: $isFocused ? '0 0 0 ' + $theme.input.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
 		borderBottomColor: $theme.colors.inputBorder,
@@ -45,21 +47,21 @@ const InputContainerFocused = ($theme, $isFocused) => {
 	};
 };
 
-const InputContainerError = ($theme, $error) => {
+const InputContainerError = ($theme: any, $error: boolean) => {
 	return {
 		borderColor: $error ? $theme.colors.inputBorderError : $theme.colors.inputBorder,
 		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,
 	};
 };
 
-const InputContainerPositive = ($theme, $positive) => {
+const InputContainerPositive = ($theme: any, $positive: boolean) => {
 	return {
 		borderColor: $positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder,
 		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,
 	};
 };
 
-const InputReadonlyStyles = $theme => {
+const InputReadonlyStyles = ($theme: any) => {
 	return {
 		backgroundColor: $theme.colors.blueGrey50,
 		':hover': {
@@ -68,7 +70,7 @@ const InputReadonlyStyles = $theme => {
 	};
 };
 
-const InputDisabledStyles = $theme => {
+const InputDisabledStyles = ($theme: any) => {
 	return {
 		borderBottomColor: $theme.colors.inputBorder,
 		borderTopColor: $theme.colors.inputBorder,
@@ -83,7 +85,7 @@ const InputDisabledStyles = $theme => {
 	};
 };
 
-export const InputEpoCustoms = ($theme, $isFocused, $error, $positive, props) => {
+export const InputEpoCustoms = ($theme: any, $isFocused: boolean, $error: boolean, $positive: boolean, props: IDummyProps) => {
 	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
@@ -110,7 +112,7 @@ export const ForceRemoveBorders = {
 	borderLeftWidth: '0 !important',
 };
 
-export const InputDisabledStyle = ($theme, props) => {
+export const InputDisabledStyle = ($theme: any, props: IDummyProps) => {
 	if (props.disabled && !props.readonly) {
 		return {
 			opacity: 0.5,
@@ -123,7 +125,7 @@ export const InputDisabledStyle = ($theme, props) => {
 	}
 };
 
-export const InputColorStyle = ($theme, props) => {
+export const InputColorStyle = ($theme: any, props: IDummyProps) => {
 	if (props.type === 'color') {
 		return {
 			height: $theme.input.inputColorHeightP,
@@ -133,7 +135,7 @@ export const InputColorStyle = ($theme, props) => {
 	}
 };
 
-export const IconBeforeInputStyles = $theme => {
+export const IconBeforeInputStyles = ($theme: any) => {
 	return {
 		paddingLeft: $theme.input.inputPaddingLeftIconBefore,
 		paddingRight: $theme.input.inputPaddingRightIconBefore,
@@ -142,7 +144,7 @@ export const IconBeforeInputStyles = $theme => {
 	};
 };
 
-export const IconAfterInputStyles = $theme => {
+export const IconAfterInputStyles = ($theme: any) => {
 	return {
 		paddingRight: $theme.input.inputPaddingRightIconAfter,
 		alignItems: 'center',

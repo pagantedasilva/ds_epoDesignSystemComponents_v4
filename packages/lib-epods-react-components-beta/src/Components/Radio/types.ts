@@ -1,6 +1,6 @@
 import { RadioProps } from 'baseui/radio';
 import { StandardEngine } from 'styletron-react';
-import { SpacingProp } from '../utils/types/SharedProps';
+import { SpacingProp } from ../../Utilities/types/SharedProps;
 
 export interface IOpenInterface {
 	[index: string]: any;

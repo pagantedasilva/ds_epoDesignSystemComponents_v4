@@ -1,5 +1,6 @@
 import React from 'react'
 import { Provider as StyletronProvider } from 'styletron-react';
+import { FormControl } from '../../Form-control';
 import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
 import { engine } from '../../../../.storybook/StyletronEngine';
@@ -26,6 +27,8 @@ export default {
 
 export const Info = (args: IPropTypes) => (
     <StyletronProvider value={engine}>
-        <Dropdown {...args} ></Dropdown>
+        <FormControl label="Dropdown example">
+            <Dropdown {...args} id="epo-dropdown-97586"></Dropdown>
+        </FormControl>
     </StyletronProvider>
 )

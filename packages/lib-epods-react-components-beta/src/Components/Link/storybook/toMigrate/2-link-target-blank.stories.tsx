@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/tabIndex-no-positive */
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
@@ -12,6 +11,6 @@ export const linkTargetBlankStory = {
 
 storiesOf('Navigation/Link', module).add('Link target blank and tabIndex', () => (
 	<StyletronProvider value={engine}>
-		<Link url="#" label="Link text" allowed={true} target="_blank" />
+		<p>This is a paragraph that contains a <Link url="#" label="Link text" allowed target="_blank" /> between text.</p>
 	</StyletronProvider>
 ));

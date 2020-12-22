@@ -3,7 +3,7 @@ import { ColorPalette } from '../../base/colorPalette';
 
 export const Tab = {
 	tabBarFill: ThemeColors.white,
-	tabColor: 'rgba(28, 46, 69, 0.61)',
+	tabColor: 'var(--epods--color-brand-blue)',
 };
 
 export const CustomTab = {
@@ -11,5 +11,5 @@ export const CustomTab = {
 	tabColorHover: ColorPalette.blueGrey700,
 	tabColorSelected: ThemeColors.primary,
 	tabColorDisabled: ColorPalette.grey500,
-	tabMarkSize: '2px',
+	tabMarkSize: 'var(--epods--tab-selected-clue-height)',
 };

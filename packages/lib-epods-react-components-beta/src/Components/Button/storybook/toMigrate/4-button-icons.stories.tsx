@@ -13,6 +13,6 @@ storiesOf('Basics/Button', module).add('Button icons', () => (
 	<StyletronProvider value={engine}>
 		<Button iconBefore="warning">Before</Button> 
 		<Button iconAfter="check">After</Button>
-		<Button iconBefore="edit" ariaLabel="action_name" />
+		<Button iconBefore="edit" aria-label="action_name" title="action_name" />
 	</StyletronProvider>
 ));

@@ -137,9 +137,6 @@ const View = (props: IDummyProps & IOpenInterface) => {
 										...dropdownFontStyles($theme),
 									};
 								},
-								props: {
-									id: props.id,
-								},
 							},
 							OptionContent: {
 								style: ({ $selected, $isHighlighted, $theme }) => {

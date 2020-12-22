@@ -94,7 +94,8 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 								props,
 							);
 						},
-						props: {
+						props: {							
+							...dataAria,
 							children: (
 								//TODO: find a way of using:
 								// - theme.checkbox.tickIconFont (you need to put a const inside className "css(ConstName())")
@@ -110,7 +111,6 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 						},
 						props: {
 							...dataProps,
-							...dataAria,
 							tabIndex: props.tabIndex || 0,
 							role: props.role,
 						},

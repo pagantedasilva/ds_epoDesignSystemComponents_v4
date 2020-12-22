@@ -42,7 +42,7 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 			height: props?.orientation === 'vertical' ? '100%' : '2px',
 			borderRadius: bRadius,
 			minWidth: props?.orientation === 'vertical' ? '2px' : '20px',
-			maxWidth: 'calc(100% - (36px + 14px))',
+			maxWidth: 'calc(100% - 40px)',
 			width: props?.orientation === 'vertical' ? '2px' : '100%',
 			position: 'absolute',
 			background: 'var(--epods--color-primary)',

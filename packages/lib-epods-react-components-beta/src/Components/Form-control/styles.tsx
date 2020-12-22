@@ -18,7 +18,7 @@ export const LabelRequiredDot = styled('span', ({ $theme }) => {
 	};
 });
 
-export const LabelBase = ($theme, $disabled, $error, $positive) => {
+export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean) => {
 	return {
 		fontFamily: $theme.typography.fontBaseP.fontFamily,
 		fontSize: $theme.typography.fontBaseP.font200,
@@ -28,7 +28,7 @@ export const LabelBase = ($theme, $disabled, $error, $positive) => {
 	};
 };
 
-export const CaptionBase = ($theme, $disabled, $error, $positive) => {
+export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean) => {
 	return {
 		fontFamily: $theme.typography.fontBaseP.fontFamily,
 		fontSize: '14px',

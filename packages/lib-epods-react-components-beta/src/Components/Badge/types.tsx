@@ -8,18 +8,8 @@ export interface IBadgeProps {
 	ariaLabel?: string;
 	ariaLabelledby?: string;
 	color?: keyof IBadgeColors;
-	children: string;
+	children: any;
 	spacing?:
-		| 'space-stack-xs'
-		| 'space-stack-s'
-		| 'space-stack-m'
-		| 'space-stack-l'
-		| 'space-stack-xl'
-		| 'space-inline-xs'
-		| 'space-inline-s'
-		| 'space-inline-m'
-		| 'space-inline-l'
-		| 'space-inline-xl'
 		| 'm-0'
 		| 'm-xs'
 		| 'm-s'

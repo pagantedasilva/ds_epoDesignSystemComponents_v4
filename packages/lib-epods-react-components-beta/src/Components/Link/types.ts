@@ -28,11 +28,17 @@ export interface ISharedOwnProps {
 	htmlFor?: string;
 	collapsed?: boolean;
 	navLink?: INavLink;
-	removeUnderline?: boolean;
+
+	//TODO: this property is not defined as a variant, remove?
 	bold?: boolean;
+
+	//TODO: we are using these properties? are not working...
+	removeUnderline?: boolean;
+
 	//REVIEW: type for var colors
 	iconColor?: string;
 	target?: string;
+	disabled?: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
