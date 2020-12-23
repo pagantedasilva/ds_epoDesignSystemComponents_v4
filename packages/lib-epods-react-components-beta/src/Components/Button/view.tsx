@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
-import { ThemeProvider } from 'baseui';
+import { BaseProvider } from 'baseui';
 import { Theme } from '../../Themes/epo';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds, ButtonText } from './styles';
 import { matching } from './buttonCore';
@@ -32,7 +32,7 @@ export const View = (props: EpoType) => {
 	});
 
 	return (
-		<ThemeProvider theme={Theme}>
+		<BaseProvider theme={Theme}>
 			<ButtonWC
 				{...newProps}
 				onMouseEnter={() => setHover(true)}
@@ -120,6 +120,6 @@ export const View = (props: EpoType) => {
 					/>
 				)}
 			</ButtonWC>
-		</ThemeProvider>
+		</BaseProvider>
 	);
 };
