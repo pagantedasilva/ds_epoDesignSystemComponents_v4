@@ -61,6 +61,7 @@ export const View = (props: EpoType) => {
 							tabIndex: props.tabIndex,					
 							...dataProps,
 							...dataAria,
+							'aria-checked': props.isSelected ? 'true' : 'false'
 						},
 					},
 					LoadingSpinner: {
