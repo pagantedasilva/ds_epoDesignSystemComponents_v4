@@ -25,6 +25,7 @@ const overrides = {
 		...components.Tab,
 		...components.Link,
 		...components.Input,
+		...components.Feedback,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -397,5 +398,8 @@ export const Theme: any = {
 	},
 	link: {
 		...components.CustomLink,
+	},
+	feedback: {
+		...components.CustomFeedback,
 	},
 };

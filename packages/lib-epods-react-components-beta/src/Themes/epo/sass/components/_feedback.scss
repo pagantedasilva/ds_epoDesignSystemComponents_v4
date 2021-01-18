@@ -1,0 +1,20 @@
+/* Feedback */
+[data-epo="epo-feedback"] {
+    --epods--feedback-height: 38px;
+    --epods--feedback-body-padding-topBottom: 7px;
+	
+	@media screen and (min-width: 300px) { // TODO why cannot use css-vars for min-width?
+        
+    }
+
+	@media screen and (min-width: 1600px) { // TODO why cannot use css-vars for min-width?
+        --epods--feedback-height: 40px;
+        --epods--feedback-body-padding-topBottom: 8px;
+    }
+
+	@media screen and (min-width: 1921px) { // TODO why cannot use css-vars for min-width?
+        --epods--feedback-height: 46px;
+        --epods--feedback-body-padding-topBottom: 9px;
+    }
+}
+

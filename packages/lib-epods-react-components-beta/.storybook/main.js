@@ -3,15 +3,7 @@ const path = require('path')
 // Export a function. Accept the base config as the only param.
 module.exports = {
     stories: [
-      '../src/Components/Button/**/*.stories.@(tsx|mdx)',
-      '../src/Components/Checkbox/**/*.stories.@(tsx|mdx)',
-      '../src/Components/Datepicker/**/*.stories.@(tsx|mdx)',
-      '../src/Components/Dropdown/**/*.stories.@(tsx|mdx)',
-      '../src/Components/Input/**/*.stories.@(tsx|mdx)',
-      '../src/Components/Link/**/*.stories.@(tsx|mdx)',
-      '../src/Components/Radio-group/**/*.stories.@(tsx|mdx)',
-      '../src/Components/Tabs-motion/**/*.stories.@(tsx|mdx)',
-      '../src/Components/Textarea/**/*.stories.@(tsx|mdx)',
+      '../src/Components/**/*.stories.@(tsx|mdx)',
     ],
     addons: [
       '@storybook/addon-links',

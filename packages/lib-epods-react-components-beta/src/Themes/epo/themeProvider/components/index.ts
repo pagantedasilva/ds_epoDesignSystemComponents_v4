@@ -17,3 +17,4 @@ export * from './toast';
 export * from './toggle';
 export * from './tooltip';
 export * from './dropdown';
+export * from './feedback';
