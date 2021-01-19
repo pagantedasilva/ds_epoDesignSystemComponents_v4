@@ -1,3 +1,5 @@
+import { styled } from 'baseui';
+
 export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
@@ -26,10 +28,11 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 	}
 };
 
+//TODO: kind properties should be defined in props and here call the typing of this prop
 export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	return {
 		width: 'var(--epods--property-fit-content)',
-		height: $theme.feedback.feedbackHeight,
+		height: 'auto',
 		borderTopRightRadius: 'var(--epods--space-inset-xs)',
 		borderTopLeftRadius: 'var(--epods--space-inset-xs)',
 		borderBottomRightRadius: 'var(--epods--space-inset-xs)',
@@ -38,19 +41,20 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		alignItems: 'var(--epods--property-center)',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--font-size-p)',
-		fontWeight: 'normal' as 'normal',
-		fontStretch: 'var(--epods--property-normal)',
-		fontStyle: 'var(--epods--property-normal)',
-		lineHeight: 'var(--epods--line-height-139)',
-		letterSpacing: 'var(--epods--property-normal)',
-		marginTop: '0px',
-		marginBottom: '0px',
-		marginLeft: '0px',
-		marginRight: '0px',
+		// fontWeight: 'normal' as 'normal',
+		// fontStretch: 'var(--epods--property-normal)',
+		// fontStyle: 'var(--epods--property-normal)',
+		// lineHeight: 'var(--epods--line-height-139)',
+		// letterSpacing: 'var(--epods--property-normal)',
+		// marginTop: '0px',
+		// marginBottom: '0px',
+		// marginLeft: '0px',
+		// marginRight: '0px',
+		margin: 0,
 		paddingTop: $theme.feedback.feedbackBodyPaddingTopBottom,
 		paddingBottom: $theme.feedback.feedbackBodyPaddingTopBottom,
-		paddingLeft: '0px',
-		paddingRight: '0px',
+		paddingLeft: '11px', //TODO: review this size is different between viewports
+		paddingRight: '11px', //TODO: review this size is different between viewports
 		...snackbarColor(kind, $theme),
 	};
 };
@@ -70,74 +74,76 @@ export const snackbarTextStyle = {
 
 export const snackbarTitleStyle = {
 	fontFamily: 'var(--epods--font-secondary-semibold)',
-	fontSize: 'max(var(--epods--font-size-p), 16px)', //TODO: remove max() when css-framework is updated
+	fontSize: '18', //TODO: review this size is different between viewports
 	color: 'var(--epods--color-text-snackbar)',
-	alignSelf: 'center',
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '4px',
-	paddingRight: '4px',
+	marginRight: '4px',
+	lineHeight: '22px', //TODO: review this size is different between viewports
+
+	// alignSelf: 'center',
+	// paddingTop: '0px',
+	// paddingBottom: '0px',
+	// paddingLeft: '4px',
 };
 
 export const snackbarIconStyle = {
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '0px',
-	paddingRight: '4px',
+	// TODO: review icon styles, remove background color and review the icon used
+	marginRight: '4px', //TODO: review this size is different between viewports
+	// paddingTop: '0px',
+	// paddingBottom: '0px',
+	// paddingLeft: '0px',
 };
 
+// export const staticBodyContentStyle = {
+// 	display: 'flex',
+// 	alignItems: 'center',
+// 	backgroundColor: 'yellow',
+// };
 
-export const staticBodyContentStyle = {
-	display: 'flex',
-	backgroundColor: 'yellow',
-};
-
-export const staticBodyStyle = {
-	alignItems: 'center',
-};
-
+// export const staticBodyStyle = {
+// 	alignItems: 'center',
+// };
 
 export const fluidBodyContentStyle = {
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'max(var(--epods--font-size-p), 16px)', //TODO: remove max() when css-framework is updated
 	color: 'var(--epods--color-text-snackbar)',
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '0px',
-	paddingRight: '4px',
-	overflow: 'hidden',
-	textOverflow: 'ellipsis',
-	whiteSpace: 'nowrap',
-	backgroundColor: 'pink',
+	lineHeight: '24px', //TODO: review theme definition here "$theme.feedback.feedbackHeight"
+	// paddingTop: '0px',
+	// paddingBottom: '0px',
+	// paddingLeft: '0px',
+	// paddingRight: '4px',
+	background: 'pink',
 };
 
 export const fluidBodyStyle = {
-	flex: '1 1 100%',
-	minWidth: '0',
+	flex: 1,
+	minWidth: 0,
+	maxWidth: 'calc(903px - 24px)',
+	overflow: 'hidden',
+	textOverflow: 'ellipsis',
+	whiteSpace: 'nowrap',
 };
-
 
 export const snackbarBodyStyle = {
 	display: 'flex',
-	marginLeft: '11px',
 	alignItems: 'center',
+	// padding: '11px',
+	// marginLeft: '11px',
 };
 
 export const snackbarLinkStyle = {
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'max(var(--epods--font-size-p), 16px)', //TODO: remove max() when css-framework is updated
 	color: 'var(--epods--color-icon-info)',
-	paddingLeft: '11px',
-	paddingRight: '11px',
-	marginLeft: '4px',
-	marginRight: '4px',
-	alignSelf: 'center',
-	':hover': {
-		lineSize: 'var(--epods--line-height-breadcrumbs)',
-		cursor: 'var(--epods--property-pointer)',
-		color: 'var(--epods--color-background-btn-primary-active)',
-		textDecoration: 'var(--epods--property-underline)',
-	},
+	paddingLeft: '16px', //TODO: review this size is different between viewports
+	paddingRight: '16px', //TODO: review this size is different between viewports
+	// alignSelf: 'center',
+	// ':hover': {
+	// 	lineSize: 'var(--epods--line-height-breadcrumbs)',
+	// 	cursor: 'var(--epods--property-pointer)',
+	// 	color: 'var(--epods--color-background-btn-primary-active)',
+	// 	textDecoration: 'var(--epods--property-underline)',
+	// },
 };
 
 export const snackbarCloseStyle = {
@@ -145,10 +151,10 @@ export const snackbarCloseStyle = {
 	fill: 'var(--epods--color-grey-950)', // new definition? neutral / brand blue (steel)
 	width: '24px',
 	height: '24px',
-	fontWeight: '400',
-	marginRight: '11px',
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '0px',
-	paddingRight: '0px',
+	// fontWeight: '400',
+	// marginRight: '11px',
+	// paddingTop: '0px',
+	// paddingBottom: '0px',
+	// paddingLeft: '0px',
+	// paddingRight: '0px',
 };

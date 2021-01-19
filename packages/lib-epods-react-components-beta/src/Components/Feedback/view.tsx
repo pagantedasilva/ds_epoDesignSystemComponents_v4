@@ -1,5 +1,5 @@
 import React from 'react';
-import { ThemeProvider } from 'baseui';
+import { BaseProvider, useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
 import { Link } from '../Link';
 import { Icon } from '../Icon';
@@ -9,14 +9,11 @@ import {
 	snackbarBaseStyle,
 	snackbarCloseStyle,
 	snackbarLinkStyle,
-	snackbarTextStyle,
 	snackbarIconStyle,
 	snackbarBodyStyle,
 	snackbarTitleStyle,
-	fluidBodyStyle,
-	staticBodyStyle,
 	fluidBodyContentStyle,
-	staticBodyContentStyle,
+	fluidBodyStyle,
 } from './styles';
 import { Theme } from '../../Themes/epo';
 import { withPermissionsProps } from '../../Utilities/hoc';
@@ -27,6 +24,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 const View = (props: EpoType) => {
 	const time: number = props.text ? props.text.length * 300 : 1000;
 	const minTime = 3000;
+	const [css] = useStyletron();
 	let kindToast: 'info' | 'positive' | 'warning' | 'negative' | undefined = 'info';
 	let kindIcon = 'info';
 	let colorIcon = 'var(--epods--color-blue-900)';
@@ -58,7 +56,7 @@ const View = (props: EpoType) => {
 		}
 	}
 
-	const { allowed, displayMode, denied, ...rest } = props;
+	const { allowed, displayMode, denied } = props;
 
 	const contentLength =
 		(props.title ? props.title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
@@ -71,7 +69,7 @@ const View = (props: EpoType) => {
 
 	const FeedbackComponent = () => {
 		return (
-			<ThemeProvider theme={Theme}>
+			<BaseProvider theme={Theme}>
 				<div className={props.spacing}>
 					<Toast
 						{...props}
@@ -91,14 +89,14 @@ const View = (props: EpoType) => {
 							CloseIcon: {
 								style: snackbarCloseStyle,
 							},
-						}}
+						}} //TODO: fix this error
 					>
 						<div style={snackbarBodyStyle}>
-							<div id="startStatic" style={staticBodyStyle}>
-								<div id="startStaticContent" style={staticBodyContentStyle}>
-									<div style={snackbarIconStyle}>
-										<Icon icon={kindIcon} color={colorIcon}></Icon>
-									</div>
+							<div style={snackbarIconStyle}>
+								<Icon icon={kindIcon} color={colorIcon}></Icon>
+							</div>
+							<div id="fluid-content" style={fluidBodyContentStyle}>
+								<div style={fluidBodyStyle}>
 									<span style={snackbarTitleStyle}>
 										{props.kind === 'info'
 											? 'Information:'
@@ -110,50 +108,44 @@ const View = (props: EpoType) => {
 											? 'Warning:'
 											: ' '}
 									</span>
-								</div>
-							</div>
-							<div id="fluid" style={fluidBodyStyle}>
-								<div id="fluid-content" style={fluidBodyContentStyle}>
 									{textToShow}
 								</div>
 							</div>
-							<div id="finalStatic" style={staticBodyStyle}>
-								<div id="finalStaticContent" style={staticBodyContentStyle}>
-									{props.link &&
-										props.link.url &&
-										!props.link.action &&
-										(props.displayMode === 2 && props.allowed === false ? null : (
-											<div style={snackbarLinkStyle}>
-												<Link
-													url={props.link.url}
-													allowed={allowed}
-													displayMode={displayMode}
-													denied={denied}
-												>
-													{props.link.text}
-												</Link>
-											</div>
-										))}
-									{props.link &&
-										props.link.action &&
-										(props.displayMode === 2 && props.allowed === false ? null : (
-											<div style={snackbarLinkStyle}>
-												<Link
-													onClick={props.link.action}
-													allowed={allowed}
-													displayMode={displayMode}
-													denied={denied}
-												>
-													{props.link.text}
-												</Link>
-											</div>
-										))}
-								</div>
+							<div id="finalStaticContent">
+								{props.link &&
+									props.link.url &&
+									!props.link.action &&
+									(props.displayMode === 2 && props.allowed === false ? null : (
+										<div style={snackbarLinkStyle}>
+											<Link
+												url={props.link.url}
+												allowed={allowed}
+												displayMode={displayMode}
+												denied={denied}
+											>
+												{props.link.text}
+											</Link>
+										</div>
+									))}
+								{props.link &&
+									props.link.action &&
+									(props.displayMode === 2 && props.allowed === false ? null : (
+										<div style={snackbarLinkStyle}>
+											<Link
+												onClick={props.link.action}
+												allowed={allowed}
+												displayMode={displayMode}
+												denied={denied}
+											>
+												{props.link.text}
+											</Link>
+										</div>
+									))}
 							</div>
 						</div>
 					</Toast>
 				</div>
-			</ThemeProvider>
+			</BaseProvider>
 		);
 	};
 	return (
