@@ -56,28 +56,21 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 };
 
 export const snackbarTextStyle = {
-	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: 'max(var(--epods--font-size-p), 16px)', //TODO: remove max() when css-framework is updated
-	display: 'var(--epods--property-display-inline)',
-	flexDirection: 'row' as 'row',
-	justifyContent: 'var(--epods--property-justify-content-space-between)',
-	color: 'var(--epods--color-text-snackbar)',
-	alignSelf: 'center',
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '0px',
-	paddingRight: '4px',
-	overflow: 'hidden',
-    whiteSpace: 'nowrap',
-	textOverflow: 'ellipsis',
+	// fontFamily: 'var(--epods--font-secondary)',
+	// fontSize: 'max(var(--epods--font-size-p), 16px)', //TODO: remove max() when css-framework is updated
+	// color: 'var(--epods--color-text-snackbar)',
+	// paddingTop: '0px',
+	// paddingBottom: '0px',
+	// paddingLeft: '0px',
+	// paddingRight: '4px',
+	// overflow: 'hidden',
+	// textOverflow: 'ellipsis',
+	// whiteSpace: 'nowrap',
 };
 
 export const snackbarTitleStyle = {
 	fontFamily: 'var(--epods--font-secondary-semibold)',
 	fontSize: 'max(var(--epods--font-size-p), 16px)', //TODO: remove max() when css-framework is updated
-	display: 'var(--epods--property-display-inline)',
-	flexDirection: 'row' as 'row',
-	justifyContent: 'var(--epods--property-justify-content-space-between)',
 	color: 'var(--epods--color-text-snackbar)',
 	alignSelf: 'center',
 	paddingTop: '0px',
@@ -87,9 +80,6 @@ export const snackbarTitleStyle = {
 };
 
 export const snackbarIconStyle = {
-	display: 'var(--epods--property-display-inline)',
-	flexDirection: 'row' as 'row',
-	justifyContent: 'var(--epods--property-justify-content-space-between)',
 	paddingTop: '0px',
 	paddingBottom: '0px',
 	paddingLeft: '0px',
@@ -97,13 +87,40 @@ export const snackbarIconStyle = {
 };
 
 
+export const staticBodyContentStyle = {
+	display: 'flex',
+	backgroundColor: 'yellow',
+};
+
+export const staticBodyStyle = {
+	alignItems: 'center',
+};
+
+
+export const fluidBodyContentStyle = {
+	fontFamily: 'var(--epods--font-secondary)',
+	fontSize: 'max(var(--epods--font-size-p), 16px)', //TODO: remove max() when css-framework is updated
+	color: 'var(--epods--color-text-snackbar)',
+	paddingTop: '0px',
+	paddingBottom: '0px',
+	paddingLeft: '0px',
+	paddingRight: '4px',
+	overflow: 'hidden',
+	textOverflow: 'ellipsis',
+	whiteSpace: 'nowrap',
+	backgroundColor: 'pink',
+};
+
+export const fluidBodyStyle = {
+	flex: '1 1 100%',
+	minWidth: '0',
+};
+
+
 export const snackbarBodyStyle = {
 	display: 'flex',
-	justifyItems: 'center',
-	flexDirection: 'row' as 'row',
-	justifyContent: 'var(--epods--property-justify-content-space-between)',
 	marginLeft: '11px',
-	paddingRight: '0px',
+	alignItems: 'center',
 };
 
 export const snackbarLinkStyle = {
