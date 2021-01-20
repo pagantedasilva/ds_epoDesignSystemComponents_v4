@@ -1,4 +1,5 @@
 import { styled } from 'baseui';
+import { StyleObject } from 'styletron-react';
 
 export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	if (kind === 'positive') {
@@ -115,7 +116,7 @@ export const fluidBodyContentStyle = {
 	background: 'pink',
 };
 
-export const fluidBodyStyle = {
+export const fluidBodyStyle: StyleObject = {
 	flex: 1,
 	minWidth: 0,
 	maxWidth: 'calc(903px - 24px)',

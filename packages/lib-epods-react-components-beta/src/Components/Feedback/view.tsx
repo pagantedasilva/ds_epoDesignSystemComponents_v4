@@ -3,7 +3,7 @@ import { BaseProvider, useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
 import { Link } from '../Link';
 import { Icon } from '../Icon';
-import { Provider as StyletronProvider } from 'styletron-react';
+import { Provider as StyletronProvider, StyleObject } from 'styletron-react';
 
 import {
 	snackbarBaseStyle,
@@ -65,7 +65,6 @@ const View = (props: EpoType) => {
 	if (contentLength > 150) {
 		textToShow = props.text.substring(0, limit) + '...';
 	}
-	textToShow = props.text; //TODO: make a decision
 
 	const FeedbackComponent = () => {
 		return (
@@ -89,15 +88,15 @@ const View = (props: EpoType) => {
 							CloseIcon: {
 								style: snackbarCloseStyle,
 							},
-						}} //TODO: fix this error
+						}}
 					>
-						<div style={snackbarBodyStyle}>
-							<div style={snackbarIconStyle}>
+						<div className={css(snackbarBodyStyle)}>
+							<div className={css(snackbarIconStyle)}>
 								<Icon icon={kindIcon} color={colorIcon}></Icon>
 							</div>
-							<div id="fluid-content" style={fluidBodyContentStyle}>
-								<div style={fluidBodyStyle}>
-									<span style={snackbarTitleStyle}>
+							<div id="fluid-content" className={css(fluidBodyContentStyle)}>
+								<div className={css(fluidBodyStyle)}>
+									<span className={css(snackbarTitleStyle)}>
 										{props.kind === 'info'
 											? 'Information:'
 											: props.kind === 'negative'
@@ -108,7 +107,7 @@ const View = (props: EpoType) => {
 											? 'Warning:'
 											: ' '}
 									</span>
-									{textToShow}
+									{props.text}
 								</div>
 							</div>
 							<div id="finalStaticContent">
@@ -116,7 +115,7 @@ const View = (props: EpoType) => {
 									props.link.url &&
 									!props.link.action &&
 									(props.displayMode === 2 && props.allowed === false ? null : (
-										<div style={snackbarLinkStyle}>
+										<div className={css(snackbarLinkStyle)}>
 											<Link
 												url={props.link.url}
 												allowed={allowed}
@@ -130,7 +129,7 @@ const View = (props: EpoType) => {
 								{props.link &&
 									props.link.action &&
 									(props.displayMode === 2 && props.allowed === false ? null : (
-										<div style={snackbarLinkStyle}>
+										<div className={css(snackbarLinkStyle)}>
 											<Link
 												onClick={props.link.action}
 												allowed={allowed}
