@@ -16,4 +16,6 @@ export const CustomFeedback = {
 	borderColorPositive: 'var(--epods--color-lightgreen-700)',
 	feedbackHeight: 'var(--epods--feedback-height)',
 	feedbackBodyPaddingTopBottom: 'var(--epods--feedback-body-padding-topBottom)',
+	feedbackBodyPaddingRightLeft: 'var(--epods--feedback-body-padding-rightLeft)',
+	feedbackIconsMargin: 'var(--epods--feedback-icons-margin)',
 };

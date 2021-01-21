@@ -2,9 +2,8 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Feedback } from '../..';
-import { Client as Styletron } from 'styletron-engine-atomic';
 import { DocFeedback } from '../../doc';
-export const engine = new Styletron({ prefix: 'epo-feedback-' });
+import { engine } from '../../../../../.storybook/StyletronEngine';
 
 export default {
 	title: 'Feedback',
@@ -29,6 +28,10 @@ storiesOf('Overlays/Feedback', module)
 	})
 	.add('Feedback info', () => (
 		<StyletronProvider value={engine}>
-			<Feedback text={'Here is a clear explanation of the message'} kind="info" />
+			<Feedback
+				text={'Here is a clear explanation of the message'}
+				kind="info"
+				link={{ text: `Undo`, url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
+			/>
 		</StyletronProvider>
 	));

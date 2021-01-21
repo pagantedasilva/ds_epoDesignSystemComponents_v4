@@ -14,6 +14,7 @@ import {
 	snackbarTitleStyle,
 	fluidBodyContentStyle,
 	fluidBodyStyle,
+	staticBodyContentStyle,
 } from './styles';
 import { Theme } from '../../Themes/epo';
 import { withPermissionsProps } from '../../Utilities/hoc';
@@ -60,14 +61,14 @@ const View = (props: EpoType) => {
 
 	const contentLength =
 		(props.title ? props.title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
-	const limit = 150;
+	const limit = 150 - (props.title ? props.title.length : 0) - (props.link ? props.link?.text?.length : 0);
 	let textToShow = props.text;
 	if (contentLength > 150) {
-		textToShow = props.text.substring(0, limit) + '...';
+		textToShow = props.text.substring(0, limit) + '';
 	}
-	textToShow = props.text; //TODO: make a decision
 
 	const FeedbackComponent = () => {
+		const [css, theme] = useStyletron();
 		return (
 			<BaseProvider theme={Theme}>
 				<div className={props.spacing}>
@@ -89,15 +90,22 @@ const View = (props: EpoType) => {
 							CloseIcon: {
 								style: snackbarCloseStyle,
 							},
-						}} //TODO: fix this error
+							InnerContainer: {
+								style: () => {
+									return {
+										overflow: 'hidden',
+									};
+								},
+							},
+						}}
 					>
-						<div style={snackbarBodyStyle}>
-							<div style={snackbarIconStyle}>
+						<div className={css(snackbarBodyStyle)}>
+							<div className={css(snackbarIconStyle)}>
 								<Icon icon={kindIcon} color={colorIcon}></Icon>
 							</div>
-							<div id="fluid-content" style={fluidBodyContentStyle}>
-								<div style={fluidBodyStyle}>
-									<span style={snackbarTitleStyle}>
+							<div className={css(fluidBodyContentStyle)}>
+								<div className={css(fluidBodyStyle)}>
+									<span className={css(snackbarTitleStyle)}>
 										{props.kind === 'info'
 											? 'Information:'
 											: props.kind === 'negative'
@@ -111,12 +119,12 @@ const View = (props: EpoType) => {
 									{textToShow}
 								</div>
 							</div>
-							<div id="finalStaticContent">
+							<div className={css(staticBodyContentStyle)}>
 								{props.link &&
 									props.link.url &&
 									!props.link.action &&
 									(props.displayMode === 2 && props.allowed === false ? null : (
-										<div style={snackbarLinkStyle}>
+										<div className={css(snackbarLinkStyle)}>
 											<Link
 												url={props.link.url}
 												allowed={allowed}
@@ -130,7 +138,7 @@ const View = (props: EpoType) => {
 								{props.link &&
 									props.link.action &&
 									(props.displayMode === 2 && props.allowed === false ? null : (
-										<div style={snackbarLinkStyle}>
+										<div className={css(snackbarLinkStyle)}>
 											<Link
 												onClick={props.link.action}
 												allowed={allowed}

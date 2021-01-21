@@ -7,7 +7,7 @@ export interface IOpenInterface {
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	kind?: string | undefined;
+	kind?: 'positive' | 'negative' | 'warning' | 'info' | undefined;
 	text: string;
 	title?: string;
 	duration?: number | string;
@@ -19,16 +19,6 @@ export interface ISharedOwnProps {
 	};
 	name?: string;
 	spacing?:
-		| 'space-stack-xs'
-		| 'space-stack-s'
-		| 'space-stack-m'
-		| 'space-stack-l'
-		| 'space-stack-xl'
-		| 'space-inline-xs'
-		| 'space-inline-s'
-		| 'space-inline-m'
-		| 'space-inline-l'
-		| 'space-inline-xl'
 		| 'm-0'
 		| 'm-xs'
 		| 'm-s'

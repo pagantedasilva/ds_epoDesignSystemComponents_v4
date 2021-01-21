@@ -1,20 +1,35 @@
 /* Feedback */
-[data-epo="epo-feedback"] {
-    --epods--feedback-height: 38px;
-    --epods--feedback-body-padding-topBottom: 7px;
-	
-	@media screen and (min-width: 300px) { // TODO why cannot use css-vars for min-width?
-        
-    }
+[data-epo='epo-feedback'] {
+	--epods--feedback-height: 38px;
+	--epods--feedback-body-padding-topBottom: 7px;
+	--epods--feedback-body-padding-rightLeft: 11px;
+	--epods--feedback-title-margin: 4px;
+	--epods--feedback-icons-margin: 4px;
+	--epods--feedback-icon-padding-right: 4px;
+	--epods--feedback-link-padding: 11px;
+	--epods--feedback-text-line-height: 24px;
+	--epods--feedback-staticText-line-height: 22px;
+	--epods--feedback-text-font-size: 16px;
 
-	@media screen and (min-width: 1600px) { // TODO why cannot use css-vars for min-width?
-        --epods--feedback-height: 40px;
-        --epods--feedback-body-padding-topBottom: 8px;
-    }
+	@media screen and (min-width: 1600px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--feedback-height: 40px;
+		--epods--feedback-body-padding-topBottom: 8px;
+		--epods--feedback-body-padding-rightLeft: 12px;
+		--epods--feedback-link-padding: 12px;
+	}
 
-	@media screen and (min-width: 1921px) { // TODO why cannot use css-vars for min-width?
-        --epods--feedback-height: 46px;
-        --epods--feedback-body-padding-topBottom: 9px;
-    }
+	@media screen and (min-width: 1921px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--feedback-height: 46px;
+		--epods--feedback-body-padding-topBottom: 9px;
+		--epods--feedback-body-padding-rightLeft: 14px;
+		--epods--feedback-title-margin: 5px;
+		--epods--feedback-icons-margin: 5px;
+		--epods--feedback-icon-padding-right: 5px;
+		--epods--feedback-link-padding: 14px;
+		--epods--feedback-text-line-height: 28px;
+		--epods--feedback-staticText-line-height: 24px;
+		--epods--feedback-text-font-size: 18px;
+	}
 }
-

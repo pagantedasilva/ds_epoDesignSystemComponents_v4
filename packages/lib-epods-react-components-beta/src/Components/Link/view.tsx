@@ -26,7 +26,7 @@ const View = (props: EpoType & IOpenInterface) => {
 	const LinkComponent = () => {
 		if (allowed === false) {
 			return (
-				<span style={{ display: "inline-flex" }}>
+				<span style={{ display: "inline-flex" }}> {/* TODO: remove when themeprivider is implemented */}
 					<BaseProvider theme={Theme}>
 						{props.navLink ? (
 							// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
