@@ -1,5 +1,5 @@
 import React from 'react'
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import MemoFeedback, { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
 

@@ -2,8 +2,8 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Icon as EpoIcon } from '../../../Icon';
 import { Notification as EpoNotification } from '../../';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 
 export default {
 	title: 'Notification',
@@ -40,5 +40,5 @@ const notification = notificationObject.map((item, key) => (
 
 //let expanded = false;
 storiesOf('Overlays/Notification', module).add('Notification kinds', () => (
-	<StyletronProvider value={engine}>{notification}</StyletronProvider>
+	<>{notification}</>
 ));

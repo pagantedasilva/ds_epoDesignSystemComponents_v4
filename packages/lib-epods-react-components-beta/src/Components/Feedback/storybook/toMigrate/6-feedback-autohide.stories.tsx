@@ -1,16 +1,16 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Feedback } from '../..';
 
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Feedback',
 };
 
 storiesOf('Overlays/Feedback', module).add('Feedback autohide', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<Feedback text={'Here is a clear explanation of the message props: autohide'} kind="info" autohide />
 		<br />
 		<Feedback text={'Here is a clear explanation of the message props: autohide'} kind="negative" autohide />
@@ -28,5 +28,5 @@ storiesOf('Overlays/Feedback', module).add('Feedback autohide', () => (
 			autohide
 			autoHideDuration={20000}
 		/>
-	</StyletronProvider>
+	</>
 ));

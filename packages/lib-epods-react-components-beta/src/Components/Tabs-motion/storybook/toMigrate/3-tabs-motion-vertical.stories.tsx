@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Tabs } from '../../index';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { Tab } from '../../../Tab-motion';
 
 export const tabsMotionVerticalStory = {
@@ -15,7 +15,7 @@ export const IconDemo = () => {
 };
 
 storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion vertical', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<h2>Vertical</h2>
 		<Tabs orientation={'vertical'}>
 			<Tab title="First">Content 1</Tab>
@@ -55,5 +55,5 @@ storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion vertical', () => (
 				Content 3
 			</Tab>
 		</Tabs>
-	</StyletronProvider>
+	</>
 ));

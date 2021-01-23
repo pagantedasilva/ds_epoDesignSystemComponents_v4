@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Tabs } from '../../index';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { DocTabs } from '../../doc';
 
 export const tabsMotionHeaderColorStory = {
@@ -42,7 +42,7 @@ storiesOf('Navigation/Tabs Motion', module)
 		},
 	})
 	.add('Tabs Motion header background', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<Tabs
 				headerColor
 				items={[
@@ -63,5 +63,5 @@ storiesOf('Navigation/Tabs Motion', module)
 					},
 				]}
 			></Tabs>
-		</StyletronProvider>
+		</>
 	));

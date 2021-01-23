@@ -1,11 +1,11 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Header } from '../../';
 import { ButtonGroup } from '../../../Button-group';
 import { Button } from '../../../Button';
 import { Toolbar } from '../../../Toolbar';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Header',
@@ -81,7 +81,7 @@ storiesOf('Patterns/Header', module)
 		},
 	})
 	.add('Header', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<div>
 				<Header
 					appName={'EPO Product'}
@@ -126,5 +126,5 @@ storiesOf('Patterns/Header', module)
 					}
 				/>
 			</div>
-		</StyletronProvider>
+		</>
 	));

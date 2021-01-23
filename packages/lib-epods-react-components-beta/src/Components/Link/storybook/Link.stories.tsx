@@ -1,5 +1,5 @@
 import React from 'react'
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { DocLink as Link, IPropTypes } from './LinkDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
 import { engine } from '../../../../.storybook/StyletronEngine';
@@ -25,7 +25,7 @@ export default {
 }
 
 export const Info = (args: IPropTypes) => (
-    <StyletronProvider value={engine}>
+    <>
         <Link {...args} ></Link>
-    </StyletronProvider>
+    </>
 )

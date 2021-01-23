@@ -1,10 +1,10 @@
 import React from 'react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 
 import { VARIANT } from 'baseui/tag';
 import { storiesOf } from '@storybook/react';
 import { Tag } from '../../';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Tag',
@@ -40,7 +40,7 @@ storiesOf('Information/Tag', module)
 		},
 	})
 	.add('Tag non-closeable/non-clickable', () => (
-		<StyletronProvider value={engine}>
+		<>
 			{variants.map((variant, index) => (
 				<React.Fragment key={index}>
 					<Tag closeable={false} variant={variant} kind="neutral">
@@ -65,5 +65,5 @@ storiesOf('Information/Tag', module)
 					<br />
 				</React.Fragment>
 			))}
-		</StyletronProvider>
+		</>
 	));

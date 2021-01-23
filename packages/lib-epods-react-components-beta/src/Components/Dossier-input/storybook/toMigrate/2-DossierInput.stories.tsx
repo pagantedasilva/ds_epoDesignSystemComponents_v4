@@ -1,9 +1,9 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { DossierInput } from '../../';
 import { State, Store } from '@sambego/storybook-state';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Dossier input',
@@ -149,7 +149,7 @@ storiesOf('Search/DossierInput', module)
 		info: { disable: false, inline: true, component: DossierInput, propTables: [] },
 	})
 	.add('Dossier input base', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<h3>(Work in progress)</h3>
 			<DossierInput
 				// autoFocus={boolean('autoFocus', false, DS2)}
@@ -162,7 +162,7 @@ storiesOf('Search/DossierInput', module)
 				loading={false} // playable
 				onChange={onChange}
 			/>
-		</StyletronProvider>
+		</>
 	));
 
 // export default {

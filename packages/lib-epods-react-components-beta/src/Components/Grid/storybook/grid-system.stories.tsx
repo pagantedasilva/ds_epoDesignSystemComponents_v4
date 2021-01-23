@@ -1,6 +1,6 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { State, Store } from '@sambego/storybook-state';
 import { engine } from '../../../../.storybook/StyletronEngine';
 import { Button } from '../../Button';
@@ -70,7 +70,7 @@ const content = [
 ];
 
 storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<div className="epo-grid-fluid">
 			<div className="epo-row">
 				<div className="col-md-3">
@@ -192,5 +192,5 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 				</div>
 			</div>
 		</div>
-	</StyletronProvider>
+	</>
 ));

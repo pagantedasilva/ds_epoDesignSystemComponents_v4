@@ -1,9 +1,9 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Dropdown } from '../..';
 import { DocDropdown } from '../../doc';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Dropdown',
@@ -14,7 +14,7 @@ const value: any[] = [];
 
 storiesOf('Form/Dropdown', module)
 	.add('Dropdown multi2', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<div style={{ width: '900px', padding: '8px' }}>
 				<Dropdown
 					aria-label="Real label"
@@ -30,5 +30,5 @@ storiesOf('Form/Dropdown', module)
 					]}
 				/>
 			</div>
-		</StyletronProvider>
+		</>
 	));

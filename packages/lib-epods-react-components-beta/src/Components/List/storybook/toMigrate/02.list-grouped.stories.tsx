@@ -1,8 +1,8 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { List as EpoList } from '../../';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'List',
@@ -23,7 +23,7 @@ const ITEMS = {
 };
 
 storiesOf('Experimental/List', module).add('List grouped', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<h3>(Work in progress)</h3>
 		<EpoList
 			items={ITEMS}
@@ -41,5 +41,5 @@ storiesOf('Experimental/List', module).add('List grouped', () => (
 				},
 			}}
 		/>
-	</StyletronProvider>
+	</>
 ));

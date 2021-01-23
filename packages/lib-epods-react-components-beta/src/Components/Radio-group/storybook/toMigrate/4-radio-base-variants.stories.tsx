@@ -1,11 +1,11 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { RadioGroup } from '../..';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { State, Store } from '@sambego/storybook-state';
 import { Radio } from '../../../Radio';
 import { FormControl } from '../../../Form-control';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export const RadioBaseVariantStory = {
 	title: 'Radio',
@@ -23,7 +23,7 @@ const radioHandler = (e: any) => {
 };
 
 storiesOf('Form/Radio', module).add('RadioGroup variants', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<State store={store}>
 			{(state: any) => {
 				return (
@@ -95,5 +95,5 @@ storiesOf('Form/Radio', module).add('RadioGroup variants', () => (
 				);
 			}}
 		</State>
-	</StyletronProvider>
+	</>
 ));

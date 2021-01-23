@@ -1,9 +1,9 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { List as EpoList } from '../../';
 import { NestedMenus } from 'baseui/menu';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'List',
@@ -31,7 +31,7 @@ const SSR_SUB_MENU = [
 ];
 
 storiesOf('Experimental/List', module).add('List nested', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<h3>(Work in progress)</h3>
 		<NestedMenus>
 			<EpoList
@@ -71,5 +71,5 @@ storiesOf('Experimental/List', module).add('List nested', () => (
 				}}
 			/>
 		</NestedMenus>
-	</StyletronProvider>
+	</>
 ));

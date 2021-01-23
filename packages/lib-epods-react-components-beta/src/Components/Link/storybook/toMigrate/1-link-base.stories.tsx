@@ -1,8 +1,8 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Link } from '../..';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export const linkBaseStory = {
 	title: 'Link',
@@ -10,7 +10,7 @@ export const linkBaseStory = {
 };
 
 storiesOf('Navigation/Link', module).add('Link', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<h2>Default</h2>
 		<Link url={'#'} label={'Link text'} />
 		<hr />
@@ -20,5 +20,5 @@ storiesOf('Navigation/Link', module).add('Link', () => (
 		<h2>Text + icon</h2>
 		<Link url={'#'} label={'Link text'} iconAfter="open_in_new" />
 		<hr />
-	</StyletronProvider>
+	</>
 ));

@@ -1,21 +1,21 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { ProgressSteps, NumberedSteps } from './StepsExample';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'ProgressSteps',
 };
 
 storiesOf('Navigation/ProgressSteps', module).add('Progress steps', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<ProgressSteps />
-	</StyletronProvider>
+	</>
 ));
 
 storiesOf('Navigation/ProgressSteps', module).add('Numbered steps', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<NumberedSteps />
-	</StyletronProvider>
+	</>
 ));

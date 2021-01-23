@@ -1,8 +1,6 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { Icon } from '../../../Icon';
-import { engine } from '../../../../../.storybook/StyletronEngine';
 import { TreeView } from '../../';
 
 export default {
@@ -66,9 +64,7 @@ const data = [
 ];
 
 storiesOf('Navigation/TreeView', module).add('TreeView Left Label', () => (
-	<StyletronProvider value={engine}>
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} />
 		</div>
-	</StyletronProvider>
 ));

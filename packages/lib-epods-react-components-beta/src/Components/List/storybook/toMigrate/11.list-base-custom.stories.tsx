@@ -1,10 +1,10 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { List as EpoList } from '../../';
 import { Search } from 'baseui/icon';
 import { ListItemLabel, MenuAdapter, ARTWORK_SIZES } from 'baseui/list';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 import { EpoIcon } from '../../../Icon';
 import { Button } from '../../../Button';
 
@@ -19,7 +19,7 @@ const ITEMS = Array.from({ length: 10 }, () => ({
 }));
 
 storiesOf('Experimental/List', module).add('List base custom', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<h3>(Work in progress)</h3>
 		<EpoList
 			items={ITEMS}
@@ -75,5 +75,5 @@ storiesOf('Experimental/List', module).add('List base custom', () => (
 				},
 			}}
 		/>
-	</StyletronProvider>
+	</>
 ));

@@ -3,8 +3,6 @@ import { storiesOf } from '@storybook/react';
 import { Button } from '../../../Button';
 import { ButtonGroup } from '../../../Button-group';
 import { Toolbar } from '../../../Toolbar';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
 
 export default {
 	title: 'Toolbar',
@@ -12,7 +10,7 @@ export default {
 };
 
 storiesOf('Basics/Toolbar', module).add('Toolbar size', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<h3>Small size</h3>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="checkbox" selected={[1]} theme="small">
@@ -45,5 +43,5 @@ storiesOf('Basics/Toolbar', module).add('Toolbar size', () => (
 				<Button iconBefore="email"></Button>
 			</ButtonGroup>
 		</Toolbar>
-	</StyletronProvider>
+	</>
 ));

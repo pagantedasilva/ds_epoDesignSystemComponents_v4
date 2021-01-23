@@ -1,7 +1,7 @@
 import React, { ReactNode, useEffect, useState } from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { Button } from '../../../Button';
 import { PLACEMENT } from 'baseui/popover';
 import { nestedItem } from '../../styles';
@@ -140,7 +140,7 @@ storiesOf('Experimental/Popover', module)
 		info: { disable: false, propTables: [Popover], inline: false },
 	})
 	.add('Popover base', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<PopoverDemo></PopoverDemo>
-		</StyletronProvider>
+		</>
 	));

@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { Dialog } from '../../';
 
 export default {
@@ -11,7 +11,7 @@ export default {
 storiesOf('Overlays/Dialog', module)
 	.addParameters({ info: { disable: true } })
 	.add('Dialog Full', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<Dialog
 				isOpen
 				header="Dialog Header"
@@ -31,5 +31,5 @@ storiesOf('Overlays/Dialog', module)
 					</ul>
 				</p>
 			</Dialog>
-		</StyletronProvider>
+		</>
 	));

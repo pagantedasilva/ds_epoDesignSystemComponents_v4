@@ -1,9 +1,9 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Popover } from '../../';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'DataTree',
@@ -61,7 +61,7 @@ export default {
 // 		},
 // 	})
 // 	.add('DataTree info', () => (
-// 		<StyletronProvider value={engine}>
+// 		<>
 // 			<Demo />
-// 		</StyletronProvider>
+// 		</>
 // 	));

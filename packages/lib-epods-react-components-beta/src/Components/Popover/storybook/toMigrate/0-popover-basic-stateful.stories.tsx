@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { StatefulPopover } from '../..';
 import { Input } from '../../../Input';
 import { Button } from '../../../Button';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Popover',
@@ -35,7 +35,7 @@ storiesOf('Experimental/Popover', module)
 		info: { disable: false, propTables: [StatefulPopover], inline: false },
 	})
 	.add('Popover basic stateful', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<PopoverDemo></PopoverDemo>
-		</StyletronProvider>
+		</>
 	));

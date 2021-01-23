@@ -1,11 +1,11 @@
 import React from 'react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 
 import { storiesOf } from '@storybook/react';
 import { action } from '@storybook/addon-actions';
 import { VARIANT } from 'baseui/tag';
 import { Tag } from '../../';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Tag',
@@ -58,7 +58,7 @@ storiesOf('Information/Tag', module)
 		},
 	})
 	.add('Tag closeable/clickable', () => (
-		<StyletronProvider value={engine}>
+		<>
 			{variants.map((variant, index) => (
 				<React.Fragment key={index}>
 					<Tag
@@ -125,5 +125,5 @@ storiesOf('Information/Tag', module)
 					<br />
 				</React.Fragment>
 			))}
-		</StyletronProvider>
+		</>
 	));

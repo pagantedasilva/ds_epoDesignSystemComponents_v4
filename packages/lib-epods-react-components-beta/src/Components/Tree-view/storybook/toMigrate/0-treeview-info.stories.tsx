@@ -1,7 +1,5 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
 import { TreeView } from '../../';
 import DocTreeView from '../../doc';
 import { Demo } from './story-components';
@@ -27,9 +25,7 @@ storiesOf('Navigation/TreeView', module)
 		},
 	})
 	.add('TreeView', () => (
-		<StyletronProvider value={engine}>
 			<div style={{ maxWidth: '400px' }}>
 				<Demo />
 			</div>
-		</StyletronProvider>
 	));

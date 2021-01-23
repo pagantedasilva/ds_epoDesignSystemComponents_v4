@@ -1,9 +1,9 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Input } from '../../';
 import { FormControl } from '../../../Form-control';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Input',
@@ -12,7 +12,7 @@ export default {
 
 storiesOf('Form/Input', module)
 	.add('Input icon', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<div style={{ marginLeft: '40px', marginBottom: '30px', display: 'flex' }}>
 				<div style={{ width: '200px' }}>
 					<FormControl

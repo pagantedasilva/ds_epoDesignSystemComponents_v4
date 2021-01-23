@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { RadioGroup } from '../..';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { State, Store } from '@sambego/storybook-state';
 import { DocRadio } from '../../doc';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export const RadioInfoStory = {
 	title: 'Radio group',
@@ -47,7 +47,7 @@ storiesOf('Form/Dropdown', module)
 		},
 	})
 	.add('RadioGroup', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<State store={store}>
 				{(state: any) => {
 					return (
@@ -64,5 +64,5 @@ storiesOf('Form/Dropdown', module)
 					);
 				}}
 			</State>
-		</StyletronProvider>
+		</>
 	));

@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { Spinner } from '../..';
 
 export default {
@@ -25,8 +25,8 @@ storiesOf('Overlays/Spinner', module)
 	})
 	.add('Spinner', () => {
 		return (
-			<StyletronProvider value={engine}>
+			<>
 				<Spinner />
-			</StyletronProvider>
+			</>
 		);
 	});

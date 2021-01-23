@@ -3,8 +3,8 @@ import { storiesOf } from '@storybook/react';
 import { Button } from '../../../Button';
 import { ButtonGroup } from '../../../Button-group';
 import { Toolbar } from '../../../Toolbar';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 
 export default {
 	title: 'Toolbar',
@@ -30,7 +30,7 @@ storiesOf('Basics/Toolbar', module)
 		},
 	})
 	.add('Toolbar', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<div style={{ padding: '8px', marginTop: '8px' }}>
 				<Toolbar>
 					<ButtonGroup mode={'checkbox'}>
@@ -45,5 +45,5 @@ storiesOf('Basics/Toolbar', module)
 					</ButtonGroup>
 				</Toolbar>
 			</div>
-		</StyletronProvider>
+		</>
 	));

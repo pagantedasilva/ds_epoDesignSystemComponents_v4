@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Tabs } from '../../index';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { DocTabs } from '../../doc';
 
 export const tabsMotionJsonStory = {
@@ -42,7 +42,7 @@ storiesOf('Navigation/Tabs Motion', module)
 		},
 	})
 	.add('Tabs Motion JSON', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<Tabs
 				items={[
 					{
@@ -62,5 +62,5 @@ storiesOf('Navigation/Tabs Motion', module)
 					},
 				]}
 			></Tabs>
-		</StyletronProvider>
+		</>
 	));

@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { Skeleton } from '../../';
 
 export default {
@@ -9,8 +9,8 @@ export default {
 };
 storiesOf('Overlays/Skeleton', module).add('Skeleton rows', () => {
 	return (
-		<StyletronProvider value={engine}>
+		<>
 			<Skeleton rows={3} height="100px" width="200px" />
-		</StyletronProvider>
+		</>
 	);
 });

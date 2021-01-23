@@ -1,5 +1,5 @@
 import React from 'react'
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { DocTextarea as Textarea, IPropTypes } from './TextareaDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
 import { engine } from '../../../../.storybook/StyletronEngine';
@@ -25,7 +25,7 @@ export default {
 }
 
 export const Info = (args: IPropTypes<any>) => (
-    <StyletronProvider value={engine}>
+    <>
         <Textarea {...args} ></Textarea>
-    </StyletronProvider>
+    </>
 )

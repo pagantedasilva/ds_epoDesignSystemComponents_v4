@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { ContextMenu, ContextMenuTrigger } from '../../';
 import { RadioGroup } from '../../../Radio-group';
 import { Slider } from '../../../Slider';
@@ -47,9 +47,9 @@ storiesOf('Experimental/ContextMenu', module)
 		info: { disable: false, propTables: [ContextMenu], inline: false },
 	})
 	.add('ContextMenu custom components', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<div style={{ width: '400px', height: '400px', backgroundColor: 'grey' }}>
 				<ContextMenuDemo></ContextMenuDemo>
 			</div>
-		</StyletronProvider>
+		</>
 	));

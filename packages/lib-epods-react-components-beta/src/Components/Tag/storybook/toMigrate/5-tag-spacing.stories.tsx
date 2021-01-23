@@ -1,9 +1,9 @@
 import React from 'react';
 
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Tag } from '../../';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Tag',
@@ -26,8 +26,8 @@ storiesOf('Information/Tag', module)
 		},
 	})
 	.add('Tag spacing', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<Tag spacing="mr-xl">default</Tag>
 			<Tag>long text inside the tag</Tag>
-		</StyletronProvider>
+		</>
 	));

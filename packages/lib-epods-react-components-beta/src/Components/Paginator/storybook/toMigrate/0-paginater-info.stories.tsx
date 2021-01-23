@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { Pagination } from '../..';
 
 export default {
@@ -24,8 +24,8 @@ storiesOf('Experimental/Pagination', module)
 	})
 	.add('Pagination info', () => {
 		return (
-			<StyletronProvider value={engine}>
+			<>
 				<Pagination />
-			</StyletronProvider>
+			</>
 		);
 	});

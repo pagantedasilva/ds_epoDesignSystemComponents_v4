@@ -1,5 +1,5 @@
 import React from 'react'
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import MemoButton, { DocButton as Button, IPropTypes } from './ButtonDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
 

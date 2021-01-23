@@ -1,8 +1,8 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { EpoShell as Shell } from '../..';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 import { Card } from '../../../Card';
 
 export default {
@@ -52,7 +52,7 @@ storiesOf('Patterns/Shell', module)
 		info: { disable: false, inline: true, component: Shell, propTables: [Shell] },
 	})
 	.add('Shell', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<div>
 				<Shell
 					headerAppName={'EPO Product'}
@@ -73,5 +73,5 @@ storiesOf('Patterns/Shell', module)
 					</div>
 				</Shell>
 			</div>
-		</StyletronProvider>
+		</>
 	));

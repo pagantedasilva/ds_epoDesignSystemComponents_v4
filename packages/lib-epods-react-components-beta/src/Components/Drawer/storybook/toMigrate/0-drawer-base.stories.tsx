@@ -1,8 +1,8 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { DemoDrawer } from './story-components';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Drawer',
@@ -37,7 +37,7 @@ storiesOf('Overlays/Drawer', module)
 		},
 	})
 	.add('Drawer', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<DemoDrawer />
-		</StyletronProvider>
+		</>
 	));

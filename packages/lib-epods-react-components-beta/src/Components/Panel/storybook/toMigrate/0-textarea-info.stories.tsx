@@ -1,8 +1,8 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { DocPanel } from '../../doc';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { Panel } from '../..';
 
 export default {
@@ -21,7 +21,7 @@ storiesOf('Information/Panel', module)
 		},
 	})
 	.add('Panel', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<Panel
 				key="1"
 				title={'Demo'}
@@ -41,5 +41,5 @@ storiesOf('Information/Panel', module)
 			>
 				Content of the panel
 			</Panel>
-		</StyletronProvider>
+		</>
 	));

@@ -2,10 +2,10 @@ import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { RadioGroup } from '../..';
 import { Icon } from '../../../Icon';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { State, Store } from '@sambego/storybook-state';
 import { ALIGN } from 'baseui/radio';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export const RadioHorizontalStory = {
 	title: 'Radio',
@@ -23,7 +23,7 @@ const radioHandler = (e: any) => {
 };
 
 storiesOf('Form/Radio', module).add('RadioGroup horizontal', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<State store={store}>
 			{(state: any) => {
 				return (
@@ -41,5 +41,5 @@ storiesOf('Form/Radio', module).add('RadioGroup horizontal', () => (
 				);
 			}}
 		</State>
-	</StyletronProvider>
+	</>
 ));

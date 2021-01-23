@@ -4,8 +4,6 @@ import { StatefulTooltip } from '../../../Tooltip';
 import { Button } from '../../../Button';
 import { ButtonGroup } from '../../../Button-group';
 import { Toolbar } from '../../../Toolbar';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
 
 export default {
 	title: 'Toolbar',
@@ -13,7 +11,7 @@ export default {
 };
 
 storiesOf('Basics/Toolbar', module).add('Toolbar Tooltip', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio">
 				<StatefulTooltip content="Edit" position="bottom">
@@ -59,5 +57,5 @@ storiesOf('Basics/Toolbar', module).add('Toolbar Tooltip', () => (
 				</StatefulTooltip>
 			</ButtonGroup>
 		</Toolbar>
-	</StyletronProvider>
+	</>
 ));

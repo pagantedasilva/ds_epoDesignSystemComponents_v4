@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { DossierInput } from '../../';
 import { Notification as EpoNotification } from '../../../Notification';
 import { State, Store } from '@sambego/storybook-state';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Dossier input',
@@ -169,7 +169,7 @@ storiesOf('Patterns/Tests', module)
 	})
 	.add('DossierInput', () => (
 		<>
-			<StyletronProvider value={engine}>
+			<>
 				<h3>(Work in progress)</h3>
 				<State store={store}>
 					{(state: any) => {
@@ -188,6 +188,6 @@ storiesOf('Patterns/Tests', module)
 						);
 					}}
 				</State>
-			</StyletronProvider>
+			</>
 		</>
 	));

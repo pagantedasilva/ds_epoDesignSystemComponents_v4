@@ -1,9 +1,9 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Icon as EpoIcon } from '../../../Icon';
 import { Item as EpoItem } from '../../';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 import { Button } from '../../../Button';
 
 export default {
@@ -11,7 +11,7 @@ export default {
 };
 
 storiesOf('Experimental/Item', module).add('Item sufix', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<EpoItem
 			artwork={() => <EpoIcon icon="check" />}
 			endEnhancer={() => (
@@ -34,5 +34,5 @@ storiesOf('Experimental/Item', module).add('Item sufix', () => (
 		>
 			Label
 		</EpoItem>
-	</StyletronProvider>
+	</>
 ));

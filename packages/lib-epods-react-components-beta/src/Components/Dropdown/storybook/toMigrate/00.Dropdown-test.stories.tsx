@@ -1,11 +1,11 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Dropdown } from '../..';
 import { DocDropdown } from '../../doc';
 import { State, Store } from '@sambego/storybook-state';
 import { Button } from '../../../Button';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Dropdown',
@@ -28,7 +28,7 @@ const valueHandler = (data: any) => {
 
 storiesOf('Form/Dropdown', module)
 	.add('Dropdown test', () => (
-		<StyletronProvider value={engine}>
+		<>
 		<State store={store}>
 			{(state: any) => {
 				return (
@@ -53,5 +53,5 @@ storiesOf('Form/Dropdown', module)
 				);
 			}}
 		</State>
-		</StyletronProvider>
+		</>
 	));

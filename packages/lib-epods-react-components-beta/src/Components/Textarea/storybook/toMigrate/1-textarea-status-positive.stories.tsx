@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { State, Store } from '@sambego/storybook-state';
 import { Textarea } from '../..';
 import { FormControl } from '../../../Form-control';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Textarea',
@@ -20,7 +20,7 @@ const textareaHandler = (e: any) => {
 };
 
 storiesOf('Form/Textarea', module).add('Textarea positive', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<State store={store}>
 			{(state: any) => {
 				return (

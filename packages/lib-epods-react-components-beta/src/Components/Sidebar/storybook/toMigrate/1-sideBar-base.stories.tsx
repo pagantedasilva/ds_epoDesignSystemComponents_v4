@@ -1,7 +1,7 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { EpoSideBar } from '../..';
 
 export default {
@@ -195,7 +195,7 @@ storiesOf('Navigation/SideBar', module)
 		},
 	})
 	.add('SideBar', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<div
 				style={{
 					width: '600px',
@@ -221,5 +221,5 @@ storiesOf('Navigation/SideBar', module)
 					></EpoSideBar>
 				</div>
 			</div>
-		</StyletronProvider>
+		</>
 	));

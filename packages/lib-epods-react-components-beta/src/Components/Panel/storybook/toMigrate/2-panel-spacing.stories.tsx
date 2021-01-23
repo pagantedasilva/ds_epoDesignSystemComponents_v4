@@ -1,15 +1,15 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
+
 import { Panel as EpoPanel } from '../../../Panel';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
 
 export default {
 	title: 'Panel',
 };
 
 storiesOf('Information/Panel', module).add('Panel Spacing', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<EpoPanel
 				spacing="mt-xl"
@@ -23,5 +23,5 @@ storiesOf('Information/Panel', module).add('Panel Spacing', () => (
 				Panel content
 			</EpoPanel>
 		</div>
-	</StyletronProvider>
+	</>
 ));

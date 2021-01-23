@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
+
+
 import { StatefulPopover } from '../../';
 import { RadioGroup } from '../../../Radio-group';
 import { Slider } from '../../../Slider';
@@ -58,7 +58,7 @@ storiesOf('Experimental/Popover', module)
 		info: { disable: false, propTables: [StatefulPopover], inline: false },
 	})
 	.add('Popover subcomponents', () => (
-		<StyletronProvider value={engine}>
+		<>
 			<PopoverDemo></PopoverDemo>
-		</StyletronProvider>
+		</>
 	));
