@@ -3,8 +3,8 @@ import { ButtonGroup as ButtonGroupWC } from 'baseui/button-group';
 import { ThemeProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
-import { groupStyles } from './styles';
 import './styles.scss';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps;
 
@@ -17,21 +17,7 @@ export const View = (props: EpoType) => {
 		<ThemeProvider theme={Theme}>
 			<ButtonGroupWC
 				{...rest}
-				overrides={{
-					Root: {
-						style: () => {
-							return {
-								...groupStyles(!!toolbar, !!labeled, !!props.navigationStyle),
-							};
-						},
-						props: {
-							...{
-								'data-epo': dataEpoAttr,
-								className: `${props.spacing} buttongroup`,
-							},
-						},
-					},
-				}}
+				overrides={overrides(props, labeled, dataEpoAttr)}
 			>
 				{props.navigationStyle
 					? React.Children.map(children, item => {

@@ -3,8 +3,8 @@ import { TreeView, toggleIsExpanded, TreeNode } from 'baseui/tree-view';
 import { ThemeProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
-import { treeLabelStyles, treeIconStyles } from './styles';
 import './styles.scss';
+import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {
 	const [data, setData] = React.useState(props.data);
@@ -20,30 +20,7 @@ export const View = (props: IDummyProps) => {
 					setData((prevData: any) => toggleIsExpanded(prevData, node));
 					onToggle && onToggle(node);
 				}}
-				overrides={{
-					Root: {
-						props: {
-							...{
-								'data-epo': dataEpoAttr,
-								className: props.spacing,
-							},
-						},
-					},
-					IconContainer: {
-						style: () => {
-							return {
-								...treeIconStyles(),
-							};
-						},
-					},
-					TreeLabel: {
-						style: ({ $isSelected }: any) => {
-							return {
-								...treeLabelStyles($isSelected, trayNavigation),
-							};
-						},
-					},
-				}}
+				overrides={overrides(props, dataEpoAttr, trayNavigation)}
 			/>
 		</ThemeProvider>
 	);

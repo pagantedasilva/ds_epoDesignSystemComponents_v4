@@ -2,10 +2,10 @@ import React from 'react';
 import { Drawer as DrawerBW } from 'baseui/drawer';
 import { BaseProvider } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { drawerCloseStyle, drawerBodyStyle } from './styles';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType) => {
@@ -52,19 +52,7 @@ export const View = (props: EpoType) => {
 			<BaseProvider theme={Theme}>
 				<DrawerBW
 					{...props}
-					overrides={{
-						Close: {
-							style: drawerCloseStyle(props) as {},
-						},
-						DrawerBody: {
-							style: drawerBodyStyle,
-						},
-						Root: {
-							style: {
-								zIndex: 99,
-							},
-						},
-					}}
+					overrides={overrides(props)}
 				>
 					{createTitle()}
 					{props.children}

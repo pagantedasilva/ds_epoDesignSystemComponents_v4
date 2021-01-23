@@ -12,17 +12,21 @@ import { Link } from '../Link';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
 import { IDummyProps } from './types';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View: React.FC<EpoType> = (props: EpoType) => {
+	// TODO: move to smart component (index.tsx)
 	const [newItems, updateItems] = useState<any>([]);
 
+	// TODO: move to smart component (index.tsx)
 	const onclickCollapse = () => {
 		if (props.items) {
 			updateItems(props.items);
 		}
 	};
 
+	// TODO: move to smart component (index.tsx)
 	useEffect(() => {
 		if (props.items && props.collapse) {
 			// && props.collapseItems && props.items.length >= props.collapseItems) {
@@ -42,25 +46,7 @@ export const View: React.FC<EpoType> = (props: EpoType) => {
 		<ThemeProvider theme={Theme}>
 			{newItems && (
 				<BreadcrumbsBW
-					overrides={{
-						ListItem: {
-							style: () => {
-								// if ($itemIndex === 0 || $itemIndex === 1) return {};
-								return { ...BreadcrumbsStylesListItems };
-							},
-						},
-						List: {
-							style: () => {
-								return { ...BreadcrumbsStylesList };
-							},
-						},
-						Root: {
-							style: breadcrumbsBaseStyle,
-						},
-						Separator: {
-							style: breadcrumbsSeparatorStyle,
-						},
-					}}
+					overrides={overrides}
 				>
 					{props.children}
 					{newItems &&
@@ -96,7 +82,7 @@ export const View: React.FC<EpoType> = (props: EpoType) => {
 
 			{!newItems && (
 				<BreadcrumbsBW
-					overrides={{
+					overrides={{ // TODO: Why this overrides is different ??
 						ListItem: {
 							style: ({ $itemIndex }) => {
 								if ($itemIndex === 0 || $itemIndex === 1) return {};

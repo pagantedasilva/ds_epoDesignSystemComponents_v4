@@ -34,5 +34,5 @@ storiesOf('Form/Textarea', module).add('Textarea readonly', () => (
 				);
 			}}
 		</State >
-	</StyletronProvider >
+	</ >
 ));

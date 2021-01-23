@@ -5,6 +5,7 @@ import { Theme } from '../../Themes/epo/index';
 import { StatefulTooltip as BWStatefulTooltip } from 'baseui/tooltip';
 import { ITooltipProps } from './ITooltip';
 import { Icon } from '../Icon';
+import { overrides } from './overrides';
 
 
 export const StatefulTooltip: React.FC<ITooltipProps> = (props: ITooltipProps) => {
@@ -27,15 +28,7 @@ export const StatefulTooltip: React.FC<ITooltipProps> = (props: ITooltipProps) =
 				placement={pos}
 				content={newContent}
 				{...rest}
-				overrides={{
-					Inner: {
-						style: tooltipBaseStyle,
-					},
-					Body: {},
-					Arrow: {
-						style: tooltipArrow,
-					},
-				}}
+				overrides={overrides}
 			>
 				{props.children}
 			</BWStatefulTooltip>

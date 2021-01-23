@@ -1,7 +1,18 @@
 import React from 'react';
 import { Icon } from '../Icon';
+import {
+	toggleBaseStyle,
+	toggle,
+	toggleTgTrack,
+	toggleTgTrackI,
+	toggleTgInner,
+	toggleLabel,
+	toggleCheck,
+	toggleUnCheck,
+	toggleTgTrackDisabled,
+} from './styles';
 
-export const checkboxOverride = (_props: any, useCss: any) => {
+const checkboxOverride = (_props: any, useCss: any) => {
 	if (_props.checkmarkIcon) {
 		return {
 			Checkmark: () => (
@@ -52,3 +63,46 @@ export const checkboxOverride = (_props: any, useCss: any) => {
 		),
 	};
 };
+
+
+export const overrides = (props: any, dataProps: any, dataAria: any, positive: any, negative: any, useCss: any) => {
+	return {
+		Root: {
+			style: toggleBaseStyle,
+			props: { className: props.spacing },
+		},
+		Label: {
+			style: toggleLabel(props),
+		},
+		ToggleTrack: {
+			style: props.disabled ? toggleTgTrackDisabled : props.checked ? toggleTgTrack : toggleTgTrackI,
+		},
+		Toggle: {
+			style: ({ $checked }: any) => {
+				return toggle($checked);
+			},
+		},
+		Input: {
+			style: () => {
+				return {
+					cursor: 'pointer',
+					height: '18px',
+					width: '18px',
+					margin: 'calc(calc(var(--epods--line-height-h2) - 18px) / 2) 0',
+				};
+			},
+			props: {
+				...dataProps,
+				...dataAria,
+				tabIndex: props.tabIndex || 0,
+			},
+		},
+		ToggleInner: {
+			style: toggleTgInner,
+			component: ({ $checked }: any) => (
+				<span style={$checked ? toggleCheck : toggleUnCheck}>{$checked ? positive : negative}</span>
+			),
+		},
+		...checkboxOverride(props, useCss),
+	}
+}

@@ -5,19 +5,12 @@ import { LocaleProvider } from 'baseui';
 
 import { IDummyProps } from './types';
 import { Button } from '../Button';
-import { Icon } from '../Icon';
-import {
-	dossierInputSearchIconContainerStyles,
-	dossierInputPlaceholderStyles,
-	dossierInputValueContainerStyles,
-	dossierInputDropdownListItemStyles,
-	dossierInputControlContainerStyles,
-	dossierInputRootStyles,
-} from './styles';
 import { localeDossier } from './i18n';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {
+	// TODO: what is this?
 	const {
 		value,
 		onOpenClickHandler,
@@ -39,43 +32,7 @@ export const View = (props: IDummyProps) => {
 						onBlurResetsInput={false}
 						creatable={creatable}
 						backspaceRemoves={backspaceRemoves}
-						overrides={{
-							ControlContainer: {
-								style: ({ $isFocused, $error, $positive }) => {
-									return { ...dossierInputControlContainerStyles($error, $positive, $isFocused) };
-								},
-							},
-							SearchIcon: {
-								component: () => {
-									return <Icon icon={'search'} for="button" color="white" />;
-								},
-							},
-							SearchIconContainer: {
-								style: () => {
-									return { ...dossierInputSearchIconContainerStyles() };
-								},
-							},
-							Placeholder: {
-								style: () => {
-									return { ...dossierInputPlaceholderStyles() };
-								},
-							},
-							ValueContainer: {
-								style: () => {
-									return { ...dossierInputValueContainerStyles() };
-								},
-							},
-							DropdownListItem: {
-								style: ({ $isHighlighted }) => {
-									return { ...dossierInputDropdownListItemStyles($isHighlighted) };
-								},
-							},
-							Root: {
-								style: () => {
-									return { ...dossierInputRootStyles() };
-								},
-							},
-						}}
+						overrides={overrides}
 					/>
 					<Button
 						noMargin

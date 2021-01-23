@@ -55,8 +55,8 @@ export const ViewPanel = (props: EpoType & IOpenInterface) => {
 				overrides={{
 					PanelContainer: panelPanelConatinerStyles,
 					Header: panelHeaderStyles as object,
-					ToggleIcon: panelToggleIconOverrides(status),
-					Content: panelContentStyles(status),
+					ToggleIcon: panelToggleIconOverrides(status), //TODO: check isOpen options and move to overrides.tsx
+					Content: panelContentStyles(status), //TODO: check isOpen options and move to overrides.tsx
 				}}
 			>
 				<div style={panelContentInsetStyles}>

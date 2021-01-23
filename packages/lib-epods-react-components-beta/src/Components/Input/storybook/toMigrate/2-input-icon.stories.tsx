@@ -67,5 +67,5 @@ storiesOf('Form/Input', module)
 					</FormControl>
 				</div>
 			</div>
-		</StyletronProvider >
+		</>
 	));

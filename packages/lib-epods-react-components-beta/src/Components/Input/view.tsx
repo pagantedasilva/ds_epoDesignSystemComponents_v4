@@ -1,26 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { Input } from 'baseui/input';
 import { BaseProvider } from 'baseui';
-import {
-	InputEpoCustoms,
-	InputBaseFontStyle,
-	InputBaseStyle,
-	IconBeforeInputStyles,
-	InputDisabledStyle,
-	ForceRemoveBorders,
-	IconAfterInputStyles,
-	InputSpacing,
-	InputColorStyle,
-} from './styles';
 import { Theme } from '../../Themes/epo/index';
 import { Icon } from '../Icon';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps, IOpenInterface } from './types';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: IOpenInterface) => {
 	// TODO: strange error on using EpoType
+	// TODO: move to smart component or delete
 	const { label, caption, onChange, onBlur, ...rest } = props;
 	const [error, setError] = useState(false);
 	const [myDirty, setDirty] = useState(false);
@@ -67,95 +58,7 @@ export const View = (props: IOpenInterface) => {
 					onChange={onChangeHandler}
 					onBlur={onBlurHandler}
 					error={error || props.error}
-					overrides={{
-						Root: {
-							style: ({ $theme, $isFocused, $error, $positive }) => {
-								return {
-									...InputBaseFontStyle($theme),
-									...InputBaseStyle($theme, props, $isFocused),
-									...InputEpoCustoms($theme, $isFocused, $error, $positive, props),
-								};
-							},
-							props: {
-								...{
-									className: props.className || props.spacing,
-									'data-epo': 'epo-input',
-									key: props.key,
-									ref: props.ref,
-									id: props.id,
-								},
-							},
-						},
-						InputContainer: {
-							style: ({ $theme }) => {
-								return {
-									...ForceRemoveBorders,
-									backgroundColor: 'transparent',
-								};
-							},
-						},
-						Input: {
-							style: ({ $theme }) => {
-								return {
-									...InputBaseFontStyle($theme),
-									...InputSpacing($theme, props),
-									...InputDisabledStyle($theme, props),
-									...InputColorStyle($theme, props),
-									backgroundColor: 'transparent',
-								};
-							},
-							props: {
-								...dataProps,
-								...dataAria,
-								tabIndex: props.tabIndex || 0,
-								name: props.name,
-								readonly: props.readonly ? 'readonly' : false,
-							},
-						},
-						ClearIcon: {
-							style: () => {
-								return {
-									position: 'relative',
-									zIndex: 2,
-									paddingRight: '18px', // Trick to hide the original icon
-								};
-							},
-						},
-						ClearIconContainer: {
-							style: () => {
-								return {
-									paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
-									':before': {
-										content: "'close' !important",
-										fontFamily: 'Material Icons',
-										display: 'block',
-										position: 'absolute',
-										zIndex: 1,
-										color: '#5E7C8F',
-										fontSize: '18px',
-									},
-								};
-							},
-						},
-						EndEnhancer: {
-							style: ({ $theme }) => {
-								return {
-									//...inputBackStyle,
-									...IconAfterInputStyles($theme),
-									backgroundColor: 'transparent',
-								};
-							},
-						},
-						StartEnhancer: {
-							style: ({ $theme }) => {
-								return {
-									//...inputBackStyle,
-									...IconBeforeInputStyles($theme),
-									backgroundColor: 'transparent',
-								};
-							},
-						},
-					}}
+					overrides={overrides(props, dataProps, dataAria) as any}
 					placeholder={props.placeholder}
 					endEnhancer={
 						props.iconAfter && (

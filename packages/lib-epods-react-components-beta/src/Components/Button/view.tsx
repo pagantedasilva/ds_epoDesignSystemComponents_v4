@@ -8,6 +8,7 @@ import { matching } from './buttonCore';
 import { Icon } from '../Icon';
 import { IDummyProps } from './types';
 import { IOpenInterface } from '../../Utilities/types/SharedProps';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
@@ -38,46 +39,7 @@ export const View = (props: EpoType) => {
 				{...newProps}
 				onMouseEnter={() => setHover(true)}
 				onMouseLeave={() => setHover(false)}
-				overrides={{
-					
-					BaseButton: {
-						style: ({ isSelected }: any) => {
-							return {
-								...buttonBaseStyle(props),
-								...buttonSizes(newProps, props, childrenText),
-								...buttonKinds(newProps, isSelected, props.navigationStyle),
-								...shapes(props),
-								position: 'relative',
-							};
-						},
-						props: {
-							'data-epo': 'epo-buton',
-							id: props.id,
-							name: props.name,
-							key: props.HtmlKey,
-							ref: props.HtmlRef,
-							role: props.role,
-							type: props.type,
-							className: props.spacing,		
-							tabIndex: props.tabIndex,					
-							...dataProps,
-							...dataAria,
-							'aria-checked': props.isSelected ? 'true' : 'false'
-						},
-					},
-					LoadingSpinner: {
-						style: () => {
-							return {
-								width: 'var(--epods--font-size-p)',
-								height: 'var(--epods--font-size-p)',
-								borderRightColor: 'var(--epods--color-btn-link-disabled)',
-								borderBottomColor: 'var(--epods--color-btn-link-disabled)',
-								borderLeftColor: 'var(--epods--color-btn-link-disabled)',
-								borderTopColor: 'white',
-							};
-						},
-					},
-				}}
+				overrides={overrides(props, newProps, dataProps, dataAria, childrenText)}
 			>
 				{props.iconBefore != undefined && (
 					<Icon

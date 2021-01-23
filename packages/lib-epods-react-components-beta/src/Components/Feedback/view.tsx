@@ -3,11 +3,7 @@ import { BaseProvider, useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
 import { Link } from '../Link';
 import { Icon } from '../Icon';
-import { Provider as StyletronProvider } from 'styletron-react';
-
 import {
-	snackbarBaseStyle,
-	snackbarCloseStyle,
 	snackbarLinkStyle,
 	snackbarIconStyle,
 	snackbarBodyStyle,
@@ -19,6 +15,7 @@ import {
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -72,28 +69,7 @@ export const View = (props: EpoType) => {
 					<div className={props.spacing}>
 						<Toast
 							{...props}
-							overrides={{
-								Body: {
-									style: ({ $theme }) => {
-										return {
-											...snackbarBaseStyle(props.kind, $theme),
-										};
-									},
-									props: {
-										'data-epo': 'epo-feedback',
-									},
-								},
-								CloseIcon: {
-									style: snackbarCloseStyle,
-								},
-								InnerContainer: {
-									style: () => {
-										return {
-											overflow: 'hidden',
-										};
-									},
-								},
-							}}
+							overrides={overrides(props)}
 						>
 							<div className={css(snackbarBodyStyle)}>
 								<div className={css(snackbarIconStyle)}>
@@ -145,15 +121,5 @@ export const View = (props: EpoType) => {
 			</span>
 		);
 	};
-	return (
-		<>
-			{props.engine ? (
-				<StyletronProvider value={props.engine}>
-					<FeedbackComponent />
-				</StyletronProvider>
-			) : (
-					<FeedbackComponent />
-				)}
-		</>
-	);
+	return (<FeedbackComponent />);
 };

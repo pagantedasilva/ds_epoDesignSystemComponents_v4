@@ -1,30 +1,15 @@
 import React from 'react';
-
 import { Checkbox } from 'baseui/checkbox';
-
-import { Provider as StyletronProvider } from 'styletron-react';
-import { useStyletron, ThemeProvider } from 'baseui';
-
-import {
-	toggleBaseStyle,
-	toggle,
-	toggleTgTrack,
-	toggleTgTrackI,
-	toggleTgInner,
-	toggleLabel,
-	toggleCheck,
-	toggleUnCheck,
-	toggleTgTrackDisabled,
-} from './styles';
+import { useStyletron, BaseProvider } from 'baseui';
 import { IDummyProps, IOpenInterface } from './types';
-import { checkboxOverride } from './overrides';
+import { overrides } from './overrides';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 
-type EpoType = IDummyProps & withPermissionsProps;
-declare const me: EpoType;
+type EpoType = IDummyProps & withPermissionsProps & IOpenInterface;
+// declare const me: EpoType; //TODO: is this for exporting?
 
-const CheckboxComponent = (props: EpoType & IOpenInterface) => {
+const CheckboxComponent = (props: EpoType) => {
 	const positive = props.literalType === 'onoff' || props['literalType'] === 'onoff' ? 'On' : 'Yes';
 	const negative = props.literalType === 'onoff' || props['literalType'] === 'onoff' ? 'Off' : 'No';
 	const [useCss] = useStyletron();
@@ -43,64 +28,16 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 	});
 
 	return (
-		<ThemeProvider theme={Theme}>
+		<BaseProvider theme={Theme}>
 			<Checkbox
 				{...props}
 				checkmarkType={props?.checkmarkType || ('toggle' as EpoType['checkmarkType'])}
-				overrides={{
-					Root: {
-						style: toggleBaseStyle,
-						props: { className: props.spacing },
-					},
-					Label: {
-						style: toggleLabel(props),
-					},
-					ToggleTrack: {
-						style: props.disabled ? toggleTgTrackDisabled : props.checked ? toggleTgTrack : toggleTgTrackI,
-					},
-					Toggle: {
-						style: ({ $checked }: any) => {
-							return toggle($checked);
-						},
-					},
-					Input: {
-						style: () => {
-							return {
-								cursor: 'pointer',
-								height: '18px',
-								width: '18px',
-								margin: 'calc(calc(var(--epods--line-height-h2) - 18px) / 2) 0',
-							};
-						},
-						props: {
-							...dataProps,
-							...dataAria,
-							tabIndex: props.tabIndex || 0,
-						},
-					},
-					ToggleInner: {
-						style: toggleTgInner,
-						component: ({ $checked }: any) => (
-							<span style={$checked ? toggleCheck : toggleUnCheck}>{$checked ? positive : negative}</span>
-						),
-					},
-					...checkboxOverride(props, useCss),
-				}}
+				overrides={overrides(props, dataProps, dataAria, positive, negative, useCss)}
 			/>
-		</ThemeProvider>
+		</BaseProvider>
 	);
 };
 
 export const View = (props: EpoType) => {
-	return (
-		<>
-			{props.engine ? (
-				<StyletronProvider value={props.engine}>
-					<CheckboxComponent {...props} />
-				</StyletronProvider>
-			) : (
-				<CheckboxComponent {...props} />
-			)}
-		</>
-	);
+	return (<CheckboxComponent {...props} />);
 };

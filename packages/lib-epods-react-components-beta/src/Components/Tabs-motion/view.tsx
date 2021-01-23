@@ -5,18 +5,13 @@ import { IDummyProps } from './types';
 import { Theme } from '../../Themes/epo/index';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Tab } from '../Tab-motion';
-
 import {
-	tabHighlightStyles,
-	tabBorderStyles,
-	tabListStyles,
 	iconContainerButton,
-	tabRootStyles,
 	IconContainerF,
 	tabWrapperStyles,
 } from './styles';
 import { Icon } from '../Icon';
-import { StyleObject } from 'styletron-react';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -83,35 +78,7 @@ export const View = (props: EpoType) => {
 					orientation={orientation}
 					fill={fill}
 					{...rest}
-					overrides={{
-						Root: {
-							style: () => {
-								return {
-									...tabRootStyles(!!reverse, orientation),
-								} as StyleObject;
-							},
-							props: {
-								'data-epo': 'epo-tabs',
-							},
-						},
-						TabBorder: {
-							style: tabBorderStyles(props),
-						},
-						TabHighlight: {
-							style: () => {
-								return {
-									...tabHighlightStyles(props),
-								} as StyleObject;
-							},
-						},
-						TabList: {
-							style: () => {
-								return {
-									...tabListStyles(props),
-								};
-							},
-						},
-					}}
+					overrides={overrides(props, reverse, orientation)}
 				>
 					{props.items &&
 						props.items.map((item: any, index: number) => { // TODO: new interface for Item

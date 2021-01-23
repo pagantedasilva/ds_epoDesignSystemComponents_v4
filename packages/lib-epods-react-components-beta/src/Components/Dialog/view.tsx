@@ -1,11 +1,11 @@
 import React from 'react';
 import { Modal } from 'baseui/modal';
 import { BaseProvider } from 'baseui';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
 import { DialogChildren } from './children';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType) => {
@@ -14,35 +14,12 @@ export const View = (props: EpoType) => {
 			<BaseProvider theme={Theme}>
 				<Modal
 					{...props}
-					overrides={{
-						Root: {
-							style: {
-								zIndex: 2,
-							},
-						},
-						Close: {
-							style: () => {
-								return {
-									display: 'none',
-								};
-							},
-						},
-					}}
+					overrides={overrides}
 				>
 					<DialogChildren {...props} />
 				</Modal>
 			</BaseProvider>
 		);
 	};
-	return (
-		<>
-			{props.engine ? (
-				<StyletronProvider value={props.engine}>
-					<DialogComponent />
-				</StyletronProvider>
-			) : (
-				<DialogComponent />
-			)}
-		</>
-	);
+	return (<DialogComponent />);
 };

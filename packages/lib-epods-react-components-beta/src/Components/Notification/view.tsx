@@ -4,24 +4,14 @@ import { IDummyProps } from './types';
 import { ThemeProvider } from 'baseui';
 import { Icon } from '../Icon';
 import { Link } from '../Link';
-//import matching from './notificationCore';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import {
-	notificationBaseStyle,
-	notificationCloseStyle,
 	notificationIconHeaderStyle,
 	notificationBodyStyle,
 	notificationTextStyle,
 } from './styles';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-
-const containerStyle = {
-	borderTopRightRadius: 'var(--epods--space-inset-base-xs)',
-	borderBottomRightRadius: 'var(--epods--space-inset-base-xs)',
-	borderTopLeftRadius: 'var(--epods--space-inset-base-xs)',
-	borderBottomLeftRadius: 'var(--epods--space-inset-base-xs)',
-};
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -75,14 +65,7 @@ export const View = (props: EpoType) => {
 						{...props}
 						autoHideDuration={d}
 						kind={kindNotification}
-						overrides={{
-							Body: {
-								style: notificationBaseStyle(kindNotification),
-							},
-							CloseIcon: {
-								style: notificationCloseStyle,
-							},
-						}}
+						overrides={overrides(kindNotification)}
 					>
 						<span style={notificationBodyStyle}>
 							<span style={notificationIconHeaderStyle}>
@@ -124,13 +107,7 @@ export const View = (props: EpoType) => {
 	);
 	return (
 		<>
-			{props.engine ? (
-				props.allowed === false && props.displayMode === 1 ? null : (
-					<StyletronProvider value={props.engine}>
-						<NotificationComponent />
-					</StyletronProvider>
-				)
-			) : props.allowed === false && props.displayMode === 1 ? null : (
+			{props.allowed === false && props.displayMode === 1 ? null : (
 				<NotificationComponent />
 			)}
 		</>

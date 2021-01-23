@@ -3,10 +3,11 @@ import { FormControl } from 'baseui/form-control';
 import { ThemeProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
-import { CaptionBase, LabelBase, LabelRequiredDot, LabelRequiredDotError } from './styles';
+import { LabelRequiredDot, LabelRequiredDotError } from './styles';
+import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {
-	const { children, overrides, label, ...rest } = props;
+	const { children, label, ...rest } = props;
 	let finalLabel = label;
 
 	if (props.required) {
@@ -32,22 +33,7 @@ export const View = (props: IDummyProps) => {
 				<FormControl
 					{...rest}
 					label={finalLabel || <>&nbsp;</>}
-					overrides={{
-						Label: {
-							style: ({ $theme, $disabled, $error, $positive }) => {
-								return {
-									...LabelBase($theme, $disabled, $error, $positive),
-								};
-							},
-						},
-						Caption: {
-							style: ({ $theme, $disabled, $error, $positive }) => {
-								return {
-									...CaptionBase($theme, $disabled, $error, $positive),
-								};
-							},
-						},
-					}}
+					overrides={overrides}
 				>
 					{children}
 				</FormControl>

@@ -1,15 +1,10 @@
 import React from 'react';
-
-import { ThemeProvider } from 'baseui';
-import { Tag, VARIANT } from 'baseui/tag';
-import { Delete } from 'baseui/icon';
-
-import { Provider as StyletronProvider } from 'styletron-react';
-
+import { BaseProvider } from 'baseui';
+import { Tag } from 'baseui/tag';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles } from './styles';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { overrides } from './overrides';
 
 type EpoType = Omit<IDummyProps, 'color'> & withPermissionsProps;
 
@@ -18,7 +13,7 @@ export const View = (props: EpoType) => {
 
 	const TagComponent = () => {
 		return (
-			<ThemeProvider theme={Theme}>
+			<BaseProvider theme={Theme}>
 				{props.allowed === false && displayMode && displayMode > 1 && props.denied ? (
 					props.denied
 				) : (
@@ -31,53 +26,14 @@ export const View = (props: EpoType) => {
 						closeable={props.displayMode === 1 && allowed === false ? false : props.closeable}
 						kind={kind}
 						title={props.title}
-						overrides={{
-							Root: {
-								style: ({ $variant }) => {
-									tagDefaultStyles;
-									if ($variant === VARIANT.outlined) {
-										return { ...tagDefaultStyles, ...tagOutlinedStyles };
-									} else return tagDefaultStyles;
-								},
-								props: {
-									'data-qa': props.dataQA,
-									className: props.spacing,
-								},
-							},
-							Action: {
-								style: tagActionStyles,
-							},
-							ActionIcon: {
-								component: () => (
-									<Delete
-										color={
-											props.variant === 'solid'
-												? Theme.colors.white
-												: props.disabled === true
-												? Theme.colors.tagNeutralFontDisabled
-												: Theme.colors.tagNeutralLightFont
-										}
-									/>
-								),
-							},
-						}}
+						overrides={overrides(props)}
 					>
 						{props.children}
 					</Tag>
 				)}
-			</ThemeProvider>
+			</BaseProvider>
 		);
 	};
 
-	return (
-		<>
-			{props.engine ? (
-				<StyletronProvider value={props.engine}>
-					<TagComponent />
-				</StyletronProvider>
-			) : (
-				<TagComponent />
-			)}
-		</>
-	);
+	return (<TagComponent />);
 };

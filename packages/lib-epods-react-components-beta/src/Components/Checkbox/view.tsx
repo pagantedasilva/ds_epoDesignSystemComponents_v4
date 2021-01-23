@@ -3,16 +3,9 @@ import { Checkbox } from 'baseui/checkbox';
 import { useStyletron, BaseProvider } from 'baseui';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import {
-	CheckboxCheckmark,
-	CheckboxCustomIcon,
-	CheckboxDescription,
-	CheckboxIcon,
-	CheckboxInput,
-	CheckboxLabel,
-	CheckboxRoot,
-} from './styles';
+import { CheckboxDescription } from './styles';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType & IOpenInterface) => {
@@ -39,83 +32,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 			<Checkbox
 				{...props}
 				checkmarkType="default"
-				overrides={{
-					Root: {
-						style: ({ $theme }) => {
-							return CheckboxRoot($theme);
-						},
-						props: {
-							className: props.className || props.spacing,
-							'data-epo': 'epo-checkbox',
-							key: props.HtmlKey,
-							ref: props.HtmlRef,
-						},
-					},
-					Label: {
-						style: ({ $theme, $disabled }) => {
-							return CheckboxLabel($theme, $disabled);
-						},
-					},
-					Checkmark: {
-						component: props.checkmarkIcon
-							? ({ $isFocused, $disabled, $checked }: any) => {
-									return (
-										//TODO: find a way of using:
-										// - theme.checkbox.tickIconFont
-										<CheckboxCustomIcon
-											isFocused={$isFocused}
-											disabled={$disabled}
-											className={'material-icons'}
-											checkmarkIconActive={props.checkmarkIconActive}
-											checked={$checked}
-										>
-											{props.checkmarkIcon}
-										</CheckboxCustomIcon>
-									);
-							  }
-							: undefined,
-						style: ({
-							$theme,
-							$isFocused,
-							$isHovered,
-							$isActive,
-							$disabled,
-							$checked,
-							$isIndeterminate,
-						}) => {
-							return CheckboxCheckmark(
-								$theme,
-								$isFocused,
-								$isHovered,
-								$isActive,
-								$disabled,
-								$checked,
-								$isIndeterminate,
-								props,
-							);
-						},
-						props: {							
-							...dataAria,
-							children: (
-								//TODO: find a way of using:
-								// - theme.checkbox.tickIconFont (you need to put a const inside className "css(ConstName())")
-								<CheckboxIcon className={"material-icons"}>
-									{props.checked ? 'checked' : props.isIndeterminate ? 'remove' : null}
-								</CheckboxIcon>
-							),
-						},
-					},
-					Input: {
-						style: ({ $theme }) => {
-							return CheckboxInput($theme);
-						},
-						props: {
-							...dataProps,
-							tabIndex: props.tabIndex || 0,
-							role: props.role,
-						},
-					},
-				}}
+				overrides={overrides(props, dataAria, dataProps)}
 			/>
 			<CheckboxDescription data-epo="epo-checkbox" disabled={props.disabled ? 'disabled' : undefined}>
 				{props.description}

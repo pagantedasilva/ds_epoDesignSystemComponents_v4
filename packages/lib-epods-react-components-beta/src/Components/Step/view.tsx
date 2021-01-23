@@ -3,8 +3,8 @@ import { Step as StepBW } from 'baseui/progress-steps';
 import { IDummyProps } from './types';
 import { ThemeProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
-import { stepStyle, stepTitleStyle, stepCurrentStyle } from '../progress-steps/styles';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -13,14 +13,7 @@ export const View = (props: EpoType) => {
 		<ThemeProvider theme={Theme}>
 			<StepBW
 				{...props}
-				overrides={{
-					Root: {
-						style: stepStyle,
-					},
-					Title: {
-						style: props.isActive ? stepTitleStyle : stepCurrentStyle,
-					},
-				}}
+				overrides={overrides(props)}
 			>
 				{props.children}
 			</StepBW>
