@@ -37,4 +37,12 @@ export const externals = [
     'baseui/tag',
     'baseui/icon',
     'baseui/textarea',
+    'primereact/column',
+    'primereact/columngroup',
+    'primereact/row',
+    'primereact/datatable',
+    'primeicons/primeicons',
+    'primereact/treetable',
+    'primereact/fileupload',
+    'primeicons/primeicons.css', // TODO: remove
 ];

@@ -11,6 +11,7 @@ module.exports = {
       '../src/Components/Card/**/*.stories.@(tsx|mdx)',
       '../src/Components/Checkbox/**/*.stories.@(tsx|mdx)',
       '../src/Components/Context-menu/**/*.stories.@(tsx|mdx)',
+      '../src/Components/Data-table/**/*.stories.@(tsx|mdx)',
       '../src/Components/Datepicker/**/*.stories.@(tsx|mdx)',
       '../src/Components/Dialog/**/*.stories.@(tsx|mdx)',
       '../src/Components/Dossier-input/**/*.stories.@(tsx|mdx)',
@@ -40,6 +41,8 @@ module.exports = {
       '../src/Components/Toolbar/**/*.stories.@(tsx|mdx)',
       '../src/Components/Tooltip/**/*.stories.@(tsx|mdx)',
       '../src/Components/Tree-view/**/*.stories.@(tsx|mdx)',
+      '../src/Components/Data-tree/**/*.stories.@(tsx|mdx)',
+      '../src/Components/Upload/**/*.stories.@(tsx|mdx)',
     ],
     addons: [
       '@storybook/addon-links',

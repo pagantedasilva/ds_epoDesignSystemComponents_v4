@@ -8,7 +8,8 @@ export const barrel = {
 		'src/Components/Card/index.tsx',
 		'src/Components/Checkbox/index.tsx',
 		'src/Components/Context-menu/index.tsx',
-		//'src/Components/Datatable/index.tsx',
+		'src/Components/Data-table/index.tsx',
+		'src/Components/Data-tree/index.tsx',
 		'src/Components/Datepicker/index.tsx',
 		'src/Components/Dialog/index.tsx',
 		'src/Components/Dossier-input/index.tsx',
@@ -45,5 +46,6 @@ export const barrel = {
 		'src/Components/Toolbar/index.tsx',
 		'src/Components/Tooltip/index.tsx',
 		'src/Components/Tree-view/index.tsx',
+		'src/Components/Upload/index.tsx',
 	]
 }
