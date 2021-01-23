@@ -1,7 +1,7 @@
 import React from 'react';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { ISmartProps, IOpenInterface } from './types';
-import View from './view';
+import { View } from './view';
 
 type EpoType = ISmartProps & withPermissionsProps;
 

@@ -3,7 +3,7 @@ import React from 'react';
 import { BaseProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/index';
 import { ISmartProps, IOpenInterface } from './types';
-import View from './view';
+import { View } from './view';
 
 export type TextareaProps = ISmartProps & IOpenInterface;
 

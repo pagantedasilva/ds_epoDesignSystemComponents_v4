@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { ISmartProps } from './types';
-import View from './view';
+import { View } from './view';
 
 import { withPermissionsProps, withPermissions } from '../../Utilities/hoc/withPermissions';
 

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ISmartProps } from './types';
-import View from './view';
+import { View } from './view';
 import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
 import { Toggle } from '../Toggle';

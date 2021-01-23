@@ -1,7 +1,7 @@
 import React from 'react';
 import { Radio as BuiRadio } from 'baseui/radio';
 import { ISmartProps } from './types';
-import View from './view';
+import { View } from './view';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
 type EpoType = ISmartProps & withPermissionsProps;

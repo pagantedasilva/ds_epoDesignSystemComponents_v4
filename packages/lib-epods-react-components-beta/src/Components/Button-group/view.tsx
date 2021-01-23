@@ -8,7 +8,7 @@ import './styles.scss';
 
 type EpoType = IDummyProps;
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const { children, toolbar, labeled, ...rest } = props;
 	const theme = toolbar ? `outline ${props.theme}` : `secondary ${props.theme}`;
 	const dataEpoAttr = 'buttongroup';
@@ -55,5 +55,3 @@ const View = (props: EpoType) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

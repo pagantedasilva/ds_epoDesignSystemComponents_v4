@@ -14,7 +14,7 @@ import {
 } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const CheckboxComponent = (props: IOpenInterface) => {
+export const SfView = (props: IOpenInterface) => {
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
 
@@ -110,5 +110,3 @@ const CheckboxComponent = (props: IOpenInterface) => {
 		</BaseProvider>
 	);
 };
-
-export default CheckboxComponent;

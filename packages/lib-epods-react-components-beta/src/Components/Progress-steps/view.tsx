@@ -12,7 +12,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View: React.FC<EpoType> = (props: EpoType) => {
+export const View: React.FC<EpoType> = (props: EpoType) => {
 	const [current, setCurrent] = React.useState(0);
 	props.current;
 	const items: any[] = [];
@@ -166,4 +166,3 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 	);
 };
 
-export default View;

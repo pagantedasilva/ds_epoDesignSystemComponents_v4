@@ -17,7 +17,7 @@ import {
 import { localeDossier } from './i18n';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 
-const View = (props: IDummyProps) => {
+export const View = (props: IDummyProps) => {
 	const {
 		value,
 		onOpenClickHandler,
@@ -90,5 +90,3 @@ const View = (props: IDummyProps) => {
 		</BaseProvider>
 	);
 };
-
-export default View;

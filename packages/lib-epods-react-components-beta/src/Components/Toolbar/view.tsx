@@ -8,7 +8,7 @@ const Toolbar = styled('div', {
 });
 
 type EpoType = IDummyProps;
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<Toolbar data-epo="toolbar-group" className={`${props.spacing} toolbar-group`}>
@@ -19,5 +19,3 @@ const View = (props: EpoType) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

@@ -9,7 +9,7 @@ import './styles.scss';
 type EpoType = IDummyProps & withPermissionsProps;
 
 //TODO: remove/refactor this component tab-motion render issue without tabs */
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const { children, ...rest } = props;
 	return (
 		<ThemeProvider theme={Theme}>
@@ -30,5 +30,3 @@ const View = (props: EpoType) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

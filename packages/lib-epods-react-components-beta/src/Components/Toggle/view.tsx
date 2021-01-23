@@ -91,7 +91,7 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 	);
 };
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	return (
 		<>
 			{props.engine ? (
@@ -104,5 +104,3 @@ const View = (props: EpoType) => {
 		</>
 	);
 };
-
-export default View;

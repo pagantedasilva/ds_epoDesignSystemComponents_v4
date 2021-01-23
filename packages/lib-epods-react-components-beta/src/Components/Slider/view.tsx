@@ -63,7 +63,7 @@ const SliderComponent = (props: any) => {
 	);
 };
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	return (
 		<>
 			{props.engine ? (
@@ -78,5 +78,3 @@ const View = (props: EpoType) => {
 		</>
 	);
 };
-
-export default View;

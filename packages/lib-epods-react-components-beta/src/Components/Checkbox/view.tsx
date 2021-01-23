@@ -15,7 +15,7 @@ import {
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const CheckboxComponent = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType & IOpenInterface) => {
 	const [css] = useStyletron();
 
 	const dataProps: IOpenInterface = { ...props };
@@ -124,5 +124,3 @@ const CheckboxComponent = (props: EpoType & IOpenInterface) => {
 		</BaseProvider>
 	);
 };
-
-export default CheckboxComponent;

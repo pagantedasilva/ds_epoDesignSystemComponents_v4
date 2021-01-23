@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { OnChangeParams } from 'baseui/select';
 
 import { ISmartProps, ISmartState } from './types';
-import View from './view';
+import { View } from './view';
 import { FirstArgument } from '../../Utilities/types/Misc';
 import { withPermissions } from '../../Utilities/hoc/withPermissions';
 

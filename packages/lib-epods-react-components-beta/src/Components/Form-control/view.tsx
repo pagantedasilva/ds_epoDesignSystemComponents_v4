@@ -5,7 +5,7 @@ import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 import { CaptionBase, LabelBase, LabelRequiredDot, LabelRequiredDotError } from './styles';
 
-const View = (props: IDummyProps) => {
+export const View = (props: IDummyProps) => {
 	const { children, overrides, label, ...rest } = props;
 	let finalLabel = label;
 
@@ -55,5 +55,3 @@ const View = (props: IDummyProps) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

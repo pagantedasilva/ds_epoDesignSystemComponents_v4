@@ -18,5 +18,3 @@ export const JsonProp: any = {
 		name: 'successValue',
 	},
 };
-
-export default JsonProp;

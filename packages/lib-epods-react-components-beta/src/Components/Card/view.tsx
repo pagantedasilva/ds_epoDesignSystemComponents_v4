@@ -10,7 +10,7 @@ import { IDummyProps, IOpenInterface } from './types';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const View = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType & IOpenInterface) => {
 	const dataProps: IOpenInterface = { ...props };
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
@@ -150,5 +150,3 @@ const View = (props: EpoType & IOpenInterface) => {
 		</>
 	);
 };
-
-export default View;

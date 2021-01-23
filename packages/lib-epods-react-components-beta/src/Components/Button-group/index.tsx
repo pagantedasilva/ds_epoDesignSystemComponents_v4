@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ISmartProps } from './types';
-import View from './view';
+import { View } from './view';
 
 type EpoType = ISmartProps;
 

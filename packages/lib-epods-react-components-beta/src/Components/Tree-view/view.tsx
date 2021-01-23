@@ -6,7 +6,7 @@ import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { treeLabelStyles, treeIconStyles } from './styles';
 import './styles.scss';
 
-const View = (props: IDummyProps) => {
+export const View = (props: IDummyProps) => {
 	const [data, setData] = React.useState(props.data);
 	const { trayNavigation, onToggle, ...rest } = props;
 	const dataEpoAttr = trayNavigation ? 'tree-view-nav' : 'tree-view';
@@ -48,5 +48,3 @@ const View = (props: IDummyProps) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

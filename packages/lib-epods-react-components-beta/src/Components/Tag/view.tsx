@@ -13,7 +13,7 @@ import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 
 type EpoType = Omit<IDummyProps, 'color'> & withPermissionsProps;
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const { allowed, displayMode, kind = 'neutral', ...rest } = props;
 
 	const TagComponent = () => {
@@ -81,5 +81,3 @@ const View = (props: EpoType) => {
 		</>
 	);
 };
-
-export default View;

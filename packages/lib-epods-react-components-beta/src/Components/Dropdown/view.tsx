@@ -21,7 +21,7 @@ import { localeDropdown } from './i18n';
 import { tagOverrideDropdown, multiSumaryDropdown } from './overrides';
 import { StyleObject } from 'styletron-react';
 
-const View = (props: IDummyProps & IOpenInterface) => {
+export const View = (props: IDummyProps & IOpenInterface) => {
 	const { error, backspaceRemoves = false, icon = 'search', iconButton, labelKey = 'label', valueKey = 'id', positive = false } = props;
 
 	const getLabel = ({ option }: any) => {
@@ -292,5 +292,3 @@ const View = (props: IDummyProps & IOpenInterface) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

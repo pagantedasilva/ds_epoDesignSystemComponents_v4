@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import View from './view';
-import SfView from './statefulView';
+import { View } from './view';
+import { SfView } from './statefulView';
 import { withPermissions } from '../../Utilities/hoc/withPermissions';
 
 export const Checkbox = withPermissions(View);

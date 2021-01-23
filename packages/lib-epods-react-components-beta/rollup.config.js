@@ -3,8 +3,9 @@ import commonjs from '@rollup/plugin-commonjs';
 import postcss from 'rollup-plugin-postcss';
 import typescript from 'rollup-plugin-typescript2';
 import sass from 'rollup-plugin-sass';
-import copy from 'rollup-plugin-copy';
+// import copy from 'rollup-plugin-copy';
 import {barrel} from './rollup.barrel.ts'
+import {externals} from './rollup.externals.ts'
 
 const clear = require('rollup-plugin-clear');
 const distFolder = 'build';
@@ -18,6 +19,7 @@ export default {
 			sourcemap: true,
 		},
 	],
+	external: externals,
 	preserveModules: true, // Important if we want to code split
 	plugins: [
 		peerDepsExternal(),

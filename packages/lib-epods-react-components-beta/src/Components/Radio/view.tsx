@@ -8,7 +8,7 @@ import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, Radi
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType & IOpenInterface) => {
 	const { displayMode, allowed } = props;
 
 	const dataProps: IOpenInterface = { ...props };
@@ -103,5 +103,3 @@ const View = (props: EpoType & IOpenInterface) => {
 		</BaseProvider>
 	);
 };
-
-export default View;

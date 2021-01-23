@@ -3,14 +3,14 @@ import { ProgressBar as ProgressBarBW } from 'baseui/progress-bar';
 import { ThemeProvider } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { pBarCustomBar, pBarLabelStyle, pBarLabelStyleCustom, barProgressStyle } from './styles';
-import matching from './progressBarCore';
+import { matching } from './progressBarCore';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const newProps = matching(props);
 
 	const ProgressBarComponent = () => {
@@ -66,5 +66,3 @@ const View = (props: EpoType) => {
 		</>
 	);
 };
-
-export default View;

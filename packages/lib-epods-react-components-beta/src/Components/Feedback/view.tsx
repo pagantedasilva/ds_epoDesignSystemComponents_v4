@@ -22,7 +22,7 @@ import { IDummyProps } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const [css] = useStyletron();
 	let kindIcon = 'info';
 	let colorIcon = 'var(--epods--color-blue-900)';
@@ -157,5 +157,3 @@ const View = (props: EpoType) => {
 		</>
 	);
 };
-
-export default View;

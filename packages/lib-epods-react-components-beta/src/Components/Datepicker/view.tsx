@@ -13,7 +13,7 @@ import { StatefulTooltip } from '../Tooltip';
 import { datepickerLiterals } from './i18n';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const View = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType & IOpenInterface) => {
 	const [value, setValue] = React.useState(props.value);
 	const { overrides, range, ...rest } = props;
 
@@ -147,5 +147,3 @@ const View = (props: EpoType & IOpenInterface) => {
 	};
 	return props.displayMode === 1 && props.allowed === false ? null : <DatepickerComponent />;
 };
-
-export default View;

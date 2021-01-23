@@ -25,7 +25,7 @@ const containerStyle = {
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const time: number = props.text ? props.text.length * 300 : 1000;
 	const minTime = 3000;
 
@@ -136,5 +136,3 @@ const View = (props: EpoType) => {
 		</>
 	);
 };
-
-export default View;

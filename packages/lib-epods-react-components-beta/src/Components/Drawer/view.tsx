@@ -8,7 +8,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	// TODO: place it in other file
 	const createTitle = () => {
 		if (props.title) {
@@ -85,5 +85,3 @@ const View = (props: EpoType) => {
 		</>
 	);
 };
-
-export default View;

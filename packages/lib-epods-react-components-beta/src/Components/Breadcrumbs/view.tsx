@@ -14,7 +14,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const View: React.FC<EpoType> = (props: EpoType) => {
+export const View: React.FC<EpoType> = (props: EpoType) => {
 	const [newItems, updateItems] = useState<any>([]);
 
 	const onclickCollapse = () => {
@@ -116,5 +116,3 @@ const View: React.FC<EpoType> = (props: EpoType) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

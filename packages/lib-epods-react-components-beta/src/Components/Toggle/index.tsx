@@ -8,7 +8,7 @@ import {
 	IOpenInterface,
 } from './types';
 import { FirstArgument } from '../../Utilities/types/Misc';
-import View from './view';
+import { View } from './view';
 import { withPermissions } from '../../Utilities/hoc/withPermissions';
 
 export const EpoToggle = (props: ISmartProps & IOpenInterface) => {

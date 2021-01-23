@@ -20,7 +20,7 @@ import { StyleObject } from 'styletron-react';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const colorIconDefault = 'var(--epods--color-brand-blue)';
 	const colorIconActive = 'var(--epods--color-bluegrey-700)';
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
@@ -150,5 +150,3 @@ const View = (props: EpoType) => {
 		</BaseProvider>
 	);
 };
-
-export default View;

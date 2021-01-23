@@ -8,7 +8,7 @@ import { IDummyProps } from './types';
 import { DialogChildren } from './children';
 
 type EpoType = IDummyProps & withPermissionsProps;
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	const DialogComponent = () => {
 		return (
 			<BaseProvider theme={Theme}>
@@ -46,4 +46,3 @@ const View = (props: EpoType) => {
 		</>
 	);
 };
-export default View;

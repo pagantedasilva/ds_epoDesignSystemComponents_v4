@@ -19,7 +19,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 
 // TODO: Review all component conditions and boilerplate code.
 
-const View = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType & IOpenInterface) => {
 	const { allowed, displayMode, collapsed, htmlFor, ...rest } = props;
 	const [css] = useStyletron();
 
@@ -102,5 +102,3 @@ const View = (props: EpoType & IOpenInterface) => {
 
 	return <>{allowed === false && displayMode === 1 ? null : <LinkComponent />}</>;
 };
-
-export default View;

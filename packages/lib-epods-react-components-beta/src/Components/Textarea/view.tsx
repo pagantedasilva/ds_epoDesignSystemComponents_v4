@@ -11,7 +11,7 @@ import {
 	TextareaSpacing,
 } from './styles';
 
-const View = (props: IDummyProps & IOpenInterface) => {
+export const View = (props: IDummyProps & IOpenInterface) => {
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
 
@@ -74,5 +74,3 @@ const View = (props: IDummyProps & IOpenInterface) => {
 		/>
 	);
 };
-
-export default View;

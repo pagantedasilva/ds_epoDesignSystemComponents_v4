@@ -9,7 +9,7 @@ import { RadioGroupRoot } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType & IOpenInterface) => {
 	const { displayMode, allowed, disabled, onChange, value, name, items, ...rest } = props;
 
 	const dataProps: IOpenInterface = { ...props };
@@ -63,5 +63,3 @@ const View = (props: EpoType & IOpenInterface) => {
 		</BaseProvider>
 	);
 };
-
-export default View;

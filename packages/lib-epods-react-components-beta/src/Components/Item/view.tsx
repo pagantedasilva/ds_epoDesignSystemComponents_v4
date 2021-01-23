@@ -5,9 +5,8 @@ import { ThemeProvider } from 'baseui';
 
 import { IDummyProps } from './types';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
-import { Icon } from '../Icon';
 
-const View = (props: IDummyProps) => {
+export const View = (props: IDummyProps) => {
 	const { children, overrides, ...rest } = props;
 	return (
 		<ThemeProvider theme={Theme}>
@@ -17,5 +16,3 @@ const View = (props: IDummyProps) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;

@@ -8,7 +8,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-const View = (props: EpoType) => {
+export const View = (props: EpoType) => {
 	return (
 		<ThemeProvider theme={Theme}>
 			<StepBW
@@ -27,5 +27,3 @@ const View = (props: EpoType) => {
 		</ThemeProvider>
 	);
 };
-
-export default View;
