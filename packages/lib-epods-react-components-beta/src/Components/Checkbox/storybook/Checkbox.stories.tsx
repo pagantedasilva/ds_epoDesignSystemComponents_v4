@@ -1,8 +1,6 @@
 import React from 'react'
-import { Provider as StyletronProvider } from 'styletron-react';
 import { DocCheckbox as Checkbox, IPropTypes } from './CheckboxDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
-import { engine } from '../../../../.storybook/StyletronEngine';
 
 
 export default {
@@ -25,7 +23,5 @@ export default {
 }
 
 export const Info = (args: IPropTypes) => (
-    <StyletronProvider value={engine}>
         <Checkbox {...args} aria-label="Checkbox label" >Checkbox label</Checkbox>
-    </StyletronProvider>
 )

@@ -15,5 +15,3 @@ export const JsonProp: any = {
 		square: { shape: 'square' },
 	},
 };
-
-export default JsonProp;

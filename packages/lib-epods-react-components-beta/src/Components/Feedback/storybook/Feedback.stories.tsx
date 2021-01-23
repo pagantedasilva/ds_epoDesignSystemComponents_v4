@@ -6,7 +6,7 @@ import '@epo/css-framework-alpha/lib/index.min.css'
 import { engine } from '../../../../.storybook/StyletronEngine';
 
 export default {
-    title: 'Components/Basic/Feedback',
+    title: 'Components/Overlays/Feedback',
     component: Feedback,
     // argTypes: { onClick: { action: 'clicked' } }
     // argTypes: {
@@ -46,8 +46,6 @@ export default {
     }
 }
 
-export const Info = (args: IPropTypes) => (
-    <StyletronProvider value={engine}>
-        <Feedback {...args} text="Feedback" />
-    </StyletronProvider>
+export const Info = ({text = "Feedbak message", ...args}: IPropTypes) => (
+    <Feedback {...args} text={text} />
 )

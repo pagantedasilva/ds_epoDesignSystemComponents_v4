@@ -1,10 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { State, Store } from '@sambego/storybook-state';
 import { Checkbox } from '../..';
-import { engine } from '../../../../../.storybook/StyletronEngine';
 
 export default {
 	title: 'Checkbox',
@@ -20,7 +18,6 @@ const store = new Store({
 
 storiesOf('Form/Checkbox', module)
 	.add('Checkbox Custom', () => (
-		<StyletronProvider value={engine}>
 			<State store={store}>
 				{(state: any) => {
 					return (
@@ -50,5 +47,4 @@ storiesOf('Form/Checkbox', module)
 					);
 				}}
 			</State>
-		</StyletronProvider>
 	));

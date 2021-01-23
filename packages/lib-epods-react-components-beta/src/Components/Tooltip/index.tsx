@@ -2,56 +2,27 @@ import React from 'react';
 import { tooltipBaseStyle, tooltipArrow } from './styles';
 import { BaseProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/index';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { StatefulTooltip } from 'baseui/tooltip';
-import { ITooltip } from './ITooltip';
+import { StatefulTooltip as BWStatefulTooltip } from 'baseui/tooltip';
+import { ITooltipProps } from './ITooltip';
 import { Icon } from '../Icon';
 
-//export { ITooltip } from './ITooltip';
 
-export const TooltipBase: React.FC<ITooltip> = (props: ITooltip) => {
-	const { content, ...rest } = props;
-
-	const pos = props.position ? props.position : 'auto';
-
-	return (
-		<StatefulTooltip
-			showArrow
-			placement={pos}
-			content={content}
-			accessibilityType={'tooltip'}
-			{...rest}
-			overrides={{
-				Inner: {
-					style: tooltipBaseStyle,
-				},
-				Body: {},
-				Arrow: {
-					style: tooltipArrow,
-				},
-			}}
-		>
-			{props.children}
-		</StatefulTooltip>
-	);
-};
-
-export const EpoTooltip: React.FC<ITooltip> = (props: ITooltip) => {
+export const StatefulTooltip: React.FC<ITooltipProps> = (props: ITooltipProps) => {
 	const { content, ...rest } = props;
 	const pos = props.position ? props.position : 'auto';
 	const newContent = () => {
 		return (
-			<>
-				{props.iconBefore && <Icon icon={props.iconBefore} />}
-				{props.content}
-				{props.iconAfter && <Icon icon={props.iconAfter} />}
-			</>
+			<div style={{ display: 'flex' }}>
+				<span>{props.iconBefore && <Icon icon={props.iconBefore} color="white" />}</span>
+				<span>{props.content}</span>
+				<span>{props.iconAfter && <Icon icon={props.iconAfter} color="white" />}</span>
+			</div>
 		);
 	};
 
 	const TooltipComponent = () => {
 		return (
-			<StatefulTooltip
+			<BWStatefulTooltip
 				showArrow
 				placement={pos}
 				content={newContent}
@@ -67,7 +38,7 @@ export const EpoTooltip: React.FC<ITooltip> = (props: ITooltip) => {
 				}}
 			>
 				{props.children}
-			</StatefulTooltip>
+			</BWStatefulTooltip>
 		);
 	};
 
@@ -77,5 +48,3 @@ export const EpoTooltip: React.FC<ITooltip> = (props: ITooltip) => {
 		</BaseProvider>
 	);
 };
-
-export const Tooltip = EpoTooltip;

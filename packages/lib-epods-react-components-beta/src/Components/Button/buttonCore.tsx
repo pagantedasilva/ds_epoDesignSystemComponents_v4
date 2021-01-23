@@ -1,4 +1,4 @@
-import JsonProp from './JsonProp';
+import {JsonProp} from './JsonProp';
 
 export const matching = (props: any) => {
 	let newProps: any = {};

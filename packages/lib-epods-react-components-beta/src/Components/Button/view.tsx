@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo';
+import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds, ButtonText } from './styles';
 import { matching } from './buttonCore';
 import { Icon } from '../Icon';
@@ -32,6 +32,7 @@ export const View = (props: EpoType) => {
 	});
 
 	return (
+		<span style={{display: 'inline-flex'}}>
 		<BaseProvider theme={Theme}>
 			<ButtonWC
 				{...newProps}
@@ -121,5 +122,6 @@ export const View = (props: EpoType) => {
 				)}
 			</ButtonWC>
 		</BaseProvider>
+		</span>
 	);
 };

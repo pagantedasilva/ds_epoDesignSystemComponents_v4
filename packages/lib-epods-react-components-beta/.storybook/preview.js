@@ -11,13 +11,14 @@ import {
   } from '@storybook/theming';
 // import { withCssResources } from '@storybook/addon-cssresources';  
 import { DocsPage } from '@storybook/addon-docs/blocks';
-
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Client as Styletron } from 'styletron-engine-atomic';
 import addHeadWarning from './head-warning';
-
 if (process.env.NODE_ENV === 'development') {
-    addHeadWarning('development', 'Under development');
+  addHeadWarning('development', 'Under development');
 }
 
+const engine = new Styletron({ prefix: 'epo-gsb-' });
   
 export const parameters = {
     exportedParameter: 'exportedParameter',
@@ -32,7 +33,7 @@ export const parameters = {
         /* storySort: (a, b) =>
         a[1].kind === b[1].kind ? 0 : a[1].id.localeCompare(b[1].id, undefined, { numeric: true }), */
         storySort: {
-            order: ['Intro', 'Pages', ['Home', 'Login', 'Admin'], 'Components', ['Basic', 'Form', 'Navigation', 'Information', 'Overlay']]
+            order: ['Intro', 'Pages', ['Home', 'Login', 'Admin'], 'Components', 'Basics', 'Form', 'Navigation', 'Information', 'Overlay']
         }
     },
     docs: {
@@ -53,3 +54,11 @@ export const parameters = {
         fullscreen: allow the component to expand to the full width and height of the Canvas
         padded: Add extra padding around the component */
   };
+
+  export const decorators = [
+    (Story) => (
+      <StyletronProvider value={engine}>
+        <Story />
+      </StyletronProvider>
+    ),
+  ];

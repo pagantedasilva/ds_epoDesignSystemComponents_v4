@@ -1,11 +1,8 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Icon } from '../../../Icon';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { State, Store } from '@sambego/storybook-state';
 import { Checkbox } from '../..';
 import { FormControl } from '../../../Form-control';
-import { engine } from '../../../../../.storybook/StyletronEngine';
 
 export default {
 	title: 'Checkbox',
@@ -27,7 +24,6 @@ const radioHandler = (e: any) => {
 };
 
 storiesOf('Form/Checkbox', module).add('Checkbox variants horizontal', () => (
-	<StyletronProvider value={engine}>
 		<State store={store}>
 			{(state: any) => {
 				return (
@@ -106,5 +102,4 @@ storiesOf('Form/Checkbox', module).add('Checkbox variants horizontal', () => (
 				);
 			}}
 		</State>
-	</StyletronProvider>
 ));

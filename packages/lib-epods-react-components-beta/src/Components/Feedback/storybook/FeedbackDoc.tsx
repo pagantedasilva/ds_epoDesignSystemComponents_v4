@@ -1,5 +1,6 @@
 import { Feedback } from '../index';
 import React, { FC } from 'react';
+import { KIND, TYPE } from 'baseui/toast';
 
 /**
  * Feedbacks provide cues for actions and events. These fundamental components
@@ -7,13 +8,23 @@ import React, { FC } from 'react';
  */
 
 export interface IPropTypes {
-	kind?: string | any;
+	autoHideDuration?: number;
+	children?:
+	  | ((args: {dismiss: () => void}) => React.ReactNode)
+	  | React.ReactNode;
+	closeable?: boolean;
+	kind?: KIND[keyof KIND];
+	onClose?: () => any;
+	onBlur?: (e: Event) => any;
+	onFocus?: (e: Event) => any;
+	onMouseEnter?: (e: Event) => any;
+	onMouseLeave?: (e: Event) => any;
+	key?: React.Key;
 	text: string;
 	title?: string;
-	duration?: number | string;
 	autohide?: boolean;
 	link?: {
-		text?: string;
+		text: string;
 		url?: string;
 		action?: (e?: any) => void;
 	};

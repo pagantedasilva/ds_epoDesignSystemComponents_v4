@@ -1,6 +1,7 @@
 import { StandardEngine } from 'styletron-react';
+import { StatefulTooltipProps } from 'baseui/tooltip';
 
-export interface ITooltip {
+interface ITooltip {
 	engine?: StandardEngine;
 	content?: React.ReactNode | string;
 	iconBefore?: string;
@@ -9,3 +10,6 @@ export interface ITooltip {
 	children?: any;
 	name?: string;
 }
+
+
+export type ITooltipProps = ITooltip & StatefulTooltipProps;

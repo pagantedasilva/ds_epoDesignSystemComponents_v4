@@ -76,7 +76,7 @@ export const fluidBodyContentStyle = {
 export const fluidBodyStyle = {
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',
-	whiteSpace: 'nowrap',
+	whiteSpace: 'nowrap' as const,
 };
 
 export const snackbarBodyStyle = {

@@ -19,14 +19,14 @@ storiesOf('Overlays/Feedback', module).add('Feedback autohide', () => (
 			text={'Here is a clear explanation of the message props: autohide duration= 10000'}
 			kind="warning"
 			autohide
-			duration={10000}
+			autoHideDuration={10000}
 		/>
 		<br />
 		<Feedback
 			text={'Here is a clear explanation of the message props: autohide duration= 20000'}
 			kind="positive"
 			autohide
-			duration={20000}
+			autoHideDuration={20000}
 		/>
 	</StyletronProvider>
 ));

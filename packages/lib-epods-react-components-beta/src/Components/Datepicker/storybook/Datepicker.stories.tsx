@@ -1,7 +1,5 @@
 import React from 'react'
-import { Provider as StyletronProvider } from 'styletron-react';
 import { DocDatepicker as Datepicker, IPropTypes } from './DatepickerDoc'
-import { engine } from '../../../../.storybook/StyletronEngine';
 
 export default {
     title: 'Components/Form/Datepicker',
@@ -23,7 +21,5 @@ export default {
 }
 
 export const Info = (args: IPropTypes) => (
-    <StyletronProvider value={engine}>
         <Datepicker {...args}  >Datepicker label</Datepicker>
-    </StyletronProvider>
 )

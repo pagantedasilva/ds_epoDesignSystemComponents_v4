@@ -46,8 +46,6 @@ export default {
     }
 }
 
-export const Info = (args: IPropTypes) => (
-    <StyletronProvider value={engine}>
-        <Button {...args} text="Button" />
-    </StyletronProvider>
+export const Info = ({text="Button", ...args}: IPropTypes) => (
+    <Button {...args} text={text} />
 )

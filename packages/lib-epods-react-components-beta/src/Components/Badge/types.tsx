@@ -8,7 +8,7 @@ export interface IBadgeProps {
 	ariaLabel?: string;
 	ariaLabelledby?: string;
 	color?: keyof IBadgeColors;
-	children: any;
+	children?: any;
 	spacing?:
 		| 'm-0'
 		| 'm-xs'

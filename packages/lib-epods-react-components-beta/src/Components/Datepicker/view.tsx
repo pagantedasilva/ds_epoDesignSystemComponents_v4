@@ -9,7 +9,7 @@ import { IDummyProps, IOpenInterface } from './types';
 import { WeekdayHeaderStyles, DayStyles, DatepickerSpacingGlobal, DatepickerSpacingWeek, DatepickerMothSelectorOption, MonthYearSelectIconContainer } from './styles';
 import './styles.scss';
 import { Icon } from '../Icon';
-import { Tooltip } from '../Tooltip';
+import { StatefulTooltip } from '../Tooltip';
 import { datepickerLiterals } from './i18n';
 
 type EpoType = IDummyProps & withPermissionsProps;
@@ -112,20 +112,20 @@ const View = (props: EpoType & IOpenInterface) => {
 							},
 							NextButtonIcon: {
 								component: () => (
-									<Tooltip  content={datepickerLiterals.nextMonth} position="top">	
+									<StatefulTooltip  content={datepickerLiterals.nextMonth} position="top">	
 										<div>
 											<Icon icon="chevron_right" />
 										</div>
-									</Tooltip>
+									</StatefulTooltip>
 								)
 							},
 							PrevButtonIcon: {
 								component: () => (
-									<Tooltip  content={datepickerLiterals.prevMonth} position="top">
+									<StatefulTooltip  content={datepickerLiterals.prevMonth} position="top">
 										<div>
 											<Icon icon="chevron_left" />
 										</div>
-									</Tooltip>
+									</StatefulTooltip>
 								)
 							},
 							WeekdayHeader: {
