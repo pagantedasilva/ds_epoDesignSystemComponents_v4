@@ -1,7 +1,14 @@
 import { createTheme } from 'baseui';
+import React from 'react';
+import { Icon } from '../../../Components/Icon';
+import { IIconSVG } from '../../../Components/Icon/types';
 import { ColorPalette } from '../base/colorPalette';
 import * as components from './components/index';
 import { ThemeColors } from './theme-colors';
+
+export const CloseIcon = (props: IIconSVG) => {
+	return <Icon icon="close" size="24px" color={props.color}></Icon>;
+};
 
 const primitives = {
 	...ColorPalette,
@@ -348,6 +355,10 @@ const overrides = {
 		inputBorderRadius: '4px',
 		popoverBorderRadius: '0px',
 		surfaceBorderRadius: '0px',
+	},
+
+	icons: {
+		Delete: CloseIcon,
 	},
 
 	animation: {

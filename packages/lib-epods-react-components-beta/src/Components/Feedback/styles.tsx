@@ -95,9 +95,10 @@ export const snackbarLinkStyle = {
 };
 
 export const snackbarCloseStyle = {
-	color: 'var(--epods--color-grey-950)',
+	/* color: 'var(--epods--color-grey-950)',
 	fill: 'var(--epods--color-grey-950)',
 	width: '24px',
 	height: '24px',
-	marginLeft: 'var(--epods--feedback-icons-margin)',
+	marginLeft: 'var(--epods--feedback-icons-margin)', */
+	cursor: 'pointer'
 };
