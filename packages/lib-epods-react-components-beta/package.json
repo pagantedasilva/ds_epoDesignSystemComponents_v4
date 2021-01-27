@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components-next",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "private": false,
   "main": "build/index.js",
   "files": [
@@ -23,11 +23,12 @@
 		"react-transition-group": "^4.4.1"
   },
   "scripts": {
-    ":build": "rollup -c",
+    "build-prod": "rollup  --config rollup.config.js",
     "test": "jest --coverage --env=jsdom --passWithNoTests",
     "storybook": "start-storybook",
     "build-storybook": "build-storybook  -c .storybook -o .out",
-    "build-storybook-docs": "build-storybook --docs"
+    "build-storybook-docs": "build-storybook --docs",
+    "prepublishOnly": "npm run build-prod"
   },
   "eslintConfig": {
     "extends": "react-app"
