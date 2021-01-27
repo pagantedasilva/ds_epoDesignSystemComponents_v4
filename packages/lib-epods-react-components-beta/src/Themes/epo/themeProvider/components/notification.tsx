@@ -1,12 +1,19 @@
-export const Notifications = {
-	notificationPrimaryBackground: '#F6F6F6',
-	notificationPrimaryText: '#757575',
-	notificationInfoBackground: '#EEF3FE',
-	notificationInfoText: '#1E54B7',
-	notificationPositiveBackground: '#F0F9F4',
-	notificationPositiveText: '#368759',
-	notificationWarningBackground: '#FEF3EF',
-	notificationWarningText: '#B45427',
-	notificationNegativeBackground: '#FDF0EF',
-	notificationNegativeText: '#AE372A',
+import { ThemeColors } from '../theme-colors';
+
+export const CustomNotification = {
+	notificationInfoBackground: 'var(--epods--color-blue-50)',
+	notificationInfoText: ThemeColors.black,
+	notificationPositiveBackground: 'var(--epods--color-lightgreen-50)',
+	notificationPositiveText: ThemeColors.black,
+	notificationWarningBackground: 'var(--epods--color-amber-50)',
+	notificationWarningText: ThemeColors.black,
+	notificationNegativeBackground: 'var(--epods--color-deeporange-50)',
+	notificationNegativeText: ThemeColors.black,
+	borderColorInfo: 'var(--epods--color-blue-700)',
+	borderColorNegative: 'var(--epods--color-deeporange-700)',
+	borderColorWarning: 'var(--epods--color-amber-700)',
+	borderColorPositive: 'var(--epods--color-lightgreen-700)',
+	notificationBodyPaddingTopBottom: 'var(--epods--notification-body-padding-topBottom)',
+	notificationBodyPaddingRight: 'var(--epods--notification-body-padding-right)',
+	notificationBodyPaddingLeft: 'var(--epods--notification-body-padding-left)',
 };

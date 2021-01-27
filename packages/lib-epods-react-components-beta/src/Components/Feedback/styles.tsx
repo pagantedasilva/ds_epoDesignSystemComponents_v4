@@ -101,3 +101,7 @@ export const snackbarCloseStyle = {
 	height: '24px',
 	marginLeft: 'var(--epods--feedback-icons-margin)',
 };
+
+export const feedbackCloseStyle = {
+	cursor: 'pointer',
+};
