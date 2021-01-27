@@ -1,6 +1,6 @@
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds, ButtonText } from './styles';
 
-export const overrides = (props: any, newProps: any, dataProps: any, dataAria: any, childrenText: any) => {
+export const overrides = (props: any, newProps: any, dataProps: any, dataAria: any, childrenText: any, ariaChecked: any) => {
     return {
 					
         BaseButton: {
@@ -25,7 +25,7 @@ export const overrides = (props: any, newProps: any, dataProps: any, dataAria: a
                 tabIndex: props.tabIndex,					
                 ...dataProps,
                 ...dataAria,
-                'aria-checked': props.isSelected ? 'true' : 'false'
+                ...ariaChecked
             },
         },
         LoadingSpinner: {

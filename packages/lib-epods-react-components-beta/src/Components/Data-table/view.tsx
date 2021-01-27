@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { DataTable } from 'primereact/datatable';
-import 'primeicons/primeicons.css';
+import 'primeicons/primeicons.css'; // TODO: remove
 import './styles.scss';
 import './styles-theme.scss';
 import './styles-custom.scss';

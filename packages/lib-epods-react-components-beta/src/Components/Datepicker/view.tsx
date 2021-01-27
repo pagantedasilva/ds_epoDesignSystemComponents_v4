@@ -10,7 +10,7 @@ import { overrides as customOverrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType & IOpenInterface) => {
-	const [value, setValue] = React.useState(props.value);
+	// const [value, setValue] = React.useState(props.value);
 	const { overrides, range, ...rest } = props;
 
 	const dataProps: IOpenInterface = { ...props };
@@ -28,7 +28,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 	});
 
 	const DatepickerComponent = () => {
-		props.onChange && props.onChange({ date: value });
+		// props.onChange && props.onChange({ date: value });
 		return (
 			<BaseProvider theme={Theme}>
 				<div className={props.spacing}>
@@ -45,8 +45,6 @@ export const View = (props: EpoType & IOpenInterface) => {
 									: '99.99.9999'
 						}
 						range={range}
-						value={value}
-						onChange={props.onChange || (({ date }) => setValue(Array.isArray(date) ? date : [date]))}
 						overrides={customOverrides(props, dataProps, dataAria, range)}
 					/>
 				</div>

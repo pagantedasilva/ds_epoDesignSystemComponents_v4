@@ -15,9 +15,7 @@ export const View = (props: EpoType) => {
 	const [isHover, setHover] = useState<boolean | null>(null);
 	const tooltipProps = { ...props, ...{ tabIndex: 0 } };
 	const newProps = matching(tooltipProps);
-
 	const childrenText = ChildrenUtils.onlyText(props.children);
-
 	const dataProps: IOpenInterface = { ...props };
 	const dataAria: IOpenInterface = { ...props };
 
@@ -26,11 +24,20 @@ export const View = (props: EpoType) => {
 			delete dataProps[key];
 		}
 	});
+
 	Object.keys(dataAria).map(function(key, _index) {
 		if (!key.startsWith('aria-')) {
 			delete dataAria[key];
 		}
 	});
+
+	const ariaChecked = props.isSelected
+		? props.role == 'radio' || props.role == 'checkbox'
+			? { 'aria-checked': 'true' }
+			: {}
+		: props.role == 'radio' || props.role == 'checkbox'
+		? { 'aria-checked': 'false' }
+		: {};
 
 	return (
 		<span style={{display: 'inline-flex'}}>
@@ -39,7 +46,7 @@ export const View = (props: EpoType) => {
 				{...newProps}
 				onMouseEnter={() => setHover(true)}
 				onMouseLeave={() => setHover(false)}
-				overrides={overrides(props, newProps, dataProps, dataAria, childrenText)}
+				overrides={overrides(props, newProps, dataProps, dataAria, childrenText, ariaChecked)}
 			>
 				{props.iconBefore != undefined && (
 					<Icon

@@ -1,7 +1,9 @@
+import React from 'react';
 import {
 	snackbarBaseStyle,
 	snackbarCloseStyle
 } from './styles';
+import { Delete } from 'baseui/icon';
 
 export const overrides = (props: any) => {
     return {
@@ -16,7 +18,11 @@ export const overrides = (props: any) => {
             },
         },
         CloseIcon: {
-            style: snackbarCloseStyle,
+            component: ({ onClick }: any) => (
+                <span style={snackbarCloseStyle} role="button" onClick={onClick}>
+                    <Delete color="var(--epods--color-grey-950)" />
+                </span>
+            ),
         },
         InnerContainer: {
             style: () => {
