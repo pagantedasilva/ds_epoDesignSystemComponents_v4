@@ -1,4 +1,4 @@
-import { stepStyle, stepTitleStyle, stepCurrentStyle } from '../progress-steps/styles';
+import { stepStyle, stepTitleStyle, stepCurrentStyle } from '../Progress-steps/styles';
 
 export const overrides = (props: any) => {
     return {
