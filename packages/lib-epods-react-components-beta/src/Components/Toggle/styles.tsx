@@ -58,6 +58,13 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 				border: '0px solid',
 				backgroundColor: $theme.toggle.toggleTrackErrorChecked,
 			};
+
+			if ($isHovered) {
+				result = {
+					...result,
+					backgroundColor: $theme.toggle.toggleTrackErrorCheckedHover,
+				};
+			}
 		}
 	}
 

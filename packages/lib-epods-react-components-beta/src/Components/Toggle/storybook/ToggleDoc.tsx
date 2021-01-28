@@ -9,78 +9,86 @@ If you need to switch between 2 different options (i.e.; grid display or list  d
  */
 export interface IPropTypes {
 	/**
+	 * Aria-label attribute
+	 */
+	ariaLabel?: string;
+	/**
+	 * Aria-labelled-by attribute
+	 */
+	ariaLabelledBy?: string;
+	/**
 	 * If true the component will be focused on the first mount.
 	 */
-	autoFocus: boolean;
+	autoFocus?: boolean;
 	/**
 	 * Renders component in checked state.
 	 */
-	checked: boolean;
+	checked?: boolean;
 	/**
 	 * The React Nodes displayed next to the checkbox.
 	 */
-	children: ReactNode;
+	children?: ReactNode;
 	/**
 	 * Renders component in disabled state.
 	 */
-	disabled: boolean;
+	disabled?: boolean;
 	/**
 	 * Renders component in error state.
 	 */
-	error: boolean;
+	error?: boolean;
+	/**
+	 * Id attribute
+	 */
+	id?: string;
 	/**
 	 * A ref to access an input element.
 	 */
-	inputRef: any; // TODO: make tests with that
-	/**
-	 * Indicates indeterminate state for the checkmark. Checked property is ignored.
-	 */
-	isIndeterminate: boolean;
+	inputRef?: any;
 	/**
 	 * Determines how to position the label relative to the checkbox.
+	 * @default left
 	 */
-	labelPlacement: 'left' | 'right';
+	labelPlacement?: 'left' | 'right';
 	/**
 	 * Name attribute.
 	 */
-	name: string;
+	name?: string;
 	/**
 	 * Called the onBlur event triggers.
 	 */
-	onBlur: (e?: Event) => void;
+	onBlur?: (e?: any) => void;
 	/**
 	 * Called when checkbox value is changed.
 	 */
-	onChange: (e?: Event) => void;
+	onChange?: (e?: any) => void; //TODO: review event types and remove "any"
 	/**
 	 * Called the onFocus event triggers.
 	 */
-	onFocus: (e?: Event) => void;
+	onFocus?: (e?: any) => void;
 	/**
 	 * Called when mouseDown triggers.
 	 */
-	onMouseDown: (e?: Event) => void;
+	onMouseDown?: (e?: any) => void;
 	/**
 	 * Called when mouseEnter triggers.
 	 */
-	onMouseEnter: (e?: Event) => void;
+	onMouseEnter?: (e?: any) => void;
 	/**
 	 * Called when mouseLeave triggers.
 	 */
-	onMouseLeave: (e?: Event) => void;
+	onMouseLeave?: (e?: any) => void;
 	/**
 	 * Renders component in required state.
 	 */
-	required: boolean;
+	required?: boolean;
 	/**
 	 * Title attribute.
 	 */
-	title: string;
+	title?: string;
 	/**
 	 * Add space to the component
 	 */
-	spacing?: SpacingProp;
-	ariaLabel: string;
+	spacing?: any; //TODO: review the SpacingProp interface and typing
 }
 
 export const ToggleDoc: FC<IPropTypes> = props => {

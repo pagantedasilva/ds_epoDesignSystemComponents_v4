@@ -1,6 +1,5 @@
 import React from 'react';
-import { Toggle } from '..';
-import { IPropTypes } from './ToggleDoc';
+import { ToggleDoc as Toggle, IPropTypes } from './ToggleDoc';
 
 export default {
 	title: 'Components/Form/Toggle',
@@ -16,24 +15,16 @@ export default {
 };
 
 export const Default = (args: IPropTypes) => {
-	const [checked, setChecked] = React.useState(true);
 	return (
-		<Toggle {...args} checked={checked} onChange={e => setChecked(e.target.checked)}>
+		<Toggle spacing="" {...args}>
 			Toggle label
 		</Toggle>
 	);
 };
 
 export const Error = (args: IPropTypes) => {
-	const [checked, setChecked] = React.useState(true);
 	return (
-		<Toggle
-			error
-			{...args}
-			aria-label="Toggle label"
-			checked={checked}
-			onChange={e => setChecked(e.target.checked)}
-		>
+		<Toggle error {...args} aria-label="Toggle label">
 			Toggle label
 		</Toggle>
 	);
@@ -49,5 +40,14 @@ export const Disabled = (args: IPropTypes) => {
 				Toggle label
 			</Toggle>
 		</>
+	);
+};
+
+export const Playground = (args: IPropTypes) => {
+	const [checked, setChecked] = React.useState(false);
+	return (
+		<Toggle checked={checked} onChange={e => setChecked(e.target.checked)} {...args}>
+			Toggle label
+		</Toggle>
 	);
 };

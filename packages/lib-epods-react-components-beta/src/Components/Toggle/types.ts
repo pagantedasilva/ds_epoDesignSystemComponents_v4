@@ -2,10 +2,6 @@ import { CheckboxProps } from 'baseui/checkbox';
 import { StandardEngine } from 'styletron-react';
 import { SpacingProp } from '../../Utilities/types/SharedProps';
 
-// export interface IOpenInterface {
-// 	[index: string]: any;
-// }
-
 export interface ISmartState {}
 
 // Dummy and Smart shared props
@@ -15,7 +11,6 @@ export interface ISharedOwnProps {
 	id?: string;
 	ariaLabel?: string;
 	ariaLabelledBy?: string;
-	spacing?: SpacingProp;
 }
 
 type ISharedExternalProps = CheckboxProps; // External libraries props shared between smart and dummy

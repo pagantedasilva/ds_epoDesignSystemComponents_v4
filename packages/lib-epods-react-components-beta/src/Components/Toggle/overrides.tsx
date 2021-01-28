@@ -1,13 +1,15 @@
 import { ToggleTrackBaseStyles, ToggleBaseStyles, ToggleTrack, ToggleCircleStyles } from './styles';
-import { ISharedOwnProps } from './types';
+import { IDummyProps } from './types';
 
-export const overrides = (props: ISharedOwnProps) => {
+export const overrides = (props: IDummyProps) => {
 	return {
 		Root: {
 			style: ToggleBaseStyles,
 			props: {
 				'data-epo': 'epo-toggle',
 				className: props.spacing,
+				id: props.id,
+				name: props.name,
 			},
 		},
 		Toggle: {
