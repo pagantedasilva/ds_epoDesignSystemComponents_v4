@@ -4,29 +4,22 @@ import { ToastProps } from 'baseui/toast';
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	engine?: StandardEngine;
-	kind?: 'info' | 'warning' | 'negative' | 'positive' | 'neutral';
-	// position?: string;
+	kind?: 'positive' | 'negative' | 'warning' | 'info' | undefined;
 	autohide?: boolean;
 	duration?: number | string;
 	children?: any;
 	name?: string;
-	text?: string;
+	text: string;
+	externalLink?: {
+		text: string;
+		action?: (e?: any) => void;
+	};
 	link?: {
-		text?: string;
+		text: string;
 		url?: string;
 		action?: (e?: any) => void;
 	};
 	spacing?:
-		| 'space-stack-xs'
-		| 'space-stack-s'
-		| 'space-stack-m'
-		| 'space-stack-l'
-		| 'space-stack-xl'
-		| 'space-inline-xs'
-		| 'space-inline-s'
-		| 'space-inline-m'
-		| 'space-inline-l'
-		| 'space-inline-xl'
 		| 'm-0'
 		| 'm-xs'
 		| 'm-s'

@@ -1,35 +1,43 @@
-import React from 'react';
-import {
-	snackbarBaseStyle,
-	snackbarCloseStyle
-} from './styles';
 import { Delete } from 'baseui/icon';
+import React from 'react';
+import { feedbackCloseStyle, snackbarBaseStyle, snackbarCloseStyle } from './styles';
 
 export const overrides = (props: any) => {
-    return {
-        Body: {
-            style: ({ $theme }: any) => {
-                return {
-                    ...snackbarBaseStyle(props.kind, $theme),
-                };
-            },
-            props: {
-                'data-epo': 'epo-feedback',
-            },
-        },
-        CloseIcon: {
-            component: ({ onClick }: any) => (
-                <span style={snackbarCloseStyle} role="button" onClick={onClick}>
-                    <Delete color="var(--epods--color-grey-950)" />
-                </span>
-            ),
-        },
-        InnerContainer: {
-            style: () => {
-                return {
-                    overflow: 'hidden',
-                };
-            },
-        },
-    }
-}
+	return {
+		Body: {
+			style: ({ $theme }: any) => {
+				return {
+					...snackbarBaseStyle(props.kind, $theme),
+				};
+			},
+			props: {
+				'data-epo': 'epo-feedback',
+			},
+		},
+		CloseIcon: {
+			style: snackbarCloseStyle,
+			component: ({ onClick }: any) => {
+				const onKeyPress = (e: any) => {
+					const enterOrSpace =
+						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+					if (enterOrSpace) {
+						e.preventDefault();
+						onClick(e);
+					}
+				};
+				return (
+					<div style={feedbackCloseStyle} role="button" tabIndex={0} onClick={onClick} onKeyPress={onKeyPress} aria-label="Close icon">
+						<Delete color="var(--epods--color-grey-950)" />
+					</div>
+				);
+			},
+		},
+		InnerContainer: {
+			style: () => {
+				return {
+					overflow: 'hidden',
+				};
+			},
+		},
+	};
+};
