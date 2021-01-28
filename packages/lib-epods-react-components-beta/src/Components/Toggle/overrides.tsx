@@ -2,13 +2,13 @@ import {
 	ToggleTrackBaseStyles,
 	ToggleBaseStyles,
 	ToggleTrackChecked,
-	ToggleTrackUnChecked,
-	ToggleTrackHovered,
-	ToggleTrackCheckedHovered,
+	ToggleTrack,
+	ToggleTrackHover,
+	ToggleTrackCheckedHover,
 	ToggleCircleStyles,
-	ToggleTrackErrorUnchecked,
+	ToggleTrackError,
 	ToggleTrackErrorChecked,
-	toggleTrackErrorUncheckedHover,
+	ToggleTrackErrorHover,
 	ToggleTrackDisabled,
 	ToggleTrackDisabledChecked,
 } from './styles';
@@ -32,25 +32,29 @@ export const overrides = (props: ISharedOwnProps) => {
 				let toggleProps = {};
 				if ($error && $checked) {
 					toggleProps = ToggleTrackErrorChecked($theme);
+				} else if ($disabled && $checked && $isHovered) {
+					toggleProps = ToggleTrackDisabledChecked($theme);
 				} else if ($checked && $isHovered) {
-					toggleProps = ToggleTrackCheckedHovered($theme);
+					toggleProps = ToggleTrackCheckedHover($theme);
+				} else if ($disabled && $checked) {
+					toggleProps = ToggleTrackDisabledChecked($theme);
+				} else if ($disabled && $isHovered) {
+					toggleProps = ToggleTrackDisabled($theme);
 				} else if ($checked) {
 					toggleProps = ToggleTrackChecked($theme);
 				} else if ($error && $isHovered) {
 					toggleProps = {
-						...toggleTrackErrorUncheckedHover($theme),
-						...ToggleTrackErrorUnchecked($theme),
+						...ToggleTrackErrorHover($theme),
+						...ToggleTrackError($theme),
 					};
 				} else if ($isHovered) {
-					toggleProps = ToggleTrackHovered($theme);
+					toggleProps = ToggleTrackHover($theme);
 				} else if ($error) {
-					toggleProps = ToggleTrackErrorUnchecked($theme);
+					toggleProps = ToggleTrackError($theme);
 				} else if ($disabled) {
 					toggleProps = ToggleTrackDisabled($theme);
-				} else if ($disabled && $checked) {
-					toggleProps = ToggleTrackDisabledChecked($theme);
 				} else {
-					toggleProps = ToggleTrackUnChecked($theme);
+					toggleProps = ToggleTrack($theme);
 				}
 				return { ...toggleProps, ...ToggleTrackBaseStyles };
 			},

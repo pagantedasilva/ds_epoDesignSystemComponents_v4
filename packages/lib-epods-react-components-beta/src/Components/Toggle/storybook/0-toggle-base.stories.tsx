@@ -8,9 +8,5 @@ export default {
 
 storiesOf('Form/Toggle', module).add('Toggle base', () => {
 	const [checked, setChecked] = React.useState(true);
-	return (
-		<Toggle checked={checked} onChange={e => setChecked(e.target.checked)}>
-			label
-		</Toggle>
-	);
+	return <Toggle ariaLabel="toggle" checked={checked} onChange={e => setChecked(e.target.checked)}></Toggle>;
 });

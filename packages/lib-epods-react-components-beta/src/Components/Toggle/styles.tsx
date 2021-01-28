@@ -1,3 +1,4 @@
+// Toggle base styles
 export const ToggleBaseStyles = {
 	alignItems: 'center',
 	display: 'inline-flex',
@@ -21,45 +22,45 @@ export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any
 };
 
 // Toggle track default styles
+export const ToggleTrack = ($theme: any) => {
+	return { backgroundColor: $theme.colors.toggleTrackFill };
+};
+
+export const ToggleTrackHover = ($theme: any) => {
+	return {
+		backgroundColor: $theme.toggle.toggleTrackHover,
+	};
+};
+
 export const ToggleTrackChecked = ($theme: any) => {
 	return {
 		backgroundColor: $theme.colors.primary,
 	};
 };
 
-export const ToggleTrackUnChecked = ($theme: any) => {
-	return { backgroundColor: $theme.colors.toggleTrackFill };
-};
-
-export const ToggleTrackHovered = ($theme: any) => {
-	return {
-		backgroundColor: $theme.toggle.toggleTrackHover,
-	};
-};
-
-export const ToggleTrackCheckedHovered = ($theme: any) => {
+export const ToggleTrackCheckedHover = ($theme: any) => {
 	return {
 		backgroundColor: $theme.toggle.toggleTrackCheckedHover,
 	};
 };
 
 // Toggle track error styles
-export const ToggleTrackErrorChecked = ($theme: any) => {
-	return {
-		backgroundColor: $theme.toggle.toggleTrackError,
-	};
-};
-
-export const ToggleTrackErrorUnchecked = ($theme: any) => {
+export const ToggleTrackError = ($theme: any) => {
 	return {
 		border: '1px solid',
 		borderColor: $theme.toggle.toggleTrackErrorBorder,
 	};
 };
 
-export const toggleTrackErrorUncheckedHover = ($theme: any) => {
+export const ToggleTrackErrorHover = ($theme: any) => {
 	return {
 		backgroundColor: $theme.toggle.toggleTrackErrorUncheckedHover,
+	};
+};
+
+export const ToggleTrackErrorChecked = ($theme: any) => {
+	return {
+		backgroundColor: $theme.toggle.toggleTrackError,
 	};
 };
 
@@ -72,6 +73,6 @@ export const ToggleTrackDisabled = ($theme: any) => {
 
 export const ToggleTrackDisabledChecked = ($theme: any) => {
 	return {
-		backgroundColor: $theme.toggle.ToggleTrackDisabledChecked,
+		backgroundColor: $theme.toggle.toggleTrackDisabledChecked,
 	};
 };
