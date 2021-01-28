@@ -15,11 +15,7 @@ export default {
 };
 
 export const Default = (args: IPropTypes) => {
-	return (
-		<Toggle spacing="" {...args}>
-			Toggle label
-		</Toggle>
-	);
+	return <Toggle {...args}>Toggle label</Toggle>;
 };
 
 export const Error = (args: IPropTypes) => {
