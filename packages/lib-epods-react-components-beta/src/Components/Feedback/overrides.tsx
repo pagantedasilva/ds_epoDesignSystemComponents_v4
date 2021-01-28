@@ -26,7 +26,7 @@ export const overrides = (props: any) => {
 					}
 				};
 				return (
-					<div style={feedbackCloseStyle} role="button" tabIndex={0} onClick={onClick} onKeyPress={onKeyPress}>
+					<div style={feedbackCloseStyle} role="button" tabIndex={0} onClick={onClick} onKeyPress={onKeyPress} aria-label="Close icon">
 						<Delete color="var(--epods--color-grey-950)" />
 					</div>
 				);

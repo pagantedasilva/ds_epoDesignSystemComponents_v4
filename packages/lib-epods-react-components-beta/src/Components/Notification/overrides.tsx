@@ -25,7 +25,7 @@ export const overrides = (kindNotification: any) => {
 					}
 				};
 				return (
-					<div style={notificationCloseStyle} role="button" tabIndex={0} onClick={onClick} onKeyPress={onKeyPress}>
+					<div style={notificationCloseStyle} role="button" tabIndex={0} onClick={onClick} onKeyPress={onKeyPress} aria-label="Close icon">
 						<Delete color="var(--epods--color-grey-950)" />
 					</div>
 				);
