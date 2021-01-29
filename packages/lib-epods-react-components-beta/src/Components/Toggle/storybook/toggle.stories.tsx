@@ -20,7 +20,7 @@ export const Default = (args: IPropTypes) => {
 
 export const Error = (args: IPropTypes) => {
 	return (
-		<Toggle error {...args} aria-label="Toggle label">
+		<Toggle error {...args}>
 			Toggle label
 		</Toggle>
 	);
@@ -29,10 +29,10 @@ export const Error = (args: IPropTypes) => {
 export const Disabled = (args: IPropTypes) => {
 	return (
 		<>
-			<Toggle {...args} aria-label="Toggle label" disabled>
+			<Toggle {...args} disabled>
 				Toggle label
 			</Toggle>
-			<Toggle {...args} checked aria-label="Toggle label" disabled>
+			<Toggle {...args} checked disabled>
 				Toggle label
 			</Toggle>
 		</>
