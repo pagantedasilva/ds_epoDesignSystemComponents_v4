@@ -1,81 +1,67 @@
-export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'positive' | undefined) => {
+export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'positive' | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
-			color: '#7d8289',
-			backgroundColor: '#efefef',
+			backgroundColor: $theme.notification.notificationPositiveBackground,
+			borderColor: $theme.notification.borderColorPositive,
+			color: $theme.notificationPositiveText,
 		};
 	} else if (kind === 'warning') {
 		return {
-			color: 'var(--epods--color-icon-warning)',
+			backgroundColor: $theme.notification.notificationWarningBackground,
+			borderColor: $theme.notification.borderColorWarning,
+			color: $theme.notificationWarningText,
 		};
 	} else if (kind === 'negative') {
 		return {
-			color: 'var(--epods--color-icon-error)',
+			backgroundColor: $theme.notification.notificationNegativeBackground,
+			borderColor: $theme.notification.borderColorNegative,
+			color: $theme.notificationNegativeText,
 		};
 	} else {
 		return {
-			color: 'var(--epods--color-icon-info)',
+			backgroundColor: $theme.notification.notificationInfoBackground,
+			borderColor: $theme.notification.borderColorInfo,
+			color: $theme.notificationInfoText,
 		};
 	}
 };
 
-export const notificationBaseStyle = (kind: 'info' | 'warning' | 'negative' | 'positive' | undefined) => {
+export const notificationBaseStyle = (kind: 'info' | 'warning' | 'negative' | 'positive' | undefined, $theme: any) => {
 	return {
-		// color: 'var(--epods--color-progress-steps)',
-		fontFamily: 'var(--epods--font-secondary)',
-		fontSize: 'var(--epods--font-size-p)',
-		fontWeight: 'normal' as 'normal',
-		fontStretch: 'normal',
-		fontStyle: 'normal',
-		lineHeight: 'var(--epods--line-height-p)',
-		letterSpacing: 'normal',
-		boxShadow: 'none',
-		display: 'flex',
-		alignItems: 'start',
-		border: '1px solid #c8c8c8',
-		width: '100%',
-		maxWidth: '450px',
-		...notificationColor(kind),
+		width: 'var(--epods--property-fit-content)',
+		maxWidth: '100%',
+		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontSize: 'var(--epods--feedback-text-font-size)',
+		lineHeight: 'var(--epods--feedback-staticText-line-height)',
+		border: '1px solid',
+		borderRadius: 'var(--epods--space-inset-xs)',
+		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
+		paddingTop: $theme.notification.notificationBodyPaddingTopBottom,
+		paddingBottom: $theme.notification.notificationBodyPaddingTopBottom,
+		paddingLeft: $theme.notification.notificationBodyPaddingLeft,
+		paddingRight: $theme.notification.notificationBodyPaddingRight,
+		...notificationColor(kind, $theme),
 	};
 };
 
-export const notificationIconHeaderStyle = {
-	flexDirection: 'row' as 'row',
-	justifyContent: 'var(--epods--property-justify-content-space-between)',
-	marginLeft: '0',
-	marginRight: 'var(--epods--space-inset-m)',
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '0px',
-	paddingRight: '0px',
-};
-
-export const notificationBodyStyle = {
-	display: 'var(--epods--property-flex)',
-	flexDirection: 'row' as 'row',
-	justifyContent: 'var(--epods--property-justify-content-space-between)',
-};
-
 export const notificationTextStyle = {
-	flexDirection: 'row' as 'row',
-	justifyContent: 'var(--epods--property-justify-content-space-between)',
-	color: 'var(--epods--color-text-snackbar)',
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '0px',
-	paddingRight: '0px',
+	color: 'var(--epods--color-grey-950)',
+};
+
+export const notificationActionStyle = {
+	marginTop: 'var(--epods--notification-action-margin-top)',
+};
+
+export const notificationExternalLinkStyle = {
+	marginRight: 'var(--epods--notification-action-margin-between)',
 };
 
 export const notificationCloseStyle = {
-	color: 'var(--epods--color-drawer)',
-	width: 'var(--epods--space-inset-l)',
-	height: 'var(--epods--line-height-40)',
-	marginTop: 'var(--epods--space-inset-s)',
-	marginBottom: 'var(--epods--space-inset-s)',
-	marginLeft: 'var(--epods--space-inset-s)',
-	marginRight: 'var(--epods--space-inset-xs)',
-	paddingTop: '0px',
-	paddingBottom: '0px',
-	paddingLeft: '0px',
-	paddingRight: '0px',
+	color: 'var(--epods--color-grey-950)',
+	fill: 'var(--epods--color-grey-950)',
+	width: '24px',
+	height: '24px',
+	alignSelf: 'flex-start',
+	marginLeft: 'var(--epods--notification-close-margin-left)',
+	cursor: 'pointer',
 };

@@ -1,4 +1,4 @@
-import { createTheme } from 'baseui';
+import { createTheme, useStyletron } from 'baseui';
 import React from 'react';
 import { Icon } from '../../../Components/Icon';
 import { IIconSVG } from '../../../Components/Icon/types';
@@ -7,7 +7,7 @@ import * as components from './components/index';
 import { ThemeColors } from './theme-colors';
 
 export const CloseIcon = (props: IIconSVG) => {
-	return <Icon icon="close" size="24px" color={props.color}></Icon>;
+	return <Icon icon="close" size="24px" color={props.color} for="clean"></Icon>;
 };
 
 const primitives = {
@@ -356,11 +356,9 @@ const overrides = {
 		popoverBorderRadius: '0px',
 		surfaceBorderRadius: '0px',
 	},
-
 	icons: {
 		Delete: CloseIcon,
 	},
-
 	animation: {
 		timing100: '0.25s',
 		timing400: '0.4s',
@@ -412,5 +410,8 @@ export const Theme: any = {
 	},
 	feedback: {
 		...components.CustomFeedback,
+	},
+	notification: {
+		...components.CustomNotification,
 	},
 };

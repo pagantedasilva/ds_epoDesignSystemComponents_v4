@@ -1,0 +1,16 @@
+import React from 'react';
+import { storiesOf } from '@storybook/react';
+import { Notification } from '../..';
+
+export default {
+	title: 'Notification',
+};
+
+const msg = 'User communication coming from the system or from another user, i.e: inbox message';
+
+storiesOf('Overlays/Notification', module).add('Notification no actions', () => (
+	<Notification
+		kind="info"
+		text={msg}
+	/>
+));
