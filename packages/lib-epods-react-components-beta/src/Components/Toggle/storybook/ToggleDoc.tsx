@@ -1,6 +1,5 @@
 import React, { FC, ReactNode } from 'react';
 import { Toggle } from '../index';
-import { SpacingProp } from '../../../Utilities/types/SharedProps';
 
 /**
  * Toggle allows users to make a choice between two states. 
@@ -10,6 +9,7 @@ If you need to switch between 2 different options (i.e.; grid display or list  d
 export interface IPropTypes {
 	/**
 	 * Aria-label attribute
+	 * @default 'toggle'
 	 */
 	ariaLabel?: string;
 	/**
