@@ -1,18 +1,19 @@
 import { ThemeColors } from '../theme-colors';
+import { ColorPalette } from '../../base/colorPalette';
 
 export const CustomNotification = {
-	notificationInfoBackground: 'var(--epods--color-blue-50)',
+	notificationInfoBackground: ColorPalette.blue50,
 	notificationInfoText: ThemeColors.black,
-	notificationPositiveBackground: 'var(--epods--color-lightgreen-50)',
+	notificationPositiveBackground: ColorPalette.lightGreen50,
 	notificationPositiveText: ThemeColors.black,
-	notificationWarningBackground: 'var(--epods--color-amber-50)',
+	notificationWarningBackground: ColorPalette.amber50,
 	notificationWarningText: ThemeColors.black,
-	notificationNegativeBackground: 'var(--epods--color-deeporange-50)',
+	notificationNegativeBackground: ColorPalette.deepOrange50,
 	notificationNegativeText: ThemeColors.black,
-	borderColorInfo: 'var(--epods--color-blue-700)',
-	borderColorNegative: 'var(--epods--color-deeporange-700)',
-	borderColorWarning: 'var(--epods--color-amber-700)',
-	borderColorPositive: 'var(--epods--color-lightgreen-700)',
+	borderColorInfo: ColorPalette.blue700,
+	borderColorNegative: ColorPalette.deepOrange700,
+	borderColorWarning: ColorPalette.amber700,
+	borderColorPositive: ColorPalette.lightGreen700,
 	notificationBodyPaddingTopBottom: 'var(--epods--notification-body-padding-topBottom)',
 	notificationBodyPaddingRight: 'var(--epods--notification-body-padding-right)',
 	notificationBodyPaddingLeft: 'var(--epods--notification-body-padding-left)',
