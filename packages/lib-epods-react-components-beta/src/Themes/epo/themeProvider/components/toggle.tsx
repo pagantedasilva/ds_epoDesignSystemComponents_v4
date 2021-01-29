@@ -16,7 +16,8 @@ export const CustomToggle = {
 	toggleTrackError: ColorPalette.deepOrange700,
 	toggleTrackErrorHover: ColorPalette.grey500,
 	toggleTrackErrorBorder: ColorPalette.deepOrange700,
-	toggleTrackErrorChecked: ColorPalette.deepOrange600,
+	toggleTrackErrorChecked: ColorPalette.deepOrange700,
+	toggleTrackErrorCheckedHover: ColorPalette.deepOrange600,
 	toggleTrackDisabledChecked: ColorPalette.blue100,
 	toggleCircleBackground: ThemeColors.white,
 };

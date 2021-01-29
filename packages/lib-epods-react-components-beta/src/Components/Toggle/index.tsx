@@ -1,10 +1,7 @@
 import React from 'react';
-import { ISmartProps } from './types';
 import { View } from './view';
-import { withPermissions } from '../../Utilities/hoc/withPermissions';
+import { IDummyProps } from './types';
 
-export const EpoToggle = (props: ISmartProps) => {
+export const Toggle = (props: IDummyProps) => {
 	return <View ariaLabel="toggle" {...props} />;
 };
-
-export const Toggle = withPermissions(EpoToggle);
