@@ -102,3 +102,7 @@ export const snackbarCloseStyle = {
 	marginLeft: 'var(--epods--feedback-icons-margin)', */
 	cursor: 'pointer'
 };
+
+export const feedbackCloseStyle = {
+	cursor: 'pointer',
+};
