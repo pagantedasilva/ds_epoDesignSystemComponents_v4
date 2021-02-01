@@ -26,13 +26,14 @@ const overrides = {
 		...ThemeColors,
 		// Components
 		...components.Buttons,
-		...components.Toggle,
 		...components.Input,
 		...components.Calendar,
 		...components.Tab,
 		...components.Link,
 		...components.Input,
 		...components.Feedback,
+		...components.Checkbox,
+		...components.Toggle,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -51,7 +52,7 @@ const overrides = {
 
 		border: 'var(--epods--border-color)',
 		borderAlt: '#AFAFAF',
-		borderFocus: 'var(--epods--color-focus)',
+		borderFocus: 'green',
 		borderError: '#D44333',
 
 		// Combobox
@@ -380,9 +381,6 @@ const baseTheme = createTheme(primitives, overrides);
 export const Theme: any = {
 	...baseTheme,
 	//Add here custom colors and vars
-	checkbox: {
-		...components.CustomToggle,
-	},
 	textarea: {
 		...components.CustomTextarea,
 		...components.CustomTextareaColors,
@@ -392,9 +390,6 @@ export const Theme: any = {
 	},
 	button: {
 		...components.customButtons,
-	},
-	toggle: {
-		...components.CustomToggleColors,
 	},
 	radio: {
 		...components.CustomRadio,
@@ -410,6 +405,12 @@ export const Theme: any = {
 	},
 	feedback: {
 		...components.CustomFeedback,
+	},
+	checkbox: {
+		...components.CustomCheckbox,
+	},
+	toggle: {
+		...components.CustomToggle,
 	},
 	notification: {
 		...components.CustomNotification,
