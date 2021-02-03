@@ -2,7 +2,7 @@ import React from 'react';
 import { StatefulCheckbox } from 'baseui/checkbox';
 import { BaseProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import {
 	CheckboxCheckmark,
@@ -12,11 +12,12 @@ import {
 	CheckboxLabel,
 	CheckboxRoot,
 } from './styles';
+import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
-export const SfView = (props: IOpenInterface) => {
-	const dataProps: IOpenInterface = { ...props };
-	const dataAria: IOpenInterface = { ...props };
+export const SfView = (props: EpoType) => {
+	const dataProps: any = { ...props };
+	const dataAria: any = { ...props };
 
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
@@ -34,78 +35,7 @@ export const SfView = (props: IOpenInterface) => {
 		<BaseProvider theme={Theme}>
 			<StatefulCheckbox
 				{...props}
-				overrides={{
-					Root: {
-						style: ({ $theme }) => {
-							return CheckboxRoot($theme);
-						},
-						props: {
-							className: props.className || props.spacing,
-							'data-epo': 'epo-checkbox',
-							key: props.key,
-							ref: props.ref,
-						},
-					},
-					Label: {
-						style: ({ $theme, $disabled, $error }) => {
-							return CheckboxLabel($theme, $disabled);
-						},
-					},
-					Checkmark: {
-						component: props.checkmarkIcon
-							? ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked }: any) => {
-									return (
-										<CheckboxCustomIcon
-											isFocused={$isFocused}
-											disabled={$disabled}
-											className="material-icons"
-											color={$checked ? props.checkmarkIconActive || 'black' : 'gray'}
-										>
-											{props.checkmarkIcon}
-										</CheckboxCustomIcon>
-									);
-							  }
-							: undefined,
-						style: ({
-							$theme,
-							$isFocused,
-							$isHovered,
-							$isActive,
-							$disabled,
-							$checked,
-							$isIndeterminate,
-						}) => {
-							return {
-								...CheckboxCheckmark(
-									$theme,
-									$isFocused,
-									$isHovered,
-									$isActive,
-									$disabled,
-									$checked,
-									$isIndeterminate,
-									props,
-								),
-							};
-						},
-						props: {
-							children: (
-								<CheckboxIcon className="material-icons">{props.checked ? 'check' : null}</CheckboxIcon>
-							),
-						},
-					},
-					Input: {
-						style: ({ $theme }) => {
-							return CheckboxInput($theme);
-						},
-						props: {
-							...dataProps,
-							...dataAria,
-							tabIndex: props.tabIndex || 0,
-							role: props.role,
-						},
-					},
-				}}
+				overrides={overrides(props, dataAria, dataProps)}
 			/>
 		</BaseProvider>
 	);

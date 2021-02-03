@@ -8,7 +8,7 @@ export interface baseCustomProps {
 }
 
 export interface IOpenInterface {
-	[index: string]: any;
+//	[index: string]: any;
 }
 
 export interface SpacingProp {

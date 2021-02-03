@@ -43,6 +43,7 @@ module.exports = {
       '../src/Components/Tree-view/**/*.stories.@(tsx|mdx)',
       '../src/Components/Data-tree/**/*.stories.@(tsx|mdx)',
       '../src/Components/Upload/**/*.stories.@(tsx|mdx)',
+      '../src/Components/Templates/**/*.stories.@(tsx|mdx)',
     ],
     addons: [
       '@storybook/addon-links',

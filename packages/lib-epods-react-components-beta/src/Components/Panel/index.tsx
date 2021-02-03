@@ -1,6 +1,5 @@
 import React from 'react';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { IOpenInterface } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
 import { ViewPanel } from './viewPanel';
 
@@ -9,7 +8,7 @@ import { ViewPanel } from './viewPanel';
  */
 type EpoType = IDummyProps & withPermissionsProps;
 
-const EpoPanel = (props: EpoType & IOpenInterface) => {
+const EpoPanel = (props: EpoType) => {
 	const { onClick, onKeyDown, ...rest } = props;
 	const [status, setStatus] = React.useState(props.expanded);
 

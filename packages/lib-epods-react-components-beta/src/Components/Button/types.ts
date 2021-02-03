@@ -1,6 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { ButtonProps } from 'baseui/button';
-import { baseCustomProps, IOpenInterface, SpacingProp } from '../../Utilities/types/SharedProps';
+import { baseCustomProps, SpacingProp } from '../../Utilities/types/SharedProps';
 
 export const SIZE = {
 	default: 'default',
@@ -30,11 +30,12 @@ export interface ISharedOwnProps {
 	type?: 'submit' | 'reset' | 'button';
 	for?: 'buttongroups';
 	navigationStyle?: boolean;
+	role?: string;
 }
 
 type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & SpacingProp & baseCustomProps & IOpenInterface; // & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & SpacingProp & baseCustomProps;  // & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

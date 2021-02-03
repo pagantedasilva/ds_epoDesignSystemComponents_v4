@@ -1,7 +1,4 @@
-import { Button } from 'components/button';
-import { Dropdown } from 'components/dropdown';
-import { DropdownPanel } from 'components/dropdown-panel';
-import { Tag } from 'components/tag';
+import { Button } from '../../Button';
 import React, { useState, useReducer } from 'react';
 
 import { DataPanelFilter } from './DataMD';

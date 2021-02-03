@@ -2,14 +2,14 @@ import React from 'react';
 import { Icon } from '../Icon';
 import { Button } from '../Button';
 import { Panel } from 'baseui/accordion';
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { panelContentStyles, panelPanelConatinerStyles, panelContentInsetStyles, panelHeaderStyles } from './styles';
 import { StyletronComponent, styled } from 'styletron-react';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-export const ViewPanel = (props: EpoType & IOpenInterface) => {
+export const ViewPanel = (props: EpoType) => {
 	// This is because of convertion to web components
 	const webComponentsChildren = { ...props } as any;
 	const subChildren = props.engine ? webComponentsChildren.children.props.children : props.children;
@@ -32,10 +32,16 @@ export const ViewPanel = (props: EpoType & IOpenInterface) => {
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const { allowed = true, displayMode = 0, denied = null, ...rest } = props;
-	const dataProps: IOpenInterface = { ...props };
+	const dataProps: any = { ...props };
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
+		}
+	});
+	const ariaProps: any = { ...props };
+	Object.keys(ariaProps).map(function(key, _index) {
+		if (!key.startsWith('aria-')) {
+			delete ariaProps[key];
 		}
 	});
 
@@ -44,9 +50,7 @@ export const ViewPanel = (props: EpoType & IOpenInterface) => {
 			{...dataProps}
 			id={props.id}
 			key={props.key}
-			aria-label={props['aria-label']}
-			aria-describedby={props['aria-describedby']}
-			aria-labelledby={props['aria-labelledby']}
+			{...ariaProps}
 			className={props.spacing}
 		>
 			<Panel
@@ -64,9 +68,9 @@ export const ViewPanel = (props: EpoType & IOpenInterface) => {
 					{props.action && props.onAction && (
 						<footer style={{ paddingTop: 'var(--epods--space-inset-m)', textAlign: 'right' }}>
 							<Button
-								allowed={allowed}
-								denied={denied}
-								displayMode={displayMode}
+								//allowed={allowed} //TODO: use withPermission HOC
+								//denied={denied}
+								//displayMode={displayMode}
 								theme="primary"
 								onClick={(e: any) => allowed && props.onAction && props.onAction(e)}
 							>

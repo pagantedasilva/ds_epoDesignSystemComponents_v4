@@ -42,9 +42,9 @@ export const DialogChildren = (props: EpoType) => {
 							<Button
 								theme="normal secondary"
 								onClick={(e: any) => props.onCancelButton && props.onCancelButton(e)}
-								allowed={allowed}
-								displayMode={displayMode}
-								denied={denied}
+								//allowed={allowed} // TODO: use withPermission HOC
+								//displayMode={displayMode}
+								//denied={denied}
 							>
 								{props.cancelButton || localeDialog.cancel}
 							</Button>
@@ -53,9 +53,9 @@ export const DialogChildren = (props: EpoType) => {
 					{props.onPrimaryButton && (
 						<Button
 							onClick={(e: any) => props.onPrimaryButton && props.onPrimaryButton(e)}
-							allowed={allowed}
-							displayMode={displayMode}
-							denied={denied}
+							//allowed={allowed} // TODO: use withPermission HOC
+							//displayMode={displayMode}
+							//denied={denied}
 						>
 							{props.primaryButton || localeDialog.accept}
 						</Button>

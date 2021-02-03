@@ -1,6 +1,8 @@
 import React from 'react';
 import { Table } from './Table';
-import { SideBar, Breadcrumbs, Link } from 'index';
+import { Link } from '../../Link';
+import { Breadcrumbs } from '../../Breadcrumbs';
+import { SideBar } from '../../Sidebar';
 
 const Main: React.FC = () => {
 	const content = [

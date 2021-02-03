@@ -4,17 +4,17 @@ import { Datepicker } from 'baseui/datepicker';
 import { BaseProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/index';
 import { withPermissionsProps } from '../../Utilities/hoc';
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 import './styles.scss';
 import { overrides as customOverrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
-export const View = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType) => {
 	// const [value, setValue] = React.useState(props.value);
 	const { overrides, range, ...rest } = props;
 
-	const dataProps: IOpenInterface = { ...props };
-	const dataAria: IOpenInterface = { ...props };
+	const dataProps: any = { ...props };
+	const dataAria: any = { ...props };
 
 	Object.keys(dataProps).map(function (key, _index) {
 		if (!key.startsWith('data-')) {
@@ -35,7 +35,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 					<Datepicker
 						{...props}
 						formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-						mask={
+						/* mask={
 							range
 								? props.timeSelectStart
 									? '99.99.9999 99:99 - 99.99.9999 99:99'
@@ -43,7 +43,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 								: props.timeSelectStart
 									? '99.99.9999 99:99'
 									: '99.99.9999'
-						}
+						} */
 						range={range}
 						overrides={customOverrides(props, dataProps, dataAria, range)}
 					/>

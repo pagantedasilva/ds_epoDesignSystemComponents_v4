@@ -12,10 +12,6 @@ export const SIZE = {
 	large: 'large',
 };
 
-export interface IOpenInterface {
-	[index: string]: any;
-}
-
 export interface ISmartState {
 	value: SelectProps['value'];
 	searchText: string;
@@ -34,6 +30,8 @@ export interface ISharedOwnProps {
 	textMultiSummary?: string;
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
 	badge?: boolean;
+	name?: string;
+	tabIndex?: number;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'

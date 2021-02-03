@@ -2,10 +2,6 @@ import { AccordionProps, StatefulPanelProps } from 'baseui/accordion';
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 
-export interface IOpenInterface {
-	[index: string]: any;
-}
-
 export interface ISmartState {}
 
 // // Dummy and Smart shared props

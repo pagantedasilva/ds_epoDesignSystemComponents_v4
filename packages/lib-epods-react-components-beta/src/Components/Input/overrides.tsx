@@ -26,7 +26,6 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
                     'data-epo': 'epo-input',
                     key: props.key,
                     ref: props.ref,
-                    id: props.id,
                 },
             },
         },

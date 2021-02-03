@@ -1,6 +1,6 @@
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 
-export const TextareaBaseStyle = ($theme: any, _props: IDummyProps & IOpenInterface, _isFocused: boolean) => {
+export const TextareaBaseStyle = ($theme: any, _props: IDummyProps , _isFocused: boolean) => {
 	return {
 		borderWidth: $theme.textarea.inputBorderWidth,
 		borderBottomColor: $theme.colors.inputBorder,
@@ -25,7 +25,7 @@ export const TextareaBaseFontStyle = ($theme: any) => {
 	};
 };
 
-export const TextareaEpoCustoms = ($theme: any, $isFocused: boolean, $error: boolean, $positive: boolean, props: IDummyProps & IOpenInterface) => {
+export const TextareaEpoCustoms = ($theme: any, $isFocused: boolean, $error: boolean, $positive: boolean, props: IDummyProps ) => {
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
@@ -52,7 +52,7 @@ export const TextareaDisabledInputStyles = ($theme: any, $disabled: boolean) => 
 	};
 };
 
-export const TextareaInputResizable = (props: IDummyProps & IOpenInterface) => {
+export const TextareaInputResizable = (props: IDummyProps ) => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {

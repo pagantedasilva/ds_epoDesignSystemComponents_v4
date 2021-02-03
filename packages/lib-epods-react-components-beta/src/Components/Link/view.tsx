@@ -12,14 +12,14 @@ import { StyledLink } from 'baseui/link';
 import { BaseProvider, useStyletron } from 'baseui';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { withPermissionsProps } from '../../Utilities/hoc';
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 import { StyleObject } from 'styletron-react';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 // TODO: Review all component conditions and boilerplate code.
 
-export const View = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType ) => {
 	const { allowed, displayMode, collapsed, htmlFor, ...rest } = props;
 	const [css] = useStyletron();
 

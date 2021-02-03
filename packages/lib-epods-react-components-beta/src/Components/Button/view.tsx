@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, HTMLProps, HTMLAttributes } from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
 import { BaseProvider } from 'baseui';
@@ -7,7 +7,6 @@ import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds, But
 import { matching } from './buttonCore';
 import { Icon } from '../Icon';
 import { IDummyProps } from './types';
-import { IOpenInterface } from '../../Utilities/types/SharedProps';
 import { overrides } from './overrides';
 
 type EpoType = IDummyProps;
@@ -16,8 +15,8 @@ export const View = (props: EpoType) => {
 	const tooltipProps = { ...props, ...{ tabIndex: 0 } };
 	const newProps = matching(tooltipProps);
 	const childrenText = ChildrenUtils.onlyText(props.children);
-	const dataProps: IOpenInterface = { ...props };
-	const dataAria: IOpenInterface = { ...props };
+	const dataProps: any = { ...props };
+	const dataAria: any = { ...props };
 
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {

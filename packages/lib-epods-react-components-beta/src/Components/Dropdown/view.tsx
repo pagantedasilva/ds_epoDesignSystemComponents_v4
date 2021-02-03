@@ -3,7 +3,7 @@ import { Select } from 'baseui/select';
 import { ThemeProvider } from 'baseui';
 import { LocaleProvider } from 'baseui';
 
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 import { Theme } from '../../Themes/epo/index';
 import {
 	dropdownStatusStyle,
@@ -21,7 +21,7 @@ import { localeDropdown } from './i18n';
 import { tagOverrideDropdown, multiSumaryDropdown } from './overrides';
 import { StyleObject } from 'styletron-react';
 
-export const View = (props: IDummyProps & IOpenInterface) => {
+export const View = (props: IDummyProps ) => {
 	const { error, backspaceRemoves = false, icon = 'search', iconButton, labelKey = 'label', valueKey = 'id', positive = false } = props;
 
 	const getLabel = ({ option }: any) => {
@@ -50,8 +50,8 @@ export const View = (props: IDummyProps & IOpenInterface) => {
 		}
 	};
 
-	const dataProps: IOpenInterface = { ...props };
-	const dataAria: IOpenInterface = { ...props };
+	const dataProps: any = { ...props };
+	const dataAria: any = { ...props };
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];

@@ -52,7 +52,7 @@ const overrides = {
 
 		border: 'var(--epods--border-color)',
 		borderAlt: '#AFAFAF',
-		borderFocus: 'green',
+		borderFocus: 'var(--epods--color-focus)',
 		borderError: '#D44333',
 
 		// Combobox

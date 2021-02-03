@@ -3,16 +3,16 @@ import { Input } from 'baseui/input';
 import { BaseProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/index';
 import { Icon } from '../Icon';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { IDummyProps, IOpenInterface } from './types';
+// import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { IDummyProps } from './types';
 import { overrides } from './overrides';
 
-type EpoType = IDummyProps & withPermissionsProps;
+type EpoType = IDummyProps;//  & withPermissionsProps;
 
-export const View = (props: IOpenInterface) => {
+export const View = (props: EpoType) => {
 	// TODO: strange error on using EpoType
 	// TODO: move to smart component or delete
-	const { label, caption, onChange, onBlur, ...rest } = props;
+/* 	const { onChange, onBlur, ...rest } = props;
 	const [error, setError] = useState(false);
 	const [myDirty, setDirty] = useState(false);
 	const [myBlur, setBlurred] = useState(false);
@@ -34,10 +34,10 @@ export const View = (props: IOpenInterface) => {
 	const onBlurHandler = (event: React.FormEvent<HTMLInputElement>) => {
 		setBlurred(true);
 		if (onBlur) onBlur(event);
-	};
+	}; */
 
-	const dataProps: IOpenInterface = { ...props };
-	const dataAria: IOpenInterface = { ...props };
+	const dataProps: any = { ...props };
+	const dataAria: any = { ...props };
 
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
@@ -55,11 +55,11 @@ export const View = (props: IOpenInterface) => {
 			<div style={{ display: 'flex' }}>
 				<Input
 					{...props}
-					onChange={onChangeHandler}
+/* 					onChange={onChangeHandler}
 					onBlur={onBlurHandler}
-					error={error || props.error}
+					error={error || props.error} */
 					overrides={overrides(props, dataProps, dataAria) as any}
-					placeholder={props.placeholder}
+					/* placeholder={props.placeholder} */
 					endEnhancer={
 						props.iconAfter && (
 							<Icon

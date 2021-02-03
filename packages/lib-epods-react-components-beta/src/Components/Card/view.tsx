@@ -4,13 +4,13 @@ import { Card as CardBW } from 'baseui/card';
 import { Button } from '../Button';
 import { EpoCardGeneralStyles } from './styles';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
-export const View = (props: EpoType & IOpenInterface) => {
-	const dataProps: IOpenInterface = { ...props };
+export const View = (props: EpoType) => {
+	const dataProps: any = { ...props };
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
@@ -49,9 +49,9 @@ export const View = (props: EpoType & IOpenInterface) => {
 					{props.action && (
 						<footer style={EpoCardGeneralStyles.cardFooterStyle}>
 							<Button
-								allowed={allowed}
-								denied={denied}
-								displayMode={displayMode}
+								// allowed={allowed} // TODO: use te withPermission HOC to create a conditional button
+								// denied={denied}
+								// displayMode={displayMode}
 								theme="secondary"
 								onClick={(e: any) => allowed && props.onAction && props.onAction(e)}
 							>

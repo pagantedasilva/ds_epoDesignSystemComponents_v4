@@ -51,7 +51,7 @@ export const View = (props: EpoType) => {
 												onClick={
 													props.externalLink.action ? props.externalLink.action : undefined
 												}
-												allowed={!(props.allowed === false && props.displayMode === 0)}
+												// allowed={!(props.allowed === false && props.displayMode === 0)} // TODO: use withPermission HOC
 											>
 												{props.externalLink.text}
 											</Button>
