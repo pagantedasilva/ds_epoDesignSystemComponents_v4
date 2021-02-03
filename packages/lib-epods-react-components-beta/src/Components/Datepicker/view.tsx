@@ -30,7 +30,6 @@ export const View = (props: EpoType) => {
 	const DatepickerComponent = () => {
 		// props.onChange && props.onChange({ date: value });
 		return (
-			<BaseProvider theme={Theme}>
 				<div className={props.spacing}>
 					<Datepicker
 						{...props}
@@ -48,7 +47,6 @@ export const View = (props: EpoType) => {
 						overrides={customOverrides(props, dataProps, dataAria, range)}
 					/>
 				</div>
-			</BaseProvider>
 		);
 	};
 	return props.displayMode === 1 && props.allowed === false ? null : <DatepickerComponent />;

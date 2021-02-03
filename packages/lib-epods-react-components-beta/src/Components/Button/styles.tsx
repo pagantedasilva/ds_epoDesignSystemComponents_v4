@@ -9,6 +9,14 @@ const getshape = (scale: any) => {
 		borderTopLeftRadius: scale,
 	};
 };
+const getshapeComplex = (scaleA: any, scaleB: any, scaleC: any, scaleD: any) => {
+	return {
+		borderBottomLeftRadius: scaleA,
+		borderBottomRightRadius: scaleB,
+		borderTopRightRadius: scaleC,
+		borderTopLeftRadius: scaleD,
+	};
+};
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const buttonBaseStyle = (_props: any) => {
@@ -148,15 +156,15 @@ export const shapes = (props: any) => {
 	return props.shape === 'default'
 		? { ...getshape('0px') }
 		: props.shape === 'pill'
-		? {}
+		? { ...getshape('12px') }
 		: props.shape === 'round'
-		? {}
+		? { ...getshape('50%') }
 		: props.shape === 'square'
 		? { ...getshape('0px') }
 		: props.shape === 'last'
-		? { ...getshape('0px 4px 4px 0px') }
+		? { ...getshapeComplex('0px', '4px', '4px', '0px') }
 		: props.shape === 'first'
-		? { ...getshape('4px 0px 0px 4px') }
+		? { ...getshapeComplex('4px', '0px', '0px', '4px') }
 		: { ...getshape('4px') };
 };
 

@@ -2,14 +2,14 @@
 	/* - */
 	/* Corporate colors */
 	/* ------------------------- */
-	--epods--color-brand-red: 'var(--epods--color-red-900)';
-	--epods--color-brand-blue: 'var(--epods--color-bluegrey-500)';
-	--epods--color-primary: 'var(--epods--color-blue-a-700)';
-	--epods--color-focus: 'var(--epods--color-cyan-a-400)';
-	--epods--color-white: 'var(--epods--color-grey-0)';
-	--epods--color-black: 'var(--epods--color-grey-1000)';
-	--epods--color-text-primary: 'var(--epods--color-grey-950)'; //Base font
-	--epods--color-text-secondary: 'var(--epods--color-grey-500)'; //Placeholders, Disabled...
+	--epods--color-brand-red: var(--epods--color-red-900);
+	--epods--color-brand-blue: var(--epods--color-bluegrey-500);
+	--epods--color-primary: var(--epods--color-blue-a-700);
+	--epods--color-focus: var(--epods--color-cyan-a-400);
+	--epods--color-white: var(--epods--color-grey-0);
+	--epods--color-black: var(--epods--color-grey-1000);
+	--epods--color-text-primary: var(--epods--color-grey-950); //Base font
+	--epods--color-text-secondary: var(--epods--color-grey-500); //Placeholders, Disabled..
 
 	/***/
 	/* Signal colors */

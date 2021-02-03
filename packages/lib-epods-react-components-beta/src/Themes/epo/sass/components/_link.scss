@@ -1,10 +1,10 @@
 /* Link */
 .epo-link {
-	--epods--link-text: 'var(--epods--color-blue-a-700)';
-	--epods--link-visited: 'var(--epods--color-deeppurple-400)';
-	--epods--link-hover: 'var(--epods--color-blue-800)';
-	--epods--link-active: 'var(--epods--color-blue-900)';
-	--epods--link-disabled: 'var(--epods--color-blue-200)';
+	--epods--link-text: var(--epods--color-blue-a-700);
+	--epods--link-visited: var(--epods--color-deeppurple-400);
+	--epods--link-hover: var(--epods--color-blue-800);
+	--epods--link-active: var(--epods--color-blue-900);
+	--epods--link-disabled: var(--epods--color-blue-200);
 	--epods--link-text-height: 22px;
 	--epods--link-text-size: 16px;
 	--epods--link-icon-margin: 4px;

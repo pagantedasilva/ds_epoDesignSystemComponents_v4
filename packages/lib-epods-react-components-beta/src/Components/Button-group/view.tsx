@@ -24,17 +24,19 @@ export const View = (props: EpoType) => {
 							return React.cloneElement(item, {
 								...children.props,
 								tabIndex: 0,
-								theme: theme,
-								for: 'buttongroups',
+								shape:props.shape,
+								size:props.size,
+								theme:props.kind,
 								navigationStyle: 'true',
 							});
 					  })
 					: React.Children.map(children, item => {
 							return React.cloneElement(item, {
 								...children.props,
+								shape:props.shape,
+								size:"compact",
+								theme:props.kind,
 								tabIndex: 0,
-								theme: theme,
-								for: 'buttongroups',
 							});
 					  })}
 			</ButtonGroupWC>

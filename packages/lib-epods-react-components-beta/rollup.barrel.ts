@@ -47,5 +47,6 @@ export const barrel = {
 		'src/Components/Tooltip/index.tsx',
 		'src/Components/Tree-view/index.tsx',
 		'src/Components/Upload/index.tsx',
+		'src/Themes/epo/themeProvider/ThemeProvider.tsx',
 	]
 }

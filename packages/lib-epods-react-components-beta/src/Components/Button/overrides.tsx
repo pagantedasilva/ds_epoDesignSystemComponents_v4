@@ -7,7 +7,7 @@ export const overrides = (props: any, newProps: any, dataProps: any, dataAria: a
             style: ({ isSelected }: any) => {
                 return {
                     ...buttonBaseStyle(props),
-                    ...buttonSizes(newProps, props, childrenText),
+                    ...buttonSizes(props, props, childrenText),
                     ...buttonKinds(newProps, isSelected, props.navigationStyle),
                     ...shapes(props),
                     position: 'relative',

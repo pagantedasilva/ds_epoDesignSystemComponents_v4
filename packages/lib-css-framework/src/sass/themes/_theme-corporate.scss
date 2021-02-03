@@ -5,9 +5,9 @@
 @import 'vars.css';
 
 // fonts
-@include font-face(opensans-regular, '../fonts/Open_Sans/regular');
+/* @include font-face(opensans-regular, '../fonts/Open_Sans/regular');
 @include font-face(opensans-semibold, '../fonts/Open_Sans/semibold');
-@include font-face(opensans-bold, '../fonts/Open_Sans/bold');
+@include font-face(opensans-bold, '../fonts/Open_Sans/bold'); */
 
 // reset
 @import 'reset.scss';

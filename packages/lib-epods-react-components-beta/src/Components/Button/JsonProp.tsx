@@ -1,8 +1,8 @@
 export const JsonProp: any = {
 	theme: {
-		small: { size: 'compact' },
+/* 		small: { size: 'compact' },
 		normal: { size: 'default' },
-		large: { size: 'large' },
+		large: { size: 'large' }, */
 		primary: { kind: 'primary' },
 		secondary: { kind: 'secondary' },
 		tertiary: { kind: 'tertiary' },
@@ -10,8 +10,8 @@ export const JsonProp: any = {
 		minimal: { kind: 'minimal' },
 		bluebrand: { kind: 'bluebrand' },
 		outline: { kind: 'outline' },
-		first: { shape: 'first' },
+/* 		first: { shape: 'first' },
 		last: { shape: 'last' },
-		square: { shape: 'square' },
+		square: { shape: 'square' }, */
 	},
 };
