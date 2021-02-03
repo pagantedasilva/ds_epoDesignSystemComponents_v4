@@ -40,7 +40,7 @@ export const DialogChildren = (props: EpoType) => {
 					{props.onCancelButton && (
 						<span style={{ paddingRight: 'var(--epods--space-inset-s)' }}>
 							<Button
-								theme="normal secondary"
+								theme="secondary"
 								onClick={(e: any) => props.onCancelButton && props.onCancelButton(e)}
 								//allowed={allowed} // TODO: use withPermission HOC
 								//displayMode={displayMode}

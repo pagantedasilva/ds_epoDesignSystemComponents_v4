@@ -20,7 +20,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 // TODO: Review all component conditions and boilerplate code.
 
 export const View = (props: EpoType ) => {
-	const { allowed, displayMode, collapsed, htmlFor, ...rest } = props;
+	const { allowed, displayMode, collapsed, htmlFor, iconAfter, iconBefore, ...rest } = props;
 	const [css] = useStyletron();
 
 	const LinkComponent = () => {

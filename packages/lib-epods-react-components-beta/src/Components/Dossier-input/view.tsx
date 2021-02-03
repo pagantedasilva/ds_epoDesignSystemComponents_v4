@@ -36,7 +36,8 @@ export const View = (props: IDummyProps) => {
 					/>
 					<Button
 						noMargin
-						theme="normal primary last"
+						theme="primary"
+						shape="last"
 						text="Open"
 						disabled={error || !isValidFormat || props.disabled}
 						isLoading={loading || false}

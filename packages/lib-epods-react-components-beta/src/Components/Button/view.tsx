@@ -16,7 +16,7 @@ export const View = (props: EpoType) => {
 	const tooltipProps = { ...props, ...{ tabIndex: 0 } };
 	//const newProps = matching(tooltipProps);
 	const {...newProps} = {...props, kind: props.theme };
-	const {kind, shape, size, ...rest} = {...props };
+	const {kind, shape, size, iconAfter, iconBefore, ...rest} = {...props };
 	const childrenText = ChildrenUtils.onlyText(props.children);
 	const dataProps: any = { ...props };
 	const dataAria: any = { ...props };
@@ -42,8 +42,6 @@ export const View = (props: EpoType) => {
 		: {};
 
 	return (
-		<span style={{display: 'inline-flex'}}>
-		<BaseProvider theme={Theme}>
 			<ButtonWC
 				{...rest}
 				//onMouseEnter={() => setHover(true)}
@@ -76,10 +74,10 @@ export const View = (props: EpoType) => {
 					</label>
 				)}
 				<ButtonText
-					iconAfter={props.iconAfter}
-					iconBefore={props.iconBefore}
-					childrenText={childrenText}
-					initProps={props}
+					iconafter={props.iconAfter}
+					iconbefore={props.iconBefore}
+					childrentext={childrenText}
+					initprops={props}
 				>
 					{props.children}
 					{props.text && props.text}
@@ -92,7 +90,5 @@ export const View = (props: EpoType) => {
 					/>
 				)}
 			</ButtonWC>
-		</BaseProvider>
-		</span>
 	);
 };

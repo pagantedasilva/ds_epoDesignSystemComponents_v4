@@ -537,17 +537,17 @@ const onlyIcon = (childrenText: any, initProps: any) => {
 	);
 };
 interface IButtonText {
-	iconAfter: any;
-	iconBefore: any;
-	childrenText: any;
-	initProps: any;
+	iconafter: any;
+	iconbefore: any;
+	childrentext: any;
+	initprops: any;
 }
 export const ButtonText = styled<IButtonText, 'div', any>(
 	'div',
-	({ iconAfter, iconBefore, childrenText, initProps }) => {
-		const MR = iconAfter ? { marginRight: 'var(--epods--textIcon-space-button)' } : {};
-		const ML = iconBefore ? { marginLeft: 'var(--epods--textIcon-space-button)' } : {};
-		if (onlyIcon(childrenText, initProps)) {
+	({ iconafter, iconbefore, childrentext, initprops }: any) => {
+		const MR = iconafter ? { marginRight: 'var(--epods--textIcon-space-button)' } : {};
+		const ML = iconbefore ? { marginLeft: 'var(--epods--textIcon-space-button)' } : {};
+		if (onlyIcon(childrentext, initprops)) {
 			return {};
 		} else {
 			return { ...MR, ...ML };

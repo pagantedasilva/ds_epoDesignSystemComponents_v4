@@ -1,30 +1,63 @@
+
+const borderStyle = (value: string) => {
+	return {
+		borderTopStyle: value,
+		borderBottomStyle: value,
+		borderRightStyle: value,
+		borderLeftStyle: value,
+	}
+}
+
+const borderWidth = (value: string) => {
+	return {
+		borderTopWidth: value,
+		borderBottomWidth: value,
+		borderRightWidth: value,
+		borderLeftWidth: value,
+	}
+}
+
 export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
 			color: $theme.feedback.toastPositiveBackground,
-			border: '1px solid',
+			...borderWidth('1px'),
+			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorPositive,
 		};
 	} else if (kind === 'warning') {
 		return {
 			color: $theme.feedback.toastWarningBackground,
-			border: '1px solid',
+			...borderWidth('1px'),
+			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorWarning,
 		};
 	} else if (kind === 'negative') {
 		return {
 			color: $theme.feedback.toastNegativeBackground,
-			border: '1px solid',
+			...borderWidth('1px'),
+			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorNegative,
 		};
 	} else {
 		return {
 			color: $theme.feedback.toastInfoBackground,
-			border: '1px solid',
+			...borderWidth('1px'),
+			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorInfo,
 		};
 	}
 };
+
+
+const marginSize = (value: number) => {
+	return {
+		marginTop: value,
+		marginBottom: value,
+		marginRight: value,
+		marginLeft: value,
+	}
+}
 
 export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	return {
@@ -39,7 +72,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		alignItems: 'var(--epods--property-center)',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
-		margin: 0,
+		...marginSize(0),
 		paddingTop: $theme.feedback.feedbackBodyPaddingTopBottom,
 		paddingBottom: $theme.feedback.feedbackBodyPaddingTopBottom,
 		paddingLeft: $theme.feedback.feedbackBodyPaddingRightLeft,

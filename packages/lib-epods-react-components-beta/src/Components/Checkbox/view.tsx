@@ -27,8 +27,7 @@ export const View = (props: EpoType) => {
 	});
 
 	return (
-		<BaseProvider theme={Theme}>
-			<div>
+		<div>
 			<Checkbox
 				{...props}
 				checkmarkType="default"
@@ -37,7 +36,6 @@ export const View = (props: EpoType) => {
 			<CheckboxDescription data-epo="epo-checkbox" disabled={props.disabled ? 'disabled' : undefined}>
 				{props.description}
 			</CheckboxDescription>
-			</div>
-		</BaseProvider>
+		</div>
 	);
 };
