@@ -69,7 +69,7 @@ export const View = (props: EpoType) => {
 					<div className={props.spacing}>
 						<Toast
 							{...props}
-							overrides={overrides(props)}
+							overrides={overrides(props) as any}
 						>
 							<div className={css(snackbarBodyStyle)}>
 								<div className={css(snackbarIconStyle)}>
