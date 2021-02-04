@@ -52,7 +52,6 @@ export const View = (props: EpoType) => {
 	};
 
 	return (
-		<BaseProvider theme={Theme}>
 			<div className={`${css(tabWrapperStyles(props))} ${props.spacing}`}>
 				{orientation === 'vertical'
 					? null
@@ -114,6 +113,5 @@ export const View = (props: EpoType) => {
 							</IconRight>
 					  )}
 			</div>
-		</BaseProvider>
 	);
 };

@@ -51,8 +51,6 @@ export const View = (props: EpoType) => {
 	});
 
 	return (
-		<BaseProvider theme={Theme}>
-			<div style={{ display: 'flex' }}>
 				<Input
 					{...props}
 /* 					onChange={onChangeHandler}
@@ -79,7 +77,5 @@ export const View = (props: EpoType) => {
 						)
 					}
 				/>
-			</div>
-		</BaseProvider>
 	);
 };

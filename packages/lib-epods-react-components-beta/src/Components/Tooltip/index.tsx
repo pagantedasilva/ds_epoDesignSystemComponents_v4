@@ -35,9 +35,5 @@ export const StatefulTooltip: React.FC<ITooltipProps> = (props: ITooltipProps) =
 		);
 	};
 
-	return (
-		<BaseProvider theme={Theme}>
-			<TooltipComponent />
-		</BaseProvider>
-	);
+	return (<TooltipComponent />);
 };

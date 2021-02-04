@@ -22,7 +22,6 @@ export const View = (props: IDummyProps) => {
 	} = props;
 
 	return (
-		<BaseProvider theme={Theme}>
 			<LocaleProvider locale={localeDossier}>
 				<div style={{ display: 'flex' }} className={props.spacing}>
 					<Select
@@ -45,6 +44,5 @@ export const View = (props: IDummyProps) => {
 					/>
 				</div>
 			</LocaleProvider>
-		</BaseProvider>
 	);
 };

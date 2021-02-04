@@ -43,7 +43,7 @@ export const View: React.FC<EpoType> = (props: EpoType) => {
 	}, [props.collapse, props.items]);
 
 	return (
-		<ThemeProvider theme={Theme}>
+		<>
 			{newItems && (
 				<BreadcrumbsBW
 					overrides={overrides}
@@ -99,6 +99,6 @@ export const View: React.FC<EpoType> = (props: EpoType) => {
 					{props.children}
 				</BreadcrumbsBW>
 			)}
-		</ThemeProvider>
+		</>
 	);
 };

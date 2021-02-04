@@ -47,29 +47,14 @@ export const View = (props: EpoType) => {
 			></div>
 		);
 	};
-	const DrawerComponent = () => {
-		return (
-			<BaseProvider theme={Theme}>
-				<DrawerBW
-					{...props}
-					overrides={overrides(props)}
-				>
-					{createTitle()}
-					{props.children}
-				</DrawerBW>
-			</BaseProvider>
-		);
-	};
-
+	
 	return (
-		<>
-			{props.engine ? (
-				<StyletronProvider value={props.engine}>
-					<DrawerComponent />
-				</StyletronProvider>
-			) : (
-				<DrawerComponent />
-			)}
-		</>
+		<DrawerBW
+			{...props}
+			overrides={overrides(props)}
+		>
+			{createTitle()}
+			{props.children}
+		</DrawerBW>
 	);
 };

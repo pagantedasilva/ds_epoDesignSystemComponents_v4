@@ -9,10 +9,8 @@ import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 export const View = (props: IDummyProps) => {
 	const { children, overrides, ...rest } = props;
 	return (
-		<ThemeProvider theme={Theme}>
 			<ListItem {...rest}>
 				<ListItemLabel>{children}</ListItemLabel>
 			</ListItem>
-		</ThemeProvider>
 	);
 };

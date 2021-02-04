@@ -65,7 +65,6 @@ export const View = (props: EpoType) => {
 		const [css, theme] = useStyletron();
 		return (
 			<span style={{ display: 'inline-block', maxWidth: '100%' }}>
-				<BaseProvider theme={Theme}>
 					<div className={props.spacing}>
 						<Toast
 							{...props}
@@ -117,7 +116,6 @@ export const View = (props: EpoType) => {
 							</div>
 						</Toast>
 					</div>
-				</BaseProvider>
 			</span>
 		);
 	};

@@ -11,7 +11,6 @@ export const View = (props: IDummyProps) => {
 	const [width] = useWindowSize();
 
 	return (
-		<ThemeProvider theme={Theme}>
 			<Grid>
 				<HeaderSection>
 					<Header
@@ -41,6 +40,5 @@ export const View = (props: IDummyProps) => {
 				)}
 				<MainSection>{props.children}</MainSection>
 			</Grid>
-		</ThemeProvider>
 	);
 };

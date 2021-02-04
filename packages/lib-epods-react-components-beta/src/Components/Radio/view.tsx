@@ -27,11 +27,9 @@ export const View = (props: EpoType) => {
 	});
 
 	return displayMode === 1 && allowed === false ? null : (
-		<BaseProvider theme={Theme}>
 			<Radio
 				{...props}
 				overrides={overrides(props, dataProps, dataAria)}
 			></Radio>
-		</BaseProvider>
 	);
 };

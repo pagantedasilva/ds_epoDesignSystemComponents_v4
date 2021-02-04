@@ -12,9 +12,8 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType) => {
 	const { children, ...rest } = props;
 	return (
-		<ThemeProvider theme={Theme}>
-			{/* //TODO: tabs is needed to render properly the component */}
-			<Tabs>
+			
+			<Tabs>{/* //TODO: tabs is needed to render properly the component */}
 				<Tab
 					{...rest}
 					overrides={{
@@ -27,6 +26,5 @@ export const View = (props: EpoType) => {
 					{props.allowed ? children : null}
 				</Tab>
 			</Tabs>
-		</ThemeProvider>
 	);
 };

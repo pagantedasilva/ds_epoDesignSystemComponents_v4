@@ -32,7 +32,6 @@ export const View = (props: IDummyProps) => {
 	};
 
 	return (
-		<ThemeProvider theme={Theme}>
 			<StyledHeader>
 				<div style={StyledTitleSection()}>
 					{props.isDrawer && (
@@ -75,6 +74,5 @@ export const View = (props: IDummyProps) => {
 					</Drawer>
 				)}
 			</StyledHeader>
-		</ThemeProvider>
 	);
 };

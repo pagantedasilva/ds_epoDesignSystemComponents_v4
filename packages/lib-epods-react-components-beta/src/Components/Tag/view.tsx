@@ -13,7 +13,7 @@ export const View = (props: EpoType) => {
 
 	const TagComponent = () => {
 		return (
-			<BaseProvider theme={Theme}>
+			<>
 				{props.allowed === false && displayMode && displayMode > 1 && props.denied ? (
 					props.denied
 				) : (
@@ -31,7 +31,7 @@ export const View = (props: EpoType) => {
 						{props.children}
 					</Tag>
 				)}
-			</BaseProvider>
+			</>
 		);
 	};
 

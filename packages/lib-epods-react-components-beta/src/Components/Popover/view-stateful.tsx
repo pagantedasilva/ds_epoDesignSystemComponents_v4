@@ -28,7 +28,6 @@ export const View = (props: EpoType) => {
 	// }, [props.isOpen]);
 
 	return (
-		<BaseProvider theme={Theme}>
 			<StatefulPopover
 				{...props}
 				// isOpen={isOpen}
@@ -52,6 +51,5 @@ export const View = (props: EpoType) => {
 				)} */}
 				<span>{props.children}</span>
 			</StatefulPopover>
-		</BaseProvider>
 	);
 };

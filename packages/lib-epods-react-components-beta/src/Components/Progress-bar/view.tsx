@@ -15,13 +15,11 @@ export const View = (props: EpoType) => {
 
 	const ProgressBarComponent = () => {
 		return (
-			<ThemeProvider theme={Theme}>
 				<ProgressBarBW
 					{...newProps}
 					disabled={props.allowed === false}
 					overrides={overrides(props)}
 				/>
-			</ThemeProvider>
 		);
 	};
 

@@ -12,7 +12,6 @@ export const View = (props: IDummyProps) => {
 	const dataEpoAttr = trayNavigation ? 'tree-view-nav' : 'tree-view';
 
 	return (
-		<ThemeProvider theme={Theme}>
 			<TreeView
 				{...rest}
 				data={data}
@@ -22,6 +21,5 @@ export const View = (props: IDummyProps) => {
 				}}
 				overrides={overrides(props, dataEpoAttr, trayNavigation)}
 			/>
-		</ThemeProvider>
 	);
 };

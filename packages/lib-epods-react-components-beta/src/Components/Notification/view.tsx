@@ -36,8 +36,6 @@ export const View = (props: EpoType) => {
 	}
 
 	const NotificationComponent = () => (
-		<>
-			<ThemeProvider theme={Theme}>
 				<div className={props.spacing}>
 					<ToastBW {...props} autoHideDuration={d} kind={props.kind} overrides={overrides(props.kind)}>
 						<span style={notificationTextStyle}>{textToShow}</span>
@@ -72,8 +70,6 @@ export const View = (props: EpoType) => {
 						) : null}
 					</ToastBW>
 				</div>
-			</ThemeProvider>
-		</>
 	);
 	return <>{props.allowed === false && props.displayMode === 1 ? null : <NotificationComponent />}</>;
 };

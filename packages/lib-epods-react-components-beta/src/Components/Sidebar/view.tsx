@@ -133,7 +133,6 @@ export const View = (props: EpoType) => {
 	};
 
 	return (
-		<ThemeProvider theme={Theme}>
 			<div style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}>
 				<div style={sidebarTitle}>
 					{collapsed && props.title && (
@@ -177,6 +176,5 @@ export const View = (props: EpoType) => {
 					)}
 				</div>
 			</div>
-		</ThemeProvider>
 	);
 };

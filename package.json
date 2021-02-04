@@ -40,7 +40,6 @@
 	"license": "ISC",
 	"devDependencies": {
 		"@babel/core": "^7.10.3",
-		"@epo/css-framework-alpha": "*",
 		"@rollup/plugin-commonjs": "^17.0.0",
 		"@rollup/plugin-json": "^4.1.0",
 		"@testing-library/jest-dom": "^4.2.4",

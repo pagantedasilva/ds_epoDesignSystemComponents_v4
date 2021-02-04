@@ -10,7 +10,6 @@ type EpoType = IDummyProps & withPermissionsProps;
 
 const SliderComponent = (props: any) => {
 	return (
-		<ThemeProvider theme={Theme}>
 			<div className={props.spacing}>
 				<SliderBW
 					{...props}
@@ -18,7 +17,6 @@ const SliderComponent = (props: any) => {
 					overrides={overrides(props)}
 				/>
 			</div>
-		</ThemeProvider>
 	);
 };
 

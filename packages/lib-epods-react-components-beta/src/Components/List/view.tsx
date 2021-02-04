@@ -9,8 +9,6 @@ import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 export const View = (props: IDummyProps) => {
 	const { items = [], ...rest } = props;
 	return (
-		<ThemeProvider theme={Theme}>
 			<StatefulMenu items={items} {...rest} />
-		</ThemeProvider>
 	);
 };

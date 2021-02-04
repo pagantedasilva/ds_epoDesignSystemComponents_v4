@@ -1,11 +1,9 @@
 import React from 'react';
-import { ThemeProvider } from 'baseui';
 import { Card as CardBW } from 'baseui/card';
 import { Button } from '../Button';
 import { EpoCardGeneralStyles } from './styles';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
@@ -19,7 +17,6 @@ export const View = (props: EpoType) => {
 	const { allowed, displayMode, denied, ...rest } = props;
 	const CardComponent = () => {
 		return (
-			<ThemeProvider theme={Theme}>
 				<CardBW
 					title={props.title}
 					overrides={overrides(props, dataProps)}
@@ -60,7 +57,6 @@ export const View = (props: EpoType) => {
 						</footer>
 					)}
 				</CardBW>
-			</ThemeProvider>
 		);
 	};
 

@@ -7,10 +7,8 @@ import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 
 export const View = (props: IDummyProps) => {
 	return (
-		<BaseProvider theme={Theme}>
 			<Checkbox {...props} checkmarkType={STYLE_TYPE.toggle_round} overrides={overrides(props)}>
 				{props.children}
 			</Checkbox>
-		</BaseProvider>
 	);
 };

@@ -8,11 +8,7 @@ import { View } from './view';
 export type TextareaProps = ISmartProps ;
 
 export const EpoTextarea = (props: ISmartProps ) => {
-	return (
-		<BaseProvider theme={Theme}>
-			<View {...props} />
-		</BaseProvider>
-	);
+	return (<View {...props} />);
 };
 
 export const Textarea = EpoTextarea;

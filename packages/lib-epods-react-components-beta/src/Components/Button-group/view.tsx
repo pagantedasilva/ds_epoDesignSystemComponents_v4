@@ -1,7 +1,5 @@
 import React from 'react';
 import { ButtonGroup as ButtonGroupWC } from 'baseui/button-group';
-import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 import './styles.scss';
 import { overrides } from './overrides';
@@ -14,7 +12,6 @@ export const View = (props: EpoType) => {
 	const dataEpoAttr = 'buttongroup';
 
 	return (
-		<BaseProvider theme={Theme}>
 			<ButtonGroupWC
 				{...rest}
 				overrides={overrides(props, labeled, dataEpoAttr)}
@@ -40,6 +37,5 @@ export const View = (props: EpoType) => {
 							});
 					  })}
 			</ButtonGroupWC>
-		</BaseProvider>
 	);
 };

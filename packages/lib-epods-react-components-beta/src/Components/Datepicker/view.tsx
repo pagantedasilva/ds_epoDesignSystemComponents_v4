@@ -1,8 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { Datepicker } from 'baseui/datepicker';
-import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/index';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
 import './styles.scss';

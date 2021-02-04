@@ -27,7 +27,6 @@ export const View = (props: EpoType ) => {
 	});
 
 	return displayMode === 1 && allowed === false ? null : (
-		<BaseProvider theme={Theme}>
 			<div className={props.spacing}>
 				<RadioGroup
 					disabled={disabled || allowed === false}
@@ -60,6 +59,5 @@ export const View = (props: EpoType ) => {
 					{props.children}
 				</RadioGroup>
 			</div>
-		</BaseProvider>
 	);
 };

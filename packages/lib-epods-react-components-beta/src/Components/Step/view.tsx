@@ -10,13 +10,11 @@ type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
 	return (
-		<ThemeProvider theme={Theme}>
 			<StepBW
 				{...props}
 				overrides={overrides(props)}
 			>
 				{props.children}
 			</StepBW>
-		</ThemeProvider>
 	);
 };
