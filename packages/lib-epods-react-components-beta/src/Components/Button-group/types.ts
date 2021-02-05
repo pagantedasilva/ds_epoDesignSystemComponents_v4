@@ -26,6 +26,7 @@ export interface ISharedOwnProps {
 	onClick?: (e?: any, index?: any) => void;
 	endEnhancer?: (e?: any) => void;
 	ariaLabel?: string;
+	className?: string;
 	// tooltip?: Record<string, any>;
 	isLoading?: boolean;
 	isSelected?: boolean;

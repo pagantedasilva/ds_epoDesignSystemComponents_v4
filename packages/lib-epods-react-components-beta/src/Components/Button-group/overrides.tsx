@@ -5,7 +5,7 @@ export const overrides = (props: any, labeled: any, dataEpoAttr: any) => {
         Root: {
             style: () => {
                 return {
-                    ...groupStyles(!!toolbar, !!labeled, !!props.navigationStyle),
+                    ...groupStyles(!!props.toolbar, !!labeled, !!props.navigationStyle),
                 };
             },
             props: {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { ButtonGroup as ButtonGroupWC } from 'baseui/button-group';
-import { ThemeProvider } from 'baseui';
+import { BaseProvider } from 'baseui';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 import './styles.scss';
@@ -14,7 +14,7 @@ export const View = (props: EpoType) => {
 	const dataEpoAttr = 'buttongroup';
 
 	return (
-		<ThemeProvider theme={Theme}>
+		<BaseProvider theme={Theme}>
 			<ButtonGroupWC
 				{...rest}
 				overrides={overrides(props, labeled, dataEpoAttr)}
@@ -24,20 +24,22 @@ export const View = (props: EpoType) => {
 							return React.cloneElement(item, {
 								...children.props,
 								tabIndex: 0,
-								theme: theme,
-								for: 'buttongroups',
+								shape:props.shape,
+								size:props.size,
+								theme:props.kind,
 								navigationStyle: 'true',
 							});
 					  })
 					: React.Children.map(children, item => {
 							return React.cloneElement(item, {
 								...children.props,
+								shape:props.shape,
+								size:"compact",
+								theme:props.kind,
 								tabIndex: 0,
-								theme: theme,
-								for: 'buttongroups',
 							});
 					  })}
 			</ButtonGroupWC>
-		</ThemeProvider>
+		</BaseProvider>
 	);
 };
