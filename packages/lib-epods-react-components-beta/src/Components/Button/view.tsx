@@ -53,6 +53,7 @@ export const View = (props: EpoType) => {
 						color={buttonIconKinds(newProps, isHover, props.navigationStyle)}
 						icon={props.iconBefore}
 						for={'clear'}
+						size="18px"
 					/>
 				)}
 				{props.label && ( //BUtton group
@@ -87,6 +88,7 @@ export const View = (props: EpoType) => {
 						color={buttonIconKinds(newProps, isHover, props.navigationStyle)}
 						icon={props.iconAfter}
 						for={'clear'}
+						size="18px"
 					/>
 				)}
 			</ButtonWC>

@@ -15,8 +15,13 @@ const primitives = {
 	primaryFontFamily: 'var(--epods--font-secondary-bold)',
 	breakpoints: {
 		small: 320,
-		medium: 600,
-		large: 1136,
+		medium: 1600,
+		large: 1921,
+	},
+	mediaQuery: {
+		small: "@media screen and (min-width: 320px)",
+		medium: "@media screen and (min-width: 1600px)",
+		large: "@media screen and (min-width: 1921px)",
 	},
 };
 

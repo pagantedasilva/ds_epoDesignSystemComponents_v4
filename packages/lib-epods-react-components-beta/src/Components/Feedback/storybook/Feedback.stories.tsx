@@ -46,6 +46,6 @@ export default {
     }
 }
 
-export const Info = ({text = "Feedbak message", ...args}: IPropTypes) => (
+export const Info = ({text = "Feedback message", ...args}: IPropTypes) => (
     <Feedback {...args} text={text} />
 )

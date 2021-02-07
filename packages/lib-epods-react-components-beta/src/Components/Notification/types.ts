@@ -6,7 +6,7 @@ import { IOpenInterface, SpacingProp } from '../../Utilities/types/SharedProps';
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	engine?: StandardEngine;
-	kind?: 'positive' | 'negative' | 'warning' | 'info' | undefined;
+	kind?: 'positive' | 'negative' | 'warning' | 'info' | 'neutral' | undefined;
 	autohide?: boolean;
 	duration?: number | string;
 	children?: any;
