@@ -1,60 +1,62 @@
 import React from 'react';
 import { Drawer as DrawerBW } from 'baseui/drawer';
-import { BaseProvider } from 'baseui';
+import { BaseProvider, styled } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
+import { title } from '../Sidebar/styles';
 
-type EpoType = IDummyProps & withPermissionsProps;
+type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
-	// TODO: place it in other file
-	const createTitle = () => {
-		if (props.title) {
-			if (props.mainMenu) {
-				return (
-					<h4
-						style={{
-							marginLeft: '40px',
-							marginBottom: 'var(--epods--space-inset-m)',
-							marginTop: 'var(--epods--space-inset-xs)',
-						}}
-					>
-						{props.title ? props.title : '&nbsp;'}
-					</h4>
-				);
-			} else {
-				return (
-					<h2
-						style={{
-							marginBottom: 'var(--epods--space-inset-m)',
-							marginTop: 'var(--epods--space-inset-xs)',
-						}}
-					>
-						{props.title ? props.title : '&nbsp;'}
-					</h2>
-				);
-			}
-		}
-		return (
-			<div
-				style={{
-					height: 'calc(var(--epods--space-inset-xs) + var(--epods--line-height-h2))',
-					width: '1px',
-					color: 'transparent',
-				}}
-			></div>
-		);
-	};
-	
+	const {maintitle, subtitle, ...rest} = props;
 	return (
 		<DrawerBW
-			{...props}
+			{...rest}
 			overrides={overrides(props)}
 		>
-			{createTitle()}
+			{maintitle && <DrawerTitleView>{maintitle}</DrawerTitleView>}
+			{subtitle && <DrawerSubtitleView>{subtitle}</DrawerSubtitleView>}
 			{props.children}
 		</DrawerBW>
 	);
 };
+
+
+export const DrawerTitleView = styled('h1', ({ $theme }: any) => {
+	console.log($theme);
+	return {
+		fontSize: "28px",
+		fontStyle: "normal",
+		fontFamily: 'var(--epods--font-secondary-bold)',
+		lineHeight: "42px",
+		letterSpacing: "0px",
+		textAlign: "left",
+		marginBottom: "0px",
+		marginTop: "0px",
+		  
+		["@media screen and (min-width: 1921px)"]: {
+			fontSize: "32px",
+			lineHeight: "50px",
+		}
+	}
+}); 
+
+export const DrawerSubtitleView = styled('h2', ({ $theme }) => {
+	return {		
+		fontSize: "24px",
+		fontStyle: "normal",
+		fontFamily: 'var(--epods--font-secondary-semibold)',
+		lineHeight: "30px",
+		letterSpacing: "0px",
+		textAlign: "left",
+		marginBottom: "0px",
+		marginTop: "0px",
+		  
+		["@media screen and (min-width: 1921px)"]: {
+			fontSize: "28px",
+			lineHeight: "36px",
+		}
+	}
+}); 

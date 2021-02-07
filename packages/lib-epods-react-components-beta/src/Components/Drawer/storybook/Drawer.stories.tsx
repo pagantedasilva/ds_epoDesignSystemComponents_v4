@@ -1,0 +1,55 @@
+import React from 'react'
+
+import MemoDrawer, { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
+import '@epo/css-framework-alpha/lib/index.min.css';
+import { DrawerSubtitle, DrawerTitle } from '..';
+
+export default {
+    title: 'Components/Overlays/Drawer',
+    component: Drawer,
+    argTypes: {
+        isOpen:     { table: { category: 'Options' } },
+        anchor:     { table: { category: 'Options' } },
+        closeable:  { table: { category: 'Options' } },
+        size:       { table: { category: 'Options' } },
+        offset:     { table: { category: 'Options' } },
+        zIndex:     { table: { category: 'Options' } },
+        children:   { table: { category: 'Content' } },
+        maintitle:  { table: { category: 'Content' } },
+        subtitle:   { table: { category: 'Content' } },
+        showBackdrop:     { table: { category: 'Options' } },
+        onBackdropClick:  { table: { category: 'Events' }, action: 'onBackdropClick' },
+        onClose:          { table: { category: 'Events' }, action: 'onClose' },
+        onEscapeKeyDown:  { table: { category: 'Events' }, action: 'onEscapeKeyDown' },
+    },
+    decorators:  [(Story) => <div style={{ backgroundColor: "#f2f2f2" }}><Story/></div>],
+    parameters: {
+        actions: {
+            //argTypesRegex: '^on.*',
+            //handles: ['mouseover', 'click .btn'],
+        },
+        docs: {
+            source: {
+                // type: 'code' // It shows all code of story not only the Drawer definition
+            },
+            description: {
+                component: 'Drawers provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.'
+            }
+        }
+    }
+}
+
+export const Info = ({ ...args }: IPropTypes) => (
+    <Drawer {...args} >
+        <p>Content</p>
+        <hr />
+        <DrawerTitle>Title</DrawerTitle>
+        <DrawerSubtitle>Subtitle</DrawerSubtitle>
+        <dl>
+            <dt>Coffee Black:</dt>
+            <dd>White cold drink Coffee Black hot drink Coffee Black hot drink Coffee</dd>
+            <dt>Milk:</dt>
+            <dd>White cold drink Coffee Black hot drink Coffee Black hot drink Coffee Black hot drink</dd>
+        </dl>
+    </Drawer>
+)
