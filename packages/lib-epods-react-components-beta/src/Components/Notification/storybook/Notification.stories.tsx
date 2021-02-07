@@ -6,33 +6,25 @@ import '@epo/css-framework-alpha/lib/index.min.css'
 export default {
     title: 'Components/Overlays/Notification',
     component: Notification,
-    // argTypes: { onClick: { action: 'clicked' } }
-    // argTypes: {
-    //     theme:      { table: { category: 'Theming and layout' } },
-    //     isSelected: { table: { category: 'Theming and layout' } },
-    //     disabled:   { table: { category: 'Theming and layout' } },
-    //     type:       { table: { category: 'Theming and layout' } },
-    //     isLoading:  { table: { category: 'Theming and layout' } },
-    //     spacing:    { table: { category: 'Theming and layout' } },
-    //     text:       { table: { category: 'Content' } },
-    //     iconBefore: { table: { category: 'Content' } },
-    //     iconAfter:  { table: { category: 'Content' } },
-    //     onClick:    { table: { category: 'Events' }, action: 'clicked' },
-    //     onFocus:    { table: { category: 'Events' }, action: 'focused' },
-    //     onBlur:     { table: { category: 'Events' }, action: 'blured' },
-    //     ariaLabel:  { table: { category: 'Element attributes' } },
-    //     'aria-*':   { table: { category: 'Element attributes' } },
-    //     'data-*':   { table: { category: 'Element attributes' } },
-    //     id:         { table: { category: 'Element attributes' } },
-    //     name:       { table: { category: 'Element attributes' } },
-    //     href:       { table: { category: 'Routing' } },
-    //     target:     { table: { category: 'Routing' } },
-    // },
+    argTypes: {
+        kind:  { table: { category: 'Theming and layout' } },
+        closeable:  { table: { category: 'Theming and layout' } },
+        autohide:   { table: { category: 'Theming and layout' } },
+        autoHideDuration:  { table: { category: 'Theming and layout' } },
+        title:  { table: { category: 'Content' } },
+        text:   { table: { category: 'Content' } },
+        externalLink:  { table: { category: 'Content' } },
+        link:      { table: { category: 'Content' } },
+        children:  { table: { category: 'Content' } },
+        name:      { table: { category: 'Element attributes' } },
+        key:       { table: { category: 'Element attributes' } },
+        onClose:   { table: { category: 'Events' }, action: 'clicked' },
+        onBlur:    { table: { category: 'Events' }, action: 'clicked' },
+        onFocus:   { table: { category: 'Events' }, action: 'clicked' },
+        onMouseEnter:  { table: { category: 'Events' }, action: 'clicked' },
+        onMouseLeave:  { table: { category: 'Events' }, action: 'clicked' },
+    },
     parameters: {
-        actions: {
-            //argTypesRegex: '^on.*',
-            //handles: ['mouseover', 'click .btn'],
-        },
         docs: {
             source: {
                 // type: 'code' // It shows all code of story not only the button definition
