@@ -2,23 +2,6 @@
 // This file contains all @font-face declarations, if any.
 // -----------------------------------------------------------------------------
 
-// TODO: make sure to remove after applying the new icon component
-// fonts
-/* @font-face {
-    font-family: 'Material Icons';
-    font-style: normal;
-    font-weight: 400;
-    src: url(../lib/sass/fonts/iconfont/MaterialIcons-Regular.eot);
-    /* For IE6-8 * /
-    src: local('Material Icons'),
-        local('MaterialIcons-Regular'),
-        url(../lib/sass/fonts/iconfont/MaterialIcons-Regular.woff2) format('woff2'),
-        url(../lib/sass/fonts/iconfont/MaterialIcons-Regular.woff) format('woff'),
-        url(../lib/sass/fonts/iconfont/MaterialIcons-Regular.ttf) format('truetype'), 
-        url(../lib/sass/fonts/iconfont/MaterialIcons-Regular.svg) format("svg"); 
-}
- */
-/*self-hosted-material.css*/
 @font-face {
     font-family: 'Material Icons';
     font-style: normal;
@@ -79,14 +62,6 @@
     font-style: normal;
 
 }
-/* @font-face{
-    font-family:'sourcesanspro-semibold';
-    src:url('../lib/sass/fonts/Source_Sans_Pro/semibold.eot?') format("eot"),
-    url('../lib/sass/fonts/Source_Sans_Pro/semibold.woff2') format("woff2"),
-    url('../lib/sass/fonts/Source_Sans_Pro/semibold.woff') format("woff"),
-    url('../lib/sass/fonts/Source_Sans_Pro/semibold.ttf') format("truetype"),
-    url('../lib/sass/fonts/Source_Sans_Pro/semibold.svg#sourcesanspro-semibold') format("svg")
-} */
 
 
 @font-face {
@@ -97,13 +72,5 @@
     font-style: normal;
 
 }
-/* @font-face{
-    font-family:'sourcesanspro-bold';
-    src:url('../lib/sass/fonts/Source_Sans_Pro/bold.eot?') format("eot"),
-    url('../lib/sass/fonts/Source_Sans_Pro/bold.woff2') format("woff2"),
-    url('../lib/sass/fonts/Source_Sans_Pro/bold.woff') format("woff"),
-    url('../lib/sass/fonts/Source_Sans_Pro/bold.ttf') format("truetype"),
-    url('../lib/sass/fonts/Source_Sans_Pro/bold.svg#sourcesanspro-bold') format("svg")
-} */
 
 //@include font-face(droidsansmono, './sass/fonts/Droid_Sans_Mono/mono');
