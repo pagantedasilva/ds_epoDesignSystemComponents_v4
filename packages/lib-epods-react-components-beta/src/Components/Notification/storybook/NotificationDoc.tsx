@@ -29,7 +29,6 @@ export interface IPropTypes {
 	onMouseLeave?: (e: Event) => any;
 	key?: React.Key;
 	text: string;
-	title?: string;
 	autohide?: boolean;
 	name?: string;	
 	externalLink?: {

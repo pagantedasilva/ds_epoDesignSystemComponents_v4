@@ -1,5 +1,5 @@
 export const pBarCustomBar = {
-	height: 'var(--epods--icon-size-medium)',
+	height: '24px',
 };
 
 export const pBarLabelStyle = {
@@ -28,6 +28,7 @@ export const pBarLabelStyleCustom = {
 
 export const barProgressStyle = (props: any) => {
 	return {
+		lineHeight: "24px",
 		color: 'var(--epods--color-white)',
 		position: 'var(--epods--property-position-relative)',
 		':after': {

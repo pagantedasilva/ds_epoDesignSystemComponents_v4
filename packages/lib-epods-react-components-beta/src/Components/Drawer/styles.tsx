@@ -18,8 +18,9 @@ export const drawerCloseStyle = (props: any) => {
 	}
 };
 
-export const drawerBodyStyle = (props: any) => {
+export const drawerBodyStyle = (props: any, $theme: any) => {
 	return {
+		color: $theme.colors.grey950,
 		fontFamily: 'var(--epods--font-secondary)',
 		paddingTop: props.offset || "0px",
 		marginTop: '14px',

@@ -45,11 +45,14 @@ export const Info = ({ ...args }: IPropTypes) => (
         <hr />
         <DrawerTitle>Title</DrawerTitle>
         <DrawerSubtitle>Subtitle</DrawerSubtitle>
+        <hr />
+        <h1>Title</h1>
+        <h2>Subtitle</h2>
         <dl>
             <dt>Coffee Black:</dt>
-            <dd>White cold drink Coffee Black hot drink Coffee Black hot drink Coffee</dd>
+            <dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit</dd>
             <dt>Milk:</dt>
-            <dd>White cold drink Coffee Black hot drink Coffee Black hot drink Coffee Black hot drink</dd>
+            <dd>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</dd>
         </dl>
     </Drawer>
 )

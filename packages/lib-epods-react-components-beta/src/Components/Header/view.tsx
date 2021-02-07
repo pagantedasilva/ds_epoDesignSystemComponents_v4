@@ -59,7 +59,7 @@ export const View = (props: IDummyProps) => {
 						onClose={() => handleStateDrawer(false)}
 						isOpen={isOpenDrawer}
 						anchor={'left'}
-						title={props.appName}
+						maintitle={props.appName}
 						showBackdrop={props.drawerShowBackdrop}
 					>
 						<Separator />

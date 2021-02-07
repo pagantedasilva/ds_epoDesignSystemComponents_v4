@@ -535,8 +535,8 @@ const buttonFocus = {
 
 const onlyIcon = (childrenText: any, initProps: any) => {
 	return (
-		((!childrenText || childrenText == '') && !initProps.text && !initProps.iconBefore && initProps.iconAfter) ||
-		((!childrenText || childrenText == '') && !initProps.text && !initProps.iconAfter && initProps.iconBefore)
+		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconBefore && initProps?.iconAfter) ||
+		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
 	);
 };
 interface IButtonText {
@@ -548,9 +548,7 @@ interface IButtonText {
 export const ButtonText = styled<IButtonText, 'div', any>(
 	'div',
 	({ iconAfter, iconBefore, childrenText, initProps }: any) => {
-		const base = {
-			alignSelf: "baseline"
-		}
+		const base = {}
 		const MR = iconAfter ? { marginRight: 'var(--epods--textIcon-space-button)' } : {};
 		const ML = iconBefore ? { marginLeft: 'var(--epods--textIcon-space-button)' } : {};
 		if (onlyIcon(childrenText, initProps)) {

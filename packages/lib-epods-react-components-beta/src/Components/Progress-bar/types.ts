@@ -1,15 +1,5 @@
 import { StandardEngine } from 'styletron-react';
-
-export const TYPE = {
-	select: 'select',
-	search: 'search',
-};
-
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
+import { ProgressBarProps } from 'baseui/progress-bar'
 
 // export interface ISmartProps {
 // 	smartProp1: boolean;
@@ -26,23 +16,11 @@ export interface ISmartState {}
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	value?: number;
-	max?: number;
 	showLabel?: boolean;
 	getProgressLabel?: object;
-	barType?: string;
 	name?: string;
 	barcolor?: string;
 	spacing?:
-		| 'space-stack-xs'
-		| 'space-stack-s'
-		| 'space-stack-m'
-		| 'space-stack-l'
-		| 'space-stack-xl'
-		| 'space-inline-xs'
-		| 'space-inline-s'
-		| 'space-inline-m'
-		| 'space-inline-l'
-		| 'space-inline-xl'
 		| 'm-0'
 		| 'm-xs'
 		| 'm-s'
@@ -134,9 +112,9 @@ export interface ISharedOwnProps {
 	// onSearchInputChanged: (dossierCode: string) => any;
 }
 
-// type ISharedExternalProps = ; // External libraries props shared between smart and dummy
+type ISharedExternalProps = ProgressBarProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps;
+type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

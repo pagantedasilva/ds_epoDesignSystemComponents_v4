@@ -7,7 +7,7 @@ export const overrides = (props: any) => {
         },
         BarProgress: {
             style: () => {
-                if (props.barType === 'thick') {
+                if (props.size === 'large') {
                     return {
                         ...barProgressStyle(props.value),
                     };
@@ -22,11 +22,11 @@ export const overrides = (props: any) => {
                 }
             },
         },
-        Bar: props.barType === 'thick' && {
+        Bar: props.size === 'large' && {
             style: pBarCustomBar,
         },
         Label: {
-            style: props.barType === 'thick' ? pBarLabelStyleCustom : pBarLabelStyle,
+            style: props.size === 'large' ? pBarLabelStyleCustom : pBarLabelStyle,
         },
     }
 }

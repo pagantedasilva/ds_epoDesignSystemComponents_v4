@@ -25,7 +25,11 @@ export const overrides = (props: any) => {
 			},
         },
         DrawerBody: {
-            style: drawerBodyStyle(props),
+            style: ({$theme}: any) => {
+                return {
+                    ...drawerBodyStyle(props, $theme),
+                }
+            }
         },
         DrawerContainer: {
           style: () => ({

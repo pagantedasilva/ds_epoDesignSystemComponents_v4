@@ -1,33 +1,22 @@
 import React from 'react';
 import { ProgressBar as ProgressBarBW } from 'baseui/progress-bar';
-import { ThemeProvider } from 'baseui';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { matching } from './progressBarCore';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
-	const newProps = matching(props);
+	const { overrides, ...rest } = props;
 
 	const ProgressBarComponent = () => {
 		return (
 				<ProgressBarBW
-					{...newProps}
-					disabled={props.allowed === false}
-					overrides={overrides(props)}
+					{...rest}
+					overrides={customOverrides(props) as any}
 				/>
 		);
 	};
 
-	return (
-		<>
-			{ props.displayMode === 1 && props.allowed === false ? null : (
-				<ProgressBarComponent />
-			)}
-		</>
-	);
+	return (<ProgressBarComponent />);
 };

@@ -29,15 +29,15 @@ export const View = (props: EpoType) => {
 		(props.externalLink ? props.externalLink.text.length : 0) +
 		(props.link ? props.link?.text?.length : 0);
 	const limit =
-		150 - (props.externalLink ? props.externalLink.text.length : 0) - (props.link ? props.link?.text?.length : 0);
+		200 - (props.externalLink ? props.externalLink.text.length : 0) - (props.link ? props.link?.text?.length : 0);
 	let textToShow = props.text;
-	if (contentLength > 150) {
+	if (contentLength > 200) {
 		textToShow = props.text.substring(0, limit) + '';
 	}
 
 	const NotificationComponent = () => (
 				<div className={props.spacing}>
-					<ToastBW {...props} autoHideDuration={d} kind={props.kind} overrides={overrides(props.kind)}>
+					<ToastBW {...props} autoHideDuration={d} kind={undefined} overrides={overrides(props.kind)}>
 						<span style={notificationTextStyle}>{textToShow}</span>
 						{props.externalLink || props.link ? (
 							<div style={notificationActionStyle}>
