@@ -24,7 +24,6 @@ storiesOf('Information/FileUpload', module)
 	})
 	.add('FileUpload base', () => (
 		<>
-		hola
 			<FileUpload accept=".pdf" name="demo" url="./"
 				customUpload={true}
 				uploadHandler={invoiceUploadHandler} auto={true} ></FileUpload>
