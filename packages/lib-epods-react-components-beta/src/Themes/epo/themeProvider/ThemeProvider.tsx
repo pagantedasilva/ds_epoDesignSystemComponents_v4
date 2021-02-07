@@ -19,10 +19,10 @@ const primitives = {
 		large: 1921,
 	},
 	mediaQuery: {
-	  small: "@media screen and (min-width: 769px)",
-	  medium: "@media screen and (min-width: 1600px)",
-	  large: "@media screen and (min-width: 1921px)",
-	}
+		small: "@media screen and (min-width: 320px)",
+		medium: "@media screen and (min-width: 1600px)",
+		large: "@media screen and (min-width: 1921px)",
+	},
 };
 
 const overrides = {
