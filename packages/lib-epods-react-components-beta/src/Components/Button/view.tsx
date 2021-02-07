@@ -11,10 +11,7 @@ import { overrides } from './overrides';
 
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
-	//const [isHover, setHover] = useState<boolean | null>(null);
 	const isHover = null // TODO: redo icons
-	const tooltipProps = { ...props, ...{ tabIndex: 0 } };
-	//const newProps = matching(tooltipProps);
 	const {...newProps} = {...props, kind: props.theme };
 	const {kind, shape, size, iconAfter, iconBefore, ...rest} = {...props };
 	const childrenText = ChildrenUtils.onlyText(props.children);
@@ -44,8 +41,6 @@ export const View = (props: EpoType) => {
 	return (
 			<ButtonWC
 				{...rest}
-				//onMouseEnter={() => setHover(true)}
-				//onMouseLeave={() => setHover(false)}
 				overrides={overrides(props, newProps, dataProps, dataAria, childrenText, ariaChecked) as any}
 			>
 				{props.iconBefore != undefined && (

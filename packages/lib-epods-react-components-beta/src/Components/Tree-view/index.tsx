@@ -3,8 +3,8 @@ import { ISmartProps } from './types';
 import { View } from './view';
 import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
-import { Checkbox } from '../Checkbox';
 import { labelStyle, textStyle } from './styles';
+import { Checkbox } from '../Checkbox';
 
 type EpoType = Omit<ISmartProps, 'data'>;
 
