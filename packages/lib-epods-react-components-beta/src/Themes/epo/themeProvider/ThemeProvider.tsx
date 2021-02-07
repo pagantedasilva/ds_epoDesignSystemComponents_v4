@@ -406,13 +406,13 @@ export const Theme: any = {
 	feedback: {
 		...components.CustomFeedback,
 	},
-	notification: {
-		...components.CustomNotification,
-	},
 	checkbox: {
 		...components.CustomCheckbox,
 	},
 	toggle: {
 		...components.CustomToggle,
+	},
+	notification: {
+		...components.CustomNotification,
 	},
 };
