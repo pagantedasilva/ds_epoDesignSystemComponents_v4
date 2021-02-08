@@ -1,40 +1,71 @@
-export const pBarCustomBar = {
-	height: '24px',
-};
-
-export const pBarLabelStyle = {
-	height: 'var(--epods--line-height-h4)',
-	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: 'var(--epods--font-size-p)',
-	fontWeight: 'var(--epods--property-normal)',
-	fontStretch: 'var(--epods--property-normal)',
-	fontStyle: 'var(--epods--property-normal)',
-	lineHeight: 'var(--epods--line-height-input)',
-	letterSpacing: 'var(--epods--property-normal)',
-	color: 'var(--epods--color-toggle-label)',
-};
-
-export const pBarLabelStyleCustom = {
-	height: 'var(--epods--font-size-h3)',
-	fontFamily: 'var(--epods--font-secondary-bold)',
-	fontSize: 'var(--epods--font-size-h4)',
-	fontWeight: 'var(--epods--property-bold)',
-	fontStretch: 'var(--epods--property-normal)',
-	fontStyle: 'var(--epods--property-normal)',
-	lineHeight: 'var(--epods--property-normal)',
-	letterSpacing: 'var(--epods--property-normal)',
-	color: 'var(--epods--color-white, 0.94)',
-};
-
-export const barProgressStyle = (props: any) => {
+const barLargeStyle = ($theme: any) => {
 	return {
-		lineHeight: "24px",
-		color: 'var(--epods--color-white)',
-		position: 'var(--epods--property-position-relative)',
+		height: '22px',
+		[$theme.mediaQuery.large]: {
+			height: '24px',
+		}
+	}
+};
+
+const barSmallStyle = ($theme: any) => {
+	return {
+		height: '2px',
+		[$theme.mediaQuery.large]: {
+			height: '3px',
+		}
+	}
+};
+
+const barDefaultStyle = ($theme: any) => {
+	return {
+		height: '4px',
+		[$theme.mediaQuery.large]: {
+			height: '5px',
+		}
+	}
+};
+
+export const barStyle = (props: any, $theme: any) => {
+	let sizeBar = barDefaultStyle($theme);
+	if (props.size == 'large') { sizeBar = barLargeStyle($theme)}
+	if (props.size == 'small') { sizeBar = barSmallStyle($theme) }
+	return {
+		backgroundColor: $theme.colors.blueGrey100,
+		...sizeBar
+	}
+}
+
+export const barContainerStyle = ($theme: any) => {
+	return {
+		marginTop: '0',
+		marginBottom: '7px',
+		marginLeft: '0',
+		marginRight: '0',
+		[$theme.mediaQuery.medium]: {
+		  marginBottom: '8px',
+		},
+		[$theme.mediaQuery.large]: {
+		  marginBottom: '9px',
+		}
+	}
+}
+
+export const barLabelStyle = ($theme: any) =>{
+	return {
+		...$theme.typography.fontBaseP,
+		color: $theme.colors.grey950,
+	}
+};
+
+export const barProgressLargeStyle = (props: any, $theme: any) => {
+	return {
+		color: $theme.colors.white,
+		position: 'relative',
 		':after': {
-			position: 'var(--epods--property-position-absolute)',
+			...$theme.typography.fontBaseP,
+			position: 'absolute',
 			content: props > 5 ? `"${props}%"` : '',
-			right: 'var(--epods--right-progress-bar-10)',
+			right: '9px',
 		},
 	};
 };

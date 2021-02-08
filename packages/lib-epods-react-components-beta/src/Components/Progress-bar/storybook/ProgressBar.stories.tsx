@@ -4,28 +4,24 @@ import MemoProgressBar, { DocProgressBar as ProgressBar, IPropTypes } from './Pr
 export default {
     title: 'Components/Information/ProgressBar',
     component: ProgressBar,
-    /* argTypes: {
-        kind:  { table: { category: 'Theming and layout' } },
-        closeable:  { table: { category: 'Theming and layout' } },
-        autohide:   { table: { category: 'Theming and layout' } },
-        autoHideDuration:  { table: { category: 'Theming and layout' } },
-        title:  { table: { category: 'Content' } },
-        text:   { table: { category: 'Content' } },
-        externalLink:  { table: { category: 'Content' } },
-        link:      { table: { category: 'Content' } },
-        children:  { table: { category: 'Content' } },
-        name:      { table: { category: 'Element attributes' } },
-        key:       { table: { category: 'Element attributes' } },
-        onClose:   { table: { category: 'Events' }, action: 'clicked' },
-        onBlur:    { table: { category: 'Events' }, action: 'clicked' },
-        onFocus:   { table: { category: 'Events' }, action: 'clicked' },
-        onMouseEnter:  { table: { category: 'Events' }, action: 'clicked' },
-        onMouseLeave:  { table: { category: 'Events' }, action: 'clicked' },
-    }, */
+    argTypes: {
+        value:      { table: { category: 'Progress control' } },
+        successValue:      { table: { category: 'Progress control' } },
+        steps:      { table: { category: 'Progress control' } },
+        infinite:  { table: { category: 'Theming and layout' } },
+        size:  { table: { category: 'Theming and layout' } },
+        barcolor:  { table: { category: 'Theming and layout' } },
+        spacing:  { table: { category: 'Theming and layout' } },
+        showLabel:      { table: { category: 'Content' } },
+        getProgressLabel:      { table: { category: 'Content' } },
+        className:       { table: { category: 'Element attributes' } },
+        "aria-attrs":       { table: { category: 'Element attributes' } },
+        "data-attrs":       { table: { category: 'Element attributes' } },
+    },
     parameters: {
         docs: {
             source: {
-                // type: 'code' // It shows all code of story not only the button definition
+                type: 'code' // It shows all code of story not only the button definition
             },
             description: {
                 component: 'ProgressBars provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.'
@@ -37,4 +33,24 @@ export default {
 export const Info = ({...args }: IPropTypes) => (
     <ProgressBar {...args} />
 )
+
+export const CustomLabel = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        showLabel
+        getProgressLabel={(currentValue: any, successValue: any) => {
+            return (
+                <div style={{ display: "flex", justifyContent: "space-between" }}>
+                    <div> {currentValue}mb out of {successValue}mb downloaded </div>
+                    <div> {currentValue * 100 / successValue}% </div>
+                </div>
+            )
+        }}
+    />
+)
+
+
+
+
+
 

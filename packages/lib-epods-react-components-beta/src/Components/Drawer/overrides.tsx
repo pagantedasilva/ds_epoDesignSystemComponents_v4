@@ -18,7 +18,7 @@ export const overrides = (props: any) => {
                 
 	            const [css, theme] = useStyletron();
 				return (
-					<div  role="button" className={css(drawerCloseStyle(props))} tabIndex={0} onClick={onClick} onKeyPress={onKeyPress} aria-label="Close icon">
+					<div  role="button" className={css(drawerCloseStyle(props, theme))} tabIndex={0} onClick={onClick} onKeyPress={onKeyPress} aria-label="Close icon">
 						<Delete color="var(--epods--color-grey-950)" />
 					</div>
 				);

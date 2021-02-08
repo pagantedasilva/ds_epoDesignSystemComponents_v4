@@ -26,9 +26,9 @@ export interface IPropTypes {
 	 */
 	children?: any;
 	/**
-	 * TODO : Check if it works properly
+	 * 
 	 */
-	// tooltip?: object;
+	disabled?: boolean;
 	/**
 	 * Alternative action to url
 	 */
@@ -61,7 +61,7 @@ export interface IPropTypes {
 
 export const DocLink: FC<IPropTypes> = (props) => {
     return (
-        <Link {...props}/>
+        <Link url="#" {...props}/>
     )
 }
 
