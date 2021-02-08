@@ -415,4 +415,7 @@ export const Theme: any = {
 	notification: {
 		...components.CustomNotification,
 	},
+	tooltip: {
+		...components.CustomTooltip,
+	},
 };
