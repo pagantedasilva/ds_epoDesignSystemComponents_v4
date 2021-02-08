@@ -7,5 +7,4 @@ export const CustomTooltip = {
 	tooltipPadding: 'var(--epods--tooltip-padding)',
 	tooltipFontSize: 'var(--epods--tooltip-fontSize)',
 	tooltipLineHeight: 'var(--epods--tooltip-lineHeight)',
-	tooltipColor: 'var(--epods--tooltip-color)',
 };
