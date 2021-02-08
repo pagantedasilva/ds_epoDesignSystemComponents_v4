@@ -13,20 +13,20 @@ export const CloseIcon = (props: IIconSVG) => {
 const primitives = {
 	...ColorPalette,
 	primaryFontFamily: 'var(--epods--font-secondary-bold)',
+};
+
+const overrides = {
+	...components.IconsOverwrite,
 	breakpoints: {
 		small: 320,
 		medium: 1600,
 		large: 1921,
 	},
 	mediaQuery: {
-		small: "@media screen and (min-width: 320px)",
+		small: '@media screen and (min-width: 320px)',
 		medium: "@media screen and (min-width: 1600px)",
 		large: "@media screen and (min-width: 1921px)",
 	},
-};
-
-const overrides = {
-	...components.IconsOverwrite,
 	colors: {
 		...ThemeColors,
 		// Components
