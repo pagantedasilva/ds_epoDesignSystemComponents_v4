@@ -19,6 +19,7 @@ export const drawerCloseStyle = (props: any) => {
 };
 
 export const drawerBodyStyle = (props: any, $theme: any) => {
+	console.log('THEME :: ', $theme);
 	return {
 		color: $theme.colors.grey950,
 		fontFamily: 'var(--epods--font-secondary)',
