@@ -7,7 +7,7 @@ import { StatefulPopover } from 'baseui/popover';
 import { BaseProvider } from 'baseui';
 import { IDummyProps } from './types-stateful';
 import { PopoverOverrides } from './overrides';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps;
 

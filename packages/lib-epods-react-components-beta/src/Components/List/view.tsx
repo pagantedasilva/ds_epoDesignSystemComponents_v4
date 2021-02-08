@@ -3,7 +3,7 @@ import { StatefulMenu } from 'baseui/menu';
 import { ThemeProvider } from 'baseui';
 
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const View = (props: IDummyProps) => {

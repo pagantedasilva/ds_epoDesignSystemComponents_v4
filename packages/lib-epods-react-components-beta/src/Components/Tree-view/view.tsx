@@ -2,7 +2,7 @@ import React from 'react';
 import { TreeView, toggleIsExpanded, TreeNode } from 'baseui/tree-view';
 import { ThemeProvider } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import './styles.scss';
 import { overrides } from './overrides';
 

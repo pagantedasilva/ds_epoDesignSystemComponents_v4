@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Breadcrumbs as BreadcrumbsBW } from 'baseui/breadcrumbs';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import {
 	BreadcrumbsStylesListItems,
 	breadcrumbsBaseStyle,

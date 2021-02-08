@@ -4,7 +4,7 @@ import { ThemeProvider } from 'baseui';
 import { LocaleProvider } from 'baseui';
 
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/index';
+import { Theme } from '../../Themes/index';
 import {
 	dropdownStatusStyle,
 	dropdownFontStyles,

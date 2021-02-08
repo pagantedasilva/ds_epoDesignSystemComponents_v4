@@ -2,7 +2,7 @@ import React from 'react';
 import { Tab, Tabs } from 'baseui/tabs';
 import { ThemeProvider, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/index';
+import { Theme } from '../../Themes/index';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import './styles.scss';
 

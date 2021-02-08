@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatefulCheckbox } from 'baseui/checkbox';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import {

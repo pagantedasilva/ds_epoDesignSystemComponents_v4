@@ -3,7 +3,7 @@ import { BaseProvider } from 'baseui';
 import { Tag } from 'baseui/tag';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
 
 type EpoType = Omit<IDummyProps, 'color'> & withPermissionsProps;

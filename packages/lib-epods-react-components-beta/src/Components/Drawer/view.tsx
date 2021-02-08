@@ -2,7 +2,7 @@ import React from 'react';
 import { Drawer as DrawerBW } from 'baseui/drawer';
 import { BaseProvider, styled } from 'baseui';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';

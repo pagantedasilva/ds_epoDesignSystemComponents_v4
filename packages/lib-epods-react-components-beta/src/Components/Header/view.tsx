@@ -16,7 +16,7 @@ import {
 import { IDummyProps } from './types';
 import { SideBar } from '../Sidebar';
 import { useWindowSize } from '../../Utilities/utils/hooks/hooks';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const View = (props: IDummyProps) => {
 	const [isOpenDrawer, setStateDrawer] = useState<boolean | undefined>(false);

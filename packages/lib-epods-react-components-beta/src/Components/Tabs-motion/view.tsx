@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Tabs } from 'baseui/tabs-motion';
 import { BaseProvider, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/index';
+import { Theme } from '../../Themes/index';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Tab } from '../Tab-motion';
 import {

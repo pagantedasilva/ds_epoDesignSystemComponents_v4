@@ -1,6 +1,6 @@
 import React from 'react';
 import { styled, ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 
 const Toolbar = styled('div', {

@@ -1,7 +1,7 @@
 import { createTheme, useStyletron } from 'baseui';
 import React from 'react';
-import { Icon } from '../../../Components/Icon';
-import { IIconSVG } from '../../../Components/Icon/types';
+import { Icon } from '../../Components/Icon';
+import { IIconSVG } from '../../Components/Icon/types';
 import { ColorPalette } from '../base/colorPalette';
 import * as components from './components/index';
 import { ThemeColors } from './theme-colors';

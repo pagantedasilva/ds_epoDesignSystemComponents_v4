@@ -1,7 +1,7 @@
 import React from 'react';
 import { FormControl } from 'baseui/form-control';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 import { LabelRequiredDot, LabelRequiredDotError } from './styles';
 import { overrides } from './overrides';

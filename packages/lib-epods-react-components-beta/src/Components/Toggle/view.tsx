@@ -3,7 +3,7 @@ import { Checkbox, STYLE_TYPE } from 'baseui/checkbox';
 import { BaseProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const View = (props: IDummyProps) => {
 	return (

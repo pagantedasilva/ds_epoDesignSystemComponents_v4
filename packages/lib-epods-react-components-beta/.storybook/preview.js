@@ -14,7 +14,7 @@ import { DocsPage } from '@storybook/addon-docs/blocks';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import {BaseProvider} from 'baseui';
-import {Theme} from '../src/Themes/epo/themeProvider/ThemeProvider'
+import {Theme} from '../src/Themes/themeProvider/ThemeProvider'
 import addHeadWarning from './head-warning';
 import '@epo/css-framework-alpha/lib/index.min.css'
 import '@epo/css-framework-fonts-alpha/lib/index.min.css'

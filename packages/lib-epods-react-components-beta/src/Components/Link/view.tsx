@@ -10,7 +10,7 @@ import {
 } from './styles';
 import { StyledLink } from 'baseui/link';
 import { BaseProvider, useStyletron } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
 import { StyleObject } from 'styletron-react';

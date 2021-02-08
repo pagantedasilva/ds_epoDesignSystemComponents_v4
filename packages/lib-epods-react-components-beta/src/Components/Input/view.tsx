@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Input } from 'baseui/input';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/index';
+import { Theme } from '../../Themes/index';
 import { Icon } from '../Icon';
 // import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';

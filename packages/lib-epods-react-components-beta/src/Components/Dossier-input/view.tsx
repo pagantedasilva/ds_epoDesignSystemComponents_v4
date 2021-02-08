@@ -6,7 +6,7 @@ import { LocaleProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
 import { localeDossier } from './i18n';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {

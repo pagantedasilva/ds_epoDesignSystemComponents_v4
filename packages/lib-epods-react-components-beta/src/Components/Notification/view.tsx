@@ -3,7 +3,7 @@ import { Toast as ToastBW } from 'baseui/toast';
 import { IDummyProps } from './types';
 import { ThemeProvider } from 'baseui';
 import { Link } from '../Link';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { overrides } from './overrides';

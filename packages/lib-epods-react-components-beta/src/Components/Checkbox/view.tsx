@@ -4,7 +4,7 @@ import { useStyletron, BaseProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { CheckboxDescription } from './styles';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;

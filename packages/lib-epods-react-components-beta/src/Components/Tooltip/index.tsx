@@ -1,7 +1,7 @@
 import React from 'react';
 import { tooltipBaseStyle, tooltipArrow } from './styles';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/index';
+import { Theme } from '../../Themes/index';
 import { StatefulTooltip as BWStatefulTooltip } from 'baseui/tooltip';
 import { ITooltipProps } from './ITooltip';
 import { Icon } from '../Icon';

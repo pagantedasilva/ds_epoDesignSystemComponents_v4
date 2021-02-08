@@ -1,5 +1,7 @@
 export const barrel = {
     input: [
+		'src/Components/index.ts',
+		'src/Themes/index.ts',
 		'src/Components/Accordion/index.tsx',
 		'src/Components/Badge/index.tsx',
 		'src/Components/Breadcrumbs/index.tsx',
@@ -47,6 +49,6 @@ export const barrel = {
 		'src/Components/Tooltip/index.tsx',
 		'src/Components/Tree-view/index.tsx',
 		'src/Components/Upload/index.tsx',
-		'src/Themes/epo/themeProvider/ThemeProvider.tsx',
+		'src/Themes/themeProvider/ThemeProvider.tsx',
 	]
 }
