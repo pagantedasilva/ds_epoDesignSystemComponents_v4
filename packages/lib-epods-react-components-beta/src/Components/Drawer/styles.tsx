@@ -28,7 +28,7 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 		marginBottom: '14px',
 		marginLeft: '28px',
 		
-		["@media screen and (min-width: 1600px)"]: {
+		["@media screen and (min-width: 1600px)"]: { // $theme.mediaQuery.large
 			marginTop: '16px',
 			marginRight: '56px',
 			marginBottom: '16px',

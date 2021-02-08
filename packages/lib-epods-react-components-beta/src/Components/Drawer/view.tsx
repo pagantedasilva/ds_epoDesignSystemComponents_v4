@@ -25,7 +25,6 @@ export const View = (props: EpoType) => {
 
 
 export const DrawerTitleView = styled('h1', ({ $theme }: any) => {
-	console.log($theme);
 	return {
 		fontSize: "28px",
 		fontStyle: "normal",

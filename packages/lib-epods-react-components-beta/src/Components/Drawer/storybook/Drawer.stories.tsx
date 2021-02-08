@@ -40,7 +40,7 @@ export default {
 }
 
 export const Info = ({ ...args }: IPropTypes) => (
-    <Drawer {...args} >
+    <Drawer {...args} maintitle="hola" subtitle="adios">
         <p>Content</p>
         <hr />
         <DrawerTitle>Title</DrawerTitle>
