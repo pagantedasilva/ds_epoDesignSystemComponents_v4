@@ -8,7 +8,7 @@ import {barrel} from './rollup.barrel.ts'
 import {externals} from './rollup.externals.ts'
 
 const clear = require('rollup-plugin-clear');
-const distFolder = 'build';
+const distFolder = 'lib';
 
 export default {
 	...barrel,

@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { Textarea } from 'baseui/textarea';
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 import { overrides } from './overrides';
 
-export const View = (props: IDummyProps & IOpenInterface) => {
-	const dataProps: IOpenInterface = { ...props };
-	const dataAria: IOpenInterface = { ...props };
+export const View = (props: IDummyProps ) => {
+	const dataProps: any = { ...props };
+	const dataAria: any = { ...props };
 
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {

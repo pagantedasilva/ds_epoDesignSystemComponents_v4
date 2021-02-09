@@ -10,7 +10,7 @@ export interface IPropTypes {
 	/**
 	 *
 	 */
-	theme?: string;
+	theme?:  'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
 	/**
 	 *
 	 */
@@ -82,15 +82,19 @@ export interface IPropTypes {
 	/**
 	 *
 	 */
-	// kind?: 'primary' | 'secundary' | 'tertiary' | 'minimal' | 'bluebrand' | 'outline';
+	size?: 'compact' | 'default' | 'large';
 	/**
 	 *
 	 */
-	// size?: 'compact' | 'default' | 'large';
+	shape?: 'default' | 'pill' | 'round' | 'square' | 'last' | 'first';
 	/**
 	 *
 	 */
 	type?: 'submit' | 'reset' | 'button';
+	/**
+	 * 
+	 */
+	role?: string;
 	/**
 	 * Add space to the component
 	 */

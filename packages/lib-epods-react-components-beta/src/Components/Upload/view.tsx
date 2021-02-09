@@ -11,7 +11,7 @@ import { toaster, ToasterContainer } from 'baseui/toast';
 import { BaseProvider, useStyletron } from 'baseui';
 import { Button } from '../Button';
 import { languageProvider } from './i18n';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 const EmptyTmpt = () => {
 	//const [css, theme]: any = useStyletron();

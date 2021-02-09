@@ -1,5 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { DropdownPanel, DataTable, Button, Column, Checkbox, ButtonGroup, Badge } from '../..';
+import { Badge } from '../../Badge';
+import { ButtonGroup } from '../../Button-group';
+import { Checkbox } from '../../Checkbox';
+import { Button } from '../../Button';
+import { Column } from '../../Column';
+import { DataTable } from '../../Data-table';
+import { StatefulPopover } from '../../Popover';
 import { styled } from 'styletron-react';
 
 const dataCars = [
@@ -99,7 +105,7 @@ const ActionTemplate = (props: any) => {
 				onClick={(e: any) => handleClick(e)}
 			></Button>
 			<Container>
-				<DropdownPanel expanded={isExpanded} allowed={true}>
+				<StatefulPopover expanded={isExpanded} allowed={true}>
 					<div>
 						<Checkbox checked={checkboxes[0] || false} onChange={(e: any) => handleoptions(e, 0)}>
 							Checkbox
@@ -114,7 +120,7 @@ const ActionTemplate = (props: any) => {
 							Checkbox
 						</Checkbox>
 					</div>
-				</DropdownPanel>
+				</StatefulPopover>
 			</Container>
 		</div>
 	);

@@ -9,6 +9,14 @@ const getshape = (scale: any) => {
 		borderTopLeftRadius: scale,
 	};
 };
+const getshapeComplex = (scaleA: any, scaleB: any, scaleC: any, scaleD: any) => {
+	return {
+		borderBottomLeftRadius: scaleA,
+		borderBottomRightRadius: scaleB,
+		borderTopRightRadius: scaleC,
+		borderTopLeftRadius: scaleD,
+	};
+};
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const buttonBaseStyle = (_props: any) => {
@@ -148,15 +156,15 @@ export const shapes = (props: any) => {
 	return props.shape === 'default'
 		? { ...getshape('0px') }
 		: props.shape === 'pill'
-		? {}
+		? { ...getshape('12px') }
 		: props.shape === 'round'
-		? {}
+		? { ...getshape('50%') }
 		: props.shape === 'square'
 		? { ...getshape('0px') }
 		: props.shape === 'last'
-		? { ...getshape('0px 4px 4px 0px') }
+		? { ...getshapeComplex('0px', '4px', '4px', '0px') }
 		: props.shape === 'first'
-		? { ...getshape('4px 0px 0px 4px') }
+		? { ...getshapeComplex('4px', '0px', '0px', '4px') }
 		: { ...getshape('4px') };
 };
 
@@ -326,6 +334,9 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
+		borderColor: "#CFD8DC",
+		borderWidth: "1px",
+		borderStyle: "solid",
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
@@ -524,25 +535,26 @@ const buttonFocus = {
 
 const onlyIcon = (childrenText: any, initProps: any) => {
 	return (
-		((!childrenText || childrenText == '') && !initProps.text && !initProps.iconBefore && initProps.iconAfter) ||
-		((!childrenText || childrenText == '') && !initProps.text && !initProps.iconAfter && initProps.iconBefore)
+		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconBefore && initProps?.iconAfter) ||
+		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
 	);
 };
 interface IButtonText {
-	iconAfter: any;
-	iconBefore: any;
-	childrenText: any;
-	initProps: any;
+	iconafter: any;
+	iconbefore: any;
+	childrentext: any;
+	initprops: any;
 }
 export const ButtonText = styled<IButtonText, 'div', any>(
 	'div',
-	({ iconAfter, iconBefore, childrenText, initProps }) => {
+	({ iconAfter, iconBefore, childrenText, initProps }: any) => {
+		const base = {}
 		const MR = iconAfter ? { marginRight: 'var(--epods--textIcon-space-button)' } : {};
 		const ML = iconBefore ? { marginLeft: 'var(--epods--textIcon-space-button)' } : {};
 		if (onlyIcon(childrenText, initProps)) {
-			return {};
+			return {...base };
 		} else {
-			return { ...MR, ...ML };
+			return { ...base, ...MR, ...ML };
 		}
 	},
 );

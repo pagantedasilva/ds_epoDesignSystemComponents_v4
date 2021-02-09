@@ -16,7 +16,7 @@ import {
 import { IDummyProps } from './types';
 import { SideBar } from '../Sidebar';
 import { useWindowSize } from '../../Utilities/utils/hooks/hooks';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const View = (props: IDummyProps) => {
 	const [isOpenDrawer, setStateDrawer] = useState<boolean | undefined>(false);
@@ -32,7 +32,6 @@ export const View = (props: IDummyProps) => {
 	};
 
 	return (
-		<ThemeProvider theme={Theme}>
 			<StyledHeader>
 				<div style={StyledTitleSection()}>
 					{props.isDrawer && (
@@ -60,7 +59,7 @@ export const View = (props: IDummyProps) => {
 						onClose={() => handleStateDrawer(false)}
 						isOpen={isOpenDrawer}
 						anchor={'left'}
-						title={props.appName}
+						maintitle={props.appName}
 						showBackdrop={props.drawerShowBackdrop}
 					>
 						<Separator />
@@ -75,6 +74,5 @@ export const View = (props: IDummyProps) => {
 					</Drawer>
 				)}
 			</StyledHeader>
-		</ThemeProvider>
 	);
 };

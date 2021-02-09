@@ -7,7 +7,7 @@ import { Popover } from 'baseui/popover';
 import { BaseProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { PopoverOverrides } from './overrides';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps;
 
@@ -28,7 +28,6 @@ export const View = (props: EpoType) => {
 	// }, [props.isOpen]);
 
 	return (
-		<BaseProvider theme={Theme}>
 			<Popover
 				{...props}
 				// isOpen={isOpen}
@@ -52,6 +51,5 @@ export const View = (props: EpoType) => {
 				)} */}
 				<span>{props.children}</span>
 			</Popover>
-		</BaseProvider>
 	);
 };

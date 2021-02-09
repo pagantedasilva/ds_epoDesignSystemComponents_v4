@@ -1,5 +1,5 @@
 import React from 'react';
-import { Header } from '../../header';
+import { Header } from '../../Header';
 import Main from './Main';
 import { actions } from './Data';
 // import './App.css';
@@ -11,7 +11,8 @@ import { actions } from './Data';
 const App: React.FC = () => {
 	return (
 		<div className="epo-flex epo-flex-flow-column" style={{ height: '100%' }}>
-			<Header appName={'EPO Product'} headerActions={actions} />
+			<Header appName={'EPO Product'} headerActions={actions}
+					isDrawer={true} />
 			<div className="epo-flex-grow" style={{ overflow: 'hidden' }}>
 				<Main />
 			</div>

@@ -1,10 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { DatepickerProps } from 'baseui/datepicker';
-import { SpacingProp } from ../../Utilities/types/SharedProps;
-
-export interface IOpenInterface {
-	[index: string]: any;
-}
+import { SpacingProp } from '../../Utilities/types/SharedProps';
 
 export interface ISmartState {}
 

@@ -1,11 +1,13 @@
 import { DrawerProps } from 'baseui/drawer';
+import { ReactNode } from 'react';
 import { StandardEngine } from 'styletron-react';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	mainMenu?: boolean;
-	title?: string;
-	name?: string;
+	maintitle?: ReactNode;
+	subtitle?: ReactNode;
+	offset?: string;
+	zIndex?: number;
 }
 
 type ISharedExternalProps = DrawerProps; // External libraries props shared between smart and dummy

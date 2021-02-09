@@ -2,7 +2,6 @@ import React from 'react'
 
 import { DocLink as Link, IPropTypes } from './LinkDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
-import { engine } from '../../../../.storybook/StyletronEngine';
 
 
 export default {
@@ -26,6 +25,6 @@ export default {
 
 export const Info = (args: IPropTypes) => (
     <>
-        <Link {...args} ></Link>
+        <Link {...args} >Link to nowhere</Link>
     </>
 )

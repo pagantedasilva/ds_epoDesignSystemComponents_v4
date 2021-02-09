@@ -7,12 +7,25 @@ export default {
 	component: FileUpload,
 };
 
+const invoiceUploadHandler = ({files}) => {
+	const [file] = files;
+	console.log("file :: ", file)
+    const fileReader = new FileReader();
+	console.log("fileReader :: ", fileReader)
+    fileReader.onload = (e) => {
+        //uploadInvoice(e.target.result);
+		console.log("fileReader.onload :: ", e)
+    };
+    fileReader.readAsDataURL(file);
+};
 storiesOf('Information/FileUpload', module)
 	.addParameters({
 		info: { disable: true, propTables: [FileUpload], inline: false },
 	})
 	.add('FileUpload base', () => (
 		<>
-			<FileUpload name="demo" url="./"></FileUpload>
+			<FileUpload accept=".pdf" name="demo" url="./"
+				customUpload={true}
+				uploadHandler={invoiceUploadHandler} auto={true} ></FileUpload>
 		</>
 	));

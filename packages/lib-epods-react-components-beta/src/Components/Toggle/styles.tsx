@@ -4,9 +4,18 @@ export const ToggleBaseStyles = {
 	display: 'inline-flex',
 };
 
+const borderRadius = (value: string) => {
+	return {
+		borderTopLeftRadius: value,
+		borderTopRightRadius: value,
+		borderBottomRightRadius: value,
+		borderBottomLeftRadius: value,
+	}
+}
+
 export const ToggleTrackBaseStyles = {
 	minHeight: '22px',
-	borderRadius: '13px',
+	...borderRadius('13px'),
 	paddingLeft: '2px',
 };
 

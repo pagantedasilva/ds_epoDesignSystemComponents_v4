@@ -1,18 +1,14 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
 import React from 'react';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/index';
-import { ISmartProps, IOpenInterface } from './types';
+import { Theme } from '../../Themes/index';
+import { ISmartProps } from './types';
 import { View } from './view';
 
-export type TextareaProps = ISmartProps & IOpenInterface;
+export type TextareaProps = ISmartProps ;
 
-export const EpoTextarea = (props: ISmartProps & IOpenInterface) => {
-	return (
-		<BaseProvider theme={Theme}>
-			<View {...props} />
-		</BaseProvider>
-	);
+export const EpoTextarea = (props: ISmartProps ) => {
+	return (<View {...props} />);
 };
 
 export const Textarea = EpoTextarea;

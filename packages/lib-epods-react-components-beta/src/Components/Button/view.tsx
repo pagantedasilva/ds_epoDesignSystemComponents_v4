@@ -1,23 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, HTMLProps, HTMLAttributes } from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds, ButtonText } from './styles';
 import { matching } from './buttonCore';
 import { Icon } from '../Icon';
 import { IDummyProps } from './types';
-import { IOpenInterface } from '../../Utilities/types/SharedProps';
 import { overrides } from './overrides';
 
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
-	const [isHover, setHover] = useState<boolean | null>(null);
-	const tooltipProps = { ...props, ...{ tabIndex: 0 } };
-	const newProps = matching(tooltipProps);
+	const isHover = null // TODO: redo icons
+	const {...newProps} = {...props, kind: props.theme };
+	const {kind, shape, size, iconAfter, iconBefore, ...rest} = {...props };
 	const childrenText = ChildrenUtils.onlyText(props.children);
-	const dataProps: IOpenInterface = { ...props };
-	const dataAria: IOpenInterface = { ...props };
+	const dataProps: any = { ...props };
+	const dataAria: any = { ...props };
 
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
@@ -40,19 +39,16 @@ export const View = (props: EpoType) => {
 		: {};
 
 	return (
-		<span style={{display: 'inline-flex'}}>
-		<BaseProvider theme={Theme}>
 			<ButtonWC
-				{...newProps}
-				onMouseEnter={() => setHover(true)}
-				onMouseLeave={() => setHover(false)}
-				overrides={overrides(props, newProps, dataProps, dataAria, childrenText, ariaChecked)}
+				{...rest}
+				overrides={overrides(props, newProps, dataProps, dataAria, childrenText, ariaChecked) as any}
 			>
 				{props.iconBefore != undefined && (
 					<Icon
 						color={buttonIconKinds(newProps, isHover, props.navigationStyle)}
 						icon={props.iconBefore}
 						for={'clear'}
+						size="18px"
 					/>
 				)}
 				{props.label && ( //BUtton group
@@ -74,10 +70,10 @@ export const View = (props: EpoType) => {
 					</label>
 				)}
 				<ButtonText
-					iconAfter={props.iconAfter}
-					iconBefore={props.iconBefore}
-					childrenText={childrenText}
-					initProps={props}
+					iconafter={props.iconAfter}
+					iconbefore={props.iconBefore}
+					childrentext={childrenText}
+					initprops={props}
 				>
 					{props.children}
 					{props.text && props.text}
@@ -87,10 +83,9 @@ export const View = (props: EpoType) => {
 						color={buttonIconKinds(newProps, isHover, props.navigationStyle)}
 						icon={props.iconAfter}
 						for={'clear'}
+						size="18px"
 					/>
 				)}
 			</ButtonWC>
-		</BaseProvider>
-		</span>
 	);
 };

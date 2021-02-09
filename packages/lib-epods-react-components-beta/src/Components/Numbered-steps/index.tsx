@@ -1,7 +1,7 @@
 import React from 'react';
 import { NumberedStep as NumberedStepBW } from 'baseui/progress-steps';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { withPermissions  } from '../../Utilities/hoc/withPermissions';
 import { overrides } from './overrides';
 

@@ -1,18 +1,16 @@
 import React, { useReducer } from 'react';
-import {
-	Datepicker,
-	Input,
-	Slider,
-	Checkbox,
-	Button,
-	RadioGroup,
-	Radio,
-	Upload,
-	Textarea,
-	Dropdown,
-	Dialog,
-} from 'index';
-import { FormControl } from 'components/form-control';
+import { Checkbox } from '../../Checkbox';
+import { Button } from '../../Button';
+import { Datepicker } from '../../Datepicker';
+import { Input } from '../../Input';
+import { Slider } from '../../Slider';
+import { RadioGroup } from '../../Radio-group';
+import { Radio } from '../../Radio';
+import { FileUpload } from '../../Upload';
+import { Textarea } from '../../Textarea';
+import { Dropdown } from '../../Dropdown';
+import { Dialog } from '../../Dialog';
+import { FormControl } from '../../Form-control';
 
 const initialState = {
 	name: '',
@@ -121,17 +119,18 @@ export const Form = () => {
 				<div className="epo-row">
 					<div className="col-xs-8">
 						<FormControl label="Full name" required>
-							<Input name="name" value={name} required onChange={onChange}></Input>
+							<Input id="full-name-uniq" name="name" value={name} required onChange={onChange}></Input>
 						</FormControl>
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="Date of birth" required>
-							<Datepicker name="birth" required></Datepicker>
+							<Datepicker id="date-birth" name="birth" required></Datepicker>
 						</FormControl>
 					</div>
 					<div className="space-stack-l col-xs-8">
 						<FormControl label="Gender" required>
 							<Dropdown
+								id="gender"
 								name="gender"
 								required
 								placeholder="Select an option"
@@ -156,17 +155,17 @@ export const Form = () => {
 				<div className="epo-row">
 					<div className="col-xs-8">
 						<FormControl label="Address" required>
-							<Input name="address" label="Address" required value={address} onChange={onChange}></Input>
+							<Input id="address" name="address" label="Address" required value={address} onChange={onChange}></Input>
 						</FormControl>
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="City" required>
-							<Input name="city" label="City" required value={city} onChange={onChange}></Input>
+							<Input  id="cite" name="city" label="City" required value={city} onChange={onChange}></Input>
 						</FormControl>
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="Country" required>
-							<Dropdown
+							<Dropdown id="country"
 								name="country"
 								label="Country"
 								placeholder="Select from the list"
@@ -186,6 +185,7 @@ export const Form = () => {
 							<div className="mr-xs epo-col">
 								<FormControl label="Zip code" required>
 									<Input
+										id="zip-code"
 										name="zipCode"
 										placeholder="Your zip code"
 										type="number"
@@ -198,6 +198,8 @@ export const Form = () => {
 							<div className="epo-col">
 								<FormControl caption="Zip aux code">
 									<Input
+										aria-label="aux-zip-code"
+										id="aux-zip-code"
 										name="auxZipCode"
 										placeholder="(Optional)"
 										type="number"
@@ -210,7 +212,7 @@ export const Form = () => {
 					</div>
 					<div className="space-stack-l col-xs-8">
 						<FormControl label="Phone number (optional)">
-							<Input name="phone" type="tel" value={phone} onChange={onChange} />
+							<Input id="phone" name="phone" type="tel" value={phone} onChange={onChange} />
 						</FormControl>
 					</div>
 				</div>
@@ -224,12 +226,13 @@ export const Form = () => {
 				</div>
 				<div className="epo-row">
 					<div className="col-xs-12">
-						<Slider name={experience} min={0} max={100} step={10} value={[30]} />
+						<Slider aria-label="experience" id='experience' name={experience} min={0} max={100} step={10} value={[30]} /> {/* //TODO: id='experience' */}
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="How did you know from us?">
 							<RadioGroup
 								label="How did you know from us?"
+								id="recommendation"
 								name="recommendation"
 								value={recommendation}
 								onChange={onChange}
@@ -243,6 +246,7 @@ export const Form = () => {
 					<div className="space-stack-l col-xs-12">
 						<FormControl label="Comments (optional)" required>
 							<Textarea
+								id="comments"
 								name="comments"
 								style={{ width: '70%' }}
 								value={comments}
@@ -251,7 +255,7 @@ export const Form = () => {
 						</FormControl>
 					</div>
 					<div className="col-xs-12">
-						<Upload no-auto></Upload>
+						<FileUpload ></FileUpload>
 					</div>
 				</div>
 				<div>
@@ -264,7 +268,7 @@ export const Form = () => {
 				</div>
 				<div>
 					<FormControl>
-						<Checkbox checked={feedback.all} onChange={(_e: any) => onChange(!feedback.all, 'feedback')}>
+						<Checkbox id="feedback" checked={feedback.all} onChange={(_e: any) => onChange(!feedback.all, 'feedback')}>
 							Select all options
 						</Checkbox>
 					</FormControl>
@@ -313,6 +317,7 @@ export const Form = () => {
 						<Checkbox
 							checked={terms}
 							required
+							id="terms"
 							name="terms"
 							onChange={(_e: any) => onChange(!terms, 'terms')}
 						>

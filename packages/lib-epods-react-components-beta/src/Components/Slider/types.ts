@@ -5,6 +5,7 @@ import { StandardEngine } from 'styletron-react';
 export interface ISharedOwnProps {
 	sliderType?: 'circle' | 'default';
 	name?: string;
+	id?: string;
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'

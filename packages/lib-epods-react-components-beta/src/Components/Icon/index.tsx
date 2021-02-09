@@ -1,7 +1,7 @@
 import React from 'react';
 import { svgStyles } from './styles';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/index';
+import { Theme } from '../../Themes/index';
 import { IIcon } from './types';
 import { ICONS } from './svg';
 import { Icon as SvgIcon } from './view';

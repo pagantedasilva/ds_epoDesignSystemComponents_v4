@@ -42,6 +42,11 @@ export const overrides = (props: any) => {
                     : props.value[1]
                     ? { style: sliderBaseStyle, ...sliderThumbStyleD }
                     : sliderThumbStyle,
+            props: {
+                tabIndex: 0,
+                id: props.id,
+                'aria-label': props['aria-label']
+            }
         },
     }
 }
