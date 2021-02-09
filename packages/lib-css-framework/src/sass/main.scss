@@ -1,22 +1,14 @@
 @charset 'UTF-8';
 
 // 1. Resets
-@import 'vendors/normalize', 'vendors/reboot', 'vendors/utilities';
+@import 'vendors/reboot', 'vendors/utilities';
 
 // 2. Configuration and helpers
 @import 'abstracts/variables', 'abstracts/functions', 'abstracts/mixins';
 
 // 3. Base stuff
 @import 'base/color-palette', 'base/vars',
-	// 'base/base',
-		'base/fonts',
 	'base/typography', 'base/layout', 'base/a11y-styles', 'base/grid';
 
 // 4. Themes
 @import 'themes/default';
-
-// 5. Components
-@import 'components/breadcrumbs', 'components/button', 'components/drawer', 'components/header', 'components/input',
-	'components/link', 'components/progress-steps', 'components/progressbar', 'components/radio-button',
-	'components/sidebar', 'components/slider', 'components/tabs', 'components/tag', 'components/toggle',
-	'components/toolbar', 'components/treeView';

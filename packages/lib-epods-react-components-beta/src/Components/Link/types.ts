@@ -1,10 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 
-export interface IOpenInterface {
-	[index: string]: any;
-}
-
 export interface INavLink {
 	to: string;
 	label: string;
@@ -28,6 +24,9 @@ export interface ISharedOwnProps {
 	htmlFor?: string;
 	collapsed?: boolean;
 	navLink?: INavLink;
+	key?: number;
+	tabIndex?: number;
+	title?: string;
 
 	//TODO: this property is not defined as a variant, remove?
 	bold?: boolean;

@@ -18,7 +18,7 @@ import { Link } from '../Link';
 import { styled } from 'styletron-react';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps, IItem } from './types';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -133,7 +133,6 @@ export const View = (props: EpoType) => {
 	};
 
 	return (
-		<ThemeProvider theme={Theme}>
 			<div style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}>
 				<div style={sidebarTitle}>
 					{collapsed && props.title && (
@@ -177,6 +176,5 @@ export const View = (props: EpoType) => {
 					)}
 				</div>
 			</div>
-		</ThemeProvider>
 	);
 };

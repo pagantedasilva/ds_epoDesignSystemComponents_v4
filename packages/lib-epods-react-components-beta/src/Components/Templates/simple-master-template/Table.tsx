@@ -1,5 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { DropdownPanel, DataTable, Button, Column, Checkbox, ButtonGroup, Badge, Dropdown, Tag } from '../..';
+import { Badge } from '../../Badge';
+import { ButtonGroup } from '../../Button-group';
+import { Checkbox } from '../../Checkbox';
+import { Button } from '../../Button';
+import { Column } from '../../Column';
+import { Dropdown } from '../../Dropdown';
+import { Tag } from '../../Tag';
+import { DataTable } from '../../Data-table';
+import { StatefulPopover } from '../../Popover';
 import { styled } from 'styletron-react';
 
 const dataCars = [
@@ -99,7 +107,7 @@ const ActionTemplate = (props: any) => {
 				onClick={(e: any) => handleClick(e)}
 			></Button>
 			<Container>
-				<DropdownPanel expanded={isExpanded} allowed={true}>
+				<StatefulPopover expanded={isExpanded} allowed={true}>
 					<div>
 						<Checkbox checked={checkboxes[0] || false} onChange={(e: any) => handleoptions(e, 0)}>
 							Checkbox
@@ -114,7 +122,7 @@ const ActionTemplate = (props: any) => {
 							Checkbox
 						</Checkbox>
 					</div>
-				</DropdownPanel>
+				</StatefulPopover>
 			</Container>
 		</div>
 	);
@@ -152,7 +160,7 @@ export const Table = () => {
 				</div>
 			</div>
 			<div className="space-inset-xs ">
-				<DropdownPanel expanded={true} title="Panel 1 and 2">
+				<StatefulPopover expanded={true} title="Panel 1 and 2">
 					<div className="epo-row">
 						<div className="col-xs-3">
 							<Dropdown placeholder="App Type" />
@@ -198,7 +206,7 @@ export const Table = () => {
 							<Button>Clear</Button>
 						</div>
 					</div>
-				</DropdownPanel>
+				</StatefulPopover>
 			</div>
 
 			<div className="space-inset-xs bg-secondary epo-flex justify-content-between align-items-center">

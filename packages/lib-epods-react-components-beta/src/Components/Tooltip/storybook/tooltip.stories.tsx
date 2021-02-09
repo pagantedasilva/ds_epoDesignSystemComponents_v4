@@ -18,18 +18,22 @@ export default {
 
 export const Default = (args: ITooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages." {...args}>
-			Tooltip stateful example in texts
-		</Tooltip>
+		<p>
+			<Tooltip content="Tooltips display short messages." {...args}>
+				Tooltip stateful example in texts
+			</Tooltip>
+		</p>
 	);
 };
 
 export const Left = (args: ITooltipProps) => {
 	return (
 		<div style={{ marginLeft: '250px' }}>
-			<Tooltip content="Tooltips display short messages." position="left" {...args}>
-				Tooltip stateful example in texts
-			</Tooltip>
+			<p>
+				<Tooltip content="Tooltips display short messages." position="left" {...args}>
+					Tooltip stateful example in texts
+				</Tooltip>
+			</p>
 		</div>
 	);
 };
@@ -37,9 +41,11 @@ export const Left = (args: ITooltipProps) => {
 export const Right = (args: ITooltipProps) => {
 	return (
 		<div style={{ marginRight: '50px' }}>
-			<Tooltip content="Tooltips display short messages." position="right" {...args}>
-				Tooltip stateful example in texts
-			</Tooltip>
+			<p>
+				<Tooltip content="Tooltips display short messages." position="right" {...args}>
+					Tooltip stateful example in texts
+				</Tooltip>
+			</p>
 		</div>
 	);
 };
@@ -47,18 +53,22 @@ export const Right = (args: ITooltipProps) => {
 export const Top = (args: ITooltipProps) => {
 	return (
 		<div style={{ marginTop: '50px' }}>
-			<Tooltip content="Tooltips display short messages." position="top" {...args}>
-				Tooltip stateful example in texts
-			</Tooltip>
+			<p>
+				<Tooltip content="Tooltips display short messages." position="top" {...args}>
+					Tooltip stateful example in texts
+				</Tooltip>
+			</p>
 		</div>
 	);
 };
 
 export const Bottom = (args: ITooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages." position="bottom" {...args}>
-			Tooltip stateful example in texts
-		</Tooltip>
+		<p>
+			<Tooltip content="Tooltips display short messages." position="bottom" {...args}>
+				Tooltip stateful example in texts
+			</Tooltip>
+		</p>
 	);
 };
 

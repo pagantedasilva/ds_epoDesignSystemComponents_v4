@@ -1,6 +1,10 @@
 import React from 'react';
 import { Table } from './Table';
-import { Breadcrumbs, Link, Tabs, Tab, Button } from 'index';
+import { SideBar } from '../../Sidebar';
+import { Breadcrumbs } from '../../Breadcrumbs';
+import { Link } from '../../Link';
+import { Tabs } from '../../Tabs-motion';
+import { Tab } from '../../Tab-motion';
 import Dashboard from './Dashboard';
 
 const Main: React.FC = () => {

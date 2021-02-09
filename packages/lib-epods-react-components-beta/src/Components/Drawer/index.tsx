@@ -1,12 +1,19 @@
 import React from 'react';
 import { ISmartProps } from './types';
-import { View } from './view';
+import { DrawerSubtitleView, DrawerTitleView, View } from './view';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
 type EpoType = ISmartProps & withPermissionsProps;
 
-export const EpoDrawer = (props: EpoType) => {
+export const Drawer = (props: EpoType) => {
 	return <View {...props} />;
 };
 
-export const Drawer = EpoDrawer;
+export const DrawerTitle = (props: EpoType) => {
+	return <DrawerTitleView {...props} />;
+};
+
+export const DrawerSubtitle = (props: EpoType) => {
+	return <DrawerSubtitleView {...props} />;
+};
+

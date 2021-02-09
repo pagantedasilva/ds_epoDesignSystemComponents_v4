@@ -1,6 +1,6 @@
 import React from 'react';
 import { styled, ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 
 const Toolbar = styled('div', {
@@ -10,12 +10,10 @@ const Toolbar = styled('div', {
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
 	return (
-		<ThemeProvider theme={Theme}>
 			<Toolbar data-epo="toolbar-group" className={`${props.spacing} toolbar-group`}>
 				{React.Children.map(props.children, item => {
 					return React.cloneElement(item, { toolbar });
 				})}
 			</Toolbar>
-		</ThemeProvider>
 	);
 };

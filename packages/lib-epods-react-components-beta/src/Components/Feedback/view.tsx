@@ -12,7 +12,7 @@ import {
 	fluidBodyStyle,
 	staticBodyContentStyle,
 } from './styles';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
@@ -65,11 +65,10 @@ export const View = (props: EpoType) => {
 		const [css, theme] = useStyletron();
 		return (
 			<span style={{ display: 'inline-block', maxWidth: '100%' }}>
-				<BaseProvider theme={Theme}>
 					<div className={props.spacing}>
 						<Toast
 							{...props}
-							overrides={overrides(props)}
+							overrides={overrides(props) as any}
 						>
 							<div className={css(snackbarBodyStyle)}>
 								<div className={css(snackbarIconStyle)}>
@@ -117,7 +116,6 @@ export const View = (props: EpoType) => {
 							</div>
 						</Toast>
 					</div>
-				</BaseProvider>
 			</span>
 		);
 	};

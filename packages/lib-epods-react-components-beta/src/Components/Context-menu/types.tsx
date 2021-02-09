@@ -1,9 +1,5 @@
 import { StandardEngine } from 'styletron-react';
 
-export interface IOpenInterface {
-	[index: string]: any;
-}
-
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	theme?: string;

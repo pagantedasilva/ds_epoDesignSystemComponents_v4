@@ -2,7 +2,7 @@ import React from 'react';
 import { TreeView, toggleIsExpanded, TreeNode } from 'baseui/tree-view';
 import { ThemeProvider } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import './styles.scss';
 import { overrides } from './overrides';
 
@@ -12,7 +12,6 @@ export const View = (props: IDummyProps) => {
 	const dataEpoAttr = trayNavigation ? 'tree-view-nav' : 'tree-view';
 
 	return (
-		<ThemeProvider theme={Theme}>
 			<TreeView
 				{...rest}
 				data={data}
@@ -22,6 +21,5 @@ export const View = (props: IDummyProps) => {
 				}}
 				overrides={overrides(props, dataEpoAttr, trayNavigation)}
 			/>
-		</ThemeProvider>
 	);
 };

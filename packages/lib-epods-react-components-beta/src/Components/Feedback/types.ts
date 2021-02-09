@@ -2,9 +2,6 @@ import { StandardEngine } from 'styletron-react';
 import { ToastProps } from 'baseui/toast';
 import { SpacingProp } from '../../Utilities/types/SharedProps';
 
-export interface IOpenInterface {
-	[index: string]: any;
-}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {

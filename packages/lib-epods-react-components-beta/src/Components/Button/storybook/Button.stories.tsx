@@ -3,14 +3,14 @@ import React from 'react'
 import MemoButton, { DocButton as Button, IPropTypes } from './ButtonDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
 
-import { engine } from '../../../../.storybook/StyletronEngine';
-
 export default {
     title: 'Components/Basic/Button',
     component: Button,
     // argTypes: { onClick: { action: 'clicked' } }
     argTypes: {
         theme:      { table: { category: 'Theming and layout' } },
+        size:       { table: { category: 'Theming and layout' } },
+        shape:      { table: { category: 'Theming and layout' } },
         isSelected: { table: { category: 'Theming and layout' } },
         disabled:   { table: { category: 'Theming and layout' } },
         type:       { table: { category: 'Theming and layout' } },
@@ -29,6 +29,7 @@ export default {
         name:       { table: { category: 'Element attributes' } },
         href:       { table: { category: 'Routing' } },
         target:     { table: { category: 'Routing' } },
+        role:     { table: { category: 'Routing' } },
     },
     parameters: {
         actions: {

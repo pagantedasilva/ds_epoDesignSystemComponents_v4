@@ -1,5 +1,6 @@
 import React, { useReducer } from 'react';
-import { Link as EpoLink, Card as EpoCard } from '../..';
+import { Link as EpoLink } from '../../Link';
+import { Card as EpoCard } from '../../Card';
 
 const initialState = null;
 

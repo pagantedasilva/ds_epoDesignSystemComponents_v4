@@ -6,7 +6,7 @@ import { LocaleProvider } from 'baseui';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
 import { localeDossier } from './i18n';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {
@@ -22,7 +22,6 @@ export const View = (props: IDummyProps) => {
 	} = props;
 
 	return (
-		<BaseProvider theme={Theme}>
 			<LocaleProvider locale={localeDossier}>
 				<div style={{ display: 'flex' }} className={props.spacing}>
 					<Select
@@ -36,7 +35,8 @@ export const View = (props: IDummyProps) => {
 					/>
 					<Button
 						noMargin
-						theme="normal primary last"
+						theme="primary"
+						shape="last"
 						text="Open"
 						disabled={error || !isValidFormat || props.disabled}
 						isLoading={loading || false}
@@ -44,6 +44,5 @@ export const View = (props: IDummyProps) => {
 					/>
 				</div>
 			</LocaleProvider>
-		</BaseProvider>
 	);
 };

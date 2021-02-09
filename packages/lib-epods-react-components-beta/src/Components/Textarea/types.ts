@@ -2,13 +2,10 @@ import { TextareaProps } from 'baseui/textarea';
 import { StandardEngine } from 'styletron-react';
 import { SpacingProp } from '../../Utilities/types/SharedProps';
 
-export interface IOpenInterface {
-	[index: string]: any;
-}
-
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	resizable?: boolean;
+	readonly?: boolean;
 }
 
 type ISharedExternalProps = TextareaProps; // External libraries props shared between smart and dummy

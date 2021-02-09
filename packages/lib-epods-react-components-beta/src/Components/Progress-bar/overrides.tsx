@@ -1,32 +1,49 @@
-import { pBarCustomBar, pBarLabelStyle, pBarLabelStyleCustom, barProgressStyle } from './styles';
+import { barLabelStyle, barProgressLargeStyle, barContainerStyle, barStyle } from './styles';
 
-export const overrides = (props: any) => {
+export const overrides = (props: any, HTMLAttrs: any) => {
     return {
         Root: {
-            props: { className: props.spacing },
-        },
-        BarProgress: {
-            style: () => {
-                if (props.barType === 'thick') {
-                    return {
-                        ...barProgressStyle(props.value),
-                    };
-                } else if (props.barcolor) {
-                    return {
-                        backgroundColor: props.barcolor,
-                    };
-                } else {
-                    return {
-                        backgroundColor: 'var(--epods--color-primary)',
-                    };
-                }
+            props: { 
+                className: props.spacing + ' ' + props.className,
+                ...HTMLAttrs.ariaProps,
+                ...HTMLAttrs.dataProps,
             },
         },
-        Bar: props.barType === 'thick' && {
-            style: pBarCustomBar,
+        BarContainer: {
+            style: ({$theme}: any) => {
+                return {
+                    ...barContainerStyle($theme)
+                }
+            }
+        },
+        BarProgress: {
+            style: ({$theme}: any) => {
+                const barColor = props.barcolor 
+                    ? {backgroundColor: props.barcolor} 
+                    : {backgroundColor: $theme.colors.primary}
+
+                let barSize = (props.size == 'large') ? barProgressLargeStyle(props.value, $theme) : {}
+
+                return {
+                    ...barColor,
+                    ...barSize
+                }
+
+            },
+        },
+        Bar: {
+            style: ({$theme}: any) => {
+                return {
+                    ...barStyle(props, $theme),
+                }
+            }
         },
         Label: {
-            style: props.barType === 'thick' ? pBarLabelStyleCustom : pBarLabelStyle,
+           style: ({$theme}: any) => {
+                return {
+                    ...barLabelStyle($theme)
+                }
+            },
         },
     }
 }

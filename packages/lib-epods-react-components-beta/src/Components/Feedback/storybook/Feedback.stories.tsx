@@ -3,33 +3,28 @@ import React from 'react'
 import MemoFeedback, { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc'
 import '@epo/css-framework-alpha/lib/index.min.css'
 
-import { engine } from '../../../../.storybook/StyletronEngine';
 
 export default {
     title: 'Components/Overlays/Feedback',
     component: Feedback,
-    // argTypes: { onClick: { action: 'clicked' } }
-    // argTypes: {
-    //     theme:      { table: { category: 'Theming and layout' } },
-    //     isSelected: { table: { category: 'Theming and layout' } },
-    //     disabled:   { table: { category: 'Theming and layout' } },
-    //     type:       { table: { category: 'Theming and layout' } },
-    //     isLoading:  { table: { category: 'Theming and layout' } },
-    //     spacing:    { table: { category: 'Theming and layout' } },
-    //     text:       { table: { category: 'Content' } },
-    //     iconBefore: { table: { category: 'Content' } },
-    //     iconAfter:  { table: { category: 'Content' } },
-    //     onClick:    { table: { category: 'Events' }, action: 'clicked' },
-    //     onFocus:    { table: { category: 'Events' }, action: 'focused' },
-    //     onBlur:     { table: { category: 'Events' }, action: 'blured' },
-    //     ariaLabel:  { table: { category: 'Element attributes' } },
-    //     'aria-*':   { table: { category: 'Element attributes' } },
-    //     'data-*':   { table: { category: 'Element attributes' } },
-    //     id:         { table: { category: 'Element attributes' } },
-    //     name:       { table: { category: 'Element attributes' } },
-    //     href:       { table: { category: 'Routing' } },
-    //     target:     { table: { category: 'Routing' } },
-    // },
+    argTypes: {
+        kind:  { table: { category: 'Theming and layout' } },
+        closeable:  { table: { category: 'Theming and layout' } },
+        autohide:   { table: { category: 'Theming and layout' } },
+        autoHideDuration:  { table: { category: 'Theming and layout' } },
+        title:  { table: { category: 'Content' } },
+        text:   { table: { category: 'Content' } },
+        externalLink:  { table: { category: 'Content' } },
+        link:      { table: { category: 'Content' } },
+        children:  { table: { category: 'Content' } },
+        name:      { table: { category: 'Element attributes' } },
+        key:       { table: { category: 'Element attributes' } },
+        onClose:   { table: { category: 'Events' }, action: 'clicked' },
+        onBlur:    { table: { category: 'Events' }, action: 'clicked' },
+        onFocus:   { table: { category: 'Events' }, action: 'clicked' },
+        onMouseEnter:  { table: { category: 'Events' }, action: 'clicked' },
+        onMouseLeave:  { table: { category: 'Events' }, action: 'clicked' },
+    },
     parameters: {
         actions: {
             //argTypesRegex: '^on.*',
@@ -46,6 +41,6 @@ export default {
     }
 }
 
-export const Info = ({text = "Feedbak message", ...args}: IPropTypes) => (
+export const Info = ({text = "Feedback message", ...args}: IPropTypes) => (
     <Feedback {...args} text={text} />
 )

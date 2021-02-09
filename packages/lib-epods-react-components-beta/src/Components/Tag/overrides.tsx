@@ -1,7 +1,7 @@
 import React from 'react';
 import { VARIANT } from 'baseui/tag';
 import { Delete } from 'baseui/icon';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles } from './styles';
 
 export const overrides = (props: any) => {
