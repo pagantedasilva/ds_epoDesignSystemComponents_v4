@@ -3,8 +3,8 @@ import { ISmartProps } from './types';
 import { View } from './view';
 import { styled } from 'baseui';
 import { TreeNode } from 'baseui/tree-view';
-import { Toggle } from '../Toggle';
 import { labelStyle, textStyle } from './styles';
+import { Checkbox } from '../Checkbox';
 
 type EpoType = Omit<ISmartProps, 'data'>;
 
@@ -37,8 +37,7 @@ export const EpoTreeView = (props: EpoType) => {
 		return (
 			<>
 				{checkbox ? (
-					<Toggle
-						checkmarkType="checkbox"
+					<Checkbox
 						text="Checkbox"
 						checked={value}
 						onChange={(e: any) => setValue(e.target.checked)}
