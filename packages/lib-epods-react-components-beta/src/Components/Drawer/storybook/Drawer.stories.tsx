@@ -22,7 +22,7 @@ export default {
         onClose:          { table: { category: 'Events' }, action: 'onClose' },
         onEscapeKeyDown:  { table: { category: 'Events' }, action: 'onEscapeKeyDown' },
     },
-    decorators:  [(Story) => <div style={{ backgroundColor: "#f2f2f2" }}><Story/></div>],
+    decorators:  [(Story) => <div style={{ backgroundColor: "#f2f2f2", height: '100vh', margin: '-1em'}}><Story/></div>],
     parameters: {
         actions: {
             //argTypesRegex: '^on.*',

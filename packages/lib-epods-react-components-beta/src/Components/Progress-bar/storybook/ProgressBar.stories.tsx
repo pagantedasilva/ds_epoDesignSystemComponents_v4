@@ -21,7 +21,7 @@ export default {
     parameters: {
         docs: {
             source: {
-                type: 'code' // It shows all code of story not only the button definition
+               type: 'code' // It shows all code of story not only the button definition
             },
             description: {
                 component: 'ProgressBars provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.'
@@ -34,9 +34,38 @@ export const Info = ({...args }: IPropTypes) => (
     <ProgressBar {...args} />
 )
 
+export const Basic = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        value={20}
+    />
+)
+
+export const WithLabel = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        value={20}
+        showLabel={true}
+
+    />
+)
+
 export const CustomLabel = ({...args }: IPropTypes) => (
     <ProgressBar
         {...args}
+        value={20}
+        showLabel={true}
+        getProgressLabel={(currentValue: any, successValue: any) => {
+            return (<>{currentValue}mb out of {successValue}mb downloaded</>)
+        }}
+
+    />
+)
+
+export const CustomLayoutLabel = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        value={20}
         showLabel
         getProgressLabel={(currentValue: any, successValue: any) => {
             return (
@@ -49,6 +78,13 @@ export const CustomLabel = ({...args }: IPropTypes) => (
     />
 )
 
+export const WithIndicator = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        value={20}
+        size="large"
+    />
+)
 
 
 
