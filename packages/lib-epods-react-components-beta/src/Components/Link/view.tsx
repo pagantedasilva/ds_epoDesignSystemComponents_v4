@@ -42,8 +42,7 @@ export const View = (props: EpoType ) => {
 			{/* //REVIEW: disabled state in links is not recommended */}
 			<span
 				aria-disabled={props.disabled}
-				className={`${css(LinkLabelContructor(props))} ${props.disabled ? css(linkDisabled(Theme)) : ''
-					}`}
+				className={`${css(LinkLabelContructor(props))} ${props.disabled ? css(linkDisabled(Theme)) : ''} ${props.iconBefore ? css({verticalAlign: 'sub'}) : ''}`}
 			>
 				<LinkLabel>
 					{props.iconBefore && (

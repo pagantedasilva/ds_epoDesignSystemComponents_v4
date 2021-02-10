@@ -61,7 +61,7 @@ const marginSize = (value: number) => {
 
 export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	return {
-		width: 'var(--epods--property-fit-content)',
+		width: 'fit-content',
 		maxWidth: '100%',
 		height: 'auto',
 		borderTopRightRadius: 'var(--epods--space-inset-xs)',
@@ -69,7 +69,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		borderBottomRightRadius: 'var(--epods--space-inset-xs)',
 		borderBottomLeftRadius: 'var(--epods--space-inset-xs)',
 		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
-		alignItems: 'var(--epods--property-center)',
+		alignItems: 'center',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
 		...marginSize(0),

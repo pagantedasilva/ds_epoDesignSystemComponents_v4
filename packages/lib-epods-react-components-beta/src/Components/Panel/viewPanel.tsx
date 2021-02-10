@@ -1,57 +1,28 @@
 import React from 'react';
-import { Icon } from '../Icon';
 import { Button } from '../Button';
 import { Panel } from 'baseui/accordion';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { panelContentStyles, panelPanelConatinerStyles, panelContentInsetStyles, panelHeaderStyles } from './styles';
-import { StyletronComponent, styled } from 'styletron-react';
+import { panelToggleIconOverrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const ViewPanel = (props: EpoType) => {
-	// This is because of convertion to web components
-	const webComponentsChildren = { ...props } as any;
-	const subChildren = props.engine ? webComponentsChildren.children.props.children : props.children;
-
-	const panelToggleIconOverrides = (status: any) => {
-		const StyledIconOverrides: StyletronComponent<any> = styled('div', {
-			position: 'absolute',
-			left: '8px',
-		});
-		return {
-			component: () => {
-				return (
-					<StyledIconOverrides>
-						<Icon icon={!status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'} for="button" />
-					</StyledIconOverrides>
-				);
-			},
-		};
-	};
 
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const { allowed = true, displayMode = 0, denied = null, ...rest } = props;
-	const dataProps: any = { ...props };
-	Object.keys(dataProps).map(function(key, _index) {
-		if (!key.startsWith('data-')) {
-			delete dataProps[key];
-		}
-	});
-	const ariaProps: any = { ...props };
-	Object.keys(ariaProps).map(function(key, _index) {
-		if (!key.startsWith('aria-')) {
-			delete ariaProps[key];
-		}
-	});
+	const HTMLAttrs = getHTMLAttributes(props)
 
 	return (
 		<div
-			{...dataProps}
 			id={props.id}
 			key={props.key}
-			{...ariaProps}
-			className={props.spacing}
+			{...HTMLAttrs.dataProps}
+			{...HTMLAttrs.ariaProps}
+			className={props.className && props.className + ' ' + props.spacing && props.spacing}
 		>
 			<Panel
 				{...rest}
@@ -64,7 +35,7 @@ export const ViewPanel = (props: EpoType) => {
 				}}
 			>
 				<div style={panelContentInsetStyles}>
-					{subChildren}
+					{props.children}
 					{props.action && props.onAction && (
 						<footer style={{ paddingTop: 'var(--epods--space-inset-m)', textAlign: 'right' }}>
 							<Button

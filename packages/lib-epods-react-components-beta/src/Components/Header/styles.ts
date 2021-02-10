@@ -6,7 +6,7 @@ export const StyledHeader: StyletronComponent<any> = styled('header', {
 	backgroundColor: 'var(--epods--color-white)',
 	width: '100%',
 	border: 'solid 1px #d2d2d2',
-	display: 'var(--epods--property-flex)',
+	display: 'flex',
 	flexFlow: 'row nowrap',
 	justifyContent: 'flex-start',
 	alignContent: 'center',
@@ -17,15 +17,15 @@ export const StyledHeader: StyletronComponent<any> = styled('header', {
 export const StyledTitleSection = () => {
 	return {
 		marginRight: 'var(--epods--space-inset-base-m)',
-		display: 'var(--epods--property-flex)',
-		alignItems: 'var(--epods--property-center)',
+		display: 'flex',
+		alignItems: 'center',
 	};
 };
 
 export const StyledTitleContainer = () => {
 	return {
-		display: 'var(--epods--property-flex)',
-		alignItems: 'var(--epods--property-center)',
+		display: 'flex',
+		alignItems: 'center',
 	};
 };
 
@@ -35,12 +35,12 @@ export const StyledTitle: StyletronComponent<any> = styled('h4', {
 });
 
 export const StyledRightSection: StyletronComponent<any> = styled('div', {
-	display: 'var(--epods--property-flex)',
+	display: 'flex',
 });
 
 export const StyledCenterInternalSection = (justifyCenterSection: boolean | undefined) => {
 	return {
-		display: 'var(--epods--property-flex)',
+		display: 'flex',
 		justifyContent: justifyCenterSection ? 'center' : 'flex-start',
 	};
 };
@@ -52,7 +52,7 @@ export const StyledCenterSection: StyletronComponent<any> = styled('div', {
 });
 
 export const StyledCenterInternalRightSection: StyletronComponent<any> = styled('div', {
-	display: 'var(--epods--property-flex)',
+	display: 'flex',
 });
 
 export const Separator: StyletronComponent<any> = styled('hr', {

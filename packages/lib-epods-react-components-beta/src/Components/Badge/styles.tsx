@@ -1,17 +1,30 @@
 import { Theme } from '../../Themes/index';
+import { IBadgeColors } from './types';
 
-export const BadgeStyles = (color: string) => {
+export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 	return {
-		borderRadius: 'var(--epods--border-radius-badge)',
-		padding: '2px var(--epods--space-inset-s)',
-		backgroundColor:
-			color === 'red'
-				? Theme.colors.backgroundNegative
-				: color === 'green'
-				? Theme.colors.backgroundPositive
-				: color === 'primary'
-				? Theme.colors.primary
-				: Theme.colors.backgroundNegative,
-		color: Theme.colors.white,
+		borderRadius: '4px',
+		backgroundColor: 
+			theme === 'red' ? '#BE0F05' //Red / 900
+			: theme === 'green' ? '#689F38' // Light green / 700
+			: theme === 'grey' ? '#ECEFF1' //Blue grey / 50
+			: Theme.colors.primary,
+		color: 
+			theme === 'red' ? 'white'
+			: theme === 'green' ? 'white'
+			: theme === 'grey' ? Theme.colors.primary
+			: 'white',
+		display: 'inline-block',
+		textAlign: 'center' as const,
+		paddingLeft: '3px',
+		paddingRight: '3px',
+		height: '22px',
+		lineHeight: '23px',
+		minWidth: '22px',
+		["@media screen and (min-width: 1921px)"]: {
+			height: '24px',
+			lineHeight: '25px',
+			minWidth: '24px',
+		}
 	};
 };

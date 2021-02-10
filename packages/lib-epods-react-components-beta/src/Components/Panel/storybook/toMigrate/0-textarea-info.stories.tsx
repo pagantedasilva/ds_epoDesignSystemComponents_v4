@@ -1,6 +1,5 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { DocPanel } from '../../doc';
 
 
 import { Panel } from '../..';
@@ -11,15 +10,6 @@ export default {
 };
 
 storiesOf('Information/Panel', module)
-	.addParameters({
-		info: {
-			disable: false,
-			propTables: [DocPanel],
-			components: { panel: Panel },
-			inline: true,
-			source: true,
-		},
-	})
 	.add('Panel', () => (
 		<>
 			<Panel

@@ -239,7 +239,7 @@ const buttonIconKindMinimal = (props: any) => {
 		varReturn = 'var(--epods--color-progress-steps)';
 	}
 	if (props.disabled) {
-		varReturn = 'var(--epods--color-pill)';
+		varReturn = '#5e7c8f';
 	}
 	return varReturn;
 };

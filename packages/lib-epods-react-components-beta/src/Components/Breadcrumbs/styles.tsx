@@ -2,12 +2,12 @@ export const BreadcrumbsStylesListItems = {
 	fontSize: 'var(--epods--font-size-p)',
 	color: 'var(--epods--color-link-current)',
 	lineHeight: 'var(--epods--line-height-h3)',
-	display: 'var(--epods--property-flex)',
-	alignItems: 'var(--epods--property-center)',
+	display: 'flex',
+	alignItems: 'center',
 };
 
 export const BreadcrumbsStylesList = {
-	display: 'var(--epods--property-flex)',
+	display: 'flex',
 };
 
 export const breadcrumbsBaseStyle = {
@@ -15,15 +15,16 @@ export const breadcrumbsBaseStyle = {
 	marginLeft: '0',
 	marginRight: '0',
 	marginBottom: '0',
-	display: 'var(--epods--property-flex)',
+	display: 'flex',
 	fontFamily: 'var(--epods--font-secondary)',
-	border: 'var(--epods--property-none)',
-	listStyleType: 'var(--epods--property-none)',
+	border: 'none',
+	listStyleType: 'none',
 	lineHeight: 'var(--epods--line-height-h3)',
+	alignItems: 'last baseline',
 };
 
 export const breadcrumbsSeparatorStyle = {
-	color: 'var(--epods--color-breadcrumbs-separator)',
+	color: '#37474F', // blue grey 800
 	marginLeft: 'var(--epods--space-inset-xs)',
 	marginRight: 'var(--epods--space-inset-xs)',
 };

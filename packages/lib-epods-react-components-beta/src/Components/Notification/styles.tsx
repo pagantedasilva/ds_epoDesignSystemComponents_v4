@@ -34,7 +34,7 @@ export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'posit
 
 export const notificationBaseStyle = (kind: 'info' | 'warning' | 'negative' | 'positive' | undefined, $theme: any) => {
 	return {
-		width: 'var(--epods--property-fit-content)',
+		width: 'fit-content',
 		maxWidth: '375px',
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',

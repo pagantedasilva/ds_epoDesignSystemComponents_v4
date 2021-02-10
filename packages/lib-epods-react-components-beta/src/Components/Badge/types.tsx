@@ -1,14 +1,15 @@
 export interface IBadgeColors {
-	red: 'red';
 	green: 'green';
-	primary: 'primary';
+	grey: 'grey';
+	red: 'red';
 }
 
 export interface IBadgeProps {
 	ariaLabel?: string;
 	ariaLabelledby?: string;
-	color?: keyof IBadgeColors;
+	theme?: keyof IBadgeColors;
 	children?: any;
+	className?: string;
 	spacing?:
 		| 'm-0'
 		| 'm-xs'

@@ -2,6 +2,7 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Breadcrumbs as EpoBreadcrumbs } from '../../';
 import { Link } from '../../../Link';
+import { MIcon } from '../../../Icon';
 
 export default {
 	title: 'Breadcrumbs',
@@ -28,7 +29,7 @@ const values = [
 storiesOf('Navigation/Breadcrumbs', module).add('Breadcrumb collapsed', () => (
 	<>
 		<EpoBreadcrumbs items={values} collapse>
-			<Link url="#parent" iconBefore="home"></Link>
+			<Link url="#parent"><MIcon icon="home" style={{fontSize: '18px', verticalAlign: 'sub'}} /></Link>
 		</EpoBreadcrumbs>
 		<br />
 		<br />

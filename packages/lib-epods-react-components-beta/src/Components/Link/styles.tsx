@@ -65,6 +65,7 @@ export const iconStyles = ({ iconBefore, iconAfter }: IDummyProps) => {
 		fontSize: 'var(--epods--link-icon-size)',
 		marginLeft: iconAfter ? 'var(--epods--link-icon-margin)' : '0',
 		marginRight: iconBefore ? 'var(--epods--link-icon-margin)' : '0',
+		lineHeight: 'var(--epods--link-text-height)',
 	};
 };
 
@@ -93,7 +94,7 @@ export const linkSideBarStyle = (collapsed: boolean) => {
 		':visited': {
 			color: 'var(--epods--color-brand-grey)',
 			':hover': {
-				cursor: 'var(--epods--property-pointer)',
+				cursor: 'pointer',
 				color: 'var(--epods--color-brand-grey)',
 				textDecoration: 'none',
 			},

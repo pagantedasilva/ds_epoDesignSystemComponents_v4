@@ -10,6 +10,9 @@ export default {
 storiesOf('Information/Badge', module)
 	.add('Badge', () => (
 		<>
-			<Badge color="red">5</Badge> <Badge color="green">20</Badge> <Badge color="primary">100</Badge>{' '}
+			<Badge className="mr-l" theme="red">5</Badge> 
+			<Badge className="mr-l" theme="green">20</Badge> 
+			<Badge className="mr-l" theme="grey">400</Badge>
+			<Badge >5000</Badge>
 		</>
 	));

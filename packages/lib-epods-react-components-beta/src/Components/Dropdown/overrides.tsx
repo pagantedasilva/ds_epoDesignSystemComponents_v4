@@ -2,16 +2,19 @@ import { Badge } from '../Badge';
 import React from 'react';
 
 export const multiSumaryDropdown = (props: any) => {
-	if (props.multi && props.searchable) {
+	if (props.preset == "multi") {
 		return {
 			component: (_props: any) => {
 				return (
-					<div>
+					<div style={{display: 'flex', justifyContent: "space-between", flex: "1"}}>
 						{props.textMultiSummary && props.textMultiSummary}
 						{props.badge
 							? !props.textMultiSummary && (
-									<Badge color="green">{props.value?.length ? props.value?.length : 0} </Badge>
-							  )
+								<> 
+									<div style={{color: "#9E9E9E"}}> {props.placeholder}</div>
+									<div> <Badge theme="grey">{props.value?.length ? props.value?.length : 0} </Badge></div>
+								</>
+							)
 							: !props.textMultiSummary && props.value?.length + ' item(s) selected  '}
 						{_props?.children}
 					</div>
@@ -32,10 +35,21 @@ export const tagOverrideDropdown = (props: any) => {
 						borderBottomRightRadius: 'var(--epods--space-inset-strech-st)',
 						borderTopRightRadius: 'var(--epods--space-inset-strech-st)',
 						borderTopLeftRadius: 'var(--epods--space-inset-strech-st)',
-						borderWidth: '0',
-						color: 'var(--epods--color-white)',
-						backgroundColor: 'var(--epods--color-tag-default)',
+						borderWidth: '1px',
+						borderColor: '#37474F',
+						color: '#37474F',
+						backgroundColor: 'white',
 						display: props.multi && props.searchable ? 'none' : 'inherit',
+						marginTop: '2px',
+						marginBottom: '2px',
+						marginLeft: '0',
+						':focus': {
+							boxShadow: '0 0 0 2px var(--epods--color-focus)'
+						},
+						height: '22px',
+						["@media screen and (min-width: 1921px)"]: {
+							height: '24px',
+						}
 					},
 				},
 				Action: {
@@ -45,29 +59,35 @@ export const tagOverrideDropdown = (props: any) => {
 						borderTopRightRadius: 'calc(var(--epods--space-inset-strech-st) - 1px)',
 						borderTopLeftRadius: '0',
 						paddingRight: '10px',
-						color: 'var(--epods--color-white)',
+						color: '#37474F',
 						':hover': {
-							backgroundColor: 'var(--epods--color-tag-default-hover)',
-							color: 'var(--epods--color-white)',
+							backgroundColor: '#F5F5F5',
+						},
+						':active': {
+							backgroundColor: '#EEEEEE',
+						},
+						':selected': {
+							backgroundColor: '#EEEEEE',
 						},
 						':focus': {
 							backgroundColor: 'var(--epods-color-tag-default-active)',
 						},
+						height: '20px',
+						["@media screen and (min-width: 1921px)"]: {
+							height: '22px',
+						}
 					},
 				},
 				Text: {
 					style: {
-						fontFamily: 'var(--epods--font-secondary-semibold)',
-						fontSize: 'var(--epods--font-size-h6)',
-						fontWeight: 'var(--epods--font-width-progress-steps)',
-						fontStretch: 'var(--epods--property-normal)',
-						fontStyle: 'var(--epods--property-normal)',
+						fontFamily: 'var(--epods--font-secondary)',
+						fontSize: 'var(--epods--font-size-p)',
 						lineHeight: 'var(--epods--line-height-25)',
 					},
 				},
 				ActionIcon: {
 					style: {
-						transform: 'scale(1.2)',
+						transform: 'scale(1.1)',
 					},
 				},
 			},

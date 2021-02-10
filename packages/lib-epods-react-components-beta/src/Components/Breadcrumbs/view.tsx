@@ -13,6 +13,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
+import { MIcon } from '../Icon';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View: React.FC<EpoType> = (props: EpoType) => {
@@ -43,62 +44,36 @@ export const View: React.FC<EpoType> = (props: EpoType) => {
 	}, [props.collapse, props.items]);
 
 	return (
-		<>
-			{newItems && (
-				<BreadcrumbsBW
-					overrides={overrides}
-				>
-					{props.children}
-					{newItems &&
-						newItems.map((item: any, index: number) => {
-							if (!(item.allowed === false && item.displayMode === 1)) {
-								if (item.ellipsis) {
-									return <Link onClick={onclickCollapse} label="..." />;
-								}
-								if (item.home) {
-									return (
-										<Link
-											removeUnderline
-											allowed={item.allowed}
-											displayMode={item.displayMode}
-											key={index}
-											iconBefore="home"
-											iconColor={Theme.colors.linkIconColor}
-											url={item.home}
-										/>
-									);
-								}
-								if (newItems && index == newItems.length - 1) {
-									//last item
-									return <span key={index}>{item.label}</span>;
-								}
-								return (
-									<Link allowed={item.allowed} displayMode={item.displayMode} key={index} {...item} />
-								);
-							}
-						})}
-				</BreadcrumbsBW>
-			)}
-
-			{!newItems && (
-				<BreadcrumbsBW
-					overrides={{ // TODO: Why this overrides is different ??
-						ListItem: {
-							style: ({ $itemIndex }) => {
-								if ($itemIndex === 0 || $itemIndex === 1) return {};
-								return {
-									...BreadcrumbsStylesListItems,
-								};
-							},
-						},
-						Root: {
-							style: breadcrumbsBaseStyle,
-						},
-					}}
-				>
-					{props.children}
-				</BreadcrumbsBW>
-			)}
-		</>
+		<BreadcrumbsBW
+			overrides={overrides}
+		>
+			{props.children}
+			{newItems &&
+				newItems.map((item: any, index: number) => {
+					if (!(item.allowed === false && item.displayMode === 1)) {
+						if (item.ellipsis) {
+							return <Link onClick={onclickCollapse} label="..." />;
+						}
+						if (item.home) {
+							return (
+								<Link
+									removeUnderline
+									allowed={item.allowed}
+									displayMode={item.displayMode}
+									key={index}
+									url={item.home}
+								><MIcon icon="home" style={{fontSize: '18px', verticalAlign: 'sub'}}  /></Link>
+							);
+						}
+						if (newItems && index == newItems.length - 1) {
+							//last item
+							return <span key={index}>{item.label}</span>;
+						}
+						return (
+							<Link allowed={item.allowed} displayMode={item.displayMode} key={index} {...item} />
+						);
+					}
+				})}
+		</BreadcrumbsBW>
 	);
 };

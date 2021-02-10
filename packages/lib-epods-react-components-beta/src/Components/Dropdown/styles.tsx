@@ -12,12 +12,12 @@ export const dropdownSpacingStyle = () => {
 export const dropdownOptionStyle = ($theme: any, $selected: boolean, $isHighlighted: boolean, props: IDummyProps) => {
 	return {
 		backgroundColor: $selected
-			? props.multi
+			? props.preset == "multi"
 				? 'var(--epods--color-white)'
 				: 'var(--epods--color-blue-50)'
 			: 'var(--epods--color-white)',
 		color: 'black',
-		border: $isHighlighted ? (props.multi ? '1px solid transparent' : '1px solid black') : '1px solid transparent',
+		border: $isHighlighted ? (props.preset == "multi" ? '1px solid transparent' : '1px solid black') : '1px solid transparent',
 		borderRadius: '4px',
 		paddingTop: $theme.dropdown.dropdownPaddingTopBottom,
 		paddingBottom: $theme.dropdown.dropdownPaddingTopBottom,

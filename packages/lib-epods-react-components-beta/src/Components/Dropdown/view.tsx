@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Select } from 'baseui/select';
-import { ThemeProvider } from 'baseui';
+import { ThemeProvider, useStyletron } from 'baseui';
 import { LocaleProvider } from 'baseui';
 
 import { IDummyProps } from './types';
@@ -20,34 +20,40 @@ import { Icon } from '../Icon';
 import { localeDropdown } from './i18n';
 import { tagOverrideDropdown, multiSumaryDropdown } from './overrides';
 import { StyleObject } from 'styletron-react';
+import { presets } from './presets';
 
 export const View = (props: IDummyProps ) => {
 	const { error, backspaceRemoves = false, icon = 'search', iconButton, labelKey = 'label', valueKey = 'id', positive = false } = props;
+	const [css, theme] = useStyletron();
+
+	const elementBefore = (props: any, option: any, item: any) => {
+		if (props.itemBefore && props.itemBefore !== true)  {
+			if (props.preset == "multi") {
+				return item == "selected" 
+				 ? presets(css, option).multi.itemBefore.selected
+				 : presets(css, option).multi.itemBefore.default
+			}
+			return item == "selected" 
+				? props.itemBefore.selected
+				: props.itemBefore.default
+		}
+	}
 
 	const getLabel = ({ option }: any) => {
-		if (props.value && props.value.find((element: any) => element.id == option.id)) {
-			return (
-				<React.Fragment>
-					<div style={{ display: 'flex', alignItems: 'center' }}>
-						<span>{props.itemBefore && props.itemBefore !== true && props.itemBefore.selected}</span>
-						<span>{option.before}</span>
-						<span style={{ flex: '1 1 auto' }}>{option.label}</span>
-						<span>{option.after}</span>
-					</div>
-				</React.Fragment>
-			);
-		} else {
-			return (
-				<React.Fragment>
-					<div style={{ display: 'flex', alignItems: 'center', border: '1px solid red !important' }}>
-						<span>{props.itemBefore && props.itemBefore !== true && props.itemBefore.default}</span>
-						<span>{option.before}</span>
-						<span style={{ flex: '1 1 auto' }}>{option.label}</span>
-						<span>{option.after}</span>
-					</div>
-				</React.Fragment>
-			);
-		}
+		const itemBefore = (props.value && props.value.find((element: any) => element.id == option.id))
+		? <span>{elementBefore(props, option, "selected")}</span>
+		: <span>{elementBefore(props, option, "default")}</span>
+		
+		return (
+			<React.Fragment>
+				<div style={{ display: 'flex', alignItems: 'center' }}>
+					{itemBefore}
+					<span>{option.before}</span>
+					<span style={{ flex: '1 1 auto' }}>{option.label}</span>
+					<span>{option.after}</span>
+				</div>
+			</React.Fragment>
+		);
 	};
 
 	const dataProps: any = { ...props };
@@ -106,6 +112,7 @@ export const View = (props: IDummyProps ) => {
 									return {
 										...dropdownFontStyles($theme),
 										position: props.multi ? 'unset' : 'absolute',
+
 									};
 								},
 							},
@@ -244,8 +251,17 @@ export const View = (props: IDummyProps ) => {
 							},
 							Input: {
 								style: ({ $theme }) => {
+									let hideInput = {};
+									if (props.preset == "multi") {
+										hideInput = {
+											height: '0px',
+											width: '0px',
+											position: 'absolute'
+										}
+									}
 									return {
 										...dropdownFontStyles($theme),
+										...hideInput
 									};
 								},
 								props: {

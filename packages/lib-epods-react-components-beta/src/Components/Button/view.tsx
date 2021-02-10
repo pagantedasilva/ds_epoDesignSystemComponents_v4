@@ -1,10 +1,7 @@
 import React, { useState, HTMLProps, HTMLAttributes } from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
-import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds, ButtonText } from './styles';
-import { matching } from './buttonCore';
+import { buttonIconKinds, ButtonText } from './styles';
 import { Icon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';

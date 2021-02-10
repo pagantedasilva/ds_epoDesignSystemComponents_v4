@@ -71,9 +71,9 @@ export const CheckboxLabel = ($theme: any, $disabled: any) => {
 	return {
 		paddingLeft: $theme.checkbox.labelPadding,
 		alignItems: 'center',
-		overflow: 'var(--epods--property-hidden)',
+		overflow: 'hidden',
 		whiteSpace: 'nowrap' as 'nowrap',
-		textOverflow: 'var(--epods--property-ellipsis)',
+		textOverflow: 'ellipsis',
 
 		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-secondary)',
