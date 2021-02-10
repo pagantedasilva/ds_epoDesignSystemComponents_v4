@@ -334,9 +334,9 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
-		borderColor: "#CFD8DC",
-		borderWidth: "1px",
-		borderStyle: "solid",
+		borderColor: '#CFD8DC',
+		borderWidth: '1px',
+		borderStyle: 'solid',
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
@@ -548,11 +548,11 @@ interface IButtonText {
 export const ButtonText = styled<IButtonText, 'div', any>(
 	'div',
 	({ iconAfter, iconBefore, childrenText, initProps }: any) => {
-		const base = {}
+		const base = {};
 		const MR = iconAfter ? { marginRight: 'var(--epods--textIcon-space-button)' } : {};
 		const ML = iconBefore ? { marginLeft: 'var(--epods--textIcon-space-button)' } : {};
 		if (onlyIcon(childrenText, initProps)) {
-			return {...base };
+			return { ...base };
 		} else {
 			return { ...base, ...MR, ...ML };
 		}
