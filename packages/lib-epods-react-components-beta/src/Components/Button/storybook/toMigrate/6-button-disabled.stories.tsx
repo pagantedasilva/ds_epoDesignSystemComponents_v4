@@ -9,16 +9,18 @@ export default {
 
 storiesOf('Basics/Button', module).add('Button disabled', () => (
 	<>
-		<Button disabled>Primary</Button>{' '}
-		<Button disabled theme="secondary">
+		<Button spacing="mr-s" disabled>
+			Primary
+		</Button>{' '}
+		<Button spacing="mr-s" disabled theme="secondary">
 			Secondary
 		</Button>{' '}
-		<Button disabled theme="tertiary">
+		<Button spacing="mr-s" disabled theme="tertiary">
 			Tertiary
 		</Button>{' '}
-		<Button disabled theme="toggle">
+		<Button spacing="mr-s" disabled theme="toggle">
 			Toggle
 		</Button>{' '}
-		<Button disabled iconBefore="edit" aria-label="action_name" />
+		<Button spacing="mr-s" disabled iconBefore="edit" aria-label="action_name" />
 	</>
 ));

@@ -1,4 +1,4 @@
-import { buttonBaseStyle, buttonSizes, buttonKinds, shapes, buttonIconKinds, ButtonText } from './styles';
+import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 
 export const overrides = (
 	props: any,

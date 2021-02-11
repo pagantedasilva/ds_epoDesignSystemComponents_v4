@@ -9,8 +9,12 @@ export default {
 
 storiesOf('Basics/Button', module).add('Button icons', () => (
 	<>
-		<Button iconBefore="warning">Before</Button> 
-		<Button iconAfter="check">After</Button>
-		<Button iconBefore="edit" aria-label="action_name" title="action_name" />
+		<Button spacing="mr-s" iconBefore="warning">
+			Before
+		</Button>
+		<Button spacing="mr-s" iconAfter="check">
+			After
+		</Button>
+		<Button spacing="mr-s" iconBefore="edit" aria-label="action_name" />
 	</>
 ));

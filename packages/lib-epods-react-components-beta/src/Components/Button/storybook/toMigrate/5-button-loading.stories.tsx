@@ -9,7 +9,9 @@ export default {
 
 storiesOf('Basics/Button', module).add('Button loading', () => (
 	<>
-		<Button isLoading={true}>Button</Button>
-		<Button isLoading={true} aria-label="Loading" />
+		<Button spacing="mr-s" isLoading={true}>
+			Button
+		</Button>
+		<Button spacing="mr-s" isLoading={true} aria-label="Loading" />
 	</>
 ));

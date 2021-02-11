@@ -1,10 +1,11 @@
-import React, { useState, HTMLProps, HTMLAttributes } from 'react';
+import React from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
-import { buttonIconKinds, ButtonText } from './styles';
+import { buttonIconKinds, ButtonText, ButtonChildrenStyles } from './styles';
 import { Icon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
+import { useStyletron } from 'baseui';
 
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
@@ -14,6 +15,7 @@ export const View = (props: EpoType) => {
 	const childrenText = ChildrenUtils.onlyText(props.children);
 	const dataProps: any = { ...props };
 	const dataAria: any = { ...props };
+	const [css, theme] = useStyletron();
 
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
@@ -28,10 +30,10 @@ export const View = (props: EpoType) => {
 	});
 
 	const ariaChecked = props.isSelected
-		? props.role == 'radio' || props.role == 'checkbox'
+		? props.role === 'radio' || props.role === 'checkbox'
 			? { 'aria-checked': 'true' }
 			: {}
-		: props.role == 'radio' || props.role == 'checkbox'
+		: props.role === 'radio' || props.role === 'checkbox'
 		? { 'aria-checked': 'false' }
 		: {};
 
@@ -42,13 +44,13 @@ export const View = (props: EpoType) => {
 		>
 			{props.iconBefore !== undefined && (
 				<Icon
-					color={buttonIconKinds(newProps, isHover, props.navigationStyle)}
+					color={buttonIconKinds(theme, newProps, isHover, props.navigationStyle)}
 					icon={props.iconBefore}
 					for={'clear'}
 					size="18px"
 				/>
 			)}
-			{props.label && ( //BUtton group
+			{props.label && ( //TODO: review toolbar label styles
 				<label
 					style={{
 						position: 'absolute',
@@ -72,12 +74,12 @@ export const View = (props: EpoType) => {
 				childrentext={childrenText}
 				initprops={props}
 			>
-				{props.children}
+				{props.children && <div className={css(ButtonChildrenStyles(props))}>{props.children}</div>}
 				{props.text && props.text}
 			</ButtonText>
 			{props.iconAfter && (
 				<Icon
-					color={buttonIconKinds(newProps, isHover, props.navigationStyle)}
+					color={buttonIconKinds(theme, newProps, isHover, props.navigationStyle)}
 					icon={props.iconAfter}
 					for={'clear'}
 					size="18px"

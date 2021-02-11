@@ -190,7 +190,7 @@ export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: bo
 		: buttonThemePrimary(props, isSelected);
 
 const buttonIconKindPrimary = (props: any) => {
-	let varReturn = 'var(--epods--color-white)';
+	let varReturn = 'white';
 	if (props.isSelected) {
 		varReturn = 'var(--epods--color-white)';
 	}
@@ -200,8 +200,8 @@ const buttonIconKindPrimary = (props: any) => {
 	return varReturn;
 };
 
-const buttonIconKindSecondary = (props: any) => {
-	let varReturn = 'var(--epods--color-primary)';
+const buttonIconKindSecondary = (props: any, theme: any) => {
+	let varReturn = theme.colors.buttonSecondaryText;
 	if (props.isSelected) {
 		varReturn = 'var(--epods--color-btn-secondary-active)';
 	}
@@ -266,13 +266,13 @@ const buttonIconKindOutline = (props: any, isHover: any) => {
 	return varReturn;
 };
 
-export const buttonIconKinds = (props: any, isHover: any, navigationStyle: boolean | undefined) =>
+export const buttonIconKinds = (theme: any, props: any, isHover: any, navigationStyle: boolean | undefined) =>
 	navigationStyle
 		? buttonIconKindNavigation(props)
 		: props.kind === 'primary'
 		? buttonIconKindPrimary(props)
 		: props.kind === 'secondary'
-		? buttonIconKindSecondary(props)
+		? buttonIconKindSecondary(props, theme)
 		: props.kind === 'tertiary'
 		? buttonIconKindTertiary(props)
 		: props.kind === 'toggle'
@@ -294,7 +294,11 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 		':hover': {
 			color: 'var(--epods--color-white)',
 			backgroundColor:
-				props.isSelected || isSelected ? 'var(--epods--color-blue-900)' : 'var(--epods--color-blue-600)',
+				props.isSelected || isSelected
+					? 'var(--epods--color-blue-900)'
+					: props.disabled
+					? 'var(--epods--color-blue-100)'
+					: 'var(--epods--color-blue-600)',
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-blue-900)',
@@ -317,11 +321,15 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		':hover': {
 			backgroundColor:
-				props.isSelected || isSelected ? 'var(--epods--color-grey-700)' : 'var(--epods--color-grey-200)',
+				props.isSelected || isSelected
+					? 'var(--epods--color-grey-700)'
+					: props.disabled
+					? 'var(--epods--color-grey-100)'
+					: 'var(--epods--color-grey-200)',
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-grey-400)',
-			color: 'var(--epods--color-grey-800)',
+			color: props.disabled ? 'var(--epods--color-grey-400)' : 'var(--epods--color-grey-800)',
 		},
 		':disabled': {
 			backgroundColor: 'var(--epods--color-grey-100)',
@@ -342,8 +350,8 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		':hover': {
-			color: 'var(--epods--color-bluegrey-600)',
-			backgroundColor: 'var(--epods--color-bluegrey-50)',
+			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
+			backgroundColor: props.disabled ? 'var(--epods--color-white)' : 'var(--epods--color-bluegrey-50)',
 		},
 		':active': {
 			color: 'var(--epods--color-bluegrey-700)',
@@ -363,9 +371,10 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		border: '1px solid var(--epods--color-bluegrey-100)',
 		':hover': {
-			color: 'var(--epods--color-bluegrey-700)',
-			backgroundColor: 'var(--epods--color-bluegrey-100)',
+			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-700)',
+			backgroundColor: props.disabled ? 'var(--epods--color-white)' : 'var(--epods--color-bluegrey-100)',
 		},
 		':active': {
 			color: 'var(--epods--color-blue-a-700)',
@@ -558,3 +567,10 @@ export const ButtonText = styled<IButtonText, 'div', any>(
 		}
 	},
 );
+
+export const ButtonChildrenStyles = (props: any) => {
+	return {
+		marginLeft: props.iconBefore ? '8px' : '',
+		marginRight: props.iconAfter ? '8px' : '',
+	};
+};
