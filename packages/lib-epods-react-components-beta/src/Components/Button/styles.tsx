@@ -1,7 +1,6 @@
 import { styled } from 'baseui';
 
-/* eslint-disable @typescript-eslint/no-use-before-define */
-const getshape = (scale: any) => {
+const getshape = (scale: string) => {
 	return {
 		borderBottomLeftRadius: scale,
 		borderBottomRightRadius: scale,
@@ -9,7 +8,7 @@ const getshape = (scale: any) => {
 		borderTopLeftRadius: scale,
 	};
 };
-const getshapeComplex = (scaleA: any, scaleB: any, scaleC: any, scaleD: any) => {
+const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD: string) => {
 	return {
 		borderBottomLeftRadius: scaleA,
 		borderBottomRightRadius: scaleB,
@@ -18,10 +17,8 @@ const getshapeComplex = (scaleA: any, scaleB: any, scaleC: any, scaleD: any) => 
 	};
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const buttonBaseStyle = (_props: any) => {
 	return {
-		// margin: "0 16px 0 0",
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		marginTop: '0',
 		marginBottom: '0',
@@ -62,7 +59,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				minWidth:
 					initProps.for === 'buttongroups'
 						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button)', // height boton
+						: 'var(--epods--height-button)', // button height
 		  }
 		: props.size === 'compact'
 		? {
@@ -79,11 +76,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 						? initProps.navigationStyle
 							? '100%'
 							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button-compact)', // height boton
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button-compact)', // height boton
+						: 'var(--epods--height-button-compact)', // button height
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-compact)' : 'unset',
 		  }
 		: props.size === 'default'
@@ -101,10 +94,6 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 						? initProps.navigationStyle
 							? '100%'
 							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button)',
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
 						: 'var(--epods--height-button)',
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  }
@@ -124,10 +113,6 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 							? '100%'
 							: 'var(--epods--toolbar-button-height)'
 						: 'var(--epods--height-button-large)',
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button-large)',
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-large)' : 'unset',
 		  }
 		: {
@@ -145,10 +130,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 							? '100%'
 							: 'var(--epods--toolbar-button-height)'
 						: 'var(--epods--height-button)',
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button)',
+
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  };
 
@@ -190,7 +172,7 @@ export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: bo
 		: buttonThemePrimary(props, isSelected);
 
 const buttonIconKindPrimary = (props: any) => {
-	let varReturn = 'var(--epods--color-white)';
+	let varReturn = 'white';
 	if (props.isSelected) {
 		varReturn = 'var(--epods--color-white)';
 	}
@@ -200,10 +182,10 @@ const buttonIconKindPrimary = (props: any) => {
 	return varReturn;
 };
 
-const buttonIconKindSecondary = (props: any) => {
-	let varReturn = 'var(--epods--color-primary)';
+const buttonIconKindSecondary = (props: any, theme: any) => {
+	let varReturn = theme.colors.buttonSecondaryText;
 	if (props.isSelected) {
-		varReturn = 'var(--epods--color-btn-secondary-active)';
+		varReturn = 'var(--epods--color-grey-800)';
 	}
 	if (props.disabled) {
 		varReturn = 'var(--epods--color-btn-secondary-disabled)';
@@ -214,7 +196,7 @@ const buttonIconKindSecondary = (props: any) => {
 const buttonIconKindTertiary = (props: any) => {
 	let varReturn = 'var(--epods--color-bluegrey-500)';
 	if (props.isSelected) {
-		varReturn = 'var(--epods--color-bluegrey-700';
+		varReturn = 'var(--epods--color-bluegrey-700)';
 	}
 	if (props.disabled) {
 		varReturn = 'var(--epods--color-bluegrey-100)';
@@ -266,13 +248,13 @@ const buttonIconKindOutline = (props: any, isHover: any) => {
 	return varReturn;
 };
 
-export const buttonIconKinds = (props: any, isHover: any, navigationStyle: boolean | undefined) =>
+export const buttonIconKinds = (theme: any, props: any, isHover: any, navigationStyle: boolean | undefined) =>
 	navigationStyle
 		? buttonIconKindNavigation(props)
 		: props.kind === 'primary'
 		? buttonIconKindPrimary(props)
 		: props.kind === 'secondary'
-		? buttonIconKindSecondary(props)
+		? buttonIconKindSecondary(props, theme)
 		: props.kind === 'tertiary'
 		? buttonIconKindTertiary(props)
 		: props.kind === 'toggle'
@@ -294,7 +276,11 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 		':hover': {
 			color: 'var(--epods--color-white)',
 			backgroundColor:
-				props.isSelected || isSelected ? 'var(--epods--color-blue-900)' : 'var(--epods--color-blue-600)',
+				props.isSelected || isSelected
+					? 'var(--epods--color-blue-900)'
+					: props.disabled
+					? 'var(--epods--color-blue-100)'
+					: 'var(--epods--color-blue-600)',
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-blue-900)',
@@ -313,15 +299,19 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-grey-400)' : 'var(--epods--color-grey-300)',
-		color: props.isSelected || isSelected ? 'var(--epods--color-grey-700)' : 'var(--epods--color-grey-700)',
+		color: props.isSelected || isSelected ? 'var(--epods--color-grey-800)' : 'var(--epods--color-grey-700)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		':hover': {
 			backgroundColor:
-				props.isSelected || isSelected ? 'var(--epods--color-grey-700)' : 'var(--epods--color-grey-200)',
+				props.isSelected || isSelected
+					? 'var(--epods--color-grey-400)'
+					: props.disabled
+					? 'var(--epods--color-grey-100)'
+					: 'var(--epods--color-grey-200)',
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-grey-400)',
-			color: 'var(--epods--color-grey-800)',
+			color: props.disabled ? 'var(--epods--color-grey-400)' : 'var(--epods--color-grey-800)',
 		},
 		':disabled': {
 			backgroundColor: 'var(--epods--color-grey-100)',
@@ -334,16 +324,24 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
-		borderColor: "#CFD8DC",
-		borderWidth: "1px",
-		borderStyle: "solid",
+		borderColor: 'var(--epods--color-bluegrey-100)',
+		borderWidth: '1px',
+		borderStyle: 'solid',
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
+
+		'button:first-child': {
+			borderLeft: '1px',
+		},
 		':hover': {
-			color: 'var(--epods--color-bluegrey-600)',
-			backgroundColor: 'var(--epods--color-bluegrey-50)',
+			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
+			backgroundColor: props.isSelected
+				? 'var(--epods--color-bluegrey-100)'
+				: props.disabled
+				? 'var(--epods--color-white)'
+				: 'var(--epods--color-bluegrey-50)',
 		},
 		':active': {
 			color: 'var(--epods--color-bluegrey-700)',
@@ -363,9 +361,10 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		border: '1px solid var(--epods--color-bluegrey-100)',
 		':hover': {
-			color: 'var(--epods--color-bluegrey-700)',
-			backgroundColor: 'var(--epods--color-bluegrey-100)',
+			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-700)',
+			backgroundColor: props.disabled ? 'var(--epods--color-white)' : 'var(--epods--color-bluegrey-100)',
 		},
 		':active': {
 			color: 'var(--epods--color-blue-a-700)',
@@ -548,13 +547,20 @@ interface IButtonText {
 export const ButtonText = styled<IButtonText, 'div', any>(
 	'div',
 	({ iconAfter, iconBefore, childrenText, initProps }: any) => {
-		const base = {}
+		const base = {};
 		const MR = iconAfter ? { marginRight: 'var(--epods--textIcon-space-button)' } : {};
 		const ML = iconBefore ? { marginLeft: 'var(--epods--textIcon-space-button)' } : {};
 		if (onlyIcon(childrenText, initProps)) {
-			return {...base };
+			return { ...base };
 		} else {
 			return { ...base, ...MR, ...ML };
 		}
 	},
 );
+
+export const ButtonChildrenStyles = (props: any) => {
+	return {
+		marginLeft: props.iconBefore ? '8px' : '',
+		marginRight: props.iconAfter ? '8px' : '',
+	};
+};

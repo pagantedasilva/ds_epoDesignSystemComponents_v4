@@ -69,10 +69,6 @@ interface IPropTypes {
 	/**
 	 *
 	 */
-	text?: string;
-	/**
-	 *
-	 */
 	iconBefore?: string;
 	/**
 	 *
@@ -93,7 +89,7 @@ interface IPropTypes {
 	/**
 	 *
 	 */
-	kind?: 'primary' | 'secundary' | 'tertiary' | 'minimal' | 'bluebrand' | 'outline';
+	kind?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'outline';
 	/**
 	 *
 	 */

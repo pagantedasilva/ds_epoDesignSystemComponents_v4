@@ -24,14 +24,14 @@ export const ButtonGroup = (props: EpoType) => {
 	};
 
 	useEffect(() => {
-		if (props.mode == 'checkbox') {
+		if (props.mode === 'checkbox') {
 			setCheckboxSelected(props.selected as any);
 		} else {
 			setRadioSelected(props.selected as any);
 		}
-	}, [props.selected]);
+	}, [props.selected, props.mode]);
 
-	if (props.mode == 'radio') {
+	if (props.mode === 'radio') {
 		return (
 			<View
 				{...rest}
@@ -41,7 +41,7 @@ export const ButtonGroup = (props: EpoType) => {
 		);
 	}
 
-	if (props.mode == 'checkbox') {
+	if (props.mode === 'checkbox') {
 		return (
 			<View
 				{...rest}
