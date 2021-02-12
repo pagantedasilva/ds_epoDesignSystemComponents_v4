@@ -2,7 +2,7 @@ import React from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
 import { buttonIconKinds, ButtonText, ButtonChildrenStyles } from './styles';
-import { Icon } from '../Icon';
+import { Icon, MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
 import { useStyletron } from 'baseui';
@@ -40,43 +40,17 @@ export const View = (props: EpoType) => {
 	return (
 		<ButtonWC
 			{...rest}
+			startEnhancer={props.iconBefore 
+				? <MIcon icon={props.iconBefore} size="18px" />
+				: props.startEnhancer
+			}
+			endEnhancer={props.iconAfter 
+				? <MIcon icon={props.iconAfter} size="18px" />
+				: props.startEnhancer
+			}
 			overrides={overrides(props, newProps, dataProps, dataAria, childrenText, ariaChecked) as any}
 		>
-			{props.iconBefore !== undefined && (
-				<Icon
-					color={buttonIconKinds(theme, newProps, isHover, props.navigationStyle)}
-					icon={props.iconBefore}
-					for={'clear'}
-					size="18px"
-				/>
-			)}
-			{props.label && ( //TODO: review toolbar label styles
-				<label
-					style={{
-						position: 'absolute',
-						top:
-							'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) + 10px)',
-						width: '100%',
-						color: '#404955',
-						fontFamily: 'var(--epods--font-secondary)',
-						fontSize: 'var(--epods--font-size-h6)', //font-size toolbar label
-						lineHeight: 'var(--epods--line-height-h6)',
-						maxHeight: '35px',
-						overflow: 'hidden',
-					}}
-				>
-					{props.label}
-				</label>
-			)}
-			{props.children && <div className={css(ButtonChildrenStyles(props))}>{props.children}</div>}
-			{props.iconAfter && (
-				<Icon
-					color={buttonIconKinds(theme, newProps, isHover, props.navigationStyle)}
-					icon={props.iconAfter}
-					for={'clear'}
-					size="18px"
-				/>
-			)}
+			{props.children} {props.label}
 		</ButtonWC>
 	);
 };

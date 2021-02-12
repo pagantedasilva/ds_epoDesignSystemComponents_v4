@@ -14,7 +14,6 @@ module.exports = {
 		'../src/Components/Data-table/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Datepicker/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dialog/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Dossier-input/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drawer/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dropdown/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Feedback/**/*.stories.@(tsx|mdx)',

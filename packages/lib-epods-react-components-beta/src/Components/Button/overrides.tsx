@@ -1,3 +1,5 @@
+import React from 'react';
+import { MIcon } from '../Icon';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 
 export const overrides = (
@@ -33,6 +35,11 @@ export const overrides = (
 				...dataAria,
 				...ariaChecked,
 			},
+		},
+		StartEnhancer: {
+			style: () => {
+				return !props.iconAfter && !props.children ? {marginRight: "0"} : {}
+			}
 		},
 		LoadingSpinner: {
 			style: () => {

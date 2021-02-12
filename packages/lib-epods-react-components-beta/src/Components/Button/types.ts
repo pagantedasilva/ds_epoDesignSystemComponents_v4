@@ -32,12 +32,11 @@ export interface ISharedOwnProps {
 	for?: 'buttongroups';
 	navigationStyle?: boolean;
 	role?: string;
-	className?: string;
 }
 
 type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & SpacingProp & baseCustomProps;  // & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & SpacingProp & baseCustomProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
