@@ -48,4 +48,4 @@ export default {
 	},
 };
 
-export const Info = ({ text = 'Button', ...args }: IPropTypes) => <Button {...args} text={text} />;
+export const Info = ({ children = 'Button', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
