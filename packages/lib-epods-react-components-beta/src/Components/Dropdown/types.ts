@@ -1,4 +1,5 @@
 import { SelectProps } from 'baseui/select';
+import { ReactNode } from 'react';
 import { StandardEngine } from 'styletron-react';
 import { SpacingProp } from '../../Utilities/types/SharedProps';
 
@@ -28,17 +29,19 @@ export interface ISharedOwnProps {
 	iconButton?: string;
 	itemBefore?: any;
 	itemAfter?: any;
-	textMultiSummary?: string;
+	textMultiSummary?: ReactNode;
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
 	badge?: boolean;
 	name?: string;
 	tabIndex?: number;
+	className?: any;
+	readonly?: boolean;
 	// Custom props shared between smart and dummy
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps & SpacingProp;
+type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

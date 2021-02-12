@@ -32,6 +32,7 @@ export interface ISharedOwnProps {
 	for?: 'buttongroups';
 	navigationStyle?: boolean;
 	role?: string;
+	className?: string;
 }
 
 type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy

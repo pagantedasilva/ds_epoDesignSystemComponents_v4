@@ -21,7 +21,7 @@ export const overrides = (props: any, newProps: any, dataProps: any, dataAria: a
                 ref: props.HtmlRef,
                 role: props.role,
                 type: props.type,
-                className: props.spacing,		
+                className: props.spacing + ' ' + props.className,		
                 tabIndex: props.tabIndex,					
                 ...dataProps,
                 ...dataAria,

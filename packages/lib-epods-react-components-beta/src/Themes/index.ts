@@ -2,3 +2,5 @@ import './sass/main.scss';
 // import 'primereact/resources/primereact.css';
 // import 'primereact/resources/themes/saga-blue/theme.css';
 export * from './themeProvider/ThemeProvider';
+import { useStyletron as useST } from 'baseui';
+export const useStyletron = useST;

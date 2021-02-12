@@ -24,7 +24,7 @@ export default {
                type: 'code' // It shows all code of story not only the button definition
             },
             description: {
-                component: 'ProgressBars provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.'
+                component: 'Indicates a wait time for actions - either within an experience flow or loading data.'
             }
         }
     }

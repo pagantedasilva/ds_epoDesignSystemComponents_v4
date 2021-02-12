@@ -41,7 +41,8 @@ return {
 		multi: true,
 		filterOutSelected: false,
 		closeOnSelect: false,
-		placeholder: '',
+		textMultiSummary: <span>Item selected</span>,
+		placeholder:"Select...",
 		badge: true,
 		itemBefore: {
 			default: (

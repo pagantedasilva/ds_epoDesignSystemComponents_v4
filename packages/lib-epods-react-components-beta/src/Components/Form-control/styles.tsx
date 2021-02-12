@@ -20,10 +20,7 @@ export const LabelRequiredDot = styled('span', ({ $theme }) => {
 
 export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean) => {
 	return {
-		fontFamily: $theme.typography.fontBaseP.fontFamily,
-		fontSize: $theme.typography.fontBaseP.font200,
-		fontWeight: 600, // TODO: Review fonts
-		lineHeight: $theme.typography.fontBaseP.lineHeight,
+		...$theme.typography.font200,
 		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
 	};
 };

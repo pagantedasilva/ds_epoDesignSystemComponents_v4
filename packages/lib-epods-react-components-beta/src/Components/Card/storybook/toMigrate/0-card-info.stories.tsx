@@ -14,7 +14,7 @@ storiesOf('Information/Card', module)
 					action={'Action button'}
 					onAction={(e: Event) => console.log(e)}
 					icon={'menu'}
-					id="asdf"
+					//id="asdf"
 					data-asdf="asdf"
 				>
 					<p>
