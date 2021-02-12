@@ -1,7 +1,6 @@
 import { styled } from 'baseui';
 
-/* eslint-disable @typescript-eslint/no-use-before-define */
-const getshape = (scale: any) => {
+const getshape = (scale: string) => {
 	return {
 		borderBottomLeftRadius: scale,
 		borderBottomRightRadius: scale,
@@ -9,7 +8,7 @@ const getshape = (scale: any) => {
 		borderTopLeftRadius: scale,
 	};
 };
-const getshapeComplex = (scaleA: any, scaleB: any, scaleC: any, scaleD: any) => {
+const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD: string) => {
 	return {
 		borderBottomLeftRadius: scaleA,
 		borderBottomRightRadius: scaleB,
@@ -18,10 +17,8 @@ const getshapeComplex = (scaleA: any, scaleB: any, scaleC: any, scaleD: any) => 
 	};
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const buttonBaseStyle = (_props: any) => {
 	return {
-		// margin: "0 16px 0 0",
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		marginTop: '0',
 		marginBottom: '0',
@@ -62,7 +59,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				minWidth:
 					initProps.for === 'buttongroups'
 						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button)', // height boton
+						: 'var(--epods--height-button)', // button height
 		  }
 		: props.size === 'compact'
 		? {
@@ -79,11 +76,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 						? initProps.navigationStyle
 							? '100%'
 							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button-compact)', // height boton
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button-compact)', // height boton
+						: 'var(--epods--height-button-compact)', // button height
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-compact)' : 'unset',
 		  }
 		: props.size === 'default'
@@ -101,10 +94,6 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 						? initProps.navigationStyle
 							? '100%'
 							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button)',
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
 						: 'var(--epods--height-button)',
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  }
@@ -124,10 +113,6 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 							? '100%'
 							: 'var(--epods--toolbar-button-height)'
 						: 'var(--epods--height-button-large)',
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button-large)',
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-large)' : 'unset',
 		  }
 		: {
@@ -145,10 +130,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 							? '100%'
 							: 'var(--epods--toolbar-button-height)'
 						: 'var(--epods--height-button)',
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button)',
+
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  };
 
@@ -342,13 +324,18 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
-		borderColor: '#CFD8DC',
+		borderColor: 'var(--epods--color-bluegrey-100)',
+		borderLeft: '0px',
 		borderWidth: '1px',
 		borderStyle: 'solid',
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
+
+		'button:first-child': {
+			borderLeft: '1px',
+		},
 		':hover': {
 			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
 			backgroundColor: props.disabled ? 'var(--epods--color-white)' : 'var(--epods--color-bluegrey-50)',

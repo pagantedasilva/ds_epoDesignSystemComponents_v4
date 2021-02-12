@@ -68,15 +68,7 @@ export const View = (props: EpoType) => {
 					{props.label}
 				</label>
 			)}
-			<ButtonText
-				iconafter={props.iconAfter}
-				iconbefore={props.iconBefore}
-				childrentext={childrenText}
-				initprops={props}
-			>
-				{props.children && <div className={css(ButtonChildrenStyles(props))}>{props.children}</div>}
-				{props.text && props.text}
-			</ButtonText>
+			{props.children && <div className={css(ButtonChildrenStyles(props))}>{props.children}</div>}
 			{props.iconAfter && (
 				<Icon
 					color={buttonIconKinds(theme, newProps, isHover, props.navigationStyle)}
