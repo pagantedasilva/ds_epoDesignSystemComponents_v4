@@ -10,41 +10,37 @@ export default {
 
 storiesOf('Basics/ButtonGroup', module).add('Variants', () => (
 	<>
-		<div>
-			<ButtonGroup mode={'radio'} selected={[4]} kind="primary">
-				<Button>Primary</Button>
-				<Button iconBefore="edit">Primary</Button>
-				<Button iconAfter="edit">Primary</Button>
-				<Button iconBefore="edit"></Button>
-				<Button>Primary</Button>
-				<Button>Primary</Button>
-				<Button disabled>Primary</Button>
-				<Button>Primary</Button>
-			</ButtonGroup>
-		</div>
-		<div>
-			<ButtonGroup mode={'radio'} selected={[4]} kind="secondary" spacing="mt-m">
-				<Button>Primary</Button>
-				<Button iconBefore="edit">Primary</Button>
-				<Button iconAfter="edit">Primary</Button>
-				<Button iconBefore="edit"></Button>
-				<Button>Primary</Button>
-				<Button>Primary</Button>
-				<Button disabled>Primary</Button>
-				<Button>Primary</Button>
-			</ButtonGroup>
-		</div>
-		<div>
-			<ButtonGroup mode={'radio'} selected={[4]} kind="tertiary" spacing="mt-m">
-				<Button>Primary</Button>
-				<Button iconBefore="edit">Primary</Button>
-				<Button iconAfter="edit">Primary</Button>
-				<Button iconBefore="edit"></Button>
-				<Button>Primary</Button>
-				<Button>Primary</Button>
-				<Button disabled>Primary</Button>
-				<Button>Primary</Button>
-			</ButtonGroup>
-		</div>
+		<ButtonGroup mode={'radio'} selected={[4]} kind="primary">
+			<Button>Primary</Button>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button aria-hidden="true" iconBefore="edit"></Button>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+			<Button disabled>Primary</Button>
+			<Button>Primary</Button>
+		</ButtonGroup>
+
+		<ButtonGroup mode={'radio'} selected={[4]} kind="secondary" spacing="mt-m">
+			<Button>Primary</Button>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button aria-hidden="true" iconBefore="edit"></Button>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+			<Button disabled>Primary</Button>
+			<Button>Primary</Button>
+		</ButtonGroup>
+
+		<ButtonGroup mode={'radio'} selected={[4]} kind="tertiary" spacing="mt-m">
+			<Button>Primary</Button>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button aria-hidden="true" iconBefore="edit"></Button>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+			<Button disabled>Primary</Button>
+			<Button>Primary</Button>
+		</ButtonGroup>
 	</>
 ));

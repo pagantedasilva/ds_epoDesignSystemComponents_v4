@@ -10,10 +10,10 @@ export const overrides = (props: any, labeled: any, dataEpoAttr: any) => {
 				};
 			},
 			props: {
-				...{
-					'data-epo': dataEpoAttr,
-					className: `${props.spacing} buttongroup`,
-				},
+				className: `${props.spacing} buttongroup`,
+				role: props.mode,
+				'data-epo': dataEpoAttr,
+				ariaHidden: !props.children ? true : null,
 			},
 		},
 	};

@@ -2,12 +2,6 @@ import { StandardEngine } from 'styletron-react';
 import { ButtonGroupProps } from 'baseui/button-group';
 import { SpacingProp } from '../../Utilities/types/SharedProps';
 
-// export const SIZE = {
-// 	default: 'default',
-// 	compact: 'compact',
-// 	large: 'large',
-// };
-
 export interface ISmartState {}
 
 // // Dummy and Smart shared props

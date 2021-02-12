@@ -13,7 +13,7 @@ storiesOf('Basics/ButtonGroup', module).add('Disabled', () => (
 		<Button>Primary</Button>
 		<Button iconBefore="edit">Primary</Button>
 		<Button iconAfter="edit">Primary</Button>
-		<Button iconBefore="edit"></Button>
+		<Button aria-hidden="true" iconBefore="edit"></Button>
 		<Button>Primary</Button>
 		<Button>Primary</Button>
 		<Button disabled>Primary</Button>

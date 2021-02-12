@@ -9,11 +9,11 @@ export default {
 };
 
 storiesOf('Basics/ButtonGroup', module).add('Base', () => (
-	<ButtonGroup mode={'radio'} selected={[4]} spacing="mr-xs">
+	<ButtonGroup ariaLabel="buttongroup" mode={'radio'} selected={[4]} spacing="mr-xs">
 		<Button>Primary</Button>
 		<Button iconBefore="edit">Primary</Button>
 		<Button iconAfter="edit">Primary</Button>
-		<Button iconBefore="edit"></Button>
+		<Button aria-hidden="true" iconBefore="edit"></Button>
 		<Button>Primary</Button>
 		<Button>Primary</Button>
 		<Button disabled>Primary</Button>
