@@ -6,7 +6,7 @@ export const overrides = (props: any, labeled: any, dataEpoAttr: any) => {
 			style: () => {
 				return {
 					// eslint-disable-next-line no-restricted-globals
-					...groupStyles(!!toolbar, !!labeled, !!props.navigationStyle),
+					...groupStyles(props.kind, props.toolbar, labeled, props.navigationStyle),
 				};
 			},
 			props: {

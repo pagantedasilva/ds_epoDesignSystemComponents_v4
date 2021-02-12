@@ -1,17 +1,18 @@
 import { StandardEngine } from 'styletron-react';
 import { ButtonGroupProps } from 'baseui/button-group';
+import { SpacingProp } from '../../Utilities/types/SharedProps';
 
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
+// export const SIZE = {
+// 	default: 'default',
+// 	compact: 'compact',
+// 	large: 'large',
+// };
 
 export interface ISmartState {}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	theme?: 'default' | 'small' | 'large';
+	// theme?: 'default' | 'small' | 'large';
 	children?: any;
 	onClick?: (e?: any, index?: any) => void;
 	endEnhancer?: (e?: any) => void;
@@ -31,7 +32,7 @@ export interface ISharedOwnProps {
 	segmented?: boolean;
 	labeled?: boolean;
 	navigationStyle?: boolean;
-	spacing?: SpacingProps; //TODO: review spacing types
+	spacing?: SpacingProp; //TODO: review spacing types
 }
 
 type ISharedExternalProps = ButtonGroupProps; // External libraries props shared between smart and dummy

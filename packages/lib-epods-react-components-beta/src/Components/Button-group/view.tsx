@@ -8,7 +8,6 @@ type EpoType = IDummyProps;
 
 export const View = (props: EpoType) => {
 	const { children, toolbar, labeled, ...rest } = props;
-	const theme = toolbar ? `outline ${props.theme}` : `secondary ${props.theme}`;
 	const dataEpoAttr = 'buttongroup';
 
 	return (

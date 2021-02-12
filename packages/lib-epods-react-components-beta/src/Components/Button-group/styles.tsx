@@ -1,9 +1,13 @@
-export const groupStyles = (_toolbar: boolean, labeled: boolean, navigationStyles: boolean) => {
+import { StyleObject } from 'styletron-react';
+
+export const groupStyles = (
+	kind: string,
+	toolbar: boolean,
+	labeled: boolean,
+	navigationStyles: boolean,
+): StyleObject => {
 	return {
-		borderRadius: _toolbar || navigationStyles ? '0' : 'var(--epods--border-radius)',
-		columnGap: '1px',
-		border: 'var(--epods--property-none)',
-		overflow: 'var(--epods--property-hidden)',
+		columnGap: kind === 'tertiary' ? '0' : '2px',
 		height: labeled ? '85px' : 'auto',
 	};
 };

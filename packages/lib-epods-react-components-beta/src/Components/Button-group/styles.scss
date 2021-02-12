@@ -1,12 +1,10 @@
 //TODO: review scss styles
 
 .buttongroup button:not(:last-child) {
-	border-right: '1px solid white';
 	position: relative;
 }
 
-.buttongroup span:not(:first-child),
-.buttongroup:not(:first-child) {
+.buttongroup button {
 	margin-left: -1px;
 }
 
