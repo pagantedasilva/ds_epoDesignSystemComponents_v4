@@ -325,7 +325,6 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
 		borderColor: 'var(--epods--color-bluegrey-100)',
-		borderLeft: '0px',
 		borderWidth: '1px',
 		borderStyle: 'solid',
 		backgroundColor:
