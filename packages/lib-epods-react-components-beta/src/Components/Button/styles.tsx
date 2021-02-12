@@ -185,7 +185,7 @@ const buttonIconKindPrimary = (props: any) => {
 const buttonIconKindSecondary = (props: any, theme: any) => {
 	let varReturn = theme.colors.buttonSecondaryText;
 	if (props.isSelected) {
-		varReturn = 'var(--epods--color-btn-secondary-active)';
+		varReturn = 'var(--epods--color-grey-800)';
 	}
 	if (props.disabled) {
 		varReturn = 'var(--epods--color-btn-secondary-disabled)';
@@ -196,7 +196,7 @@ const buttonIconKindSecondary = (props: any, theme: any) => {
 const buttonIconKindTertiary = (props: any) => {
 	let varReturn = 'var(--epods--color-bluegrey-500)';
 	if (props.isSelected) {
-		varReturn = 'var(--epods--color-bluegrey-700';
+		varReturn = 'var(--epods--color-bluegrey-700)';
 	}
 	if (props.disabled) {
 		varReturn = 'var(--epods--color-bluegrey-100)';
@@ -299,12 +299,12 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-grey-400)' : 'var(--epods--color-grey-300)',
-		color: props.isSelected || isSelected ? 'var(--epods--color-grey-700)' : 'var(--epods--color-grey-700)',
+		color: props.isSelected || isSelected ? 'var(--epods--color-grey-800)' : 'var(--epods--color-grey-700)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		':hover': {
 			backgroundColor:
 				props.isSelected || isSelected
-					? 'var(--epods--color-grey-700)'
+					? 'var(--epods--color-grey-400)'
 					: props.disabled
 					? 'var(--epods--color-grey-100)'
 					: 'var(--epods--color-grey-200)',
@@ -337,7 +337,11 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 		},
 		':hover': {
 			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
-			backgroundColor: props.disabled ? 'var(--epods--color-white)' : 'var(--epods--color-bluegrey-50)',
+			backgroundColor: props.isSelected
+				? 'var(--epods--color-bluegrey-100)'
+				: props.disabled
+				? 'var(--epods--color-white)'
+				: 'var(--epods--color-bluegrey-50)',
 		},
 		':active': {
 			color: 'var(--epods--color-bluegrey-700)',
