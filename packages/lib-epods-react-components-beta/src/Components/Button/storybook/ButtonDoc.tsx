@@ -10,7 +10,7 @@ export interface IPropTypes {
 	/**
 	 *
 	 */
-	theme?:  'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
+	theme?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
 	/**
 	 *
 	 */
@@ -92,7 +92,7 @@ export interface IPropTypes {
 	 */
 	type?: 'submit' | 'reset' | 'button';
 	/**
-	 * 
+	 *
 	 */
 	role?: string;
 	/**
@@ -185,10 +185,8 @@ export interface IPropTypes {
 		| 'ml-n-xl';
 }
 
-export const DocButton: FC<IPropTypes> = (props) => {
-    return (
-        <Button {...props}/>
-    )
-}
+export const DocButton: FC<IPropTypes> = props => {
+	return <Button {...props} />;
+};
 
 export default React.memo(Button);

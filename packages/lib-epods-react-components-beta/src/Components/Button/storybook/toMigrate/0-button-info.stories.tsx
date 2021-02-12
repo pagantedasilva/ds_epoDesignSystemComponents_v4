@@ -23,6 +23,4 @@ storiesOf('Basics/Button', module)
 		};`,
 		},
 	})
-	.add('Button', () => (
-			<Button className="manu">Primary</Button>
-	));
+	.add('Button', () => <Button>Primary</Button>);

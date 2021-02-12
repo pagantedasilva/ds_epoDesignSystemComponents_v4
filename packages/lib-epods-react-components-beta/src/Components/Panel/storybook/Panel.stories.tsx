@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import React, { useState } from 'react'
+=======
+import React from 'react'
+>>>>>>> 6b9a4de9f53a80e965340914ee47d0df13fc327e
 import { Button } from '../../Button'
 import MemoPanel, { DocPanel as Panel, IPropTypes } from './PanelDoc'
 
@@ -36,6 +40,7 @@ export const Info = ({...args }: IPropTypes) => (
 )
 
 export const CustomPanel = ({...args }: IPropTypes) => (
+<<<<<<< HEAD
     <Panel
         {...args}
         title={"Here the title"}
@@ -60,12 +65,30 @@ export const Variants = (args: IPropTypes) => {
                                 action
                             </Button>
                         </div>
+=======
+    
+        <Panel
+            {...args}
+            title={(<div style={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
+                        <p className="m-0">asdf</p>
+                        <Button onClick={(e: any) => {
+                            e.stopPropagation();
+                            alert("button on header")}}>
+                            qwert
+                        </Button>
+>>>>>>> 6b9a4de9f53a80e965340914ee47d0df13fc327e
                     </div>)}
         >
             Panel content
         </Panel>
+<<<<<<< HEAD
     )
 }
+=======
+)
+
+
+>>>>>>> 6b9a4de9f53a80e965340914ee47d0df13fc327e
 
 
 

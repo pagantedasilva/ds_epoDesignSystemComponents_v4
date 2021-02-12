@@ -1,6 +1,8 @@
 import { ThemeColors } from '../theme-colors';
+import { ColorPalette } from '../../base/colorPalette';
 
 export const Buttons = {
+	//TODO: remove css variables and apply color palette and theme media queries
 	buttonPrimaryFill: ThemeColors.primary,
 	buttonPrimaryText: 'var(--epods--color-white)',
 	buttonPrimaryHover: 'var(--epods--color-background-btn-primary-hover)',
@@ -11,7 +13,7 @@ export const Buttons = {
 	buttonPrimarySpinnerBackground: '#757575',
 
 	buttonSecondaryFill: 'var(--epods--color-background-btn-secondary)',
-	buttonSecondaryText: 'var(--epods--color-btn-secondary-active)',
+	buttonSecondaryText: ColorPalette.grey700,
 	buttonSecondaryHover: 'var(--epods--color-background-btn-secondary-hover)',
 	buttonSecondaryActive: 'var(--epods--color-background-btn-secondary-active)',
 	buttonSecondarySelectedFill: 'var(--epods--color-background-btn-secondary-active)',
