@@ -4,14 +4,13 @@ import { Header } from '../Header';
 import { SideBar } from '../Sidebar';
 import { Grid, HeaderSection, MenuSection, MainSection } from './styles';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { useWindowSize } from '../../Utilities/utils/hooks/hooks';
 
 export const View = (props: IDummyProps) => {
 	const [width] = useWindowSize();
 
 	return (
-		<ThemeProvider theme={Theme}>
 			<Grid>
 				<HeaderSection>
 					<Header
@@ -41,6 +40,5 @@ export const View = (props: IDummyProps) => {
 				)}
 				<MainSection>{props.children}</MainSection>
 			</Grid>
-		</ThemeProvider>
 	);
 };

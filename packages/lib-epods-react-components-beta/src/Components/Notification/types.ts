@@ -1,12 +1,12 @@
 import { StandardEngine } from 'styletron-react';
 import { ToastProps } from 'baseui/toast';
-import { IOpenInterface, SpacingProp } from '../../Utilities/types/SharedProps';
+import { SpacingProp } from '../../Utilities/types/SharedProps';
 
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	engine?: StandardEngine;
-	kind?: 'positive' | 'negative' | 'warning' | 'info' | undefined;
+	kind?: 'positive' | 'negative' | 'warning' | 'info' | 'neutral' | undefined;
 	autohide?: boolean;
 	duration?: number | string;
 	children?: any;
@@ -25,7 +25,7 @@ export interface ISharedOwnProps {
 
 type ISharedExternalProps = ToastProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & SpacingProp & IOpenInterface & Omit<ISharedExternalProps, 'kind'>
+type ISharedProps = ISharedOwnProps & SpacingProp & Omit<ISharedExternalProps, 'kind'>
 
 
 // // Smart Component types

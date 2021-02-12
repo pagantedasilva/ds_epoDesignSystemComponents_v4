@@ -1,6 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { ButtonProps } from 'baseui/button';
-import { baseCustomProps, IOpenInterface, SpacingProp } from '../../Utilities/types/SharedProps';
+import { baseCustomProps, SpacingProp } from '../../Utilities/types/SharedProps';
 
 export const SIZE = {
 	default: 'default',
@@ -10,7 +10,7 @@ export const SIZE = {
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	theme?: string;
+	theme?:  'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
 	ariaLabel?: string;
 	isLoading?: boolean;
 	isSelected?: boolean;
@@ -24,17 +24,19 @@ export interface ISharedOwnProps {
 	href?: string;
 	target?: string;
 	children?: React.ReactNode;
-	kind?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab';
+	kind?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
 	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => any;
 	size?: 'compact' | 'default' | 'large';
 	type?: 'submit' | 'reset' | 'button';
+	shape?: 'default' | 'pill' | 'round' | 'square' | 'last' | 'first';
 	for?: 'buttongroups';
 	navigationStyle?: boolean;
+	role?: string;
 }
 
 type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & SpacingProp & baseCustomProps & IOpenInterface; // & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & SpacingProp & baseCustomProps;  // & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

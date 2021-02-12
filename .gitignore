@@ -31,5 +31,6 @@
 
 # built css
 */lib*/**/*.css
+.out
 
 node_modules

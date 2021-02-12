@@ -1,6 +1,6 @@
-import { Card } from 'components/card';
-import { Tab } from 'components/tab-motion';
-import { Tabs } from 'components/tabs-motion';
+import { Card } from '../../Card';
+import { Tab } from '../../Tab-motion';
+import { Tabs } from '../../Tabs-motion';
 import React from 'react';
 import { PanelFilter } from './PanelFilter';
 

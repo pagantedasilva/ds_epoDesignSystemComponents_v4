@@ -1,4 +1,4 @@
-import { Theme } from '../../Themes/epo/index';
+import { Theme } from '../../Themes/index';
 
 export const BadgeStyles = (color: string) => {
 	return {

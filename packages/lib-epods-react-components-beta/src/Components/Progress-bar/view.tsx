@@ -1,35 +1,21 @@
 import React from 'react';
-import { ProgressBar as ProgressBarBW } from 'baseui/progress-bar';
-import { ThemeProvider } from 'baseui';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { matching } from './progressBarCore';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { ProgressBar } from 'baseui/progress-bar';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
-type EpoType = IDummyProps & withPermissionsProps;
+type EpoType = IDummyProps;
 
 export const View = (props: EpoType) => {
-	const newProps = matching(props);
-
-	const ProgressBarComponent = () => {
-		return (
-			<ThemeProvider theme={Theme}>
-				<ProgressBarBW
-					{...newProps}
-					disabled={props.allowed === false}
-					overrides={overrides(props)}
-				/>
-			</ThemeProvider>
-		);
-	};
-
+	const { overrides, ...rest } = props;
+	const HTMLAttrs = getHTMLAttributes(props)
+	HTMLAttrs.ariaProps['aria-label'] = HTMLAttrs.ariaProps['aria-label'] 
+		? HTMLAttrs.ariaProps['aria-label'] 
+		: 'Progress bar'
 	return (
-		<>
-			{ props.displayMode === 1 && props.allowed === false ? null : (
-				<ProgressBarComponent />
-			)}
-		</>
+		<ProgressBar
+			{...rest}
+			overrides={customOverrides(props, HTMLAttrs) as any}
+		/>
 	);
 };

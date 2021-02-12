@@ -1,7 +1,7 @@
 import React from 'react';
 import { FormControl } from 'baseui/form-control';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 import { LabelRequiredDot, LabelRequiredDotError } from './styles';
 import { overrides } from './overrides';
@@ -28,7 +28,6 @@ export const View = (props: IDummyProps) => {
 		}
 	}
 	return (
-		<ThemeProvider theme={Theme}>
 			<div className={props.spacing}>
 				<FormControl
 					{...rest}
@@ -38,6 +37,5 @@ export const View = (props: IDummyProps) => {
 					{children}
 				</FormControl>
 			</div>
-		</ThemeProvider>
 	);
 };

@@ -14,6 +14,7 @@ storiesOf('Basics/Button', module).add('Button props', () => (
 			role="button-role" 
 			data-any="data-attribute" 
 			aria-label="button-label" 
+			aria-ladsdfbel="button-label" 
 			name="button-name"
 			type="submit"
 			aria-whatever="aria-attribute"

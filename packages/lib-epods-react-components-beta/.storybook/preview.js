@@ -13,7 +13,11 @@ import {
 import { DocsPage } from '@storybook/addon-docs/blocks';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
+import {BaseProvider} from 'baseui';
+import {Theme} from '../src/Themes/themeProvider/ThemeProvider'
 import addHeadWarning from './head-warning';
+import '@epo/css-framework-alpha/lib/index.min.css'
+import '@epo/css-framework-fonts-alpha/lib/index.min.css'
 if (process.env.NODE_ENV === 'development') {
   addHeadWarning('development', 'Under development');
 }
@@ -58,7 +62,9 @@ export const parameters = {
   export const decorators = [
     (Story) => (
       <StyletronProvider value={engine}>
-        <Story />
+        <BaseProvider theme={Theme}>
+          <Story />
+        </BaseProvider>
       </StyletronProvider>
     ),
   ];

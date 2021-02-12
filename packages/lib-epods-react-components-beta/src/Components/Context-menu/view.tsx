@@ -4,7 +4,7 @@ import './styles-theme.scss';
 import { BaseProvider } from 'baseui';
 
 import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu } from 'react-contextmenu';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const ContextMenuView = (props: any) => {
 	return (

@@ -7,7 +7,7 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 import { StatefulTooltip } from 'baseui/tooltip';
 import { withPermissionsProps } from '.';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/epo';
+import { Theme } from '../../Themes';
 
 interface IInjectedProps {}
 /* 

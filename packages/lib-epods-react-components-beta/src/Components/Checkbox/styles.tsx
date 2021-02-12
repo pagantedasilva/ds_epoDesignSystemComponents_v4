@@ -137,15 +137,15 @@ export const CheckboxCheckmark = (
 		$checked || $isIndeterminate
 			? {}
 			: $isHovered
-			? { borderWidth: '1px', borderColor: $theme.colors.tickFillErrorSelected, borderStyle: 'solid' }
-			: { borderWidth: '1px', borderColor: $theme.colors.tickFillErrorSelected, borderStyle: 'solid' };
+			? { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') }
+			: { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') };
 
 	const positiveBorder =
 		$checked || $isIndeterminate
 			? {}
 			: $isHovered
-			? { borderWidth: '1px', borderColor: $theme.colors.tickFillPositiveSelected, borderStyle: 'solid' }
-			: { borderWidth: '1px', borderColor: $theme.colors.tickFillPositiveSelected, borderStyle: 'solid' };
+			? { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillPositiveSelected), ...borderStyle('solid') }
+			: { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillPositiveSelected), ...borderStyle('solid') };
 
 	const errorControl = props.error
 		? {
@@ -163,8 +163,8 @@ export const CheckboxCheckmark = (
 		: {};
 
 	return {
-		borderWidth: '1px',
-		borderColor: 'transparent',
+		...borderWidth('1px'),
+		...borderColor('transparent'),
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 		backgroundImage: 'none',
@@ -179,3 +179,28 @@ export const CheckboxCheckmark = (
 		...errorControl,
 	};
 };
+
+const borderWidth = (value: string) => {
+	return {
+		borderTopWidth: value,
+		borderBottomWidth: value,
+		borderRightWidth: value,
+		borderLeftWidth: value,
+	}
+}
+const borderColor = (value: string) => {
+	return {
+		borderTopColor: value,
+		borderBottomColor: value,
+		borderRightColor: value,
+		borderLeftColor: value,
+	}
+}
+const borderStyle = (value: string) => {
+	return {
+		borderTopStyle: value,
+		borderBottomStyle: value,
+		borderRightStyle: value,
+		borderLeftStyle: value,
+	}
+}

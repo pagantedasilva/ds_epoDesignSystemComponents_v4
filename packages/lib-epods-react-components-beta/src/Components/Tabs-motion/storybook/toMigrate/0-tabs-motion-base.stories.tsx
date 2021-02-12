@@ -1,8 +1,6 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { Tabs } from '../../index';
-
-
+import { Tabs } from '../../';
 import { Tab } from '../../../Tab-motion';
 
 export const tabsMotionBaseStory = {
@@ -16,44 +14,10 @@ export const IconDemo = () => {
 
 storiesOf('Navigation/Tabs Motion', module).add('Tabs', () => (
 	<>
-		<h2>Horizontal</h2>
 		<Tabs>
 			<Tab title="First">Content 1</Tab>
 			<Tab title="Second">Content 2</Tab>
 			<Tab title="Third">Content 3</Tab>
-		</Tabs>
-		<hr></hr>
-		<h2>Icon + text</h2>
-		<Tabs>
-			<Tab title="First" artwork={IconDemo}>
-				Content 1
-			</Tab>
-			<Tab title="Second" artwork={IconDemo}>
-				Content 2
-			</Tab>
-			<Tab title="Third" artwork={IconDemo}>
-				Content 3
-			</Tab>
-		</Tabs>
-		<hr></hr>
-		<h2>Horizontal Reverse</h2>
-		<Tabs reverse>
-			<Tab title="First">Content 1</Tab>
-			<Tab title="Second">Content 2</Tab>
-			<Tab title="Third">Content 3</Tab>
-		</Tabs>
-		<hr></hr>
-		<h2>Icon + text Reverse</h2>
-		<Tabs reverse>
-			<Tab title="First" artwork={IconDemo}>
-				Content 1
-			</Tab>
-			<Tab title="Second" artwork={IconDemo}>
-				Content 2
-			</Tab>
-			<Tab title="Third" artwork={IconDemo}>
-				Content 3
-			</Tab>
 		</Tabs>
 	</>
 ));

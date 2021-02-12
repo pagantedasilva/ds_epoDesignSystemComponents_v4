@@ -1,18 +1,18 @@
 import React from 'react';
 import { Checkbox } from 'baseui/checkbox';
 import { useStyletron, BaseProvider } from 'baseui';
-import { IDummyProps, IOpenInterface } from './types';
+import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { CheckboxDescription } from './styles';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
-export const View = (props: EpoType & IOpenInterface) => {
+export const View = (props: EpoType) => {
 	const [css] = useStyletron();
 
-	const dataProps: IOpenInterface = { ...props };
-	const dataAria: IOpenInterface = { ...props };
+	const dataProps: any = { ...props };
+	const dataAria: any = { ...props };
 
 	Object.keys(dataProps).map(function(key) {
 		if (!key.startsWith('data-')) {
@@ -27,8 +27,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 	});
 
 	return (
-		<BaseProvider theme={Theme}>
-			<div>
+		<div>
 			<Checkbox
 				{...props}
 				checkmarkType="default"
@@ -37,7 +36,6 @@ export const View = (props: EpoType & IOpenInterface) => {
 			<CheckboxDescription data-epo="epo-checkbox" disabled={props.disabled ? 'disabled' : undefined}>
 				{props.description}
 			</CheckboxDescription>
-			</div>
-		</BaseProvider>
+		</div>
 	);
 };

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Breadcrumbs as BreadcrumbsBW } from 'baseui/breadcrumbs';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/epo/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import {
 	BreadcrumbsStylesListItems,
 	breadcrumbsBaseStyle,
@@ -43,7 +43,7 @@ export const View: React.FC<EpoType> = (props: EpoType) => {
 	}, [props.collapse, props.items]);
 
 	return (
-		<ThemeProvider theme={Theme}>
+		<>
 			{newItems && (
 				<BreadcrumbsBW
 					overrides={overrides}
@@ -99,6 +99,6 @@ export const View: React.FC<EpoType> = (props: EpoType) => {
 					{props.children}
 				</BreadcrumbsBW>
 			)}
-		</ThemeProvider>
+		</>
 	);
 };

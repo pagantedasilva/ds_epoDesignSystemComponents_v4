@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components-next",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "private": false,
   "main": "build/index.js",
   "files": [
@@ -47,7 +47,8 @@
   },
   "devDependencies": {
     "@babel/core": "^7.10.3",
-    "@epo/css-framework-alpha": "*",
+    "@epo/css-framework-alpha": "0.2.7",
+    "@epo/css-framework-fonts-alpha": "0.2.7",
     "@rollup/plugin-commonjs": "^17.0.0",
     "@rollup/plugin-json": "^4.1.0",
     "@storybook/addon-docs": "^6.0.28",

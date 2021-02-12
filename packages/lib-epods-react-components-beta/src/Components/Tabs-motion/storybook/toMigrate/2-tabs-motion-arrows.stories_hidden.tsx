@@ -1,9 +1,7 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Tabs } from '../../index';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { Tab } from '../../../Tab-motion';
-import { engine } from '../../../../../.storybook/StyletronEngine';
 
 export const tabsMotionArrowsStory = {
 	title: 'Tabs Motion',
@@ -11,7 +9,7 @@ export const tabsMotionArrowsStory = {
 };
 
 storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion arrows', () => (
-	<StyletronProvider value={engine}>
+	<>
 		<div style={{ width: '400px' }}>
 			<Tabs arrows reverse>
 				<Tab title="001">Content 1</Tab>
@@ -34,5 +32,5 @@ storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion arrows', () => (
 				<Tab title="018">Content 18</Tab>
 			</Tabs>
 		</div>
-	</StyletronProvider>
+	</>
 ));

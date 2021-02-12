@@ -1,8 +1,4 @@
 export const iconBaseStyle = {
-	paddingTop: 'var(--epods--space-inset-xxs)',
-	paddingBottom: 'var(--epods--space-inset-xxs)',
-	paddingLeft: 'var(--epods--space-inset-xs)',
-	paddingRight: 'var(--epods--space-inset-xs)',
 	display: 'flex',
 	alignItem: 'center',
 };

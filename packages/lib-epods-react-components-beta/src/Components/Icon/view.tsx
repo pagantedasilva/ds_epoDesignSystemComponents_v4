@@ -5,7 +5,7 @@ import { useStyletron } from 'baseui';
 
 export const Icon = (props: IIconSVG) => {
 	const { size = '20px', color = 'var(--epods--color-brand-grey)' } = props;
-	const [useCss] = useStyletron();
+	const [css] = useStyletron();
 	const styles = {
 		svg: {
 			display: 'inline-block',
@@ -25,9 +25,8 @@ export const Icon = (props: IIconSVG) => {
 	const viewBoxSize = nonMaterialIcons.includes(props.icon) ? '75 0 850 850' : '0 0 500 500';
 
 	return (
-		// TODO: not working with useCss()
-		<svg style={styles.svg} viewBox={viewBoxSize}>
-			<path style={styles.path} d={ICONS[props.icon]}></path>
+		<svg className={css(styles.svg)} viewBox={viewBoxSize}>
+			<path className={css(styles.path)} d={ICONS[props.icon]}></path>
 		</svg>
 	);
 };

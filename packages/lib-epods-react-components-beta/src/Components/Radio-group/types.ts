@@ -1,16 +1,17 @@
 import { RadioProps } from 'baseui/radio';
 import { StandardEngine } from 'styletron-react';
-import { SpacingProp } from ../../Utilities/types/SharedProps;
+import { SpacingProp } from '../../Utilities/types/SharedProps';
 
-export interface IOpenInterface {
-	[index: string]: any;
-}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
 	align?: 'horizontal' | 'vertical' | undefined;
 	legend?: string;
+	className?: string;
+	id?: string;
+	key?: number;
+	ref?: any;
 }
 
 type ISharedExternalProps = RadioProps; // External libraries props shared between smart and dummy

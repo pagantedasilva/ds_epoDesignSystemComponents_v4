@@ -11,6 +11,7 @@ import {
     DatepickerMothSelectorOption, 
     MonthYearSelectIconContainer 
 } from './styles';
+import { overrides as overridesInput } from '../Input/overrides';
 
 export const overrides = (props: any, dataProps: any, dataAria: any, range: any) => {
     return {
@@ -29,7 +30,6 @@ export const overrides = (props: any, dataProps: any, dataAria: any, range: any)
             style: () => ({backgroundColor: 'white'}),
         },
         Input: {
-            component: Input,
             props: {
                 ...dataProps,
                 ...dataAria,
@@ -43,6 +43,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any, range: any)
                         ? 'dd.mm.yyyy hh:mm'
                         : 'dd.mm.yyyy',
                 tabIndex: props.tabIndex || 0,
+                overrides:{...overridesInput(props, dataProps, dataAria) as any}
             },
         },
         CalendarHeader: {
