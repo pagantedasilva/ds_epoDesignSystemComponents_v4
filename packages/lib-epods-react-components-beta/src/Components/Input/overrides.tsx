@@ -22,7 +22,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
             },
             props: {
                 ...{
-                    className: props.className || props.spacing,
+                    className: props.className,
                     'data-epo': 'epo-input',
                     key: props.key,
                     ref: props.ref,

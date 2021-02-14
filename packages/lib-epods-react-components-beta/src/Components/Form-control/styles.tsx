@@ -26,10 +26,12 @@ export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $pos
 };
 
 export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean) => {
+	console.log($positive, "green")
+	const statusColor = $error ? "#BF360C" : $positive ? "#33691E" : $theme.colors.grey950
 	return {
 		fontFamily: $theme.typography.fontBaseP.fontFamily,
 		fontSize: '14px',
 		// TODO :: lineHeight: $theme.typography.fontBaseP.lineHeight,
-		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
+		color: $disabled ? $theme.colors.grey500 : statusColor,
 	};
 };

@@ -13,7 +13,9 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 		':hover': {
 			borderColor: $theme.input.inputHoverBorder,
 		},
-		height: $theme.input.inputHeight,
+		height: _props.size == "large" ? "42px" :
+			_props.size == "compact" ? "26px" 
+			: $theme.input.inputHeight,
 		alignItems: 'center',
 		backgroundColor: $theme.colors.white,
 	};

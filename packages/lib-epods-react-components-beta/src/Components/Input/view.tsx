@@ -1,81 +1,35 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { Input } from 'baseui/input';
-import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/index';
-import { Icon } from '../Icon';
-// import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
-type EpoType = IDummyProps;//  & withPermissionsProps;
-
-export const View = (props: EpoType) => {
-	// TODO: strange error on using EpoType
-	// TODO: move to smart component or delete
-/* 	const { onChange, onBlur, ...rest } = props;
-	const [error, setError] = useState(false);
-	const [myDirty, setDirty] = useState(false);
-	const [myBlur, setBlurred] = useState(false);
-	const [value, setValue] = React.useState(props.value);
-
-	useEffect(() => {
-		if (rest.pattern) {
-			const isValid = rest.pattern.test(value);
-			setError(isValid);
-		}
-		setError((myDirty && rest.required && value === '') || props.error);
-	}, [props.error, myDirty, rest.pattern, rest.required, value]);
-
-	const onChangeHandler = (event: React.FormEvent<HTMLInputElement>) => {
-		setDirty(true);
-		if (onChange) onChange(event);
-	};
-
-	const onBlurHandler = (event: React.FormEvent<HTMLInputElement>) => {
-		setBlurred(true);
-		if (onBlur) onBlur(event);
-	}; */
-
-	const dataProps: any = { ...props };
-	const dataAria: any = { ...props };
-
-	Object.keys(dataProps).map(function(key, _index) {
-		if (!key.startsWith('data-')) {
-			delete dataProps[key];
-		}
-	});
-	Object.keys(dataAria).map(function(key, _index) {
-		if (!key.startsWith('aria-')) {
-			delete dataAria[key];
-		}
-	});
+export const View = (props: IDummyProps) => {
+	const HTMLAttrs = getHTMLAttributes(props)
 
 	return (
-				<Input
-					{...props}
-/* 					onChange={onChangeHandler}
-					onBlur={onBlurHandler}
-					error={error || props.error} */
-					overrides={overrides(props, dataProps, dataAria) as any}
-					/* placeholder={props.placeholder} */
-					endEnhancer={
-						props.iconAfter && (
-							<Icon
-								icon={props.iconAfter}
-								for="clean"
-								color={props.disabled ? 'var(--epods--color-grey-500)' : ''}
-							/>
-						)
-					}
-					startEnhancer={
-						props.iconBefore && (
-							<Icon
-								icon={props.iconBefore}
-								for="clean"
-								color={props.disabled ? 'var(--epods--color-grey-500)' : ''}
-							/>
-						)
-					}
-				/>
+		<Input
+			{...props}
+			overrides={overrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps) as any}
+			endEnhancer={
+				props.iconAfter && (
+					<MIcon
+						icon={props.iconAfter}
+						size="18px"
+						color={props.disabled ? 'var(--epods--color-grey-500)' : 'rgb(11, 12, 12)'}
+					/>
+				)
+			}
+			startEnhancer={
+				props.iconBefore && (
+					<MIcon
+						icon={props.iconBefore}
+						size="18px"
+						color={props.disabled ? 'var(--epods--color-grey-500)' : 'rgb(11, 12, 12)'}
+					/>
+				)
+			}
+		/>
 	);
 };

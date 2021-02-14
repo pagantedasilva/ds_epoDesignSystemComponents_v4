@@ -12,13 +12,15 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
     return {
         Root: {
             style: ({ $theme }: any) => {
-                return CheckboxRoot($theme);
+                return CheckboxRoot($theme, props);
             },
             props: {
-                className: props.className || props.spacing,
+                className: props.className,
+                ...dataProps,
                 'data-epo': 'epo-checkbox',
                 key: props.HtmlKey,
                 ref: props.HtmlRef,
+                id: props.id,
             },
         },
         Label: {
@@ -80,7 +82,6 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
                 return CheckboxInput($theme);
             },
             props: {
-                ...dataProps,
                 tabIndex: props.tabIndex || 0,
                 role: props.role,
             },

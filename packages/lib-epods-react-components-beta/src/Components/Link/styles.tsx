@@ -2,9 +2,12 @@ import { styled } from 'baseui';
 import { IDummyProps } from './types';
 
 // Link base overrides
-export const linkBaseStyles = {
+export const linkBaseStyles =  {
 	textDecoration: 'none',
 	fontFamily: 'var(--epods--font-secondary)',
+	fontSize: 'var(--epods--font-size-p)',
+	fontWeight: 'normal',
+	lineHeight: 'var(--epods--line-height-p)',
 };
 
 export const labelLinkSidebar = () => {

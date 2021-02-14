@@ -17,6 +17,20 @@ const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD:
 	};
 };
 
+const buttonFocus = {
+	outlineColor: 'var(--epods--color-focus)',
+	outlineOffset: '-3px',
+	outlineStyle: 'solid',
+	outlineWidth: '2px',
+};
+
+const onlyIcon = (childrenText: any, initProps: any) => {
+	return (
+		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconBefore && initProps?.iconAfter) ||
+		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
+	);
+};
+
 export const buttonBaseStyle = (_props: any) => {
 	return {
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
@@ -138,9 +152,9 @@ export const shapes = (props: any) => {
 	return props.shape === 'default'
 		? { ...getshape('0px') }
 		: props.shape === 'pill'
-		? { ...getshape('12px') }
+		? { ...getshape('18px') }
 		: props.shape === 'round'
-		? { ...getshape('50%') }
+		? { ...getshape('4px') }
 		: props.shape === 'square'
 		? { ...getshape('0px') }
 		: props.shape === 'last'
@@ -153,119 +167,23 @@ export const shapes = (props: any) => {
 export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) =>
 	navigationStyle
 		? buttonThemeNavigation(props, isSelected)
-		: props.kind === 'primary'
+		: props.theme === 'primary'
 		? buttonThemePrimary(props, isSelected)
-		: props.kind === 'secondary'
+		: props.theme === 'secondary'
 		? buttonThemeSecondary(props, isSelected)
-		: props.kind === 'tertiary'
+		: props.theme === 'tertiary'
 		? buttonThemeTertiary(props, isSelected)
-		: props.kind === 'toggle'
+		: props.theme === 'toggle'
 		? buttonThemeToggle(props, isSelected)
-		: props.kind === 'minimal'
+		: props.theme === 'minimal'
 		? buttonThemeMinimal(props, isSelected)
-		: props.kind === 'bluebrand'
+		: props.theme === 'bluebrand'
 		? buttonThemeBluebrand(props, isSelected)
-		: props.kind === 'outline'
+		: props.theme === 'outline'
 		? buttonThemeOutline(props, isSelected)
-		: props.kind === 'tab'
+		: props.theme === 'tab'
 		? buttonThemeTab(props, isSelected)
 		: buttonThemePrimary(props, isSelected);
-
-const buttonIconKindPrimary = (props: any) => {
-	let varReturn = 'white';
-	if (props.isSelected) {
-		varReturn = 'var(--epods--color-white)';
-	}
-	if (props.disabled) {
-		varReturn = 'var(--epods--color-white)';
-	}
-	return varReturn;
-};
-
-const buttonIconKindSecondary = (props: any, theme: any) => {
-	let varReturn = theme.colors.buttonSecondaryText;
-	if (props.isSelected) {
-		varReturn = 'var(--epods--color-grey-800)';
-	}
-	if (props.disabled) {
-		varReturn = 'var(--epods--color-btn-secondary-disabled)';
-	}
-	return varReturn;
-};
-
-const buttonIconKindTertiary = (props: any) => {
-	let varReturn = 'var(--epods--color-bluegrey-500)';
-	if (props.isSelected) {
-		varReturn = 'var(--epods--color-bluegrey-700)';
-	}
-	if (props.disabled) {
-		varReturn = 'var(--epods--color-bluegrey-100)';
-	}
-	return varReturn;
-};
-
-const buttonIconKindToggle = (props: any) => {
-	let varReturn = 'var(--epods--color-bluegrey-500)';
-	if (props.isSelected) {
-		varReturn = 'var(--epods--color-blue-a-700';
-	}
-	if (props.disabled) {
-		varReturn = 'var(--epods--color-bluegrey-100)';
-	}
-	return varReturn;
-};
-
-const buttonIconKindMinimal = (props: any) => {
-	let varReturn = 'var(--epods--color-progress-steps)';
-	if (props.isSelected) {
-		varReturn = 'var(--epods--color-progress-steps)';
-	}
-	if (props.disabled) {
-		varReturn = '#5e7c8f';
-	}
-	return varReturn;
-};
-
-const buttonIconKindBlueBrand = (props: any) => {
-	let varReturn = 'var(--epods--color-brand-blue)';
-	if (props.isSelected) {
-		varReturn = 'var(--epods--color-white)';
-	}
-	if (props.disabled) {
-		varReturn = 'var(--epods--color-white)';
-	}
-	return varReturn;
-};
-const buttonIconKindOutline = (props: any, isHover: any) => {
-	let varReturn = 'var(--epods--color-outline)';
-	if (props.isSelected) {
-		varReturn = 'var(--epods--color-primary)';
-	}
-	if (props.disabled) {
-		varReturn = 'var(--epods--color-btn-outline-disabled)';
-	}
-	if (isHover) varReturn = 'var(--epods--color-background-btn-outline-hover)';
-	return varReturn;
-};
-
-export const buttonIconKinds = (theme: any, props: any, isHover: any, navigationStyle: boolean | undefined) =>
-	navigationStyle
-		? buttonIconKindNavigation(props)
-		: props.kind === 'primary'
-		? buttonIconKindPrimary(props)
-		: props.kind === 'secondary'
-		? buttonIconKindSecondary(props, theme)
-		: props.kind === 'tertiary'
-		? buttonIconKindTertiary(props)
-		: props.kind === 'toggle'
-		? buttonIconKindToggle(props)
-		: props.kind === 'minimal'
-		? buttonIconKindMinimal(props)
-		: props.kind === 'bluebrand'
-		? buttonIconKindBlueBrand(props)
-		: props.kind === 'outline'
-		? buttonIconKindOutline(props, isHover)
-		: 'var(--epods--color-white)';
 
 const buttonThemePrimary = (props: any, isSelected: boolean) => {
 	return {
@@ -408,7 +326,7 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		':hover': {
-			color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-link-current)',
+			color: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours
 			backgroundColor:
 				props.isSelected || isSelected
 					? 'var(--epods--color-brand-grey-hover)'
@@ -416,7 +334,7 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 		},
 		':active': {
 			color: 'white',
-			backgroundColor: 'var(--epods--color-link-current)',
+			backgroundColor: '#3a5362', // Review those colours
 		},
 		':disabled': {
 			cursor: 'default',
@@ -514,53 +432,3 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 	};
 };
 
-const buttonIconKindNavigation = (props: any) => {
-	let varReturn = 'var(--epods--color-header-navigation-disabled)';
-	if (props.isSelected) {
-		varReturn = 'var(--epods--color-primary)';
-	}
-	if (props.disabled) {
-		varReturn = 'var(--epods--color-header-navigation-disabled)';
-	}
-	return varReturn;
-};
-
-const buttonFocus = {
-	outlineColor: 'var(--epods--color-focus)',
-	outlineOffset: '-3px',
-	outlineStyle: 'solid',
-	outlineWidth: '2px',
-};
-
-const onlyIcon = (childrenText: any, initProps: any) => {
-	return (
-		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconBefore && initProps?.iconAfter) ||
-		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
-	);
-};
-interface IButtonText {
-	iconafter: any;
-	iconbefore: any;
-	childrentext: any;
-	initprops: any;
-}
-export const ButtonText = styled<IButtonText, 'div', any>(
-	'div',
-	({ iconAfter, iconBefore, childrenText, initProps }: any) => {
-		const base = {};
-		const MR = iconAfter ? { marginRight: 'var(--epods--textIcon-space-button)' } : {};
-		const ML = iconBefore ? { marginLeft: 'var(--epods--textIcon-space-button)' } : {};
-		if (onlyIcon(childrenText, initProps)) {
-			return { ...base };
-		} else {
-			return { ...base, ...MR, ...ML };
-		}
-	},
-);
-
-export const ButtonChildrenStyles = (props: any) => {
-	return {
-		marginLeft: props.iconBefore ? '8px' : '',
-		marginRight: props.iconAfter ? '8px' : '',
-	};
-};

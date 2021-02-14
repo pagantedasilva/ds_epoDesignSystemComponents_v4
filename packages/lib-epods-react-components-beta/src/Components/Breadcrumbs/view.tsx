@@ -1,16 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Breadcrumbs as BreadcrumbsBW } from 'baseui/breadcrumbs';
-import { ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import {
-	BreadcrumbsStylesListItems,
-	breadcrumbsBaseStyle,
-	breadcrumbsSeparatorStyle,
-	BreadcrumbsStylesList,
-} from './styles';
 import { Link } from '../Link';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
 import { MIcon } from '../Icon';

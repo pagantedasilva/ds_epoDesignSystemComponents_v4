@@ -6,7 +6,7 @@ export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 		borderRadius: '4px',
 		backgroundColor: 
 			theme === 'red' ?  Theme.colors.red900 
-			: theme === 'green' ? Theme.colors.green00 
+			: theme === 'green' ? Theme.colors.green700 
 			: theme === 'grey' ? Theme.colors.grey50 
 			: Theme.colors.primary,
 		color: 

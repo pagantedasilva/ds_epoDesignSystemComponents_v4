@@ -50,7 +50,7 @@ export const DrawerTop = (args: IPropTypes) => {
     return (
             <div>
             <Button
-                spacing="m-m"
+                className="m-m"
                 onClick={() => {
                     setOpenDrawer(true);
                 }}
@@ -78,7 +78,7 @@ export const DrawerBottom = (args: IPropTypes) => {
     return (
             <div>
             <Button
-                spacing="m-m"
+                className="m-m"
                 onClick={() => {
                     setOpenDrawer(true);
                 }}
@@ -108,7 +108,7 @@ export const DrawerRight = (args: IPropTypes) => {
     return (
             <div>
             <Button
-                spacing="m-m"
+                className="m-m"
                 onClick={() => {
                     setOpenDrawer(true);
                 }}
@@ -136,7 +136,7 @@ export const DrawerLeft = (args: IPropTypes) => {
     return (
 <div>
     <Button
-        spacing="m-m"
+        className="m-m"
         onClick={() => {
             setOpenDrawer(true);
         }}
@@ -165,7 +165,7 @@ export const DrawerOffset = (args: IPropTypes) => {
     return (
             <div>
             <Button
-                spacing="m-m"
+                className="m-m"
                 onClick={() => {
                     setOpenDrawer(true);
                 }}
