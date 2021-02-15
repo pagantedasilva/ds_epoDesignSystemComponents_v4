@@ -13,10 +13,6 @@ export class DocSpinner extends Component<ISpinnerProps> {
 
 export interface ISpinnerProps {
 	/**
-	 * aria-label attribute
-	 */
-	'aria-label'?: string;
-	/**
 	 * Size used for the spinner.
 	 */
 	size?: number | string;

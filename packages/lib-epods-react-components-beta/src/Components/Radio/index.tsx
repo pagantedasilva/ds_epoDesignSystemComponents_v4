@@ -1,11 +1,10 @@
 import React from 'react';
-import { Radio as BuiRadio } from 'baseui/radio';
+import { IPropTypes } from './storybook/RadioDoc';
 import { ISmartProps } from './types';
 import { View } from './view';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
-type EpoType = ISmartProps & withPermissionsProps;
+export type RadioProps = IPropTypes;
 
-export const Radio = (props: EpoType) => {
+export const Radio = (props: ISmartProps) => {
 	return <View {...props} />;
 };

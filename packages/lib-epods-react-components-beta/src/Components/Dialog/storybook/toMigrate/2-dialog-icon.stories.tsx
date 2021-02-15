@@ -5,10 +5,10 @@ import { storiesOf } from '@storybook/react';
 import { Dialog as EpoDialog } from '../../';
 
 export default {
-	title: 'Dialog',
+	title: 'toMigrate/Dialog',
 };
 
-storiesOf('Overlays/Dialog', module)
+storiesOf('ToMigrate/Overlays/Dialog', module)
 	.addParameters({ info: { disable: true } })
 	.add('Dialog Icon', () => (
 		<>

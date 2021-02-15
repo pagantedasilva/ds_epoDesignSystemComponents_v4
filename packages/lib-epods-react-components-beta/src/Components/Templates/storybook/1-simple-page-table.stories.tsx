@@ -1,9 +1,6 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
-
-import { Client as Styletron } from 'styletron-engine-atomic';
 import App from '../simple-page-table/App';
-export const engine = new Styletron({ prefix: 'epo-template-001-' });
 
 export default {
 	title: 'Templates',
@@ -11,7 +8,7 @@ export default {
 
 // const renderIcons = icons.map((item, key) => <EpoIcon key={Date.now() + '-' + key} icon={item}></EpoIcon>);
 
-storiesOf('Templates|Tests', module).add('Simple page table', () => (
+storiesOf('Templates/Page', module).add('Simple page table', () => (
 	<>
 		<App />
 	</>

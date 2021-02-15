@@ -6,10 +6,10 @@ import { Button } from '../../../Button';
 
 
 export default {
-	title: 'Panel',
+	title: 'toMigrate/Panel',
 };
 
-storiesOf('Information/Panel', module).add('Panel Base', () => (
+storiesOf('ToMigrate/Information/Panel', module).add('Panel Base', () => (
 	<>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<EpoPanel

@@ -5,11 +5,11 @@ import { ButtonGroup } from '../..';
 import { Button } from '../../../Button';
 
 export default {
-	title: 'ButtonGroup',
+	title: 'toMigrate/ButtonGroup',
 	component: ButtonGroup,
 };
 
-storiesOf('Basics/ButtonGroup', module).add('Checkbox', () => (
+storiesOf('ToMigrate/Basics/ButtonGroup', module).add('Checkbox', () => (
 	<ButtonGroup spacing="mr-xs" mode={'checkbox'} selected={[0, 1]}>
 		<Button>Primary</Button>
 		<Button iconBefore="edit">Primary</Button>

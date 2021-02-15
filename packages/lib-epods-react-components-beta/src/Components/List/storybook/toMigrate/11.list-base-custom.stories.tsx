@@ -5,16 +5,16 @@ import { List as EpoList } from '../../';
 import { Search } from 'baseui/icon';
 import { ListItemLabel, MenuAdapter, ARTWORK_SIZES } from 'baseui/list';
 
-import { EpoIcon } from '../../../Icon';
+import { Icon } from '../../../Icon';
 import { Button } from '../../../Button';
 
 export default {
-	title: 'List',
+	title: 'toMigrate/List',
 };
 
 const ITEMS = Array.from({ length: 10 }, () => ({
-	title: 'Jane Smith',
-	subtitle: 'Senior Engineering Manager',
+	title: 'toMigrate/Jane Smith',
+	subtitle: 'toMigrate/Senior Engineering Manager',
 	icon: Search,
 }));
 
@@ -39,7 +39,7 @@ storiesOf('Experimental/List', module).add('List base custom', () => (
 									<MenuAdapter
 										{...props}
 										ref={ref}
-										artwork={() => <EpoIcon icon="check" />}
+										artwork={() => <Icon icon="check" />}
 										artworkSize={ARTWORK_SIZES.SMALL}
 										endEnhancer={() => (
 											<React.Fragment>

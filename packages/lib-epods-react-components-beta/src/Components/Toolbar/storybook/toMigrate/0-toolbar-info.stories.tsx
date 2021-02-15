@@ -7,11 +7,11 @@ import { Toolbar } from '../../../Toolbar';
 
 
 export default {
-	title: 'Toolbar',
+	title: 'toMigrate/Toolbar',
 	component: Toolbar,
 };
 
-storiesOf('Basics/Toolbar', module)
+storiesOf('Experimental/Toolbar', module)
 	.addParameters({
 		info: {
 			disable: false,

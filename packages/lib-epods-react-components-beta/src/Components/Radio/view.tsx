@@ -1,35 +1,17 @@
 import React from 'react';
 import { Radio } from 'baseui/radio';
-import { BaseProvider } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/index';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { overrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { useStyletron } from '../../Themes';
 
-type EpoType = IDummyProps & withPermissionsProps ;
+export const View = (props: IDummyProps) => {
+	const HTMLAttrs = getHTMLAttributes(props);
+    const [css, theme] = useStyletron();
 
-export const View = (props: EpoType) => {
-	const { displayMode, allowed } = props;
-
-	const dataProps: any = { ...props };
-	const dataAria: any = { ...props };
-
-	Object.keys(dataProps).map(function(key) {
-		if (!key.startsWith('data-')) {
-			delete dataProps[key];
-		}
-	});
-
-	Object.keys(dataAria).map(function(key) {
-		if (!key.startsWith('aria-')) {
-			delete dataAria[key];
-		}
-	});
-
-	return displayMode === 1 && allowed === false ? null : (
-			<Radio
-				{...props}
-				overrides={overrides(props, dataProps, dataAria)}
-			></Radio>
-	);
+	return (<div className={props.className + ' ' + css({maxWidth: '100%'})}>
+		<Radio
+			{...props}
+			overrides={overrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps)}
+		/></div>);
 };

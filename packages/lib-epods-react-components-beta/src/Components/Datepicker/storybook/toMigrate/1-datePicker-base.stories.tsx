@@ -5,7 +5,7 @@ import { FormControl } from '../../../Form-control';
 import { ProgressSteps } from '../../../../Themes/epo/themeProvider/components';
 
 export default {
-	title: 'DatePicker',
+	title: 'toMigrate/DatePicker',
 };
 
 const DatepickerDemo = (props: any) => {
@@ -21,7 +21,7 @@ const DatepickerDemo = (props: any) => {
 	return <Datepicker range id={props.id} onChange={myOnChange} value={value}></Datepicker>;
 };
 
-storiesOf('Form/DatePicker', module).add('Date Picker Base', () => (
+storiesOf('ToMigrate/Form/DatePicker', module).add('Date Picker Base', () => (
 	<FormControl label={'label'} caption={() => 'caption'}>
 		<DatepickerDemo id="datepicker-demo" />
 	</FormControl>

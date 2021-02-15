@@ -7,7 +7,7 @@ import { Tab } from '../../../Tab-motion';
 import { Icon } from '../../../Icon';
 
 export const tabsMotionDisabledStory = {
-	title: 'Tabs Motion',
+	title: 'toMigrate/Tabs Motion',
 	component: Tabs,
 };
 
@@ -15,7 +15,7 @@ export const Demo = () => {
 	return <Icon icon="search" />;
 };
 
-storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion disable', () => (
+storiesOf('ToMigrate/Navigation/Tabs Motion', module).add('Tabs Motion disable', () => (
 	<>
 		<Tabs disabled>
 			<Tab title="First">Content 1</Tab>

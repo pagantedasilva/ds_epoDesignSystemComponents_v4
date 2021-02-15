@@ -4,11 +4,11 @@ import { FileUpload } from '../..';
 import { Demo } from './story-components';
 
 export default {
-	title: 'FileUpload',
+	title: 'toMigrate/FileUpload',
 	component: FileUpload,
 };
 
-storiesOf('Doc|Information', module)
+storiesOf('ToMigrate/Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,

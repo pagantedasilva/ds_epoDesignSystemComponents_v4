@@ -5,10 +5,10 @@ import SliderExample from './SliderExample';
 
 
 export default {
-	title: 'Slider',
+	title: 'toMigrate/Slider',
 	decorators: [],
 };
-storiesOf('Form/Slider', module).add('Slider spacing', () => {
+storiesOf('ToMigrate/Form/Slider', module).add('Slider spacing', () => {
 	return (
 		<>
 			<SliderExample min={0} max={100} value={[30]} spacing="mx-xl" />

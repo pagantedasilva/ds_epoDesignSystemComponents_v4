@@ -5,10 +5,10 @@ import { DemoDialog } from './story-components';
 
 
 export default {
-	title: 'Dialog',
+	title: 'toMigrate/Dialog',
 };
 
-storiesOf('Overlays/Dialog', module)
+storiesOf('ToMigrate/Overlays/Dialog', module)
 	.add('Dialog', () => (
 		<>
 			<DemoDialog />

@@ -5,6 +5,7 @@ export const overrides = {
         style: ({ $theme, $disabled, $error, $positive }: any) => {
             return {
                 ...LabelBase($theme, $disabled, $error, $positive),
+                marginBottom: '5px'
             };
         },
     },
@@ -12,6 +13,7 @@ export const overrides = {
         style: ({ $theme, $disabled, $error, $positive }: any) => {
             return {
                 ...CaptionBase($theme, $disabled, $error, $positive),
+                marginTop: '5px'
             };
         },
     },

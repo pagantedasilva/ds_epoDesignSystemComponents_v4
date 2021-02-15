@@ -3,10 +3,10 @@ import { storiesOf } from '@storybook/react';
 import { Card as EpoCard } from '../../';
 
 export default {
-	title: 'Card',
+	title: 'toMigrate/Card',
 };
 
-storiesOf('Information/Card', module).add('Card With Icon', () => (
+storiesOf('ToMigrate/Information/Card', module).add('Card With Icon', () => (
 		<div style={{ width: '350px' }}>
 			<EpoCard
 				title="Card title"

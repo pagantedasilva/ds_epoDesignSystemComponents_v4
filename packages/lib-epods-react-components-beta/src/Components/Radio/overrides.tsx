@@ -7,7 +7,6 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
                 return RadioRoot($theme);
             },
             props: {
-                className: props.className || props.spacing,
                 'data-epo': 'epo-radio',
                 key: props.key,
                 ref: props.ref,

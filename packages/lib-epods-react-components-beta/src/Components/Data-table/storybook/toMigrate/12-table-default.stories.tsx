@@ -10,7 +10,7 @@ import { Input } from '../../../Input';
 
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -260,7 +260,7 @@ const data = [
 	},
 ];
 
-storiesOf('Information/DataTable', module).add('DataTable default', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable default', () => (
 	<>
 		<DataTableExample value={data} />
 	</>

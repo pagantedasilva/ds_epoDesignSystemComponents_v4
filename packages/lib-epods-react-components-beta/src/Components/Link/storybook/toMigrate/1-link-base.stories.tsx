@@ -3,11 +3,11 @@ import { storiesOf } from '@storybook/react';
 import { Link } from '../..';
 
 export const linkBaseStory = {
-	title: 'Link',
+	title: 'toMigrate/Link',
 	component: Link,
 };
 
-storiesOf('Navigation/Link', module).add('Link', () => (
+storiesOf('ToMigrate/Navigation/Link', module).add('Link', () => (
 	<>
 		<Link url={'#'} label={'Link text'} />
 	</>

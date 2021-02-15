@@ -3,10 +3,10 @@ export const sliderBaseStyle = {
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--font-size-p)',
 	fontWeight: 'normal' as 'normal',
-	fontStretch: 'var(--epods--property-normal)',
-	fontStyle: 'var(--epods--property-normal)',
-	lineHeight: 'var(--epods--line-height-input)',
-	letterSpacing: 'var(--epods--property-normal)',
+	fontStretch: 'normal',
+	fontStyle: 'normal',
+	lineHeight: '1.38',
+	letterSpacing: 'normal',
 	color: 'var(--epods--color-toggle-label)',
 };
 export const sliderThumbStyle = {
@@ -23,7 +23,7 @@ export const sliderThumbStyle = {
 export const sliderThumbValueStyle = {
 	position: 'absolute' as 'absolute',
 	top: '-24px',
-	backgroundColor: 'var(--epods--property-transparent)',
+	backgroundColor: 'transparent',
 };
 export const sliderThumbStyleD = {
 	height: 'var(--epods--font-size-h3)',
@@ -41,9 +41,9 @@ export const sliderThumbInnerStyle = {
 export const sliderThumbCircle = {
 	height: 'var(--epods--icon-size-large)',
 	width: 'var(--epods--icon-size-large)',
-	display: 'var(--epods--property-flex)',
-	alignItems: 'var(--epods--property-center)',
-	justifyContent: 'var(--epods--property-center)',
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'center',
 	borderTopLeftRadius: 'var(--epods--icon-size-large)',
 	borderTopRightRadius: 'var(--epods--icon-size-large)',
 	borderBottomRightRadius: 'var(--epods--icon-size-large)',

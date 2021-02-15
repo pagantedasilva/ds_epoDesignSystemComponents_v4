@@ -5,9 +5,8 @@ import { Theme } from '../../Themes/index';
 import { IIcon } from './types';
 import { ICONS } from './svg';
 import { Icon as SvgIcon } from './view';
-import { withPermissions } from '../../Utilities/hoc/withPermissions';
 
-export const EpoIcon: React.FC<IIcon> = (props: IIcon) => {
+export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
 
 	return (
@@ -27,6 +26,17 @@ export const EpoIcon: React.FC<IIcon> = (props: IIcon) => {
 	);
 };
 
-export const PIcon = withPermissions(EpoIcon);
-export const Icon = PIcon; // withTooltip(PIcon); // Circular dependencies are returning errors in this new architecture
-
+export const MIcon = (props: any) => {
+	const {size, color, icon, className, ...rest} = props;
+	return (<i className={props.className + " material-icons"} 
+		style={{
+			...{
+				fontSize: size,
+				color: color
+			},
+			...props.style
+		}}
+		{...rest}>
+			{props.icon}
+	</i>)
+}

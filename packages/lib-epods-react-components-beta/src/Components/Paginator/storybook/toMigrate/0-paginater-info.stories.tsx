@@ -5,7 +5,7 @@ import { storiesOf } from '@storybook/react';
 import { Pagination } from '../..';
 
 export default {
-	title: 'Pagination',
+	title: 'toMigrate/Pagination',
 };
 storiesOf('Experimental/Pagination', module)
 	.addParameters({

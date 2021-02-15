@@ -1,7 +1,6 @@
 import React from 'react';
 import { StatefulCheckbox } from 'baseui/checkbox';
 import { BaseProvider } from 'baseui';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import {
@@ -13,6 +12,7 @@ import {
 	CheckboxRoot,
 } from './styles';
 import { overrides } from './overrides';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const SfView = (props: EpoType) => {

@@ -6,7 +6,7 @@ import { DataTable, Column } from '../../';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -46,7 +46,7 @@ const expandHandler = (e: any) => {
 	store.set({ expandedRows: e.data });
 };
 
-storiesOf('Information/DataTable', module).add('DataTable expand rows', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable expand rows', () => (
 	<>
 		<State store={store}>
 			{(state: any) => {

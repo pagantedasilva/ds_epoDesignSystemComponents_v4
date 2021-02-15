@@ -3,10 +3,10 @@ import { storiesOf } from '@storybook/react';
 import { Card as EpoCard } from '../../';
 
 export default {
-	title: 'Card',
+	title: 'toMigrate/Card',
 };
 
-storiesOf('Information/Card', module)
+storiesOf('ToMigrate/Information/Card', module)
 	.add('Card', () => (
 			<div style={{ width: '450px' }}>
 				<EpoCard
@@ -14,8 +14,7 @@ storiesOf('Information/Card', module)
 					action={'Action button'}
 					onAction={(e: Event) => console.log(e)}
 					icon={'menu'}
-					id="asdf"
-					data-asdf="asdf"
+					data-attr="attr"
 				>
 					<p>
 						Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis

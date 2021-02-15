@@ -4,7 +4,7 @@ import { Icon } from '../../../Icon';
 import { TreeView } from '../../';
 
 export default {
-	title: 'TreeView',
+	title: 'toMigrate/TreeView',
 	component: TreeView,
 };
 
@@ -63,7 +63,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView', module).add('TreeView Left Label', () => (
+storiesOf('ToMigrate/Navigation/TreeView', module).add('TreeView Left Label', () => (
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} />
 		</div>

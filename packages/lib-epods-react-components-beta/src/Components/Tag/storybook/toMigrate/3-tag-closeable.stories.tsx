@@ -8,12 +8,12 @@ import { Tag } from '../../';
 
 
 export default {
-	title: 'Tag',
+	title: 'toMigrate/Tag',
 };
 
 const variants = Object.keys(VARIANT) as (keyof VARIANT)[];
 
-storiesOf('Information/Tag', module)
+storiesOf('ToMigrate/Information/Tag', module)
 	.addParameters({
 		info: {
 			propTables: [],

@@ -6,7 +6,7 @@ import { engine } from '../../../../.storybook/StyletronEngine';
 
 
 export default {
-    title: 'Components/Form/Textarea',
+    title: 'Form/Textarea',
     component: Textarea,
     parameters: {
         actions: {

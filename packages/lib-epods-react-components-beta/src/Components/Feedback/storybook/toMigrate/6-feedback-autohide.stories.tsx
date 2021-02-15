@@ -6,10 +6,10 @@ import { Feedback } from '../..';
 
 
 export default {
-	title: 'Feedback',
+	title: 'toMigrate/Feedback',
 };
 
-storiesOf('Overlays/Feedback', module).add('Feedback autohide', () => (
+storiesOf('ToMigrate/Overlays/Feedback', module).add('Feedback autohide', () => (
 	<>
 		<Feedback text={'Here is a clear explanation of the message props: autohide'} kind="info" autohide />
 		<br />

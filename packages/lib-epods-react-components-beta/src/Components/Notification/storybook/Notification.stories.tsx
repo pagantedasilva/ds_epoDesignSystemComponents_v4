@@ -4,7 +4,7 @@ import MemoNotification, { DocNotification as Notification, IPropTypes } from '.
 import '@epo/css-framework-alpha/lib/index.min.css'
 
 export default {
-    title: 'Components/Overlays/Notification',
+    title: 'Overlays/Notification',
     component: Notification,
     argTypes: {
         kind:  { table: { category: 'Theming and layout' } },

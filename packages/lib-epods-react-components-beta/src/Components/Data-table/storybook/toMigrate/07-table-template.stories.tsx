@@ -6,11 +6,11 @@ import { DataTable } from '../../';
 import { DataTableTemplatingDemo } from './story-components';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
-storiesOf('Information/DataTable', module).add('DataTable template', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable template', () => (
 	<>
 		<DataTableTemplatingDemo />
 	</>

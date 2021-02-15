@@ -5,10 +5,14 @@ import { View } from './view';
 import { withPermissions } from '../../Utilities/hoc';
 import { presets } from './presets';
 
+import { useStyletron } from 'baseui';
+
 export const EpoDropdown = (props: ISmartProps) => {
-
-
-	const setPreset = props.preset ? presets[props.preset] : {};
+	
+	
+	const [css, theme] = useStyletron();
+	const getPresets = presets(css, null);
+	const setPreset = props.preset ? getPresets[props.preset] : {};
 
 	return (
 		<View

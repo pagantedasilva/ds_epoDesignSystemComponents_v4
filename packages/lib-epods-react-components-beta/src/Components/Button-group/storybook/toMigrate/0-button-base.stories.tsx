@@ -2,13 +2,14 @@ import * as React from 'react';
 import { storiesOf } from '@storybook/react';
 import { ButtonGroup } from '../..';
 import { Button } from '../../../Button';
+import { StatefulTooltip } from 'baseui/tooltip';
 
 export default {
-	title: 'ButtonGroup',
+	title: 'toMigrate/ButtonGroup',
 	component: ButtonGroup,
 };
 
-storiesOf('Basics/ButtonGroup', module).add('Base', () => (
+storiesOf('ToMigrate/Basics/ButtonGroup', module).add('Base', () => (
 	<ButtonGroup ariaLabel="buttongroup" mode={'radio'} selected={[4]} spacing="mr-xs">
 		<Button>Primary</Button>
 		<Button iconBefore="edit">Primary</Button>
@@ -17,6 +18,10 @@ storiesOf('Basics/ButtonGroup', module).add('Base', () => (
 		<Button>Primary</Button>
 		<Button>Primary</Button>
 		<Button disabled>Primary</Button>
-		<Button>Primary</Button>
+		<StatefulTooltip content="Tooltip" showArrow>
+			<span>
+				<Button shape="square">Primary</Button>
+			</span>
+		</StatefulTooltip>
 	</ButtonGroup>
 ));

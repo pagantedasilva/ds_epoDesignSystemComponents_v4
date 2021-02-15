@@ -8,7 +8,7 @@ import { Toolbar } from '../../../Toolbar';
 
 
 export default {
-	title: 'Header',
+	title: 'toMigrate/Header',
 };
 const users = [
 	{ name: 'aa', label: 'Dosier search', icon: 'assessment', tooltip: 'Assessment' },
@@ -21,7 +21,7 @@ const users = [
 	{ name: 'events', label: 'Events', icon: 'extension' },
 	{ name: 'oustanding', label: 'Outstanding', icon: 'folder', tooltip: 'Outstanding' },
 ];
-storiesOf('Patterns/Header', module)
+storiesOf('Experimental/Patterns/Header', module)
 	.addParameters({
 		info: {
 			disable: false,

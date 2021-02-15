@@ -5,7 +5,7 @@ import { DataTable, Column } from '../../';
 
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -64,7 +64,7 @@ export const DataTableSelectionDemo = () => {
 	);
 };
 
-storiesOf('Information/DataTable', module).add('DataTable selection Checkbox', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable selection Checkbox', () => (
 	<>
 		<DataTableSelectionDemo />
 	</>

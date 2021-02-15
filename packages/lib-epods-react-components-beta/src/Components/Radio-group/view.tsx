@@ -55,7 +55,6 @@ export const View = (props: EpoType ) => {
 								{item.label}
 							</Radio>
 						))}
-					<legend>{props.legend}</legend>
 					{props.children}
 				</RadioGroup>
 			</div>

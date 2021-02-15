@@ -4,11 +4,11 @@ import { ButtonGroup } from '../..';
 import { Button } from '../../../Button';
 
 export default {
-	title: 'ButtonGroup',
+	title: 'toMigrate/ButtonGroup',
 	component: ButtonGroup,
 };
 
-storiesOf('Basics/ButtonGroup', module).add('Variants', () => (
+storiesOf('ToMigrate/Basics/ButtonGroup', module).add('Variants', () => (
 	<>
 		<ButtonGroup mode={'radio'} selected={[4]} kind="primary">
 			<Button>Primary</Button>

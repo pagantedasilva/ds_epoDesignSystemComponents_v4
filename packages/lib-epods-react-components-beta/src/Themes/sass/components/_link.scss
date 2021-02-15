@@ -1,5 +1,8 @@
 /* Link */
 .epo-link {
+	/* Link color */
+	--epods--color-link: #066ae3;
+
 	--epods--link-text: var(--epods--color-blue-a-700);
 	--epods--link-visited: var(--epods--color-deeppurple-400);
 	--epods--link-hover: var(--epods--color-blue-800);

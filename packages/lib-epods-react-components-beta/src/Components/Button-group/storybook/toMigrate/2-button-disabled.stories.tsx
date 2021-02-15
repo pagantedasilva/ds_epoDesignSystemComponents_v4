@@ -4,11 +4,11 @@ import { ButtonGroup } from '../..';
 import { Button } from '../../../Button';
 
 export default {
-	title: 'ButtonGroup',
+	title: 'toMigrate/ButtonGroup',
 	component: ButtonGroup,
 };
 
-storiesOf('Basics/ButtonGroup', module).add('Disabled', () => (
+storiesOf('ToMigrate/Basics/ButtonGroup', module).add('Disabled', () => (
 	<ButtonGroup mode={'radio'} selected={[4]} spacing="mr-xs" disabled>
 		<Button>Primary</Button>
 		<Button iconBefore="edit">Primary</Button>

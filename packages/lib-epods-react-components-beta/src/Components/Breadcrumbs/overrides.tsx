@@ -23,4 +23,15 @@ export const overrides = {
     Separator: {
         style: breadcrumbsSeparatorStyle,
     },
+    Icon: {
+        props: {
+          overrides: {
+            Svg: {
+              style: ({ $theme }: any) => ({
+                verticalAlign: "text-top",
+              })
+            }
+          }
+        }
+      }
 }

@@ -4,11 +4,11 @@ import { DataTree } from '../..';
 import { Demo } from './story-components';
 
 export default {
-	title: 'DataTree',
+	title: 'toMigrate/DataTree',
 	component: DataTree,
 };
 
-storiesOf('Doc|Information', module)
+storiesOf('ToMigrate/Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,

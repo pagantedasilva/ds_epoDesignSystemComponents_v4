@@ -1,8 +1,11 @@
+import { useStyletron } from 'baseui';
 import React from 'react';
-import { Icon } from '../Icon';
+import { Icon, MIcon } from '../Icon';
 import { TYPE } from './types';
 
-export const presets = {
+
+export const presets = (css: any, option: any) => {
+return {
 	select: {
 		searchable: false,
 		clearable: false,
@@ -38,36 +41,36 @@ export const presets = {
 		multi: true,
 		filterOutSelected: false,
 		closeOnSelect: false,
-		placeholder: '',
+		textMultiSummary: <span>Item selected</span>,
+		placeholder:"Select...",
+		badge: true,
 		itemBefore: {
 			default: (
 				<span
-					style={{
+					className={css({
 						display: 'flex',
 						height: '18px',
 						width: '18px',
 						borderRadius: '4px',
-						backgroundColor: 'var(--epods--color-grey-300)',
+						backgroundColor: option?.isHighlighted ? 'var(--epods--color-grey-100)' : 'var(--epods--color-grey-300)',
 						marginRight: '8px',
 						paddingLeft: '0px',
-					}}
-				>
-					<Icon icon="check" color="transparent" size="18px" for="clean" />
+					})}>
+					<MIcon icon="check" color="transparent" size="18px"/>
 				</span>
 			),
 			selected: (
 				<span
-					style={{
-						display: 'flex',
-						height: '18px',
-						width: '18px',
-						borderRadius: '4px',
-						backgroundColor: 'var(--epods--color-primary)',
-						marginRight: '8px',
-						paddingLeft: '0px',
-					}}
-				>
-					<Icon icon="check" color="var(--epods--color-white)" size="18px" for="clean" />
+				className={css({
+					display: 'flex',
+					height: '18px',
+					width: '18px',
+					borderRadius: '4px',
+					backgroundColor: option?.isHighlighted ? 'var(--epods--color-grey-100)' : 'var(--epods--color-primary)',
+					marginRight: '8px',
+					paddingLeft: '0px',
+				})}>
+				<MIcon icon="check" color="var(--epods--color-white)" size="18px"/>
 				</span>
 			),
 		},
@@ -78,4 +81,5 @@ export const presets = {
 		clearable: true,
 		creatable: true,
 	},
+}
 };

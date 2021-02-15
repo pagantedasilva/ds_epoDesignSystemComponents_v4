@@ -1,20 +1,12 @@
 import { StandardEngine } from 'styletron-react';
-import { CardProps } from 'baseui/card';
-
-// export interface ISmartProps {
-// 	smartProp1: boolean;
-// }
+import { BreadcrumbsProps } from 'baseui/breadcrumbs';
 
 export interface ISmartState {}
 
-// export interface IDummyProps {
-// 	dummyProp1: ISmartProps['smartProp1'];
-// 	dummyProp2: ISmartState['smartState1'];
-// 	dummyProp3: boolean;
-// }
 export interface IItems {
 	home?: string;
 	label: string;
+	ellipsis?: boolean;
 	url?: string;
 	allowed?: boolean;
 	displayMode?: number;
@@ -24,19 +16,13 @@ export interface IItems {
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	items?: IItems[];
-	children?: React.ReactNode;
 	name?: string;
 	collapse?: boolean;
-	// collapseItems?: number;
-
-	// Custom props shared between smart and dummy
-	// dossierCodesResult: string[];
-	// lastDossierCodesOpened: string[];
-	// onOpen: React.MouseEventHandler<HTMLButtonElement>;
-	// onSearchInputChanged: (dossierCode: string) => any;
+	collapseItems?: number;
+	className?: string;
 }
 
-type ISharedExternalProps = CardProps; // External libraries props shared between smart and dummy
+type ISharedExternalProps = BreadcrumbsProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 

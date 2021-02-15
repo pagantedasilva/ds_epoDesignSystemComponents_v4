@@ -4,7 +4,7 @@ import { DataTable, Column } from '../../';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -21,7 +21,7 @@ const data = [
 	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
-storiesOf('Information/DataTable', module).add('DataTable base', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable base', () => (
 	<>
 		<DataTable value={data}>
 			<Column field="vin" header="Vin" />
