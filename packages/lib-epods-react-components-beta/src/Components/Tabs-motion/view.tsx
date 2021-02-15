@@ -10,7 +10,7 @@ import {
 	IconContainerF,
 	tabWrapperStyles,
 } from './styles';
-import { Icon } from '../Icon';
+import { Icon, MIcon } from '../Icon';
 import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
@@ -67,7 +67,7 @@ export const View = (props: EpoType) => {
 										setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
 									}}
 								>
-									<Icon size="24px" color={colorIconLeft} icon="chevron_left" />
+									<MIcon size="24px" color={colorIconLeft} icon="chevron_left" />
 								</button>
 							</IconLeft>
 					  )}
@@ -104,7 +104,7 @@ export const View = (props: EpoType) => {
 										setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 									}}
 								>
-									<Icon
+									<MIcon
 										size={'var(--epods--icon-size-medium)'}
 										color={colorIconRight}
 										icon="chevron_right"
