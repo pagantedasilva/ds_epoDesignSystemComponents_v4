@@ -239,7 +239,7 @@ body .p-datatable .p-datatable-header {
 }
 
 .p-datatable .p-sortable-column .p-column-title, .p-datatable .p-sortable-column .p-sortable-column-icon, .p-datatable .p-sortable-column .p-sortable-column-badge {
-  font-weight: bold;
+  font-family:  var(--epods--font-secondary-bold);;
 }
 
 body .epods-datatable-gray .p-datatable .p-datatable-header {

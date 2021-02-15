@@ -6,10 +6,10 @@ import { Tag } from '../../';
 
 
 export default {
-	title: 'Tag',
+	title: 'toMigrate/Tag',
 };
 
-storiesOf('Information/Tag', module).add('Tag variants', () => (
+storiesOf('ToMigrate/Information/Tag', module).add('Tag variants', () => (
 	<>
 		<Tag variant="light">light</Tag>
 		<Tag variant="solid">solid</Tag>

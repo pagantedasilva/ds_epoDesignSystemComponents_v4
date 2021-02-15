@@ -4,7 +4,7 @@ import { DocBadge as Badge, IPropTypes } from './BadgeDoc';
 import '@epo/css-framework-alpha/lib/index.min.css';
 
 export default {
-	title: 'Components/Information/Badge',
+	title: 'Information/Badge',
 	component: Badge,
 	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {

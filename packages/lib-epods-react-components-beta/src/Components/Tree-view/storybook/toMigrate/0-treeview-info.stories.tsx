@@ -5,11 +5,11 @@ import DocTreeView from '../../doc';
 import { Demo } from './story-components';
 
 export default {
-	title: 'TreeView',
+	title: 'toMigrate/TreeView',
 	component: TreeView,
 };
 
-storiesOf('Navigation/TreeView', module)
+storiesOf('ToMigrate/Navigation/TreeView', module)
 	.addParameters({
 		info: {
 			disable: false,

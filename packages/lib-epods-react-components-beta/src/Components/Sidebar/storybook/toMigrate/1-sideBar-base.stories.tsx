@@ -11,7 +11,7 @@ import { Radio } from '../../../Radio';
 import { Card } from '../../../Card';
 
 export default {
-	title: 'SideBar',
+	title: 'toMigrate/SideBar',
 };
 
 const content = [
@@ -112,7 +112,7 @@ const Demo = () => {
 	)
 }
 
-storiesOf('Navigation/SideBar', module)
+storiesOf('ToMigrate/Navigation/SideBar', module)
 	.add('SideBar', () => (
 		<Demo/>
 	));

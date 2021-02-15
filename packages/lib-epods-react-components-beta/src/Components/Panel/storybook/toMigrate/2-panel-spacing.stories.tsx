@@ -5,10 +5,10 @@ import { Panel as EpoPanel } from '../../../Panel';
 
 
 export default {
-	title: 'Panel',
+	title: 'toMigrate/Panel',
 };
 
-storiesOf('Information/Panel', module).add('Panel Spacing', () => (
+storiesOf('ToMigrate/Information/Panel', module).add('Panel Spacing', () => (
 	<>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<EpoPanel

@@ -4,10 +4,10 @@ import { Tabs } from '../../';
 import { Tab } from '../../../Tab-motion';
 
 export const tabsMotionHeaderColorStory = {
-	title: 'Tabs Motion',
+	title: 'toMigrate/Tabs Motion',
 	component: Tabs,
 };
-storiesOf('Navigation/Tabs Motion', module)
+storiesOf('ToMigrate/Navigation/Tabs Motion', module)
 	.add('Tabs Motion header background', () => (
 		<>
 			<Tabs
@@ -16,17 +16,17 @@ storiesOf('Navigation/Tabs Motion', module)
 					{
 						content: 'Content Tab Link 000',
 						value: '0',
-						title: 'First',
+						title: 'toMigrate/First',
 					},
 					{
 						content: 'Content Tab Link 001',
 						value: '1',
-						title: 'Second',
+						title: 'toMigrate/Second',
 					},
 					{
 						content: 'Content Tab Link 002',
 						value: '2',
-						title: 'Third',
+						title: 'toMigrate/Third',
 					},
 				]}
 			></Tabs>

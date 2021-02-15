@@ -5,10 +5,10 @@ import { DocDatepicker } from '../../doc';
 import { FormControl } from '../../../Form-control';
 
 export default {
-	title: 'DatePicker',
+	title: 'toMigrate/DatePicker',
 };
 
-storiesOf('Form/DatePicker', module)
+storiesOf('ToMigrate/Form/DatePicker', module)
 	.addParameters({
 		info: {
 			disable: false,

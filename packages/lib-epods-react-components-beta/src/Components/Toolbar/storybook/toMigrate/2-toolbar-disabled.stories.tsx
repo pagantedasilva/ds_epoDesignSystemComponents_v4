@@ -7,11 +7,11 @@ import { Toolbar } from '../../../Toolbar';
 
 
 export default {
-	title: 'Toolbar',
+	title: 'toMigrate/Toolbar',
 	component: Toolbar,
 };
 
-storiesOf('Basics/Toolbar', module).add('Toolbar disabled', () => (
+storiesOf('Experimental/Toolbar', module).add('Toolbar disabled', () => (
 	<>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio" disabled>
@@ -20,7 +20,7 @@ storiesOf('Basics/Toolbar', module).add('Toolbar disabled', () => (
 		</Toolbar>
 		<Toolbar>
 			<ButtonGroup mode="radio">
-				<Button iconBefore="location_on" disablded></Button>
+				<Button iconBefore="location_on" disabled></Button>
 				<Button iconBefore="album"></Button>
 				<Button iconBefore="email"></Button>
 			</ButtonGroup>

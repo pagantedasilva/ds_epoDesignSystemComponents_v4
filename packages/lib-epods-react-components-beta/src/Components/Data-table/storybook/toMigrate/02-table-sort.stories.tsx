@@ -6,7 +6,7 @@ import { DataTable, Column } from '../../';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -25,7 +25,7 @@ const store = new Store({
 	],
 });
 
-storiesOf('Information/DataTable', module).add('DataTable sort', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable sort', () => (
 	<>
 		<State store={store}>
 			{(state: any) => {

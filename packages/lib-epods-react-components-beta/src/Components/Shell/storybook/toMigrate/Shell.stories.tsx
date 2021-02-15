@@ -6,7 +6,7 @@ import { EpoShell as Shell } from '../..';
 import { Card } from '../../../Card';
 
 export default {
-	title: 'Shell',
+	title: 'Experimental/Shell',
 };
 const actions = [
 	{
@@ -47,7 +47,7 @@ const menu = [
 	{ name: 'oustanding_', label: 'Outstanding', icon: 'folder', tooltip: 'Outstanding' },
 ];
 
-storiesOf('Patterns/Shell', module)
+storiesOf('Experimental/Patterns/Shell', module)
 	.addParameters({
 		info: { disable: false, inline: true, component: Shell, propTables: [Shell] },
 	})

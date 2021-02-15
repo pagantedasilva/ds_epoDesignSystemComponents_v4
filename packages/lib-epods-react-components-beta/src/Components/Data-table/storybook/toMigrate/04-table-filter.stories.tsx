@@ -17,7 +17,7 @@ import { TabView, TabPanel } from 'primereact/tabview';
 // import { CodeHighlight } from '../codehighlight/CodeHighlight';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -132,7 +132,7 @@ const DataTableFilterDemo2 = (props: any) => {
 	);
 };
 
-storiesOf('Information/DataTable', module).add('DataTable filter', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable filter', () => (
 	<>
 		<>
 			<DataTableFilterDemo2 value={data}></DataTableFilterDemo2>

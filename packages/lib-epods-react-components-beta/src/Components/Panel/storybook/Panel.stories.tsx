@@ -3,7 +3,7 @@ import { Button } from '../../Button'
 import MemoPanel, { DocPanel as Panel, IPropTypes } from './PanelDoc'
 
 export default {
-    title: 'Components/Information/Panel',
+    title: 'Information/Panel',
     component: Panel,
     /* argTypes: {
         value:      { table: { category: 'Progress control' } },

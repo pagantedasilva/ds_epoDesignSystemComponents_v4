@@ -5,11 +5,11 @@ import { storiesOf } from '@storybook/react';
 import { Panel } from '../..';
 
 export default {
-	title: 'Panel',
+	title: 'toMigrate/Panel',
 	component: Panel,
 };
 
-storiesOf('Information/Panel', module)
+storiesOf('ToMigrate/Information/Panel', module)
 	.add('Panel', () => (
 		<>
 			<Panel

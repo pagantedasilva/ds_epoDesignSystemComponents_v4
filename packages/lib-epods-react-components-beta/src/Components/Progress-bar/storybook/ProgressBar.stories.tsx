@@ -2,7 +2,7 @@ import React from 'react'
 import MemoProgressBar, { DocProgressBar as ProgressBar, IPropTypes } from './ProgressBarDoc'
 
 export default {
-    title: 'Components/Information/ProgressBar',
+    title: 'Information/ProgressBar',
     component: ProgressBar,
     argTypes: {
         value:      { table: { category: 'Progress control' } },

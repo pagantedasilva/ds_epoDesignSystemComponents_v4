@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { TreeView } from '../../';
 
 export default {
-	title: 'TreeView',
+	title: 'toMigrate/TreeView',
 	component: TreeView,
 };
 
@@ -40,7 +40,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView', module).add('TreeView Bold', () => (
+storiesOf('ToMigrate/Navigation/TreeView', module).add('TreeView Bold', () => (
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} bold={2} />
 		</div>

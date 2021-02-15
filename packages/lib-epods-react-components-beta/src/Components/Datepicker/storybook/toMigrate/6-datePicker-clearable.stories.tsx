@@ -6,10 +6,10 @@ import { FormControl } from '../../../Form-control';
 
 
 export default {
-	title: 'DatePicker',
+	title: 'toMigrate/DatePicker',
 };
 
-storiesOf('Form/DatePicker', module).add('Date Picker clearable', () => (
+storiesOf('ToMigrate/Form/DatePicker', module).add('Date Picker clearable', () => (
 	<>
 	<FormControl label={'label'} caption={() => 'caption'}>
 		<Datepicker clearable></Datepicker>

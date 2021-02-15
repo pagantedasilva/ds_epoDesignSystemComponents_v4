@@ -5,7 +5,7 @@ import { Accordion } from '../..';
 import { Panel } from '../../../Panel';
 
 export default {
-	title: 'Accordion',
+	title: 'toMigrate/Accordion',
 };
 
 storiesOf('Experimental/Accordion', module).add('Accordion base', () => (

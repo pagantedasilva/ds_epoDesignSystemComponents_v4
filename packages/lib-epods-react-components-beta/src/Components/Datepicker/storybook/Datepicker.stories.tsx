@@ -2,7 +2,7 @@ import React from 'react'
 import { DocDatepicker as Datepicker, IPropTypes } from './DatepickerDoc'
 
 export default {
-    title: 'Components/Form/Datepicker',
+    title: 'Form/Datepicker',
     component: Datepicker,
     parameters: {
         actions: {

@@ -9,7 +9,7 @@ import { Input } from '../../../Input';
 import { Toast } from 'primereact/toast';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -223,7 +223,7 @@ const data = [
 	},
 ];
 
-storiesOf('Information/DataTable', module).add('DataTable drag and drop', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable drag and drop', () => (
 	<>
 		<DataTableExample value={data} />
 	</>

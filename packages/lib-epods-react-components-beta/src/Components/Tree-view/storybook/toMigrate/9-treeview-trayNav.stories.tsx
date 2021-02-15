@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { TreeView } from '../../';
 
 export default {
-	title: 'TreeView',
+	title: 'toMigrate/TreeView',
 	component: TreeView,
 };
 const data = [
@@ -99,7 +99,7 @@ const data = [
 		],
 	},
 ];
-storiesOf('Navigation/TreeView', module).add('TreeView Tray Navigation', () => (
+storiesOf('ToMigrate/Navigation/TreeView', module).add('TreeView Tray Navigation', () => (
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} trayNavigation />
 		</div>

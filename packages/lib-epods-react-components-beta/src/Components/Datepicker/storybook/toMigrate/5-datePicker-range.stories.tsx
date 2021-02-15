@@ -6,7 +6,7 @@ import { FormControl } from '../../../Form-control';
 
 
 export default {
-	title: 'DatePicker',
+	title: 'toMigrate/DatePicker',
 };
 
 const DatepickerDemo = (props: any) => {
@@ -19,7 +19,7 @@ const DatepickerDemo = (props: any) => {
 	return <Datepicker  range monthsShown={2}  id={props.id} onChange={myOnChange} value={value}></Datepicker>;
 };
 
-storiesOf('Form/DatePicker', module).add('Date Picker Range', () => (
+storiesOf('ToMigrate/Form/DatePicker', module).add('Date Picker Range', () => (
 	<>
 	<FormControl label={'label'} caption={() => 'caption'}>
 		<DatepickerDemo id="datepicker-demo"></DatepickerDemo>

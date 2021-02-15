@@ -4,7 +4,7 @@ import { DocButton as Button, IPropTypes } from './ButtonDoc';
 import '@epo/css-framework-alpha/lib/index.min.css';
 
 export default {
-	title: 'Components/Basic/Button',
+	title: 'Basics/Button',
 	component: Button,
 	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {

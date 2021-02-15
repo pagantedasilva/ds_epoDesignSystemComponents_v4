@@ -4,7 +4,7 @@ import { Tabs } from '../../';
 import { Tab } from '../../../Tab-motion';
 
 export const tabsMotionBaseStory = {
-	title: 'Tabs Motion',
+	title: 'toMigrate/Tabs Motion',
 	component: Tabs,
 };
 
@@ -12,7 +12,7 @@ export const IconDemo = () => {
 	return <i className="material-icons">open_in_new</i>;
 };
 
-storiesOf('Navigation/Tabs Motion', module).add('Tabs icons', () => (
+storiesOf('ToMigrate/Navigation/Tabs Motion', module).add('Tabs icons', () => (
 	<>
 		<Tabs>
 			<Tab title="First" artwork={IconDemo}>

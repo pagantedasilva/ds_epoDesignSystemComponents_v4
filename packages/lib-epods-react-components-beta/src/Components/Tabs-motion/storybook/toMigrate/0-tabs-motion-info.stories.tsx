@@ -4,10 +4,10 @@ import { Tabs } from '../../';
 import { Tab } from '../../../Tab-motion';
 
 export const tabsMotionInfoStory = {
-	title: 'Tabs Motion',
+	title: 'toMigrate/Tabs Motion',
 	component: Tabs,
 };
-storiesOf('Doc|Navigation', module)
+storiesOf('ToMigrate/Doc|Navigation', module)
 	.add('Tabs', () => (
 		<>
 			<Tabs>

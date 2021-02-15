@@ -6,10 +6,10 @@ import { Tag } from '../../';
 
 
 export default {
-	title: 'Tag',
+	title: 'toMigrate/Tag',
 };
 
-storiesOf('Information/Tag', module)
+storiesOf('ToMigrate/Information/Tag', module)
 	.addParameters({
 		info: {
 			disable: false,

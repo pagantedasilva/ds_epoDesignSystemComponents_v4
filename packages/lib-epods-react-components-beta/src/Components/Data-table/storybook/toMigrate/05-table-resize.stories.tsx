@@ -6,7 +6,7 @@ import { DataTable, Column } from '../../';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -36,6 +36,6 @@ const data = [
 	{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 ];
 
-storiesOf('Information/DataTable', module).add('DataTable resize columns', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable resize columns', () => (
 	<DataTableColResizeDemo value={data} />
 ));

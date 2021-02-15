@@ -6,7 +6,7 @@ import { FormControl } from '../../Form-control'
 
 
 export default {
-    title: 'Components/Form/Checkbox',
+    title: 'Form/Checkbox',
     component: Checkbox,
     argTypes: {checked: { table: { category: 'Theming and layout' } },
     disabled: { table: { category: 'Theming and layout' } },

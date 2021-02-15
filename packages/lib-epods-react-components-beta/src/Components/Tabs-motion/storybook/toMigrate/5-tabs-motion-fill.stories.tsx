@@ -6,11 +6,11 @@ import { Tabs } from '../../index';
 import { Tab } from '../../../Tab-motion';
 
 export const tabsMotionFillStory = {
-	title: 'Tabs Motion',
+	title: 'toMigrate/Tabs Motion',
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion fill', () => (
+storiesOf('ToMigrate/Navigation/Tabs Motion', module).add('Tabs Motion fill', () => (
 	<>
 		<Tabs fill={'fixed'}>
 			<Tab title="One Flew Over the Cuckoo's Nest">Content 1</Tab>

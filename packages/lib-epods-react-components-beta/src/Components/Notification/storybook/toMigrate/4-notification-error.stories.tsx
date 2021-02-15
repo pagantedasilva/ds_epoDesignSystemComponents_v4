@@ -3,12 +3,12 @@ import { storiesOf } from '@storybook/react';
 import { Notification as EpoNotification } from '../..';
 
 export default {
-	title: 'Notification',
+	title: 'toMigrate/Notification',
 };
 
 const msg = 'User communication coming from the system or from another user, i.e: inbox message';
 
-storiesOf('Overlays/Notification', module).add('Notification Error', () => (
+storiesOf('ToMigrate/Overlays/Notification', module).add('Notification Error', () => (
 	<EpoNotification
 		kind="negative"
 		text={msg}

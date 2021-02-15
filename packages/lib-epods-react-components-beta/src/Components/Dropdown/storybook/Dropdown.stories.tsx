@@ -7,7 +7,7 @@ import { useStyletron } from '../../../Themes';
 
 
 export default {
-    title: 'Components/Form/Dropdown',
+    title: 'Form/Dropdown',
     component: Dropdown,
     argTypes: {
         

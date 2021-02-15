@@ -27,6 +27,7 @@ module.exports = {
 		'../src/Components/Panel/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Popover/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Progress-bar/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Radio/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Radio-group/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Sidebar/**/*.stories.@(tsx|mdx)',

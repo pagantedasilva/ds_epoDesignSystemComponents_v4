@@ -5,26 +5,26 @@ import { ButtonGroup } from '../../../Button-group';
 import { Toolbar } from '../../../Toolbar';
 
 export default {
-	title: 'Toolbar',
+	title: 'toMigrate/Toolbar',
 	component: Toolbar,
 };
 
-storiesOf('Basics/Toolbar', module).add('Toolbar labeled', () => (
+storiesOf('Experimental/Toolbar', module).add('Toolbar labeled', () => (
 	<>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio" labeled>
-				<Button iconBefore="chat" label="Chat" />
+				<Button iconBefore="chat" text="Chat" />
 			</ButtonGroup>
 		</Toolbar>
 		<Toolbar>
 			<ButtonGroup mode="radio" labeled>
-				<Button iconBefore="edit" label="Edit" />
-				<Button iconBefore="search" label="Search" />
-				<Button iconBefore="chat" label="Chat" />
+				<Button iconBefore="edit" text="Edit" />
+				<Button iconBefore="search" text="Search" />
+				<Button iconBefore="chat" text="Chat" />
 			</ButtonGroup>
 			<ButtonGroup mode="radio" labeled>
-				<Button iconBefore="hdr_on" label="HDR ON"></Button>
-				<Button iconBefore="hdr_off" label="HDR OFF"></Button>
+				<Button iconBefore="hdr_on" text="HDR ON"></Button>
+				<Button iconBefore="hdr_off" text="HDR OFF"></Button>
 			</ButtonGroup>
 		</Toolbar>
 	</>

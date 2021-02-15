@@ -7,7 +7,7 @@ import { Item as EpoItem } from '../../';
 import { Button } from '../../../Button';
 
 export default {
-	title: 'Item',
+	title: 'toMigrate/Item',
 };
 
 storiesOf('Experimental/Item', module).add('Item sufix', () => (

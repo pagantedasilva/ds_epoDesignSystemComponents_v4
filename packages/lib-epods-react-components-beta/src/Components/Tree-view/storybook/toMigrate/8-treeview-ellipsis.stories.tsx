@@ -4,7 +4,7 @@ import { Icon } from '../../../Icon';
 import { TreeView } from '../../';
 
 export default {
-	title: 'TreeView',
+	title: 'toMigrate/TreeView',
 	component: TreeView,
 };
 
@@ -54,7 +54,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView', module).add('TreeView ellipsis', () => (
+storiesOf('ToMigrate/Navigation/TreeView', module).add('TreeView ellipsis', () => (
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} />
 		</div>

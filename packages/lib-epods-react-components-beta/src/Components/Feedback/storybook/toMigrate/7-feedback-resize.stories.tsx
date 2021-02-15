@@ -6,10 +6,10 @@ import { Feedback } from '../..';
 
 
 export default {
-	title: 'Feedback',
+	title: 'toMigrate/Feedback',
 };
 
-storiesOf('Overlays/Feedback', module).add('Feedback Resize', () => (
+storiesOf('ToMigrate/Overlays/Feedback', module).add('Feedback Resize', () => (
 	<>
 		<Feedback
 			text={

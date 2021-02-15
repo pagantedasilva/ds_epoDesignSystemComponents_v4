@@ -7,11 +7,11 @@ import { Toolbar } from '../../../Toolbar';
 
 
 export default {
-	title: 'Toolbar',
+	title: 'toMigrate/Toolbar',
 	component: Toolbar,
 };
 
-storiesOf('Basics/Toolbar', module).add('Toolbar base', () => (
+storiesOf('Experimental/Toolbar', module).add('Toolbar base', () => (
 	<>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="checkbox" selected={[1]}>

@@ -5,7 +5,7 @@ import '@epo/css-framework-alpha/lib/index.min.css';
 import { Link } from '../../Link';
 
 export default {
-	title: 'Components/Navigation/Breadcrumbs',
+	title: 'Navigation/Breadcrumbs',
 	component: Breadcrumbs,
 	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {

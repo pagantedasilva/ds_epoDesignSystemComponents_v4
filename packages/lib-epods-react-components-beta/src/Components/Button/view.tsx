@@ -25,11 +25,11 @@ export const View = (props: EpoType) => {
 		<ButtonWC
 			{...rest}
 			startEnhancer={props.iconBefore 
-				? <MIcon icon={props.iconBefore} size="18px" />
+				? <MIcon icon={props.iconBefore} size="18px" title={props.iconBefore} />
 				: props.startEnhancer
 			}
 			endEnhancer={props.iconAfter 
-				? <MIcon icon={props.iconAfter} size="18px" />
+				? <MIcon icon={props.iconAfter} size="18px" title={props.iconBefore} />
 				: props.startEnhancer
 			}
 			overrides={overrides(props, newProps, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, childrenText, ariaChecked) as any}

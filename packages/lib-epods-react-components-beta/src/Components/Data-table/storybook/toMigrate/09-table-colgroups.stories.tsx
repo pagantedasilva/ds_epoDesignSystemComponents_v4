@@ -7,7 +7,7 @@ import { State, Store } from '@sambego/storybook-state';
 import { MultiSelect } from 'primereact/multiselect';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 const sales = [
@@ -108,7 +108,7 @@ const DataTableColGroupDemo = (props: any) => {
 
 // globalFilter={globalFilter}
 
-storiesOf('Information/DataTable', module).add('DataTable Column Grouping', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable Column Grouping', () => (
 	<>
 		<>
 			<DataTableColGroupDemo value={sales}></DataTableColGroupDemo>

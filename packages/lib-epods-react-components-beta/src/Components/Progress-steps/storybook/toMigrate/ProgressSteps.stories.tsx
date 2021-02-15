@@ -5,10 +5,10 @@ import { ProgressSteps } from './StepsExample';
 
 
 export default {
-	title: 'ProgressSteps',
+	title: 'toMigrate/ProgressSteps',
 };
 
-storiesOf('Navigation/ProgressSteps', module)
+storiesOf('ToMigrate/Navigation/ProgressSteps', module)
 	.addParameters({
 		info: {
 			disable: false,

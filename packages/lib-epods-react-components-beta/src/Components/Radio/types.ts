@@ -4,10 +4,15 @@ import { SpacingProp } from '../../Utilities/types/SharedProps';
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	legend?: string;
-	label?: string;
-	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
-	align?: 'horizontal' | 'vertical' | undefined;
+	className?: string;
+	/**
+	 * 
+	 */
+	'aria-attr'?: string;
+	/**
+	 * 
+	 */
+	'data-attr'?: string;
 }
 
 type ISharedExternalProps = RadioProps; // External libraries props shared between smart and dummy
@@ -34,9 +39,8 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
+	// engine?: StandardEngine;
+	// theme?: string;
 }
 
 // // Types for event handlings

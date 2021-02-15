@@ -7,7 +7,7 @@ import { FormControl } from '../../../Form-control';
 
 
 export default {
-	title: 'Textarea',
+	title: 'toMigrate/Textarea',
 	component: Textarea,
 };
 
@@ -19,7 +19,7 @@ const textareaHandler = (e: any) => {
 	store.set({ value: e.target.value });
 };
 
-storiesOf('Form/Textarea', module).add('Textarea readonly', () => (
+storiesOf('ToMigrate/Form/Textarea', module).add('Textarea readonly', () => (
 	<>
 		<State store={store}>
 			{(state: any) => {

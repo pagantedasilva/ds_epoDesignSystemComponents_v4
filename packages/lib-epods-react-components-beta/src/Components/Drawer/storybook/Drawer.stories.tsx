@@ -5,7 +5,7 @@ import { DrawerSubtitle, DrawerTitle } from '..';
 import { Button } from '../../Button';
 
 export default {
-    title: 'Components/Overlays/Drawer',
+    title: 'Overlays/Drawer',
     component: Drawer,
     argTypes: {
         isOpen:     { table: { category: 'Options' } },

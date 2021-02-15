@@ -5,7 +5,7 @@ import { storiesOf } from '@storybook/react';
 
 
 export default {
-	title: 'DataTree',
+	title: 'toMigrate/DataTree',
 	component: DataTree,
 };
 
@@ -148,7 +148,7 @@ const data = [
 	},
 ];
 
-storiesOf('Information/DataTree', module)
+storiesOf('ToMigrate/Information/DataTree', module)
 	.addParameters({
 		info: { disable: false, propTables: [DataTree], inline: false },
 	})

@@ -7,7 +7,7 @@ import { Button } from '../../Button';
 
 
 export default {
-    title: 'Components/Form/Input',
+    title: 'Form/Input',
     component: Input,
     argTypes: {
         value:     {},

@@ -6,12 +6,12 @@ import { storiesOf } from '@storybook/react';
 import {exampleData} from './exampleData'
 
 export default {
-	title: 'DataTree',
+	title: 'toMigrate/DataTree',
 	component: DataTree,
 };
 
 
-storiesOf('Information/DataTree', module)
+storiesOf('ToMigrate/Information/DataTree', module)
 	.addParameters({
 		info: { disable: false, propTables: [DataTree], inline: false },
 	})
