@@ -14,6 +14,7 @@ export interface ISharedOwnProps {
 		action?: (e?: any) => void;
 	};
 	name?: string;
+	className?: string;
 }
 
 type ISharedExternalProps = ToastProps; // External libraries props shared between smart and dummy
@@ -42,8 +43,6 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
 }
 
 // // Types for event handlings

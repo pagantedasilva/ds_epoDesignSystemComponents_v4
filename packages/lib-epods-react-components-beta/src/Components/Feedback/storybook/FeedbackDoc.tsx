@@ -22,7 +22,6 @@ export interface IPropTypes {
 	key?: React.Key;
 	text: string;
 	title?: string;
-	autohide?: boolean;
 	link?: {
 		text: string;
 		url?: string;
