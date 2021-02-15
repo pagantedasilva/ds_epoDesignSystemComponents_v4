@@ -1,11 +1,17 @@
-import { RadioProps } from 'baseui/radio';
+import { RadioGroupProps } from 'baseui/radio';
 import { StandardEngine } from 'styletron-react';
 import { SpacingProp } from '../../Utilities/types/SharedProps';
 
+export type IItemType = { 
+	label: string; 
+	value: string; 
+	description?: string; 
+	disabled?: boolean 
+};
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
+	items?: IItemType[];
 	align?: 'horizontal' | 'vertical' | undefined;
 	legend?: string;
 	className?: string;
@@ -14,7 +20,7 @@ export interface ISharedOwnProps {
 	ref?: any;
 }
 
-type ISharedExternalProps = RadioProps; // External libraries props shared between smart and dummy
+type ISharedExternalProps = RadioGroupProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & SpacingProp & ISharedExternalProps;
 
@@ -38,9 +44,6 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
-	/* engine?: StandardEngine;
-	theme?: string;
-	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto'; */
 }
 
 // // Types for event handlings

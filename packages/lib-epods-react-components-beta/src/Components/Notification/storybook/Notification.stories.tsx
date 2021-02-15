@@ -18,11 +18,11 @@ export default {
         children:  { table: { category: 'Content' } },
         name:      { table: { category: 'Element attributes' } },
         key:       { table: { category: 'Element attributes' } },
-        onClose:   { table: { category: 'Events' }, action: 'clicked' },
-        onBlur:    { table: { category: 'Events' }, action: 'clicked' },
-        onFocus:   { table: { category: 'Events' }, action: 'clicked' },
-        onMouseEnter:  { table: { category: 'Events' }, action: 'clicked' },
-        onMouseLeave:  { table: { category: 'Events' }, action: 'clicked' },
+        onClose:   { table: { category: 'Events' }, action: 'onClose' },
+        onBlur:    { table: { category: 'Events' }, action: 'onBlur' },
+        onFocus:   { table: { category: 'Events' }, action: 'onFocus' },
+        onMouseEnter:  { table: { category: 'Events' }, action: 'onMouseEnter' },
+        onMouseLeave:  { table: { category: 'Events' }, action: 'onMouseLeave' },
     },
     parameters: {
         docs: {
