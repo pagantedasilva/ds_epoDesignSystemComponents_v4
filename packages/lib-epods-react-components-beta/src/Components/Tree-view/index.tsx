@@ -38,10 +38,9 @@ export const EpoTreeView = (props: EpoType) => {
 			<>
 				{checkbox ? (
 					<Checkbox
-						text="Checkbox"
 						checked={value}
 						onChange={(e: any) => setValue(e.target.checked)}
-					/>
+					>Checkbox</Checkbox>
 				) : null}
 				<Label style={labelStyle}>
 					<span>{node.leftLabel}</span>

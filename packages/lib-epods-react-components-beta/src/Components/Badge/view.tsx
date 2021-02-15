@@ -9,9 +9,8 @@ export const View = (props: IBadgeProps) => {
 	
 	return (
 		<span
-			aria-label={props.ariaLabel || props.children}
 			aria-labelledby={ariaLabelledby}
-			className={css(BadgeStyles(props.theme)) + ' ' + props.spacing + ' ' + props.className}
+			className={css(BadgeStyles(props.theme)) + ' ' + props.className}
 		>
 			{props.children}
 		</span>
