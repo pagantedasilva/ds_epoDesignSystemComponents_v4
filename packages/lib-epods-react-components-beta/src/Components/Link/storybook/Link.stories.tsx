@@ -5,7 +5,7 @@ import '@epo/css-framework-alpha/lib/index.min.css'
 
 
 export default {
-    title: 'Components/Navigation/Link',
+    title: 'Navigation/Link',
     component: Link,
     parameters: {
         actions: {

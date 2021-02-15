@@ -5,7 +5,7 @@ import { storiesOf } from '@storybook/react';
 import { SideBar as EpoSidebar } from '../../';
 
 export default {
-	title: 'SideBar',
+	title: 'toMigrate/SideBar',
 };
 
 const content = [
@@ -147,7 +147,7 @@ const content = [
 	},
 ];
 
-storiesOf('Navigation/SideBar', module).add('SideBar scrollable', () => (
+storiesOf('ToMigrate/Navigation/SideBar', module).add('SideBar scrollable', () => (
 	<>
 		<div
 			style={{

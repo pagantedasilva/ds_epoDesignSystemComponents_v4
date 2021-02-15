@@ -1,39 +1,24 @@
 import React from 'react';
 import { Checkbox } from 'baseui/checkbox';
-import { useStyletron, BaseProvider } from 'baseui';
 import { IDummyProps } from './types';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { CheckboxDescription } from './styles';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
-type EpoType = IDummyProps & withPermissionsProps;
+type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
-	const [css] = useStyletron();
-
-	const dataProps: any = { ...props };
-	const dataAria: any = { ...props };
-
-	Object.keys(dataProps).map(function(key) {
-		if (!key.startsWith('data-')) {
-			delete dataProps[key];
-		}
-	});
-
-	Object.keys(dataAria).map(function(key) {
-		if (!key.startsWith('aria-')) {
-			delete dataAria[key];
-		}
-	});
+	const HTMLAttrs = getHTMLAttributes(props)
 
 	return (
-		<div>
+		<div key={props.key}>
 			<Checkbox
 				{...props}
 				checkmarkType="default"
-				overrides={overrides(props, dataAria, dataProps)}
+				overrides={overrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps)}
 			/>
-			<CheckboxDescription data-epo="epo-checkbox" disabled={props.disabled ? 'disabled' : undefined}>
+			<CheckboxDescription data-epo="epo-checkbox" 
+				disabled={props.disabled ? 'disabled' : undefined} 
+				labelPlacement={props.labelPlacement}>
 				{props.description}
 			</CheckboxDescription>
 		</div>

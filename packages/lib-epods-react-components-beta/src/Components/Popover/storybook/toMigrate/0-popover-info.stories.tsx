@@ -6,11 +6,11 @@ import { Popover } from '../../';
 
 
 export default {
-	title: 'DataTree',
+	title: 'toMigrate/DataTree',
 	component: Popover,
 };
 
-// storiesOf('Information/DataTree', module)
+// storiesOf('ToMigrate/Information/DataTree', module)
 // 	.addParameters({
 // 		info: {
 // 			disable: false,

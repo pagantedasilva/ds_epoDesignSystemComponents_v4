@@ -8,7 +8,7 @@ import { Panel } from '../../../Panel';
 import { Accordion } from '../../../Accordion';
 
 export default {
-	title: 'ContextMenu',
+	title: 'toMigrate/ContextMenu',
 	component: ContextMenu,
 };
 
@@ -57,7 +57,7 @@ const ContextMenuDemo = () => {
 	);
 };
 
-storiesOf('Experimental/ContextMenu', module)
+storiesOf('ToMigrate/Experimental/ContextMenu', module)
 	.addParameters({
 		info: { disable: false, propTables: [ContextMenu], inline: false },
 	})

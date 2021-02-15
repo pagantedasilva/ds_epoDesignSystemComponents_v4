@@ -7,7 +7,7 @@ import { StatefulPopover } from '../../';
 import { Button } from '../../../Button';
 
 export default {
-	title: 'Popover',
+	title: 'toMigrate/Popover',
 	component: StatefulPopover,
 };
 
@@ -63,7 +63,7 @@ Status: Published"
 	);
 };
 
-storiesOf('Experimental/Popover', module)
+storiesOf('ToMigrate/Experimental/Popover', module)
 	.addParameters({
 		info: { disable: false, propTables: [StatefulPopover], inline: false },
 	})

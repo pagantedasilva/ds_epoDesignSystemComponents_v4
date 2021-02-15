@@ -6,11 +6,11 @@ import { ButtonGroup } from '../../../Button-group';
 import { Toolbar } from '../../../Toolbar';
 
 export default {
-	title: 'Toolbar',
+	title: 'toMigrate/Toolbar',
 	component: Toolbar,
 };
 
-storiesOf('Basics/Toolbar', module).add('Toolbar Tooltip', () => (
+storiesOf('Experimental/Toolbar', module).add('Toolbar Tooltip', () => (
 	<>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio">

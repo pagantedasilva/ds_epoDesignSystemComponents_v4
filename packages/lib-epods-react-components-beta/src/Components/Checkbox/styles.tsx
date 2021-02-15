@@ -1,11 +1,12 @@
 import { styled } from 'baseui';
 
-export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme }) => {
+export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelPlacement }) => {
 	return {
-		marginLeft: $theme.checkbox.descriptionMargin,
+		marginLeft: labelPlacement == "left" ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
 		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
-		marginRight: $theme.checkbox.labelHPadding,
-		alignItems: 'center',
+		marginRight: labelPlacement == "left" ? "42px" : $theme.checkbox.labelHPadding,
+		//alignItems: 'center',
+		textAlign: labelPlacement == "left" ? "right" : "left",
 
 		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-secondary)',
@@ -56,7 +57,8 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 	},
 );
 
-export const CheckboxRoot = ($theme: any) => {
+export const CheckboxRoot = ($theme: any, props: any) => {
+	const aligment = props.labelPlacement == "left" ? {justifyContent: "end"} : {}
 	return {
 		alignItems: 'center',
 		marginTop: 0,
@@ -64,16 +66,18 @@ export const CheckboxRoot = ($theme: any) => {
 		marginLeft: '2px',
 		padding: '0',
 		marginRight: $theme.checkbox.labelHPadding,
+
+		...aligment,
 	};
 };
-
 export const CheckboxLabel = ($theme: any, $disabled: any) => {
+
 	return {
 		paddingLeft: $theme.checkbox.labelPadding,
 		alignItems: 'center',
-		overflow: 'var(--epods--property-hidden)',
+		overflow: 'hidden',
 		whiteSpace: 'nowrap' as 'nowrap',
-		textOverflow: 'var(--epods--property-ellipsis)',
+		textOverflow: 'ellipsis',
 
 		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-secondary)',
@@ -124,6 +128,8 @@ export const CheckboxCheckmark = (
 		$checked || $isIndeterminate
 			? { backgroundColor: $theme.colors.tickFillPositiveSelected }
 			: { backgroundColor: $theme.colors.tickFillPositive };
+			
+	let disabledBG = { backgroundColor: "var(--epods--checkbox-tickFillDisabled)" }
 
 	positiveBG = $isActive ? { backgroundColor: $theme.colors.tickFillPositiveActive } : positiveBG;
 
@@ -134,33 +140,31 @@ export const CheckboxCheckmark = (
 		: positiveBG;
 
 	const errorBorder =
-		$checked || $isIndeterminate
+		$checked || $isIndeterminate || props.disabled
 			? {}
 			: $isHovered
 			? { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') }
 			: { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') };
 
 	const positiveBorder =
-		$checked || $isIndeterminate
+		$checked || $isIndeterminate || props.disabled
 			? {}
 			: $isHovered
 			? { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillPositiveSelected), ...borderStyle('solid') }
 			: { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillPositiveSelected), ...borderStyle('solid') };
 
-	const errorControl = props.error
-		? {
-				...errorBG,
-				...errorBorder,
-		  }
-		: {};
+	const errorControl = props.error ? {
+		...errorBG,
+		...errorBorder,
+	} : {};
 
-	const positiveControl = props.positive
-		? {
-				...positiveBG,
-				...positiveBorder,
-				color: $disabled ? $theme.colors.tickMarkFillDisabled : $theme.colors.tickMarkFill,
-		  }
-		: {};
+	const positiveControl = props.positive ? {
+		...positiveBG,
+		...positiveBorder,
+		color: $disabled ? $theme.colors.tickMarkFillDisabled : $theme.colors.tickMarkFill,
+	} : {};
+
+	const disabledControl = props.disabled ? { ...disabledBG } : {};
 
 	return {
 		...borderWidth('1px'),
@@ -177,6 +181,7 @@ export const CheckboxCheckmark = (
 		...BG,
 		...positiveControl,
 		...errorControl,
+		...disabledControl,
 	};
 };
 

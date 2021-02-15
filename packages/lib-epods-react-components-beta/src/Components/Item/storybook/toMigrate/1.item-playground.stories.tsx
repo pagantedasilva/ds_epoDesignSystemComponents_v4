@@ -5,7 +5,7 @@ import { Item as EpoItem } from '../../';
 
 
 export default {
-	title: 'Item',
+	title: 'toMigrate/Item',
 };
 
 storiesOf('Experimental/Item', module).add('Item basic', () => (

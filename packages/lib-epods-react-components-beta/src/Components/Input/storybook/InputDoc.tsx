@@ -6,33 +6,9 @@ import { Input } from '../index';
  */
 export interface IPropTypes {
 	/**
-	 * Defines styles for inputs that are grouped with other controls.
+	 * Input value attribute.
 	 */
-	// adjoined?: enum;
-	/**
-	 * Sets aria-describedby attribute.
-	 */
-	'aria-describedby'?: string;
-	/**
-	 * Sets aria-label attribute.
-	 */
-	'aria-label'?: string;
-	/**
-	 * Sets aria-labelledby attribute.
-	 */
-	'aria-labelledby'?: string;
-	/**
-	 * Determines if browser should provide value suggestions.
-	 */
-	autoComplete?: string;
-	/**
-	 * If true the input will be focused on the first mount.
-	 */
-	autoFocus?: boolean;
-	/**
-	 * If true, clears the input when the Escape button is pressed with the input focused.
-	 */
-	clearOnEscape?: boolean;
+	value?:  string | number;
 	/**
 	 * If true, adds a clear value icon button to the end of the input container.
 	 */
@@ -42,26 +18,61 @@ export interface IPropTypes {
 	 */
 	disabled?: boolean;
 	/**
+	 * Renders component in readonly state.
+	 */
+	readonly?: boolean;
+	/**
 	 * An input helper rendered after and attached to the input field.
 	 */
-	//endEnhancer?: function;
+	size?: "default" | "large" | "compact";
+	/**
+	 * An input helper rendered before and attached to the input field.
+	 */
+	iconBefore?: string;
+	/**
+	 * Input type attribute.
+	 */
 	iconAfter?: string;
+	/**
+	 * Input's placeholder.
+	 */
+	placeholder?: string;
+	/**
+	 * Renders component in positive state.
+	 */
+	positive?: boolean;
 	/**
 	 * Renders component in error state.
 	 */
 	error?: boolean;
 	/**
-	 * Id attribute value to be added to the input element and as a label's for attribute value.
+	 * Renders component in provided size.
 	 */
-	id?: string;
+	type?: string;
+	/**
+	 * If true, clears the input when the Escape button is pressed with the input focused.
+	 */
+	clearOnEscape?: boolean;
 	/**
 	 * A hint as to the type of data that might be entered by the user while editing the element or its contents.
 	 */
 	inputMode?: string;
 	/**
-	 * A ref to access an input element.
+	 * A regex that is used to validate the value of the input on form submission.
 	 */
-	inputRef?: any;
+	pattern?: string;
+	/**
+	 * Renders component in required state.
+	 */
+	required?: boolean;
+	/**
+	 * Determines if browser should provide value suggestions.
+	 */
+	autoComplete?: string;
+	/**
+	 * If true the input will be focused on the first mount.
+	 */
+	autoFocus?: boolean;
 	/**
 	 * max value when used as input type=number
 	 */
@@ -75,154 +86,66 @@ export interface IPropTypes {
 	 */
 	min?: number;
 	/**
+	 * Called the onBlur event triggers.
+	 */
+	onBlur?: React.FocusEventHandler<HTMLInputElement>;
+	/**
+	 * Called when input value is changed.
+	 */
+	onChange?: React.FormEventHandler<HTMLInputElement>;
+	/**
+	 * Called the onFocus event triggers.
+	 */
+	onFocus?: React.FocusEventHandler<HTMLInputElement>;
+	/**
+	 * Called the onKeyDown event triggers.
+	 */
+	onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
+	/**
+	 * Called the onKeyPress event triggers.
+	 */
+	onKeyPress?: React.KeyboardEventHandler<HTMLInputElement>;
+	/**
+	 * Called the onKeyUp event triggers.
+	 */
+	onKeyUp?: React.KeyboardEventHandler<HTMLInputElement>;
+	/**
+	 * Id attribute value to be added to the input element and as a label's for attribute value.
+	 */
+	id?: string;
+	/**
 	 * Name attribute.
 	 */
 	name?: string;
 	/**
-	 * Called the onBlur event triggers.
+	 * A ref to access an input element.
 	 */
-	onBlur?: (event: any) => any;
+	inputRef?: any;
 	/**
-	 * Called when input value is changed.
+	 * Add the tabindex attribute to the component
 	 */
-	onChange?: (event: any) => any;
+	
+	tabIndex?: number;
 	/**
-	 * Called the onFocus event triggers.
+	 * Add class attribute to the component
 	 */
-	onFocus?: (event: any) => any;
+	className?: string;
 	/**
-	 * Called the onKeyDown event triggers.
+	 * Sets aria-errormessage attribute.
 	 */
-	onKeyDown?: (event: any) => any;
+	'aria-errormessage'?: string;
 	/**
-	 * Called the onKeyPress event triggers.
+	 * Sets aria-describedby attribute.
 	 */
-	onKeyPress?: (event: any) => any;
+	'aria-describedby'?: string;
 	/**
-	 * Called the onKeyUp event triggers.
+	 * Sets aria-label attribute.
 	 */
-	onKeyUp?: (event: any) => any;
+	'aria-label'?: string;
 	/**
-	 * A regex that is used to validate the value of the input on form submission.
+	 * Sets aria-labelledby attribute.
 	 */
-	pattern?: string;
-	/**
-	 * Input's placeholder.
-	 */
-	placeholder?: string;
-	/**
-	 * Renders component in positive state.
-	 */
-	positive?: boolean;
-	/**
-	 * Renders component in required state.
-	 */
-	required?: boolean;
-	/**
-	 * Renders component in provided size.
-	 */
-	size?: "default" | "large" | "mini" | "compact" | undefined;
-	/**
-	 * An input helper rendered before and attached to the input field.
-	 */
-	//startEnhancer?: function;
-	iconBefore?: string;
-	/**
-	 * Input type attribute.
-	 */
-	type?: string;
-	/**
-	 * Input value attribute.
-	 */
-	value?: string;
-	/**
-	 * Add space to the component
-	 */
-	spacing?:
-		| 'm-0'
-		| 'm-xs'
-		| 'm-s'
-		| 'm-m'
-		| 'm-l'
-		| 'm-xl'
-		| 'm-auto'
-		| 'mx-0'
-		| 'mx-xs'
-		| 'mx-s'
-		| 'mx-m'
-		| 'mx-l'
-		| 'mx-xl'
-		| 'mx-auto'
-		| 'my-0'
-		| 'my-xs'
-		| 'my-s'
-		| 'my-m'
-		| 'my-l'
-		| 'my-xl'
-		| 'my-auto'
-		| 'mt-0'
-		| 'mt-xs'
-		| 'mt-s'
-		| 'mt-m'
-		| 'mt-l'
-		| 'mt-xl'
-		| 'mt-auto'
-		| 'mr-0'
-		| 'mr-xs'
-		| 'mr-s'
-		| 'mr-m'
-		| 'mr-l'
-		| 'mr-xl'
-		| 'mr-auto'
-		| 'mb-0'
-		| 'mb-xs'
-		| 'mb-s'
-		| 'mb-m'
-		| 'mb-l'
-		| 'mb-xl'
-		| 'mb-auto'
-		| 'ml-0'
-		| 'ml-xs'
-		| 'ml-s'
-		| 'ml-m'
-		| 'ml-l'
-		| 'ml-xl'
-		| 'ml-auto'
-		| 'm-n-xs'
-		| 'm-n-s'
-		| 'm-n-m'
-		| 'm-n-l'
-		| 'm-n-xl'
-		| 'mx-n-xs'
-		| 'mx-n-s'
-		| 'mx-n-m'
-		| 'mx-n-l'
-		| 'mx-n-xl'
-		| 'my-n-xs'
-		| 'my-n-s'
-		| 'my-n-m'
-		| 'my-n-l'
-		| 'my-n-xl'
-		| 'mt-n-xs'
-		| 'mt-n-s'
-		| 'mt-n-m'
-		| 'mt-n-l'
-		| 'mt-n-xl'
-		| 'mr-n-xs'
-		| 'mr-n-s'
-		| 'mr-n-m'
-		| 'mr-n-l'
-		| 'mr-n-xl'
-		| 'mb-n-xs'
-		| 'mb-n-s'
-		| 'mb-n-m'
-		| 'mb-n-l'
-		| 'mb-n-xl'
-		| 'ml-n-xs'
-		| 'ml-n-s'
-		| 'ml-n-m'
-		| 'ml-n-l'
-		| 'ml-n-xl';
+	'aria-labelledby'?: string;
 }
 
 

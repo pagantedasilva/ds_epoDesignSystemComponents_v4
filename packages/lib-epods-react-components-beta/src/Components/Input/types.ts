@@ -1,23 +1,19 @@
 import { InputProps } from 'baseui/input';
 import { StandardEngine } from 'styletron-react';
-import { SpacingProp } from '../../Utilities/types/SharedProps';
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	placeholder?: string;
-	tooltip?: any;
-	errorMessage?: string;
 	iconBefore?: string;
 	iconAfter?: string;
-	type?: string;
-	name?: any;
 	readonly?: boolean;
+	className?: string;
+	tabIndex?: number;
 }
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = InputProps;
 
-type ISharedProps = ISharedOwnProps & SpacingProp & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
@@ -43,7 +39,6 @@ export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	engine?: StandardEngine;
 	theme?: string;
-	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
 }
 
 // Types for event handlings

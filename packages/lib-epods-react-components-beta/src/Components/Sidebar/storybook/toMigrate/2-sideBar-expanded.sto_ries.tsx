@@ -1,7 +1,6 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { engine } from '../../../../../.storybook/StyletronEngine';
 import { SideBar as EpoSidebar } from '../../';
 
 export default {
@@ -57,9 +56,7 @@ const content = [
 ];
 
 storiesOf('Navigation/SideBar', module).add('SideBar Expanded', () => (
-	<StyletronProvider value={engine}>
 		<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 			<EpoSidebar items={content} isExpanded collapseButton={false}></EpoSidebar>
 		</div>
-	</StyletronProvider>
 ));

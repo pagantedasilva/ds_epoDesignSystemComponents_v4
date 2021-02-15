@@ -6,7 +6,7 @@ import { NestedMenus } from 'baseui/menu';
 
 
 export default {
-	title: 'List',
+	title: 'toMigrate/List',
 };
 
 const SSR = 'Rendered ->';

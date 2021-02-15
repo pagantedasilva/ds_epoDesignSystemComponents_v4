@@ -1,9 +1,9 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { Button } from '../../Button'
 import MemoPanel, { DocPanel as Panel, IPropTypes } from './PanelDoc'
 
 export default {
-    title: 'Components/Information/Panel',
+    title: 'Information/Panel',
     component: Panel,
     /* argTypes: {
         value:      { table: { category: 'Progress control' } },
@@ -36,23 +36,36 @@ export const Info = ({...args }: IPropTypes) => (
 )
 
 export const CustomPanel = ({...args }: IPropTypes) => (
-    
+    <Panel
+        {...args}
+        title={"Here the title"}
+    >
+        Panel content
+    </Panel>
+)
+
+export const Variants = (args: IPropTypes) => {
+    const [value, setValue] = useState(false);
+
+    return (
         <Panel
             {...args}
-            title={(<div style={{ display: "flex", justifyContent: "space-between", width: "100%" }}>
-                        <p className="m-0">asdf</p>
-                        <Button onClick={(e: any) => {
-                            e.stopPropagation();
-                            alert("button on header")}}>
-                            qwert
-                        </Button>
+            onChange={(e: any) => setValue(e.expanded)}
+            title={(<div style={{ display: "flex", justifyContent: "space-between", alignItems: 'center', width: "100%" }}>
+                        <div>Here the title</div>
+                        <div style={{display: "flex", justifyContent: "justify-content", alignItems: 'center'}}>
+                            <p className="m-0" style={{color: "black"}}>{ value ? "" : "Some sumary "}</p>
+                            <Button theme="secondary" className="ml-s" onClick={(e: any) => {
+                                e.stopPropagation();}}>
+                                action
+                            </Button>
+                        </div>
                     </div>)}
         >
             Panel content
         </Panel>
-)
-
-
+    )
+}
 
 
 

@@ -4,7 +4,7 @@ import { Button } from '../../Button';
 import { Link } from '../../Link';
 
 export default {
-	title: 'Components/Overlays/Tooltip',
+	title: 'Overlays/Tooltip',
 	component: Tooltip,
 	parameters: {
 		docs: {

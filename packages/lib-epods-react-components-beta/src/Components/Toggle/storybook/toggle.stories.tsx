@@ -2,7 +2,7 @@ import React from 'react';
 import { ToggleDoc as Toggle, IPropTypes } from './ToggleDoc';
 
 export default {
-	title: 'Components/Form/Toggle',
+	title: 'Form/Toggle',
 	component: Toggle,
 	parameters: {
 		docs: {

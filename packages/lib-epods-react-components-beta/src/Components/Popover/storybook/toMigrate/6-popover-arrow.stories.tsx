@@ -7,7 +7,7 @@ import { Button } from '../../../Button';
 import { PLACEMENT } from 'baseui/popover';
 
 export default {
-	title: 'Popover',
+	title: 'toMigrate/Popover',
 	component: Popover,
 };
 
@@ -64,7 +64,7 @@ Status: Published"
 	);
 };
 
-storiesOf('Experimental/Popover', module)
+storiesOf('ToMigrate/Experimental/Popover', module)
 	.addParameters({
 		info: { disable: false, propTables: [Popover], inline: false },
 	})

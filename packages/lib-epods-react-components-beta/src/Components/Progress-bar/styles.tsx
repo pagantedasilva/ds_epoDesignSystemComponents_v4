@@ -65,7 +65,11 @@ export const barProgressLargeStyle = (props: any, $theme: any) => {
 			...$theme.typography.fontBaseP,
 			position: 'absolute',
 			content: props > 5 ? `"${props}%"` : '',
-			right: '9px',
+			right: '9px',			
+			lineHeight: '22px',
+			[$theme.mediaQuery.large]: {
+				lineHeight: '24px',
+			}
 		},
 	};
 };

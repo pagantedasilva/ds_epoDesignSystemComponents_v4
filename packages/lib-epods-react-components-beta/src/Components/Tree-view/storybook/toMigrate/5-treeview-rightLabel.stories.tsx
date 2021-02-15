@@ -4,7 +4,7 @@ import { Tag as EpoTag } from '../../../Tag';
 import { TreeView } from '../../';
 
 export default {
-	title: 'TreeView',
+	title: 'toMigrate/TreeView',
 	component: TreeView,
 };
 
@@ -61,7 +61,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView', module).add('TreeView Right Label', () => (
+storiesOf('ToMigrate/Navigation/TreeView', module).add('TreeView Right Label', () => (
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} indentGuides />
 		</div>

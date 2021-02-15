@@ -3,10 +3,10 @@ import { storiesOf } from '@storybook/react';
 import { Notification } from '../..';
 
 export default {
-	title: 'Notification',
+	title: 'toMigrate/Notification',
 };
 
-storiesOf('Overlays/Notification', module).add('Notification autohide', () => (
+storiesOf('ToMigrate/Overlays/Notification', module).add('Notification autohide', () => (
 	<>
 		<Notification
 			text={'Here is a clear explanation of the message props: autohide'}

@@ -2,7 +2,7 @@ import React from 'react'
 import MemoProgressBar, { DocProgressBar as ProgressBar, IPropTypes } from './ProgressBarDoc'
 
 export default {
-    title: 'Components/Information/ProgressBar',
+    title: 'Information/ProgressBar',
     component: ProgressBar,
     argTypes: {
         value:      { table: { category: 'Progress control' } },
@@ -21,10 +21,10 @@ export default {
     parameters: {
         docs: {
             source: {
-                type: 'code' // It shows all code of story not only the button definition
+               type: 'code' // It shows all code of story not only the button definition
             },
             description: {
-                component: 'ProgressBars provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.'
+                component: 'Indicates a wait time for actions - either within an experience flow or loading data.'
             }
         }
     }
@@ -34,9 +34,38 @@ export const Info = ({...args }: IPropTypes) => (
     <ProgressBar {...args} />
 )
 
+export const Basic = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        value={20}
+    />
+)
+
+export const WithLabel = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        value={20}
+        showLabel={true}
+
+    />
+)
+
 export const CustomLabel = ({...args }: IPropTypes) => (
     <ProgressBar
         {...args}
+        value={20}
+        showLabel={true}
+        getProgressLabel={(currentValue: any, successValue: any) => {
+            return (<>{currentValue}mb out of {successValue}mb downloaded</>)
+        }}
+
+    />
+)
+
+export const CustomLayoutLabel = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        value={20}
         showLabel
         getProgressLabel={(currentValue: any, successValue: any) => {
             return (
@@ -49,6 +78,13 @@ export const CustomLabel = ({...args }: IPropTypes) => (
     />
 )
 
+export const WithIndicator = ({...args }: IPropTypes) => (
+    <ProgressBar
+        {...args}
+        value={20}
+        size="large"
+    />
+)
 
 
 

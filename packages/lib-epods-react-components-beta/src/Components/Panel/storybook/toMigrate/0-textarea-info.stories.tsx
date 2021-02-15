@@ -1,25 +1,15 @@
 import * as React from 'react';
 import { storiesOf } from '@storybook/react';
-import { DocPanel } from '../../doc';
 
 
 import { Panel } from '../..';
 
 export default {
-	title: 'Panel',
+	title: 'toMigrate/Panel',
 	component: Panel,
 };
 
-storiesOf('Information/Panel', module)
-	.addParameters({
-		info: {
-			disable: false,
-			propTables: [DocPanel],
-			components: { panel: Panel },
-			inline: true,
-			source: true,
-		},
-	})
+storiesOf('ToMigrate/Information/Panel', module)
 	.add('Panel', () => (
 		<>
 			<Panel

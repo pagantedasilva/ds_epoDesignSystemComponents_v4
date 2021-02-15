@@ -7,7 +7,7 @@ import { Button } from '../../../Button';
 
 
 export default {
-	title: 'Popover',
+	title: 'toMigrate/Popover',
 	component: Popover,
 };
 
@@ -54,7 +54,7 @@ const PopoverDemo = (props: any) => {
 	);
 };
 
-storiesOf('Experimental/Popover', module)
+storiesOf('ToMigrate/Experimental/Popover', module)
 	.addParameters({
 		info: { disable: false, propTables: [Popover], inline: false },
 	})

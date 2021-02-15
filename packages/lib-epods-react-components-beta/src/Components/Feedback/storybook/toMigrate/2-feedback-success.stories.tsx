@@ -6,10 +6,10 @@ import { DocFeedback } from '../../doc';
 
 
 export default {
-	title: 'Feedback',
+	title: 'toMigrate/Feedback',
 };
 
-storiesOf('Overlays/Feedback', module)
+storiesOf('ToMigrate/Overlays/Feedback', module)
 	.addParameters({
 		info: {
 			disable: false,

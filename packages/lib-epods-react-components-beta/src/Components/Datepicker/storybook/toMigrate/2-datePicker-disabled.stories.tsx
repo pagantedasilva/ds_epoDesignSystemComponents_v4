@@ -4,10 +4,10 @@ import { Datepicker } from '../../';
 import { FormControl } from '../../../Form-control';
 
 export default {
-	title: 'DatePicker',
+	title: 'toMigrate/DatePicker',
 };
 
-storiesOf('Form/DatePicker', module).add('Date Picker status', () => (
+storiesOf('ToMigrate/Form/DatePicker', module).add('Date Picker status', () => (
 	<>
 	<FormControl label={'label'} caption={() => 'caption'}>
 		<Datepicker positive></Datepicker>

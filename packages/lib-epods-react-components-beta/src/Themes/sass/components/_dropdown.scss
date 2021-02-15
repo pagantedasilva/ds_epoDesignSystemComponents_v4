@@ -3,10 +3,13 @@
 		/***/
 		/* Dropdown */
 		/* ------------------------- */
-		--epods--padding-topBottom-dropdown: 3px;
-		--epods--padding-left-dropdown: 8px;
-		--epods--height-dropdown: 30px;
-    
+    --epods--padding-topBottom-dropdown: 3px;
+    --epods--padding-left-dropdown: 8px;
+    --epods--height-dropdown: 30px; // unused?
+
+    --epods--input-size-default-dropdown: 28px;
+    --epods--input-size-small-dropdown: 22px;
+    --epods--input-size-large-dropdown: 36px;
 
     /* Shapes */
     --epods--dropdrown_text-size: 16px;

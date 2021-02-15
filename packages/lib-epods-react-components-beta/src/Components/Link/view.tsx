@@ -9,11 +9,12 @@ import {
 	linkDisabled,
 } from './styles';
 import { StyledLink } from 'baseui/link';
-import { BaseProvider, useStyletron } from 'baseui';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { useStyletron } from 'baseui';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
 import { StyleObject } from 'styletron-react';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { Root } from 'baseui/toast';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -25,7 +26,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType ) => {
 	const { allowed, displayMode, collapsed, htmlFor, iconAfter, iconBefore, ...rest } = props;
-	const [css] = useStyletron();
+	const [css, theme]: any = useStyletron();
 
 	return (
 		<StyledLink
@@ -37,13 +38,19 @@ export const View = (props: EpoType ) => {
 			className={
 				htmlFor === 'sideBar' ? css(linkSideBarStyle(collapsed as boolean) as StyleObject) : css(linkBaseStyles)
 			}
+			overrides={{
+				Root: {
+					props: {
+						'data-epo': 'epo-link'
+					}
+				}
+			}}
 			{...rest}
 		>
 			{/* //REVIEW: disabled state in links is not recommended */}
 			<span
 				aria-disabled={props.disabled}
-				className={`${css(LinkLabelContructor(props))} ${props.disabled ? css(linkDisabled(Theme)) : ''
-					}`}
+				className={`${css(LinkLabelContructor(props))} ${props.disabled ? css(linkDisabled(Theme)) : ''} ${props.iconBefore ? css({verticalAlign: 'sub'}) : ''}`}
 			>
 				<LinkLabel>
 					{props.iconBefore && (

@@ -1,33 +1,17 @@
 import React from 'react';
 import ChildrenUtils from 'react-children-utilities';
 import { Button as ButtonWC } from 'baseui/button';
-import { buttonIconKinds, ButtonText, ButtonChildrenStyles } from './styles';
-import { Icon } from '../Icon';
+import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
-import { useStyletron } from 'baseui';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
-	const isHover = null; // TODO: redo icons
 	const { ...newProps } = { ...props, kind: props.theme };
-	const { kind, shape, size, iconAfter, iconBefore, ...rest } = { ...props };
+	const { shape, size, iconAfter, iconBefore, ...rest } = { ...props };
 	const childrenText = ChildrenUtils.onlyText(props.children);
-	const dataProps: any = { ...props };
-	const dataAria: any = { ...props };
-	const [css, theme] = useStyletron();
-
-	Object.keys(dataProps).map(function(key, _index) {
-		if (!key.startsWith('data-')) {
-			delete dataProps[key];
-		}
-	});
-
-	Object.keys(dataAria).map(function(key, _index) {
-		if (!key.startsWith('aria-')) {
-			delete dataAria[key];
-		}
-	});
+	const HTMLAttrs = getHTMLAttributes(props)
 
 	const ariaChecked = props.isSelected
 		? props.role === 'radio' || props.role === 'checkbox'
@@ -40,43 +24,17 @@ export const View = (props: EpoType) => {
 	return (
 		<ButtonWC
 			{...rest}
-			overrides={overrides(props, newProps, dataProps, dataAria, childrenText, ariaChecked) as any}
+			startEnhancer={props.iconBefore 
+				? <MIcon icon={props.iconBefore} size="18px" title={props.iconBefore} />
+				: props.startEnhancer
+			}
+			endEnhancer={props.iconAfter 
+				? <MIcon icon={props.iconAfter} size="18px" title={props.iconBefore} />
+				: props.startEnhancer
+			}
+			overrides={overrides(props, newProps, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, childrenText, ariaChecked) as any}
 		>
-			{props.iconBefore !== undefined && (
-				<Icon
-					color={buttonIconKinds(theme, newProps, isHover, props.navigationStyle)}
-					icon={props.iconBefore}
-					for={'clear'}
-					size="18px"
-				/>
-			)}
-			{props.label && ( //TODO: review toolbar label styles
-				<label
-					style={{
-						position: 'absolute',
-						top:
-							'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) + 10px)',
-						width: '100%',
-						color: '#404955',
-						fontFamily: 'var(--epods--font-secondary)',
-						fontSize: 'var(--epods--font-size-h6)', //font-size toolbar label
-						lineHeight: 'var(--epods--line-height-h6)',
-						maxHeight: '35px',
-						overflow: 'hidden',
-					}}
-				>
-					{props.label}
-				</label>
-			)}
-			{props.children && <div className={css(ButtonChildrenStyles(props))}>{props.children}</div>}
-			{props.iconAfter && (
-				<Icon
-					color={buttonIconKinds(theme, newProps, isHover, props.navigationStyle)}
-					icon={props.iconAfter}
-					for={'clear'}
-					size="18px"
-				/>
-			)}
+			{props.children} {props.text}
 		</ButtonWC>
 	);
 };

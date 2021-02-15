@@ -1,6 +1,22 @@
 import { StandardEngine } from 'styletron-react';
 import { ButtonProps } from 'baseui/button';
-import { baseCustomProps, SpacingProp } from '../../Utilities/types/SharedProps';
+import { baseCustomProps } from '../../Utilities/types/SharedProps';
+import { ReactNode } from 'react';
+
+// \node_modules\@types\react\index.d.ts
+interface ButtonHTMLAttributes {
+	autoFocus?: boolean;
+	disabled?: boolean;
+	form?: string;
+	formAction?: string;
+	formEncType?: string;
+	formMethod?: string;
+	formNoValidate?: boolean;
+	formTarget?: string;
+	name?: string;
+	type?: 'submit' | 'reset' | 'button';
+	value?: string | ReadonlyArray<string> | number;
+}
 
 export const SIZE = {
 	default: 'default',
@@ -24,7 +40,6 @@ export interface ISharedOwnProps {
 	href?: string;
 	target?: string;
 	children?: React.ReactNode;
-	kind?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
 	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => any;
 	size?: 'compact' | 'default' | 'large';
 	type?: 'submit' | 'reset' | 'button';
@@ -32,11 +47,15 @@ export interface ISharedOwnProps {
 	for?: 'buttongroups';
 	navigationStyle?: boolean;
 	role?: string;
+	className?: string;
+	tabIndex?: string;
+	startEnhancer?: ReactNode;
+	endEnhancer?: ReactNode;
 }
 
 type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & SpacingProp & baseCustomProps;  // & ISharedExternalProps;
+type ISharedProps =  ISharedOwnProps & baseCustomProps & ButtonHTMLAttributes; //ISharedExternalProps
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

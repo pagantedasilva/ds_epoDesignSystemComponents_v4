@@ -5,9 +5,9 @@ import SliderExample from './SliderExample';
 
 
 export default {
-	title: 'Slider',
+	title: 'toMigrate/Slider',
 };
-storiesOf('Form/Slider', module)
+storiesOf('ToMigrate/Form/Slider', module)
 	.addParameters({
 		info: {
 			disable: false,

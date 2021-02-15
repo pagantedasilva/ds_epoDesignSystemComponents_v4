@@ -3,7 +3,7 @@ import { FileUpload } from '../../';
 import { storiesOf } from '@storybook/react';
 
 export default {
-	title: 'FileUpload',
+	title: 'toMigrate/FileUpload',
 	component: FileUpload,
 };
 
@@ -18,7 +18,7 @@ const invoiceUploadHandler = ({files}) => {
     };
     fileReader.readAsDataURL(file);
 };
-storiesOf('Information/FileUpload', module)
+storiesOf('ToMigrate/Information/FileUpload', module)
 	.addParameters({
 		info: { disable: true, propTables: [FileUpload], inline: false },
 	})

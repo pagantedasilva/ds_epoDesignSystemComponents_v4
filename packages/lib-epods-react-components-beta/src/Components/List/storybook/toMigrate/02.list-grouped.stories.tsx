@@ -5,7 +5,7 @@ import { List as EpoList } from '../../';
 
 
 export default {
-	title: 'List',
+	title: 'toMigrate/List',
 };
 
 const ITEMS = {

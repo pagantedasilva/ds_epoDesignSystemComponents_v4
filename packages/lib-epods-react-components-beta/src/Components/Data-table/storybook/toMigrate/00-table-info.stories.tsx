@@ -4,7 +4,7 @@ import { DataTable, Column } from '../..';
 import { State, Store } from '@sambego/storybook-state';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -16,7 +16,7 @@ const data = [
 	{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
 ];
 
-storiesOf('Doc|Information', module)
+storiesOf('ToMigrate/Doc|Information', module)
 	.addParameters({
 		info: {
 			disable: false,

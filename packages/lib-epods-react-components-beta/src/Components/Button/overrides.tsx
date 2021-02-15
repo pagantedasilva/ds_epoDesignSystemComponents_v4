@@ -1,3 +1,5 @@
+import React from 'react';
+import { MIcon } from '../Icon';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 
 export const overrides = (
@@ -27,12 +29,30 @@ export const overrides = (
 				ref: props.HtmlRef,
 				role: props.role,
 				type: props.type,
-				className: props.spacing,
+				className: props.className,
 				tabIndex: props.tabIndex,
 				...dataProps,
 				...dataAria,
 				...ariaChecked,
+				autoFocus: props.autoFocus,
+				form: props.form,
+				formAction: props.formAction,
+				formEncType: props.formEncType,
+				formMethod: props.formMethod,
+				formNoValidate: props.formNoValidate,
+				formTarget: props.formTarget,
+				value: props.value,
 			},
+		},
+		StartEnhancer: {
+			style: () => {
+				return !props.iconAfter && !props.children && !props.text ? {marginRight: "0"} : {marginRight: 'var(--epods--textIcon-space-button)'}
+			}
+		},
+		EndEnhancer: {
+			style: () => {
+				return !props.iconBefore && !props.children && !props.text ? {marginLeft: "0"} : {marginLeft: 'var(--epods--textIcon-space-button)'}
+			}
 		},
 		LoadingSpinner: {
 			style: () => {

@@ -3,7 +3,7 @@ import { storiesOf } from '@storybook/react';
 import { TreeView } from '../../';
 
 export default {
-	title: 'TreeView',
+	title: 'toMigrate/TreeView',
 	component: TreeView,
 };
 
@@ -39,7 +39,7 @@ const data = [
 	},
 ];
 
-storiesOf('Navigation/TreeView', module).add('TreeView Indent Guides', () => (
+storiesOf('ToMigrate/Navigation/TreeView', module).add('TreeView Indent Guides', () => (
 		<div style={{ maxWidth: '400px' }}>
 			<TreeView initialData={data} indentGuides />
 		</div>

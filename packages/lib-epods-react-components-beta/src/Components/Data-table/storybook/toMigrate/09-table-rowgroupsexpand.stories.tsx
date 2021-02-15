@@ -7,7 +7,7 @@ import { State, Store } from '@sambego/storybook-state';
 import { MultiSelect } from 'primereact/multiselect';
 
 export default {
-	title: 'DataTable',
+	title: 'toMigrate/DataTable',
 	component: DataTable,
 };
 
@@ -117,7 +117,7 @@ const data = [
 
 // globalFilter={globalFilter}
 
-storiesOf('Information/DataTable', module).add('DataTable Expandable Row Groups', () => (
+storiesOf('ToMigrate/Information/DataTable', module).add('DataTable Expandable Row Groups', () => (
 	<>
 		<>
 			<DataTableHideDemo value={data}></DataTableHideDemo>

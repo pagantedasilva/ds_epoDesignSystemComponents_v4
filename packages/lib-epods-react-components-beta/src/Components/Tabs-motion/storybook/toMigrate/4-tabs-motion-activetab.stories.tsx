@@ -6,11 +6,11 @@ import { Tabs } from '../../index';
 import { Tab } from '../../../Tab-motion';
 
 export const tabsMotionActiveTabStory = {
-	title: 'Tabs Motion',
+	title: 'toMigrate/Tabs Motion',
 	component: Tabs,
 };
 
-storiesOf('Navigation/Tabs Motion', module).add('Tabs Motion default active tab', () => (
+storiesOf('ToMigrate/Navigation/Tabs Motion', module).add('Tabs Motion default active tab', () => (
 	<>
 		<Tabs initTab={2}>
 			<Tab title="First">Content 1</Tab>

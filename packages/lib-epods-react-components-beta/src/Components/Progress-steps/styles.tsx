@@ -20,11 +20,11 @@ export const stepTitleStyle = {
 	height: 'var(--epods--line-height-h2)',
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--font-size-h4)',
-	// fontWeight: 'var(--epods--property-normal)',
-	fontStretch: 'var(--epods--property-normal)',
-	fontStyle: 'var(--epods--property-normal)',
+	// fontWeight: 'normal',
+	fontStretch: 'normal',
+	fontStyle: 'normal',
 	lineHeight: 'var(--epods--line-height-progress-steps)',
-	letterSpacing: 'var(--epods--property-normal)',
+	letterSpacing: 'normal',
 	color: 'var(--epods--color-progress-steps)',
 };
 
@@ -33,10 +33,10 @@ export const stepCurrentStyle = {
 	// fontWeight: 'var(--epods--font-width-progress-steps)',
 	height: 'var(--epods--line-height-h2)',
 	fontSize: 'var(--epods--font-size-h4)',
-	fontStretch: 'var(--epods--property-normal)',
-	fontStyle: 'var(--epods--property-normal)',
+	fontStretch: 'normal',
+	fontStyle: 'normal',
 	lineHeight: 'var(--epods--line-height-progress-steps)',
-	letterSpacing: 'var(--epods--property-normal)',
+	letterSpacing: 'normal',
 	color: 'var(--epods--color-progress-steps)',
 };
 
@@ -45,11 +45,11 @@ export const stepInnerStyle = {
 	height: 'var(--epods--font-size-h4)',
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--font-size-h6)',
-	fontWeight: 'var(--epods--property-normal)',
-	fontStretch: 'var(--epods--property-normal)',
-	fontStyle: 'var(--epods--property-normal)',
-	lineHeight: 'var(--epods--property-normal)',
-	letterSpacing: 'var(--epods--property-normal)',
+	fontWeight: 'normal',
+	fontStretch: 'normal',
+	fontStyle: 'normal',
+	lineHeight: 'normal',
+	letterSpacing: 'normal',
 	color: 'var(--epods--color-inner-progress-steps)',
 };
 

@@ -1,290 +1,90 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Select } from 'baseui/select';
-import { ThemeProvider } from 'baseui';
+import { ThemeProvider, useStyletron } from 'baseui';
 import { LocaleProvider } from 'baseui';
 
 import { IDummyProps } from './types';
 import { Theme } from '../../Themes/index';
 import {
 	dropdownStatusStyle,
-	dropdownFontStyles,
-	dropdownSpacingStyle,
-	dropdownSizeStyles,
-	dropdownPaddingStyles,
-	dossierInputSearchIconContainerStyles,
-	dropdownPaddingComboStyles,
-	dropdownInputBadge,
-	dropdownOptionStyle,
+	valueContainerPaddingStyles,
+	valueContainerInputBadge,
+	optionContentStyle,
+	zeroPaddingStyle,
+	closeIconStyle,
+	inputSizesStyle,
+	inputPresetMultiStyle,
+	rootStyle,
+	clearIconStyle,
+	popOverBodyStyle,
+	multiSumaryDropdown,
+	tagOverrideDropdown,
 } from './styles';
-import { Icon } from '../Icon';
+import { Icon, MIcon } from '../Icon';
 import { localeDropdown } from './i18n';
-import { tagOverrideDropdown, multiSumaryDropdown } from './overrides';
 import { StyleObject } from 'styletron-react';
+import { presets } from './presets';
+import { overrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { NONAME } from 'dns';
 
 export const View = (props: IDummyProps ) => {
 	const { error, backspaceRemoves = false, icon = 'search', iconButton, labelKey = 'label', valueKey = 'id', positive = false } = props;
+	const [css, theme] = useStyletron();
+	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
+	const HTMLAttrs = getHTMLAttributes(props)
+	
+	const elementBefore = (props: any, option: any, item: any, css: any) => {
+		if (props.itemBefore)  {
+			if (props.preset == "multi") {
+				return item == "selected" 
+				 ? presets(css, option).multi.itemBefore.selected
+				 : presets(css, option).multi.itemBefore.default
+			}
+			return item == "selected" 
+				? props.itemBefore.selected
+				: props.itemBefore.default
+		}
+	}
 
 	const getLabel = ({ option }: any) => {
-		if (props.value && props.value.find((element: any) => element.id == option.id)) {
-			return (
-				<React.Fragment>
-					<div style={{ display: 'flex', alignItems: 'center' }}>
-						<span>{props.itemBefore && props.itemBefore !== true && props.itemBefore.selected}</span>
-						<span>{option.before}</span>
-						<span style={{ flex: '1 1 auto' }}>{option.label}</span>
-						<span>{option.after}</span>
-					</div>
-				</React.Fragment>
-			);
-		} else {
-			return (
-				<React.Fragment>
-					<div style={{ display: 'flex', alignItems: 'center', border: '1px solid red !important' }}>
-						<span>{props.itemBefore && props.itemBefore !== true && props.itemBefore.default}</span>
-						<span>{option.before}</span>
-						<span style={{ flex: '1 1 auto' }}>{option.label}</span>
-						<span>{option.after}</span>
-					</div>
-				</React.Fragment>
-			);
-		}
+		const itemBefore = (props.value && props.value.find((element: any) => element.id == option.id))
+		? <span>{elementBefore(props, option, "selected", css)}</span>
+		: <span>{elementBefore(props, option, "default", css)}</span>
+		
+		return (
+			<React.Fragment>
+				<div style={{ display: 'flex', alignItems: 'center' }}>
+					{itemBefore}
+					<span>{option.before}</span>
+					<span style={{ flex: '1 1 auto' }}>{option.label}</span>
+					<span>{option.after}</span>
+				</div>
+			</React.Fragment>
+		);
 	};
-
-	const dataProps: any = { ...props };
-	const dataAria: any = { ...props };
-	Object.keys(dataProps).map(function(key, _index) {
-		if (!key.startsWith('data-')) {
-			delete dataProps[key];
-		}
-	});
-	Object.keys(dataAria).map(function(key, _index) {
-		if (!key.startsWith('aria-')) {
-			delete dataAria[key];
-		}
-	});
 
 	return (
 			<LocaleProvider locale={localeDropdown(props)}>
-				<div style={{ display: 'flex' }} className={props.spacing}>
+				<div style={{ display: 'flex' }} className={props.className}>
 					<Select
 						{...props}
 						error={error}
 						onBlurResetsInput={false}
 						backspaceRemoves={backspaceRemoves}
-						getOptionLabel={(props.itemBefore || props.itemAfter) && getLabel}
+						getOptionLabel={getLabel}
 						labelKey={labelKey}
 						valueKey={valueKey}
-						overrides={{
-							ControlContainer: {
-								style: ({ $isFocused, $error, $multi, $theme, $disabled, }) => {
-									return {
-										...dropdownStatusStyle($error, positive, $isFocused, $disabled,),
-										...dropdownSizeStyles($multi, $theme),
-										margin: '0px',
-									};
-								},
-								props: {
-									'data-epo': 'epo-dropdown',
-								},
-							},
-							SearchIcon: {
-								component: () => (
-									<Icon
-										icon={iconButton || icon}
-										for="buttonBefore"
-										color={iconButton ? 'var(--epods--color-white)' : 'var(--epods--color-black)'}
-									/>
-								),
-							},
-							SearchIconContainer: {
-								style: () => {
-									return iconButton ? { ...dossierInputSearchIconContainerStyles() } : {};
-								},
-							},
-							Placeholder: {
-								style: ({ $theme }) => {
-									return {
-										...dropdownFontStyles($theme),
-										position: props.multi ? 'unset' : 'absolute',
-									};
-								},
-							},
-							ValueContainer: {
-								style: ({ $theme, $multi }) => {
-									return {
-										...dropdownFontStyles($theme),
-										...dropdownPaddingStyles($theme, props, $multi),
-										...dropdownPaddingComboStyles($theme, props),
-										...dropdownInputBadge(props),
-										...{ alignContent: 'center', position: 'relative' },
-										cursor: props.multi && props.searchable ? 'pointer' : undefined,
-									} as StyleObject;
-								},
-							},
-							SelectArrow: {
-								component: () => (
-									<span style={{ display: 'block', height: '20px' }}>
-										<Icon icon="keyboard_arrow_down" color="#404955" size="22px" />
-									</span>
-								),
-							},
-							Root: {
-								style: ({ $theme }) => {
-									return {
-										...{ display: 'inline-block' },
-										...dropdownSpacingStyle(),
-										...dropdownFontStyles($theme),
-									};
-								},
-							},
-							OptionContent: {
-								style: ({ $selected, $isHighlighted, $theme }) => {
-									return {
-										...dropdownOptionStyle($theme, $selected, $isHighlighted, props),
-										fontWeight: 'normal',
-										fontFamily: 'var(--epods--font-secondary)',
-										fontSize: $theme.dropdown.dropdownTextSize,
-										lineHeight: $theme.dropdown.dropdownTextHeight,
-										marginTop: '0px',
-										marginBottom: '4px',
-										marginRight: '4px',
-										marginLeft: '4px',
-										':hover': {
-											backgroundColor: $selected
-												? props.multi
-													? 'var(--epods--color-white)'
-													: 'var(--epods--color-blue-50)'
-												: 'var(--epods--color-white)',
-										},
-									};
-								},
-							},
-							DropdownListItem: {
-								style: () => {
-									return {
-										paddingTop: '0px',
-										paddingBottom: '0px',
-										paddingRight: '0px',
-										paddingLeft: '0px',
-									};
-								},
-							},
-							Dropdown: {
-								style: () => {
-									return {
-										boxShadow: 'none',
-										':focus': {
-											outline: '0',
-										},
-									};
-								},
-							},
-							DropdownContainer: {
-								style: () => {
-									return {
-										boxShadow: 'none',
-									};
-								},
-								props: {
-									'data-epo': 'epo-dropdown',
-								},
-							},
-							ClearIcon: {
-								style: () => {
-									return {
-										position: 'relative',
-										zIndex: 2,
-										paddingRight: '18px', // Trick to hide the original icon
-									};
-								},
-								props: {
-									tabIndex: 0,
-								},
-							},
-							IconsContainer: {
-								style: () => {
-									return {
-										':before': {
-											content:
-												props.clearable && props.value && props.value?.length > 0
-													? "'close' !important"
-													: '',
-											fontFamily: 'Material Icons',
-											display: 'block',
-											position: 'absolute',
-											zIndex: 1,
-											color: '#5E7C8F',
-											fontSize: '18px',
-										},
-									};
-								},
-							},
-							Popover: {
-								style: () => {
-									return {
-										// border: '2px dashed red',
-									};
-								},
-								props: {
-									overrides: {
-										Body: {
-											style: () => {
-												return {
-													zIndex: 99,
-												};
-											},
-										},
-									},
-								},
-							},
-							LoadingIndicator: {
-								style: () => {
-									return {};
-								},
-							},
-							Input: {
-								style: ({ $theme }) => {
-									return {
-										...dropdownFontStyles($theme),
-									};
-								},
-								props: {
-									...dataProps,
-									...dataAria,
-									name: props.name,
-									readonly: props.multi && props.searchable ? true : undefined,
-									tabIndex: props.tabIndex || 0,
-								},
-							},
-							InputContainer: {
-								...multiSumaryDropdown(props),
-								style: () => {
-									return {};
-								},
-								...{
-									props: props.searchable
-										? {}
-										: {
-												...dataProps,
-												...dataAria,
-												name: props.name,
-												// TODO check :: readonly: props.multi && props.searchable ? true : undefined,
-												tabIndex: props.tabIndex || 0,
-										  },
-								},
-							},
-							SingleValue: {
-								style: ({ $theme }) => {
-									return {
-										...{ height: 'auto' },
-										...dropdownFontStyles($theme),
-									};
-								},
-							},
-							MultiValue: {
-								...tagOverrideDropdown(props),
-							},
+						disabled={props.disabled || props.readonly}
+						onOpen={() => {
+							setIsExpanded(true);
+							props.onOpen && props.onOpen()
 						}}
+						onClose={() => {
+							setIsExpanded(false);
+							props.onClose && props.onClose()
+						}}
+						overrides={overrides(props, isExpanded, positive, icon, css) as any}
 					/>
 				</div>
 			</LocaleProvider>

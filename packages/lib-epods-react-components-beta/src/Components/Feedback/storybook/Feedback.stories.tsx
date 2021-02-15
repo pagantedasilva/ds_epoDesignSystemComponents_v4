@@ -5,7 +5,7 @@ import '@epo/css-framework-alpha/lib/index.min.css'
 
 
 export default {
-    title: 'Components/Overlays/Feedback',
+    title: 'Overlays/Feedback',
     component: Feedback,
     argTypes: {
         kind:  { table: { category: 'Theming and layout' } },

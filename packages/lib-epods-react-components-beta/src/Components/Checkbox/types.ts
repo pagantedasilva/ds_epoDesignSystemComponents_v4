@@ -7,18 +7,16 @@ export interface ISmartState {}
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
-	literalType?: string;
+	//literalType?: string;
 	disabled?: boolean;
 	checked?: boolean | any; // TODO: any for any reasson of compatibility
-	onChange?: (e?: Event) => void;
 	name?: string;
-	checkmarkType?: 'default' | 'toggle' | 'toggle_round' | undefined;
-	checkmarkIcon: string;
-	checkmarkIconActive: string;
+	checkmarkIcon?: string;
+	checkmarkIconActive?: string;
 	// Added this props because of the Checkbox HOC
 	id?: string;
 	key?: number;
-	children: ReactNode;
+	children?: ReactNode;
 	description?: ReactNode;
 }
 

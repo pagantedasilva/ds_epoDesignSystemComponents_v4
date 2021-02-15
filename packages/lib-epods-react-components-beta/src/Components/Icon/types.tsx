@@ -1,7 +1,5 @@
-import { StandardEngine } from 'styletron-react';
 import { ICONS } from './svg';
 export interface IIcon {
-	engine?: StandardEngine;
 	icon: string;
 	for?: string;
 	name?: string;

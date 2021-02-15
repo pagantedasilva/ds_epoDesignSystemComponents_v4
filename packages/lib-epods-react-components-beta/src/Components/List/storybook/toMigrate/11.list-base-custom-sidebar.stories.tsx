@@ -7,12 +7,12 @@ import { ListItemLabel, MenuAdapter, ARTWORK_SIZES } from 'baseui/list';
 import { Icon } from '../../../Icon';
 
 export default {
-	title: 'List',
+	title: 'toMigrate/List',
 };
 
 const ITEMS = Array.from({ length: 10 }, () => ({
-	title: 'Jane Smith',
-	subtitle: 'Senior Engineering Manager',
+	title: 'toMigrate/Jane Smith',
+	subtitle: 'toMigrate/Senior Engineering Manager',
 	icon: <Icon icon="search"></Icon>,
 	name: 'search',
 	label: 'Dosier search',

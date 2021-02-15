@@ -1,76 +1,152 @@
-import { Badge } from '../Badge';
+import { Delete } from 'baseui/icon';
 import React from 'react';
+import { useStyletron } from 'baseui';
+import {
+	dropdownStatusStyle,
+	valueContainerPaddingStyles,
+	valueContainerInputBadge,
+	optionContentStyle,
+	zeroPaddingStyle,
+	closeIconStyle,
+	inputSizesStyle,
+	inputPresetMultiStyle,
+	rootStyle,
+	clearIconStyle,
+	popOverBodyStyle,
+	multiSumaryDropdown,
+	tagOverrideDropdown,
+} from './styles';
+import { MIcon } from '../Icon';
+import { StyleObject } from 'styletron-react';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
-export const multiSumaryDropdown = (props: any) => {
-	if (props.multi && props.searchable) {
-		return {
-			component: (_props: any) => {
-				return (
-					<div>
-						{props.textMultiSummary && props.textMultiSummary}
-						{props.badge
-							? !props.textMultiSummary && (
-									<Badge color="green">{props.value?.length ? props.value?.length : 0} </Badge>
-							  )
-							: !props.textMultiSummary && props.value?.length + ' item(s) selected  '}
-						{_props?.children}
-					</div>
-				);
+export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
+	const HTMLAttrs = getHTMLAttributes(props)
+    return {
+		Root: {
+			style: ({ $theme }: any) => {
+				return {...rootStyle()};
 			},
-		};
-	}
-	return {};
-};
-
-export const tagOverrideDropdown = (props: any) => {
-	return {
-		props: {
-			overrides: {
-				Root: {
-					style: {
-						borderBottomLeftRadius: 'var(--epods--space-inset-strech-st)',
-						borderBottomRightRadius: 'var(--epods--space-inset-strech-st)',
-						borderTopRightRadius: 'var(--epods--space-inset-strech-st)',
-						borderTopLeftRadius: 'var(--epods--space-inset-strech-st)',
-						borderWidth: '0',
-						color: 'var(--epods--color-white)',
-						backgroundColor: 'var(--epods--color-tag-default)',
-						display: props.multi && props.searchable ? 'none' : 'inherit',
-					},
-				},
-				Action: {
-					style: {
-						borderBottomLeftRadius: '0',
-						borderBottomRightRadius: 'calc(var(--epods--space-inset-strech-st) - 1px)',
-						borderTopRightRadius: 'calc(var(--epods--space-inset-strech-st) - 1px)',
-						borderTopLeftRadius: '0',
-						paddingRight: '10px',
-						color: 'var(--epods--color-white)',
-						':hover': {
-							backgroundColor: 'var(--epods--color-tag-default-hover)',
-							color: 'var(--epods--color-white)',
-						},
-						':focus': {
-							backgroundColor: 'var(--epods-color-tag-default-active)',
-						},
-					},
-				},
-				Text: {
-					style: {
-						fontFamily: 'var(--epods--font-secondary-semibold)',
-						fontSize: 'var(--epods--font-size-h6)',
-						fontWeight: 'var(--epods--font-width-progress-steps)',
-						fontStretch: 'var(--epods--property-normal)',
-						fontStyle: 'var(--epods--property-normal)',
-						lineHeight: 'var(--epods--line-height-25)',
-					},
-				},
-				ActionIcon: {
-					style: {
-						transform: 'scale(1.2)',
-					},
+		},
+		/* BORDES AND COLORS */
+		ControlContainer: {
+			style: ({ $isFocused, $error, $multi, $theme, $disabled, }: any) => {
+				return {...dropdownStatusStyle($error, positive, $isFocused, $disabled,$theme, props.readonly) as any }
+			},
+			props: {'data-epo': 'epo-dropdown'},
+		},
+		/* SPACING */
+		SingleValue: {
+			style: () => {
+				return { ...inputSizesStyle(props) }
+			}
+		},
+		Input: {
+			style: () => {
+				return { 
+					...inputPresetMultiStyle(props), 
+					...inputSizesStyle(props) }
+			},
+			props: {
+				...HTMLAttrs.dataProps,
+				...HTMLAttrs.ariaProps,
+				name: props.name,
+				readonly: props.multi && props.searchable ? true : undefined,
+				tabIndex: props.tabIndex || 0,
+			},
+		},
+		Placeholder: {
+			style: () => {
+				const display = props.preset == "multi" ? {display: "none"} : {};
+				return { 
+					...display,
+					...inputSizesStyle(props) 
+				}
+			}
+		},
+		ValueContainer: {
+			style: ({$theme}: any) => {
+				return {
+					cursor: props.preset == "multi" ? 'pointer' : undefined,
+					...valueContainerInputBadge(props) as any,
+					...valueContainerPaddingStyles($theme, props) as any, // left paddings
+				}
+			}
+		},
+		/* CHEVRON */
+		SelectArrow: {
+			component: () => (
+				<span className={css({ display: 'block', height: '20px', lineHeight: 'var(--epods--font-size-p)' })}>
+					<MIcon icon={
+						isExpanded 
+						? "keyboard_arrow_up"
+						: "keyboard_arrow_down" } 
+						color={props.disabled ? "#9E9E9E" : "#0B0C0C"} size="22px" /> {/* grey 950 */}
+				</span>
+			),
+		},
+		/* CLOSE ICON */
+		ClearIcon: {
+			style: () => {
+				return {...clearIconStyle() as any};
+			},
+			props: { tabIndex: 0 },
+		},
+		IconsContainer: {
+			style: () => {return {...closeIconStyle(props) as any};},
+		},
+		/* ICON AND SEARCH ICON */
+		SearchIcon: {
+			component: () => (									
+				<MIcon
+					icon={icon}
+					size="18px"
+					color={'#0B0C0C'}
+				/>
+			),
+		},
+		/* DROPDOWN */							
+		Popover: { 
+			props: {
+				overrides: {
+					Body: {style: () => { return {...popOverBodyStyle()}}},
 				},
 			},
 		},
-	};
-};
+		OptionContent: {
+			style: ({ $selected, $isHighlighted, $theme }: any) => {
+				return {...optionContentStyle($theme, $selected, $isHighlighted, props) as any};
+			},
+		},
+		DropdownListItem: {
+			style: () => { return {...zeroPaddingStyle()};},
+		},
+		Dropdown: {
+			style: () => { return {boxShadow: 'none', ':focus': {outline: '0'}};},
+		},
+		DropdownContainer: {
+			style: () => { return { boxShadow: 'none' }; },
+			props: { 'data-epo': 'epo-dropdown' },
+		},
+		/* TAGS OVERRIDES */
+		MultiValue: {
+			...tagOverrideDropdown(props),
+		},
+		/* CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS */
+		InputContainer: {
+			...multiSumaryDropdown(props, css),
+			...{props: props.searchable ? {}
+				: {
+					...HTMLAttrs.dataProps,
+					...HTMLAttrs.ariaProps,
+					name: props.name,
+					// TODO check :: readonly: props.multi && props.searchable ? true : undefined,
+					tabIndex: props.tabIndex || 0,
+				},
+			},
+		},
+		/* INPUT AND VALUES */
+		LoadingIndicator: { },
+		
+	}
+}

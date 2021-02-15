@@ -5,16 +5,16 @@ import { ProgressSteps, NumberedSteps } from './StepsExample';
 
 
 export default {
-	title: 'ProgressSteps',
+	title: 'toMigrate/ProgressSteps',
 };
 
-storiesOf('Navigation/ProgressSteps', module).add('Progress steps', () => (
+storiesOf('Legacy/Navigation/ProgressSteps', module).add('Progress steps', () => (
 	<>
 		<ProgressSteps />
 	</>
 ));
 
-storiesOf('Navigation/ProgressSteps', module).add('Numbered steps', () => (
+storiesOf('Legacy/Navigation/ProgressSteps', module).add('Numbered steps', () => (
 	<>
 		<NumberedSteps />
 	</>
