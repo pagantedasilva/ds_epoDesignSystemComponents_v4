@@ -155,12 +155,12 @@ export const Form = () => {
 				<div className="epo-row">
 					<div className="col-xs-8">
 						<FormControl label="Address" required>
-							<Input id="address" name="address" label="Address" required value={address} onChange={onChange}></Input>
+							<Input id="address" name="address" required value={address} onChange={onChange}></Input>
 						</FormControl>
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="City" required>
-							<Input  id="cite" name="city" label="City" required value={city} onChange={onChange}></Input>
+							<Input  id="cite" name="city" required value={city} onChange={onChange}></Input>
 						</FormControl>
 					</div>
 					<div className="col-xs-8">
@@ -231,7 +231,7 @@ export const Form = () => {
 					<div className="col-xs-8">
 						<FormControl label="How did you know from us?">
 							<RadioGroup
-								label="How did you know from us?"
+								
 								id="recommendation"
 								name="recommendation"
 								value={recommendation}
@@ -248,7 +248,6 @@ export const Form = () => {
 							<Textarea
 								id="comments"
 								name="comments"
-								style={{ width: '70%' }}
 								value={comments}
 								onChange={onChange}
 							></Textarea>

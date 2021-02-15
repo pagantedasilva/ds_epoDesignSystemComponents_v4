@@ -101,11 +101,12 @@ const ActionTemplate = (props: any) => {
 			<Button
 				iconBefore="more_vert"
 				isSelected={isExpanded}
-				theme="tertiary small"
+				theme="tertiary"
+				size="compact"
 				onClick={(e: any) => handleClick(e)}
 			></Button>
 			<Container>
-				<StatefulPopover expanded={isExpanded} allowed={true}>
+				<StatefulPopover expanded={isExpanded}>
 					<div>
 						<Checkbox checked={checkboxes[0] || false} onChange={(e: any) => handleoptions(e, 0)}>
 							Checkbox
@@ -149,17 +150,17 @@ export const Table = () => {
 			<div className="space-inset-xs epo-flex justify-content-between align-items-center">
 				<h3 className="m-0">Contacts</h3>
 				<div className="epo-flex align-items-center">
-					<ButtonGroup mode="checkbox" theme="small">
+					<ButtonGroup mode="checkbox" size="compact">
 						<Button iconBefore="filter"></Button>
 					</ButtonGroup>
 					<div className="ml-xs">
-						<Badge color="green">5</Badge>
+						<Badge theme="green">5</Badge>
 					</div>
 				</div>
 			</div>
 			<div className="space-inset-xs bg-secondary epo-flex justify-content-between align-items-center">
 				<span className="ml-xs">Showing 60 results</span>
-				<ButtonGroup mode="checkbox" theme="small">
+				<ButtonGroup mode="checkbox" size="compact">
 					<Button iconBefore="settings"></Button>
 				</ButtonGroup>
 			</div>
