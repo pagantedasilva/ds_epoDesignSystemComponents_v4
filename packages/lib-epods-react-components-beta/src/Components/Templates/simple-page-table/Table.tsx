@@ -99,11 +99,12 @@ const ActionTemplate = (props: any) => {
 			<Button
 				iconBefore="more_vert"
 				isSelected={isExpanded}
-				theme="tertiary small"
+				theme="tertiary"
+				size="compact"
 				onClick={(e: any) => handleClick(e)}
 			></Button>
 			<Container>
-				<StatefulPopover expanded={isExpanded} allowed={true}>
+				<StatefulPopover expanded={isExpanded}>
 					<div>
 						<Checkbox checked={checkboxes[0] || false} onChange={(e: any) => handleoptions(e, 0)}>
 							Checkbox
@@ -147,7 +148,7 @@ export const Table = () => {
 				<h2>List of items</h2>
 			</div>
 			<div>
-				<Button iconBefore="edit" theme="small"></Button>
+				<Button iconBefore="edit" size="compact"></Button>
 			</div>
 		</div>
 	);
@@ -170,7 +171,7 @@ export const Table = () => {
 					style={{ textAlign: 'center', width: '8em' }}
 					header={
 						<div style={{ display: 'inline-block' }}>
-							<Button iconBefore="settings" theme="bluebrand small"></Button>
+							<Button iconBefore="settings" theme="bluebrand" size="compact"></Button>
 						</div>
 					}
 				/>
