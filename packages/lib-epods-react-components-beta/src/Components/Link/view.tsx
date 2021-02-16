@@ -1,5 +1,5 @@
 import React from 'react';
-import { LinkLabel, iconStyles } from './styles';
+import { LinkLabel, iconStyles, iconBeforeStyles, iconAfterStyles } from './styles';
 import { StyledLink } from 'baseui/link';
 import { useStyletron } from 'baseui';
 import { IDummyProps } from './types';
@@ -28,14 +28,14 @@ export const View = (props: IDummyProps) => {
 			<LinkLabel collapsed={collapsed} disabled={props.disabled} isSidebar={(htmlFor === 'sideBar')}>
 				{props.iconBefore && (
 					<MIcon icon={props.iconBefore} 
-						className={css({...{marginRight: props.label || props.children ? '5px' : '0'}, ...iconStyles(props)})} />
+						className={css({...iconBeforeStyles(props), ...iconStyles(props)})} />
 				)}
 				<span>
 					{props.label ? props.label : props.children}
 				</span>
 				{props.iconAfter && (
 					<MIcon icon={props.iconAfter} 
-						className={css({...{marginLeft: props.label || props.children ? '5px' : '0'}, ...iconStyles(props)})} />
+						className={css({...iconAfterStyles(props), ...iconStyles(props)})} />
 				)}
 			</LinkLabel>
 		</StyledLink>

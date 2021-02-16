@@ -38,6 +38,14 @@ export const iconStyles = ({ iconBefore, iconAfter }: IDummyProps) => {
 	};
 };
 
+export const iconBeforeStyles = (props: IDummyProps) => {
+	return {marginRight: props.label || props.children ? '5px' : '0'}
+}
+
+export const iconAfterStyles = (props: IDummyProps) => {
+	return {marginLeft: props.label || props.children ? '5px' : '0'}
+}
+
 
 /**
  * 

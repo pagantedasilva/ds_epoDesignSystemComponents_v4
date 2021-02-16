@@ -25,7 +25,7 @@ export default {
 
 export const Info = (args: IPropTypes) => (
     <>
-        <Link {...args} className="m-s" data-attr="manu" aira-attr="manu" tabindex="1" >Link to nowhere</Link>
+        <Link {...args} className="m-s" data-attr="test-attr" aira-attr="test-attr" tabindex="1" >Link to nowhere</Link>
     </>
 )
 
