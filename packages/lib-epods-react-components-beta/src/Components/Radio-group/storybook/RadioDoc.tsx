@@ -30,7 +30,7 @@ export interface IPropTypes {
 	 */
 	autoFocus?: boolean;
 	/**
-	 * Radios within the RadioGroup
+	 * Radios within the RadioGroup.
 	 */
 	children?: ReactNode;
 	/**
@@ -73,27 +73,27 @@ export interface IPropTypes {
 	 */
 	required?: boolean;
 	/**
-	 * Passed to the input element value attribute
+	 * Passed to the input element value attribute.
 	 */
 	value?: string;
 	/**
-	 * Array of Radio components
+	 * Array of Radio components.
 	 */
 	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
 	/**
-	 * The class atribute
+	 * The class the atribute.
 	 */
 	className?: string;
 	/**
-	 * Set if the control is required to be checked.
+	 * Set the id attribute.
 	 */
 	id?: string;
 	/**
-	 * Set if the control is required to be checked.
+	 * Set the key attribute.
 	 */
 	key?: number;
 	/**
-	 * Set if the control is required to be checked.
+	 * Set the ref attribute.
 	 */
 	ref?: any;
 }
