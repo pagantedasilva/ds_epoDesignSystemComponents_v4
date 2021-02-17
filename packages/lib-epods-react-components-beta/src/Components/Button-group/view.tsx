@@ -1,37 +1,46 @@
 import React from 'react';
 import { ButtonGroup as ButtonGroupWC } from 'baseui/button-group';
 import { IDummyProps } from './types';
-import './styles.scss';
 import { overrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { useStyletron } from '../../Themes';
+import { lastButtonStyles, firstButtonStyles, buttonBaseStyles } from './styles';
 
-type EpoType = IDummyProps;
-
-export const View = (props: EpoType) => {
-	const { children, toolbar, labeled, ...rest } = props;
+export const View = (props: IDummyProps) => {
+	const { children, labeled, ...rest } = props;
 	const dataEpoAttr = 'buttongroup';
+	const HTMLAttrs = getHTMLAttributes(props);
+	const [css] = useStyletron();
 
 	return (
-		<ButtonGroupWC {...rest} overrides={overrides(props, labeled, dataEpoAttr)}>
-			{props.navigationStyle
-				? React.Children.map(children, item => {
+		<ButtonGroupWC {...rest} overrides={overrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)}>
+			{React.Children.map(children, (item, index) => {
+				if (!props.shape || props.shape === 'default') {
+					if (index === 0) {
 						return React.cloneElement(item, {
 							...children.props,
+							theme: props.theme,
 							tabIndex: 0,
-							shape: props.shape,
-							size: props.size,
-							theme: props.kind,
-							navigationStyle: 'true',
+							className: css(firstButtonStyles),
 						});
-				  })
-				: React.Children.map(children, item => {
+					}
+					if (index === React.Children.toArray(props.children).length - 1) {
 						return React.cloneElement(item, {
 							...children.props,
-							shape: props.shape,
-							size: 'compact',
-							theme: props.kind,
+							theme: props.theme,
 							tabIndex: 0,
+							className: css(lastButtonStyles),
 						});
-				  })}
+					}
+				}
+				return React.cloneElement(item, {
+					...children.props,
+					shape: props.shape,
+					theme: props.theme,
+					tabIndex: 0,
+					className: css(buttonBaseStyles),
+				});
+			})}
 		</ButtonGroupWC>
 	);
 };

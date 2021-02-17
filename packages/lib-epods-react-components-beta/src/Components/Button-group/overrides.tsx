@@ -1,16 +1,17 @@
 import { groupStyles } from './styles';
 
-export const overrides = (props: any, labeled: any, dataEpoAttr: any) => {
+export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr: any) => {
 	return {
 		Root: {
 			style: () => {
 				return {
-					// eslint-disable-next-line no-restricted-globals
-					...groupStyles(props.kind, props.toolbar, labeled, props.navigationStyle),
+					...groupStyles(props),
 				};
 			},
 			props: {
-				className: `${props.spacing} buttongroup`,
+				...dataProps,
+				...dataAria,
+				className: `${props.className} buttongroup`,
 				role: props.mode,
 				'data-epo': dataEpoAttr,
 				ariaHidden: !props.children ? true : null,
