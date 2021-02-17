@@ -1,11 +1,6 @@
 import { Breadcrumbs } from '../index';
 import React, { FC, ReactNode } from 'react';
 
-/**
- * Breadcrumbss provide cues for actions and events. These fundamental components
- * allow users to process actions or navigate an experience.
- */
-
 export interface IPropTypes {
 	/**
 	 * Sets the aria-label attribute.
@@ -27,7 +22,6 @@ export interface IPropTypes {
 	 * Show collapsed on render.
 	 */
 	collapse?: boolean;
-
 	/**
 	 * 
 	 */

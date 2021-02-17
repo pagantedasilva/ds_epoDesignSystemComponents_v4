@@ -2,11 +2,6 @@ import { Feedback } from '../index';
 import React, { FC } from 'react';
 import { KIND, TYPE } from 'baseui/toast';
 
-/**
- * Feedbacks provide cues for actions and events. These fundamental components
- * allow users to process actions or navigate an experience.
- */
-
 export interface IPropTypes {
 	autoHideDuration?: number;
 	children?:

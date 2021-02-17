@@ -7,7 +7,6 @@ import { SpacingProp } from '../../Utilities/types/SharedProps';
 export interface ISharedOwnProps {
 	engine?: StandardEngine;
 	kind?: 'positive' | 'negative' | 'warning' | 'info' | 'neutral' | undefined;
-	autohide?: boolean;
 	duration?: number | string;
 	children?: any;
 	name?: string;

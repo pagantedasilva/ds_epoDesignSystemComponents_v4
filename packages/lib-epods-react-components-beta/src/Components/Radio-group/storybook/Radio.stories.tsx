@@ -45,7 +45,7 @@ export default {
               // type: 'code' // It shows all code of story not only the button definition
             },
             description: { 
-                component: 'Radios are used when only one choice may be selected in a series of options.' 
+                component: '' 
             } 
         }
     }

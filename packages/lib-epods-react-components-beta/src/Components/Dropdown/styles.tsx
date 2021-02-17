@@ -1,5 +1,6 @@
 import React from 'react';
 import { isPropertySignature } from 'typescript';
+import { borderColor, borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { Badge } from '../Badge';
 import { IDummyProps } from './types';
 
@@ -11,17 +12,6 @@ export const rootStyle = () => {
 	}
 }
 
-/** 
- * BORDES AND COLORS 
- */
-const addBorderColor = (color: string) => {
-	return {
-		borderTopColor: color,
-		borderBottomColor: color,
-		borderLeftColor: color,
-		borderRightColor: color,
-	}
-}
 export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocused: boolean, $disabled: boolean, $theme: any, readonly: any) => {
 	const focusCrtl = $isFocused ? {
 			backgroundColor: 'var(--epods--color-white)',
@@ -30,37 +20,31 @@ export const dropdownStatusStyle = ($error: boolean, $positive: boolean, $isFocu
 
 	const errorCrtl = $error ? {
 			backgroundColor: 'var(--epods--color-deeporange-50)',
-			...addBorderColor('var(--epods--color-signal-error)'),
+			...borderColor('var(--epods--color-signal-error)'),
 		} : {};
 
 	const positiveCrtl = $positive ? {
 			backgroundColor: 'var(--epods--color-lightgreen-50)',
-			...addBorderColor('var(--epods--color-signal-success)'),
+			...borderColor('var(--epods--color-signal-success)'),
 		} : {};
 
 	const readonlyCtrl = readonly ? {
 		backgroundColor: 'var(--epods--color-bluegrey-50)',
-		...addBorderColor('var(--epods--color-bluegrey-100)'),
+		...borderColor('var(--epods--color-bluegrey-100)'),
 	}: {}
 
 	const defaultCrtl =  {
 		backgroundColor: 'var(--epods--color-white)',
-		...addBorderColor('#CBD0D6'),
+		...borderColor('#CBD0D6'),
 		':hover': {			
-			...addBorderColor($disabled ? '#CBD0D6' : 'var(--epods--color-bluegrey-800)'),
+			...borderColor($disabled ? '#CBD0D6' : 'var(--epods--color-bluegrey-800)'),
 		}
 	}
 
 	return {
 		...{
-			borderTopRightRadius: '4px',
-			borderBottomRightRadius: '4px',
-			borderTopLeftRadius: '4px',
-			borderBottomLeftRadius: '4px',
-			borderBottomWidth: '1px',
-			borderTopWidth: '1px',
-			borderRightWidth: '1px',
-			borderLeftWidth: '1px',
+			...borderRadius('4px'),
+			...borderWidth('1px'),
 		},
 		...defaultCrtl,
 		...positiveCrtl,
@@ -199,10 +183,7 @@ export const popOverBodyStyle = () => {
 	return { 
 		zIndex: 100,
 		boxShadow: "0px 0px 10px rgba(0, 0, 0, 0.25)",
-		borderBottomRightRadius: "4px",
-		borderBottomLeftRadius: "4px",
-		borderTopRightRadius: "4px",
-		borderTopLeftRadius: "4px",
+		...borderRadius("4px"),
 		overflow: "hidden",
 	}
 }
@@ -216,15 +197,14 @@ export const dropdownOptionStyle = ($theme: any, $selected: boolean, $isHighligh
 			: 'var(--epods--color-white)',
 		color: '#0B0C0C',
 		border: $isHighlighted ? (props.preset == "multi" ? '1px solid transparent' : '1px solid #37474F') : '1px solid transparent',
-		borderRadius: '4px',
-		paddingTop: $theme.dropdown.dropdownPaddingTopBottom,
-		paddingBottom: $theme.dropdown.dropdownPaddingTopBottom,
-		paddingRight: $theme.dropdown.dropdownPaddingLeft,
-		paddingLeft: $theme.dropdown.dropdownPaddingLeft,
-		marginTop: '0px',
-		marginBottom: $theme.dropdown.dropdownPaddingTopBottom,
-		marginRight: $theme.dropdown.dropdownPaddingTopBottom,
-		marginLeft: $theme.dropdown.dropdownPaddingTopBottom,
+		...borderRadius('4px'),
+		...paddingSize($theme.dropdown.dropdownPaddingTopBottom, 
+			$theme.dropdown.dropdownPaddingLeft, 
+			$theme.dropdown.dropdownPaddingTopBottom, 
+			$theme.dropdown.dropdownPaddingLeft),
+		...marginSize('0px', $theme.dropdown.dropdownPaddingTopBottom, 
+			$theme.dropdown.dropdownPaddingTopBottom, 
+			$theme.dropdown.dropdownPaddingTopBottom)
 	};
 };
 
@@ -235,10 +215,7 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: $theme.dropdown.dropdownTextSize,
 		lineHeight: '24px',
-		marginTop: '0px',
-		marginBottom: '4px',
-		marginRight: '4px',
-		marginLeft: '4px',
+		...marginSize('0px', '4px', '4px', '4px'),
 		':hover': {
 			backgroundColor: $selected
 				? props.multi
@@ -249,15 +226,6 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 	}
 }
 
-export const zeroPaddingStyle = () => {
-	return {
-		paddingTop: '0',
-		paddingBottom: '0',
-		paddingLeft: '0',
-		paddingRight: '0',
-	};
-};
-
 /**
  * TAGS OVERRIDES 
  */ 
@@ -267,13 +235,10 @@ export const tagOverrideDropdown = (props: any) => {
 			overrides: {
 				Root: {
 					style: ({$theme}: any) => {
-						return {							
-							borderBottomLeftRadius: 'var(--epods--space-inset-strech-st)',
-							borderBottomRightRadius: 'var(--epods--space-inset-strech-st)',
-							borderTopRightRadius: 'var(--epods--space-inset-strech-st)',
-							borderTopLeftRadius: 'var(--epods--space-inset-strech-st)',
-							borderWidth: '1px',
-							borderColor: '#37474F',
+						return {						
+							...borderRadius('var(--epods--space-inset-strech-st)'),
+							...borderWidth('1px'),
+							...borderColor('#37474F'),
 							color: '#37474F',
 							backgroundColor: 'white',
 							display: props.preset == "multi" ? 'none' : 'inherit',

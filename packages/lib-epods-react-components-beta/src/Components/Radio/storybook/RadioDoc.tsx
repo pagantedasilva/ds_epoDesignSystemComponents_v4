@@ -1,11 +1,6 @@
 import { Radio } from '../index';
 import React, { FC, ReactNode } from 'react';
 
-/**
- * Radios provide cues for actions and events. These fundamental components
- * allow users to process actions or navigate an experience.
- */
-
 export interface IPropTypes {	
 	/**
 	 * 

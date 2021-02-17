@@ -1,4 +1,5 @@
 import { styled, StyletronComponent } from 'styletron-react';
+import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
 	height: '20px'
@@ -16,26 +17,14 @@ export const DayStyles = ($isHighlighted: boolean, $selected: boolean, $isHovere
 		color: $selected ? '#1674F0' : '#404955',
 		fontFamily: $selected ? 'var(--epods--font-secondary-semibold)' : 'var(--epods--font-secondary)',
 		':after': {
-			borderTopRightRadius: '4px',
-			borderBottomRightRadius: '4px',
-			borderTopLeftRadius: '4px',
-			borderBottomLeftRadius: '4px',
-			borderTopColor: $selected ? 'var(--epods--color-focus)' : 'var(--epods--color-grey-200)',
-			borderRightColor: $selected ? 'var(--epods--color-focus)' : 'var(--epods--color-grey-200)',
-			borderBottomColor: $selected ? 'var(--epods--color-focus)' : 'var(--epods--color-grey-200)',
-			borderLeftColor: $selected ? 'var(--epods--color-focus)' : 'var(--epods--color-grey-200)',
+			...borderRadius('4px'),
+			...borderColor($selected ? 'var(--epods--color-focus)' : 'var(--epods--color-grey-200)'),
 			fontSize: 'var(--epods--font-size-p)',
 			...dayBG
 		},
 		':before': {
-			borderTopRightRadius: '0px',
-			borderBottomRightRadius: '0px',
-			borderTopLeftRadius: '0px',
-			borderBottomLeftRadius: '0px',
-			borderTopColor: 'var(--epods--color-grey-200)',
-			borderRightColor: 'var(--epods--color-grey-200)',
-			borderBottomColor: 'var(--epods--color-grey-200)',
-			borderLeftColor: 'var(--epods--color-grey-200)',
+			...borderRadius('0px'),
+			...borderColor('var(--epods--color-grey-200)'),
 			fontSize: 'var(--epods--font-size-p)',
 			...dayBG
 		},
@@ -64,10 +53,12 @@ export const DatepickerSpacingWeek = {
 }
 
 export const DatepickerMothSelectorOption = {
-	border: `1px solid transparent`,
+	...borderWidth('1px'),
+	...borderColor('transparent'),
+	...borderStyle('solid'),
+	...borderRadius('4px'),
 	marginLeft: "4px",
 	marginRight: "4px",
-	borderRadius: "4px",
 	color: '#404955',
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: '16px',

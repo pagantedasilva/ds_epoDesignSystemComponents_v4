@@ -1,32 +1,34 @@
+import { borderColor } from "../../Utilities/utils/Theming";
+
 export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'positive' | 'neutral' | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.notification.notificationPositiveBackground,
-			borderColor: $theme.notification.borderColorPositive,
+			...borderColor($theme.notification.borderColorPositive),
 			color: $theme.notificationPositiveText,
 		};
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: $theme.notification.notificationWarningBackground,
-			borderColor: $theme.notification.borderColorWarning,
+			...borderColor($theme.notification.borderColorWarning),
 			color: $theme.notificationWarningText,
 		};
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: $theme.notification.notificationNegativeBackground,
-			borderColor: $theme.notification.borderColorNegative,
+			...borderColor($theme.notification.borderColorNegative),
 			color: $theme.notificationNegativeText,
 		};
 	} else if (kind === 'neutral') {
 		return {
 			backgroundColor: $theme.notification.notificationNeutralBackground,
-			borderColor: $theme.notification.borderColorNeutral,
+			...borderColor($theme.notification.borderColorNeutral),
 			color: $theme.notificationNeutralText,
 		};
 	} else {
 		return {
 			backgroundColor: $theme.notification.notificationInfoBackground,
-			borderColor: $theme.notification.borderColorInfo,
+			...borderColor($theme.notification.borderColorInfo),
 			color: $theme.notificationInfoText,
 		};
 	}
@@ -59,6 +61,8 @@ export const notificationTextStyle = {
 
 export const notificationActionStyle = {
 	marginTop: 'var(--epods--notification-action-margin-top)',
+	display: 'flex',
+	alignItems: 'center'
 };
 
 export const notificationExternalLinkStyle = {

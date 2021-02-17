@@ -1,7 +1,7 @@
 import { TabsProps } from 'baseui/tabs';
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
-import { SpacingProp } from '../../Utilities/types/SharedProps';
+//import { TabsProps } from 'baseui/tabs-motion';
 
 export const TYPE = {
 	select: 'select',
@@ -25,12 +25,13 @@ export interface ISharedOwnProps {
 	initTab?: number;
 	reverse?: boolean;
 	headerColor?: boolean;
+	className?: string;
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}
 type ISharedExternalProps = ITabsPropsLite; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & SpacingProp & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

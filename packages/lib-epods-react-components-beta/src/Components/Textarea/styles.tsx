@@ -1,16 +1,11 @@
+import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
 export const TextareaBaseStyle = ($theme: any, _props: IDummyProps , _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
-		borderBottomColor: $theme.colors.inputBorder,
-		borderTopColor: $theme.colors.inputBorder,
-		borderRightColor: $theme.colors.inputBorder,
-		borderLeftColor: $theme.colors.inputBorder,
-		marginBottom:'2px',
-		marginTop:'2px',
-		marginRight:'2px',
-		marginLeft:'2px',
+		...borderColor($theme.colors.inputBorder),
+		...marginSize('2px', '2px', '2px', '2px'),
 		':hover': {
 			...borderColor($theme.colors.grey700),
 		},
@@ -67,20 +62,17 @@ export const TextareaInputResizable = (props: IDummyProps ) => {
 
 export const TextareaSpacing = ($theme: any) => {
 	return {
-		paddingTop: $theme.textarea.paddingTop,
-		paddingBottom: $theme.textarea.paddingBottom,
-		paddingLeft: $theme.textarea.paddingLeft,
-		paddingRight: $theme.textarea.paddingRight,
+		...paddingSize($theme.textarea.paddingTop, 
+			$theme.textarea.paddingRight, 
+			$theme.textarea.paddingBottom, 
+			$theme.textarea.paddingLeft),
 	};
 };
 
 const TextareaContainerFocused = ($theme: any, $isFocused: boolean) => {
 	return {
 		boxShadow: $isFocused ? '0 0 0 ' + $theme.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
-		borderBottomColor: $theme.colors.inputBorder,
-		borderTopColor: $theme.colors.inputBorder,
-		borderRightColor: $theme.colors.inputBorder,
-		borderLeftColor: $theme.colors.inputBorder,
+		...borderColor($theme.colors.inputBorder),
 	};
 };
 
@@ -109,10 +101,7 @@ const TextareaReadonlyStyles = ($theme: any) => {
 
 const TextareaDisabledStyles = ($theme: any) => {
 	return {
-		borderBottomColor: $theme.colors.inputBorder,
-		borderTopColor: $theme.colors.inputBorder,
-		borderRightColor: $theme.colors.inputBorder,
-		borderLeftColor: $theme.colors.inputBorder,
+		...borderColor($theme.colors.inputBorder),
 		...borderWidth($theme.textarea.inputBorderWidth),
 		backgroundColor: $theme.colors.white,
 		color: $theme.colors.grey500,
@@ -126,20 +115,3 @@ const TextareaContainerResizable = {
 	maxWidth: '100%', // it shouldn't be manipulated by the theme provider
 	width: 'min-content', // it shouldn't be manipulated by the theme provider
 };
-
-const borderWidth = (value: string) => {
-	return {
-		borderTopWidth: value,
-		borderBottomWidth: value,
-		borderRightWidth: value,
-		borderLeftWidth: value,
-	}
-}
-const borderColor = (value: string) => {
-	return {
-		borderTopColor: value,
-		borderBottomColor: value,
-		borderRightColor: value,
-		borderLeftColor: value,
-	}
-}

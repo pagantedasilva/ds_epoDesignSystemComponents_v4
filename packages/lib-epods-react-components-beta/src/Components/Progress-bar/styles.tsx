@@ -1,3 +1,5 @@
+import { marginSize } from "../../Utilities/utils/Theming";
+
 const barLargeStyle = ($theme: any) => {
 	return {
 		height: '22px',
@@ -37,10 +39,7 @@ export const barStyle = (props: any, $theme: any) => {
 
 export const barContainerStyle = ($theme: any) => {
 	return {
-		marginTop: '0',
-		marginBottom: '7px',
-		marginLeft: '0',
-		marginRight: '0',
+		...marginSize('0', '0', '7px', '0'),
 		[$theme.mediaQuery.medium]: {
 		  marginBottom: '8px',
 		},

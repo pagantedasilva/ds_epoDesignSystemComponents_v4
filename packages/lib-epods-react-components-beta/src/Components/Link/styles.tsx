@@ -39,11 +39,11 @@ export const iconStyles = ({ iconBefore, iconAfter }: IDummyProps) => {
 };
 
 export const iconBeforeStyles = (props: IDummyProps) => {
-	return {marginRight: props.label || props.children ? '5px' : '0'}
+	return { marginRight: props.label || props.children ? 'var(--epods--link-icon-margin)' : '0' }
 }
 
 export const iconAfterStyles = (props: IDummyProps) => {
-	return {marginLeft: props.label || props.children ? '5px' : '0'}
+	return { marginLeft: props.label || props.children ? 'var(--epods--link-icon-margin)' : '0' }
 }
 
 
@@ -75,7 +75,7 @@ export const LinkLabel = styled<any, 'span', any>('span', ({ disabled, collapsed
 		':visited': {
 			color: disabled ? '#90CAF9' : '#7E57C2', // deep purple 400
 		},
-		... isSidebar ? linkSideBarStyle(collapsed) : {}
+		...isSidebar ? linkSideBarStyle(collapsed) : {}
 	} as StyleObject;
 });
 

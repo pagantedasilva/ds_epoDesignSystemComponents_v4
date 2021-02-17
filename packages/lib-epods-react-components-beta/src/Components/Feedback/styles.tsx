@@ -1,21 +1,4 @@
-
-const borderStyle = (value: string) => {
-	return {
-		borderTopStyle: value,
-		borderBottomStyle: value,
-		borderRightStyle: value,
-		borderLeftStyle: value,
-	}
-}
-
-const borderWidth = (value: string) => {
-	return {
-		borderTopWidth: value,
-		borderBottomWidth: value,
-		borderRightWidth: value,
-		borderLeftWidth: value,
-	}
-}
+import { borderRadius, borderStyle, borderWidth, marginSize, paddingSize } from "../../Utilities/utils/Theming";
 
 export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	if (kind === 'positive') {
@@ -49,34 +32,21 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 	}
 };
 
-
-const marginSize = (value: number) => {
-	return {
-		marginTop: value,
-		marginBottom: value,
-		marginRight: value,
-		marginLeft: value,
-	}
-}
-
 export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	return {
 		width: 'fit-content',
 		maxWidth: '100%',
 		height: 'auto',
-		borderTopRightRadius: 'var(--epods--space-inset-xs)',
-		borderTopLeftRadius: 'var(--epods--space-inset-xs)',
-		borderBottomRightRadius: 'var(--epods--space-inset-xs)',
-		borderBottomLeftRadius: 'var(--epods--space-inset-xs)',
+		...borderRadius('var(--epods--space-inset-xs)'),
 		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
-		...marginSize(0),
-		paddingTop: $theme.feedback.feedbackBodyPaddingTopBottom,
-		paddingBottom: $theme.feedback.feedbackBodyPaddingTopBottom,
-		paddingLeft: $theme.feedback.feedbackBodyPaddingRightLeft,
-		paddingRight: $theme.feedback.feedbackBodyPaddingRightLeft,
+		...marginSize("0", "0", "0", "0"),
+		...paddingSize($theme.feedback.feedbackBodyPaddingTopBottom,
+			$theme.feedback.feedbackBodyPaddingRightLeft,
+			$theme.feedback.feedbackBodyPaddingTopBottom,
+			$theme.feedback.feedbackBodyPaddingRightLeft),
 		...snackbarColor(kind, $theme),
 	};
 };
