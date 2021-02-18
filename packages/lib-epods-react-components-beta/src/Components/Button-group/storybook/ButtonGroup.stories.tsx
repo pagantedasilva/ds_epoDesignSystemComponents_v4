@@ -129,6 +129,21 @@ export const Variants = (args: IPropTypes) => {
 	);
 };
 
+export const Icon = (args: IPropTypes) => {
+	const [selected, setSelected] = React.useState<any>([4]);
+
+	const onClickHandle = (_event, index) => {
+		clickControl(args, selected, index, setSelected);
+	};
+	return (
+		<ButtonGroup {...args} mode={args.mode} onClick={onClickHandle} selected={selected}>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button aria-hidden="true" iconBefore="edit"></Button>
+		</ButtonGroup>
+	);
+};
+
 export const Disabled = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 

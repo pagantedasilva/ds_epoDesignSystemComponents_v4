@@ -5,8 +5,9 @@ import { MODE } from 'baseui/button-group';
 import { CustomKind } from '../types';
 
 /**
- * Buttons provide cues for actions and events. These fundamental components
- * allow users to process actions or navigate an experience.
+ * Use the Button Group Component to combine the triggers for a few related features into one interface element.
+ * It supports different tipology of usage, both exclusive selection, where only one of the buttons can remain pressed, and multiple selection,
+ * where more than one button can remain pressed.
  */
 
 export interface IPropTypes {
