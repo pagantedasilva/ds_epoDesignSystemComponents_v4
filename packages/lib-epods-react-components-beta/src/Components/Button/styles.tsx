@@ -229,9 +229,9 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
-		borderColor: 'var(--epods--color-bluegrey-100)',
-		borderWidth: '1px',
-		borderStyle: 'solid',
+		...borderColor('var(--epods--color-bluegrey-100)'),
+		...borderWidth('1px'),
+		...borderStyle('solid'),
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
@@ -265,8 +265,10 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
-		border: '1px solid var(--epods--color-bluegrey-100)',
+		fontSize: 'max(var(--epods--font-size-p), 16px)',		
+		...borderColor('var(--epods--color-bluegrey-100)'),
+		...borderWidth('1px'),
+		...borderStyle('solid'),
 		':hover': {
 			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-700)',
 			backgroundColor: props.disabled ? 'var(--epods--color-white)' : 'var(--epods--color-bluegrey-100)',

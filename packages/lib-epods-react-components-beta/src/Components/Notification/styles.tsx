@@ -1,4 +1,4 @@
-import { borderColor } from "../../Utilities/utils/Theming";
+import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
 
 export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'positive' | 'neutral' | undefined, $theme: any) => {
 	if (kind === 'positive') {
@@ -41,13 +41,14 @@ export const notificationBaseStyle = (kind: 'info' | 'warning' | 'negative' | 'p
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
-		border: '1px solid',
-		borderRadius: 'var(--epods--space-inset-xs)',
+		...borderWidth('1px'),
+		...borderStyle('solid'),
+		...borderRadius('var(--epods--space-inset-xs)'),
 		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
-		paddingTop: $theme.notification.notificationBodyPaddingTopBottom,
-		paddingBottom: $theme.notification.notificationBodyPaddingTopBottom,
-		paddingLeft: $theme.notification.notificationBodyPaddingLeft,
-		paddingRight: $theme.notification.notificationBodyPaddingRight,
+		...paddingSize($theme.notification.notificationBodyPaddingTopBottom,
+			$theme.notification.notificationBodyPaddingRight,
+			$theme.notification.notificationBodyPaddingTopBottom,
+			$theme.notification.notificationBodyPaddingLeft),
 		...notificationColor(kind, $theme),
 		["@media screen and (min-width: 1921px)"]: { // TODO: not working $theme.mediaQuery.large
 			maxWidth: '400px',
