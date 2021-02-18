@@ -5,11 +5,36 @@ import '@epo/css-framework-alpha/lib/index.min.css'
 import { FormControl } from '../../Form-control'
 import { Radio } from '../../Radio'
 import { useStyletron } from '../../../Themes'
+import { ProgressSteps } from '../../../Themes/themeProvider/components'
 
 
 export default {
     title: 'Form/RadioGroup',
     component: RadioGroup,
+    argTypes: {
+        align:  { table: { category: 'Theming and layout' } },
+        autoFocus:  { table: { category: 'Theming and layout' } },
+        disabled:  { table: { category: 'Theming and layout' } },
+        error:  { table: { category: 'Theming and layout' } },
+        children:  { table: { category: 'Content' } },
+        items:  { table: { category: 'Content' } },
+        value:  { table: { category: 'Content' } },
+        name:       { table: { category: 'Element attributes' } },
+        required:       { table: { category: 'Element attributes' } },
+        className:       { table: { category: 'Element attributes' } },
+        id:       { table: { category: 'Element attributes' } },
+        key:       { table: { category: 'Element attributes' } },
+        ref:       { table: { category: 'Element attributes' } },
+        'aria-label':       { table: { category: 'Element attributes' } },
+        'aria-labelledby':       { table: { category: 'Element attributes' } },
+        'aria-describedby':       { table: { category: 'Element attributes' } },
+        'aria-errormessage':       { table: { category: 'Element attributes' } },
+        onBlur:  { table: { category: 'Events' }, action: 'onBlur' },
+        onChange:  { table: { category: 'Events' }, action: 'onChange' },
+        onFocus:  { table: { category: 'Events' }, action: 'onFocus' },
+        onMouseEnter:  { table: { category: 'Events' }, action: 'onMouseEnter' },
+        onMouseLeave:  { table: { category: 'Events' }, action: 'onMouseLeave' },
+    },
     parameters: {
         actions: {
             //argTypesRegex: '^on.*',
@@ -30,6 +55,7 @@ export const Info = (args: IPropTypes) => {
     const [value, setValue] = useState('');
     const radioHandler = (e: any) => {
         setValue(e.target.value);
+        args.onChange && args.onChange(e)
     };
     return (    
         <RadioGroup
@@ -38,9 +64,9 @@ export const Info = (args: IPropTypes) => {
             items={[
                 { label: 'label 001', value: '1' },
                 { label: 'label 002', value: '2', disabled: true },
-                { label: 'label 002', value: '2', description: 'Description' },
+                { label: 'label 003', value: '3', description: 'Description' },
             ]}
-            value={value}
+            value={args.value || value}
             onChange={radioHandler}
         ></RadioGroup>
     )

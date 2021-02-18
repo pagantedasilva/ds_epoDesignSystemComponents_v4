@@ -1,13 +1,17 @@
 import React from 'react';
-import { Radio as BuiRadio } from 'baseui/radio';
-import { ISmartProps } from './types';
+import { Radio } from '../Radio';
+import { IItemType, ISmartProps } from './types';
 import { View } from './view';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
-type EpoType = ISmartProps & withPermissionsProps;
-
-export const EpoRadio = (props: EpoType) => {
-	return <View {...props} />;
+export const RadioGroup = (props: ISmartProps) => {
+	const { items, ...rest } = props;
+	return <View {...rest} >
+		{items && 
+			items.map((item: IItemType, _index: number) => (
+				<Radio key={_index} {...item}>
+					{item.label}
+				</Radio>
+			))}
+		{props.children}
+	</View>;
 };
-
-export const RadioGroup = EpoRadio;
