@@ -1,6 +1,5 @@
 import React from "react";
-import { Icon } from "../Icon";
-import { Input } from "../Input";
+import { MIcon } from "../Icon";
 import { StatefulTooltip } from '../Tooltip';
 import { datepickerLiterals } from './i18n';
 import { 
@@ -18,7 +17,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any, range: any)
         Root: {
             props: {
                 ...{
-                    className: props.className || props.spacing,
+                    className: props.className,
                     'data-epo': 'epo-datepicker',
                     key: props.HtmlKey,
                     ref: props.HtmlRef,
@@ -55,7 +54,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any, range: any)
         MonthYearSelectIconContainer: { // TODO: improve with next Icon component approach
             component: () => (
                 <MonthYearSelectIconContainer>
-                    <Icon icon="keyboard_arrow_down" color="#404955" size="22px" /> 
+                    <MIcon icon="keyboard_arrow_down" color="#404955" size="22px" /> 
                 </MonthYearSelectIconContainer>
             ),
         },
@@ -77,7 +76,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any, range: any)
             component: () => (
                 <StatefulTooltip  content={datepickerLiterals.nextMonth} position="top">	
                     <div>
-                        <Icon icon="chevron_right" />
+                        <MIcon icon="chevron_right" size="22px" />
                     </div>
                 </StatefulTooltip>
             )
@@ -86,7 +85,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any, range: any)
             component: () => (
                 <StatefulTooltip  content={datepickerLiterals.prevMonth} position="top">
                     <div>
-                        <Icon icon="chevron_left" />
+                        <MIcon icon="chevron_left" size="22px" />
                     </div>
                 </StatefulTooltip>
             )

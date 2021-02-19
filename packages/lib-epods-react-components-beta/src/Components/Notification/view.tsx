@@ -1,28 +1,17 @@
 import React from 'react';
 import { Toast as ToastBW } from 'baseui/toast';
 import { IDummyProps } from './types';
-import { ThemeProvider } from 'baseui';
 import { Link } from '../Link';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { overrides } from './overrides';
 import { Button } from '../Button';
+import { useStyletron } from '../../Themes';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: EpoType) => {
-	const time: number = props.text ? props.text.length * 300 : 1000;
-	const minTime = 3000;
-
-	let d = +'0'; // no hide
-	const minAutohide = time < minTime ? minTime : time;
-	if (props.autohide) {
-		d = minAutohide;
-		if (props.duration) {
-			d = +props.duration < minAutohide ? minAutohide : +props.duration;
-		}
-	}
+	const [css, theme] = useStyletron();
 
 	const contentLength =
 		props.text.length +
@@ -36,40 +25,39 @@ export const View = (props: EpoType) => {
 	}
 
 	const NotificationComponent = () => (
-				<div className={props.spacing}>
-					<ToastBW {...props} autoHideDuration={d} kind={undefined} overrides={overrides(props.kind)}>
-						<span style={notificationTextStyle}>{textToShow}</span>
-						{props.externalLink || props.link ? (
-							<div style={notificationActionStyle}>
-								{props.externalLink &&
-									(props.displayMode === 2 && props.allowed === false ? null : (
-										<span style={props.link ? notificationExternalLinkStyle : undefined}>
-											<Button
-												theme="tertiary"
-												onClick={
-													props.externalLink.action ? props.externalLink.action : undefined
-												}
-												// allowed={!(props.allowed === false && props.displayMode === 0)} // TODO: use withPermission HOC
-											>
-												{props.externalLink.text}
-											</Button>
-										</span>
-									))}
-								{props.link &&
-									(props.displayMode === 2 && props.allowed === false ? null : (
-										<Link
-											url={props.link.url ? props.link.url : undefined}
-											onClick={props.link.action ? props.link.action : undefined}
-											allowed={!(props.allowed === false && props.displayMode === 0)}
-											tabIndex={0}
-										>
-											{props.link.text}
-										</Link>
-									))}
-							</div>
-						) : null}
-					</ToastBW>
-				</div>
+		<div className={props.spacing}>
+			<ToastBW {...props} kind={undefined} overrides={overrides(props.kind)}>
+				<span style={notificationTextStyle}>{textToShow}</span>
+				{props.externalLink || props.link ? (
+					<div style={notificationActionStyle}>
+						{props.externalLink &&
+							(props.displayMode === 2 && props.allowed === false ? null : (
+								<Button
+									className={css(props.link ? notificationExternalLinkStyle as any : undefined)}
+									theme="tertiary"
+									onClick={
+										props.externalLink.action ? props.externalLink.action : undefined
+									}
+								// allowed={!(props.allowed === false && props.displayMode === 0)} // TODO: use withPermission HOC
+								>
+									{props.externalLink.text}
+								</Button>
+							))}
+						{props.link &&
+							(props.displayMode === 2 && props.allowed === false ? null : (
+								<Link
+									url={props.link.url ? props.link.url : undefined}
+									onClick={props.link.action ? props.link.action : undefined}
+									allowed={!(props.allowed === false && props.displayMode === 0)}
+									tabIndex={0}
+								>
+									{props.link.text}
+								</Link>
+							))}
+					</div>
+				) : null}
+			</ToastBW>
+		</div>
 	);
 	return <>{props.allowed === false && props.displayMode === 1 ? null : <NotificationComponent />}</>;
 };

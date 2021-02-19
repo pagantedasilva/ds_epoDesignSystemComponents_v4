@@ -1,9 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 import { Dropdown } from '../index';
 
-/**
- * The select and search controls allow the user to select an option or options.
- */
 export interface IPropTypes {
 	/**
 	 * Sets the aria-label attribute.

@@ -1,11 +1,6 @@
 import { Skeleton } from '../index';
 import React, { FC, ReactNode } from 'react';
 
-/**
- * Skeletons provide cues for actions and events. These fundamental components
- * allow users to process actions or navigate an experience.
- */
-
 export interface IPropTypes {	
 	/**
 	 * Lets you choose whether the skeleton has an animation

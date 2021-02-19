@@ -1,17 +1,11 @@
 import { Drawer } from '../index';
 import React, { FC, ReactNode } from 'react';
 
-
 export interface CLOSE_SOURCE {
 	closeButton: 'closeButton';
 	backdrop: 'backdrop';
 	escape: 'escape';
-  }
-
-/**
- * Drawers provide cues for actions and events. These fundamental components
- * allow users to process actions or navigate an experience.
- */
+}
 
 export interface IPropTypes {
 	/**

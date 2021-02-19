@@ -1,14 +1,12 @@
+import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { IDummyProps, ISmartProps } from './types';
 
 export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boolean) => {
 	return {
-		borderWidth: $theme.input.inputBorderWidth,
-		borderBottomColor: $theme.colors.inputBorder,
-		borderTopColor: $theme.colors.inputBorder,
-		borderRightColor: $theme.colors.inputBorder,
-		borderLeftColor: $theme.colors.inputBorder,
-		borderRadius: '4px',
-		borderStyle: 'solid',
+		...borderWidth($theme.input.inputBorderWidth),
+		...borderColor($theme.colors.inputBorder),
+		...borderRadius('4px'),
+		...borderStyle('solid'),
 		margin: '2px',
 		':hover': {
 			borderColor: $theme.input.inputHoverBorder,
@@ -42,23 +40,20 @@ export const InputSpacing = ($theme: any, props: IDummyProps) => {
 const InputContainerFocused = ($theme: any, $isFocused: boolean) => {
 	return {
 		boxShadow: $isFocused ? '0 0 0 ' + $theme.input.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
-		borderBottomColor: $theme.colors.inputBorder,
-		borderTopColor: $theme.colors.inputBorder,
-		borderRightColor: $theme.colors.inputBorder,
-		borderLeftColor: $theme.colors.inputBorder,
+		...borderColor($theme.colors.inputBorder),
 	};
 };
 
 const InputContainerError = ($theme: any, $error: boolean) => {
 	return {
-		borderColor: $error ? $theme.colors.inputBorderError : $theme.colors.inputBorder,
+		...borderColor($error ? $theme.colors.inputBorderError : $theme.colors.inputBorder),
 		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,
 	};
 };
 
 const InputContainerPositive = ($theme: any, $positive: boolean) => {
 	return {
-		borderColor: $positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder,
+		...borderColor($positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder),
 		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,
 	};
 };
@@ -74,11 +69,8 @@ const InputReadonlyStyles = ($theme: any) => {
 
 const InputDisabledStyles = ($theme: any) => {
 	return {
-		borderBottomColor: $theme.colors.inputBorder,
-		borderTopColor: $theme.colors.inputBorder,
-		borderRightColor: $theme.colors.inputBorder,
-		borderLeftColor: $theme.colors.inputBorder,
-		borderWidth: $theme.input.inputBorderWidth,
+		...borderColor($theme.colors.inputBorder),
+		...borderWidth($theme.input.inputBorderWidth),
 		backgroundColor: $theme.colors.white,
 		color: $theme.colors.grey500,
 		':hover': {
@@ -108,10 +100,7 @@ export const InputEpoCustoms = ($theme: any, $isFocused: boolean, $error: boolea
 export const ForceRemoveBorders = {
 	maxWidth: '100%',
 	boxShadow: 'none !important',
-	borderTopWidth: '0 !important',
-	borderBottomWidth: '0 !important',
-	borderRightWidth: '0 !important',
-	borderLeftWidth: '0 !important',
+	...borderWidth('0 !important'),
 };
 
 export const InputDisabledStyle = ($theme: any, props: IDummyProps) => {

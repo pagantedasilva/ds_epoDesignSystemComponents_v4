@@ -30,7 +30,7 @@ export default {
                 ///type: 'code' // It shows all code of story not only the button definition
             },
             description: {
-                component: 'Notifications provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.'
+                component: ''
             }
         }
     }
@@ -77,7 +77,7 @@ export const Neutral = ({
 )
 
 export const MaxLength = ({
-    text = 'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
+    text = 'Max text length: 200 characters. If text length is more than 200 characters, the text will be cut. Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
     externalLink = { text: 'External action', action: () => alert('click') },
     link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
     ...args }: IPropTypes) => (
@@ -93,21 +93,18 @@ export const Autohide = ({
     <Notification
         text={'Here is a clear explanation of the message props: autohide'}
         kind="info"
-        autohide
         externalLink={{ text: 'External action', action: () => alert('click') }}
         link={{ text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
     />
     <Notification
         text={'Here is a clear explanation of the message props: autohide'}
         kind="negative"
-        autohide
         externalLink={{ text: 'External action', action: () => alert('click') }}
         link={{ text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
     />
     <Notification
         text={'Here is a clear explanation of the message props: autohide duration= 10000'}
         kind="warning"
-        autohide
         autoHideDuration={10000}
         externalLink={{ text: 'External action', action: () => alert('click') }}
         link={{ text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
@@ -115,7 +112,6 @@ export const Autohide = ({
     <Notification
         text={'Here is a clear explanation of the message props: autohide duration= 20000'}
         kind="positive"
-        autohide
         autoHideDuration={20000}
         externalLink={{ text: 'External action', action: () => alert('click') }}
         link={{ text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}

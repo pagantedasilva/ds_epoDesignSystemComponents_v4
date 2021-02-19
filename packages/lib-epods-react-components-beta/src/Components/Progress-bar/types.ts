@@ -1,6 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { ProgressBarProps } from 'baseui/progress-bar'
-import { SpacingProp } from '../../Utilities/types/SharedProps';
+import { baseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface SIZE {
 	small: 'small';
@@ -15,14 +15,13 @@ export interface ISharedOwnProps {
 	value?: number;
 	showLabel?: boolean;
 	getProgressLabel?: object;
-	className?: string;
 	barcolor?: string;
 	theme?: keyof SIZE;
 }
 
 type ISharedExternalProps = ProgressBarProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & SpacingProp & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & ISharedExternalProps & baseCustomProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
