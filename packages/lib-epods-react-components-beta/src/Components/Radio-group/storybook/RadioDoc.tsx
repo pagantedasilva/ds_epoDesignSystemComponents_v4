@@ -1,9 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 import { RadioGroup } from '../index';
 
-/**
- * Radios are used when only one choice may be selected in a series of options.
- */
 export interface IPropTypes {
 	/**
 	 * Sets the aria-label attribute.

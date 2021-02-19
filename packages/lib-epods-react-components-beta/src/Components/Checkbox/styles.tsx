@@ -1,4 +1,5 @@
 import { styled } from 'baseui';
+import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelPlacement }) => {
 	return {
@@ -61,12 +62,8 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	const aligment = props.labelPlacement == "left" ? {justifyContent: "end"} : {}
 	return {
 		alignItems: 'center',
-		marginTop: 0,
-		marginBottom: 0,
-		marginLeft: '2px',
+		...marginSize('0', $theme.checkbox.labelHPadding, '0', '2px'),
 		padding: '0',
-		marginRight: $theme.checkbox.labelHPadding,
-
 		...aligment,
 	};
 };
@@ -184,28 +181,3 @@ export const CheckboxCheckmark = (
 		...disabledControl,
 	};
 };
-
-const borderWidth = (value: string) => {
-	return {
-		borderTopWidth: value,
-		borderBottomWidth: value,
-		borderRightWidth: value,
-		borderLeftWidth: value,
-	}
-}
-const borderColor = (value: string) => {
-	return {
-		borderTopColor: value,
-		borderBottomColor: value,
-		borderRightColor: value,
-		borderLeftColor: value,
-	}
-}
-const borderStyle = (value: string) => {
-	return {
-		borderTopStyle: value,
-		borderBottomStyle: value,
-		borderRightStyle: value,
-		borderLeftStyle: value,
-	}
-}

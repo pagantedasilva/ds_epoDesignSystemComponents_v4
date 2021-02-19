@@ -4,7 +4,7 @@ export const overrides = (props: any, HTMLAttrs: any) => {
     return {
         Root: {
             props: { 
-                className: props.spacing + ' ' + props.className,
+                className: props.className,
                 ...HTMLAttrs.ariaProps,
                 ...HTMLAttrs.dataProps,
             },

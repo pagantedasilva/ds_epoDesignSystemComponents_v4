@@ -14,7 +14,7 @@ export default {
               // type: 'code' // It shows all code of story not only the button definition
             },
             description: { 
-                component: 'A simple and reusable component to work with or select a date or a range of dates.' 
+                component: '' 
             } 
         }
     }

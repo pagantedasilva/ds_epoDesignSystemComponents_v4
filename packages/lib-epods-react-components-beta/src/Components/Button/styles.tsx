@@ -1,13 +1,6 @@
 import { styled } from 'baseui';
+import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
-const getshape = (scale: string) => {
-	return {
-		borderBottomLeftRadius: scale,
-		borderBottomRightRadius: scale,
-		borderTopRightRadius: scale,
-		borderTopLeftRadius: scale,
-	};
-};
 const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD: string) => {
 	return {
 		borderBottomLeftRadius: scaleA,
@@ -34,16 +27,10 @@ const onlyIcon = (childrenText: any, initProps: any) => {
 export const buttonBaseStyle = (_props: any) => {
 	return {
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
-		marginTop: '0',
-		marginBottom: '0',
-		marginLeft: '0',
-		marginRight: '0',
+		...marginSize('0','0','0','0'),
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		verticalAlign: 'middle',
-		borderLeftWidth: '0',
-		borderRightWidth: '0',
-		borderTopWidth: '0',
-		borderBottomWidth: '0',
+		...borderWidth('0'),
 		position: 'relative',
 		transitionDuration: '0 !important',
 		':hover': {
@@ -150,18 +137,18 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 
 export const shapes = (props: any) => {
 	return props.shape === 'default'
-		? { ...getshape('0px') }
+		? { ...borderRadius('0px') }
 		: props.shape === 'pill'
-		? { ...getshape('18px') }
+		? { ...borderRadius('18px') }
 		: props.shape === 'round'
-		? { ...getshape('4px') }
+		? { ...borderRadius('4px') }
 		: props.shape === 'square'
-		? { ...getshape('0px') }
+		? { ...borderRadius('0px') }
 		: props.shape === 'last'
 		? { ...getshapeComplex('0px', '4px', '4px', '0px') }
 		: props.shape === 'first'
 		? { ...getshapeComplex('4px', '0px', '0px', '4px') }
-		: { ...getshape('4px') };
+		: { ...borderRadius('4px') };
 };
 
 export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) =>
@@ -242,9 +229,9 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
-		borderColor: 'var(--epods--color-bluegrey-100)',
-		borderWidth: '1px',
-		borderStyle: 'solid',
+		...borderColor('var(--epods--color-bluegrey-100)'),
+		...borderWidth('1px'),
+		...borderStyle('solid'),
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
@@ -278,8 +265,10 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
-		border: '1px solid var(--epods--color-bluegrey-100)',
+		fontSize: 'max(var(--epods--font-size-p), 16px)',		
+		...borderColor('var(--epods--color-bluegrey-100)'),
+		...borderWidth('1px'),
+		...borderStyle('solid'),
 		':hover': {
 			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-700)',
 			backgroundColor: props.disabled ? 'var(--epods--color-white)' : 'var(--epods--color-bluegrey-100)',
@@ -346,22 +335,10 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 
 const buttonThemeOutline = (props: any, isSelected: boolean) => {
 	return {
-		borderTopWidth: '1px',
-		borderBottomWidth: '1px',
-		borderLeftWidth: '1px',
-		borderRightWidth: '1px',
-		borderTopStyle: 'solid',
-		borderBottomStyle: 'solid',
-		borderLeftStyle: 'solid',
-		borderRightStyle: 'solid',
-		borderTopColor: 'var(--epods--border-color)',
-		borderBottomColor: 'var(--epods--border-color)',
-		borderRightColor: 'var(--epods--border-color)',
-		borderLeftColor: 'var(--epods--border-color)',
-		borderTopRadius: '0px',
-		borderBottomRadius: '0px',
-		borderLeftRadius: '0px',
-		borderRightRadius: '0px',
+		...borderWidth('1px'),
+		...borderStyle('solid'),
+		...borderColor('var(--epods--border-color)'),
+		...borderRadius('0'),
 		marginRight: '0px',
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-btn-outline-active)' : 'white',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',

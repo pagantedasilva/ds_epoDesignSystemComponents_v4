@@ -15,7 +15,6 @@ interface ITooltip {
 	name?: string;
 }
 
-
 export type ITooltipProps = ITooltip & StatefulTooltipProps;
 
 export const TooltipDoc: FC<ITooltipProps> = props => {

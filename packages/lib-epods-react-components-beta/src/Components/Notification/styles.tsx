@@ -1,32 +1,34 @@
+import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+
 export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'positive' | 'neutral' | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.notification.notificationPositiveBackground,
-			borderColor: $theme.notification.borderColorPositive,
+			...borderColor($theme.notification.borderColorPositive),
 			color: $theme.notificationPositiveText,
 		};
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: $theme.notification.notificationWarningBackground,
-			borderColor: $theme.notification.borderColorWarning,
+			...borderColor($theme.notification.borderColorWarning),
 			color: $theme.notificationWarningText,
 		};
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: $theme.notification.notificationNegativeBackground,
-			borderColor: $theme.notification.borderColorNegative,
+			...borderColor($theme.notification.borderColorNegative),
 			color: $theme.notificationNegativeText,
 		};
 	} else if (kind === 'neutral') {
 		return {
 			backgroundColor: $theme.notification.notificationNeutralBackground,
-			borderColor: $theme.notification.borderColorNeutral,
+			...borderColor($theme.notification.borderColorNeutral),
 			color: $theme.notificationNeutralText,
 		};
 	} else {
 		return {
 			backgroundColor: $theme.notification.notificationInfoBackground,
-			borderColor: $theme.notification.borderColorInfo,
+			...borderColor($theme.notification.borderColorInfo),
 			color: $theme.notificationInfoText,
 		};
 	}
@@ -39,13 +41,14 @@ export const notificationBaseStyle = (kind: 'info' | 'warning' | 'negative' | 'p
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
-		border: '1px solid',
-		borderRadius: 'var(--epods--space-inset-xs)',
+		...borderWidth('1px'),
+		...borderStyle('solid'),
+		...borderRadius('var(--epods--space-inset-xs)'),
 		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
-		paddingTop: $theme.notification.notificationBodyPaddingTopBottom,
-		paddingBottom: $theme.notification.notificationBodyPaddingTopBottom,
-		paddingLeft: $theme.notification.notificationBodyPaddingLeft,
-		paddingRight: $theme.notification.notificationBodyPaddingRight,
+		...paddingSize($theme.notification.notificationBodyPaddingTopBottom,
+			$theme.notification.notificationBodyPaddingRight,
+			$theme.notification.notificationBodyPaddingTopBottom,
+			$theme.notification.notificationBodyPaddingLeft),
 		...notificationColor(kind, $theme),
 		["@media screen and (min-width: 1921px)"]: { // TODO: not working $theme.mediaQuery.large
 			maxWidth: '400px',
@@ -59,6 +62,8 @@ export const notificationTextStyle = {
 
 export const notificationActionStyle = {
 	marginTop: 'var(--epods--notification-action-margin-top)',
+	display: 'flex',
+	alignItems: 'center'
 };
 
 export const notificationExternalLinkStyle = {

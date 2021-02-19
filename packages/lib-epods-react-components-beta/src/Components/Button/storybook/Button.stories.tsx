@@ -53,7 +53,7 @@ export default {
 			},
 			description: {
 				component:
-					'Buttons provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.',
+					'',
 			},
 		},
 	},

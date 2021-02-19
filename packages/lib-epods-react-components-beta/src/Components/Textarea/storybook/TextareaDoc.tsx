@@ -1,9 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 import { Textarea } from '../index';
 
-/**
- * Visually indicate an action or option.
- */
 export interface IPropTypes<T> {
 	/**
 	 * Sets the aria-label attribute.
