@@ -19,21 +19,23 @@ export default {
         children:  { table: { category: 'Content' } },
         items:  { table: { category: 'Content' } },
         value:  { table: { category: 'Content' } },
-        name:       { table: { category: 'Element attributes' } },
         required:       { table: { category: 'Element attributes' } },
-        className:       { table: { category: 'Element attributes' } },
-        id:       { table: { category: 'Element attributes' } },
         key:       { table: { category: 'Element attributes' } },
         ref:       { table: { category: 'Element attributes' } },
-        'aria-label':       { table: { category: 'Element attributes' } },
-        'aria-labelledby':       { table: { category: 'Element attributes' } },
-        'aria-describedby':       { table: { category: 'Element attributes' } },
-        'aria-errormessage':       { table: { category: 'Element attributes' } },
         onBlur:  { table: { category: 'Events' }, action: 'onBlur' },
         onChange:  { table: { category: 'Events' }, action: 'onChange' },
         onFocus:  { table: { category: 'Events' }, action: 'onFocus' },
         onMouseEnter:  { table: { category: 'Events' }, action: 'onMouseEnter' },
         onMouseLeave:  { table: { category: 'Events' }, action: 'onMouseLeave' },
+        'aria-attrs': { table: { category: 'Element attributes' } },
+        'data-attra': { table: { category: 'Element attributes' } },
+        id: { table: { category: 'Element attributes' } },
+        className: { table: { category: 'Element attributes' } },
+        HtmlKey: { table: { category: 'Element attributes' } },
+        HtmlRef: { table: { category: 'Element attributes' } },
+        HtmlTitle: { table: { category: 'Element attributes' } },
+        name: { table: { category: 'Element attributes' } },
+        tabIndex: { table: { category: 'Element attributes' } },
     },
     parameters: {
         actions: {
@@ -45,7 +47,7 @@ export default {
               // type: 'code' // It shows all code of story not only the button definition
             },
             description: { 
-                component: 'Radios are used when only one choice may be selected in a series of options.' 
+                component: '' 
             } 
         }
     }

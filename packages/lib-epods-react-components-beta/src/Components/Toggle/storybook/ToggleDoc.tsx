@@ -1,21 +1,8 @@
 import React, { FC, ReactNode } from 'react';
 import { Toggle } from '../index';
+import { ISmartCustomProps } from '../types';
 
-/**
- * Toggle allows users to make a choice between two states. 
-When the user actions the Toogle, it will trigger the state change. If you need a submit operation before triggering the action, use Checkboxes instead.
-If you need to switch between 2 different options (i.e.; grid display or list  display), use a button group instead. 
- */
-export interface IPropTypes {
-	/**
-	 * Aria-label attribute
-	 * @default 'toggle'
-	 */
-	ariaLabel?: string;
-	/**
-	 * Aria-labelled-by attribute
-	 */
-	ariaLabelledBy?: string;
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * If true the component will be focused on the first mount.
 	 */
@@ -37,10 +24,6 @@ export interface IPropTypes {
 	 */
 	error?: boolean;
 	/**
-	 * Id attribute
-	 */
-	id?: string;
-	/**
 	 * A ref to access an input element.
 	 */
 	inputRef?: any;
@@ -49,10 +32,6 @@ export interface IPropTypes {
 	 * @default left
 	 */
 	labelPlacement?: 'left' | 'right';
-	/**
-	 * Name attribute.
-	 */
-	name?: string;
 	/**
 	 * Called the onBlur event triggers.
 	 */
@@ -81,14 +60,6 @@ export interface IPropTypes {
 	 * Renders component in required state.
 	 */
 	required?: boolean;
-	/**
-	 * Title attribute.
-	 */
-	title?: string;
-	/**
-	 * Add space to the component
-	 */
-	spacing?: any; //TODO: review the SpacingProp interface and typing
 }
 
 export const ToggleDoc: FC<IPropTypes> = props => {

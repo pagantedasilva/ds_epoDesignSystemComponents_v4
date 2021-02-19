@@ -3,5 +3,5 @@ import { View } from './view';
 import { IDummyProps } from './types';
 
 export const Toggle = (props: IDummyProps) => {
-	return <View ariaLabel="toggle" {...props} />;
+	return <View aria-label="toggle" {...props} />;
 };

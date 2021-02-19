@@ -8,9 +8,11 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
             },
             props: {
                 'data-epo': 'epo-radio',
-                key: props.key,
-                ref: props.ref,
-                id: props.id,
+				id: props.id,
+				key: props.HtmlKey,
+				ref: props.HtmlRef,
+				title: props.title,
+				className: props.className,
             },
         },
         Label: {
@@ -27,6 +29,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
                 ...dataAria,
                 tabIndex: props.tabIndex || 0,
                 role: props.role,
+				name: props.name,
             },
         },
         Description: {

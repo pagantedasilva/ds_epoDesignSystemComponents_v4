@@ -10,8 +10,8 @@ export const radiogroupOverrides = (props: IDummyProps) => {
             props: {
                 className: props.className,
                 'data-epo': 'epo-radio-group',
-                key: props.key,
-                ref: props.ref,
+                key: props.HtmlKey,
+                ref: props.HtmlRef,
                 ...HTMLAttrs.dataProps,
                 ...HTMLAttrs.ariaProps,
                 id: props.id,

@@ -1,10 +1,8 @@
 import React, { FC, ReactNode } from 'react';
 import { Checkbox } from '../index';
+import { ISmartCustomProps } from '../types';
 
-/**
- * Checkboxes are used to provide users with multiple options for selection in a series of options. When used as a toggle they allow the user to make a binary choice usually (but not limited) in the form of a yes/no or on/off suggestion. Toggles are often used in product settings or as filter options. When engaged (on), Base Web toggles are colored and when disengaged (off) they’re grey.
- */
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * If true the component will be focused on the first mount.
 	 */
@@ -38,10 +36,6 @@ export interface IPropTypes {
 	 */
 	labelPlacement?: 'right' | 'left';
 	/**
-	 * Name attribute.
-	 */
-	name?: string;
-	/**
 	 * Called the onBlur event triggers.
 	 */
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
@@ -69,19 +63,6 @@ export interface IPropTypes {
 	 * Renders component in required state.
 	 */
 	required?: boolean;
-	/**
-	 * Title attribute.
-	 */
-	title?: string;
-	className?: string;
- 
-	checkmarkIcon?: string;
-	checkmarkIconActive?: string;
-	id?: string;
-	key?: number;
-	description?:React.ReactNode;
-	'aria-attrs'?: string;
-	'data-attrs'?: string;
 	/**
 	 * Called when mouseUp triggers.
 	 */

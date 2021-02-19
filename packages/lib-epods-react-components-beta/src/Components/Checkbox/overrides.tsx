@@ -20,6 +20,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
                 'data-epo': 'epo-checkbox',
                 key: props.HtmlKey,
                 ref: props.HtmlRef,
+                title: props.HtmlTitle,
                 id: props.id,
             },
         },
@@ -68,6 +69,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
             },
             props: {							
                 ...dataAria,
+                name: props.name,
+                tabIndex: props.tabIndex,
                 children: (
                     //TODO: find a way of using:
                     // - theme.checkbox.tickIconFont (you need to put a const inside className "css(ConstName())")

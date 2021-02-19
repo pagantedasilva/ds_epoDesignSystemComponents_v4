@@ -18,15 +18,6 @@ export default {
     children: { table: { category: 'Content' } },
     description: { table: { category: 'Content' } },
     autoFocus: { table: { category: 'Content' } },
-    inputRef: { table: { category: 'Element attributes' } },
-    name: { table: { category: 'Element attributes' } },
-    required: { table: { category: 'Element attributes' } },
-    title: { table: { category: 'Element attributes' } },
-    className: { table: { category: 'Element attributes' } },
-    id: { table: { category: 'Element attributes' } },
-    key: { table: { category: 'Element attributes' } },
-    'aria-attrs': { table: { category: 'Element attributes' } },
-    'data-attrs': { table: { category: 'Element attributes' } },
     onBlur: { table: { category: 'Events' }, action: 'onBlur' },
     onChange: { table: { category: 'Events' }, action: 'onChange' },
     onFocus: { table: { category: 'Events' }, action: 'onFocus' },
@@ -34,6 +25,19 @@ export default {
     onMouseUp: { table: { category: 'Events' } },
     onMouseEnter: { table: { category: 'Events' } },
     onMouseLeave: { table: { category: 'Events' } },
+    'aria-attrs':       { table: { category: 'Element attributes' } },
+    'data-attra':       { table: { category: 'Element attributes' } },
+    id:       { table: { category: 'Element attributes' } },
+    className:       { table: { category: 'Element attributes' } },
+    HtmlKey:       { table: { category: 'Element attributes' } },
+    HtmlRef:       { table: { category: 'Element attributes' } },
+    HtmlTitle:       { table: { category: 'Element attributes' } },
+    name:       { table: { category: 'Element attributes' } },
+    tabIndex:       { table: { category: 'Element attributes' } },
+    inputRef: { table: { category: 'Element attributes' } },
+    required: { table: { category: 'Element attributes' } },
+    title: { table: { category: 'Element attributes' } },
+    key: { table: { category: 'Element attributes' } },
     },
     parameters: {
         actions: {
@@ -45,7 +49,7 @@ export default {
                 // type: 'code' // It shows all code of story not only the button definition
             },
             description: {
-                component: 'Checkboxes are used to provide users with multiple options for selection in a series of options. When used as a toggle they allow the user to make a binary choice usually (but not limited) in the form of a yes/no or on/off suggestion. Toggles are often used in product settings or as filter options. When engaged (on), Base Web toggles are colored and when disengaged (off) they’re grey.'
+                component: ''
             }
         }
     }
@@ -71,7 +75,7 @@ export const VerticalLayout = (args: IPropTypes) => {
             <div style={{ width: '300px' }}>
                 <FormControl label="Default:"><>
                     <div style={{ width: '300px' }}>
-                        <Checkbox {...args} aria-label="Checkbox label" 
+                        <Checkbox {...args} aria-label="Checkbox label"
                             description={args.description || "Short Description"}>
                             {args.children || "Long label. Very long label. Very very long label."}
                         </Checkbox>

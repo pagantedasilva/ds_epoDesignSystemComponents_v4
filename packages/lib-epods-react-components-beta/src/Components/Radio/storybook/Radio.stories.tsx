@@ -13,11 +13,17 @@ export default {
         description: { table: { category: 'Content' } },
         disabled: { table: { category: 'Content' } },
         value: { table: { category: 'HTML attributes' } },
-        className: { table: { category: 'HTML attributes' } },
-        'data-attr': { table: { category: 'HTML attributes' } },
-        'aria-attr': { table: { category: 'HTML attributes' } },
         onMouseDown: { table: { category: 'Events' }, action: 'onMouseDown' },
         onMouseUp: { table: { category: 'Events' }, action: 'onMouseUp' },
+        'aria-attrs': { table: { category: 'Element attributes' } },
+        'data-attra': { table: { category: 'Element attributes' } },
+        id: { table: { category: 'Element attributes' } },
+        className: { table: { category: 'Element attributes' } },
+        HtmlKey: { table: { category: 'Element attributes' } },
+        HtmlRef: { table: { category: 'Element attributes' } },
+        HtmlTitle: { table: { category: 'Element attributes' } },
+        name: { table: { category: 'Element attributes' } },
+        tabIndex: { table: { category: 'Element attributes' } },
     },
     parameters: {
         docs: {
@@ -25,7 +31,7 @@ export default {
                 type: 'code' // It shows all code of story not only the button definition
             },
             description: {
-                component: 'Radios provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.'
+                component: ''
             }
         }
     }

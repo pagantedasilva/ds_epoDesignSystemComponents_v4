@@ -1,10 +1,8 @@
 import React, { FC, ReactNode } from 'react';
 import { RadioGroup } from '../index';
+import { ISmartCustomProps } from '../types';
 
-/**
- * Radios are used when only one choice may be selected in a series of options.
- */
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Sets the aria-label attribute.
 	 */
@@ -80,14 +78,6 @@ export interface IPropTypes {
 	 * Array of Radio components.
 	 */
 	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
-	/**
-	 * The class the atribute.
-	 */
-	className?: string;
-	/**
-	 * Set the id attribute.
-	 */
-	id?: string;
 	/**
 	 * Set the key attribute.
 	 */

@@ -26,6 +26,7 @@ storiesOf('ToMigrate/Information/FileUpload', module)
 		<>
 			<FileUpload accept=".pdf" name="demo" url="./"
 				customUpload={true}
-				uploadHandler={invoiceUploadHandler} auto={true} ></FileUpload>
+				maxFileSize={1000000}
+				uploadHandler={invoiceUploadHandler} ></FileUpload>
 		</>
 	));

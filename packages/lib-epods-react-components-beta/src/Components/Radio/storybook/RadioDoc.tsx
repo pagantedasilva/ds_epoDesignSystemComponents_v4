@@ -1,12 +1,8 @@
 import { Radio } from '../index';
 import React, { FC, ReactNode } from 'react';
+import { ISmartCustomProps } from '../types';
 
-/**
- * Radios provide cues for actions and events. These fundamental components
- * allow users to process actions or navigate an experience.
- */
-
-export interface IPropTypes {	
+export interface IPropTypes extends ISmartCustomProps {	
 	/**
 	 * 
 	 */

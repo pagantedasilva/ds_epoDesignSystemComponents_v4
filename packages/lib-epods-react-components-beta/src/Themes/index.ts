@@ -4,3 +4,5 @@ import './sass/main.scss';
 export * from './themeProvider/ThemeProvider';
 import { useStyletron as useST } from 'baseui';
 export const useStyletron = useST;
+import { styled as styledST } from 'baseui';
+export const styled = styledST;
