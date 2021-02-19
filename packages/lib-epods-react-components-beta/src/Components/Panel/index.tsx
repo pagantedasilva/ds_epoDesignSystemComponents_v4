@@ -1,14 +1,8 @@
 import React from 'react';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { IDummyProps } from './types';
+import { ISmartProps } from './types';
 import { ViewPanel } from './viewPanel';
 
-/**
- * Panel
- */
-type EpoType = IDummyProps & withPermissionsProps;
-
-const EpoPanel = (props: EpoType) => {
+export const Panel = (props: ISmartProps) => {
 	const { onClick, onKeyDown, ...rest } = props;
 	const [status, setStatus] = React.useState(props.expanded);
 
@@ -26,4 +20,3 @@ const EpoPanel = (props: EpoType) => {
 
 	return <ViewPanel onClick={e => handleClick(e)} onKeyDown={e => handleKeydown(e)} expanded={status} {...rest} />;
 };
-export const Panel = EpoPanel;

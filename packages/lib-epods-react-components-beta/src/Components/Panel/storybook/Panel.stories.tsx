@@ -5,27 +5,22 @@ import MemoPanel, { DocPanel as Panel, IPropTypes } from './PanelDoc'
 export default {
     title: 'Information/Panel',
     component: Panel,
-    /* argTypes: {
-        value:      { table: { category: 'Progress control' } },
-        successValue:      { table: { category: 'Progress control' } },
-        steps:      { table: { category: 'Progress control' } },
-        infinite:  { table: { category: 'Theming and layout' } },
-        size:  { table: { category: 'Theming and layout' } },
-        barcolor:  { table: { category: 'Theming and layout' } },
-        spacing:  { table: { category: 'Theming and layout' } },
-        showLabel:      { table: { category: 'Content' } },
-        getProgressLabel:      { table: { category: 'Content' } },
-        className:       { table: { category: 'Element attributes' } },
-        "aria-attrs":       { table: { category: 'Element attributes' } },
-        "data-attrs":       { table: { category: 'Element attributes' } },
-    }, */
+    argTypes: {
+        'aria-attrs': { table: { category: 'Element attributes' } },
+        'data-attra': { table: { category: 'Element attributes' } },
+        id: { table: { category: 'Element attributes' } },
+        className: { table: { category: 'Element attributes' } },
+        HtmlKey: { table: { category: 'Element attributes' } },
+        HtmlRef: { table: { category: 'Element attributes' } },
+        HtmlTitle: { table: { category: 'Element attributes' } },
+    }, 
     parameters: {
         docs: {
             source: {
                 type: 'code' // It shows all code of story not only the button definition
             },
             description: {
-                component: 'Panels provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.'
+                component: ''
             }
         }
     }
