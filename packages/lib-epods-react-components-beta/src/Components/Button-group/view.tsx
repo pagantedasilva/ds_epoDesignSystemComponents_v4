@@ -1,5 +1,5 @@
 import React from 'react';
-import { ButtonGroup as ButtonGroupWC } from 'baseui/button-group';
+import { ButtonGroup } from 'baseui/button-group';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
@@ -7,13 +7,13 @@ import { useStyletron } from '../../Themes';
 import { lastButtonStyles, firstButtonStyles, buttonBaseStyles } from './styles';
 
 export const View = (props: IDummyProps) => {
-	const { children, labeled, ...rest } = props;
+	const { children, ...rest } = props;
 	const dataEpoAttr = 'buttongroup';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
 
 	return (
-		<ButtonGroupWC {...rest} overrides={overrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)}>
+		<ButtonGroup {...rest} overrides={overrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)}>
 			{React.Children.map(children, (item, index) => {
 				if (!props.shape || props.shape === 'default') {
 					if (index === 0) {
@@ -41,6 +41,6 @@ export const View = (props: IDummyProps) => {
 					className: css(buttonBaseStyles),
 				});
 			})}
-		</ButtonGroupWC>
+		</ButtonGroup>
 	);
 };

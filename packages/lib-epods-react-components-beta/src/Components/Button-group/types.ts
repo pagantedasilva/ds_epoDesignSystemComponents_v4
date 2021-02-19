@@ -13,13 +13,9 @@ export interface CustomKind {
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	children?: any;
-	endEnhancer?: (e?: any) => void;
 	ariaLabel?: string;
 	className?: string;
-	name?: string;
-	labeled?: boolean;
 	theme?: Exclude<keyof CustomKind, 'minimal'>;
-	onClick?: (e?: any, index?: any) => void;
 }
 
 type ISharedExternalProps = Omit<ButtonGroupProps, 'kind'>; // External libraries props shared between smart and dummy

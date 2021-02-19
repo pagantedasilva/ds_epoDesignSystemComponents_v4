@@ -3,13 +3,6 @@ import React, { FC } from 'react';
 import { SIZE, SHAPE } from 'baseui/button';
 import { MODE } from 'baseui/button-group';
 import { CustomKind } from '../types';
-
-/**
- * Use the Button Group Component to combine the triggers for a few related features into one interface element.
- * It supports different tipology of usage, both exclusive selection, where only one of the buttons can remain pressed, and multiple selection,
- * where more than one button can remain pressed.
- */
-
 export interface IPropTypes {
 	/**
 	 * Buttons within the group
