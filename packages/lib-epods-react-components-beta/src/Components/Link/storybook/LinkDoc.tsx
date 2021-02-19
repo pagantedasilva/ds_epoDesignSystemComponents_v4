@@ -56,6 +56,8 @@ export interface IPropTypes {
 	 * set color of the icon
 	 */
 	iconColor?: string;
+	className?: string;
+	tabindex?: string;
 }
 
 

@@ -1,22 +1,9 @@
 import React from 'react';
-import {
-	linkSideBarStyle,
-	LinkLabelContructor,
-	LinkLabel,
-	linkBaseStyles,
-	iconStyles,
-	linkLabelText,
-	linkDisabled,
-} from './styles';
+import { LinkLabel, iconStyles, iconBeforeStyles, iconAfterStyles } from './styles';
 import { StyledLink } from 'baseui/link';
 import { useStyletron } from 'baseui';
-import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
-import { StyleObject } from 'styletron-react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { Root } from 'baseui/toast';
-
-type EpoType = IDummyProps & withPermissionsProps;
+import { MIcon } from '../Icon';
 
 // TODO: 
 /* props.navLink ? (
@@ -24,50 +11,33 @@ type EpoType = IDummyProps & withPermissionsProps;
 	// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
 */
 
-export const View = (props: EpoType ) => {
-	const { allowed, displayMode, collapsed, htmlFor, iconAfter, iconBefore, ...rest } = props;
+export const View = (props: IDummyProps) => {
+	const { collapsed, htmlFor, iconAfter, iconBefore, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 
 	return (
 		<StyledLink
-			style={linkBaseStyles}
+			style={{ textDecoration: 'none' }}
 			key={props.key || 1}
 			href={props.url}
 			tabIndex={props.tabIndex || 0}
 			title={props.title || props.label || ''}
-			className={
-				htmlFor === 'sideBar' ? css(linkSideBarStyle(collapsed as boolean) as StyleObject) : css(linkBaseStyles)
-			}
-			overrides={{
-				Root: {
-					props: {
-						'data-epo': 'epo-link'
-					}
-				}
-			}}
+			data-epo='epo-link'
 			{...rest}
 		>
-			{/* //REVIEW: disabled state in links is not recommended */}
-			<span
-				aria-disabled={props.disabled}
-				className={`${css(LinkLabelContructor(props))} ${props.disabled ? css(linkDisabled(Theme)) : ''} ${props.iconBefore ? css({verticalAlign: 'sub'}) : ''}`}
-			>
-				<LinkLabel>
-					{props.iconBefore && (
-						<i className={`${'material-icons'} ${css(iconStyles(props))}`}>
-							{props.iconBefore}
-						</i>
-					)}
-					<div className={css(linkLabelText(Theme))}>
-						{props.label ? props.label : props.children}
-					</div>
-					{props.iconAfter && (
-						<i className={`${'material-icons'} ${css(iconStyles(props))}`}>
-							{props.iconAfter}
-						</i>
-					)}
-				</LinkLabel>
-			</span>
+			<LinkLabel collapsed={collapsed} disabled={props.disabled} isSidebar={(htmlFor === 'sideBar')}>
+				{props.iconBefore && (
+					<MIcon icon={props.iconBefore} 
+						className={css({...iconBeforeStyles(props), ...iconStyles(props)})} />
+				)}
+				<span>
+					{props.label ? props.label : props.children}
+				</span>
+				{props.iconAfter && (
+					<MIcon icon={props.iconAfter} 
+						className={css({...iconAfterStyles(props), ...iconStyles(props)})} />
+				)}
+			</LinkLabel>
 		</StyledLink>
 	);
 };

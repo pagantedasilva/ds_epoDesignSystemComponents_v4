@@ -25,6 +25,14 @@ export default {
 
 export const Info = (args: IPropTypes) => (
     <>
-        <Link {...args} >Link to nowhere</Link>
+        <Link {...args} className="m-s" data-attr="test-attr" aria-attr="test-attr" tabindex="1" >Link to nowhere</Link>
     </>
+)
+
+export const Icons = (args: IPropTypes) => (
+	<p>
+		Lorem ipsum dolor sit amet consectetur, <Link url={'#'} label={'Link text'} />{' '} adipisicing elit. 
+		Lorem ipsum dolor sit amet consectetur, <Link url={'#'} label={'Link text'} iconBefore="open_in_new" /> adipisicing elit. 
+		Lorem ipsum dolor sit amet consectetur, <Link url={'#'} label={'Link text'} iconAfter="open_in_new" /> adipisicing elit.
+	</p>
 )
