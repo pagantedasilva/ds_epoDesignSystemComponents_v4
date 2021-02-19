@@ -1,9 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 import { Link } from '../index';
 
-/**
- * Visually indicate an action or option.
- */
 export interface IPropTypes {
 	/**
 	 * link text
@@ -42,20 +39,11 @@ export interface IPropTypes {
 	 */
 	name?: string;
 	/**
-	 * Routing options (INavLink)
-	 */
-	navLink?: {
-		to: string;
-		label: string;
-		exact?: boolean;
-		strict?: boolean;
-		activeStyle?: {};
-		activeClassName?: string;
-	};
-	/**
 	 * set color of the icon
 	 */
 	iconColor?: string;
+	className?: string;
+	tabindex?: string;
 }
 
 

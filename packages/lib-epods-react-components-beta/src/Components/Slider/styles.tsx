@@ -1,3 +1,5 @@
+import { borderRadius, borderWidth } from "../../Utilities/utils/Theming";
+
 export const sliderBaseStyle = {
 	height: 'var(--epods--font-size-h3)',
 	fontFamily: 'var(--epods--font-secondary)',
@@ -12,10 +14,7 @@ export const sliderBaseStyle = {
 export const sliderThumbStyle = {
 	height: 'var(--epods--font-size-h3)',
 	width: 'calc(var(--epods--space-inset-strech-st) * 2)',
-	borderTopRightRadius: 'var(--epods--radius-slider)',
-	borderTopLeftRadius: 'var(--epods--radius-slider)',
-	borderBottomLeftRadius: 'var(--epods--radius-slider)',
-	borderBottomRightRadius: 'var(--epods--radius-slider)',
+	...borderRadius('var(--epods--radius-slider)'),
 	boxShadow: '0 0 5px -1px var(--epods--color-slider-box-shadow)',
 	backgroundColor: 'var(--epods--color-white)',
 	zIndex: '0 !important',
@@ -35,7 +34,7 @@ export const sliderThumbStyleD = {
 export const sliderThumbInnerStyle = {
 	width: '2px',
 	height: '60%',
-	border: '0',
+	...borderWidth('0'),
 	color: 'var(--epods--color-slider-inner)',
 };
 export const sliderThumbCircle = {
@@ -44,10 +43,7 @@ export const sliderThumbCircle = {
 	display: 'flex',
 	alignItems: 'center',
 	justifyContent: 'center',
-	borderTopLeftRadius: 'var(--epods--icon-size-large)',
-	borderTopRightRadius: 'var(--epods--icon-size-large)',
-	borderBottomRightRadius: 'var(--epods--icon-size-large)',
-	borderBottomLeftRadius: 'var(--epods--icon-size-large)',
+	...borderRadius('var(--epods--icon-size-large)'),
 	textAlign: 'center' as 'center',
 	backgroundColor: 'var(--epods--color-white)',
 	fontSize: 'var(--epods--font-size-p)',

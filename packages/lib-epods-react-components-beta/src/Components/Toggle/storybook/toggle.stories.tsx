@@ -8,7 +8,7 @@ export default {
 		docs: {
 			description: {
 				component:
-					'Toggle allows users to make a choice between two states. When the user actions the Toogle, it will trigger the state change. If you need a submit operation before triggering the action, use Checkbox instead. If you need to switch between 2 different options (i.e.; grid display or list display), use a Button group instead.',
+					'',
 			},
 		},
 	},

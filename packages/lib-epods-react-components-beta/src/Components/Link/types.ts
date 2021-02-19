@@ -27,6 +27,8 @@ export interface ISharedOwnProps {
 	key?: number;
 	tabIndex?: number;
 	title?: string;
+	className?: string;
+	tabindex?: string;
 
 	//TODO: this property is not defined as a variant, remove?
 	bold?: boolean;

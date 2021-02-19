@@ -1,9 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 import { Input } from '../index';
 
-/**
- * An input enables a person to type in text information.
- */
 export interface IPropTypes {
 	/**
 	 * Input value attribute.

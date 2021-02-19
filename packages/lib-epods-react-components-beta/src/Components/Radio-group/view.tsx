@@ -1,62 +1,14 @@
 import React from 'react';
 import { RadioGroup } from 'baseui/radio';
-import { BaseProvider } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/index';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { Radio } from '../Radio';
-import { RadioGroupRoot } from './styles';
+import { radiogroupOverrides } from './overrides';
 
-type EpoType = IDummyProps & withPermissionsProps;
+export const View = (props: IDummyProps) => {
+	const { overrides, ...rest } = props;
 
-export const View = (props: EpoType ) => {
-	const { displayMode, allowed, disabled, onChange, value, name, items, ...rest } = props;
-
-	const dataProps: any = { ...props };
-	const dataAria: any = { ...props };
-
-	Object.keys(dataProps).map(function(key) {
-		if (!key.startsWith('data-')) {
-			delete dataProps[key];
-		}
-	});
-	Object.keys(dataAria).map(function(key) {
-		if (!key.startsWith('aria-')) {
-			delete dataAria[key];
-		}
-	});
-
-	return displayMode === 1 && allowed === false ? null : (
-			<div className={props.spacing}>
-				<RadioGroup
-					disabled={disabled || allowed === false}
-					onChange={onChange}
-					value={value}
-					name={name}
-					{...rest}
-					overrides={{
-						RadioGroupRoot: {
-							style: RadioGroupRoot(props),
-							props: {
-								className: props.className || props.spacing,
-								'data-epo': 'epo-radio-group',
-								key: props.key,
-								ref: props.ref,
-								...dataProps,
-								...dataAria,
-								id: props.id,
-							},
-						},
-					}}
-				>
-					{items &&
-						items.map((item: any, _index: number) => ( //TODO: review 'any' type
-							<Radio key={_index} {...item}>
-								{item.label}
-							</Radio>
-						))}
-					{props.children}
-				</RadioGroup>
-			</div>
+	return (
+		<RadioGroup {...rest} overrides={radiogroupOverrides(rest)} >
+			{props.children}
+		</RadioGroup>
 	);
 };
