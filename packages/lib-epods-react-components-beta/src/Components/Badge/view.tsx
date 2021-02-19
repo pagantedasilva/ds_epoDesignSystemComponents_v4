@@ -2,14 +2,20 @@ import { useStyletron } from 'baseui';
 import React from 'react';
 import { BadgeStyles } from './styles';
 import { IBadgeProps } from './types';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
 export const View = (props: IBadgeProps) => {
-	const { ariaLabelledby } = props;
 	const [css, theme] = useStyletron();
+	const HTMLAttrs = getHTMLAttributes(props)
 	
 	return (
 		<span
-			aria-labelledby={ariaLabelledby}
+			id={props.id}
+			key={props.HtmlKey}
+			ref={props.HtmlRef}
+			title={props.HtmlTitle}
+			{...HTMLAttrs.dataProps}
+			{...HTMLAttrs.ariaProps}
 			className={css(BadgeStyles(props.theme)) + ' ' + props.className}
 		>
 			{props.children}

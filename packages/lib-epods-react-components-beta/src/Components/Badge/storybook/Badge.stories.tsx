@@ -10,9 +10,13 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theming and content' } },
 		children: { table: { category: 'Theming and content' } },
-		ariaLabel: { table: { category: 'Element attributes' } },
-		ariaLabelledby: { table: { category: 'Element attributes' } },
-		className: { table: { category: 'Element attributes' } },
+        'aria-attrs':       { table: { category: 'Element attributes' } },
+        'data-attra':       { table: { category: 'Element attributes' } },
+        id:       { table: { category: 'Element attributes' } },
+        className:       { table: { category: 'Element attributes' } },
+        HtmlKey:       { table: { category: 'Element attributes' } },
+        HtmlRef:       { table: { category: 'Element attributes' } },
+        HtmlTitle:       { table: { category: 'Element attributes' } },
 	},
 	parameters: {
 		actions: {
@@ -25,7 +29,7 @@ export default {
 			},
 			description: {
 				component:
-					'Badges provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.',
+					'',
 			},
 		},
 	},
