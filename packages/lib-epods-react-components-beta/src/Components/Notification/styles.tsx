@@ -1,6 +1,8 @@
+import { KIND } from "./";
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+import { ISmartProps } from "./types";
 
-export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'positive' | 'neutral' | undefined, $theme: any) => {
+export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.notification.notificationPositiveBackground,
@@ -34,7 +36,7 @@ export const notificationColor = (kind: 'info' | 'warning' | 'negative' | 'posit
 	}
 };
 
-export const notificationBaseStyle = (kind: 'info' | 'warning' | 'negative' | 'positive' | undefined, $theme: any) => {
+export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme: any) => {
 	return {
 		width: 'fit-content',
 		maxWidth: '375px',

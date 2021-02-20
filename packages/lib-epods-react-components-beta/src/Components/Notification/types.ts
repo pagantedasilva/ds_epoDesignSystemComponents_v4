@@ -1,58 +1,97 @@
-import { StandardEngine } from 'styletron-react';
 import { ToastProps } from 'baseui/toast';
-import { SpacingProp } from '../../Utilities/types/SharedProps';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 
-// // Dummy and Smart shared props
+export interface KIND {
+	info: 'info';
+	positive: 'positive';
+	warning: 'warning';
+	negative: 'negative';
+	neutral: 'neutral';
+}
+
+
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
 export interface ISharedOwnProps {
-	engine?: StandardEngine;
-	kind?: 'positive' | 'negative' | 'warning' | 'info' | 'neutral' | undefined;
-	duration?: number | string;
-	children?: any;
-	name?: string;
+	/**
+	 * Feedback notification content.
+	 */
 	text: string;
-	externalLink?: {
-		text: string;
-		action?: (e?: any) => void;
-	};
+	/**
+	 * Feedback notification title (bold text).
+	 */
+	title?: string;
+	/**
+	 * Different colors for different notifications.
+	 */
+	theme?: KIND[keyof KIND];
+	/**
+	 * Link configuration object.
+	 */
 	link?: {
 		text: string;
 		url?: string;
 		action?: (e?: any) => void;
 	};
+	/**
+	 * Button configuration object.
+	 */
+	externalLink?: {
+		text: string;
+		action?: (e?: any) => void;
+	};
 }
 
-type ISharedExternalProps = ToastProps; // External libraries props shared between smart and dummy
+// External libraries props shared between smart and dummy
+type ISharedExternalProps = ToastProps; 
 
-type ISharedProps = ISharedOwnProps & SpacingProp & Omit<ISharedExternalProps, 'kind'>
+type ISharedProps = ISharedOwnProps & BaseCustomProps
 
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps
+
+// Props to pass and be only used by smart component
+export interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+interface ISmartOwnState { }
 
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps { }
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+/**
+ * ---------------------------------
+ * Dummy Component types
+ * ----------------------------------
+ */
+export type IDummyProps = IDummyOwnProps
+	& ISmartOwnStateToDummyProps
+	& ISharedProps
+	& ISharedExternalProps
+	& IHandlers;
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	fit?: 'full-height' | 'full-width';
-}
+export interface IDummyOwnProps {}
 
-// // Types for event handlings
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ----------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

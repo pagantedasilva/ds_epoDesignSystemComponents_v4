@@ -25,9 +25,10 @@ export const View = (props: EpoType) => {
 	}
 
 	const NotificationComponent = () => (
-		<div className={props.spacing}>
-			<ToastBW {...props} kind={undefined} overrides={overrides(props.kind)}>
+		<div className={props.className}>
+			<ToastBW {...props} kind={undefined} overrides={overrides(props) as any}>
 				<span style={notificationTextStyle}>{textToShow}</span>
+				{props.children}
 				{props.externalLink || props.link ? (
 					<div style={notificationActionStyle}>
 						{props.externalLink &&

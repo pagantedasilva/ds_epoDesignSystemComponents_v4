@@ -1,8 +1,12 @@
 import { Delete } from 'baseui/icon';
 import React from 'react';
 import { notificationBaseStyle, notificationCloseStyle } from './styles';
+import { ISmartProps } from './types';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
-export const overrides = (kindNotification: any) => {
+export const overrides = (props: ISmartProps) => {
+	const HTMLAttrs = getHTMLAttributes(props);
+	const kindNotification = props.theme;
 	return {
 		Body: {
 			style: ({ $theme }: any) => {
@@ -12,6 +16,13 @@ export const overrides = (kindNotification: any) => {
 			},
 			props: {
 				'data-epo': 'epo-notification',
+                className: props.className,
+                ...HTMLAttrs.dataProps,
+                ...HTMLAttrs.ariaProps,
+                key: props.HtmlKey,
+                ref: props.HtmlRef,
+                title: props.HtmlTitle,
+                id: props.id,
 			},
 		},
 		CloseIcon: {

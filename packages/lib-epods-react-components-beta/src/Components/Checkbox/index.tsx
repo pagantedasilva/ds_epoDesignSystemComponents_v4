@@ -3,7 +3,7 @@ import { View } from './view';
 import { SfView } from './statefulView';
 import { ISmartProps } from './types';
 
-export type RadioProps = ISmartProps;
+export type CheckboxProps = ISmartProps;
 
 export const Checkbox = View;
 

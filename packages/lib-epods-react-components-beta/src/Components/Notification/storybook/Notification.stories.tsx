@@ -9,20 +9,24 @@ export default {
     argTypes: {
         kind:  { table: { category: 'Theming and layout' } },
         closeable:  { table: { category: 'Theming and layout' } },
-        autohide:   { table: { category: 'Theming and layout' } },
         autoHideDuration:  { table: { category: 'Theming and layout' } },
-        title:  { table: { category: 'Content' } },
         text:   { table: { category: 'Content' } },
         externalLink:  { table: { category: 'Content' } },
         link:      { table: { category: 'Content' } },
         children:  { table: { category: 'Content' } },
-        name:      { table: { category: 'Element attributes' } },
-        key:       { table: { category: 'Element attributes' } },
         onClose:   { table: { category: 'Events' }, action: 'onClose' },
         onBlur:    { table: { category: 'Events' }, action: 'onBlur' },
         onFocus:   { table: { category: 'Events' }, action: 'onFocus' },
         onMouseEnter:  { table: { category: 'Events' }, action: 'onMouseEnter' },
         onMouseLeave:  { table: { category: 'Events' }, action: 'onMouseLeave' },
+        'aria-attrs': { table: { category: 'Generic attributes' } },
+        'data-attra': { table: { category: 'Generic attributes' } },
+        id: { table: { category: 'Generic attributes' } },
+        className: { table: { category: 'Generic attributes' } },
+        HtmlKey: { table: { category: 'Generic attributes' } },
+        HtmlRef: { table: { category: 'Generic attributes' } },
+        HtmlTitle: { table: { category: 'Generic attributes' } },
+        key:       { table: { category: 'React attributes' } },
     },
     parameters: {
         docs: {
@@ -49,7 +53,7 @@ export const Success = ({
     externalLink = { text: 'External action', action: () => alert('click') },
     link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
     ...args }: IPropTypes) => (
-    <Notification {...args} kind="positive" text={text} externalLink={externalLink} link={link} />
+    <Notification {...args} theme="positive" text={text} externalLink={externalLink} link={link} />
 )
 
 export const Warning = ({
@@ -57,7 +61,7 @@ export const Warning = ({
     externalLink = { text: 'External action', action: () => alert('click') },
     link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
     ...args }: IPropTypes) => (
-    <Notification {...args} kind="warning" text={text} externalLink={externalLink} link={link} />
+    <Notification {...args} theme="warning" text={text} externalLink={externalLink} link={link} />
 )
 
 export const Error = ({
@@ -65,7 +69,7 @@ export const Error = ({
     externalLink = { text: 'External action', action: () => alert('click') },
     link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
     ...args }: IPropTypes) => (
-    <Notification {...args} kind="negative" text={text} externalLink={externalLink} link={link} />
+    <Notification {...args} theme="negative" text={text} externalLink={externalLink} link={link} />
 )
 
 export const Neutral = ({
@@ -73,7 +77,7 @@ export const Neutral = ({
     externalLink = { text: 'External action', action: () => alert('click') },
     link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
     ...args }: IPropTypes) => (
-    <Notification {...args} kind="neutral" text={text} externalLink={externalLink} link={link} />
+    <Notification {...args} theme="neutral" text={text} externalLink={externalLink} link={link} />
 )
 
 export const MaxLength = ({
@@ -92,26 +96,26 @@ export const Autohide = ({
     <>
     <Notification
         text={'Here is a clear explanation of the message props: autohide'}
-        kind="info"
+        theme="info"
         externalLink={{ text: 'External action', action: () => alert('click') }}
         link={{ text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
     />
     <Notification
         text={'Here is a clear explanation of the message props: autohide'}
-        kind="negative"
+        theme="negative"
         externalLink={{ text: 'External action', action: () => alert('click') }}
         link={{ text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
     />
     <Notification
         text={'Here is a clear explanation of the message props: autohide duration= 10000'}
-        kind="warning"
+        theme="warning"
         autoHideDuration={10000}
         externalLink={{ text: 'External action', action: () => alert('click') }}
         link={{ text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
     />
     <Notification
         text={'Here is a clear explanation of the message props: autohide duration= 20000'}
-        kind="positive"
+        theme="positive"
         autoHideDuration={20000}
         externalLink={{ text: 'External action', action: () => alert('click') }}
         link={{ text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
