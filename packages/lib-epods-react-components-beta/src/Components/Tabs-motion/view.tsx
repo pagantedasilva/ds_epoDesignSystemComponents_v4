@@ -26,6 +26,7 @@ export const View = (props: EpoType) => {
 	const IconLeft = IconContainerF(props, 'left');
 	const [css] = useStyletron();
 
+	// TODO: move to index.tsx, and review the types if they are in the correct interface
 	useEffect(() => {
 		let defaultInitTab = 1;
 		if (props.items) {
@@ -52,7 +53,7 @@ export const View = (props: EpoType) => {
 	};
 
 	return (
-			<div className={`${css(tabWrapperStyles(props))} ${props.spacing}`}>
+			<div className={`${css(tabWrapperStyles(props))} ${props.className}`}>
 				{orientation === 'vertical'
 					? null
 					: props.arrows && (

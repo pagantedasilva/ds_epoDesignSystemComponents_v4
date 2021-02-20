@@ -1,4 +1,5 @@
 import { styled } from 'baseui';
+import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps, ISmartProps } from './types';
 
 interface ICheckboxIcon {
@@ -14,23 +15,11 @@ export const RadioIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
 	};
 });
 
-interface ICheckboxCustomIcon {
-	isFocused: boolean;
-	disabled: boolean;
-	children: any;
-	className: string;
-	checkmarkIconActive?: any;
-	checked?: boolean;
-}
-
 export const RadioRoot = ($theme: any) => {
 	return {
 		alignItems: 'center',
-		marginRight: '2px',
-		marginTop: 0,
-		marginBottom: 0,
-		marginLeft: '2px',
-		padding: '0',
+		...marginSize('0', '2px', '0', '2px'),
+		...paddingSize('0', '0', '0', '0'),
 	};
 };
 
@@ -124,10 +113,10 @@ export const RadioCheckmark = (
 
 	// Error variant border outter setup
 	const ErrorBorder = $checked
-		? { borderWidth: '0' }
+		? { ...borderWidth('0') }
 		: $isHovered
-		? { borderWidth: '1px', borderColor: 'red', borderStyle: 'solid' }
-		: { borderWidth: '1px', borderColor: 'red', borderStyle: 'solid' };
+		? { ...borderWidth('1px'), ...borderColor('red'), ...borderStyle('solid') }
+		: { ...borderWidth('1px'), ...borderColor('red'), ...borderStyle('solid') };
 
 	// Margin control depending on the description prop
 	const mb = props.description ? { marginBottom: 0 } : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
@@ -150,7 +139,7 @@ export const RadioCheckmark = (
 
 	return {
 		...{
-			borderWidth: 0,
+			...borderWidth('0'),
 			height: $theme.checkbox.tickSize,
 			width: $theme.checkbox.tickSize,
 			backgroundImage: 'none',

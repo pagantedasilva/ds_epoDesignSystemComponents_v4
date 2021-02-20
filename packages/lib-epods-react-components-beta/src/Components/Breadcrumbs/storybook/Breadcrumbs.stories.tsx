@@ -13,9 +13,15 @@ export default {
 		showTrailingSeparator: { table: { category: 'Theming and layout' } },
 		items: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
-		name: { table: { category: 'HTML attributes' } },
-		ariaLabel: { table: { category: 'HTML attributes' } },
-		className: { table: { category: 'HTML attributes' } },
+        'aria-attrs':       { table: { category: 'Element attributes' } },
+        'data-attra':       { table: { category: 'Element attributes' } },
+        id:       { table: { category: 'Element attributes' } },
+        className:       { table: { category: 'Element attributes' } },
+        HtmlKey:       { table: { category: 'Element attributes' } },
+        HtmlRef:       { table: { category: 'Element attributes' } },
+        HtmlTitle:       { table: { category: 'Element attributes' } },
+        name:       { table: { category: 'Element attributes' } },
+        tabIndex:       { table: { category: 'Element attributes' } },
 	},
 	parameters: {
 		actions: {
@@ -28,15 +34,16 @@ export default {
 			},
 			description: {
 				component:
-					'Breadcrumbss provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.',
+					'',
 			},
 		},
 	},
 };
 
-export const Info = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
+export const Info = ({ ...args }: IPropTypes) => {
+    const myRef = React.createRef();
 	return (<>
-		<Breadcrumbs {...args}>
+		<Breadcrumbs HtmlRef={myRef}  {...args}>
 			<Link url="#parent">Home</Link>
 			<Link url="#parent">Services</Link>
 			<Link url="#parent">Platforms</Link>
@@ -49,7 +56,7 @@ export const Info = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 
 export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (<>
-		<Breadcrumbs>
+		<Breadcrumbs {...args}>
 			<Link url="#parent" iconBefore="home"></Link>
 			<Link url="#parent" >Link 1</Link>
 			<Link url="#parent" >Link 2</Link>
@@ -72,9 +79,9 @@ const values = [
 	{ label: 'Link 11', url: '#' },
 ];
 
-export const Collapse = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
+export const Collapse = ({ children = 'Breadcrumbs', collapse = true,  ...args }: IPropTypes) => {
 	return (<>
-		<Breadcrumbs items={values} collapse>
+		<Breadcrumbs items={values} collapse={collapse} {...args}>
 			<Link url="#parent" iconBefore="home"></Link>
 		</Breadcrumbs>
 	</>)
@@ -82,7 +89,7 @@ export const Collapse = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 
 export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (<>
-		<Breadcrumbs items={values}>
+		<Breadcrumbs items={values} {...args}>
 			<Link url="#parent" iconBefore="home"></Link>
 		</Breadcrumbs>
 	</>)

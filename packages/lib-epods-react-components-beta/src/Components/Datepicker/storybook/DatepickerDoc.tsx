@@ -1,17 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 import { Datepicker } from '../index';
 
-/**
- * A simple and reusable component to work with or select a date or a range of dates.
- *
- * Accessibility
- *     Supports keyboard hotkeys: tab - to switch between inputs, arrows, monthyear select and day grid. escape to close datepicker dropdown.
- *     When month and year selects focused, up and down causes dropdown to open and move to value, enter and space to choose selected year or month.
- *     When day grid is focused, left, down right and up to move through the grid days. Enter to pick date.
- *     When left or right arrow is focused, enter causes the same as click on this arrow.
- *     Accessibility best practices for this component (aria-valuenow, aria-valuetext, aria-valuemin, aria-valuemax, role=datepicker).
- */
-
 export interface IPropTypes {
 	/**
 	 * Sets the aria-label attribute.
@@ -48,7 +37,7 @@ export interface IPropTypes {
 	/**
 	 * A filter function (Date => boolean) that is called to check the disabled state of a day. If false is returned the day is considered to be disabled.
 	 */
-	filterDate: Function; // TODO: check arguments and define method type
+	filterDate: (day: Date) => boolean;
 
 	/**
 	 * String format passed to date-fns.
@@ -93,32 +82,32 @@ export interface IPropTypes {
 	/**
 	 * Event handler that is called when a new date is selected.
 	 */
-	onChange: Function; // TODO: check arguments and define method type
+	onChange: (args: {date: Date | Date[]}) => any; 
 
 	/**
 	 * Day's click event handler.
 	 */
-	onDayClick: Function; // TODO: check arguments and define method type
+	onDayClick: (args: {date: Date; event: Event}) => any; 
 
 	/**
 	 * Day's mouseleave event handler.
 	 */
-	onDayMouseLeave: Function; // TODO: check arguments and define method type
+	onDayMouseLeave: (args: {date: Date; event: Event}) => any; 
 
 	/**
 	 * Day's mouseover event handler.
 	 */
-	onDayMouseOver: Function; // TODO: check arguments and define method type
+	onDayMouseOver: (args: {date: Date; event: Event}) => any; 
 
 	/**
 	 * Event handler that is called when the current rendered month is changed.
 	 */
-	onMonthChange: Function; // TODO: check arguments and define method type
+	onMonthChange: (args: {date: Date}) => any; 
 
 	/**
 	 * Event handler that is called when the current rendered month's year is changed.
 	 */
-	onYearChange: Function; // TODO: check arguments and define method type
+	onYearChange: (args: {date: Date}) => any; 
 
 	/**
 	 * Sets the orientation of the calendar when multiple months are displayed
@@ -177,91 +166,17 @@ export interface IPropTypes {
 	/**
 	 * Add space to the component
 	 */
-	spacing?:
-		| 'm-0'
-		| 'm-xs'
-		| 'm-s'
-		| 'm-m'
-		| 'm-l'
-		| 'm-xl'
-		| 'm-auto'
-		| 'mx-0'
-		| 'mx-xs'
-		| 'mx-s'
-		| 'mx-m'
-		| 'mx-l'
-		| 'mx-xl'
-		| 'mx-auto'
-		| 'my-0'
-		| 'my-xs'
-		| 'my-s'
-		| 'my-m'
-		| 'my-l'
-		| 'my-xl'
-		| 'my-auto'
-		| 'mt-0'
-		| 'mt-xs'
-		| 'mt-s'
-		| 'mt-m'
-		| 'mt-l'
-		| 'mt-xl'
-		| 'mt-auto'
-		| 'mr-0'
-		| 'mr-xs'
-		| 'mr-s'
-		| 'mr-m'
-		| 'mr-l'
-		| 'mr-xl'
-		| 'mr-auto'
-		| 'mb-0'
-		| 'mb-xs'
-		| 'mb-s'
-		| 'mb-m'
-		| 'mb-l'
-		| 'mb-xl'
-		| 'mb-auto'
-		| 'ml-0'
-		| 'ml-xs'
-		| 'ml-s'
-		| 'ml-m'
-		| 'ml-l'
-		| 'ml-xl'
-		| 'ml-auto'
-		| 'm-n-xs'
-		| 'm-n-s'
-		| 'm-n-m'
-		| 'm-n-l'
-		| 'm-n-xl'
-		| 'mx-n-xs'
-		| 'mx-n-s'
-		| 'mx-n-m'
-		| 'mx-n-l'
-		| 'mx-n-xl'
-		| 'my-n-xs'
-		| 'my-n-s'
-		| 'my-n-m'
-		| 'my-n-l'
-		| 'my-n-xl'
-		| 'mt-n-xs'
-		| 'mt-n-s'
-		| 'mt-n-m'
-		| 'mt-n-l'
-		| 'mt-n-xl'
-		| 'mr-n-xs'
-		| 'mr-n-s'
-		| 'mr-n-m'
-		| 'mr-n-l'
-		| 'mr-n-xl'
-		| 'mb-n-xs'
-		| 'mb-n-s'
-		| 'mb-n-m'
-		| 'mb-n-l'
-		| 'mb-n-xl'
-		| 'ml-n-xs'
-		| 'ml-n-s'
-		| 'ml-n-m'
-		| 'ml-n-l'
-		| 'ml-n-xl';
+	className?: string;
+
+	placeholder?: string;
+
+	// TODO: review these props
+	/* required?: boolean;
+	displayValueAtRangeIndex?: number;
+	formatDisplayValue?: (date: Date | Date[], formatString: string) => string;
+	mountNode?: HTMLElement;
+	onClose?: () => any; */
+
 }
 
 export const DocDatepicker: FC<IPropTypes> = (props) => {

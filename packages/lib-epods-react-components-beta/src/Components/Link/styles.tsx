@@ -1,16 +1,9 @@
 import { styled } from 'baseui';
+import { StyleObject } from 'styletron-standard';
 import { IDummyProps } from './types';
 
-// Link base overrides
-export const linkBaseStyles =  {
-	textDecoration: 'none',
-	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: 'var(--epods--font-size-p)',
-	fontWeight: 'normal',
-	lineHeight: 'var(--epods--line-height-p)',
-};
 
-export const labelLinkSidebar = () => {
+const labelLinkSidebar = () => {
 	return {
 		whiteSpace: 'nowrap' as 'nowrap',
 		overflow: 'hidden',
@@ -19,7 +12,7 @@ export const labelLinkSidebar = () => {
 	};
 };
 
-export const containerLinkSidebarExpanded = () => {
+const containerLinkSidebarExpanded = () => {
 	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' };
 };
 
@@ -32,45 +25,59 @@ export const LinkLabelContructor = ({ htmlFor, collapsed }: IDummyProps) => {
 	};
 };
 
-export const LinkLabel = styled<any, 'div', any>('div', ({ $theme }) => {
-	return {
-		display: 'inline-flex',
-		alignItems: 'center',
-		borderBottomWidth: '1px',
-		borderBottomStyle: 'solid',
-		borderBottomColor: 'transparent',
-		':hover': {
-			color: $theme.colors.linkHover,
-			borderBottomColor: 'unset',
-		},
-		':active': {
-			color: $theme.colors.linkActive,
-		},
-	};
-});
 
-export const linkLabelText = ($theme: any) => {
-	return {
-		fontSize: $theme.link.linkTextSize,
-		lineHeight: $theme.link.linkTextHeight,
-	};
-};
-
-export const linkDisabled = ($theme: any) => {
-	return {
-		color: $theme.link.linkDisabled,
-		cursor: 'not-allowed',
-	};
-};
-
+/**
+ * 
+ * ICON STYLES
+ */
 export const iconStyles = ({ iconBefore, iconAfter }: IDummyProps) => {
 	return {
 		fontSize: 'var(--epods--link-icon-size)',
-		marginLeft: iconAfter ? 'var(--epods--link-icon-margin)' : '0',
-		marginRight: iconBefore ? 'var(--epods--link-icon-margin)' : '0',
-		lineHeight: 'var(--epods--link-text-height)',
+		lineHeight: 'var(--epods--line-height-p)',
+		verticalAlign: 'top'
 	};
 };
+
+export const iconBeforeStyles = (props: IDummyProps) => {
+	return { marginRight: props.label || props.children ? 'var(--epods--link-icon-margin)' : '0' }
+}
+
+export const iconAfterStyles = (props: IDummyProps) => {
+	return { marginLeft: props.label || props.children ? 'var(--epods--link-icon-margin)' : '0' }
+}
+
+
+/**
+ * 
+ * GLOBAL STYLES
+ */
+export const LinkLabel = styled<any, 'span', any>('span', ({ disabled, collapsed, isSidebar, $theme }) => {
+	return {
+		textDecoration: 'none',
+		fontFamily: 'var(--epods--font-secondary)',
+		fontWeight: 'normal',
+		fontSize: $theme.link.linkTextSize,
+		lineHeight: $theme.link.linkTextHeight,
+		cursor: disabled ? 'not-allowed' : 'inherit',
+		borderBottomWidth: '1px',
+		borderBottomStyle: 'solid',
+		borderBottomColor: 'transparent',
+		color: disabled ? '#90CAF9' : '#066AE3', // blue 200 : primary
+		':hover': {
+			// color: $theme.colors.linkHover,
+			color: disabled ? '#90CAF9' : '#1565C0', // blue 800
+			borderBottomColor: 'unset',
+		},
+		':active': {
+			//color: $theme.colors.linkActive,
+			color: disabled ? '#90CAF9' : '#0D47A1', // blue 900
+		},
+		':visited': {
+			color: disabled ? '#90CAF9' : '#7E57C2', // deep purple 400
+		},
+		...isSidebar ? linkSideBarStyle(collapsed) : {}
+	} as StyleObject;
+});
 
 //TODO: review sidebar link styles pending definition
 export const linkSideBarStyle = (collapsed: boolean) => {

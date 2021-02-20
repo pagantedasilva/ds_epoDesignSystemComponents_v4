@@ -30,7 +30,7 @@ export const View = (props: EpoType) => {
 			}
 			endEnhancer={props.iconAfter 
 				? <MIcon icon={props.iconAfter} size="18px" title={props.iconBefore} />
-				: props.startEnhancer
+				: props.endEnhancer
 			}
 			overrides={overrides(props, newProps, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, childrenText, ariaChecked) as any}
 		>

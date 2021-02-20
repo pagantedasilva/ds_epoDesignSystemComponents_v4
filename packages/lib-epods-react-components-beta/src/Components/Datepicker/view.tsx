@@ -5,46 +5,21 @@ import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
 import './styles.scss';
 import { overrides as customOverrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType) => {
-	// const [value, setValue] = React.useState(props.value);
 	const { overrides, range, ...rest } = props;
-
-	const dataProps: any = { ...props };
-	const dataAria: any = { ...props };
-
-	Object.keys(dataProps).map(function (key, _index) {
-		if (!key.startsWith('data-')) {
-			delete dataProps[key];
-		}
-	});
-	Object.keys(dataAria).map(function (key, _index) {
-		if (!key.startsWith('aria-')) {
-			delete dataAria[key];
-		}
-	});
+	const HTMLAttrs = getHTMLAttributes(props)
 
 	const DatepickerComponent = () => {
-		// props.onChange && props.onChange({ date: value });
 		return (
-				<div className={props.spacing}>
-					<Datepicker
-						{...props}
-						formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-						/* mask={
-							range
-								? props.timeSelectStart
-									? '99.99.9999 99:99 - 99.99.9999 99:99'
-									: '99.99.9999 - 99.99.9999'
-								: props.timeSelectStart
-									? '99.99.9999 99:99'
-									: '99.99.9999'
-						} */
-						range={range}
-						overrides={customOverrides(props, dataProps, dataAria, range)}
-					/>
-				</div>
+			<Datepicker
+				{...props}
+				formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
+				range={range}
+				overrides={customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, range)}
+			/>
 		);
 	};
 	return props.displayMode === 1 && props.allowed === false ? null : <DatepickerComponent />;
