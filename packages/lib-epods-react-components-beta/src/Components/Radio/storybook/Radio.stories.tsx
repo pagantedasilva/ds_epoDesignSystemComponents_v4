@@ -16,7 +16,7 @@ export default {
         onMouseDown: { table: { category: 'Events' }, action: 'onMouseDown' },
         onMouseUp: { table: { category: 'Events' }, action: 'onMouseUp' },
         'aria-attrs': { table: { category: 'Element attributes' } },
-        'data-attra': { table: { category: 'Element attributes' } },
+        'data-attrs': { table: { category: 'Element attributes' } },
         id: { table: { category: 'Element attributes' } },
         className: { table: { category: 'Element attributes' } },
         HtmlKey: { table: { category: 'Element attributes' } },

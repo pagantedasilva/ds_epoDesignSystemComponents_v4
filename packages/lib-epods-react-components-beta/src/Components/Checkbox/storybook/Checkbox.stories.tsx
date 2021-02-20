@@ -26,7 +26,7 @@ export default {
     onMouseEnter: { table: { category: 'Events' } },
     onMouseLeave: { table: { category: 'Events' } },
     'aria-attrs':       { table: { category: 'Element attributes' } },
-    'data-attra':       { table: { category: 'Element attributes' } },
+    'data-attrs':       { table: { category: 'Element attributes' } },
     id:       { table: { category: 'Element attributes' } },
     className:       { table: { category: 'Element attributes' } },
     HtmlKey:       { table: { category: 'Element attributes' } },

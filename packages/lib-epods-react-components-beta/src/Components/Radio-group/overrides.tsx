@@ -12,9 +12,12 @@ export const radiogroupOverrides = (props: IDummyProps) => {
                 'data-epo': 'epo-radio-group',
                 key: props.HtmlKey,
                 ref: props.HtmlRef,
+                title: props.HtmlTitle,
                 ...HTMLAttrs.dataProps,
                 ...HTMLAttrs.ariaProps,
                 id: props.id,
+                name: props.name,
+                tabindex: props.tabIndex
             },
         },
     }

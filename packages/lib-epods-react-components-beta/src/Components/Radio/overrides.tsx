@@ -11,7 +11,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 				id: props.id,
 				key: props.HtmlKey,
 				ref: props.HtmlRef,
-				title: props.title,
+				title: props.HtmlTitle,
 				className: props.className,
             },
         },
