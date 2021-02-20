@@ -27,7 +27,7 @@ export default {
         HtmlTitle: { table: { category: 'Generic attributes' } },
         name: { table: { category: 'Generic attributes' } },
         tabIndex: { table: { category: 'Generic attributes' } },
-		inputRef: { table: { category: 'Generic attributes' } },
+		inputRef: { table: { category: 'Baseweb attributes' } },
 	},
 	parameters: {
 		docs: {
@@ -39,8 +39,13 @@ export default {
 	},
 };
 
-export const Default = (args: IPropTypes) => {
-	return <Toggle {...args}>Toggle label</Toggle>;
+export const Default = (onChange, checked, args: IPropTypes) => {
+	const [isChecked, setChecked] = React.useState(false);
+	return (
+		<Toggle checked={isChecked} aria-attr="test-attr" onChange={(e: any) => setChecked(e.target.checked)} {...args}>
+			Toggle label
+		</Toggle>
+	);
 };
 
 export const Error = (args: IPropTypes) => {
@@ -61,14 +66,5 @@ export const Disabled = (args: IPropTypes) => {
 				Toggle label
 			</Toggle>
 		</>
-	);
-};
-
-export const Playground = (args: IPropTypes) => {
-	const [checked, setChecked] = React.useState(false);
-	return (
-		<Toggle checked={checked} aria-attr="test-attr" onChange={(e: any) => setChecked(e.target.checked)} {...args}>
-			Toggle label
-		</Toggle>
 	);
 };

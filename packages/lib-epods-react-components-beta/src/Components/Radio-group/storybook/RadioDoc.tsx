@@ -59,14 +59,6 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Array of Radio components.
 	 */
 	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
-	/**
-	 * Set the key attribute.
-	 */
-	key?: number;
-	/**
-	 * Set the ref attribute.
-	 */
-	ref?: any;
 }
 
 

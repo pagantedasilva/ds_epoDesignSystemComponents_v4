@@ -35,10 +35,9 @@ export default {
         HtmlTitle: { table: { category: 'Generic attributes' } },
         name: { table: { category: 'Generic attributes' } },
         tabIndex: { table: { category: 'Generic attributes' } },
-        inputRef: { table: { category: 'BaseWeb input attributes' } },
         required: { table: { category: 'BaseWeb input attributes' } },
         title: { table: { category: 'BaseWeb input attributes' } },
-        key: { table: { category: 'BaseWeb input attributes' } },
+        inputRef: { table: { category: 'BaseWeb input attributes' } },
     },
     parameters: {
         actions: {
@@ -60,7 +59,7 @@ export const Info = (args: IPropTypes) => {
     const [value, setValue] = useState(true);
     return (
         <>
-            <Checkbox aria-describedby="aria-describedby001" {...args} aria-label="Checkbox label" data-ds="custom attr" className="test-class"
+            <Checkbox {...args} aria-label="Checkbox label" data-attr="custom attr" className="test-class"
                 id="test-id" name="test-name"
                 description={args.description || "Medium description. Medium description. Medium description"}
                 checked={value}

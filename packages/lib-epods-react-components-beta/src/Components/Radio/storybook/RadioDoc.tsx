@@ -27,6 +27,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Value of the radio input.
 	 */
 	value?: string;
+	/**
+	 * A ref to access an input element.
+	 */
+	inputRef?: React.Ref<HTMLInputElement>;
 }
 
 export const DocRadio: FC<IPropTypes> = (props) => {

@@ -24,6 +24,7 @@ export default {
         HtmlTitle: { table: { category: 'Generic attributes' } },
         name: { table: { category: 'Generic attributes' } },
         tabIndex: { table: { category: 'Generic attributes' } },
+		inputRef: { table: { category: 'Baseweb attributes' } },
     },
     parameters: {
         docs: {

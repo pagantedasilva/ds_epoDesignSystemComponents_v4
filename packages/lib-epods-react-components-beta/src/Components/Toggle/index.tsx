@@ -1,7 +1,9 @@
 import React from 'react';
 import { View } from './view';
-import { IDummyProps } from './types';
+import { ISmartProps } from './types';
 
-export const Toggle = (props: IDummyProps) => {
+export type RadioProps = ISmartProps;
+
+export const Toggle = (props: ISmartProps) => {
 	return <View aria-label="toggle" {...props} />;
 };
