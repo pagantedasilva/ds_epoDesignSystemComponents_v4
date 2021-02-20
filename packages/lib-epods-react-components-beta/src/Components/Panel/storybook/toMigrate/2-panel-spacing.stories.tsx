@@ -12,7 +12,7 @@ storiesOf('ToMigrate/Information/Panel', module).add('Panel Spacing', () => (
 	<>
 		<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 			<EpoPanel
-				spacing="mt-xl"
+				className="mt-xl"
 				disabled={false}
 				key="1"
 				onChange={(e: any) => console.log('onChange', e)}

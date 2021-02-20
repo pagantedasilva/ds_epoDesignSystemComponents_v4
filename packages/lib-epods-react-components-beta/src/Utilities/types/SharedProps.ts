@@ -32,6 +32,18 @@ export interface BaseCustomFormProps extends BaseCustomProps {
 	tabIndex?: any; // there are some incomaptibilities number | string
 }
 
+export interface BaseCustomFormProps extends BaseCustomProps {
+	/**
+	 * Sets the generic name attribute.
+	 */
+	name?: string
+	/**
+	 * Sets the generic tabIndex attribute.
+	 */
+	tabIndex?: any; // there are some incomaptibilities number | string
+}
+
+
 export interface IOpenInterface {
 //	[index: string]: any;
 }

@@ -22,13 +22,25 @@ export const panelContentInsetStyles = {
 		'var(--epods--space-inset-m)'),
 };
 
-export const panelPanelConatinerStyles = {
-	style: {
-		marginLeft: '0',
-		...borderStyle('solid'),
-		...borderWidth('1px'),
-		...borderColor('#c0c5c7'),
-	},
+export const panelPanelConatinerStyles = (props: any, HTMLAttrs: any) => {
+	return {
+		style: {
+			marginLeft: '0',
+			...borderStyle('solid'),
+			...borderWidth('1px'),
+			...borderColor('#c0c5c7'),
+		},
+		props: {
+			"data-epo": "epo-panel",
+			id: props.id,
+			...HTMLAttrs.dataProps,
+			...HTMLAttrs.ariaProps,
+			className: props.className && props.className,
+			key: props.HtmlKey,
+			ref: props.HtmlRef,
+			title: props.title,
+		}
+	}
 };
 
 export const panelHeaderStyles = {
