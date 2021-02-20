@@ -21,6 +21,13 @@ export default {
         onBackdropClick:  { table: { category: 'Events' }, action: 'onBackdropClick' },
         onClose:          { table: { category: 'Events' }, action: 'onClose' },
         onEscapeKeyDown:  { table: { category: 'Events' }, action: 'onEscapeKeyDown' },
+        'aria-attrs': { table: { category: 'Generic attributes' } },
+        'data-attra': { table: { category: 'Generic attributes' } },
+        id: { table: { category: 'Generic attributes' } },
+        className: { table: { category: 'Generic attributes' } },
+        HtmlKey: { table: { category: 'Generic attributes' } },
+        HtmlRef: { table: { category: 'Generic attributes' } },
+        HtmlTitle: { table: { category: 'Generic attributes' } },
     },
     decorators:  [(Story) => <div style={{ backgroundColor: "#f2f2f2", height: '100vh', margin: '-1em'}}><Story/></div>],
     parameters: {

@@ -7,6 +7,8 @@ import { presets } from './presets';
 
 import { useStyletron } from 'baseui';
 
+export type DropdownProps = ISmartProps;
+
 export const EpoDropdown = (props: ISmartProps) => {
 	
 	
