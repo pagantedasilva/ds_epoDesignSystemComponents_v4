@@ -4,8 +4,9 @@ import postcss from 'rollup-plugin-postcss';
 import typescript from 'rollup-plugin-typescript2';
 import sass from 'rollup-plugin-sass';
 // import copy from 'rollup-plugin-copy';
-import {barrel} from './rollup.barrel.ts'
-import {externals} from './rollup.externals.ts'
+import { barrel } from './rollup.barrel.ts';
+import { externals } from './rollup.externals.ts';
+import pkg from './package.json';
 
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
@@ -13,9 +14,21 @@ const distFolder = 'lib';
 export default {
 	...barrel,
 	output: [
+		/* {
+			dir: 'lib_A',
+			format: 'umd',
+			name: 'Example',
+		},
 		{
 			dir: distFolder,
 			format: 'cjs',
+			name: 'Example',
+			sourcemap: true,
+		}, */
+		{
+			dir: distFolder,
+			format: 'es',
+			name: 'Example',
 			sourcemap: true,
 		},
 	],
