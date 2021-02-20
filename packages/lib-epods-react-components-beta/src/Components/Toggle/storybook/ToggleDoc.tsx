@@ -8,7 +8,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	autoFocus?: boolean;
 	/**
-	 * Renders component in checked state.
+	 * Renders component in then checked state.
 	 */
 	checked?: boolean;
 	/**
@@ -16,46 +16,50 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	children?: ReactNode;
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in the disabled state.
 	 */
 	disabled?: boolean;
 	/**
-	 * Renders component in error state.
+	 * Renders component in the error state.
 	 */
 	error?: boolean;
 	/**
 	 * A ref to access an input element.
 	 */
-	inputRef?: any;
+	inputRef?: React.Ref<HTMLInputElement>;
 	/**
 	 * Determines how to position the label relative to the checkbox.
 	 * @default left
 	 */
 	labelPlacement?: 'left' | 'right';
 	/**
-	 * Called the onBlur event triggers.
+	 * Triggered with onBlur event.
 	 */
-	onBlur?: (e?: any) => void;
+	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when checkbox value is changed.
+	 * Triggered with onChange event.
 	 */
-	onChange?: (e?: any) => void; //TODO: review event types and remove "any"
+	onChange?: React.FormEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Triggered with onFocus event.
 	 */
-	onFocus?: (e?: any) => void;
+	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseDown triggers.
+	 * Triggered with onMouseDown event.
 	 */
-	onMouseDown?: (e?: any) => void;
+	onMouseDown?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseEnter triggers.
+	 * Triggered with onMouseUp event.
 	 */
-	onMouseEnter?: (e?: any) => void;
+	onMouseUp?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseLeave triggers.
+	 * Triggered with onMouseEnter event.
 	 */
-	onMouseLeave?: (e?: any) => void;
+	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
+	/**
+	 * Triggered with onMouseLeave event.
+	 */
+	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
 	 * Renders component in required state.
 	 */

@@ -4,22 +4,6 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Sets the aria-label attribute.
-	 */
-	'aria-label'?: string;
-	/**
-	 * Sets the aria-labelledby attribute.
-	 */
-	'aria-labelledby'?: string;
-	/**
-	 * Sets the aria-describedby attribute.
-	 */
-	'aria-describedby'?: string;
-	/**
-	 * Sets the aria-errormessage attribute.
-	 */
-	'aria-errormessage'?: string;
-	/**
 	 * How to position radio buttons in the group.
 	 */
 	align?: 'horizontal' | 'vertical' | undefined;
@@ -36,7 +20,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	disabled?: boolean;
 	/**
-	 * Sets radio group into error state.
+	 * Renders all radio group in the error state.
 	 */
 	error?: boolean;
 	/**
@@ -44,26 +28,23 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	name?: string;
 	/**
-	 * Called the onBlur event triggers.
+	 * Triggered with onBlur event.
 	 */
-
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Handler for change events on trigger element.
+	 * Triggered with onChange event.
 	 */
 	onChange?: React.ChangeEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Triggered with onFocus event.
 	 */
-
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseEnter triggers.
+	 * Triggered with onMouseEnter event.
 	 */
-
 	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseLeave triggers.
+	 * Triggered with onMouseLeave event.
 	 */
 	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**

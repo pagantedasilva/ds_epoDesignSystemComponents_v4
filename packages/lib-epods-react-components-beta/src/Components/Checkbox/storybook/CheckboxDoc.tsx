@@ -36,37 +36,37 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	labelPlacement?: 'right' | 'left';
 	/**
-	 * Called the onBlur event triggers.
+	 * Triggered with onBlur event.
 	 */
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when checkbox value is changed.
+	 * Triggered with onChange event.
 	 */
 	onChange?: React.FormEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Triggered with onFocus event.
 	 */
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseDown triggers.
+	 * Triggered with onMouseDown event.
 	 */
 	onMouseDown?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseEnter triggers.
+	 * Triggered with onMouseUp event.
+	 */
+	onMouseUp?: React.MouseEventHandler<HTMLInputElement>;
+	/**
+	 * Triggered with onMouseEnter event.
 	 */
 	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseLeave triggers.
+	 * Triggered with onMouseLeave event.
 	 */
 	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Renders component in required state.
+	 * Adds required property to control the element.
 	 */
 	required?: boolean;
-	/**
-	 * Called when mouseUp triggers.
-	 */
-	onMouseUp?: React.MouseEventHandler<HTMLInputElement>;
 
 }
 

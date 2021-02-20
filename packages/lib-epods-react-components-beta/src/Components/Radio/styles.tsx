@@ -1,6 +1,6 @@
 import { styled } from 'baseui';
 import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
-import { IDummyProps, ISmartProps } from './types';
+import { ISmartProps } from './types';
 
 interface ICheckboxIcon {
 	children: any;
@@ -23,7 +23,7 @@ export const RadioRoot = ($theme: any) => {
 	};
 };
 
-export const RadioLabel = ($theme: any, $disabled: boolean, props: IDummyProps) => {
+export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) => {
 	const mb = props.description ? {} : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
 	return {
 		...mb,
@@ -54,7 +54,7 @@ export const RadioDescription = ($theme: any) => {
 	};
 };
 
-export const RadioInput = ($theme: any, props: IDummyProps) => {
+export const RadioInput = ($theme: any, props: ISmartProps) => {
 	const mb = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
 	return {
 		cursor: 'pointer',
@@ -66,15 +66,6 @@ export const RadioInput = ($theme: any, props: IDummyProps) => {
 
 /**
  * Outter dot color control
- *
- * @param $theme
- * @param $isFocused
- * @param $isHovered
- * @param $isActive
- * @param $disabled
- * @param $checked
- * @param $isIndeterminate
- * @param props
  */
 export const RadioCheckmark = (
 	$theme: any,
@@ -84,7 +75,7 @@ export const RadioCheckmark = (
 	$disabled: boolean,
 	$checked: boolean,
 	$isIndeterminate: boolean,
-	props: IDummyProps,
+	props: ISmartProps,
 ) => {
 	// Default variant filling outter setup
 	let defaultBG =

@@ -7,11 +7,10 @@ import { useStyletron } from '../../Themes';
 
 export const View = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-    const [css, theme] = useStyletron();
+    const [css] = useStyletron();
 
 	return (<div className={props.className + ' ' + css({maxWidth: '100%'})}>
-		<Radio
-			{...props}
-			overrides={overrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps)}
-		/></div>);
+			<Radio {...props} 
+				overrides={overrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps)}/>
+		</div>);
 };
