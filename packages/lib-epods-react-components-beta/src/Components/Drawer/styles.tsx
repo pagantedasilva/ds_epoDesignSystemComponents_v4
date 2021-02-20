@@ -1,3 +1,5 @@
+import { marginSize } from "../../Utilities/utils/Theming";
+
 export const drawerCloseStyle = (props: any, $theme: any) => {
 	return {
 		cursor: "pointer",
@@ -22,11 +24,8 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 	return {
 		color: $theme.colors.grey950,
 		fontFamily: 'var(--epods--font-secondary)',
-		marginTop: props.offset || "0px",
 		paddingTop: '14px',
-		marginRight: '52px',
-		marginBottom: '14px',
-		marginLeft: '28px',
+		...marginSize(props.offset || "0px", '52px', '14px', '28px'),
 		
 		[$theme.mediaQuery.medium]: {
 			paddingTop: '16px',

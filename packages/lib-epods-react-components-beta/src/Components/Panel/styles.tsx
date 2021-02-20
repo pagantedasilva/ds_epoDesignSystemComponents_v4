@@ -1,13 +1,12 @@
+import { borderColor, borderStyle, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+
 /* eslint-disable @typescript-eslint/no-unused-vars */
 export const baseAccordeonStyle = {};
 
 export const panelContentStyles = (_status: any) => {
 	return {
 		style: {
-			paddingTop: '0',
-			paddingright: '0',
-			paddingBottom: '0',
-			paddingLeft: '0',
+			...paddingSize('0', '0', '0', '0'),
 			transitionDuration: '0s',
 			backgroundColor: '#f6f6f6',
 			fontFamily: 'var(--epods--font-secondary)',
@@ -16,18 +15,19 @@ export const panelContentStyles = (_status: any) => {
 	};
 };
 export const panelContentInsetStyles = {
-	paddingTop: 'var(--epods--space-inset-m)',
-	paddingright: 'var(--epods--space-inset-m)',
-	paddingBottom: 'var(--epods--space-inset-m)',
-	paddingLeft: 'var(--epods--space-inset-m)',
+
+	...paddingSize('var(--epods--space-inset-m)',
+		'var(--epods--space-inset-m)',
+		'var(--epods--space-inset-m)',
+		'var(--epods--space-inset-m)'),
 };
 
 export const panelPanelConatinerStyles = {
 	style: {
 		marginLeft: '0',
-		borderStyle: 'solid',
-		borderWidth: '1px',
-		borderColor: '#c0c5c7',
+		...borderStyle('solid'),
+		...borderWidth('1px'),
+		...borderColor('#c0c5c7'),
 	},
 };
 

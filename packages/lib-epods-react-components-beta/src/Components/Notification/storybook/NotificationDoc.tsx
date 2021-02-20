@@ -1,12 +1,6 @@
 import { Notification } from '../index';
 import React, { FC } from 'react';
 
-/**
- * Notifications provide cues for actions and events. These fundamental components
- * allow users to process actions or navigate an experience.
- */
-
- 
 export interface KIND {
 	info: 'info';
 	positive: 'positive';
@@ -29,7 +23,6 @@ export interface IPropTypes {
 	onMouseLeave?: (e: Event) => any;
 	key?: React.Key;
 	text: string;
-	autohide?: boolean;
 	name?: string;	
 	externalLink?: {
 		text: string;

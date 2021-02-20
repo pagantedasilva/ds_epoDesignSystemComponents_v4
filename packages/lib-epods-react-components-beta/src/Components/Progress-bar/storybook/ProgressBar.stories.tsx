@@ -24,7 +24,7 @@ export default {
                type: 'code' // It shows all code of story not only the button definition
             },
             description: {
-                component: 'Indicates a wait time for actions - either within an experience flow or loading data.'
+                component: ''
             }
         }
     }

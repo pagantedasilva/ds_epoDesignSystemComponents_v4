@@ -1,5 +1,3 @@
-import React from 'react';
-import { MIcon } from '../Icon';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 
 export const overrides = (
@@ -46,13 +44,17 @@ export const overrides = (
 		},
 		StartEnhancer: {
 			style: () => {
-				return !props.iconAfter && !props.children && !props.text ? {marginRight: "0"} : {marginRight: 'var(--epods--textIcon-space-button)'}
-			}
+				return !props.iconAfter && !props.children && !props.text
+					? { marginRight: '0' }
+					: { marginRight: 'var(--epods--textIcon-space-button)' };
+			},
 		},
 		EndEnhancer: {
 			style: () => {
-				return !props.iconBefore && !props.children && !props.text ? {marginLeft: "0"} : {marginLeft: 'var(--epods--textIcon-space-button)'}
-			}
+				return !props.iconBefore && !props.children && !props.text
+					? { marginLeft: '0' }
+					: { marginLeft: 'var(--epods--textIcon-space-button)' };
+			},
 		},
 		LoadingSpinner: {
 			style: () => {
