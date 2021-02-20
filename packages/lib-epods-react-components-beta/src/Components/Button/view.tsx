@@ -6,12 +6,13 @@ import { IDummyProps } from './types';
 import { overrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
-type EpoType = IDummyProps;
-export const View = (props: EpoType) => {
+export const View = (props: IDummyProps) => {
 	const { ...newProps } = { ...props, kind: props.theme };
-	const { shape, size, iconAfter, iconBefore, ...rest } = { ...props };
+	const { shape = 'default', size = 'default', iconAfter = undefined, iconBefore = undefined, ...rest } = {
+		...props,
+	};
 	const childrenText = ChildrenUtils.onlyText(props.children);
-	const HTMLAttrs = getHTMLAttributes(props)
+	const HTMLAttrs = getHTMLAttributes(props);
 
 	const ariaChecked = props.isSelected
 		? props.role === 'radio' || props.role === 'checkbox'
@@ -24,15 +25,23 @@ export const View = (props: EpoType) => {
 	return (
 		<ButtonWC
 			{...rest}
-			startEnhancer={props.iconBefore 
-				? <MIcon icon={props.iconBefore} size="18px" title={props.iconBefore} />
-				: props.startEnhancer
+			startEnhancer={
+				props.iconBefore ? (
+					<MIcon icon={props.iconBefore} size="18px" title={props.iconBefore} />
+				) : (
+					props.startEnhancer
+				)
 			}
-			endEnhancer={props.iconAfter 
-				? <MIcon icon={props.iconAfter} size="18px" title={props.iconBefore} />
-				: props.endEnhancer
+			endEnhancer={
+				props.iconAfter ? (
+					<MIcon icon={props.iconAfter} size="18px" title={props.iconBefore} />
+				) : (
+					props.endEnhancer
+				)
 			}
-			overrides={overrides(props, newProps, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, childrenText, ariaChecked) as any}
+			overrides={
+				overrides(props, newProps, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, childrenText, ariaChecked) as any
+			}
 		>
 			{props.children} {props.text}
 		</ButtonWC>

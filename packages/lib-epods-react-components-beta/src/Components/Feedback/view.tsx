@@ -106,6 +106,7 @@ export const View = (props: EpoType) => {
 									</div>
 								))}
 						</div>
+						{props.children}
 					</div>
 				</Toast>
 			</div>

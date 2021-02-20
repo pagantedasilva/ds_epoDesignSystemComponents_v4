@@ -68,7 +68,7 @@ export const View = (props: FileUploadProps) => {
 							<Feedback
 								key={index}
 								/* autohide // TODO: review and enable again*/
-								spacing="mt-m"
+								className="mt-m"
 								kind={key.type}
 								text={key.text}
 								onClose={() => deleteToast(index)}

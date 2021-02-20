@@ -1,11 +1,14 @@
 {
   "name": "@epo/epods-react-components-next",
-  "version": "0.2.2",
+  "version": "0.2.4",
   "private": false,
-  "main": "build/index.js",
+  "main": "lib/index.js",
   "files": [
-    "build"
+    "lib"
   ],
+  "browser": {
+    "index.js": "lib/index.js.js"
+  },
   "types": "build/index.d.ts",
   "dependencies": {
     "baseui": "9.95.1",

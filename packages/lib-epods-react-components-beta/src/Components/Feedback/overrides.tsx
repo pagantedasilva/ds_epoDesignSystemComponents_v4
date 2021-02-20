@@ -1,8 +1,10 @@
 import { Delete } from 'baseui/icon';
 import React from 'react';
 import { feedbackCloseStyle, snackbarBaseStyle, snackbarCloseStyle } from './styles';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
 export const overrides = (props: any) => {
+	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Body: {
 			style: ({ $theme }: any) => {
@@ -12,6 +14,13 @@ export const overrides = (props: any) => {
 			},
 			props: {
 				'data-epo': 'epo-feedback',
+                className: props.className,
+                ...HTMLAttrs.dataProps,
+                ...HTMLAttrs.ariaProps,
+                key: props.HtmlKey,
+                ref: props.HtmlRef,
+                title: props.HtmlTitle,
+                id: props.id,
 			},
 		},
 		CloseIcon: {

@@ -1,5 +1,6 @@
 import { Drawer } from '../index';
 import React, { FC, ReactNode } from 'react';
+import { ISmartCustomProps } from '../types';
 
 export interface CLOSE_SOURCE {
 	closeButton: 'closeButton';
@@ -7,7 +8,7 @@ export interface CLOSE_SOURCE {
 	escape: 'escape';
 }
 
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Window side from which the drawer originates from.
 	 */
@@ -44,10 +45,6 @@ export interface IPropTypes {
 	 * Defines the modal size.
 	 */
 	size?: 'default' | 'full' | 'auto';
-	maintitle?: ReactNode;
-	subtitle?: ReactNode;
-	offset?: string;
-	zIndex?: number;
 }
 
 export const DocDrawer: FC<IPropTypes> = (props) => {

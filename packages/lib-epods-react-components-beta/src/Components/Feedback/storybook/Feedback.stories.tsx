@@ -16,13 +16,19 @@ export default {
         externalLink:  { table: { category: 'Content' } },
         link:      { table: { category: 'Content' } },
         children:  { table: { category: 'Content' } },
-        name:      { table: { category: 'Element attributes' } },
-        key:       { table: { category: 'Element attributes' } },
         onClose:   { table: { category: 'Events' }, action: 'onClose' },
         onBlur:    { table: { category: 'Events' }, action: 'onBlur' },
         onFocus:   { table: { category: 'Events' }, action: 'onFocus' },
         onMouseEnter:  { table: { category: 'Events' }, action: 'onMouseEnter' },
         onMouseLeave:  { table: { category: 'Events' }, action: 'onMouseLeave' },
+        'aria-attrs': { table: { category: 'Generic attributes' } },
+        'data-attra': { table: { category: 'Generic attributes' } },
+        id: { table: { category: 'Generic attributes' } },
+        className: { table: { category: 'Generic attributes' } },
+        HtmlKey: { table: { category: 'Generic attributes' } },
+        HtmlRef: { table: { category: 'Generic attributes' } },
+        HtmlTitle: { table: { category: 'Generic attributes' } },
+        key:       { table: { category: 'React attributes' } },
     },
     parameters: {
         actions: {
@@ -31,7 +37,7 @@ export default {
         },
         docs: {
             source: {
-              // type: 'code' // It shows all code of story not only the button definition
+               type: 'code' // It shows all code of story not only the button definition
             },
             description: { 
                 component: '' 
@@ -54,7 +60,7 @@ export const Error = ({text = "Feedback message", ...args}: IPropTypes) => (
 )
 export const Link = ({text = "Feedback message", link, ...args}: IPropTypes) => (
     <Feedback {...args} text={text} kind="negative"
-    link={{ text: `Undo`, url: 'https://en.wikipedia.org/wiki/Hyperlink' }} />
+    link={{ text: `Undo`, url: '#' }} />
 )
 export const Autohide = ({text = "Feedback message", ...args}: IPropTypes) => (
     <>

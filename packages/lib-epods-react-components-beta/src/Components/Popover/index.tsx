@@ -1,20 +1,19 @@
-import { type } from 'os';
 import React from 'react';
-import { IPopoverProps } from './types';
-import { IPopoverProps as IPopoverStatefulProps } from './types-stateful';
+import { ISmartProps } from './types';
+import { IPopoverProps } from './types-stateful';
 import { View } from './view';
 import { View as StatefulView } from './view-stateful';
 
-//export { IPopoverProps } from './types';
+export type PopoverProps = ISmartProps;
 
-export const Popover = (props: IPopoverProps ) => {
+export const Popover = (props: ISmartProps ) => {
 	const { ...rest } = props;
 	return <View {...rest} />;
 };
 
-//export { IPopoverProps as IPopoverStatefulProps } from './types-stateful';
+export type StatefulPopoverProps = IPopoverProps;
 
-export const StatefulPopover = (props: IPopoverStatefulProps ) => {
+export const StatefulPopover = (props: StatefulPopoverProps ) => {
 	const { ...rest } = props;
 	return <StatefulView {...rest} />;
 };

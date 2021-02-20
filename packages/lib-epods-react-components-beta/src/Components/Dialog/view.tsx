@@ -11,7 +11,7 @@ export const View = (props: EpoType) => {
 		return (
 				<Modal
 					{...props}
-					overrides={overrides}
+					overrides={overrides(props)}
 				>
 					<DialogChildren {...props} />
 				</Modal>

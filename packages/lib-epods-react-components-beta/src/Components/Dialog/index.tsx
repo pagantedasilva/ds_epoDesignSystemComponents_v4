@@ -1,12 +1,19 @@
 import React from 'react';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { ISmartProps } from './types';
+import {
+	ISmartProps,
+	SIZE as ISize,
+	SIZE_WIDTHS as ISizeWidths,
+	ROLE as IRole,
+	CLOSE_SOURCE as IColseSource,
+} from './types';
 import { View } from './view';
 
-type EpoType = ISmartProps & withPermissionsProps;
+export type DialogProps = ISmartProps;
+export type SIZE = ISize;
+export type SIZE_WIDTHS = ISizeWidths;
+export type ROLE = IRole;
+export type CLOSE_SOURCE = IColseSource;
 
-export const EpoDialog = (props: EpoType) => {
+export const Dialog = (props: ISmartProps) => {
 	return <View {...props} />;
 };
-
-export const Dialog = EpoDialog;

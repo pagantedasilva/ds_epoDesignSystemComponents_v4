@@ -1,12 +1,20 @@
 export interface BaseCustomProps {
 	/**
+	 * Any data- attribute.
+	 */
+	'data-attr'?: string;
+	/**
+	 * Any aria- attribute
+	 */
+	'aria-attr'?: string;
+	/**
 	 * Sets the generic id attribute.
 	 */
 	id?: string
 	/**
 	 * Sets the generic key attribute.
 	 */
-	HtmlKey?: number
+	HtmlKey?: React.Key | number
 	/**
 	 * Sets the generic ref attribute.
 	 */

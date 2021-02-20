@@ -1,11 +1,17 @@
 import { StatefulPopoverProps } from 'baseui/popover';
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 
 export interface ISmartState {}
 
-// // Dummy and Smart shared props
+
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
 export interface ISharedOwnProps {
 	engine?: StandardEngine;
 	title?: string;
@@ -37,7 +43,12 @@ export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
-// // Dummy Component types
+
+/**
+ * ---------------------------------
+ * Dummy Component types
+ * ----------------------------------
+ */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
 export interface IDummyOwnProps {
@@ -48,7 +59,12 @@ export interface IDummyOwnProps {
 	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
 }
 
-// // Types for event handlings
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ----------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

@@ -1,38 +1,15 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { Select } from 'baseui/select';
-import { ThemeProvider, useStyletron } from 'baseui';
-import { LocaleProvider } from 'baseui';
-
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/index';
-import {
-	dropdownStatusStyle,
-	valueContainerPaddingStyles,
-	valueContainerInputBadge,
-	optionContentStyle,
-	zeroPaddingStyle,
-	closeIconStyle,
-	inputSizesStyle,
-	inputPresetMultiStyle,
-	rootStyle,
-	clearIconStyle,
-	popOverBodyStyle,
-	multiSumaryDropdown,
-	tagOverrideDropdown,
-} from './styles';
-import { Icon, MIcon } from '../Icon';
 import { localeDropdown } from './i18n';
-import { StyleObject } from 'styletron-react';
 import { presets } from './presets';
 import { overrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { NONAME } from 'dns';
+import { LocaleProvider, useStyletron } from '../../Themes';
 
 export const View = (props: IDummyProps ) => {
 	const { error, backspaceRemoves = false, icon = 'search', iconButton, labelKey = 'label', valueKey = 'id', positive = false } = props;
 	const [css, theme] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
-	const HTMLAttrs = getHTMLAttributes(props)
 	
 	const elementBefore = (props: any, option: any, item: any, css: any) => {
 		if (props.itemBefore)  {

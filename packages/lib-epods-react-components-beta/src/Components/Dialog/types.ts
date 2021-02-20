@@ -1,47 +1,99 @@
-import { StandardEngine } from 'styletron-react';
 import { ModalProps } from 'baseui/modal';
+import { ReactNode } from 'react';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export interface ISharedOwnProps {
-	// Dummy and Smart shared props
-	header?: React.ReactNode;
+export interface SIZE {
+	default: 'default';
+	full: 'full';
+	auto: 'auto';
+}
+
+export interface SIZE_WIDTHS {
+	default: '500px';
+	full: '100%';
+	auto: 'auto';
+}
+export interface ROLE {
+	dialog: 'dialog';
+	alertdialog: 'alertdialog';
+}
+
+export interface CLOSE_SOURCE {
+	closeButton: 'closeButton';
+	backdrop: 'backdrop';
+	escape: 'escape';
+}
+
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
+interface ISharedOwnProps {
+	/**
+	 * Title of the modal
+	 */
+	header?: ReactNode;
+	/**
+	 * Icon header
+	 */
 	icon?: string;
+	/**
+	 * Aternative text for the cancel button
+	 */
 	cancelButton?: string;
+	/**
+	 * If exists cancel button will render
+	 */
 	onCancelButton?: (e?: Event) => void;
+	/**
+	 * Aternative text for the primary button
+	 */
 	primaryButton?: string;
+	/**
+	 * If exists primary button will render
+	 */
 	onPrimaryButton?: (e?: Event) => void;
 }
 
-type ISharedExternalProps = ModalProps; // External libraries props shared between smart and dummy
+// External libraries props shared between smart and dummy
+type ISharedExternalProps = ModalProps;
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
-// Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
 
-export interface ISmartOwnState {
-	// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-}
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-// Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+interface IDummyOwnProps {}
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-}
-
-// Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
-	// e.g. onChangeHandler: SelectProps['onChange'];
+	// onChangeHandler: SelectProps['onChange'];
 }
