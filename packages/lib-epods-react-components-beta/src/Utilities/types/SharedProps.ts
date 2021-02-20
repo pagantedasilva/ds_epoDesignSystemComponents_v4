@@ -6,7 +6,7 @@ export interface BaseCustomProps {
 	/**
 	 * Sets the generic key attribute.
 	 */
-	HtmlKey?: any
+	HtmlKey?: number
 	/**
 	 * Sets the generic ref attribute.
 	 */

@@ -1,5 +1,7 @@
 import { StandardEngine } from 'styletron-react';
 import { BreadcrumbsProps } from 'baseui/breadcrumbs';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { ReactNode } from 'react';
 
 export interface ISmartState {}
 
@@ -8,26 +10,33 @@ export interface IItems {
 	label: string;
 	ellipsis?: boolean;
 	url?: string;
-	allowed?: boolean;
-	displayMode?: number;
-	denied?: any;
 	navLink?: any;
 }
-// // Dummy and Smart shared props
+
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
 export interface ISharedOwnProps {
 	items?: IItems[];
-	name?: string;
 	collapse?: boolean;
-	collapseItems?: number;
-	className?: string;
+	// collapseItems?: number; // TODO: implement in the future
+	children?: ReactNode
 }
 
 type ISharedExternalProps = BreadcrumbsProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ----------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 export interface ISmartOwnProps {
@@ -40,8 +49,13 @@ export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+
+/**
+ * ---------------------------------
+ * Dummy Component types
+ * ----------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & BaseCustomProps & IHandlers;
 
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
@@ -50,7 +64,12 @@ export interface IDummyOwnProps {
 	fit?: 'full-height' | 'full-width';
 }
 
-// // Types for event handlings
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ----------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }
