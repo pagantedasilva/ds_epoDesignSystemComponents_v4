@@ -196,7 +196,7 @@ export const dropdownOptionStyle = ($theme: any, $selected: boolean, $isHighligh
 				: 'var(--epods--color-blue-50)'
 			: 'var(--epods--color-white)',
 		color: '#0B0C0C',
-		border: $isHighlighted ? (props.preset == "multi" ? '1px solid transparent' : '1px solid #37474F') : '1px solid transparent',
+		border: $isHighlighted ? '1px solid #37474F' : '1px solid transparent',
 		...borderRadius('4px'),
 		...paddingSize($theme.dropdown.dropdownPaddingTopBottom, 
 			$theme.dropdown.dropdownPaddingLeft, 

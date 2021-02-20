@@ -1,23 +1,8 @@
 import React, { FC, ReactNode } from 'react';
 import { RadioGroup } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
-	/**
-	 * Sets the aria-label attribute.
-	 */
-	'aria-label'?: string;
-	/**
-	 * Sets the aria-labelledby attribute.
-	 */
-	'aria-labelledby'?: string;
-	/**
-	 * Sets the aria-describedby attribute.
-	 */
-	'aria-describedby'?: string;
-	/**
-	 * Sets the aria-errormessage attribute.
-	 */
-	'aria-errormessage'?: string;
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * How to position radio buttons in the group.
 	 */
@@ -35,7 +20,7 @@ export interface IPropTypes {
 	 */
 	disabled?: boolean;
 	/**
-	 * Sets radio group into error state.
+	 * Renders all radio group in the error state.
 	 */
 	error?: boolean;
 	/**
@@ -43,26 +28,23 @@ export interface IPropTypes {
 	 */
 	name?: string;
 	/**
-	 * Called the onBlur event triggers.
+	 * Triggered with onBlur event.
 	 */
-
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Handler for change events on trigger element.
+	 * Triggered with onChange event.
 	 */
 	onChange?: React.ChangeEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Triggered with onFocus event.
 	 */
-
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseEnter triggers.
+	 * Triggered with onMouseEnter event.
 	 */
-
 	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseLeave triggers.
+	 * Triggered with onMouseLeave event.
 	 */
 	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
@@ -77,22 +59,6 @@ export interface IPropTypes {
 	 * Array of Radio components.
 	 */
 	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
-	/**
-	 * The class the atribute.
-	 */
-	className?: string;
-	/**
-	 * Set the id attribute.
-	 */
-	id?: string;
-	/**
-	 * Set the key attribute.
-	 */
-	key?: number;
-	/**
-	 * Set the ref attribute.
-	 */
-	ref?: any;
 }
 
 

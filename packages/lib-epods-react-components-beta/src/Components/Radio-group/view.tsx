@@ -7,7 +7,7 @@ export const View = (props: IDummyProps) => {
 	const { overrides, ...rest } = props;
 
 	return (
-		<RadioGroup {...rest} overrides={radiogroupOverrides(rest)} >
+		<RadioGroup {...rest} overrides={radiogroupOverrides(rest) as any} >
 			{props.children}
 		</RadioGroup>
 	);

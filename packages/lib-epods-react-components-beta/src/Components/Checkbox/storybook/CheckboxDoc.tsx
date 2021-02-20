@@ -1,7 +1,8 @@
 import React, { FC, ReactNode } from 'react';
 import { Checkbox } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * If true the component will be focused on the first mount.
 	 */
@@ -35,54 +36,37 @@ export interface IPropTypes {
 	 */
 	labelPlacement?: 'right' | 'left';
 	/**
-	 * Name attribute.
-	 */
-	name?: string;
-	/**
-	 * Called the onBlur event triggers.
+	 * Triggered with onBlur event.
 	 */
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when checkbox value is changed.
+	 * Triggered with onChange event.
 	 */
 	onChange?: React.FormEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Triggered with onFocus event.
 	 */
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseDown triggers.
+	 * Triggered with onMouseDown event.
 	 */
 	onMouseDown?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseEnter triggers.
+	 * Triggered with onMouseUp event.
+	 */
+	onMouseUp?: React.MouseEventHandler<HTMLInputElement>;
+	/**
+	 * Triggered with onMouseEnter event.
 	 */
 	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseLeave triggers.
+	 * Triggered with onMouseLeave event.
 	 */
 	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Renders component in required state.
+	 * Adds required property to control the element.
 	 */
 	required?: boolean;
-	/**
-	 * Title attribute.
-	 */
-	title?: string;
-	className?: string;
- 
-	checkmarkIcon?: string;
-	checkmarkIconActive?: string;
-	id?: string;
-	key?: number;
-	description?:React.ReactNode;
-	'aria-attrs'?: string;
-	'data-attrs'?: string;
-	/**
-	 * Called when mouseUp triggers.
-	 */
-	onMouseUp?: React.MouseEventHandler<HTMLInputElement>;
 
 }
 

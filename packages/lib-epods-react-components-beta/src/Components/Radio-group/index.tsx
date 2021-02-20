@@ -3,6 +3,8 @@ import { Radio } from '../Radio';
 import { IItemType, ISmartProps } from './types';
 import { View } from './view';
 
+export type RadioGroupProps = ISmartProps;
+
 export const RadioGroup = (props: ISmartProps) => {
 	const { items, ...rest } = props;
 	return <View {...rest} >

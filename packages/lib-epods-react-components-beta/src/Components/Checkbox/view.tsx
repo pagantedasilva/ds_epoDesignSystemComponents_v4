@@ -10,7 +10,7 @@ export const View = (props: EpoType) => {
 	const HTMLAttrs = getHTMLAttributes(props)
 
 	return (
-		<div key={props.key}>
+		<div key={props.HtmlKey}>
 			<Checkbox
 				{...props}
 				checkmarkType="default"

@@ -1,56 +1,77 @@
 import { CheckboxProps } from 'baseui/checkbox';
-import { StandardEngine } from 'styletron-react';
+import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 import { ReactNode } from 'react';
 
-export interface ISmartState {}
 
-// // Dummy and Smart shared props
-export interface ISharedOwnProps {
-	// Custom props shared between smart and dummy
-	//literalType?: string;
-	disabled?: boolean;
-	checked?: boolean | any; // TODO: any for any reasson of compatibility
-	name?: string;
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
+// Custom props shared between smart and dummy
+interface ISharedOwnProps {
+	/**
+	 * Define custom icon to replace the check box
+	 */
 	checkmarkIcon?: string;
+	/**
+	 * Define the custom icon colour to replace the check box when checked
+	 */
 	checkmarkIconActive?: string;
-	// Added this props because of the Checkbox HOC
-	id?: string;
-	key?: number;
-	children?: ReactNode;
+	/**
+	 * Caption for the checkbox
+	 */
 	description?: ReactNode;
 }
 
-type ISharedExternalProps = CheckboxProps; // External libraries props shared between smart and dummy
+// External libraries props shared between smart and dummy
+type ISharedExternalProps = CheckboxProps; 
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps
 
-export interface ISmartOwnStateToDummyProps {
-	// isFocused: boolean;
-	// Smart state to be passed to dummy through its props
-}
+// Props to pass and be only used by smart component
+interface ISmartOwnProps { }
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	fit?: 'full-height' | 'full-width';
-	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl';
-}
+// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+interface ISmartOwnState { }
 
-// // Types for event handlings
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps { }
+
+
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps
+	& ISmartOwnStateToDummyProps
+	& ISharedProps
+	& ISharedExternalProps
+	& IHandlers;
+
+interface IDummyOwnProps { }
+
+
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
-	// e.g. onChangeHandler: SelectProps['onChange'];
+	// onChangeHandler: SelectProps['onChange'];
 }

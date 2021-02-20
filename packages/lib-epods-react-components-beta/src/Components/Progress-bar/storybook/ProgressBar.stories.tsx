@@ -56,7 +56,7 @@ export const CustomLabel = ({...args }: IPropTypes) => (
         value={20}
         showLabel={true}
         getProgressLabel={(currentValue: any, successValue: any) => {
-            return (<>{currentValue}mb out of {successValue}mb downloaded</>)
+            return (<>{currentValue} Mb out of {successValue} Mb downloaded</>)
         }}
 
     />
@@ -70,7 +70,7 @@ export const CustomLayoutLabel = ({...args }: IPropTypes) => (
         getProgressLabel={(currentValue: any, successValue: any) => {
             return (
                 <div style={{ display: "flex", justifyContent: "space-between" }}>
-                    <div> {currentValue}mb out of {successValue}mb downloaded </div>
+                    <div> {currentValue} Mb out of {successValue} Mb downloaded </div>
                     <div> {currentValue * 100 / successValue}% </div>
                 </div>
             )

@@ -1,15 +1,29 @@
 import { ToggleTrackBaseStyles, ToggleBaseStyles, ToggleTrack, ToggleCircleStyles } from './styles';
 import { IDummyProps } from './types';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import React from 'react';
+import { styled } from '../../Themes';
 
 export const overrides = (props: IDummyProps) => {
+	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
 			style: ToggleBaseStyles,
 			props: {
 				'data-epo': 'epo-toggle',
-				className: props.spacing,
+				...HTMLAttrs.dataProps,
+				className: props.className,
 				id: props.id,
+				key: props.HtmlKey,
+				ref: props.HtmlRef,
+				title: props.HtmlTitle,
+			},
+		},
+		Input: {
+			props: {
 				name: props.name,
+				...HTMLAttrs.ariaProps,
+				tabIndex: props.tabIndex,
 			},
 		},
 		Toggle: {
@@ -17,10 +31,6 @@ export const overrides = (props: IDummyProps) => {
 				ToggleCircleStyles({ $theme, $error, $checked, $isFocused }),
 		},
 		ToggleTrack: {
-			props: {
-				'aria-label': props.ariaLabel,
-				'aria-labelledby': props.ariaLabelledBy,
-			},
 			style: ({ $theme, $checked, $isHovered, $error, $disabled }: any) => {
 				let toggleProps = {};
 				toggleProps = ToggleTrack($theme, $isHovered, $error, $checked, $disabled);
@@ -29,3 +39,7 @@ export const overrides = (props: IDummyProps) => {
 		},
 	};
 };
+
+
+
+

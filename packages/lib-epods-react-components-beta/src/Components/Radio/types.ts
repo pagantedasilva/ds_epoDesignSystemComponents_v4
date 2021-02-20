@@ -1,49 +1,62 @@
 import { RadioProps } from 'baseui/radio';
-import { StandardEngine } from 'styletron-react';
-import { SpacingProp } from '../../Utilities/types/SharedProps';
+import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
-// // Dummy and Smart shared props
-export interface ISharedOwnProps {
-	className?: string;
-	/**
-	 * 
-	 */
-	'aria-attr'?: string;
-	/**
-	 * 
-	 */
-	'data-attr'?: string;
-}
 
-type ISharedExternalProps = RadioProps; // External libraries props shared between smart and dummy
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
+interface ISharedOwnProps {}
 
-type ISharedProps = ISharedOwnProps & SpacingProp & ISharedExternalProps;
+// External libraries props shared between smart and dummy
+type ISharedExternalProps = RadioProps; 
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
+type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
+
+
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps
+
+// Props to pass and be only used by smart component
+interface ISmartOwnProps { }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+interface ISmartOwnState { }
 
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps { }
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	// engine?: StandardEngine;
-	// theme?: string;
-}
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps
+	& ISmartOwnStateToDummyProps
+	& ISharedProps
+	& ISharedExternalProps
+	& IHandlers;
 
-// // Types for event handlings
+interface IDummyOwnProps { }
+
+
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

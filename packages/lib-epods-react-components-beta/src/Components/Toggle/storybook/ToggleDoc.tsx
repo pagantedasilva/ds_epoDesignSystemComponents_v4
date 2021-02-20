@@ -1,22 +1,14 @@
 import React, { FC, ReactNode } from 'react';
 import { Toggle } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
-	/**
-	 * Aria-label attribute
-	 * @default 'toggle'
-	 */
-	ariaLabel?: string;
-	/**
-	 * Aria-labelled-by attribute
-	 */
-	ariaLabelledBy?: string;
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * If true the component will be focused on the first mount.
 	 */
 	autoFocus?: boolean;
 	/**
-	 * Renders component in checked state.
+	 * Renders component in then checked state.
 	 */
 	checked?: boolean;
 	/**
@@ -24,66 +16,54 @@ export interface IPropTypes {
 	 */
 	children?: ReactNode;
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in the disabled state.
 	 */
 	disabled?: boolean;
 	/**
-	 * Renders component in error state.
+	 * Renders component in the error state.
 	 */
 	error?: boolean;
 	/**
-	 * Id attribute
-	 */
-	id?: string;
-	/**
 	 * A ref to access an input element.
 	 */
-	inputRef?: any;
+	inputRef?: React.Ref<HTMLInputElement>;
 	/**
 	 * Determines how to position the label relative to the checkbox.
 	 * @default left
 	 */
 	labelPlacement?: 'left' | 'right';
 	/**
-	 * Name attribute.
+	 * Triggered with onBlur event.
 	 */
-	name?: string;
+	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onBlur event triggers.
+	 * Triggered with onChange event.
 	 */
-	onBlur?: (e?: any) => void;
+	onChange?: React.FormEventHandler<HTMLInputElement>;
 	/**
-	 * Called when checkbox value is changed.
+	 * Triggered with onFocus event.
 	 */
-	onChange?: (e?: any) => void; //TODO: review event types and remove "any"
+	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Triggered with onMouseDown event.
 	 */
-	onFocus?: (e?: any) => void;
+	onMouseDown?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseDown triggers.
+	 * Triggered with onMouseUp event.
 	 */
-	onMouseDown?: (e?: any) => void;
+	onMouseUp?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseEnter triggers.
+	 * Triggered with onMouseEnter event.
 	 */
-	onMouseEnter?: (e?: any) => void;
+	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Called when mouseLeave triggers.
+	 * Triggered with onMouseLeave event.
 	 */
-	onMouseLeave?: (e?: any) => void;
+	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
 	 * Renders component in required state.
 	 */
 	required?: boolean;
-	/**
-	 * Title attribute.
-	 */
-	title?: string;
-	/**
-	 * Add space to the component
-	 */
-	spacing?: any; //TODO: review the SpacingProp interface and typing
 }
 
 export const ToggleDoc: FC<IPropTypes> = props => {
