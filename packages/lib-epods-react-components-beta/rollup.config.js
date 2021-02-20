@@ -14,7 +14,9 @@ const distFolder = 'lib';
 export default {
 	...barrel,
 	output: [
-		/* {
+		/* 
+		Different configuratons, ony one can be activated.
+		{
 			dir: 'lib_A',
 			format: 'umd',
 			name: 'Example',
