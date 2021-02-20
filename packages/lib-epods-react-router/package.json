@@ -28,7 +28,7 @@
 		"build-dev": "rollup --config config-files/dev/rollup.config.js",
 		"build-dev:watch": "npm run build-dev -- -w",
 		"build-prod": "rollup --config config-files/prod/rollup.config.js",
-		"test": "jest --coverage --env=jsdom --passWithNoTests",
+		"test": "",
 		"test:watch": "npm run test -- --watchAll",
 		"lint": "eslint ./** --color --quiet --fix --no-error-on-unmatched-pattern",
 		"prepublishOnly": "npm run build-prod",

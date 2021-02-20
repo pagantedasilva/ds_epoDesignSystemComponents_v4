@@ -1,13 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { Breadcrumbs as BreadcrumbsBW } from 'baseui/breadcrumbs';
 import { Link } from '../Link';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
 import { MIcon } from '../Icon';
 
-type EpoType = IDummyProps & withPermissionsProps;
-export const View: React.FC<EpoType> = (props: EpoType) => {
+export const View: React.FC<IDummyProps> = (props: IDummyProps) => {
 	// TODO: move to smart component (index.tsx)
 	const [newItems, updateItems] = useState<any>([]);
 
@@ -36,34 +34,32 @@ export const View: React.FC<EpoType> = (props: EpoType) => {
 
 	return (
 		<BreadcrumbsBW
-			overrides={overrides}
+			overrides={overrides(props)}
+			{...props}
 		>
 			{props.children}
 			{newItems &&
 				newItems.map((item: any, index: number) => {
-					if (!(item.allowed === false && item.displayMode === 1)) {
-						if (item.ellipsis) {
-							return <Link onClick={onclickCollapse} label="..." />;
-						}
-						if (item.home) {
-							return (
-								<Link
-									removeUnderline
-									allowed={item.allowed}
-									displayMode={item.displayMode}
-									key={index}
-									url={item.home}
-								><MIcon icon="home" style={{fontSize: '18px', verticalAlign: 'sub'}}  /></Link>
-							);
-						}
-						if (newItems && index == newItems.length - 1) {
-							//last item
-							return <span key={index}>{item.label}</span>;
-						}
+					if (item.ellipsis) {
+						return <Link onClick={onclickCollapse} label="..." />;
+					}
+					if (item.home) {
 						return (
-							<Link allowed={item.allowed} displayMode={item.displayMode} key={index} {...item} />
+							<Link
+								removeUnderline
+								displayMode={item.displayMode}
+								key={index}
+								url={item.home}
+							><MIcon icon="home" style={{ fontSize: '18px', verticalAlign: 'sub' }} /></Link>
 						);
 					}
+					if (newItems && index == newItems.length - 1) {
+						//last item
+						return <span key={index}>{item.label}</span>;
+					}
+					return (
+						<Link displayMode={item.displayMode} key={index} {...item} />
+					)
 				})}
 		</BreadcrumbsBW>
 	);
