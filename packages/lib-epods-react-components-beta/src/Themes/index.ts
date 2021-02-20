@@ -6,3 +6,5 @@ import { useStyletron as useST } from 'baseui';
 export const useStyletron = useST;
 import { styled as styledST } from 'baseui';
 export const styled = styledST;
+import { LocaleProvider as LocaleProviderST } from 'baseui';
+export const LocaleProvider = LocaleProviderST;

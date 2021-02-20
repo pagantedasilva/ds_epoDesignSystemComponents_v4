@@ -9,17 +9,17 @@ export { MIcon as Icon } from './Icon';
 /**
  * FORM
  */
-export { Checkbox } from './Checkbox';
-export type { CheckboxProps } from './Checkbox';
+export * from './Checkbox';
+// export type { CheckboxProps } from './Checkbox';
 export { Radio} from './Radio';
-export type { RadioProps } from './Radio';
+// export type { RadioProps } from './Radio';
 export { RadioGroup} from './Radio-group';
-export type { RadioGroupProps } from './Radio-group';
+// export type { RadioGroupProps } from './Radio-group';
 export { Textarea} from './Textarea';
 export { Toggle} from './Toggle';
 export { Datepicker} from './Datepicker';
 export { Dropdown} from './Dropdown';
-export type { DropdownProps } from './Dropdown';
+// export type { DropdownProps } from './Dropdown';
 export { FormControl} from './Form-control';
 export { Input} from './Input';
 export { Slider} from './Slider';
@@ -46,17 +46,17 @@ export { ProgressBar} from './Progress-bar';
  * OVERLAYS
  */
 export { Drawer, DrawerTitle, DrawerSubtitle} from './Drawer';
-export type { DrawerProps } from './Drawer';
+// export type { DrawerProps } from './Drawer';
 export { Notification} from './Notification';
-export type { NotificationProps } from './Notification';
+// export type { NotificationProps } from './Notification';
 export { Popover, StatefulPopover } from './Popover';
-export type { PopoverProps } from './Popover';
+// export type { PopoverProps } from './Popover';
 export { StatefulTooltip} from './Tooltip';
-export type { TooltipProps } from './Tooltip';
+// export type { TooltipProps } from './Tooltip';
 export { Dialog} from './Dialog';
-export type { DialogProps } from './Dialog';
+// export type { DialogProps } from './Dialog';
 export { Feedback} from './Feedback';
-export type { FeedbackProps } from './Feedback';
+// export type { FeedbackProps } from './Feedback';
 
 
 /**

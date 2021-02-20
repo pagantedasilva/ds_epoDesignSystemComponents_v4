@@ -1,12 +1,9 @@
-import { Delete } from 'baseui/icon';
 import React from 'react';
-import { useStyletron } from 'baseui';
 import {
 	dropdownStatusStyle,
 	valueContainerPaddingStyles,
 	valueContainerInputBadge,
 	optionContentStyle,
-	zeroPaddingStyle,
 	closeIconStyle,
 	inputSizesStyle,
 	inputPresetMultiStyle,
@@ -17,8 +14,8 @@ import {
 	tagOverrideDropdown,
 } from './styles';
 import { MIcon } from '../Icon';
-import { StyleObject } from 'styletron-react';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props)
@@ -119,7 +116,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			},
 		},
 		DropdownListItem: {
-			style: () => { return {...zeroPaddingStyle()};},
+			style: () => { return {...paddingSize('0','0','0','0')};},
 		},
 		Dropdown: {
 			style: () => { return {boxShadow: 'none', ':focus': {outline: '0'}};},
