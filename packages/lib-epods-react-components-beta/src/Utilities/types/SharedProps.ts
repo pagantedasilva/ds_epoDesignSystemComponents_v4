@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 export interface BaseCustomProps {
 	/**
 	 * Sets the generic id attribute.
@@ -123,15 +122,4 @@ export interface SpacingProp {
 		| 'ml-n-m'
 		| 'ml-n-l'
 		| 'ml-n-xl';
-=======
-export interface baseCustomProps {
-	id?: string,
-	name?: string,
-	HtmlKey?: any,
-	HtmlRef?: any,
-	type?: string,
-	tabIndex?: string,
-	title?: string,
-	className?: string
->>>>>>> 65490c719715d60c7b2a8a897a6db96035b9144f
 }
