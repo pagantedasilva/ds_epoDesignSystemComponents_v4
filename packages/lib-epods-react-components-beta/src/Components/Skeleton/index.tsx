@@ -1,14 +1,11 @@
 import React from 'react';
 import { Skeleton as SkeletonUI } from 'baseui/skeleton';
-import { ISkeletonProps } from './doc';
+import { ISmartProps } from './types';
 import { overrides } from './overrides';
 
-export const Skeleton = (props: ISkeletonProps) => {
+export type SkeletonProps = ISmartProps;
+
+export const Skeleton = (props: ISmartProps) => {
 	const { backgroundColor, borderRadius, rowHeight, ...rest } = props;
-	return (
-		<SkeletonUI
-			{...rest}
-			overrides={overrides(backgroundColor, borderRadius, rowHeight)}
-		/>
-	);
+	return <SkeletonUI {...rest} overrides={overrides(backgroundColor, borderRadius, rowHeight)} />;
 };

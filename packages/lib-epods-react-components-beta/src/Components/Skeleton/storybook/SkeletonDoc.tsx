@@ -1,7 +1,9 @@
 import { Skeleton } from '../index';
 import React, { FC, ReactNode } from 'react';
 
-export interface IPropTypes {	
+import { ISmartCustomProps } from '../types';
+
+export interface IPropTypes extends ISmartCustomProps {	
 	/**
 	 * Lets you choose whether the skeleton has an animation
 	 */

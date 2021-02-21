@@ -1,11 +1,9 @@
 import { Spinner } from '../index';
 import React, { FC, ReactNode } from 'react';
 
-export interface IPropTypes {	
-	/**
-	 * aria-label attribute
-	 */
-	'aria-label'?: string;
+import { ISmartCustomProps } from '../types';
+
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Size used for the spinner.
 	 */
@@ -20,10 +18,8 @@ export interface IPropTypes {
 	title?: string;
 }
 
-export const DocSpinner: FC<IPropTypes> = (props) => {
-    return (
-        <Spinner {...props} />
-    )
-}
+export const DocSpinner: FC<IPropTypes> = props => {
+	return <Spinner {...props} />;
+};
 
 export default React.memo(Spinner);

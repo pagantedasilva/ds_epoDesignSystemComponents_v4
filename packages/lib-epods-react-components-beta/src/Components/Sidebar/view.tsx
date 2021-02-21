@@ -13,12 +13,10 @@ import {
 	sidbarCollapse,
 	sidebarTitle,
 } from './styles';
-import { ThemeProvider } from 'baseui';
 import { Link } from '../Link';
 import { styled } from 'styletron-react';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { IDummyProps, IItem } from './types';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -86,11 +84,11 @@ export const View = (props: EpoType) => {
 											? 'var(--epods--color-background-btn-outline-hover)'
 											: 'var(--epods--color-brand-blue)'
 									}
-									tooltip={
+									/* tooltip={
 										!props.scrollable && item.tooltip
 											? { content: item.tooltip, position: 'right' }
 											: undefined
-									}
+									} */
 								/>
 							</Item>
 						))}
@@ -120,11 +118,11 @@ export const View = (props: EpoType) => {
 									? 'var(--epods--color-background-btn-outline-hover)'
 									: 'var(--epods--color-brand-blue)'
 							}
-							tooltip={
+							/* tooltip={
 								!props.scrollable && item.tooltip
 									? { content: item.tooltip, position: 'right' }
 									: undefined
-							}
+							} */
 						/>
 					</Item>
 				),
@@ -133,48 +131,48 @@ export const View = (props: EpoType) => {
 	};
 
 	return (
-			<div style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}>
-				<div style={sidebarTitle}>
-					{collapsed && props.title && (
-						<div>
-							<h4 style={title}>{props.title}</h4>
-							<hr style={separator} />
-						</div>
-					)}
-				</div>
-				<div id="top" style={sidebarTopItems}>
-					<div id="list" style={sidebarTopList(!collapsed)}>
-						{listItems(props.items)}
-						{props.children}
+		<div style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed}>
+			<div style={sidebarTitle}>
+				{collapsed && props.title && (
+					<div>
+						<h4 style={title}>{props.title}</h4>
+						<hr style={separator} />
 					</div>
-				</div>
-				<div id="bottom" style={sidebarBottomItems}>
-					{listItems(props.bottomItems)}
-					{props.collapseButton !== false && (
-						<div style={sidbarCollapse}>
-							<Item
-								style={sidebarItem(collapsed)}
-								onClick={() => collapseHandler(!collapsed)}
-								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
-								tabIndex={props.items && props.items.length + 1}
-								onMouseEnter={() => setHoverCollapsed(true)}
-								onMouseLeave={() => setHoverCollapsed(false)}
-							>
-								<Link
-									htmlFor="sideBar"
-									collapsed={collapsed}
-									iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
-									label={!collapsed ? '' : 'Collapse'}
-									iconColor={
-										hoverCollapsed
-											? 'var(--epods--color-background-btn-outline-hover)'
-											: 'var(--epods--color-brand-blue)'
-									}
-								/>
-							</Item>
-						</div>
-					)}
+				)}
+			</div>
+			<div id="top" style={sidebarTopItems}>
+				<div id="list" style={sidebarTopList(!collapsed)}>
+					{listItems(props.items)}
+					{props.children}
 				</div>
 			</div>
+			<div id="bottom" style={sidebarBottomItems}>
+				{listItems(props.bottomItems)}
+				{props.collapseButton !== false && (
+					<div style={sidbarCollapse}>
+						<Item
+							style={sidebarItem(collapsed)}
+							onClick={() => collapseHandler(!collapsed)}
+							onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
+							tabIndex={props.items && props.items.length + 1}
+							onMouseEnter={() => setHoverCollapsed(true)}
+							onMouseLeave={() => setHoverCollapsed(false)}
+						>
+							<Link
+								htmlFor="sideBar"
+								collapsed={collapsed}
+								iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
+								label={!collapsed ? '' : 'Collapse'}
+								iconColor={
+									hoverCollapsed
+										? 'var(--epods--color-background-btn-outline-hover)'
+										: 'var(--epods--color-brand-blue)'
+								}
+							/>
+						</Item>
+					</div>
+				)}
+			</div>
+		</div>
 	);
 };

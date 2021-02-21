@@ -13,27 +13,21 @@ export const View = (props: EpoType) => {
 
 	const TagComponent = () => {
 		return (
-			<>
-				{props.allowed === false && displayMode && displayMode > 1 && props.denied ? (
-					props.denied
-				) : (
-					<Tag
-						{...rest}
-						variant={props.variant}
-						onActionClick={allowed === false ? undefined : props.onActionClick}
-						onClick={allowed === false ? undefined : props.onClick}
-						disabled={allowed === false || props.disabled === true}
-						closeable={props.displayMode === 1 && allowed === false ? false : props.closeable}
-						kind={kind}
-						title={props.title}
-						overrides={overrides(props)}
-					>
-						{props.children}
-					</Tag>
-				)}
-			</>
+			<Tag
+				{...rest}
+				variant={props.variant}
+				onActionClick={allowed === false ? undefined : props.onActionClick}
+				onClick={allowed === false ? undefined : props.onClick}
+				disabled={allowed === false || props.disabled === true}
+				closeable={props.displayMode === 1 && allowed === false ? false : props.closeable}
+				kind={kind}
+				title={props.title}
+				overrides={overrides(props)}
+			>
+				{props.children}
+			</Tag>
 		);
 	};
 
-	return (<TagComponent />);
+	return <TagComponent />;
 };

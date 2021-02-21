@@ -3,10 +3,17 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { ISmartProps } from './types';
 import { View } from './view';
 
-type EpoType = ISmartProps & withPermissionsProps;
+export type CardProps = ISmartProps & withPermissionsProps;
 
-export const EpoCard = (props: EpoType) => {
+export { StyledAction } from 'baseui/card';
+export { StyledBody } from 'baseui/card';
+export { StyledContents } from 'baseui/card';
+export { StyledHeaderImage } from 'baseui/card';
+export { StyledThumbnail } from 'baseui/card';
+export { StyledTitle } from 'baseui/card';
+export { StyledRoot } from 'baseui/card';
+export { StyledWrapper } from 'baseui/card';
+
+export const Card = (props: CardProps) => {
 	return <View {...props} />;
 };
-
-export const Card = EpoCard;

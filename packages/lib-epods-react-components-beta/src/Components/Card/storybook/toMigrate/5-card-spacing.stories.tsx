@@ -9,7 +9,7 @@ export default {
 storiesOf('ToMigrate/Information/Card', module).add('Card Spacing', () => (
 		<div style={{ width: '350px' }}>
 			<EpoCard
-				spacing="space-stack-l"
+				className="space-stack-l"
 				image="https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg"
 				// onAction?: (e?: any) => void;
 			>
