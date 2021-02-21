@@ -1,4 +1,1 @@
-
-import { Column } from 'primereact/column';
-
-export {Column}
+export { Column } from 'primereact/column';

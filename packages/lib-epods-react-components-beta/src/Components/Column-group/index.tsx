@@ -1,4 +1,1 @@
-
-import { ColumnGroup } from 'primereact/columngroup';
-
-export {ColumnGroup}
+export { ColumnGroup } from 'primereact/columngroup';

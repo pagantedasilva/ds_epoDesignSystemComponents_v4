@@ -1,14 +1,10 @@
 import React from 'react';
-
 import { ISmartProps } from './types';
 import { View } from './view';
+import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 
-import { withPermissionsProps, withPermissions } from '../../Utilities/hoc/withPermissions';
+export type TagProps = ISmartProps & withPermissionsProps;
 
-type EpoType = ISmartProps & withPermissionsProps;
-
-export const EpoTag = (props: EpoType) => {
+export const Tag = (props: TagProps) => {
 	return <View {...props} />;
 };
-
-export const Tag = withPermissions(EpoTag);

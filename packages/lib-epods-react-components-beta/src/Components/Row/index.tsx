@@ -1,4 +1,1 @@
-
-import { Row } from 'primereact/row';
-
-export { Row }
+export { Row } from 'primereact/row';

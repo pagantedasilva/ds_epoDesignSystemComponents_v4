@@ -1,5 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface IItem {
 	name?: string;
@@ -23,9 +24,11 @@ export interface IItem {
 	displayMode?: number;
 }
 
-export interface ISmartState {}
-
-// // Dummy and Smart shared props
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
 interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
 	items: IItem[] | undefined;
@@ -43,33 +46,44 @@ interface ISharedOwnProps {
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
-interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
+// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
 	fit?: 'full-height' | 'full-width';
 }
 
-// // Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

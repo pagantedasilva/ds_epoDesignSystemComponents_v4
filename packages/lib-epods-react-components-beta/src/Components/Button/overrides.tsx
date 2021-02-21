@@ -25,6 +25,7 @@ export const overrides = (
 				name: props.name,
 				key: props.HtmlKey,
 				ref: props.HtmlRef,
+				title: props.HtmlTitle,
 				role: props.role,
 				type: props.type,
 				className: props.className,

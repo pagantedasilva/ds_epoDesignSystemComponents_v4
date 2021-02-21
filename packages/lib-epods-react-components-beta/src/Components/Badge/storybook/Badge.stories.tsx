@@ -10,13 +10,13 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theming and content' } },
 		children: { table: { category: 'Theming and content' } },
-        'aria-attrs':       { table: { category: 'Element attributes' } },
-        'data-attra':       { table: { category: 'Element attributes' } },
-        id:       { table: { category: 'Element attributes' } },
-        className:       { table: { category: 'Element attributes' } },
-        HtmlKey:       { table: { category: 'Element attributes' } },
-        HtmlRef:       { table: { category: 'Element attributes' } },
-        HtmlTitle:       { table: { category: 'Element attributes' } },
+		id: { table: { category: 'Generic attributes' } },
+		className: { table: { category: 'Generic attributes' } },
+		HtmlKey: { table: { category: 'Generic attributes' } },
+		HtmlRef: { table: { category: 'Generic attributes' } },
+		HtmlTitle: { table: { category: 'Generic attributes' } },
+		'aria-attr': { table: { category: 'Generic attributes' } },
+		'data-attr': { table: { category: 'Generic attributes' } },
 	},
 	parameters: {
 		actions: {
@@ -28,22 +28,31 @@ export default {
 				// type: 'code' // It shows all code of story not only the badge definition
 			},
 			description: {
-				component:
-					'',
+				component: '',
 			},
 		},
 	},
 };
 export const Info = ({ children = 50, ...args }: IPropTypes) => {
-	return (<>
-		<Badge {...args}>{children}</Badge>
-	</>)
+	return (
+		<>
+			<Badge {...args}>{children}</Badge>
+		</>
+	);
 };
 export const Themes = ({ children = 'Badge', ...args }: IPropTypes) => {
-	return (<>
-		<Badge className="mr-l" theme="red">5</Badge> 
-		<Badge className="mr-l" theme="green">20</Badge> 
-		<Badge className="mr-l" theme="grey">400</Badge>
-		<Badge >5000</Badge>
-	</>)
+	return (
+		<>
+			<Badge className="mr-l" theme="red">
+				5
+			</Badge>
+			<Badge className="mr-l" theme="green">
+				20
+			</Badge>
+			<Badge className="mr-l" theme="grey">
+				400
+			</Badge>
+			<Badge>5000</Badge>
+		</>
+	);
 };

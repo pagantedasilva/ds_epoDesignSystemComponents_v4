@@ -27,7 +27,7 @@ storiesOf('ToMigrate/Information/Tag', module)
 	})
 	.add('Tag spacing', () => (
 		<>
-			<Tag spacing="mr-xl">default</Tag>
+			<Tag className="mr-xl">default</Tag>
 			<Tag>long text inside the tag</Tag>
 		</>
 	));
