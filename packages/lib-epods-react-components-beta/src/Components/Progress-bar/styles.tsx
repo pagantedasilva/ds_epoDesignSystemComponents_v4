@@ -1,12 +1,12 @@
-import { marginSize } from "../../Utilities/utils/Theming";
+import { marginSize } from '../../Utilities/utils/Theming';
 
 const barLargeStyle = ($theme: any) => {
 	return {
 		height: '22px',
 		[$theme.mediaQuery.large]: {
 			height: '24px',
-		}
-	}
+		},
+	};
 };
 
 const barSmallStyle = ($theme: any) => {
@@ -14,8 +14,8 @@ const barSmallStyle = ($theme: any) => {
 		height: '2px',
 		[$theme.mediaQuery.large]: {
 			height: '3px',
-		}
-	}
+		},
+	};
 };
 
 const barDefaultStyle = ($theme: any) => {
@@ -23,52 +23,56 @@ const barDefaultStyle = ($theme: any) => {
 		height: '4px',
 		[$theme.mediaQuery.large]: {
 			height: '5px',
-		}
-	}
+		},
+	};
 };
 
 export const barStyle = (props: any, $theme: any) => {
 	let sizeBar = barDefaultStyle($theme);
-	if (props.size == 'large') { sizeBar = barLargeStyle($theme)}
-	if (props.size == 'small') { sizeBar = barSmallStyle($theme) }
+	if (props.size == 'large') {
+		sizeBar = barLargeStyle($theme);
+	}
+	if (props.size == 'small') {
+		sizeBar = barSmallStyle($theme);
+	}
 	return {
 		backgroundColor: $theme.colors.blueGrey100,
-		...sizeBar
-	}
-}
+		...sizeBar,
+	};
+};
 
 export const barContainerStyle = ($theme: any) => {
 	return {
 		...marginSize('0', '0', '7px', '0'),
 		[$theme.mediaQuery.medium]: {
-		  marginBottom: '8px',
+			marginBottom: '8px',
 		},
 		[$theme.mediaQuery.large]: {
-		  marginBottom: '9px',
-		}
-	}
-}
+			marginBottom: '9px',
+		},
+	};
+};
 
-export const barLabelStyle = ($theme: any) =>{
+export const barLabelStyle = ($theme: any) => {
 	return {
 		...$theme.typography.fontBaseP,
 		color: $theme.colors.grey950,
-	}
+	};
 };
 
-export const barProgressLargeStyle = (props: any, $theme: any) => {
+export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined, $theme: any) => {
 	return {
 		color: $theme.colors.white,
 		position: 'relative',
 		':after': {
 			...$theme.typography.fontBaseP,
 			position: 'absolute',
-			content: props > 5 ? `"${props}%"` : '',
-			right: '9px',			
+			content: showLabel && value > 5 ? `"${value}%"` : '',
+			right: '9px',
 			lineHeight: '22px',
 			[$theme.mediaQuery.large]: {
 				lineHeight: '24px',
-			}
+			},
 		},
 	};
 };

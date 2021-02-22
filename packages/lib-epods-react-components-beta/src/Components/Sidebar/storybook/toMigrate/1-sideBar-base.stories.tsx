@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { storiesOf } from '@storybook/react';
 
-
-import { EpoSideBar } from '../..';
+import { SideBar } from '../..';
 import { useStyletron } from 'baseui';
 import { Button } from '../../../Button';
 import { FormControl } from '../../../Form-control';
@@ -67,52 +66,55 @@ const bottomContent = [
 	},
 ];
 
-
 const Demo = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [css, theme] = useStyletron();
 	return (
 		<>
-			<div className={css({width: '600px',height: '600px',display: 'flex'})}>
-				<div className={css({width: isOpen ? '300px' : undefined,flex: '0 1 auto', boxShadow: "6px 0px 10px -10px gray"})}>
-					<EpoSideBar
+			<div className={css({ width: '600px', height: '600px', display: 'flex' })}>
+				<div
+					className={css({
+						width: isOpen ? '300px' : undefined,
+						flex: '0 1 auto',
+						boxShadow: '6px 0px 10px -10px gray',
+					})}
+				>
+					<SideBar
 						items={content}
 						bottomItems={bottomContent}
-						isExpanded = {isOpen}
+						isExpanded={isOpen}
 						onExpand={(isExpanded: any) => {
-							setIsOpen(isExpanded)
+							setIsOpen(isExpanded);
 						}}
 						collapseButton
 						title="Title"
 						itemSelected="search"
 					>
-						{isOpen && <div style={{ display: 'inline-block', width: '100%', padding: "16px" }}>
-							<Card title="Quick question" onAction={(e: Event) => console.log(e)} action="Send">
-								<RadioGroup name="option" aria-label="quicktest">
-									<Radio value="1" description="Description">
-										Radio label 001
-									</Radio>
-									<Radio value="2" description="Description">
-										Radio label 002 
-									</Radio>
-									<Radio value="3" description="Description">
-										Radio label 003
-									</Radio>
-								</RadioGroup>
-							</Card>
-						</div>}
-						
-					</EpoSideBar>
+						{isOpen && (
+							<div style={{ display: 'inline-block', width: '100%', padding: '16px' }}>
+								<Card title="Quick question" onAction={(e: Event) => console.log(e)} action="Send">
+									<RadioGroup name="option" aria-label="quicktest">
+										<Radio value="1" description="Description">
+											Radio label 001
+										</Radio>
+										<Radio value="2" description="Description">
+											Radio label 002
+										</Radio>
+										<Radio value="3" description="Description">
+											Radio label 003
+										</Radio>
+									</RadioGroup>
+								</Card>
+							</div>
+						)}
+					</SideBar>
 				</div>
-				<div className={css({ flex: '1 1 auto'})}>
+				<div className={css({ flex: '1 1 auto' })}>
 					<p className="m-m">Main content</p>
 				</div>
 			</div>
 		</>
-	)
-}
+	);
+};
 
-storiesOf('ToMigrate/Navigation/SideBar', module)
-	.add('SideBar', () => (
-		<Demo/>
-	));
+storiesOf('ToMigrate/Navigation/SideBar', module).add('SideBar', () => <Demo />);

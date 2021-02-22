@@ -6,11 +6,11 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 
 export const View = (props: IBadgeProps) => {
 	const [css, theme] = useStyletron();
-	const HTMLAttrs = getHTMLAttributes(props)
-	
+	const HTMLAttrs = getHTMLAttributes(props);
+
 	return (
 		<span
-			id={props.id}
+			id={props.HtmlId}
 			key={props.HtmlKey}
 			ref={props.HtmlRef}
 			title={props.HtmlTitle}
