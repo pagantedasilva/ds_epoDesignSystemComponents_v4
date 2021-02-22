@@ -1,21 +1,16 @@
 import React from 'react';
 import { Drawer as DrawerBW } from 'baseui/drawer';
-import { BaseProvider, styled } from 'baseui';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { styled } from 'baseui';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
-import { title } from '../Sidebar/styles';
+import { drawerTitlesText } from './styles';
+import { StyleObject } from 'styletron-react';
 
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
-	const {maintitle, subtitle, ...rest} = props;
+	const { maintitle, subtitle, ...rest } = props;
 	return (
-		<DrawerBW
-			{...rest}
-			overrides={overrides(props)}
-		>
+		<DrawerBW {...rest} overrides={overrides(props)}>
 			{maintitle && <DrawerTitleView>{maintitle}</DrawerTitleView>}
 			{subtitle && <DrawerSubtitleView>{subtitle}</DrawerSubtitleView>}
 			{props.children}
@@ -23,39 +18,10 @@ export const View = (props: EpoType) => {
 	);
 };
 
+export const DrawerTitleView = styled('h1', () => {
+	return drawerTitlesText('h1') as StyleObject;
+});
 
-export const DrawerTitleView = styled('h1', ({ $theme }: any) => {
-	return {
-		fontSize: "28px",
-		fontStyle: "normal",
-		fontFamily: 'var(--epods--font-secondary-bold)',
-		lineHeight: "42px",
-		letterSpacing: "0px",
-		textAlign: "left",
-		marginBottom: "0px",
-		marginTop: "0px",
-		  
-		["@media screen and (min-width: 1921px)"]: {
-			fontSize: "32px",
-			lineHeight: "50px",
-		}
-	}
-}); 
-
-export const DrawerSubtitleView = styled('h2', ({ $theme }) => {
-	return {		
-		fontSize: "24px",
-		fontStyle: "normal",
-		fontFamily: 'var(--epods--font-secondary-semibold)',
-		lineHeight: "30px",
-		letterSpacing: "0px",
-		textAlign: "left",
-		marginBottom: "0px",
-		marginTop: "0px",
-		  
-		["@media screen and (min-width: 1921px)"]: {
-			fontSize: "28px",
-			lineHeight: "36px",
-		}
-	}
-}); 
+export const DrawerSubtitleView = styled('h2', () => {
+	return drawerTitlesText('h2') as StyleObject;
+});

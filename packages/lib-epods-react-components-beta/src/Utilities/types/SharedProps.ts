@@ -4,7 +4,7 @@
 
 export const getBaseCustomProps = (props: any) => {
 	return {
-		id: props.HtmlId,
+		//id: props.HtmlId,
 		key: props.HtmlKey,
 		ref: props.HtmlRef,
 		title: props.HtmlTitle,
@@ -15,9 +15,10 @@ export const getBaseCustomProps = (props: any) => {
 
 export const getFormCustomProps = (props: any) => {
 	return {
-		id: props.id,
+		//id: props.id,
 		name: props.name,
 		tabIndex: props.tabIndex,
+		...props.tabIndex,
 		// role: props.InputRole,
 		// ref: props.InputRef,
 	};
@@ -25,7 +26,7 @@ export const getFormCustomProps = (props: any) => {
 
 export const getStorybookBaseTableConfig = {
 	className: { table: { category: 'Root item properties' } },
-	HtmlId: { table: { category: 'Root item properties' } },
+	id: { table: { category: 'Root item properties' } },
 	HtmlKey: { table: { category: 'Root item properties' } },
 	HtmlRef: { table: { category: 'Root item properties' } },
 	HtmlRole: { table: { category: 'Root item properties' } },
@@ -36,7 +37,6 @@ export const getStorybookBaseTableConfig = {
 };
 
 export const getStorybookFormTableConfig = {
-	id: { table: { category: 'Input item properties' } },
 	name: { table: { category: 'Input item properties' } },
 	tabIndex: { table: { category: 'Input item properties' } },
 	// InputRole: { table: { category: 'Input item properties' } },
@@ -54,9 +54,9 @@ export interface BaseCustomProps {
 	 */
 	'aria-attr'?: string;
 	/**
-	 * Sets the id attribute to the root of the component.
+	 * Sets the id attribute to the root or input of the component.
 	 */
-	HtmlId?: React.Key | number;
+	id?: string;
 	/**
 	 * Sets the key attribute to the root of the component.
 	 */
@@ -84,10 +84,6 @@ export interface BaseCustomProps {
 }
 
 export interface BaseCustomFormProps extends BaseCustomProps {
-	/**
-	 * Sets the id attribute to the input element of the component.
-	 */
-	id?: string;
 	/**
 	 * Sets the name attribute to the input element of the component.
 	 */

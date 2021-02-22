@@ -1,44 +1,38 @@
-import { marginSize } from "../../Utilities/utils/Theming";
+import { marginSize } from '../../Utilities/utils/Theming';
 
 export const drawerCloseStyle = (props: any, $theme: any) => {
 	return {
-		cursor: "pointer",
-		position: "absolute" as const,
-		right: "14px",
-		top: "14px",
-		marginTop: props.offset || "0px",
-		
-		[$theme.mediaQuery.medium]: {
-			right: "16px",
-			top: "16px",
-		},
-		
-		[$theme.mediaQuery.large]: {
-			right: "18px",
-			top: "18px",
-		}
-	}
+		cursor: 'pointer',
+		position: 'absolute' as const,
+		right: 'var(--epods--drawer-close-spacing-right)',
+		top: 'var(--epods--drawer-close-spacing-top)',
+		marginTop: props.offset || '0px',
+	};
 };
 
 export const drawerBodyStyle = (props: any, $theme: any) => {
 	return {
-		color: $theme.colors.grey950,
+		color: 'var(--epods--drawer-text-color)',
 		fontFamily: 'var(--epods--font-secondary)',
-		paddingTop: '14px',
-		...marginSize(props.offset || "0px", '52px', '14px', '28px'),
-		
-		[$theme.mediaQuery.medium]: {
-			paddingTop: '16px',
-			marginRight: '56px',
-			marginBottom: '16px',
-			marginLeft: '32px',
-		},
-		
-		[$theme.mediaQuery.large]: {
-			paddingTop: '18px',
-			marginRight: '60px',
-			marginBottom: '18px',
-			marginLeft: '36px',
-		}
-	}
+		paddingTop: 'var(--epods--drawer-base-spacing-top)',
+		...marginSize(
+			props.offset || '0px',
+			'var(--epods--drawer-base-spacing-right)',
+			'var(--epods--drawer-base-spacing-bottom)',
+			'var(--epods--drawer-base-spacing-left)',
+		),
+	};
+};
+
+export const drawerTitlesText = (heading: string) => {
+	return {
+		fontSize: 'var(--epods--drawer-' + heading + '-size)',
+		fontFamily: heading == 'h1' ? 'var(--epods--font-secondary-bold)' : 'var(--epods--font-secondary-semibold)',
+		lineHeight: 'var(--epods--drawer-' + heading + '-height)',
+		fontStyle: 'normal',
+		letterSpacing: '0px',
+		textAlign: 'left',
+		marginBottom: '0px',
+		marginTop: '0px',
+	};
 };

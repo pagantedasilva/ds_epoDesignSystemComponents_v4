@@ -1,78 +1,64 @@
 import { marginSize } from '../../Utilities/utils/Theming';
 
-const barLargeStyle = ($theme: any) => {
+const barLargeStyle = () => {
 	return {
-		height: '22px',
-		[$theme.mediaQuery.large]: {
-			height: '24px',
-		},
+		height: 'var(--epods--progressbar-size-large-height)',
 	};
 };
 
-const barSmallStyle = ($theme: any) => {
+const barSmallStyle = () => {
 	return {
-		height: '2px',
-		[$theme.mediaQuery.large]: {
-			height: '3px',
-		},
+		height: 'var(--epods--progressbar-size-small-height)',
 	};
 };
 
-const barDefaultStyle = ($theme: any) => {
+const barDefaultStyle = () => {
 	return {
-		height: '4px',
-		[$theme.mediaQuery.large]: {
-			height: '5px',
-		},
+		height: 'var(--epods--progressbar-size-default-height)',
 	};
 };
 
 export const barStyle = (props: any, $theme: any) => {
-	let sizeBar = barDefaultStyle($theme);
+	let sizeBar = barDefaultStyle();
 	if (props.size == 'large') {
-		sizeBar = barLargeStyle($theme);
+		sizeBar = barLargeStyle();
 	}
 	if (props.size == 'small') {
-		sizeBar = barSmallStyle($theme);
+		sizeBar = barSmallStyle();
 	}
 	return {
-		backgroundColor: $theme.colors.blueGrey100,
+		backgroundColor: 'var(--epods--progressbar-trackbar-bg)',
 		...sizeBar,
 	};
 };
 
 export const barContainerStyle = ($theme: any) => {
 	return {
-		...marginSize('0', '0', '7px', '0'),
-		[$theme.mediaQuery.medium]: {
-			marginBottom: '8px',
-		},
-		[$theme.mediaQuery.large]: {
-			marginBottom: '9px',
-		},
+		...marginSize('0', '0', 'var(--epods--progressbar-margin-bottom)', '0'),
 	};
 };
 
 export const barLabelStyle = ($theme: any) => {
 	return {
-		...$theme.typography.fontBaseP,
-		color: $theme.colors.grey950,
+		fontFamily: 'var(--epods--font-secondary)',
+		fontSize: 'var(--epods--progressbar-label-size)',
+		lineHeight: 'var(--epods--progressbar-label-height)',
+		fontWeight: '400',
+		color: 'var(--epods--progressbar-label-color)',
 	};
 };
 
 export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined, $theme: any) => {
 	return {
-		color: $theme.colors.white,
+		color: 'var(--epods--progressbar-large-label-color)',
 		position: 'relative',
 		':after': {
-			...$theme.typography.fontBaseP,
+			fontFamily: 'var(--epods--font-secondary)',
+			fontSize: 'var(--epods--progressbar-label-size)',
 			position: 'absolute',
 			content: showLabel && value > 5 ? `"${value}%"` : '',
 			right: '9px',
-			lineHeight: '22px',
-			[$theme.mediaQuery.large]: {
-				lineHeight: '24px',
-			},
+			lineHeight: 'var(--epods--progressbar-size-large-height)',
 		},
 	};
 };
