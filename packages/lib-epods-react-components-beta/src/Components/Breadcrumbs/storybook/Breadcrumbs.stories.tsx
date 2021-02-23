@@ -36,7 +36,7 @@ export const Info = ({ ...args }: IPropTypes) => {
 	const myRef = React.createRef();
 	return (
 		<>
-			<Breadcrumbs HtmlRef={myRef} {...args}>
+			<Breadcrumbs RootRef={myRef} {...args}>
 				<Link url="#parent">Home</Link>
 				<Link url="#parent">Services</Link>
 				<Link url="#parent">Platforms</Link>

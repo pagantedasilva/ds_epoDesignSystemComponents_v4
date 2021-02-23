@@ -10,15 +10,12 @@ export const View = (props: EpoType) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	return (
-		<div key={props.RootKey}>
+		<>
 			<Checkbox
 				{...props}
 				checkmarkType="default"
 				overrides={overrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps)}
-			>
-				<div>{props.children}</div>
-				<div>{props.description}</div>
-			</Checkbox>
+			/>
 			<CheckboxDescription
 				data-epo="epo-checkbox"
 				disabled={props.disabled ? 'disabled' : undefined}
@@ -26,6 +23,6 @@ export const View = (props: EpoType) => {
 			>
 				{props.description}
 			</CheckboxDescription>
-		</div>
+		</>
 	);
 };
