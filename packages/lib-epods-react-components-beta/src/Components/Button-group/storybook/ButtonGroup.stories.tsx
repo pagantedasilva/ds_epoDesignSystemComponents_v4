@@ -231,7 +231,7 @@ export const Radio = (args: IPropTypes) => {
 	};
 
 	return (
-		<ButtonGroup {...args} mode="radio" onClick={onClickHandle} selected={selected}>
+		<ButtonGroup {...args} mode={args.mode} onClick={onClickHandle} selected={selected}>
 			<Button>Primary</Button>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
@@ -245,17 +245,19 @@ export const Radio = (args: IPropTypes) => {
 };
 
 export const Checkbox = (args: IPropTypes) => {
-	const [selected, setSelected] = React.useState<any>([0, 1]);
+	!args.mode && (args = { ...args, mode: 'checkbox' });
+
+	const [selected, setSelected] = React.useState<any>([0]);
 
 	const onClickHandle = (_event, index) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
-		<ButtonGroup {...args} mode="checkbox" onClick={onClickHandle} selected={selected}>
+		<ButtonGroup {...args} mode={args.mode} onClick={onClickHandle} selected={selected}>
 			<Button>Primary</Button>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
-			<Button aria-hidden="true" iconBefore="edit"></Button>
+			<Button iconBefore="edit"></Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Button disabled>Primary</Button>
@@ -287,12 +289,10 @@ export const Dropdown = (args: IPropTypes) => {
 		);
 	};
 	return (
-		<ButtonGroup theme="primary" {...args}>
-			<ButtonGroup>
-				<Button>First</Button>
-				<Button shape="last">Second</Button>
-				<Dropdown>Third</Dropdown>
-			</ButtonGroup>
+		<ButtonGroup {...args}>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+			<Dropdown>Primary</Dropdown>
 		</ButtonGroup>
 	);
 };

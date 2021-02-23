@@ -3,8 +3,6 @@ import { storiesOf } from '@storybook/react';
 
 import { SideBar } from '../..';
 import { useStyletron } from 'baseui';
-import { Button } from '../../../Button';
-import { FormControl } from '../../../Form-control';
 import { RadioGroup } from '../../../Radio-group';
 import { Radio } from '../../../Radio';
 import { Card } from '../../../Card';
