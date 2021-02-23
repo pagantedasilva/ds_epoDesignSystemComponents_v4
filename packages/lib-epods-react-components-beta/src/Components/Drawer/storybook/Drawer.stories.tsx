@@ -23,7 +23,6 @@ export default {
 		onClose: { table: { category: 'Events' }, action: 'onClose' },
 		onEscapeKeyDown: { table: { category: 'Events' }, action: 'onEscapeKeyDown' },
 		...getStorybookBaseTableConfig,
-		id: { table: { category: 'Input item properties' } },
 	},
 	decorators: [
 		Story => (
@@ -33,13 +32,9 @@ export default {
 		),
 	],
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the Drawer definition
+				// type: 'code', // It shows all code of story not only the Drawer definition
 			},
 			description: {
 				// component: ''

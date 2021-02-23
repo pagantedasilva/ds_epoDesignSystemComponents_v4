@@ -64,10 +64,6 @@ export default {
 		...getStorybookFormTableConfig,
 	},
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
 		docs: {
 			source: {
 				type: 'code', // It shows all code of story not only the button definition
