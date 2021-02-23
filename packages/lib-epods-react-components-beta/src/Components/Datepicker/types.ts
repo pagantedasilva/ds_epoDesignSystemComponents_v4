@@ -1,6 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { DatepickerProps } from 'baseui/datepicker';
-import { baseCustomProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface ISmartState {}
 
@@ -11,7 +11,7 @@ export interface ISharedOwnProps {
 
 type ISharedExternalProps = DatepickerProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & baseCustomProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps & ISharedExternalProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;

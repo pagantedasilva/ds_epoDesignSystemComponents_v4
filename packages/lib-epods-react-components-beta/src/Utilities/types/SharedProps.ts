@@ -1,47 +1,113 @@
+/**
+ * Base and Form custom props
+ */
+
+export const getBaseCustomProps = (props: any) => {
+	return {
+		id: props.HtmlId,
+		key: props.HtmlKey,
+		ref: props.HtmlRef,
+		title: props.HtmlTitle,
+		role: props.HtmlRole,
+		tabIndex: props.HtmlTabIndex,
+	};
+};
+
+export const getFormCustomProps = (props: any) => {
+	return {
+		id: props.id,
+		name: props.name,
+		tabIndex: props.tabIndex,
+		// role: props.InputRole,
+		// ref: props.InputRef,
+	};
+};
+
+export const getStorybookBaseTableConfig = {
+	className: { table: { category: 'Root item properties' } },
+	HtmlId: { table: { category: 'Root item properties' } },
+	HtmlKey: { table: { category: 'Root item properties' } },
+	HtmlRef: { table: { category: 'Root item properties' } },
+	HtmlRole: { table: { category: 'Root item properties' } },
+	HtmlTitle: { table: { category: 'Root item properties' } },
+	HtmlTabIndex: { table: { category: 'Root item properties' } },
+	'aria-attr': { table: { category: 'Root item properties' } },
+	'data-attr': { table: { category: 'Root item properties' } },
+};
+
+export const getStorybookFormTableConfig = {
+	id: { table: { category: 'Input item properties' } },
+	name: { table: { category: 'Input item properties' } },
+	tabIndex: { table: { category: 'Input item properties' } },
+	// InputRole: { table: { category: 'Input item properties' } },
+	// InputRef: { table: { category: 'Input item properties' } },
+	InputProps: { table: { category: 'Input item properties' } },
+};
+
 export interface BaseCustomProps {
 	/**
-	 * Any data- attribute.
+	 * Sets the id attribute to the root or input (if exists) element of the component.
+	 */
+	id?: string;
+	/**
+	 * Sets data attributes to the root element of the component.
 	 */
 	'data-attr'?: string;
 	/**
-	 * Any aria- attribute
+	 * Sets aria attributes to the root or input (if exists) of the component.
 	 */
 	'aria-attr'?: string;
 	/**
-	 * Sets the generic id attribute.
+	 * Sets the key attribute to the root of the component.
 	 */
-	id?: string
+	HtmlKey?: React.Key | number;
 	/**
-	 * Sets the generic key attribute.
+	 * Sets the ref attribute to the root of the component.
 	 */
-	HtmlKey?: React.Key | number
+	HtmlRef?: any;
 	/**
-	 * Sets the generic ref attribute.
+	 * Sets the title attribute to the root of the component.
 	 */
-	HtmlRef?: any
+	HtmlTitle?: string;
 	/**
-	 * Sets the generic title attribute.
+	 * Sets the class attribute to the root of the component.
 	 */
-	HtmlTitle?: string
+	className?: string;
 	/**
-	 * Sets the generic className attribute.
+	 * Sets the role attribute to the root of the component.
 	 */
-	className?: string
+	HtmlRole?: string;
+	/**
+	 * Sets the ref attribute to the root of the component.
+	 */
+	HtmlTabIndex?: any; // there are some incomaptibilities number | string
 }
 
 export interface BaseCustomFormProps extends BaseCustomProps {
 	/**
-	 * Sets the generic name attribute.
+	 * Sets the name attribute to the input element of the component.
 	 */
-	name?: string
+	name?: string;
 	/**
-	 * Sets the generic tabIndex attribute.
+	 * Sets the ref attribute to the input element of the component.
 	 */
 	tabIndex?: any; // there are some incomaptibilities number | string
+	/**
+	 * Sets the role attribute to the input element of the component.
+	 */
+	// InputRole?: string;
+	/**
+	 * Sets the ref attribute to the input element of the component.
+	 */
+	// InputRef?: any;
+	/**
+	 * Add custom properties like: form, formAction, crossOrigin, alt, data-attributes...
+	 */
+	InputProps?: object;
 }
 
 export interface IOpenInterface {
-//	[index: string]: any;
+	//	[index: string]: any;
 }
 
 export interface SpacingProp {

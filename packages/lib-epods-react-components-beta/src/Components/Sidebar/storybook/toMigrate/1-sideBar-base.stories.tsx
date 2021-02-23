@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { storiesOf } from '@storybook/react';
 
-import { SideBar as EpoSidebar } from '../../';
+import { SideBar } from '../..';
 import { useStyletron } from 'baseui';
 import { RadioGroup } from '../../../Radio-group';
 import { Radio } from '../../../Radio';
@@ -77,7 +77,7 @@ const Demo = () => {
 						boxShadow: '6px 0px 10px -10px gray',
 					})}
 				>
-					<EpoSidebar
+					<SideBar
 						items={content}
 						bottomItems={bottomContent}
 						isExpanded={isOpen}
@@ -105,7 +105,7 @@ const Demo = () => {
 								</Card>
 							</div>
 						)}
-					</EpoSidebar>
+					</SideBar>
 				</div>
 				<div className={css({ flex: '1 1 auto' })}>
 					<p className="m-m">Main content</p>

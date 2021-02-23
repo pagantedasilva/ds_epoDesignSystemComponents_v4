@@ -1,51 +1,112 @@
 /* Checkbox */
-[data-epo="epo-dropdown"] {
-		/***/
+[data-epo='epo-dropdown'] {
+	--epods--dropdown-input-size-small: 22px;
+	--epods--dropdown-input-size-default: 24px;
+	--epods--dropdown-input-size-large: 36px;
+
+	--epods--dropdown-height-small: 26px;
+	--epods--dropdown-height-default: 30px;
+	--epods--dropdown-height-large: 42px;
+
+	--epods--dropdown-padding-sides: 8px;
+	--epods--dropdown-padding-left-icon: 38px;
+
+	/* Shapes */
+	--epods--dropdrown-border-radius: 4px;
+	--epods--dropdrown-border-width: 1px;
+	--epods--dropdrown-text-size: 16px;
+	--epods--dropdrown-text-height: 24px;
+	--epods--dropdrown-text-color: var(--epods--color-grey-950);
+
+	/* States*/
+	--epods--dropdown-border-color: #cbd0d6;
+	--epods--dropdown-background-color: var(--epods--color-white);
+	--epods--dropdown-background-color-hover: var(--epods--color-bluegrey-800);
+
+	--epods--dropdown-border-focus-color: var(--epods--dropdown-border-color);
+	--epods--dropdown-background-focus-color: var(--epods--color-white);
+
+	--epods--dropdown-border-error-color: var(--epods--color-signal-error);
+	--epods--dropdown-background-error-color: var(--epods--color-deeporange-50);
+
+	--epods--dropdown-border-positive-color: var(--epods--color-signal-success);
+	--epods--dropdown-background-positive-color: var(--epods--color-lightgreen-50);
+
+	--epods--dropdown-border-readonly-color: var(--epods--color-bluegrey-100);
+	--epods--dropdown-background-readonly-color: var(--epods--color-bluegrey-50);
+
+	/* Tags */
+	--epods--dropdown-multi-tag-height: 22px;
+	--epods--dropdown-multi-tag-margin-v-small: 1px;
+	--epods--dropdown-multi-tag-margin-v-default: 3px;
+	--epods--dropdown-multi-tag-margin-v-large: 7px;
+	--epods--dropdown-multi-tag-border-radius: 11px;
+	--epods--dropdown-multi-tag-color: var(--epods--color-bluegrey-800);
+
+	--epods--dropdown-multi-tag-border-color: var(--epods--color-indigo-50);
+	--epods--dropdown-multi-tag-bg-color: var(--epods--color-indigo-50);
+	--epods--dropdown-multi-tag-readonly-border-color: var(--epods--color-bluegrey-800);
+	--epods--dropdown-multi-tag-readonly-bg-color: white;
+	--epods--dropdown-multi-tag-disabled-border-color: var(--epods--color-grey-100);
+	--epods--dropdown-multi-tag-disabled-bg-color: var(--epods--color-grey-100);
+	--epods--dropdown-multi-tag-disabled-color: var(--epods--color-bluegrey-200);
+	--epods--dropdown-multi-tag-bg-color-hover: var(--epods--color-indigo-100);
+	--epods--dropdown-multi-tag-bg-color-active: var(--epods--color-indigo-200);
+	--epods--dropdown-multi-tag-bg-color-selected: var(--epods--color-indigo-200);
+	--epods--dropdown-multi-tag-bg-color-focus: var(var(--epods-color-tag-default-active));
+
+	/* Popover */
+	--epods--dropdown-popover-padding-v: 9px;
+	--epods--dropdown-popover-padding-h: 5px;
+	--epods--dropdown-popover-option-padding-v: 5px;
+	--epods--dropdown-popover-option-padding-h: 9px;
+	--epods--dropdown-popover-option-border-color-hover: var(--epods--color-bluegrey-800);
+
+	// TODO why cannot use css-vars for min-width?
+	--epods--dropdrown-text-size: 16px;
+	--epods--dropdrown-text-height: 24px;
+	--epods--dropdrown-text-color: var(--epods--color-grey-950);
+	--epods--placeholder-color: var(--epods--color-grey-500);
+
+	@media screen and (min-width: 1600px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--dropdrown-text-size: 16px;
+		--epods--dropdrown-text-height: 24px;
+
 		/* Dropdown */
-		/* ------------------------- */
-    --epods--padding-topBottom-dropdown: 3px;
-    --epods--padding-left-dropdown: 8px;
-    --epods--height-dropdown: 30px; // unused?
+		--epods--dropdown-input-size-default: 24px;
+		--epods--dropdown-height-default: 30px;
+		--epods--dropdown-padding-sides: 8px;
 
-    --epods--input-size-default-dropdown: 28px;
-    --epods--input-size-small-dropdown: 22px;
-    --epods--input-size-large-dropdown: 36px;
+		/* Popover */
+		--epods--dropdown-popover-padding-v: 8px;
+		--epods--dropdown-popover-padding-h: 5px;
+		--epods--dropdown-popover-option-padding-v: 4px;
+		--epods--dropdown-popover-option-padding-h: 8px;
+	}
 
-    /* Shapes */
-    --epods--dropdrown_text-size: 16px;
-    --epods--dropdrown_text-height: 24px;
-    --epods--dropdrown_text-color: var(--epods--color-grey-900);
- 
-  
-	@media screen and (min-width: 300px) { // TODO why cannot use css-vars for min-width?
-        --epods--dropdrown_text-size: 16px;
-        --epods--dropdrown_text-height: 24px;
-        --epods--dropdrown_text-color: var(--epods--color-grey-900);
-       
-    }
+	@media screen and (min-width: 1921px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--dropdrown-text-size: 18px;
+		--epods--dropdrown-text-height: 28px;
 
-	@media screen and (min-width: 1600px) { // TODO why cannot use css-vars for min-width?
-        --epods--dropdrown_text-size: 16px;
-        --epods--dropdrown_text-height: 24px;
-        --epods--dropdrown_text-color: var(--epods--color-grey-900);
-     
-    }
+		/* Dropdown*/
+		--epods--dropdown-input-size-default: 28px;
+		--epods--dropdown-height-default: 36px;
+		--epods--dropdown-padding-sides: 9px;
+		--epods--dropdown-padding-left-icon: 42px;
 
-	@media screen and (min-width: 1921px) { // TODO why cannot use css-vars for min-width?
-        --epods--dropdrown_text-size: 18px;
-        --epods--dropdrown_text-height: 28px;
-        --epods--dropdrown_text-color: var(--epods--color-grey-900);
+		/* Tags */
+		--epods--dropdown-multi-tag-height: 24px;
+		--epods--dropdown-multi-tag-margin-v-small: 0px;
+		--epods--dropdown-multi-tag-margin-v-default: 2px;
+		--epods--dropdown-multi-tag-margin-v-large: 6px;
+		--epods--dropdown-multi-tag-border-radius: 12px;
 
-        
-		/***/
-		/* Dropdown */
-		/* ------------------------- */
-		--epods--padding-topBottom-dropdown: 4px;
-		--epods--padding-left-dropdown: 9px;
-		--epods--height-dropdown: 36px;
-       
-    }
+		/* Popover */
+		--epods--dropdown-popover-padding-v: 8px;
+		--epods--dropdown-popover-padding-h: 4px;
+		--epods--dropdown-popover-option-padding-v: 4px;
+		--epods--dropdown-popover-option-padding-h: 7px;
+	}
 }
-
-
-

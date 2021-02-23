@@ -1,7 +1,11 @@
 import { SelectProps } from 'baseui/select';
 import { ReactNode } from 'react';
 import { StandardEngine } from 'styletron-react';
-import { SpacingProp } from '../../Utilities/types/SharedProps';
+import { BaseCustomFormProps, SpacingProp } from '../../Utilities/types/SharedProps';
+
+export interface SelectHTMLAttributes {
+	form?: string;
+}
 
 export const TYPE = {
 	select: 'select',
@@ -14,59 +18,103 @@ export const SIZE = {
 	large: 'large',
 };
 
-export interface ISmartState {
-	value?: SelectProps['value'];
-	searchText?: string;
-	isValidFormat?: boolean;
-	isBlurred?: boolean;
-	isFocused?: boolean;
-	isDirty?: boolean;
+export interface Option {
+	readonly id?: string | number;
+	readonly label?: React.ReactNode;
+	readonly disabled?: boolean;
+	readonly clearableValue?: boolean;
+	readonly isCreatable?: boolean;
+	readonly __optgroup?: string;
+	[others: string]: any;
+}
+
+export type Value = ReadonlyArray<Option>;
+export type OptgroupsT = { __ungrouped: Value; [key: string]: Value };
+export type OptionsT = Value | OptgroupsT;
+
+interface STATE_CHANGE_TYPE {
+	select: 'select';
+	remove: 'remove';
+	clear: 'clear';
+}
+
+interface OnChangeParams {
+	value: Value;
+	option?: Option;
+	type?: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE];
 }
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
+	/**
+	 * Icon name when type == 'search'.
+	 */
 	icon?: string;
-	iconButton?: string;
+	/**
+	 * Start enhancer for the option items.
+	 */
 	itemBefore?: any;
+	/**
+	 * End enhancer for the option items.
+	 */
 	itemAfter?: any;
+	/**
+	 * Placeholder  when items selected for preset: multi
+	 */
 	textMultiSummary?: ReactNode;
+	/**
+	 * Different configurations of the component
+	 */
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
-	badge?: boolean;
-	name?: string;
-	tabIndex?: number;
-	className?: any;
+	/**
+	 * Defines if the control is not editable.
+	 */
 	readonly?: boolean;
-	// Custom props shared between smart and dummy
+	/**
+	 * Add extra properties to the dropdown list, e.g.: PopoverProps={{ className: css({ zIndex: 947 }) }}
+	 */
+	PopoverProps?: object;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+
+interface IDummyOwnProps {
+	badge?: boolean;
 }
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
-
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
-
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-}
-
-// // Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }
