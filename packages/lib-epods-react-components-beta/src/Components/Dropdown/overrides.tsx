@@ -33,6 +33,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				return { ...rootStyle() };
 			},
 			props: {
+				className: props.className,
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 			},

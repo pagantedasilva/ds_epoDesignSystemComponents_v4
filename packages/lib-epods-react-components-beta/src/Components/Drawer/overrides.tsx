@@ -57,6 +57,7 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				'data-epo': 'epo-drawer',
 				id: props.id,
+				className: props.className,
 				...HTMLAttrs.ariaProps,
 				...HTMLAttrs.dataProps,
 				...getBaseCustomProps(props),

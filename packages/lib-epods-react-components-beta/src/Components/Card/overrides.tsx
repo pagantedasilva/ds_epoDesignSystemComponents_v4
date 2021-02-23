@@ -2,6 +2,7 @@ import React from 'react';
 import { Icon } from '../Icon';
 import { EpoCardGeneralStyles } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -45,9 +46,7 @@ export const overrides = (props: any) => {
 			style: EpoCardGeneralStyles.cardRootStyle(props),
 			props: {
 				id: props.id,
-				key: props.HtmlKey,
-				ref: props.HtmlRef,
-				title: props.HtmlTitle,
+				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
 				className: props.className,

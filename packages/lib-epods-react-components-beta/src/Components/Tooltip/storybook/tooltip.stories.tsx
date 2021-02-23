@@ -3,24 +3,18 @@ import { TooltipDoc as Tooltip } from './TooltipDoc';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { TooltipProps } from '../';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Overlays/Tooltip',
 	component: Tooltip,
 	argsType: {
-        'aria-attrs': { table: { category: 'Element attributes' } },
-        'data-attra': { table: { category: 'Element attributes' } },
-        id: { table: { category: 'Element attributes' } },
-        className: { table: { category: 'Element attributes' } },
-        HtmlKey: { table: { category: 'Element attributes' } },
-        HtmlRef: { table: { category: 'Element attributes' } },
-        HtmlTitle: { table: { category: 'Element attributes' } },
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		docs: {
 			description: {
-				component:
-					'',
+				component: '',
 			},
 		},
 	},

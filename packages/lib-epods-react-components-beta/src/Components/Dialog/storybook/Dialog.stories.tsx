@@ -4,6 +4,7 @@ import '@epo/css-framework-alpha/lib/index.min.css';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Overlays/Dialog',
@@ -26,15 +27,7 @@ export default {
 		onMouseUp: { table: { category: 'Events' } },
 		onMouseEnter: { table: { category: 'Events' } },
 		onMouseLeave: { table: { category: 'Events' } },
-		'aria-attrs': { table: { category: 'Generic attributes' } },
-		'data-attrs': { table: { category: 'Generic attributes' } },
-		id: { table: { category: 'Generic attributes' } },
-		className: { table: { category: 'Generic attributes' } },
-		HtmlKey: { table: { category: 'Generic attributes' } },
-		HtmlRef: { table: { category: 'Generic attributes' } },
-		HtmlTitle: { table: { category: 'Generic attributes' } },
-		name: { table: { category: 'Generic attributes' } },
-		tabIndex: { table: { category: 'Generic attributes' } },
+		...getStorybookBaseTableConfig,
 		required: { table: { category: 'BaseWeb input attributes' } },
 		title: { table: { category: 'BaseWeb input attributes' } },
 		inputRef: { table: { category: 'BaseWeb input attributes' } },
@@ -55,24 +48,25 @@ export default {
 	},
 };
 
-export const Info = (icon="edit", cancelButton="Alterntative text", header="Dialog Header", args: IPropTypes) => {
+export const Info = (icon = 'edit', cancelButton = 'Alterntative text', header = 'Dialog Header', args: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog
-                {...args}
+				{...args}
 				isOpen={isOpen}
 				onClose={() => setIsOpen(false)}
 				header={header}
 				icon={icon}
 				cancelButton={cancelButton}
-                onCancelButton={() => console.log('Cancel')}
-                onPrimaryButton={() => console.log('primary')}
+				onCancelButton={() => console.log('Cancel')}
+				onPrimaryButton={() => console.log('primary')}
 			>
 				<h4>Props:</h4>
 				<p>
-                    Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl. Maecenas aliquet mauris ut tempus.
+					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
+					Maecenas aliquet mauris ut tempus.
 				</p>
 			</Dialog>
 		</>

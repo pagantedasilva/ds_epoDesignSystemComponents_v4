@@ -2,45 +2,44 @@
  * Base and Form custom props
  */
 
+// id will be placed manually depending the component has an input override
+// className may be cusom on each component
+// aria-attr will be placed manually depending the component has an input override
 export const getBaseCustomProps = (props: any) => {
 	return {
-		//id: props.HtmlId,
-		key: props.HtmlKey,
-		ref: props.HtmlRef,
-		title: props.HtmlTitle,
-		role: props.HtmlRole,
-		tabIndex: props.HtmlTabIndex,
+		key: props.RootKey,
+		ref: props.RootRef,
+		title: props.RootTitle,
+		role: props.RootRole,
+		tabIndex: props.RootTabIndex,
+		...props.RootProps,
 	};
 };
 
 export const getFormCustomProps = (props: any) => {
 	return {
-		//id: props.id,
 		name: props.name,
 		tabIndex: props.tabIndex,
-		...props.tabIndex,
-		// role: props.InputRole,
-		// ref: props.InputRef,
+		...props.InputProps,
 	};
 };
 
+// id will be placed manually depending the component has an input override
+// aria-attr will be placed manually depending the component has an input override
 export const getStorybookBaseTableConfig = {
 	className: { table: { category: 'Root item properties' } },
-	id: { table: { category: 'Root item properties' } },
-	HtmlKey: { table: { category: 'Root item properties' } },
-	HtmlRef: { table: { category: 'Root item properties' } },
-	HtmlRole: { table: { category: 'Root item properties' } },
-	HtmlTitle: { table: { category: 'Root item properties' } },
-	HtmlTabIndex: { table: { category: 'Root item properties' } },
-	'aria-attr': { table: { category: 'Root item properties' } },
+	RootKey: { table: { category: 'Root item properties' } },
+	RootRef: { table: { category: 'Root item properties' } },
+	RootRole: { table: { category: 'Root item properties' } },
+	RootTitle: { table: { category: 'Root item properties' } },
+	RootTabIndex: { table: { category: 'Root item properties' } },
 	'data-attr': { table: { category: 'Root item properties' } },
+	RootProps: { table: { category: 'Root item properties' } },
 };
 
 export const getStorybookFormTableConfig = {
 	name: { table: { category: 'Input item properties' } },
 	tabIndex: { table: { category: 'Input item properties' } },
-	// InputRole: { table: { category: 'Input item properties' } },
-	// InputRef: { table: { category: 'Input item properties' } },
 	InputProps: { table: { category: 'Input item properties' } },
 };
 
@@ -60,15 +59,15 @@ export interface BaseCustomProps {
 	/**
 	 * Sets the key attribute to the root of the component.
 	 */
-	HtmlKey?: React.Key | number;
+	RootKey?: React.Key | number;
 	/**
 	 * Sets the ref attribute to the root of the component.
 	 */
-	HtmlRef?: any;
+	RootRef?: any;
 	/**
 	 * Sets the title attribute to the root of the component.
 	 */
-	HtmlTitle?: string;
+	RootTitle?: string;
 	/**
 	 * Sets the class attribute to the root of the component.
 	 */
@@ -76,11 +75,15 @@ export interface BaseCustomProps {
 	/**
 	 * Sets the role attribute to the root of the component.
 	 */
-	HtmlRole?: string;
+	RootRole?: string;
 	/**
 	 * Sets the ref attribute to the root of the component.
 	 */
-	HtmlTabIndex?: any; // there are some incomaptibilities number | string
+	RootTabIndex?: any; // there are some incomaptibilities number | string
+	/**
+	 * Add custom properties like: form, formAction, crossOrigin, alt, data-attributes...
+	 */
+	RootProps?: object;
 }
 
 export interface BaseCustomFormProps extends BaseCustomProps {
@@ -92,14 +95,6 @@ export interface BaseCustomFormProps extends BaseCustomProps {
 	 * Sets the ref attribute to the input element of the component.
 	 */
 	tabIndex?: any; // there are some incomaptibilities number | string
-	/**
-	 * Sets the role attribute to the input element of the component.
-	 */
-	// InputRole?: string;
-	/**
-	 * Sets the ref attribute to the input element of the component.
-	 */
-	// InputRef?: any;
 	/**
 	 * Add custom properties like: form, formAction, crossOrigin, alt, data-attributes...
 	 */

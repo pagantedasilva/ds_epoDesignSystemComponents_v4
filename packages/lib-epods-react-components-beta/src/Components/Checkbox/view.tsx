@@ -7,18 +7,23 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
-	const HTMLAttrs = getHTMLAttributes(props)
+	const HTMLAttrs = getHTMLAttributes(props);
 
 	return (
-		<div key={props.HtmlKey}>
+		<div key={props.RootKey}>
 			<Checkbox
 				{...props}
 				checkmarkType="default"
 				overrides={overrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps)}
-			/>
-			<CheckboxDescription data-epo="epo-checkbox" 
-				disabled={props.disabled ? 'disabled' : undefined} 
-				labelPlacement={props.labelPlacement}>
+			>
+				<div>{props.children}</div>
+				<div>{props.description}</div>
+			</Checkbox>
+			<CheckboxDescription
+				data-epo="epo-checkbox"
+				disabled={props.disabled ? 'disabled' : undefined}
+				labelPlacement={props.labelPlacement}
+			>
 				{props.description}
 			</CheckboxDescription>
 		</div>

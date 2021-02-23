@@ -1,4 +1,5 @@
-import { borderColor, borderStyle, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { borderColor, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 export const baseAccordeonStyle = {};
@@ -15,11 +16,12 @@ export const panelContentStyles = (_status: any) => {
 	};
 };
 export const panelContentInsetStyles = {
-
-	...paddingSize('var(--epods--space-inset-m)',
+	...paddingSize(
 		'var(--epods--space-inset-m)',
 		'var(--epods--space-inset-m)',
-		'var(--epods--space-inset-m)'),
+		'var(--epods--space-inset-m)',
+		'var(--epods--space-inset-m)',
+	),
 };
 
 export const panelPanelConatinerStyles = (props: any, HTMLAttrs: any) => {
@@ -31,16 +33,14 @@ export const panelPanelConatinerStyles = (props: any, HTMLAttrs: any) => {
 			...borderColor('#c0c5c7'),
 		},
 		props: {
-			"data-epo": "epo-panel",
+			'data-epo': 'epo-panel',
 			id: props.id,
 			...HTMLAttrs.dataProps,
 			...HTMLAttrs.ariaProps,
 			className: props.className && props.className,
-			key: props.HtmlKey,
-			ref: props.HtmlRef,
-			title: props.title,
-		}
-	}
+			...getBaseCustomProps(props),
+		},
+	};
 };
 
 export const panelHeaderStyles = {

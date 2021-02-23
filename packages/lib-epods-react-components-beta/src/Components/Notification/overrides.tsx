@@ -3,6 +3,7 @@ import React from 'react';
 import { notificationBaseStyle, notificationCloseStyle } from './styles';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -16,13 +17,11 @@ export const overrides = (props: ISmartProps) => {
 			},
 			props: {
 				'data-epo': 'epo-notification',
-                className: props.className,
-                ...HTMLAttrs.dataProps,
-                ...HTMLAttrs.ariaProps,
-                key: props.HtmlKey,
-                ref: props.HtmlRef,
-                title: props.HtmlTitle,
-                id: props.id,
+				className: props.className,
+				...HTMLAttrs.dataProps,
+				...HTMLAttrs.ariaProps,
+				...getBaseCustomProps(props),
+				id: props.id,
 			},
 		},
 		CloseIcon: {
@@ -36,7 +35,14 @@ export const overrides = (props: ISmartProps) => {
 					}
 				};
 				return (
-					<div style={notificationCloseStyle} role="button" tabIndex={0} onClick={onClick} onKeyPress={onKeyPress} aria-label="Close icon">
+					<div
+						style={notificationCloseStyle}
+						role="button"
+						tabIndex={0}
+						onClick={onClick}
+						onKeyPress={onKeyPress}
+						aria-label="Close icon"
+					>
 						<Delete color="var(--epods--color-grey-950)" />
 					</div>
 				);

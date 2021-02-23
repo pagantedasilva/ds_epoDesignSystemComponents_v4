@@ -6,9 +6,9 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 	return {
 		Root: {
 			props: {
-				className: props.className,
 				'data-epo': 'epo-progressbar',
 				id: props.id,
+				className: props.className,
 				...HTMLAttrs.ariaProps,
 				...HTMLAttrs.dataProps,
 				...getBaseCustomProps(props),

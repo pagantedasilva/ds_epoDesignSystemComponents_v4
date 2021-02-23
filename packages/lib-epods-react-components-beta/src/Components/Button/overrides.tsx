@@ -1,3 +1,4 @@
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 
 export const overrides = (
@@ -22,14 +23,8 @@ export const overrides = (
 			props: {
 				'data-epo': 'epo-button',
 				id: props.id,
-				name: props.name,
-				key: props.HtmlKey,
-				ref: props.HtmlRef,
-				title: props.HtmlTitle,
-				role: props.role,
-				type: props.type,
+				...getBaseCustomProps(props),
 				className: props.className,
-				tabIndex: props.tabIndex,
 				...dataProps,
 				...dataAria,
 				...ariaChecked,

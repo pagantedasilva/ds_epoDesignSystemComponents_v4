@@ -2,6 +2,7 @@ import React from 'react';
 
 import { DocButton as Button, IPropTypes } from './ButtonDoc';
 import '@epo/css-framework-alpha/lib/index.min.css';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Basics/Button',
@@ -23,15 +24,7 @@ export default {
 		href: { table: { category: 'Element attributes' } },
 		target: { table: { category: 'Element attributes' } },
 		role: { table: { category: 'Element attributes' } },
-		tabIndex: { table: { category: 'Element attributes' } },
-		ariaLabel: { table: { category: 'Element attributes' } },
-		id: { table: { category: 'Generic attributes' } },
-		className: { table: { category: 'Generic attributes' } },
-		HtmlKey: { table: { category: 'Generic attributes' } },
-		HtmlRef: { table: { category: 'Generic attributes' } },
-		HtmlTitle: { table: { category: 'Generic attributes' } },
-		'aria-attr': { table: { category: 'Generic attributes' } },
-		'data-attr': { table: { category: 'Generic attributes' } },
+		...getStorybookBaseTableConfig,
 		autoFocus: { table: { category: 'Button HTML attributes' } },
 		form: { table: { category: 'Button HTML attributes' } },
 		formAction: { table: { category: 'Button HTML attributes' } },
