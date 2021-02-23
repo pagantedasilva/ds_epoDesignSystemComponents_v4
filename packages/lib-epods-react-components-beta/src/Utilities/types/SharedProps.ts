@@ -46,17 +46,17 @@ export const getStorybookFormTableConfig = {
 
 export interface BaseCustomProps {
 	/**
+	 * Sets the id attribute to the root or input (if exists) element of the component.
+	 */
+	id?: string;
+	/**
 	 * Sets data attributes to the root element of the component.
 	 */
 	'data-attr'?: string;
 	/**
-	 * Sets aria attributes to the root or input of the component.
+	 * Sets aria attributes to the root or input (if exists) of the component.
 	 */
 	'aria-attr'?: string;
-	/**
-	 * Sets the id attribute to the root of the component.
-	 */
-	HtmlId?: React.Key | number;
 	/**
 	 * Sets the key attribute to the root of the component.
 	 */
@@ -84,10 +84,6 @@ export interface BaseCustomProps {
 }
 
 export interface BaseCustomFormProps extends BaseCustomProps {
-	/**
-	 * Sets the id attribute to the input element of the component.
-	 */
-	id?: string;
 	/**
 	 * Sets the name attribute to the input element of the component.
 	 */

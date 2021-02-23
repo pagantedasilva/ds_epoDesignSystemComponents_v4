@@ -10,7 +10,7 @@ export const View = (props: IBadgeProps) => {
 
 	return (
 		<span
-			id={props.HtmlId}
+			id={props.id}
 			key={props.HtmlKey}
 			ref={props.HtmlRef}
 			title={props.HtmlTitle}
