@@ -52,8 +52,8 @@ export const presets = (css: any, option: any) => {
 							width: '18px',
 							borderRadius: '4px',
 							backgroundColor: option?.isHighlighted
-								? 'var(--epods--color-bluegrey-100)'
-								: 'var(--epods--color-bluegrey-200)',
+								? 'var(--epods--color-grey-100)'
+								: 'var(--epods--color-grey-300)',
 							marginRight: '8px',
 							paddingLeft: '0px',
 						})}
@@ -69,7 +69,7 @@ export const presets = (css: any, option: any) => {
 							width: '18px',
 							borderRadius: '4px',
 							backgroundColor: option?.isHighlighted
-								? 'var(--epods--color-bluegrey-100)'
+								? 'var(--epods--color-grey-100)'
 								: 'var(--epods--color-primary)',
 							marginRight: '8px',
 							paddingLeft: '0px',
