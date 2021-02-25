@@ -1,5 +1,5 @@
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import MemoProgressBar, { DocProgressBar as ProgressBar, IPropTypes } from './ProgressBarDoc';
 
 export default {
@@ -14,7 +14,9 @@ export default {
 		barcolor: { table: { category: 'Theming and layout' } },
 		showLabel: { table: { category: 'Content' } },
 		getProgressLabel: { table: { category: 'Content' } },
+		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
+		'aria-attr': { table: { category: 'Root item properties' } },
 	},
 	parameters: {
 		docs: {

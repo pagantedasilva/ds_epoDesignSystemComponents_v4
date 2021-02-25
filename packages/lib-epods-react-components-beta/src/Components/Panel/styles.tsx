@@ -1,4 +1,4 @@
-import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { borderColor, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
@@ -36,19 +36,24 @@ export const panelPanelConatinerStyles = (props: any, HTMLAttrs: any) => {
 			'data-epo': 'epo-panel',
 			id: props.id,
 			...HTMLAttrs.dataProps,
-			...HTMLAttrs.ariaProps,
 			className: props.className && props.className,
 			...getBaseCustomProps(props),
 		},
 	};
 };
 
-export const panelHeaderStyles = {
-	style: {
-		boxShadow: '0px 4px 6px -6px black',
-		justifyContent: 'start',
-		paddingLeft: '40px',
-		position: 'relative',
-		fontSize: 'var(--epods--font-size-h4)',
-	},
+export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
+	return {
+		style: {
+			boxShadow: '0px 4px 6px -6px black',
+			justifyContent: 'start',
+			paddingLeft: '40px',
+			position: 'relative',
+			fontSize: 'var(--epods--font-size-h4)',
+		},
+		props: {
+			...HTMLAttrs.ariaProps,
+			...getFormCustomProps(props),
+		},
+	};
 };

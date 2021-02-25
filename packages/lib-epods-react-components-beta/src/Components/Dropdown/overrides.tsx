@@ -173,17 +173,17 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		/* CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS */
 		InputContainer: {
 			...multiSumaryDropdown(props, css),
-			...{
-				props: props.searchable
-					? {}
-					: {
-							...getFormCustomProps(props),
-							...props.InputProps,
-							...HTMLAttrs.dataProps,
-							// TODO check :: readonly: props.multi && props.searchable ? true : undefined,
-							tabIndex: props.tabIndex || 0,
-					  },
-			},
+			// ...{ TODO: check with Marcus
+			// 	props: props.searchable
+			// 		? {}
+			// 		: {
+			// 				...getFormCustomProps(props),
+			// 				...props.InputProps,
+			// 				...HTMLAttrs.dataProps,
+			// 				// TODO check :: readonly: props.multi && props.searchable ? true : undefined,
+			// 				tabIndex: props.tabIndex || 0,
+			// 		  },
+			// },
 		},
 		/* INPUT AND VALUES */
 		LoadingIndicator: {},

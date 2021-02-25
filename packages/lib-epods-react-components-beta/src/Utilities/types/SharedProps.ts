@@ -41,11 +41,12 @@ export const getStorybookFormTableConfig = {
 	name: { table: { category: 'Input item properties' } },
 	tabIndex: { table: { category: 'Input item properties' } },
 	InputProps: { table: { category: 'Input item properties' } },
+	'aria-attr': { table: { category: 'Input item properties' } },
 };
 
 export interface BaseCustomProps {
 	/**
-	 * Sets the id attribute to the root or input (if exists) element of the component.
+	 * Sets the id attribute to the root or input element (if exists) of the component.
 	 */
 	id?: string;
 	/**
@@ -53,31 +54,31 @@ export interface BaseCustomProps {
 	 */
 	'data-attr'?: string;
 	/**
-	 * Sets aria attributes to the root or input (if exists) of the component.
+	 * Sets aria attributes to the root or input element (if exists) of the component.
 	 */
 	'aria-attr'?: string;
 	/**
-	 * Sets the key attribute to the root of the component.
+	 * Sets the key attribute to the root element of the component.
 	 */
 	RootKey?: React.Key | number;
 	/**
-	 * Sets the ref attribute to the root of the component.
+	 * Sets the ref attribute to the root element of the component.
 	 */
 	RootRef?: any;
 	/**
-	 * Sets the title attribute to the root of the component.
+	 * Sets the title attribute to the root element of the component.
 	 */
 	RootTitle?: string;
 	/**
-	 * Sets the class attribute to the root of the component.
+	 * Sets the class attribute to the root element of the component.
 	 */
 	className?: string;
 	/**
-	 * Sets the role attribute to the root of the component.
+	 * Sets the role attribute to the root element of the component.
 	 */
 	RootRole?: string;
 	/**
-	 * Sets the ref attribute to the root of the component.
+	 * Sets the ref attribute to the root element of the component.
 	 */
 	RootTabIndex?: any; // there are some incomaptibilities number | string
 	/**
