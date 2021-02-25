@@ -7,7 +7,7 @@ import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';
 
 export default {
-	title: 'Basic/ButtonGroup',
+	title: 'Basics/ButtonGroup',
 	component: ButtonGroup,
 	parameters: {
 		docs: {
