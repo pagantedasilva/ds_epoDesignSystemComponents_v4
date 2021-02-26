@@ -3,9 +3,9 @@
 	--epods--panel-padding: 14px;
 	--epods--panel-header-padding-left: 39px;
 	--epods--panel-header-height: 52px;
-	--epods--panel-header_text-size: --epods--font-size-h4;
+	--epods--panel-header_text-size: var(--epods--font-size-h4);
 	--epods--panel-header_text-height: 24px;
-	--epods--panel-content_text-size: --epods--font-size-p;
+	--epods--panel-content_text-size: var(--epods--font-size-p);
 	--epods--panel-content_text-height: 24px;
 	--epods--panel_text-color: var(--epods--color-bluegrey-800);
 	--epods--panel-header_text-weight: 600;
