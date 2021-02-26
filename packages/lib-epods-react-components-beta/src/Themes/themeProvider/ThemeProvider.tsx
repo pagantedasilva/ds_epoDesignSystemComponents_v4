@@ -24,8 +24,8 @@ const overrides = {
 	},
 	mediaQuery: {
 		small: '@media screen and (min-width: 320px)',
-		medium: "@media screen and (min-width: 1600px)",
-		large: "@media screen and (min-width: 1921px)",
+		medium: '@media screen and (min-width: 1600px)',
+		large: '@media screen and (min-width: 1921px)',
 	},
 	colors: {
 		...ThemeColors,
@@ -39,6 +39,7 @@ const overrides = {
 		...components.Feedback,
 		...components.Checkbox,
 		...components.Toggle,
+		...components.Panel,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -422,5 +423,8 @@ export const Theme: any = {
 	},
 	tooltip: {
 		...components.CustomTooltip,
+	},
+	panel: {
+		...components.CustomPanel,
 	},
 };

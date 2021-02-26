@@ -19,3 +19,4 @@ export * from './dropdown';
 export * from './feedback';
 export * from './checkbox';
 export * from './toggle';
+export * from './panel';
