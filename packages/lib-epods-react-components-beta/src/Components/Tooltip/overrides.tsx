@@ -1,6 +1,7 @@
 import { tooltipBaseStyle, tooltipArrow } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { TooltipProps } from './';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: TooltipProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -11,9 +12,7 @@ export const overrides = (props: TooltipProps) => {
 				className: props.className,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
-				key: props.HtmlKey,
-				ref: props.HtmlRef,
-				title: props.HtmlTitle,
+				...getBaseCustomProps(props),
 				id: props.id,
 			},
 			style: ({ $theme }: any) => {
@@ -30,5 +29,5 @@ export const overrides = (props: TooltipProps) => {
 				};
 			},
 		},
-	}
-}
+	};
+};

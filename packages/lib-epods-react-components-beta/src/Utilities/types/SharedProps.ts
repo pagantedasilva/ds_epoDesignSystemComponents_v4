@@ -1,47 +1,108 @@
+/**
+ * Base and Form custom props
+ */
+
+// id will be placed manually depending the component has an input override
+// className may be cusom on each component
+// aria-attr will be placed manually depending the component has an input override
+export const getBaseCustomProps = (props: any) => {
+	return {
+		key: props.RootKey,
+		ref: props.RootRef,
+		title: props.RootTitle,
+		role: props.RootRole,
+		tabIndex: props.RootTabIndex,
+		...props.RootProps,
+	};
+};
+
+export const getFormCustomProps = (props: any) => {
+	return {
+		name: props.name,
+		tabIndex: props.tabIndex,
+		...props.InputProps,
+	};
+};
+
+// id will be placed manually depending the component has an input override
+// aria-attr will be placed manually depending the component has an input override
+export const getStorybookBaseTableConfig = {
+	className: { table: { category: 'Root item properties' } },
+	RootKey: { table: { category: 'Root item properties' } },
+	RootRef: { table: { category: 'Root item properties' } },
+	RootRole: { table: { category: 'Root item properties' } },
+	RootTitle: { table: { category: 'Root item properties' } },
+	RootTabIndex: { table: { category: 'Root item properties' } },
+	'data-attr': { table: { category: 'Root item properties' } },
+	RootProps: { table: { category: 'Root item properties' } },
+};
+
+export const getStorybookFormTableConfig = {
+	name: { table: { category: 'Input item properties' } },
+	tabIndex: { table: { category: 'Input item properties' } },
+	InputProps: { table: { category: 'Input item properties' } },
+};
+
 export interface BaseCustomProps {
 	/**
-	 * Any data- attribute.
+	 * Sets the id attribute to the root or input (if exists) element of the component.
+	 */
+	id?: string;
+	/**
+	 * Sets data attributes to the root element of the component.
 	 */
 	'data-attr'?: string;
 	/**
-	 * Any aria- attribute
+	 * Sets aria attributes to the root or input (if exists) of the component.
 	 */
 	'aria-attr'?: string;
 	/**
-	 * Sets the generic id attribute.
+	 * Sets the key attribute to the root of the component.
 	 */
-	id?: string
+	RootKey?: React.Key | number;
 	/**
-	 * Sets the generic key attribute.
+	 * Sets the ref attribute to the root of the component.
 	 */
-	HtmlKey?: React.Key | number
+	RootRef?: any;
 	/**
-	 * Sets the generic ref attribute.
+	 * Sets the title attribute to the root of the component.
 	 */
-	HtmlRef?: any
+	RootTitle?: string;
 	/**
-	 * Sets the generic title attribute.
+	 * Sets the class attribute to the root of the component.
 	 */
-	HtmlTitle?: string
+	className?: string;
 	/**
-	 * Sets the generic className attribute.
+	 * Sets the role attribute to the root of the component.
 	 */
-	className?: string
+	RootRole?: string;
+	/**
+	 * Sets the ref attribute to the root of the component.
+	 */
+	RootTabIndex?: any; // there are some incomaptibilities number | string
+	/**
+	 * Add custom properties like: form, formAction, crossOrigin, alt, data-attributes...
+	 */
+	RootProps?: object;
 }
 
 export interface BaseCustomFormProps extends BaseCustomProps {
 	/**
-	 * Sets the generic name attribute.
+	 * Sets the name attribute to the input element of the component.
 	 */
-	name?: string
+	name?: string;
 	/**
-	 * Sets the generic tabIndex attribute.
+	 * Sets the ref attribute to the input element of the component.
 	 */
 	tabIndex?: any; // there are some incomaptibilities number | string
+	/**
+	 * Add custom properties like: form, formAction, crossOrigin, alt, data-attributes...
+	 */
+	InputProps?: object;
 }
 
 export interface IOpenInterface {
-//	[index: string]: any;
+	//	[index: string]: any;
 }
 
 export interface SpacingProp {

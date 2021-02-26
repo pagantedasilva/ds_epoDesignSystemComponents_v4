@@ -1,4 +1,5 @@
 import React from 'react';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { ToggleDoc as Toggle, IPropTypes } from './ToggleDoc';
 
 export default {
@@ -18,22 +19,14 @@ export default {
 		onMouseDown: { table: { category: 'Events' } },
 		onMouseEnter: { table: { category: 'Events' } },
 		onMouseLeave: { table: { category: 'Events' } },
-        'aria-attrs': { table: { category: 'Generic attributes' } },
-        'data-attrs': { table: { category: 'Generic attributes' } },
-        id: { table: { category: 'Generic attributes' } },
-        className: { table: { category: 'Generic attributes' } },
-        HtmlKey: { table: { category: 'Generic attributes' } },
-        HtmlRef: { table: { category: 'Generic attributes' } },
-        HtmlTitle: { table: { category: 'Generic attributes' } },
-        name: { table: { category: 'Generic attributes' } },
-        tabIndex: { table: { category: 'Generic attributes' } },
+		...getStorybookBaseTableConfig,
+		...getStorybookFormTableConfig,
 		inputRef: { table: { category: 'Baseweb attributes' } },
 	},
 	parameters: {
 		docs: {
 			description: {
-				component:
-					'',
+				component: '',
 			},
 		},
 	},

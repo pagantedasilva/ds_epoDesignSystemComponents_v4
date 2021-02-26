@@ -1,23 +1,8 @@
 import React, { FC, ReactNode } from 'react';
 import { Dropdown } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
-	/**
-	 * Sets the aria-label attribute.
-	 */
-	'aria-label'?: string;
-	/**
-	 * A11y properties :: ...
-	 */
-	'aria-errormessage'?: string;
-	/**
-	 * Sets the aria-describedby attribute.
-	 */
-	'aria-describedby'?: string;
-	/**
-	 * Sets the aria-describedby attribute.
-	 */
-	'aria-labelledby'?: string;
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Configurations for the dropdown
 	 */
@@ -198,24 +183,18 @@ export interface IPropTypes {
 	 * Defines a key name for an option's unique identifier value. The value of the 'valueKey' prop is used to identify what options are selected or removed from the selection, it also used for default filtering out the selected options from the dropdown list.
 	 */
 	valueKey?: string;
-	name?: string;
-	badge?: boolean;
-	itemBefore?: {
-        default: ReactNode,
-        selected: ReactNode,
-    };
-	itemAfter?: any;
-	textMultiSummary?: ReactNode;
-	icon?: string;
-	readonly?: boolean;
-	className?: any;
-	}
-
-
-export const DocDropdown: FC<IPropTypes> = (props) => {
-    return (
-        <Dropdown {...props}/>
-    )
+	/**
+	 *
+	 */
+	controlRef?: React.Ref<HTMLInputElement | HTMLDivElement>;
+	/**
+	 *
+	 */
+	backspaceClearsInputValue?: boolean;
 }
+
+export const DocDropdown: FC<IPropTypes> = props => {
+	return <Dropdown {...props} />;
+};
 
 export default React.memo(Dropdown);

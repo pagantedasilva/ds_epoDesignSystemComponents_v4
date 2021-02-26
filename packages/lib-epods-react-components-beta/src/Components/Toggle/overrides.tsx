@@ -3,6 +3,7 @@ import { IDummyProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import React from 'react';
 import { styled } from '../../Themes';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -13,17 +14,14 @@ export const overrides = (props: IDummyProps) => {
 				'data-epo': 'epo-toggle',
 				...HTMLAttrs.dataProps,
 				className: props.className,
-				id: props.id,
-				key: props.HtmlKey,
-				ref: props.HtmlRef,
-				title: props.HtmlTitle,
+				...getBaseCustomProps(props),
 			},
 		},
 		Input: {
 			props: {
-				name: props.name,
+				id: props.id,
 				...HTMLAttrs.ariaProps,
-				tabIndex: props.tabIndex,
+				...getFormCustomProps(props),
 			},
 		},
 		Toggle: {
@@ -39,7 +37,3 @@ export const overrides = (props: IDummyProps) => {
 		},
 	};
 };
-
-
-
-

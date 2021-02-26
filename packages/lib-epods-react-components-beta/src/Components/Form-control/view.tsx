@@ -4,6 +4,7 @@ import { IDummyProps } from './types';
 import { LabelRequiredDot, LabelRequiredDotError } from './styles';
 import { overrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const View = (props: IDummyProps) => {
 	const { children, label, ...rest } = props;
@@ -31,9 +32,7 @@ export const View = (props: IDummyProps) => {
 		<div
 			{...{
 				id: props.id,
-				key: props.HtmlKey,
-				ref: props.HtmlRef,
-				title: props.HtmlTitle,
+				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
 				className: props.className,

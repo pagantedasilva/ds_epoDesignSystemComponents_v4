@@ -1,6 +1,7 @@
 import { StyleObject } from 'styletron-react';
 import { borderColor, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 export const baseAccordeonStyle = {};
@@ -44,9 +45,8 @@ export const panelPanelConatinerStyles = (props: IDummyProps, HTMLAttrs: any) =>
 			...HTMLAttrs.dataProps,
 			...HTMLAttrs.ariaProps,
 			className: props.className && props.className,
-			key: props.HtmlKey,
-			ref: props.HtmlRef,
 			title: props.title,
+			...getBaseCustomProps(props),
 		},
 	};
 };

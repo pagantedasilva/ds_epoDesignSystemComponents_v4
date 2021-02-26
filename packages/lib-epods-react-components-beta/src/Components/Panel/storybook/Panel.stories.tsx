@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
 import MemoPanel, { DocPanel as Panel, IPropTypes } from './PanelDoc';
 
@@ -13,6 +14,7 @@ export default {
 		HtmlKey: { table: { category: 'Element attributes' } },
 		HtmlRef: { table: { category: 'Element attributes' } },
 		HtmlTitle: { table: { category: 'Element attributes' } },
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		docs: {

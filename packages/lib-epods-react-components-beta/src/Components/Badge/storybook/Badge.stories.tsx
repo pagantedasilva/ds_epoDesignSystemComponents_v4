@@ -2,6 +2,7 @@ import React from 'react';
 
 import { DocBadge as Badge, IPropTypes } from './BadgeDoc';
 import '@epo/css-framework-alpha/lib/index.min.css';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Information/Badge',
@@ -10,19 +11,9 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theming and content' } },
 		children: { table: { category: 'Theming and content' } },
-		id: { table: { category: 'Generic attributes' } },
-		className: { table: { category: 'Generic attributes' } },
-		HtmlKey: { table: { category: 'Generic attributes' } },
-		HtmlRef: { table: { category: 'Generic attributes' } },
-		HtmlTitle: { table: { category: 'Generic attributes' } },
-		'aria-attr': { table: { category: 'Generic attributes' } },
-		'data-attr': { table: { category: 'Generic attributes' } },
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
 		docs: {
 			source: {
 				// type: 'code' // It shows all code of story not only the badge definition
