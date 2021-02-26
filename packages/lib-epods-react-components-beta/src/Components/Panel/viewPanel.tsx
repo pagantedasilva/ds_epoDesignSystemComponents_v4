@@ -8,39 +8,40 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { useStyletron } from '../../Themes';
 
 export const ViewPanel = (props: IDummyProps) => {
-	const HTMLAttrs = getHTMLAttributes(props)
-	const [css, theme] = useStyletron();
+	const HTMLAttrs = getHTMLAttributes(props);
+	const [css] = useStyletron();
 
-	const PanelElement = (props: IDummyProps) => {
-		return (<Panel
-			{...props}
-			overrides={{
-				PanelContainer: panelPanelConatinerStyles(props, HTMLAttrs) as any,
-				Header: panelHeaderStyles as object,
-				ToggleIcon: panelToggleIconOverrides(status), //TODO: check isOpen options and move to overrides.tsx
-				Content: panelContentStyles(status), //TODO: check isOpen options and move to overrides.tsx
-			}}
-		>
-			<div style={panelContentInsetStyles}>
-				{props.children}
-				{props.action && props.onAction && (
-					<footer style={{ paddingTop: 'var(--epods--space-inset-m)', textAlign: 'right' }}>
-						<Button
-							theme="primary"
-							onClick={(e: any) => props.onAction && props.onAction(e)}
-						>
-							{props.action}
-						</Button>
-					</footer>
-				)}
-			</div>
-		</Panel>)
-	}
+	const PanelElement = (props: IDummyProps, $theme: any) => {
+		return (
+			<Panel
+				{...props}
+				overrides={{
+					// PanelContainer: panelPanelConatinerStyles(props, HTMLAttrs) as any,
+					Header: panelHeaderStyles as object,
+					ToggleIcon: panelToggleIconOverrides(props.status), //TODO: check isOpen options and move to overrides.tsx
+					Content: panelContentStyles(), //TODO: check isOpen options and move to overrides.tsx
+				}}
+			>
+				<div>
+					{props.children}
+					{props.action && props.onAction && (
+						<footer style={{ paddingTop: 'var(--epods--space-inset-m)', textAlign: 'right' }}>
+							<Button theme="primary" onClick={(e: any) => props.onAction && props.onAction(e)}>
+								{props.action}
+							</Button>
+						</footer>
+					)}
+				</div>
+			</Panel>
+		);
+	};
 
-	if (props.withoutContainer ) {
-		return (<PanelElement {...props} />)
+	if (props.withoutContainer) {
+		return <PanelElement {...props} />;
 	}
-	return (<ul className={css({paddingLeft: '0'})}>
-		<PanelElement {...props} />
-	</ul>)
+	return (
+		<ul className={css({ paddingLeft: '0' })}>
+			<PanelElement {...props} />
+		</ul>
+	);
 };

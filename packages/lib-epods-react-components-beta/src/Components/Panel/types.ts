@@ -43,7 +43,9 @@ interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
 // exported because of STORYBOOK	
-export interface ISmartOwnStateToDummyProps { }
+export interface ISmartOwnStateToDummyProps { 
+	status?: boolean,
+}
 
 
 

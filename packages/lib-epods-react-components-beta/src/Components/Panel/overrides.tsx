@@ -5,7 +5,7 @@ import { Icon } from '../Icon';
 export const panelToggleIconOverrides = (status: any) => {
     const StyledIconOverrides: StyletronComponent<any> = styled('div', {
         position: 'absolute',
-        left: '8px',
+        left: '15px',
     });
     return {
         component: () => {

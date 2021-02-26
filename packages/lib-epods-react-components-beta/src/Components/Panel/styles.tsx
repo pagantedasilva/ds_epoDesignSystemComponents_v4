@@ -1,37 +1,45 @@
-import { borderColor, borderStyle, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+import { StyleObject } from 'styletron-react';
+import { borderColor, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
+import { IDummyProps } from './types';
 
 /* eslint-disable @typescript-eslint/no-unused-vars */
 export const baseAccordeonStyle = {};
 
-export const panelContentStyles = (_status: any) => {
+export const panelContentStyles = () => {
 	return {
-		style: {
-			...paddingSize('0', '0', '0', '0'),
-			transitionDuration: '0s',
-			backgroundColor: '#f6f6f6',
-			fontFamily: 'var(--epods--font-secondary)',
-			fontSize: 'var(--epods--font-size-p)',
+		style: ({ $theme }: any) => {
+			return {
+				...paddingSize(
+					// 'var(--epods--space-inset-m)',
+					// 'var(--epods--space-inset-m)',
+					// 'var(--epods--space-inset-m)',
+					// 'var(--epods--space-inset-m)',
+					$theme.panel.panelPadding, // these styles are not applied
+					$theme.panel.panelPadding,
+					$theme.panel.panelPadding,
+					$theme.panel.panelPadding,
+				),
+				transitionDuration: '0s',
+				backgroundColor: 'var(--epods--color-white)',
+				color: $theme.panel.panelTextColor,
+				fontFamily: 'var(--epods--font-secondary)',
+				fontSize: 'var(--epods--panel-content_text-size)',
+				lineHeight: $theme.panel.panelContentTextHeight,
+			} as StyleObject;
 		},
 	};
 };
-export const panelContentInsetStyles = {
 
-	...paddingSize('var(--epods--space-inset-m)',
-		'var(--epods--space-inset-m)',
-		'var(--epods--space-inset-m)',
-		'var(--epods--space-inset-m)'),
-};
-
-export const panelPanelConatinerStyles = (props: any, HTMLAttrs: any) => {
+export const panelPanelConatinerStyles = (props: IDummyProps, HTMLAttrs: any) => {
 	return {
 		style: {
 			marginLeft: '0',
 			...borderStyle('solid'),
 			...borderWidth('1px'),
 			...borderColor('#c0c5c7'),
-		},
+		} as StyleObject,
 		props: {
-			"data-epo": "epo-panel",
+			'data-epo': 'epo-panel',
 			id: props.id,
 			...HTMLAttrs.dataProps,
 			...HTMLAttrs.ariaProps,
@@ -39,15 +47,16 @@ export const panelPanelConatinerStyles = (props: any, HTMLAttrs: any) => {
 			key: props.HtmlKey,
 			ref: props.HtmlRef,
 			title: props.title,
-		}
-	}
+		},
+	};
 };
 
 export const panelHeaderStyles = {
 	style: {
-		boxShadow: '0px 4px 6px -6px black',
+		border: '1px solid var(--epods--color-bluegrey-100)',
+		boxShadow: `0px 2px 4px rgba(94, 124, 143, 0.15)`,
 		justifyContent: 'start',
-		paddingLeft: '40px',
+		paddingLeft: '45px',
 		position: 'relative',
 		fontSize: 'var(--epods--font-size-h4)',
 	},

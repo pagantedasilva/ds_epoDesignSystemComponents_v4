@@ -18,5 +18,13 @@ export const Panel = (props: ISmartProps) => {
 		props.onKeyDown && props.onKeyDown(e);
 	};
 
-	return <ViewPanel onClick={e => handleClick(e)} onKeyDown={e => handleKeydown(e)} expanded={status} {...rest} />;
+	return (
+		<ViewPanel
+			status={status}
+			onClick={e => handleClick(e)}
+			onKeyDown={e => handleKeydown(e)}
+			expanded={status}
+			{...rest}
+		/>
+	);
 };
