@@ -33,12 +33,9 @@ export default {
 		inputRef: { table: { category: 'BaseWeb input attributes' } },
 	},
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
 		docs: {
 			source: {
+				// TODO: need to make a decission abou this
 				// type: 'code' // It shows all code of story not only the button definition
 			},
 			description: {

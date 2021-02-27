@@ -39,15 +39,15 @@ export default {
 		badge: { table: { category: 'Interaction' } },
 		getOptionLabel: { table: { category: 'Events' } },
 		getValueLabel: { table: { category: 'Events' } },
-		onBlur: { table: { category: 'Events' }, action: 'onBlur' },
-		onBlurResetsInput: { table: { category: 'Events' }, action: 'onBlurResetsInput' },
-		onChange: { table: { category: 'Events' }, action: 'onChange' },
-		onFocus: { table: { category: 'Events' }, action: 'onFocus' },
-		onInputChange: { table: { category: 'Events' }, action: 'onInputChange' },
-		onCloseResetsInput: { table: { category: 'Events' }, action: 'onCloseResetsInput' },
-		onSelectResetsInput: { table: { category: 'Events' }, action: 'onSelectResetsInput' },
-		onOpen: { table: { category: 'Events' }, action: 'onOpen' },
-		onClose: { table: { category: 'Events' }, action: 'onClose' },
+		onBlur: { table: { category: 'Events' } },
+		onBlurResetsInput: { table: { category: 'Events' } },
+		onChange: { table: { category: 'Events' } },
+		onFocus: { table: { category: 'Events' } },
+		onInputChange: { table: { category: 'Events' } },
+		onCloseResetsInput: { table: { category: 'Events' } },
+		onSelectResetsInput: { table: { category: 'Events' } },
+		onOpen: { table: { category: 'Events' } },
+		onClose: { table: { category: 'Events' } },
 		mountNode: { table: { category: 'Control' } },
 		options: { table: { category: 'Control' } },
 		required: { table: { category: 'Control' } },
@@ -185,26 +185,6 @@ export const PresetMultiTags = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const PresetSearch = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
-	return (
-		<div style={{ width: '400px' }}>
-			<FormControl label="Dropdown as a search input">
-				<Dropdown
-					{...args}
-					id="epo-dropdown-97586"
-					name="epo-dropdown-97586"
-					preset={'creatable'}
-					placeholder="Placeholder..."
-					value={value}
-					onChange={params => setValue(params.value)}
-					options={options}
-					{...args}
-				/>
-			</FormControl>
-		</div>
-	);
-};
 
 export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
@@ -222,7 +202,7 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 	};
 	return (
 		<div style={{ width: '400px' }}>
-			<FormControl label="Item before per status">
+			<FormControl label="Item before on options based on the staus">
 				<Dropdown
 					labelKey="label"
 					valueKey="id"
@@ -251,12 +231,11 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 			display: 'inline-block',
 			backgroundColor: color,
 			border: '1px solid #999',
-			verticalAlign: 'sub',
 		};
 	};
 	return (
 		<div style={{ width: '400px' }}>
-			<FormControl label="Item before with extra label info">
+			<FormControl label="Item before on option based on label info">
 				<Dropdown
 					options={[
 						{
@@ -297,13 +276,12 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 			display: 'inline-block',
 			backgroundColor: color,
 			border: '1px solid #999',
-			verticalAlign: 'sub',
 		};
 	};
 
 	return (
 		<div style={{ width: '400px' }}>
-			<FormControl label="Item after with extra label info">
+			<FormControl label="Item after on option based on label info">
 				<Dropdown
 					options={[
 						{
@@ -399,7 +377,7 @@ export const CustomValueLabel = (args: IPropTypes) => {
 
 	return (
 		<div style={{ width: '400px' }}>
-			<FormControl label="Custom value label">
+			<FormControl label="Custom value indicator">
 				<Dropdown
 					options={options}
 					labelKey="label"

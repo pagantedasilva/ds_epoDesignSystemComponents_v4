@@ -1,19 +1,53 @@
 import React from 'react';
-import { StyletronComponent, styled } from 'styletron-react';
-import { Icon } from '../Icon';
+import { StyletronComponent } from 'styletron-react';
+import { styled } from '../../Themes';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { MIcon } from '../Icon';
+import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
+import { IDummyProps } from './types';
 
-export const panelToggleIconOverrides = (status: any) => {
-    const StyledIconOverrides: StyletronComponent<any> = styled('div', {
-        position: 'absolute',
-        left: '15px',
-    });
-    return {
-        component: () => {
-            return (
-                <StyledIconOverrides>
-                    <Icon icon={!status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'} for="button" />
-                </StyledIconOverrides>
-            );
-        },
-    };
+export const PanelOverrides = (props: IDummyProps) => {
+	const HTMLAttrs = getHTMLAttributes(props);
+
+	const StyledIconOverrides: StyletronComponent<any> = styled('div', ({ $theme }: any) => {
+		return {
+			marginRight: $theme.panel.panelHeaderIconMarginRight,
+		};
+	});
+	return {
+		PanelContainer: {
+			...PanelContainerStyles(),
+			props: {
+				'data-epo': 'epo-panel',
+				id: props.id,
+				...HTMLAttrs.dataProps,
+				className: props.className,
+				...getBaseCustomProps(props),
+			},
+		},
+		Header: {
+			...(panelHeaderStyles(props, HTMLAttrs) as object),
+			props: {
+				'data-epo': 'epo-panel',
+				...HTMLAttrs.ariaProps,
+				...getFormCustomProps(props),
+			},
+		},
+		ToggleIcon: {
+			component: () => {
+				return (
+					<StyledIconOverrides>
+						<MIcon icon={!props.status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'} for="button" />
+					</StyledIconOverrides>
+				);
+			},
+		},
+		Content: {
+			...panelContentStyles(),
+			props: {
+				'data-epo': 'epo-panel',
+			},
+		},
+	};
 };

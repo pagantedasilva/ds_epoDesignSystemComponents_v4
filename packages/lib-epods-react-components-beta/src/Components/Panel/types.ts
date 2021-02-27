@@ -1,8 +1,6 @@
-import { AccordionProps, StatefulPanelProps } from 'baseui/accordion';
-import { StandardEngine } from 'styletron-react';
+import { StatefulPanelProps } from 'baseui/accordion';
 import { ReactNode } from 'react';
-import { BaseCustomProps } from '../../Utilities/types/SharedProps';
-
+import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
 /**
  * ---------------------------------
@@ -10,61 +8,63 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	engine?: StandardEngine;
+	/**
+	 * Title on the header.
+	 */
 	title?: ReactNode;
+	/**
+	 * Set the status of the panel.
+	 */
 	expanded?: boolean;
-	children?: ReactNode;
+	/**
+	 * Action button label.
+	 */
 	action?: string;
+	/**
+	 * Action button action.
+	 */
 	onAction?: (e?: Event) => void;
+	/**
+	 * Allows to remove the ul container.
+	 */
 	withoutContainer?: boolean;
 }
 
-type ISharedExternalProps = StatefulPanelProps //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
+type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps;
-
-
+type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
 
 /**
  * ---------------------------------
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps
-export type ISmartCustomProps = ISmartOwnProps & ISharedProps
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps { }
+interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-interface ISmartOwnState { }
+interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-// exported because of STORYBOOK	
-export interface ISmartOwnStateToDummyProps { 
-	status?: boolean,
+// exported because of STORYBOOK
+export interface ISmartOwnStateToDummyProps {
+	status?: boolean;
 }
-
-
 
 /**
  * ---------------------------------
  *  Dummy Component types
  * ---------------------------------
  */
-export type IDummyProps = IDummyOwnProps
-	& ISmartOwnStateToDummyProps
-	& ISharedProps
-	& ISharedExternalProps
-	& IHandlers;
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-
-// exported because of STORYBOOK	
-export interface IDummyOwnProps { }
-
-
+// exported because of STORYBOOK
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

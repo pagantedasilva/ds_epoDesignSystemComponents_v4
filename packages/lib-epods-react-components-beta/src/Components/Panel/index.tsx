@@ -2,6 +2,8 @@ import React from 'react';
 import { ISmartProps } from './types';
 import { ViewPanel } from './viewPanel';
 
+export { PanelFooter } from './viewPanel';
+
 export const Panel = (props: ISmartProps) => {
 	const { onClick, onKeyDown, ...rest } = props;
 	const [status, setStatus] = React.useState(props.expanded);

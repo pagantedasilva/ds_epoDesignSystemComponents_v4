@@ -22,11 +22,13 @@ export default {
 		onBackdropClick: { table: { category: 'Events' }, action: 'onBackdropClick' },
 		onClose: { table: { category: 'Events' }, action: 'onClose' },
 		onEscapeKeyDown: { table: { category: 'Events' }, action: 'onEscapeKeyDown' },
+		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
+		'aria-attr': { table: { category: 'Root item properties' } },
 	},
 	decorators: [
 		Story => (
-			<div style={{ backgroundColor: '#f2f2f2', height: '100vh', margin: '-1em' }}>
+			<div style={{ backgroundColor: '#f2f2f2', minHeight: '400px', margin: '-1em' }}>
 				<Story />
 			</div>
 		),
@@ -44,7 +46,7 @@ export default {
 };
 
 export const Info = ({ ...args }: IPropTypes) => (
-	<Drawer {...args} maintitle="hola" subtitle="adios">
+	<Drawer {...args} maintitle="Title" subtitle="subtitle">
 		<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
 	</Drawer>
 );
