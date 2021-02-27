@@ -14,12 +14,12 @@ export const ViewPanel = (props: IDummyProps) => {
 			<Panel {...props} overrides={PanelOverrides(props)}>
 				<div className={css(contentStyles(props, theme))}>
 					{props.children}
-					{props.action && props.onAction && (
+					{props.actionLabel && props.onAction && (
 						<PanelFooter>
 							<div></div>
 							<div>
 								<Button theme="primary" onClick={(e: any) => props.onAction && props.onAction(e)}>
-									{props.action}
+									{props.actionLabel}
 								</Button>
 							</div>
 						</PanelFooter>

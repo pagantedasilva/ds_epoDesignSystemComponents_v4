@@ -1,6 +1,8 @@
 import React from 'react';
+import { useStyletron } from '../../Themes';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { MIcon } from '../Icon';
 import {
 	CheckboxCheckmark,
 	CheckboxCustomIcon,
@@ -12,6 +14,7 @@ import {
 
 export const overrides = (props: any, dataAria: any, dataProps: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+	const [css, theme]: any = useStyletron();
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
@@ -62,11 +65,11 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
 			},
 			props: {
 				children: (
-					//TODO: find a way of using:
-					// - theme.checkbox.tickIconFont (you need to put a const inside className "css(ConstName())")
-					<CheckboxIcon className={'material-icons'}>
-						{props.checked ? 'checked' : props.isIndeterminate ? 'remove' : null}
-					</CheckboxIcon>
+					<MIcon
+						icon={props.checked ? 'checked' : props.isIndeterminate ? 'remove' : null}
+						size="18px"
+						style={CheckboxIcon(theme)}
+					/>
 				),
 			},
 		},

@@ -15,6 +15,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			marginRight: $theme.panel.panelHeaderIconMarginRight,
 		};
 	});
+
 	return {
 		PanelContainer: {
 			...PanelContainerStyles(),

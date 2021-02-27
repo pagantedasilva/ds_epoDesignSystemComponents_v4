@@ -3,6 +3,8 @@ import { PanelFooter } from '..';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
+import { Checkbox } from '../../Checkbox';
+import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
 import MemoPanel, { DocPanel as Panel, IPropTypes } from './PanelDoc';
 
@@ -28,7 +30,7 @@ export default {
 	},
 	decorators: [
 		Story => (
-			<div style={{ width: '400px' }}>
+			<div style={{ width: '500px' }}>
 				<Story />
 			</div>
 		),
@@ -45,17 +47,22 @@ export default {
 	},
 };
 
-export const Info = ({ title = 'Here the title', ...args }: IPropTypes) => <Panel title={title} {...args} />;
+export const Info = ({ title = 'Panel header', ...args }: IPropTypes) => (
+	<Panel {...args} title={'Panel header '}>
+		Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero scelerisque,
+		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
+	</Panel>
+);
 
 export const ActionButton = ({ ...args }: IPropTypes) => (
-	<Panel {...args} title={'Here the title '} onAction={() => true} action="Action">
+	<Panel {...args} title={'Panel header '} onAction={() => true} actionLabel="Action">
 		Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero scelerisque,
 		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
 	</Panel>
 );
 
 export const CustomActionButton = ({ ...args }: IPropTypes) => (
-	<Panel {...args} title={'Here the title '}>
+	<Panel {...args} title={'Panel header '}>
 		Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero scelerisque,
 		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
 		<PanelFooter>
@@ -79,7 +86,7 @@ export const Variants = (args: IPropTypes) => {
 			onChange={(e: any) => setValue(e.expanded)}
 			title={
 				<div className={'d-flex justify-content-between align-items-center w-100 ' + css({ height: '18px' })}>
-					<div>Here the title</div>
+					<div>Panel header</div>
 					<div className="d-flex align-items-center">
 						<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some sumary '}</p>
 						<Button
@@ -100,4 +107,53 @@ export const Variants = (args: IPropTypes) => {
 	);
 };
 
-export const WithDSComponent = ({ ...args }: IPropTypes) => <Panel {...args} title={'Here the title'} />;
+export const WithDSComponent = ({ ...args }: IPropTypes) => {
+	const [checkA, setCheckA] = useState(false);
+	const [checkB, setCheckB] = useState(true);
+	return (
+		<Panel {...args} title={'Panel header'}>
+			<div style={{ display: 'inline-block', width: '300px' }}>
+				<FormControl label="Default:">
+					<div>
+						<Checkbox
+							aria-label="Checkbox label"
+							onChange={(e: any) => {
+								const target = e.target as HTMLInputElement;
+								setCheckA(target.checked);
+								setCheckB(target.checked);
+							}}
+							isIndeterminate={checkA || checkB}
+							checked={checkA && checkB}
+						>
+							Indeterminate checkbox if not all subcheckboxes are checked
+						</Checkbox>
+						<div className="pl-l">
+							<Checkbox
+								aria-label="Checkbox label"
+								description={'Medium description. Medium description. Medium description'}
+								checked={checkA}
+								onChange={(e: any) => {
+									const target = e.target as HTMLInputElement;
+									setCheckA(target.checked);
+								}}
+							>
+								First subcheckbox
+							</Checkbox>
+							<Checkbox
+								aria-label="Checkbox label"
+								description={'Medium description. Medium description. Medium description'}
+								checked={checkB}
+								onChange={(e: any) => {
+									const target = e.target as HTMLInputElement;
+									setCheckB(target.checked);
+								}}
+							>
+								Second subcheckbox
+							</Checkbox>
+						</div>
+					</div>
+				</FormControl>
+			</div>
+		</Panel>
+	);
+};

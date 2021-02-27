@@ -49,7 +49,7 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				color: $theme.panel.panelTextColor,
 				fontSize: $theme.panel.panelHeaderTextSize,
 				...borderWidth('0'),
-				justifyContent: 'left',
+				justifyContent: 'flex-end',
 				flexFlow: 'row-reverse',
 				outlineColor: $theme.colors.focus,
 				outlineOffset: '0',

@@ -19,7 +19,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Action button label.
 	 */
-	action?: string;
+	actionLabel?: string;
 	/**
 	 * Action button action.
 	 */
