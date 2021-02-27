@@ -44,14 +44,14 @@ export const contentStyles = (props: IDummyProps, $theme: any) => {
 
 export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 	return {
-		style: ({ $theme }: any) => {
+		style: ({ $theme, $isFocused }: any) => {
 			return {
 				color: $theme.panel.panelTextColor,
 				fontSize: $theme.panel.panelHeaderTextSize,
 				...borderWidth('0'),
 				justifyContent: 'flex-end',
 				flexFlow: 'row-reverse',
-				outlineColor: $theme.colors.focus,
+				outline: $isFocused ? '2px solid ' + $theme.colors.focus : undefined,
 				outlineOffset: '0',
 				...paddingSize(
 					$theme.panel.panelPadding,

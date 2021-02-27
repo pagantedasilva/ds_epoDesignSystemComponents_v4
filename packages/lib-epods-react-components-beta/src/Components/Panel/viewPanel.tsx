@@ -5,6 +5,7 @@ import { IDummyProps } from './types';
 import { contentStyles } from './styles';
 import { styled, useStyletron } from '../../Themes';
 import { PanelOverrides } from './overrides';
+import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const ViewPanel = (props: IDummyProps) => {
 	const [css, theme] = useStyletron();
@@ -33,9 +34,9 @@ export const ViewPanel = (props: IDummyProps) => {
 		return <PanelElement {...props} />;
 	}
 	return (
-		<ul className={css({ paddingLeft: '0' })}>
+		<PanelContainer>
 			<PanelElement {...props} />
-		</ul>
+		</PanelContainer>
 	);
 };
 
@@ -46,5 +47,12 @@ export const PanelFooter = styled('div', ({ $theme }: any) => {
 		alignItems: 'center',
 		marginTop: 'var(--epods--space-inset-m)',
 		width: '100%',
+	};
+});
+
+const PanelContainer = styled('ul', ({ $theme }: any) => {
+	return {
+		...paddingSize('0', '0', '0', '0'),
+		...marginSize('0', '0', '0', '0'),
 	};
 });
