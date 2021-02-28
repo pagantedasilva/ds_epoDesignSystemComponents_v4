@@ -1,54 +1,68 @@
-import { borderColor, borderStyle, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
+import { StyleObject } from 'styletron-react';
+import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { IDummyProps } from './types';
 
-/* eslint-disable @typescript-eslint/no-unused-vars */
-export const baseAccordeonStyle = {};
-
-export const panelContentStyles = (_status: any) => {
+export const PanelContainerStyles = () => {
 	return {
-		style: {
-			...paddingSize('0', '0', '0', '0'),
-			transitionDuration: '0s',
-			backgroundColor: '#f6f6f6',
-			fontFamily: 'var(--epods--font-secondary)',
-			fontSize: 'var(--epods--font-size-p)',
+		style: ({ $theme }: any) => {
+			return {
+				boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
+				...borderColor($theme.panel.panelBorderColor),
+				...borderStyle('solid'),
+				...borderWidth('1px'),
+			} as StyleObject;
 		},
 	};
 };
-export const panelContentInsetStyles = {
 
-	...paddingSize('var(--epods--space-inset-m)',
-		'var(--epods--space-inset-m)',
-		'var(--epods--space-inset-m)',
-		'var(--epods--space-inset-m)'),
-};
-
-export const panelPanelConatinerStyles = (props: any, HTMLAttrs: any) => {
+export const panelContentStyles = () => {
 	return {
-		style: {
-			marginLeft: '0',
-			...borderStyle('solid'),
-			...borderWidth('1px'),
-			...borderColor('#c0c5c7'),
+		style: ({ $theme }: any) => {
+			return {
+				...paddingSize('0', '0', '0', '0'),
+				transitionDuration: '0s',
+				backgroundColor: 'var(--epods--color-white)',
+			} as StyleObject;
 		},
-		props: {
-			"data-epo": "epo-panel",
-			id: props.id,
-			...HTMLAttrs.dataProps,
-			...HTMLAttrs.ariaProps,
-			className: props.className && props.className,
-			key: props.HtmlKey,
-			ref: props.HtmlRef,
-			title: props.title,
-		}
-	}
+	};
 };
 
-export const panelHeaderStyles = {
-	style: {
-		boxShadow: '0px 4px 6px -6px black',
-		justifyContent: 'start',
-		paddingLeft: '40px',
-		position: 'relative',
-		fontSize: 'var(--epods--font-size-h4)',
-	},
+export const contentStyles = (props: IDummyProps, $theme: any) => {
+	return {
+		...marginSize('0', $theme.panel.panelPadding, $theme.panel.panelPadding, $theme.panel.panelPadding),
+		...paddingSize($theme.panel.panelPadding, '0', '0', '0'),
+		borderTopColor: $theme.panel.panelBorderColor,
+		borderTopStyle: 'solid',
+		borderTopWidth: '1px',
+		color: $theme.panel.panelTextColor,
+		fontFamily: 'var(--epods--font-secondary)',
+		fontSize: 'var(--epods--panel-content_text-size)',
+		fontWeight: 'normal', // reset
+		lineHeight: $theme.panel.panelContentTextHeight,
+	} as StyleObject;
+};
+
+export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
+	return {
+		style: ({ $theme, $isFocused }: any) => {
+			return {
+				color: $theme.panel.panelTextColor,
+				fontSize: $theme.panel.panelHeaderTextSize,
+				...borderWidth('0'),
+				justifyContent: 'flex-end',
+				flexFlow: 'row-reverse',
+				outline: $isFocused ? '2px solid ' + $theme.colors.focus : undefined,
+				outlineOffset: '0',
+				...paddingSize(
+					$theme.panel.panelPadding,
+					$theme.panel.panelPadding,
+					$theme.panel.panelPadding,
+					$theme.panel.panelPadding,
+				),
+				':hover': {
+					color: $theme.panel.panelTextColor,
+				},
+			} as StyleObject;
+		},
+	};
 };

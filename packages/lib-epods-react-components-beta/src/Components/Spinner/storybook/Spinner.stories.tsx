@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useStyletron } from '../../../Themes';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
 import MemoSpinner, { DocSpinner as Spinner, IPropTypes } from './SpinnerDoc';
@@ -8,13 +9,7 @@ export default {
 	title: 'Information/Spinner',
 	component: Spinner,
 	argTypes: {
-		id: { table: { category: 'Generic attributes' } },
-		className: { table: { category: 'Generic attributes' } },
-		HtmlKey: { table: { category: 'Generic attributes' } },
-		HtmlRef: { table: { category: 'Generic attributes' } },
-		HtmlTitle: { table: { category: 'Generic attributes' } },
-		'aria-attr': { table: { category: 'Generic attributes' } },
-		'data-attr': { table: { category: 'Generic attributes' } },
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		docs: {

@@ -1,23 +1,8 @@
 import React, { FC, ReactNode } from 'react';
+import { ISmartCustomProps } from '../types';
 import { Dropdown } from '../index';
 
-export interface IPropTypes {
-	/**
-	 * Sets the aria-label attribute.
-	 */
-	'aria-label'?: string;
-	/**
-	 * A11y properties :: ...
-	 */
-	'aria-errormessage'?: string;
-	/**
-	 * Sets the aria-describedby attribute.
-	 */
-	'aria-describedby'?: string;
-	/**
-	 * Sets the aria-describedby attribute.
-	 */
-	'aria-labelledby'?: string;
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Configurations for the dropdown
 	 */
@@ -201,21 +186,18 @@ export interface IPropTypes {
 	name?: string;
 	badge?: boolean;
 	itemBefore?: {
-        default: ReactNode,
-        selected: ReactNode,
-    };
+		default: ReactNode;
+		selected: ReactNode;
+	};
 	itemAfter?: any;
 	textMultiSummary?: ReactNode;
 	icon?: string;
 	readonly?: boolean;
 	className?: any;
-	}
-
-
-export const DocDropdown: FC<IPropTypes> = (props) => {
-    return (
-        <Dropdown {...props}/>
-    )
 }
+
+export const DocDropdown: FC<IPropTypes> = props => {
+	return <Dropdown {...props} />;
+};
 
 export default React.memo(Dropdown);

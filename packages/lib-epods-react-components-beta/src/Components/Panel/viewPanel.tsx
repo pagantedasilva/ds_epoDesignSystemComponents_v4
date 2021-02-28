@@ -2,45 +2,57 @@ import React from 'react';
 import { Button } from '../Button';
 import { Panel } from 'baseui/accordion';
 import { IDummyProps } from './types';
-import { panelContentStyles, panelPanelConatinerStyles, panelContentInsetStyles, panelHeaderStyles } from './styles';
-import { panelToggleIconOverrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { useStyletron } from '../../Themes';
+import { contentStyles } from './styles';
+import { styled, useStyletron } from '../../Themes';
+import { PanelOverrides } from './overrides';
+import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const ViewPanel = (props: IDummyProps) => {
-	const HTMLAttrs = getHTMLAttributes(props)
 	const [css, theme] = useStyletron();
 
-	const PanelElement = (props: IDummyProps) => {
-		return (<Panel
-			{...props}
-			overrides={{
-				PanelContainer: panelPanelConatinerStyles(props, HTMLAttrs) as any,
-				Header: panelHeaderStyles as object,
-				ToggleIcon: panelToggleIconOverrides(status), //TODO: check isOpen options and move to overrides.tsx
-				Content: panelContentStyles(status), //TODO: check isOpen options and move to overrides.tsx
-			}}
-		>
-			<div style={panelContentInsetStyles}>
-				{props.children}
-				{props.action && props.onAction && (
-					<footer style={{ paddingTop: 'var(--epods--space-inset-m)', textAlign: 'right' }}>
-						<Button
-							theme="primary"
-							onClick={(e: any) => props.onAction && props.onAction(e)}
-						>
-							{props.action}
-						</Button>
-					</footer>
-				)}
-			</div>
-		</Panel>)
-	}
+	const PanelElement = (props: IDummyProps, $theme: any) => {
+		return (
+			<Panel {...props} overrides={PanelOverrides(props)}>
+				<div className={css(contentStyles(props, theme))}>
+					{props.children}
+					{props.actionLabel && props.onAction && (
+						<PanelFooter>
+							<div></div>
+							<div>
+								<Button theme="primary" onClick={(e: any) => props.onAction && props.onAction(e)}>
+									{props.actionLabel}
+								</Button>
+							</div>
+						</PanelFooter>
+					)}
+				</div>
+			</Panel>
+		);
+	};
 
-	if (props.withoutContainer ) {
-		return (<PanelElement {...props} />)
+	if (props.withoutContainer) {
+		return <PanelElement {...props} />;
 	}
-	return (<ul className={css({paddingLeft: '0'})}>
-		<PanelElement {...props} />
-	</ul>)
+	return (
+		<PanelContainer>
+			<PanelElement {...props} />
+		</PanelContainer>
+	);
 };
+
+export const PanelFooter = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+		marginTop: 'var(--epods--space-inset-m)',
+		width: '100%',
+	};
+});
+
+const PanelContainer = styled('ul', ({ $theme }: any) => {
+	return {
+		...paddingSize('0', '0', '0', '0'),
+		...marginSize('0', '0', '0', '0'),
+	};
+});

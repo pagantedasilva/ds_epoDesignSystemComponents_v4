@@ -9,11 +9,10 @@ export interface SIZE {
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	value?: number;
-	showLabel?: boolean;
-	getProgressLabel?: object;
+	/**
+	 * background color for the progress.
+	 */
 	barcolor?: string;
-	theme?: keyof SIZE;
 }
 
 // External libraries props shared between smart and dummy
@@ -47,9 +46,7 @@ interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-interface IDummyOwnProps {
-	badge?: boolean;
-}
+interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

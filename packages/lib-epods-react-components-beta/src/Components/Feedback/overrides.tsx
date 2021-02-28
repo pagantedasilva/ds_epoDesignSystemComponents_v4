@@ -2,6 +2,7 @@ import { Delete } from 'baseui/icon';
 import React from 'react';
 import { feedbackCloseStyle, snackbarBaseStyle, snackbarCloseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -14,13 +15,11 @@ export const overrides = (props: any) => {
 			},
 			props: {
 				'data-epo': 'epo-feedback',
-                className: props.className,
-                ...HTMLAttrs.dataProps,
-                ...HTMLAttrs.ariaProps,
-                key: props.HtmlKey,
-                ref: props.HtmlRef,
-                title: props.HtmlTitle,
-                id: props.id,
+				className: props.className,
+				...HTMLAttrs.dataProps,
+				...HTMLAttrs.ariaProps,
+				...getBaseCustomProps(props),
+				id: props.id,
 			},
 		},
 		CloseIcon: {
@@ -35,7 +34,14 @@ export const overrides = (props: any) => {
 					}
 				};
 				return (
-					<div style={feedbackCloseStyle} role="button" tabIndex={0} onClick={onClick} onKeyPress={onKeyPress} aria-label="Close icon">
+					<div
+						style={feedbackCloseStyle}
+						role="button"
+						tabIndex={0}
+						onClick={onClick}
+						onKeyPress={onKeyPress}
+						aria-label="Close icon"
+					>
 						<Delete color="var(--epods--color-grey-950)" />
 					</div>
 				);

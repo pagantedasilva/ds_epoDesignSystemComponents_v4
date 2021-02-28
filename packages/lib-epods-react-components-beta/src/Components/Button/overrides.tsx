@@ -1,3 +1,4 @@
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 
 export const overrides = (
@@ -10,26 +11,24 @@ export const overrides = (
 ) => {
 	return {
 		BaseButton: {
-			style: ({ isSelected }: any) => {
+			style: ({ isSelected, $theme }: any) => {
 				return {
 					...buttonBaseStyle(props),
 					...buttonSizes(props, props, childrenText),
 					...buttonKinds(newProps, isSelected, props.navigationStyle),
 					...shapes(props),
 					position: 'relative',
+					':focus': {
+						outlineWidth: '0',
+						boxShadow: '0 0 0 2px ' + $theme.colors.focus,
+					},
 				};
 			},
 			props: {
 				'data-epo': 'epo-button',
 				id: props.id,
-				name: props.name,
-				key: props.HtmlKey,
-				ref: props.HtmlRef,
-				title: props.HtmlTitle,
-				role: props.role,
-				type: props.type,
+				...getBaseCustomProps(props),
 				className: props.className,
-				tabIndex: props.tabIndex,
 				...dataProps,
 				...dataAria,
 				...ariaChecked,

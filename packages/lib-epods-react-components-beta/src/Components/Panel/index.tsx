@@ -2,6 +2,8 @@ import React from 'react';
 import { ISmartProps } from './types';
 import { ViewPanel } from './viewPanel';
 
+export { PanelFooter } from './viewPanel';
+
 export const Panel = (props: ISmartProps) => {
 	const { onClick, onKeyDown, ...rest } = props;
 	const [status, setStatus] = React.useState(props.expanded);
@@ -18,5 +20,13 @@ export const Panel = (props: ISmartProps) => {
 		props.onKeyDown && props.onKeyDown(e);
 	};
 
-	return <ViewPanel onClick={e => handleClick(e)} onKeyDown={e => handleKeydown(e)} expanded={status} {...rest} />;
+	return (
+		<ViewPanel
+			status={status}
+			onClick={e => handleClick(e)}
+			onKeyDown={e => handleKeydown(e)}
+			expanded={status}
+			{...rest}
+		/>
+	);
 };

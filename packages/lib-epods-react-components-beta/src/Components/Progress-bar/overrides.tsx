@@ -1,13 +1,17 @@
 import { ISmartProps } from './types';
 import { barLabelStyle, barProgressLargeStyle, barContainerStyle, barStyle } from './styles';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 	return {
 		Root: {
 			props: {
+				'data-epo': 'epo-progressbar',
+				id: props.id,
 				className: props.className,
 				...HTMLAttrs.ariaProps,
 				...HTMLAttrs.dataProps,
+				...getBaseCustomProps(props),
 			},
 		},
 		BarContainer: {
