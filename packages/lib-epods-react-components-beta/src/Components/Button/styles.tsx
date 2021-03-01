@@ -11,10 +11,12 @@ const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD:
 };
 
 const buttonFocus = {
-	outlineColor: 'var(--epods--color-focus)',
-	outlineOffset: '-3px',
-	outlineStyle: 'solid',
-	outlineWidth: '2px',
+	// using boxShadow instead of outline makes "focus-ring" follow
+	// the button's border radius.
+	boxShadow: '0 0 0 2px var(--epods--color-focus)',
+	// keep transparent outline so it is visible on Windows High-Contrast Mode.
+	// https://sarahmhigley.com/writing/whcm-quick-tips/
+	outline: '2px solid transparent',
 };
 
 const onlyIcon = (childrenText: any, initProps: any) => {
