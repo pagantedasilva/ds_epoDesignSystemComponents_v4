@@ -8,7 +8,6 @@ import { IDummyProps } from './types';
  */
 export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ collapsed, isSidebar, disabled, $theme }) => {
 	const sidebarStyles = isSidebar ? linkSideBarStyle(collapsed) : {};
-	console.log(disabled, $theme);
 	return {
 		textDecoration: 'none',
 		fontFamily: $theme.link.linkTextFamily,
