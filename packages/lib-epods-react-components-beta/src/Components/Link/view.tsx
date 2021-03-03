@@ -11,7 +11,7 @@ import { useStyletron } from '../../Themes';
 */
 
 export const View = (props: IDummyProps) => {
-	const { collapsed, htmlFor, ...rest } = props;
+	const { collapsed, htmlFor, iconAfter, iconBefore, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 
 	return (
