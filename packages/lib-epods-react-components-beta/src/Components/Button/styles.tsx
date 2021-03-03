@@ -1,4 +1,5 @@
 import { styled } from 'baseui';
+import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
 const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD: string) => {
@@ -8,15 +9,6 @@ const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD:
 		borderTopRightRadius: scaleC,
 		borderTopLeftRadius: scaleD,
 	};
-};
-
-const buttonFocus = {
-	// using boxShadow instead of outline makes "focus-ring" follow
-	// the button's border radius.
-	boxShadow: '0 0 0 2px var(--epods--color-focus)',
-	// keep transparent outline so it is visible on Windows High-Contrast Mode.
-	// https://sarahmhigley.com/writing/whcm-quick-tips/
-	outline: '2px solid transparent',
 };
 
 const onlyIcon = (childrenText: any, initProps: any) => {
@@ -197,7 +189,7 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			color: 'var(--epods--color-white)',
 			cursor: 'default',
 		},
-		':focus': buttonFocus,
+		':focus': focusRing,
 	};
 };
 
@@ -223,7 +215,7 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 			color: 'var(--epods--color-grey-400)',
 			cursor: 'default',
 		},
-		':focus': buttonFocus,
+		':focus': focusRing,
 	};
 };
 
@@ -257,7 +249,7 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 			color: 'var(--epods--color-bluegrey-100)',
 			backgroundColor: 'var(--epods--color-white)',
 		},
-		':focus': buttonFocus,
+		':focus': focusRing,
 	};
 };
 
@@ -290,7 +282,7 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 			color: 'var(--epods--color-bluegrey-100)',
 			backgroundColor: 'var(--epods--color-white)',
 		},
-		':focus': buttonFocus,
+		':focus': focusRing,
 	};
 };
 
@@ -313,7 +305,7 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 			cursor: 'default',
 			color: 'var(--epods--color-btn-link-disabled)',
 		},
-		':focus': buttonFocus,
+		':focus': focusRing,
 	};
 };
 
@@ -337,7 +329,7 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 			cursor: 'default',
 			color: 'var(--epods--color-btn-link-disabled)',
 		},
-		':focus': buttonFocus,
+		':focus': focusRing,
 	};
 };
 
@@ -364,7 +356,7 @@ const buttonThemeOutline = (props: any, isSelected: boolean) => {
 				backgroundColor: 'white',
 			},
 		},
-		':focus': buttonFocus,
+		':focus': focusRing,
 	};
 };
 
@@ -383,7 +375,7 @@ const buttonThemeTab = (props: any, isSelected: boolean) => {
 			cursor: 'default',
 			color: 'var(--epods--tab-color-disabled)',
 		},
-		':focus': buttonFocus,
+		':focus': focusRing,
 	};
 };
 
