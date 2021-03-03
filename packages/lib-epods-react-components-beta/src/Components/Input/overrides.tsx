@@ -1,3 +1,4 @@
+import { focusRing } from '../../Themes/base/focusRing';
 import {
 	InputEpoCustoms,
 	InputBaseFontStyle,
@@ -61,8 +62,17 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
                     position: 'relative',
                     zIndex: 2,
                     paddingRight: '18px', // Trick to hide the original icon
+                    ':focus': focusRing
                 };
             },
+        },
+        MaskToggleButton: {
+            style: () => {
+
+                return {
+                    ':focus': focusRing
+                }
+            }
         },
         ClearIconContainer: {
             style: () => {
