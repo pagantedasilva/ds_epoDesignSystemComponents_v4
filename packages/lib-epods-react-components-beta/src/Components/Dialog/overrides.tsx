@@ -1,28 +1,65 @@
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { StyleObject } from 'styletron-react';
+import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from './styles';
+import React from 'react';
+import { MIcon } from '../Icon';
 
-export const overrides = (props: ISmartProps) => {
+export const overrides = (props: ISmartProps, theme: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
-			style: {
-				zIndex: 2,
+			style: ({ $theme }: any) => {
+				return {
+					...dialogRootStyles($theme),
+				};
 			},
 			props: {
-				className: props.className,
-				...HTMLAttrs.dataProps,
-				...HTMLAttrs.ariaProps,
-				'data-epo': 'epo-dialog',
-				...getBaseCustomProps(props),
 				id: props.id,
+				className: props.className,
+				'data-epo': 'epo-dialog',
 			},
 		},
+		Backdrop: {
+			style: {
+				...dialogBackdropStyles,
+			},
+		},
+		Dialog: {
+			style: ({ $theme }: any) => {
+				return dialogDialogStyles(props, $theme) as StyleObject;
+			},
+			props: {
+				...getBaseCustomProps(props),
+				...HTMLAttrs.dataProps,
+				...HTMLAttrs.ariaProps,
+			},
+		},
+		DialogContainer: {},
 		Close: {
-			style: () => {
-				return {
-					display: 'none',
+			props: {},
+			component: ({ onClick }: any) => {
+				const onKeyPress = (e: any) => {
+					const enterOrSpace =
+						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+					if (enterOrSpace) {
+						e.preventDefault();
+						onClick(e);
+					}
 				};
+				return (
+					<div
+						style={dialogCloseIconStyle(theme)}
+						role="button"
+						tabIndex={0}
+						onClick={onClick}
+						onKeyPress={onKeyPress}
+						aria-label="Close icon"
+					>
+						<MIcon icon="clear" />
+					</div>
+				);
 			},
 		},
 	};

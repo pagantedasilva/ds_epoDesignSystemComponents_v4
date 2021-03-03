@@ -2,17 +2,20 @@ import { ModalProps } from 'baseui/modal';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+export interface KIND {
+	info: 'info';
+	positive: 'positive';
+	warning: 'warning';
+	negative: 'negative';
+	neutral: 'neutral';
+}
+
 export interface SIZE {
 	default: 'default';
 	full: 'full';
 	auto: 'auto';
 }
 
-export interface SIZE_WIDTHS {
-	default: '500px';
-	full: '100%';
-	auto: 'auto';
-}
 export interface ROLE {
 	dialog: 'dialog';
 	alertdialog: 'alertdialog';
@@ -31,29 +34,17 @@ export interface CLOSE_SOURCE {
  */
 interface ISharedOwnProps {
 	/**
-	 * Title of the modal
+	 * Header of the Dialog
 	 */
-	header?: ReactNode;
+	header: ReactNode;
 	/**
-	 * Icon header
+	 * Icon of the header of the Dialog
 	 */
-	icon?: string;
+	icon: string;
 	/**
-	 * Aternative text for the cancel button
+	 * Defines the kind of message of the dialog.
 	 */
-	cancelButton?: string;
-	/**
-	 * If exists cancel button will render
-	 */
-	onCancelButton?: (e?: Event) => void;
-	/**
-	 * Aternative text for the primary button
-	 */
-	primaryButton?: string;
-	/**
-	 * If exists primary button will render
-	 */
-	onPrimaryButton?: (e?: Event) => void;
+	kind: KIND[keyof KIND];
 }
 
 // External libraries props shared between smart and dummy
@@ -74,7 +65,7 @@ interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
