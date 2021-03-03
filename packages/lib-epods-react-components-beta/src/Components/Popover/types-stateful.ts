@@ -3,9 +3,7 @@ import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-
 export interface ISmartState {}
-
 
 /**
  * ---------------------------------
@@ -37,12 +35,11 @@ export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 
 export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
-
 
 /**
  * ---------------------------------
@@ -58,7 +55,6 @@ export interface IDummyOwnProps {
 	fit?: 'full-height' | 'full-width';
 	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
 }
-
 
 /**
  * ---------------------------------

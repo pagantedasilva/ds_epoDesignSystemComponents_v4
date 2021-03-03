@@ -15,7 +15,7 @@ export const SIZE = {
 export interface ISharedOwnProps {
 	//TODO: Review if it is needed
 	// value?: TreeNode[]; //TODO: review
-	children?: any;  //TODO: review
+	children?: any; //TODO: review
 	spacing?:
 		| 'space-stack-xs'
 		| 'space-stack-s'
@@ -398,7 +398,7 @@ export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 
 export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
