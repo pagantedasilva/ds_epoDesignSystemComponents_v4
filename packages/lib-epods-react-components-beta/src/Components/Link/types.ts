@@ -1,3 +1,6 @@
+import { StandardEngine } from 'styletron-react';
+import { ReactNode } from 'react';
+
 export interface INavLink {
 	to: string;
 	label: string;
@@ -7,11 +10,7 @@ export interface INavLink {
 	activeClassName?: string;
 }
 
-/**
- * ---------------------------------
- * Dummy and Smart shared props
- * ---------------------------------
- */
+// // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	collapsed?: boolean;
 	disabled?: boolean;
@@ -19,6 +18,7 @@ export interface ISharedOwnProps {
 	iconAfter?: string;
 	children?: React.ReactNode;
 	htmlFor?: string;
+	navLink?: INavLink;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
