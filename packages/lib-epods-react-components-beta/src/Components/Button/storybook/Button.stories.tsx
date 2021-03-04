@@ -2,7 +2,7 @@ import React from 'react';
 
 import { DocButton as Button, IPropTypes } from './ButtonDoc';
 import '@epo/css-framework-alpha/lib/index.min.css';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Basics/Button',
@@ -20,11 +20,13 @@ export default {
 		iconAfter: { table: { category: 'Content' } },
 		startEnhancer: { table: { category: 'Content' } },
 		endEnhancer: { table: { category: 'Content' } },
+		id: { table: { category: 'Element attributes' } },
 		name: { table: { category: 'Element attributes' } },
 		href: { table: { category: 'Element attributes' } },
 		target: { table: { category: 'Element attributes' } },
 		role: { table: { category: 'Element attributes' } },
 		...getStorybookBaseTableConfig,
+		...getStorybookFormTableConfig,
 		autoFocus: { table: { category: 'Button HTML attributes' } },
 		form: { table: { category: 'Button HTML attributes' } },
 		formAction: { table: { category: 'Button HTML attributes' } },
@@ -138,14 +140,14 @@ export const Props = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button
 				{...args}
 				id="button-id"
-				role="link"
+				RootRole="link"
 				href="#"
 				data-any="data-attribute"
 				aria-label="button-label"
 				name="button-name"
 				type="submit"
 				aria-whatever="aria-attribute"
-				tabIndex="0"
+				RootTabIndex="0"
 			>
 				Primary
 			</Button>

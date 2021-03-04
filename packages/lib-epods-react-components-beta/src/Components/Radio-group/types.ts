@@ -1,13 +1,12 @@
 import { RadioGroupProps } from 'baseui/radio';
 import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
-export type IItemType = { 
-	label: string; 
-	value: string; 
-	description?: string; 
-	disabled?: boolean 
+export type IItemType = {
+	label: string;
+	value: string;
+	description?: string;
+	disabled?: boolean;
 };
-
 
 /**
  * ---------------------------------
@@ -21,48 +20,38 @@ export interface ISharedOwnProps {
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = RadioGroupProps; 
+type ISharedExternalProps = RadioGroupProps;
 
 type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
-
-
 
 /**
  * ---------------------------------
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps
-export type ISmartCustomProps = ISmartOwnProps & ISharedProps
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
 // exported because o STORYBOOK
-export interface ISmartOwnProps { }
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-interface ISmartOwnState { }
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps { }
-
-
+interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
  *  Dummy Component types
  * ---------------------------------
  */
-export type IDummyProps = IDummyOwnProps
-	& ISmartOwnStateToDummyProps
-	& ISharedProps
-	& ISharedExternalProps
-	& IHandlers;
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-interface IDummyOwnProps { }
-
-
+interface IDummyOwnProps {}
 
 /**
  * ---------------------------------
