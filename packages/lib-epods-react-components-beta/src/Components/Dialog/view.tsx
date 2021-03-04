@@ -27,7 +27,7 @@ export const View = (props: IDummyProps) => {
 							color={iconColor[props.kind] || iconColor.neutral}
 						/>
 					</div>
-					<div className={css(dialogHeaderTextStyles(theme))}>{props.header}</div>
+					<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>
 				</DialogHeader>
 				{props.children}
 			</Modal>
