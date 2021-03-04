@@ -1,4 +1,5 @@
 import { ModalProps } from 'baseui/modal';
+import React from 'react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
@@ -45,10 +46,14 @@ interface ISharedOwnProps {
 	 * Defines the kind of message of the dialog.
 	 */
 	kind: KIND[keyof KIND];
+	/**
+	 * Add "..." to the end of the header text.
+	 */
+	headerEllipsis?: boolean;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ModalProps;
+type ISharedExternalProps = ModalProps & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
