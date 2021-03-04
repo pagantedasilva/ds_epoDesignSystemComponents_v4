@@ -12,6 +12,7 @@ export default {
 	argTypes: {
 		header: { table: { category: 'Content' } },
 		icon: { table: { category: 'Content' } },
+		headerEllipsis: { table: { category: 'Content' } },
 		kind: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
 		closeable: { table: { category: 'Content' } },
@@ -39,7 +40,7 @@ export default {
 	},
 };
 
-export const Info = ({ header = 'Dialog Header', ...args }: IPropTypes) => {
+export const Info = ({ header = 'Dialog Header Header Header Header Header Header Header', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(true);
 	return (
 		<>
