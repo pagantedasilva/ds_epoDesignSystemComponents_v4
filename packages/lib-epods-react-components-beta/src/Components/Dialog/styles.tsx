@@ -4,7 +4,7 @@ import { Theme } from '../../Themes';
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
-export const dialogRootStyles = (theme: any) => {
+export const dialogRootStyles = (theme: typeof Theme) => {
 	return {
 		color: theme.dialog.dialogTextColor,
 		fontSize: 'var(--epods--font-size-p)',
@@ -13,7 +13,7 @@ export const dialogRootStyles = (theme: any) => {
 	};
 };
 
-export const dialogDialogStyles = (props: IDummyProps, theme: any) => {
+export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 	return {
 		position: 'relative',
 		boxShadow: '0px 16px 32px rgba(69, 90, 100, 0.3)',
