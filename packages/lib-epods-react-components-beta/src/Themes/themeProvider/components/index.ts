@@ -20,3 +20,4 @@ export * from './feedback';
 export * from './checkbox';
 export * from './toggle';
 export * from './panel';
+export * from './dialog';
