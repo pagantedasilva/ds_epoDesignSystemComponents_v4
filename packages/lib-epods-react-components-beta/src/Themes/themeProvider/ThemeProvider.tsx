@@ -427,4 +427,7 @@ export const Theme: any = {
 	panel: {
 		...components.CustomPanel,
 	},
+	popover: {
+		...components.CustomPopover,
+	},
 };
