@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
-import { StatefulPopover } from '../index';
+import { StatefulPopover, StatlessPopover } from '../index';
 import { StatefulPopoverProps } from 'baseui/popover';
-import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT, TRIGGER_TYPE } from '../types';
+import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT, TRIGGER_TYPE } from '../typesStateful';
 
 interface IPopover extends StatefulPopoverProps {
 	/**
@@ -68,32 +68,36 @@ interface IPopover extends StatefulPopoverProps {
 	/**
 	 * The content of the popover.
 	 */
-	content?: React.ReactNode | ((args: {close: () => void}) => React.ReactNode);
+	content?: React.ReactNode | ((args: { close: () => void }) => React.ReactNode);
 	/**
-	 * 
+	 * The DS component of the popover.
+	 */
+	component?: React.ReactNode | ((args: { close: () => void }) => React.ReactNode);
+	/**
+	 *
 	 */
 	dismissOnClickOutside?: boolean;
 	/**
-	 * 
+	 *
 	 */
 	dismissOnEsc?: boolean;
 	/**
-	 * 
+	 *
 	 */
 	initialState?: State;
 	/**
-	 * 
+	 *
 	 */
 	onClose?: () => any;
 	/**
-	 * 
+	 *
 	 */
 	onOpen?: () => any;
 	/**
-	 * 
+	 *
 	 */
 
-	 // TODO: Review, this is what the Documentation says, avove, what the real props are (stateful vs stateless ??)
+	// TODO: Review, this is what the Documentation says, avove, what the real props are (stateful vs stateless ??)
 	// stateReducer?: StateReducer;
 	// /**
 	//  * Called the onBlur event triggers.
@@ -115,8 +119,6 @@ interface IPopover extends StatefulPopoverProps {
 	//  * 	Called when mouseLeave triggers.
 	//  */
 	// onMouseLeave: (e: any) => any;
-	
-
 }
 
 export const PopoverDoc: FC<IPopover> = props => {
