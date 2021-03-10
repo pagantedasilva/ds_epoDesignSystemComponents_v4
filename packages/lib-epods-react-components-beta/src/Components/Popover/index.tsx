@@ -7,4 +7,4 @@ export type PopoverProps = ISmartCustomProps;
 export type PopoverStatelessProps = ISmartProps;
 
 export const StatefulPopover = StatefulView;
-export const StatlessPopover = StatelessView;
+export const Popover = StatelessView;
