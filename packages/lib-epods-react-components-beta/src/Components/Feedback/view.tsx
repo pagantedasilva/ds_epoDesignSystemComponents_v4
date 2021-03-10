@@ -40,16 +40,20 @@ export const View = (props: EpoType) => {
 
 	const { allowed, displayMode, denied } = props;
 
-	const automaticTitle = props.kind === 'info' ? 'Information:'
-		: props.kind === 'negative' ? 'Error:'
-		: props.kind === 'positive' ? 'Success:'
-		: props.kind === 'warning' ? 'Warning:'
-		: ' '
+	const automaticTitle =
+		props.kind === 'info'
+			? 'Information:'
+			: props.kind === 'negative'
+			? 'Error:'
+			: props.kind === 'positive'
+			? 'Success:'
+			: props.kind === 'warning'
+			? 'Warning:'
+			: ' ';
 
 	const title = props.title || automaticTitle;
 
-	const contentLength =
-		(title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
+	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
 	let textToShow = props.text;
 	if (contentLength > 150) {
@@ -59,19 +63,14 @@ export const View = (props: EpoType) => {
 	return (
 		<span style={{ display: 'inline-block', maxWidth: '100%' }}>
 			<div className={props.className}>
-				<Toast
-					{...props}
-					overrides={overrides(props) as any}
-				>
+				<Toast {...props} overrides={overrides(props) as any}>
 					<div className={css(snackbarBodyStyle)}>
 						<div className={css(snackbarIconStyle)}>
 							<MIcon icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
 							<div className={css(fluidBodyStyle)}>
-								<span className={css(snackbarTitleStyle)}>
-									{title}
-								</span>
+								<span className={css(snackbarTitleStyle)}>{title}</span>
 								{textToShow}
 							</div>
 						</div>
@@ -81,12 +80,7 @@ export const View = (props: EpoType) => {
 								!props.link.action &&
 								(props.displayMode === 2 && props.allowed === false ? null : (
 									<div className={css(snackbarLinkStyle)}>
-										<Link
-											url={props.link.url}
-											allowed={allowed}
-											displayMode={displayMode}
-											denied={denied}
-										>
+										<Link href={props.link.url} disabled={!allowed}>
 											{props.link.text}
 										</Link>
 									</div>
@@ -95,12 +89,7 @@ export const View = (props: EpoType) => {
 								props.link.action &&
 								(props.displayMode === 2 && props.allowed === false ? null : (
 									<div className={css(snackbarLinkStyle)}>
-										<Link
-											onClick={props.link.action}
-											allowed={allowed}
-											displayMode={displayMode}
-											denied={denied}
-										>
+										<Link onClick={props.link.action} disabled={!allowed}>
 											{props.link.text}
 										</Link>
 									</div>

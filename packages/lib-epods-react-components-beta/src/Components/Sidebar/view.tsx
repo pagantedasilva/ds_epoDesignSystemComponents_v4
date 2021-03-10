@@ -74,11 +74,9 @@ export const View = (props: EpoType) => {
 									htmlFor="sideBar"
 									collapsed={collapsed}
 									iconBefore={item.icon}
-									label={!collapsed ? '' : item.label}
-									url={item.url}
+									href={item.url}
 									onClick={item.action}
-									allowed={!(item.allowed === false)}
-									displayMode={item.displayMode}
+									disabled={item.allowed === false}
 									iconColor={
 										hoverItem.status && hoverItem.item === item.name
 											? 'var(--epods--color-background-btn-outline-hover)'
@@ -89,7 +87,9 @@ export const View = (props: EpoType) => {
 											? { content: item.tooltip, position: 'right' }
 											: undefined
 									} */
-								/>
+								>
+									{!collapsed ? '' : item.label}
+								</Link>
 							</Item>
 						))}
 						<hr style={separator} />
@@ -108,11 +108,9 @@ export const View = (props: EpoType) => {
 							htmlFor="sideBar"
 							collapsed={collapsed}
 							iconBefore={item.icon}
-							label={!collapsed ? '' : item.label}
-							url={item.url}
+							href={item.url}
 							onClick={item.action}
-							allowed={!(item.allowed === false)}
-							displayMode={item.displayMode}
+							disabled={item.allowed === false}
 							iconColor={
 								hoverItem.status && hoverItem.item == item.name
 									? 'var(--epods--color-background-btn-outline-hover)'
@@ -123,7 +121,9 @@ export const View = (props: EpoType) => {
 									? { content: item.tooltip, position: 'right' }
 									: undefined
 							} */
-						/>
+						>
+							{!collapsed ? '' : item.label}
+						</Link>
 					</Item>
 				),
 			)
@@ -162,13 +162,14 @@ export const View = (props: EpoType) => {
 								htmlFor="sideBar"
 								collapsed={collapsed}
 								iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
-								label={!collapsed ? '' : 'Collapse'}
 								iconColor={
 									hoverCollapsed
 										? 'var(--epods--color-background-btn-outline-hover)'
 										: 'var(--epods--color-brand-blue)'
 								}
-							/>
+							>
+								{!collapsed ? '' : 'Collapse'}
+							</Link>
 						</Item>
 					</div>
 				)}

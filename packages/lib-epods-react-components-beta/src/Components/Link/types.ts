@@ -19,10 +19,12 @@ export interface ISharedOwnProps {
 	children?: React.ReactNode;
 	htmlFor?: string;
 	navLink?: INavLink;
+	bold?: boolean; // TODO
+	iconColor?: string; // TODO
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
-type ISharedProps = ISharedOwnProps & React.ComponentProps<'a'>;
+type ISharedProps = ISharedOwnProps & React.ComponentPropsWithRef<'a'>;
 
 /**
  * ---------------------------------

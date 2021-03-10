@@ -85,7 +85,7 @@ export interface ISharedOwnProps {
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps & ButtonHTMLAttributes; //ISharedExternalProps
+type ISharedProps = ISharedOwnProps & BaseCustomProps & React.ComponentPropsWithRef<'button'>; //ISharedExternalProps
 
 /**
  * ---------------------------------

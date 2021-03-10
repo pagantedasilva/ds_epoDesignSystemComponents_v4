@@ -33,33 +33,25 @@ export const View: React.FC<IDummyProps> = (props: IDummyProps) => {
 	}, [props.collapse, props.items]);
 
 	return (
-		<BreadcrumbsBW
-			overrides={overrides(props)}
-			{...props}
-		>
+		<BreadcrumbsBW overrides={overrides(props)} {...props}>
 			{props.children}
 			{newItems &&
 				newItems.map((item: any, index: number) => {
 					if (item.ellipsis) {
-						return <Link onClick={onclickCollapse} label="..." />;
+						return <Link onClick={onclickCollapse}>...</Link>;
 					}
 					if (item.home) {
 						return (
-							<Link
-								removeUnderline
-								displayMode={item.displayMode}
-								key={index}
-								url={item.home}
-							><MIcon icon="home" style={{ fontSize: '18px', verticalAlign: 'sub' }} /></Link>
+							<Link key={index} href={item.home}>
+								<MIcon icon="home" style={{ fontSize: '18px', verticalAlign: 'sub' }} />
+							</Link>
 						);
 					}
 					if (newItems && index == newItems.length - 1) {
 						//last item
 						return <span key={index}>{item.label}</span>;
 					}
-					return (
-						<Link displayMode={item.displayMode} key={index} {...item} />
-					)
+					return <Link displayMode={item.displayMode} key={index} {...item} />;
 				})}
 		</BreadcrumbsBW>
 	);
