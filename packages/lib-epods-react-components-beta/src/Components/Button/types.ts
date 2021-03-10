@@ -1,55 +1,5 @@
-import { StandardEngine } from 'styletron-react';
 import { ButtonProps } from 'baseui/button';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
-import { ReactNode } from 'react';
-
-// \node_modules\@types\react\index.d.ts
-interface ButtonHTMLAttributes {
-	/**
-	 * It sets the autoFocus attribute.
-	 */
-	autoFocus?: boolean;
-	/**
-	 * It sets the disabled attribute.
-	 */
-	disabled?: boolean;
-	/**
-	 * It sets the form attribute.
-	 */
-	form?: string;
-	/**
-	 * It sets the formAction attribute.
-	 */
-	formAction?: string;
-	/**
-	 * It sets the formEncType attribute.
-	 */
-	formEncType?: string;
-	/**
-	 * It sets the formMethod attribute.
-	 */
-	formMethod?: string;
-	/**
-	 * It sets the formNoValidate attribute.
-	 */
-	formNoValidate?: boolean;
-	/**
-	 * It sets the formTarget attribute.
-	 */
-	formTarget?: string;
-	/**
-	 * It sets the name attribute.
-	 */
-	name?: string;
-	/**
-	 * It sets the type attribute.
-	 */
-	type?: 'submit' | 'reset' | 'button';
-	/**
-	 * It sets the value attribute.
-	 */
-	value?: string | ReadonlyArray<string> | number;
-}
 
 export const SIZE = {
 	default: 'default',
