@@ -22,13 +22,12 @@ export interface ISharedOwnProps {
 	items?: IItems[];
 	collapse?: boolean;
 	// collapseItems?: number; // TODO: implement in the future
-	children?: ReactNode
+	children?: ReactNode;
 }
 
 type ISharedExternalProps = BreadcrumbsProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
-
 
 /**
  * ---------------------------------
@@ -43,12 +42,11 @@ export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
 }
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 
 export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
-
 
 /**
  * ---------------------------------
@@ -63,7 +61,6 @@ export interface IDummyOwnProps {
 	theme?: string;
 	fit?: 'full-height' | 'full-width';
 }
-
 
 /**
  * ---------------------------------

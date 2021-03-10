@@ -430,4 +430,7 @@ export const Theme: any = {
 	popover: {
 		...components.CustomPopover,
 	},
+	dialog: {
+		...components.CustomDialog,
+	},
 };

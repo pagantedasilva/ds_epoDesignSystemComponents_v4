@@ -27,16 +27,20 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 };
 
 export const MIcon = (props: any) => {
-	const {size, color, icon, className, ...rest} = props;
-	return (<i className={props.className + " material-icons"} 
-		style={{
-			...{
-				fontSize: size,
-				color: color
-			},
-			...props.style
-		}}
-		{...rest}>
+	const { size, color, icon, className, ...rest } = props;
+	return (
+		<i
+			className={props.className + ' material-icons'}
+			style={{
+				...{
+					fontSize: size,
+					color: color,
+				},
+				...props.style,
+			}}
+			{...rest}
+		>
 			{props.icon}
-	</i>)
-}
+		</i>
+	);
+};

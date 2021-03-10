@@ -2,7 +2,6 @@ import { DrawerProps } from 'baseui/drawer';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -44,7 +43,7 @@ interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props

@@ -1,20 +1,53 @@
 import { StandardEngine } from 'styletron-react';
 import { ButtonProps } from 'baseui/button';
-import { baseCustomProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ReactNode } from 'react';
 
 // \node_modules\@types\react\index.d.ts
 interface ButtonHTMLAttributes {
+	/**
+	 * It sets the autoFocus attribute.
+	 */
 	autoFocus?: boolean;
+	/**
+	 * It sets the disabled attribute.
+	 */
 	disabled?: boolean;
+	/**
+	 * It sets the form attribute.
+	 */
 	form?: string;
+	/**
+	 * It sets the formAction attribute.
+	 */
 	formAction?: string;
+	/**
+	 * It sets the formEncType attribute.
+	 */
 	formEncType?: string;
+	/**
+	 * It sets the formMethod attribute.
+	 */
 	formMethod?: string;
+	/**
+	 * It sets the formNoValidate attribute.
+	 */
 	formNoValidate?: boolean;
+	/**
+	 * It sets the formTarget attribute.
+	 */
 	formTarget?: string;
+	/**
+	 * It sets the name attribute.
+	 */
 	name?: string;
+	/**
+	 * It sets the type attribute.
+	 */
 	type?: 'submit' | 'reset' | 'button';
+	/**
+	 * It sets the value attribute.
+	 */
 	value?: string | ReadonlyArray<string> | number;
 }
 
@@ -26,66 +59,67 @@ export const SIZE = {
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	theme?:  'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
-	ariaLabel?: string;
-	isLoading?: boolean;
-	isSelected?: boolean;
-	disabled?: boolean;
+	/**
+	 * It defines the hierarchy/theme of the button.
+	 */
+	theme?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
+	/**
+	 * Button text.
+	 */
 	text?: string;
+	/**
+	 * An icon rendered at the start of the button.
+	 */
 	iconBefore?: string;
+	/**
+	 * An icon rendered at the end of the button.
+	 */
 	iconAfter?: string;
-	noMargin?: boolean;
-	noPadding?: boolean;
-	name?: string;
-	href?: string;
-	target?: string;
-	children?: React.ReactNode;
-	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => any;
-	size?: 'compact' | 'default' | 'large';
-	type?: 'submit' | 'reset' | 'button';
+	/**
+	 * It defines the shape of the button.
+	 */
 	shape?: 'default' | 'pill' | 'round' | 'square' | 'last' | 'first';
-	for?: 'buttongroups';
-	navigationStyle?: boolean;
-	role?: string;
-	className?: string;
-	tabIndex?: string;
-	startEnhancer?: ReactNode;
-	endEnhancer?: ReactNode;
+	//for?: 'buttongroups';
+	//navigationStyle?: boolean;
 }
 
-type ISharedExternalProps = ButtonProps; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
-type ISharedProps =  ISharedOwnProps & baseCustomProps & ButtonHTMLAttributes; //ISharedExternalProps
+type ISharedProps = ISharedOwnProps & BaseCustomProps & ButtonHTMLAttributes; //ISharedExternalProps
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
-export interface ISmartState {}
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	fit?: 'full-height' | 'full-width';
-	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
-	label?: SVGAnimatedString;
-}
+interface IDummyOwnProps {}
 
-// // Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
-	// e.g. onChangeHandler: SelectProps['onChange'];
+	// onChangeHandler: SelectProps['onChange'];
 }
