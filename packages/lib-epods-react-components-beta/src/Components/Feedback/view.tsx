@@ -65,7 +65,14 @@ export const View = (props: EpoType) => {
 				>
 					<div className={css(snackbarBodyStyle)}>
 						<div className={css(snackbarIconStyle)}>
-							<MIcon icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
+							<MIcon
+								icon={kindIcon}
+								color={colorIcon}
+								size={'24px'}
+								// The icon is decorative as the error message
+								// includes the error type
+								aria-hidden="true"
+							></MIcon>
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
 							<div className={css(fluidBodyStyle)}>
