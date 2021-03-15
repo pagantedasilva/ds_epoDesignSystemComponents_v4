@@ -24,10 +24,6 @@ export interface ISharedOwnProps {
 	 * Action button action.
 	 */
 	onAction?: (e?: Event) => void;
-	/**
-	 * Allows to remove the ul container.
-	 */
-	withoutContainer?: boolean;
 }
 
 type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy

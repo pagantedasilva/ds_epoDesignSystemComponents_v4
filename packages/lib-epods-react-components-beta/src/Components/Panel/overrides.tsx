@@ -6,6 +6,8 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';
+import { useUID } from 'react-uid';
+
 
 export const PanelOverrides = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -16,30 +18,40 @@ export const PanelOverrides = (props: IDummyProps) => {
 		};
 	});
 
+	const uniqueIdHeader = `panel-header-${useUID()}`;
+	const uniqueIdContent = `panel-content-${useUID()}`;
+
 	return {
 		PanelContainer: {
 			...PanelContainerStyles(),
 			props: {
 				'data-epo': 'epo-panel',
+				$as: 'div',
 				id: props.id,
 				...HTMLAttrs.dataProps,
 				className: props.className,
 				...getBaseCustomProps(props),
 			},
 		},
+		
 		Header: {
 			...(panelHeaderStyles(props, HTMLAttrs) as object),
 			props: {
 				'data-epo': 'epo-panel',
 				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
+				id: uniqueIdHeader,
+				'aria-controls': uniqueIdContent
 			},
 		},
 		ToggleIcon: {
 			component: () => {
 				return (
 					<StyledIconOverrides>
-						<MIcon icon={!props.status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'} for="button" />
+						<MIcon
+							icon={!props.status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'}
+							aria-hidden='true'
+						/>
 					</StyledIconOverrides>
 				);
 			},
@@ -48,6 +60,8 @@ export const PanelOverrides = (props: IDummyProps) => {
 			...panelContentStyles(),
 			props: {
 				'data-epo': 'epo-panel',
+				id: uniqueIdContent,
+				'aria-labelledby': uniqueIdHeader,
 			},
 		},
 	};

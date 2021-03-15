@@ -21,7 +21,6 @@ export default {
 		onKeyDown: { table: { category: 'Events' } },
 		disabled: { table: { category: 'Control' } },
 		expanded: { table: { category: 'Control' } },
-		withoutContainer: { table: { category: 'Control' } },
 		renderPanelContent: { table: { category: 'Control' } },
 		renderAll: { table: { category: 'Control' } },
 		id: { table: { category: 'Root item properties' } },
