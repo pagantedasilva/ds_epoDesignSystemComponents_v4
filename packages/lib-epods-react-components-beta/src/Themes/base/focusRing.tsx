@@ -6,6 +6,6 @@ export const focusRing: StyleObject = {
 	boxShadow: '0 0 0 2px var(--epods--color-focus) !important',
 	// keep transparent outline so it is visible on Windows High-Contrast Mode.
 	// https://sarahmhigley.com/writing/whcm-quick-tips/
-	outline: '2px solid transparent',
+	outline: '2px solid transparent !important',
   outlineOffset: 0
 };
