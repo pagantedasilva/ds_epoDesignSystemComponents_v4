@@ -42,12 +42,15 @@ export default {
 
 export const Info = ({ header = 'Dialog Header Header Header Header Header Header Header', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(true);
+	const customHeader = ({ ...rest }) => {
+		return <div {...rest}>Custom header component</div>;
+	};
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog
 				{...args}
-				header={header}
+				header={customHeader(args)}
 				isOpen={isOpen}
 				onClose={() => setIsOpen(false)}
 				RootTitle="Dialog of testing"

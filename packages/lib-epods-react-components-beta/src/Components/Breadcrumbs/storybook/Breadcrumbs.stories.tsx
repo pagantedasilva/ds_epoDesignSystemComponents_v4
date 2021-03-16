@@ -4,6 +4,8 @@ import { DocBreadcrumbs as Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
 import '@epo/css-framework-alpha/lib/index.min.css';
 import { Link } from '../../Link';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Theme, useStyletron } from '../../../Themes';
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Navigation/Breadcrumbs',
@@ -52,7 +54,7 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Breadcrumbs {...args}>
-				<Link url="#parent" iconBefore="home"></Link>
+				<Link url="#parent" iconBefore="home" className="icon-small text-brand-light" />
 				<Link url="#parent">Link 1</Link>
 				<Link url="#parent">Link 2</Link>
 				<span>current</span>

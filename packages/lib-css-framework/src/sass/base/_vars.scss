@@ -197,12 +197,18 @@
 	--epods--space-inline-xl: 0 64px 0 0;
 	/***/
 	/* Icon sizes */
+	/* review this old definition */
 	/* ------------------------- */
 	--epods--icon-size-x-small: 16px;
 	--epods--icon-size-small: 20px;
 	--epods--icon-size-medium: 24px;
 	--epods--icon-size-large: 36px;
 	--epods--icon-size-x-large: 48px;
+	/* New definition */
+	--epods--icon-small: 18px;
+	--epods--icon-medium: 24px;
+	--epods--icon-large: 36px;
+	--epods--icon-x-large: 48px;
 	/***/
 	/* Responsive break points*/
 	/* -------------------------*/
@@ -302,7 +308,7 @@
 		--epods--font-size-link: 16px;
 		--epods--font-size-toggle: calc(var(--epods--font-size-base-toggle) * var(--conversion-ratio));
 		--epods--font-size-pre: 13px;
-		
+
 		/***/
 		/* Line height Typography */
 		/* ------------------------- */
@@ -315,7 +321,6 @@
 		--epods--line-height-p: 24px;
 		--epods--line-height-link: 24px;
 		--epods--line-height-pre: 24px;
-
 	}
 
 	// smartphone-sm variables
@@ -410,7 +415,7 @@
 		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
 		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
 		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
-}
+	}
 
 	// tablet-lg variables
 	@media screen and (min-width: $tablet-landscape-lg-min) and (orientation: landscape) {
@@ -457,7 +462,7 @@
 		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
 		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
 		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
-}
+	}
 
 	// laptop variables
 	@media screen and (min-width: $epo-laptop-small-xl-min) {
@@ -504,7 +509,7 @@
 		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
 		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
 		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
-}
+	}
 
 	// laptop-xl2 variables
 	@media screen and (min-width: $epo-laptop-xl2-min) {

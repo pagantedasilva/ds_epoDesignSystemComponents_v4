@@ -2,7 +2,6 @@ import { styled } from 'baseui';
 import { StyleObject } from 'styletron-standard';
 import { IDummyProps } from './types';
 
-
 const labelLinkSidebar = () => {
 	return {
 		whiteSpace: 'nowrap' as 'nowrap',
@@ -25,30 +24,28 @@ export const LinkLabelContructor = ({ htmlFor, collapsed }: IDummyProps) => {
 	};
 };
 
-
 /**
- * 
+ *
  * ICON STYLES
  */
 export const iconStyles = ({ iconBefore, iconAfter }: IDummyProps) => {
 	return {
-		fontSize: 'var(--epods--link-icon-size)',
+		fontSize: 'var(--epods--icon-small)',
 		lineHeight: 'var(--epods--line-height-p)',
-		verticalAlign: 'top'
+		verticalAlign: 'top',
 	};
 };
 
 export const iconBeforeStyles = (props: IDummyProps) => {
-	return { marginRight: props.label || props.children ? 'var(--epods--link-icon-margin)' : '0' }
-}
+	return { marginRight: props.label || props.children ? 'var(--epods--link-icon-margin)' : '0' };
+};
 
 export const iconAfterStyles = (props: IDummyProps) => {
-	return { marginLeft: props.label || props.children ? 'var(--epods--link-icon-margin)' : '0' }
-}
-
+	return { marginLeft: props.label || props.children ? 'var(--epods--link-icon-margin)' : '0' };
+};
 
 /**
- * 
+ *
  * GLOBAL STYLES
  */
 export const LinkLabel = styled<any, 'span', any>('span', ({ disabled, collapsed, isSidebar, $theme }) => {
@@ -75,7 +72,7 @@ export const LinkLabel = styled<any, 'span', any>('span', ({ disabled, collapsed
 		':visited': {
 			color: disabled ? '#90CAF9' : '#7E57C2', // deep purple 400
 		},
-		...isSidebar ? linkSideBarStyle(collapsed) : {}
+		...(isSidebar ? linkSideBarStyle(collapsed) : {}),
 	} as StyleObject;
 });
 
