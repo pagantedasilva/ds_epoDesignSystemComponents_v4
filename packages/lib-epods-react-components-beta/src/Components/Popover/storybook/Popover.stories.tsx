@@ -22,7 +22,7 @@ export default {
 
 export const Default = (args: PopoverProps) => {
 	return (
-		<p>
+		<p style={{ textAlign: 'center' }}>
 			<Popover content="Popovers display short messages." {...args}>
 				Popover stateful example in texts
 			</Popover>
@@ -32,8 +32,8 @@ export const Default = (args: PopoverProps) => {
 
 export const Left = (args: PopoverProps) => {
 	return (
-		<div style={{ marginLeft: '250px' }}>
-			<p>
+		<div style={{ width: '100%' }}>
+			<p style={{ textAlign: 'center' }}>
 				<Popover content="Popovers display short messages." placement="left" {...args}>
 					Popover stateful example in texts
 				</Popover>
@@ -44,8 +44,8 @@ export const Left = (args: PopoverProps) => {
 
 export const Right = (args: PopoverProps) => {
 	return (
-		<div style={{ marginRight: '50px' }}>
-			<p>
+		<div style={{ width: '100%' }}>
+			<p style={{ textAlign: 'center' }}>
 				<Popover content="Popovers display short messages." placement="right" {...args}>
 					Popover stateful example in texts
 				</Popover>
@@ -57,7 +57,7 @@ export const Right = (args: PopoverProps) => {
 export const Top = (args: PopoverProps) => {
 	return (
 		<div style={{ marginTop: '50px' }}>
-			<p>
+			<p style={{ textAlign: 'center' }}>
 				<Popover content="Popovers display short messages." placement="top" {...args}>
 					Popover stateful example in texts
 				</Popover>
@@ -68,7 +68,7 @@ export const Top = (args: PopoverProps) => {
 
 export const Bottom = (args: PopoverProps) => {
 	return (
-		<p>
+		<p style={{ textAlign: 'center' }}>
 			<Popover content="Popovers display short messages." placement="bottom" {...args}>
 				Popover stateful example in texts
 			</Popover>
@@ -78,7 +78,7 @@ export const Bottom = (args: PopoverProps) => {
 
 export const PopoverButton = (args: PopoverProps) => {
 	return (
-		<Popover content="Popovers display short messages." placement="right" {...args}>
+		<Popover content="Popovers display short messages." placement="right" triggerType="hover" {...args}>
 			<span>
 				<Button theme="primary">Hover here</Button>
 			</span>
@@ -88,10 +88,24 @@ export const PopoverButton = (args: PopoverProps) => {
 
 export const PopoverLink = (args: PopoverProps) => {
 	return (
-		<Popover content="Popovers display short messages." {...args}>
+		<Popover content="Popovers display short messages." triggerType="hover" {...args}>
 			<span>
-				<Link url="#" label="Link text" allowed target="_blank" />
+				<Link label="Link text" allowed />
 			</span>
 		</Popover>
+	);
+};
+
+export const CustomPopoverWithButton = (args: PopoverProps) => {
+	return (
+		<p>
+			<Popover
+				content="Popover display short messages."
+				DSComponent={<Button theme="primary">Click me</Button>}
+				{...args}
+			>
+				Popover stateful example in texts
+			</Popover>
+		</p>
 	);
 };

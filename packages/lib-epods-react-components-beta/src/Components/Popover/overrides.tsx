@@ -1,16 +1,31 @@
-export const PopoverOverrides = (props: any) => {
+import { popoverBaseStyle, popoverArrow } from './styles';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { PopoverProps } from './';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+
+export const overrides = (props: PopoverProps) => {
+	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Inner: {
-			style: () => {
+			props: {
+				'data-epo': 'epo-popover',
+				className: props.className,
+				...HTMLAttrs.dataProps,
+				...HTMLAttrs.ariaProps,
+				...getBaseCustomProps(props),
+				id: props.id,
+			},
+			style: ({ $theme }: any) => {
 				return {
-					backgroundColor: props.theme == 'tooltip' ? 'var(--epods--color-tag-default)' : 'white',
+					...popoverBaseStyle($theme),
 				};
 			},
 		},
-		Body: {
-			style: () => {
+		Body: {},
+		Arrow: {
+			style: ({ $theme }: any) => {
 				return {
-					zIndex: 99,
+					...popoverArrow($theme),
 				};
 			},
 		},
