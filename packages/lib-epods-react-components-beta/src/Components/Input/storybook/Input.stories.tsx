@@ -142,27 +142,27 @@ export const Number = (args: IPropTypes) => {
         <div className="d-flex flex-wrap">
             <div className="w-6-24 pr-m">
                 <FormControl label={'label'} caption={() => 'caption'}>
-                    <Input {...args} placeholder="Placeholder" aria-label="Real label" type="number" />
+                    <Input {...args} placeholder="Placeholder" aria-label="Real label" type="number" inputMode="numeric"/>
                 </FormControl>
             </div>
             <div className="w-6-24 pr-m">
                 <FormControl label={'label'} caption={() => 'caption'} disabled>
-                    <Input {...args} placeholder="Placeholder" aria-label="Real label" type="number" />
+                    <Input {...args} placeholder="Placeholder" aria-label="Real label" type="number" inputMode="numeric"/>
                 </FormControl>
             </div>
             <div className="w-6-24 pr-m">
                 <FormControl label={'label'} caption={() => 'caption'}>
-                    <Input {...args} placeholder="Placeholder" aria-label="Real label" readonly type="number" />
+                    <Input {...args} placeholder="Placeholder" aria-label="Real label" readonly type="number" inputMode="numeric"/>
                 </FormControl>
             </div>
             <div className="w-6-24 pr-m">
                 <FormControl label={'label'} caption={() => 'caption'} error>
-                    <Input {...args} type="number" placeholder="Placeholder" aria-label="Real label" />
+                    <Input {...args} type="number" placeholder="Placeholder" aria-label="Real label" inputMode="numeric"/>
                 </FormControl>
             </div>
             <div className="w-6-24 pr-m">
                 <FormControl label={'label'} caption={() => 'caption'} positive>
-                    <Input {...args} type="number"  placeholder="Placeholder" aria-label="Real label" />
+                    <Input {...args} type="number"  placeholder="Placeholder" aria-label="Real label" inputMode="numeric" />
                 </FormControl>
             </div>
         </div>
