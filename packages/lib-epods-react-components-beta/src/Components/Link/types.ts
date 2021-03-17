@@ -12,66 +12,56 @@ export interface INavLink {
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	label?: string;
+	collapsed?: boolean;
+	disabled?: boolean;
 	iconBefore?: string;
 	iconAfter?: string;
-	url?: string;
 	children?: React.ReactNode;
-	tooltip?: object;
-	onClick?: (e: Event, children?: ReactNode) => void;
-	id?: string;
-	name?: string;
 	htmlFor?: string;
-	collapsed?: boolean;
 	navLink?: INavLink;
-	key?: number;
-	tabIndex?: number;
-	title?: string;
-	className?: string;
-	tabindex?: string;
-
-	//TODO: this property is not defined as a variant, remove?
-	bold?: boolean;
-
-	//TODO: we are using these properties? are not working...
-	removeUnderline?: boolean;
-
-	//REVIEW: type for var colors
-	iconColor?: string;
-	target?: string;
-	disabled?: boolean;
+	bold?: boolean; // TODO
+	iconColor?: string; // TODO
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
+type ISharedProps = ISharedOwnProps & React.ComponentPropsWithRef<'a'>;
 
-// type ISharedProps = ISharedOwnProps & ISharedExternalProps;
-type ISharedProps = ISharedOwnProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISharedProps & ISharedExternalProps; //ISmartOwnProps &
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
+
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
 
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// Smart state to be passed to dummy through its props
+// exported because of STORYBOOK
+export interface ISmartOwnStateToDummyProps {}
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
-
+// exported because of STORYBOOK
 export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
+	isSidebar?: boolean;
 }
 
-// // Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

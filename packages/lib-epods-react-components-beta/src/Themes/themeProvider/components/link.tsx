@@ -1,17 +1,15 @@
-import { ThemeColors } from '../theme-colors';
-
 export const Link = {
-	linkText: ThemeColors.primary,
-	linkVisited: 'var(--epods--color-deeppurple-400)',
-	linkHover: 'var(--epods--color-blue-800)',
-	linkActive: 'var(--epods--color-blue-900)',
+	linkText: 'var(--epods--link-text)',
+	linkVisited: 'var(--epods--link-visited)',
+	linkHover: 'var(--epods--link-hover)',
+	linkActive: 'var(--epods--link-active)',
 };
 
-/* TODO: review this custom variables when theme definition ready
- * Define here only the custom variables which change between themes
- */
 export const CustomLink = {
-	linkTextSize: 'var(--epods--link-text-size)',
-	linkTextHeight: 'var(--epods--link-text-height)',
-	linkDisabled: 'var(--epods--color-link-text-disabled)',
+	linkTextFamily: 'var(--epods--font-secondary)',
+	linkTextSize: 'var(--epods--font-size-p)',
+	linkTextHeight: 'var(--epods--line-height-p)',
+	linkDisabled: 'var(--epods--link-disabled)',
+	iconMargin: 'var(--epods--link-icon-margin)',
+	iconSize: 'var(--epods--link-icon-size)',
 };
