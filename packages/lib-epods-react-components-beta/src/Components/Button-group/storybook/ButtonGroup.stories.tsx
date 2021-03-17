@@ -5,10 +5,23 @@ import { Button } from '../../Button';
 import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Basics/ButtonGroup',
 	component: ButtonGroup,
+	argTypes: {
+		theme: { table: { category: 'Theming and layout' } },
+		disabled: { table: { category: 'Theming and layout' } },
+		shape: { table: { category: 'Theming and layout' } },
+		size: { table: { category: 'Theming and layout' } },
+		children: { table: { category: 'Content' } },
+		mode: { table: { category: 'Control' } },
+		selected: { table: { category: 'Control' } },
+		onClick: { table: { category: 'Events' } },
+		...getStorybookBaseTableConfig,
+		id: { table: { category: 'Element attributes' } },
+	},
 	parameters: {
 		docs: {
 			source: {
@@ -36,12 +49,22 @@ const clickControl = (args, selected, index, setSelected) => {
 
 export const Base = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
+	const myRef = React.createRef<any>();
 
 	const onClickHandle = (_event, index) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
-		<ButtonGroup {...args} ariaLabel="buttongroup" className="mr-xs" onClick={onClickHandle} selected={selected}>
+		<ButtonGroup
+			id="id-group"
+			aria-label="asdf"
+			root-ref={myRef}
+			{...args}
+			ariaLabel="buttongroup"
+			className="mr-xs"
+			onClick={onClickHandle}
+			selected={selected}
+		>
 			<Button shape="first">Primary</Button>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>

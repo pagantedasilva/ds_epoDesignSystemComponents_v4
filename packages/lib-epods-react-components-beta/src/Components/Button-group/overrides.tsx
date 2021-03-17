@@ -1,6 +1,8 @@
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { groupStyles } from './styles';
 
 export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr: any) => {
+	const { ariaLabel, ...rest } = props;
 	return {
 		Root: {
 			style: () => {
@@ -9,12 +11,12 @@ export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr
 				};
 			},
 			props: {
-				...dataProps,
-				...dataAria,
+				...getBaseCustomProps(props),
+				...rest,
 				className: `${props.className} buttongroup`,
 				role: props.mode,
 				'data-epo': dataEpoAttr,
-				ariaHidden: !props.children ? true : null,
+				'aria-hidden': !props.children ? true : null,
 			},
 		},
 	};

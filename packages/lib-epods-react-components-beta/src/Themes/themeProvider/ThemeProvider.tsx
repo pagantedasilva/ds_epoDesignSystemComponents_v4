@@ -40,6 +40,7 @@ const overrides = {
 		...components.Checkbox,
 		...components.Toggle,
 		...components.Panel,
+		...components.Breadcrumbs,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -429,5 +430,8 @@ export const Theme: any = {
 	},
 	dialog: {
 		...components.CustomDialog,
+	},
+	breadcrumbs: {
+		...components.CustomBreadcrumbs,
 	},
 };

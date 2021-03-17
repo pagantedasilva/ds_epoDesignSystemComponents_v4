@@ -1,6 +1,6 @@
 import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
-import { Theme } from '../../Themes';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 

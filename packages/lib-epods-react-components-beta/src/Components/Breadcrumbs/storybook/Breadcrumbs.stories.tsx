@@ -6,6 +6,7 @@ import { Link } from '../../Link';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Theme, useStyletron } from '../../../Themes';
 import { MIcon } from '../../Icon';
+import { IItems } from '..';
 
 export default {
 	title: 'Navigation/Breadcrumbs',
@@ -14,9 +15,14 @@ export default {
 	argTypes: {
 		collapse: { table: { category: 'Theming and layout' } },
 		showTrailingSeparator: { table: { category: 'Theming and layout' } },
+		uncollapsedItems: { table: { category: 'Theming and layout' } },
 		items: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
 		...getStorybookBaseTableConfig,
+		id: { table: { category: 'Root item properties' } },
+		ref: { table: { category: 'Root item properties' } },
+		'aria-attr': { table: { category: 'Root item properties' } },
+		ariaLabel: { table: { category: 'Root item properties' } },
 	},
 	parameters: {
 		actions: {
@@ -38,12 +44,12 @@ export const Info = ({ ...args }: IPropTypes) => {
 	const myRef = React.createRef();
 	return (
 		<>
-			<Breadcrumbs RootRef={myRef} {...args}>
-				<Link url="#parent">Home</Link>
-				<Link url="#parent">Services</Link>
-				<Link url="#parent">Platforms</Link>
-				<Link url="#parent">Technologies</Link>
-				<Link url="#parent">Prices</Link>
+			<Breadcrumbs {...args}>
+				<Link href="#parent">Home</Link>
+				<Link href="#parent">Services</Link>
+				<Link href="#parent">Platforms</Link>
+				<Link href="#parent">Technologies</Link>
+				<Link href="#parent">Prices</Link>
 				<span>Current</span>
 			</Breadcrumbs>
 		</>
@@ -54,19 +60,20 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Breadcrumbs {...args}>
-				<Link url="#parent" iconBefore="home" className="icon-small text-brand-light" />
-				<Link url="#parent">Link 1</Link>
-				<Link url="#parent">Link 2</Link>
+				<Link href="#parent" iconBefore="home" className="icon-small text-brand-light" />
+				<Link href="#parent">Link 1</Link>
+				<Link href="#parent">Link 2</Link>
 				<span>current</span>
 			</Breadcrumbs>
 		</>
 	);
 };
 
-const values = [
+const values: IItems[] = [
+	{ home: true, url: '#' },
 	{ label: 'Link 1', url: '#' },
 	{ label: 'Link 2', url: '#' },
-	{ label: 'Link 3', url: '#' },
+	{ icon: 'search', label: 'Link 3', url: '#' },
 	{ label: 'Link 4', url: '#' },
 	{ label: 'Link 5', url: '#' },
 	{ label: 'Link 6', url: '#' },
@@ -80,9 +87,7 @@ const values = [
 export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
 	return (
 		<>
-			<Breadcrumbs items={values} collapse={collapse} {...args}>
-				<Link url="#parent" iconBefore="home"></Link>
-			</Breadcrumbs>
+			<Breadcrumbs items={values} collapse={collapse} {...args} />
 		</>
 	);
 };
@@ -90,9 +95,7 @@ export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }:
 export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Breadcrumbs items={values} {...args}>
-				<Link url="#parent" iconBefore="home"></Link>
-			</Breadcrumbs>
+			<Breadcrumbs items={values} {...args} />
 		</>
 	);
 };

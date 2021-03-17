@@ -1,31 +1,47 @@
-export const BreadcrumbsStylesListItems = {
-	fontSize: 'var(--epods--font-size-p)',
-	color: '#3a5362', // TODO: Review this color
-	lineHeight: 'var(--epods--line-height-h3)',
-	display: 'flex',
-	alignItems: 'center',
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { marginSize } from '../../Utilities/utils/Theming';
+
+export const BreadcrumbsStylesListItems = (theme: typeof Theme) => {
+	return {
+		fontSize: theme.breadcrumbs.baseFontSize,
+		color: theme.colors.breadcrumbsText,
+		lineHeight: theme.breadcrumbs.baseFontHeight,
+		display: 'flex',
+		alignItems: 'center',
+	};
 };
 
-export const BreadcrumbsStylesList = {
-	display: 'flex',
-	alignItems: 'baseline'
+export const BreadcrumbsStylesList = (theme: typeof Theme) => {
+	return {
+		display: 'flex',
+		alignItems: 'baseline',
+	};
 };
 
-export const breadcrumbsBaseStyle = {
-	marginTop: '0',
-	marginLeft: '0',
-	marginRight: '0',
-	marginBottom: '0',
-	display: 'flex',
-	fontFamily: 'var(--epods--font-secondary)',
-	border: 'none',
-	listStyleType: 'none',
-	lineHeight: 'var(--epods--line-height-h3)',
-	alignItems: 'last baseline',
+export const breadcrumbsBaseStyle = (theme: typeof Theme) => {
+	return {
+		...marginSize('0', '0', '0', '0'),
+		display: 'flex',
+		fontFamily: theme.breadcrumbs.baseFont,
+		border: 'none',
+		listStyleType: 'none',
+		lineHeight: theme.breadcrumbs.baseFontHeight,
+		alignItems: 'last baseline',
+		color: theme.colors.breadcrumbsText,
+	};
 };
 
-export const breadcrumbsSeparatorStyle = {
-	color: '#37474F', // blue grey 800
-	marginLeft: 'var(--epods--space-inset-xs)',
-	marginRight: 'var(--epods--space-inset-xs)',
+export const breadcrumbsSeparatorStyle = (theme: typeof Theme) => {
+	return {
+		color: theme.breadcrumbs.separatorColor,
+		marginLeft: theme.breadcrumbs.separatorMargin,
+		marginRight: theme.breadcrumbs.separatorMargin,
+	};
+};
+
+export const breadcrumbsHomeIconStyle = (theme: typeof Theme) => {
+	return {
+		fontSize: '18px',
+		color: theme.colors.blueGrey500 + ' !important',
+	};
 };

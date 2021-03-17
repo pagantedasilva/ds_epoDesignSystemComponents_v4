@@ -36,35 +36,35 @@ export default {
 };
 
 export const Info = ({
-	text = 'User communication coming from the system or from another user, i.e: inbox message',
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
 	externalLink = { text: 'External action', action: () => alert('click') },
 	link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
 	...args
 }: IPropTypes) => <Notification {...args} text={text} externalLink={externalLink} link={link} />;
 
 export const Success = ({
-	text = 'User communication coming from the system or from another user, i.e: inbox message',
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
 	externalLink = { text: 'External action', action: () => alert('click') },
 	link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
 	...args
 }: IPropTypes) => <Notification {...args} theme="positive" text={text} externalLink={externalLink} link={link} />;
 
 export const Warning = ({
-	text = 'User communication coming from the system or from another user, i.e: inbox message',
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
 	externalLink = { text: 'External action', action: () => alert('click') },
 	link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
 	...args
 }: IPropTypes) => <Notification {...args} theme="warning" text={text} externalLink={externalLink} link={link} />;
 
 export const Error = ({
-	text = 'User communication coming from the system or from another user, i.e: inbox message',
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
 	externalLink = { text: 'External action', action: () => alert('click') },
 	link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
 	...args
 }: IPropTypes) => <Notification {...args} theme="negative" text={text} externalLink={externalLink} link={link} />;
 
 export const Neutral = ({
-	text = 'User communication coming from the system or from another user, i.e: inbox message',
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
 	externalLink = { text: 'External action', action: () => alert('click') },
 	link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
 	...args
@@ -78,7 +78,7 @@ export const MaxLength = ({
 }: IPropTypes) => <Notification {...args} text={text} externalLink={externalLink} link={link} />;
 
 export const Autohide = ({
-	text = 'User communication coming from the system or from another user, i.e: inbox message',
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
 	externalLink = { text: 'External action', action: () => alert('click') },
 	link = { text: 'Link action', url: 'https://en.wikipedia.org/wiki/Hyperlink' },
 	...args
@@ -114,7 +114,7 @@ export const Autohide = ({
 );
 
 export const noActions = ({
-	text = 'User communication coming from the system or from another user, i.e: inbox message',
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
 	externalLink,
 	link,
 	...args
