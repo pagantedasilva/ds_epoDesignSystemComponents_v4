@@ -1,3 +1,4 @@
+import { focusRing } from "../../Themes/base/focusRing";
 import { borderRadius, borderWidth } from "../../Utilities/utils/Theming";
 
 export const sliderBaseStyle = {
@@ -18,6 +19,7 @@ export const sliderThumbStyle = {
 	boxShadow: '0 0 5px -1px var(--epods--color-slider-box-shadow)',
 	backgroundColor: 'var(--epods--color-white)',
 	zIndex: '0 !important',
+	':focus': focusRing,
 };
 export const sliderThumbValueStyle = {
 	position: 'absolute' as 'absolute',
@@ -30,6 +32,7 @@ export const sliderThumbStyleD = {
 	boxShadow: '0 0 5px -1px var(--epods--color-slider-box-shadow)',
 	zIndex: '0 !important',
 	backgroundColor: 'var(--epods--color-white)',
+	':focus': focusRing,
 };
 export const sliderThumbInnerStyle = {
 	width: '2px',
@@ -49,4 +52,5 @@ export const sliderThumbCircle = {
 	fontSize: 'var(--epods--font-size-p)',
 	boxShadow: '0 0 5px -1px var(--epods--color-slider-box-shadow)',
 	zIndex: '0 !important',
+	':focus': focusRing,
 };

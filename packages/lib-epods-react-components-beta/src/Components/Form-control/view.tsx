@@ -5,9 +5,11 @@ import { LabelRequiredDot, LabelRequiredDotError } from './styles';
 import { overrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { mergeOverrides } from 'baseui';
+import { Overrides } from 'baseui/overrides';
 
 export const View = (props: IDummyProps) => {
-	const { children, label, ...rest } = props;
+	const { children, label, overrides: passedOverrides, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	let finalLabel = label;
 
@@ -38,7 +40,11 @@ export const View = (props: IDummyProps) => {
 				className: props.className,
 			}}
 		>
-			<FormControl {...rest} label={finalLabel || <>&nbsp;</>} overrides={overrides}>
+			<FormControl
+				{...rest}
+				label={finalLabel || <>&nbsp;</>}
+				// @ts-ignore
+				overrides={mergeOverrides(overrides, passedOverrides)}>
 				{children}
 			</FormControl>
 		</div>

@@ -18,11 +18,7 @@ export const overrides = (
 					...buttonSizes(props, props, childrenText),
 					...buttonKinds(newProps, isSelected, props.navigationStyle),
 					...shapes(props),
-					position: 'relative',
-					':focus': {
-						outlineWidth: '0',
-						boxShadow: '0 0 0 2px ' + $theme.colors.focus,
-					},
+					position: 'relative'
 				};
 			},
 			props: {
