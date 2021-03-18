@@ -8,9 +8,10 @@ export default {
 	title: 'Overlays/Notification',
 	component: Notification,
 	argTypes: {
-		kind: { table: { category: 'Theming and layout' } },
+		theme: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
+		title: { table: { category: 'Content' } },
 		text: { table: { category: 'Content' } },
 		externalLink: { table: { category: 'Content' } },
 		link: { table: { category: 'Content' } },
@@ -20,8 +21,9 @@ export default {
 		onFocus: { table: { category: 'Events' }, action: 'onFocus' },
 		onMouseEnter: { table: { category: 'Events' }, action: 'onMouseEnter' },
 		onMouseLeave: { table: { category: 'Events' }, action: 'onMouseLeave' },
+		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
-		key: { table: { category: 'React attributes' } },
+		key: { table: { category: 'React properties' } },
 	},
 	parameters: {
 		docs: {

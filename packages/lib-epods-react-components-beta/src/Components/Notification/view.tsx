@@ -34,12 +34,10 @@ export const View = (props: EpoType) => {
 						{props.externalLink &&
 							(props.displayMode === 2 && props.allowed === false ? null : (
 								<Button
-									className={css(props.link ? notificationExternalLinkStyle as any : undefined)}
+									className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
 									theme="tertiary"
-									onClick={
-										props.externalLink.action ? props.externalLink.action : undefined
-									}
-								// allowed={!(props.allowed === false && props.displayMode === 0)} // TODO: use withPermission HOC
+									onClick={props.externalLink.action ? props.externalLink.action : undefined}
+									disabled={props.allowed === false} // TODO: use withPermission HOC
 								>
 									{props.externalLink.text}
 								</Button>
@@ -47,9 +45,9 @@ export const View = (props: EpoType) => {
 						{props.link &&
 							(props.displayMode === 2 && props.allowed === false ? null : (
 								<Link
-									url={props.link.url ? props.link.url : undefined}
+									href={props.link.url ? props.link.url : undefined}
 									onClick={props.link.action ? props.link.action : undefined}
-									allowed={!(props.allowed === false && props.displayMode === 0)}
+									disabled={props.allowed === false}
 									tabIndex={0}
 								>
 									{props.link.text}

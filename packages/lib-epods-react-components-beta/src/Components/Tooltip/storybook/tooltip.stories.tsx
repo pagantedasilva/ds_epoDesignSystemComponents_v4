@@ -24,7 +24,9 @@ export const Default = (args: TooltipProps) => {
 	return (
 		<p>
 			<Tooltip content="Tooltips display short messages." {...args}>
-				Tooltip stateful example in texts
+				<span>
+					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+				</span>
 			</Tooltip>
 		</p>
 	);
@@ -33,11 +35,11 @@ export const Default = (args: TooltipProps) => {
 export const Left = (args: TooltipProps) => {
 	return (
 		<div style={{ marginLeft: '250px' }}>
-			<p>
-				<Tooltip content="Tooltips display short messages." position="left" {...args}>
-					Tooltip stateful example in texts
-				</Tooltip>
-			</p>
+			<Tooltip content="Tooltips display short messages." position="left" {...args}>
+				<span>
+					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+				</span>
+			</Tooltip>
 		</div>
 	);
 };
@@ -45,11 +47,11 @@ export const Left = (args: TooltipProps) => {
 export const Right = (args: TooltipProps) => {
 	return (
 		<div style={{ marginRight: '50px' }}>
-			<p>
-				<Tooltip content="Tooltips display short messages." position="right" {...args}>
-					Tooltip stateful example in texts
-				</Tooltip>
-			</p>
+			<Tooltip content="Tooltips display short messages." position="right" {...args}>
+				<span>
+					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+				</span>
+			</Tooltip>
 		</div>
 	);
 };
@@ -57,22 +59,22 @@ export const Right = (args: TooltipProps) => {
 export const Top = (args: TooltipProps) => {
 	return (
 		<div style={{ marginTop: '50px' }}>
-			<p>
-				<Tooltip content="Tooltips display short messages." position="top" {...args}>
-					Tooltip stateful example in texts
-				</Tooltip>
-			</p>
+			<Tooltip content="Tooltips display short messages." position="top" {...args}>
+				<span>
+					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+				</span>
+			</Tooltip>
 		</div>
 	);
 };
 
 export const Bottom = (args: TooltipProps) => {
 	return (
-		<p>
-			<Tooltip content="Tooltips display short messages." position="bottom" {...args}>
-				Tooltip stateful example in texts
-			</Tooltip>
-		</p>
+		<Tooltip content="Tooltips display short messages." position="bottom" {...args}>
+			<span>
+				<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+			</span>
+		</Tooltip>
 	);
 };
 

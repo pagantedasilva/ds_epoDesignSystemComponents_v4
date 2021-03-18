@@ -12,29 +12,30 @@ export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		ListItem: {
-			style: () => {
+			style: ({ $theme }: any) => {
 				// if ($itemIndex === 0 || $itemIndex === 1) return {};
-				return { ...BreadcrumbsStylesListItems };
+				return { ...BreadcrumbsStylesListItems($theme) };
 			},
 		},
 		List: {
-			style: () => {
-				return { ...BreadcrumbsStylesList };
+			style: ({ $theme }: any) => {
+				return { ...BreadcrumbsStylesList($theme) };
 			},
 		},
 		Root: {
-			style: breadcrumbsBaseStyle,
+			style: ({ $theme }: any) => {
+				return { ...breadcrumbsBaseStyle($theme) };
+			},
 			props: {
-				id: props.id,
+				...props,
 				...getBaseCustomProps(props),
-				className: props.className,
 				'data-epo': 'epo-breadcrumbs',
-				...HTMLAttrs.dataProps,
-				...HTMLAttrs.ariaProps,
 			},
 		},
 		Separator: {
-			style: breadcrumbsSeparatorStyle,
+			style: ({ $theme }: any) => {
+				return { ...breadcrumbsSeparatorStyle($theme) };
+			},
 		},
 		Icon: {
 			props: {

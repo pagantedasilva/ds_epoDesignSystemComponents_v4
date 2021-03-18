@@ -3,11 +3,10 @@ import { BreadcrumbsProps } from 'baseui/breadcrumbs';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ReactNode } from 'react';
 
-export interface ISmartState {}
-
 export interface IItems {
-	home?: string;
-	label: string;
+	home?: boolean;
+	icon?: string;
+	label?: string;
 	ellipsis?: boolean;
 	url?: string;
 	navLink?: any;
@@ -18,54 +17,57 @@ export interface IItems {
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {
-	items?: IItems[];
-	collapse?: boolean;
-	// collapseItems?: number; // TODO: implement in the future
-	children?: ReactNode;
-}
+export interface ISharedOwnProps {}
 
 type ISharedExternalProps = BreadcrumbsProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps & React.ComponentPropsWithRef<'nav'>;
 
 /**
  * ---------------------------------
  * Smart Component types
- * ----------------------------------
+ * ---------------------------------
  */
 export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {
+	/**
+	 * Items to show when breadcrumbs are collapsed
+	 */
+	uncollapsedItems?: number;
+	/**
+	 * Links to be displayed
+	 */
+	items?: IItems[];
+	/**
+	 * Show collapsed on render
+	 */
+	collapse?: boolean;
 }
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
- * Dummy Component types
- * ----------------------------------
+ *  Dummy Component types
+ * ---------------------------------
  */
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & BaseCustomProps & IHandlers;
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	fit?: 'full-height' | 'full-width';
-}
+interface IDummyOwnProps {}
 
 /**
  * ---------------------------------
  * Types for event handlings
- * ----------------------------------
+ * ---------------------------------
  */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];

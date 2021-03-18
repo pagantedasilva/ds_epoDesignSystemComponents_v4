@@ -53,7 +53,7 @@
 	--epods--color-slider-inner: #ababab;
 	/* Focus color */
 	/* ------------------------- */
-	--epods--color-focus: #00E5FF;
+	--epods--color-focus: #00e5ff;
 	/***/
 	/* ProgressSteps */
 	/* ------------------------- */
@@ -191,6 +191,11 @@
 	--epods--icon-size-medium: 24px;
 	--epods--icon-size-large: 36px;
 	--epods--icon-size-x-large: 48px;
+	/* New definition */
+	--epods--icon-small: 18px;
+	--epods--icon-medium: 24px;
+	--epods--icon-large: 36px;
+	--epods--icon-x-large: 48px;
 
 	/***/
 	/* Image responsive Cards*/
@@ -215,7 +220,6 @@
 	--epods--color-sidebar-selected-border-left: #e8f2fd;
 	--epods--color-sidebar-selected-border-right: #94bdf9;
 	--epods--color-sidebar-hover: #cbd0d6;
-
 
 	// smartphone-xs variables
 	@media screen and (min-width: 0) {
@@ -295,12 +299,10 @@
 
 	// smartphone-sm variables
 	@media screen and (min-width: $smartphone-plus-xs) {
-
 	}
 
 	// tablet-md variables
 	@media screen and (min-width: $tablet-portrait-md) {
-
 	}
 
 	// tablet-lg variables
@@ -313,7 +315,6 @@
 
 	// laptop variables
 	@media screen and (min-width: $epo-laptop-small-xl-min) {
-
 	}
 
 	// laptop-xl2 variables
@@ -467,7 +468,7 @@
 		/* ------------------------- */
 		--epods--sidebar-item-height: 57px;
 		--epods--sidebar-width: 292px;
-		
+
 		/***/
 		/* Link */
 		/* ------------------------- */
@@ -477,11 +478,9 @@
 
 	// ultrawide variables
 	@media screen and (min-width: $ultrawide-4k-xxxl) {
-		
 	}
 
 	// superultrawide variables
 	@media screen and (min-width: $super-ultrawide-5k-xxxl2) {
-
 	}
 }

@@ -14,7 +14,13 @@ export type IItemType = {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
+	/**
+	 * Array of radio button components
+	 */
 	items?: IItemType[];
+	/**
+	 * How to position radio buttons in the group
+	 */
 	align?: 'horizontal' | 'vertical' | undefined;
 	legend?: string;
 }
@@ -22,7 +28,7 @@ export interface ISharedOwnProps {
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = RadioGroupProps;
 
-type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
+type ISharedProps = ISharedOwnProps & BaseCustomFormProps & React.ComponentProps<'div'>;
 
 /**
  * ---------------------------------

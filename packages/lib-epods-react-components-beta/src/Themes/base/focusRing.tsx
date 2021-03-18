@@ -1,4 +1,4 @@
-import { StyleObject } from 'styletron-react';
+import { StyleObject } from "styletron-react";
 
 export const focusRing: StyleObject = {
 	// using boxShadow instead of outline makes "focus-ring" follow
@@ -7,5 +7,5 @@ export const focusRing: StyleObject = {
 	// keep transparent outline so it is visible on Windows High-Contrast Mode.
 	// https://sarahmhigley.com/writing/whcm-quick-tips/
 	outline: '2px solid transparent',
-	outlineOffset: 0,
+  outlineOffset: 0
 };

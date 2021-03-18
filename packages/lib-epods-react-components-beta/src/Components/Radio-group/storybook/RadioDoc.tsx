@@ -4,69 +4,57 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * How to position radio buttons in the group.
-	 */
-	align?: 'horizontal' | 'vertical' | undefined;
-	/**
-	 * Set to be focused (active) on selectedchecked radio.
+	 * Sets the focus in the element when the page loads
 	 */
 	autoFocus?: boolean;
 	/**
-	 * Radios within the RadioGroup.
+	 * Radio buttons within the RadioGroup
 	 */
 	children?: ReactNode;
 	/**
-	 * Disabled all radio group from being changed. To disable some of radios provide disabled flag in each of them.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Renders all radio group in the error state.
+	 * Renders component in error state
 	 */
 	error?: boolean;
 	/**
-	 * String value for the name of RadioGroup, it is used to group buttons. If missed default is random ID string.
+	 * Sets the name attribute. If missing, the default attribute is a random ID string
 	 */
 	name?: string;
 	/**
-	 * Triggered with onBlur event.
+	 * Calls an onBlur event
 	 */
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onChange event.
+	 * Calls an onChange event
 	 */
 	onChange?: React.ChangeEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onFocus event.
+	 * Calls an onFocus event
 	 */
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseEnter event.
+	 * Calls an onMouseEnter event
 	 */
 	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseLeave event.
+	 * Calls an onMouseLeave event
 	 */
 	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Set if the control is required to be checked.
+	 * Renders component in required state
 	 */
 	required?: boolean;
 	/**
-	 * Passed to the input element value attribute.
+	 * Passed to the input element value attribute
 	 */
 	value?: string;
-	/**
-	 * Array of Radio components.
-	 */
-	items?: { label: string; value: string; description?: string; disabled?: boolean }[];
 }
 
-
-
-export const DocRadioGroup: FC<IPropTypes> = (props) => {
-    return (
-        <RadioGroup {...props}/>
-    )
-}
+export const DocRadioGroup: FC<IPropTypes> = props => {
+	return <RadioGroup {...props} />;
+};
 
 export default React.memo(RadioGroup);

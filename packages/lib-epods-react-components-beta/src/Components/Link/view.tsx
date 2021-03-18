@@ -1,45 +1,34 @@
 import React from 'react';
-import { LinkLabel, iconStyles, iconBeforeStyles, iconAfterStyles } from './styles';
-import { StyledLink } from 'baseui/link';
-import { useStyletron } from 'baseui';
+import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink } from './styles';
 import { IDummyProps } from './types';
 import { MIcon } from '../Icon';
+import { useStyletron } from '../../Themes';
 
-// TODO: 
+// TODO:
 /* props.navLink ? (
 	// TODO: recover conditional router, check dependencies, do we want add react-router as a peer-dependency for the developers?
 	// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
 */
 
 export const View = (props: IDummyProps) => {
-	const { collapsed, htmlFor, iconAfter, iconBefore, ...rest } = props;
+	const { collapsed, htmlFor, iconAfter, iconBefore, tabIndex = 0, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 
 	return (
-		<StyledLink
-			style={{ textDecoration: 'none' }}
-			key={props.key || 1}
-			href={props.url}
-			tabIndex={props.tabIndex || 0}
-			title={props.title || props.label || ''}
-			data-epo='epo-link'
-			{...rest}
-		>
-			<LinkLabel collapsed={collapsed} disabled={props.disabled} isSidebar={(htmlFor === 'sideBar')}>
-				{props.iconBefore && (
-					<MIcon icon={props.iconBefore} 
-						className={css({...iconBeforeStyles(props), ...iconStyles(props)})} />
-				)}
-				<span>
-					{props.label ? props.label : props.children}
-				</span>
-				{props.iconAfter && (
-					<MIcon icon={props.iconAfter} 
-						className={css({...iconAfterStyles(props), ...iconStyles(props)})} />
-				)}
-			</LinkLabel>
+		<StyledLink data-epo="epo-link" isSidebar={htmlFor === 'sideBar'} tabIndex={tabIndex} {...rest}>
+			{props.iconBefore && (
+				<MIcon
+					icon={props.iconBefore}
+					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
+				/>
+			)}
+			{!props.collapsed && props.children}
+			{props.iconAfter && (
+				<MIcon
+					icon={props.iconAfter}
+					className={css({ ...iconAfterStyles(props, theme), ...iconStyles(props, theme) })}
+				/>
+			)}
 		</StyledLink>
 	);
 };
-
-

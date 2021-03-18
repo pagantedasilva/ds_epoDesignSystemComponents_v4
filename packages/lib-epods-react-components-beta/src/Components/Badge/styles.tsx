@@ -1,4 +1,4 @@
-import { Theme } from '../../Themes/index';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IBadgeColors } from './types';
 
 export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {

@@ -40,6 +40,7 @@ const overrides = {
 		...components.Checkbox,
 		...components.Toggle,
 		...components.Panel,
+		...components.Breadcrumbs,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -427,10 +428,16 @@ export const Theme: any = {
 	panel: {
 		...components.CustomPanel,
 	},
+	popover: {
+		...components.CustomPopover,
+	},
 	dialog: {
 		...components.CustomDialog,
 	},
 	slider: {
 		...components.CustomSlider,
+	},
+	breadcrumbs: {
+		...components.CustomBreadcrumbs,
 	},
 };

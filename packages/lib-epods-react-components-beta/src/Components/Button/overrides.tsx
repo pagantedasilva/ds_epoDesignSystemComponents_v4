@@ -9,6 +9,7 @@ export const overrides = (
 	childrenText: any,
 	ariaChecked: any,
 ) => {
+	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;
 	return {
 		BaseButton: {
 			style: ({ isSelected, $theme }: any) => {
@@ -17,29 +18,14 @@ export const overrides = (
 					...buttonSizes(props, props, childrenText),
 					...buttonKinds(newProps, isSelected, props.navigationStyle),
 					...shapes(props),
-					position: 'relative',
-					':focus': {
-						outlineWidth: '0',
-						boxShadow: '0 0 0 2px ' + $theme.colors.focus,
-					},
+					position: 'relative'
 				};
 			},
 			props: {
-				'data-epo': 'epo-button',
-				id: props.id,
 				...getBaseCustomProps(props),
-				className: props.className,
-				...dataProps,
-				...dataAria,
+				...rest,
+				'data-epo': 'epo-button',
 				...ariaChecked,
-				autoFocus: props.autoFocus,
-				form: props.form,
-				formAction: props.formAction,
-				formEncType: props.formEncType,
-				formMethod: props.formMethod,
-				formNoValidate: props.formNoValidate,
-				formTarget: props.formTarget,
-				value: props.value,
 			},
 		},
 		StartEnhancer: {

@@ -4,55 +4,55 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * It defines if the select is in a loading (async) state.
+	 * It defines if the select is in a loading (async) state
 	 */
 	isLoading?: boolean;
 	/**
-	 * Called the onBlur event triggers.
+	 * Calls an onBlur event
 	 */
 	onBlur?: (event: Event) => any;
 	/**
-	 * Called the onFocus event triggers.
+	 * Calls an onFocus event
 	 */
 	onFocus?: (event: Event) => React.FocusEventHandler<HTMLElement>;
 	/**
-	 * Called the onClick event triggers.
+	 * Calls an onClick event
 	 */
 	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => any;
 	/**
-	 * It indicates that the button is selected.
+	 * Renders component in selected state
 	 */
 	isSelected?: boolean;
 	/**
-	 * It indicates that the button is disabled.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * It defines the href of the button.
+	 * Sets the href attribute
 	 */
 	href?: string;
 	/**
-	 * It defines the target of the button.
+	 * Sets the target attribute
 	 */
 	target?: string;
 	/**
-	 * Content of the button.
+	 * Content of the button
 	 */
 	children?: ReactNode;
 	/**
-	 * It defines the size of the button.
+	 * Defines the size of the component
 	 */
 	size?: 'compact' | 'default' | 'large';
 	/**
-	 * It defines the type of the button.
+	 * Defines the type of the component
 	 */
 	type?: 'submit' | 'reset' | 'button';
 	/**
-	 * A component rendered at the start of the button.
+	 * A component rendered at the start of the button
 	 */
 	startEnhancer?: ReactNode;
 	/**
-	 * A component rendered at the end of the button.
+	 * A component rendered at the end of the button
 	 */
 	endEnhancer?: ReactNode;
 }
