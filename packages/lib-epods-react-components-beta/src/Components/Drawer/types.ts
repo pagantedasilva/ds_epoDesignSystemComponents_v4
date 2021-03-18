@@ -9,19 +9,19 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  */
 export interface ISharedOwnProps {
 	/**
-	 * Fixed title on top.
+	 * Title on the top
 	 */
 	maintitle?: ReactNode;
 	/**
-	 * Fixed subtitle on top.
+	 * Subtitle on the top
 	 */
 	subtitle?: ReactNode;
 	/**
-	 * Top offset for the content and close button.
+	 * Adds a margin on the top, for the content and the close button
 	 */
 	offset?: string;
 	/**
-	 * z-index CSS attribute for the drawer container.
+	 * Sets the z-index attribute
 	 */
 	zIndex?: number;
 }

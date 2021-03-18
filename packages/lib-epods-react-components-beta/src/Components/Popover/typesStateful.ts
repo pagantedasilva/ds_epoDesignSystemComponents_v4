@@ -1,7 +1,6 @@
-import { PopoverProps } from 'baseui/popover';
-import { StandardEngine } from 'styletron-react';
-import { ReactNode } from 'react';
+import { StatefulPopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+
 export interface State {
 	isOpen: boolean;
 }
@@ -49,20 +48,10 @@ export interface TETHER_PLACEMENT {
  * Dummy and Smart shared props
  * ----------------------------------
  */
-interface ISharedOwnProps {
-	title?: string;
-	expanded?: boolean;
-	icon?: string;
-	for?: string;
-	name?: string;
-	size?: string;
-	color?: string;
-	theme?: 'default' | 'tooltip' | undefined;
-	rightClick?: boolean;
-}
+export interface ISharedOwnProps {}
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = PopoverProps;
+type ISharedExternalProps = StatefulPopoverProps;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -75,11 +64,11 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
@@ -92,7 +81,6 @@ interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-// Props needed only by the dummy component
 export interface IDummyOwnProps {}
 
 /**

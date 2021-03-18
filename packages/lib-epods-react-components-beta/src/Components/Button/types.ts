@@ -10,23 +10,23 @@ export const SIZE = {
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 * It defines the hierarchy/theme of the button.
+	 * Defines the variant of the component
 	 */
 	theme?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
 	/**
-	 * Button text.
+	 * Text within the button
 	 */
 	text?: string;
 	/**
-	 * An icon rendered at the start of the button.
+	 * An icon rendered at the start of the button
 	 */
 	iconBefore?: string;
 	/**
-	 * An icon rendered at the end of the button.
+	 * An icon rendered at the end of the button
 	 */
 	iconAfter?: string;
 	/**
-	 * It defines the shape of the button.
+	 * Defines the shape of the component
 	 */
 	shape?: 'default' | 'pill' | 'round' | 'square' | 'last' | 'first';
 	//for?: 'buttongroups';
@@ -35,7 +35,9 @@ export interface ISharedOwnProps {
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps & React.ComponentPropsWithRef<'button'>; //ISharedExternalProps
+type ISharedProps = ISharedOwnProps &
+	BaseCustomProps &
+	Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>; //ISharedExternalProps
 
 /**
  * ---------------------------------

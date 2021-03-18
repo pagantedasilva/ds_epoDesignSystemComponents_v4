@@ -11,11 +11,11 @@ import { useStyletron } from '../../Themes';
 */
 
 export const View = (props: IDummyProps) => {
-	const { collapsed, htmlFor, iconAfter, iconBefore, ...rest } = props;
+	const { collapsed, htmlFor, iconAfter, iconBefore, tabIndex = 0, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 
 	return (
-		<StyledLink data-epo="epo-link" isSidebar={htmlFor === 'sideBar'} {...rest}>
+		<StyledLink data-epo="epo-link" isSidebar={htmlFor === 'sideBar'} tabIndex={tabIndex} {...rest}>
 			{props.iconBefore && (
 				<MIcon
 					icon={props.iconBefore}

@@ -5,26 +5,31 @@ import '@epo/css-framework-alpha/lib/index.min.css';
 import { FormControlFieldset } from '../../Form-control';
 import { Radio } from '../../Radio';
 import { useStyletron } from '../../../Themes';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Form/RadioGroup',
 	component: RadioGroup,
 	argTypes: {
-		disabled: { table: { category: 'Status' } },
-		error: { table: { category: 'Status' } },
-		align: { table: { category: 'Content' } },
+		disabled: { table: { category: 'Theming and layout' } },
+		error: { table: { category: 'Theming and layout' } },
+		required: { table: { category: 'Theming and layout' } },
+		align: { table: { category: 'Theming and layout' } },
 		children: { table: { category: 'Content' } },
 		items: { table: { category: 'Content' } },
 		value: { table: { category: 'Control' } },
 		autoFocus: { table: { category: 'Control' } },
-		required: { table: { category: 'Control' } },
 		onBlur: { table: { category: 'Events' }, action: 'onBlur' },
 		onChange: { table: { category: 'Events' }, action: 'onChange' },
 		onFocus: { table: { category: 'Events' }, action: 'onFocus' },
 		onMouseEnter: { table: { category: 'Events' }, action: 'onMouseEnter' },
 		onMouseLeave: { table: { category: 'Events' }, action: 'onMouseLeave' },
+		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
+		legend: { table: { category: 'Root item properties' } },
+		name: { table: { disable: true } },
+		'input-props': { table: { disable: true } },
+		tabIndex: { table: { disable: true } },
 	},
 	parameters: {
 		actions: {
@@ -71,10 +76,7 @@ export const Vertical = (args: IPropTypes) => {
 	return (
 		<div className="d-flex flex-wrap">
 			<div className="w-8-24 pr-m">
-				<FormControlFieldset
-					label="Default:"
-					caption="Radio group caption."
-				>
+				<FormControlFieldset label="Default:" caption="Radio group caption.">
 					<RadioGroup name="option" value={value} onChange={radioHandler}>
 						<Radio value="1" description="Medium description. Medium description. ">
 							Medium label. Medium label.

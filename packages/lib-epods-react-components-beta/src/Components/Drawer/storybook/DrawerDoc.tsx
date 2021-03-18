@@ -10,47 +10,45 @@ export interface CLOSE_SOURCE {
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Window side from which the drawer originates from.
+	 * Window side from which the drawer originates
 	 */
 	anchor?: 'top' | 'right' | 'bottom' | 'left';
 	/**
-	 * Drawer content.
+	 * Content of the drawer
 	 */
 	children?: ReactNode;
 	/**
-	 * Whether the drawer should be closeable by the user.
+	 * If true, adds a close drawer icon button
 	 */
 	closeable?: boolean;
 	/**
-	 * Determines if the drawer is open.
+	 * Sets the status of the drawer
 	 */
 	isOpen?: boolean;
 	/**
-	 * Callback invoked when backdrop is clicked.
+	 * Calls an onBackdropClick event
 	 */
 	onBackdropClick?: (event: React.MouseEvent<HTMLElement>) => any;
 	/**
-	 * A callback that is invoked when the modal will close.
+	 * Calls an onClose event
 	 */
 	onClose?: (args: { closeSource?: CLOSE_SOURCE[keyof CLOSE_SOURCE] }) => any;
 	/**
-	 * Callback invoked when escape key is pressed.
+	 * Calls an onEscapeKeyDown event
 	 */
 	onEscapeKeyDown?: (event: React.KeyboardEvent<HTMLElement>) => any;
 	/**
-	 * Whether the backdrop should be shown.
+	 * Whether the backdrop should be shown or not
 	 */
 	showBackdrop?: boolean;
 	/**
-	 * Defines the modal size.
+	 * Defines the size of the component
 	 */
 	size?: 'default' | 'full' | 'auto';
 }
 
-export const DocDrawer: FC<IPropTypes> = (props) => {
-    return (
-        <Drawer {...props}/>
-    )
-}
+export const DocDrawer: FC<IPropTypes> = props => {
+	return <Drawer {...props} />;
+};
 
 export default React.memo(Drawer);

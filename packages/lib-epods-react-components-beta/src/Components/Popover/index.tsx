@@ -1,19 +1,17 @@
-import React from 'react';
-import { ISmartProps } from './types';
-import { IPopoverProps } from './types-stateful';
-import { View } from './view';
-import { View as StatefulView } from './view-stateful';
+import { ISmartProps as ISmartPropsSttFull } from './typesStateful';
+import { StatefulPopover as StatefulView } from './viewStateful';
+import { ISmartProps } from './typesStateless';
+import { StatelessPopover as StatelessView } from './viewStateless';
+import { ACCESSIBILITY_TYPE as _ACCESSIBILITY_TYPE } from './typesStateless';
+import { TRIGGER_TYPE as _TRIGGER_TYPE } from './typesStateless';
+import { TETHER_PLACEMENT as _TETHER_PLACEMENT } from './typesStateless';
 
+export type StatefulPopoverProps = ISmartPropsSttFull;
 export type PopoverProps = ISmartProps;
 
-export const Popover = (props: ISmartProps ) => {
-	const { ...rest } = props;
-	return <View {...rest} />;
-};
+export type ACCESSIBILITY_TYPE = _ACCESSIBILITY_TYPE;
+export type TRIGGER_TYPE = _TRIGGER_TYPE;
+export type TETHER_PLACEMENT = _TETHER_PLACEMENT;
 
-export type StatefulPopoverProps = IPopoverProps;
-
-export const StatefulPopover = (props: StatefulPopoverProps ) => {
-	const { ...rest } = props;
-	return <StatefulView {...rest} />;
-};
+export const StatefulPopover = StatefulView;
+export const Popover = StatelessView;

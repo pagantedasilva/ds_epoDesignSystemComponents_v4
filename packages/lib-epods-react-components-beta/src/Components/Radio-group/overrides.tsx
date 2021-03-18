@@ -1,20 +1,17 @@
 import { RadioGroupRoot } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { IDummyProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { RadioGroupProps } from '.';
 
-export const radiogroupOverrides = (props: IDummyProps) => {
+export const radiogroupOverrides = (props: RadioGroupProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		RadioGroupRoot: {
 			style: RadioGroupRoot(props),
 			props: {
-				id: props.id,
-				className: props.className,
-				'data-epo': 'epo-radio-group',
 				...getBaseCustomProps(props),
-				...HTMLAttrs.dataProps,
-				...HTMLAttrs.ariaProps,
+				...props,
+				'data-epo': 'epo-radio-group',
 			},
 		},
 	};

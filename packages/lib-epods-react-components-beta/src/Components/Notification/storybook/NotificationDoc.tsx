@@ -8,45 +8,41 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	autoHideDuration?: number;
 	/**
-	 * Additional uncontroled elements to render.
+	 * Additional uncontrolled elements to render
 	 */
-	children?:
-	  | ((args: {dismiss: () => void}) => React.ReactNode)
-	  | React.ReactNode;
-	  /**
-	   * Shows the cross button at the top right corner.
-	   */
+	children?: ((args: { dismiss: () => void }) => React.ReactNode) | React.ReactNode;
+	/**
+	 * If true, adds a close notification icon button
+	 */
 	closeable?: boolean;
 	/**
-	 * Triggered with onClose event.
+	 * Calls an onClose event
 	 */
 	onClose?: () => any;
 	/**
-	 * Triggered with onBlur event.
+	 * Calls an onBlur event
 	 */
 	onBlur?: (e: Event) => any;
 	/**
-	 * Triggered with onFocus event.
+	 * Calls an onFocus event
 	 */
 	onFocus?: (e: Event) => any;
 	/**
-	 * Triggered with onMouseEnter event.
+	 * Calls an onMouseEnter event
 	 */
 	onMouseEnter?: (e: Event) => any;
 	/**
-	 * Triggered with onMouseLeave event.
+	 * Calls an onMouseLeave event
 	 */
 	onMouseLeave?: (e: Event) => any;
 	/**
-	 * React control property.
+	 * Sets the key property
 	 */
 	key?: React.Key;
 }
 
-export const DocNotification: FC<IPropTypes> = (props) => {
-    return (
-        <Notification {...props}/>
-    )
-}
+export const DocNotification: FC<IPropTypes> = props => {
+	return <Notification {...props} />;
+};
 
 export default React.memo(Notification);
