@@ -1,5 +1,5 @@
 import { TagProps, VARIANT } from 'baseui/tag';
-import { SpacingProp } from '../../Utilities/types/SharedProps';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
  * ---------------------------------
@@ -17,30 +17,41 @@ export interface ISharedOwnProps {
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = Omit<TagProps, 'kind'>; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & SpacingProp & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps; //ISharedExternalProps - & React.ComponentPropsWithRef<'span'>
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-}
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-// // Types for event handlings
+interface IDummyOwnProps {}
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

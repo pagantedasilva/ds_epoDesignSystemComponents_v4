@@ -14,7 +14,7 @@ export const View = (props: IDummyProps) => {
 			variant={variant}
 			kind="custom"
 			title={props.title}
-			color={color}
+			color={props.color || 'green'}
 			// textColor={textColor}
 			actionHoverColor={props.actionHoverColor}
 			iconActionColor={textColor}

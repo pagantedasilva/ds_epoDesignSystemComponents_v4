@@ -33,6 +33,6 @@ export const tagTextStyles = (props: IDummyProps, $disabled: any) => {
 	return {
 		lineHeight: '24px',
 		fontSize: '18px',
-		color: $disabled ? ColorPalette.blueGrey200 : props.textColor,
+		color: $disabled ? ColorPalette.blueGrey200 : 'pink',
 	};
 };
