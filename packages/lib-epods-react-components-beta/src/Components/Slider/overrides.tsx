@@ -1,52 +1,55 @@
-import React from 'react';
+import { ISmartProps } from './types';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import {
-	sliderBaseStyle,
-	sliderThumbStyleD,
-	sliderThumbStyle,
-	sliderThumbValueStyle,
-	sliderThumbInnerStyle,
-	sliderThumbCircle,
+	sliderRootStyles,
+	sliderTrackStyles,
+	sliderInnerTrackStyles,
+	sliderThumbStyles,
+	sliderInnerThumbStyles,
+	sliderThumbValueStyles,
 } from './styles';
 
-export const overrides = (props: any) => {
-    return {
-        Tick: {
-            style: sliderBaseStyle,
-        },
-        InnerThumb: {
-            style: sliderThumbInnerStyle,
-            component:
-                props.sliderType &&
-                (({ $value, $thumbIndex }: any) => (
-                    <React.Fragment>{$value[$thumbIndex]}</React.Fragment>
-                )),
-        },
-        ThumbValue: props.sliderType
-            ? () => null
-            : props.value[1]
-            ? { style: sliderBaseStyle }
-            : ({ $value }: any) => (
-                    <div
-                        style={{
-                            ...sliderBaseStyle,
-                            ...sliderThumbValueStyle,
-                        }}
-                    >
-                        {$value}
-                    </div>
-              ),
-        Thumb: {
-            style:
-                props.sliderType === 'circle'
-                    ? sliderThumbCircle
-                    : props.value[1]
-                    ? { style: sliderBaseStyle, ...sliderThumbStyleD }
-                    : sliderThumbStyle,
-            props: {
-                tabIndex: 0,
-                id: props.id,
-                'aria-label': props['aria-label']
-            }
-        },
-    }
-}
+export const overrides = (props: ISmartProps) => {
+	const HTMLAttrs = getHTMLAttributes(props);
+	return {
+		Root: {
+			...sliderRootStyles(props),
+			props: {
+				'data-epo': 'epo-slider',
+				...HTMLAttrs.dataProps,
+			},
+		},
+		Track: {
+			...sliderTrackStyles(),
+			props: {
+				'data-epo': 'epo-slider',
+			},
+		},
+		InnerTrack: {
+			...sliderInnerTrackStyles(props),
+			props: {
+				'data-epo': 'epo-slider',
+			},
+		},
+		Thumb: {
+			...sliderThumbStyles(props.kind),
+			props: {
+				'data-epo': 'epo-slider',
+				tabIndex: 0,
+				id: props.id,
+				...HTMLAttrs.ariaProps,
+				'aria-label': 'slider-thumb',
+			},
+		},
+		InnerThumb: {
+			...sliderInnerThumbStyles(props.kind),
+		},
+		ThumbValue: {
+			...sliderThumbValueStyles(props.kind),
+			props: {
+				'data-epo': 'epo-slider',
+			},
+		},
+	};
+};

@@ -1,12 +1,10 @@
 import React from 'react';
 import { ISmartProps } from './types';
 import { View } from './view';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { KIND as _KIND } from './types';
 
-type EpoType = ISmartProps & withPermissionsProps;
+export type KIND = _KIND;
 
-export const EpoSlider = (props: EpoType) => {
+export const Slider = (props: ISmartProps) => {
 	return <View {...props} />;
 };
-
-export const Slider = EpoSlider;
