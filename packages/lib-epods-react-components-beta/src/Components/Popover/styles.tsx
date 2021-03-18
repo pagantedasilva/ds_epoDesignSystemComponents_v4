@@ -1,10 +1,5 @@
 import { StyleObject } from 'styletron-react';
 
-export const popoverContainer = {
-	display: 'flex',
-	flexDirection: 'column',
-} as StyleObject;
-
 export const popoverBaseStyle = ($theme: any) => {
 	return {
 		backgroundColor: $theme.popover.popoverBackground,
@@ -23,11 +18,5 @@ export const popoverBaseStyle = ($theme: any) => {
 export const popoverArrow = ($theme: any) => {
 	return {
 		backgroundColor: $theme.popover.popoverBackground,
-	};
-};
-
-export const popoverDSComponent = ($theme: any) => {
-	return {
-		marginTop: $theme.popover.popoverDSComponentMarginTop,
 	};
 };

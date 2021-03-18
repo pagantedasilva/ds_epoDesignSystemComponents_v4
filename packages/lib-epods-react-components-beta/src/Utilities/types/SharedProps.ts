@@ -27,7 +27,7 @@ export const getFormCustomProps = (props: any) => {
 // id will be placed manually depending the component has an input override
 // aria-attr will be placed manually depending the component has an input override
 export const getStorybookBaseTableConfig = {
-	className: { table: { category: 'Root item properties' } },
+	className: { table: { disable: true } },
 	//'root-key': { table: { category: 'Root item properties' } },
 	'root-ref': { table: { category: 'Root item properties' } },
 	'root-role': { table: { category: 'Root item properties' } },

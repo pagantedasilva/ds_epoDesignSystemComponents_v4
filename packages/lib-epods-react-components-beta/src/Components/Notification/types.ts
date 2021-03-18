@@ -16,11 +16,11 @@ export interface KIND {
  */
 export interface ISharedOwnProps {
 	/**
-	 * Feedback notification content.
+	 * Notification content
 	 */
 	text: string;
 	/**
-	 * Feedback notification title (bold text).
+	 * Notification title (bold text)
 	 */
 	title?: string;
 	/**
@@ -28,7 +28,7 @@ export interface ISharedOwnProps {
 	 */
 	theme?: KIND[keyof KIND];
 	/**
-	 * Link configuration object.
+	 * Link configuration object
 	 */
 	link?: {
 		text: string;
@@ -36,7 +36,7 @@ export interface ISharedOwnProps {
 		action?: (e?: any) => void;
 	};
 	/**
-	 * Button configuration object.
+	 * Button configuration object
 	 */
 	externalLink?: {
 		text: string;

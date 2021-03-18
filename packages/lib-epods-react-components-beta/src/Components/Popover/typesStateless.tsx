@@ -48,28 +48,7 @@ export interface TETHER_PLACEMENT {
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {
-	/**
-	 * Content for the popover
-	 */
-	content?: React.ReactNode;
-	/**
-	 * Action component for the popover
-	 */
-	DSComponent?: React.ReactNode;
-	/**
-	 * Icon as decorator at startup.
-	 */
-	iconBefore?: string;
-	/**
-	 * Icon as a decorator at the end.
-	 */
-	iconAfter?: string;
-	/**
-	 * Controls how to position the popover relative to the target. (Alias of placement)
-	 */
-	position?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-}
+export interface ISharedOwnProps {}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = PopoverProps;

@@ -1,19 +1,35 @@
 import { popoverBaseStyle, popoverArrow } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { PopoverProps } from './';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { IDummyProps } from './typesStateful';
 
-export const overrides = (props: PopoverProps) => {
+export const overrides = (props: IDummyProps) => {
+	const {
+		accessibilityType,
+		focusLock,
+		autoFocus,
+		returnFocus,
+		ignoreBoundary,
+		onMouseEnterDelay,
+		onMouseLeaveDelay,
+		placement,
+		showArrow,
+		triggerType,
+		mountNode,
+		animateOutTime,
+		popperOptions,
+		renderAll,
+		children,
+		content,
+		...rest
+	} = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Inner: {
 			props: {
-				'data-epo': 'epo-popover',
-				className: props.className,
-				...HTMLAttrs.dataProps,
-				...HTMLAttrs.ariaProps,
 				...getBaseCustomProps(props),
-				id: props.id,
+				...rest,
+				'data-epo': 'epo-popover',
 			},
 			style: ({ $theme }: any) => {
 				return {

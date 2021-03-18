@@ -48,28 +48,7 @@ export interface TETHER_PLACEMENT {
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {
-	/**
-	 * Content for the popover
-	 */
-	content?: React.ReactNode;
-	/**
-	 * Action component for the popover
-	 */
-	DSComponent?: React.ReactNode;
-	/**
-	 * Icon as decorator at startup. 
-	 */
-	iconBefore?: string;
-	/**
-	 * Icon as a decorator at the end. 
-	 */
-	iconAfter?: string;
-	/**
-	 * Controls how to position the popover relative to the target. (Alias of placement)
-	 */
-	position?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-}
+export interface ISharedOwnProps {}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = StatefulPopoverProps;
@@ -81,19 +60,19 @@ type ISharedProps = ISharedOwnProps & BaseCustomProps;
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps
-export type ISmartCustomProps = ISmartOwnProps & ISharedProps
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps { }
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-interface ISmartOwnState { }
+interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps { }
+interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------

@@ -19,10 +19,10 @@ export default {
 		items: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
 		...getStorybookBaseTableConfig,
-		id: { table: { category: 'Root item properties' } },
-		ref: { table: { category: 'Root item properties' } },
-		'aria-attr': { table: { category: 'Root item properties' } },
-		ariaLabel: { table: { category: 'Root item properties' } },
+		id: { table: { disable: true } },
+		ref: { table: { disable: true } },
+		'aria-attr': { table: { disable: true } },
+		ariaLabel: { table: { disable: true } },
 	},
 	parameters: {
 		actions: {
