@@ -3,10 +3,12 @@ import { IDummyProps } from './types';
 import { ColorPalette } from '../../Themes/base/colorPalette';
 
 export const tagDefaultStyles = (props: IDummyProps, $disabled: any) => {
+	console.log('');
+	const _bg = $disabled ? { backgroundColor: ColorPalette.grey100 } : {};
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
 		height: '24px',
-		backgroundColor: $disabled ? ColorPalette.grey100 : props.color,
+		..._bg,
 	};
 };
 
@@ -29,10 +31,12 @@ export const tagActionStyles = (props: IDummyProps, $variant: string) => {
 	};
 };
 
-export const tagTextStyles = (props: IDummyProps, $disabled: any) => {
+export const tagTextStyles = (props: IDummyProps, $disabled: boolean) => {
+	console.log(props.textColor);
+	const _color = $disabled ? { color: ColorPalette.blueGrey200 } : { color: props.textColor };
 	return {
 		lineHeight: '24px',
 		fontSize: '18px',
-		color: $disabled ? ColorPalette.blueGrey200 : 'pink',
+		..._color,
 	};
 };

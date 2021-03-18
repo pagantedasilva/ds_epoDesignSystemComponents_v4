@@ -5,7 +5,8 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
 export const View = (props: IDummyProps) => {
-	const { textColor = 'pink', variant = 'solid', color = '#E8EAF6', ...rest } = props;
+	const { textColor = 'white', variant = 'solid', color = 'red', ...rest } = props;
+
 	const dataEpoAttr = 'tag';
 	const HTMLAttrs = getHTMLAttributes(props);
 
@@ -14,11 +15,17 @@ export const View = (props: IDummyProps) => {
 			variant={variant}
 			kind="custom"
 			title={props.title}
-			color={props.color || 'green'}
-			// textColor={textColor}
+			color={color}
 			actionHoverColor={props.actionHoverColor}
 			iconActionColor={textColor}
-			overrides={customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, dataEpoAttr) as any}
+			overrides={
+				customOverrides(
+					{ ...props, textColor: 'white' },
+					HTMLAttrs.dataProps,
+					HTMLAttrs.ariaProps,
+					dataEpoAttr,
+				) as any
+			}
 			{...rest}
 		>
 			{props.children}
