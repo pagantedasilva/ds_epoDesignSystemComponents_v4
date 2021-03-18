@@ -21,3 +21,4 @@ export * from './checkbox';
 export * from './toggle';
 export * from './panel';
 export * from './dialog';
+export * from './slider';
