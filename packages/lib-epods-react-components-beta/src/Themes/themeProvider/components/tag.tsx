@@ -3,7 +3,7 @@ import { ThemeColors } from '../theme-colors';
 /**
  * REVIEW: Some variables need to be updated when final tag states will be defined
  */
-export const Tags = {
+export const Tag = {
 	tagSolidRampUnit: '400',
 	tagSolidHoverRampUnit: '50',
 	tagSolidActiveRampUnit: '100',

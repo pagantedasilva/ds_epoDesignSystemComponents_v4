@@ -1,37 +1,41 @@
 import React from 'react';
 import { VARIANT } from 'baseui/tag';
 import { Delete } from 'baseui/icon';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles } from './styles';
+import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
+import { IDummyProps } from './types';
 
-export const overrides = (props: any) => {
+export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any) => {
 	return {
 		Root: {
-			style: ({ $variant }: any) => {
+			style: ({ $variant, $disabled }: any) => {
 				if ($variant === VARIANT.outlined) {
-					return { ...tagDefaultStyles, ...tagOutlinedStyles };
-				} else return tagDefaultStyles;
+					return { ...tagDefaultStyles(props, $disabled), ...tagOutlinedStyles };
+				} else return tagDefaultStyles(props, $disabled);
 			},
 			props: {
-				'data-qa': props.dataQA,
-				className: props.spacing,
+				...dataProps,
+				...dataAria,
+				'data-epo': dataEpoAttr,
+				className: `tag ${props.className}`,
 			},
 		},
 		Action: {
-			style: tagActionStyles,
+			style: ({ $variant, props }: any) => {
+				return {
+					...tagActionStyles($variant, props),
+				};
+			},
 		},
+
 		ActionIcon: {
-			component: () => (
-				<Delete
-					color={
-						props.variant === 'solid'
-							? Theme.colors.white
-							: props.disabled === true
-							? Theme.colors.tagNeutralFontDisabled
-							: Theme.colors.tagNeutralLightFont
-					}
-				/>
-			),
+			component: () => <Delete color={props.iconActionColor} />,
+		},
+		Text: {
+			style: ({ $disabled, props }: any) => {
+				return {
+					...tagTextStyles($disabled, props),
+				};
+			},
 		},
 	};
 };
