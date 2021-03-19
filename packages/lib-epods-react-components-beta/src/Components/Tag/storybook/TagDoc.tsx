@@ -3,10 +3,6 @@ import React, { FC, ReactNode } from 'react';
 import { VARIANT } from 'baseui/tag';
 
 export interface IPropTypes {
-	textColor: string;
-	actionHoverColor?: string;
-	iconColor: string;
-	backgroundColor: string;
 	/**
 	 * Visible label
 	 */
@@ -28,9 +24,25 @@ export interface IPropTypes {
 	 * */
 	isHovered?: boolean;
 	/**
-	 * 	The color theme to be applied to a Tag. To make this custom color active, you have to set kind to custom.
+	 * 	The colour theme to be applied to a Tag.
 	 * */
-	color?: string;
+	customColor?: string;
+	/**
+	 * 	The label colour theme for the Tag.
+	 * */
+	textColor?: string;
+	/**
+	 * 	The hover colour for the action button element.
+	 * */
+	actionHoverColor?: string;
+	/**
+	 * 	The active colour for the action button element.
+	 * */
+	actionActiveColor?: string;
+	/**
+	 * 	The icon colour for the action button element.
+	 * */
+	actionIconColor?: string;
 	/**
 	 * Defines tags look. Set it to one of VARIANT[key] values. Defaults to VARIANT.light
 	 * */

@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { DocTag as aTag, IPropTypes } from './TagDoc';
-import { Tag } from '..';
+import { DocTag as Tag, IPropTypes } from './TagDoc';
+import { ColorPalette } from '../../../Themes/base/colorPalette';
 
 export default {
 	title: 'Basics/Tag',
@@ -9,11 +9,10 @@ export default {
 	parameters: {
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
+				type: 'code',
 			},
 			description: {
-				component:
-					'Buttons provide cues for actions and events. These fundamental components allow users to process actions or navigate an experience.',
+				component: 'A tag contains concise text representing categories.',
 			},
 		},
 	},
@@ -22,20 +21,14 @@ export default {
 const label = 'This is a tag';
 
 export const Base = (args: IPropTypes) => {
-	return (
-		<Tag actionHoverColor="red" {...args}>
-			{label}
-		</Tag>
-	);
+	return <Tag {...args}>{label}</Tag>;
 };
 
 export const Variants = (args: IPropTypes) => {
 	return (
 		<>
-			<Tag variant="solid" {...args}>
-				{label}
-			</Tag>
-			<Tag color="#37474F" variant="outlined" {...args}>
+			<Tag {...args}>{label}</Tag>
+			<Tag variant="outlined" {...args}>
 				{label}
 			</Tag>
 		</>
@@ -46,10 +39,20 @@ export const Color = (args: IPropTypes) => {
 	return (
 		<>
 			<Tag {...args}>{label}</Tag>
-			<Tag color="#E0F7FA" {...args}>
+			<Tag
+				customColor={ColorPalette.cyan50}
+				actionHoverColor={ColorPalette.cyan100}
+				actionActiveColor={ColorPalette.cyan200}
+				{...args}
+			>
 				{label}
 			</Tag>
-			<Tag color="#ECEFF1" {...args}>
+			<Tag
+				customColor={ColorPalette.blueGrey50}
+				actionHoverColor={ColorPalette.blueGrey100}
+				actionActiveColor={ColorPalette.blueGrey200}
+				{...args}
+			>
 				{label}
 			</Tag>
 		</>
