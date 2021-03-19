@@ -1,38 +1,53 @@
-import { borderRadius, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
+import { borderRadius, borderWidth, paddingSize, borderColor } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
-import { ColorPalette } from '../../Themes/base/colorPalette';
+import { focusRing } from '../../Themes/base/focusRing';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export const tagDefaultStyles = (props: IDummyProps, $disabled: any) => {
+export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typeof Theme) => {
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
 		height: '24px',
-		backgroundColor: $disabled ? ColorPalette.grey100 : props.color,
+		backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
+		':focus': focusRing,
 	};
 };
 
-export const tagOutlinedStyles = {
-	...borderWidth('1px'),
+export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
+	return {
+		...borderWidth('1px'),
+		...borderColor(
+			props.disabled ? $theme.tag.tagDisabledBorderColor : props.customColor || $theme.tag.tagBorderColor,
+		),
+		backgroundColor: $theme.tag.tagOutlinedBackgroundColor,
+	};
 };
 
-export const tagActionStyles = (props: IDummyProps, $variant: string) => {
+export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme) => {
 	return {
 		width: '32px',
-		height: '24px',
+		height: $variant === 'outlined' ? '22px' : '24px',
 		display: 'flex',
 		justifyContent: 'center',
 		...paddingSize('0', '6px', '0', '2px'),
-		borderLeft: $variant === 'outlined' ? '1px solid' : '',
-		borderColor: props.color,
+		borderLeftWidth: $variant === 'outlined' ? '1px' : '',
+		borderLeftStyle: $variant === 'outlined' ? 'solid' : '',
+		borderLeftColor: props.disabled
+			? $theme.tag.tagDisabledInnerBorderColor
+			: props.customColor || $theme.tag.tagInnerBorderColor,
+
 		':hover': {
-			backgroundColor: props.actionHoverColor,
+			backgroundColor: props.disabled ? '' : props.actionHoverColor,
+		},
+		':active': {
+			backgroundColor: props.disabled ? '' : props.actionActiveColor,
 		},
 	};
 };
 
-export const tagTextStyles = (props: IDummyProps, $disabled: any) => {
+export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	return {
 		lineHeight: '24px',
 		fontSize: '18px',
-		color: $disabled ? ColorPalette.blueGrey200 : 'pink',
+		color: props.disabled ? $theme.tag.tagTextColor : props.textColor,
 	};
 };
