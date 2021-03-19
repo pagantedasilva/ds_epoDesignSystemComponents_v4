@@ -4,7 +4,7 @@ import { DocTag as Tag, IPropTypes } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
 
 export default {
-	title: 'Basics/Tag',
+	title: 'Information/Tag',
 	component: Tag,
 	parameters: {
 		docs: {

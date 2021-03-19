@@ -8,11 +8,11 @@ export interface IPropTypes {
 	 */
 	children: ReactNode;
 	/**
-	 * Include or exclude the "x" button and click action.
+	 * If true, adds a close tag icon button.
 	 * */
 	closeable?: boolean;
 	/**
-	 * Disable control from being changed.
+	 * Renders component in disabled state.
 	 * */
 	disabled?: boolean;
 	/**
@@ -44,7 +44,7 @@ export interface IPropTypes {
 	 * */
 	actionIconColor?: string;
 	/**
-	 * Defines tags look. Set it to one of VARIANT[key] values. Defaults to VARIANT.light
+	 * Defines tags look. Set it to one of VARIANT[key] values. Defaults to VARIANT.solid
 	 * */
 	variant?: Exclude<keyof VARIANT, 'light'>;
 	/**
