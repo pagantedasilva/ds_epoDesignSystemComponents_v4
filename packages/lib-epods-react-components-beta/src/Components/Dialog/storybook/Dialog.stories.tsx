@@ -18,6 +18,7 @@ export default {
 		closeable: { table: { category: 'Content' } },
 		size: { table: { category: 'Content' } },
 		isOpen: { table: { category: 'Control' } },
+		mountNode: { table: { category: 'Control' } },
 		animate: { table: { category: 'Control' } },
 		autofocus: { table: { category: 'Control' } },
 		focusLock: { table: { category: 'Control' } },
@@ -26,7 +27,6 @@ export default {
 		unstable_ModalBackdropScroll: { table: { category: 'Content' } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
-		'aria-attr': { table: { category: 'Root item properties' } },
 	},
 	parameters: {
 		docs: {

@@ -5,7 +5,7 @@ import { ISmartCustomProps, KIND } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * It indicates the value of the slider.
+	 * Value of the slider
 	 */
 	value: number[];
 	/**
@@ -17,27 +17,23 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	max?: number;
 	/**
-	 * The granularity the slider can step through value. Default step is 1.
+	 * The granularity the slider can step through value
 	 */
 	step?: number;
 	/**
-	 * Lets you customize all aspects of the component.
-	 */
-	overrides?: SliderOverrides;
-	/**
-	 * It indicates that the slider is disabled.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Called when slider value is changed.
+	 * Calls a onChange event
 	 */
 	onChange?: (e: State) => any;
 	/**
-	 * Called when slider value is done changing.
+	 * Calls a onChange event (range values)
 	 */
 	onFinalChange?: (e: State) => any;
 	/**
-	 * Called when slider value is done changing.
+	 * Defines the variant of the component
 	 */
 	kind?: KIND[keyof KIND];
 }

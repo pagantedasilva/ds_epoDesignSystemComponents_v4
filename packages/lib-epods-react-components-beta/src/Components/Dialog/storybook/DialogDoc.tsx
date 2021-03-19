@@ -4,43 +4,43 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Sets whether the Modal should be displayed by easing in and out.
+	 * Sets whether the Modal should be displayed by easing in and out
 	 */
 	animate?: boolean;
 	/**
-	 * If true, focus will shift to the first interactive element within the modal.
+	 * If true, focus will shift to the first interactive element within the modal
 	 */
 	autofocus?: boolean;
 	/**
-	 * If true, focus will be locked to the modal contents.
+	 * If true, focus will be locked to the modal contents
 	 */
 	focusLock?: boolean;
 	/**
-	 * Modal content.
+	 * Content of the dialog
 	 */
 	children?: React.ReactNode;
 	/**
-	 * Whether the modal should be closeable by the user.
+	 * If true, adds a close dialog icon button.
 	 */
 	closeable?: boolean;
 	/**
-	 * Toggles the modal visibility.
+	 * Sets the status of the drawer
 	 */
 	isOpen?: boolean;
 	/**
-	 *
+	 * Sets an HTML element  where to mount the dialog
 	 */
-	// mountNode?: HTMLElement;
+	mountNode?: HTMLElement;
 	/**
-	 * A callback that is invoked when the modal will close.
+	 * Calls an onClose event
 	 */
 	onClose?: (args: { closeSource?: CLOSE_SOURCE[keyof CLOSE_SOURCE] }) => any;
 	/**
-	 * Defines the modal role.
+	 * Sets the modal role attribute
 	 */
 	role?: ROLE[keyof ROLE];
 	/**
-	 * 	Defines the modal size.
+	 * 	Defines the size of the component
 	 */
 	size?: SIZE[keyof SIZE];
 	/**

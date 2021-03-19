@@ -1,5 +1,5 @@
 import { CheckboxProps } from 'baseui/checkbox';
-import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
  * ---------------------------------
@@ -12,7 +12,10 @@ export interface ISharedOwnProps {}
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = CheckboxProps;
 
-type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
+type ISharedProps = ISharedOwnProps &
+	BaseCustomProps &
+	BaseCustomFormProps &
+	Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>;
 
 /**
  * ---------------------------------

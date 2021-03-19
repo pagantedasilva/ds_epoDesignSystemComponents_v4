@@ -1,12 +1,22 @@
 import React from 'react';
 import { DocSlider as Slider } from './SliderDoc';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Form/Slider',
 	component: Slider,
-	argsType: {
+	argTypes: {
+		kind: { table: { category: 'Theme and layout' } },
+		disabled: { table: { category: 'Theme and layout' } },
+		value: { table: { category: 'Control' } },
+		min: { table: { category: 'Control' } },
+		max: { table: { category: 'Control' } },
+		step: { table: { category: 'Control' } },
+		onChange: { table: { category: 'Events' } },
+		onFinalChange: { table: { category: 'Events' } },
 		...getStorybookBaseTableConfig,
+		id: { table: { category: 'Input item properties' } },
+		...getStorybookFormTableConfig,
 	},
 	parameters: {
 		docs: {

@@ -10,7 +10,7 @@ export interface SIZE {
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 * background color for the progress.
+	 * Defines the colour of the progress bar
 	 */
 	barcolor?: string;
 }

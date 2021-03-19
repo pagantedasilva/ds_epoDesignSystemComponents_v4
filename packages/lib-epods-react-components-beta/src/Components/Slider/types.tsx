@@ -1,5 +1,5 @@
 import { SliderProps } from 'baseui/slider';
-import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface KIND {
 	default: 'default';
@@ -21,7 +21,10 @@ interface ISharedOwnProps {
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = SliderProps;
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps;
+type ISharedProps = ISharedOwnProps &
+	BaseCustomProps &
+	BaseCustomFormProps &
+	Omit<Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'onChange'>, 'ref'>;
 
 /**
  * ---------------------------------

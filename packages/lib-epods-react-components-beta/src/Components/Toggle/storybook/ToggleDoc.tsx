@@ -4,64 +4,63 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * If true the component will be focused on the first mount.
+	 * If true the component will be focused on the first mount
 	 */
 	autoFocus?: boolean;
 	/**
-	 * Renders component in then checked state.
+	 * Renders component in checked state
 	 */
 	checked?: boolean;
 	/**
-	 * The React Nodes displayed next to the checkbox.
+	 * Label for the toggle
 	 */
 	children?: ReactNode;
 	/**
-	 * Renders component in the disabled state.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Renders component in the error state.
+	 * Renders component in error state
 	 */
 	error?: boolean;
 	/**
-	 * A ref to access an input element.
+	 * A reference to access an input element
 	 */
 	inputRef?: React.Ref<HTMLInputElement>;
 	/**
-	 * Determines how to position the label relative to the checkbox.
-	 * @default left
+	 * Determines how to position the label relative to the toggle
 	 */
 	labelPlacement?: 'left' | 'right';
 	/**
-	 * Triggered with onBlur event.
+	 * Calls an onBlur event
 	 */
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onChange event.
+	 * Calls an onChange event
 	 */
 	onChange?: React.FormEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onFocus event.
+	 * Calls an onFocus event
 	 */
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseDown event.
+	 * Calls an onMouseDown event
 	 */
 	onMouseDown?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseUp event.
+	 * Calls an onMouseUp event
 	 */
 	onMouseUp?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseEnter event.
+	 * Calls an onMouseEnter event
 	 */
 	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseLeave event.
+	 * Calls an onMouseLeave event
 	 */
 	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Renders component in required state.
+	 * Renders component in required state
 	 */
 	required?: boolean;
 }

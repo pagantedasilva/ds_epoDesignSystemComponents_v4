@@ -4,77 +4,73 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * If true the component will be focused on the first mount.
+	 * If true the component will be focused on the first mount
 	 */
 	autoFocus?: boolean;
 	/**
-	 * Renders component in checked state.
+	 * Renders component in checked state
 	 */
 	checked?: boolean;
 	/**
-	 * The React Nodes displayed next to the checkbox.
+	 * Label for the checkbox
 	 */
-	children?:React.ReactNode;
+	children?: React.ReactNode;
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Renders component in error state.
+	 * Renders component in error state
 	 */
 	error?: boolean;
 	/**
-	 * A ref to access an input element.
+	 * A reference to access an input element
 	 */
 	inputRef?: React.Ref<HTMLInputElement>; // TODO?: make tests with that
 	/**
-	 * Indicates indeterminate state for the checkmark. Checked property is ignored.
+	 * Renders component in indeterminate state
 	 */
 	isIndeterminate?: boolean;
 	/**
-	 * Determines how to position the label relative to the checkbox.
+	 * Determines how to position the label relative to the checkbox
 	 */
 	labelPlacement?: 'right' | 'left';
 	/**
-	 * Triggered with onBlur event.
+	 * Calls an onBlur event
 	 */
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onChange event.
+	 * Calls an onChange event
 	 */
 	onChange?: React.FormEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onFocus event.
+	 * Calls an onFocus event
 	 */
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseDown event.
+	 * Calls an onMouseDown event
 	 */
 	onMouseDown?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseUp event.
+	 * Calls an onMouseUp event
 	 */
 	onMouseUp?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseEnter event.
+	 * Calls an onMouseEnter event
 	 */
 	onMouseEnter?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Triggered with onMouseLeave event.
+	 * Calls an onMouseLeave event
 	 */
 	onMouseLeave?: React.MouseEventHandler<HTMLInputElement>;
 	/**
-	 * Adds required property to control the element.
+	 * Renders component in required state
 	 */
 	required?: boolean;
-
 }
 
-
-export const DocCheckbox: FC<IPropTypes> = (props) => {
-    return (
-        <Checkbox {...props}/>
-    )
-}
+export const DocCheckbox: FC<IPropTypes> = props => {
+	return <Checkbox {...props} />;
+};
 
 export default React.memo(Checkbox);

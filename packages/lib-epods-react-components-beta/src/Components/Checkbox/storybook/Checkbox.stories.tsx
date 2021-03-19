@@ -27,6 +27,7 @@ export default {
 		onMouseEnter: { table: { category: 'Events' } },
 		onMouseLeave: { table: { category: 'Events' } },
 		...getStorybookBaseTableConfig,
+		id: { table: { category: 'Input item properties' } },
 		...getStorybookFormTableConfig,
 		required: { table: { category: 'BaseWeb input attributes' } },
 		title: { table: { category: 'BaseWeb input attributes' } },

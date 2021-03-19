@@ -14,6 +14,15 @@ import {
 
 export const overrides = (props: any, dataAria: any, dataProps: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+	const {
+		checkmarkIcon,
+		checkmarkIconActive,
+		autoFocus,
+		inputRef,
+		labelPlacement,
+		isIndeterminate,
+		...rest
+	} = HTMLAttrs.rest;
 	const [css, theme]: any = useStyletron();
 	return {
 		Root: {
@@ -21,11 +30,11 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
 				return CheckboxRoot($theme, props);
 			},
 			props: {
-				id: props.id,
+				...getBaseCustomProps(props),
+				...HTMLAttrs.dataProps,
 				className: props.className,
 				'data-epo': 'epo-checkbox',
-				...HTMLAttrs.dataProps,
-				...getBaseCustomProps(props),
+				key: props.key,
 			},
 		},
 		Label: {
@@ -78,9 +87,11 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
 				return CheckboxInput($theme);
 			},
 			props: {
-				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
+				...HTMLAttrs.ariaProps,
+				...rest,
 				tabIndex: props.tabIndex || 0,
+				name: props.name,
 			},
 		},
 	};

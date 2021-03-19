@@ -1,6 +1,6 @@
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import {
 	sliderRootStyles,
 	sliderTrackStyles,
@@ -12,33 +12,33 @@ import {
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+	const { className, ...rest } = HTMLAttrs.rest;
+
 	return {
 		Root: {
 			...sliderRootStyles(props),
 			props: {
+				...getBaseCustomProps(props),
+				className: props.className,
 				'data-epo': 'epo-slider',
 				...HTMLAttrs.dataProps,
+				key: props.key,
 			},
 		},
 		Track: {
 			...sliderTrackStyles(),
-			props: {
-				'data-epo': 'epo-slider',
-			},
 		},
 		InnerTrack: {
 			...sliderInnerTrackStyles(props),
-			props: {
-				'data-epo': 'epo-slider',
-			},
 		},
 		Thumb: {
 			...sliderThumbStyles(props.kind),
 			props: {
-				'data-epo': 'epo-slider',
-				tabIndex: 0,
-				id: props.id,
+				...getFormCustomProps(props),
 				...HTMLAttrs.ariaProps,
+				...rest,
+				tabIndex: props.tabIndex || 0,
+				name: props.name,
 				'aria-label': 'slider-thumb',
 			},
 		},
@@ -47,9 +47,6 @@ export const overrides = (props: ISmartProps) => {
 		},
 		ThumbValue: {
 			...sliderThumbValueStyles(props.kind),
-			props: {
-				'data-epo': 'epo-slider',
-			},
 		},
 	};
 };
