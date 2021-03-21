@@ -97,6 +97,7 @@ export const CircleDisabled = (args: any) => {
 			{...args}
 			value={value}
 			kind="circle"
+			disabled
 			onChange={({ value }) => value && setValue(value)}
 			onFinalChange={({ value }) => console.log(value)}
 		/>
