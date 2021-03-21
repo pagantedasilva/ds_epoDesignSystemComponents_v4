@@ -41,6 +41,7 @@ const overrides = {
 		...components.Toggle,
 		...components.Panel,
 		...components.Breadcrumbs,
+		...components.Treeview,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -439,5 +440,8 @@ export const Theme: any = {
 	},
 	breadcrumbs: {
 		...components.CustomBreadcrumbs,
+	},
+	treeview: {
+		...components.CustomTreeview,
 	},
 };

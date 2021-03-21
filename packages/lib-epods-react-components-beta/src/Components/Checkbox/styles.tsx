@@ -1,5 +1,7 @@
 import { styled } from 'baseui';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
+import { IDummyProps } from './types';
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelPlacement }) => {
 	return {
@@ -71,9 +73,10 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 		...aligment,
 	};
 };
-export const CheckboxLabel = ($theme: any, $disabled: any) => {
+
+export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: IDummyProps) => {
 	return {
-		paddingLeft: $theme.checkbox.labelPadding,
+		paddingLeft: props.children ? $theme.checkbox.labelPadding : '0',
 		alignItems: 'center',
 		overflow: 'hidden',
 		whiteSpace: 'nowrap' as 'nowrap',
