@@ -1,6 +1,6 @@
 import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
-import { borderRadius } from '../../Utilities/utils/Theming';
+import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { focusRing } from '../../Themes/base/focusRing';
 import { IDummyProps } from './types';
 
@@ -8,6 +8,7 @@ export const sliderRootStyles = (props: IDummyProps) => {
 	return {
 		style: () => {
 			return {
+				fontFamily: 'var(--epods--font-secondary)',
 				opacity: props.disabled ? 0.6 : 1,
 			};
 		},
@@ -50,14 +51,21 @@ export const sliderThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 					alignItems: 'center',
 					justifyContent: 'center',
 					...borderRadius('var(--epods--icon-size-large)'),
+					...borderWidth('0'),
 					textAlign: 'center' as 'center',
 					backgroundColor: $theme.slider.thumbBackground,
 					fontSize: 'var(--epods--font-size-p)',
-					boxShadow: '0px 4px 8px var(--epods--color-bluegrey-500);',
+					boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 					':focus': focusRing,
 				} as StyleObject;
 			}
 			return {
+				height: $theme.slider.thumbHeight,
+				width: $theme.slider.thumbWidth,
+				...borderWidth('0'),
+				...borderRadius('2.5px'),
+				backgroundColor: $theme.slider.thumbBackground,
+				boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 				':focus': focusRing,
 			};
 		},
@@ -81,10 +89,14 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 		style: ({ $theme }: any) => {
 			if (kind === 'circle') {
 				return {
-					top: 'opx',
+					top: 'unset',
+					fontFamily: $theme.slider.fontFamily,
+					color: $theme.slider.fontColor,
 				};
 			}
 			return {
+				fontFamily: $theme.slider.fontFamily,
+				color: $theme.slider.fontColor,
 				fontSize: $theme.slider.fontSize,
 				lineHeight: $theme.slider.lineHeight,
 				top: $theme.slider.thumbValueTop,

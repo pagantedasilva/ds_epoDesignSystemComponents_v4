@@ -11,7 +11,7 @@ export const getBaseCustomProps = (props: any) => {
 		ref: props['root-ref'],
 		//title: props['root-title'],
 		role: props['root-role'],
-		tabindex: props['root-tabindex'],
+		tabIndex: props['root-tabindex'],
 		...props['root-props'],
 	};
 };
@@ -19,7 +19,7 @@ export const getBaseCustomProps = (props: any) => {
 export const getFormCustomProps = (props: any) => {
 	return {
 		//name: props.name,
-		tabindex: props.tabIndex || 0,
+		tabIndex: props.tabIndex || 0,
 		...props['input-props'],
 	};
 };

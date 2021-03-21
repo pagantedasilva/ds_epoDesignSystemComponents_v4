@@ -28,6 +28,14 @@ export const overrides = (props: ISmartProps) => {
 		Track: {
 			...sliderTrackStyles(),
 		},
+		Tick: {
+			style: ({ $theme }: any) => {
+				return {
+					fontFamily: $theme.slider.fontFamily,
+					color: $theme.slider.fontColor,
+				};
+			},
+		},
 		InnerTrack: {
 			...sliderInnerTrackStyles(props),
 		},

@@ -7,6 +7,10 @@
 	--epods-slider-trackPaddingBottom: 7px;
 	--epods-slider-thumbCircleWidh: 40px;
 	--epods-slider-thumbCircleHeight: 40px;
+	--epods--slider--font-family: var(--epods--font-secondary);
+	--epods--slider--font-color: var(--epods--color-grey-950);
+	--epods--slider--thumb-height: 24px;
+	--epods--slider--thumb-width: 17px;
 
 	@media screen and (min-width: $epo-laptop-xl2-min) {
 		--epods-slider-trackPaddingBottom: 8px;

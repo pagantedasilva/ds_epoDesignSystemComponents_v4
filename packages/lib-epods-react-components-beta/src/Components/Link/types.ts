@@ -1,40 +1,58 @@
-import { StandardEngine } from 'styletron-react';
+import { StandardEngine, Styletron } from 'styletron-react';
 import { ReactNode } from 'react';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export interface INavLink {
-	to: string;
-	label: string;
-	exact?: boolean;
-	strict?: boolean;
-	activeStyle?: {};
-	activeClassName?: string;
-}
+// export interface INavLink {
+// 	to: string;
+// 	label: string;
+// 	exact?: boolean;
+// 	strict?: boolean;
+// 	activeStyle?: {};
+// 	activeClassName?: string;
+// }
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	collapsed?: boolean;
+	//collapsed?: boolean;
+	/**
+	 * Renders component in disabled state
+	 */
 	disabled?: boolean;
+	/**
+	 * An icon rendered at the start of the input
+	 */
 	iconBefore?: string;
+	/**
+	 * An icon rendered at the end of the input
+	 */
 	iconAfter?: string;
+	/**
+	 * Text within the link
+	 */
 	children?: React.ReactNode;
-	htmlFor?: string;
-	navLink?: INavLink;
-	bold?: boolean; // TODO
-	iconColor?: string; // TODO
+	//htmlFor?: string;
+	//navLink?: INavLink;
+	//bold?: boolean; // TODO
+	//iconColor?: string; // TODO
+	/**
+	 * Defines a component displayed as a link
+	 */
+	//as?: any;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
-type ISharedProps = ISharedOwnProps & React.ComponentPropsWithRef<'a'>;
+type ISharedProps = ISharedOwnProps & BaseCustomProps & React.ComponentProps<'a'>; //ISharedExternalProps
 
 /**
  * ---------------------------------
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISharedProps & ISharedExternalProps; //ISmartOwnProps &
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
@@ -42,7 +60,6 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-// exported because of STORYBOOK
 export interface ISmartOwnStateToDummyProps {}
 
 /**
@@ -52,10 +69,7 @@ export interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-// exported because of STORYBOOK
-export interface IDummyOwnProps {
-	isSidebar?: boolean;
-}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

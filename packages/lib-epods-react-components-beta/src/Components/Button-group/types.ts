@@ -18,7 +18,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Buttons within the group
 	 */
-	children: ReactNode;
+	children: any;
 	/**
 	 *
 	 */
@@ -29,7 +29,7 @@ export interface ISharedOwnProps {
 	theme?: Exclude<keyof CustomKind, 'minimal'>;
 }
 
-type ISharedExternalProps = Omit<ButtonGroupProps, 'kind'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &

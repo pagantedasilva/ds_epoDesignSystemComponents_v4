@@ -1,7 +1,8 @@
 import React, { FC, ReactNode } from 'react';
 import { Textarea } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes<T> {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Sets the aria-label attribute.
 	 */
@@ -15,43 +16,31 @@ export interface IPropTypes<T> {
 	 */
 	'aria-labelledby'?: string;
 	/**
-	 * Perissions
-	 */
-	allowed?: boolean;
-	/**
-	 * Perissions
-	 */
-	displayMode?: 0 | 1;
-	/**
-	 * Perissions
-	 */
-	denied?: any;
-	/**
-	 * Defines if the control is in error state.
+	 * Renders component in error state
 	 */
 	error?: boolean;
 	/**
-	 * Defines if the control is in positive state.
+	 * Renders component in positive state
 	 */
 	positive?: boolean;
 	/**
-	 * Sets the placeholder.
+	 * Placeholder for the textarea
 	 */
 	placeholder?: string;
 	/**
 	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
 	 */
-	size?: 'mini' | 'default' | 'compact' | 'large' | undefined; // SIZE[keyof SIZE];
+	//size?: 'mini' | 'default' | 'compact' | 'large' | undefined; // SIZE[keyof SIZE];
 	/**
-	 * Defines if select element is focused on the first mount.
+	 * Sets the focus in the element on first mount
 	 */
 	autoFocus?: boolean;
 	/**
-	 * If true, adds a clear value icon button to the end of the input container.
+	 * If true, adds a clear textarea icon button
 	 */
 	clearable?: boolean;
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
@@ -59,57 +48,53 @@ export interface IPropTypes<T> {
 	 */
 	readonly?: boolean;
 	/**
-	 * Id attribute value to be added to the input element and as a label's for attribute value.
-	 */
-	id?: string;
-	/**
-	 * A regex that is used to validate the value of the input on form submission.
+	 * A regex that is used to validate the value of the input on form submission
 	 */
 	pattern?: string;
 	/**
-	 * A ref to access an input element.
+	 * A reference to access an input element
 	 */
-	inputRef?: React.Ref<T>;
+	inputRef?: React.Ref<HTMLTextAreaElement>;
 	/**
-	 * Name attribute.
+	 * Sets the name attribute
 	 */
 	name?: string;
 	/**
-	 * Called the onBlur event triggers.
+	 * Calls an onBlur event
 	 */
-	onBlur?: React.FocusEventHandler<T>;
+	onBlur?: React.FocusEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called when input value is changed.
+	 * Calls an onChange event
 	 */
-	onChange?: React.FormEventHandler<T>;
+	onChange?: React.FormEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called the onKeyDown event triggers.
+	 * Calls an onKeyDown event
 	 */
-	onKeyDown?: React.KeyboardEventHandler<T>;
+	onKeyDown?: React.KeyboardEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called the onKeyPress event triggers.
+	 * Calls an onKeyPress event
 	 */
-	onKeyPress?: React.KeyboardEventHandler<T>;
+	onKeyPress?: React.KeyboardEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called the onKeyUp event triggers.
+	 * Calls an onKeyUp event
 	 */
-	onKeyUp?: React.KeyboardEventHandler<T>;
+	onKeyUp?: React.KeyboardEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Calls an onFocus event
 	 */
-	onFocus?: React.FocusEventHandler<T>;
+	onFocus?: React.FocusEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Renders component in required state.
+	 * Renders component in required state
 	 */
 	required?: boolean;
 	/**
-	 * Input value attribute.
+	 * The value of the textarea
 	 */
 	value?: string | number;
-	resizable?: boolean;
+	clearOnEscape?: boolean;
 }
 
-export const DocTextarea: FC<IPropTypes<any>> = props => {
+export const DocTextarea: FC<IPropTypes> = props => {
 	return <Textarea {...props} />;
 };
 

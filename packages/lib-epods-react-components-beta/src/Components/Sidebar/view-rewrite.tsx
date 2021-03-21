@@ -7,7 +7,7 @@ import { ColorPalette } from '../../Themes/base/colorPalette';
 import { StyleObject, StyletronComponent } from 'styletron-react';
 import { ComponentWithAs, As } from '../../Utilities/types/As';
 import { SideBarProps } from '.';
-import { focusRing, insetFocusRing } from '../../Themes/base/focusRing';
+import { focusRing } from '../../Themes/base/focusRing';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
 
 type SidebarItem = {
@@ -15,7 +15,6 @@ type SidebarItem = {
 	iconOnly?: boolean;
 	isActive?: boolean;
 };
-
 
 function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItem & { $theme: typeof Theme }): StyleObject {
 	return {
@@ -25,7 +24,6 @@ function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItem & { $theme
 		borderTop: 0,
 		borderBottom: 0,
 		textAlign: 'left',
-		
 
 		width: iconOnly ? undefined : '380px',
 		minHeight: '54px',
@@ -46,26 +44,22 @@ function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItem & { $theme
 		fontSize: 18,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontWeight: 'normal',
-		lineHeight: 24/18,
-	
+		lineHeight: 24 / 18,
 
 		':hover': {
 			textDecoration: 'none',
-			backgroundColor: isActive ? ColorPalette.blue50 : ColorPalette.blueGrey50
+			backgroundColor: isActive ? ColorPalette.blue50 : ColorPalette.blueGrey50,
 		},
-		':focus': focusRing
-	}
+		':focus': focusRing,
+	};
 }
 
-
 type SidebarGroupProps = React.ComponentProps<'nav'> & {
-	'aria-label': string,
-	children: React.ReactElement<SideBarProps>[] | React.ReactElement<SideBarProps>
+	'aria-label': string;
+	children: React.ReactElement<SideBarProps>[] | React.ReactElement<SideBarProps>;
 };
-export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest}) => {
+export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest }) => {
 	const [css] = useStyletron();
-
-	
 
 	if (React.Children.count(children) === 0) {
 		return null;
@@ -73,32 +67,34 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest}) 
 
 	return (
 		<nav className={css(STYLES.GROUP)} {...rest}>
-			<ul role='list' className={css(STYLES.GROUP_LIST)}>
+			<ul role="list" className={css(STYLES.GROUP_LIST)}>
 				{React.Children.map(children || null, (child, i) => {
 					if (!child) {
 						return null;
 					}
 					return (
-						<li key={i} role='listitem'>
+						<li key={i} role="listitem">
 							{child}
 						</li>
-					)
+					);
 				})}
 			</ul>
 		</nav>
-	)
-}
+	);
+};
 
-const StyledSidebarItem = styled<SidebarItem, 'a', typeof Theme>('a', itemStyles)
-const StyledSidebarItemAsButton = styled<SidebarItem, 'button', typeof Theme>('button', itemStyles)
+const StyledSidebarItem = styled<SidebarItem, 'a', typeof Theme>('a', itemStyles);
+const StyledSidebarItemAsButton = styled<SidebarItem, 'button', typeof Theme>('button', itemStyles);
 
-export const SidebarItem: ComponentWithAs<any,SidebarItem> = ({ as = 'a', icon, isActive, children, ...rest }) => {
+export const SidebarItem: ComponentWithAs<any, SidebarItem> = ({ as = 'a', icon, isActive, children, ...rest }) => {
 	const [css] = useStyletron();
 	const { isCollapsed } = React.useContext(SidebarContext);
 	const Component: StyletronComponent<any> =
-		as === 'a' ? StyledSidebarItem
-		: as === 'button' ? StyledSidebarItemAsButton
-		: styled<SidebarItem, any, typeof Theme>(as, itemStyles);
+		as === 'a'
+			? StyledSidebarItem
+			: as === 'button'
+			? StyledSidebarItemAsButton
+			: styled<SidebarItem, any, typeof Theme>(as, itemStyles);
 
 	const item = (
 		<Component
@@ -108,19 +104,23 @@ export const SidebarItem: ComponentWithAs<any,SidebarItem> = ({ as = 'a', icon, 
 			{...(isActive ? { 'aria-current': 'location' } : {})}
 			{...rest}
 		>
-			<MIcon icon={icon} className={css({
-				...STYLES.ICON,
-				...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT)
-			})}/>
+			<MIcon
+				icon={icon}
+				className={css({
+					...STYLES.ICON,
+					...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+				})}
+			/>
 			<span
 				className={`
 					${isCollapsed ? 'sr-only' : ''}
 					${css(STYLES.LABEL)}
-				`}>
+				`}
+			>
 				{children}
-				</span>
+			</span>
 		</Component>
-	)
+	);
 
 	if (isCollapsed) {
 		return (
@@ -131,8 +131,7 @@ export const SidebarItem: ComponentWithAs<any,SidebarItem> = ({ as = 'a', icon, 
 	}
 
 	return item;
-}
-
+};
 
 const STYLES: Record<string, StyleObject> = {
 	CONTAINER: {
@@ -156,7 +155,7 @@ const STYLES: Record<string, StyleObject> = {
 		outline: `1px solid ${ColorPalette.grey300}`,
 	},
 	LAST_GROUP: {
-		marginTop: 'auto'
+		marginTop: 'auto',
 	},
 	ICON: {
 		width: Theme.sizing.scale650,
@@ -164,7 +163,7 @@ const STYLES: Record<string, StyleObject> = {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
-		color: ColorPalette.blueGrey500
+		color: ColorPalette.blueGrey500,
 	},
 	ICON_WITH_TEXT: {
 		marginRight: Theme.sizing.scale300,
@@ -180,14 +179,14 @@ const STYLES: Record<string, StyleObject> = {
 		// trick to make "fake" borders collapse
 		marginTop: '1px',
 		outline: `1px solid ${ColorPalette.grey300}`,
-	}
+	},
 };
 
 const SidebarContext = React.createContext({ isCollapsed: false });
 
 export type Props = React.ComponentProps<'div'> & {
 	bottomGroup?: React.ReactElement<SidebarGroupProps>;
-	children?: React.ReactElement<SidebarGroupProps>[] | React.ReactElement<SidebarGroupProps>
+	children?: React.ReactElement<SidebarGroupProps>[] | React.ReactElement<SidebarGroupProps>;
 	defaultIsCollapsed?: boolean;
 };
 export const CustomSidebar: React.FC<Props> = ({ defaultIsCollapsed = false, bottomGroup, children, ...rest }) => {
@@ -197,7 +196,6 @@ export const CustomSidebar: React.FC<Props> = ({ defaultIsCollapsed = false, bot
 	if (!children && !bottomGroup) {
 		throw new Error('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
 	}
-		
 
 	return (
 		<SidebarContext.Provider value={{ isCollapsed }}>
@@ -207,18 +205,18 @@ export const CustomSidebar: React.FC<Props> = ({ defaultIsCollapsed = false, bot
 					{bottomGroup}
 					<div className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 						<SidebarItem
-							as='button'
+							as="button"
 							icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
 							iconOnly={isCollapsed}
 							onClick={() => setIsCollapsed(!isCollapsed)}
 							aria-pressed={isCollapsed}
-							aria-label='collapse'
+							aria-label="collapse"
 						>
-							{ isCollapsed ? 'Expand' : 'Collapse'}
+							{isCollapsed ? 'Expand' : 'Collapse'}
 						</SidebarItem>
 					</div>
 				</div>
 			</div>
 		</SidebarContext.Provider>
-	)
+	);
 };

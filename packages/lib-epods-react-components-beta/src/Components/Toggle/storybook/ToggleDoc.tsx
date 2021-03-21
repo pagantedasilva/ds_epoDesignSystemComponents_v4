@@ -4,7 +4,7 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * If true the component will be focused on the first mount
+	 * Sets the focus in the element on the first mount
 	 */
 	autoFocus?: boolean;
 	/**
