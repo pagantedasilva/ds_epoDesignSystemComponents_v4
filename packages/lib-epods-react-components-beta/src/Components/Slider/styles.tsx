@@ -39,10 +39,10 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 	};
 };
 
-export const sliderThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
+export const sliderThumbStyles = (props: IDummyProps) => {
 	return {
 		style: ({ $theme }: any) => {
-			if (kind === 'circle') {
+			if (props.kind === 'circle') {
 				return {
 					height: $theme.slider.thumbCircleWidh,
 					width: $theme.slider.thumbCircleHeight,
@@ -54,11 +54,11 @@ export const sliderThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 					backgroundColor: $theme.slider.thumbBackground,
 					fontSize: 'var(--epods--font-size-p)',
 					boxShadow: '0px 4px 8px var(--epods--color-bluegrey-500);',
-					':focus': focusRing,
+					':focus': props.disabled ? null : focusRing,
 				} as StyleObject;
 			}
 			return {
-				':focus': focusRing,
+				':focus': props.disabled ? null : focusRing,
 			};
 		},
 	};

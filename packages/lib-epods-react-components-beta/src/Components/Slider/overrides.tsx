@@ -33,7 +33,7 @@ export const overrides = (props: ISmartProps) => {
 			},
 		},
 		Thumb: {
-			...sliderThumbStyles(props.kind),
+			...sliderThumbStyles(props),
 			props: {
 				'data-epo': 'epo-slider',
 				tabIndex: 0,
