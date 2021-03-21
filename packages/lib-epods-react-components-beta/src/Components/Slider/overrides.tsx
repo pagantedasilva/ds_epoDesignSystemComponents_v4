@@ -40,7 +40,7 @@ export const overrides = (props: ISmartProps) => {
 			...sliderInnerTrackStyles(props),
 		},
 		Thumb: {
-			...sliderThumbStyles(props.kind),
+			...sliderThumbStyles(props),
 			props: {
 				...getFormCustomProps(props),
 				...HTMLAttrs.ariaProps,
