@@ -4,7 +4,7 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * It defines if the select is in a loading (async) state
+	 * Defines if the select is in a loading (async) state
 	 */
 	isLoading?: boolean;
 	/**

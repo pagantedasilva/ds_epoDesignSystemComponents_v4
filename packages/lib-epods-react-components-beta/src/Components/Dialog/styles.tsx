@@ -41,6 +41,7 @@ export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) 
 		fontHeight: theme.dialog.headerTextHeight,
 		fontFamily: theme.dialog.headerTextFont,
 		paddingRight: '45px',
+		flexGrow: 1,
 		...withEllipsis,
 	};
 };

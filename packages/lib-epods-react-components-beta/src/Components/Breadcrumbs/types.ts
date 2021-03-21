@@ -42,7 +42,7 @@ interface ISmartOwnProps {
 	 */
 	items?: IItems[];
 	/**
-	 * Show collapsed on render
+	 * The breadcrumbs are collapsed on render
 	 */
 	collapse?: boolean;
 }

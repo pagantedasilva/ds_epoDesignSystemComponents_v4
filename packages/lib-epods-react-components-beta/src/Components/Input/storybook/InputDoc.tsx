@@ -1,73 +1,66 @@
 import React, { FC, ReactNode } from 'react';
 import { Input } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Input value attribute.
+	 * The value of the input
 	 */
-	value?:  string | number;
+	value?: string | number;
 	/**
-	 * If true, adds a clear value icon button to the end of the input container.
+	 * If true, adds a clear input icon button
 	 */
 	clearable?: boolean;
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Renders component in readonly state.
+	 * Renders component in readonly state
 	 */
 	readonly?: boolean;
 	/**
-	 * An input helper rendered after and attached to the input field.
+	 * Defines the size of the component
 	 */
-	size?: "default" | "large" | "compact";
+	size?: 'default' | 'large' | 'compact';
 	/**
-	 * An input helper rendered before and attached to the input field.
-	 */
-	iconBefore?: string;
-	/**
-	 * Input type attribute.
-	 */
-	iconAfter?: string;
-	/**
-	 * Input's placeholder.
+	 * Placeholder for the input
 	 */
 	placeholder?: string;
 	/**
-	 * Renders component in positive state.
+	 * Renders component in positive state
 	 */
 	positive?: boolean;
 	/**
-	 * Renders component in error state.
+	 * Renders component in error state
 	 */
 	error?: boolean;
 	/**
-	 * Renders component in provided size.
+	 * Sets the type attribute
 	 */
 	type?: string;
 	/**
-	 * If true, clears the input when the Escape button is pressed with the input focused.
+	 * If true, clears the input when the Escape button is pressed with the input focused
 	 */
 	clearOnEscape?: boolean;
 	/**
-	 * A hint as to the type of data that might be entered by the user while editing the element or its contents.
+	 * A hint as to the type of data that might be entered by the user while editing the element or its contents
 	 */
 	inputMode?: string;
 	/**
-	 * A regex that is used to validate the value of the input on form submission.
+	 * A regex that is used to validate the value of the input on form submission
 	 */
 	pattern?: string;
 	/**
-	 * Renders component in required state.
+	 * Renders component in required state
 	 */
 	required?: boolean;
 	/**
-	 * Determines if browser should provide value suggestions.
+	 * Determines if browser should provide value suggestions
 	 */
 	autoComplete?: string;
 	/**
-	 * If true the input will be focused on the first mount.
+	 * If true the input will be focused on the first mount
 	 */
 	autoFocus?: boolean;
 	/**
@@ -83,50 +76,49 @@ export interface IPropTypes {
 	 */
 	min?: number;
 	/**
-	 * Called the onBlur event triggers.
+	 * Calls an onBlur event
 	 */
 	onBlur?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called when input value is changed.
+	 * Calls an onChange event
 	 */
 	onChange?: React.FormEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Calls an onFocus event
 	 */
 	onFocus?: React.FocusEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onKeyDown event triggers.
+	 * Calls an onKeyDown event
 	 */
 	onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onKeyPress event triggers.
+	 * Calls an onKeyPress event
 	 */
 	onKeyPress?: React.KeyboardEventHandler<HTMLInputElement>;
 	/**
-	 * Called the onKeyUp event triggers.
+	 * Calls an onKeyUp event
 	 */
 	onKeyUp?: React.KeyboardEventHandler<HTMLInputElement>;
 	/**
-	 * Id attribute value to be added to the input element and as a label's for attribute value.
+	 * Sets the id attribute to the root or the main interactive element (if it exists)
 	 */
-	id?: string;
+	//id?: string;
 	/**
-	 * Name attribute.
+	 * Sets the name attribute
 	 */
 	name?: string;
 	/**
-	 * A ref to access an input element.
+	 * A reference to access an input element
 	 */
 	inputRef?: any;
 	/**
-	 * Add the tabindex attribute to the component
+	 * Sets the tabindex attribute
 	 */
-	
 	tabIndex?: number;
 	/**
-	 * Add class attribute to the component
+	 * Sets the className property
 	 */
-	className?: string;
+	// className?: string;
 	/**
 	 * Sets aria-errormessage attribute.
 	 */
@@ -145,11 +137,8 @@ export interface IPropTypes {
 	'aria-labelledby'?: string;
 }
 
-
-export const DocInput: FC<IPropTypes> = (props) => {
-    return (
-        <Input {...props}/>
-    )
-}
+export const DocInput: FC<IPropTypes> = props => {
+	return <Input {...props} />;
+};
 
 export default React.memo(Input);

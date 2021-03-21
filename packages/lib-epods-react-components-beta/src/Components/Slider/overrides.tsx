@@ -1,52 +1,60 @@
-import React from 'react';
+import { ISmartProps } from './types';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import {
-	sliderBaseStyle,
-	sliderThumbStyleD,
-	sliderThumbStyle,
-	sliderThumbValueStyle,
-	sliderThumbInnerStyle,
-	sliderThumbCircle,
+	sliderRootStyles,
+	sliderTrackStyles,
+	sliderInnerTrackStyles,
+	sliderThumbStyles,
+	sliderInnerThumbStyles,
+	sliderThumbValueStyles,
 } from './styles';
 
-export const overrides = (props: any) => {
-    return {
-        Tick: {
-            style: sliderBaseStyle,
-        },
-        InnerThumb: {
-            style: sliderThumbInnerStyle,
-            component:
-                props.sliderType &&
-                (({ $value, $thumbIndex }: any) => (
-                    <React.Fragment>{$value[$thumbIndex]}</React.Fragment>
-                )),
-        },
-        ThumbValue: props.sliderType
-            ? () => null
-            : props.value[1]
-            ? { style: sliderBaseStyle }
-            : ({ $value }: any) => (
-                    <div
-                        style={{
-                            ...sliderBaseStyle,
-                            ...sliderThumbValueStyle,
-                        }}
-                    >
-                        {$value}
-                    </div>
-              ),
-        Thumb: {
-            style:
-                props.sliderType === 'circle'
-                    ? sliderThumbCircle
-                    : props.value[1]
-                    ? { style: sliderBaseStyle, ...sliderThumbStyleD }
-                    : sliderThumbStyle,
-            props: {
-                tabIndex: 0,
-                id: props.id,
-                'aria-label': props['aria-label']
-            }
-        },
-    }
-}
+export const overrides = (props: ISmartProps) => {
+	const HTMLAttrs = getHTMLAttributes(props);
+	const { className, ...rest } = HTMLAttrs.rest;
+
+	return {
+		Root: {
+			...sliderRootStyles(props),
+			props: {
+				...getBaseCustomProps(props),
+				className: props.className,
+				'data-epo': 'epo-slider',
+				...HTMLAttrs.dataProps,
+				key: props.key,
+			},
+		},
+		Track: {
+			...sliderTrackStyles(),
+		},
+		Tick: {
+			style: ({ $theme }: any) => {
+				return {
+					fontFamily: $theme.slider.fontFamily,
+					color: $theme.slider.fontColor,
+				};
+			},
+		},
+		InnerTrack: {
+			...sliderInnerTrackStyles(props),
+		},
+		Thumb: {
+			...sliderThumbStyles(props.kind),
+			props: {
+				...getFormCustomProps(props),
+				...HTMLAttrs.ariaProps,
+				...rest,
+				tabIndex: props.tabIndex || 0,
+				name: props.name,
+				'aria-label': 'slider-thumb',
+			},
+		},
+		InnerThumb: {
+			...sliderInnerThumbStyles(props.kind),
+		},
+		ThumbValue: {
+			...sliderThumbValueStyles(props.kind),
+		},
+	};
+};

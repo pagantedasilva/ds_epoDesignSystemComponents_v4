@@ -28,7 +28,7 @@ export interface ISharedOwnProps {
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = RadioGroupProps;
 
-type ISharedProps = ISharedOwnProps & BaseCustomFormProps & React.ComponentProps<'div'>;
+type ISharedProps = ISharedOwnProps & BaseCustomFormProps & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 /**
  * ---------------------------------

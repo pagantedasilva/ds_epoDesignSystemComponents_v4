@@ -434,6 +434,9 @@ export const Theme: any = {
 	dialog: {
 		...components.CustomDialog,
 	},
+	slider: {
+		...components.CustomSlider,
+	},
 	breadcrumbs: {
 		...components.CustomBreadcrumbs,
 	},
