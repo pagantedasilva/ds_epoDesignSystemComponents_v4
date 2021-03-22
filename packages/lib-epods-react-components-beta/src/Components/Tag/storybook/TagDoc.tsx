@@ -63,11 +63,11 @@ export interface IPropTypes {
 	/**
 	 * Calls an onClick event
 	 * */
-	onClick?: (e: Event, children?: ReactNode) => void;
+	onClick?: (event: Event) => any;
 	/**
-	 * Calls an onKeyDownevent
+	 * Calls an onKeyDown event
 	 * */
-	onKeyDown?: (e: Event, children?: ReactNode) => void;
+	onKeyDown?: (event: Event) => any;
 }
 
 export const DocTag: FC<IPropTypes> = props => {
