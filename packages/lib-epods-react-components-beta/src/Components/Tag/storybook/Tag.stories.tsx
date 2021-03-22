@@ -73,10 +73,8 @@ export const Closeable = (args: IPropTypes) => {
 
 export const NonCloseable = (args: IPropTypes) => {
 	return (
-		<>
-			<Tag closeable={false} {...args}>
-				{label}
-			</Tag>
-		</>
+		<Tag closeable={false} {...args}>
+			{label}
+		</Tag>
 	);
 };
