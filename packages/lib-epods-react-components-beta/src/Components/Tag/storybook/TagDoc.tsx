@@ -12,7 +12,7 @@ export interface IPropTypes {
 	 * */
 	closeable?: boolean;
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in a disabled state.
 	 * */
 	disabled?: boolean;
 	/**
