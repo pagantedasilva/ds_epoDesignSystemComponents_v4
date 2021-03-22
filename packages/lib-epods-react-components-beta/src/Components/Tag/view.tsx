@@ -6,11 +6,12 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { useStyletron } from '../../Themes';
 
 export const View = (props: IDummyProps) => {
-	const [theme]: any = useStyletron();
-	console.log('theme', theme);
+	//need css var to use the theme properly
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	const [css, theme]: any = useStyletron();
 
 	const { variant = 'solid', ...rest } = props;
-	const dataEpoAttr = 'tag';
+	const dataEpoAttr = 'epo-tag';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const defaultColors = {
 		customColor:
