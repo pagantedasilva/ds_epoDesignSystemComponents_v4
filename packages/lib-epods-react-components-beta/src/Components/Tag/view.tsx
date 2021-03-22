@@ -1,16 +1,33 @@
 import React from 'react';
 import { Tag } from 'baseui/tag';
 import { IDummyProps } from './types';
-import { useStyletron } from '../../Themes';
 import { overrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { useStyletron } from '../../Themes';
 
 export const View = (props: IDummyProps) => {
-	const [theme]: typeof Theme = useStyletron();
+	const [theme]: any = useStyletron();
+	console.log('theme', theme);
+
 	const { variant = 'solid', ...rest } = props;
 	const dataEpoAttr = 'tag';
 	const HTMLAttrs = getHTMLAttributes(props);
+	const defaultColors = {
+		customColor:
+			props.variant === 'outlined'
+				? props.customColor || theme.tag.tagOutlinedBaseColor
+				: props.customColor || theme.tag.tagBaseColor,
+		textColor: props.textColor || theme.tag.tagTextDefaultColor,
+		actionIconColor: props.actionIconColor || props.textColor || theme.tag.tagIconDefaultColor,
+		actionHoverColor:
+			props.variant === 'outlined'
+				? props.actionHoverColor || theme.tag.tagOutlinedHoverDefaultColor
+				: props.actionHoverColor || theme.tag.tagActionHoverDefaultColor,
+		actionActiveColor:
+			props.variant === 'outlined'
+				? props.actionActiveColor || theme.tag.tagOutlinedActionActiveDefaultColor
+				: props.actionActiveColor || theme.tag.tagActionActiveDefaultColor,
+	};
 	return (
 		<Tag
 			variant={variant}
@@ -20,25 +37,12 @@ export const View = (props: IDummyProps) => {
 				overrides(
 					{
 						...props,
-						customColor:
-							props.variant === 'outlined'
-								? props.customColor || Theme.tag.tagOutlinedBaseColor
-								: props.customColor || Theme.tag.tagBaseColor,
-						textColor: props.textColor || Theme.tag.tagTextDefaultColor,
-						actionIconColor: props.actionIconColor || props.textColor || Theme.tag.tagIconDefaultColor,
-						actionHoverColor:
-							props.variant === 'outlined'
-								? props.actionHoverColor || Theme.tag.tagOutlinedHoverDefaultColor
-								: props.actionHoverColor || Theme.tag.tagActionHoverDefaultColor,
-						actionActiveColor:
-							props.variant === 'outlined'
-								? props.actionActiveColor || Theme.tag.tagOutlinedActionActiveDefaultColor
-								: props.actionActiveColor || Theme.tag.tagActionActiveDefaultColor,
+						...defaultColors,
 					},
-					theme,
 					HTMLAttrs.dataProps,
 					HTMLAttrs.ariaProps,
 					dataEpoAttr,
+					theme,
 				) as any
 			}
 			{...rest}
