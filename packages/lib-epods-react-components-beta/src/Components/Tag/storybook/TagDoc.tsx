@@ -44,7 +44,8 @@ export interface IPropTypes {
 	 * */
 	actionIconColor?: string;
 	/**
-	 * Defines tags look. Set it to one of VARIANT[key] values. Defaults to VARIANT.solid
+	 * Defines tags look. Set it to one of Variant values 'solid' or 'outlined'.
+	 * @defaults to 'solid'
 	 * */
 	variant?: Exclude<keyof VARIANT, 'light'>;
 	/**
@@ -52,19 +53,19 @@ export interface IPropTypes {
 	 * */
 	title?: string;
 	/**
-	 * onClick handler for the action button element.
+	 * Calls an onActionClick event
 	 * */
 	onActionClick?: (e: Event, children?: ReactNode) => void;
 	/**
-	 * keydown handler for the action button element.
+	 * Calls an onActionKeyDown  event
 	 * */
 	onActionKeyDown?: (e: Event, children?: ReactNode) => void;
 	/**
-	 * onClick handler for the tag. Passing an onClick handler also makes the tag clickable.
+	 * Calls an onClick event
 	 * */
 	onClick?: (e: Event, children?: ReactNode) => void;
 	/**
-	 * onkeydown handler for the tag.
+	 * Calls an onKeyDownevent
 	 * */
 	onKeyDown?: (e: Event, children?: ReactNode) => void;
 }

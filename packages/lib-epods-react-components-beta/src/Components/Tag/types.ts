@@ -1,10 +1,6 @@
 import { TagProps, VARIANT } from 'baseui/tag';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-// export const Palette = Object.freeze(ColorPalette);
-
-// export type ColorPaletteT = $Values<typeof Palette>;
-
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -20,7 +16,6 @@ export interface ISharedOwnProps {
 	className?: string;
 }
 
-// External libraries props shared between smart and dummy
 type ISharedExternalProps = Omit<TagProps, 'kind' & 'color'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps; //ISharedExternalProps - & React.ComponentPropsWithRef<'span'>
