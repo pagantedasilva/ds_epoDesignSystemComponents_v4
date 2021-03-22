@@ -3,20 +3,16 @@ import React, { FC, ReactNode } from 'react';
 import { VARIANT } from 'baseui/tag';
 
 export interface IPropTypes {
-	textColor: string;
-	actionHoverColor?: string;
-	iconColor: string;
-	backgroundColor: string;
 	/**
 	 * Visible label
 	 */
 	children: ReactNode;
 	/**
-	 * Include or exclude the "x" button and click action.
+	 * If true, adds a close tag icon button.
 	 * */
 	closeable?: boolean;
 	/**
-	 * Disable control from being changed.
+	 * Renders component in disabled state.
 	 * */
 	disabled?: boolean;
 	/**
@@ -28,11 +24,27 @@ export interface IPropTypes {
 	 * */
 	isHovered?: boolean;
 	/**
-	 * 	The color theme to be applied to a Tag. To make this custom color active, you have to set kind to custom.
+	 * 	The colour theme to be applied to a Tag.
 	 * */
-	color?: string;
+	customColor?: string;
 	/**
-	 * Defines tags look. Set it to one of VARIANT[key] values. Defaults to VARIANT.light
+	 * 	The label colour theme for the Tag.
+	 * */
+	textColor?: string;
+	/**
+	 * 	The hover colour for the action button element.
+	 * */
+	actionHoverColor?: string;
+	/**
+	 * 	The active colour for the action button element.
+	 * */
+	actionActiveColor?: string;
+	/**
+	 * 	The icon colour for the action button element.
+	 * */
+	actionIconColor?: string;
+	/**
+	 * Defines tags look. Set it to one of VARIANT[key] values. Defaults to VARIANT.solid
 	 * */
 	variant?: Exclude<keyof VARIANT, 'light'>;
 	/**
