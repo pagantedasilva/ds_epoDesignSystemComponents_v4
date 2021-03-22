@@ -8,13 +8,14 @@ import { LocaleProvider, useStyletron } from '../../Themes';
 
 export const View = (props: IDummyProps) => {
 	const {
-		error,
-		backspaceRemoves = false,
-		icon = 'search',
-		labelKey = 'label',
-		valueKey = 'id',
-		positive = false,
-	} = props;
+    error,
+    backspaceRemoves = false,
+    icon = 'search',
+    labelKey = 'label',
+    valueKey = 'id',
+    positive = false,
+    getOptionLabel,
+  } = props;
 	const [css, theme] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
 
@@ -51,27 +52,27 @@ export const View = (props: IDummyProps) => {
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
-			<div style={{ display: 'flex' }} className={props.className}>
-				<Select
-					{...props}
-					error={error}
-					onBlurResetsInput={false}
-					backspaceRemoves={backspaceRemoves}
-					getOptionLabel={getLabel}
-					labelKey={labelKey}
-					valueKey={valueKey}
-					disabled={props.disabled || props.readonly}
-					onOpen={() => {
-						setIsExpanded(true);
-						props.onOpen && props.onOpen();
-					}}
-					onClose={() => {
-						setIsExpanded(false);
-						props.onClose && props.onClose();
-					}}
-					overrides={overrides(props, isExpanded, positive, icon, css) as any}
-				/>
-			</div>
+      <div style={{ display: 'flex' }} className={props.className}>
+        <Select
+          {...props}
+          error={error}
+          onBlurResetsInput={false}
+          backspaceRemoves={backspaceRemoves}
+          getOptionLabel={getOptionLabel || getLabel}
+          labelKey={labelKey}
+          valueKey={valueKey}
+          disabled={props.disabled || props.readonly}
+          onOpen={() => {
+            setIsExpanded(true);
+            props.onOpen && props.onOpen();
+          }}
+          onClose={() => {
+            setIsExpanded(false);
+            props.onClose && props.onClose();
+          }}
+          overrides={overrides(props, isExpanded, positive, icon, css) as any}
+        />
+      </div>
 		</LocaleProvider>
 	);
 };

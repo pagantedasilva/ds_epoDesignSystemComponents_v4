@@ -54,26 +54,40 @@ export interface ISharedOwnProps {
 	 * Start enhancer for the option items.
 	 */
 	itemBefore?: any;
-	/**
-	 * End enhancer for the option items.
-	 */
-	itemAfter?: any;
-	/**
-	 * Placeholder  when items selected for preset: multi
-	 */
-	textMultiSummary?: ReactNode;
-	/**
-	 * Different configurations of the component
-	 */
-	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
-	/**
-	 * Defines if the control is not editable.
-	 */
-	readonly?: boolean;
-	/**
-	 * Add extra properties to the dropdown list, e.g.: PopoverProps={{ className: css({ zIndex: 947 }) }}
-	 */
-	PopoverProps?: object;
+  /**
+   * End enhancer for the option items.
+   */
+  itemAfter?: any;
+  /**
+   * Placeholder  when items selected for preset: multi
+   */
+  textMultiSummary?: ReactNode;
+  /**
+   * Different configurations of the component
+   */
+  preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
+  /**
+   * Defines if the control is not editable.
+   */
+  readonly?: boolean;
+  /**
+   * Add extra properties to the dropdown list, e.g.: PopoverProps={{ className: css({ zIndex: 947 }) }}
+   */
+  PopoverProps?: object;
+  /**
+   * Add extra properties to the dropdown list body, e.g.: PopoverBodyProps={{ className: css({ zIndex: 947 }) }}
+   */
+  PopoverBodyProps?: object;
+
+  /**
+   * Add or override styles in the dropdown control container
+   */
+  ControlContainerStyle?: object;
+
+  /**
+   * Add or override styles in the dropdown container
+   */
+  DropdownContainerStyle?: object;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy
