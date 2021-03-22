@@ -5,7 +5,7 @@ import { ToggleDoc as Toggle, IPropTypes } from './ToggleDoc';
 export default {
 	title: 'Form/Toggle',
 	component: Toggle,
-	argsType: {
+	argTypes: {
 		checked: { table: { category: 'Status' } },
 		disabled: { table: { category: 'Status' } },
 		error: { table: { category: 'Status' } },
@@ -17,11 +17,13 @@ export default {
 		onChange: { table: { category: 'Events' } },
 		onFocus: { table: { category: 'Events' } },
 		onMouseDown: { table: { category: 'Events' } },
+		onMouseUp: { table: { category: 'Events' } },
 		onMouseEnter: { table: { category: 'Events' } },
 		onMouseLeave: { table: { category: 'Events' } },
 		...getStorybookBaseTableConfig,
+		id: { table: { category: 'Input item properties' } },
 		...getStorybookFormTableConfig,
-		inputRef: { table: { category: 'Baseweb attributes' } },
+		inputRef: { table: { category: 'Input item properties' } },
 	},
 	parameters: {
 		docs: {

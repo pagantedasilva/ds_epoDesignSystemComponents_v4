@@ -10,7 +10,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType) => {
 	const { overrides, range, ...rest } = props;
-	const HTMLAttrs = getHTMLAttributes(props)
+	const HTMLAttrs = getHTMLAttributes(props);
 
 	const DatepickerComponent = () => {
 		return (
@@ -18,7 +18,7 @@ export const View = (props: EpoType) => {
 				{...props}
 				formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
 				range={range}
-				overrides={customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, range)}
+				overrides={customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest, range)}
 			/>
 		);
 	};

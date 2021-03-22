@@ -16,7 +16,6 @@ export default {
 		getProgressLabel: { table: { category: 'Content' } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
-		'aria-attr': { table: { category: 'Root item properties' } },
 	},
 	parameters: {
 		docs: {

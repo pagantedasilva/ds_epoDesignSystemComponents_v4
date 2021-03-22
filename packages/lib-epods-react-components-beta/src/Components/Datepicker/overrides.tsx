@@ -14,7 +14,7 @@ import { overrides as overridesInput } from '../Input/overrides';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
 
-export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, range: any) => {
+export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, range: any) => {
 	return {
 		Root: {
 			props: {
@@ -43,7 +43,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, ran
 					? 'dd.mm.yyyy hh:mm'
 					: 'dd.mm.yyyy',
 				// tabIndex: props.tabIndex || 0, // TODO : review
-				overrides: { ...(overridesInput(props, dataProps, dataAria) as any) },
+				// TODO: get the props from the method
+				overrides: { ...(overridesInput(props as any, dataProps, dataAria, propsRest) as any) },
 			},
 		},
 		CalendarHeader: {

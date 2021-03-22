@@ -22,3 +22,4 @@ export * from './toggle';
 export * from './panel';
 export * from './popover';
 export * from './dialog';
+export * from './slider';

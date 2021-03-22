@@ -1,5 +1,5 @@
 import { CheckboxProps } from 'baseui/checkbox';
-import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ReactNode } from 'react';
 
 /**
@@ -10,15 +10,15 @@ import { ReactNode } from 'react';
 // Custom props shared between smart and dummy
 interface ISharedOwnProps {
 	/**
-	 * Define custom icon to replace the check box
+	 * Defines custom icon to replace the check box
 	 */
 	checkmarkIcon?: string;
 	/**
-	 * Define the custom icon colour to replace the check box when checked
+	 * Defines the custom icon colour to replace the check box when checked
 	 */
 	checkmarkIconActive?: string;
 	/**
-	 * Caption for the checkbox
+	 * A description below the label
 	 */
 	description?: ReactNode;
 }
@@ -26,7 +26,10 @@ interface ISharedOwnProps {
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = CheckboxProps;
 
-type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
+type ISharedProps = ISharedOwnProps &
+	BaseCustomProps &
+	BaseCustomFormProps &
+	Omit<Omit<React.ComponentProps<'input'>, 'value'>, 'ref'>;
 
 /**
  * ---------------------------------

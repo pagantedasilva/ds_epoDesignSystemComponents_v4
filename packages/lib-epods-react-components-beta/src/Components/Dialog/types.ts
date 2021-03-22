@@ -35,19 +35,19 @@ export interface CLOSE_SOURCE {
  */
 interface ISharedOwnProps {
 	/**
-	 * Header of the Dialog
+	 * Header of the dialog
 	 */
 	header: ReactNode;
 	/**
-	 * Icon of the header of the Dialog
+	 * Icon of the header of the dialog
 	 */
 	icon: string;
 	/**
-	 * Defines the kind of message of the dialog.
+	 * Defines the variant of the component
 	 */
 	kind: KIND[keyof KIND];
 	/**
-	 * Add "..." to the end of the header text.
+	 * Cuts the header text and adds "..." at the end
 	 */
 	headerEllipsis?: boolean;
 }
