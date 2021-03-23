@@ -82,32 +82,32 @@ export interface IPropTypes {
 	/**
 	 * Event handler that is called when a new date is selected.
 	 */
-	onChange: (args: {date: Date | Date[]}) => any; 
+	onChange: (args: { date: Date | Date[] }) => any;
 
 	/**
 	 * Day's click event handler.
 	 */
-	onDayClick: (args: {date: Date; event: Event}) => any; 
+	onDayClick: (args: { date: Date; event: Event }) => any;
 
 	/**
 	 * Day's mouseleave event handler.
 	 */
-	onDayMouseLeave: (args: {date: Date; event: Event}) => any; 
+	onDayMouseLeave: (args: { date: Date; event: Event }) => any;
 
 	/**
 	 * Day's mouseover event handler.
 	 */
-	onDayMouseOver: (args: {date: Date; event: Event}) => any; 
+	onDayMouseOver: (args: { date: Date; event: Event }) => any;
 
 	/**
 	 * Event handler that is called when the current rendered month is changed.
 	 */
-	onMonthChange: (args: {date: Date}) => any; 
+	onMonthChange: (args: { date: Date }) => any;
 
 	/**
 	 * Event handler that is called when the current rendered month's year is changed.
 	 */
-	onYearChange: (args: {date: Date}) => any; 
+	onYearChange: (args: { date: Date }) => any;
 
 	/**
 	 * Sets the orientation of the calendar when multiple months are displayed
@@ -162,7 +162,7 @@ export interface IPropTypes {
 	/**
 	 * Currently selected date (Date object).
 	 */
-	value: [];
+	value: Date | Date[] | null;
 	/**
 	 * Add space to the component
 	 */
@@ -176,13 +176,10 @@ export interface IPropTypes {
 	formatDisplayValue?: (date: Date | Date[], formatString: string) => string;
 	mountNode?: HTMLElement;
 	onClose?: () => any; */
-
 }
 
-export const DocDatepicker: FC<IPropTypes> = (props) => {
-    return (
-        <Datepicker {...props}/>
-    )
-}
+export const DocDatepicker: FC<IPropTypes> = props => {
+	return <Datepicker {...props} />;
+};
 
 export default React.memo(Datepicker);

@@ -21,6 +21,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
 		inputRef,
 		labelPlacement,
 		isIndeterminate,
+		children,
 		...rest
 	} = HTMLAttrs.rest;
 	const [css, theme]: any = useStyletron();
