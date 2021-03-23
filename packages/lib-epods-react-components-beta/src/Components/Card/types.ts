@@ -2,17 +2,6 @@ import { CardProps } from 'baseui/card';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ReactNode } from 'react';
 
-// export const TYPE = {
-// 	select: 'select',
-// 	search: 'search',
-// };
-
-// export const SIZE = {
-// 	default: 'default',
-// 	compact: 'compact',
-// 	large: 'large',
-// };
-
 /**
  * ---------------------------------
  * Dummy and Smart shared props

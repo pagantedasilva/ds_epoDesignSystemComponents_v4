@@ -13,14 +13,7 @@ export default {
 	title: 'Information/Card',
 	component: Card,
 	argTypes: {
-		// header: { table: { category: 'Content' } },
-		// icon: { table: { category: 'Content' } },
-		// children: { table: { category: 'Content' } },
-		// size: { table: { category: 'Content' } },
-		// role: { table: { category: 'Control' } },
-		// id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
-		// 'aria-attr': { table: { category: 'Root item properties' } },
 	},
 	parameters: {
 		docs: {
