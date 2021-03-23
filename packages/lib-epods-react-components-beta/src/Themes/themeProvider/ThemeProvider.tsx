@@ -440,4 +440,7 @@ export const Theme: any = {
 	breadcrumbs: {
 		...components.CustomBreadcrumbs,
 	},
+	card: {
+		...components.CustomCard,
+	},
 };
