@@ -1,42 +1,29 @@
 import React from 'react';
-import { Card } from 'baseui/card';
-import { Button } from '../Button';
-import { EpoCardGeneralStyles } from './styles';
+
 import { IDummyProps } from './types';
+import { Card } from 'baseui/card';
+import { styled } from '../../Themes';
+
 import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {
-	return (
-		<Card title={props.title} overrides={overrides(props)}>
-			<main style={EpoCardGeneralStyles.cardBodyStyle}>
-				<div
-					style={{
-						display: 'inline-block',
-						width: props.image
-							? 'calc(100% - var(--epods--space-inset-base-m) - var(--epods--card-img-size))'
-							: '100%',
-						minWidth: '100px',
-						marginRight: props.image ? 'var(--epods--space-inset-base-m)' : '0',
-					}}
-				>
-					{props.children}
-				</div>
-				{props.image && (
-					<div
-						style={{
-							...EpoCardGeneralStyles.cardBodyImage,
-							...{ backgroundImage: "url('" + props.image + "')" },
-						}}
-					/>
-				)}
-			</main>
-			{props.action && (
-				<footer style={EpoCardGeneralStyles.cardFooterStyle}>
-					<Button theme="secondary" onClick={(e: any) => props.onAction && props.onAction(e)}>
-						{props.action}
-					</Button>
-				</footer>
-			)}
-		</Card>
-	);
+	const CardComponent = () => {
+		return (
+			<Card {...props} overrides={overrides(props) as any}>
+				{props.children}
+			</Card>
+		);
+	};
+
+	return <CardComponent />;
 };
+
+export const CardFooter = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+		marginTop: $theme.dialog.footerMargin,
+		width: '100%',
+	};
+});

@@ -447,4 +447,7 @@ export const Theme: any = {
 	datepicker: {
 		...components.CustomDatepicker,
 	},
+	card: {
+		...components.CustomCard,
+	},
 };
