@@ -13,20 +13,24 @@ export interface ISharedOwnProps {
 	 */
 	header?: ReactNode;
 	/**
-	 * Icon of the card, it has a default value
+	 * Icon for the header
 	 */
 	icon?: string;
 	/**
-	 * Add "..." to the end of the header text.
+	 * Cuts the header text and adds "..." at the end
 	 */
 	headerEllipsis?: boolean;
 	/**
-	 * The content of the card
+	 * Content of the card
 	 */
 	children?: ReactNode;
+	/**
+	 * Expands the card using all the available height
+	 */
+	expanded?: boolean;
 }
 
-type ISharedExternalProps = Omit<Omit<CardProps, "title">, "headerImage">; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<Omit<CardProps, 'title'>, 'headerImage'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

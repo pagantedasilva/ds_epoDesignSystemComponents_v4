@@ -1,33 +1,50 @@
-import {marginSize, paddingSize} from "../../Utilities/utils/Theming";
+import { StyleObject } from 'styletron-react';
+import {
+	borderColor,
+	borderRadius,
+	borderStyle,
+	borderWidth,
+	marginSize,
+	paddingSize,
+} from '../../Utilities/utils/Theming';
+import { IDummyProps } from './types';
+
+export const cardRootStyle = (props: IDummyProps) => {
+	return {
+		...paddingSize('0px', '0px', '0px', '0px'),
+		height: props.expanded ? '100%' : 'auto',
+		...borderRadius('4px'),
+		...borderWidth('1px'),
+		...borderStyle('solid'),
+		...borderColor('#CFD8DC'),
+		boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
+	} as StyleObject;
+};
 
 export const CardGeneralStyles = {
-	cardRootStyle: () => {
-		return {
-			...paddingSize('0px', '0px', '0px', '0px'),
-			height: '100%'
-		}
-	},
-
 	cardContentStyle: () => {
 		const marginValue = 'var(--epods--space-inset-m)';
 
 		return {
-			...marginSize(marginValue, marginValue, marginValue, marginValue),
-			...paddingSize('0px', '0px', '0px', '0px'),
+			...paddingSize(marginValue, marginValue, marginValue, marginValue),
+			...marginSize('0px', '0px', '0px', '0px'),
 			display: 'flex',
 			flexDirection: 'column',
-			height: '100%'
-		}
+			height: '100%',
+			alignItems: 'stretch',
+			overflow: 'hidden',
+		} as StyleObject;
 	},
 
 	cardBodyStyle: () => {
 		const marginValue = 'var(--epods--space-inset-m)';
 		return {
-			...marginSize(marginValue, '0px', marginValue, '0px'),
-			...paddingSize('0px', '0px', '0px', '0px'),
-			flex: '1 1 auto',
+			...paddingSize(marginValue, '0px', marginValue, '0px'),
+			...marginSize('0px', '0px', '0px', '0px'),
 			overflowY: 'auto',
-			maxHeight: '100%',
-		}
+			//maxHeight: '100%',
+			flex: '1 1',
+			position: 'relative',
+		} as StyleObject;
 	},
-}
+};

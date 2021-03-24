@@ -70,7 +70,7 @@ export const WithReactRouter = (args: ISmartProps) => {
 	}
 
 	return (
-		<SLink iconBefore="account_balance" as={FakeLink} to={'/asdf'}>
+		<SLink iconBefore="account_balance" as={FakeLink} to="/foo">
 			Menu Item
 		</SLink>
 	);
