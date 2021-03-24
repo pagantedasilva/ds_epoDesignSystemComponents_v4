@@ -1,14 +1,57 @@
 import React from 'react';
 import { FormControl } from '../../Form-control';
-import { Datepicker } from '../..';
-import { DocDatepicker as _Datepicker, IPropTypes } from './DatepickerDoc';
+//import { Datepicker } from '../..';
+import { DocDatepicker as Datepicker, IPropTypes } from './DatepickerDoc';
 import nl from 'date-fns/locale/nl';
+import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Form/Datepicker',
 	component: Datepicker,
 	argTypes: {
+		'aria-label': { table: { disable: true } },
+		'aria-describedby': { table: { disable: true } },
+		'aria-labelledby': { table: { disable: true } },
+		displayValueAtRangeIndex: { table: { disable: true } },
+		formatDisplayValue: { table: { disable: true } },
+		disabled: { table: { category: 'Theme and layout' } },
+		positive: { table: { category: 'Theme and layout' } },
+		error: { table: { category: 'Theme and layout' } },
+		size: { table: { category: 'Theme and layout' } },
+		range: { table: { category: 'Theme and layout' } },
+		clearable: { table: { category: 'Theme and layout' } },
+		excludeDates: { table: { category: 'Control' } },
+		filterDate: { table: { category: 'Control' } },
+		formatString: { table: { category: 'Theme and layout' } },
+		highlightDate: { table: { category: 'Theme and layout' } },
+		includesDates: { table: { category: 'Control' } },
+		locale: { table: { category: 'Theme and layout' } },
+		mask: { table: { category: 'Theme and layout' } },
+		maxDate: { table: { category: 'Control' } },
+		minDate: { table: { category: 'Control' } },
+		mountNode: { table: { category: 'Control' } },
+		monthsShown: { table: { category: 'Theme and layout' } },
+		onChange: { table: { category: 'Events' } },
+		onDayClick: { table: { category: 'Events' } },
+		onDayMouseLeave: { table: { category: 'Events' } },
+		onDayMouseOver: { table: { category: 'Events' } },
+		onMonthChange: { table: { category: 'Events' } },
+		onYearChange: { table: { category: 'Events' } },
+		onClose: { table: { category: 'Events' } },
+		orientation: { table: { disable: true } },
 		peekNextMonth: { table: { disable: true } },
+		quickSelect: { table: { disable: true } },
+		quickSelectOptions: { table: { disable: true } },
+		timeSelectEnd: { table: { disable: true } },
+		timeSelectStart: { table: { disable: true } },
+		trapTabbing: { table: { disable: true } },
+		value: { table: { category: 'Control' } },
+		placeholder: { table: { category: 'Theme and layout' } },
+		required: { table: { category: 'Theme and layout' } },
+		...getStorybookBaseTableConfig,
+		id: { table: { category: 'Input item properties' } },
+		name: { table: { category: 'Input item properties' } },
+		...getStorybookFormTableConfig,
 	},
 	parameters: {
 		actions: {
@@ -136,7 +179,7 @@ export const Range = (args: IPropTypes) => {
 	};
 	return (
 		<FormControl label={'label'} caption={() => 'caption'}>
-			<Datepicker range monthsShown={2} onChange={myOnChange} value={value} />
+			<Datepicker range monthsShown={2} onChange={myOnChange} value={value} {...args} />
 		</FormControl>
 	);
 };

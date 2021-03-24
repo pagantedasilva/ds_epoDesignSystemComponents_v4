@@ -1,181 +1,178 @@
 import React, { FC, ReactNode } from 'react';
 import { Datepicker } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Sets the aria-label attribute.
 	 */
-	'aria-label': string;
+	'aria-label'?: string;
 	/**
 	 * Sets the aria-describedby attribute.
 	 */
-	'aria-describedby': string;
+	'aria-describedby'?: string;
 	/**
 	 * Sets the aria-describedby attribute.
 	 */
-	'aria-labelledby': string;
+	'aria-labelledby'?: string;
 	/**
-	 * Makes the datepicker clearable via a visual icon in the Input component.
+	 * If true, adds a clear input icon button
 	 */
-	clearable: boolean;
-
+	clearable?: boolean;
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in disabled state
 	 */
-	disabled: boolean;
-
+	disabled?: boolean;
 	/**
-	 * Renders component in error state.
+	 * Renders component in error state
 	 */
-	error: boolean;
-
+	error?: boolean;
 	/**
-	 * A list of dates to disable. Array<Date>
+	 * A list of dates to disable
 	 */
-	excludeDates: [];
-
+	excludeDates?: [];
 	/**
-	 * A filter function (Date => boolean) that is called to check the disabled state of a day. If false is returned the day is considered to be disabled.
+	 * A filter function (Date => boolean) that is called to check the disabled state of a day. If false is returned, the day is considered to be disabled.
 	 */
-	filterDate: (day: Date) => boolean;
-
+	filterDate?: (day?: Date) => boolean;
 	/**
-	 * String format passed to date-fns.
+	 * String format passed to date-fns
 	 */
-	formatString: string;
-
+	formatString?: string;
 	/**
 	 * Indicates a highlighted date on hover and keyboard navigation
 	 */
-	highlightDate: Date;
-
+	highlightDate?: Date;
 	/**
-	 * A list Array<Date> of selectable dates.
+	 * A list Array of selectable dates
 	 */
-	includesDates: [];
-
+	includesDates?: [];
 	/**
-	 * A locale object. See date-fns for more details https://github.com/date-fns/date-fns/tree/master/src/locale.
+	 * A locale object. See date-fns for more details.
 	 */
-	locale: object;
-
+	locale?: object;
 	/**
-	 * Mask used for the text input. Passed to react-input-mask.
+	 * Mask used for the text input. Passed to react-input-mask
 	 */
-	mask: string;
-
+	mask?: string;
 	/**
-	 * A max date that is selectable.
+	 * A max date that is selectable
 	 */
-	maxDate: Date;
-
+	maxDate?: Date;
 	/**
-	 * A min date that is selectable.
+	 * A min date that is selectable
 	 */
-	minDate: Date;
-
+	minDate?: Date;
 	/**
-	 * A number of months rendered in the calendar.
+	 * Number of months rendered in the calendar
 	 */
-	monthsShown: number;
-
+	monthsShown?: number;
 	/**
-	 * Event handler that is called when a new date is selected.
+	 * Calls an onChange event
 	 */
-	onChange: (args: { date: Date | Date[] }) => any;
-
+	onChange?: (args: { date: Date | Date[] }) => any;
 	/**
-	 * Day's click event handler.
+	 * Calls an onDayClick event
 	 */
-	onDayClick: (args: { date: Date; event: Event }) => any;
-
+	onDayClick?: (args: { date: Date; event: Event }) => any;
 	/**
-	 * Day's mouseleave event handler.
+	 * Calls an onDayMouseLeave event
 	 */
-	onDayMouseLeave: (args: { date: Date; event: Event }) => any;
-
+	onDayMouseLeave?: (args: { date: Date; event: Event }) => any;
 	/**
-	 * Day's mouseover event handler.
+	 * Calls an onDayMouseOver event
 	 */
-	onDayMouseOver: (args: { date: Date; event: Event }) => any;
-
+	onDayMouseOver?: (args: { date: Date; event: Event }) => any;
 	/**
-	 * Event handler that is called when the current rendered month is changed.
+	 * Calls an onMonthChange event
 	 */
-	onMonthChange: (args: { date: Date }) => any;
-
+	onMonthChange?: (args: { date: Date }) => any;
 	/**
-	 * Event handler that is called when the current rendered month's year is changed.
+	 * Calls an onYearChange event
 	 */
-	onYearChange: (args: { date: Date }) => any;
-
+	onYearChange?: (args: { date: Date }) => any;
 	/**
 	 * Sets the orientation of the calendar when multiple months are displayed
 	 */
-	orientation: 'vertical' | 'horizontal';
+	orientation?: 'vertical' | 'horizontal';
+	/**
+	 * Defines if dates outside of the range of the current month are displayed
+	 */
+	peekNextMonth?: boolean;
+	/**
+	 * Renders component in positive state
+	 */
+	positive?: boolean;
 
 	/**
-	 * Defines if dates outside of the range of the current month are displayed.
+	 * Displays a select for quickly choosing date ranges. Range property must be true as well.
 	 */
-	peekNextMonth: boolean;
-
-	/**
-	 * Renders component in positive state.
-	 */
-	positive: boolean;
-
-	/**
-	 * Display select for quickly choosing date ranges. range must be true as well.
-	 */
-	quickSelect: boolean;
+	quickSelect?: boolean;
 
 	/**
 	 * Array of custom options (Array<{ id: string; beginDate: Date; endDate?: Date }>) displayed in the quick select. Overrides default options if provided.
 	 */
-	quickSelectOptions: [];
+	quickSelectOptions?: [];
 
 	/**
-	 * Defines if a range of dates can be selected.
+	 * Defines if a user can select a range of dates
 	 */
-	range: boolean;
+	range?: boolean;
 
 	/**
-	 * Renders component in provided size.
+	 * Defines the size of the component
 	 */
-	size: 'large' | 'default' | 'compact';
+	size?: 'large' | 'default' | 'compact';
 
 	/**
 	 * Determines if TimePicker component will be enabled for end time
 	 */
-	timeSelectEnd: boolean;
+	timeSelectEnd?: boolean;
 
 	/**
 	 * Determines if TimePicker component will be enabled for start time
 	 */
-	timeSelectStart: boolean;
+	timeSelectStart?: boolean;
 
 	/**
-	 * Defines if tabbing inside the calendar is circled within it.
+	 * Defines if tabbing inside the calendar is circled within it
 	 */
-	trapTabbing: boolean;
+	trapTabbing?: boolean;
 
 	/**
-	 * Currently selected date (Date object).
+	 * Selected date
 	 */
-	value: Date | Date[] | null;
-	/**
-	 * Add space to the component
-	 */
-	className?: string;
+	value?: Date | Date[] | null;
 
+	/**
+	 * Placeholder for the datepicker
+	 */
 	placeholder?: string;
 
-	// TODO: review these props
-	/* required?: boolean;
+	/**
+	 * Renders component in required state
+	 */
+	required?: boolean;
+
+	/**
+	 *
+	 */
 	displayValueAtRangeIndex?: number;
+
+	/**
+	 *
+	 */
 	formatDisplayValue?: (date: Date | Date[], formatString: string) => string;
+
+	/**
+	 * Sets an HTML element in which to mount the calendar
+	 */
 	mountNode?: HTMLElement;
-	onClose?: () => any; */
+
+	/**
+	 * Calls an onClose event
+	 */
+	onClose?: () => any;
 }
 
 export const DocDatepicker: FC<IPropTypes> = props => {
