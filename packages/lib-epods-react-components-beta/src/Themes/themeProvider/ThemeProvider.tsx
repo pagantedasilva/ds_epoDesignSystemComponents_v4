@@ -41,6 +41,8 @@ const overrides = {
 		...components.Checkbox,
 		...components.Toggle,
 		...components.Panel,
+		...components.Breadcrumbs,
+		...components.Treeview,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -451,5 +453,8 @@ export const Theme: any = {
 	},
 	tag: {
 		...components.CustomTag,
+	},
+	treeview: {
+		...components.CustomTreeview,
 	},
 };
