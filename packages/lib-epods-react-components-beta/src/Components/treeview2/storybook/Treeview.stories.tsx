@@ -1,10 +1,12 @@
-import React, { FormEvent } from 'react';
+import React, { useRef } from 'react';
+
 import '@epo/css-framework-alpha/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { TreeView, flattenTree, CheckBoxIcon, ArrowIcon, TreeItem, TreeItemElement } from '../';
+import { TreeView, flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
 import { MIcon } from '../../Icon';
-import { Checkbox } from '../../Checkbox';
+import { Button } from '../../Button';
 import { styled, useStyletron } from '../../../Themes';
+import { Label } from '../TreeView/viewTreeItem';
 
 export default {
 	title: 'Overlays/TreeView2',
@@ -64,16 +66,18 @@ const folder = {
 };
 const data = flattenTree(folder);
 
-export const BasicTreeView = ({ ...args }) => (
-	<TreeView
-		data={data}
-		className="basic"
-		aria-label="basic example tree"
-		nodeRenderer={({ element, getNodeProps, level, handleSelect }) => (
-			<TreeItem {...getNodeProps()}>{element.name}</TreeItem>
-		)}
-	/>
-);
+export const BasicTreeView = ({ ...args }: any) => {
+	return (
+		<TreeView
+			data={data}
+			className="basic"
+			aria-label="basic example tree"
+			nodeRenderer={({ element, getNodeProps, level, handleSelect }) => (
+				<TreeItem {...getNodeProps()}>{element.name}</TreeItem>
+			)}
+		/>
+	);
+};
 
 export function DirectoryTreeView() {
 	return (
@@ -103,7 +107,7 @@ export function DirectoryTreeView() {
 						dispatch,
 					}) => (
 						<TreeItem {...getNodeProps()}>
-							<ArrowIcon isOpen={isExpanded} isBranch={isBranch} />
+							<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
 							{isBranch ? (
 								<MIcon icon={'folder'} color="#5E7C8F" className="mr-s" />
 							) : (
@@ -151,6 +155,9 @@ export const Info = ({ ...args }) => {
 					propagateSelect
 					propagateSelectUpwards
 					//defaultDisabledIds={[1, 5]}
+					onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
+					onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
+					onSelect={({ ...rest }) => console.log('::- onSelect :: ', rest)}
 					togglableSelect
 					nodeRenderer={({
 						element,
@@ -169,23 +176,24 @@ export const Info = ({ ...args }) => {
 							<TreeItem {...getNodeProps({ onClick: handleExpand })}>
 								<div
 									style={{
-										flexGrow: '1',
+										flexGrow: 1,
 										display: 'flex',
 										alignItems: 'center',
 									}}
 								>
-									<ArrowIcon isOpen={isExpanded} isBranch={isBranch} />
-									<CheckBoxIcon
+									<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+									<LabelCheckBox
 										onClick={e => {
 											handleSelect(e);
 											e.stopPropagation();
 										}}
 										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
 									/>
-									<MIcon icon="home" color="#5E7C8F" />
-									<span className={'name ml-xs ' + css({ lineHeight: '24px' })}>{element.name}</span>
+									<LabelIcon icon="home" />
+									<Label>{element.name}</Label>
 								</div>
-								<button
+								<Button
+									theme="tertiary"
 									onClick={() =>
 										dispatch({
 											type: isDisabled ? 'ENABLE' : 'DISABLE',
@@ -194,7 +202,7 @@ export const Info = ({ ...args }) => {
 									}
 								>
 									{isDisabled ? 'Enable' : 'Disable'}
-								</button>
+								</Button>
 							</TreeItem>
 						);
 					}}
