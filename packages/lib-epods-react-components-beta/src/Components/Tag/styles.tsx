@@ -1,15 +1,53 @@
-import { borderRadius, borderWidth, marginSize, paddingSize } from "../../Utilities/utils/Theming";
+import { borderRadius, borderWidth, paddingSize, borderColor } from '../../Utilities/utils/Theming';
+import { IDummyProps } from './types';
+import { focusRing } from '../../Themes/base/focusRing';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export const tagDefaultStyles = {
-	...borderRadius('var(--epods--border-radius-tag)'),
-	...marginSize('0', '4px', '0', '4px'),
+export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typeof Theme) => {
+	return {
+		...borderRadius('var(--epods--border-radius-tag)'),
+		height: '24px',
+		backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
+		':focus': focusRing,
+	};
 };
 
-export const tagOutlinedStyles = {
-	...borderWidth('1px'),
-	...marginSize('0', '4px', '0', '0'),
+export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
+	return {
+		...borderWidth('1px'),
+		...borderColor(
+			props.disabled ? $theme.tag.tagDisabledBorderColor : props.customColor || $theme.tag.tagBorderColor,
+		),
+		backgroundColor: $theme.tag.tagOutlinedBackgroundColor,
+	};
 };
 
-export const tagActionStyles = {
-	...paddingSize('0', '4px', '0', '0'),
+export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme) => {
+	return {
+		width: '32px',
+		height: $variant === 'outlined' ? '22px' : '24px',
+		display: 'flex',
+		justifyContent: 'center',
+		...paddingSize('0', '6px', '0', '2px'),
+		borderLeftWidth: $variant === 'outlined' ? '1px' : '',
+		borderLeftStyle: $variant === 'outlined' ? 'solid' : '',
+		borderLeftColor: props.disabled
+			? $theme.tag.tagDisabledInnerBorderColor
+			: props.customColor || $theme.tag.tagInnerBorderColor,
+
+		':hover': {
+			backgroundColor: props.disabled ? '' : props.actionHoverColor,
+		},
+		':active': {
+			backgroundColor: props.disabled ? '' : props.actionActiveColor,
+		},
+	};
+};
+
+export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme) => {
+	return {
+		lineHeight: '24px',
+		fontSize: '18px',
+		color: props.disabled ? $theme.tag.tagTextColor : props.textColor,
+	};
 };

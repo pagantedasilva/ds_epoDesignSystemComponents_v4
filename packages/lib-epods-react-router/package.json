@@ -50,12 +50,12 @@
 	},
 	"devDependencies": {},
 	"peerDependencies": {
-		"react": "^16.13.1",
-		"react-dom": "^16.13.1"
+		"react": "16.13.1",
+		"react-dom": "16.13.1"
 	},
 	"dependencies": {
-		"react-children-utilities": "^2.0.13",
-		"react-router-dom": "^5.1.2"
+		"react-children-utilities": "2.0.13",
+		"react-router-dom": "5.1.2"
 	},
 	"gitHead": "333b6cad0f8e16c9a0c1f85cab9163ed51edec13"
 }
