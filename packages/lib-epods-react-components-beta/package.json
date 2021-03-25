@@ -12,18 +12,18 @@
   "types": "build/index.d.ts",
   "dependencies": {
     "baseui": "9.95.1",
-    "react": "^16.13.1",
-    "react-dom": "^16.13.1",
+    "react": "16.13.1",
+    "react-dom": "16.13.1",
     "react-scripts": "3.4.1",
-    "styletron-engine-atomic": "^1.4.3",
-    "styletron-react": "^5.2.6",
+    "styletron-engine-atomic": "1.4.3",
+    "styletron-react": "5.2.6",
     "typescript": "3.7.5",
-		"classnames": "^2.2.6",
-		"primeicons": "^4.0.0",
+		"classnames": "2.2.6",
+		"primeicons": "4.0.0",
 		"react-contextmenu": "2.11.0",
-		"primereact": "^5.0.1",
-		"react-children-utilities": "^2.0.13",
-		"react-transition-group": "^4.4.1"
+		"primereact": "5.0.1",
+		"react-children-utilities": "2.0.13",
+		"react-transition-group": "4.4.1"
   },
   "scripts": {
     "build-prod": "rollup  --config rollup.config.js",
