@@ -1,17 +1,20 @@
-import React, { FormEvent } from 'react';
-import { DocTreeView as Treeview, IPropTypes } from './TreeviewDoc';
+import React, { useRef } from 'react';
+
 import '@epo/css-framework-alpha/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { toggleIsExpanded, toggleIsSelected, TreeLabelInteractable } from '..';
-import { TreeNode } from '../types';
-import { Label } from '../view';
-import { Checkbox } from '../../Checkbox';
-import { Badge } from '../../Badge';
+import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
+import { TreeView } from '../TreeView';
 import { MIcon } from '../../Icon';
+import { Card } from '../../Card';
+import { Button } from '../../Button';
+import { StatefulTooltip } from '../../Tooltip';
+import { Badge } from '../../Badge';
+import { styled, useStyletron } from '../../../Themes';
+import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
 
 export default {
-	title: 'Overlays/Treeview',
-	component: Treeview,
+	title: 'Overlays/TreeView2',
+	component: TreeView,
 	argTypes: {
 		...getStorybookBaseTableConfig,
 		'aria-attr': { table: { category: 'Root item properties' } },
@@ -28,361 +31,481 @@ export default {
 	},
 };
 
-const treeData: TreeNode[] = [
-	{
-		id: 1,
-		label: 'Projects',
-		isExpanded: true,
-		children: [
-			{
-				id: 2,
-				label: 'project-1.docx',
-			},
-			{
-				id: 3,
-				label: 'project-2.docx',
-			},
-			{
-				id: 4,
-				label: 'Project 3',
-				isExpanded: false,
-				children: [
-					{
-						id: 5,
-						label: 'project-3A.docx',
-					},
-					{
-						id: 6,
-						label: 'project-3B.docx',
-					},
-					{
-						id: 7,
-						label: 'project-3C.docx',
-					},
-				],
-			},
-		],
-	},
-	{
-		id: 12,
-		label: 'Reports',
-		isExpanded: false,
-	},
-];
-
-export const Info = ({ ...args }: IPropTypes) => {
-	const [data, setData] = React.useState(treeData);
-	return (
-		<>
-			<Treeview
-				data={data}
-				{...args}
-				onToggle={node => {
-					setData(prevData => toggleIsExpanded(prevData, node));
-				}}
-			></Treeview>
-		</>
-	);
+const folder = {
+	name: '',
+	children: [
+		{
+			name: 'Fruits',
+			extra: 'extra',
+			children: [
+				{ name: 'Avocados', id: 'Avocados' },
+				{ name: 'Bananas' },
+				{ name: 'Berries' },
+				{ name: 'Oranges' },
+				{ name: 'Pears' },
+			],
+		},
+		{
+			name: 'Drinks',
+			children: [
+				{ name: 'Apple Juice' },
+				{ name: 'Chocolate' },
+				{ name: 'Coffee' },
+				{
+					name: 'Tea',
+					children: [{ name: 'Black Tea' }, { name: 'Green Tea' }, { name: 'Red Tea' }, { name: 'Matcha' }],
+				},
+			],
+		},
+		{
+			name: 'Vegetables',
+			children: [
+				{ name: 'Beets' },
+				{ name: 'Carrots' },
+				{ name: 'Celery' },
+				{ name: 'Lettuce' },
+				{ name: 'Onions' },
+			],
+		},
+	],
 };
+const data = flattenTree(folder);
 
-export const Custom0 = ({ ...args }: IPropTypes) => {
-	const [data, setData] = React.useState(treeData);
+export function BasicTreeview() {
+	const [text, setText] = React.useState('');
+	const [css, theme] = useStyletron();
 	return (
-		<>
-			<Treeview
-				selectable
-				data={data}
-				{...args}
-				indentGuides
-				onToggle={node => {
-					setData(prevData => toggleIsExpanded(prevData, node));
+		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
+			<div
+				style={{
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
+					background: '#ffffff',
+					boxShadow: '3px 0px 3px -3px gray',
+					height: '100%',
+					overflowX: 'hidden',
+					overflowY: 'auto',
 				}}
-			></Treeview>
-		</>
-	);
-};
-
-export const Custom = ({ ...args }: IPropTypes) => {
-	let val;
-	const findVal = (array, key, value, children) => {
-		array.forEach(element => {
-			if (element[key] == value) {
-				val = element;
-				return true;
-			}
-			if (element[children]) {
-				return findVal(element[children], key, value, children);
-			}
-		});
-
-		return val;
-	};
-	const getLabel = (id: number, label: React.ReactNode, hasCheckbox: boolean, icon: string) => () => {
-		const [value, setValue] = React.useState(findVal(data, 'id', id, 'children').isExpanded);
-
-		const onChangeHandler = (e: FormEvent<HTMLInputElement>) => {
-			setValue((e.target as HTMLInputElement).checked);
-			e.preventDefault();
-			e.stopPropagation();
-		};
-		return (
-			<Label>
-				<div
-					style={{ display: 'flex', alignItems: 'center' }}
-					onClick={
-						hasCheckbox
-							? e => {
-									//console.log('data', findVal(data, 'id', id, 'children'));
-									// const itemData = findVal(data, 'id', id, 'children');
-									// setValue(itemData.isExapnded);
-									e.stopPropagation();
-							  }
-							: undefined
-					}
-				>
-					{hasCheckbox && (
-						<Checkbox
-							tabIndex={0}
-							checked={findVal(data, 'id', id, 'children').isExpanded}
-							onChange={(e: FormEvent<HTMLInputElement>) => onChangeHandler(e)}
-						/>
+			>
+				<TreeView
+					data={data}
+					className="basic"
+					aria-label="basic example tree"
+					onSelect={({ treeState, element, isSelected, ...rest }) => {
+						isSelected && setText(element.name);
+					}}
+					nodeRenderer={({ element, getNodeProps, isExpanded, isBranch }) => (
+						<TreeItem {...getNodeProps()}>
+							<LabelContainer>
+								<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+								<Label>{element.name}</Label>
+								<LabelActions>
+									100{' '}
+									<Badge className="ml-s" theme="green">
+										1
+									</Badge>
+								</LabelActions>
+							</LabelContainer>
+						</TreeItem>
 					)}
-					{icon && <MIcon icon={icon} className="mr-s" color="#5E7C8F" />}
-					{label}
-				</div>
-				<div>
-					100{' '}
-					<Badge className="ml-s" theme="green">
-						1
-					</Badge>
-				</div>
-			</Label>
-		);
-	};
-
-	const initialData: TreeNode[] = [
-		{
-			id: 1,
-			label: getLabel(1, 'Node 1', false, 'home'),
-			isExpanded: true,
-			children: [
-				{
-					id: 2,
-					label: getLabel(2, 'Child 1.1', true, 'home'),
-				},
-				{
-					id: 3,
-					label: getLabel(3, 'Child 1.2', true, 'home'),
-				},
-			],
-		},
-		{
-			id: 4,
-			label: getLabel(4, 'Node 2', false, 'home'),
-			isExpanded: true,
-			children: [
-				{
-					id: 5,
-					label: getLabel(5, 'Child 2.1', true, 'home'),
-				},
-				{
-					id: 6,
-					label: getLabel(6, 'Child 2.2', true, 'home'),
-					isExpanded: true,
-					children: [
-						{
-							id: 7,
-							label: getLabel(7, 'Grandchild 2.1', true, 'home'),
-						},
-						{
-							id: 8,
-							label: getLabel(8, 'Grandchild 2.2', true, 'home'),
-						},
-					],
-				},
-			],
-		},
-	];
-
-	const [data, setData] = React.useState(initialData);
-
-	return (
-		<>
-			<Treeview
-				data={data}
-				{...args}
-				indentGuides
-				onToggle={node => {
-					setData(prevData => toggleIsExpanded(prevData, node));
-				}}
-			></Treeview>
-			{JSON.stringify(findVal(data, 'id', 8, 'children'))}
-		</>
+				/>
+			</div>
+			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
+				{text && (
+					<Card icon="attachment" header={text} className={'mr-m ' + css({ flex: '1' })}>
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+							laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+							voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+							cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+					</Card>
+				)}
+			</div>
+		</div>
 	);
-};
+}
 
-export const Custom2 = ({ ...args }: IPropTypes) => {
-	const getLabelCheckbox = (label: React.ReactNode) => () => {
-		const [value, setValue] = React.useState(false);
-		const onChangeHandler = (e: FormEvent<HTMLInputElement>) => {
-			setValue((e.target as HTMLInputElement).checked);
-			e.persist();
-		};
-		return (
-			<Label>
-				<div style={{ flexGrow: 1 }}>
-					<Checkbox
-						tabIndex={0}
-						checked={value}
-						onChange={(e: FormEvent<HTMLInputElement>) => onChangeHandler(e)}
+export function DirectoryTreeView() {
+	const [text, setText] = React.useState('');
+	const [css, theme] = useStyletron();
+	return (
+		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
+			<div
+				style={{
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
+					background: '#ffffff',
+					boxShadow: '3px 0px 3px -3px gray',
+					height: '100%',
+					overflowX: 'hidden',
+					overflowY: 'auto',
+				}}
+			>
+				<TreeView
+					data={data}
+					aria-label="directory tree"
+					onSelect={({ treeState, element, isSelected, ...rest }) => {
+						isSelected && setText(element.name);
+					}}
+					nodeRenderer={({
+						element,
+						isBranch,
+						isExpanded,
+						isSelected,
+						isDisabled,
+						isHalfSelected,
+						getNodeProps,
+						level,
+						handleSelect,
+						handleExpand,
+						dispatch,
+					}) => (
+						<TreeItem {...getNodeProps()}>
+							<LabelContainer>
+								<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+								<LabelIcon icon={isBranch ? 'folder' : 'insert_drive_file'} />
+								<Label>{element.name}</Label>
+								<LabelActions>
+									<Button
+										theme="tertiary"
+										size="compact"
+										onClick={(e: any) => {
+											e.stopPropagation();
+											dispatch({
+												type: isDisabled ? 'ENABLE' : 'DISABLE',
+												id: element.id,
+											});
+										}}
+									>
+										{isDisabled ? 'Enable' : 'Disable'}
+									</Button>
+								</LabelActions>
+							</LabelContainer>
+						</TreeItem>
+					)}
+				/>
+			</div>
+			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
+				{text && (
+					<Card icon="attachment" header={text} className={'mr-m ' + css({ flex: '1' })}>
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+							laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+							voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+							cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+					</Card>
+				)}
+			</div>
+		</div>
+	);
+}
+
+export function Multiselect() {
+	const [text, setText] = React.useState('');
+	const [selected, setSelected] = React.useState<any>(null);
+	const [css, theme] = useStyletron();
+	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+	return (
+		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
+			<div
+				style={{
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
+					background: '#ffffff',
+					boxShadow: '3px 0px 3px -3px gray',
+					height: '100%',
+					overflowX: 'hidden',
+					overflowY: 'auto',
+				}}
+			>
+				<TreeView
+					data={data}
+					aria-label="Checkbox tree"
+					multiSelect
+					propagateSelect
+					propagateSelectUpwards
+					//defaultDisabledIds={[1, 5]}
+					onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
+					onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
+					onSelect={({ treeState, element, isSelected, ...rest }) => {
+						console.log(treeState.selectedIds);
+						setSelected(treeState.selectedIds);
+					}}
+					onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+					togglableSelect
+					nodeRenderer={({
+						element,
+						isBranch,
+						isExpanded,
+						isSelected,
+						isDisabled,
+						isHalfSelected,
+						getNodeProps,
+						level,
+						handleSelect,
+						handleExpand,
+						dispatch,
+					}) => {
+						return (
+							<TreeItem
+								//{...getNodeProps({ onClick: handleExpand })}
+								{...getNodeProps({ onClick: handleSelect })}
+								//onFocus={() => setText(element.name)}
+							>
+								<LabelContainer>
+									<LabelArrow isOpen={isExpanded} isBranch={isBranch} onClick={handleExpand} />
+									<LabelCheckBox
+										onClick={e => {
+											handleSelect(e);
+											e.stopPropagation();
+										}}
+										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
+									/>
+									<LabelIcon icon="home" />
+									<Label>{element.name}</Label>
+									<LabelActions>
+										<Button
+											theme="tertiary"
+											size="compact"
+											onClick={(e: any) => {
+												e.stopPropagation();
+												dispatch({
+													type: isDisabled ? 'ENABLE' : 'DISABLE',
+													id: element.id,
+												});
+											}}
+										>
+											{isDisabled ? 'Enable' : 'Disable'}
+										</Button>
+									</LabelActions>
+								</LabelContainer>
+							</TreeItem>
+						);
+					}}
+				/>
+			</div>
+			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
+				{/* <Card className={'mr-m ' + css({ flex: '1' })}>
+					<h1>{text}</h1>
+				</Card> */}
+				<Card icon="attachment" header="Seleted items" className={css({ flex: '1' })}>
+					<div
+						className={css({
+							columnCount: 3,
+							columnGap: '40px',
+							columnRule: '1px solid lightgrey',
+							columnFill: 'auto',
+							height: '100%',
+						})}
 					>
-						{label}
-					</Checkbox>
-				</div>
-				<div>25 €</div>
-			</Label>
-		);
-	};
-
-	const initialData: TreeNode[] = [
-		{
-			id: 1,
-			label: getLabelCheckbox('Node 1'),
-			isExpanded: true,
-			children: [
-				{
-					id: 2,
-					label: getLabelCheckbox('Child 1.1'),
-				},
-				{
-					id: 3,
-					label: getLabelCheckbox('Child 1.2'),
-				},
-			],
-		},
-		{
-			id: 4,
-			label: getLabelCheckbox('Node 2'),
-			isExpanded: true,
-			children: [
-				{
-					id: 5,
-					label: getLabelCheckbox('Child 2.1'),
-				},
-				{
-					id: 6,
-					label: getLabelCheckbox('Child 2.2'),
-					isExpanded: true,
-					children: [
-						{
-							id: 7,
-							label: getLabelCheckbox('Grandchild 2.1'),
-						},
-						{
-							id: 8,
-							label: getLabelCheckbox('Grandchild 2.2'),
-						},
-					],
-				},
-			],
-		},
-	];
-
-	const [data, setData] = React.useState(initialData);
-
-	return (
-		<>
-			<Treeview
-				data={data}
-				{...args}
-				indentGuides
-				onToggle={node => {
-					setData(prevData => toggleIsExpanded(prevData, node));
-				}}
-			></Treeview>
-		</>
+						{tifOptions}
+					</div>
+				</Card>
+			</div>
+		</div>
 	);
-};
+}
 
-export const Custom3 = ({ ...args }: IPropTypes) => {
-	const getLabelCheckbox = (label: React.ReactNode) => () => {
-		const [value, setValue] = React.useState(false);
-		const onChangeHandler = (e: FormEvent<HTMLInputElement>) => {
-			setValue((e.target as HTMLInputElement).checked);
-			e.stopPropagation();
-		};
-		return (
-			<TreeLabelInteractable>
-				<Checkbox
-					tabIndex={0}
-					checked={value}
-					onChange={(e: FormEvent<HTMLInputElement>) => onChangeHandler(e)}
-				>
-					{label}
-				</Checkbox>
-			</TreeLabelInteractable>
-		);
-	};
-
-	const initialData: TreeNode[] = [
-		{
-			id: 1,
-			label: getLabelCheckbox('Node 1'),
-			isExpanded: true,
-			children: [
-				{
-					id: 2,
-					label: getLabelCheckbox('Child 1.1'),
-				},
-				{
-					id: 3,
-					label: getLabelCheckbox('Child 1.2'),
-				},
-			],
-		},
-		{
-			id: 4,
-			label: getLabelCheckbox('Node 2'),
-			isExpanded: true,
-			children: [
-				{
-					id: 5,
-					label: getLabelCheckbox('Child 2.1'),
-				},
-				{
-					id: 6,
-					label: getLabelCheckbox('Child 2.2'),
-					isExpanded: true,
-					children: [
-						{
-							id: 7,
-							label: getLabelCheckbox('Grandchild 2.1'),
-						},
-						{
-							id: 8,
-							label: getLabelCheckbox('Grandchild 2.2'),
-						},
-					],
-				},
-			],
-		},
-	];
-
-	const [data, setData] = React.useState(initialData);
-
+export function Multiselect2() {
+	const [text, setText] = React.useState('');
+	const [selected, setSelected] = React.useState<any>(null);
+	const [css, theme] = useStyletron();
+	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<>
-			<Treeview
-				data={data}
-				{...args}
-				indentGuides
-				onToggle={node => {
-					setData(prevData => toggleIsExpanded(prevData, node));
+		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
+			<div
+				style={{
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
+					background: '#ffffff',
+					boxShadow: '3px 0px 3px -3px gray',
+					height: '100%',
+					overflowX: 'hidden',
+					overflowY: 'auto',
 				}}
-				onSelect={node => {
-					setData(prevData => toggleIsSelected(prevData, node));
-				}}
-			></Treeview>
-		</>
+			>
+				<TreeView
+					data={data}
+					aria-label="Checkbox tree"
+					multiSelect
+					propagateSelect
+					propagateSelectUpwards
+					defaultDisabledIds={[4, 5]}
+					onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
+					onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
+					onSelect={({ treeState, element, isSelected, ...rest }) => {
+						console.log(treeState.selectedIds);
+						setSelected(treeState.selectedIds);
+					}}
+					togglableSelect
+					nodeRenderer={({
+						element,
+						isBranch,
+						isExpanded,
+						isSelected,
+						isDisabled,
+						isHalfSelected,
+						getNodeProps,
+						level,
+						handleSelect,
+						handleExpand,
+						dispatch,
+					}) => {
+						return (
+							<TreeItem {...getNodeProps({ onClick: handleExpand })}>
+								<LabelContainer>
+									<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+									<LabelCheckBox
+										onClick={e => {
+											handleSelect(e);
+											e.stopPropagation();
+										}}
+										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
+									/>
+									<LabelIcon icon="home" />
+									<Label>{element.name}</Label>
+									<LabelActions>
+										<StatefulTooltip
+											placement="right"
+											ignoreBoundary
+											content={<span>Edit details</span>}
+										>
+											<span>
+												<Button
+													size="compact"
+													theme="secondary"
+													iconBefore="edit"
+													onClick={() => setText(element.name)}
+												/>
+											</span>
+										</StatefulTooltip>
+									</LabelActions>
+								</LabelContainer>
+							</TreeItem>
+						);
+					}}
+				/>
+			</div>
+			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
+				{text && (
+					<Card icon="attachment" header={text} className={'mr-m ' + css({ flex: '1' })}>
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+							laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+							voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+							cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+					</Card>
+				)}
+				<Card icon="attachment" header="Seleted items" className={css({ flex: '1' })}>
+					{tifOptions}
+				</Card>
+			</div>
+		</div>
 	);
-};
+}
+
+export function Multiselect3() {
+	const [text, setText] = React.useState('');
+	const [selected, setSelected] = React.useState<any>(null);
+	const [css, theme] = useStyletron();
+	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+	return (
+		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
+			<div
+				style={{
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
+					background: '#ffffff',
+					boxShadow: '3px 0px 3px -3px gray',
+					height: '100%',
+					overflowX: 'hidden',
+					overflowY: 'auto',
+				}}
+			>
+				<TreeView
+					data={data}
+					aria-label="Checkbox tree"
+					multiSelect
+					propagateSelect
+					propagateSelectUpwards
+					defaultSelectedIds={[2, 3]}
+					defaultDisabledIds={[4, 5]}
+					onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
+					onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
+					onSelect={({ treeState, element, isSelected, ...rest }) => {
+						console.log(treeState.selectedIds);
+						setSelected(treeState.selectedIds);
+					}}
+					onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+					togglableSelect
+					nodeRenderer={({
+						element,
+						isBranch,
+						isExpanded,
+						isSelected,
+						isDisabled,
+						isHalfSelected,
+						getNodeProps,
+						level,
+						handleSelect,
+						handleExpand,
+						dispatch,
+					}) => {
+						return (
+							<TreeItem
+								{...getNodeProps({ onClick: handleExpand })}
+								onFocus={() => setText(element.name)}
+							>
+								<LabelContainer>
+									<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+									<LabelCheckBox
+										onClick={e => {
+											handleSelect(e);
+											e.stopPropagation();
+										}}
+										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
+									/>
+									<LabelIcon icon="home" />
+									<Label>{element.name}</Label>
+									<LabelActions>
+										100{' '}
+										<Badge className="ml-s" theme="green">
+											1
+										</Badge>
+									</LabelActions>
+								</LabelContainer>
+							</TreeItem>
+						);
+					}}
+				/>
+			</div>
+			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
+				{text && (
+					<Card icon="attachment" header={text} className={'mr-m ' + css({ flex: '1' })}>
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+							laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+							voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+							cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+					</Card>
+				)}
+				<Card icon="attachment" header="Seleted items" className={css({ flex: '1' })}>
+					{tifOptions}
+				</Card>
+			</div>
+		</div>
+	);
+}
