@@ -22,6 +22,14 @@ export const cardRootStyle = (props: IDummyProps) => {
 };
 
 export const CardGeneralStyles = {
+	cardTitleContiner: (props: IDummyProps, theme: any) => {
+		return {
+			paddingBottom: 'var(--epods--space-inset-m)',
+			borderBottom: 'solid 1px #d8d8d8',
+			display: 'flex',
+			alignItems: 'flex-end',
+		} as StyleObject;
+	},
 	cardTitleStyle: (props: IDummyProps, theme: any) => {
 		const withEllipsis = props.headerEllipsis
 			? {

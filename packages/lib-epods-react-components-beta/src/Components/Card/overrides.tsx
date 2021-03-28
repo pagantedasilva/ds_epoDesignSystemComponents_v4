@@ -8,14 +8,7 @@ export const overrides = (props: any) => {
 		const [css, theme]: any = useStyletron();
 
 		return (
-			<div
-				style={{
-					paddingBottom: 'var(--epods--space-inset-m)',
-					borderBottom: 'solid 1px #d8d8d8',
-					display: 'flex',
-					alignItems: 'flex-end',
-				}}
-			>
+			<div style={CardGeneralStyles.cardTitleContiner(props, theme)}>
 				<MIcon
 					icon={props.icon || 'home'}
 					color={props.color || theme.card.iconColor}
