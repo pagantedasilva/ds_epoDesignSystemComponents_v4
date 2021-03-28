@@ -22,6 +22,27 @@ export const cardRootStyle = (props: IDummyProps) => {
 };
 
 export const CardGeneralStyles = {
+	cardTitleStyle: (props: IDummyProps, theme: any) => {
+		const withEllipsis = props.headerEllipsis
+			? {
+					textOverflow: 'ellipsis',
+					width: '100%',
+					overflow: 'hidden',
+					wordBreak: 'break-all',
+					whiteSpace: 'pre',
+			  }
+			: {};
+
+		return {
+			...withEllipsis,
+			fontFamily: theme.card.headerFontFont,
+			fontSize: theme.card.headerFontSize,
+			lineHeight: theme.card.headerFontHeight,
+			color: 'var(--epods--color-grey-950)',
+			display: 'display',
+			paddingRight: 'var(--epods--space-inset-s)',
+		} as StyleObject;
+	},
 	cardContentStyle: () => {
 		const marginValue = 'var(--epods--space-inset-m)';
 
