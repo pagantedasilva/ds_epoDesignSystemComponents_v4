@@ -12,7 +12,7 @@ import {
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { className, ...rest } = HTMLAttrs.rest;
+	const { className, children, ...rest } = HTMLAttrs.rest;
 
 	return {
 		Root: {

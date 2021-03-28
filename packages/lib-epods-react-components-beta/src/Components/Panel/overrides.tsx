@@ -32,7 +32,8 @@ export const PanelOverrides = (props: IDummyProps) => {
 			props: {
 				'data-epo': 'epo-panel',
 				...HTMLAttrs.ariaProps,
-				...getFormCustomProps(props),
+				tabIndex: props.tabIndex || 0,
+				...props['header-props'],
 			},
 		},
 		ToggleIcon: {

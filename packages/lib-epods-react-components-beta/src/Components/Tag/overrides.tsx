@@ -3,6 +3,7 @@ import { VARIANT } from 'baseui/tag';
 import { Delete } from 'baseui/icon';
 import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
 import { IDummyProps } from './types';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any, theme: any) => {
 	return {
@@ -13,6 +14,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 				} else return tagDefaultStyles(props, $disabled, $theme);
 			},
 			props: {
+				...getBaseCustomProps(props),
 				...dataProps,
 				...dataAria,
 				'data-epo': dataEpoAttr,

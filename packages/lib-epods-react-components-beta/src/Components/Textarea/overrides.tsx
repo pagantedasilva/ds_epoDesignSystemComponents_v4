@@ -11,7 +11,7 @@ import {
 
 export const overrides = (props: any, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { autoFocus, inputRef, ...rest } = HTMLAttrs.rest;
+	const { autoFocus, inputRef, children, ...rest } = HTMLAttrs.rest;
 	return {
 		Input: {
 			props: {

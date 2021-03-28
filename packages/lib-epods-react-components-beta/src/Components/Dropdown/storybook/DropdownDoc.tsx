@@ -1,38 +1,34 @@
 import React, { FC, ReactNode } from 'react';
-import { ISmartCustomProps } from '../types';
+import { ISmartCustomProps, OnChangeParams, Value } from '../types';
 import { Dropdown } from '../index';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Configurations for the dropdown
+	 * Configuration for the dropdown
 	 */
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
 	/**
-	 * Visual aspect properties
-	 * Defines if the control is in error state.
+	 * Renders component in error state
 	 */
 	error?: boolean;
 	/**
-	 * Visual aspect properties
-	 * Defines if the control is in positive state.
+	 * Renders component in positive state
 	 */
 	positive?: boolean;
 	/**
-	 * Visual aspect properties
-	 * Sets the placeholder.
+	 * Placeholder for the dropdown
 	 */
 	placeholder?: React.ReactNode | string;
 	/**
-	 * Visual aspect properties
-	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
+	 * Defines the size of the component
 	 */
-	size?: 'default' | 'compact' | 'large' | null | undefined;
+	size?: 'default' | 'compact' | 'large' | 'mini' | undefined;
 	/**
-	 * Defines if select element is focused on the first mount.
+	 * Sets the focus in the element when the page loads
 	 */
 	autoFocus?: boolean;
 	/**
-	 * Defines if options can be removed by pressing backspace.
+	 * Defines if options can be removed by pressing backspace
 	 */
 	backspaceRemoves?: boolean;
 	/**
@@ -40,15 +36,15 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	clearable?: boolean;
 	/**
-	 * Defines if the menu closes after a selection if made.
+	 * Defines if the menu closes after a selection is made
 	 */
 	closeOnSelect?: boolean;
 	/**
-	 * Defines if new options can be created along with choosing existing options.
+	 * Defines if new options can be created along with choosing existing options
 	 */
 	creatable?: boolean;
 	/**
-	 * Defines if options can be removed by pressing backspace.
+	 * Defines if options can be removed by pressing DEL
 	 */
 	deleteRemoves?: boolean;
 	/**
@@ -56,26 +52,28 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	disabled?: boolean;
 	/**
-	 * Defines if the value is cleared when escape is pressed and the dropdown is closed.
+	 * Defines if the value is cleared when escape is pressed and the dropdown is closed
 	 */
 	escapeClearsValue?: boolean;
 	/**
-	 * A custom method to filter options to be displayed in the dropdown.
-	 * Type?: (_options: []) => _options,
+	 * A custom method to filter options to be displayed in the dropdown
 	 */
-	filterOptions?: (_options: []) => any;
+	filterOptions?: (
+		options: Value,
+		filterValue: string,
+		excludeOptions?: Value,
+		newProps?: { valueKey: string; labelKey: string },
+	) => Value;
 	/**
-	 * Defines if currently selected options are filtered out in the dropdown options. Only for `multi` select.
+	 * Defines if currently selected options are filtered out in the dropdown options. Only for multi select.
 	 */
 	filterOutSelected?: boolean;
 	/**
-	 * A custom method to get a display value for a dropdown option.
-	 * Type?: ({option}) => option.label
+	 * A custom method to get a display value for a dropdown option
 	 */
 	getOptionLabel?: ({ option: any }: any) => any;
 	/**
-	 * A custom method to get a display value for a selected option.
-	 * Type?: ({option}) => option.label
+	 * A custom method to get a display value for a selected option
 	 */
 	getValueLabel?: ({ option: any }: any) => any;
 	/**
@@ -87,11 +85,11 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	isLoading?: boolean;
 	/**
-	 * Defines an option key name for a default label value.
+	 * Defines an option key name for a default label value
 	 */
 	labelKey?: string;
 	/**
-	 * If true, opens the dropdown when the select mounts.
+	 * Opens the dropdown when the page loads
 	 */
 	startOpen?: boolean;
 	/**
@@ -99,64 +97,55 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	maxDropdownHeight?: string;
 	/**
-	 * Where to mount the popover.
-	 * Type: ref
+	 * where to mount the dropdown
 	 */
 	mountNode?: any;
 	/**
-	 * Defines if multiple options can be selected.
+	 * Defines if multiple options can be selected
 	 */
 	multi?: boolean;
 	/**
-	 * Message to be displayed if no options is found for a search query.
-	 * Type: ReactNode
+	 * Message to be displayed if no options are found for a search query
 	 */
 	noResultsMsg?: React.ReactNode;
 	/**
-	 * Status events
-	 * Called the onBlur event triggers.
-	 * Type?: (_e: Event) => any
+	 * Calls an onBlur event
 	 */
-	onBlur?: (_e: Event) => any;
+	onBlur?: (e: Event) => any;
 	/**
-	 * Defines if the input value is reset to an empty string when a blur event happens on the select.
+	 * Defines if the input value is reset to an empty string when a blur event happens on the select
 	 */
 	onBlurResetsInput?: boolean;
 	/**
-	 * Change handler of the select to be called when a value is changed.
-	 * Type?: (_params: any) => any,
+	 * Calls an onChange eventy,
 	 */
-	onChange?: (_params: any) => any;
+	onChange?: (params: OnChangeParams & any) => any;
 	/**
-	 * Called the onFocus event triggers.
-	 * Type?: (_e: Event) => React.FocusEventHandler<HTMLElement>
+	 * Calls an onFocus event
 	 */
-	onFocus?: (_e: Event) => React.FocusEventHandler<HTMLElement>;
+	onFocus?: React.FocusEventHandler<HTMLElement>;
 	/**
-	 * Change handler of the search input.
-	 * Type?: (_e: Event) => React.FormEventHandler<HTMLInputElement>,
+	 * Calls an onInputChange event
 	 */
-	onInputChange?: (_e: Event) => React.FormEventHandler<HTMLInputElement>;
+	onInputChange?: React.FormEventHandler<HTMLInputElement>;
 	/**
-	 * Defines if the input value is reset to an empty string when dropdown is closed.
+	 * Defines if the input value is reset to an empty string when dropdown is closed
 	 */
 	onCloseResetsInput?: boolean;
 	/**
-	 * Defines if the input value is reset to an empty string when a selection is made.
+	 * Defines if the input value is reset to an empty string when a selection is made
 	 */
 	onSelectResetsInput?: boolean;
 	/**
-	 * A function that is called when the dropdown opens.
-	 * Type?: () => any,
+	 * Calls an open event
 	 */
 	onOpen?: () => any;
 	/**
-	 * A function that is called when the dropdown closes.
-	 * Type?: () => any,
+	 * Calls a close event
 	 */
 	onClose?: () => any;
 	/**
-	 * Defines if the dropdown opens on a click event on the select.
+	 * Defines if the dropdown opens on a click event on the select
 	 */
 	openOnClick?: boolean;
 	/**
@@ -164,26 +153,26 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	options?: any[];
 	/**
-	 * Defines if the select field is required to have a selection.
+	 * Renders component in required state
 	 */
 	required?: boolean;
 	/**
-	 * Defines if the search functionality is enabled.
+	 * Defines if the search functionality is enabled
 	 */
 	searchable?: boolean;
 	/**
-	 * Defines type of the component to be in a select or search mode. When set to TYPE.search the search icon is rendered on the left and the select arrow icon is not rendered.
+	 * Defines the type of the component to be in a select or search mode. When set to TYPE.search the search icon is rendered on the left and the select arrow icon is not rendered.
 	 */
 	type?: 'select' | 'search';
 	/**
-	 * A current selected value(s). If a selected value has a clearableValue prop set to true it will be rendered as a disabled selected option that can't be cleared.
+	 * Current selected value(s). If a selected value has a clearableValue prop set to true it will be rendered as a disabled selected option that can't be cleared.
 	 */
-	value?: any[];
+	value?: Value;
 	/**
-	 * Defines a key name for an option's unique identifier value. The value of the 'valueKey' prop is used to identify what options are selected or removed from the selection, it also used for default filtering out the selected options from the dropdown list.
+	 * Defines a key name for an option's unique identifier value. The value of the 'valueKey' prop is used to identify what options are selected or removed from the selection, it is also used for default filtering out the selected options from the dropdown list.
 	 */
 	valueKey?: string;
-	name?: string;
+	/* name?: string;
 	badge?: boolean;
 	itemBefore?: {
 		default: ReactNode;
@@ -193,7 +182,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	textMultiSummary?: ReactNode;
 	icon?: string;
 	readonly?: boolean;
-	className?: any;
+	className?: any; */
 }
 
 export const DocDropdown: FC<IPropTypes> = props => {

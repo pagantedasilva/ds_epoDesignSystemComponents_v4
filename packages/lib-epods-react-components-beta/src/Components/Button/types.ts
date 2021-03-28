@@ -39,7 +39,7 @@ type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries pr
 
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
-	Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>; //ISharedExternalProps
+	Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>; //ISharedExternalProps
 
 /**
  * ---------------------------------

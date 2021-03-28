@@ -4,19 +4,19 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Called when a panel is expanded or collapsed.
+	 * Calls an onChange event
 	 */
 	onChange?: (args: { expanded: boolean }) => any;
 	/**
-	 * Called when user clicks the header.
+	 * Calls an onClick event
 	 */
 	onClick?: (e: Event) => any;
 	/**
-	 * Called on key press.
+	 * Calls an onKeyDown event
 	 */
 	onKeyDown?: (e: KeyboardEvent) => any;
 	/**
@@ -24,25 +24,17 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	renderPanelContent?: boolean;
 	/**
-	 * SEO improvements.
+	 * SEO improvements
 	 */
 	renderAll?: boolean;
 	/**
-	 * Defines if the panel is expanded.
+	 * Renders component in expanded state
 	 */
 	expanded?: boolean;
 	/**
-	 * Content of the panel.
+	 * Content of the panel
 	 */
 	children?: ReactNode;
-	/**
-	 * Action button label
-	 */
-	action?: string;
-	/**
-	 * Action button action.
-	 */
-	onAction?: (e?: Event) => void;
 }
 
 export const DocPanel: FC<IPropTypes> = props => {

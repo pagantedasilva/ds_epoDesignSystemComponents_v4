@@ -18,7 +18,9 @@ export interface ISharedOwnProps {
 
 type ISharedExternalProps = Omit<TagProps, 'kind' & 'color'>; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps; //ISharedExternalProps - & React.ComponentPropsWithRef<'span'>
+type ISharedProps = ISharedOwnProps &
+	BaseCustomProps &
+	Omit<Omit<Omit<React.ComponentProps<'button'>, 'ref'>, 'onClick'>, 'onKeyDown'>; //ISharedExternalProps - & React.ComponentPropsWithRef<'span'>
 
 /**
  * ---------------------------------

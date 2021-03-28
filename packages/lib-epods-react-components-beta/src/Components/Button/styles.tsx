@@ -300,10 +300,12 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 		},
 		':active': {
 			color: 'var(--epods--color-progress-steps)',
+			backgroundColor: 'transparent',
 		},
 		':disabled': {
 			cursor: 'default',
 			color: 'var(--epods--color-btn-link-disabled)',
+			backgroundColor: 'transparent',
 		},
 		':focus': focusRing,
 	};
