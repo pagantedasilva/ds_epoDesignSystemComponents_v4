@@ -39,7 +39,7 @@ export const CardGeneralStyles = {
 	cardBodyStyle: () => {
 		const marginValue = 'var(--epods--space-inset-m)';
 		return {
-			...paddingSize(marginValue, '0px', marginValue, '0px'),
+			...paddingSize(marginValue, '0px', '0px', '0px'),
 			...marginSize('0px', '0px', '0px', '0px'),
 			overflowY: 'auto',
 			//maxHeight: '100%',
