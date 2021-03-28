@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStyletron } from '../../Themes';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { MIcon } from '../Icon';
@@ -12,7 +13,7 @@ import {
 	CheckboxRoot,
 } from './styles';
 
-export const overrides = (props: any, dataAria: any, dataProps: any) => {
+export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const {
 		checkmarkIcon,
@@ -24,7 +25,6 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
 		children,
 		...rest
 	} = HTMLAttrs.rest;
-	const [css, theme]: any = useStyletron();
 	return {
 		Root: {
 			style: ({ $theme }: any) => {

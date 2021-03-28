@@ -5,8 +5,9 @@ import { useStyletron } from 'baseui';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export const overrides = (props: ISmartProps) => {
+export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Close: {
@@ -20,7 +21,6 @@ export const overrides = (props: ISmartProps) => {
 					}
 				};
 
-				const [css, theme] = useStyletron();
 				return (
 					<div
 						role="button"

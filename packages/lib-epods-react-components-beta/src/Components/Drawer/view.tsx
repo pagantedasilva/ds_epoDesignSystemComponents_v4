@@ -5,12 +5,14 @@ import { IDummyProps } from './types';
 import { overrides } from './overrides';
 import { drawerTitlesText } from './styles';
 import { StyleObject } from 'styletron-react';
+import { useStyletron } from '../../Themes';
 
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
 	const { maintitle, subtitle, ...rest } = props;
+	const [css, theme] = useStyletron();
 	return (
-		<DrawerBW {...rest} overrides={overrides(props)}>
+		<DrawerBW {...rest} overrides={overrides(props, theme, css)}>
 			{maintitle && <DrawerTitleView>{maintitle}</DrawerTitleView>}
 			{subtitle && <DrawerSubtitleView>{subtitle}</DrawerSubtitleView>}
 			{props.children}
