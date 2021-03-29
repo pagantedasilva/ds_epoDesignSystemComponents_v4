@@ -42,9 +42,9 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		ControlContainer: {
 			style: ({ $isFocused, $error, $multi, $theme, $disabled }: any) => {
 				return {
-          ...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readonly) as any),
-          ...props.ControlContainerStyle,
-        };
+					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readonly) as any),
+					...props.ControlContainerStyle,
+				};
 			},
 			props: { 'data-epo': 'epo-dropdown' },
 		},
@@ -125,19 +125,19 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 
 		Popover: {
 			props: {
-        ...props.PopoverProps,
-        overrides: {
-          Body: {
-            style: () => {
-              return { ...popOverBodyStyle() };
-            },
-            props: {
-              ...props.PopoverBodyProps,
-              'data-epo': 'epo-dropdown',
-            },
-          },
-        },
-      },
+				...props.PopoverProps,
+				overrides: {
+					Body: {
+						style: () => {
+							return { ...popOverBodyStyle() };
+						},
+						props: {
+							...props.PopoverBodyProps,
+							'data-epo': 'epo-dropdown',
+						},
+					},
+				},
+			},
 		},
 		OptionContent: {
 			style: ({ $selected, $isHighlighted, $theme }: any) => {
@@ -163,14 +163,14 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			},
 		},
 		DropdownContainer: {
-      style: () => {
-        return {
-          boxShadow: 'none',
-          ...props.DropdownContainerStyle,
-        };
-      },
-      props: { 'data-epo': 'epo-dropdown' },
-    },
+			style: () => {
+				return {
+					boxShadow: 'none',
+					...props.DropdownContainerStyle,
+				};
+			},
+			props: { 'data-epo': 'epo-dropdown' },
+		},
 		/* TAGS OVERRIDES */
 		MultiValue: {
 			...tagOverrideDropdown(props),

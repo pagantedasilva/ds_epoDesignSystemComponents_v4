@@ -9,12 +9,61 @@ import {
 	DatepickerSpacingWeek,
 	DatepickerMothSelectorOption,
 	MonthYearSelectIconContainer,
+	DatepickerSpacingMonthSelector,
 } from './styles';
-import { overrides as overridesInput } from '../Input/overrides';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
+import { overridesInput } from './overridesInput';
+import { css } from '@storybook/theming';
+import { useStyletron } from '../../Themes';
+import { Button } from '../Button';
 
-export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, range: any) => {
+const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
+	const [css, theme]: any = useStyletron();
+	//className={css({ width: theme.calendar.dayWidth })}
+	return (
+		<StatefulTooltip content={tooltip} position="top">
+			<span>
+				<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
+			</span>
+		</StatefulTooltip>
+	);
+};
+
+const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
+	const [css, theme]: any = useStyletron();
+	//className={css({ width: theme.calendar.dayWidth })}
+	return (
+		<MIcon
+			icon="keyboard_arrow_down"
+			color="#404955"
+			size="18px"
+			className={css({ marginLeft: 'var(--epods--space-inset-xs)' })}
+		/>
+	);
+};
+
+const InputIcon = () => {
+	const [css, theme]: any = useStyletron();
+	return (
+		<MIcon
+			icon="calendar_today"
+			size="18px"
+			color="var(--epods--color-grey-950)"
+			className={css({
+				marginRight: 'calc(0px - var(--epods--padding-right-iconBefore-input))',
+				display: 'block',
+				width: '1em',
+				direction: 'rtl',
+			})}
+		/>
+	);
+};
+
+export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any) => {
+	const calIcon = () => {
+		return <MIcon icon="warning"></MIcon>;
+	};
 	return {
 		Root: {
 			props: {
@@ -27,7 +76,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			},
 		},
 		InputWrapper: {
-			style: () => ({ backgroundColor: 'white' }),
+			//style: () => ({ backgroundColor: 'white' }),
 		},
 		Input: {
 			props: {
@@ -35,31 +84,54 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				...dataAria,
 				...getFormCustomProps(props),
 				iconAfter: 'today',
-				placeholder: range
+				placeholder: props.range
 					? props.timeSelectStart
 						? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
 						: 'dd.mm.yyyy - dd.mm.yyyy'
 					: props.timeSelectStart
 					? 'dd.mm.yyyy hh:mm'
 					: 'dd.mm.yyyy',
+				startEnhancer: <InputIcon />,
+				clearOnEscape: true,
 				// tabIndex: props.tabIndex || 0, // TODO : review
 				// TODO: get the props from the method
 				overrides: { ...(overridesInput(props as any, dataProps, dataAria, propsRest) as any) },
 			},
 		},
+		Popover: {
+			props: {
+				overrides: {
+					Body: {
+						style: ({ $theme }: any) => ({
+							boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
+							borderRadius: '4px',
+							overflow: 'hidden',
+						}),
+					},
+				},
+			},
+		},
 		CalendarHeader: {
-			style: () => DatepickerSpacingGlobal,
+			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
 		},
 		CalendarContainer: {
-			style: () => DatepickerSpacingGlobal,
+			style: ({ $theme }: any) => DatepickerSpacingGlobal($theme),
+		},
+		MonthYearSelectButton: {
+			style: ({ $theme }: any) => {
+				return {
+					height: '26px',
+					borderRadius: '4px',
+					':focus': {
+						outline: '0',
+						boxShadow: '0 0 0 2px var(--epods--color-focus)',
+					},
+				};
+			},
 		},
 		MonthYearSelectIconContainer: {
 			// TODO: improve with next Icon component approach
-			component: () => (
-				<MonthYearSelectIconContainer>
-					<MIcon icon="keyboard_arrow_down" color="#404955" size="22px" />
-				</MonthYearSelectIconContainer>
-			),
+			component: () => <YearButton />,
 		},
 		MonthYearSelectStatefulMenu: {
 			props: {
@@ -75,33 +147,25 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				},
 			},
 		},
-		NextButtonIcon: {
-			component: () => (
-				<StatefulTooltip content={datepickerLiterals.nextMonth} position="top">
-					<div>
-						<MIcon icon="chevron_right" size="22px" />
-					</div>
-				</StatefulTooltip>
-			),
+		NextButton: {
+			component: ({ ...args }) => {
+				return <MonthButtons icon="chevron_right" tooltip={datepickerLiterals.nextMonth} {...args} />;
+			},
 		},
-		PrevButtonIcon: {
-			component: () => (
-				<StatefulTooltip content={datepickerLiterals.prevMonth} position="top">
-					<div>
-						<MIcon icon="chevron_left" size="22px" />
-					</div>
-				</StatefulTooltip>
-			),
+		PrevButton: {
+			component: ({ ...args }) => {
+				return <MonthButtons icon="chevron_left" tooltip={datepickerLiterals.prevMonth} {...args} />;
+			},
 		},
 		WeekdayHeader: {
-			style: () => WeekdayHeaderStyles,
+			style: ({ $theme }: any) => WeekdayHeaderStyles($theme),
 		},
 		Week: {
-			style: () => DatepickerSpacingWeek,
+			style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 		},
 		Day: {
-			style: ({ $isHighlighted, $selected, $isHovered }: any) => {
-				return DayStyles($isHighlighted, $selected, $isHovered);
+			style: ({ $isHighlighted, $selected, $isHovered, $theme }: any) => {
+				return DayStyles($theme, $isHighlighted, $selected, $isHovered);
 			},
 		},
 	};

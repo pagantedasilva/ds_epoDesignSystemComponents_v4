@@ -1,44 +1,50 @@
-export const EpoCardGeneralStyles = {
-	cardRootStyle: (props: any) => {
+import { StyleObject } from 'styletron-react';
+import {
+	borderColor,
+	borderRadius,
+	borderStyle,
+	borderWidth,
+	marginSize,
+	paddingSize,
+} from '../../Utilities/utils/Theming';
+import { IDummyProps } from './types';
+
+export const cardRootStyle = (props: IDummyProps) => {
+	return {
+		...paddingSize('0px', '0px', '0px', '0px'),
+		height: props.expanded ? '100%' : 'auto',
+		...borderRadius('4px'),
+		...borderWidth('1px'),
+		...borderStyle('solid'),
+		...borderColor('#CFD8DC'),
+		boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
+	} as StyleObject;
+};
+
+export const CardGeneralStyles = {
+	cardContentStyle: () => {
+		const marginValue = 'var(--epods--space-inset-m)';
+
 		return {
-			padding: 'var(--epods--space-inset-m)',
-			boxShadow: '0 1px 3px 0px rgba(63, 63, 68, 0.15), 0 0 0 0px rgba(63, 63, 68, 0.05)',
-			backgroundColor: 'var(--color_white)',
-			margin: props.noMargin ? '0' : 'var(--epods--space-inset-m) 0',
-			height: props.fullHeight ? '100%' : 'auto',
-		};
+			...paddingSize(marginValue, marginValue, marginValue, marginValue),
+			...marginSize('0px', '0px', '0px', '0px'),
+			display: 'flex',
+			flexDirection: 'column',
+			height: '100%',
+			alignItems: 'stretch',
+			overflow: 'hidden',
+		} as StyleObject;
 	},
 
-	cardHeaderStyle: {
-		padding: 'var(--epods--space-inset-m) 0',
-	},
-
-	cardHeaderTitleStyle: (icon: any) => {
-		const base = { display: 'inline-block', verticalAlign: 'middle', marginBottom: '0' };
-		return icon ? { ...base, ...{ paddingLeft: 'var(--epods--space-inset-m)' } } : { ...base };
-	},
-
-	cardBodyImage: {
-		width: 'var(--epods--card-img-size)',
-		height: 'var(--epods--card-img-size)',
-		backgroundPosition: 'center',
-		backgroundSize: 'cover',
-		display: 'inline-block',
-		verticalAlign: 'top',
-	},
-
-	cardBodyStyle: {
-		padding: 'var(--epods--space-inset-l) 0 var(--epods--space-inset-m)',
-		fontWeight: 400,
-		fontFamily: 'var(--epods--font-secondary)',
-	},
-
-	cardFooterStyle: {
-		padding: 'var(--epods--space-inset-m) 0',
-	},
-
-	cardImageStyle: {
-		width: 'var(--epods--card-img-size)',
-		height: 'var(--epods--card-img-size)',
+	cardBodyStyle: () => {
+		const marginValue = 'var(--epods--space-inset-m)';
+		return {
+			...paddingSize(marginValue, '0px', marginValue, '0px'),
+			...marginSize('0px', '0px', '0px', '0px'),
+			overflowY: 'auto',
+			//maxHeight: '100%',
+			flex: '1 1',
+			position: 'relative',
+		} as StyleObject;
 	},
 };

@@ -38,7 +38,7 @@ interface STATE_CHANGE_TYPE {
 	clear: 'clear';
 }
 
-interface OnChangeParams {
+export interface OnChangeParams {
 	value: Value;
 	option?: Option;
 	type?: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE];
@@ -47,47 +47,47 @@ interface OnChangeParams {
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 * Icon name when type == 'search'.
+	 * An icon rendered at the start of the select in search mode
 	 */
 	icon?: string;
 	/**
-	 * Start enhancer for the option items.
+	 * A component rendered at the start of the options
 	 */
 	itemBefore?: any;
-  /**
-   * End enhancer for the option items.
-   */
-  itemAfter?: any;
-  /**
-   * Placeholder  when items selected for preset: multi
-   */
-  textMultiSummary?: ReactNode;
-  /**
-   * Different configurations of the component
-   */
-  preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
-  /**
-   * Defines if the control is not editable.
-   */
-  readonly?: boolean;
-  /**
-   * Add extra properties to the dropdown list, e.g.: PopoverProps={{ className: css({ zIndex: 947 }) }}
-   */
-  PopoverProps?: object;
-  /**
-   * Add extra properties to the dropdown list body, e.g.: PopoverBodyProps={{ className: css({ zIndex: 947 }) }}
-   */
-  PopoverBodyProps?: object;
+	/**
+	 * End enhancer for the option items.
+	 */
+	itemAfter?: any;
+	/**
+	 * Placeholder  when items selected for preset: multi
+	 */
+	textMultiSummary?: ReactNode;
+	/**
+	 * Different configurations of the component
+	 */
+	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
+	/**
+	 * Defines if the control is not editable.
+	 */
+	readonly?: boolean;
+	/**
+	 * Object for adding properties to the dropdown
+	 */
+	PopoverProps?: object;
+	/**
+	 * Object for adding properties to the dropdown
+	 */
+	PopoverBodyProps?: object;
 
-  /**
-   * Add or override styles in the dropdown control container
-   */
-  ControlContainerStyle?: object;
+	/**
+	 * Add or override styles in the dropdown control container
+	 */
+	ControlContainerStyle?: object;
 
-  /**
-   * Add or override styles in the dropdown container
-   */
-  DropdownContainerStyle?: object;
+	/**
+	 * Add or override styles in the dropdown container
+	 */
+	DropdownContainerStyle?: object;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy

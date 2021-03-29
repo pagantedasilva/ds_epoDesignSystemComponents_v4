@@ -20,8 +20,8 @@ module.exports = {
 	ignorePatterns: [
 		'**/coverage',
 		'**/lib',
-		'**/node_modules', 
-		'**/*.md', 
+		'**/node_modules',
+		'**/*.md',
 		'**/.storybook',
 		'**/*.eot',
 		'**/*.ttf',
@@ -41,7 +41,8 @@ module.exports = {
 		'**/config-files',
 		'**/__tests__',
 		'**/*.log',
-		'**/*.mdx'
+		'**/*.mdx',
+		'**/*.scss',
 	],
 	rules: {
 		// Place to specify ESLint rules. Can be used to overwrite rules specified from the extended configs

@@ -25,7 +25,9 @@ export const Default = (args: TooltipProps) => {
 		<p>
 			<Tooltip content="Tooltips display short messages." {...args}>
 				<span>
-					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+					<Link url="#" target="_blank">
+						Tooltip stateful example in links
+					</Link>
 				</span>
 			</Tooltip>
 		</p>
@@ -37,7 +39,9 @@ export const Left = (args: TooltipProps) => {
 		<div style={{ marginLeft: '250px' }}>
 			<Tooltip content="Tooltips display short messages." position="left" {...args}>
 				<span>
-					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+					<Link url="#" target="_blank">
+						Tooltip stateful example in links
+					</Link>
 				</span>
 			</Tooltip>
 		</div>
@@ -49,7 +53,9 @@ export const Right = (args: TooltipProps) => {
 		<div style={{ marginRight: '50px' }}>
 			<Tooltip content="Tooltips display short messages." position="right" {...args}>
 				<span>
-					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+					<Link url="#" target="_blank">
+						Tooltip stateful example in links
+					</Link>
 				</span>
 			</Tooltip>
 		</div>
@@ -61,7 +67,9 @@ export const Top = (args: TooltipProps) => {
 		<div style={{ marginTop: '50px' }}>
 			<Tooltip content="Tooltips display short messages." position="top" {...args}>
 				<span>
-					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+					<Link url="#" target="_blank">
+						Tooltip stateful example in links
+					</Link>
 				</span>
 			</Tooltip>
 		</div>
@@ -72,7 +80,9 @@ export const Bottom = (args: TooltipProps) => {
 	return (
 		<Tooltip content="Tooltips display short messages." position="bottom" {...args}>
 			<span>
-				<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+				<Link url="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
 			</span>
 		</Tooltip>
 	);
@@ -92,7 +102,9 @@ export const TooltipLink = (args: TooltipProps) => {
 	return (
 		<Tooltip content="Tooltips display short messages." {...args}>
 			<span>
-				<Link url="#" label="Link text" allowed target="_blank" />
+				<Link url="#" target="_blank">
+					Link text
+				</Link>
 			</span>
 		</Tooltip>
 	);

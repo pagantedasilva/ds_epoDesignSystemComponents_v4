@@ -31,4 +31,5 @@ export type Theme = ThemeBW & {
 	tooltip: object;
 	panel: object;
 	dialog: object;
+	card: object;
 };

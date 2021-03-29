@@ -5,6 +5,7 @@ import '@epo/css-framework-alpha/lib/index.min.css';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Value } from '../types';
 
 export default {
 	title: 'Form/Dropdown',
@@ -62,7 +63,10 @@ export default {
 		name: { table: { category: 'Input item properties' } },
 		controlRef: { table: { category: 'Input item properties' } },
 		...getStorybookFormTableConfig,
-		PopoverProps: { table: { category: 'Popover item properties' } },
+		PopoverProps: { table: { category: 'Subcomponents properties' } },
+		PopoverBodyProps: { table: { category: 'Subcomponents properties' } },
+		ControlContainerStyle: { table: { category: 'Subcomponents properties' } },
+		DropdownContainerStyle: { table: { category: 'Subcomponents properties' } },
 	},
 	parameters: {
 		docs: {
@@ -77,7 +81,7 @@ export default {
 };
 
 export const Info = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	return (
 		<FormControl
@@ -108,7 +112,7 @@ const options = [
 ];
 
 export const PresetSelect = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown select">
@@ -127,7 +131,7 @@ export const PresetSelect = (args: IPropTypes) => {
 	);
 };
 export const PresetCombo = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown combo">
@@ -147,7 +151,7 @@ export const PresetCombo = (args: IPropTypes) => {
 	);
 };
 export const PresetMulti = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select">
@@ -166,7 +170,7 @@ export const PresetMulti = (args: IPropTypes) => {
 	);
 };
 export const PresetMultiTags = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select with tags">
@@ -187,7 +191,7 @@ export const PresetMultiTags = (args: IPropTypes) => {
 };
 
 export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
 		default: (
 			<span style={{ paddingRight: '8px' }}>
@@ -220,7 +224,7 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 };
 
 export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const beforeOptions = (color: string) => {
 		return {
@@ -266,7 +270,7 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 	);
 };
 export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
 			marginRight: '8px',
@@ -352,7 +356,7 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 	);
 };
 export const CustomValueLabel = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const customValueLabel = ({ option }: any) => {
 		const styles = (color: string) => {

@@ -5,11 +5,7 @@ import { IDummyProps } from './types';
 import { Theme } from '../../Themes/index';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Tab } from '../Tab-motion';
-import {
-	iconContainerButton,
-	IconContainerF,
-	tabWrapperStyles,
-} from './styles';
+import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { Icon, MIcon } from '../Icon';
 import { overrides } from './overrides';
 
@@ -53,66 +49,67 @@ export const View = (props: EpoType) => {
 	};
 
 	return (
-			<div className={`${css(tabWrapperStyles(props))} ${props.className}`}>
-				{orientation === 'vertical'
-					? null
-					: props.arrows && (
-							<IconLeft>
-								<button
-									aria-label={'Scroll left'}
-									tabIndex={0}
-									onMouseEnter={() => setColorIconLeft(colorIconActive)}
-									onMouseLeave={() => setColorIconLeft(colorIconDefault)}
-									className={css(iconContainerButton)}
-									onClick={() => {
-										setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
-									}}
-								>
-									<MIcon size="24px" color={colorIconLeft} icon="chevron_left" />
-								</button>
-							</IconLeft>
-					  )}
-				<Tabs
-					activeKey={activeKey}
-					onChange={({ activeKey }) => setActiveKey(activeKey)}
-					orientation={orientation}
-					fill={fill}
-					{...rest}
-					overrides={overrides(props, reverse, orientation)}
-				>
-					{props.items &&
-						props.items.map((item: any, index: number) => { // TODO: new interface for Item
-							index == activeKey;
-							return (
-								<Tab key={item.value} title={item.title}>
-									{item.allowed === false ? null : item.content}
-								</Tab>
-							);
-						})}
-					{!props.items && props.children}
-				</Tabs>
-				{orientation === 'vertical'
-					? null
-					: props.arrows && (
-							<IconRight reverse>
-								<button
-									aria-label={'Scroll right'}
-									tabIndex={0}
-									onMouseEnter={() => setColorIconRight(colorIconActive)}
-									onMouseLeave={() => setColorIconRight(colorIconDefault)}
-									style={iconContainerButton}
-									onClick={() => {
-										setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
-									}}
-								>
-									<MIcon
-										size={'var(--epods--icon-size-medium)'}
-										color={colorIconRight}
-										icon="chevron_right"
-									/>
-								</button>
-							</IconRight>
-					  )}
-			</div>
+		<div className={`${css(tabWrapperStyles(props))} ${props.className}`}>
+			{orientation === 'vertical'
+				? null
+				: props.arrows && (
+						<IconLeft>
+							<button
+								aria-label={'Scroll left'}
+								tabIndex={0}
+								onMouseEnter={() => setColorIconLeft(colorIconActive)}
+								onMouseLeave={() => setColorIconLeft(colorIconDefault)}
+								className={css(iconContainerButton)}
+								onClick={() => {
+									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
+								}}
+							>
+								<MIcon size="24px" color={colorIconLeft} icon="chevron_left" />
+							</button>
+						</IconLeft>
+				  )}
+			<Tabs
+				activeKey={activeKey}
+				onChange={({ activeKey }) => setActiveKey(activeKey)}
+				orientation={orientation}
+				fill={fill}
+				{...rest}
+				overrides={overrides(props, reverse, orientation)}
+			>
+				{props.items &&
+					props.items.map((item: any, index: number) => {
+						// TODO: new interface for Item
+						index == activeKey;
+						return (
+							<Tab key={item.value} title={item.title}>
+								{item.allowed === false ? null : item.content}
+							</Tab>
+						);
+					})}
+				{!props.items && props.children}
+			</Tabs>
+			{orientation === 'vertical'
+				? null
+				: props.arrows && (
+						<IconRight reverse>
+							<button
+								aria-label={'Scroll right'}
+								tabIndex={0}
+								onMouseEnter={() => setColorIconRight(colorIconActive)}
+								onMouseLeave={() => setColorIconRight(colorIconDefault)}
+								style={iconContainerButton}
+								onClick={() => {
+									setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
+								}}
+							>
+								<MIcon
+									size={'var(--epods--icon-size-medium)'}
+									color={colorIconRight}
+									icon="chevron_right"
+								/>
+							</button>
+						</IconRight>
+				  )}
+		</div>
 	);
 };

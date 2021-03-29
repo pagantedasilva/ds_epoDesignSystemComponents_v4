@@ -1,6 +1,6 @@
 import { StatefulPanelProps } from 'baseui/accordion';
 import { ReactNode } from 'react';
-import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
  * ---------------------------------
@@ -9,7 +9,7 @@ import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
  */
 export interface ISharedOwnProps {
 	/**
-	 * Title on the header.
+	 * Title for the header
 	 */
 	title?: ReactNode;
 	/**
@@ -17,22 +17,22 @@ export interface ISharedOwnProps {
 	 */
 	expanded?: boolean;
 	/**
-	 * Action button label.
-	 */
-	actionLabel?: string;
-	/**
-	 * Action button action.
-	 */
-	onAction?: (e?: Event) => void;
-	/**
-	 * Allows to remove the ul container.
+	 * Allows to remove the UL container
 	 */
 	withoutContainer?: boolean;
+	/**
+	 * Sets the tabindex attribute of the header element
+	 */
+	tabIndex?: any;
+	/**
+	 * Object for adding properties into the header element
+	 */
+	'header-props'?: object;
 }
 
 type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
 /**
  * ---------------------------------

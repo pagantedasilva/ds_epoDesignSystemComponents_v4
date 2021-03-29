@@ -65,6 +65,5 @@ export { NestedList } from './Components/List-nested';
 export { Tab } from './Components/Tab-motion';
 export { Tabs } from './Components/Tabs-motion';
 export { Tag } from './Components/Tag';
-export { TreeView } from './Components/Tree-view';
-
 export * from './Themes/themeProvider/ThemeProvider';
+export { TreeView } from './Components/Treeview';
