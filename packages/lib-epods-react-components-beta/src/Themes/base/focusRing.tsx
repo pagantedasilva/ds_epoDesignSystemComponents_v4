@@ -9,3 +9,8 @@ export const focusRing: StyleObject = {
 	outline: '2px solid transparent !important',
   outlineOffset: 0
 };
+
+export const focusRingOutline: StyleObject = {
+	outline: '2px solid var(--epods--color-focus) !important',
+  outlineOffset: 0
+};

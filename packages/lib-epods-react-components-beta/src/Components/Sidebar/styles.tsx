@@ -1,79 +1,105 @@
-export const sidebarWrapperCollapsed = {
-	display: 'flex',
-	flexFlow: 'column nowrap',
-	justifyContent: 'space-between',
-	backgroundColor: 'var(--epods--color-white)',
-	width: 'var(--epods--sidebar-width-collapsed)',
-	height: '100%',
-};
+import { StyleObject } from 'styletron-react';
+import { SidebarItemProps } from '.';
+import { ColorPalette } from '../../Themes/base/colorPalette';
+import { focusRingOutline } from '../../Themes/base/focusRing';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export const sidebarTitle = {
-	flexGrow: 0,
-};
-
-export const sidebarTopItems = {
-	flexGrow: 1,
-	maxHeight: '100%',
-	overflow: 'hidden',
-};
-
-export const sidebarTopList = (collapsed: boolean) => {
+export function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
 	return {
-		minHeight: '100%',
-		maxHeight: '100%',
-		overflow: collapsed ? 'hidden' : 'auto',
-	};
-};
+		position: 'relative',
+		// Override button default styles
+		borderRadius: 0,
+		borderLeft: 0,
+		borderTop: 0,
+		borderBottom: 0,
+		textAlign: 'left',
 
-export const sidebarBottomItems = {
-	flexGrow: 0,
-	borderTop: '1px solid #f2f2f2',
-};
+		width: iconOnly ? undefined : '380px',
+		minHeight: '54px',
 
-export const sidbarCollapse = {
-	borderTop: '1px solid #f2f2f2',
-};
+		paddingTop: $theme.sizing.scale600,
+		paddingBottom: $theme.sizing.scale600,
+		borderRightStyle: 'solid',
+		borderRightWidth: 2,
 
-export const sidebarWrapperExpanded = (alignItems: any) => {
-	return {
+		paddingRight: iconOnly ? $theme.sizing.scale1200 : $theme.sizing.scale700,
+		paddingLeft: $theme.sizing.scale1200,
+
+		cursor: 'pointer',
 		display: 'flex',
-		flexFlow: 'column nowrap',
-		backgroundColor: 'var(--epods--color-white)',
-		width: '100%',
-		height: '100%',
-		textAlign: alignItems,
-	};
-};
-
-export const sidebarItem = (collapsed: boolean | undefined) => {
-	return {
-		borderRight: '4px solid transparent',
-		height: 'var(--epods--sidebar-item-height)',
-		display: 'flex',
-		justifyContent: collapsed ? '' : 'center',
 		alignItems: 'center',
-	};
-};
+		backgroundColor: isActive ? ColorPalette.blue50 : 'transparent',
+		borderRightColor: isActive ? ColorPalette.blueA100 : 'transparent',
+		fontSize: 18,
+		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontWeight: 'normal',
+		lineHeight: 24/18,
+	
 
-export const sidebarItemSelected = (collapsed: boolean | undefined) => {
-	return {
-		background: 'var(--epods--color-sidebar-selected-border-left)',
-		borderRight: '4px solid var(--epods--color-sidebar-selected-border-right)',
-		height: 'var(--epods--sidebar-item-height)',
+		':hover': {
+			textDecoration: 'none',
+			backgroundColor: isActive ? ColorPalette.blue50 : ColorPalette.blueGrey50
+		},
+		':focus': {
+			...focusRingOutline,
+			outlineOffset: '-2px'
+		}
+	}
+}
+
+export const STYLES: Record<string, StyleObject> = {
+	CONTAINER: {
+		display: 'inline-flex',
+		borderLeft: `1px solid ${ColorPalette.grey300}`,
+		borderRight: `1px solid ${ColorPalette.grey300}`,
+		borderBottom: `1px solid ${ColorPalette.grey300}`,
+		borderTop: `1px solid ${ColorPalette.grey300}`,
+		height: '100vh',
+		overflowY: 'hidden',
+		flexDirection: 'column',
+	},
+	SCROLLABLE_CONTAINER: {
+		background: 'red',
 		display: 'flex',
-		justifyContent: collapsed ? '' : 'center',
+		flexDirection: 'column',
+		overflowY: 'auto',
+	},
+	GROUP_LIST: {
+		// unstyled list
+		margin: 0,
+		padding: 0,
+		listStyle: 'none',
+	},
+	GROUP: {
+		background: ColorPalette.white,
+		// trick to make "fake" borders collapse
+		marginTop: '1px',
+		outline: `1px solid ${ColorPalette.grey300}`,
+	},
+	LAST_GROUP: {
+		marginTop: 'auto'
+	},
+	ICON: {
+		width: Theme.sizing.scale650,
+		height: Theme.sizing.scale650,
+		display: 'flex',
 		alignItems: 'center',
-	};
-};
-
-export const title = {
-	color: 'var(--epods--color-brand-grey)',
-	margin: 'var(--epods--space-inset-m) var(--epods--space-inset-m)',
-};
-
-export const separator = {
-	width: '100%',
-	border: ' solid 1px #dddddd',
-	margin: '0px 0px',
-	borderWidth: '1px 0 0 0',
+		justifyContent: 'center',
+		color: ColorPalette.blueGrey500
+	},
+	ICON_WITH_TEXT: {
+		marginRight: Theme.sizing.scale300,
+	},
+	LABEL: {
+		// text overflow ellipsis
+		whiteSpace: 'nowrap',
+		textOverflow: 'ellipsis',
+		overflowX: 'hidden',
+		fontFamily: 'inherit',
+	},
+	COLLAPSE_BUTTON_CONTAINER: {
+		// trick to make "fake" borders collapse
+		marginTop: '1px',
+		outline: `1px solid ${ColorPalette.grey300}`,
+	}
 };

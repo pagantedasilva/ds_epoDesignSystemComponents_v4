@@ -1,28 +1,24 @@
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { SideBarProps } from './'
 
-export interface IItem {
-	name?: string;
-	label?: string;
-	url?: string;
+
+
+export type SidebarItemProps = {
+	hasTooltip?: boolean;
+	isCollapsible?: boolean;
 	icon?: string;
-	action?: (e?: any) => void;
-	tooltip?: string;
-	itemsGroup?: IItem[] | undefined;
-	/**
-	 * allowed: define whether there are permissions to see a view
-	 */
-	allowed?: boolean;
-	/**
-	 * denied: to display component when allowed is false
-	 */
-	denied?: any;
-	/**
-	 * displayMode: 0 or 1
-	 */
-	displayMode?: number;
-}
+	iconOnly?: boolean;
+	isActive?: boolean;
+};
+
+
+export type SidebarGroupProps = React.ComponentProps<'nav'> & {
+	'aria-label': string,
+	children: React.ReactElement<SidebarItemProps>[] | React.ReactElement<SidebarItemProps>
+};
+
 
 /**
  * ---------------------------------
@@ -31,22 +27,14 @@ export interface IItem {
  */
 interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
-	items: IItem[] | undefined;
-	bottomItems?: IItem[] | undefined;
-	children?: ReactNode;
-	title?: string;
-	name?: string;
-	isExpanded?: boolean;
-	alignItems?: string;
-	collapseButton?: boolean;
-	scrollable?: boolean;
-	itemSelected?: string;
-	onExpand?: (expand: boolean) => void;
+	bottomGroup?: React.ReactElement<SidebarGroupProps>;
+	children?: React.ReactElement<SidebarGroupProps>[] | React.ReactElement<SidebarGroupProps>
+	defaultIsCollapsed?: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps;
+type ISharedProps = ISharedOwnProps & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 /**
  * ---------------------------------

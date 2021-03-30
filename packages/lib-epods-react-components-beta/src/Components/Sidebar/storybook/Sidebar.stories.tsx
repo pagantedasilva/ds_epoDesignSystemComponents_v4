@@ -1,13 +1,13 @@
+
+import { ACCESSIBILITY_TYPE, StatefulPopover, TRIGGER_TYPE } from 'baseui/popover';
 import React from 'react';
-import {
-	CustomSidebar as Sidebar,
-	Props as SidebarProps,
-	SidebarItem,
-	SidebarGroup } from '../view-rewrite';
+import { useUID } from 'react-uid';
+import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps } from '../';
 
 export default {
-	title: 'Foo',
+	title: 'Navigation/Sidebar',
   parameters: {
+		// layout: 'fullscreen',
     docs: {
       source: {
         type: 'code' // It shows all code of story not only the button definition
@@ -28,32 +28,6 @@ and also... lists.
   }
 };
 
-const GROUP_WITH_ACTIVE_ITEM = [
-	{
-		icon: 'account_balance',
-		href: '#',
-		children: 'Menu item'
-	},
-	{
-		icon: 'account_balance',
-		href: '#',
-		children: 'Medium menu item',
-		isActive: true
-	},
-	{
-		icon: 'account_balance',
-		href: '#',
-		children: 'This is a long menu item'
-	},
-	{
-		icon: 'account_balance',
-		href: '#',
-		children: 'This is a very very long menu item, This is a very very long menu item'
-	}
-];
-const ANOTHER_GROUP = GROUP_WITH_ACTIVE_ITEM.map(i => ({ ...i, isActive: false  }));
-
-
 export const OnlyTopLinks = () => (
 	<Sidebar>
 		<SidebarGroup aria-label='Actions'>
@@ -61,7 +35,7 @@ export const OnlyTopLinks = () => (
 			<SidebarItem icon='account_balance' href="#" isActive>Medium menu item</SidebarItem>
 			<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
 			<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
-		</SidebarGroup>
+		</SidebarGroup>	
 	</Sidebar>
 );
 
@@ -117,69 +91,145 @@ export const MultipleTopAndBottomLinks = () => (
 				<SidebarItem icon='account_balance' href="#">Medium menu item</SidebarItem>
 				<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
 				<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
+
+				<SidebarItem icon='account_balance' href="#">Menu Item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">Medium menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">Menu Item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">Medium menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
+
+				<SidebarItem icon='account_balance' href="#">Menu Item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">Medium menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">Menu Item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">Medium menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
 			</SidebarGroup>
 		</Sidebar>
 );
 
 
 
-// export const LinksAndButtons = () => (
-// 	<Sidebar 
-// 		groups={[
-// 			[
-// 				{
-// 					icon: 'account_balance',
-// 					href: '#',
-// 					children: `I'm an anchor`
-// 				},
-// 				{
-// 					icon: 'account_balance',
-// 					href: '#',
-// 					children: `I'm an ative anchor`,
-// 					isActive: true,
-// 				},
-// 				{
-// 					as: 'button',
-// 					icon: 'account_balance',
-// 					onClick: () => alert('button was clicked'),
-// 					children: `I'm a button (click me)`,
-// 				},
-// 			]
-// 		]}
-// 	/>
-// );
+export const LinksAndButtons = () => (
+	<Sidebar>
+		<SidebarGroup aria-label='Primary'>
+			<SidebarItem icon='account_balance' as='button'>Menu Item (a button)</SidebarItem>
+			<SidebarItem icon='account_balance' href="#" isActive>Medium menu item</SidebarItem>
+			<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
+			<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
+		</SidebarGroup>
+	</Sidebar>
+);
 
-// export const WithBottomLinks = () => (
-// 	<Sidebar 
-// 		groups={[GROUP_WITH_ACTIVE_ITEM]}
-// 		bottomGroup={ANOTHER_GROUP}
-// 		aria-label='Custom Sidebar'
-// 	/>
-// );
 
-// export const WithLotsOfGroups = () => (
-// 	<Sidebar 
-// 		groups={[GROUP_WITH_ACTIVE_ITEM, ...new Array(2).fill(ANOTHER_GROUP)]}
-// 		bottomGroup={ANOTHER_GROUP}
-// 	/>
-// );
+export const WithReactRouter =  () => {
+	// This component simulates the React Router's <Link />
+	function FakeLink({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) {
+		return (
+			<span data-to={to} {...rest} />
+		);
+	}
 
-// export const WithReactRouter =  () => {
-// 	// This component simulates the React Router's <Link />
-// 	function FakeLink({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) {
-// 		return (
-// 			<span data-to={to} {...rest} />
-// 		);
-// 	}
+	return (
+		<Sidebar>
 
-// 	return (
-// 		<Sidebar>
-// 			<SidebarGroup>
-// 				<SidebarItem icon='account_balance' as={FakeLink} to={'/asd'}>Menu Item</SidebarItem>
-// 				<SidebarItem icon='account_balance' href="#" isActive>Medium menu item</SidebarItem>
-// 				<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
-// 				<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
-// 			</SidebarGroup>
-// 		</Sidebar>
-// 	)
-// }
+			<SidebarGroup aria-label='Primary'>
+				<SidebarItem icon='account_balance' as={FakeLink} to='#'>Menu Item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#" isActive>Medium menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
+			</SidebarGroup>
+		</Sidebar>
+	)
+}
+
+type SidebarMenuItemProps = {
+	id: string;
+	subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
+} & React.ComponentProps<typeof SidebarItem>
+export const WithMenuItem =  () => {
+	function SidebarMenuItem(props: SidebarMenuItemProps) {
+		const id = useUID();
+		const menuId = useUID();
+		const [isOpened, setIsOpened] = React.useState(false);
+
+		return (
+			<StatefulPopover
+					// renderAll
+					ignoreBoundary
+					autoFocus={true}
+					focusLock={true}
+					overrides={{
+						Body: {
+							style: ({$theme}) => ({
+								background: $theme.colors.background,
+								// transform: `translateX(100%)`
+							}),
+						},
+
+					}}
+					content={() =>
+						props.subItems({
+							groupProps: {
+								id: menuId,
+							}
+						})}
+					placement='rightTop'
+					accessibilityType={ACCESSIBILITY_TYPE.none}
+					triggerType={TRIGGER_TYPE.click}
+					// animateOutTime={0}
+					onOpen={() => setIsOpened(true)}
+					onClose={() => setIsOpened(false)}
+					// initialState={{
+					// 	isOpen: true
+					// }}
+
+				>
+					{/* for some reason, we do need a div in here,
+					otherwise, baseweb doesn't correctly position
+					the layer */}
+					
+					 <div>
+					 <SidebarItem
+							as='button'
+							{...props}
+							aria-expanded={isOpened}
+							aria-controls={menuId}
+							icon={props.icon}
+						>
+							{props.children}
+						</SidebarItem>
+					</div>
+				</StatefulPopover>
+			
+		)
+	}
+	return (
+		<Sidebar>
+			<SidebarGroup aria-label='Primary'>
+				<SidebarMenuItem
+					icon='account_balance'
+					// hasTooltip={false}
+					id='sidebar-item-1-item-trigger'
+					subItems={({ groupProps }) => (
+						<SidebarGroup {...groupProps} aria-label={'sub group'}>
+							<SidebarItem hasTooltip={false} isCollapsible={false} href="#">Sub item 1</SidebarItem>
+							<SidebarItem hasTooltip={false} isCollapsible={false} href="#">Sub item 2</SidebarItem>
+							<SidebarItem hasTooltip={false} isCollapsible={false} href="#">Sub item 3</SidebarItem>
+						</SidebarGroup>
+					)}
+				>
+					Menu
+				</SidebarMenuItem>
+				<SidebarItem icon='account_balance' href="#" isActive>Medium menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>
+				<SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>
+			</SidebarGroup>
+		</Sidebar>
+	)
+}
