@@ -1,77 +1,81 @@
-import { StandardEngine } from 'styletron-react';
+import { StandardEngine, Styletron } from 'styletron-react';
 import { ReactNode } from 'react';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export interface INavLink {
-	to: string;
-	label: string;
-	exact?: boolean;
-	strict?: boolean;
-	activeStyle?: {};
-	activeClassName?: string;
-}
+// export interface INavLink {
+// 	to: string;
+// 	label: string;
+// 	exact?: boolean;
+// 	strict?: boolean;
+// 	activeStyle?: {};
+// 	activeClassName?: string;
+// }
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
-	label?: string;
-	iconBefore?: string;
-	iconAfter?: string;
-	url?: string;
-	children?: React.ReactNode;
-	tooltip?: object;
-	onClick?: (e: Event, children?: ReactNode) => void;
-	id?: string;
-	name?: string;
-	htmlFor?: string;
-	collapsed?: boolean;
-	navLink?: INavLink;
-	key?: number;
-	tabIndex?: number;
-	title?: string;
-	className?: string;
-	tabindex?: string;
-
-	//TODO: this property is not defined as a variant, remove?
-	bold?: boolean;
-
-	//TODO: we are using these properties? are not working...
-	removeUnderline?: boolean;
-
-	//REVIEW: type for var colors
-	iconColor?: string;
-	target?: string;
+	//collapsed?: boolean;
+	/**
+	 * Renders component in disabled state
+	 */
 	disabled?: boolean;
+	/**
+	 * An icon rendered at the start of the input
+	 */
+	iconBefore?: string;
+	/**
+	 * An icon rendered at the end of the input
+	 */
+	iconAfter?: string;
+	/**
+	 * Text within the link
+	 */
+	children?: React.ReactNode;
+	//htmlFor?: string;
+	//navLink?: INavLink;
+	//bold?: boolean; // TODO
+	//iconColor?: string; // TODO
+	/**
+	 * Defines a component displayed as a link
+	 */
+	//as?: any;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
+type ISharedProps = ISharedOwnProps & BaseCustomProps & React.ComponentProps<'a'>; //ISharedExternalProps
 
-// type ISharedProps = ISharedOwnProps & ISharedExternalProps;
-type ISharedProps = ISharedOwnProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
+// Props to pass and be only used by smart component
+export interface ISmartOwnProps {}
+
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
 
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// Smart state to be passed to dummy through its props
+export interface ISmartOwnStateToDummyProps {}
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+export interface IDummyOwnProps {}
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
-}
-
-// // Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

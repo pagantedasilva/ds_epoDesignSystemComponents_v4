@@ -1,6 +1,6 @@
 import { StatefulPanelProps } from 'baseui/accordion';
 import { ReactNode } from 'react';
-import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
  * ---------------------------------
@@ -9,7 +9,7 @@ import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
  */
 export interface ISharedOwnProps {
 	/**
-	 * Title on the header.
+	 * Title for the header
 	 */
 	title?: ReactNode;
 	/**
@@ -17,18 +17,26 @@ export interface ISharedOwnProps {
 	 */
 	expanded?: boolean;
 	/**
-	 * Action button label.
+	 * Allows to remove the UL container
 	 */
-	actionLabel?: string;
+	withoutContainer?: boolean;
 	/**
-	 * Action button action.
+	 * Sets the tabindex attribute of the header element
 	 */
 	onAction?: (e?: Event) => void;
+	/**
+	 * Sets the tabIndex property
+	 */
+	tabIndex?: any;
+	/**
+	 * Object for adding properties into the header element
+	 */
+	'header-props'?: object;
 }
 
 type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
 /**
  * ---------------------------------
@@ -43,7 +51,7 @@ interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props

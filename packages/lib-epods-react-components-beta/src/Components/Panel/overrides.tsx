@@ -8,7 +8,6 @@ import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './s
 import { IDummyProps } from './types';
 import { useUID } from 'react-uid';
 
-
 export const PanelOverrides = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
@@ -33,7 +32,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 				...getBaseCustomProps(props),
 			},
 		},
-		
+
 		Header: {
 			...(panelHeaderStyles(props, HTMLAttrs) as object),
 			props: {
@@ -41,7 +40,9 @@ export const PanelOverrides = (props: IDummyProps) => {
 				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
 				id: uniqueIdHeader,
-				'aria-controls': uniqueIdContent
+				'aria-controls': uniqueIdContent,
+				tabIndex: props.tabIndex || 0,
+				...props['header-props'],
 			},
 		},
 		ToggleIcon: {
@@ -50,7 +51,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 					<StyledIconOverrides>
 						<MIcon
 							icon={!props.status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'}
-							aria-hidden='true'
+							aria-hidden="true"
 						/>
 					</StyledIconOverrides>
 				);

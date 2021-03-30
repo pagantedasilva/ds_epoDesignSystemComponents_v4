@@ -9,7 +9,8 @@ export interface IIcon {
 
 export interface IIconSVG {
 	icon: keyof typeof ICONS;
-	size?: number | string;
+	size?: string;
 	color?: string;
 	for?: string;
+	className?: string;
 }

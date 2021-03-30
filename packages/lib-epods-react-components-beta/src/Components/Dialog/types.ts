@@ -1,6 +1,15 @@
 import { ModalProps } from 'baseui/modal';
+import React from 'react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+
+export interface KIND {
+	info: 'info';
+	positive: 'positive';
+	warning: 'warning';
+	negative: 'negative';
+	neutral: 'neutral';
+}
 
 export interface SIZE {
 	default: 'default';
@@ -8,11 +17,6 @@ export interface SIZE {
 	auto: 'auto';
 }
 
-export interface SIZE_WIDTHS {
-	default: '500px';
-	full: '100%';
-	auto: 'auto';
-}
 export interface ROLE {
 	dialog: 'dialog';
 	alertdialog: 'alertdialog';
@@ -31,33 +35,25 @@ export interface CLOSE_SOURCE {
  */
 interface ISharedOwnProps {
 	/**
-	 * Title of the modal
+	 * Header of the dialog
 	 */
-	header?: ReactNode;
+	header: ReactNode;
 	/**
-	 * Icon header
+	 * Icon of the header of the dialog
 	 */
-	icon?: string;
+	icon: string;
 	/**
-	 * Aternative text for the cancel button
+	 * Defines the variant of the component
 	 */
-	cancelButton?: string;
+	kind: KIND[keyof KIND];
 	/**
-	 * If exists cancel button will render
+	 * Cuts the header text and adds "..." at the end
 	 */
-	onCancelButton?: (e?: Event) => void;
-	/**
-	 * Aternative text for the primary button
-	 */
-	primaryButton?: string;
-	/**
-	 * If exists primary button will render
-	 */
-	onPrimaryButton?: (e?: Event) => void;
+	headerEllipsis?: boolean;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ModalProps;
+type ISharedExternalProps = ModalProps & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -74,7 +70,7 @@ interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props

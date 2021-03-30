@@ -2,22 +2,19 @@ import { ButtonGroup } from '../index';
 import React, { FC } from 'react';
 import { SIZE, SHAPE } from 'baseui/button';
 import { MODE } from 'baseui/button-group';
-import { CustomKind } from '../types';
-export interface IPropTypes {
+import { CustomKind, ISmartCustomProps } from '../types';
+
+export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Buttons within the group
-	 */
-	children: React.ReactNode;
-	/**
-	 * Indicates that the button group is disabled
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Update the onClick implementation. Changes keyboard shortcuts and role attributes.
+	 * Updates the onClick implementation. Changes keyboard shortcuts and role attributes.
 	 */
 	mode?: MODE[keyof MODE];
 	/**
-	 * Function called when any button is clicked.
+	 * Calls a onClick event
 	 */
 	onClick?: (event: React.MouseEvent<HTMLButtonElement>, index: number) => any;
 	/**
@@ -25,45 +22,13 @@ export interface IPropTypes {
 	 */
 	selected?: number | number[];
 	/**
-	 * React key
-	 */
-	key?: number;
-	/**
-	 * Defines the shape of the button in the button group.
+	 * Defines the shape of the component
 	 */
 	shape?: SHAPE[keyof SHAPE];
 	/**
-	 * Buttons size
+	 * Defines the size of the component
 	 */
 	size?: SIZE[keyof SIZE];
-	/**
-	 * Add space to the component
-	 */
-	spacing?: any; //TODO: review spacing types
-	/**
-	 * Sets any aria- prefix attribute.
-	 */
-	'aria-*'?: string;
-	/**
-	 * Sets any data- prefix attribute.
-	 */
-	'data-*'?: string;
-	/**
-	 * Sets the id attribute of the internal input element. Allows for usage with labels.
-	 */
-	id?: string;
-	/**
-	 * 	Defines the kind (purpose) of the ButtonGroup.
-	 */
-	theme?: Exclude<keyof CustomKind, 'minimal'>;
-	/**
-	 * Sets ariaLabel attribute.
-	 */
-	ariaLabel?: string;
-	/**
-	 * Add class attribute to the component
-	 */
-	className?: string;
 }
 
 export const DocButtonGroup: FC<IPropTypes> = props => {

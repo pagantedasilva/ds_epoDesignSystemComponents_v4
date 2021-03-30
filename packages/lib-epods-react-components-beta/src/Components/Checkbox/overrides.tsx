@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStyletron } from '../../Themes';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { MIcon } from '../Icon';
@@ -12,25 +13,34 @@ import {
 	CheckboxRoot,
 } from './styles';
 
-export const overrides = (props: any, dataAria: any, dataProps: any) => {
+export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const [css, theme]: any = useStyletron();
+	const {
+		checkmarkIcon,
+		checkmarkIconActive,
+		autoFocus,
+		inputRef,
+		labelPlacement,
+		isIndeterminate,
+		children,
+		...rest
+	} = HTMLAttrs.rest;
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
 				return CheckboxRoot($theme, props);
 			},
 			props: {
-				id: props.id,
+				...getBaseCustomProps(props),
+				...HTMLAttrs.dataProps,
 				className: props.className,
 				'data-epo': 'epo-checkbox',
-				...HTMLAttrs.dataProps,
-				...getBaseCustomProps(props),
+				key: props.key,
 			},
 		},
 		Label: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxLabel($theme, $disabled);
+				return CheckboxLabel($theme, $disabled, props);
 			},
 		},
 		Checkmark: {
@@ -78,9 +88,11 @@ export const overrides = (props: any, dataAria: any, dataProps: any) => {
 				return CheckboxInput($theme);
 			},
 			props: {
-				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
+				...HTMLAttrs.ariaProps,
+				...rest,
 				tabIndex: props.tabIndex || 0,
+				name: props.name,
 			},
 		},
 	};

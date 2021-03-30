@@ -1,4 +1,4 @@
-import { borderRadius, borderStyle, borderWidth, marginSize, paddingSize } from "../../Utilities/utils/Theming";
+import { borderRadius, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	if (kind === 'positive') {
@@ -42,11 +42,13 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
-		...marginSize("0", "0", "0", "0"),
-		...paddingSize($theme.feedback.feedbackBodyPaddingTopBottom,
+		...marginSize('0', '0', '0', '0'),
+		...paddingSize(
+			$theme.feedback.feedbackBodyPaddingTopBottom,
 			$theme.feedback.feedbackBodyPaddingRightLeft,
 			$theme.feedback.feedbackBodyPaddingTopBottom,
-			$theme.feedback.feedbackBodyPaddingRightLeft),
+			$theme.feedback.feedbackBodyPaddingRightLeft,
+		),
 		...snackbarColor(kind, $theme),
 	};
 };
@@ -103,9 +105,10 @@ export const snackbarCloseStyle = {
 	width: '24px',
 	height: '24px',
 	marginLeft: 'var(--epods--feedback-icons-margin)', */
-	cursor: 'pointer'
+	cursor: 'pointer',
 };
 
 export const feedbackCloseStyle = {
+	marginLeft: 'var(--epods--feedback-icons-margin)',
 	cursor: 'pointer',
 };

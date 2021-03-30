@@ -122,7 +122,7 @@ type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 export interface ISmartOwnProps {}
 
 // State to be defined and used only inside smart component
-// (i.e: to calculate other internal states and/or dummy props)
+// (i.e., to calculate other internal states and/or dummy props)
 export interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props

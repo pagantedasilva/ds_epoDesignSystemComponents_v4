@@ -2,7 +2,6 @@ import { DrawerProps } from 'baseui/drawer';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -10,19 +9,19 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  */
 export interface ISharedOwnProps {
 	/**
-	 * Fixed title on top.
+	 * Title on the top
 	 */
 	maintitle?: ReactNode;
 	/**
-	 * Fixed subtitle on top.
+	 * Subtitle on the top
 	 */
 	subtitle?: ReactNode;
 	/**
-	 * Top offset for the content and close button.
+	 * Adds a margin on the top, for the content and the close button
 	 */
 	offset?: string;
 	/**
-	 * z-index CSS attribute for the drawer container.
+	 * Sets the z-index attribute
 	 */
 	zIndex?: number;
 }
@@ -44,7 +43,7 @@ interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props

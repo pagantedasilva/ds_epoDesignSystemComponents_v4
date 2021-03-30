@@ -1,113 +1,60 @@
 import { Button } from '../index';
 import React, { FC, ReactNode } from 'react';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 *
-	 */
-	theme?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
-	/**
-	 *
-	 */
-	ariaLabel?: string;
-	/**
-	 * Sets any aria- prefix attribute.
-	 */
-	'aria-*'?: string;
-	/**
-	 * Sets any data- prefix attribute.
-	 */
-	'data-*'?: string;
-	/**
-	 * Sets the id attribute of the internal input element. Allows for usage with labels.
-	 */
-	id?: string;
-	/**
-	 *
-	 */
-	name?: string;
-	/**
-	 * Defines if the select is in a loading (async) state.
+	 * Defines if the select is in a loading (async) state
 	 */
 	isLoading?: boolean;
 	/**
-	 * Called the onBlur event triggers.
+	 * Calls an onBlur event
 	 */
 	onBlur?: (event: Event) => any;
 	/**
-	 * Called the onFocus event triggers.
+	 * Calls an onFocus event
 	 */
 	onFocus?: (event: Event) => React.FocusEventHandler<HTMLElement>;
 	/**
-	 *
+	 * Calls an onClick event
 	 */
 	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => any;
 	/**
-	 *
+	 * Renders component in selected state
 	 */
 	isSelected?: boolean;
 	/**
-	 *
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 *
-	 */
-	text?: string;
-	/**
-	 *
-	 */
-	iconBefore?: string;
-	/**
-	 *
-	 */
-	iconAfter?: string;
-	/**
-	 *
+	 * Sets the href attribute
 	 */
 	href?: string;
 	/**
-	 *
+	 * Sets the target attribute
 	 */
 	target?: string;
 	/**
-	 *
+	 * Content of the button
 	 */
 	children?: ReactNode;
 	/**
-	 *
+	 * Defines the size of the component
 	 */
 	size?: 'compact' | 'default' | 'large';
 	/**
-	 *
-	 */
-	shape?: 'default' | 'pill' | 'round' | 'square' | 'last' | 'first';
-	/**
-	 *
+	 * Defines the type of the component
 	 */
 	type?: 'submit' | 'reset' | 'button';
 	/**
-	 *
+	 * A component rendered at the start of the button
 	 */
-	role?: string;
-	/**
-	 * Add class attribute to the component
-	 */
-	className?: string;
-	/**
-	 * 
-	 */
-	tabIndex?: string;
 	startEnhancer?: ReactNode;
+	/**
+	 * A component rendered at the end of the button
+	 */
 	endEnhancer?: ReactNode;
-	autoFocus?: boolean;
-	form?: string;
-	formAction?: string;
-	formEncType?: string;
-	formMethod?: string;
-	formNoValidate?: boolean;
-	formTarget?: string;
-	value?: string | ReadonlyArray<string> | number;
 }
 
 export const DocButton: FC<IPropTypes> = props => {

@@ -17,8 +17,8 @@ export const View = (props: IDummyProps) => {
 			{React.Children.map(children, (item, index) => {
 				if (!props.shape || props.shape === 'default') {
 					if (index === 0) {
-						return React.cloneElement(item, {
-							...children.props,
+						return React.cloneElement(item as any, {
+							...children?.props,
 							theme: props.theme,
 							tabIndex: 0,
 							className: css(firstButtonStyles),

@@ -27,6 +27,7 @@ export default {
 		onMouseEnter: { table: { category: 'Events' } },
 		onMouseLeave: { table: { category: 'Events' } },
 		...getStorybookBaseTableConfig,
+		id: { table: { category: 'Input item properties' } },
 		...getStorybookFormTableConfig,
 		required: { table: { category: 'BaseWeb input attributes' } },
 		title: { table: { category: 'BaseWeb input attributes' } },
@@ -76,28 +77,18 @@ export const VerticalLayout = (args: IPropTypes) => {
 				<FormControl label="Default:">
 					<>
 						<div style={{ width: '300px' }}>
-							<Checkbox
-								{...args}
-								aria-label="Checkbox label"
-								description={args.description || 'Short Description'}
-							>
+							<Checkbox {...args} aria-label="Checkbox label">
 								{args.children || 'Long label. Very long label. Very very long label.'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '300px' }}>
-							<Checkbox
-								{...args}
-								aria-label="Checkbox label"
-								description={
-									args.description || 'Medium description. Medium description. Medium description'
-								}
-								checked
-							>
+							<Checkbox {...args} aria-label="Checkbox label" className="mt-xs" checked>
 								{args.children || 'Medium label. Medium label.'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '300px' }}>
 							<Checkbox
+								className="mt-xs"
 								{...args}
 								aria-label="Checkbox label"
 								description={

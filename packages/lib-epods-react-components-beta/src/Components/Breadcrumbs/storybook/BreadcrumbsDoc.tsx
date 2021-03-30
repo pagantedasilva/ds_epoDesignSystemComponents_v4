@@ -4,19 +4,11 @@ import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Items to be displayed.
-	 */
-	items?: any[];
-	/**
-	 * Items to be displayed.
+	 * Links to be displayed
 	 */
 	children?: ReactNode;
 	/**
-	 * Show collapsed on render.
-	 */
-	collapse?: boolean;
-	/**
-	 * Add a chevron after last item
+	 * Adds a chevron after the last element
 	 */
 	showTrailingSeparator?: boolean;
 }

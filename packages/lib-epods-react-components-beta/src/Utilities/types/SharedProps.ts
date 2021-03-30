@@ -7,12 +7,12 @@
 // aria-attr will be placed manually depending the component has an input override
 export const getBaseCustomProps = (props: any) => {
 	return {
-		key: props.RootKey,
-		ref: props.RootRef,
-		title: props.RootTitle,
-		role: props.RootRole,
-		tabIndex: props.RootTabIndex,
-		...props.RootProps,
+		//key: props['root-key'],
+		ref: props['root-ref'],
+		//title: props['root-title'],
+		role: props['root-role'],
+		tabIndex: props['root-tabindex'],
+		...props['root-props'],
 	};
 };
 
@@ -20,86 +20,76 @@ export const getFormCustomProps = (props: any) => {
 	return {
 		name: props.name,
 		tabIndex: props.tabIndex || 0,
-		...props.InputProps,
+		...props['input-props'],
 	};
 };
 
 // id will be placed manually depending the component has an input override
 // aria-attr will be placed manually depending the component has an input override
 export const getStorybookBaseTableConfig = {
-	className: { table: { category: 'Root item properties' } },
-	RootKey: { table: { category: 'Root item properties' } },
-	RootRef: { table: { category: 'Root item properties' } },
-	RootRole: { table: { category: 'Root item properties' } },
-	RootTitle: { table: { category: 'Root item properties' } },
-	RootTabIndex: { table: { category: 'Root item properties' } },
-	'data-attr': { table: { category: 'Root item properties' } },
-	RootProps: { table: { category: 'Root item properties' } },
+	className: { table: { disable: true } },
+	//'root-key': { table: { category: 'Root item properties' } },
+	'root-ref': { table: { category: 'Root item properties' } },
+	'root-role': { table: { category: 'Root item properties' } },
+	//'root-title': { table: { category: 'Root item properties' } },
+	'root-tabindex': { table: { category: 'Root item properties' } },
+	'root-props': { table: { category: 'Root item properties' } },
 };
 
 export const getStorybookFormTableConfig = {
-	name: { table: { category: 'Input item properties' } },
+	name: { table: { disable: true } },
 	tabIndex: { table: { category: 'Input item properties' } },
-	InputProps: { table: { category: 'Input item properties' } },
-	'aria-attr': { table: { category: 'Input item properties' } },
+	'input-props': { table: { category: 'Input item properties' } },
 };
 
 export interface BaseCustomProps {
 	/**
-	 * Sets the id attribute to the root or input element (if exists) of the component.
+	 * Sets the id attribute to the root or the main interactive element (if it exists)
 	 */
 	id?: string;
 	/**
-	 * Sets data attributes to the root element of the component.
+	 * Sets the key property to the root element of the component
 	 */
-	'data-attr'?: string;
+	//'root-key'?: React.Key | number;
 	/**
-	 * Sets aria attributes to the root or input element (if exists) of the component.
+	 * A reference to access the root element of the component
 	 */
-	'aria-attr'?: string;
+	'root-ref'?: any;
 	/**
-	 * Sets the key attribute to the root element of the component.
+	 * Sets the title attribute to the root element of the component
 	 */
-	RootKey?: React.Key | number;
+	//'root-title'?: string;
 	/**
-	 * Sets the ref attribute to the root element of the component.
-	 */
-	RootRef?: any;
-	/**
-	 * Sets the title attribute to the root element of the component.
-	 */
-	RootTitle?: string;
-	/**
-	 * Sets the class attribute to the root element of the component.
+	 * Sets the class property to the root element of the component
 	 */
 	className?: string;
 	/**
-	 * Sets the role attribute to the root element of the component.
+	 * Sets the role attribute to the root element of the component
 	 */
-	RootRole?: string;
+	'root-role'?: string;
 	/**
-	 * Sets the ref attribute to the root element of the component.
+	 * Sets the ref attribute to the root element of the component
 	 */
-	RootTabIndex?: any; // there are some incomaptibilities number | string
+	'root-tabindex'?: any; // there are some incomaptibilities number | string
 	/**
-	 * Add custom properties like: form, formAction, crossOrigin, alt, data-attributes...
+	 * Object for adding properties
 	 */
-	RootProps?: object;
+	'root-props'?: object;
 }
 
 export interface BaseCustomFormProps extends BaseCustomProps {
 	/**
-	 * Sets the name attribute to the input element of the component.
+	 * Sets the name attribute
 	 */
 	name?: string;
 	/**
-	 * Sets the ref attribute to the input element of the component.
+	 * Sets the tabindex attribute
 	 */
 	tabIndex?: any; // there are some incomaptibilities number | string
 	/**
-	 * Add custom properties like: form, formAction, crossOrigin, alt, data-attributes...
+	 * Object for adding properties into the input element
 	 */
-	InputProps?: object;
+	'input-props'?: object;
 }
 
 export interface IOpenInterface {

@@ -1,6 +1,6 @@
-import { KIND } from "./";
-import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from "../../Utilities/utils/Theming";
-import { ISmartProps } from "./types";
+import { KIND } from './';
+import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
+import { ISmartProps } from './types';
 
 export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: any) => {
 	if (kind === 'positive') {
@@ -47,14 +47,17 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		...borderStyle('solid'),
 		...borderRadius('var(--epods--space-inset-xs)'),
 		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
-		...paddingSize($theme.notification.notificationBodyPaddingTopBottom,
+		...paddingSize(
+			$theme.notification.notificationBodyPaddingTopBottom,
 			$theme.notification.notificationBodyPaddingRight,
 			$theme.notification.notificationBodyPaddingTopBottom,
-			$theme.notification.notificationBodyPaddingLeft),
+			$theme.notification.notificationBodyPaddingLeft,
+		),
 		...notificationColor(kind, $theme),
-		["@media screen and (min-width: 1921px)"]: { // TODO: not working $theme.mediaQuery.large
+		['@media screen and (min-width: 1921px)']: {
+			// TODO: not working $theme.mediaQuery.large
 			maxWidth: '400px',
-		}
+		},
 	};
 };
 
@@ -65,11 +68,11 @@ export const notificationTextStyle = {
 export const notificationActionStyle = {
 	marginTop: 'var(--epods--notification-action-margin-top)',
 	display: 'flex',
-	alignItems: 'center'
+	alignItems: 'center',
 };
 
 export const notificationExternalLinkStyle = {
-	marginRight: 'var(--epods--notification-action-margin-between)',
+	marginRight: 'var(--epods--notification-action-margin-between) !important',
 };
 
 export const notificationCloseStyle = {

@@ -16,6 +16,24 @@ Install following plugins in your VS Code:
 
 [EditorConfig](https://marketplace.visualstudio.com/items?itemName=EditorConfig.EditorConfig)
 
+## MacOS
+
+### Install the app
+
+* Disconnect the VPN
+* Run _npm run install-all_
+
+### Start the app
+
+Initial step:
+
+* Run _npm run lib-css:build-prod_
+* Run _npm run lib-css-fonts:build-prod_
+  
+Development: 
+
+* Run _npm run lib-react-ui:storybook_
+
 ## Available Scripts
 
 In the project directory, you can run:

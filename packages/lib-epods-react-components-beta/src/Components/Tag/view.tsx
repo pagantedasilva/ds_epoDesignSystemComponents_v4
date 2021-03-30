@@ -1,33 +1,54 @@
 import React from 'react';
-import { BaseProvider } from 'baseui';
 import { Tag } from 'baseui/tag';
 import { IDummyProps } from './types';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { overrides } from './overrides';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { useStyletron } from '../../Themes';
 
-type EpoType = Omit<IDummyProps, 'color'> & withPermissionsProps;
+export const View = (props: IDummyProps) => {
+	//need css var to use the theme properly
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	const [css, theme]: any = useStyletron();
 
-export const View = (props: EpoType) => {
-	const { allowed, displayMode, kind = 'neutral', ...rest } = props;
-
-	const TagComponent = () => {
-		return (
-			<Tag
-				{...rest}
-				variant={props.variant}
-				onActionClick={allowed === false ? undefined : props.onActionClick}
-				onClick={allowed === false ? undefined : props.onClick}
-				disabled={allowed === false || props.disabled === true}
-				closeable={props.displayMode === 1 && allowed === false ? false : props.closeable}
-				kind={kind}
-				title={props.title}
-				overrides={overrides(props)}
-			>
-				{props.children}
-			</Tag>
-		);
+	const { variant = 'solid', ...rest } = props;
+	const dataEpoAttr = 'epo-tag';
+	const HTMLAttrs = getHTMLAttributes(props);
+	const defaultColors = {
+		customColor:
+			props.variant === 'outlined'
+				? props.customColor || theme.tag.tagOutlinedBaseColor
+				: props.customColor || theme.tag.tagBaseColor,
+		textColor: props.textColor || theme.tag.tagTextDefaultColor,
+		actionIconColor: props.actionIconColor || props.textColor || theme.tag.tagIconDefaultColor,
+		actionHoverColor:
+			props.variant === 'outlined'
+				? props.actionHoverColor || theme.tag.tagOutlinedHoverDefaultColor
+				: props.actionHoverColor || theme.tag.tagActionHoverDefaultColor,
+		actionActiveColor:
+			props.variant === 'outlined'
+				? props.actionActiveColor || theme.tag.tagOutlinedActionActiveDefaultColor
+				: props.actionActiveColor || theme.tag.tagActionActiveDefaultColor,
 	};
-
-	return <TagComponent />;
+	return (
+		<Tag
+			variant={variant}
+			kind="neutral"
+			title={props.title}
+			overrides={
+				overrides(
+					{
+						...props,
+						...defaultColors,
+					},
+					HTMLAttrs.dataProps,
+					HTMLAttrs.ariaProps,
+					dataEpoAttr,
+					theme,
+				) as any
+			}
+			{...rest}
+		>
+			{props.children}
+		</Tag>
+	);
 };

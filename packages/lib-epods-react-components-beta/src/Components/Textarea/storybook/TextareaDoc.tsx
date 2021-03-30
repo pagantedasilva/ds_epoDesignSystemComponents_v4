@@ -1,7 +1,8 @@
 import React, { FC, ReactNode } from 'react';
 import { Textarea } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes<T> {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Sets the aria-label attribute.
 	 */
@@ -15,215 +16,86 @@ export interface IPropTypes<T> {
 	 */
 	'aria-labelledby'?: string;
 	/**
-	 * Perissions
-	 */
-	allowed?: boolean;
-	/**
-	 * Perissions
-	 */
-	displayMode?: 0 | 1;
-	/**
-	 * Perissions
-	 */
-	denied?: any;
-	/**
-	 * Defines if the control is in error state.
+	 * Renders component in error state
 	 */
 	error?: boolean;
 	/**
-	 * Defines if the control is in positive state.
+	 * Renders component in positive state
 	 */
 	positive?: boolean;
 	/**
-	 * Sets the placeholder.
+	 * Placeholder for the textarea
 	 */
 	placeholder?: string;
 	/**
 	 * Defines the size (scale) of dropdown menu items. See the Menu component API.
 	 */
-	size?: "mini" | "default" | "compact" | "large" | undefined; // SIZE[keyof SIZE];
+	//size?: 'mini' | 'default' | 'compact' | 'large' | undefined; // SIZE[keyof SIZE];
 	/**
-	 * Defines if select element is focused on the first mount.
+	 * Sets the focus in the element on first mount
 	 */
 	autoFocus?: boolean;
 	/**
-	 * If true, adds a clear value icon button to the end of the input container.
+	 * If true, adds a clear textarea icon button
 	 */
 	clearable?: boolean;
 	/**
-	 * Renders component in disabled state.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Id attribute value to be added to the input element and as a label's for attribute value.
+	 * Renders component in readonly state.
 	 */
-	id?: string;
+	readonly?: boolean;
 	/**
-	 * A regex that is used to validate the value of the input on form submission.
+	 * A regex that is used to validate the value of the input on form submission
 	 */
 	pattern?: string;
 	/**
-	 * A ref to access an input element.
+	 * A reference to access an input element
 	 */
-	inputRef?: React.Ref<T>;
+	inputRef?: React.Ref<HTMLTextAreaElement>;
 	/**
-	 * Name attribute.
+	 * Sets the name attribute
 	 */
 	name?: string;
 	/**
-	 * Called the onBlur event triggers.
+	 * Calls an onBlur event
 	 */
-	onBlur?: React.FocusEventHandler<T>;
+	onBlur?: React.FocusEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called when input value is changed.
+	 * Calls an onChange event
 	 */
-	onChange?: React.FormEventHandler<T>;
+	onChange?: React.FormEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called the onKeyDown event triggers.
+	 * Calls an onKeyDown event
 	 */
-	onKeyDown?: React.KeyboardEventHandler<T>;
+	onKeyDown?: React.KeyboardEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called the onKeyPress event triggers.
+	 * Calls an onKeyPress event
 	 */
-	onKeyPress?: React.KeyboardEventHandler<T>;
+	onKeyPress?: React.KeyboardEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called the onKeyUp event triggers.
+	 * Calls an onKeyUp event
 	 */
-	onKeyUp?: React.KeyboardEventHandler<T>;
+	onKeyUp?: React.KeyboardEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Called the onFocus event triggers.
+	 * Calls an onFocus event
 	 */
-	onFocus?: React.FocusEventHandler<T>;
+	onFocus?: React.FocusEventHandler<HTMLTextAreaElement>;
 	/**
-	 * Renders component in required state.
+	 * Renders component in required state
 	 */
 	required?: boolean;
 	/**
-	 * Input value attribute.
+	 * The value of the textarea
 	 */
 	value?: string | number;
-	/**
-	 * Add space to the component
-	 */
-	spacing?:
-		| 'm-0'
-		| 'm-xs'
-		| 'm-s'
-		| 'm-m'
-		| 'm-l'
-		| 'm-xl'
-		| 'm-auto'
-		| 'mx-0'
-		| 'mx-xs'
-		| 'mx-s'
-		| 'mx-m'
-		| 'mx-l'
-		| 'mx-xl'
-		| 'mx-auto'
-		| 'my-0'
-		| 'my-xs'
-		| 'my-s'
-		| 'my-m'
-		| 'my-l'
-		| 'my-xl'
-		| 'my-auto'
-		| 'mt-0'
-		| 'mt-xs'
-		| 'mt-s'
-		| 'mt-m'
-		| 'mt-l'
-		| 'mt-xl'
-		| 'mt-auto'
-		| 'mr-0'
-		| 'mr-xs'
-		| 'mr-s'
-		| 'mr-m'
-		| 'mr-l'
-		| 'mr-xl'
-		| 'mr-auto'
-		| 'mb-0'
-		| 'mb-xs'
-		| 'mb-s'
-		| 'mb-m'
-		| 'mb-l'
-		| 'mb-xl'
-		| 'mb-auto'
-		| 'ml-0'
-		| 'ml-xs'
-		| 'ml-s'
-		| 'ml-m'
-		| 'ml-l'
-		| 'ml-xl'
-		| 'ml-auto'
-		| 'm-n-xs'
-		| 'm-n-s'
-		| 'm-n-m'
-		| 'm-n-l'
-		| 'm-n-xl'
-		| 'mx-n-xs'
-		| 'mx-n-s'
-		| 'mx-n-m'
-		| 'mx-n-l'
-		| 'mx-n-xl'
-		| 'my-n-xs'
-		| 'my-n-s'
-		| 'my-n-m'
-		| 'my-n-l'
-		| 'my-n-xl'
-		| 'mt-n-xs'
-		| 'mt-n-s'
-		| 'mt-n-m'
-		| 'mt-n-l'
-		| 'mt-n-xl'
-		| 'mr-n-xs'
-		| 'mr-n-s'
-		| 'mr-n-m'
-		| 'mr-n-l'
-		| 'mr-n-xl'
-		| 'mb-n-xs'
-		| 'mb-n-s'
-		| 'mb-n-m'
-		| 'mb-n-l'
-		| 'mb-n-xl'
-		| 'ml-n-xs'
-		| 'ml-n-s'
-		| 'ml-n-m'
-		| 'ml-n-l'
-		| 'ml-n-xl';
-	/**
-	 * A11y properties :: ...
-	 */
-	// 'aria-errormessage'?: string;
-	/**
-	 *
-	 */
-	// type?: string;
-	/**
-	 * Defines styles for inputs that are grouped with other controls.
-	 */
-	// adjoined?: ADJOINED[keyof ADJOINED];
-	/**
-	 *
-	 */
-	// rows?: number;
-	/**
-	 *
-	 */
-	// min?: number;
-	/**
-	 *
-	 */
-	// max?: number;
-	/**
-	 *
-	 */
-	// inputMode?: string;
+	//clearOnEscape?: boolean;
 }
 
-export const DocTextarea: FC<IPropTypes<any>> = (props) => {
-    return (
-        <Textarea {...props}/>
-    )
-}
+export const DocTextarea: FC<IPropTypes> = props => {
+	return <Textarea {...props} />;
+};
 
 export default React.memo(Textarea);

@@ -1,45 +1,12 @@
-import React from 'react';
-import { LinkLabel, iconStyles, iconBeforeStyles, iconAfterStyles } from './styles';
-import { StyledLink } from 'baseui/link';
-import { useStyletron } from 'baseui';
+import { linkStyles } from './styles';
 import { IDummyProps } from './types';
-import { MIcon } from '../Icon';
+import { styled } from '../../Themes';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { StyleObject } from 'styletron-react';
 
-// TODO: 
-/* props.navLink ? (
-	// TODO: recover conditional router, check dependencies, do we want add react-router as a peer-dependency for the developers?
-	// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
-*/
+export function itemStyles({ $theme }: IDummyProps & { $theme: typeof Theme }): StyleObject {
+	// TODO: first "false" arg should be isDisabled
+	return linkStyles(false, $theme) as StyleObject;
+}
 
-export const View = (props: IDummyProps) => {
-	const { collapsed, htmlFor, iconAfter, iconBefore, ...rest } = props;
-	const [css, theme]: any = useStyletron();
-
-	return (
-		<StyledLink
-			style={{ textDecoration: 'none' }}
-			key={props.key || 1}
-			href={props.url}
-			tabIndex={props.tabIndex || 0}
-			title={props.title || props.label || ''}
-			data-epo='epo-link'
-			{...rest}
-		>
-			<LinkLabel collapsed={collapsed} disabled={props.disabled} isSidebar={(htmlFor === 'sideBar')}>
-				{props.iconBefore && (
-					<MIcon icon={props.iconBefore} 
-						className={css({...iconBeforeStyles(props), ...iconStyles(props)})} />
-				)}
-				<span>
-					{props.label ? props.label : props.children}
-				</span>
-				{props.iconAfter && (
-					<MIcon icon={props.iconAfter} 
-						className={css({...iconAfterStyles(props), ...iconStyles(props)})} />
-				)}
-			</LinkLabel>
-		</StyledLink>
-	);
-};
-
-
+export const StyledLinkAsButton = styled<IDummyProps, 'button', typeof Theme>('button', itemStyles);

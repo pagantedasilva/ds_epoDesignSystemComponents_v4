@@ -1,6 +1,6 @@
 import React from 'react';
 import ChildrenUtils from 'react-children-utilities';
-import { Button as ButtonWC } from 'baseui/button';
+import { Button } from 'baseui/button';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
@@ -15,15 +15,15 @@ export const View = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	const ariaChecked = props.isSelected
-		? props.role === 'radio' || props.role === 'checkbox'
+		? props.mode === 'radio' || props.mode === 'checkbox'
 			? { 'aria-checked': 'true' }
 			: {}
-		: props.role === 'radio' || props.role === 'checkbox'
+		: props.mode === 'radio' || props.mode === 'checkbox'
 		? { 'aria-checked': 'false' }
 		: {};
 
 	return (
-		<ButtonWC
+		<Button
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
@@ -44,6 +44,6 @@ export const View = (props: IDummyProps) => {
 			}
 		>
 			{props.children} {props.text}
-		</ButtonWC>
+		</Button>
 	);
 };

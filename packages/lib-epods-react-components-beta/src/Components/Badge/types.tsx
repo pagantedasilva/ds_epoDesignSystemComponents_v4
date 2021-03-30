@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface IBadgeColors {
@@ -8,6 +8,12 @@ export interface IBadgeColors {
 }
 
 export interface IBadgeProps extends BaseCustomProps {
+	/**
+	 * Defines the variant of the component
+	 */
 	theme?: keyof IBadgeColors;
+	/**
+	 * Content of the badge
+	 */
 	children?: ReactNode;
 }

@@ -30,7 +30,7 @@
 		"build-prod": "rollup --config config-files/prod/rollup.config.js",
 		"test": "",
 		"test:watch": "npm run test -- --watchAll",
-		"lint": "eslint ./** --color --quiet --fix --no-error-on-unmatched-pattern",
+		"lint": "eslint ./** --color --quiet --fix",
 		"prepublishOnly": "npm run build-prod",
 		"test-demo": "npm run build-prod && cp -r ./lib ../demo-react-ui-components/node_modules/@epo/react-ui-components",
 		"copy-wc": "npm run build-prod && cp -r ./lib ../lib-react-wc-components/node_modules/@epo/react-ui-components",
@@ -50,12 +50,12 @@
 	},
 	"devDependencies": {},
 	"peerDependencies": {
-		"react": "^16.13.1",
-		"react-dom": "^16.13.1"
+		"react": "16.13.1",
+		"react-dom": "16.13.1"
 	},
 	"dependencies": {
-		"react-children-utilities": "^2.0.13",
-		"react-router-dom": "^5.1.2"
+		"react-children-utilities": "2.0.13",
+		"react-router-dom": "5.1.2"
 	},
 	"gitHead": "333b6cad0f8e16c9a0c1f85cab9163ed51edec13"
 }

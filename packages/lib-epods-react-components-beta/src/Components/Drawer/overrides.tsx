@@ -5,32 +5,30 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { StatefulTooltip } from '../Tooltip';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 function CustomClose(props: React.ComponentProps<typeof StyledClose>) {
 	const mountNode = React.useRef<HTMLDivElement | null>(null);
 	const [css] = useStyletron();
 	return (
-		<div
-			ref={mountNode}
-			className={css({ position: 'relative' })}
-		>
+		<div ref={mountNode} className={css({ position: 'relative' })}>
 			<StatefulTooltip
-				content='Close'
+				content="Close"
 				// @ts-ignore
 				mountNode={mountNode.current}
-				position='bottomRight'
+				position="bottomRight"
 			>
-				<StyledClose {...props}/>
+				<StyledClose {...props} />
 			</StatefulTooltip>
 		</div>
-	)
+	);
 }
 
-export const overrides = (props: ISmartProps) => {
+export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Close: {
-			component: CustomClose
+			component: CustomClose,
 		},
 		DrawerBody: {
 			style: ({ $theme }: any) => {

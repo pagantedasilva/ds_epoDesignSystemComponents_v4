@@ -1,19 +1,14 @@
 import React from 'react';
-import {
-	ISmartProps,
-	SIZE as ISize,
-	SIZE_WIDTHS as ISizeWidths,
-	ROLE as IRole,
-	CLOSE_SOURCE as IColseSource,
-} from './types';
+import { ISmartProps, KIND as _KIND, SIZE as _SIZE, ROLE as _ROLE, CLOSE_SOURCE as _CLOSE_SOURCE } from './types';
 import { View } from './view';
-
+export type KIND = _KIND;
+export type SIZE = _SIZE;
+export type ROLE = _ROLE;
+export type CLOSE_SOURCE = _CLOSE_SOURCE;
 export type DialogProps = ISmartProps;
-export type SIZE = ISize;
-export type SIZE_WIDTHS = ISizeWidths;
-export type ROLE = IRole;
-export type CLOSE_SOURCE = IColseSource;
 
 export const Dialog = (props: ISmartProps) => {
 	return <View {...props} />;
 };
+
+export { DialogFooter } from './view';

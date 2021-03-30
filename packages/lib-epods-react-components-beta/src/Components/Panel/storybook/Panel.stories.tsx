@@ -14,18 +14,21 @@ export default {
 	argTypes: {
 		title: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
-		action: { table: { category: 'Content' } },
-		onAction: { table: { category: 'Content' } },
+		//action: { table: { category: 'Content' } },
+		//onAction: { table: { category: 'Content' } },
 		onChange: { table: { category: 'Events' } },
 		onClick: { table: { category: 'Events' } },
 		onKeyDown: { table: { category: 'Events' } },
 		disabled: { table: { category: 'Control' } },
 		expanded: { table: { category: 'Control' } },
-		renderPanelContent: { table: { category: 'Control' } },
-		renderAll: { table: { category: 'Control' } },
+		withoutContainer: { table: { category: 'Control' } },
+		renderPanelContent: { table: { disable: true } },
+		renderAll: { table: { disable: true } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
-		...getStorybookFormTableConfig,
+		//...getStorybookFormTableConfig,
+		tabIndex: { table: { category: 'Header item properties' } },
+		'header-props': { table: { category: 'Header item properties' } },
 	},
 	decorators: [
 		Story => (
@@ -54,13 +57,6 @@ export const Info = ({ title = 'Panel header', ...args }: IPropTypes) => (
 );
 
 export const ActionButton = ({ ...args }: IPropTypes) => (
-	<Panel {...args} title={'Panel header '} onAction={() => true} actionLabel="Action">
-		Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero scelerisque,
-		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
-	</Panel>
-);
-
-export const CustomActionButton = ({ ...args }: IPropTypes) => (
 	<Panel {...args} title={'Panel header '}>
 		Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero scelerisque,
 		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
@@ -91,6 +87,11 @@ export const Variants = (args: IPropTypes) => {
 						<Button
 							theme="secondary"
 							onClick={(e: any) => {
+								alert('button clicked');
+								e.stopPropagation();
+							}}
+							onKeyPress={(e: any) => {
+								alert('button pressed');
 								e.stopPropagation();
 							}}
 						>
@@ -106,7 +107,7 @@ export const Variants = (args: IPropTypes) => {
 	);
 };
 
-export const WithDSComponent = ({ ...args }: IPropTypes) => {
+const WithDSComponent = ({ ...args }: IPropTypes) => {
 	const [checkA, setCheckA] = useState(false);
 	const [checkB, setCheckB] = useState(true);
 	return (

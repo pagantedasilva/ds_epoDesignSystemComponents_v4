@@ -53,11 +53,11 @@ export interface ISharedOwnProps {
 	 */
 	content?: React.ReactNode;
 	/**
-	 * Icon as decorator at startup. 
+	 * Icon as decorator at startup.
 	 */
 	iconBefore?: string;
 	/**
-	 * Icon as a decorator at the end. 
+	 * Icon as a decorator at the end.
 	 */
 	iconAfter?: string;
 	/**
@@ -84,7 +84,7 @@ export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-// State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
