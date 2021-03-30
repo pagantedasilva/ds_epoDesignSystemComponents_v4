@@ -1,4 +1,3 @@
-import { themes } from '@storybook/theming';
 import { styled, StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';

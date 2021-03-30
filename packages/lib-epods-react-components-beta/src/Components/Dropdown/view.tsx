@@ -18,7 +18,7 @@ export const View = (props: IDummyProps) => {
 	const [css, theme] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
 
-	const elementBefore = (props: any, option: any, item: any, css: any) => {
+	const elementBefore = (props: any, option: any, item: any) => {
 		if (props.itemBefore) {
 			if (props.preset == 'multi') {
 				return item == 'selected'
@@ -32,9 +32,9 @@ export const View = (props: IDummyProps) => {
 	const getLabel = ({ option }: any) => {
 		const itemBefore =
 			props.value && props.value.find((element: any) => element.id == option.id) ? (
-				<span>{elementBefore(props, option, 'selected', css)}</span>
+				<span>{elementBefore(props, option, 'selected')}</span>
 			) : (
-				<span>{elementBefore(props, option, 'default', css)}</span>
+				<span>{elementBefore(props, option, 'default')}</span>
 			);
 
 		return (

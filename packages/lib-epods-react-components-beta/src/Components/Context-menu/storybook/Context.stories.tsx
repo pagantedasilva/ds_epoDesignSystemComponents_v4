@@ -1,7 +1,9 @@
-import React from 'react';
+import React, { useState, useState } from 'react';
 
 import '@epo/css-framework-alpha/lib/index.min.css';
-import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu } from '../';
+import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu, Label } from '../';
+import { RadioGroup } from '../../Radio-group';
+import { Slider } from '../../Slider';
 
 export default {
 	title: 'Overlays/ContextMenu',
@@ -73,21 +75,22 @@ export function nested() {
 
 			<ContextMenu id="same_unique_identifier">
 				<MenuItem onClick={handleClick} data={{ item: 'item 1' }}>
-					Menu Item 1
+					<Label icon="attachment">Attachment</Label>
 				</MenuItem>
-				<MenuItem icon="warning" onClick={handleClick} data={{ item: 'item 2' }}>
-					Menu Item 2 Menu Item 2 Menu Item 2 Menu Item 2
+				<MenuItem onClick={handleClick} data={{ item: 'item 2' }}>
+					<Label icon="delete">Delete (delete delete delete delete delete delete delete)</Label>
 				</MenuItem>
-				<SubMenu title="A SubMenu A SubMenu A SubMenu A SubMenu A SubMenus">
+				<MenuItem divider />
+				<SubMenu title={<Label icon="cloud_queue">Cloud (cloud cloud cloud cloud cloud cloud cloud)</Label>}>
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
-						SubItem 1 SubItem 1 SubItem 1 SubItem 1 SubItem 1
+						<Label icon="room">Room</Label>
 					</MenuItem>
 					<SubMenu title="Another SubMenu">
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
-							SubSubItem 1
+							<Label icon="label">Move file</Label>
 						</MenuItem>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 2' }}>
-							SubSubItem 2
+							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
 					<SubMenu title="Yet Another SubMenu">
@@ -98,10 +101,42 @@ export function nested() {
 							SubSubItem 4
 						</MenuItem>
 					</SubMenu>
+					<MenuItem divider />
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 2' }}>
-						SubItem 2
+						<Label icon="filter_3">SubItem 2</Label>
 					</MenuItem>
 				</SubMenu>
+			</ContextMenu>
+		</>
+	);
+}
+
+export function nestedComponents() {
+	const [value, setValue] = useState<any>(null);
+	const [valueSlider, setValueSlider] = useState([30]);
+	return (
+		<>
+			<ContextMenuTrigger id="same_unique_identifier">
+				<div className="well">Right click to see the menu</div>
+			</ContextMenuTrigger>
+
+			<ContextMenu id="same_unique_identifier">
+				<RadioGroup
+					label="Label:"
+					name="option"
+					items={[
+						{ label: 'label 001', value: '1' },
+						{ label: 'label 002', value: '2' },
+					]}
+					value={value}
+					onChange={e => setValue(e.target.value)}
+				></RadioGroup>
+				<Slider
+					min={0}
+					max={100}
+					value={valueSlider}
+					onChange={({ value }) => value && setValueSlider(value)}
+				/>
 			</ContextMenu>
 		</>
 	);

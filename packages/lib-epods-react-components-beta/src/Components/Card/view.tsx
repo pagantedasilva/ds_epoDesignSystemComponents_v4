@@ -5,7 +5,6 @@ import { Card } from 'baseui/card';
 import { styled, useStyletron } from '../../Themes';
 
 import { overrides } from './overrides';
-import { css } from '@storybook/theming';
 
 export const View = (props: IDummyProps) => {
 	return (
