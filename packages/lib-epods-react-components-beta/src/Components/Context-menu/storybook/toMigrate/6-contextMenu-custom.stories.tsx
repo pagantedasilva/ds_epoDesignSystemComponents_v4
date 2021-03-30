@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { storiesOf } from '@storybook/react';
 
-
 import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu } from '../../';
 import { Slider } from '../../../Slider';
 import { Panel } from '../../../Panel';
@@ -61,7 +60,7 @@ storiesOf('ToMigrate/Experimental/ContextMenu', module)
 	.addParameters({
 		info: { disable: false, propTables: [ContextMenu], inline: false },
 	})
-	.add('ContextMenu custom components', () => (
+	.add('ContextMenu new custom components', () => (
 		<>
 			<div style={{ width: '400px', margin: '25px', marginTop: '25px' }}>
 				<ContextMenuDemo></ContextMenuDemo>

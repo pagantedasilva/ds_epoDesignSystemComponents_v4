@@ -28,8 +28,8 @@ const ContextMenuDemo = () => {
 			<ContextMenu id="same_unique_identifier">
 				<MenuItem onClick={handleClick} data={{ item: 'item 1' }}>
 					<div style={{ display: 'flex' }}>
-						<Icon icon="warning" />
-						<span>Menu Item 1</span>
+						<Icon icon="create" />
+						<span className="itemWithIcon">Menu Item 1</span>
 					</div>
 				</MenuItem>
 				<MenuItem onClick={handleClick} data={{ item: 'item 2' }}>
