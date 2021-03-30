@@ -65,12 +65,12 @@ export const View = (props: IDummyProps) => {
 				>
 					<Separator />
 					<h4>{props.drawerTitle}</h4>
-					<SideBar
+					{/* <SideBar
 						items={props.drawerItems}
 						itemSelected={props.drawerItemSelected}
 						isExpanded={true}
 						collapseButton={false}
-					/>
+					/> */}
 					{props.drawerChildren}
 				</Drawer>
 			)}
