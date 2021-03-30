@@ -5,6 +5,7 @@
 
 	// Days out of the month (not working property finxed in newest versions of base web)
 	// Days not allowed because of the minDate/maxDate props
+	// Days included in excludedDays
 	--epods--calendar-foreground-disabled: var(--epods--color-grey-500);
 
 	// Header background and text colors

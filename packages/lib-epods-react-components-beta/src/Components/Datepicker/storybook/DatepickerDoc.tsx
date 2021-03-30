@@ -30,7 +30,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * A list of dates to disable
 	 */
-	excludeDates?: [];
+	excludeDates?: Date[];
 	/**
 	 * A filter function (Date => boolean) that is called to check the disabled state of a day. If false is returned, the day is considered to be disabled.
 	 */
