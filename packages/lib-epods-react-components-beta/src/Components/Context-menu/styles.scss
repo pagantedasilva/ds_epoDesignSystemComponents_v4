@@ -45,22 +45,18 @@
 	font-weight: 400;
 	height: 32px;
 	line-height: 24px;
-	padding-left: 7px;
-	padding-right: 7px;
+	padding-left: var(--epods--space-inset-s);
+	padding-right: var(--epods--space-inset-s);
 	text-align: inherit;
 	white-space: nowrap;
 
 	@media screen and (min-width: 1600px) {
-		padding-left: 8px;
-		padding-right: 8px;
 	}
 
 	@media screen and (min-width: 1921px) {
 		height: 38px;
 		line-height: 28px;
 		font-size: 18px;
-		padding-left: 9px;
-		padding-right: 9px;
 	}
 
 	&:not(:first-child) {

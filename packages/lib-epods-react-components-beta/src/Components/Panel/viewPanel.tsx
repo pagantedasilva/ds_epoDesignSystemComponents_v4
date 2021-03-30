@@ -13,19 +13,7 @@ export const ViewPanel = (props: IDummyProps) => {
 	const PanelElement = (props: IDummyProps, $theme: any) => {
 		return (
 			<Panel {...props} overrides={PanelOverrides(props)}>
-				<div className={css(contentStyles(props, theme))}>
-					{props.children}
-					{props.actionLabel && props.onAction && (
-						<PanelFooter>
-							<div></div>
-							<div>
-								<Button theme="primary" onClick={(e: any) => props.onAction && props.onAction(e)}>
-									{props.actionLabel}
-								</Button>
-							</div>
-						</PanelFooter>
-					)}
-				</div>
+				<div className={css(contentStyles(props, theme))}>{props.children}</div>
 			</Panel>
 		);
 	};

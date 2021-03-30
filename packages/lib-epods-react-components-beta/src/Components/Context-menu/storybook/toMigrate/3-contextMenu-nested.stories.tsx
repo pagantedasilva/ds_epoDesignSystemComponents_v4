@@ -28,12 +28,12 @@ const ContextMenuDemo = () => {
 				<MenuItem onClick={handleClick} data={{ item: 'item 1' }}>
 					Menu Item 1
 				</MenuItem>
-				<MenuItem onClick={handleClick} data={{ item: 'item 2' }}>
-					Menu Item 2
+				<MenuItem icon="warning" onClick={handleClick} data={{ item: 'item 2' }}>
+					Menu Item 2 Menu Item 2 Menu Item 2 Menu Item 2
 				</MenuItem>
-				<SubMenu title="A SubMenu">
+				<SubMenu title="A SubMenu A SubMenu A SubMenu A SubMenu A SubMenus">
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
-						SubItem 1
+						SubItem 1 SubItem 1 SubItem 1 SubItem 1 SubItem 1
 					</MenuItem>
 					<SubMenu title="Another SubMenu">
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
