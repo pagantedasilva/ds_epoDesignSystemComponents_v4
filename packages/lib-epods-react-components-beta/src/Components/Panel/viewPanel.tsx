@@ -10,20 +10,18 @@ import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 export const ViewPanel = (props: IDummyProps) => {
 	const [css, theme] = useStyletron();
 
-	const PanelElement = (props: IDummyProps, $theme: any) => {
+	if (props.withoutContainer) {
 		return (
 			<Panel {...props} overrides={PanelOverrides(props)}>
 				<div className={css(contentStyles(props, theme))}>{props.children}</div>
 			</Panel>
 		);
-	};
-
-	if (props.withoutContainer) {
-		return <PanelElement {...props} />;
 	}
 	return (
 		<PanelContainer>
-			<PanelElement {...props} />
+			<Panel {...props} overrides={PanelOverrides(props)}>
+				<div className={css(contentStyles(props, theme))}>{props.children}</div>
+			</Panel>
 		</PanelContainer>
 	);
 };

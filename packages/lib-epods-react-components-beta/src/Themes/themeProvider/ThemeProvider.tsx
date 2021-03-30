@@ -1,4 +1,4 @@
-import { createTheme, useStyletron } from 'baseui';
+import { createTheme } from 'baseui';
 import React from 'react';
 import { Icon } from '../../Components/Icon';
 import { IIconSVG } from '../../Components/Icon/types';
@@ -7,7 +7,7 @@ import * as components from './components/index';
 import { ThemeColors } from './theme-colors';
 
 export const CloseIcon = (props: IIconSVG) => {
-	return <Icon icon="close" size="24px" color={props.color} for="clean"></Icon>;
+	return <Icon icon="close" size="18px" color={props.color}></Icon>;
 };
 
 const primitives = {
@@ -33,6 +33,7 @@ const overrides = {
 		...components.Buttons,
 		...components.Input,
 		...components.Calendar,
+		...components.Datepicker,
 		...components.Tab,
 		...components.Link,
 		...components.Input,
@@ -41,6 +42,7 @@ const overrides = {
 		...components.Toggle,
 		...components.Panel,
 		...components.Breadcrumbs,
+		...components.Treeview,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -59,14 +61,14 @@ const overrides = {
 
 		border: 'var(--epods--border-color)',
 		borderAlt: '#AFAFAF',
-		borderFocus: 'var(--epods--color-focus)',
+		borderFocus: ColorPalette.focus,
 		borderError: '#D44333',
 
 		// Combobox
-		comboboxListItemFocus: ThemeColors.mono200,
+		comboboxListItemFocus: ColorPalette.focus,
 		comboboxListItemHover: ThemeColors.mono300,
 
-		shadowFocus: 'rgba(39, 110, 241, 0.32)',
+		shadowFocus: ColorPalette.focus,
 		shadowError: 'rgba(229, 73, 55, 0.32)',
 
 		// Slider/Toggle
@@ -104,7 +106,7 @@ const overrides = {
 		// Modal
 		modalCloseColor: ThemeColors.mono1000,
 		modalCloseColorHover: ThemeColors.mono800,
-		modalCloseColorFocus: ThemeColors.mono800,
+		modalCloseColorFocus: ColorPalette.focus,
 
 		// Pagination
 		paginationTriangleDown: '#545454',
@@ -172,7 +174,7 @@ const overrides = {
 		},
 		font200: {
 			fontFamily: 'var(--epods--font-secondary-semibold)', // tabs
-			fontSize: '16px',
+			fontSize: 'var(--epods--font-size-p)',
 			fontWeight: 'normal',
 			lineHeight: '22px',
 		},
@@ -439,5 +441,20 @@ export const Theme: any = {
 	},
 	breadcrumbs: {
 		...components.CustomBreadcrumbs,
+	},
+	calendar: {
+		...components.CustomCalendar,
+	},
+	datepicker: {
+		...components.CustomDatepicker,
+	},
+	card: {
+		...components.CustomCard,
+	},
+	tag: {
+		...components.CustomTag,
+	},
+	treeview: {
+		...components.CustomTreeview,
 	},
 };

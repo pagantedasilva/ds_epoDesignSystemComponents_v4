@@ -15,10 +15,10 @@ export const View = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	const ariaChecked = props.isSelected
-		? props.role === 'radio' || props.role === 'checkbox'
+		? props.mode === 'radio' || props.mode === 'checkbox'
 			? { 'aria-checked': 'true' }
 			: {}
-		: props.role === 'radio' || props.role === 'checkbox'
+		: props.mode === 'radio' || props.mode === 'checkbox'
 		? { 'aria-checked': 'false' }
 		: {};
 

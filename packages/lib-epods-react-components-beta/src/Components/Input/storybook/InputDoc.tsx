@@ -44,7 +44,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	clearOnEscape?: boolean;
 	/**
-	 * A hint as to the type of data that might be entered by the user while editing the element or its contents
+	 * A hint for the type of data that might be entered by the user while editing the element or its contents
 	 */
 	inputMode?: string;
 	/**
@@ -60,19 +60,19 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	autoComplete?: string;
 	/**
-	 * If true the input will be focused on the first mount
+	 * Sets the focus in the element when the component renders
 	 */
 	autoFocus?: boolean;
 	/**
-	 * max value when used as input type=number
+	 * Maximun value when used as input type=number
 	 */
 	max?: number;
 	/**
-	 * max number of characters accepted in the input element
+	 * Maximun number of characters accepted in the input element
 	 */
 	maxLength?: number;
 	/**
-	 * min value when used as input type=number
+	 * Minimun value when used as input type=number
 	 */
 	min?: number;
 	/**

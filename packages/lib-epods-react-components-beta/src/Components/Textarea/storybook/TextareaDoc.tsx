@@ -91,7 +91,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * The value of the textarea
 	 */
 	value?: string | number;
-	clearOnEscape?: boolean;
+	//clearOnEscape?: boolean;
 }
 
 export const DocTextarea: FC<IPropTypes> = props => {

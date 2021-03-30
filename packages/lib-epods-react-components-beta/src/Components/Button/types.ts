@@ -29,15 +29,17 @@ export interface ISharedOwnProps {
 	 * Defines the shape of the component
 	 */
 	shape?: 'default' | 'pill' | 'round' | 'square' | 'last' | 'first';
-	//for?: 'buttongroups';
-	//navigationStyle?: boolean;
+	/**
+	 * Defines the mode of the component (used internally in buttongroups)
+	 */
+	mode?: 'checkbox' | 'radio';
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
-	Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>; //ISharedExternalProps
+	Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>; //ISharedExternalProps
 
 /**
  * ---------------------------------

@@ -10,7 +10,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	disabled?: boolean;
 	/**
-	 * Update the onClick implementation. Changes keyboard shortcuts and role attributes.
+	 * Updates the onClick implementation. Changes keyboard shortcuts and role attributes.
 	 */
 	mode?: MODE[keyof MODE];
 	/**
@@ -29,10 +29,6 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Defines the size of the component
 	 */
 	size?: SIZE[keyof SIZE];
-	/**
-	 * Sets the id attribute to the root or the main interactive element (if it exists)
-	 */
-	id?: string;
 }
 
 export const DocButtonGroup: FC<IPropTypes> = props => {

@@ -151,7 +151,7 @@ export const FocusControl = (args: ISmartProps) => {
 	const [isOpen, setIsOpen] = React.useState<boolean>(false);
 	const myRef = React.useRef(null);
 	return (
-		<p>
+		<p style={{ width: '400px' }}>
 			<Popover
 				isOpen={isOpen}
 				placement="right"
@@ -172,12 +172,16 @@ export const FocusControl = (args: ISmartProps) => {
 				}
 			>
 				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)} onClick={() => setIsOpen(true)}>
-					Popover stateful example in text
+					Popover stateful example
 				</span>
 			</Popover>
 			<br />
-			<small ref={myRef}>(Mount node for the popover)</small>
-			<Input aria-label="last input" placeholder="This input should focus after the popover's input"></Input>
+			<small ref={myRef} className="brand-blue-color">
+				(Mount node for the popover)
+			</small>
+			<div className="mt-m">
+				<Input aria-label="last input" placeholder="This input should focus after the popover's input"></Input>
+			</div>
 		</p>
 	);
 };
