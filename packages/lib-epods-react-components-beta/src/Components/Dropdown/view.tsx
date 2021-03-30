@@ -22,8 +22,8 @@ export const View = (props: IDummyProps) => {
 		if (props.itemBefore) {
 			if (props.preset == 'multi') {
 				return item == 'selected'
-					? presets(css, option).multi.itemBefore.selected
-					: presets(css, option).multi.itemBefore.default;
+					? presets(option).multi.itemBefore.selected
+					: presets(option).multi.itemBefore.default;
 			}
 			return item == 'selected' ? props.itemBefore.selected : props.itemBefore.default;
 		}
