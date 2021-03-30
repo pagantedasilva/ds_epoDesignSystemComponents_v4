@@ -9,6 +9,8 @@ export const barrel = {
 		'src/Components/Button-group/index.tsx',
 		'src/Components/Card/index.tsx',
 		'src/Components/Checkbox/index.tsx',
+		'src/Components/Column/index.tsx',
+		'src/Components/Row/index.tsx',
 		'src/Components/Context-menu/index.tsx',
 		'src/Components/Data-table/index.tsx',
 		'src/Components/Data-tree/index.tsx',
