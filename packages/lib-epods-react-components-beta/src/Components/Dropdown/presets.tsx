@@ -1,9 +1,34 @@
 import { useStyletron } from 'baseui';
 import React from 'react';
+import { styled } from '../../Themes';
 import { Icon, MIcon } from '../Icon';
 import { TYPE } from './types';
 
-export const presets = (css: any, option: any) => {
+export const CheckboxOn = styled('span', ({ isHighlighted, $theme }: any) => {
+	return {
+		display: 'flex',
+		height: '18px',
+		width: '18px',
+		borderRadius: '4px',
+		backgroundColor: isHighlighted ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-primary)',
+		marginRight: '8px',
+		paddingLeft: '0px',
+	};
+});
+
+export const CheckboxOff = styled('span', ({ isHighlighted, $theme }: any) => {
+	return {
+		display: 'flex',
+		height: '18px',
+		width: '18px',
+		borderRadius: '4px',
+		backgroundColor: isHighlighted ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-200)',
+		marginRight: '8px',
+		paddingLeft: '0px',
+	};
+});
+
+export const presets = (option: any) => {
 	return {
 		select: {
 			searchable: false,
@@ -45,38 +70,14 @@ export const presets = (css: any, option: any) => {
 			badge: true,
 			itemBefore: {
 				default: (
-					<span
-						className={css({
-							display: 'flex',
-							height: '18px',
-							width: '18px',
-							borderRadius: '4px',
-							backgroundColor: option?.isHighlighted
-								? 'var(--epods--color-bluegrey-100)'
-								: 'var(--epods--color-bluegrey-200)',
-							marginRight: '8px',
-							paddingLeft: '0px',
-						})}
-					>
+					<CheckboxOff isHighlighted={option?.isHighlighted}>
 						<MIcon icon="check" color="transparent" size="18px" />
-					</span>
+					</CheckboxOff>
 				),
 				selected: (
-					<span
-						className={css({
-							display: 'flex',
-							height: '18px',
-							width: '18px',
-							borderRadius: '4px',
-							backgroundColor: option?.isHighlighted
-								? 'var(--epods--color-bluegrey-100)'
-								: 'var(--epods--color-primary)',
-							marginRight: '8px',
-							paddingLeft: '0px',
-						})}
-					>
+					<CheckboxOn isHighlighted={option?.isHighlighted}>
 						<MIcon icon="check" color="var(--epods--color-white)" size="18px" />
-					</span>
+					</CheckboxOn>
 				),
 			},
 		},
