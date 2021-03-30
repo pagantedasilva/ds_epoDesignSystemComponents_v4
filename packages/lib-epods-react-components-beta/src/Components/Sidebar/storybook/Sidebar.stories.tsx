@@ -12,19 +12,7 @@ export default {
       source: {
         type: 'code' // It shows all code of story not only the button definition
       },
-      description: {
-        component: `
-Documentation about grid goes here.
-
-## Can have headings
-
-and also... lists.
-
-- like this item
-- or this <code>piece of code</code>.
-        `
-      }
-    }
+		}
   }
 };
 
@@ -154,7 +142,6 @@ type SidebarMenuItemProps = {
 } & React.ComponentProps<typeof SidebarItem>
 export const WithMenuItem =  () => {
 	function SidebarMenuItem(props: SidebarMenuItemProps) {
-		const id = useUID();
 		const menuId = useUID();
 		const [isOpened, setIsOpened] = React.useState(false);
 

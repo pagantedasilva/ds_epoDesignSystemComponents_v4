@@ -17,14 +17,8 @@ export default {
       },
       description: {
         component: `
-Documentation about grid goes here.
-
-## Can have headings
-
-and also... lists.
-
-- like this item
-- or this <code>piece of code</code>.
+This page contains several examples of using flex utility classes or using the grid classes
+to create common layout patterns.
         `
       }
     }
@@ -47,8 +41,7 @@ FixedHeader.parameters = {
   docs: {
     description: {
       story: `
-This example simply uses <code>flex</code> utilities and <code>overflow</code> utitilies.
-
+This example uses <code>flex</code> utilities and <code>overflow</code> utitilies.
 `
     }
   }
@@ -69,11 +62,7 @@ Sidebar.parameters = {
   docs: {
     description: {
       story: `
-This example simply uses <code>flex</code> utilities and <code>overflow</code> utitilies.
-
-**Notes**: 
-
-- ❌&nbsp; The sidebar renders the space it needs. There's no connection to the grid column's width whatsoever.
+This example uses <code>flex</code> utilities and <code>overflow</code> utitilies.
 `
     }
   }
@@ -99,11 +88,7 @@ FixedHeaderSidebar.parameters = {
   docs: {
     description: {
       story: `
-This example simply uses <code>flex</code> utilities and <code>overflow</code> utitilies.
-
-**Notes**: 
-
-- ❌&nbsp; The sidebar renders the space it needs. There's no connection to the grid column's width whatsoever.
+This example uses <code>flex</code> utilities and <code>overflow</code> utitilies.
 `
     }
   }
@@ -128,7 +113,7 @@ GridSidebar.parameters = {
     description: {
       story: `
 
-This example simply uses <code>grid</code> utilities and <code>overflow</code> utitilies.
+This example uses <code>grid</code> utilities and <code>overflow</code> utitilies.
 **Notes**: 
 
 - ❌&nbsp; the grid system adds space outside.
