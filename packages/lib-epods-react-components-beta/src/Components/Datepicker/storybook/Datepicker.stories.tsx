@@ -171,6 +171,34 @@ export const MinMaxDates = (args: IPropTypes) => {
 	);
 };
 
+const getNDaysFromNow = (n: number = 1): Date => {
+	var nDaysFromNow = new Date(new Date().valueOf())
+	nDaysFromNow.setDate(nDaysFromNow.getDate() + n);
+	return nDaysFromNow;
+}
+
+export const WithExcludeDates = (args: IPropTypes) => {
+	const [value, setValue] = React.useState([]);
+	const excludeDates = [
+		getNDaysFromNow(1),
+		getNDaysFromNow(2),
+		getNDaysFromNow(-1),
+		getNDaysFromNow(-2),
+	]
+	return (
+		<div data-epo="epo-datepicker">
+			<FormControl label={'label'} caption={() => 'caption'}>
+				<Datepicker
+					{...args}
+					excludeDates={excludeDates}
+					value={value}
+					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+				/>
+			</FormControl>
+		</div>
+	);
+};
+
 export const Range = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([new Date()]);
 

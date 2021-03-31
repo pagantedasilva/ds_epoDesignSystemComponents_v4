@@ -36,7 +36,7 @@
 	background: 0 0;
 	border: 1px solid transparent;
 	border-radius: 4px;
-	color: #373a3c;
+	color: var(--epods--color-grey-950);
 	cursor: pointer;
 	display: flex;
 	flex-direction: column;
@@ -82,7 +82,7 @@
 	border-color: var(--epods--color-grey-950);
 
 	&:focus {
-		box-shadow: 0 0 0 2px #00e5ff;
+		box-shadow: 0 0 0 2px var(--epods--color-cyan-a-400);
 		outline: 2px solid transparent;
 		outline-offset: 0;
 		border-color: transparent;
@@ -92,8 +92,13 @@
 .react-contextmenu-item.react-contextmenu-item--disabled,
 .react-contextmenu-item.react-contextmenu-item--disabled:hover {
 	background-color: transparent;
-	border-color: rgba(0, 0, 0, 0.15);
-	color: #878a8c;
+	border-color: transparent;
+	color: var(--epods--color-grey-600);
+	cursor: default;
+
+	&:focus {
+		box-shadow: none;
+	}
 }
 
 .react-contextmenu-item--divider {
