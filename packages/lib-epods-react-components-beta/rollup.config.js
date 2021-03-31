@@ -8,6 +8,7 @@ import del from 'rollup-plugin-delete';
 import { barrel } from './rollup.barrel.ts';
 import { externals } from './rollup.externals.ts';
 import pkg from './package.json';
+import rootPkg from './../../package.json';
 var external = require('@yelo/rollup-node-external');
 
 const clear = require('rollup-plugin-clear');
@@ -37,7 +38,12 @@ export default {
 		},
 	],
 	//external: externals,
-	external: external(),
+	//external: external(),
+	external: [
+		...Object.keys(pkg.dependencies),
+		...Object.keys(rootPkg.dependencies),
+		...Object.keys(rootPkg.devDependencies),
+	],
 	preserveModules: true, // Important if we want to code split
 	plugins: [
 		peerDepsExternal(),
