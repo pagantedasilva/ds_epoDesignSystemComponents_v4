@@ -55,7 +55,7 @@ export default {
 			insert: true,
 		}),
 		del({
-			targets: 'lib/node_modules',
+			targets: 'node_modules',
 			hook: 'buildEnd',
 		}),
 		// copy({
