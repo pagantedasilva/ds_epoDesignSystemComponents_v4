@@ -48,27 +48,27 @@ export interface TETHER_PLACEMENT {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-  /**
-   * Text or content for the tooltip.
-   */
-  content?: React.ReactNode;
-  /**
-   * Icon as decorator at startup.
-   */
-  iconBefore?: string;
-  /**
-   * Icon as a decorator at the end.
-   */
-  iconAfter?: string;
-  /**
-   * Controls how to position the popover relative to the target. (Alias of placement)
-   */
-  position?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	/**
+	 * Text or content for the tooltip.
+	 */
+	content?: React.ReactNode;
+	/**
+	 * Icon as decorator at startup.
+	 */
+	iconBefore?: string;
+	/**
+	 * Icon as a decorator at the end.
+	 */
+	iconAfter?: string;
+	/**
+	 * Controls how to position the popover relative to the target. (Alias of placement)
+	 */
+	position?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 
-  /**
-   * Add or override styles in the tooltip body
-   */
-  BodyStyle?: object
+	/**
+	 * Add or override styles in the tooltip body
+	 */
+	BodyStyle?: object;
 }
 
 // External libraries props shared between smart and dummy
