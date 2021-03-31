@@ -7,7 +7,6 @@ import sass from 'rollup-plugin-sass';
 import { barrel } from './rollup.barrel.ts';
 import { externals } from './rollup.externals.ts';
 import pkg from './package.json';
-import generateDeclarations from 'rollup-plugin-generate-declarations';
 
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
