@@ -1,6 +1,7 @@
 /* Textarea */
 [data-epo='epo-input'],
-[data-epo='epo-table'] {
+[data-epo='epo-table'],
+[data-epo='epo-data-table'] {
 	--epods--border-width-input: 1px;
 	--epods--focus-width-input: 2px;
 	--epods--color-input-text: var(--epods--color-grey-950);

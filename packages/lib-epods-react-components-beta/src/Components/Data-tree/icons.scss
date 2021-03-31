@@ -1,8 +1,12 @@
-.pi-check:before {
+.pi {
 	font-family: 'Material Icons';
-	content: 'check';
 }
 
+.pi-check:before {
+	font-family: 'Material Icons';
+
+	content: 'check';
+}
 .p-treetable .p-treetable-tbody > tr > td .p-treetable-toggler + .p-checkbox .p-indeterminate .p-checkbox-icon {
 	color: var(--epods--color-white);
 }
@@ -42,7 +46,7 @@
 
 .pi.pi-bars:before {
 	font-family: 'Material Icons';
-	content: 'reorder';
+	content: 'drag_handle';
 }
 
 .p-row-toggler-icon.pi.pi-chevron-down:before {
