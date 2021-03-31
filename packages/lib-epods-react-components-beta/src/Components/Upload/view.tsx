@@ -79,8 +79,6 @@ export const View = (props: FileUploadProps) => {
 		{...getBaseCustomProps(props)}
 	/>
 
-	<FileUpload name="demo[]" url="./upload.php" onUpload={onUpload} multiple accept="image/*" maxFileSize={1000000}
-
 	// return (
 	// 	<div>
 	// 		{/*<BaseProvider theme={Theme}>*/}
