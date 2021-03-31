@@ -7,6 +7,7 @@ import sass from 'rollup-plugin-sass';
 import { barrel } from './rollup.barrel.ts';
 import { externals } from './rollup.externals.ts';
 import pkg from './package.json';
+var external = require('@yelo/rollup-node-external');
 
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
@@ -34,7 +35,8 @@ export default {
 			sourcemap: true,
 		},
 	],
-	external: externals,
+	//external: externals,
+	external: external(),
 	preserveModules: true, // Important if we want to code split
 	plugins: [
 		peerDepsExternal(),
@@ -65,6 +67,8 @@ export default {
 		// 		},
 		// 	],
 		// }),
+		// import node-resolve plugin
+		require('rollup-plugin-node-resolve')(),
 		clear({
 			targets: [distFolder], // required, point out which directories should be cleared.
 			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false

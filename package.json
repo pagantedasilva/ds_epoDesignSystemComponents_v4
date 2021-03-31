@@ -4,34 +4,6 @@
 	"description": "UI Libs for EPO Design Systems",
 	"main": "index.js",
 	"private": true,
-	"scripts": {
-		"install-all-ci": "npm ci && npm run lerna-ci",
-		"postBootstrap-ci": "lerna run postBootstrap-ci --stream",
-		"install-all": "npm install && lerna bootstrap --hoist",
-		"bootstrap": "lerna bootstrap --hoist",
-		"postBootstrap": "lerna run postBootstrap --stream",
-		"build-all": "npm run lib-css:build-prod && npm run lib-react-ui:build-prod && npm run lib-react-wc:build-prod",
-		"build-prod": "lerna run build-prod",
-		"test": "lerna run test --stream",
-		"lint": "lerna run lint --stream",
-		"fix": "stylelint ./**/*.scss --fix",
-		"lerna-publish": "lerna publish from-package --no-verify-access --yes",
-		"server": "http-server ./packages/lib-epods-react-components/.out",
-		"lib-css:build-prod": "lerna run build-prod --scope=@epo/css-framework-alpha --stream",
-		"lib-css:build-dev": "lerna run build-dev --scope=@epo/css-framework-alpha --stream",
-		"lib-css:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-alpha --stream",
-		"lib-css:lint": "lerna run lint --scope=@epo/css-framework-alpha --stream",
-		"lib-css-fonts:build-prod": "lerna run build-prod --scope=@epo/css-framework-fonts-alpha --stream",
-		"lib-css-fonts:build-dev": "lerna run build-dev --scope=@epo/css-framework-fonts-alpha --stream",
-		"lib-css-fonts:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-fonts-alpha --stream",
-		"lib-css-fonts:lint": "lerna run lint --scope=@epo/css-framework-fonts-alpha --stream",
-		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components-next --stream"
-	},
 	"repository": {
 		"type": "git",
 		"url": "https://steps.everis.com/git/epo/EPO_DS_UI_Libs.git"
@@ -58,6 +30,7 @@
 		"@types/styletron-react": "5.0.2",
 		"@typescript-eslint/eslint-plugin": "2.9.0",
 		"@typescript-eslint/parser": "2.9.0",
+		"@yelo/rollup-node-external": "^1.0.1",
 		"awesome-typescript-loader": "5.2.1",
 		"babel-loader": "8.1.0",
 		"babel-preset-react-app": "9.1.2",
@@ -118,11 +91,33 @@
 		"webpack-bundle-analyzer": "4.1.0"
 	},
 	"dependencies": {
+		"@sambego/storybook-state": "^2.0.1",
+		"@storybook/addon-a11y": "^6.0.28",
+		"@storybook/addon-docs": "^6.0.28",
+		"@storybook/addon-essentials": "^6.0.28",
+		"@storybook/addon-links": "^6.0.28",
+		"@storybook/addon-viewport": "^6.0.28",
+		"@storybook/addons": "^6.0.28",
+		"@storybook/react": "^6.0.28",
+		"@storybook/theming": "^6.0.28",
+		"@types/styletron-standard": "*",
+		"@whitespace/storybook-addon-html": "*",
 		"all": "0.0.0",
-		"rollup-plugin-modulepreload": "1.2.2"
+		"baseui": "9.95.1",
+		"classnames": "2.2.6",
+		"primeicons": "4.0.0",
+		"primereact": "5.0.1",
+		"react-children-utilities": "2.0.13",
+		"react-contextmenu": "2.11.0",
+		"react-router-dom": "5.1.2",
+		"react-scripts": "3.4.1",
+		"react-transition-group": "4.4.1",
+		"rollup-plugin-modulepreload": "1.2.2",
+		"rollup-plugin-sass": "^1.2.2",
+		"styletron-react": "5.2.6",
+		"true-case-path": "*"
 	},
 	"husky": {
-		"hooks": {
-		}
+		"hooks": {}
 	}
 }
