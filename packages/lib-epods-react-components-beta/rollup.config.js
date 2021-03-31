@@ -4,6 +4,7 @@ import postcss from 'rollup-plugin-postcss';
 import typescript from 'rollup-plugin-typescript2';
 import sass from 'rollup-plugin-sass';
 // import copy from 'rollup-plugin-copy';
+import del from 'rollup-plugin-delete';
 import { barrel } from './rollup.barrel.ts';
 import { externals } from './rollup.externals.ts';
 import pkg from './package.json';
@@ -52,6 +53,10 @@ export default {
 		}),
 		sass({
 			insert: true,
+		}),
+		del({
+			targets: 'lib/node_modules',
+			hook: 'buildEnd',
 		}),
 		// copy({
 		// 	targets: [
