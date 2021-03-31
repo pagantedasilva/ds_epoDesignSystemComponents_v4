@@ -37,8 +37,8 @@ export default {
 			sourcemap: true,
 		},
 	],
-	external: externals,
-	//external: external(),
+	//external: externals,
+	external: external(),
 	// external: [
 	// 	...Object.keys(pkg.dependencies),
 	// 	...Object.keys(rootPkg.dependencies),
@@ -46,6 +46,7 @@ export default {
 	// ],
 	preserveModules: true, // Important if we want to code split
 	plugins: [
+		require('rollup-plugin-node-resolve')(),
 		peerDepsExternal(),
 		postcss({
 			extract: false,
@@ -61,7 +62,7 @@ export default {
 			insert: true,
 		}),
 		del({
-			targets: 'node_modules',
+			targets: 'node_modules/*',
 			hook: 'buildEnd',
 		}),
 		// copy({
@@ -79,7 +80,6 @@ export default {
 		// 	],
 		// }),
 		// import node-resolve plugin
-		//require('rollup-plugin-node-resolve')(),
 		clear({
 			targets: [distFolder], // required, point out which directories should be cleared.
 			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false

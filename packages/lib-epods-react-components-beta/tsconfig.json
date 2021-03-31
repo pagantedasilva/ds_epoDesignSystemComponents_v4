@@ -20,5 +20,12 @@
 		"jsx": "react"
 	},
 	"include": ["src/**/*"],
-	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "src/**/*.test.tsx"]
+	"exclude": [
+		"node_modules",
+		"build",
+		"storybook-static",
+		"src/**/node_modules",
+		"src/**/*.stories.tsx",
+		"src/**/*.test.tsx"
+	]
 }
