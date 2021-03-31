@@ -37,13 +37,13 @@ export default {
 			sourcemap: true,
 		},
 	],
-	//external: externals,
+	external: externals,
 	//external: external(),
-	external: [
-		...Object.keys(pkg.dependencies),
-		...Object.keys(rootPkg.dependencies),
-		...Object.keys(rootPkg.devDependencies),
-	],
+	// external: [
+	// 	...Object.keys(pkg.dependencies),
+	// 	...Object.keys(rootPkg.dependencies),
+	// 	...Object.keys(rootPkg.devDependencies),
+	// ],
 	preserveModules: true, // Important if we want to code split
 	plugins: [
 		peerDepsExternal(),
