@@ -4,13 +4,10 @@ import { ISmartProps, ISmartState } from './types';
 import { View } from './view';
 import { presets } from './presets';
 
-import { useStyletron } from 'baseui';
-
 export type DropdownProps = ISmartProps;
 
 export const Dropdown = (props: ISmartProps) => {
-	const [css, theme] = useStyletron();
-	const getPresets = presets(css, null);
+	const getPresets = presets(null);
 	const setPreset = props.preset ? getPresets[props.preset] : {};
 
 	return <View {...setPreset} {...props} />;
