@@ -1,6 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
-import { IItem } from '../Sidebar/types';
+// import { IItem } from '../Sidebar/types';
 
 export type ActionType = {
 	icon: string;
@@ -26,7 +26,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Items for the sidebar placed in the drawer
 	 */
-	drawerItems?: IItem[] | undefined;
+	drawerItems?: any[] | undefined;
 	/**
 	 * Other nodes to add in the drawer
 	 */

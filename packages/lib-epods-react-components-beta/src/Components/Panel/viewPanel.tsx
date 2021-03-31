@@ -1,6 +1,6 @@
 import React from 'react';
 import { Button } from '../Button';
-import { Panel } from 'baseui/accordion';
+import { Panel, Accordion } from 'baseui/accordion';
 import { IDummyProps } from './types';
 import { contentStyles } from './styles';
 import { styled, useStyletron } from '../../Themes';
