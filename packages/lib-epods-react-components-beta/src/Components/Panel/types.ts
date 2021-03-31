@@ -23,10 +23,6 @@ export interface ISharedOwnProps {
 	/**
 	 * Sets the tabindex attribute of the header element
 	 */
-	onAction?: (e?: Event) => void;
-	/**
-	 * Sets the tabIndex property
-	 */
 	tabIndex?: any;
 	/**
 	 * Object for adding properties into the header element

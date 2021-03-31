@@ -24,7 +24,7 @@ storiesOf('ToMigrate/Information/FileUpload', module)
 	})
 	.add('FileUpload base', () => (
 		<>
-			<FileUpload accept=".pdf" name="demo" url="./upload.php" maxFileSize={1000000}></FileUpload>
+			<FileUpload accept=".png" name="demo" url="./upload.php" maxFileSize={1000000}></FileUpload>
 		</>
 	));
 

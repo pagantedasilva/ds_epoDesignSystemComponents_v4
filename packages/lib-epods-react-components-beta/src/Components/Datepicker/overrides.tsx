@@ -14,7 +14,6 @@ import {
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
 import { overridesInput } from './overridesInput';
-import { css } from '@storybook/theming';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
 

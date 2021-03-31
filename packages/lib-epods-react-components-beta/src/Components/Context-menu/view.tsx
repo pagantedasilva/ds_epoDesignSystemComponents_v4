@@ -1,26 +1,40 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import './styles.scss';
-import './styles-theme.scss';
-import { BaseProvider } from 'baseui';
 
-import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu } from 'react-contextmenu';
+import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { MIcon } from '../Icon';
 
 export const ContextMenuView = (props: any) => {
-	return (
-		<BaseProvider theme={Theme}>
-			<ContextMenu {...props} />
-		</BaseProvider>
-	);
+	return <ContextMenu {...props} />;
 };
 
 export const ContextMenuTriggerView = (props: any) => {
+	return <ContextMenuTrigger {...props} />;
+};
+
+export const MenuItemView: typeof MenuItem = MenuItem;
+
+export const SubMenuView: typeof SubMenu = SubMenu;
+
+export const LabelView = (props: any) => {
+	const { children, icon, ...rest } = props;
 	return (
-		<BaseProvider theme={Theme}>
-			<ContextMenuTrigger {...props} />
-		</BaseProvider>
+		<div style={{ display: 'flex' }}>
+			<div style={{ flexShrink: 0, marginRight: 'var(--epods--space-inset-s)' }}>
+				<MIcon icon={icon} />
+			</div>
+			<div
+				style={{
+					flex: '1 1 auto',
+					whiteSpace: 'nowrap',
+					overflow: 'hidden',
+					textOverflow: 'ellipsis',
+					paddingRight: '16px',
+				}}
+			>
+				{children}
+			</div>
+		</div>
 	);
 };
-export const MenuItemView: any = MenuItem;
-
-export const SubMenuView: any = SubMenu;
