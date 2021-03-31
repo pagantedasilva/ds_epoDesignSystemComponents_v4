@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components-next",
-  "version": "0.2.6",
+  "version": "0.2.15",
   "private": false,
   "main": "lib/index.js",
   "module": "lib/index.es.js",
@@ -8,7 +8,7 @@
     "lib"
   ],
   "browser": {
-    "index.js": "lib/index.js.js"
+    "index.js": "lib/index.js"
   },
   "types": "lib/index.d.ts",
   "dependencies": {
