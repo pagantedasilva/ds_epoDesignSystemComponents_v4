@@ -30,7 +30,6 @@ interface IPropTypes {
 	/**
 	 * Remote url to upload the files.
 	 */
-
 	url: string; //	null
 	/**
 	 * Defines the UI of the component, possible values are "advanced" and "basic".
