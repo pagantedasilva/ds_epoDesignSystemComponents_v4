@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import '@epo/css-framework-alpha/lib/index.min.css';
 
 import { DocDataTree as DataTree, IPropTypes } from './DataTreeDoc';
@@ -14,8 +14,13 @@ export default {
 };
 
 export const Base = (args: IPropTypes) => {
+	const [items, setItems] = useState([]);
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
+
+	useEffect(() => {
+		setItems(exampleData);
+	}, [exampleData]);
 
 	const treeTableFuncMap = {
 		globalFilter1: setGlobalFilter1,
@@ -67,7 +72,7 @@ export const Base = (args: IPropTypes) => {
 			selectionKeys={selectedNodeKeys1}
 			globalFilter={globalFilter1}
 			header={header1}
-			value={exampleData}
+			value={items}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
 			{...args}
