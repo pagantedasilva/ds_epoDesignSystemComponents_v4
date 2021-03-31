@@ -43,9 +43,9 @@ export const Default = (onChange, checked, args: IPropTypes) => {
 	);
 };
 
-export const Error = (args: IPropTypes) => {
+export const Error = ({ error = true, ...args }: any) => {
 	return (
-		<Toggle error {...args}>
+		<Toggle {...args} error={error}>
 			Toggle label
 		</Toggle>
 	);

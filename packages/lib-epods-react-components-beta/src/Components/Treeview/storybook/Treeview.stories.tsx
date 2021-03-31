@@ -7,7 +7,7 @@ import { TreeView } from '../TreeView';
 import { MIcon } from '../../Icon';
 import { Card } from '../../Card';
 import { Button } from '../../Button';
-import { StatefulTooltip } from '../../Tooltip';
+import { StatefulPopover } from '../../Popover';
 import { Badge } from '../../Badge';
 import { styled, useStyletron } from '../../../Themes';
 import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
@@ -373,8 +373,9 @@ export function Multiselect2() {
 									<LabelIcon icon="home" />
 									<Label>{element.name}</Label>
 									<LabelActions>
-										<StatefulTooltip
+										<StatefulPopover
 											placement="right"
+											triggerType="hover"
 											ignoreBoundary
 											content={<span>Edit details</span>}
 										>
@@ -386,7 +387,7 @@ export function Multiselect2() {
 													onClick={() => setText(element.name)}
 												/>
 											</span>
-										</StatefulTooltip>
+										</StatefulPopover>
 									</LabelActions>
 								</LabelContainer>
 							</TreeItem>

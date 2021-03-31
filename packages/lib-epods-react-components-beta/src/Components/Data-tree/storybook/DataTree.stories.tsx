@@ -13,14 +13,10 @@ export default {
 	component: DataTree,
 };
 
-export const Base = (args: IPropTypes) => {
-	const [items, setItems] = useState([]);
+const DataTableExample = (args: IPropTypes) => {
+	//const [items, setItems] = useState([]);
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
-
-	useEffect(() => {
-		setItems(exampleData);
-	}, [exampleData]);
 
 	const treeTableFuncMap = {
 		globalFilter1: setGlobalFilter1,
@@ -72,7 +68,6 @@ export const Base = (args: IPropTypes) => {
 			selectionKeys={selectedNodeKeys1}
 			globalFilter={globalFilter1}
 			header={header1}
-			value={items}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
 			{...args}
@@ -86,4 +81,8 @@ export const Base = (args: IPropTypes) => {
 			<Column field="button" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
 		</DataTree>
 	);
+};
+
+export const Base = () => {
+	return <DataTableExample value={exampleData} />;
 };

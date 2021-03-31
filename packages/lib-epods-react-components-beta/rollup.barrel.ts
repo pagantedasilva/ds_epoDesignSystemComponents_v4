@@ -20,7 +20,6 @@ export const barrel = {
 		'src/Components/Dropdown/index.tsx',
 		'src/Components/Feedback/index.tsx',
 		'src/Components/Form-control/index.tsx',
-		'src/Components/Header/index.tsx',
 		'src/Components/Icon/index.tsx',
 		'src/Components/Input/index.tsx',
 		'src/Components/Item/index.tsx',

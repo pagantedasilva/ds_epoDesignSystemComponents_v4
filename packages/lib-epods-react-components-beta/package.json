@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components-next",
-  "version": "0.2.15",
+  "version": "0.2.16",
   "private": false,
   "main": "lib/index.js",
   "module": "lib/index.es.js",

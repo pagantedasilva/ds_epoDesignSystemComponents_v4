@@ -1,6 +1,10 @@
 body {
 	.p-fileupload {
 		width: 100%;
+		font-size: var(--epods--font-size-p);
+		line-height: var(--epods--line-height-p);
+		font-family: var(--epods--font-secondary);
+		color: var(--epods--color-grey-950);
 
 		.p-fileupload-content {
 			position: relative;
@@ -64,7 +68,7 @@ body {
 					margin-left: auto;
 					line-height: 26px;
 					padding: 0px;
-					margin-top: 8px;
+					margin-top: 0px;
 				}
 			}
 		}
@@ -175,7 +179,7 @@ body {
 
 			.pi.pi-times:before {
 				font-family: 'Material Icons';
-				content: 'delete';
+				content: 'clear';
 				font-size: 18px;
 				display: block;
 			}
@@ -190,17 +194,23 @@ body {
 		//padding: 0 calc(var(--epods--space-inset-base-m) - ( var(--epods--space-inset-base-xs) / 2 ) );
 		padding: 0 var(--epods--side-space-button) 0 var(--epods--side-space-button);
 		height: var(--epods--height-button);
+		font-family: var(--epods--font-secondary-semibold);
 		font-size: var(--epods--font-size-p);
-		transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+		line-height: var(--epods--line-height-p);
+		transition: none;
 		border-radius: 4px;
 		align-items: center;
 		display: flex;
 
 		.p-button-label {
-			font-weight: 600;
+			font-family: var(--epods--font-secondary-semibold);
 			font-size: var(--epods--font-size-p);
-			line-height: 26px;
+			line-height: var(--epods--line-height-p);
 		}
+	}
+
+	.p-button:focus {
+		box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 	}
 
 	// Previous implementation
@@ -233,6 +243,9 @@ body {
 	.p-button.p-fileupload-choose {
 		position: relative;
 		overflow: hidden;
+	}
+	.p-button.p-fileupload-choose.p-focus {
+		box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 	}
 
 	.p-button.p-fileupload-choose input[type='file'] {
@@ -305,11 +318,12 @@ body {
 	.p-fileupload .p-fileupload-buttonbar button.p-button:last-child.p-disabled {
 		display: none;
 	}
-	/* .p-fileupload .p-fileupload-buttonbar .p-button.p-fileupload-choose.p-focus {
-    outline: 0 none;
-    outline-offset: 0;
-    box-shadow: 0 0 0 0.2rem #a6d5fa;
-} */
+	.p-fileupload .p-fileupload-buttonbar .p-button.p-fileupload-choose.p-focus {
+		outline: 0 none;
+		outline-offset: 0;
+
+		box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
+	}
 	.p-fileupload .p-fileupload-content {
 		//background: #ffffff;
 		//padding: 0;
@@ -457,7 +471,7 @@ body {
 	.p-message .p-message-close:focus {
 		outline: 0 none;
 		outline-offset: 0;
-		box-shadow: 0 0 0 0.2rem #a6d5fa;
+		box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 	}
 	.p-message .p-message-close i.pi:before {
 		font-size: 24px;
@@ -490,6 +504,13 @@ body {
 	.p-fileupload-buttonbar .pi.pi-upload,
 	.p-fileupload-buttonbar .pi.pi-times {
 		margin-right: 4px;
+	}
+
+	.pi.pi-times:before {
+		font-family: 'Material Icons';
+		content: 'clear';
+		font-size: 18px;
+		display: block;
 	}
 
 	.p-fileupload-buttonbar {
