@@ -9,8 +9,9 @@ export default {
 	component: Badge,
 	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {
-		theme: { table: { category: 'Theming and content' } },
-		children: { table: { category: 'Theming and content' } },
+		theme: { table: { category: 'Theme and layout' } },
+		children: { table: { category: 'Content' } },
+		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {

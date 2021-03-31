@@ -1,55 +1,56 @@
 import { Tag } from '../index';
 import React, { FC, ReactNode } from 'react';
 import { VARIANT } from 'baseui/tag';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Visible label
 	 */
 	children: ReactNode;
 	/**
-	 * If true, adds a close tag icon button.
+	 * If true, adds a close tag icon button
 	 * */
 	closeable?: boolean;
 	/**
-	 * Renders component in a disabled state.
+	 * Renders component in a disabled state
 	 * */
 	disabled?: boolean;
 	/**
-	 * Is tag focused.
+	 * Is tag focused
 	 * */
 	isFocused?: boolean;
 	/**
-	 * Is tag hovered.
+	 * Is tag hovered
 	 * */
 	isHovered?: boolean;
 	/**
-	 * 	The colour theme to be applied to a Tag.
+	 * 	The colour theme to be applied to a Tag
 	 * */
 	customColor?: string;
 	/**
-	 * 	The label colour theme for the Tag.
+	 * 	The label colour theme for the Tag
 	 * */
 	textColor?: string;
 	/**
-	 * 	The hover colour for the action button element.
+	 * 	The hover colour for the action button element
 	 * */
 	actionHoverColor?: string;
 	/**
-	 * 	The active colour for the action button element.
+	 * 	The active colour for the action button element
 	 * */
 	actionActiveColor?: string;
 	/**
-	 * 	The icon colour for the action button element.
+	 * 	The icon colour for the action button element
 	 * */
 	actionIconColor?: string;
 	/**
-	 * Defines tags look. Set it to one of Variant values 'solid' or 'outlined'.
+	 * Defines the variant of the component
 	 * @defaults to 'solid'
 	 * */
 	variant?: Exclude<keyof VARIANT, 'light'>;
 	/**
-	 * Text to display in native OS tooltip on long hover.
+	 * Text to display in native OS tooltip on long hover
 	 * */
 	title?: string;
 	/**

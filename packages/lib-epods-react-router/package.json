@@ -30,7 +30,7 @@
 		"build-prod": "rollup --config config-files/prod/rollup.config.js",
 		"test": "",
 		"test:watch": "npm run test -- --watchAll",
-		"lint": "eslint ./** --color --quiet --fix --no-error-on-unmatched-pattern",
+		"lint": "eslint ./** --color --quiet --fix",
 		"prepublishOnly": "npm run build-prod",
 		"test-demo": "npm run build-prod && cp -r ./lib ../demo-react-ui-components/node_modules/@epo/react-ui-components",
 		"copy-wc": "npm run build-prod && cp -r ./lib ../lib-react-wc-components/node_modules/@epo/react-ui-components",

@@ -7,3 +7,5 @@ export const Datepicker = {
 	datepickerDayPseudoSelected: '#EEEEEE',
 	datepickerDayPseudoHighlighted: '#E2E2E2',
 };
+
+export const CustomDatepicker = {};

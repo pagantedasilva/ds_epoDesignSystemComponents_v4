@@ -20,10 +20,6 @@ export interface ISharedOwnProps {
 	 */
 	children: any;
 	/**
-	 *
-	 */
-	ariaLabel?: string;
-	/**
 	 * Defines the variant of the component
 	 */
 	theme?: Exclude<keyof CustomKind, 'minimal'>;

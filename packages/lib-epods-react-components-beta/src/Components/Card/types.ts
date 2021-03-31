@@ -2,33 +2,35 @@ import { CardProps } from 'baseui/card';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ReactNode } from 'react';
 
-export const TYPE = {
-	select: 'select',
-	search: 'search',
-};
-
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
-
 /**
  * ---------------------------------
  * Dummy and Smart shared props
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	image?: string;
-	title?: string;
+	/**
+	 * Header of the card
+	 */
+	header?: ReactNode;
+	/**
+	 * Icon for the header
+	 */
 	icon?: string;
+	/**
+	 * Cuts the header text and adds "..." at the end
+	 */
+	headerEllipsis?: boolean;
+	/**
+	 * Content of the card
+	 */
 	children?: ReactNode;
-	action?: string;
-	onAction?: (e?: any) => void;
-	fullHeight?: boolean;
+	/**
+	 * Expands the card using all the available height
+	 */
+	expanded?: boolean;
 }
 
-type ISharedExternalProps = CardProps; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<Omit<CardProps, 'title'>, 'headerImage'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

@@ -77,11 +77,6 @@ const values: IItems[] = [
 	{ label: 'Link 4', url: '#' },
 	{ label: 'Link 5', url: '#' },
 	{ label: 'Link 6', url: '#' },
-	{ label: 'Link 7', url: '#' },
-	{ label: 'Link 8', url: '#' },
-	{ label: 'Link 9', url: '#' },
-	{ label: 'Link 10', url: '#' },
-	{ label: 'Link 11', url: '#' },
 ];
 
 export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {

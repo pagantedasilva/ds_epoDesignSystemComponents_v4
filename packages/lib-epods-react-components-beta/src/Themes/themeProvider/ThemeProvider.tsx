@@ -33,6 +33,7 @@ const overrides = {
 		...components.Buttons,
 		...components.Input,
 		...components.Calendar,
+		...components.Datepicker,
 		...components.Tab,
 		...components.Link,
 		...components.Input,
@@ -40,6 +41,8 @@ const overrides = {
 		...components.Checkbox,
 		...components.Toggle,
 		...components.Panel,
+		...components.Breadcrumbs,
+		...components.Treeview,
 
 		background: ThemeColors.white,
 		backgroundAlt: ThemeColors.white,
@@ -171,7 +174,7 @@ const overrides = {
 		},
 		font200: {
 			fontFamily: 'var(--epods--font-secondary-semibold)', // tabs
-			fontSize: '16px',
+			fontSize: 'var(--epods--font-size-p)',
 			fontWeight: 'normal',
 			lineHeight: '22px',
 		},
@@ -439,7 +442,19 @@ export const Theme: any = {
 	breadcrumbs: {
 		...components.CustomBreadcrumbs,
 	},
+	calendar: {
+		...components.CustomCalendar,
+	},
+	datepicker: {
+		...components.CustomDatepicker,
+	},
+	card: {
+		...components.CustomCard,
+	},
 	tag: {
 		...components.CustomTag,
+	},
+	treeview: {
+		...components.CustomTreeview,
 	},
 };

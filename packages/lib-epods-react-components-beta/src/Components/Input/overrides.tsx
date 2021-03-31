@@ -28,13 +28,11 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				};
 			},
 			props: {
-				...{
-					...getBaseCustomProps(props),
-					...dataProps,
-					className: props.className,
-					'data-epo': 'epo-input',
-					key: props.key,
-				},
+				...getBaseCustomProps(props),
+				...dataProps,
+				className: props.className,
+				'data-epo': 'epo-input',
+				key: props.key,
 			},
 		},
 		InputContainer: {

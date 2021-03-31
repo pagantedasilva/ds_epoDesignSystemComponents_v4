@@ -1,42 +1,56 @@
 import { StandardEngine } from 'styletron-react';
 import { DatepickerProps } from 'baseui/datepicker';
-import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
 
-export interface ISmartState {}
-
-// // Dummy and Smart shared props
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ---------------------------------
+ */
 export interface ISharedOwnProps {
 	required?: boolean;
 }
 
-type ISharedExternalProps = DatepickerProps; // External libraries props shared between smart and dummy
+// External libraries props shared between smart and dummy
+type ISharedExternalProps = DatepickerProps;
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & BaseCustomFormProps;
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
-// export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+
+interface IDummyOwnProps {
+	badge?: boolean;
 }
 
-// interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
-
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
-
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-}
-
-// // Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

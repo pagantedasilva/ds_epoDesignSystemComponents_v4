@@ -1,58 +1,64 @@
 import React, { FC, ReactNode } from 'react';
 import { Tabs } from '../index';
+import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes {
+export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Activate tabs when they receive focus.
-	 */
-	activateOnFocus?: boolean;
-	/**
-	 * Key of the the tab to be selected.
+	 * Key of the the tab to be selected
 	 */
 	activeKey?: string;
 	/**
-	 * An array of Tab components.
+	 * Tab elements within the tabs container
 	 */
 	children?: ReactNode;
 	/**
-	 * Disable all non-active tabs.
+	 * Renders component in disabled state
 	 */
 	disabled?: boolean;
 	/**
-	 * Determines how Tabs fill the TabList.
+	 * If true, the tabs will use the available width
 	 */
 	fill?: 'fixed' | 'intrinsic';
 	/**
-	 * Change handler that is called every time a new tab is selected.
+	 * Calls a onChange event
 	 */
-	onChange?: (params: {activeKey: React.Key}) => void;
+	onChange?: (params: { activeKey: React.Key }) => void;
 	/**
-	 * The orientation of the tab component.
+	 * The orientation of the tab component
 	 */
 	orientation?: 'vertical' | 'horizontal';
 	/**
-	 * Renders all tab content for SEO purposes regardless of tab active state.
+	 * Renders all tab content for SEO purposes regardless of tab active state
 	 */
 	renderAll?: boolean;
 	/**
 	 * Add class attribute to the component
 	 */
-	className?: string
+	className?: string;
 	/*
-	 * Custom properties
+	 * Tab elements within the tabs container
 	 */
 	items?: { content: string; value: string; title: string; allowed?: boolean }[];
+	/**
+	 * Shows arrows to move throught the tabs
+	 */
 	arrows?: boolean;
+	/**
+	 * Set the default selected tab
+	 */
 	initTab?: number;
+	/**
+	 * Toggles the position of the tabs and content
+	 */
 	reverse?: boolean;
+	/**
+	 * Sets a background for the tabs
+	 */
 	headerColor?: boolean;
 }
 
-
-export const DocTabs: FC<IPropTypes> = (props) => {
-    return (
-        <Tabs {...props}/>
-    )
-}
+export const DocTabs: FC<IPropTypes> = props => {
+	return <Tabs {...props} />;
+};
 
 export default React.memo(Tabs);

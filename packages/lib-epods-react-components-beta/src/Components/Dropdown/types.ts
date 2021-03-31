@@ -38,7 +38,7 @@ interface STATE_CHANGE_TYPE {
 	clear: 'clear';
 }
 
-interface OnChangeParams {
+export interface OnChangeParams {
 	value: Value;
 	option?: Option;
 	type?: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE];
@@ -47,33 +47,33 @@ interface OnChangeParams {
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
-	 * Icon name when type == 'search'.
+	 * An icon rendered at the start of the select in search mode
 	 */
 	icon?: string;
 	/**
-	 * Start enhancer for the option items.
+	 * A component rendered at the start of the options
 	 */
 	itemBefore?: any;
 	/**
-	 * End enhancer for the option items.
+	 * A component rendered at the end of the options
 	 */
 	itemAfter?: any;
 	/**
-	 * Placeholder  when items selected for preset: multi
+	 * Special placeholder for the preset multi when the value is not empty
 	 */
 	textMultiSummary?: ReactNode;
 	/**
-	 * Different configurations of the component
+	 * Configuration for the dropdown
 	 */
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
 	/**
-	 * Defines if the control is not editable.
+	 * Renders component in readonly state
 	 */
 	readonly?: boolean;
 	/**
-	 * Add extra properties to the dropdown list, e.g.: PopoverProps={{ className: css({ zIndex: 947 }) }}
+	 * Object for adding properties to the dropdown
 	 */
-	PopoverProps?: object;
+	'popover-props'?: object;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy

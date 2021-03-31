@@ -2,10 +2,31 @@ import React from 'react';
 
 import { DocTag as Tag, IPropTypes } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Information/Tag',
 	component: Tag,
+	argTypes: {
+		closeable: { table: { category: 'Theme and layout' } },
+		disabled: { table: { category: 'Theme and layout' } },
+		isFocused: { table: { disable: true } },
+		isHovered: { table: { disable: true } },
+		customColor: { table: { category: 'Theme and layout' } },
+		textColor: { table: { category: 'Theme and layout' } },
+		actionHoverColor: { table: { category: 'Theme and layout' } },
+		actionActiveColor: { table: { category: 'Theme and layout' } },
+		actionIconColor: { table: { category: 'Theme and layout' } },
+		variant: { table: { category: 'Theme and layout' } },
+		children: { table: { category: 'Content' } },
+		title: { table: { disable: true } },
+		onActionClick: { table: { category: 'Events' } },
+		onActionKeyDown: { table: { category: 'Events' } },
+		onClick: { table: { category: 'Events' } },
+		onKeyDown: { table: { category: 'Events' } },
+		id: { table: { category: 'Root item properties' } },
+		...getStorybookBaseTableConfig,
+	},
 	parameters: {
 		docs: {
 			source: {
