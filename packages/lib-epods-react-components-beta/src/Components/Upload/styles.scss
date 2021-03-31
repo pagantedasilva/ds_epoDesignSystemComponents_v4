@@ -188,10 +188,8 @@ body {
 		border: 1px solid #066ae3; // EPO primary
 		// should we keep the calc here?
 		//padding: 0 calc(var(--epods--space-inset-base-m) - ( var(--epods--space-inset-base-xs) / 2 ) );
-		padding: 0 14px 0 12px;
-		height: calc(
-			var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px
-		);
+		padding: 0 var(--epods--side-space-button) 0 var(--epods--side-space-button);
+		height: var(--epods--height-button);
 		font-size: var(--epods--font-size-p);
 		transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 		border-radius: 4px;
@@ -200,7 +198,7 @@ body {
 
 		.p-button-label {
 			font-weight: 600;
-			font-size: 18px;
+			font-size: var(--epods--font-size-p);
 			line-height: 26px;
 		}
 	}
@@ -255,6 +253,8 @@ body {
 	.p-fileupload .p-fileupload-buttonbar {
 		padding: 1rem 0;
 		display: flex;
+		background-color: transparent;
+		border: none;
 	}
 	.p-fileupload .p-fileupload-buttonbar .p-button {
 		margin-right: 0;
