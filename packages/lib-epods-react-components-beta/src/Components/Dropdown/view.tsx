@@ -53,21 +53,21 @@ export const View = (props: IDummyProps) => {
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
 			<Select
-        {...props}
-        error={error}
-        onBlurResetsInput={false}
-        backspaceRemoves={backspaceRemoves}
-        getOptionLabel={getOptionLabel || getLabel}
-        labelKey={labelKey}
-        valueKey={valueKey}
-        disabled={props.disabled || props.readonly}
-        onOpen={() => {
-          setIsExpanded(true);
-          props.onOpen && props.onOpen();
-        }}
-        onClose={() => {
-          setIsExpanded(false);
-          props.onClose && props.onClose();
+				{...props}
+				error={error}
+				onBlurResetsInput={false}
+				backspaceRemoves={backspaceRemoves}
+				getOptionLabel={getOptionLabel || getLabel}
+				labelKey={labelKey}
+				valueKey={valueKey}
+				disabled={props.disabled || props.readonly}
+				onOpen={() => {
+					setIsExpanded(true);
+					props.onOpen && props.onOpen();
+				}}
+				onClose={() => {
+					setIsExpanded(false);
+					props.onClose && props.onClose();
 				}}
 				overrides={overrides(props, isExpanded, positive, icon, css) as any}
 			/>
