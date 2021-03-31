@@ -13,7 +13,7 @@ import { languageProvider } from './i18n';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 import { FileUpload, FileUploadProps } from 'primereact/fileupload';
-import { getBaseCustomProps } from "../../Utilities/types/SharedProps";
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 const EmptyTmpt = () => {
 	//const [css, theme]: any = useStyletron();
@@ -51,33 +51,35 @@ export const View = (props: FileUploadProps) => {
 		props.onError && props.onError(event);
 	};
 
-	const myUploader = event => {
+	const myUploader = (event: any) => {
 		//event.files == files to upload
 		console.log(event.files);
-	}
+	};
 
 	const onUpload = () => {
 		// toast.current.show({severity: 'info', summary: 'Success', detail: 'File Uploaded'});
 		console.log('upload is called');
-	}
+	};
 
 	// return <FileUpload name="demo[]" url="./upload" customUpload uploadHandler={myUploader} multiple accept="image/*" maxFileSize={1000000} emptyTemplate={() => <EmptyTmpt />} />
 
-	return <FileUpload
-		chooseLabel={languageProvider.en.chooseLabel}
-		cancelLabel={languageProvider.en.cancelLabel}
-		// customUpload
-		// onUpload={({ xhr, files }) => onUploadHandler({ xhr, files })}
-		// uploadHandler={onUploadHandler}
-		// onError={({ xhr, files }) => onErrorHandler({ xhr, files })}
-		emptyTemplate={() => <EmptyTmpt />}
-		multiple={props.multiple || true}
-		mode={props.mode || 'advanced'}
-		auto={props.auto || false}
-		// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
-		{...props}
-		{...getBaseCustomProps(props)}
-	/>
+	return (
+		<FileUpload
+			chooseLabel={languageProvider.en.chooseLabel}
+			cancelLabel={languageProvider.en.cancelLabel}
+			// customUpload
+			// onUpload={({ xhr, files }) => onUploadHandler({ xhr, files })}
+			// uploadHandler={onUploadHandler}
+			// onError={({ xhr, files }) => onErrorHandler({ xhr, files })}
+			emptyTemplate={() => <EmptyTmpt />}
+			multiple={props.multiple || true}
+			mode={props.mode || 'advanced'}
+			auto={props.auto || false}
+			// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
+			{...props}
+			{...getBaseCustomProps(props)}
+		/>
+	);
 
 	// return (
 	// 	<div>
