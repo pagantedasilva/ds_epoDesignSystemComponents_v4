@@ -1,4 +1,3 @@
-import { themes } from '@storybook/theming';
 import React, { useEffect, useState } from 'react';
 import { useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
