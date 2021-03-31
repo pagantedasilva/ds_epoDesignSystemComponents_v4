@@ -1,22 +1,28 @@
 import './sass/main.scss';
 // import 'primereact/resources/primereact.css';
 // import 'primereact/resources/themes/saga-blue/theme.css';
-export * from './themeProvider/ThemeProvider';
+import { StyleObject as _StyleObject } from 'styletron-react';
+import {
+	useStyletron as _use,
+	withStyle as _withStyle,
+	styled as _styled,
+	LocaleProvider as _LocaleProvider,
+	BaseProvider as _BaseProvider,
+} from 'baseui';
 
-import { useStyletron as useBW, withStyle as withStyleBW } from 'baseui';
-export const useStyletron = useBW;
-export const withStyle = withStyleBW;
+import { Theme as _Theme } from './themeProvider/ThemeProvider';
 
-import { styled as styledBW } from 'baseui';
-export const styled = styledBW;
-
-import { LocaleProvider as LocaleProviderBW } from 'baseui';
-export const LocaleProvider = LocaleProviderBW;
+export const useStyletron = _use;
+export const withStyle = _withStyle;
+export type StyleObject = _StyleObject;
+export const Theme = _Theme;
+export const BaseProvider = _BaseProvider;
+export const styled = _styled;
+export const LocaleProvider = _LocaleProvider;
 
 //TODO: review // do
-import { Theme as ThemeBW } from 'baseui/theme';
-import { StyleObject } from 'styletron-react';
-export type Theme = ThemeBW & {
+import { Theme as _ITheme } from 'baseui/theme';
+export type ITheme = _ITheme & {
 	textarea: object;
 	input: object;
 	button: object;
