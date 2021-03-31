@@ -11,28 +11,15 @@ import { Link } from '../../Link';
 export default {
 	title: 'Information/DataTree',
 	component: DataTree,
-	argTypes: {},
-	parameters: {
-		docs: {
-			description: {
-				component: '',
-			},
-		},
-	},
 };
 
 export const Base = (args: IPropTypes) => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
-	const [nodes, setNodes] = useState([]);
 
 	const treeTableFuncMap = {
 		globalFilter1: setGlobalFilter1,
 	};
-
-	useEffect(() => {
-		exampleData.values();
-	}, [setNodes]);
 
 	const getHeader = globalFilterKey => {
 		return (
@@ -50,7 +37,7 @@ export const Base = (args: IPropTypes) => {
 					</div>
 				</div>
 				<div className="p-treetable-buttons p-treetable-divider flex">
-					<h5 className="mr-m"> {nodes} Selected</h5>
+					<h5 className="mr-m">3 Selected</h5>
 					<Button theme="tertiary" className="mr-m">
 						Button
 					</Button>
@@ -75,34 +62,23 @@ export const Base = (args: IPropTypes) => {
 	const placeholder = 'Placeholder';
 
 	return (
-		console.log('hola', exampleData.values()),
-		(
-			<DataTree
-				// onSelect={setNodes}
-				data-epo="epo-table"
-				selectionKeys={selectedNodeKeys1}
-				globalFilter={globalFilter1}
-				header={header1}
-				value={exampleData}
-				selectionMode="checkbox"
-				onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-				{...args}
-			>
-				<Column
-					field="title"
-					header="Subtitle"
-					expander
-					filter
-					filterPlaceholder={placeholder}
-					sortable
-				></Column>
-				<Column field="text" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-				<Column field="tag" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-				<Column field="description" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-				<Column field="link" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-				<Column field="badge" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-				<Column field="button" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-			</DataTree>
-		)
+		<DataTree
+			data-epo="epo-table"
+			selectionKeys={selectedNodeKeys1}
+			globalFilter={globalFilter1}
+			header={header1}
+			value={exampleData}
+			selectionMode="checkbox"
+			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
+			{...args}
+		>
+			<Column field="title" header="Subtitle" expander filter filterPlaceholder={placeholder} sortable></Column>
+			<Column field="text" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
+			<Column field="tag" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
+			<Column field="description" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
+			<Column field="link" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
+			<Column field="badge" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
+			<Column field="button" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
+		</DataTree>
 	);
 };
