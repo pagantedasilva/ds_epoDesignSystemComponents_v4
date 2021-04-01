@@ -4,6 +4,6 @@ import { View } from './view';
 
 export type ButtonProps = ISmartProps;
 
-export const Button = (props: any) => {
+export const Button = (props: ButtonProps) => {
 	return <View {...props} />;
 };

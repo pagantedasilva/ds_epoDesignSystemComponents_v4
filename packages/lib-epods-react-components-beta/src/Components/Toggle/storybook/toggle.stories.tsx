@@ -45,21 +45,30 @@ export const Default = (onChange, checked, args: IPropTypes) => {
 
 export const Error = ({ error = true, ...args }: any) => {
 	return (
-		<Toggle {...args} error={error}>
-			Toggle label
-		</Toggle>
+		<>
+			<p>
+				<Toggle error>Toggle label</Toggle>
+			</p>
+			<p>
+				<Toggle error checked>
+					Toggle label
+				</Toggle>
+			</p>
+		</>
 	);
 };
 
 export const Disabled = (args: IPropTypes) => {
 	return (
 		<>
-			<Toggle {...args} disabled>
-				Toggle label
-			</Toggle>
-			<Toggle {...args} checked disabled>
-				Toggle label
-			</Toggle>
+			<p>
+				<Toggle disabled>Toggle label</Toggle>
+			</p>
+			<p>
+				<Toggle checked disabled>
+					Toggle label
+				</Toggle>
+			</p>
 		</>
 	);
 };

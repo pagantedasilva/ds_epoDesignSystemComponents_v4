@@ -72,7 +72,6 @@ export const Info = (args: IPropTypes) => {
 			)}
 		>
 			<Textarea
-				{...args}
 				placeholder="Placeholder"
 				id="textarea"
 				value={value}
@@ -92,7 +91,6 @@ export const Disabled = (args: IPropTypes) => (
 		}
 	>
 		<Textarea
-			{...args}
 			placeholder="Placeholder"
 			id="textarea-d"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
@@ -110,7 +108,6 @@ export const Error = (args: IPropTypes) => (
 		}
 	>
 		<Textarea
-			{...args}
 			placeholder="Placeholder"
 			id="textarea-e"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
@@ -128,7 +125,6 @@ export const Positive = (args: IPropTypes) => (
 		}
 	>
 		<Textarea
-			{...args}
 			placeholder="Placeholder"
 			id="textarea-p"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
@@ -147,7 +143,6 @@ export const Readonly = (args: IPropTypes) => (
 		<Textarea
 			readonly
 			placeholder="Placeholder"
-			{...args}
 			id="textarea-r"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 		></Textarea>
@@ -165,7 +160,6 @@ export const Resizable = (args: IPropTypes) => (
 		<Textarea
 			resizable
 			placeholder="Placeholder"
-			{...args}
 			id="textarea-r"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 		></Textarea>

@@ -6,7 +6,7 @@ import { IDummyProps } from './types';
 import { overrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
-export const View = (props: any) => {
+export const View = (props: IDummyProps) => {
 	const { ...newProps } = { ...props, kind: props.theme };
 	const { shape = 'default', size = 'default', iconAfter = undefined, iconBefore = undefined, ...rest } = {
 		...props,
@@ -24,6 +24,7 @@ export const View = (props: any) => {
 
 	return (
 		<Button
+			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
 					<MIcon icon={props.iconBefore} size="18px" title={props.iconBefore} />
@@ -41,7 +42,6 @@ export const View = (props: any) => {
 			overrides={
 				overrides(props, newProps, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, childrenText, ariaChecked) as any
 			}
-			{...rest}
 		>
 			{props.children} {props.text}
 		</Button>
