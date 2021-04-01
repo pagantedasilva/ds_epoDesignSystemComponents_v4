@@ -46,7 +46,7 @@ export default {
 	// ],
 	preserveModules: true, // Important if we want to code split
 	plugins: [
-		require('rollup-plugin-node-resolve')(),
+		// require('rollup-plugin-node-resolve')(),
 		peerDepsExternal(),
 		postcss({
 			extract: false,

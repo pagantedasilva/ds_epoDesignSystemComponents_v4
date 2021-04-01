@@ -202,7 +202,7 @@ export const Range = (args: IPropTypes) => {
 	};
 	return (
 		<FormControl label={'label'} caption={() => 'caption'}>
-			<Datepicker range monthsShown={2} onChange={myOnChange} value={value} {...args} />
+			<Datepicker range monthsShown={2} onChange={myOnChange} value={value} />
 		</FormControl>
 	);
 };

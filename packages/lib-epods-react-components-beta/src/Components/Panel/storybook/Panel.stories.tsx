@@ -50,14 +50,14 @@ export default {
 };
 
 export const Info = ({ title = 'Panel header', ...args }: IPropTypes) => (
-	<Panel {...args} title={'Panel header '}>
+	<Panel title={'Panel header '}>
 		Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero scelerisque,
 		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
 	</Panel>
 );
 
 export const ActionButton = ({ ...args }: IPropTypes) => (
-	<Panel {...args} title={'Panel header '}>
+	<Panel title={'Panel header '}>
 		Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero scelerisque,
 		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
 		<PanelFooter>
@@ -77,7 +77,6 @@ export const Variants = (args: IPropTypes) => {
 
 	return (
 		<Panel
-			{...args}
 			onChange={(e: any) => setValue(e.expanded)}
 			title={
 				<div className={'d-flex justify-content-between align-items-center w-100 ' + css({ height: '18px' })}>
@@ -111,7 +110,7 @@ const WithDSComponent = ({ ...args }: IPropTypes) => {
 	const [checkA, setCheckA] = useState(false);
 	const [checkB, setCheckB] = useState(true);
 	return (
-		<Panel {...args} title={'Panel header'}>
+		<Panel title={'Panel header'}>
 			<div style={{ display: 'inline-block', width: '300px' }}>
 				<FormControl label="Default:">
 					<div>

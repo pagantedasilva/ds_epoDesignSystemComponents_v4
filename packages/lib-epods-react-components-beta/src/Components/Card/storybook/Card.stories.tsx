@@ -89,7 +89,7 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 				border: '1px solid #f2f2f2',
 			}}
 		>
-			<Card {...args} header={CustomCardTitle}>
+			<Card header={CustomCardTitle}>
 				<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 					<p>
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
@@ -129,14 +129,14 @@ export const Scroll = ({ ...args }: IPropTypes) => {
 				border: '1px solid #f2f2f2',
 			}}
 		>
-			<Card {...args} expanded header={CustomCardTitle}>
+			<Card expanded header={CustomCardTitle}>
 				{arr.map((_, index) => (
 					<Checkbox
 						key={index}
 						{...args}
 						aria-label="Checkbox label"
 						data-attr="custom attr"
-						className="test-class"
+						className="test-class mb-xs"
 						id={`test-id-${index}`}
 						name={`test-name-${index}`}
 						checked={value[index]}
@@ -167,7 +167,7 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '1px solid #f2f2f2',
 			}}
 		>
-			<Card header={header} expanded {...args}>
+			<Card header={header} expanded>
 				{arr.map((_, index) => (
 					<div className="mb-xs">
 						<Link

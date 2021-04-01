@@ -16,7 +16,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Calls a onClick event
 	 */
-	onClick?: (event: React.MouseEvent<HTMLButtonElement>, index: number) => any;
+	onClick?: any; //(event: React.MouseEvent<HTMLButtonElement, MouseEvent>, index: number) => any;
 	/**
 	 * Defines which buttons are selected
 	 */
