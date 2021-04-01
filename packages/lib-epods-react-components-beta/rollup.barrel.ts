@@ -45,10 +45,10 @@ export const barrel = {
 		'src/Components/Tag/index.tsx',
 		'src/Components/Textarea/index.tsx',
 		'src/Components/Toggle/index.tsx',
-		'src/Components/Toolbar/index.tsx',
+		//'src/Components/Toolbar/index.tsx',
 		'src/Components/Tooltip/index.tsx',
 		'src/Components/Treeview/index.tsx',
 		'src/Components/Upload/index.tsx',
-		'src/Themes/themeProvider/ThemeProvider.tsx',
+		'src/Themes/',
 	],
 };
