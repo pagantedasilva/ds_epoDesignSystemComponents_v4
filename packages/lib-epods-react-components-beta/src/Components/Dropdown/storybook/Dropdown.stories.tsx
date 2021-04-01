@@ -95,7 +95,6 @@ export const Info = (args: IPropTypes) => {
 				value={value}
 				onChange={params => setValue(params.value)}
 				options={options}
-				{...args}
 			></Dropdown>
 		</FormControl>
 	);
@@ -114,7 +113,6 @@ export const PresetSelect = (args: IPropTypes) => {
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown select">
 				<Dropdown
-					{...args}
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
 					preset={'select'}
@@ -127,7 +125,6 @@ export const PresetSelect = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
-					{...args}
 				/>
 			</FormControl>
 		</div>
@@ -139,7 +136,6 @@ export const PresetCombo = (args: IPropTypes) => {
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown combo">
 				<Dropdown
-					{...args}
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
 					preset={'combo'}
@@ -153,7 +149,6 @@ export const PresetCombo = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
-					{...args}
 				/>
 			</FormControl>
 		</div>
@@ -165,7 +160,6 @@ export const PresetMulti = (args: IPropTypes) => {
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select">
 				<Dropdown
-					{...args}
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
 					preset={'multi'}
@@ -178,7 +172,6 @@ export const PresetMulti = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
-					{...args}
 				/>
 			</FormControl>
 		</div>
@@ -190,7 +183,6 @@ export const PresetMultiTags = (args: IPropTypes) => {
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
-					{...args}
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
 					preset={'multi-tags'}
@@ -204,7 +196,6 @@ export const PresetMultiTags = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
-					{...args}
 				/>
 			</FormControl>
 		</div>
@@ -243,7 +234,6 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
-					{...args}
 				/>
 			</FormControl>
 		</div>
@@ -290,7 +280,6 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 					clearable={false}
 					value={value}
 					onChange={params => setValue(params.value)}
-					{...args}
 				/>
 			</FormControl>
 		</div>
@@ -376,7 +365,6 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 					clearable={false}
 					value={value}
 					onChange={params => setValue(params.value)}
-					{...args}
 				/>
 			</FormControl>
 		</div>
@@ -424,7 +412,6 @@ export const CustomValueLabel = (args: IPropTypes) => {
 					getValueLabel={customValueLabel}
 					value={value}
 					onChange={params => setValue(params.value)}
-					{...args}
 				/>
 			</FormControl>
 		</div>
