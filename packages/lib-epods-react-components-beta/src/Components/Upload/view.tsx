@@ -6,12 +6,12 @@ import { useStyletron } from 'baseui';
 import { languageProvider } from './i18n';
 
 import { FileUpload, FileUploadProps } from 'primereact/fileupload';
-import { getBaseCustomProps } from "../../Utilities/types/SharedProps";
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 const EmptyTmpt = () => {
 	const [useCss] = useStyletron();
 	return (
-		<div className={'p-m-0 ' + useCss({ padding: '22px 17px', display: 'flex', alignItems: 'center' })}>
+		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
 			<Icon icon="publish" color="rgb(159, 164, 170)"></Icon>
 			<span>{languageProvider.en.dragdropArea}</span>
 		</div>
