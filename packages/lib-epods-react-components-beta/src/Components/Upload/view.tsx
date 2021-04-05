@@ -19,15 +19,15 @@ const EmptyTmpt = () => {
 };
 
 export const View = (props: FileUploadProps) => {
-	return <FileUpload
-		chooseLabel={languageProvider.en.chooseLabel}
-		cancelLabel={languageProvider.en.cancelLabel}
-		emptyTemplate={() => <EmptyTmpt />}
-		multiple={props.multiple || true}
-		mode={props.mode || 'advanced'}
-		auto={props.auto || false}
-		// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
-		{...props}
-		{...getBaseCustomProps(props)}
-	/>
+	return <div className="epo-data-upload"><FileUpload
+			chooseLabel={languageProvider.en.chooseLabel}
+			cancelLabel={languageProvider.en.cancelLabel}
+			emptyTemplate={() => <EmptyTmpt />}
+			multiple={props.multiple || true}
+			mode={props.mode || 'advanced'}
+			auto={props.auto || false}
+			// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
+			{...props}
+			{...getBaseCustomProps(props)} />
+			</div>
 };

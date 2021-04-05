@@ -1,8 +1,5 @@
 import React, { Component } from 'react';
 import { ISmartProps, ISmartState } from './types';
-import { withPermissionsProps } from '../../hoc/withPermissions';
-
-type PropsType = ISmartProps & withPermissionsProps;
 
 /**
  * The Upload  is an advanced uploader with dragdrop support, multi file uploads, auto uploading, progress tracking and validations.

@@ -12,7 +12,7 @@ module.exports = {
 	snapshotSerializers: ['enzyme-to-json/serializer'],
 	collectCoverageFrom: [
 		'src/**/*.ts?(x)',
-		'!src/index.ts',
+		'!src/index.ts?(x)',
 		'!src/custom.d.ts',
 		'!src/types/**',
 		'!**/node_modules/**',

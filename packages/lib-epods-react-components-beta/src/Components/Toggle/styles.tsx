@@ -1,4 +1,4 @@
-import { borderColor, borderRadius, borderStyle, borderWidth } from "../../Utilities/utils/Theming";
+import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 // Toggle base styles
 export const ToggleBaseStyles = {
@@ -17,7 +17,7 @@ export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any
 		width: '18px',
 		height: '18px',
 		backgroundColor: $theme.toggle.toggleCircleBackground,
-		...borderWidth($error && !$checked ? '1px': '0'), 
+		...borderWidth($error && !$checked ? '1px' : '0'),
 		...borderStyle('solid'),
 		...borderColor($theme.toggle.toggleTrackErrorBorder),
 		boxShadow: $isFocused ? `0 0 0 2px ${$theme.colors.focus}` : '',
@@ -29,7 +29,7 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 	// Default
 	let result = {
 		backgroundColor: $theme.colors.toggleTrackFill,
-		...borderWidth('0px'), 
+		...borderWidth('0px'),
 	};
 	if ($isHovered) {
 		result = { ...result, backgroundColor: $theme.toggle.toggleTrackHover };
@@ -47,7 +47,7 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 	if ($error) {
 		result = {
 			...result,
-			...borderWidth('1px'), 
+			...borderWidth('1px'),
 			...borderStyle('solid'),
 			...borderColor($theme.toggle.toggleTrackErrorBorder),
 		};
@@ -61,7 +61,7 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 		if ($checked) {
 			result = {
 				...result,
-				...borderWidth('0px'), 
+				...borderWidth('0px'),
 				...borderStyle('solid'),
 				backgroundColor: $theme.toggle.toggleTrackErrorChecked,
 			};

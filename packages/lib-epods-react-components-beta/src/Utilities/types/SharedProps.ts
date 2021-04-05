@@ -18,7 +18,7 @@ export const getBaseCustomProps = (props: any) => {
 
 export const getFormCustomProps = (props: any) => {
 	return {
-		//name: props.name,
+		name: props.name,
 		tabIndex: props.tabIndex || 0,
 		...props['input-props'],
 	};
@@ -37,7 +37,7 @@ export const getStorybookBaseTableConfig = {
 };
 
 export const getStorybookFormTableConfig = {
-	//name: { table: { category: 'Input item properties' } },
+	name: { table: { disable: true } },
 	tabIndex: { table: { category: 'Input item properties' } },
 	'input-props': { table: { category: 'Input item properties' } },
 };
@@ -81,7 +81,7 @@ export interface BaseCustomFormProps extends BaseCustomProps {
 	/**
 	 * Sets the name attribute
 	 */
-	//name?: string;
+	name?: string;
 	/**
 	 * Sets the tabindex attribute
 	 */

@@ -23,9 +23,11 @@ export default {
 export const Default = (args: TooltipProps) => {
 	return (
 		<p>
-			<Tooltip content="Tooltips display short messages." {...args}>
+			<Tooltip content="Tooltips display short messages.">
 				<span>
-					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+					<Link tabIndex={0} url="#" target="_blank">
+						Tooltip stateful example in links
+					</Link>
 				</span>
 			</Tooltip>
 		</p>
@@ -35,9 +37,11 @@ export const Default = (args: TooltipProps) => {
 export const Left = (args: TooltipProps) => {
 	return (
 		<div style={{ marginLeft: '250px' }}>
-			<Tooltip content="Tooltips display short messages." position="left" {...args}>
+			<Tooltip content="Tooltips display short messages." placement="left">
 				<span>
-					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+					<Link tabIndex={0} url="#" target="_blank">
+						Tooltip stateful example in links
+					</Link>
 				</span>
 			</Tooltip>
 		</div>
@@ -47,9 +51,11 @@ export const Left = (args: TooltipProps) => {
 export const Right = (args: TooltipProps) => {
 	return (
 		<div style={{ marginRight: '50px' }}>
-			<Tooltip content="Tooltips display short messages." position="right" {...args}>
+			<Tooltip content="Tooltips display short messages." placement="right">
 				<span>
-					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+					<Link tabIndex={0} url="#" target="_blank">
+						Tooltip stateful example in links
+					</Link>
 				</span>
 			</Tooltip>
 		</div>
@@ -59,9 +65,11 @@ export const Right = (args: TooltipProps) => {
 export const Top = (args: TooltipProps) => {
 	return (
 		<div style={{ marginTop: '50px' }}>
-			<Tooltip content="Tooltips display short messages." position="top" {...args}>
+			<Tooltip content="Tooltips display short messages." placement="top">
 				<span>
-					<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+					<Link tabIndex={0} url="#" target="_blank">
+						Tooltip stateful example in links
+					</Link>
 				</span>
 			</Tooltip>
 		</div>
@@ -70,9 +78,11 @@ export const Top = (args: TooltipProps) => {
 
 export const Bottom = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages." position="bottom" {...args}>
+		<Tooltip content="Tooltips display short messages." placement="bottom">
 			<span>
-				<Link url="#" label="Tooltip stateful example in links." allowed target="_blank" />
+				<Link tabIndex={0} url="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
 			</span>
 		</Tooltip>
 	);
@@ -80,7 +90,7 @@ export const Bottom = (args: TooltipProps) => {
 
 export const TooltipButton = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages." position="right" {...args}>
+		<Tooltip content="Tooltips display short messages." placement="right">
 			<span>
 				<Button theme="primary">Hover here</Button>
 			</span>
@@ -90,9 +100,11 @@ export const TooltipButton = (args: TooltipProps) => {
 
 export const TooltipLink = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages." {...args}>
+		<Tooltip content="Tooltips display short messages.">
 			<span>
-				<Link url="#" label="Link text" allowed target="_blank" />
+				<Link tabIndex={0} url="#" target="_blank">
+					Link text
+				</Link>
 			</span>
 		</Tooltip>
 	);

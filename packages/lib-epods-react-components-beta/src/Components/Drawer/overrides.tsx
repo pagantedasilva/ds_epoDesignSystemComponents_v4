@@ -1,39 +1,34 @@
-import { drawerCloseStyle, drawerBodyStyle } from './styles';
-import { Delete } from 'baseui/icon';
+import { drawerBodyStyle, StyledClose } from './styles';
 import React from 'react';
 import { useStyletron } from 'baseui';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { StatefulTooltip } from '../Tooltip';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export const overrides = (props: ISmartProps) => {
+function CustomClose(props: React.ComponentProps<typeof StyledClose>) {
+	const mountNode = React.useRef<HTMLDivElement | null>(null);
+	const [css] = useStyletron();
+	return (
+		<div ref={mountNode} className={css({ position: 'relative' })}>
+			<StatefulTooltip
+				content="Close"
+				// @ts-ignore
+				mountNode={mountNode.current}
+				position="bottomRight"
+			>
+				<StyledClose {...props} />
+			</StatefulTooltip>
+		</div>
+	);
+}
+
+export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Close: {
-			component: ({ onClick }: any) => {
-				const onKeyPress = (e: any) => {
-					const enterOrSpace =
-						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-					if (enterOrSpace) {
-						e.preventDefault();
-						onClick(e);
-					}
-				};
-
-				const [css, theme] = useStyletron();
-				return (
-					<div
-						role="button"
-						className={css(drawerCloseStyle(props, theme))}
-						tabIndex={0}
-						onClick={onClick}
-						onKeyPress={onKeyPress}
-						aria-label="Close icon"
-					>
-						<Delete color="var(--epods--color-grey-950)" />
-					</div>
-				);
-			},
+			component: CustomClose,
 		},
 		DrawerBody: {
 			style: ({ $theme }: any) => {

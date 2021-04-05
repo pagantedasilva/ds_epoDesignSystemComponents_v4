@@ -20,10 +20,6 @@ export interface ISharedOwnProps {
 	 */
 	children: any;
 	/**
-	 *
-	 */
-	ariaLabel?: string;
-	/**
 	 * Defines the variant of the component
 	 */
 	theme?: Exclude<keyof CustomKind, 'minimal'>;
@@ -31,9 +27,8 @@ export interface ISharedOwnProps {
 
 type ISharedExternalProps = Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps &
-	BaseCustomProps &
-	Omit<Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'size'>, 'ref'>; //ISharedExternalProps
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
+//& Omit<Omit<Omit<React.ComponentProps<'div'>, 'onClick'>, 'size'>, 'ref'>; //ISharedExternalProps
 
 /**
  * ---------------------------------

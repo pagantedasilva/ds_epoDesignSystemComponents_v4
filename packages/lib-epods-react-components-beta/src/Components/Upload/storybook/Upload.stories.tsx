@@ -1,5 +1,5 @@
-import React, {useRef} from 'react';
-import { UploadDoc as Upload, IPropTypes } from './UploadDoc';
+import React from 'react';
+import { UploadDoc as Upload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { DocFeedback as Feedback } from "../../Feedback/storybook/FeedbackDoc";
 

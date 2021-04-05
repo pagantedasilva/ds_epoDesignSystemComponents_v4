@@ -1,15 +1,16 @@
 {
   "name": "@epo/epods-react-components-next",
-  "version": "0.2.5",
+  "version": "0.2.17",
   "private": false,
   "main": "lib/index.js",
+  "module": "lib/index.es.js",
   "files": [
     "lib"
   ],
   "browser": {
-    "index.js": "lib/index.js.js"
+    "index.js": "lib/index.js"
   },
-  "types": "build/index.d.ts",
+  "types": "lib/index.d.ts",
   "dependencies": {
     "baseui": "9.95.1",
     "react": "16.13.1",
@@ -26,12 +27,13 @@
 		"react-transition-group": "4.4.1"
   },
   "scripts": {
-    "build-prod": "rollup  --config rollup.config.js",
+    "build-prod": "rollup -c ",
     "test": "jest --coverage --env=jsdom --passWithNoTests",
     "storybook": "start-storybook",
     "build-storybook": "build-storybook  -c .storybook -o .out",
     "build-storybook-docs": "build-storybook --docs",
-    "prepublishOnly": "npm run build-prod"
+    "prepublishOnly": "npm run build-prod",
+    "lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
   },
   "eslintConfig": {
     "extends": "react-app"

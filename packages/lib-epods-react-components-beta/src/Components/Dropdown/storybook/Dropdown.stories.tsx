@@ -5,6 +5,7 @@ import '@epo/css-framework-alpha/lib/index.min.css';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Value } from '../types';
 
 export default {
 	title: 'Form/Dropdown',
@@ -77,7 +78,7 @@ export default {
 };
 
 export const Info = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	return (
 		<FormControl
@@ -94,7 +95,6 @@ export const Info = (args: IPropTypes) => {
 				value={value}
 				onChange={params => setValue(params.value)}
 				options={options}
-				{...args}
 			></Dropdown>
 		</FormControl>
 	);
@@ -108,78 +108,94 @@ const options = [
 ];
 
 export const PresetSelect = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown select">
 				<Dropdown
-					{...args}
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
 					preset={'select'}
 					value={value}
 					onChange={params => setValue(params.value)}
-					options={options}
-					{...args}
+					options={[
+						{ label: 'AntiqueWhite', id: '#FAEBD7' },
+						{ label: 'Aqua', id: '#00FFFF' },
+						{ label: 'Aquamarine', id: '#7FFFD4' },
+						{ label: 'Azure', id: '#F0FFFF' },
+						{ label: 'Beige', id: '#F5F5DC' },
+					]}
 				/>
 			</FormControl>
 		</div>
 	);
 };
 export const PresetCombo = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown combo">
 				<Dropdown
-					{...args}
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
 					preset={'combo'}
 					placeholder="Placeholder..."
 					value={value}
 					onChange={params => setValue(params.value)}
-					options={options}
-					{...args}
+					options={[
+						{ label: 'AntiqueWhite', id: '#FAEBD7' },
+						{ label: 'Aqua', id: '#00FFFF' },
+						{ label: 'Aquamarine', id: '#7FFFD4' },
+						{ label: 'Azure', id: '#F0FFFF' },
+						{ label: 'Beige', id: '#F5F5DC' },
+					]}
 				/>
 			</FormControl>
 		</div>
 	);
 };
 export const PresetMulti = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select">
 				<Dropdown
-					{...args}
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
 					preset={'multi'}
 					value={value}
 					onChange={params => setValue(params.value)}
-					options={options}
-					{...args}
+					options={[
+						{ label: 'AntiqueWhite', id: '#FAEBD7' },
+						{ label: 'Aqua', id: '#00FFFF' },
+						{ label: 'Aquamarine', id: '#7FFFD4' },
+						{ label: 'Azure', id: '#F0FFFF' },
+						{ label: 'Beige', id: '#F5F5DC' },
+					]}
 				/>
 			</FormControl>
 		</div>
 	);
 };
 export const PresetMultiTags = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
-					{...args}
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
 					preset={'multi-tags'}
 					placeholder="Placeholder..."
 					value={value}
 					onChange={params => setValue(params.value)}
-					options={options}
-					{...args}
+					options={[
+						{ label: 'AntiqueWhite', id: '#FAEBD7' },
+						{ label: 'Aqua', id: '#00FFFF' },
+						{ label: 'Aquamarine', id: '#7FFFD4' },
+						{ label: 'Azure', id: '#F0FFFF' },
+						{ label: 'Beige', id: '#F5F5DC' },
+					]}
 				/>
 			</FormControl>
 		</div>
@@ -187,7 +203,7 @@ export const PresetMultiTags = (args: IPropTypes) => {
 };
 
 export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
 		default: (
 			<span style={{ paddingRight: '8px' }}>
@@ -211,8 +227,13 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 					itemBefore={beforeOptions}
 					value={value}
 					onChange={params => setValue(params.value)}
-					options={options}
-					{...args}
+					options={[
+						{ label: 'AntiqueWhite', id: '#FAEBD7' },
+						{ label: 'Aqua', id: '#00FFFF' },
+						{ label: 'Aquamarine', id: '#7FFFD4' },
+						{ label: 'Azure', id: '#F0FFFF' },
+						{ label: 'Beige', id: '#F5F5DC' },
+					]}
 				/>
 			</FormControl>
 		</div>
@@ -220,7 +241,7 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 };
 
 export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const beforeOptions = (color: string) => {
 		return {
@@ -259,14 +280,13 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 					clearable={false}
 					value={value}
 					onChange={params => setValue(params.value)}
-					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
 export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
 			marginRight: '8px',
@@ -345,14 +365,13 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 					clearable={false}
 					value={value}
 					onChange={params => setValue(params.value)}
-					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
 export const CustomValueLabel = (args: IPropTypes) => {
-	const [value, setValue] = useState<{ label: string; id: string }[]>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const customValueLabel = ({ option }: any) => {
 		const styles = (color: string) => {
@@ -379,7 +398,13 @@ export const CustomValueLabel = (args: IPropTypes) => {
 		<div style={{ width: '400px' }}>
 			<FormControl label="Custom value indicator">
 				<Dropdown
-					options={options}
+					options={[
+						{ label: 'AntiqueWhite', id: '#FAEBD7' },
+						{ label: 'Aqua', id: '#00FFFF' },
+						{ label: 'Aquamarine', id: '#7FFFD4' },
+						{ label: 'Azure', id: '#F0FFFF' },
+						{ label: 'Beige', id: '#F5F5DC' },
+					]}
 					labelKey="label"
 					valueKey="id"
 					searchable={false}
@@ -387,7 +412,6 @@ export const CustomValueLabel = (args: IPropTypes) => {
 					getValueLabel={customValueLabel}
 					value={value}
 					onChange={params => setValue(params.value)}
-					{...args}
 				/>
 			</FormControl>
 		</div>
@@ -397,7 +421,13 @@ export const Variants = (args: IPropTypes) => {
 	return (
 		<div style={{ width: '400px' }}>
 			<Dropdown
-				options={options}
+				options={[
+					{ label: 'AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+					{ label: 'Azure', id: '#F0FFFF' },
+					{ label: 'Beige', id: '#F5F5DC' },
+				]}
 				labelKey="id"
 				valueKey="color"
 				searchable={false}
@@ -406,7 +436,13 @@ export const Variants = (args: IPropTypes) => {
 			/>
 			<br />
 			<Dropdown
-				options={options}
+				options={[
+					{ label: 'AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+					{ label: 'Azure', id: '#F0FFFF' },
+					{ label: 'Beige', id: '#F5F5DC' },
+				]}
 				labelKey="id"
 				valueKey="color"
 				searchable={false}
@@ -417,7 +453,13 @@ export const Variants = (args: IPropTypes) => {
 			<Dropdown options={options} labelKey="id" valueKey="color" searchable={false} clearable={false} disabled />
 			<br />
 			<Dropdown
-				options={options}
+				options={[
+					{ label: 'AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+					{ label: 'Azure', id: '#F0FFFF' },
+					{ label: 'Beige', id: '#F5F5DC' },
+				]}
 				labelKey="id"
 				valueKey="color"
 				searchable={false}
@@ -432,19 +474,43 @@ export const Sizes = (args: IPropTypes) => {
 		<div style={{ width: '400px' }}>
 			<Dropdown
 				size={'compact'}
-				options={options}
+				options={[
+					{ label: 'AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+					{ label: 'Azure', id: '#F0FFFF' },
+					{ label: 'Beige', id: '#F5F5DC' },
+				]}
 				labelKey="id"
 				valueKey="color"
 				searchable={false}
 				clearable={false}
 			/>
 			<br />
-			<Dropdown options={options} labelKey="id" valueKey="color" searchable={false} clearable={false} />
+			<Dropdown
+				options={[
+					{ label: 'AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+					{ label: 'Azure', id: '#F0FFFF' },
+					{ label: 'Beige', id: '#F5F5DC' },
+				]}
+				labelKey="id"
+				valueKey="color"
+				searchable={false}
+				clearable={false}
+			/>
 			<br />
 			<Dropdown
 				className=""
 				size={'large'}
-				options={options}
+				options={[
+					{ label: 'AntiqueWhite', id: '#FAEBD7' },
+					{ label: 'Aqua', id: '#00FFFF' },
+					{ label: 'Aquamarine', id: '#7FFFD4' },
+					{ label: 'Azure', id: '#F0FFFF' },
+					{ label: 'Beige', id: '#F5F5DC' },
+				]}
 				labelKey="id"
 				valueKey="color"
 				searchable={false}

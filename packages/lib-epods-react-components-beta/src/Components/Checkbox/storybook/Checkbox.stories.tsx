@@ -72,33 +72,23 @@ export const Info = (args: IPropTypes) => {
 export const VerticalLayout = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<div style={{ display: 'flex', width: '900px' }}>
-			<div style={{ width: '300px' }}>
+		<div style={{ display: 'flex', width: '100%' }}>
+			<div style={{ width: '32%' }}>
 				<FormControl label="Default:">
 					<>
-						<div style={{ width: '300px' }}>
-							<Checkbox
-								{...args}
-								aria-label="Checkbox label"
-								description={args.description || 'Short Description'}
-							>
+						<div style={{ width: '100%' }}>
+							<Checkbox {...args} aria-label="Checkbox label">
 								{args.children || 'Long label. Very long label. Very very long label.'}
 							</Checkbox>
 						</div>
-						<div style={{ width: '300px' }}>
-							<Checkbox
-								{...args}
-								aria-label="Checkbox label"
-								description={
-									args.description || 'Medium description. Medium description. Medium description'
-								}
-								checked
-							>
+						<div style={{ width: '100%' }}>
+							<Checkbox {...args} aria-label="Checkbox label" className="mt-xs" checked>
 								{args.children || 'Medium label. Medium label.'}
 							</Checkbox>
 						</div>
-						<div style={{ width: '300px' }}>
+						<div style={{ width: '100%' }}>
 							<Checkbox
+								className="mt-xs"
 								{...args}
 								aria-label="Checkbox label"
 								description={
@@ -113,10 +103,10 @@ export const VerticalLayout = (args: IPropTypes) => {
 					</>
 				</FormControl>
 			</div>
-			<div style={{ width: '300px' }}>
+			<div style={{ width: '32%' }}>
 				<FormControl label="Error:">
 					<>
-						<div style={{ width: '300px' }}>
+						<div style={{ width: '100%' }}>
 							<Checkbox
 								{...args}
 								error
@@ -126,7 +116,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 								{args.children || 'Long label. Very long label. Very very long label.'}
 							</Checkbox>
 						</div>
-						<div style={{ width: '300px' }}>
+						<div style={{ width: '100%' }}>
 							<Checkbox
 								{...args}
 								aria-label="Checkbox label"
@@ -139,7 +129,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 								{args.children || 'Medium label. Medium label.'}
 							</Checkbox>
 						</div>
-						<div style={{ width: '300px' }}>
+						<div style={{ width: '100%' }}>
 							<Checkbox
 								{...args}
 								aria-label="Checkbox label"
@@ -156,10 +146,10 @@ export const VerticalLayout = (args: IPropTypes) => {
 					</>
 				</FormControl>
 			</div>
-			<div style={{ width: '300px' }}>
+			<div style={{ width: '32%' }}>
 				<FormControl label="Disabled:">
 					<>
-						<div style={{ width: '300px' }}>
+						<div style={{ width: '100%' }}>
 							<Checkbox
 								{...args}
 								disabled
@@ -169,7 +159,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 								{args.children || 'Long label. Very long label. Very very long label.'}
 							</Checkbox>
 						</div>
-						<div style={{ width: '300px' }}>
+						<div style={{ width: '100%' }}>
 							<Checkbox
 								{...args}
 								aria-label="Checkbox label"
@@ -182,7 +172,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 								{args.children || 'Medium label. Medium label.'}
 							</Checkbox>
 						</div>
-						<div style={{ width: '300px' }}>
+						<div style={{ width: '100%' }}>
 							<Checkbox
 								{...args}
 								aria-label="Checkbox label"
@@ -207,8 +197,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 	return (
 		<>
 			<FormControl label="Default:">
-				<div style={{ display: 'flex', width: '900px' }}>
-					<div style={{ width: '300px' }}>
+				<div style={{ display: 'flex', width: '100%' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							aria-label="Checkbox label"
@@ -217,7 +207,7 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							{args.children || 'Long label. Very long label. Very very long label.'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '300px' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							aria-label="Checkbox label"
@@ -229,7 +219,7 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							{args.children || 'Medium label. Medium label.'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '300px' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							aria-label="Checkbox label"
@@ -245,8 +235,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 				</div>
 			</FormControl>
 			<FormControl label="Error:">
-				<div style={{ display: 'flex', width: '900px' }}>
-					<div style={{ width: '300px' }}>
+				<div style={{ display: 'flex', width: '100%' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							error
@@ -256,7 +246,7 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							{args.children || 'Long label. Very long label. Very very long label.'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '300px' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							aria-label="Checkbox label"
@@ -269,7 +259,7 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							{args.children || 'Medium label. Medium label.'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '300px' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							aria-label="Checkbox label"
@@ -286,8 +276,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 				</div>
 			</FormControl>
 			<FormControl label="Disabled:">
-				<div style={{ display: 'flex', width: '900px' }}>
-					<div style={{ width: '300px' }}>
+				<div style={{ display: 'flex', width: '100%' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							disabled
@@ -297,7 +287,7 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							{args.children || 'Long label. Very long label. Very very long label.'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '300px' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							aria-label="Checkbox label"
@@ -310,7 +300,7 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							{args.children || 'Medium label. Medium label.'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '300px' }}>
+					<div style={{ width: '32%' }}>
 						<Checkbox
 							{...args}
 							aria-label="Checkbox label"

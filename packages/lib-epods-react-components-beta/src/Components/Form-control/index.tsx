@@ -21,10 +21,15 @@ export const FormControlFieldset = (props: ISmartProps) => {
 					{
 						Label: {
 							props: {
-								$as: 'legend'
-							}
+								$as: 'legend',
+							},
 						},
-					}
+						ControlContainer: {
+							style: {
+								display: 'inline-block',
+							},
+						},
+					},
 				)}
 			/>
 		</fieldset>

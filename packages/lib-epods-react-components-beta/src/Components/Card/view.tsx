@@ -1,46 +1,44 @@
 import React from 'react';
-import { Card as CardBW } from 'baseui/card';
-import { Button } from '../Button';
-import { EpoCardGeneralStyles } from './styles';
+
 import { IDummyProps } from './types';
+import { Card } from 'baseui/card';
+import { styled, useStyletron } from '../../Themes';
+
 import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {
-	const CardComponent = () => {
-		return (
-			<CardBW title={props.title} overrides={overrides(props)}>
-				<main style={EpoCardGeneralStyles.cardBodyStyle}>
-					<div
-						style={{
-							display: 'inline-block',
-							width: props.image
-								? 'calc(100% - var(--epods--space-inset-base-m) - var(--epods--card-img-size))'
-								: '100%',
-							minWidth: '100px',
-							marginRight: props.image ? 'var(--epods--space-inset-base-m)' : '0',
-						}}
-					>
-						{props.children}
-					</div>
-					{props.image && (
-						<div
-							style={{
-								...EpoCardGeneralStyles.cardBodyImage,
-								...{ backgroundImage: "url('" + props.image + "')" },
-							}}
-						/>
-					)}
-				</main>
-				{props.action && (
-					<footer style={EpoCardGeneralStyles.cardFooterStyle}>
-						<Button theme="secondary" onClick={(e: any) => props.onAction && props.onAction(e)}>
-							{props.action}
-						</Button>
-					</footer>
-				)}
-			</CardBW>
-		);
-	};
+	return (
+		<Card {...props} title={true} overrides={overrides(props)}>
+			{props.children}
+		</Card>
+	);
+};
 
-	return <CardComponent />;
+export const CardFooter = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+		marginTop: $theme.dialog.footerMargin,
+		width: '100%',
+	};
+});
+
+export const CardBody = ({ children, ...args }: any) => {
+	const [css, theme]: any = useStyletron();
+	return (
+		<div
+			{...args}
+			className={css({
+				position: 'absolute',
+				left: '0',
+				top: '0',
+				bottom: '0',
+				display: 'flex',
+				flexDirection: 'column',
+			})}
+		>
+			<div className={css({ flexGrow: '1', padding: '15px' })}>{children}</div>
+		</div>
+	);
 };

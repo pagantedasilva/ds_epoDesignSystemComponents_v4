@@ -2,10 +2,31 @@ import React from 'react';
 
 import { DocTag as Tag, IPropTypes } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
 	title: 'Information/Tag',
 	component: Tag,
+	argTypes: {
+		closeable: { table: { category: 'Theme and layout' } },
+		disabled: { table: { category: 'Theme and layout' } },
+		isFocused: { table: { disable: true } },
+		isHovered: { table: { disable: true } },
+		customColor: { table: { category: 'Theme and layout' } },
+		textColor: { table: { category: 'Theme and layout' } },
+		actionHoverColor: { table: { category: 'Theme and layout' } },
+		actionActiveColor: { table: { category: 'Theme and layout' } },
+		actionIconColor: { table: { category: 'Theme and layout' } },
+		variant: { table: { category: 'Theme and layout' } },
+		children: { table: { category: 'Content' } },
+		title: { table: { disable: true } },
+		onActionClick: { table: { category: 'Events' } },
+		onActionKeyDown: { table: { category: 'Events' } },
+		onClick: { table: { category: 'Events' } },
+		onKeyDown: { table: { category: 'Events' } },
+		id: { table: { category: 'Root item properties' } },
+		...getStorybookBaseTableConfig,
+	},
 	parameters: {
 		docs: {
 			source: {
@@ -27,10 +48,8 @@ export const Base = (args: IPropTypes) => {
 export const Variants = (args: IPropTypes) => {
 	return (
 		<>
-			<Tag {...args}>{label}</Tag>
-			<Tag variant="outlined" {...args}>
-				{label}
-			</Tag>
+			<Tag>{label}</Tag>
+			<Tag variant="outlined">{label}</Tag>
 		</>
 	);
 };
@@ -38,12 +57,11 @@ export const Variants = (args: IPropTypes) => {
 export const Color = (args: IPropTypes) => {
 	return (
 		<>
-			<Tag {...args}>{label}</Tag>
+			<Tag>{label}</Tag>
 			<Tag
 				customColor={ColorPalette.cyan50}
 				actionHoverColor={ColorPalette.cyan100}
 				actionActiveColor={ColorPalette.cyan200}
-				{...args}
 			>
 				{label}
 			</Tag>
@@ -51,7 +69,6 @@ export const Color = (args: IPropTypes) => {
 				customColor={ColorPalette.blueGrey50}
 				actionHoverColor={ColorPalette.blueGrey100}
 				actionActiveColor={ColorPalette.blueGrey200}
-				{...args}
 			>
 				{label}
 			</Tag>
@@ -60,21 +77,13 @@ export const Color = (args: IPropTypes) => {
 };
 
 export const Disabled = (args: IPropTypes) => {
-	return (
-		<Tag disabled {...args}>
-			{label}
-		</Tag>
-	);
+	return <Tag disabled>{label}</Tag>;
 };
 
 export const Closeable = (args: IPropTypes) => {
-	return <Tag {...args}>{label}</Tag>;
+	return <Tag>{label}</Tag>;
 };
 
 export const NonCloseable = (args: IPropTypes) => {
-	return (
-		<Tag closeable={false} {...args}>
-			{label}
-		</Tag>
-	);
+	return <Tag closeable={false}>{label}</Tag>;
 };
