@@ -1,6 +1,10 @@
 import React from 'react';
 
 import './styles.scss';
+
+import 'primereact/resources/themes/saga-blue/theme.css';
+import 'primereact/resources/primereact.min.css';
+
 import { Icon } from '../Icon';
 import { useStyletron } from 'baseui';
 import { languageProvider } from './i18n';
@@ -19,7 +23,8 @@ const EmptyTmpt = () => {
 };
 
 export const View = (props: FileUploadProps) => {
-	return <div className="epo-data-upload"><FileUpload
+	return <div className="epo-upload">
+		<FileUpload
 			chooseLabel={languageProvider.en.chooseLabel}
 			cancelLabel={languageProvider.en.cancelLabel}
 			emptyTemplate={() => <EmptyTmpt />}
@@ -29,5 +34,5 @@ export const View = (props: FileUploadProps) => {
 			// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
 			{...props}
 			{...getBaseCustomProps(props)} />
-			</div>
+	</div>
 };

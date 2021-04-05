@@ -1,4 +1,4 @@
-.epo-data-upload {
+body .epo-upload {
   width: 100%;
 
   .p-fileupload {
@@ -63,7 +63,7 @@
           margin-left: auto;
           line-height: var(--epods--line-height-p);
           padding: 0px;
-          margin-top: 8px;
+          margin-top: 4px;
         }
 
         .p-message-close:hover {
@@ -76,8 +76,12 @@
           box-shadow: 0 0 0 0.2rem #a6d5fa;
         }
 
-        .p-message-close i.pi:before {
+        .pi.pi-times:before {
+          font-family: "Material Icons";
+          content: 'clear';
           font-size: 24px;
+          font-weight: 400;
+          line-height: 20px;
         }
 
         .p-message-icon {
@@ -134,9 +138,13 @@
       display: flex;
       align-items: center;
 
+      div {
+        padding: 0 0;
+      }
+
       div:last-child {
         padding-right: 0;
-        flex-basis: 100px;
+        flex: 1 1 auto;
         color: var(--epods--color-grey-1000);
 
         button {
@@ -144,20 +152,27 @@
         }
       }
 
+      .pi.pi-times:before {
+        font-family: "Material Icons";
+        content: 'clear';
+        font-size: 18px;
+        display: block;
+      }
+
       div:nth-last-child(2) {
-        flex-basis: 100px;
+        flex: 1 1 auto;
         color: var(--epods--color-grey-1000);
         text-align: center;
+
       }
 
       div:nth-last-child(3) {
-        flex-basis: 100px;
+        flex: 1 1 auto;
         color: var(--epods--color-grey-1000);
         flex-grow: 1;
       }
 
       div:nth-last-child(4) {
-        flex-basis: 100px;
         color: var(--epods--color-grey-1000);
         display: none;
       }
@@ -178,6 +193,8 @@
     .p-fileupload-buttonbar {
       padding: 1rem 0;
       display: flex;
+      border: none;
+      background: transparent;
 
       // THEME
       button.p-button:nth-child(2) {
