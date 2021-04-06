@@ -1,7 +1,12 @@
 /* Textarea */
-[data-epo="epo-input"] {
+[data-epo='epo-input'],
+[data-epo='epo-table'],
+[data-epo='epo-data-table'] {
 	--epods--border-width-input: 1px;
 	--epods--focus-width-input: 2px;
+	--epods--color-input-text: var(--epods--color-grey-950);
+	--epods--color-input-placeholder: var(--epods--color-grey-600);
+	--epods--input-border: 1px solid var(--epods--color-bluegrey-100);
 
 	/***/
 	/* Input */
@@ -16,7 +21,6 @@
 	--epods--padding-color-height-input: 14px;
 
 	@media screen and (min-width: $epo-laptop-xl2-min) {
-
 		/***/
 		/* Input */
 		/* ------------------------- */
@@ -27,9 +31,8 @@
 		--epods--padding-left-input: 8px;
 		--epods--padding-color-height-input: 14px;
 	}
-	
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
 
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
 		/***/
 		/* Input */
 		/* ------------------------- */
@@ -43,4 +46,3 @@
 		--epods--padding-color-height-input: 20px;
 	}
 }
-

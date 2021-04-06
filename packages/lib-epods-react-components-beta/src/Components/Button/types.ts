@@ -33,6 +33,10 @@ export interface ISharedOwnProps {
 	 * Defines the mode of the component (used internally in buttongroups)
 	 */
 	mode?: 'checkbox' | 'radio';
+	/**
+	 * Sets the key property
+	 */
+	key?: any;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

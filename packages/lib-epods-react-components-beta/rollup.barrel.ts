@@ -1,7 +1,7 @@
 export const barrel = {
 	input: [
-		'src/index.ts',
-		'src/Themes/index.ts',
+		'src/index.tsx',
+		'src/Themes/index.tsx',
 		'src/Components/Accordion/index.tsx',
 		'src/Components/Badge/index.tsx',
 		'src/Components/Breadcrumbs/index.tsx',
@@ -9,6 +9,8 @@ export const barrel = {
 		'src/Components/Button-group/index.tsx',
 		'src/Components/Card/index.tsx',
 		'src/Components/Checkbox/index.tsx',
+		'src/Components/Column/index.tsx',
+		'src/Components/Row/index.tsx',
 		'src/Components/Context-menu/index.tsx',
 		'src/Components/Data-table/index.tsx',
 		'src/Components/Data-tree/index.tsx',
@@ -18,7 +20,6 @@ export const barrel = {
 		'src/Components/Dropdown/index.tsx',
 		'src/Components/Feedback/index.tsx',
 		'src/Components/Form-control/index.tsx',
-		'src/Components/Header/index.tsx',
 		'src/Components/Icon/index.tsx',
 		'src/Components/Input/index.tsx',
 		'src/Components/Item/index.tsx',
@@ -44,10 +45,9 @@ export const barrel = {
 		'src/Components/Tag/index.tsx',
 		'src/Components/Textarea/index.tsx',
 		'src/Components/Toggle/index.tsx',
-		'src/Components/Toolbar/index.tsx',
+		//'src/Components/Toolbar/index.tsx',
 		'src/Components/Tooltip/index.tsx',
 		'src/Components/Treeview/index.tsx',
 		'src/Components/Upload/index.tsx',
-		'src/Themes/themeProvider/ThemeProvider.tsx',
 	],
 };

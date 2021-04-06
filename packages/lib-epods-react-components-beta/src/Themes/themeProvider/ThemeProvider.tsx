@@ -51,6 +51,8 @@ const overrides = {
 		foregroundAlt: 'var(--epods--color-tag-active)',
 		foregroundInv: ThemeColors.white,
 
+		accent: ColorPalette.focus,
+
 		// Border
 		borderStateDisabled: 'var(--epods-color-tag-outline-border-disabled)',
 		borderAccent: 'var(--epods--color-signal-info-stroke)',

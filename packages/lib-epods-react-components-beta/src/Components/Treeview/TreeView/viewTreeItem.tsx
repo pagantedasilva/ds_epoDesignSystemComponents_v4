@@ -1,4 +1,3 @@
-import { css } from '@storybook/theming';
 import React from 'react';
 import { StyleObject } from 'styletron-react';
 import { styled, useStyletron } from '../../../Themes';

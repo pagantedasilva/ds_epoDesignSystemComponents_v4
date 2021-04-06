@@ -48,10 +48,8 @@ export const Base = (args: IPropTypes) => {
 export const Variants = (args: IPropTypes) => {
 	return (
 		<>
-			<Tag {...args}>{label}</Tag>
-			<Tag variant="outlined" {...args}>
-				{label}
-			</Tag>
+			<Tag>{label}</Tag>
+			<Tag variant="outlined">{label}</Tag>
 		</>
 	);
 };
@@ -59,12 +57,11 @@ export const Variants = (args: IPropTypes) => {
 export const Color = (args: IPropTypes) => {
 	return (
 		<>
-			<Tag {...args}>{label}</Tag>
+			<Tag>{label}</Tag>
 			<Tag
 				customColor={ColorPalette.cyan50}
 				actionHoverColor={ColorPalette.cyan100}
 				actionActiveColor={ColorPalette.cyan200}
-				{...args}
 			>
 				{label}
 			</Tag>
@@ -72,7 +69,6 @@ export const Color = (args: IPropTypes) => {
 				customColor={ColorPalette.blueGrey50}
 				actionHoverColor={ColorPalette.blueGrey100}
 				actionActiveColor={ColorPalette.blueGrey200}
-				{...args}
 			>
 				{label}
 			</Tag>
@@ -81,21 +77,13 @@ export const Color = (args: IPropTypes) => {
 };
 
 export const Disabled = (args: IPropTypes) => {
-	return (
-		<Tag disabled {...args}>
-			{label}
-		</Tag>
-	);
+	return <Tag disabled>{label}</Tag>;
 };
 
 export const Closeable = (args: IPropTypes) => {
-	return <Tag {...args}>{label}</Tag>;
+	return <Tag>{label}</Tag>;
 };
 
 export const NonCloseable = (args: IPropTypes) => {
-	return (
-		<Tag closeable={false} {...args}>
-			{label}
-		</Tag>
-	);
+	return <Tag closeable={false}>{label}</Tag>;
 };
