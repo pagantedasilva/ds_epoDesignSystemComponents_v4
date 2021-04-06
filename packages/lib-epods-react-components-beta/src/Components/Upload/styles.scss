@@ -1,4 +1,4 @@
-body .epo-upload {
+.epo-upload {
   width: 100%;
 
   .p-fileupload {
@@ -10,7 +10,7 @@ body .epo-upload {
       justify-content: center;
       background: var(--epods--color-grey-0);
       border: 1.6px dashed rgba(28, 55, 89, 0.16); //rgb(218, 223, 228)
-      color: #9FA4AA;
+      color: var(--epods--upload-content-text-color);
       border-radius: var(--epods--border-radius);
       padding: var(--epods--space-inset-base-l) var(--epods--space-inset-base-l);
 
@@ -33,12 +33,14 @@ body .epo-upload {
           height: 46px;
           border: 2px solid var(--epods--color-deeporange-700);
 
-          .pi.pi-times-circle:before {
-            font-family: "Material Icons";
-            content: 'error';
-            display: block;
-            font-size: 24px;
-            line-height: 20px;
+          .pi {
+            &.pi-times-circle:before {
+              font-family: "Material Icons";
+              content: 'error';
+              display: block;
+              font-size: 24px;
+              line-height: 20px;
+            }
           }
         }
 
@@ -62,7 +64,7 @@ body .epo-upload {
           border: none;
           margin-left: auto;
           line-height: var(--epods--line-height-p);
-          padding: 0px;
+          padding: 0;
           margin-top: 4px;
         }
 
@@ -73,7 +75,7 @@ body .epo-upload {
         .p-message-close:focus {
           outline: 0 none;
           outline-offset: 0;
-          box-shadow: 0 0 0 0.2rem #a6d5fa;
+          box-shadow: 0 0 0 0.2rem var(--epods--upload-focus-color);
         }
 
         .pi.pi-times:before {
@@ -106,10 +108,10 @@ body .epo-upload {
     }
 
     .p-message-error {
-      background: #FBEFED;
+      background: var(--epods--upload-error-message-background-color);
       border: 0;
-      box-shadow: 0px 0px 0px 1px rgba(63, 63, 68, 0.07), 0px 1px 3px rgba(63, 63, 68, 0.12);
-      color: #404955;
+      box-shadow: 0 0 0 1px rgba(63, 63, 68, 0.07), 0 1px 3px rgba(63, 63, 68, 0.12);
+      color: var(--epods--upload-error-message-text-color);
 
       .p-message-close {
         color: var(--epods--color-bluegrey-500);
@@ -145,18 +147,19 @@ body .epo-upload {
       div:last-child {
         padding-right: 0;
         flex: 1 1 auto;
-        color: var(--epods--color-grey-1000);
 
         button {
           float: right;
         }
       }
 
-      .pi.pi-times:before {
-        font-family: "Material Icons";
-        content: 'clear';
-        font-size: 18px;
-        display: block;
+      .pi {
+        &.pi-times:before {
+          font-family: "Material Icons";
+          content: 'clear';
+          font-size: 18px;
+          display: block;
+        }
       }
 
       div:nth-last-child(2) {
@@ -207,45 +210,45 @@ body .epo-upload {
       }
 
       button.p-button:last-child:not(.p-disabled) {
-        background: #F2F4F6; // EPO Button
-        color: #404955;
-        border-color: #F2F4F6; // EPO Button
+        background: var(--epods--color-secondary-button-text-color); // EPO Button
+        color: var(--epods--upload-button-text-color);
+        border-color: var(--epods--color-secondary-button-text-color); // EPO Button
       }
 
       button.p-button:nth-child(2):not(.p-disabled) {
         color: var(--epods--color-grey-0);
-        background: #066AE3; // EPO primary
-        border: var(--epods--border-width) solid #066AE3; // EPO primary
+        background: var(--epods--upload-primary-button-background-color); // EPO primary
+        border: var(--epods--border-width) solid var(--epods--upload-primary-button-border-color); // EPO primary
       }
 
       button.p-button:nth-child(2):not(.p-disabled):hover {
-        background: #4991EA; // EPO Button hover
+        background: var(--epods--upload-button-hover-background-color); // EPO Button hover
         color: var(--epods--color-grey-0);
-        border-color: #4991EA; // EPO Button hover
+        border-color: var(--epods--upload-button-hover-border-color); // EPO Button hover
       }
 
       button.p-button:nth-child(2):not(.p-disabled):active {
-        background: #084FA6; // EPO button active
+        background: var(--epods--upload-button-active-background-color); // EPO button active
         color: var(--epods--color-grey-0);
-        border-color: #084FA6; // EPO button active
+        border-color: var(--epods--upload-button-active-border-color); // EPO button active
       }
 
       button.p-button:nth-child(2).p-disabled {
-        background: #CCE1FA; // EPO Button
+        background: var(--epods--upload-button-disabled-background-color); // EPO Button
         color: var(--epods--color-grey-0);
-        border-color: #CCE1FA; // EPO Button
+        border-color: var(--epods--upload-button-disabled-background-color); // EPO Button
       }
 
       button.p-button:last-child:not(.p-disabled):hover {
-        background: #E6ECEE; // EPO Button
-        color: #404955;
-        border-color: #E6ECEE; // EPO Button
+        background: var(--epods--upload-button-disabled-hover-background-color); // EPO Button
+        color: var(--epods--upload-button-text-color);
+        border-color: var(--epods--upload-button-disabled-hover-border-color); // EPO Button
       }
 
       button.p-button:last-child:not(.p-disabled):active {
-        background: #CCDCE6; // EPO button
-        color: #404955;
-        border-color: #CCDCE6; // EPO button
+        background: var(--epods--upload-button-disabled-active-background-color); // EPO button
+        color: var(--epods--upload-button-text-color);
+        border-color: var(--epods--upload-button-disabled-active-border-color); // EPO button
       }
 
       button.p-button:last-child.p-disabled {
@@ -255,39 +258,51 @@ body .epo-upload {
       // End THEME
 
       /** ICONS **/
-      .pi.pi-plus,
-      .pi.pi-upload,
-      .pi.pi-times {
-        margin-right: var(--epods--textIcon-space-button);
+      .pi {
+        &.pi-plus,
+        &.pi-upload,
+        &.pi-times {
+          margin-right: var(--epods--textIcon-space-button);
+        }
       }
 
-      .p-button.p-fileupload-choose {
-        cursor: pointer;
-        margin-right: auto;
+      .p-button {
+        &.p-fileupload-choose {
+          cursor: pointer;
+          margin-right: auto;
+
+          &:focus {
+            box-shadow: 0 0 0 2px var(--epods--color-focus);
+          }
+        }
+
+        &:focus {
+          box-shadow: 0 0 0 2px var(--epods--color-focus);
+        }
       }
 
       .p-fileupload-choose:not(.p-disabled) {
-        background: white; // EPO Button
-        color: #5E7C8F;
+        background: var(--epods--color-grey-0); // EPO Button
+        color: var(--epods--upload-choose-text-color);
         border-color: var(--epods--border-color); // EPO Button
       }
 
       .p-fileupload-choose:not(.p-disabled):hover {
         background: var(--epods--color-grey-200); // EPO Button
-        color: #38576E;
+        color: var(--epods--upload-choose-button-disabled-hover-text-color);
         border-color: var(--epods--border-color); // EPO Button
       }
 
       .p-fileupload-choose:not(.p-disabled):active {
-        background: #CBD0D6; // EPO button
-        color: #38576E;
+        background: var(--epods--upload-choose-button-active-text-color); // EPO button
+        color: var(--epods--upload-choose-button-disabled-active-text-color);
         border-color: var(--epods--border-color); // EPO button
       }
 
       .p-fileupload-choose.p-disabled {
-        background: white; // EPO Button
-        color: #B4C4D7;
-        border-color: #E1E7EB; // EPO Button
+        background: var(--epods--color-grey-0);; // EPO Button
+        color: var(--epods--upload-button-disabled-text-color);
+        border-color: var(--epods--upload-choose-border-color); // EPO Button
       }
 
       .pi.pi-plus:before {
@@ -350,49 +365,55 @@ body .epo-upload {
   }
 
   /* THEME */
-  .p-fileupload .p-progressbar {
-    height: 5px;
-    background-color: rgb(218, 223, 228);
-    margin-top: -2px;
-    border-radius: 2px;
-  }
+  .p-fileupload {
+    &.p-progressbar {
+      height: 5px;
+      background-color: rgb(218, 223, 228);
+      margin-top: -2px;
+      border-radius: 2px;
+    }
 
-  .p-fileupload .p-fileupload-row > div button.p-button-icon-only {
-    color: black;
-    background: transparent;
-    border: 0;
-    padding: 0;
-    height: var(--epods--line-height-p);
-    width: var(--epods--line-height-p);
-  }
+    & .p-fileupload-row > div button.p-button-icon-only {
+      color: var(--epods--color-grey-1000);
+      background: transparent;
+      border: 0;
+      padding: 0;
+      height: var(--epods--line-height-p);
+      width: var(--epods--line-height-p);
 
-  .p-fileupload .p-fileupload-row > div button.p-button-icon-only span.pi:before {
-    color: black;
-    font-size: 18px;
+      &:focus {
+        box-shadow: 0 0 0 2px var(--epods--color-focus);
+      }
+
+      & span.pi:before {
+        color: var(--epods--color-grey-1000);
+        font-size: 18px;
+      }
+    }
   }
 
   .p-fileupload-choose:not(.p-disabled) {
     background: var(--epods--color-grey-0); // EPO Button
-    color: #5E7C8F;
+    color: var(--epods--upload-choose-not-disabled-text-color);
     border-color: var(--epods--border-color); // EPO Button
   }
 
   .p-fileupload-choose:not(.p-disabled):hover {
     background: var(--epods--color-grey-200); // EPO Button
-    color: #38576E;
+    color: var(--epods--upload-choose-not-disabled-hover-text-color);
     border-color: var(--epods--border-color); // EPO Button
   }
 
   .p-fileupload-choose:not(.p-disabled):active {
     background: var(--epods--border-color); // EPO button
-    color: #38576E;
+    color: var(--epods--upload-choose-not-disabled-hover-text-color);
     border-color: var(--epods--border-color); // EPO button
   }
 
   .p-fileupload-choose.p-disabled {
     background: var(--epods--color-grey-0); // EPO Button
-    color: #B4C4D7;
-    border-color: #E1E7EB; // EPO Button
+    color: var(--epods--upload-button-disabled-text-color);
+    border-color: var(--epods--upload-choose-border-color); // EPO Button
   }
 }
 

@@ -23,7 +23,7 @@ const EmptyTmpt = () => {
 };
 
 export const View = (props: FileUploadProps) => {
-	return <div className="epo-upload">
+	return <div data-epo="epo-upload" className="epo-upload">
 		<FileUpload
 			chooseLabel={languageProvider.en.chooseLabel}
 			cancelLabel={languageProvider.en.cancelLabel}
