@@ -1,7 +1,7 @@
 import React from 'react';
 import { UploadDoc as Upload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { DocFeedback as Feedback } from "../../Feedback/storybook/FeedbackDoc";
+import { DocFeedback as Feedback } from '../../Feedback/storybook/FeedbackDoc';
 
 export default {
   title: 'Form/Upload',
@@ -12,7 +12,6 @@ export default {
   parameters: {
     docs: {
       source: {
-        // type: 'code' // It shows all code of story not only the button definition
       },
       description: {
         component: '',
