@@ -190,16 +190,17 @@ export const closeIconStyle = (props: any, $isFocused: boolean) => {
 		return {
 			':before': {
 				content: "'close' !important",
-				fontFamily: 'Material Icons',
-				display: 'block',
-				position: 'absolute',
-				zIndex: 1,
-				color: 'black',
-				fontSize: '18px',
-			},
-		};
-	}
-	return {};
+        fontFamily: 'Material Icons',
+        display: 'block',
+        position: 'absolute',
+        zIndex: 1,
+        color: 'black',
+        fontSize: '18px',
+        ...props.IconsContainerStyle,
+      },
+    };
+  }
+  return { ...props.IconsContainerStyle };
 };
 
 /**

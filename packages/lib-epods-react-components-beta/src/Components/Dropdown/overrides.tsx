@@ -1,14 +1,15 @@
 import React from 'react';
+import { StyledDropdown } from 'baseui/select';
 import {
-	dropdownStatusStyle,
-	valueContainerPaddingStyles,
-	valueContainerInputBadge,
-	optionContentStyle,
-	closeIconStyle,
-	inputSizesStyle,
-	inputPresetMultiStyle,
-	rootStyle,
-	clearIconStyle,
+  dropdownStatusStyle,
+  valueContainerPaddingStyles,
+  valueContainerInputBadge,
+  optionContentStyle,
+  closeIconStyle,
+  inputSizesStyle,
+  inputPresetMultiStyle,
+  rootStyle,
+  clearIconStyle,
 	popOverBodyStyle,
 	multiSumaryDropdown,
 	tagOverrideDropdown,
@@ -16,24 +17,37 @@ import {
 import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import {
-	borderColor,
-	borderRadius,
-	borderStyle,
-	borderWidth,
-	marginSize,
-	paddingSize,
+  borderColor,
+  borderRadius,
+  borderStyle,
+  borderWidth,
+  marginSize,
+  paddingSize,
 } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 
+const getOverrideDropdownElement = (props: any) => {
+  return React.forwardRef<any, any>((p, ref) => {
+    return (
+      <>
+        {props.dropdownTopElement || null}
+        <StyledDropdown {...p} ref={ref} />
+        {props.dropdownBottomElement || null}
+      </>
+    );
+  });
+};
+
+
 export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
-	const HTMLAttrs = getHTMLAttributes(props);
-	return {
-		Root: {
-			style: ({ $theme }: any) => {
-				return { ...rootStyle() };
-			},
-			props: {
-				className: props.className,
+  const HTMLAttrs = getHTMLAttributes(props);
+  return {
+    Root: {
+      style: ({ $theme }: any) => {
+        return { ...rootStyle() };
+      },
+      props: {
+        className: props.className,
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 			},
@@ -144,34 +158,37 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				return { ...(optionContentStyle($theme, $selected, $isHighlighted, props) as any) };
 			},
 		},
-		DropdownListItem: {
-			style: ({ $selected, $isHighlighted, $theme }: any) => {
-				return {
-					...marginSize('0', '0', '0', '0'),
-					...paddingSize('0', '0', '0', '0'),
-					backgroundColor: 'transparent',
-				};
-			},
-		},
-		Dropdown: {
-			style: () => {
-				return {
-					...paddingSize('0', '0', '0', '0'),
-					boxShadow: 'none',
-					':focus': { outline: '0' },
-				};
-			},
-		},
-		DropdownContainer: {
-			style: () => {
-				return {
-					boxShadow: 'none',
-					...props.DropdownContainerStyle,
-				};
-			},
-			props: { 'data-epo': 'epo-dropdown' },
-		},
-		/* TAGS OVERRIDES */
+    DropdownListItem: {
+      style: ({ $selected, $isHighlighted, $theme }: any) => {
+        return {
+          ...marginSize('0', '0', '0', '0'),
+          ...paddingSize('0', '0', '0', '0'),
+          backgroundColor: 'transparent',
+        };
+      },
+    },
+    Dropdown: {
+      style: () => {
+        return {
+          ...paddingSize('0', '0', '0', '0'),
+          boxShadow: 'none',
+          ':focus': { outline: '0' },
+        };
+      },
+      ...(props.dropdownTopElement || props.dropdownBottomElement) && {
+        component: getOverrideDropdownElement(props),
+      },
+    },
+    DropdownContainer: {
+      style: () => {
+        return {
+          boxShadow: 'none',
+          ...props.DropdownContainerStyle,
+        };
+      },
+      props: { 'data-epo': 'epo-dropdown' },
+    },
+    /* TAGS OVERRIDES */
 		MultiValue: {
 			...tagOverrideDropdown(props),
 		},
