@@ -25,7 +25,6 @@ export const Default = () => {
 
   const onUpload = () => {
     setIsUploadSuccessFull(true);
-    console.log('Upload successful');
   }
 
   return <div style={{display: 'flex', justifyContent: 'center', width: 700}}>
@@ -58,7 +57,6 @@ export const UploadWithError = () => {
 
   const onError = () => {
     setIsUploadError(true);
-    console.log('Upload error triggered');
   }
 
   return <div style={{display: 'flex', justifyContent: 'center', flexDirection: 'column', width: 700}}>
