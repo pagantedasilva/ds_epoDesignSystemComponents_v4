@@ -14,7 +14,7 @@ const Main: React.FC = () => {
 			label: 'Dosier search',
 			icon: 'search',
 			tooltip: 'Dosier search',
-			URL: '#',
+			url: 'javascript:void(0)',
 			action: () => alert('Dosier Search'),
 		},
 		{
@@ -22,7 +22,7 @@ const Main: React.FC = () => {
 			label: 'Events',
 			icon: 'assessment',
 			tooltip: 'Events',
-			URL: '#',
+			url: 'javascript:void(0)',
 			action: () => alert('Events'),
 		},
 		{
@@ -30,7 +30,7 @@ const Main: React.FC = () => {
 			label: 'Warnings',
 			icon: 'warning',
 			tooltip: 'Warnings',
-			URL: '#',
+			url: 'javascript:void(0)',
 			action: () => alert('Warnings'),
 		},
 	];

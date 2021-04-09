@@ -17,21 +17,9 @@ const ITEMS = Array.from({ length: 10 }, () => ({
 	name: 'search',
 	label: 'Dosier search',
 	tooltip: 'Dosier search',
-	URL: '#',
+	url: 'javascript:void(0)',
 	action: () => alert('Dosier Search'),
 }));
-
-/*
-	{
-		name: 'search',
-		label: 'Dosier search',
-		icon: 'search',
-		tooltip: 'Dosier search',
-		URL: '#',
-		action: () => alert('Dosier Search'),
-	},
-	
-*/
 
 storiesOf('Experimental/List', module).add('List base custom sidebar', () => (
 	<>

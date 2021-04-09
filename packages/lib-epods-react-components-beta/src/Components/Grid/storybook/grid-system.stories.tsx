@@ -35,7 +35,7 @@ const content = [
 		label: 'Dosier search',
 		icon: 'search',
 		tooltip: 'Dosier search',
-		URL: '#',
+		url: 'javascript:void(0)',
 		action: () => alert('Dosier Search'),
 	},
 	{
@@ -43,7 +43,7 @@ const content = [
 		label: 'Events',
 		icon: 'assessment',
 		tooltip: 'Events',
-		URL: '#',
+		url: 'javascript:void(0)',
 		action: () => alert('Events'),
 	},
 	{
@@ -51,20 +51,41 @@ const content = [
 		label: 'Warnings',
 		icon: 'warning',
 		tooltip: 'Warnings',
-		URL: '#',
+		url: 'javascript:void(0)',
 		action: () => alert('Warnings'),
 	},
-	{ name: 'folder', label: 'Folder', icon: 'folder', tooltip: 'Folder', URL: '#', action: () => alert('Folder') },
-	{ name: 'menu', label: 'Menu', icon: 'menu', tooltip: 'Menu', URL: '#', action: () => alert('Menu') },
-	{ name: 'usb', label: 'Usb', icon: 'usb', tooltip: 'Usb', URL: '#', action: () => alert('Usb') },
-	{ name: 'nfc', label: 'Nfc', icon: 'nfc', tooltip: 'Nfc', URL: '#', action: () => alert('Nfc') },
-	{ name: 'cloud', label: 'Cloud', icon: 'cloud', tooltip: 'Cloud', URL: '#', action: () => alert('Cloud') },
+	{
+		name: 'folder',
+		label: 'Folder',
+		icon: 'folder',
+		tooltip: 'Folder',
+		url: 'javascript:void(0)',
+		action: () => alert('Folder'),
+	},
+	{
+		name: 'menu',
+		label: 'Menu',
+		icon: 'menu',
+		tooltip: 'Menu',
+		url: 'javascript:void(0)',
+		action: () => alert('Menu'),
+	},
+	{ name: 'usb', label: 'Usb', icon: 'usb', tooltip: 'Usb', url: 'javascript:void(0)', action: () => alert('Usb') },
+	{ name: 'nfc', label: 'Nfc', icon: 'nfc', tooltip: 'Nfc', url: 'javascript:void(0)', action: () => alert('Nfc') },
+	{
+		name: 'cloud',
+		label: 'Cloud',
+		icon: 'cloud',
+		tooltip: 'Cloud',
+		url: 'javascript:void(0)',
+		action: () => alert('Cloud'),
+	},
 	{
 		name: 'battery',
 		label: 'Battery',
 		icon: 'battery_full',
 		tooltip: 'Battery',
-		URL: '#',
+		url: 'javascript:void(0)',
 		action: () => alert('Battery'),
 	},
 ];
@@ -114,11 +135,14 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 								allowed={true}
 								displayMode={0}
 								denied={<Icon icon="warning" />}
-								image={'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'}
+								image={
+									'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'
+								}
 								icon={'menu'}
 							>
 								<p>
-									Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl
+									Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non
+									facilisis nisl
 								</p>
 							</EpoCard>
 						</div>
@@ -129,11 +153,14 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 								allowed={true}
 								displayMode={0}
 								denied={<Icon icon="warning" />}
-								image={'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'}
+								image={
+									'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'
+								}
 								icon={'menu'}
 							>
 								<p>
-									Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl
+									Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non
+									facilisis nisl
 								</p>
 							</EpoCard>
 						</div>
@@ -144,11 +171,14 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 								allowed={true}
 								displayMode={0}
 								denied={<Icon icon="warning" />}
-								image={'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'}
+								image={
+									'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'
+								}
 								icon={'menu'}
 							>
 								<p>
-									Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl
+									Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non
+									facilisis nisl
 								</p>
 							</EpoCard>
 						</div>
