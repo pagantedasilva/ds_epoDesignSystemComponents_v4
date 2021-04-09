@@ -2,8 +2,10 @@ import React from 'react';
 import { useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
 import { Link } from '../Link';
-import { Icon, MIcon } from '../Icon';
+import { MIcon } from '../Icon';
+import { StatefulTooltip } from '../Tooltip';
 import {
+	snackbarBaseStyles,
 	snackbarLinkStyle,
 	snackbarIconStyle,
 	snackbarBodyStyle,
@@ -18,40 +20,40 @@ import { overrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-export const View = (props: EpoType) => {
+export const View = (props: IDummyProps) => {
+	const { kind = 'info' } = props;
+
 	const [css] = useStyletron();
 	let kindIcon = 'info';
 	let colorIcon = 'var(--epods--color-blue-900)';
 
-	if (props.kind === 'positive') {
+	if (kind === 'positive') {
 		kindIcon = 'check';
 		colorIcon = 'var(--epods--color-lightgreen-900)';
 	}
 
-	if (props.kind === 'warning') {
-		kindIcon = props.kind;
+	if (kind === 'warning') {
+		kindIcon = kind;
 		colorIcon = 'var(--epods--color-amber-900)';
 	}
 
-	if (props.kind === 'negative') {
+	if (kind === 'negative') {
 		kindIcon = 'error';
 		colorIcon = 'var(--epods--color-deeporange-900)';
 	}
 
-	const { allowed, displayMode, denied } = props;
-
 	const automaticTitle =
-		props.kind === 'info'
-			? 'Information:'
-			: props.kind === 'negative'
-			? 'Error:'
-			: props.kind === 'positive'
-			? 'Success:'
-			: props.kind === 'warning'
-			? 'Warning:'
+		kind === 'info'
+			? 'Information'
+			: kind === 'negative'
+			? 'Error'
+			: kind === 'positive'
+			? 'Success'
+			: kind === 'warning'
+			? 'Warning'
 			: ' ';
 
-	const title = props.title || automaticTitle;
+	const title = !props.hiddenTitle ? props.title || automaticTitle + ':' : '';
 
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
@@ -61,19 +63,25 @@ export const View = (props: EpoType) => {
 	}
 
 	return (
-		<span style={{ display: 'inline-block', maxWidth: '100%' }}>
+		<span className={css(snackbarBaseStyles)}>
 			<div className={props.className}>
 				<Toast {...props} overrides={overrides(props) as any}>
 					<div className={css(snackbarBodyStyle)}>
 						<div className={css(snackbarIconStyle)}>
-							<MIcon
-								icon={kindIcon}
-								color={colorIcon}
-								size={'24px'}
-								// The icon is decorative as the error message
-								// includes the error type
-								aria-hidden="true"
-							></MIcon>
+							{props.tooltipTitle ? (
+								<StatefulTooltip position={'bottom'} content={props.title || automaticTitle}>
+									<span>
+										<MIcon
+											icon={kindIcon}
+											color={colorIcon}
+											size={'24px'}
+											aria-hidden="true"
+										></MIcon>
+									</span>
+								</StatefulTooltip>
+							) : (
+								<MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
+							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
 							<div className={css(fluidBodyStyle)}>
@@ -82,25 +90,16 @@ export const View = (props: EpoType) => {
 							</div>
 						</div>
 						<div className={css(staticBodyContentStyle)}>
-							{props.link &&
-								props.link.url &&
-								!props.link.action &&
-								(props.displayMode === 2 && props.allowed === false ? null : (
-									<div className={css(snackbarLinkStyle)}>
-										<Link href={props.link.url} disabled={!allowed}>
-											{props.link.text}
-										</Link>
-									</div>
-								))}
-							{props.link &&
-								props.link.action &&
-								(props.displayMode === 2 && props.allowed === false ? null : (
-									<div className={css(snackbarLinkStyle)}>
-										<Link onClick={props.link.action} disabled={!allowed}>
-											{props.link.text}
-										</Link>
-									</div>
-								))}
+							{props.link && props.link.url && !props.link.action && (
+								<div className={css(snackbarLinkStyle)}>
+									<Link href={props.link.url}>{props.link.text}</Link>
+								</div>
+							)}
+							{props.link && props.link.action && (
+								<div className={css(snackbarLinkStyle)}>
+									<Link onClick={props.link.action}>{props.link.text}</Link>
+								</div>
+							)}
 						</div>
 						{props.children}
 					</div>
