@@ -210,9 +210,9 @@
       }
 
       button.p-button:last-child:not(.p-disabled) {
-        background: var(--epods--color-secondary-button-text-color); // EPO Button
+        background: var(--epods--upload-color-secondary-button-color); // EPO Button
         color: var(--epods--upload-button-text-color);
-        border-color: var(--epods--color-secondary-button-text-color); // EPO Button
+        border-color: var(--epods--upload-color-secondary-button-color); // EPO Button
       }
 
       button.p-button:nth-child(2):not(.p-disabled) {
