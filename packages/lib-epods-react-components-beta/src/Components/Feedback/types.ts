@@ -1,13 +1,6 @@
 import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export interface KIND {
-	info: 'info';
-	positive: 'positive';
-	warning: 'warning';
-	negative: 'negative';
-}
-
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -30,8 +23,10 @@ interface ISharedOwnProps {
 		url?: string;
 		action?: (e?: any) => void;
 	};
-	hiddenTitle?: boolean;
-	tooltipTitle?: boolean;
+	/**
+	 * Shows the feedback title into a tooltip
+	 */
+	tooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy

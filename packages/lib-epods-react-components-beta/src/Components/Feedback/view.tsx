@@ -14,11 +14,8 @@ import {
 	fluidBodyStyle,
 	staticBodyContentStyle,
 } from './styles';
-import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
-
-type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = (props: IDummyProps) => {
 	const { kind = 'info' } = props;
@@ -53,7 +50,7 @@ export const View = (props: IDummyProps) => {
 			? 'Warning'
 			: ' ';
 
-	const title = !props.hiddenTitle ? props.title || automaticTitle + ':' : '';
+	const title = !props.tooltip ? props.title || automaticTitle + ':' : '';
 
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
@@ -68,7 +65,7 @@ export const View = (props: IDummyProps) => {
 				<Toast {...props} overrides={overrides(props) as any}>
 					<div className={css(snackbarBodyStyle)}>
 						<div className={css(snackbarIconStyle)}>
-							{props.tooltipTitle ? (
+							{props.tooltip ? (
 								<StatefulTooltip position={'bottom'} content={props.title || automaticTitle}>
 									<span>
 										<MIcon
