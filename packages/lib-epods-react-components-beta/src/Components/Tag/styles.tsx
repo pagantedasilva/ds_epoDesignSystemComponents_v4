@@ -31,12 +31,13 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 		...paddingSize('0', '6px', '0', '2px'),
 		borderLeftWidth: $variant === 'outlined' ? '1px' : '',
 		borderLeftStyle: $variant === 'outlined' ? 'solid' : '',
-		borderLeftColor: props.disabled
-			? $theme.tag.tagDisabledInnerBorderColor
-			: props.customColor || $theme.tag.tagInnerBorderColor,
+		borderLeftColor: props.disabled ? $theme.tag.tagDisabledInnerBorderColor : $theme.colors.white,
 
 		':hover': {
 			backgroundColor: props.disabled ? '' : props.actionHoverColor,
+			borderLeftColor: props.disabled
+				? $theme.tag.tagDisabledInnerBorderColor
+				: props.customColor || $theme.tag.tagInnerBorderColor,
 		},
 		':active': {
 			backgroundColor: props.disabled ? '' : props.actionActiveColor,
