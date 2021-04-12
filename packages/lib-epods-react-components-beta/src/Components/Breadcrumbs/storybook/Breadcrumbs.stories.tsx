@@ -82,7 +82,7 @@ const values: IItems[] = [
 export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
 	return (
 		<>
-			<Breadcrumbs items={values} collapse={collapse} {...args} />
+			<Breadcrumbs items={values} collapse={collapse} />
 		</>
 	);
 };
@@ -90,7 +90,7 @@ export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }:
 export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Breadcrumbs items={values} {...args} />
+			<Breadcrumbs items={values} />
 		</>
 	);
 };

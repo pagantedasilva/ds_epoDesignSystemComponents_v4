@@ -50,10 +50,8 @@ export default {
 export const Default = (args: IPropTypes) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
-			<StatefulPopover content="Popovers display short messages." {...args}>
-				<span>
-					<Button theme="tertiary">Popover stateful example</Button>
-				</span>
+			<StatefulPopover content="Popovers display short messages.">
+				<Button theme="tertiary">Popover stateful example</Button>
 			</StatefulPopover>
 		</p>
 	);
@@ -63,10 +61,8 @@ export const Left = (args: IPropTypes) => {
 	return (
 		<div style={{ width: '100%' }}>
 			<p style={{ textAlign: 'center' }}>
-				<StatefulPopover content="Popovers display short messages." placement="left" {...args}>
-					<span>
-						<Button theme="tertiary">Popover stateful example</Button>
-					</span>
+				<StatefulPopover content="Popovers display short messages." placement="left">
+					<Button theme="tertiary">Popover stateful example</Button>
 				</StatefulPopover>
 			</p>
 		</div>
@@ -77,10 +73,8 @@ export const Right = (args: IPropTypes) => {
 	return (
 		<div style={{ width: '100%' }}>
 			<p style={{ textAlign: 'center' }}>
-				<StatefulPopover content="Popovers display short messages." placement="right" {...args}>
-					<span>
-						<Button theme="tertiary">Popover stateful example</Button>
-					</span>
+				<StatefulPopover content="Popovers display short messages." placement="right">
+					<Button theme="tertiary">Popover stateful example</Button>
 				</StatefulPopover>
 			</p>
 		</div>
@@ -91,10 +85,8 @@ export const Top = (args: IPropTypes) => {
 	return (
 		<div style={{ marginTop: '50px' }}>
 			<p style={{ textAlign: 'center' }}>
-				<StatefulPopover content="Popovers display short messages." placement="top" {...args}>
-					<span>
-						<Button theme="tertiary">Popover stateful example</Button>
-					</span>
+				<StatefulPopover content="Popovers display short messages." placement="top">
+					<Button theme="tertiary">Popover stateful example</Button>
 				</StatefulPopover>
 			</p>
 		</div>
@@ -104,7 +96,7 @@ export const Top = (args: IPropTypes) => {
 export const Bottom = (args: IPropTypes) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
-			<StatefulPopover content="Popovers display short messages." placement="bottom" {...args}>
+			<StatefulPopover content="Popovers display short messages." placement="bottom">
 				<span>
 					<Button theme="tertiary">Popover stateful example</Button>
 				</span>
@@ -115,7 +107,7 @@ export const Bottom = (args: IPropTypes) => {
 
 export const PopoverLink = (args: IPropTypes) => {
 	return (
-		<StatefulPopover content="Popovers display short messages." {...args}>
+		<StatefulPopover content="Popovers display short messages.">
 			<span>
 				<Link href="javascript:void(0)">Link text</Link>
 			</span>
@@ -136,8 +128,9 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 							Content render prop is passed a <code>close()</code> callback so it you can manually trigger
 							popover close from within
 						</p>
-						<br />
-						<Button onClick={close}>Close</Button>
+						<Button theme="tertiary" onClick={close}>
+							Close
+						</Button>
 					</div>
 				)}
 			>
@@ -165,7 +158,7 @@ export const FocusControl = (args: ISmartProps) => {
 						</p>
 						<Input aria-label="first input"></Input>
 						<br />
-						<Button theme="primary" onClick={() => setIsOpen(false)}>
+						<Button theme="tertiary" onClick={() => setIsOpen(false)}>
 							Close
 						</Button>
 					</div>

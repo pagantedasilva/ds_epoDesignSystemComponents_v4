@@ -1,6 +1,5 @@
 import React, { FC, ReactNode } from 'react';
 import { FileUpload } from '../index';
-// import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes {
   /**

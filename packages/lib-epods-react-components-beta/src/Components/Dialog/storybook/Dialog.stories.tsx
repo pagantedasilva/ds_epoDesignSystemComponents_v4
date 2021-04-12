@@ -46,7 +46,7 @@ export const Info = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTy
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog icon="chat" kind="neutral" header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<p>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.
@@ -62,7 +62,7 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog icon="home" kind="positive" header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<p>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.
@@ -101,7 +101,7 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 			<div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
 				<div>Custom header component</div>
 				<div>
-					<Badge theme="grey">314</Badge>
+					<Badge theme="red">314</Badge>
 				</div>
 			</div>
 		);
@@ -109,7 +109,13 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} header={customHeader()} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog
+				icon="warning"
+				kind="warning"
+				header={customHeader()}
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+			>
 				<p>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.

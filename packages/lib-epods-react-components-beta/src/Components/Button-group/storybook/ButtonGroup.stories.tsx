@@ -60,7 +60,6 @@ export const Base = (args: IPropTypes) => {
 			id="id-group"
 			aria-label="asdf"
 			root-ref={myRef}
-			{...args}
 			className="mr-xs"
 			onClick={onClickHandle}
 			selected={selected}

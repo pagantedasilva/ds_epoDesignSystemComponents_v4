@@ -1,6 +1,6 @@
 import React from 'react';
 import { MIcon } from '../Icon';
-import { StatefulTooltip } from '../Tooltip';
+import { StatefulPopover } from '../Popover';
 import { datepickerLiterals } from './i18n';
 import {
 	WeekdayHeaderStyles,
@@ -21,11 +21,9 @@ const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	const [css, theme]: any = useStyletron();
 	//className={css({ width: theme.calendar.dayWidth })}
 	return (
-		<StatefulTooltip content={tooltip} position="top">
-			<span>
-				<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
-			</span>
-		</StatefulTooltip>
+		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
+			<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
+		</StatefulPopover>
 	);
 };
 
