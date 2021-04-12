@@ -10,7 +10,7 @@
       justify-content: center;
       background: var(--epods--color-grey-0);
       border: 1.6px dashed rgba(28, 55, 89, 0.16); //rgb(218, 223, 228)
-      color: var(--epods--upload-content-text-color);
+      color: var(--epods--color-grey-600);
       border-radius: var(--epods--border-radius);
       padding: var(--epods--space-inset-base-l) var(--epods--space-inset-base-l);
 
@@ -75,7 +75,7 @@
         .p-message-close:focus {
           outline: 0 none;
           outline-offset: 0;
-          box-shadow: 0 0 0 0.2rem var(--epods--upload-focus-color);
+          box-shadow: 0 0 0 0.2rem var(--epods--color-grey-950);
         }
 
         .pi.pi-times:before {
@@ -108,10 +108,10 @@
     }
 
     .p-message-error {
-      background: var(--epods--upload-error-message-background-color);
+      background: var(--epods--color-deeporange-50);
       border: 0;
       box-shadow: 0 0 0 1px rgba(63, 63, 68, 0.07), 0 1px 3px rgba(63, 63, 68, 0.12);
-      color: var(--epods--upload-error-message-text-color);
+      color: var(--epods--color-grey-950);
 
       .p-message-close {
         color: var(--epods--color-bluegrey-500);
@@ -210,44 +210,44 @@
       }
 
       button.p-button:last-child:not(.p-disabled) {
-        background: var(--epods--upload-color-secondary-button-color); // EPO Button
-        color: var(--epods--upload-button-text-color);
-        border-color: var(--epods--upload-color-secondary-button-color); // EPO Button
+        background: var(--epods--color-grey-300); // EPO Button
+        color: var(--epods--color-grey-700);
+        border-color: var(--epods--color-grey-300); // EPO Button
       }
 
       button.p-button:nth-child(2):not(.p-disabled) {
+        background: var(--epods--color-blue-a-700); // EPO primary
         color: var(--epods--color-grey-0);
-        background: var(--epods--upload-primary-button-background-color); // EPO primary
-        border: var(--epods--border-width) solid var(--epods--upload-primary-button-border-color); // EPO primary
+        border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
       }
 
       button.p-button:nth-child(2):not(.p-disabled):hover {
-        background: var(--epods--upload-button-hover-background-color); // EPO Button hover
+        background: var(--epods--color-blue-a-700); // EPO primary
         color: var(--epods--color-grey-0);
-        border-color: var(--epods--upload-button-hover-border-color); // EPO Button hover
+        border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
       }
 
       button.p-button:nth-child(2):not(.p-disabled):active {
-        background: var(--epods--upload-button-active-background-color); // EPO button active
+        background: var(--epods--color-blue-a-700);  // EPO button active
         color: var(--epods--color-grey-0);
-        border-color: var(--epods--upload-button-active-border-color); // EPO button active
+        border-color: var(--epods--color-blue-a-700); // EPO button active
       }
 
       button.p-button:nth-child(2).p-disabled {
-        background: var(--epods--upload-button-disabled-background-color); // EPO Button
+        background: var(--epods--color-blue-a-100); // EPO Button
         color: var(--epods--color-grey-0);
-        border-color: var(--epods--upload-button-disabled-background-color); // EPO Button
+        border-color: var(--epods--color-blue-a-100); // EPO Button
       }
 
       button.p-button:last-child:not(.p-disabled):hover {
         background: var(--epods--upload-button-disabled-hover-background-color); // EPO Button
-        color: var(--epods--upload-button-text-color);
+        color: var(--epods--color-grey-700);
         border-color: var(--epods--upload-button-disabled-hover-border-color); // EPO Button
       }
 
       button.p-button:last-child:not(.p-disabled):active {
         background: var(--epods--upload-button-disabled-active-background-color); // EPO button
-        color: var(--epods--upload-button-text-color);
+        color: var(--epods--color-grey-700);
         border-color: var(--epods--upload-button-disabled-active-border-color); // EPO button
       }
 
@@ -283,7 +283,7 @@
 
       .p-fileupload-choose:not(.p-disabled) {
         background: var(--epods--color-grey-0); // EPO Button
-        color: var(--epods--upload-choose-text-color);
+        color: var(--epods--color-bluegrey-500);
         border-color: var(--epods--border-color); // EPO Button
       }
 
@@ -293,16 +293,10 @@
         border-color: var(--epods--border-color); // EPO Button
       }
 
-      .p-fileupload-choose:not(.p-disabled):active {
-        background: var(--epods--upload-choose-button-active-text-color); // EPO button
-        color: var(--epods--upload-choose-button-disabled-active-text-color);
-        border-color: var(--epods--border-color); // EPO button
-      }
-
       .p-fileupload-choose.p-disabled {
-        background: var(--epods--color-grey-0);; // EPO Button
-        color: var(--epods--upload-button-disabled-text-color);
-        border-color: var(--epods--upload-choose-border-color); // EPO Button
+        background: var(--epods--color-blue-100);; // EPO Button
+        color: var(--epods--color-grey-0);
+        border-color: var(--epods--color-blue-100); // EPO Button
       }
 
       .pi.pi-plus:before {
@@ -394,26 +388,20 @@
 
   .p-fileupload-choose:not(.p-disabled) {
     background: var(--epods--color-grey-0); // EPO Button
-    color: var(--epods--upload-choose-not-disabled-text-color);
+    color: var(--epods--color-bluegrey-500);
     border-color: var(--epods--border-color); // EPO Button
   }
 
   .p-fileupload-choose:not(.p-disabled):hover {
     background: var(--epods--color-grey-200); // EPO Button
-    color: var(--epods--upload-choose-not-disabled-hover-text-color);
+    color: var(--epods--color-bluegrey-700);
     border-color: var(--epods--border-color); // EPO Button
   }
 
   .p-fileupload-choose:not(.p-disabled):active {
     background: var(--epods--border-color); // EPO button
-    color: var(--epods--upload-choose-not-disabled-hover-text-color);
+    color: var(--epods--color-bluegrey-700);
     border-color: var(--epods--border-color); // EPO button
-  }
-
-  .p-fileupload-choose.p-disabled {
-    background: var(--epods--color-grey-0); // EPO Button
-    color: var(--epods--upload-button-disabled-text-color);
-    border-color: var(--epods--upload-choose-border-color); // EPO Button
   }
 }
 
