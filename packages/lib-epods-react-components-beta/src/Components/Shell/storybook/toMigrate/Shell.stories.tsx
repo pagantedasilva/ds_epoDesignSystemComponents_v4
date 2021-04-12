@@ -29,14 +29,14 @@ const items = [
 		name: 'notifications',
 		label: 'Notifications',
 		icon: 'menu',
-		url: '#',
+		url: 'javascript:void(0)',
 		tooltip: 'Notification option',
 	},
 	{
 		name: 'dosier',
 		label: 'Dosier search',
 		icon: 'assessment',
-		url: '#',
+		url: 'javascript:void(0)',
 	},
 	{ name: 'events', label: 'Events', icon: 'extension', tooltip: 'Events' },
 	{ name: 'oustanding', label: 'Outstanding', icon: 'folder', tooltip: 'Outstanding' },
@@ -68,7 +68,10 @@ storiesOf('Experimental/Patterns/Shell', module)
 					<div style={{ padding: '5%' }}>
 						<h1>Main Content</h1>
 						<Card>
-							<p>Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl</p>
+							<p>
+								Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non
+								facilisis nisl
+							</p>
 						</Card>
 					</div>
 				</Shell>

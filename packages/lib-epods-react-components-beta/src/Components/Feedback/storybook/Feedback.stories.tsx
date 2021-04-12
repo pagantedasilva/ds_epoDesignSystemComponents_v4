@@ -53,7 +53,7 @@ export const Error = ({ text = 'Feedback message', ...args }: IPropTypes) => (
 	<Feedback {...args} text={text} kind="negative" />
 );
 export const Link = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback {...args} text={text} kind="negative" link={{ text: `Undo`, url: '#' }} />
+	<Feedback {...args} text={text} kind="negative" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );
 export const Autohide = ({ text = 'Feedback message', ...args }: IPropTypes) => (
 	<>
@@ -85,9 +85,13 @@ export const Autohide = ({ text = 'Feedback message', ...args }: IPropTypes) => 
 export const LongText = ({ text, ...args }: IPropTypes) => (
 	<Feedback
 		{...args}
-		link={{ text: `Undo`, url: 'https://en.wikipedia.org/wiki/Hyperlink' }}
+		link={{ text: `Undo`, url: 'javascript:void(0)' }}
 		text={
 			'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 		}
 	/>
+);
+
+export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
+	<Feedback {...args} hiddenTitle text={text} kind="negative" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );

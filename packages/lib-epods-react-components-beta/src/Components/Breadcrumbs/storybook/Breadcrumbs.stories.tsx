@@ -70,13 +70,13 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 };
 
 const values: IItems[] = [
-	{ home: true, url: '#' },
-	{ label: 'Link 1', url: '#' },
-	{ label: 'Link 2', url: '#' },
-	{ icon: 'search', label: 'Link 3', url: '#' },
-	{ label: 'Link 4', url: '#' },
-	{ label: 'Link 5', url: '#' },
-	{ label: 'Link 6', url: '#' },
+	{ home: true, url: 'javascript:void(0)' },
+	{ label: 'Link 1', url: 'javascript:void(0)' },
+	{ label: 'Link 2', url: 'javascript:void(0)' },
+	{ icon: 'search', label: 'Link 3', url: 'javascript:void(0)' },
+	{ label: 'Link 4', url: 'javascript:void(0)' },
+	{ label: 'Link 5', url: 'javascript:void(0)' },
+	{ label: 'Link 6', url: 'javascript:void(0)' },
 ];
 
 export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
