@@ -23,11 +23,10 @@ export const cardRootStyle = (props: IDummyProps) => {
 
 export const CardGeneralStyles = {
 	cardContentStyle: () => {
-		const marginValue = 'var(--epods--space-inset-m)';
+		const paddingValue = '0px';
 
 		return {
-			...paddingSize(marginValue, marginValue, marginValue, marginValue),
-			...marginSize('0px', '0px', '0px', '0px'),
+			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
 			display: 'flex',
 			flexDirection: 'column',
 			height: '100%',
@@ -37,12 +36,11 @@ export const CardGeneralStyles = {
 	},
 
 	cardBodyStyle: () => {
-		const marginValue = 'var(--epods--space-inset-m)';
+		const paddingValue = '0px';
+
 		return {
-			...paddingSize(marginValue, '0px', marginValue, '0px'),
-			...marginSize('0px', '0px', '0px', '0px'),
+			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
 			overflowY: 'auto',
-			//maxHeight: '100%',
 			flex: '1 1',
 			position: 'relative',
 		} as StyleObject;
