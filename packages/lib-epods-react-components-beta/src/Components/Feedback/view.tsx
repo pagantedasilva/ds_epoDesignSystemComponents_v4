@@ -72,6 +72,7 @@ export const View = (props: IDummyProps) => {
 								<StatefulTooltip position={'bottom'} content={props.title || automaticTitle}>
 									<span>
 										<MIcon
+											tabindex="1"
 											icon={kindIcon}
 											color={colorIcon}
 											size={'24px'}
