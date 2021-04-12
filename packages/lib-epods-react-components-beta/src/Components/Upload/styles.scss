@@ -239,18 +239,6 @@
         border-color: var(--epods--color-blue-a-100); // EPO Button
       }
 
-      button.p-button:last-child:not(.p-disabled):hover {
-        background: var(--epods--upload-button-disabled-hover-background-color); // EPO Button
-        color: var(--epods--color-grey-700);
-        border-color: var(--epods--upload-button-disabled-hover-border-color); // EPO Button
-      }
-
-      button.p-button:last-child:not(.p-disabled):active {
-        background: var(--epods--upload-button-disabled-active-background-color); // EPO button
-        color: var(--epods--color-grey-700);
-        border-color: var(--epods--upload-button-disabled-active-border-color); // EPO button
-      }
-
       button.p-button:last-child.p-disabled {
         display: none;
       }
