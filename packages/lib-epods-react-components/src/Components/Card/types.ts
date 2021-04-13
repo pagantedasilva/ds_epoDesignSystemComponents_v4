@@ -15,11 +15,15 @@ export interface ISharedOwnProps {
 	/**
 	 * Icon for the header
 	 */
-	icon?: string;
+	icon?: ReactNode;
 	/**
 	 * Cuts the header text and adds "..." at the end
 	 */
 	headerEllipsis?: boolean;
+	/**
+	 * Set the header background color
+	 */
+	headerBackground?: string;
 	/**
 	 * Content of the card
 	 */
@@ -28,6 +32,10 @@ export interface ISharedOwnProps {
 	 * Expands the card using all the available height
 	 */
 	expanded?: boolean;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	hideSeparator?: boolean;
 }
 
 type ISharedExternalProps = Omit<Omit<CardProps, 'title'>, 'headerImage'>; // External libraries props shared between smart and dummy

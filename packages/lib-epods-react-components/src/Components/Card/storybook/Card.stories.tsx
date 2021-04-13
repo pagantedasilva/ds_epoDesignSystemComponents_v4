@@ -5,19 +5,21 @@ import '@epo/css-framework-alpha/lib/index.min.css';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
-import { CardBody, CardFooter } from '../view';
+import { CardFooter } from '../view';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
-import { Overflow } from 'baseui/icon';
+import { MIcon } from "../../Icon";
 
 export default {
 	title: 'Information/Card',
 	component: Card,
 	argTypes: {
 		icon: { table: { category: 'Theme and layout' } },
-		headerEllipsis: { table: { category: 'Theme and layout' } },
-		expanded: { table: { category: 'Theme and layout' } },
 		header: { table: { category: 'Content' } },
+		headerEllipsis: { table: { category: 'Theme and layout' } },
+		headerBackground: { table: { category: 'Theme and layout' } },
+		expanded: { table: { category: 'Theme and layout' } },
+		hideSeparator: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
@@ -48,7 +50,7 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '1px solid #f2f2f2',
 			}}
 		>
-			<Card header={header} {...args}>
+			<Card header={header} {...args} icon="home">
 				{arr.map((_, index) => (
 					<div className="mb-xs">
 						<Link
@@ -71,7 +73,7 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 
 const CustomCardTitle = (
 	<div style={{ display: 'flex' }}>
-		Card title
+		<div>Card title</div>
 		<Badge className="ml-s" theme="grey">
 			1
 		</Badge>
@@ -115,7 +117,7 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const Scroll = ({ ...args }: IPropTypes) => {
+export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 	const no = 12;
 	const arr = new Array(no).fill(true, 0, no);
 	const [value, setValue] = useState(arr);
@@ -129,7 +131,7 @@ export const Scroll = ({ ...args }: IPropTypes) => {
 				border: '1px solid #f2f2f2',
 			}}
 		>
-			<Card expanded header={CustomCardTitle}>
+			<Card expanded header={CustomCardTitle} icon={<div style={{ width: '24px', height: '24px', background: 'red', marginRight: '16px' }}></div>}>
 				{arr.map((_, index) => (
 					<Checkbox
 						key={index}
@@ -180,6 +182,87 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 							}}
 						>
 							This is a link
+						</Link>
+					</div>
+				))}
+			</Card>
+		</div>
+	);
+};
+
+const CustomHeader = <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', paddingTop: 22, paddingBottom: 22 }}>
+		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size={48} />
+		<div style={{paddingLeft: 32, paddingRight: 8}}>
+			<h2 style={{fontWeight: 600, fontSize: '24px', lineHeight: '30px'}}>Training & Development</h2>
+			<p style={{margin: 0, fontWeight: 600, fontSize: '14px', lineHeight: '18px'}}>Upskill yourself with our e-learnings</p>
+		</div>
+		<Badge className="ml-s" theme="red">
+			1
+		</Badge>
+	</div>
+
+export const CustomBackground = ({ ...args }: IPropTypes) => {
+	const no = 3;
+	const arr = new Array(no - 1).fill(true, 0, no - 1);
+
+	return (
+		<div
+			style={{
+				height: '300px',
+				width: '600px',
+				margin: '0 auto',
+				padding: '16px',
+				border: '1px solid #f2f2f2',
+			}}
+		>
+			<Card header={CustomHeader} expanded headerBackground="var(--epods--color-bluegrey-50)">
+				{arr.map((_, index) => (
+					<div className="mb-xs">
+						<Link
+							key={index}
+							style={{
+								lineHeight: 'var(--epods--line-height-link)',
+								fontSize: 'var(--epods--font-size-link)',
+								fontWeight: 400,
+								marginBottom: 'var(--epods--space-inset-s)',
+							}}
+						>
+							This is a link
+						</Link>
+					</div>
+				))}
+			</Card>
+		</div>
+	);
+};
+
+export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
+	const no = 3;
+	const arr = new Array(no - 1).fill(true, 0, no - 1);
+
+	return (
+		<div
+			style={{
+				height: '300px',
+				width: '600px',
+				margin: '0 auto',
+				padding: '16px',
+				border: '1px solid #f2f2f2',
+			}}
+		>
+			<Card header={header} expanded hideSeparator>
+				{arr.map((_, index) => (
+					<div className="mb-xs">
+						<Link
+							key={index}
+							style={{
+								lineHeight: 'var(--epods--line-height-link)',
+								fontSize: 'var(--epods--font-size-link)',
+								fontWeight: 400,
+								marginBottom: 'var(--epods--space-inset-s)',
+							}}
+						>
+							This is a body link
 						</Link>
 					</div>
 				))}
