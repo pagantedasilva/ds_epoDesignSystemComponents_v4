@@ -1,13 +1,14 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState } from 'react';
 import '@epo/css-framework-alpha/lib/index.min.css';
 
 import { DocDataTree as DataTree, IPropTypes } from './DataTreeDoc';
 import { Column } from '../../Column';
 import { Input } from '../../Input';
 import { Button } from '../../Button';
-import { exampleData, data } from '../exampleData';
 import { Link } from '../../Link';
 import { Tag } from '../../Tag';
+import { Badge } from '../../Badge';
+import { data } from '../exampleData';
 
 export default {
 	title: 'Information/DataTree',
@@ -23,6 +24,8 @@ export const Base = (args: IPropTypes) => {
 	};
 
 	const getHeader = globalFilterKey => {
+		console.log('selection', setSelectedNodeKeys1);
+
 		return (
 			<>
 				<div className="p-treetable-title p-treetable-divider">
@@ -62,75 +65,81 @@ export const Base = (args: IPropTypes) => {
 	let header1 = getHeader('globalFilter1');
 	const placeholder = 'Placeholder';
 
-	const sizeFilter = (value, filter) => {
-		return (filter = value.title);
+	const tagBodyTemplate = value => {
+		return <Tag closeable={false}>{value.data.tag}</Tag>;
 	};
 
-	const mysort = event => {
-		// return (event.field = event.title);
-		event.order = event.title;
+	const linkBodyTemplate = value => {
+		return <Link>{value.data.link}</Link>;
 	};
 
-	console.log('filter', sizeFilter);
+	const badgeBodyTemplate = value => {
+		return <Badge theme="grey">{value.data.badge}</Badge>;
+	};
+
+	const buttonBodyTemplate = value => {
+		return <Button theme="tertiary">{value.data.button}</Button>;
+	};
+
 	return (
 		<DataTree
-			value={exampleData}
+			value={data}
 			data-epo="epo-table"
 			selectionKeys={selectedNodeKeys1}
 			globalFilter={globalFilter1}
 			header={header1}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-			sortField="tag"
 			{...args}
 		>
 			<Column
 				field="title"
-				header="Subtitle"
+				header="title"
 				expander
 				filterPlaceholder={placeholder}
-				sortable
 				filter
-				filterMatchMode="custom"
-				filterFunction={sizeFilter}
+				filterMatchMode="contains"
+				sortable
 			></Column>
 			<Column
-				filterMatchMode="contains"
 				field="text"
 				header="Subtitle"
 				filter
 				filterPlaceholder={placeholder}
-				sortField="custom"
-				sortFunction={mysort}
-			></Column>
-			<Column
 				filterMatchMode="contains"
-				field="tag"
-				header="Subtitle"
-				filter
-				filterPlaceholder={placeholder}
 				sortable
 			></Column>
 			<Column
+				field="tag"
+				header="Subtitle"
+				body={tagBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
 				filterMatchMode="contains"
+				sortable
+			></Column>
+			<Column
 				field="description"
 				header="Subtitle"
 				filter
 				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
 				sortable
 			></Column>
 			<Column
-				filterMatchMode="contains"
 				field="link"
 				header="Subtitle"
+				body={linkBodyTemplate}
 				filter
 				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
 				sortable
 			></Column>
 			<Column
 				filterMatchMode="contains"
 				field="badge"
 				header="Subtitle"
+				body={badgeBodyTemplate}
 				filter
 				filterPlaceholder={placeholder}
 				sortable
@@ -139,6 +148,7 @@ export const Base = (args: IPropTypes) => {
 				filterMatchMode="contains"
 				field="button"
 				header="Subtitle"
+				body={buttonBodyTemplate}
 				filter
 				filterPlaceholder={placeholder}
 				sortable
