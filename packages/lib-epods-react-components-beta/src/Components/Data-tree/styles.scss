@@ -25,6 +25,7 @@
 			display: flex;
 			align-items: center;
 			padding: 9px 36px 10px;
+			overflow-x: scroll;
 		}
 		&-thead {
 			border-bottom: 1px solid var(--epods--color-bluegrey-100);
