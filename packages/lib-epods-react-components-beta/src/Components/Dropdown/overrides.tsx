@@ -173,6 +173,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
           ...paddingSize('0', '0', '0', '0'),
           boxShadow: 'none',
           ':focus': { outline: '0' },
+          ...props.DropdownStyle,
         };
       },
       ...(props.dropdownTopElement || props.dropdownBottomElement) && {
