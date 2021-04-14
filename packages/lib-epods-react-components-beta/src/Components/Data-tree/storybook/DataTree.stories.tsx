@@ -65,16 +65,19 @@ export const Base = (args: IPropTypes) => {
 	let header1 = getHeader('globalFilter1');
 	const placeholder = 'Placeholder';
 
+	const textBodyTemplate = value => {
+		return <p>{value.data.text}</p>;
+	};
+
 	const tagBodyTemplate = value => {
 		return <Tag closeable={false}>{value.data.tag}</Tag>;
 	};
 
-	const descriptionBodyTemplate = value => {
-		return <p>{value.data.description}</p>;
-	};
-
 	const linkBodyTemplate = value => {
 		return <Link>{value.data.link}</Link>;
+	};
+	const descriptionBodyTemplate = value => {
+		return <p>{value.data.description}</p>;
 	};
 
 	const badgeBodyTemplate = value => {
@@ -108,6 +111,7 @@ export const Base = (args: IPropTypes) => {
 			<Column
 				field="text"
 				header="Subtitle"
+				body={textBodyTemplate}
 				filter
 				filterPlaceholder={placeholder}
 				filterMatchMode="contains"
