@@ -9,7 +9,6 @@ import { shallow } from 'enzyme';
 describe('Badge component story tests', () => {
 	test('should render Info', () => {
 		var renderResult = render(<Info root-props={{ role: 'badge' }}>badge</Info>);
-
 		expect(renderResult.getByRole('badge').textContent).toBe('badge');
 	});
 

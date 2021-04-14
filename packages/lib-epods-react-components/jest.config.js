@@ -3,16 +3,12 @@ module.exports = {
 	testEnvironment: 'node',
 	transform: {
 		'^.+\\.(js?)$': 'babel-jest',
-		//"\\.js$": "/node_modules/babel-jest",
-		//"^.+\\.jsx?$": "babel-jest"
 	},
-
 	//mapCoverage: true,
-
 	testPathIgnorePatterns: [
 		'/node_modules/',
 		'/lib/',
-		'epo-designsystem-components/packages/lib-epods-react-components-beta/src/Utilities',
+		'/src/Utilities',
 	],
 	testRegex: '(/test/.*|\\.(test|spec))\\.(ts|tsx|js)$',
 	moduleFileExtensions: ['ts', 'tsx', 'js', 'json'],
