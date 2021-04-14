@@ -1,7 +1,7 @@
 import React from 'react';
-
-import MemoFeedback, { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
 import '@epo/css-framework-alpha/lib/index.min.css';
+
+import { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
@@ -25,10 +25,6 @@ export default {
 		key: { table: { category: 'React attributes' } },
 	},
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
 		docs: {
 			source: {
 				type: 'code', // It shows all code of story not only the button definition

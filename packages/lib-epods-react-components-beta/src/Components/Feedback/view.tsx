@@ -78,16 +78,12 @@ export const View = (props: IDummyProps) => {
 							</div>
 						</div>
 						<div className={css(staticBodyContentStyle)}>
-							{props.link && props.link.url && !props.link.action && (
-								<div className={css(snackbarLinkStyle)}>
-									<Link href={props.link.url}>{props.link.text}</Link>
-								</div>
-							)}
-							{props.link && props.link.action && (
-								<div className={css(snackbarLinkStyle)}>
+							<div className={css(snackbarLinkStyle)}>
+								{props.link && props.link.url && <Link href={props.link.url}>{props.link.text}</Link>}
+								{props.link && props.link.action && (
 									<Link onClick={props.link.action}>{props.link.text}</Link>
-								</div>
-							)}
+								)}
+							</div>
 						</div>
 						{props.children}
 					</div>
