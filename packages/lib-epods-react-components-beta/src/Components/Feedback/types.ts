@@ -1,6 +1,13 @@
 import { ToastProps } from 'baseui/toast';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+export interface KIND {
+	info: 'info';
+	positive: 'positive';
+	warning: 'warning';
+	negative: 'negative';
+}
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
