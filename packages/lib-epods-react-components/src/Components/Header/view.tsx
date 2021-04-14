@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Drawer } from '../drawer';
 import { Button } from '../button';
 import { ThemeProvider } from 'baseui';
-import { Theme } from '../../themes/epo/ThemeProvider';
 import {
 	StyledHeader,
 	StyledTitleSection,
@@ -15,8 +14,8 @@ import {
 	StyledCenterInternalRightSection,
 } from './styles';
 import { IDummyProps } from './types';
-import { SideBar } from '../side-bar';
-import { useWindowSize } from '../../utils/hooks/hooks';
+import { SidebarLegacy } from '../SidebarLegacy';
+import { useWindowSize } from '../../Utilities/utils/hooks/hooks';
 
 export const View = (props: IDummyProps) => {
 	const [isOpenDrawer, setStateDrawer] = useState<boolean | undefined>(false);
@@ -32,50 +31,47 @@ export const View = (props: IDummyProps) => {
 	};
 
 	return (
-		<ThemeProvider theme={Theme}>
-			<StyledHeader>
-				<div style={StyledTitleSection()}>
-					{props.isDrawer && (
-						<Button
-							aria-label="Global menu"
-							iconAfter={width > 1279 ? 'apps' : 'menu'}
-							theme="minimal"
-							onClick={() => handleStateDrawer(true)}
-							navigationStyle
-						></Button>
-					)}
-					<div style={StyledTitleContainer()}>
-						<StyledTitle>{props.appName}</StyledTitle>
-					</div>
-				</div>
-				<StyledCenterSection>
-					<div style={StyledCenterInternalSection(props.justifyCenterSection)}>{props.centerSection}</div>
-				</StyledCenterSection>
-				<StyledRightSection>
-					<StyledCenterInternalRightSection>
-						<div>{props.rightSection}</div>
-					</StyledCenterInternalRightSection>
-				</StyledRightSection>
+		<StyledHeader>
+			<div style={StyledTitleSection()}>
 				{props.isDrawer && (
-					<Drawer
-						onClose={() => handleStateDrawer(false)}
-						isOpen={isOpenDrawer}
-						anchor={'left'}
-						title={props.appName}
-						showBackdrop={props.drawerShowBackdrop}
-					>
-						<Separator />
-						<h4>{props.drawerTitle}</h4>
-						<SideBar
-							items={props.drawerItems}
-							itemSelected={props.drawerItemSelected}
-							isExpanded={true}
-							collapseButton={false}
-						/>
-						{props.drawerChildren}
-					</Drawer>
+					<Button
+						aria-label="Global menu"
+						iconAfter={width > 1279 ? 'apps' : 'menu'}
+						theme="minimal"
+						onClick={() => handleStateDrawer(true)}
+					></Button>
 				)}
-			</StyledHeader>
-		</ThemeProvider>
+				<div style={StyledTitleContainer()}>
+					<StyledTitle>{props.appName}</StyledTitle>
+				</div>
+			</div>
+			<StyledCenterSection>
+				<div style={StyledCenterInternalSection(props.justifyCenterSection)}>{props.centerSection}</div>
+			</StyledCenterSection>
+			<StyledRightSection>
+				<StyledCenterInternalRightSection>
+					<div>{props.rightSection}</div>
+				</StyledCenterInternalRightSection>
+			</StyledRightSection>
+			{props.isDrawer && (
+				<Drawer
+					onClose={() => handleStateDrawer(false)}
+					isOpen={isOpenDrawer}
+					anchor={'left'}
+					maintitle={props.appName}
+					showBackdrop={props.drawerShowBackdrop}
+				>
+					<Separator />
+					<h4>{props.drawerTitle}</h4>
+					<SidebarLegacy
+						items={props.drawerItems}
+						itemSelected={props.drawerItemSelected}
+						isExpanded={true}
+						collapseButton={false}
+					/>
+					{props.drawerChildren}
+				</Drawer>
+			)}
+		</StyledHeader>
 	);
 };
