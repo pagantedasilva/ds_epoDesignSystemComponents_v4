@@ -3,14 +3,13 @@ import { storiesOf } from '@storybook/react';
 
 import { List as EpoList } from '../../';
 
-
 export default {
 	title: 'toMigrate/List',
 };
 
 storiesOf('Experimental/List', module).add('List base', () => (
 	<>
-		<h3>(Work in progress)</h3>
+		<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 		<EpoList
 			items={[
 				{ label: 'Item One', disabled: true },

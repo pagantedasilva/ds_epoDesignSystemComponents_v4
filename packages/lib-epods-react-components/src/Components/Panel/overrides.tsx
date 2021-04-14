@@ -25,7 +25,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			...PanelContainerStyles(),
 			props: {
 				'data-epo': 'epo-panel',
-				$as: 'div',
+				$as: props.accordionList ? 'li' : 'div',
 				id: props.id,
 				...HTMLAttrs.dataProps,
 				className: props.className,

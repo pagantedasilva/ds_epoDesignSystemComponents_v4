@@ -7,7 +7,7 @@ export const StatelessPopover = (props: IDummyProps) => {
 	const { showArrow = true, ...rest } = props;
 	return (
 		<Popover showArrow={showArrow} {...rest} overrides={overrides(props)}>
-			<span>{props.children}</span>
+			{props.children}
 		</Popover>
 	);
 };

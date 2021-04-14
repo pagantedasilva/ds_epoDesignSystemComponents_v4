@@ -20,7 +20,7 @@ const ITEMS = Array.from({ length: 10 }, () => ({
 
 storiesOf('Experimental/List', module).add('List base custom', () => (
 	<>
-		<h3>(Work in progress)</h3>
+		<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 		<EpoList
 			items={ITEMS}
 			onItemSelect={() => console.log('select')}

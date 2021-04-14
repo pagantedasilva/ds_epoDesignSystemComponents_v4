@@ -10,7 +10,7 @@ export const StatefulPopover = (props: IDummyProps) => {
 
 	return (
 		<BWStatefulPopover showArrow={showArrow} {...rest} overrides={overrides(props)}>
-			<span>{props.children}</span>
+			{props.children}
 		</BWStatefulPopover>
 	);
 };

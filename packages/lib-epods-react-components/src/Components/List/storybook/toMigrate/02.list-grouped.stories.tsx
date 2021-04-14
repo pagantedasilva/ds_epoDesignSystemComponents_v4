@@ -3,7 +3,6 @@ import { storiesOf } from '@storybook/react';
 
 import { List as EpoList } from '../../';
 
-
 export default {
 	title: 'toMigrate/List',
 };
@@ -24,7 +23,7 @@ const ITEMS = {
 
 storiesOf('Experimental/List', module).add('List grouped', () => (
 	<>
-		<h3>(Work in progress)</h3>
+		<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 		<EpoList
 			items={ITEMS}
 			onItemSelect={({ item }: any) => console.log(item)}

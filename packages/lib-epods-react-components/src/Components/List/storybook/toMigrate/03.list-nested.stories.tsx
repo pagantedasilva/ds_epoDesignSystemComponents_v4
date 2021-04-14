@@ -4,7 +4,6 @@ import { storiesOf } from '@storybook/react';
 import { List as EpoList } from '../../';
 import { NestedMenus } from 'baseui/menu';
 
-
 export default {
 	title: 'toMigrate/List',
 };
@@ -32,7 +31,7 @@ const SSR_SUB_MENU = [
 
 storiesOf('Experimental/List', module).add('List nested', () => (
 	<>
-		<h3>(Work in progress)</h3>
+		<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 		<NestedMenus>
 			<EpoList
 				items={FILE}
