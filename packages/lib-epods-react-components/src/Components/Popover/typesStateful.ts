@@ -48,7 +48,9 @@ export interface TETHER_PLACEMENT {
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {}
+export interface ISharedOwnProps {
+	anchorProps?: any;
+}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = StatefulPopoverProps;
