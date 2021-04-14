@@ -1,0 +1,42 @@
+import React from 'react';
+import { VARIANT } from 'baseui/tag';
+import { Delete } from 'baseui/icon';
+import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
+import { IDummyProps } from './types';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+
+export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any, theme: any) => {
+	return {
+		Root: {
+			style: ({ $disabled, $theme }: any) => {
+				if (props.variant === VARIANT.outlined) {
+					return { ...tagDefaultStyles(props, $disabled, $theme), ...tagOutlinedStyles(props, $theme) };
+				} else return tagDefaultStyles(props, $disabled, $theme);
+			},
+			props: {
+				...getBaseCustomProps(props),
+				...dataProps,
+				...dataAria,
+				'data-epo': dataEpoAttr,
+				className: `tag ${props.className}`,
+			},
+		},
+		Action: {
+			style: ({ $variant, $theme }: any) => {
+				return {
+					...tagActionStyles(props, $variant, $theme),
+				};
+			},
+		},
+		ActionIcon: {
+			component: () => <Delete color={props.disabled ? theme.tag.tagIconDisabledColor : props.actionIconColor} />,
+		},
+		Text: {
+			style: ({ $theme }: any) => {
+				return {
+					...tagTextStyles(props, $theme),
+				};
+			},
+		},
+	};
+};

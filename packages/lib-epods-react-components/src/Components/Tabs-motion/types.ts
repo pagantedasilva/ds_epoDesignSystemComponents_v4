@@ -1,0 +1,81 @@
+import { TabsProps } from 'baseui/tabs';
+import { StandardEngine } from 'styletron-react';
+import { ReactNode } from 'react';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+//import { TabsProps } from 'baseui/tabs-motion';
+
+export const TYPE = {
+	select: 'select',
+	search: 'search',
+};
+
+export const SIZE = {
+	default: 'default',
+	compact: 'compact',
+	large: 'large',
+};
+
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
+export interface ISharedOwnProps {
+	children?: ReactNode;
+	items?: { content: ReactNode; value: string; title: string; allowed?: boolean }[];
+	fill?: string;
+	arrows?: boolean;
+	initTab?: number;
+	reverse?: boolean;
+	headerColor?: boolean;
+	className?: string;
+}
+
+export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}
+
+// External libraries props shared between smart and dummy
+type ISharedExternalProps = ITabsPropsLite;
+
+//type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+
+// Children is required by baseui props, but dont need anymore.
+export interface ISmartPropsLite extends Omit<ISmartProps, 'children'> {}
+
+// Props to pass and be only used by smart component
+export interface ISmartOwnProps {}
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+
+interface IDummyOwnProps {}
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
+export interface IHandlers {
+	// onChangeHandler: SelectProps['onChange'];
+}

@@ -1,0 +1,83 @@
+import { ButtonProps } from 'baseui/button';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+
+export const SIZE = {
+	default: 'default',
+	compact: 'compact',
+	large: 'large',
+};
+
+// // Dummy and Smart shared props
+export interface ISharedOwnProps {
+	/**
+	 * Defines the variant of the component
+	 */
+	theme?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
+	/**
+	 * Text within the button
+	 */
+	text?: string;
+	/**
+	 * An icon rendered at the start of the button
+	 */
+	iconBefore?: string;
+	/**
+	 * An icon rendered at the end of the button
+	 */
+	iconAfter?: string;
+	/**
+	 * Defines the shape of the component
+	 */
+	shape?: 'default' | 'pill' | 'round' | 'square' | 'last' | 'first';
+	/**
+	 * Defines the mode of the component (used internally in buttongroups)
+	 */
+	mode?: 'checkbox' | 'radio';
+	/**
+	 * Sets the key property
+	 */
+	key?: any;
+}
+
+type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
+
+type ISharedProps = ISharedOwnProps &
+	BaseCustomProps &
+	Omit<Omit<Omit<React.ComponentPropsWithRef<'button'>, 'onFocus'>, 'onBlur'>, 'key'>; //ISharedExternalProps
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+
+interface IDummyOwnProps {}
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
+export interface IHandlers {
+	// onChangeHandler: SelectProps['onChange'];
+}

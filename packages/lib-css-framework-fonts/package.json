@@ -34,7 +34,7 @@
   "sass": "main.scss",
   "style": "index.min.css",
   "dependencies": {
-    "resolve-url-loader": "^3.1.1"
+    "resolve-url-loader": "3.1.1"
   },
   "gitHead": "333b6cad0f8e16c9a0c1f85cab9163ed51edec13"
 }

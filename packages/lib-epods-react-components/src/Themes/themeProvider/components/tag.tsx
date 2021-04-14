@@ -1,0 +1,18 @@
+export const CustomTag = {
+	tagDisabledColor: 'var(--epods--tag-disabled-color)',
+	tagTextColor: 'var(--epods--tag-text-color)',
+	tagBorderColor: 'var(--epods--tag-border-color)',
+	tagDisabledBorderColor: 'var(--epods--tag-disabled-border-color)',
+	tagInnerBorderColor: 'var(--epods--tag-inner-border-color)',
+	tagDisabledInnerBorderColor: 'var(--epods--tag-disabled-inner-border-color)',
+	tagOutlinedBackgroundColor: 'var(--epods--tag-outlined-background-color)',
+	tagOutlinedBaseColor: 'var(--epods--tag-outlined-base-color)',
+	tagBaseColor: 'var(--epods--tag-base-color)',
+	tagIconDisabledColor: 'var(--epods--tag-icon-disabled-color)',
+	tagTextDefaultColor: 'var(--epods--tag-text-default-color)',
+	tagIconDefaultColor: 'var(--epods--tag-icon-default-color)',
+	tagOutlinedHoverDefaultColor: 'var(--epods--tag-outlined-hover-default-color)',
+	tagActionHoverDefaultColor: 'var(--epods--tag-action-hover-default-color)',
+	tagOutlinedActionActiveDefaultColor: 'var(--epods--tag-outlined-action-active-default-color)',
+	tagActionActiveDefaultColor: 'var(--epods--tag-action-active-default-color)',
+};

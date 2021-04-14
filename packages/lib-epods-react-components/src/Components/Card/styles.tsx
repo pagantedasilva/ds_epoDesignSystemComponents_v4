@@ -1,0 +1,77 @@
+import { StyleObject } from 'styletron-react';
+import {
+	borderColor,
+	borderRadius,
+	borderStyle,
+	borderWidth,
+	marginSize,
+	paddingSize,
+} from '../../Utilities/utils/Theming';
+import { IDummyProps } from './types';
+
+export const cardRootStyle = (props: IDummyProps) => {
+	return {
+		...paddingSize('0px', '0px', '0px', '0px'),
+		height: props.expanded ? '100%' : 'auto',
+		...borderRadius('4px'),
+		...borderWidth('1px'),
+		...borderStyle('solid'),
+		...borderColor('#CFD8DC'),
+		boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
+	} as StyleObject;
+};
+
+export const CardGeneralStyles = {
+	cardTitleContiner: (props: IDummyProps, theme: any) => {
+		return {
+			paddingBottom: 'var(--epods--space-inset-m)',
+			borderBottom: 'solid 1px #d8d8d8',
+			display: 'flex',
+			alignItems: 'flex-end',
+		} as StyleObject;
+	},
+	cardTitleStyle: (props: IDummyProps, theme: any) => {
+		const withEllipsis = props.headerEllipsis
+			? {
+					textOverflow: 'ellipsis',
+					width: '100%',
+					overflow: 'hidden',
+					wordBreak: 'break-all',
+					whiteSpace: 'pre',
+			  }
+			: {};
+
+		return {
+			...withEllipsis,
+			fontFamily: theme.card.headerFontFont,
+			fontSize: theme.card.headerFontSize,
+			lineHeight: theme.card.headerFontHeight,
+			color: 'var(--epods--color-grey-950)',
+			display: 'display',
+			paddingRight: 'var(--epods--space-inset-s)',
+		} as StyleObject;
+	},
+	cardContentStyle: () => {
+		const paddingValue = '0px';
+
+		return {
+			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
+			display: 'flex',
+			flexDirection: 'column',
+			height: '100%',
+			alignItems: 'stretch',
+			overflow: 'hidden',
+		} as StyleObject;
+	},
+
+	cardBodyStyle: () => {
+		const paddingValue = '0px';
+
+		return {
+			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
+			overflowY: 'auto',
+			flex: '1 1',
+			position: 'relative',
+		} as StyleObject;
+	},
+};

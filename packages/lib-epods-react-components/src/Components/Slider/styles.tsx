@@ -1,0 +1,106 @@
+import { StyleObject } from 'styletron-react';
+import { KIND } from '.';
+import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
+import { focusRing } from '../../Themes/base/focusRing';
+import { IDummyProps } from './types';
+
+export const sliderRootStyles = (props: IDummyProps) => {
+	return {
+		style: () => {
+			return {
+				fontFamily: 'var(--epods--font-secondary)',
+				opacity: props.disabled ? 0.6 : 1,
+			};
+		},
+	};
+};
+
+export const sliderTrackStyles = () => {
+	return {
+		style: ({ $theme }: any) => {
+			return {
+				paddingBottom: $theme.slider.trackPaddingBottom,
+			} as StyleObject;
+		},
+	};
+};
+
+export const sliderInnerTrackStyles = (props: IDummyProps) => {
+	const thumbsNumber = props.value.length;
+	return {
+		style: ({ $theme }: any) => {
+			return {
+				background:
+					thumbsNumber > 1
+						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${props.value[0]}%, ${$theme.slider.trackActiveBackground} ${props.value[0]}%, ${$theme.slider.trackActiveBackground} ${props.value[1]}%, ${$theme.slider.trackBackground} ${props.value[1]}%, ${$theme.slider.trackBackground} 100%)`
+						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${props.value[0]}%, ${$theme.slider.trackBackground} ${props.value[0]}%, ${$theme.slider.trackBackground} 100%)`,
+				height: $theme.slider.trackHeight,
+			} as StyleObject;
+		},
+	};
+};
+
+export const sliderThumbStyles = (props: IDummyProps) => {
+	return {
+		style: ({ $theme }: any) => {
+			if (props.kind === 'circle') {
+				return {
+					height: $theme.slider.thumbCircleWidh,
+					width: $theme.slider.thumbCircleHeight,
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+					...borderRadius('var(--epods--icon-size-large)'),
+					...borderWidth('0'),
+					textAlign: 'center' as 'center',
+					backgroundColor: $theme.slider.thumbBackground,
+					fontSize: 'var(--epods--font-size-p)',
+					boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
+					':focus': props.disabled ? null : focusRing,
+				} as StyleObject;
+			}
+			return {
+				height: $theme.slider.thumbHeight,
+				width: $theme.slider.thumbWidth,
+				...borderWidth('0'),
+				...borderRadius('2.5px'),
+				backgroundColor: $theme.slider.thumbBackground,
+				boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
+				':focus': props.disabled ? null : focusRing,
+			};
+		},
+	};
+};
+
+export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
+	return {
+		style: () => {
+			if (kind === 'circle') {
+				return {
+					display: 'none',
+				} as StyleObject;
+			}
+		},
+	};
+};
+
+export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
+	return {
+		style: ({ $theme }: any) => {
+			if (kind === 'circle') {
+				return {
+					top: 'unset',
+					fontFamily: $theme.slider.fontFamily,
+					color: $theme.slider.fontColor,
+				};
+			}
+			return {
+				fontFamily: $theme.slider.fontFamily,
+				color: $theme.slider.fontColor,
+				fontSize: $theme.slider.fontSize,
+				lineHeight: $theme.slider.lineHeight,
+				top: $theme.slider.thumbValueTop,
+			} as StyleObject;
+		},
+	};
+};
