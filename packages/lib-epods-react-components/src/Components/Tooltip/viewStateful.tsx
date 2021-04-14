@@ -7,7 +7,6 @@ import { IDummyProps } from './types';
 export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 	const { content, ...rest } = props;
 	const pos = props.position ? props.position : 'auto';
-
 	const newContent = () => {
 		return props.content ? (
 			<div style={{ display: 'flex' }}>
@@ -19,7 +18,13 @@ export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 	};
 
 	return (
-		<BWStatefulTooltip showArrow placement={pos} content={newContent} {...rest} overrides={overrides(props)}>
+		<BWStatefulTooltip
+			showArrow
+			placement={pos}
+			content={newContent}
+			{...rest}
+			overrides={overrides(props)}
+		>
 			{props.children}
 		</BWStatefulTooltip>
 	);

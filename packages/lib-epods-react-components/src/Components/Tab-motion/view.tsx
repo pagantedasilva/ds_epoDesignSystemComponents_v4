@@ -12,6 +12,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 //TODO: remove/refactor this component tab-motion render issue without tabs */
 export const View = (props: EpoType) => {
 	const { children, ...rest } = props;
+	console.log('tag-args', props);
 	return (
 		<Tab
 			{...rest}

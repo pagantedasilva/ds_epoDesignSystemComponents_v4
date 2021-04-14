@@ -65,7 +65,7 @@ export const parameters = {
 };
 
 export const decorators = [
-	(Story) => (
+	Story => (
 		<StyletronProvider value={engine}>
 			<BaseProvider theme={Theme}>
 				<Story />
