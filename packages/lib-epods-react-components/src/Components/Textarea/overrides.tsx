@@ -20,7 +20,7 @@ export const overrides = (props: any, disabled: any) => {
 				...rest,
 				name: props.name,
 				tabIndex: props.tabIndex || 0,
-				readonly: props.readonly ? 'readonly' : false,
+				readOnly: props.readOnly ? 'readonly' : undefined,
 			},
 			style: ({ $theme, $disabled }: any) => {
 				return {

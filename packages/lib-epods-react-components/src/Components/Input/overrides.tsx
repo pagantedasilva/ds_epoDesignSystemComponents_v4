@@ -59,7 +59,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				...rest,
 				tabIndex: props.tabIndex || 0,
 				name: props.name,
-				readOnly: props.readonly ? 'readonly' : false,
+				readOnly: props.readOnly ? 'readonly' : false,
 			},
 		},
 		ClearIcon: {

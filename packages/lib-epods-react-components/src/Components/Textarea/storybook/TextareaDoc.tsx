@@ -46,7 +46,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Renders component in readonly state.
 	 */
-	readonly?: boolean;
+	readOnly?: boolean;
 	/**
 	 * A regex that is used to validate the value of the input on form submission
 	 */

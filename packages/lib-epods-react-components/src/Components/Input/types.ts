@@ -15,7 +15,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Renders component in readonly state
 	 */
-	readonly?: boolean;
+	readOnly?: boolean;
 	/**
 	 * Sets the className property
 	 */
