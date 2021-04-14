@@ -15,7 +15,7 @@ export default {
 		error: { table: { category: 'Theming and layout' } },
 		positive: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
-		readonly: { table: { category: 'Theming and layout' } },
+		readOnly: { table: { category: 'Theming and layout' } },
 		placeholder: { table: { category: 'Theming and layout' } },
 		textMultiSummary: { table: { category: 'Theming and layout' } },
 		size: { table: { category: 'Theming and layout' } },
@@ -464,7 +464,7 @@ export const Variants = (args: IPropTypes) => {
 				valueKey="color"
 				searchable={false}
 				clearable={false}
-				readonly={true}
+				readOnly={true}
 			/>
 		</div>
 	);

@@ -59,7 +59,7 @@ export const View = (props: IDummyProps) => {
 				getOptionLabel={getLabel}
 				labelKey={labelKey}
 				valueKey={valueKey}
-				disabled={props.disabled || props.readonly}
+				disabled={props.disabled || props.readOnly}
 				onOpen={() => {
 					setIsExpanded(true);
 					props.onOpen && props.onOpen();

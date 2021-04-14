@@ -26,7 +26,7 @@ export const dropdownStatusStyle = (
 	$isFocused: boolean,
 	$disabled: boolean,
 	$theme: any,
-	readonly: any,
+	readOnly: any,
 ) => {
 	const focusCrtl = $isFocused
 		? {
@@ -49,7 +49,7 @@ export const dropdownStatusStyle = (
 		  }
 		: {};
 
-	const readonlyCtrl = readonly
+	const readonlyCtrl = readOnly
 		? {
 				backgroundColor: 'var(--epods--dropdown-background-readonly-color)',
 				...borderColor('var(--epods--dropdown-border-readonly-color)'),
@@ -249,7 +249,7 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 
 export const tagOverrideDropdown = (props: any) => {
 	const tagBorderColor = (disabled: boolean) => {
-		if (props.readonly) {
+		if (props.readOnly) {
 			return borderColor('var(--epods--dropdown-multi-tag-readonly-border-color)');
 		}
 		if (disabled) {
@@ -257,7 +257,7 @@ export const tagOverrideDropdown = (props: any) => {
 		}
 		return borderColor('var(--epods--dropdown-multi-tag-border-color)');
 	};
-	const tagBg = props.readonly
+	const tagBg = props.readOnly
 		? 'var(--epods--dropdown-multi-tag-readonly-bg-color)'
 		: 'var(--epods--dropdown-multi-tag-bg-color)';
 	return {
@@ -271,12 +271,12 @@ export const tagOverrideDropdown = (props: any) => {
 							...borderRadius('var(--epods--dropdown-multi-tag-border-radius)'),
 							...borderWidth('1px'),
 							...tagBorderColor($disabled),
-							color: props.readonly
+							color: props.readOnly
 								? 'var(--epods--dropdown-multi-tag-color)'
 								: $disabled
 								? 'var(--epods--dropdown-multi-tag-disabled-color)'
 								: 'var(--epods--dropdown-multi-tag-color)',
-							backgroundColor: props.readonly
+							backgroundColor: props.readOnly
 								? 'var(--epods--dropdown-multi-tag-readonly-bg-color)'
 								: $disabled
 								? 'var(--epods--dropdown-multi-tag-disabled-bg-color)'
@@ -315,22 +315,22 @@ export const tagOverrideDropdown = (props: any) => {
 							marginLeft: '2px',
 							color: 'var(--epods--dropdown-multi-tag-color)',
 							':hover': {
-								backgroundColor: props.readonly
+								backgroundColor: props.readOnly
 									? 'inherit'
 									: 'var(--epods--dropdown-multi-tag-bg-color-hover)',
 							},
 							':active': {
-								backgroundColor: props.readonly
+								backgroundColor: props.readOnly
 									? 'inherit'
 									: 'var(--epods--dropdown-multi-tag-bg-color-active)',
 							},
 							':selected': {
-								backgroundColor: props.readonly
+								backgroundColor: props.readOnly
 									? 'inherit'
 									: 'var(--epods--dropdown-multi-tag-bg-color-selected)',
 							},
 							':focus': {
-								backgroundColor: props.readonly
+								backgroundColor: props.readOnly
 									? 'inherit'
 									: 'var(--epods--dropdown-multi-tag-bg-color-focus)',
 							},
