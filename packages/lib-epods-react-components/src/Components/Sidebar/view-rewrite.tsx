@@ -134,7 +134,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({ defaultIsCollapsed = true
 			// @ts-ignore
 			Array.from(collapseButton.current.childNodes)[0]?.focus();
 		}
-		console.log('isCollapsed changed');
+		// console.log('isCollapsed changed');
 	}, [isCollapsed]);
 
 	return (

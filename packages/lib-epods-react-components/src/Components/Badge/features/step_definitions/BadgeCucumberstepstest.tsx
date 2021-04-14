@@ -43,7 +43,7 @@ defineFeature(feature, test => {
 		];
 		//};
 		//console.log(viewportTable(sizes[id(2)]));
-		console.log('CONSOLE.LOG sizes table: ' + sizes);
+		//console.log('CONSOLE.LOG sizes table: ' + sizes);
 
 		given('DS UI Kit v 2.0 is open', (badge: typeof Badge) => {
 			//badge.equal(givenBadgeObj);

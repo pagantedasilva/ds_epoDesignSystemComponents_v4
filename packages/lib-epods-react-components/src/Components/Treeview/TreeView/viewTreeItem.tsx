@@ -11,7 +11,6 @@ export { flattenTree };
 
 export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...props }: any) => {
 	const isSelected = props['aria-selected'] || props.className.indexOf('tree-node--selected') >= 0;
-	console.log('props', props.disabled, props.name);
 	return {
 		display: 'flex',
 		alignItems: 'center',
