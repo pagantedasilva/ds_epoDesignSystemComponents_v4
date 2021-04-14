@@ -19,7 +19,6 @@ export const View = (props: EpoType) => {
 			overrides={{
 				Tab: {
 					style: ({ ...args }) => {
-						console.log('tag-args', args);
 						return {};
 					},
 					// TODO: not working in the current BaseWeb version

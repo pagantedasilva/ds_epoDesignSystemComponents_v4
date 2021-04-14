@@ -5,6 +5,7 @@
 	"main": "index.js",
 	"private": true,
 	"scripts": {
+		"custom-install": "lerna add @babel/preset-env  --scope=@epo/epods-react-components-next",
 		"install-all-ci": "npm ci && npm run lerna-ci",
 		"postBootstrap-ci": "lerna run postBootstrap-ci --stream",
 		"install-all": "npm install && lerna bootstrap --hoist",
@@ -13,6 +14,7 @@
 		"build-all": "npm run lib-css:build-prod && npm run lib-react-ui:build-prod && npm run lib-react-wc:build-prod",
 		"build-prod": "lerna run build-prod",
 		"test": "lerna run test --stream",
+		"test:coverage": "react-scripts test --watchAll=false --coverage",
 		"lint": "lerna run lint --stream",
 		"fix": "stylelint ./**/*.scss --fix",
 		"lerna-publish": "lerna publish from-package --no-verify-access --yes",
@@ -25,12 +27,13 @@
 		"lib-css-fonts:build-dev": "lerna run build-dev --scope=@epo/css-framework-fonts-alpha --stream",
 		"lib-css-fonts:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-fonts-alpha --stream",
 		"lib-css-fonts:lint": "lerna run lint --scope=@epo/css-framework-fonts-alpha --stream",
-		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components-next --stream",
-		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components-next --stream"
+		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components --stream",
+		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components --stream",
+		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components --stream",
+		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components --stream",
+		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components --stream",
+		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components --stream",
+		"build-storybook": "build-storybook --scope=@epo/epods-react-components --stream"
 	},
 	"repository": {
 		"type": "git",
@@ -59,7 +62,7 @@
 		"@types/styletron-react": "5.0.2",
 		"@typescript-eslint/eslint-plugin": "2.9.0",
 		"@typescript-eslint/parser": "2.9.0",
-		"@yelo/rollup-node-external": "^1.0.1",
+		"@yelo/rollup-node-external": "1.0.1",
 		"awesome-typescript-loader": "5.2.1",
 		"babel-loader": "8.1.0",
 		"babel-preset-react-app": "9.1.2",
@@ -122,6 +125,7 @@
 	},
 	"dependencies": {
 		"all": "0.0.0",
+		"yarn": "^1.22.10",
 		"rollup-plugin-modulepreload": "1.2.2"
 	},
 	"husky": {
