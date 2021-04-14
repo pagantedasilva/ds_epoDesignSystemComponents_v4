@@ -6,6 +6,7 @@ import { Tag } from '../../Tag';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
+import { data } from '../../Data-tree/exampleData';
 
 export default {
 	title: 'Information/DataTable',
@@ -20,7 +21,7 @@ export default {
 	},
 };
 
-const DataTableExample = (args: any) => {
+export const Base = (args: IPropTypes) => {
 	const [items, setItems] = useState([]);
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
@@ -28,8 +29,8 @@ const DataTableExample = (args: any) => {
 	const dt = useRef<any>(null);
 
 	useEffect(() => {
-		setItems(args.value);
-	}, [args.value]);
+		setItems(data);
+	}, []);
 
 	const header = (
 		<>
@@ -74,6 +75,35 @@ const DataTableExample = (args: any) => {
 		setItems(e.value);
 	};
 
+	const textBodyTemplate = value => {
+		return <p>{value.data.text}</p>;
+	};
+
+	const tagBodyTemplate = value => {
+		return <Tag closeable={false}>{value.data.tag}</Tag>;
+	};
+
+	const descriptionBodyTemplate = value => {
+		return <p>{value.data.description}</p>;
+	};
+
+	const linkBodyTemplate = value => {
+		return (
+			<>
+				<span className="p-column-title">Link</span>
+				<Link>{value.data.link}</Link>
+			</>
+		);
+	};
+
+	const badgeBodyTemplate = value => {
+		return <Badge theme="grey">{value.data.badge}</Badge>;
+	};
+
+	const buttonBodyTemplate = value => {
+		return <Button theme="tertiary">{value.data.button}</Button>;
+	};
+
 	const placeholder = 'Placeholder';
 
 	return (
@@ -82,79 +112,68 @@ const DataTableExample = (args: any) => {
 			value={items}
 			header={header}
 			globalFilter={globalFilter}
-			emptyMessage="No records found"
-			className="p-datatable-responsive-demo"
+			emptyMessage="No records found."
 			onSelectionChange={(e: any) => setSelectedRows(e.value)}
 			reorderableColumns
 			onRowReorder={onRowReorder}
 			onColReorder={onColReorder}
+			{...args}
 		>
 			<Column rowReorder style={{ width: '0em' }} />
-			<Column field="text" header="Subtitle" filter filterPlaceholder={placeholder} sortable />
-			<Column field="tag" header="Subtitle" filter filterPlaceholder={placeholder} sortable />
-			<Column field="description" header="Subtitle" filter filterPlaceholder={placeholder} sortable />
-			<Column field="link" header="Subtitle" filter filterPlaceholder={placeholder} sortable />
-			<Column field="badge" header="Subtitle" filter filterPlaceholder={placeholder} sortable />
-			<Column field="button" header="Subtitle" filter filterPlaceholder={placeholder} sortable />
+			<Column
+				field="text"
+				header="Subtitle"
+				body={textBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				sortable
+				filterMatchMode="contains"
+			/>
+			<Column
+				field="tag"
+				header="Subtitle"
+				body={tagBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				sortable
+				filterMatchMode="contains"
+			/>
+			<Column
+				field="description"
+				header="Subtitle"
+				body={descriptionBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				sortable
+				filterMatchMode="contains"
+			/>
+			<Column
+				field="link"
+				header="Subtitle"
+				body={linkBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				sortable
+				filterMatchMode="contains"
+			/>
+			<Column
+				field="badge"
+				header="Subtitle"
+				body={badgeBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				sortable
+				filterMatchMode="contains"
+			/>
+			<Column
+				field="button"
+				header="Subtitle"
+				body={buttonBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				sortable
+				filterMatchMode="contains"
+			/>
 		</DataTable>
 	);
-};
-
-const data = [
-	{
-		title: (
-			<div>
-				<p>Text</p>
-			</div>
-		),
-		text: <p>Text</p>,
-		tag: <Tag closeable={false}>Tag</Tag>,
-		description: <p>Lorem ipsum dolor sit a</p>,
-		link: <Link>Link</Link>,
-		badge: <Badge theme="grey">1</Badge>,
-		button: <Button theme="tertiary">Button</Button>,
-	},
-	{
-		title: (
-			<div>
-				<p>Cloud</p>
-			</div>
-		),
-		text: <p>Cloud text</p>,
-		tag: <Tag closeable={false}>Tag</Tag>,
-		description: <p>Lorem ipsum dolor sit a</p>,
-		link: <Link>Link</Link>,
-		badge: <Badge theme="grey">1</Badge>,
-		button: <Button theme="tertiary">Button</Button>,
-	},
-	{
-		title: (
-			<div>
-				<p>Desktop</p>
-			</div>
-		),
-		text: <p>Desktop text</p>,
-		tag: <Tag closeable={false}>Tag</Tag>,
-		description: <p>Lorem ipsum dolor sit a</p>,
-		link: <Link>Link</Link>,
-		badge: <Badge theme="grey">1</Badge>,
-		button: <Button theme="tertiary">Button</Button>,
-	},
-	{
-		title: (
-			<div>
-				<p>Downloads</p>
-			</div>
-		),
-		text: <p>Downloads text</p>,
-		tag: <Tag closeable={false}>Tag</Tag>,
-		description: <p>Lorem ipsum dolor sit a</p>,
-		link: <Link>Link</Link>,
-		badge: <Badge theme="grey">1</Badge>,
-		button: <Button theme="tertiary">Button</Button>,
-	},
-];
-
-export const Base = () => {
-	return <DataTableExample value={data} />;
 };

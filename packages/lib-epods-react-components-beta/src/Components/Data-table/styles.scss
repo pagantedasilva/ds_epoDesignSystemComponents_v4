@@ -1,5 +1,8 @@
 .epo-data-table {
 	border: 1px solid var(--epods--color-bluegrey-100);
+	// .p-column-title {
+	// 	display: none;
+	// }
 	.p-datatable {
 		&-header {
 			background: var(--epods--table-header-background);

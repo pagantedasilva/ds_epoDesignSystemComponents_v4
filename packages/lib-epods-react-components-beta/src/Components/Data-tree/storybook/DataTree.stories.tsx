@@ -69,6 +69,10 @@ export const Base = (args: IPropTypes) => {
 		return <Tag closeable={false}>{value.data.tag}</Tag>;
 	};
 
+	const descriptionBodyTemplate = value => {
+		return <p>{value.data.description}</p>;
+	};
+
 	const linkBodyTemplate = value => {
 		return <Link>{value.data.link}</Link>;
 	};
@@ -121,6 +125,7 @@ export const Base = (args: IPropTypes) => {
 			<Column
 				field="description"
 				header="Subtitle"
+				body={descriptionBodyTemplate}
 				filter
 				filterPlaceholder={placeholder}
 				filterMatchMode="contains"
