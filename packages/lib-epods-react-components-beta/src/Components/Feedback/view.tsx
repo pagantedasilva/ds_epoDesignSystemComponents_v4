@@ -39,18 +39,14 @@ export const View = (props: IDummyProps) => {
 		colorIcon = 'var(--epods--color-deeporange-900)';
 	}
 
-	const automaticTitle =
-		kind === 'info'
-			? 'Information'
-			: kind === 'negative'
-			? 'Error'
-			: kind === 'positive'
-			? 'Success'
-			: kind === 'warning'
-			? 'Warning'
-			: ' ';
+	const automaticTitles = {
+		info: 'Information',
+		positive: 'Success',
+		warning: 'Warning',
+		negative: 'Error',
+	};
 
-	const title = !props.tooltip ? props.title || automaticTitle + ':' : '';
+	const title = !props.tooltip ? props.title || automaticTitles[kind] + ':' : '' || ' ';
 
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
@@ -66,15 +62,9 @@ export const View = (props: IDummyProps) => {
 					<div className={css(snackbarBodyStyle)}>
 						<div className={css(snackbarIconStyle)}>
 							{props.tooltip ? (
-								<StatefulTooltip position={'bottom'} content={props.title || automaticTitle}>
+								<StatefulTooltip position={'bottom'} content={props.title || automaticTitles[kind]}>
 									<span>
-										<MIcon
-											tabindex="1"
-											icon={kindIcon}
-											color={colorIcon}
-											size={'24px'}
-											aria-hidden="true"
-										></MIcon>
+										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
 									</span>
 								</StatefulTooltip>
 							) : (
