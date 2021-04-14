@@ -46,7 +46,7 @@ export const View = (props: IDummyProps) => {
 		negative: 'Error',
 	};
 
-	const title = !props.tooltip ? props.title || automaticTitles[kind] + ':' : '' || ' ';
+	const title = !props.tooltip ? props.title || automaticTitles[kind] + ':' : '';
 
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
