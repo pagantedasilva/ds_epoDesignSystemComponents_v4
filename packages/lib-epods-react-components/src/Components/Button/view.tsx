@@ -1,5 +1,4 @@
 import React from 'react';
-import ChildrenUtils from 'react-children-utilities';
 import { Button } from 'baseui/button';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
@@ -11,7 +10,6 @@ export const View = (props: IDummyProps) => {
 	const { shape = 'default', size = 'default', iconAfter = undefined, iconBefore = undefined, ...rest } = {
 		...props,
 	};
-	const childrenText = ChildrenUtils.onlyText(props.children);
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	const ariaChecked = props.isSelected
@@ -40,7 +38,14 @@ export const View = (props: IDummyProps) => {
 				)
 			}
 			overrides={
-				overrides(props, newProps, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, childrenText, ariaChecked) as any
+				overrides(
+					props,
+					newProps,
+					HTMLAttrs.dataProps,
+					HTMLAttrs.ariaProps,
+					!!props.children,
+					ariaChecked,
+				) as any
 			}
 		>
 			{props.children} {props.text}

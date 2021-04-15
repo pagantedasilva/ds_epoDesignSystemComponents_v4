@@ -68,6 +68,31 @@ export const Info = (args: IPropTypes) => {
 	);
 };
 
+export const CustomDescriptions = () => {
+	const [value, setValue] = useState('');
+	const radioHandler = (e: any) => {
+		setValue(e.target.value);
+	};
+	return (
+		<div className="w-8-24 pr-m">
+			<FormControlFieldset label="Default:" caption="Radio group caption.">
+				<RadioGroup name="option" value={value} onChange={radioHandler}>
+					<Radio value="1" description={'Medium description. Medium description.'}>
+						Medium label. Medium label.
+					</Radio>
+
+					<Radio value="2">Long label. Very long label. Very very long label.</Radio>
+					<p style={{ color: '#333', paddingLeft: '30px' }}>Medium description. Medium description. </p>
+
+					<Radio value="3"></Radio>
+					<div>Radio label</div>
+					<p style={{ color: '#333' }}>Medium description. Medium description. </p>
+				</RadioGroup>
+			</FormControlFieldset>
+		</div>
+	);
+};
+
 export const Vertical = (args: IPropTypes) => {
 	const [value, setValue] = useState('');
 	const radioHandler = (e: any) => {
