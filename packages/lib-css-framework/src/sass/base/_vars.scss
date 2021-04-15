@@ -1,3 +1,4 @@
+//TODO: review foundations with UX
 :root {
 	/* - */
 	/* Corporate colors */
@@ -42,10 +43,10 @@
 	/* Border radius, color, width */
 	/* ------------------------- */
 	--epods--border-color: #cbd0d6;
-	--epods--border-radius: 4px;
-	--epods--border-radius-badge: 8px;
-	--epods--border-radius-tag: 12px;
-	--epods--border-width: 1px;
+	--epods--border-radius: 0.4rem;
+	--epods--border-radius-badge: 0.8rem;
+	--epods--border-radius-tag: 1.2rem;
+	--epods--border-width: 0.1rem;
 
 	/***/
 	/* Pill colors */
@@ -122,27 +123,27 @@
 	/***/
 	/* Font size Typography */
 	/* ------------------------- */
-	--epods--font-size-base-p: 16px;
-	--epods--font-size-base-h1: 28px;
-	--epods--font-size-base-h2: 24px;
-	--epods--font-size-base-h3: 22px;
-	--epods--font-size-base-h4: 18px;
-	--epods--font-size-base-h5: 16px;
-	--epods--font-size-base-h6: 13px;
-	--epods--font-size-base-link: 16px;
-	--epods--font-size-base-pre: 13px;
+	--epods--font-size-base-p: 1.6rem;
+	--epods--font-size-base-h1: 2.8rem;
+	--epods--font-size-base-h2: 2.4rem;
+	--epods--font-size-base-h3: 2.2rem;
+	--epods--font-size-base-h4: 1.8rem;
+	--epods--font-size-base-h5: 1.6rem;
+	--epods--font-size-base-h6: 1.3rem;
+	--epods--font-size-base-link: 1.6rem;
+	--epods--font-size-base-pre: 1.3rem;
 	/***/
 	/* Line height Typography */
 	/* ------------------------- */
-	--epods--line-height-base-p: 24px;
-	--epods--line-height-base-h1: 38px;
-	--epods--line-height-base-h2: 28px;
-	--epods--line-height-base-h3: 24px;
-	--epods--line-height-base-h4: 22px;
-	--epods--line-height-base-h5: 20px;
-	--epods--line-height-base-h6: 18px;
-	--epods--line-height-base-link: 20px;
-	--epods--line-height-base-pre: 18px;
+	--epods--line-height-base-p: 2.4rem;
+	--epods--line-height-base-h1: 3.8rem;
+	--epods--line-height-base-h2: 2.8rem;
+	--epods--line-height-base-h3: 2.4rem;
+	--epods--line-height-base-h4: 2.2rem;
+	--epods--line-height-base-h5: 2rem;
+	--epods--line-height-base-h6: 1.8rem;
+	--epods--line-height-base-link: 2rem;
+	--epods--line-height-base-pre: 1.8rem;
 	/***/
 	/* Max width headers and paragraphs */
 	/* ------------------------- */
@@ -155,60 +156,60 @@
 	/***/
 	/* Spacing - Inset square */
 	/* ------------------------- */
-	--epods--space-inset-base-xxs: 2px;
-	--epods--space-inset-base-xs: 4px;
-	--epods--space-inset-base-s: 8px;
-	--epods--space-inset-base-m: 16px;
-	--epods--space-inset-base-l: 32px;
-	--epods--space-inset-base-xl: 64px;
+	--epods--space-inset-base-xxs: 0.2rem;
+	--epods--space-inset-base-xs: 0.4rem;
+	--epods--space-inset-base-s: 0.8rem;
+	--epods--space-inset-base-m: 1.6rem;
+	--epods--space-inset-base-l: 3.2rem;
+	--epods--space-inset-base-xl: 6.4rem;
 	/***/
 	/* Spacing - Inset squish */
 	/* ------------------------- */
-	--epods--space-inset-squish-base-st: 4px;
-	--epods--space-inset-squish-base-sl: 8px;
-	--epods--space-inset-squish-base-mt: 8px;
-	--epods--space-inset-squish-base-ml: 16px;
-	--epods--space-inset-squish-base-lt: 16px;
-	--epods--space-inset-squish-base-ll: 32px;
+	--epods--space-inset-squish-base-st: 0.4rem;
+	--epods--space-inset-squish-base-sl: 0.8rem;
+	--epods--space-inset-squish-base-mt: 0.8rem;
+	--epods--space-inset-squish-base-ml: 1.6rem;
+	--epods--space-inset-squish-base-lt: 1.6rem;
+	--epods--space-inset-squish-base-ll: 3.2rem;
 	/***/
 	/* Spacing - Inset strech */
 	/* ------------------------- */
-	--epods--space-inset-strech-st: 12px;
-	--epods--space-inset-strech-sl: 8px;
-	--epods--space-inset-strech-mt: 24px;
-	--epods--space-inset-strech-ml: 16px;
+	--epods--space-inset-strech-st: 1.2rem;
+	--epods--space-inset-strech-sl: 0.8rem;
+	--epods--space-inset-strech-mt: 2.4rem;
+	--epods--space-inset-strech-ml: 1.6rem;
 	/***/
 	/* Spacing - Stack */
 	/* ------------------------- */
-	--epods--space-stack-xxs: 0 0 2px 0;
-	--epods--space-stack-xs: 0 0 4px 0;
-	--epods--space-stack-s: 0 0 8px 0;
-	--epods--space-stack-m: 0 0 16px 0;
-	--epods--space-stack-l: 0 0 32px 0;
-	--epods--space-stack-xl: 0 0 64px 0;
+	--epods--space-stack-xxs: 0 0 0.2rem 0;
+	--epods--space-stack-xs: 0 0 0.4rem 0;
+	--epods--space-stack-s: 0 0 0.8rem 0;
+	--epods--space-stack-m: 0 0 1.6rem 0;
+	--epods--space-stack-l: 0 0 3.2rem 0;
+	--epods--space-stack-xl: 0 0 6.4rem 0;
 	/***/
 	/* Spacing - Inline */
 	/* ------------------------- */
-	--epods--space-inline-xxs: 0 2px 0 0;
-	--epods--space-inline-xs: 0 4px 0 0;
-	--epods--space-inline-s: 0 8px 0 0;
-	--epods--space-inline-m: 0 16px 0 0;
-	--epods--space-inline-l: 0 32px 0 0;
-	--epods--space-inline-xl: 0 64px 0 0;
+	--epods--space-inline-xxs: 0 0.2rem 0 0;
+	--epods--space-inline-xs: 0 0.4rem 0 0;
+	--epods--space-inline-s: 0 0.8rem 0 0;
+	--epods--space-inline-m: 0 1.6rem 0 0;
+	--epods--space-inline-l: 0 3.2rem 0 0;
+	--epods--space-inline-xl: 0 6.4rem 0 0;
 	/***/
 	/* Icon sizes */
 	/* review this old definition */
 	/* ------------------------- */
-	--epods--icon-size-x-small: 16px;
-	--epods--icon-size-small: 20px;
-	--epods--icon-size-medium: 24px;
-	--epods--icon-size-large: 36px;
-	--epods--icon-size-x-large: 48px;
+	--epods--icon-size-x-small: 1.6rem;
+	--epods--icon-size-small: 2rem;
+	--epods--icon-size-medium: 2.4rem;
+	--epods--icon-size-large: 3.6rem;
+	--epods--icon-size-x-large: 4.8rem;
 	/* New definition */
-	--epods--icon-small: 18px;
-	--epods--icon-medium: 24px;
-	--epods--icon-large: 36px;
-	--epods--icon-x-large: 48px;
+	--epods--icon-small: 1.8rem;
+	--epods--icon-medium: 2.4rem;
+	--epods--icon-large: 3.6rem;
+	--epods--icon-x-large: 4.8rem;
 	/***/
 	/* Responsive break points*/
 	/* -------------------------*/
@@ -256,71 +257,71 @@
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 		/***/
 		/* Font size Typography */
 		/* ------------------------- */
-		--epods--font-size-h1: 24px;
-		--epods--font-size-h2: 20px;
-		--epods--font-size-h3: 18px;
-		--epods--font-size-h4: 16px;
-		--epods--font-size-h5: 14px;
-		--epods--font-size-h6: 12px;
-		--epods--font-size-p: 16px;
-		--epods--font-size-link: 16px;
-		--epods--font-size-toggle: calc(var(--epods--font-size-base-toggle) * var(--conversion-ratio));
-		--epods--font-size-pre: 13px;
+		--epods--font-size-h1: 2.4rem;
+		--epods--font-size-h2: 2rem;
+		--epods--font-size-h3: 1.8rem;
+		--epods--font-size-h4: 1.6rem;
+		--epods--font-size-h5: 1.4rem;
+		--epods--font-size-h6: 1.2rem;
+		--epods--font-size-p: 1.6rem;
+		--epods--font-size-link: 1.6rem;
+		--epods--font-size-toggle: --epods--font-size-base-toggle;
+		--epods--font-size-pre: 1.3rem;
 
 		/***/
 		/* Line height Typography */
 		/* ------------------------- */
-		--epods--line-height-h1: 38px;
-		--epods--line-height-h2: 28px;
-		--epods--line-height-h3: 24px;
-		--epods--line-height-h4: 22px;
-		--epods--line-height-h5: 20px;
-		--epods--line-height-h6: 18px;
-		--epods--line-height-p: 24px;
-		--epods--line-height-link: 24px;
-		--epods--line-height-pre: 24px;
+		--epods--line-height-h1: 3.8rem;
+		--epods--line-height-h2: 2.8rem;
+		--epods--line-height-h3: 2.4rem;
+		--epods--line-height-h4: 2.2rem;
+		--epods--line-height-h5: 2rem;
+		--epods--line-height-h6: 1.8rem;
+		--epods--line-height-p: 2.4rem;
+		--epods--line-height-link: 2.4rem;
+		--epods--line-height-pre: 2.4rem;
 	}
 
 	// smartphone-sm variables
@@ -329,425 +330,418 @@
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 	}
 
 	// tablet-md variables
 	@media screen and (min-width: $tablet-portrait-md) {
-		--conversion-ratio: 0.875;
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 	}
 
 	// tablet-lg variables
 	@media screen and (min-width: $tablet-landscape-lg-min) and (orientation: landscape) {
-		--conversion-ratio: 0.875;
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 	}
 
 	// laptop variables
 	@media screen and (min-width: $epo-laptop-small-xl-min) {
-		--conversion-ratio: 0.875;
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 	}
 
 	// laptop-xl2 variables
 	@media screen and (min-width: $epo-laptop-xl2-min) {
-		--conversion-ratio: 1;
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 		/***/
 		/* Font size Typography */
 		/* ------------------------- */
-		--epods--font-size-h1: 28px;
-		--epods--font-size-h2: 24px;
-		--epods--font-size-h3: 22px;
-		--epods--font-size-h4: 18px;
-		--epods--font-size-h5: 16px;
-		--epods--font-size-h6: 13px;
-		--epods--font-size-toggle: calc(var(--epods--font-size-base-toggle) * var(--conversion-ratio));
-		--epods--font-size-p: 16px;
-		--epods--font-size-link: 16px;
-		--epods--font-size-pre: 15px;
+		--epods--font-size-h1: 2.8rem;
+		--epods--font-size-h2: 2.4rem;
+		--epods--font-size-h3: 2.2rem;
+		--epods--font-size-h4: 1.8rem;
+		--epods--font-size-h5: 1.6rem;
+		--epods--font-size-h6: 1.3rem; //TODO: change to minimum decided 1.6rem?
+		--epods--font-size-toggle: calc(var(--epods--font-size-base-toggle));
+		--epods--font-size-p: 1.6rem;
+		--epods--font-size-link: 1.6rem;
+		--epods--font-size-pre: 1.5rem;
 
 		/***/
 		/* Line height Typography */
 		/* ------------------------- */
-		--epods--line-height-h1: 42px;
-		--epods--line-height-h2: 30px;
-		--epods--line-height-h3: 28px;
-		--epods--line-height-h4: 24px;
-		--epods--line-height-h5: 22px;
-		--epods--line-height-h6: 18px;
-		--epods--line-height-p: 26px;
-		--epods--line-height-link: 26px;
-		--epods--line-height-pre: 24px;
+		--epods--line-height-h1: 4.2rem;
+		--epods--line-height-h2: 3rem;
+		--epods--line-height-h3: 2.8rem;
+		--epods--line-height-h4: 2.4rem;
+		--epods--line-height-h5: 2.2rem;
+		--epods--line-height-h6: 1.8rem;
+		--epods--line-height-p: 2.6rem;
+		--epods--line-height-link: 2.6rem;
+		--epods--line-height-pre: 2.4rem;
 	}
 
 	// desktop variables
 	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
-		--conversion-ratio: 1.125;
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 		/***/
 		/* Font size Typography */
 		/* ------------------------- */
-		--epods--font-size-h1: 32px;
-		--epods--font-size-h2: 28px;
-		--epods--font-size-h3: 24px;
-		--epods--font-size-h4: 20px;
-		--epods--font-size-h5: 18px;
-		--epods--font-size-h6: 15px;
-		--epods--font-size-p: 18px;
-		--epods--font-size-link: 18px;
-		--epods--font-size-toggle: calc(var(--epods--font-size-base-toggle) * var(--conversion-ratio));
-		--epods--font-size-pre: 14px;
+		--epods--font-size-h1: 3.2rem;
+		--epods--font-size-h2: 2.8rem;
+		--epods--font-size-h3: 2.4rem;
+		--epods--font-size-h4: 2rem;
+		--epods--font-size-h5: 1.8rem;
+		--epods--font-size-h6: 1.5rem;
+		--epods--font-size-p: 1.8rem;
+		--epods--font-size-link: 1.8rem;
+		--epods--font-size-toggle: calc(var(--epods--font-size-base-toggle));
+		--epods--font-size-pre: 1.4rem;
 
 		/***/
 		/* Line height Typography */
 		/* ------------------------- */
-		--epods--line-height-h1: 50px;
-		--epods--line-height-h2: 36px;
-		--epods--line-height-h3: 31px;
-		--epods--line-height-h4: 27px;
-		--epods--line-height-h5: 25px;
-		--epods--line-height-h6: 20px;
-		--epods--line-height-p: 29px;
-		--epods--line-height-link: 29px;
-		--epods--line-height-pre: 29px;
+		--epods--line-height-h1: 5rem;
+		--epods--line-height-h2: 3.6rem;
+		--epods--line-height-h3: 3.1rem;
+		--epods--line-height-h4: 2.7rem;
+		--epods--line-height-h5: 2.5rem;
+		--epods--line-height-h6: 2rem;
+		--epods--line-height-p: 2.9rem;
+		--epods--line-height-link: 2.9rem;
+		--epods--line-height-pre: 2.9rem;
 	}
 
 	// ultrawide variables
 	@media screen and (min-width: $ultrawide-4k-xxxl) {
-		--conversion-ratio: 1.125;
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 	}
 
 	// superultrawide variables
 	@media screen and (min-width: $super-ultrawide-5k-xxxl2) {
-		--conversion-ratio: 1.125;
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio));
-		--epods--space-inset-s: calc(var(--epods--space-inset-base-s) * var(--conversion-ratio));
-		--epods--space-inset-m: calc(var(--epods--space-inset-base-m) * var(--conversion-ratio));
-		--epods--space-inset-l: calc(var(--epods--space-inset-base-l) * var(--conversion-ratio));
-		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio));
+		--epods--space-inset-xs: calc(var(--epods--space-inset-base-xs));
+		--epods--space-inset-s: calc(var(--epods--space-inset-base-s));
+		--epods--space-inset-m: calc(var(--epods--space-inset-base-m));
+		--epods--space-inset-l: calc(var(--epods--space-inset-base-l));
+		--epods--space-inset-xl: calc(var(--epods--space-inset-base-xl));
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-sl) * var(--conversion-ratio));
-		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ml) * var(--conversion-ratio));
-		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-squish-base-ll) * var(--conversion-ratio));
+		--epods--space-inset-squish-s: calc(var(--epods--space-inset-squish-base-st))
+			calc(var(--epods--space-inset-squish-base-sl));
+		--epods--space-inset-squish-m: calc(var(--epods--space-inset-squish-base-mt))
+			calc(var(--epods--space-inset-squish-base-ml));
+		--epods--space-inset-squish-l: calc(var(--epods--space-inset-squish-base-lt))
+			calc(var(--epods--space-inset-squish-base-ll));
 		/***/
 		/* Spacing - Inset strech */
 		/* ------------------------- */
-		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-sl) * var(--conversion-ratio));
-		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt) * var(--conversion-ratio))
-			calc(var(--epods--space-inset-strech-ml) * var(--conversion-ratio));
+		--epods--space-inset-strech-s: calc(var(--epods--space-inset-strech-st))
+			calc(var(--epods--space-inset-strech-sl));
+		--epods--space-inset-strech-m: calc(var(--epods--space-inset-strech-mt))
+			calc(var(--epods--space-inset-strech-ml));
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0;
-		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0;
-		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0;
-		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0;
-		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0;
+		--epods--space-stack-xxs: 0 0 calc(var(--epods--space-inset-base-xxs)) 0;
+		--epods--space-stack-xs: 0 0 calc(var(--epods--space-inset-base-xs)) 0;
+		--epods--space-stack-s: 0 0 calc(var(--epods--space-inset-base-s)) 0;
+		--epods--space-stack-m: 0 0 calc(var(--epods--space-inset-base-m)) 0;
+		--epods--space-stack-l: 0 0 calc(var(--epods--space-inset-base-l)) 0;
+		--epods--space-stack-xl: 0 0 calc(var(--epods--space-inset-base-xl)) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l) * var(--conversion-ratio)) 0 0;
-		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl) * var(--conversion-ratio)) 0 0;
+		--epods--space-inline-xxs: 0 calc(var(--epods--space-inset-base-xxs)) 0 0;
+		--epods--space-inline-xs: 0 calc(var(--epods--space-inset-base-xs)) 0 0;
+		--epods--space-inline-s: 0 calc(var(--epods--space-inset-base-s)) 0 0;
+		--epods--space-inline-m: 0 calc(var(--epods--space-inset-base-m)) 0 0;
+		--epods--space-inline-l: 0 calc(var(--epods--space-inset-base-l)) 0 0;
+		--epods--space-inline-xl: 0 calc(var(--epods--space-inset-base-xl)) 0 0;
 	}
 }
