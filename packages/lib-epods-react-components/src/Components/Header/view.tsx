@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Drawer } from '../drawer';
-import { Button } from '../button';
-import { ThemeProvider } from 'baseui';
+import { Drawer } from '../Drawer';
+import { Button } from '../Button';
 import {
 	StyledHeader,
 	StyledTitleSection,
