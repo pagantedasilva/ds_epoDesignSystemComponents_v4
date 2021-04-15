@@ -28,11 +28,12 @@ import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/Sh
 
 const getOverrideDropdownElement = (props: any) => {
 	return React.forwardRef<any, any>((p, ref) => {
+		const { dropdownTopElement = null, dropdownBottomElement = null } = props;
 		return (
 			<>
-				{props.dropdownTopElement || null}
+				{dropdownTopElement}
 				<StyledDropdown {...p} ref={ref} />
-				{props.dropdownBottomElement || null}
+				{dropdownBottomElement}
 			</>
 		);
 	});

@@ -196,8 +196,8 @@ export const closeIconStyle = (props: any, $isFocused: boolean) => {
 				zIndex: 1,
 				color: 'black',
 				fontSize: '18px',
-				...props.IconsContainerStyle,
 			},
+			...props.IconsContainerStyle,
 		};
 	}
 	return { ...props.IconsContainerStyle };
