@@ -1,7 +1,7 @@
 import './sass/main.scss';
 // import 'primereact/resources/primereact.css';
 // import 'primereact/resources/themes/saga-blue/theme.css';
-import 'primeicons/primeicons.css';
+//import 'primeicons/primeicons.css';
 import { StyleObject as _StyleObject } from 'styletron-react';
 import {
 	useStyletron as _use,

@@ -1,9 +1,9 @@
 import React, { forwardRef } from 'react';
 import { IDummyProps } from './types';
 import { DataTable } from 'primereact/datatable';
-import 'primereact/resources/themes/saga-blue/theme.css';
-import 'primereact/resources/primereact.min.css';
-import 'primeicons/primeicons.css';
+//import 'primereact/resources/themes/saga-blue/theme.css';
+//import 'primereact/resources/primereact.min.css';
+//import 'primeicons/primeicons.css';
 import './styles.scss';
 
 const ViewTable = (props: IDummyProps, ref: any) => {

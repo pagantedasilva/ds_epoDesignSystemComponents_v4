@@ -2,8 +2,8 @@ import React from 'react';
 
 import './styles.scss';
 
-import 'primereact/resources/themes/saga-blue/theme.css';
-import 'primereact/resources/primereact.min.css';
+//import 'primereact/resources/themes/saga-blue/theme.css';
+//import 'primereact/resources/primereact.min.css';
 
 import { Icon } from '../Icon';
 import { useStyletron } from 'baseui';
@@ -23,16 +23,19 @@ const EmptyTmpt = () => {
 };
 
 export const View = (props: FileUploadProps) => {
-	return <div data-epo="epo-upload" className="epo-upload">
-		<FileUpload
-			chooseLabel={languageProvider.en.chooseLabel}
-			cancelLabel={languageProvider.en.cancelLabel}
-			emptyTemplate={() => <EmptyTmpt />}
-			multiple={props.multiple || true}
-			mode={props.mode || 'advanced'}
-			auto={props.auto || false}
-			// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
-			{...props}
-			{...getBaseCustomProps(props)} />
-	</div>
+	return (
+		<div data-epo="epo-upload" className="epo-upload">
+			<FileUpload
+				chooseLabel={languageProvider.en.chooseLabel}
+				cancelLabel={languageProvider.en.cancelLabel}
+				emptyTemplate={() => <EmptyTmpt />}
+				multiple={props.multiple || true}
+				mode={props.mode || 'advanced'}
+				auto={props.auto || false}
+				// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
+				{...props}
+				{...getBaseCustomProps(props)}
+			/>
+		</div>
+	);
 };
