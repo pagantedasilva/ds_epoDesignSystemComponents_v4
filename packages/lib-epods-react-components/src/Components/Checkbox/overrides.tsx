@@ -21,6 +21,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		autoFocus,
 		inputRef,
 		labelPlacement,
+		isFocused,
 		isIndeterminate,
 		children,
 		...rest
@@ -50,10 +51,10 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 							//TODO: find a way of using:
 							// - theme.checkbox.tickIconFont
 							<CheckboxCustomIcon
-								isFocused={$isFocused}
+								isfocused={$isFocused}
 								disabled={$disabled}
 								className={'material-icons'}
-								checkmarkIconActive={props.checkmarkIconActive}
+								checkmarkiconactive={props.checkmarkIconActive}
 								checked={$checked}
 							>
 								{props.checkmarkIcon}

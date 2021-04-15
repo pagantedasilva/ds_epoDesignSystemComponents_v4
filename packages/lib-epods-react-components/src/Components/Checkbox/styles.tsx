@@ -3,13 +3,13 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
-export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelPlacement }) => {
+export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement }) => {
 	return {
-		marginLeft: labelPlacement == 'left' ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
+		marginLeft: labelplacement == 'left' ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
 		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
-		marginRight: labelPlacement == 'left' ? '42px' : $theme.checkbox.labelHPadding,
+		marginRight: labelplacement == 'left' ? '42px' : $theme.checkbox.labelHPadding,
 		//alignItems: 'center',
-		textAlign: labelPlacement == 'left' ? 'right' : 'left',
+		textAlign: labelplacement == 'left' ? 'right' : 'left',
 
 		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-secondary)',
@@ -39,25 +39,25 @@ export const CheckboxIcon = (theme: any) => {
 };
 
 interface ICheckboxCustomIcon {
-	isFocused: boolean;
+	isfocused: boolean;
 	disabled: boolean;
 	children: any;
 	className: string;
-	checkmarkIconActive?: any;
+	checkmarkiconactive?: any;
 	checked?: boolean;
 }
 
 export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 	'i',
-	({ checked, checkmarkIconActive, isFocused, disabled, $theme }) => {
-		const colorStatus = checked ? checkmarkIconActive || $theme.colors.tickFillSelected : $theme.colors.tickFill;
+	({ checked, checkmarkiconactive, isfocused, disabled, $theme }) => {
+		const colorStatus = checked ? checkmarkiconactive || $theme.colors.tickFillSelected : $theme.colors.tickFill;
 		return {
 			color: disabled ? $theme.colors.tickFillDisabled : colorStatus,
 			fontSize: '22px',
 			lineHeight: 'var(--epods--line-height-h3)',
 			verticalAlign: '0',
 			cursor: 'pointer',
-			textShadow: isFocused
+			textShadow: isfocused
 				? '0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 3px var(--epods--color-focus), 0 0 3px var(--epods--color-focus)'
 				: 'none',
 		};

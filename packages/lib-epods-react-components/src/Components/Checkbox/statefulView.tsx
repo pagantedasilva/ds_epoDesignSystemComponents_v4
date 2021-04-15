@@ -13,11 +13,13 @@ import {
 } from './styles';
 import { overrides } from './overrides';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { useStyletron } from '../../Themes';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const SfView = (props: EpoType) => {
 	const dataProps: any = { ...props };
 	const dataAria: any = { ...props };
+	const [css, theme]: any = useStyletron();
 
 	Object.keys(dataProps).map(function(key, _index) {
 		if (!key.startsWith('data-')) {
@@ -33,10 +35,7 @@ export const SfView = (props: EpoType) => {
 
 	return (
 		<BaseProvider theme={Theme}>
-			<StatefulCheckbox
-				{...props}
-				overrides={overrides(props, dataAria, dataProps)}
-			/>
+			<StatefulCheckbox {...props} overrides={overrides(props, dataAria, dataProps, theme)} />
 		</BaseProvider>
 	);
 };
