@@ -1,8 +1,10 @@
 @charset 'UTF-8';
 
-
 // 2. Configuration and helpers
 @import 'abstracts/mixins';
 
 // 1. Fonts
 @import 'base/fonts';
+
+// 2. Components
+@import 'base/components';

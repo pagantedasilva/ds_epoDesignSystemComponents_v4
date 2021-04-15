@@ -37,7 +37,7 @@ export default {
 export const Default = (onChange, checked, args: IPropTypes) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
-		<Toggle checked={isChecked} aria-attr="test-attr" onChange={(e: any) => setChecked(e.target.checked)} {...args}>
+		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
 			Toggle label
 		</Toggle>
 	);

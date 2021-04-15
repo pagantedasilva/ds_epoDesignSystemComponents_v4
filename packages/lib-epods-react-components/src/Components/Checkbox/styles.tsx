@@ -39,7 +39,7 @@ export const CheckboxIcon = (theme: any) => {
 };
 
 interface ICheckboxCustomIcon {
-	isfocused: boolean;
+	isfocused: string;
 	disabled: boolean;
 	children: any;
 	className: string;
@@ -57,9 +57,10 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 			lineHeight: 'var(--epods--line-height-h3)',
 			verticalAlign: '0',
 			cursor: 'pointer',
-			textShadow: isfocused
-				? '0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 3px var(--epods--color-focus), 0 0 3px var(--epods--color-focus)'
-				: 'none',
+			textShadow:
+				isfocused == 'true'
+					? '0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 3px var(--epods--color-focus), 0 0 3px var(--epods--color-focus)'
+					: 'none',
 		};
 	},
 );

@@ -1,4 +1,4 @@
-import { TabsProps } from 'baseui/tabs';
+import { TabsProps } from 'baseui/tabs-motion';
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';

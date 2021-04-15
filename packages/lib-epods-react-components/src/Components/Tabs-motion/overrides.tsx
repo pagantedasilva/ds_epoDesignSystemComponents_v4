@@ -3,7 +3,17 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { tabHighlightStyles, tabBorderStyles, tabListStyles, tabRootStyles } from './styles';
 
 export const overrides = (props: any, reverse: any, orientation: any) => {
-	const { headerColor, initTab, items, renderAll, activateOnFocus, ...rest } = props;
+	const {
+		headerColor,
+		initTab,
+		items,
+		renderAll,
+		activateOnFocus,
+		activeKey,
+		$isFocusVisible,
+		isFocusVisible,
+		...rest
+	} = props;
 	return {
 		Root: {
 			style: () => {
