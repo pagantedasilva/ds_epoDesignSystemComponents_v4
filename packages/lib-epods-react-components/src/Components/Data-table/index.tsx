@@ -7,6 +7,7 @@ import { ColumnGroup } from 'primereact/columngroup'; //TODO: remove, already ex
 import { Row } from 'primereact/row'; //TODO: remove, already existing in ../Row
 export { Column, Row, ColumnGroup };
 
+export type DataTableProps = ISmartProps;
 export const DataTable = (props: ISmartProps) => {
 	const { columns, hideColumns, ...rest } = props;
 
