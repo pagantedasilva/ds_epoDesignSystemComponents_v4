@@ -120,7 +120,13 @@ function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
 	}, inputs);
 }
 
-export const CustomSidebar: React.FC<IDummyProps> = ({ defaultIsCollapsed = true, bottomGroup, children, ...rest }) => {
+export const CustomSidebar: React.FC<IDummyProps> = ({
+	defaultIsCollapsed = true,
+	bottomGroup,
+	children,
+	onIsCollapsedChange,
+	...rest
+}) => {
 	const [css] = useStyletron();
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
 	const collapseButton = React.useRef<any>();
@@ -135,6 +141,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({ defaultIsCollapsed = true
 			Array.from(collapseButton.current.childNodes)[0]?.focus();
 		}
 		// console.log('isCollapsed changed');
+		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);
 
 	return (

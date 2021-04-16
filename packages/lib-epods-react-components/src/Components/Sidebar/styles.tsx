@@ -63,7 +63,7 @@ export const STYLES: Record<string, StyleObject> = {
 		flexDirection: 'column',
 	},
 	SCROLLABLE_CONTAINER: {
-		background: 'red',
+		//background: 'red',
 		display: 'flex',
 		flexDirection: 'column',
 		overflowY: 'auto',
