@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components-cjs",
-  "version": "1.99.117",
+  "version": "1.99.118",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -17,7 +17,7 @@
 		"classnames": "2.2.6",
 		"primeicons": "4.0.0",
 		"react-contextmenu": "2.11.0",
-		"primereact": "5.0.1",
+		"primereact": "^6.0.0",
 		"react-transition-group": "4.4.1"
   },
   "scripts": {

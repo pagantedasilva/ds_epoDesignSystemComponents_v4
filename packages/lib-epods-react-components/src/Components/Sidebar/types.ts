@@ -24,7 +24,6 @@ export type SidebarGroupProps = React.ComponentProps<'nav'> & {
 interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
 	bottomGroup?: React.ReactElement<SidebarGroupProps>;
-	children?: React.ReactElement<SidebarGroupProps>[] | React.ReactElement<SidebarGroupProps>;
 	defaultIsCollapsed?: boolean;
 }
 
