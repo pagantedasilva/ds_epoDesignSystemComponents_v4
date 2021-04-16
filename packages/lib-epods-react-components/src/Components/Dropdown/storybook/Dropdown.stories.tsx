@@ -185,8 +185,10 @@ export const PresetMultiTags = (args: IPropTypes) => {
 				<Dropdown
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
-					preset={'multi-tags'}
+					multi
 					placeholder="Placeholder..."
+					creatable
+					type="search"
 					value={value}
 					onChange={params => setValue(params.value)}
 					options={[
