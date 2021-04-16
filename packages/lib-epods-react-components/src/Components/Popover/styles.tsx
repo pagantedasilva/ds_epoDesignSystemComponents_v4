@@ -1,5 +1,5 @@
 import { StyleObject } from 'styletron-react';
-import { paddingSize } from '../../Utilities/utils/Theming';
+import { borderRadius, paddingSize } from '../../Utilities/utils/Theming';
 
 export const popoverBaseStyle = ($theme: any) => {
 	return {
@@ -15,6 +15,7 @@ export const popoverBaseStyle = ($theme: any) => {
 		),
 		fontSize: $theme.popover.popoverFontSize,
 		lineHeight: $theme.popover.popoverLineHeight,
+		...borderRadius('4px !important'),
 		':hover': {
 			cursor: 'pointer',
 		},
