@@ -7,11 +7,11 @@ export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, 
 	return {
 		marginLeft: labelPlacement == 'left' ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
 		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
-		marginRight: labelPlacement == 'left' ? '42px' : $theme.checkbox.labelHPadding,
+		marginRight: labelPlacement == 'left' ? '4.2rem' : $theme.checkbox.labelHPadding,
 		//alignItems: 'center',
 		textAlign: labelPlacement == 'left' ? 'right' : 'left',
 
-		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: $theme.checkbox.descriptionSize,
 
@@ -29,11 +29,11 @@ export const CheckboxIcon = (theme: any) => {
 		color: theme.colors.tickMarkFill,
 		fontSize: theme.checkbox.tickSize,
 		verticalAlign: '0',
-		marginLeft: '-1px',
-		height: '16px',
-		width: '16px',
+		marginLeft: '-0.1rem',
+		height: '1.6rem',
+		width: '1.6rem',
 		textAlign: 'center',
-		lineHeight: '16px',
+		lineHeight: '1.6rem',
 		display: 'block',
 	};
 };
@@ -53,12 +53,12 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 		const colorStatus = checked ? checkmarkIconActive || $theme.colors.tickFillSelected : $theme.colors.tickFill;
 		return {
 			color: disabled ? $theme.colors.tickFillDisabled : colorStatus,
-			fontSize: '22px',
+			fontSize: '2.2rem',
 			lineHeight: 'var(--epods--line-height-h3)',
 			verticalAlign: '0',
 			cursor: 'pointer',
 			textShadow: isFocused
-				? '0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 2px var(--epods--color-focus), 0 0 3px var(--epods--color-focus), 0 0 3px var(--epods--color-focus)'
+				? '0 0 0.2rem var(--epods--color-focus), 0 0 0.2rem var(--epods--color-focus), 0 0 0.2rem var(--epods--color-focus), 0 0 0.2rem var(--epods--color-focus), 0 0 0.3rem var(--epods--color-focus), 0 0 0.3rem var(--epods--color-focus)'
 				: 'none',
 		};
 	},
@@ -68,7 +68,7 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	const aligment = props.labelPlacement == 'left' ? { justifyContent: 'end' } : {};
 	return {
 		alignItems: 'center',
-		...marginSize('0', $theme.checkbox.labelHPadding, '0', '2px'),
+		...marginSize('0', $theme.checkbox.labelHPadding, '0', '0.2rem'),
 		padding: '0',
 		...aligment,
 	};
@@ -82,7 +82,7 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: $theme.radio.labelSize,
 
@@ -146,16 +146,24 @@ export const CheckboxCheckmark = (
 		$checked || $isIndeterminate || props.disabled
 			? {}
 			: $isHovered
-			? { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') }
-			: { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') };
+			? { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') }
+			: {
+					...borderWidth('0.1rem'),
+					...borderColor($theme.colors.tickFillErrorSelected),
+					...borderStyle('solid'),
+			  };
 
 	const positiveBorder =
 		$checked || $isIndeterminate || props.disabled
 			? {}
 			: $isHovered
-			? { ...borderWidth('1px'), ...borderColor($theme.colors.tickFillPositiveSelected), ...borderStyle('solid') }
+			? {
+					...borderWidth('0.1rem'),
+					...borderColor($theme.colors.tickFillPositiveSelected),
+					...borderStyle('solid'),
+			  }
 			: {
-					...borderWidth('1px'),
+					...borderWidth('0.1rem'),
 					...borderColor($theme.colors.tickFillPositiveSelected),
 					...borderStyle('solid'),
 			  };
@@ -178,13 +186,13 @@ export const CheckboxCheckmark = (
 	const disabledControl = props.disabled ? { ...disabledBG } : {};
 
 	return {
-		...borderWidth('1px'),
+		...borderWidth('0.1rem'),
 		...borderColor('transparent'),
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 		backgroundImage: 'none',
 		outline: 'none !important',
-		boxShadow: $isFocused ? '0 0 0 2px var(--epods--color-focus)' : 'none',
+		boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-focus)' : 'none',
 		marginRight: 0,
 		marginTop: 0,
 		marginBottom: 0,
