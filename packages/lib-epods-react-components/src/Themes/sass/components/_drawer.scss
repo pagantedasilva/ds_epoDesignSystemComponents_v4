@@ -3,43 +3,43 @@
 	--epods--drawer-text-height: var(--epods--font-height-p);
 	--epods--drawer-text-color: var(--epods--color-grey-950);
 
-	--epods--drawer-base-spacing-top: 14px;
-	--epods--drawer-base-spacing-right: 52px;
-	--epods--drawer-base-spacing-bottom: 14px;
-	--epods--drawer-base-spacing-left: 28px;
+	--epods--drawer-base-spacing-top: 1.4rem;
+	--epods--drawer-base-spacing-right: 5.2rem;
+	--epods--drawer-base-spacing-bottom: 1.4rem;
+	--epods--drawer-base-spacing-left: 2.8rem;
 
-	--epods--drawer-close-spacing-top: 14px;
-	--epods--drawer-close-spacing-right: 14px;
+	--epods--drawer-close-spacing-top: 1.4rem;
+	--epods--drawer-close-spacing-right: 1.4rem;
 
-	--epods--drawer-h1-size: 28px;
-	--epods--drawer-h1-height: 42px;
+	--epods--drawer-h1-size: 2.8rem;
+	--epods--drawer-h1-height: 4.2rem;
 
-	--epods--drawer-h2-size: 24px;
-	--epods--drawer-h2-height: 30px;
+	--epods--drawer-h2-size: 2.4rem;
+	--epods--drawer-h2-height: 3rem;
 
 	@media screen and (min-width: $epo-laptop-xl2-min) {
-		--epods--drawer-base-spacing-top: 16px;
+		--epods--drawer-base-spacing-top: 1.6rem;
 		--epods--drawer-base-spacing-right: 56px;
-		--epods--drawer-base-spacing-bottom: 16px;
-		--epods--drawer-base-spacing-left: 32px;
+		--epods--drawer-base-spacing-bottom: 1.6rem;
+		--epods--drawer-base-spacing-left: 3.2rem;
 
-		--epods--drawer-close-spacing-top: 16px;
-		--epods--drawer-close-spacing-right: 16px;
+		--epods--drawer-close-spacing-top: 1.6rem;
+		--epods--drawer-close-spacing-right: 1.6rem;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
-		--epods--drawer-base-spacing-top: 18px;
-		--epods--drawer-base-spacing-right: 60px;
-		--epods--drawer-base-spacing-bottom: 18px;
-		--epods--drawer-base-spacing-left: 36px;
+		--epods--drawer-base-spacing-top: 1.8rem;
+		--epods--drawer-base-spacing-right: 6rem;
+		--epods--drawer-base-spacing-bottom: 1.8rem;
+		--epods--drawer-base-spacing-left: 3.6rem;
 
-		--epods--drawer-close-spacing-top: 18px;
-		--epods--drawer-close-spacing-right: 18px;
+		--epods--drawer-close-spacing-top: 1.8rem;
+		--epods--drawer-close-spacing-right: 1.8rem;
 
-		--epods--drawer-h1-size: 32px;
-		--epods--drawer-h1-height: 50px;
+		--epods--drawer-h1-size: 3.2rem;
+		--epods--drawer-h1-height: 5rem;
 
-		--epods--drawer-h2-size: 28px;
-		--epods--drawer-h2-height: 36px;
+		--epods--drawer-h2-size: 2.8rem;
+		--epods--drawer-h2-height: 3.6rem;
 	}
 }
