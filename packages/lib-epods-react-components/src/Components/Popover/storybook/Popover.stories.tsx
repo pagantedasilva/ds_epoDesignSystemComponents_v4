@@ -83,7 +83,7 @@ export const Right = (args: IPropTypes) => {
 
 export const Top = (args: IPropTypes) => {
 	return (
-		<div style={{ marginTop: '50px' }}>
+		<div style={{ marginTop: '5rem' }}>
 			<p style={{ textAlign: 'center' }}>
 				<StatefulPopover content="Popovers display short messages." placement="top">
 					<Button theme="tertiary">Popover stateful example</Button>
@@ -144,7 +144,7 @@ export const FocusControl = (args: ISmartProps) => {
 	const [isOpen, setIsOpen] = React.useState<boolean>(false);
 	const myRef = React.useRef(null);
 	return (
-		<p style={{ width: '400px' }}>
+		<p style={{ width: '40rem' }}>
 			<Popover
 				isOpen={isOpen}
 				placement="right"
