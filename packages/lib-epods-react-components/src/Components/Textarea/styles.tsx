@@ -1,11 +1,11 @@
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
-export const TextareaBaseStyle = ($theme: any, _props: IDummyProps , _isFocused: boolean) => {
+export const TextareaBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
-		...marginSize('2px', '2px', '2px', '2px'),
+		...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
 		':hover': {
 			...borderColor($theme.colors.grey700),
 		},
@@ -20,7 +20,13 @@ export const TextareaBaseFontStyle = ($theme: any) => {
 	};
 };
 
-export const TextareaEpoCustoms = ($theme: any, $isFocused: boolean, $error: boolean, $positive: boolean, props: IDummyProps ) => {
+export const TextareaEpoCustoms = (
+	$theme: any,
+	$isFocused: boolean,
+	$error: boolean,
+	$positive: boolean,
+	props: IDummyProps,
+) => {
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
@@ -47,12 +53,12 @@ export const TextareaDisabledInputStyles = ($theme: any, $disabled: boolean) => 
 	};
 };
 
-export const TextareaInputResizable = (props: IDummyProps ) => {
+export const TextareaInputResizable = (props: IDummyProps) => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
-			minHeight: '100px',
-			minWidth: '300px',
+			minHeight: '10rem',
+			minWidth: '30rem',
 			width: '100vw', // fill all available space up to parent max-width
 			resize: 'both',
 		};
@@ -62,10 +68,12 @@ export const TextareaInputResizable = (props: IDummyProps ) => {
 
 export const TextareaSpacing = ($theme: any) => {
 	return {
-		...paddingSize($theme.textarea.paddingTop, 
-			$theme.textarea.paddingRight, 
-			$theme.textarea.paddingBottom, 
-			$theme.textarea.paddingLeft),
+		...paddingSize(
+			$theme.textarea.paddingTop,
+			$theme.textarea.paddingRight,
+			$theme.textarea.paddingBottom,
+			$theme.textarea.paddingLeft,
+		),
 	};
 };
 
