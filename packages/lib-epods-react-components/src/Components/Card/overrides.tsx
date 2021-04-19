@@ -17,7 +17,7 @@ export const overrides = (props: any) => {
 				whiteSpace: 'pre',
 			}
 			: {};
-		const paddingSizeValue = '0px';
+		const paddingSizeValue = '0rem';
 
 		return (
 			<>
@@ -53,8 +53,8 @@ export const overrides = (props: any) => {
 				</div>
 				<div
 					style={{
-						...marginSize(!props.hideSeparator ? 'var(--epods--space-inset-m)' : '0px', '0px',  'var(--epods--space-inset-m)', '0px'),
-						borderBottom: !props.hideSeparator ? 'solid 1px #d8d8d8' : 'none',
+						...marginSize(!props.hideSeparator ? 'var(--epods--space-inset-m)' : '0rem', '0rem',  'var(--epods--space-inset-m)', '0rem'),
+						borderBottom: !props.hideSeparator ? 'solid 0.1rem #d8d8d8' : 'none',
 					}}
 				/>
 			</>

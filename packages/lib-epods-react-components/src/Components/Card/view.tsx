@@ -38,7 +38,7 @@ export const CardBody = ({ children, ...args }: any) => {
 				flexDirection: 'column',
 			})}
 		>
-			<div className={css({ flexGrow: '1', padding: '15px' })}>{children}</div>
+			<div className={css({ flexGrow: '1', padding: '1.5rem' })}>{children}</div>
 		</div>
 	);
 };
