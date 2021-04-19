@@ -32,7 +32,7 @@ export default {
 	},
 	decorators: [
 		Story => (
-			<div style={{ width: '500px' }}>
+			<div style={{ width: '50rem' }}>
 				<Story />
 			</div>
 		),
@@ -79,7 +79,7 @@ export const Variants = (args: IPropTypes) => {
 		<Panel
 			onChange={(e: any) => setValue(e.expanded)}
 			title={
-				<div className={'d-flex justify-content-between align-items-center w-100 ' + css({ height: '18px' })}>
+				<div className={'d-flex justify-content-between align-items-center w-100 ' + css({ height: '1.8rem' })}>
 					<div>Panel header</div>
 					<div className="d-flex align-items-center">
 						<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some sumary '}</p>
@@ -111,7 +111,7 @@ const WithDSComponent = ({ ...args }: IPropTypes) => {
 	const [checkB, setCheckB] = useState(true);
 	return (
 		<Panel title={'Panel header'}>
-			<div style={{ display: 'inline-block', width: '300px' }}>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
 				<FormControl label="Default:">
 					<div>
 						<Checkbox
