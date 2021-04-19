@@ -14,7 +14,7 @@ export const HeaderSection: StyletronComponent<any> = styled('div', {
 
 export const MenuSection: StyletronComponent<any> = styled('div', {
 	gridArea: 'sidebar',
-	borderRight: 'solid 1px #c0c5c7',
+	borderRight: 'solid 0.1rem #c0c5c7',
 });
 
 export const MainSection: StyletronComponent<any> = styled('div', {
