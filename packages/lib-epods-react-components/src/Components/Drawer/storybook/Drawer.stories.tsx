@@ -24,7 +24,6 @@ export default {
 		onEscapeKeyDown: { table: { category: 'Events' }, action: 'onEscapeKeyDown' },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
-		'aria-attr': { table: { category: 'Root item properties' } },
 	},
 	decorators: [
 		Story => (

@@ -6,6 +6,7 @@ import { IDummyProps } from './types';
 import { Theme } from '../../Themes/index';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import './styles.scss';
+import { Link } from '../Link';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -19,11 +20,12 @@ export const View = (props: EpoType) => {
 			overrides={{
 				Tab: {
 					style: ({ ...args }) => {
-						console.log('tag-args', args);
 						return {};
 					},
+					props: { 'data-test': 'manu' },
 					// TODO: not working in the current BaseWeb version
 					// once it is done remove styles.scss
+					component: Link,
 				},
 			}}
 		>

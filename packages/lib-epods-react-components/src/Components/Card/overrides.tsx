@@ -10,20 +10,20 @@ export const overrides = (props: any) => {
 
 		const withEllipsis = props.headerEllipsis
 			? {
-				textOverflow: 'ellipsis',
-				width: '100%',
-				overflow: 'hidden',
-				wordBreak: 'break-all',
-				whiteSpace: 'pre',
-			}
+					textOverflow: 'ellipsis',
+					width: '100%',
+					overflow: 'hidden',
+					wordBreak: 'break-all',
+					whiteSpace: 'pre',
+			  }
 			: {};
-		const paddingSizeValue = '0rem';
+		const paddingSizeValue = 'var(--epods--space-inset-m)';
 
 		return (
 			<>
 				<div
 					style={{
-						...paddingSize(paddingSizeValue, paddingSizeValue, paddingSizeValue,paddingSizeValue),
+						...paddingSize(paddingSizeValue, paddingSizeValue, paddingSizeValue, paddingSizeValue),
 						display: 'flex',
 						alignItems: 'center',
 						flex: '0 0 auto',
@@ -40,21 +40,27 @@ export const overrides = (props: any) => {
 					)}
 					{typeof props.icon != 'string' && props.icon}
 					<div
-						style={{
-							...withEllipsis,
-							...theme.typography.fontBaseH4,
-							display: 'display',
-							paddingRight: 'var(--epods--space-inset-s)',
-							flexGrow: '1',
-						}}
+						style={
+							{
+								...withEllipsis,
+								fontWeight: 100,
+								fontFamily: theme.card.headerFontFont,
+								lineHeight: theme.card.headerFontHeight,
+								fontSize: theme.card.headerFontSize,
+								display: 'display',
+								paddingRight: 'var(--epods--space-inset-s)',
+								flexGrow: 1,
+							} as any
+						}
 					>
 						{props.header}
 					</div>
 				</div>
 				<div
 					style={{
-						...marginSize(!props.hideSeparator ? 'var(--epods--space-inset-m)' : '0rem', '0rem',  'var(--epods--space-inset-m)', '0rem'),
-						borderBottom: !props.hideSeparator ? 'solid 0.1rem #d8d8d8' : 'none',
+						...marginSize('0px', 'var(--epods--space-inset-m)', '0rem', 'var(--epods--space-inset-m)'),
+						height: '0.1rem',
+						backgroundColor: !props.hideSeparator ? '#d8d8d8' : 'transparent',
 					}}
 				/>
 			</>

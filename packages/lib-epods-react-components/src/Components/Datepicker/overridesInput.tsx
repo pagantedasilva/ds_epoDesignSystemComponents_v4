@@ -80,7 +80,17 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			// 		':focus': focusRing,
 			// 	};
 			// },
-			component: ({ $isFocused, ...args }: any) => <CloseIcon {...args} />,
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => <CloseIcon {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {

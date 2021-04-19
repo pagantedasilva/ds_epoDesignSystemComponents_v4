@@ -7,11 +7,6 @@ import { IDummyProps } from './types';
 export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 	const { content, ...rest } = props;
 	const pos = props.position ? props.position : 'auto';
-	// if (!props.content) {
-	// 	console.log('tooltip is null');
-	// 	return null;
-	// }
-	
 	const newContent = () => {
 		return props.content ? (
 			<div style={{ display: 'flex' }}>

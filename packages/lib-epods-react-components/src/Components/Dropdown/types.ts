@@ -69,7 +69,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Renders component in readonly state
 	 */
-	readonly?: boolean;
+	readOnly?: boolean;
 	/**
 	 * Object for adding properties to the dropdown
 	 */

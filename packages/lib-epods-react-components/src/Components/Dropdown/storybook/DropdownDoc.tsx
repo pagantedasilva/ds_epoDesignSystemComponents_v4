@@ -181,7 +181,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	itemAfter?: any;
 	textMultiSummary?: ReactNode;
 	icon?: string;
-	readonly?: boolean;
+	readOnly?: boolean;
 	className?: any; */
 }
 

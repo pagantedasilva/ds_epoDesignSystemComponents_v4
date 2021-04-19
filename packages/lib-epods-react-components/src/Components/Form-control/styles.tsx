@@ -26,8 +26,7 @@ export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $pos
 };
 
 export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean) => {
-	console.log($positive, "green")
-	const statusColor = $error ? "#BF360C" : $positive ? "#33691E" : $theme.colors.grey950
+	const statusColor = $error ? '#BF360C' : $positive ? '#33691E' : $theme.colors.grey950;
 	return {
 		fontFamily: $theme.typography.fontBaseP.fontFamily,
 		fontSize: '1.4rem',

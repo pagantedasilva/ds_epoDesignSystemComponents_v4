@@ -30,6 +30,7 @@ interface ISharedOwnProps {
 		url?: string;
 		action?: (e?: any) => void;
 	};
+	hiddenTitle?: any;
 }
 
 // External libraries props shared between smart and dummy

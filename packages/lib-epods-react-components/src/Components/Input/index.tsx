@@ -2,8 +2,8 @@ import React from 'react';
 import { ISmartProps } from './types';
 import { View } from './view';
 
+export type InputProps = ISmartProps;
 export const Input = (props: ISmartProps) => {
-	const { readonly, disabled, ...rest } = props;
-	return <View {...rest} readonly={readonly} disabled={readonly && props.type == 'color' ? true : disabled} />;
+	const { readOnly, disabled, ...rest } = props;
+	return <View {...rest} readOnly={readOnly} disabled={readOnly && props.type == 'color' ? true : disabled} />;
 };
-

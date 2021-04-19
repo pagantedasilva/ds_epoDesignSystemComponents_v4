@@ -50,11 +50,10 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} {...args} icon="home">
+			<Card header={header} {...args} icon="home" headerBackground={'#f2f2f2'} headerEllipsis>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
-							key={index}
 							style={{
 								lineHeight: 'var(--epods--line-height-link)',
 								fontSize: 'var(--epods--font-size-link)',
@@ -135,26 +134,36 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 				expanded
 				header={CustomCardTitle}
 				icon={
-					<div style={{ width: '2.4rem', height: '2.4rem', background: 'red', marginRight: '1.6rem' }}></div>
+					<div
+						style={{
+							width: '2.4rem',
+							height: '2.4rem',
+							background: '#999',
+							border: '0.1rem solid #222',
+							borderRadius: '50%',
+							marginRight: '1.6rem',
+						}}
+					></div>
 				}
 			>
 				{arr.map((_, index) => (
-					<Checkbox
-						key={index}
-						{...args}
-						aria-label="Checkbox label"
-						data-attr="custom attr"
-						className="test-class mb-xs"
-						id={`test-id-${index}`}
-						name={`test-name-${index}`}
-						checked={value[index]}
-						onChange={(e: any) => {
-							const newArr = [...value.slice(0, index), e.target.checked, ...value.slice(index + 1)];
-							setValue(newArr);
-						}}
-					>
-						Checkbox
-					</Checkbox>
+					<p key={index}>
+						<Checkbox
+							{...args}
+							aria-label="Checkbox label"
+							data-attr="custom attr"
+							className="test-class mb-xs"
+							id={`test-id-${index}`}
+							name={`test-name-${index}`}
+							checked={value[index]}
+							onChange={(e: any) => {
+								const newArr = [...value.slice(0, index), e.target.checked, ...value.slice(index + 1)];
+								setValue(newArr);
+							}}
+						>
+							Checkbox
+						</Checkbox>
+					</p>
 				))}
 			</Card>
 		</div>
@@ -197,7 +206,7 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 };
 
 const CustomHeader = (
-	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', paddingTop: 22, paddingBottom: 22 }}>
+	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
 		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size={48} />
 		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
 			<h2 style={{ fontWeight: 600, fontSize: '2.4rem', lineHeight: '3rem' }}>Training & Development</h2>
@@ -205,7 +214,7 @@ const CustomHeader = (
 				Upskill yourself with our e-learnings
 			</p>
 		</div>
-		<Badge className="ml-s" theme="red">
+		<Badge className="ml-l" theme="red">
 			1
 		</Badge>
 	</div>
@@ -262,9 +271,8 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 		>
 			<Card header={header} expanded hideSeparator>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
-							key={index}
 							style={{
 								lineHeight: 'var(--epods--line-height-link)',
 								fontSize: 'var(--epods--font-size-link)',

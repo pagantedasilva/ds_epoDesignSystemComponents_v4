@@ -47,13 +47,18 @@ export const Breadcrumbs = (props: ISmartProps) => {
 			{props.children}
 			{newItems &&
 				newItems.map((item: any, index: number) => {
+					const { home, ...itemRest } = item;
 					if (item.ellipsis) {
-						return <Link onClick={onclickCollapse}>...</Link>;
+						return (
+							<Link key={index} as="button" onClick={onclickCollapse}>
+								...
+							</Link>
+						);
 					}
 					if (item.home) {
 						return (
 							<Link
-								{...item}
+								{...itemRest}
 								key={index}
 								iconBefore={'home'}
 								className={css(breadcrumbsHomeIconStyle(theme))}
@@ -64,7 +69,7 @@ export const Breadcrumbs = (props: ISmartProps) => {
 						return <span key={index}>{item.label}</span>;
 					}
 					return (
-						<Link displayMode={item.displayMode} key={index} iconBefore={item.icon} {...item}>
+						<Link key={index} iconBefore={item.icon} {...item}>
 							{item.label}
 						</Link>
 					);

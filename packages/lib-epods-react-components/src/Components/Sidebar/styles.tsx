@@ -58,12 +58,11 @@ export const STYLES: Record<string, StyleObject> = {
 		borderRight: `0.1rem solid ${ColorPalette.grey300}`,
 		borderBottom: `0.1rem solid ${ColorPalette.grey300}`,
 		borderTop: `0.1rem solid ${ColorPalette.grey300}`,
-		height: '100vh',
+		height: '100%',
 		overflowY: 'hidden',
 		flexDirection: 'column',
 	},
 	SCROLLABLE_CONTAINER: {
-		background: 'red',
 		display: 'flex',
 		flexDirection: 'column',
 		overflowY: 'auto',

@@ -15,7 +15,7 @@ export default {
 		error: { table: { category: 'Theming and layout' } },
 		positive: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
-		readonly: { table: { category: 'Theming and layout' } },
+		readOnly: { table: { category: 'Theming and layout' } },
 		placeholder: { table: { category: 'Theming and layout' } },
 		textMultiSummary: { table: { category: 'Theming and layout' } },
 		size: { table: { category: 'Theming and layout' } },
@@ -185,8 +185,10 @@ export const PresetMultiTags = (args: IPropTypes) => {
 				<Dropdown
 					id="epo-dropdown-97586"
 					name="epo-dropdown-97586"
-					preset={'multi-tags'}
+					multi
 					placeholder="Placeholder..."
+					creatable
+					type="search"
 					value={value}
 					onChange={params => setValue(params.value)}
 					options={[
@@ -464,7 +466,7 @@ export const Variants = (args: IPropTypes) => {
 				valueKey="color"
 				searchable={false}
 				clearable={false}
-				readonly={true}
+				readOnly={true}
 			/>
 		</div>
 	);

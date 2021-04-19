@@ -1,12 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { ISmartProps, ISmartState } from './types';
 import { Dropdown } from '../Dropdown';
-import {View} from './view';
-import { Column } from 'primereact/column'; //TODO: remove, already existing in ../Column 
-import { ColumnGroup } from 'primereact/columngroup'; //TODO: remove, already existing in ../ColumnGroup 
-import { Row } from 'primereact/row'; //TODO: remove, already existing in ../Row 
-export {Column, Row, ColumnGroup}
+import { View } from './view';
+import { Column } from 'primereact/column'; //TODO: remove, already existing in ../Column
+import { ColumnGroup } from 'primereact/columngroup'; //TODO: remove, already existing in ../ColumnGroup
+import { Row } from 'primereact/row'; //TODO: remove, already existing in ../Row
+export { Column, Row, ColumnGroup };
 
+export type DataTableProps = ISmartProps;
 export const DataTable = (props: ISmartProps) => {
 	const { columns, hideColumns, ...rest } = props;
 
@@ -18,7 +19,6 @@ export const DataTable = (props: ISmartProps) => {
 			columns &&
 			columns.filter((col: any) =>
 				selectedColumns.some((sCol: any) => {
-					console.log(col, sCol);
 					return sCol.id === col.field;
 				}),
 			);

@@ -32,6 +32,7 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 
 	return {
 		backgroundColor: 'transparent',
+		transitionDuration: '0 !important',
 		position: 'absolute',
 		left: props.reverse && props.orientation == 'vertical' ? '0rem' : 'inherit',
 		top: props.reverse && props.orientation != 'vertical' ? '-0.3rem' : 'inherit',

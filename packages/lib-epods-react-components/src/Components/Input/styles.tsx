@@ -87,9 +87,9 @@ export const InputEpoCustoms = (
 	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
-	const readonlyCtrl = props.readonly && !props.disabled ? InputReadonlyStyles($theme) : {};
-	const disabledCtrl = props.disabled && !props.readonly ? InputDisabledStyles($theme) : {};
-	const readOnlyColorType = props.readonly && props.disabled ? { background: $theme.colors.blueGrey50 } : {};
+	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
+	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
+	const readOnlyColorType = props.readOnly && props.disabled ? { background: $theme.colors.blueGrey50 } : {};
 
 	return {
 		...focusCtrl,
@@ -108,7 +108,7 @@ export const ForceRemoveBorders = {
 };
 
 export const InputDisabledStyle = ($theme: any, props: IDummyProps) => {
-	if (props.disabled && !props.readonly) {
+	if (props.disabled && !props.readOnly) {
 		return {
 			opacity: 0.5,
 		};

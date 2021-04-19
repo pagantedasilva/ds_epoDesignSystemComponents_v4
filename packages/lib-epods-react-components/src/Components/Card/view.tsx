@@ -7,8 +7,9 @@ import { styled, useStyletron } from '../../Themes';
 import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {
+	const { headerBackground, headerEllipsis, hideSeparator, expanded, ...rest } = props;
 	return (
-		<Card {...props} title={true} overrides={overrides(props)}>
+		<Card {...rest} title={true} overrides={overrides(props)}>
 			{props.children}
 		</Card>
 	);
@@ -23,22 +24,3 @@ export const CardFooter = styled('div', ({ $theme }: any) => {
 		width: '100%',
 	};
 });
-
-export const CardBody = ({ children, ...args }: any) => {
-	const [css, theme]: any = useStyletron();
-	return (
-		<div
-			{...args}
-			className={css({
-				position: 'absolute',
-				left: '0',
-				top: '0',
-				bottom: '0',
-				display: 'flex',
-				flexDirection: 'column',
-			})}
-		>
-			<div className={css({ flexGrow: '1', padding: '1.5rem' })}>{children}</div>
-		</div>
-	);
-};

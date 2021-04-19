@@ -24,39 +24,36 @@ export const View = (props: EpoType) => {
 		textToShow = props.text.substring(0, limit) + '';
 	}
 
-	const NotificationComponent = () => (
-		<div className={props.className}>
-			<ToastBW {...props} kind={undefined} overrides={overrides(props) as any}>
-				<span style={notificationTextStyle}>{textToShow}</span>
-				{props.children}
-				{props.externalLink || props.link ? (
-					<div style={notificationActionStyle}>
-						{props.externalLink &&
-							(props.displayMode === 2 && props.allowed === false ? null : (
-								<Button
-									className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
-									theme="tertiary"
-									onClick={props.externalLink.action ? props.externalLink.action : undefined}
-									disabled={props.allowed === false} // TODO: use withPermission HOC
-								>
-									{props.externalLink.text}
-								</Button>
-							))}
-						{props.link &&
-							(props.displayMode === 2 && props.allowed === false ? null : (
-								<Link
-									href={props.link.url ? props.link.url : undefined}
-									onClick={props.link.action ? props.link.action : undefined}
-									disabled={props.allowed === false}
-									tabIndex={0}
-								>
-									{props.link.text}
-								</Link>
-							))}
-					</div>
-				) : null}
-			</ToastBW>
-		</div>
+	return (
+		<ToastBW {...props} kind={undefined} overrides={overrides(props) as any}>
+			<span style={notificationTextStyle}>{textToShow}</span>
+			{props.children}
+			{props.externalLink || props.link ? (
+				<div style={notificationActionStyle}>
+					{props.externalLink &&
+						(props.displayMode === 2 && props.allowed === false ? null : (
+							<Button
+								className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
+								theme="tertiary"
+								onClick={props.externalLink.action ? props.externalLink.action : undefined}
+								disabled={props.allowed === false} // TODO: use withPermission HOC
+							>
+								{props.externalLink.text}
+							</Button>
+						))}
+					{props.link &&
+						(props.displayMode === 2 && props.allowed === false ? null : (
+							<Link
+								href={props.link.url ? props.link.url : undefined}
+								onClick={props.link.action ? props.link.action : undefined}
+								disabled={props.allowed === false}
+								tabIndex={0}
+							>
+								{props.link.text}
+							</Link>
+						))}
+				</div>
+			) : null}
+		</ToastBW>
 	);
-	return <>{props.allowed === false && props.displayMode === 1 ? null : <NotificationComponent />}</>;
 };

@@ -51,20 +51,49 @@ export const Info = (args: IPropTypes) => {
 	const [value, setValue] = useState('');
 	const radioHandler = (e: any) => {
 		setValue(e.target.value);
-		args.onChange && args.onChange(e);
 	};
 	return (
 		<RadioGroup
 			name="option"
-			{...args}
 			items={[
 				{ label: 'label 001', value: '1' },
 				{ label: 'label 002', value: '2', disabled: true },
-				{ label: 'label 003', value: '3', description: 'Description' },
+				{
+					label: 'label 003',
+					value: '3',
+					description:
+						'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
+				},
 			]}
 			value={args.value || value}
 			onChange={radioHandler}
 		></RadioGroup>
+	);
+};
+
+export const CustomDescriptions = () => {
+	const [value, setValue] = useState('');
+	const radioHandler = (e: any) => {
+		setValue(e.target.value);
+	};
+	return (
+		<div className="w-8-24 pr-m">
+			<FormControlFieldset label="Default:" caption="Radio group caption.">
+				<RadioGroup name="option" value={value} onChange={radioHandler}>
+					<Radio value="1" description={'Medium description. Medium description.'}>
+						Medium label. Medium label.
+					</Radio>
+
+					<Radio value="2" description={'Medium description. Medium description.'}>
+						Long label. Very long label. Very very long label.
+					</Radio>
+
+					<Radio value="3" description={'Medium description. Medium description.'}>
+						<div>Radio label</div>
+					</Radio>
+				</RadioGroup>
+			</FormControlFieldset>
+		</div>
 	);
 };
 

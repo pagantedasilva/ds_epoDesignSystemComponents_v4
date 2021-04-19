@@ -30,7 +30,7 @@ export const TextareaEpoCustoms = (
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
-	const readonlyCtrl = props.readonly ? TextareaReadonlyStyles($theme) : {};
+	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
 

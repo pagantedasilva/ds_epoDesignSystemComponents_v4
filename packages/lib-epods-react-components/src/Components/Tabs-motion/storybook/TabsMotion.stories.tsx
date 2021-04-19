@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { DocTabs as Tabs, IPropTypes } from './TabsMotionDoc';
 import '@epo/css-framework-alpha/lib/index.min.css';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab-motion';
 import { MIcon } from '../../Icon';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -45,7 +43,7 @@ export default {
 export const Info = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<Tabs {...args}>
+		<Tabs>
 			<Tab title="First">Content 1</Tab>
 			<Tab title="Second">Content 2</Tab>
 			<Tab title="Third">Content 3</Tab>

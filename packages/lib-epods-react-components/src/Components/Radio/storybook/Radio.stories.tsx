@@ -44,11 +44,11 @@ export const Info = ({
 	};
 	return (
 		<RadioGroup name="radio-g" value={value} onChange={radioHandler}>
-			<Radio value="1" description={description} {...args} data-manu="manu-test" aria-manu="manu-test">
+			<Radio value="1" description={description} data-test="manu-test">
 				{children}
 				<MIcon icon="info" color="lightblue" size="1.6rem" className={css({ verticalAlign: 'text-top' })}></MIcon>
 			</Radio>
-			<Radio value="2" description={description} {...args}>
+			<Radio value="2" description={description}>
 				{'Medium label'}
 				<MIcon icon="info" color="lightblue" size="1.6rem" className={css({ verticalAlign: 'text-top' })}></MIcon>
 			</Radio>

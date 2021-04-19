@@ -42,7 +42,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		ControlContainer: {
 			style: ({ $isFocused, $error, $multi, $theme, $disabled }: any) => {
 				return {
-					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readonly) as any),
+					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readOnly) as any),
 				};
 			},
 			props: { 'data-epo': 'epo-dropdown' },
@@ -64,7 +64,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				...getFormCustomProps(props),
 				...props.InputProps,
 				...HTMLAttrs.ariaProps,
-				readonly: props.multi && props.searchable ? true : undefined,
+				readOnly: props.multi && props.searchable ? true : undefined,
 				tabIndex: props.tabIndex || 0,
 			},
 		},

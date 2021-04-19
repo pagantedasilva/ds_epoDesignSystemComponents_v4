@@ -56,6 +56,7 @@ export const CardGeneralStyles = {
 
 		return {
 			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
+			...marginSize(paddingValue, paddingValue, paddingValue, paddingValue),
 			display: 'flex',
 			flexDirection: 'column',
 			height: '100%',
@@ -65,10 +66,11 @@ export const CardGeneralStyles = {
 	},
 
 	cardBodyStyle: () => {
-		const paddingValue = '0rem';
+		const paddingValue = 'var(--epods--space-inset-m)';
 
 		return {
 			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
+			...marginSize('0', '0', '0', '0'),
 			overflowY: 'auto',
 			flex: '1 1',
 			position: 'relative',

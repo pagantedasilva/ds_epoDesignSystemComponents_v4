@@ -18,7 +18,7 @@ export default {
 		placeholder: { table: { category: 'Theme and layout' } },
 		clearable: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
-		readonly: { table: { category: 'Theme and layout' } },
+		readOnly: { table: { category: 'Theme and layout' } },
 		resizable: { table: { category: 'Theme and layout' } },
 		//size: {table: {category: 'Events'}},
 		autoFocus: { table: { category: 'Control' } },
@@ -141,7 +141,7 @@ export const Readonly = (args: IPropTypes) => (
 		}
 	>
 		<Textarea
-			readonly
+			readOnly
 			placeholder="Placeholder"
 			id="textarea-r"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."

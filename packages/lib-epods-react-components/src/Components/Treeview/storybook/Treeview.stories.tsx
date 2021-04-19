@@ -13,7 +13,7 @@ import { styled, useStyletron } from '../../../Themes';
 import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
 
 export default {
-	title: 'Overlays/TreeView2',
+	title: 'Overlays/TreeView',
 	component: TreeView,
 	argTypes: {
 		...getStorybookBaseTableConfig,
