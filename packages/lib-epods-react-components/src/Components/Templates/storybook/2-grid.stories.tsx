@@ -199,7 +199,7 @@ export const Cards = () => (
 						style={{
 							background: `var(--epods--color-orange-${(index % 10) + 1}00)`,
 							color: 'var(--epods--color-blue-50)',
-							height: '200px',
+							height: '20rem',
 						}}
 					/>
 				</li>
