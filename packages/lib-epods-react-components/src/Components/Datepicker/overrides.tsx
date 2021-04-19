@@ -34,7 +34,7 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 		<MIcon
 			icon="keyboard_arrow_down"
 			color="#404955"
-			size="18px"
+			size="1.8rem"
 			className={css({ marginLeft: 'var(--epods--space-inset-xs)' })}
 		/>
 	);
@@ -45,10 +45,10 @@ const InputIcon = () => {
 	return (
 		<MIcon
 			icon="calendar_today"
-			size="18px"
+			size="1.8rem"
 			color="var(--epods--color-grey-950)"
 			className={css({
-				marginRight: 'calc(0px - var(--epods--padding-right-iconBefore-input))',
+				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
 				display: 'block',
 				width: '1em',
 				direction: 'rtl',
@@ -100,8 +100,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: {
 					Body: {
 						style: ({ $theme }: any) => ({
-							boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
-							borderRadius: '4px',
+							boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
+							borderRadius: '0.4rem',
 							overflow: 'hidden',
 						}),
 					},
@@ -117,11 +117,11 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 		MonthYearSelectButton: {
 			style: ({ $theme }: any) => {
 				return {
-					height: '26px',
-					borderRadius: '4px',
+					height: '2.6rem',
+					borderRadius: '0.4rem',
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 2px var(--epods--color-focus)',
+						boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
 					},
 				};
 			},
@@ -135,7 +135,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: {
 					List: {
 						style: () => ({
-							borderRadius: '4px',
+							borderRadius: '0.4rem',
 						}),
 					},
 					Option: {
