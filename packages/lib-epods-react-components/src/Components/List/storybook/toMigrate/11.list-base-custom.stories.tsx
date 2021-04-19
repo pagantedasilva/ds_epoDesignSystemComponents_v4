@@ -27,7 +27,7 @@ storiesOf('Experimental/List', module).add('List base custom', () => (
 			overrides={{
 				List: {
 					style: {
-						height: '300px',
+						height: '30rem',
 						width: '450px',
 					},
 				},
