@@ -1,7 +1,6 @@
 import React from 'react';
 import { storiesOf } from '@storybook/react';
 
-
 import { Pagination } from '../..';
 
 export default {
@@ -17,7 +16,7 @@ storiesOf('Experimental/Pagination', module)
 			text: `
 		export const Demo = () => {
 			return (
-				<Pagination height="100px" width="200px"/>
+				<Pagination height="10rem" width="20rem"/>
 			);
 		};`,
 		},
