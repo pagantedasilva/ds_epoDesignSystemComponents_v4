@@ -28,7 +28,7 @@ export default {
 	},
 	decorators: [
 		Story => (
-			<div style={{ backgroundColor: '#f2f2f2', minHeight: '400px', margin: '-1em' }}>
+			<div style={{ backgroundColor: '#f2f2f2', minHeight: '40rem', margin: '-1em' }}>
 				<Story />
 			</div>
 		),
@@ -187,7 +187,7 @@ export const DrawerOffset = (args: IPropTypes) => {
 				{...args}
 				showBackdrop={false}
 				anchor="left"
-				offset="100px"
+				offset="10rem"
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);

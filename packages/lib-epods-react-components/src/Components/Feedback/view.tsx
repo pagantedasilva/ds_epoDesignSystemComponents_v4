@@ -69,7 +69,7 @@ export const View = (props: EpoType) => {
 							<MIcon
 								icon={kindIcon}
 								color={colorIcon}
-								size={'24px'}
+								size={'2.4rem'}
 								// The icon is decorative as the error message
 								// includes the error type
 								aria-hidden="true"

@@ -4,28 +4,28 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 	if (kind === 'positive') {
 		return {
 			color: $theme.feedback.toastPositiveBackground,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorPositive,
 		};
 	} else if (kind === 'warning') {
 		return {
 			color: $theme.feedback.toastWarningBackground,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorWarning,
 		};
 	} else if (kind === 'negative') {
 		return {
 			color: $theme.feedback.toastNegativeBackground,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorNegative,
 		};
 	} else {
 		return {
 			color: $theme.feedback.toastInfoBackground,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorInfo,
 		};
@@ -38,7 +38,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		maxWidth: '100%',
 		height: 'auto',
 		...borderRadius('var(--epods--space-inset-xs)'),
-		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
+		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
