@@ -55,7 +55,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 					textAlign: 'center' as 'center',
 					backgroundColor: $theme.slider.thumbBackground,
 					fontSize: 'var(--epods--font-size-p)',
-					boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
+					boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
 					':focus': props.disabled ? null : focusRing,
 				} as StyleObject;
 			}
@@ -63,9 +63,9 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 				height: $theme.slider.thumbHeight,
 				width: $theme.slider.thumbWidth,
 				...borderWidth('0'),
-				...borderRadius('2.5px'),
+				...borderRadius('2.0.5rem'),
 				backgroundColor: $theme.slider.thumbBackground,
-				boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
+				boxShadow: '0rem0.4r0.8remrem 0.8remrem rgba(94, 124, 143, 0.3)',
 				':focus': props.disabled ? null : focusRing,
 			};
 		},
