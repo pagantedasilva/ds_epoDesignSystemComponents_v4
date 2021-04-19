@@ -112,7 +112,7 @@ export const Form = () => {
 					<div
 						className="space-stack-l"
 						style={{
-							borderBottom: '1px solid #3a5362',
+							borderBottom: '0.1rem solid #3a5362',
 						}}
 					></div>
 				</div>
@@ -148,7 +148,7 @@ export const Form = () => {
 					<div
 						className="space-stack-l"
 						style={{
-							borderBottom: '1px solid #3a5362',
+							borderBottom: '0.1rem solid #3a5362',
 						}}
 					></div>
 				</div>
@@ -220,7 +220,7 @@ export const Form = () => {
 					<h3>Give us some feedback</h3>
 					<div
 						style={{
-							borderBottom: '1px solid #3a5362',
+							borderBottom: '0.1rem solid #3a5362',
 						}}
 					></div>
 				</div>
@@ -261,7 +261,7 @@ export const Form = () => {
 					<div
 						className="space-stack-l"
 						style={{
-							borderBottom: '1px solid #3a5362',
+							borderBottom: '0.1rem solid #3a5362',
 						}}
 					></div>
 				</div>
@@ -311,7 +311,7 @@ export const Form = () => {
 						</Checkbox>
 					</div>
 				</div>
-				<div className="epo-col" style={{ marginTop: '10px' }}>
+				<div className="epo-col" style={{ marginTop: '1rem' }}>
 					<FormControl>
 						<Checkbox
 							checked={terms}
