@@ -31,7 +31,7 @@ export const dropdownStatusStyle = (
 	const focusCrtl = $isFocused
 		? {
 				backgroundColor: 'var(--epods--dropdown-background-focus-color)',
-				boxShadow: '0 0 0 2px var(--epods--color-focus)',
+				boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
 		  }
 		: {};
 
@@ -105,8 +105,8 @@ export const inputPresetMultiStyle = (props: any) => {
 	let hideInput = {};
 	if (props.preset == 'multi' || props.preset == 'multi-tags') {
 		hideInput = {
-			height: '0px',
-			width: '0px',
+			height: '0rem',
+			width: '0rem',
 			position: 'absolute',
 		};
 	}
@@ -127,45 +127,45 @@ export const valueContainerInputBadge = (_props: IDummyProps) => {
 // dropdownPaddingComboStyles
 export const valueContainerPaddingStyles = ($theme: any, props: IDummyProps) => {
 	const _simpleSmall = {
-		minHeight: 'calc(var(--epods--dropdown-height-small) - 2px)',
+		minHeight: 'calc(var(--epods--dropdown-height-small) - 0.2rem)',
 		paddingTop:
 			props.preset == 'multi-tags'
-				? 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-small)) - 2px) / 2)'
-				: 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-input-size-small) - 2px) / 2)',
+				? 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-small)) - 0.2rem) / 2)'
+				: 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-input-size-small) - 0.2rem) / 2)',
 		paddingBottom:
 			props.preset == 'multi-tags'
-				? 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-small)) - 2px) / 2)'
-				: 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-input-size-small) - 2px) / 2)',
+				? 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-small)) - 0.2rem) / 2)'
+				: 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-input-size-small) - 0.2rem) / 2)',
 		paddingLeft:
 			props.type == 'search'
 				? 'var(--epods--dropdown-padding-left-icon)'
 				: 'var(--epods--dropdown-padding-sides)',
 	};
 	const _simpleDefault = {
-		minHeight: 'calc(var(--epods--dropdown-height-default) - 2px)',
+		minHeight: 'calc(var(--epods--dropdown-height-default) - 0.2rem)',
 		paddingTop:
 			props.preset == 'multi-tags'
-				? 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-default)) - 2px) / 2)'
-				: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 2px) / 2)',
+				? 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-default)) - 0.2rem) / 2)'
+				: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 0.2rem) / 2)',
 		paddingBottom:
 			props.preset == 'multi-tags'
-				? 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-default)) - 2px) / 2)'
-				: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 2px) / 2)',
+				? 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-default)) - 0.2rem) / 2)'
+				: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 0.2rem) / 2)',
 		paddingLeft:
 			props.type == 'search'
 				? 'var(--epods--dropdown-padding-left-icon)'
 				: 'var(--epods--dropdown-padding-sides)',
 	};
 	const _simpleLarge = {
-		minHeight: 'calc(var(--epods--dropdown-height-large) - 2px)',
+		minHeight: 'calc(var(--epods--dropdown-height-large) - 0.2rem)',
 		paddingTop:
 			props.preset == 'multi-tags'
-				? 'calc((var(--epods--dropdown-height-large) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-large)) - 2px) / 2)'
-				: 'calc((var(--epods--dropdown-height-large) - var(--epods--dropdown-input-size-large) - 2px) / 2)',
+				? 'calc((var(--epods--dropdown-height-large) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-large)) - 0.2rem) / 2)'
+				: 'calc((var(--epods--dropdown-height-large) - var(--epods--dropdown-input-size-large) - 0.2rem) / 2)',
 		paddingBottom:
 			props.preset == 'multi-tags'
-				? 'calc((var(--epods--dropdown-height-large) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-large)) - 2px) / 2)'
-				: 'calc((var(--epods--dropdown-height-large) - var(--epods--dropdown-input-size-large) - 2px) / 2)',
+				? 'calc((var(--epods--dropdown-height-large) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-large)) - 0.2rem) / 2)'
+				: 'calc((var(--epods--dropdown-height-large) - var(--epods--dropdown-input-size-large) - 0.2rem) / 2)',
 		paddingLeft:
 			props.type == 'search'
 				? 'var(--epods--dropdown-padding-left-icon)'
@@ -182,7 +182,7 @@ export const clearIconStyle = () => {
 	return {
 		position: 'relative',
 		zIndex: 2,
-		paddingRight: '18px', // Trick to hide the original icon
+		paddingRight: '1.8rem', // Trick to hide the original icon
 	};
 };
 export const closeIconStyle = (props: any, $isFocused: boolean) => {
@@ -195,7 +195,7 @@ export const closeIconStyle = (props: any, $isFocused: boolean) => {
 				position: 'absolute',
 				zIndex: 1,
 				color: 'black',
-				fontSize: '18px',
+				fontSize: '1.8rem',
 			},
 		};
 	}
@@ -208,14 +208,14 @@ export const closeIconStyle = (props: any, $isFocused: boolean) => {
 export const popOverBodyStyle = () => {
 	return {
 		zIndex: 100,
-		boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.25)',
+		boxShadow: '0rem 0rem 1rem rgba(0, 0, 0, 0.25)',
 		...borderRadius('var(--epods--dropdrown-border-radius)'),
 		backgroundColor: 'white',
 		overflow: 'hidden',
 		...paddingSize(
 			'var(--epods--dropdown-popover-padding-v)',
 			'var(--epods--dropdown-popover-padding-h)',
-			'calc(var(--epods--dropdown-popover-padding-v) - 5px)',
+			'calc(var(--epods--dropdown-popover-padding-v) - 0.5rem)',
 			'var(--epods--dropdown-popover-padding-h)',
 		),
 	};
@@ -223,7 +223,7 @@ export const popOverBodyStyle = () => {
 
 export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: any, props: any) => {
 	return {
-		...marginSize('0', '0', '5px', '0'),
+		...marginSize('0', '0', '0.5remrem', '0'),
 		...paddingSize(
 			'var(--epods--dropdown-popover-option-padding-v)',
 			'var(--epods--dropdown-popover-option-padding-h)',
@@ -232,7 +232,7 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 		),
 		fontWeight: '400',
 		color: 'var(--epods--dropdrown-text-color)',
-		...borderWidth('1px'),
+		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
 		...borderColor($isHighlighted ? 'var(--epods--color-focus)' : 'transparent'),
 		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--color-blue-50)' : 'transparent',
@@ -266,10 +266,10 @@ export const tagOverrideDropdown = (props: any) => {
 				Root: {
 					style: ({ $theme, $disabled }: any) => {
 						return {
-							paddingRight: $disabled ? '8px' : '0',
-							paddingLeft: '8px',
+							paddingRight: $disabled ? '0.8rem' : '0',
+							paddingLeft: '0.8remremrem',
 							...borderRadius('var(--epods--dropdown-multi-tag-border-radius)'),
-							...borderWidth('1px'),
+							...borderWidth('0.1rem'),
 							...tagBorderColor($disabled),
 							color: props.readonly
 								? 'var(--epods--dropdown-multi-tag-color)'
@@ -296,7 +296,7 @@ export const tagOverrideDropdown = (props: any) => {
 									: 'var(--epods--dropdown-multi-tag-margin-v-default)',
 							marginLeft: '0',
 							':focus': {
-								boxShadow: '0 0 0 2px var(--epods--color-focus)',
+								boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
 							},
 							height: 'var(--epods--dropdown-multi-tag-height)',
 						};
@@ -307,12 +307,12 @@ export const tagOverrideDropdown = (props: any) => {
 						return {
 							display: $disabled ? 'none' : 'inherit',
 							borderBottomLeftRadius: '0',
-							borderBottomRightRadius: 'calc(var(--epods--dropdown-multi-tag-border-radius) - 1px)',
-							borderTopRightRadius: 'calc(var(--epods--dropdown-multi-tag-border-radius) - 1px)',
+							borderBottomRightRadius: 'calc(var(--epods--dropdown-multi-tag-border-radius) - 0.1rem)',
+							borderTopRightRadius: 'calc(var(--epods--dropdown-multi-tag-border-radius) - 0.1rem)',
 							borderTopLeftRadius: '0',
-							paddingRight: '8px',
-							paddingLeft: '3px',
-							marginLeft: '2px',
+							paddingRight: '0.8remremrem',
+							paddingLeft: '0.3rem',
+							marginLeft: '0.2rem',
 							color: 'var(--epods--dropdown-multi-tag-color)',
 							':hover': {
 								backgroundColor: props.readonly
@@ -334,9 +334,9 @@ export const tagOverrideDropdown = (props: any) => {
 									? 'inherit'
 									: 'var(--epods--dropdown-multi-tag-bg-color-focus)',
 							},
-							height: '20px',
+							height: '2rem',
 							['@media screen and (min-width: 1921px)']: {
-								height: '22px',
+								height: '2.2rem',
 							},
 						};
 					},
@@ -349,7 +349,7 @@ export const tagOverrideDropdown = (props: any) => {
 					},
 				},
 				ActionIcon: {
-					component: () => <MIcon icon="clear" size="18px" color="var(--epods--dropdrown-text-color)" />,
+					component: () => <MIcon icon="clear" size="1.8rem" color="var(--epods--dropdrown-text-color)" />,
 				},
 			},
 		},
