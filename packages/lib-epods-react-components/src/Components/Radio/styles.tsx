@@ -18,7 +18,7 @@ export const RadioIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
 export const RadioRoot = ($theme: any) => {
 	return {
 		alignItems: 'center',
-		...marginSize('0', '2px', '0', '2px'),
+		...marginSize('0', '0.2rem', '0', '0.2rem'),
 		...paddingSize('0', '0', '0', '0'),
 	};
 };
@@ -33,7 +33,7 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: $theme.radio.labelSize,
 		marginRight: $theme.radio.labelHPadding,
@@ -47,7 +47,7 @@ export const RadioDescription = ($theme: any) => {
 		marginLeft: $theme.radio.descriptionMargin,
 		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
 		alignItems: 'center',
-		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: $theme.radio.descriptionSize,
 		color: $theme.radio.descriptionColor,
@@ -106,8 +106,8 @@ export const RadioCheckmark = (
 	const ErrorBorder = $checked
 		? { ...borderWidth('0') }
 		: $isHovered
-		? { ...borderWidth('1px'), ...borderColor('red'), ...borderStyle('solid') }
-		: { ...borderWidth('1px'), ...borderColor('red'), ...borderStyle('solid') };
+		? { ...borderWidth('0.1rem'), ...borderColor('red'), ...borderStyle('solid') }
+		: { ...borderWidth('0.1rem'), ...borderColor('red'), ...borderStyle('solid') };
 
 	// Margin control depending on the description prop
 	const mb = props.description ? { marginBottom: 0 } : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
@@ -135,7 +135,7 @@ export const RadioCheckmark = (
 			width: $theme.checkbox.tickSize,
 			backgroundImage: 'none',
 			outline: 'none !important',
-			boxShadow: $isFocused ? '0 0 0 2px var(--epods--color-focus)' : 'none',
+			boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-focus)' : 'none',
 			marginRight: 0,
 			marginTop: 0,
 			...mb,
