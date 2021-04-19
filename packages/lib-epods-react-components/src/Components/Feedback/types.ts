@@ -1,0 +1,76 @@
+import { ToastProps } from 'baseui/toast';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+
+export interface KIND {
+	info: 'info';
+	positive: 'positive';
+	warning: 'warning';
+	negative: 'negative';
+}
+
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
+interface ISharedOwnProps {
+	/**
+	 * Feedback notification content.
+	 */
+	text: string;
+	/**
+	 * Feedback notification title (bold text).
+	 */
+	title?: string;
+	/**
+	 * Link configuration object.
+	 */
+	link?: {
+		text: string;
+		url?: string;
+		action?: (e?: any) => void;
+	};
+	hiddenTitle?: any;
+}
+
+// External libraries props shared between smart and dummy
+type ISharedExternalProps = ToastProps;
+
+type ISharedProps = ISharedOwnProps & BaseCustomProps;
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+
+interface IDummyOwnProps {}
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
+export interface IHandlers {
+	// onChangeHandler: SelectProps['onChange'];
+}
