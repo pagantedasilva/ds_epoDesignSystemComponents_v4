@@ -3,7 +3,6 @@ import { storiesOf } from '@storybook/react';
 
 import { List as EpoList } from '../../';
 
-
 export default {
 	title: 'toMigrate/List',
 };
@@ -31,7 +30,7 @@ storiesOf('Experimental/List', module).add('List grouped', () => (
 			overrides={{
 				List: {
 					style: {
-						width: '200px',
+						width: '20rem',
 					},
 				},
 				Option: {

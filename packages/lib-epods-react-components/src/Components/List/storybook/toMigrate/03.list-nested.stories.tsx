@@ -4,7 +4,6 @@ import { storiesOf } from '@storybook/react';
 import { List as EpoList } from '../../';
 import { NestedMenus } from 'baseui/menu';
 
-
 export default {
 	title: 'toMigrate/List',
 };
@@ -47,7 +46,7 @@ storiesOf('Experimental/List', module).add('List nested', () => (
 										<EpoList
 											items={SSR_SUB_MENU}
 											overrides={{
-												List: { style: { width: '200px' } },
+												List: { style: { width: '20rem' } },
 												//Option: { props: { size: 'compact' } },
 											}}
 										/>
@@ -58,7 +57,7 @@ storiesOf('Experimental/List', module).add('List nested', () => (
 										<EpoList
 											items={SERVER_SUB_MENU}
 											overrides={{
-												List: { style: { width: '200px' } },
+												List: { style: { width: '20rem' } },
 												//Option: { props: { size: 'compact' } },
 											}}
 										/>
