@@ -4,7 +4,12 @@ import { ColorPalette } from '../../Themes/base/colorPalette';
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
+export function itemStyles({
+	icon,
+	isActive,
+	$theme,
+	iconOnly,
+}: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
 	return {
 		position: 'relative',
 		// Override button default styles
@@ -15,7 +20,7 @@ export function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItemProp
 		textAlign: 'left',
 
 		width: iconOnly ? undefined : '380px',
-		minHeight: '54px',
+		minHeight: '5.4rem',
 
 		paddingTop: $theme.sizing.scale600,
 		paddingBottom: $theme.sizing.scale600,
@@ -33,27 +38,26 @@ export function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItemProp
 		fontSize: 18,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontWeight: 'normal',
-		lineHeight: 24/18,
-	
+		lineHeight: 24 / 18,
 
 		':hover': {
 			textDecoration: 'none',
-			backgroundColor: isActive ? ColorPalette.blue50 : ColorPalette.blueGrey50
+			backgroundColor: isActive ? ColorPalette.blue50 : ColorPalette.blueGrey50,
 		},
 		':focus': {
 			...focusRingOutline,
-			outlineOffset: '-2px'
-		}
-	}
+			outlineOffset: '-0.2rem',
+		},
+	};
 }
 
 export const STYLES: Record<string, StyleObject> = {
 	CONTAINER: {
 		display: 'inline-flex',
-		borderLeft: `1px solid ${ColorPalette.grey300}`,
-		borderRight: `1px solid ${ColorPalette.grey300}`,
-		borderBottom: `1px solid ${ColorPalette.grey300}`,
-		borderTop: `1px solid ${ColorPalette.grey300}`,
+		borderLeft: `0.1rem solid ${ColorPalette.grey300}`,
+		borderRight: `0.1rem solid ${ColorPalette.grey300}`,
+		borderBottom: `0.1rem solid ${ColorPalette.grey300}`,
+		borderTop: `0.1rem solid ${ColorPalette.grey300}`,
 		height: '100vh',
 		overflowY: 'hidden',
 		flexDirection: 'column',
@@ -73,11 +77,11 @@ export const STYLES: Record<string, StyleObject> = {
 	GROUP: {
 		background: ColorPalette.white,
 		// trick to make "fake" borders collapse
-		marginTop: '1px',
-		outline: `1px solid ${ColorPalette.grey300}`,
+		marginTop: '0.1rem',
+		outline: `0.1rem solid ${ColorPalette.grey300}`,
 	},
 	LAST_GROUP: {
-		marginTop: 'auto'
+		marginTop: 'auto',
 	},
 	ICON: {
 		width: Theme.sizing.scale650,
@@ -85,7 +89,7 @@ export const STYLES: Record<string, StyleObject> = {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
-		color: ColorPalette.blueGrey500
+		color: ColorPalette.blueGrey500,
 	},
 	ICON_WITH_TEXT: {
 		marginRight: Theme.sizing.scale300,
@@ -99,7 +103,7 @@ export const STYLES: Record<string, StyleObject> = {
 	},
 	COLLAPSE_BUTTON_CONTAINER: {
 		// trick to make "fake" borders collapse
-		marginTop: '1px',
-		outline: `1px solid ${ColorPalette.grey300}`,
-	}
+		marginTop: '0.1rem',
+		outline: `0.1rem solid ${ColorPalette.grey300}`,
+	},
 };
