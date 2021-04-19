@@ -4,7 +4,7 @@ import { Panel } from '../../../Panel';
 
 export const Demo = () => {
 	return (
-		<div style={{ width: '400px', marginLeft: '40px' }}>
+		<div style={{ width: '40rem', marginLeft: '4rem' }}>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>
 				<Panel title="Panel 1">Content 1</Panel>
 				<Panel title="Panel 2">Content 2</Panel>

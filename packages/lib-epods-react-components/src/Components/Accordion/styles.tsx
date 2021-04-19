@@ -19,26 +19,16 @@ export const panelPanelConatinerStyles = {
 	style: {
 		marginLeft: '0',
 		borderStyle: 'solid',
-		borderWidth: '1px',
+		borderWidth: '0.1rem',
 		borderColor: '#c0c5c7',
 	},
 };
-
-// export const panelHeaderStyles = {
-// 	style: {
-// 		boxShadow: '0px 4px 6px -6px black',
-// 		justifyContent: 'start',
-// 		paddingLeft: '40px',
-// 		position: 'relative',
-// 		fontSize: 'var(--epods--font-size-h5',
-// 	},
-// };
 
 export const decoupledPanelPanelContainerStyles = () => {
 	return {
 		marginLeft: '0',
 		borderStyle: 'solid',
-		borderWidth: '1px',
+		borderWidth: '0.1rem',
 		borderColor: '#c0c5c7',
 	};
 };
@@ -48,7 +38,7 @@ export const decoupledPanelPanelContainerCoverStyles = () => {
 		zIndex: 2,
 		marginLeft: '0',
 		borderStyle: 'solid',
-		borderWidth: '1px',
+		borderWidth: '0.1rem',
 		borderColor: '#c0c5c7',
 	};
 };
