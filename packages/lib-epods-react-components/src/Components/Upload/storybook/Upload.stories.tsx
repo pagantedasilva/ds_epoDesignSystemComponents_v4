@@ -34,7 +34,7 @@ export const Default = () => {
       accept="image/*"
       url="./upload.php"
     />
-    <div style={{paddingTop: '18px'}}>
+    <div style={{paddingTop: '1.8rem'}}>
       {isUploadSuccessFull && <Feedback text="" title="Success:" kind="positive">
         <div style={{minWidth: 585}}>Files uploaded</div>
       </Feedback>}
@@ -65,7 +65,7 @@ export const UploadWithError = () => {
       accept="image/*"
       onError={onError}
       url="//www.example.com" />
-      <div style={{paddingTop: '18px'}}>
+      <div style={{paddingTop: '1.8rem'}}>
         {isUploadError && <Feedback text="" title="Error:" kind="negative">
           <div style={{minWidth: 580}}>An error has occurred while uploading the files</div>
         </Feedback>}
