@@ -65,7 +65,7 @@ const SearchNavigation = () => {
 			</div>
 			<DropdownPanel expanded={isExpanded} title="Panel 1 and 2">
 				<div className="epo-flex epo-flex-wrap epo-flex-justify-start">
-					<div style={{ width: '200px', padding: '10px' }}>
+					<div style={{ width: '20rem', padding: '1rem' }}>
 						<Dropdown
 							preset={'select'}
 							placeHolder="App type..."
@@ -85,7 +85,7 @@ const SearchNavigation = () => {
 							}}
 						/>
 					</div>
-					<div style={{ width: '200px', padding: '10px' }}>
+					<div style={{ width: '20rem', padding: '1rem' }}>
 						<Dropdown
 							preset={'select'}
 							options={[
@@ -105,7 +105,7 @@ const SearchNavigation = () => {
 							}}
 						/>
 					</div>
-					<div style={{ width: '200px', padding: '10px' }}>
+					<div style={{ width: '20rem', padding: '1rem' }}>
 						<Dropdown
 							preset={'select'}
 							options={[
@@ -125,7 +125,7 @@ const SearchNavigation = () => {
 							}}
 						/>
 					</div>
-					<div style={{ width: '200px', padding: '10px' }}>
+					<div style={{ width: '20rem', padding: '1rem' }}>
 						<Dropdown
 							preset={'select'}
 							options={[
@@ -150,7 +150,7 @@ const SearchNavigation = () => {
 				<div className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center">
 					<div
 						className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center"
-						style={{ padding: '10px' }}
+						style={{ padding: '1rem' }}
 					>
 						{filters.map((item: any) => (
 							<Tag key={item.id} variant="solid" kind="positive">
