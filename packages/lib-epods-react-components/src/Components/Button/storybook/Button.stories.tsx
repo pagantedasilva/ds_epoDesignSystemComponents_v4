@@ -46,7 +46,7 @@ export default {
 	},
 };
 
-export const Info = ({ children = 'Button test', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
+export const Info = ({ children = 'Button', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
 export const Themes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
