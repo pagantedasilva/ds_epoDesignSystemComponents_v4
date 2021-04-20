@@ -1,0 +1,76 @@
+import React, { useState, useEffect } from 'react';
+import { Drawer } from '../Drawer';
+import { Button } from '../Button';
+import {
+	StyledHeader,
+	StyledTitleSection,
+	StyledTitleContainer,
+	StyledTitle,
+	StyledCenterSection,
+	Separator,
+	StyledCenterInternalSection,
+	StyledRightSection,
+	StyledCenterInternalRightSection,
+} from './styles';
+import { IDummyProps } from './types';
+import { SidebarLegacy } from '../SidebarLegacy';
+import { useWindowSize } from '../../Utilities/utils/hooks/hooks';
+
+export const View = (props: IDummyProps) => {
+	const [isOpenDrawer, setStateDrawer] = useState<boolean | undefined>(false);
+	const [width] = useWindowSize();
+
+	useEffect(() => {
+		isOpenDrawer !== props.isOpenDrawer ? setStateDrawer(props.isOpenDrawer) : null;
+	}, [isOpenDrawer, props.isOpenDrawer]);
+
+	const handleStateDrawer = (state: boolean) => {
+		setStateDrawer(state);
+		props.onOpenDrawer && props.onOpenDrawer(state);
+	};
+
+	return (
+		<StyledHeader>
+			<div style={StyledTitleSection()}>
+				{props.isDrawer && (
+					<Button
+						aria-label="Global menu"
+						iconAfter={width > 1279 ? 'apps' : 'menu'}
+						theme="minimal"
+						onClick={() => handleStateDrawer(true)}
+					></Button>
+				)}
+				<div style={StyledTitleContainer()}>
+					<StyledTitle>{props.appName}</StyledTitle>
+				</div>
+			</div>
+			<StyledCenterSection>
+				<div style={StyledCenterInternalSection(props.justifyCenterSection)}>{props.centerSection}</div>
+			</StyledCenterSection>
+			<StyledRightSection>
+				<StyledCenterInternalRightSection>
+					<div>{props.rightSection}</div>
+				</StyledCenterInternalRightSection>
+			</StyledRightSection>
+			{props.isDrawer && (
+				<Drawer
+					onClose={() => handleStateDrawer(false)}
+					isOpen={isOpenDrawer}
+					anchor={'left'}
+					maintitle={props.appName}
+					showBackdrop={props.drawerShowBackdrop}
+				>
+					<Separator />
+					<h4>{props.drawerTitle}</h4>
+					<SidebarLegacy
+						items={props.drawerItems}
+						itemSelected={props.drawerItemSelected}
+						isExpanded={true}
+						collapseButton={false}
+					/>
+					{props.drawerChildren}
+				</Drawer>
+			)}
+		</StyledHeader>
+	);
+};

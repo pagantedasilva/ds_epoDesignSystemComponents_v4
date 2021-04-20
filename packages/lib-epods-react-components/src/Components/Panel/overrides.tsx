@@ -1,0 +1,69 @@
+import React from 'react';
+import { StyletronComponent } from 'styletron-react';
+import { styled } from '../../Themes';
+import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { MIcon } from '../Icon';
+import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
+import { IDummyProps } from './types';
+import { useUID } from 'react-uid';
+
+export const PanelOverrides = (props: IDummyProps) => {
+	const HTMLAttrs = getHTMLAttributes(props);
+
+	const StyledIconOverrides: StyletronComponent<any> = styled('div', ({ $theme }: any) => {
+		return {
+			marginRight: $theme.panel.panelHeaderIconMarginRight,
+		};
+	});
+
+	const uniqueIdHeader = `panel-header-${useUID()}`;
+	const uniqueIdContent = `panel-content-${useUID()}`;
+
+	return {
+		PanelContainer: {
+			...PanelContainerStyles(),
+			props: {
+				'data-epo': 'epo-panel',
+				$as: props.accordionList ? 'li' : 'div',
+				id: props.id,
+				...HTMLAttrs.dataProps,
+				className: props.className,
+				...getBaseCustomProps(props),
+			},
+		},
+
+		Header: {
+			...(panelHeaderStyles(props, HTMLAttrs) as object),
+			props: {
+				'data-epo': 'epo-panel',
+				...HTMLAttrs.ariaProps,
+				...getFormCustomProps(props),
+				id: uniqueIdHeader,
+				'aria-controls': uniqueIdContent,
+				tabIndex: props.tabIndex || 0,
+				...props['header-props'],
+			},
+		},
+		ToggleIcon: {
+			component: () => {
+				return (
+					<StyledIconOverrides>
+						<MIcon
+							icon={!props.status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'}
+							aria-hidden="true"
+						/>
+					</StyledIconOverrides>
+				);
+			},
+		},
+		Content: {
+			...panelContentStyles(),
+			props: {
+				'data-epo': 'epo-panel',
+				id: uniqueIdContent,
+				'aria-labelledby': uniqueIdHeader,
+			},
+		},
+	};
+};
