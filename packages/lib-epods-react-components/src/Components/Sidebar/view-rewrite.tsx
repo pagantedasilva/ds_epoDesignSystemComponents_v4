@@ -43,7 +43,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	hasTooltip = true,
 	isCollapsible = true,
 	icon,
-	isActive,
+	isactive,
 	children,
 	...rest
 }) => {
@@ -62,9 +62,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 		<Component
 			// ref={ref}
 			icon={icon}
-			isActive={isActive}
-			iconOnly={isCollapsible ? isCollapsed : false}
-			{...(isActive ? { 'aria-current': 'location' } : {})}
+			isactive={isactive}
+			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
+			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
 			// // TODO: we should be using a tooltip, but meanwhile, this
 			// // provides some help for mouse users.
 			{...props} // {...(isCollapsed ? { title: children } : {})}
@@ -154,7 +154,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						<SidebarItem
 							as="button"
 							icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
-							iconOnly={isCollapsed}
+							icononly={isCollapsed?.toString()}
 							onClick={() => {
 								setIsCollapsed(!isCollapsed);
 								// debugger;

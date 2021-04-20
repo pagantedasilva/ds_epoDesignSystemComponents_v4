@@ -41,11 +41,11 @@ interface ISharedOwnProps {
 	/**
 	 * Icon of the header of the dialog
 	 */
-	icon: string;
+	icon?: string;
 	/**
 	 * Defines the variant of the component
 	 */
-	kind: KIND[keyof KIND];
+	kind?: KIND[keyof KIND];
 	/**
 	 * Cuts the header text and adds "..." at the end
 	 */
