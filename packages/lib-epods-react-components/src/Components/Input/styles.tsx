@@ -89,7 +89,7 @@ export const InputEpoCustoms = (
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
 	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
-	const readOnlyColorType = props.readOnly && props.disabled ? { background: $theme.colors.blueGrey50 } : {};
+	const readOnlyColorType = props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
 
 	return {
 		...focusCtrl,

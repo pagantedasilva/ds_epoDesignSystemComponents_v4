@@ -1,6 +1,6 @@
 {
-  "name": "@epo/epods-react-components-cjs",
-  "version": "1.99.120",
+  "name": "@epo/epods-react-components",
+  "version": "1.99.124",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -56,8 +56,8 @@
 		"jest-cucumber": "3.0.1",
     "@babel/core": "^7.10.3",
     "@babel/preset-react": "7.13.13",
-    "@epo/css-framework-alpha": "0.2.7",
-    "@epo/css-framework-fonts-alpha": "0.2.7",
+    "@epo/css-framework-fonts": "*",
+    "@epo/css-framework": "*",
     "@rollup/plugin-commonjs": "^17.0.0",
     "@rollup/plugin-json": "^4.1.0",
     "@sambego/storybook-state": "^2.0.1",

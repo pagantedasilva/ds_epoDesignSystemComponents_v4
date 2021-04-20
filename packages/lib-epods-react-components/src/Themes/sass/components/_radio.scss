@@ -1,5 +1,8 @@
 /* Checkbox */
-[data-epo='epo-radio'] {
+[data-epo='epo-radio'],
+[data-epo='epo-table'],
+.p-datatable,
+.p-treetable {
 	/* Colors */
 	--epods--checkbox-tickFill: var(--epods--color-bluegrey-200);
 	--epods--checkbox-tickFillHover: var(--epods--color-bluegrey-100);

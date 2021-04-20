@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DocCheckbox as Checkbox, IPropTypes } from './CheckboxDoc';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
