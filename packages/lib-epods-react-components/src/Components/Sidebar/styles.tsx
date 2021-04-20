@@ -6,9 +6,9 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export function itemStyles({
 	icon,
-	isActive,
+	isactive,
 	$theme,
-	iconOnly,
+	icononly,
 }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
 	return {
 		position: 'relative',
@@ -19,7 +19,7 @@ export function itemStyles({
 		borderBottom: 0,
 		textAlign: 'left',
 
-		width: iconOnly ? undefined : '380px',
+		width: icononly === 'true' ? undefined : '380px',
 		minHeight: '54px',
 
 		paddingTop: $theme.sizing.scale600,
@@ -27,14 +27,14 @@ export function itemStyles({
 		borderRightStyle: 'solid',
 		borderRightWidth: 2,
 
-		paddingRight: iconOnly ? $theme.sizing.scale1200 : $theme.sizing.scale700,
+		paddingRight: icononly === 'true' ? $theme.sizing.scale1200 : $theme.sizing.scale700,
 		paddingLeft: $theme.sizing.scale1200,
 
 		cursor: 'pointer',
 		display: 'flex',
 		alignItems: 'center',
-		backgroundColor: isActive ? ColorPalette.blue50 : 'transparent',
-		borderRightColor: isActive ? ColorPalette.blueA100 : 'transparent',
+		backgroundColor: isactive === 'true' ? ColorPalette.blue50 : 'transparent',
+		borderRightColor: isactive === 'true' ? ColorPalette.blueA100 : 'transparent',
 		fontSize: 18,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontWeight: 'normal',
@@ -42,7 +42,7 @@ export function itemStyles({
 
 		':hover': {
 			textDecoration: 'none',
-			backgroundColor: isActive ? ColorPalette.blue50 : ColorPalette.blueGrey50,
+			backgroundColor: isactive === 'true' ? ColorPalette.blue50 : ColorPalette.blueGrey50,
 		},
 		':focus': {
 			...focusRingOutline,
