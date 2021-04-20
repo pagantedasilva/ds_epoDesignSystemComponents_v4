@@ -1,5 +1,10 @@
 import { borderRadius, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
+export const snackbarBaseStyles = {
+	display: 'inline-block',
+	maxWidth: '100%',
+};
+
 export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
