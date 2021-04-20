@@ -27,5 +27,10 @@ export const ALL_SHORTCUTS: KeyboardShortcutDefinition[] = [
     id: 'FOO',
     name: 'Send message',
     initialKeys: 'control+j'
+  },
+  {
+    id: 'GO_TO_SUBMIT_BUTTON',
+    name: 'Go to submit button',
+    initialKeys: 'control+g'
   }
 ]

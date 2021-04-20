@@ -49,7 +49,7 @@ export function useKeyboardShortcut({
       () => handler(),
       {
         enabled: shortcutState.isActive,
-        enableOnTags: ['INPUT', 'TEXTAREA', 'INPUT']
+        enableOnTags: ['INPUT', 'TEXTAREA']
       },
       [...deps, shortcutState.isActive]
     );
