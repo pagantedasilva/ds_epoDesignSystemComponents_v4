@@ -8,6 +8,8 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  */
 interface ISharedOwnProps {
 	required?: boolean;
+	'label-props'?: any;
+	'caption-props'?: any;
 }
 
 // External libraries props shared between smart and dummy

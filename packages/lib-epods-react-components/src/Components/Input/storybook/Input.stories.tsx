@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import { DocInput as Input, IPropTypes } from './InputDoc';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
@@ -271,6 +271,30 @@ export const Demo = (args: IPropTypes) => {
 				<b>Value: </b> {value}
 			</p>
 			<Button onClick={() => setValue('Value changed!')}>Change value from external event</Button>
+		</div>
+	);
+};
+
+export const CaptionOptions = (args: IPropTypes) => {
+	return (
+		<div className="d-flex flex-wrap">
+			<div className="w-24-24 pr-m">
+				<FormControl
+					label={'Default'}
+					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
+				>
+					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24" />
+				</FormControl>
+			</div>
+			<div className="w-12-24 pr-m">
+				<FormControl
+					label={'Disabled'}
+					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
+					caption-props={{ className: 'd-inline ml-m' }}
+				>
+					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24 d-inline-block" />
+				</FormControl>
+			</div>
 		</div>
 	);
 };
