@@ -6,7 +6,7 @@ import { MIcon } from '../../Icon';
 import MemoSpinner, { DocSpinner as Spinner, IPropTypes } from './SpinnerDoc';
 
 export default {
-	title: 'Information/Spinner',
+	title: 'Experimental/Spinner',
 	component: Spinner,
 	argTypes: {
 		...getStorybookBaseTableConfig,
