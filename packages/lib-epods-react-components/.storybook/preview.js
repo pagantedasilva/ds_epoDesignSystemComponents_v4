@@ -9,7 +9,7 @@ import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
 import '@epo/css-framework-alpha/lib/index.min.css';
-import '@epo/css-framework-fonts-alpha/lib/index.min.css';
+import '@epo/css-framework-fonts/lib/index.min.css';
 if (process.env.NODE_ENV === 'development') {
 	addHeadWarning('development', 'Under development');
 }

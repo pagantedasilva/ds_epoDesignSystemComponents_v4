@@ -7,8 +7,8 @@ export type SidebarItemProps = {
 	hasTooltip?: boolean;
 	isCollapsible?: boolean;
 	icon?: string;
-	iconOnly?: boolean;
-	isActive?: boolean;
+	icononly?: string;
+	isactive?: string;
 };
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
