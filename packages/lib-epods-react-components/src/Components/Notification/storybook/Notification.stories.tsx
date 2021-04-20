@@ -1,7 +1,7 @@
 import React from 'react';
 
 import MemoNotification, { DocNotification as Notification, IPropTypes } from './NotificationDoc';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {

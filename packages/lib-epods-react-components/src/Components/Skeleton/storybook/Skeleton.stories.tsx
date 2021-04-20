@@ -6,7 +6,7 @@ import { MIcon } from '../../Icon';
 import MemoSkeleton, { DocSkeleton as Skeleton, IPropTypes } from './SkeletonDoc';
 
 export default {
-	title: 'Information/Skeleton',
+	title: 'Experimental/Skeleton',
 	component: Skeleton,
 	argTypes: {
 		...getStorybookBaseTableConfig,

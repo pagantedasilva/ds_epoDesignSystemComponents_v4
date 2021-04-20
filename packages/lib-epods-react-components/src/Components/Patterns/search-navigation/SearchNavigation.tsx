@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Badge, Button, Column, DataTable, Dialog, Dropdown, DropdownPanel, Input, Tag } from 'index';
 
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 
 const dataTable = [
 	{ app: 'Management', language: 'Cobol', month: 'January', task: 'Task1' },

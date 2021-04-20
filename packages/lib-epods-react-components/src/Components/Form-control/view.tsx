@@ -44,7 +44,8 @@ export const View = (props: IDummyProps) => {
 				{...rest}
 				label={finalLabel || <>&nbsp;</>}
 				// @ts-ignore
-				overrides={mergeOverrides(overrides, passedOverrides)}>
+				overrides={mergeOverrides(overrides(props), passedOverrides)}
+			>
 				{children}
 			</FormControl>
 		</div>

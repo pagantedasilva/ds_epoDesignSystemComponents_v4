@@ -1,7 +1,7 @@
 import React from 'react';
-import '@epo/css-framework-alpha/lib/index.min.css';
 
 import { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
+import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {

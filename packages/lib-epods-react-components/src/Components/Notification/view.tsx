@@ -6,7 +6,7 @@ import { notificationActionStyle, notificationExternalLinkStyle, notificationTex
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { overrides } from './overrides';
 import { Button } from '../Button';
-import { useStyletron } from '../../Themes';
+import { styled, useStyletron } from '../../Themes';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -57,3 +57,13 @@ export const View = (props: EpoType) => {
 		</ToastBW>
 	);
 };
+
+export const NotificationFooter = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+		marginTop: 'var(--epods--space-inset-m)',
+		width: '100%',
+	};
+});
