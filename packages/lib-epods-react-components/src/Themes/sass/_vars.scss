@@ -8,105 +8,68 @@
 	--epods--color-focus: var(--epods--color-cyan-a-400);
 	--epods--color-white: var(--epods--color-grey-0);
 	--epods--color-black: var(--epods--color-grey-1000);
-	--epods--color-text-primary: var(--epods--color-grey-950); //Base fomt
-	--epods--color-text-secondary: var(--epods--color-grey-500); //Placeholders, Disabled...
+	--epods--color-text-primary: var(--epods--color-grey-950); //Base font colors
+	--epods--color-text-secondary: var(--epods--color-grey-500); //Placeholders, Disabled..
 
 	/***/
 	/* Signal colors */
 	/* ------------------------- */
-	--epods--color-signal-success: #3e9006;
-	--epods--color-signal-success-stroke: rgba(62, 144, 6, 0.5);
-	--epods--color-signal-success-background: rgba(62, 144, 6, 0.11);
-	--epods--color-signal-success-background-hover: rgba(62, 144, 6, 0.15);
-	--epods--color-signal-success-text: #317404;
+	--epods--color-signal-text: var(--epods--color-text-primary);
 
-	--epods--color-signal-warning: #ffba00;
-	--epods--color-signal-warning-stroke: rgba(255, 186, 0, 0.5);
-	--epods--color-signal-warning-background: rgba(255, 186, 0, 0.1);
-	--epods--color-signal-warning-background-hover: rgba(255, 186, 0, 0.15);
-	--epods--color-signal-warning-text: #84630b;
+	--epods--color-signal-success: var(--epods--color-green-50);
+	--epods--color-signal-success-stroke: var(--epods--color-green-700);
+	--epods--color-signal-success-icon: var(--epods--color-green-900);
 
-	--epods--color-signal-error: #dd654b;
-	--epods--color-signal-error-stroke: rgba(221, 101, 75, 0.5);
-	--epods--color-signal-error-background: rgba(221, 101, 75, 0.1);
-	--epods--color-signal-error-background-hover: rgba(221, 101, 75, 0.15);
-	--epods--color-signal-error-text: #c1381a;
+	--epods--color-signal-warning: var(--epods--color-amber-50);
+	--epods--color-signal-warning-stroke: var(--epods--color-amber-700);
+	--epods--color-signal-warning-icon: var(--epods--color-amber-900);
 
-	--epods--color-signal-info: #71a9ef;
-	--epods--color-signal-info-stroke: rgba(113, 169, 239, 0.5);
-	--epods--color-signal-info-background: rgba(113, 169, 239, 0.1);
-	--epods--color-signal-info-background-hover: rgba(113, 169, 239, 0.1);
-	--epods--color-signal-info-text: #4473ac;
+	--epods--color-signal-error: var(--epods--color-deep-orange-50);
+	--epods--color-signal-error-stroke: var(--epods--color-deep-orange-700);
+	--epods--color-signal-error-icon: var(--epods--color-deep-orange-900);
+
+	--epods--color-signal-info: var(--epods--color-blue-50);
+	--epods--color-signal-info-stroke: var(--epods--color-blue-700);
+	--epods--color-signal-info-icon: var(--epods--color-blue-900);
 
 	/***/
 	/* Border radius, color, width */
 	/* ------------------------- */
-	--epods--border-color: #cbd0d6;
+	--epods--border-color: var(--epods--color-grey-200);
 	--epods--border-radius: 0.4rem;
 	--epods--border-radius-badge: 0.8rem;
 	--epods--border-radius-tag: 1.2rem;
 	--epods--border-width: 0.1rem;
 
-	/* Slider color */
-	/* ------------------------- */
-	--epods--color-slider-box-shadow: #535353;
-	--epods--color-slider-inner: #ababab;
-	/* Focus color */
-	/* ------------------------- */
-	--epods--color-focus: #00e5ff;
 	/***/
-	/* ProgressSteps */
+	/* Properties */
 	/* ------------------------- */
-	--epods--width-progress-steps: 17.3rem;
-	--epods--line-height-progress-steps: 1.56;
-	--epods--color-progress-steps: rgba(24, 39, 56, 0.94);
-	--epods--color-inner-progress-steps: rgba(255, 255, 255, 0.94);
-	--epods--font-width-progress-steps: 600;
-	/***/
-	/* Slider */
-	/* ------------------------- */
-	--epods--radius-slider: 1.6rem;
-	/***/
-	/* Tag color */
-	/* ------------------------- */
-	--epods--color-tag-outline: #fff;
-	--epods--color-tag-outline-border: rgba(24, 39, 56, 0.94);
-	--epods--color-tag-hover: #eee;
-	--epods--color-tag-light-border: rgba(24, 39, 56, 0.94);
-	--epods--color-tag--active: #cdcfd2;
-	--epods--color-tag-light: #f6f6f6;
-	--epods--color-tag-default: #363f4b;
-	--epods--color-tag-default-hover: #7d8289;
-	--epods--color-tag-default-active: #606771;
-	--epods--color-tag-default-action: #777d86;
-	--epods--color-tag-font-default: rgba(24, 39, 56, 0.94);
-	--epods--color-tag-text-hover: #fff;
-	--epods--color-tag-default-disabled: rgba(54, 63, 75, 0.1);
-	--epods--color-tag-default-text-disabled: #b3bec5;
-	--epods--color-tag-font-solid: rgba(255, 255, 255, 0.94);
+	--epods--property-bottom: bottom;
+	--epods--property-normal: normal;
+	--epods--property-center: center;
+	--epods--property-flex: flex;
+	--epods--property-bold: bold;
+	--epods--property-display-inline: inline;
+	--epods--property-justify-content-space-between: space-between;
+	--epods--property-fit-content: fit-content;
+	--epods--property-position-relative: relative;
+	--epods--property-position-absolute: absolute;
+	--epods--property-hidden: hidden;
+	--epods--property-ellipsis: ellipsis;
+	--epods--property-visible: visible;
+	--epods--property-inline-block: inline-block;
+	--epods--property-transparent: transparent;
+	--epods--property-none: none;
+	--epods--property-underline: underline;
+	--epods--property-pointer: pointer;
+	--epods--vertical-align-middle: middle;
+	--epods--letter-spacing-normal: normal;
+	--epods--display-inline-block: inline-block;
+	--epods--property-transparent: transparent;
+	--epods--property-none: none;
+	--epods--text-decoration-underline: underline;
+	--epods--cursor-pointer: pointer;
 
-	--epods--color-tag-hover: #eee;
-	--epods--color-tag-outline-border: rgba(24, 39, 56, 0.94);
-	--epods--color-tag-light-border: rgba(24, 39, 56, 0.94);
-	--epods-color-tag-outline-border-disabled: #e1e2e4;
-	--epods--color-tag-active: #cdcfd2;
-	--epods--color-tag-light: #f6f6f6;
-	--epods--color-tag-accent-hover: rgba(113, 169, 239, 0.5);
-	/***/
-	/* TreeVieew */
-	/* ------------------------- */
-	--epods--margin-tree-view-50: 5rem;
-	--epods--line-height-tree-view-50: 1.5;
-	--epods--color-tree-view-label: #182738;
-	--epods--color-tree-view-background-selected: #c2d9f4;
-	--epods--color-tree-view-background-item: #94bdf9;
-	--epods--color-tree-view-background-hover: #edf2fd;
-	--epods--color-border-right-tree-view-traynav: #94bdf9;
-	--epods--border-width-tree-view-tray-navigation: 0.4rem;
-	--epods--border-solid-tree-view-tray-navigation: solid;
-	/***/
-	/* Toolbar */
-	--epods--toolbar-button-height: 3.6rem;
 	/***/
 	/* Font Family Primary - Corporate theme */
 	/* ------------------------- */
@@ -141,21 +104,24 @@
 	--epods--font-size-base-h3: 2.2rem;
 	--epods--font-size-base-h4: 1.8rem;
 	--epods--font-size-base-h5: 1.6rem;
-	--epods--font-size-base-h6: 1.3rem;
+	--epods--font-size-base-h6: 1.4rem;
 	--epods--font-size-base-link: 1.6rem;
-	--epods--font-size-base-pre: 1.3rem;
+	--epods--font-size-base-c5: 1.6rem;
+	--epods--font-size-base-c6: 1.4rem;
 	/***/
 	/* Line height Typography */
 	/* ------------------------- */
 	--epods--line-height-base-p: 2.4rem;
-	--epods--line-height-base-h1: 3.8rem;
-	--epods--line-height-base-h2: 2.8rem;
-	--epods--line-height-base-h3: 2.4rem;
-	--epods--line-height-base-h4: 2.2rem;
-	--epods--line-height-base-h5: 2rem;
+	--epods--line-height-base-h1: 4.2rem;
+	--epods--line-height-base-h2: 3rem;
+	--epods--line-height-base-h3: 2.8rem;
+	--epods--line-height-base-h4: 2.4rem;
+	--epods--line-height-base-h5: 2.2rem;
 	--epods--line-height-base-h6: 1.8rem;
-	--epods--line-height-base-link: 2rem;
-	--epods--line-height-base-pre: 1.8rem;
+	--epods--line-height-base-link: 2.2rem;
+	--epods--line-height-base-c5: 2.2rem;
+	--epods--line-height-base-c6: 1.8rem;
+
 	/***/
 	/* Max width headers and paragraphs */
 	/* ------------------------- */
@@ -164,323 +130,104 @@
 	--epods--max-width-3: 660px;
 	--epods--max-width-4: 540px;
 	--epods--max-width-5: 480px;
-	--epods--max-width-6: 390px;
 	/***/
 	/* Spacing - Inset square */
 	/* ------------------------- */
 	--epods--space-inset-base-xxs: 0.2rem;
 	--epods--space-inset-base-xs: 0.4rem;
-	--epods--space-inset-base-s: 0.8rem;
-	--epods--space-inset-base-m: 1.6rem;
-	--epods--space-inset-base-l: 3.2rem;
-	--epods--space-inset-base-xl: 64px;
-	/***/
-	/* Spacing - Inset squish */
-	/* ------------------------- */
-	--epods--space-inset-squish-base-st: 0.4rem;
-	--epods--space-inset-squish-base-sl: 0.8rem;
-	--epods--space-inset-squish-base-mt: 0.8rem;
-	--epods--space-inset-squish-base-ml: 1.6rem;
-	--epods--space-inset-squish-base-lt: 1.6rem;
-	--epods--space-inset-squish-base-ll: 3.2rem;
+	--epods--space-inset-base-s: 0.7rem;
+	--epods--space-inset-base-m: 1.4rem;
+	--epods--space-inset-base-l: 2.8rem;
+	--epods--space-inset-base-xl: 5.6rem;
 	/***/
 	/* Icon sizes */
+	/* TODO: review this old definition */
 	/* ------------------------- */
 	--epods--icon-size-x-small: 1.6rem;
 	--epods--icon-size-small: 2rem;
 	--epods--icon-size-medium: 2.4rem;
 	--epods--icon-size-large: 3.6rem;
-	--epods--icon-size-x-large: 48px;
+	--epods--icon-size-x-large: 4.8rem;
 	/* New definition */
 	--epods--icon-small: 1.8rem;
 	--epods--icon-medium: 2.4rem;
 	--epods--icon-large: 3.6rem;
-	--epods--icon-x-large: 48px;
+	--epods--icon-x-large: 4.8rem;
+	/***/
+	/* Responsive break points*/
+	/* -------------------------*/
+	--epods--smartphone-xs: 375px;
+	--epods--smartphone-plus-xm: 414px;
+	--epods--tablet-portrait-md: 768px;
+	--epods--tablet-landscape-lg: 1024px;
+	--epods--epo-laptop-small-xl: 1440px;
+	--epods--epo-laptop-xl2: 1600px;
+	--epods--epo-desktop-2017-xxl: 2560px;
+	--epods--ultrawide-4k-xxxl: 3840px;
+	--epods--super-ultrawide-5k-xxxl2: 5120px;
 
 	/***/
-	/* Image responsive Cards*/
+	/* Image resposive Cards*/
 	/* -------------------------*/
 	--epods--card-img-size: 170px;
 
-	/***/
-	/* Header */
-	/* ------------------------- */
-	--epods-header-height: 6rem;
-	--epods--color-header-navigation-disabled: #6b889b;
-	--epods--color-header-navigation-focus: #f6f9fc;
-	--epods-button-theme-navigation-width: 6rem;
-	--epods-button-theme-navigation-height: 5.8rem;
-
-	/***/
-	/* SideBar */
-	/* ------------------------- */
-	--epods--sidebar-item-height: 5.7rem;
-	--epods--sidebar-width: 292px;
-	--epods--sidebar-width-collapsed: 96px;
-	--epods--color-sidebar-selected-border-left: #e8f2fd;
-	--epods--color-sidebar-selected-border-right: #94bdf9;
-	--epods--color-sidebar-hover: #cbd0d6;
-
-	// smartphone-xs variables
-	@media screen and (min-width: 0) {
+	// XL and up variables
+	@media screen and (min-width: var(--epods--epo-laptop-small-xl)) {
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: 0.3rem;
-		--epods--space-inset-s: 0.7rem;
-		--epods--space-inset-m: 1.4rem;
-		--epods--space-inset-l: 2.8rem;
-		--epods--space-inset-xl: 56px;
-		/***/
-		/* Spacing - Inset squish */
-		/* ------------------------- */
-		--epods--space-inset-squish-s: 0.3rem 0.7rem;
-		--epods--space-inset-squish-m: 0.7rem 1.4rem;
-		--epods--space-inset-squish-l: 1.4rem 2.8rem;
-		/***/
-		/* Spacing - Inset strech */
-		/* ------------------------- */
-		--epods--space-inset-strech-s: 1rem 0.7rem;
-		--epods--space-inset-strech-m: 2rem 1.4rem;
-		/***/
-		/* Spacing - Stack */
-		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 0.2rem 0;
-		--epods--space-stack-xs: 0 0 0.3rem 0;
-		--epods--space-stack-s: 0 0 0.7rem 0;
-		--epods--space-stack-m: 0 0 1.4rem 0;
-		--epods--space-stack-l: 0 0 2.8rem 0;
-		--epods--space-stack-xl: 0 0 56px 0;
-		/***/
-		/* Spacing - Inline */
-		/* ------------------------- */
-		--epods--space-inline-xxs: 0 0.2rem 0 0;
-		--epods--space-inline-xs: 0 0.3rem 0 0;
-		--epods--space-inline-s: 0 0.7rem 0 0;
-		--epods--space-inline-m: 0 1.4rem 0 0;
-		--epods--space-inline-l: 0 2.8rem 0 0;
-		--epods--space-inline-xl: 0 56px 0 0;
+		--epods--space-inset-base-xxs: 0.2rem;
+		--epods--space-inset-base-xs: 0.4rem;
+		--epods--space-inset-base-s: 0.8rem;
+		--epods--space-inset-base-m: 1.6rem;
+		--epods--space-inset-base-l: 3.2rem;
+		--epods--space-inset-base-xl: 6.4rem;
+	}
+
+	// XXL and up variables
+	@media screen and (min-width: var(--epods--epo-desktop-2017-xxl)) {
 		/***/
 		/* Font size Typography */
 		/* ------------------------- */
-		--epods--font-size-p: 1.6rem;
-		--epods--font-size-h1: 2.4rem;
-		--epods--font-size-h2: 2rem;
-		--epods--font-size-h3: 1.8rem;
-		--epods--font-size-h4: 1.6rem;
-		--epods--font-size-h5: 1.6rem;
-		--epods--font-size-h6: 1.2rem;
-		--epods--font-size-link: 1.6rem;
-		--epods--font-size-pre: 1.3rem;
-
+		--epods--font-size-base-p: 1.8rem;
+		--epods--font-size-base-h1: 3.2rem;
+		--epods--font-size-base-h2: 2.8rem;
+		--epods--font-size-base-h3: 2.4rem;
+		--epods--font-size-base-h4: 2rem;
+		--epods--font-size-base-h5: 1.8rem;
+		--epods--font-size-base-h6: 1.5rem;
+		--epods--font-size-base-link: 1.8rem;
+		--epods--font-size-base-c5: 1.6rem;
+		--epods--font-size-base-c6: 1.5rem;
+		/***/
 		/* Line height Typography */
 		/* ------------------------- */
-		--epods--line-height-p: 2rem;
-		--epods--line-height-h1: 3.8rem;
-		--epods--line-height-h2: 2.8rem;
-		--epods--line-height-h3: 2.4rem;
-		--epods--line-height-h4: 2.2rem;
-		--epods--line-height-h5: 2rem;
-		--epods--line-height-h6: 1.8rem;
-		--epods--line-height-link: 2rem;
-		--epods--line-height-pre: 2.4rem;
-
-		/***/
-		/* Toolbar */
-		/* ------------------------- */
-		--epods--toolbar-button-width: 4rem;
-		--epods--icon-toolbar-size: 2rem;
-
-		/***/
-		/* Icon Sidebar */
-		/* ------------------------- */
-		--epods--icon-size-sidebar: 2rem;
-	}
-
-	// smartphone-sm variables
-	@media screen and (min-width: $smartphone-plus-xs) {
-	}
-
-	// tablet-md variables
-	@media screen and (min-width: $tablet-portrait-md) {
-	}
-
-	// tablet-lg variables
-	@media screen and (min-width: $tablet-landscape-lg-min) and (orientation: landscape) {
-		/* SideBar */
-		/* ------------------------- */
-		--epods--sidebar-item-height: 48px;
-		--epods--sidebar-width: 202px;
-	}
-
-	// laptop variables
-	@media screen and (min-width: $epo-laptop-small-xl-min) {
-	}
-
-	// laptop-xl2 variables
-	@media screen and (min-width: $epo-laptop-xl2-min) {
+		--epods--line-height-base-p: 2.8rem;
+		--epods--line-height-base-h1: 5rem;
+		--epods--line-height-base-h2: 3.6rem;
+		--epods--line-height-base-h3: 3.1rem;
+		--epods--line-height-base-h4: 2.7rem;
+		--epods--line-height-base-h5: 2.6rem;
+		--epods--line-height-base-h6: 2rem;
+		--epods--line-height-base-link: 2.2rem;
+		--epods--line-height-base-c5: 2.5rem;
+		--epods--line-height-base-c6: 2rem;
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
-		--epods--space-inset-xs: 0.4rem;
-		--epods--space-inset-s: 0.8rem;
-		--epods--space-inset-m: 1.6rem;
-		--epods--space-inset-l: 3.2rem;
-		--epods--space-inset-xl: 64px;
+		--epods--space-inset-base-xxs: 0.3rem;
+		--epods--space-inset-base-xs: 0.5rem;
+		--epods--space-inset-base-s: 0.9rem;
+		--epods--space-inset-base-m: 1.8rem;
+		--epods--space-inset-base-l: 3.6rem;
+		--epods--space-inset-base-xl: 7.2rem;
 		/***/
-		/* Spacing - Inset squish */
+		/* Max width headers and paragraphs */
 		/* ------------------------- */
-		--epods--space-inset-squish-s: 0.4rem 0.8rem;
-		--epods--space-inset-squish-m: 0.8rem 1.6rem;
-		--epods--space-inset-squish-l: 1.6rem 3.2rem;
-		/***/
-		/* Spacing - Inset strech */
-		/* ------------------------- */
-		--epods--space-inset-strech-s: 1rem 0.8rem;
-		--epods--space-inset-strech-m: 2rem 1.6rem;
-		/***/
-		/* Spacing - Stack */
-		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 0.2rem 0;
-		--epods--space-stack-xs: 0 0 0.4rem 0;
-		--epods--space-stack-s: 0 0 0.8rem 0;
-		--epods--space-stack-m: 0 0 1.6rem 0;
-		--epods--space-stack-l: 0 0 3.2rem 0;
-		--epods--space-stack-xl: 0 0 64px 0;
-		/***/
-		/* Spacing - Inline */
-		/* ------------------------- */
-		--epods--space-inline-xxs: 0 0.2rem 0 0;
-		--epods--space-inline-xs: 0 0.4rem 0 0;
-		--epods--space-inline-s: 0 0.8rem 0 0;
-		--epods--space-inline-m: 0 1.6rem 0 0;
-		--epods--space-inline-l: 0 3.2rem 0 0;
-		--epods--space-inline-xl: 0 64px 0 0;
-		/***/
-		/* Font size Typography */
-		/* ------------------------- */
-		--epods--font-size-p: 1.6rem;
-		--epods--font-size-h1: 2.8rem;
-		--epods--font-size-h2: 2.4rem;
-		--epods--font-size-h3: 2.2rem;
-		--epods--font-size-h4: 1.8rem;
-		--epods--font-size-h5: 1.6rem;
-		--epods--font-size-h6: 1.3rem;
-		--epods--font-size-link: 1.6rem;
-		--epods--font-size-pre: 1.3rem;
-
-		/* Line height Typography */
-		/* ------------------------- */
-		--epods--line-height-p: 2.4rem;
-		--epods--line-height-h1: 3.8rem;
-		--epods--line-height-h2: 2.8rem;
-		--epods--line-height-h3: 2.4rem;
-		--epods--line-height-h4: 2.2rem;
-		--epods--line-height-h5: 2rem;
-		--epods--line-height-h6: 1.8rem;
-		--epods--line-height-link: 2rem;
-		--epods--line-height-pre: 1.8rem;
-
-		/***/
-		/* SideBar */
-		/* ------------------------- */
-		--epods--sidebar-item-height: 5rem;
-		--epods--sidebar-width: 202px;
-		/***/
-		/* Icon Sidebar */
-		/* ------------------------- */
-		--epods--icon-size-sidebar: 2.4rem;
-		--epods--padding-sidebar-icon: 1.6rem;
-	}
-
-	// desktop variables
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
-		/***/
-		/* Spacing - Inset square */
-		/* ------------------------- */
-		--epods--space-inset-xs: 0.5rem;
-		--epods--space-inset-s: 0.9rem;
-		--epods--space-inset-m: 1.8rem;
-		--epods--space-inset-l: 3.6rem;
-		--epods--space-inset-xl: 7.2rem;
-		/***/
-		/* Spacing - Inset squish */
-		/* ------------------------- */
-		--epods--space-inset-squish-s: 0.5r0.9rem0.9rem;
-		--epods--space-inset-squish-m: 0.9rem 1.8rem;
-		--epods--space-inset-squish-l: 1.8rem 3.6rem;
-		/***/
-		/* Spacing - Inset strech */
-		/* ------------------------- */
-		--epods--space-inset-strech-s: 1rem 0.9rem;
-		--epods--space-inset-strech-m: 2rem 1.8rem;
-		/***/
-		/* Spacing - Stack */
-		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 0.2rem 0;
-		--epods--space-stack-xs: 0 0 0.5rem 0;
-		--epods--space-stack-s: 0 0 0.9rem 0;
-		--epods--space-stack-m: 0 0 1.8rem 0;
-		--epods--space-stack-l: 0 0 3.6rem 0;
-		--epods--space-stack-xl: 0 0 7.2rem 0;
-		/***/
-		/* Spacing - Inline */
-		/* ------------------------- */
-		--epods--space-inline-xxs: 0 0.2rem 0 0;
-		--epods--space-inline-xs: 0 0.5rem 0 0;
-		--epods--space-inline-s: 0 0.9rem 0 0;
-		--epods--space-inline-m: 0 1.8rem 0 0;
-		--epods--space-inline-l: 0 3.6rem 0 0;
-		--epods--space-inline-xl: 0 7.2rem 0 0;
-
-		/***/
-		/* Font size Typography */
-		/* ------------------------- */
-		--epods--font-size-p: 1.8rem;
-		--epods--font-size-h1: 3.2rem;
-		--epods--font-size-h2: 2.8rem;
-		--epods--font-size-h3: 2.4rem;
-		--epods--font-size-h4: 2rem;
-		--epods--font-size-h5: 1.8rem;
-		--epods--font-size-h6: 1.5rem;
-		--epods--font-size-link: 1.8rem;
-		--epods--font-size-pre: 1.4rem;
-		/***/
-		/* Line height Typography */
-		/* ------------------------- */
-		--epods--line-height-p: 2.9rem;
-		--epods--line-height-h1: 5rem;
-		--epods--line-height-h2: 3.6rem;
-		--epods--line-height-h3: 3.1rem;
-		--epods--line-height-h4: 2.7rem;
-		--epods--line-height-h5: 2.5rem;
-		--epods--line-height-h6: 2rem;
-		--epods--line-height-link: 2rem;
-		--epods--line-height-pre: 2.9rem;
-
-		/***/
-		/* Toolbar */
-		/* ------------------------- */
-		--epods--toolbar-button-width: 5rem;
-		--epods--icon-toolbar-size: 2.4rem;
-		/***/
-		/* SideBar */
-		/* ------------------------- */
-		--epods--sidebar-item-height: 5.7rem;
-		--epods--sidebar-width: 292px;
-
-		/***/
-		/* Link */
-		/* ------------------------- */
-		--epods--link-text-size: 1.8rem;
-		--epods--link-text-height: 2.5rem;
-	}
-
-	// ultrawide variables
-	@media screen and (min-width: $ultrawide-4k-xxxl) {
-	}
-
-	// superultrawide variables
-	@media screen and (min-width: $super-ultrawide-5k-xxxl2) {
+		--epods--max-width-1: 960px;
+		--epods--max-width-2: 840px;
+		--epods--max-width-3: 660px;
+		--epods--max-width-4: 540px;
+		--epods--max-width-5: 480px;
 	}
 }
