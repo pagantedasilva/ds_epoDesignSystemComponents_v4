@@ -1,13 +1,10 @@
 import React from 'react';
-import { StyleObject } from 'styletron-react';
-import { styled, useStyletron } from '../../../Themes';
-import { Theme } from '../../../Themes/themeProvider/ThemeProvider';
-import { paddingSize } from '../../../Utilities/utils/Theming';
-import { MIcon } from '../../Icon';
 import { TreeView } from './';
 import { flattenTree, propagateSelectChange } from './utils';
 export { TreeView };
 export { flattenTree };
+import { ColorPalette, styled, Theme, useStyletron } from '../../../Themes';
+import { MIcon } from '../../../Components/Icon';
 
 export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...props }: any) => {
 	const isSelected = props['aria-selected'] || props.className.indexOf('tree-node--selected') >= 0;
@@ -16,12 +13,7 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		opacity: props.disabled ? 0.5 : 1,
-		...paddingSize(
-			$theme.treeview.treeviewItemPaddingV,
-			$theme.treeview.treeviewItemPaddingH,
-			$theme.treeview.treeviewItemPaddingV,
-			$theme.treeview.treeviewItemPaddingH,
-		),
+		padding: '6px',
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		cursor: 'pointer',
 		color: '#333',
@@ -130,7 +122,10 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 			color="#5E7C8F"
 			className={
 				'mr-s ' + onClick &&
-				css({ ':hover': { background: '#ffffff' }, marginRight: 'var(--epods--space-inset-s)' })
+				css({
+					':hover': { background: '#ffffff' },
+					marginRight: 'var(--epods--space-inset-s)',
+				})
 			}
 			{...clickProps}
 		></MIcon>
@@ -141,7 +136,10 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 			color="#5E7C8F"
 			className={
 				'mr-s ' + onClick &&
-				css({ ':hover': { background: '#ffffff' }, marginRight: 'var(--epods--space-inset-s)' })
+				css({
+					':hover': { background: '#ffffff' },
+					marginRight: 'var(--epods--space-inset-s)',
+				})
 			}
 			{...clickProps}
 		></MIcon>

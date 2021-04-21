@@ -9,18 +9,22 @@ export const composeHandlers = (...handlers: any) => (event: any) => {
 	}
 };
 
-export const difference = (a: any, b: any) => {
+export const difference = (a: Set<[]>, b: Set<[]>) => {
 	const s = new Set();
-	for (const v of a) {
+	a.forEach(v => {
 		if (!b.has(v)) {
 			s.add(v);
 		}
-	}
+	});
 	return s;
 };
 
-export const symmetricDifference = (a: any, b: any) => {
-	return new Set([...(difference(a, b) as any), ...(difference(b, a) as any)]);
+export const symmetricDifference = (a: Set<[]>, b: Set<[]>) => {
+	//const dAB: Set<[]> = difference(a, b) as Set<[]>
+	//return new Set([...difference(a, b), ...difference(b, a)]);
+	//console.log('symmetricDifference', a, b, difference(a, b), difference(b, a));
+	return new Set([...difference(a, b), ...difference(b, a)]);
+	//return new Set([...dAB, ...new Set([]), ...Array.from(difference(b, a))]);
 };
 
 export const usePrevious = (x: any) => {
@@ -98,7 +102,8 @@ export const getNextAccessible = (data: any, id: any, expandedIds: any) => {
 	if (isBranchNode(data, nodeId) && expandedIds.has(nodeId)) {
 		return data[nodeId].children[0];
 	}
-	while (true) {
+	const keepLooping = true;
+	while (keepLooping === true) {
 		const next = getSibling(data, nodeId, 1);
 		if (next != null) {
 			return next;
@@ -116,7 +121,8 @@ export const propagateSelectChange = (data: any, ids: any, selectedIds: any, dis
 	const changes = { every: new Set(), some: new Set(), none: new Set() };
 	for (const id of ids) {
 		let currentId = id;
-		while (true) {
+		const keepLooping = true;
+		while (true === keepLooping) {
 			const parent = getParent(data, currentId);
 			if (parent === 0 || disabledIds.has(parent)) break;
 			const enabledChildren = data[parent].children.filter((x: any) => !disabledIds.has(x));
@@ -138,8 +144,8 @@ export const propagateSelectChange = (data: any, ids: any, selectedIds: any, dis
 };
 
 export const getAccessibleRange = ({ data, expandedIds, from, to }: any) => {
-	let range = [];
-	let max_loop = Object.keys(data).length;
+	const range = []; //let
+	const max_loop = Object.keys(data).length; //let
 	let count = 0;
 	let currentId = from;
 	range.push(from);
