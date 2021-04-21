@@ -1,0 +1,77 @@
+import { ReactNode } from 'react';
+
+// Dummy and Smart shared props
+export interface ISharedOwnProps {
+	/**
+	 * Defines the icon as ReactNode
+	 */
+	icon?: ReactNode;
+	/**
+	 * Defines the menu className
+	 */
+	iconClass?: string;
+	/**
+	 * Defines the brand name as string
+	 */
+	appName?: string;
+	/**
+	 * Defines the menu as ReactNode
+	 */
+	hasDrawerMenu?: ReactNode;
+	/**
+	 * Defines the menu as ReactNode
+	 */
+	onClickDrawerMenu?: (event: MouseEvent) => void;
+	/**
+	 * Defines the menu as ReactNode
+	 */
+	menuClass?: string;
+	/**
+	 * Defines the left side of the (e.g. navigation)
+	 */
+	leftSide?: ReactNode;
+	/**
+	 * Defines the right side of the (e.g. search, action bar, alerts, user profile)
+	 */
+	rightSide?: ReactNode;
+	/**
+	 * Children of the component
+	 */
+	children?: ReactNode;
+}
+
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+// export type ISmartProps = ISmartOwnProps;
+
+// Props to pass and be only used by smart component
+export type ISmartCustomProps = ISharedOwnProps;
+
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers;
+
+// interface IDummyOwnProps = {}
+
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
+export interface IHandlers {
+	// onChangeHandler: SelectProps['onChange'];
+}

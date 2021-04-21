@@ -66,3 +66,4 @@ export { Tab } from './Tab-motion';
 export { Tabs } from './Tabs-motion';
 export { Tag } from './Tag';
 export { TreeView } from './Treeview';
+export { Header } from './Header';
