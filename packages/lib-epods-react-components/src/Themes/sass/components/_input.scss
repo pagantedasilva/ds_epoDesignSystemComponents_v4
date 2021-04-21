@@ -20,7 +20,7 @@
 	--epods--padding-left-input: 0.8rem;
 	--epods--padding-color-height-input: 1.4rem;
 
-	@media screen and (min-width: $epo-laptop-xl2-min) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		/***/
 		/* Input */
 		/* ------------------------- */
@@ -32,7 +32,7 @@
 		--epods--padding-color-height-input: 1.4rem;
 	}
 
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+	@media screen and (min-width: $smartphone-xs$epo-desktop-2017-xxl) {
 		/***/
 		/* Input */
 		/* ------------------------- */
