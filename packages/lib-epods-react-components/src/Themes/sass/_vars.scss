@@ -139,6 +139,27 @@
 	--epods--space-inset-base-m: 1.4rem;
 	--epods--space-inset-base-l: 2.8rem;
 	--epods--space-inset-base-xl: 5.6rem;
+
+	/***/
+	/* Spacing - Stack */
+	/* ------------------------- */
+	--epods--space-stack-xxs: 0 0 --epods--space-inset-base-xxs 0;
+	--epods--space-stack-xs: 0 0 --epods--space-inset-base-xs 0;
+	--epods--space-stack-s: 0 0 --epods--space-inset-base-s 0;
+	--epods--space-stack-m: 0 0 --epods--space-inset-base-m 0;
+	--epods--space-stack-l: 0 0 --epods--space-inset-base-l 0;
+	--epods--space-stack-xl: 0 0 --epods--space-inset-base-xl 0;
+
+	/***/
+	/* Spacing - Inline */
+	/* ------------------------- */
+	--epods--space-inline-xxs: 0 --epods--space-inset-base-xxs 0 0;
+	--epods--space-inline-xs: 0 --epods--space-inset-base-xs 0 0;
+	--epods--space-inline-s: 0 --epods--space-inset-base-s 0 0;
+	--epods--space-inline-m: 0 --epods--space-inset-base-m 0 0;
+	--epods--space-inline-l: 0 --epods--space-inset-base-l 0 0;
+	--epods--space-inline-xl: 0 --epods--space-inset-base-xl 0 0;
+
 	/***/
 	/* Icon sizes */
 	/* TODO: review this old definition */
@@ -153,18 +174,6 @@
 	--epods--icon-medium: 2.4rem;
 	--epods--icon-large: 3.6rem;
 	--epods--icon-x-large: 4.8rem;
-	/***/
-	/* Responsive break points*/
-	/* -------------------------*/
-	--epods--smartphone-xs: 375px;
-	--epods--smartphone-plus-xm: 414px;
-	--epods--tablet-portrait-md: 768px;
-	--epods--tablet-landscape-lg: 1024px;
-	--epods--epo-laptop-small-xl: 1440px;
-	--epods--epo-laptop-xl2: 1600px;
-	--epods--epo-desktop-2017-xxl: 2560px;
-	--epods--ultrawide-4k-xxxl: 3840px;
-	--epods--super-ultrawide-5k-xxxl2: 5120px;
 
 	/***/
 	/* Image resposive Cards*/
@@ -172,7 +181,7 @@
 	--epods--card-img-size: 170px;
 
 	// XL and up variables
-	@media screen and (min-width: var(--epods--epo-laptop-small-xl)) {
+	@media screen and (min-width: $epo-laptop-small-xl) {
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */
@@ -182,14 +191,33 @@
 		--epods--space-inset-base-m: 1.6rem;
 		--epods--space-inset-base-l: 3.2rem;
 		--epods--space-inset-base-xl: 6.4rem;
+
+		/***/
+		/* Spacing - Stack */
+		/* ------------------------- */
+		--epods--space-stack-xxs: 0 0 --epods--space-inset-base-xxs 0;
+		--epods--space-stack-xs: 0 0 --epods--space-inset-base-xs 0;
+		--epods--space-stack-s: 0 0 --epods--space-inset-base-s 0;
+		--epods--space-stack-m: 0 0 --epods--space-inset-base-m 0;
+		--epods--space-stack-l: 0 0 --epods--space-inset-base-l 0;
+		--epods--space-stack-xl: 0 0 --epods--space-inset-base-xl 0;
+		/***/
+		/* Spacing - Inline */
+		/* ------------------------- */
+		--epods--space-inline-xxs: 0 --epods--space-inset-base-xxs 0 0;
+		--epods--space-inline-xs: 0 --epods--space-inset-base-xs 0 0;
+		--epods--space-inline-s: 0 --epods--space-inset-base-s 0 0;
+		--epods--space-inline-m: 0 --epods--space-inset-base-m 0 0;
+		--epods--space-inline-l: 0 --epods--space-inset-base-l 0 0;
+		--epods--space-inline-xl: 0 --epods--space-inset-base-xl 0 0;
 	}
 
 	// XXL and up variables
-	@media screen and (min-width: var(--epods--epo-desktop-2017-xxl)) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		/***/
 		/* Font size Typography */
 		/* ------------------------- */
-		--epods--font-size-base-p: 1.8rem;
+		--epods--font-size-base-p: 5rem;
 		--epods--font-size-base-h1: 3.2rem;
 		--epods--font-size-base-h2: 2.8rem;
 		--epods--font-size-base-h3: 2.4rem;
