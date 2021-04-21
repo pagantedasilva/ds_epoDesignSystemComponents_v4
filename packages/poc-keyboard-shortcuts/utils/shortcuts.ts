@@ -5,12 +5,15 @@ export const ALL_SHORTCUTS: KeyboardShortcutDefinition[] = [
   {
     id: 'TOGGLE_SHORTCUTS_DIALOG',
     name: 'Keyboard shortcuts manager (Show/Hide)',
-    initialKeys: 'control+h'
+    initialKeys: 'ctrl+h',
+    triggersInInputs: true,
+    triggersInTextareas: true,
+    isDesactivatable: false,
   },
   {
     id: 'TOGGLE_SHORTCUTS_SPOTLIGHT',
     name: 'Shortcuts spotlight (Show/Hide)',
-    initialKeys: 'control+.'
+    initialKeys: 'ctrl+.'
   },
   {
     id: 'ALERT_USER',
@@ -20,17 +23,17 @@ export const ALL_SHORTCUTS: KeyboardShortcutDefinition[] = [
   {
     id: 'TOGGLE_CLICK_TO_SHOW',
     name: 'Open/Close panels',
-    initialKeys: 'control+k',
+    initialKeys: 'ctrl+k',
     group: 'Panels'
   },
   {
     id: 'FOO',
     name: 'Send message',
-    initialKeys: 'control+j'
+    initialKeys: 'ctrl+j'
   },
   {
     id: 'GO_TO_SUBMIT_BUTTON',
     name: 'Go to submit button',
-    initialKeys: 'control+g'
+    initialKeys: 'ctrl+g'
   }
 ]

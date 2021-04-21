@@ -12,7 +12,7 @@ export interface UseFullTextSearchOptions<T extends object> {
   items: T[];
   key: keyof T;
 }
-export interface UseFullTextSearchReturnValue {
+export interface UseFullTextSearchReturnValue<T> {
   inputProps: {
     value: string;
     onKeyUp: React.KeyboardEventHandler<HTMLInputElement>;
@@ -24,7 +24,7 @@ export interface UseFullTextSearchReturnValue {
 
 export function useFullTextSearch<T extends object>({
   items, key,
-} : UseFullTextSearchOptions<T>): UseFullTextSearchReturnValue {
+} : UseFullTextSearchOptions<T>): UseFullTextSearchReturnValue<T> {
   
   const [query, setQuery] = React.useState('');
   

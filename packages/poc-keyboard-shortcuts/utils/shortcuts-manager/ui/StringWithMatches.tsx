@@ -1,5 +1,6 @@
 import React from 'react';
 
+// @ts-ignore
 export const StringWithMatches: React.FC<{
   text: string;
   matches: Array<[number, number]>;
@@ -24,7 +25,8 @@ export const StringWithMatches: React.FC<{
         }
 
         if (index > 0) {
-          const [_, prevEnd] = matches[index - 1];
+          // @ts-ignore
+          const [_prevStart, prevEnd] = matches[index - 1];
           if (start - prevEnd > 0) {
             BeforeItems = BeforeItems.concat([
               <>{text.slice(prevEnd + 1, start)}</>

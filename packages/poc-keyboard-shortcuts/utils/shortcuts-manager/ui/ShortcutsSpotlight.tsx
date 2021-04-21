@@ -3,13 +3,10 @@ import Downshift from 'downshift'
 import Fuse from 'fuse.js'
 import { useKeyboardManagerState } from '../../hotkeys-provider';
 import { useKeyboardShortcut } from "../hooks/useKeyboardShortcut";
-import { useFullTextSearch } from '../hooks/useFullTextSearch';
-import { KeyboardShortcutDefinition } from '../redux/types';
 import { StringWithMatches } from './StringWithMatches';
 
 export const ShortcutsSpotlight: React.FC = () => {
-  const { state, dispatch } = useKeyboardManagerState();
-  const { conflicts } = state;
+  const { state } = useKeyboardManagerState();
   const [isOpened, setIsOpened] = React.useState(false);
   
   const toggle = () => setIsOpened(isOpened => !isOpened);
@@ -18,12 +15,6 @@ export const ShortcutsSpotlight: React.FC = () => {
     handler: toggle
   });
   const shortcuts = Object.values(state.shortcuts);
-  const { results, inputProps } = useFullTextSearch<KeyboardShortcutDefinition>({
-    items: Object.values(state.shortcuts),
-    key: 'name',
-
-  });
-
   const fuse = new Fuse(shortcuts, {
     includeMatches: true,
     shouldSort: false,
@@ -34,9 +25,6 @@ export const ShortcutsSpotlight: React.FC = () => {
     threshold: 0.3,
   })
 
-  function itemToString(item: any) {
-    return JSON.stringify(item);
-  }
   const ref = React.useRef<HTMLInputElement | null>(null);
   const [clearedLast, setClearedLast] = React.useState(true);
   React.useEffect(() => {
@@ -91,11 +79,8 @@ export const ShortcutsSpotlight: React.FC = () => {
           {({
             getLabelProps,
             getInputProps,
-            getToggleButtonProps,
-            getMenuProps,
             getItemProps,
             isOpen,
-            clearSelection,
             selectedItem,
             inputValue,
             highlightedIndex,

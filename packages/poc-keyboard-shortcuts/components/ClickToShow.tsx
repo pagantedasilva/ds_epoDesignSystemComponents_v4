@@ -1,6 +1,5 @@
 import React from "react";
 import { useKeyboardShortcut } from "../utils/shortcuts-manager/hooks/useKeyboardShortcut";
-import { useHotkeys } from 'react-hotkeys-hook';
 
 let LAST_ID = 0;
 const generateId = () => `${LAST_ID++}`;

@@ -1,43 +1,13 @@
 import React from 'react';
-import { ClickToShow } from '../components/ClickToShow';
-import { useKeyboardManagerState } from '../utils/hotkeys-provider';
+// import { ClickToShow } from '../components/ClickToShow';
+// import { useKeyboardManagerState } from '../utils/hotkeys-provider';
 import { useKeyboardShortcut } from "../utils/shortcuts-manager/hooks/useKeyboardShortcut";
 import { LinkText } from '../components/LinkText';
+import { Shortcut } from '../utils/shortcuts-manager/ui/Shortcut';
 
-function Shortcut({ children, className = '' }: React.ComponentProps<'span'>) {
-  return (
-    <code className={[
-      'font-mono font-bold',
-      'bg-gray-200 text-gray-700 ring-2 ring-gray-400',
-      'py-1 px-2 mx-2 rounded-md',
-      className
-    ].join(' ')}>
-      {children}
-    </code>
-  )
-}
-
-function getParents(el, parentSelector) {
-  if (!el) {
-    return null;
-  }
-  if (parentSelector === undefined) {
-      parentSelector = document;
-  }
-  var parents = [];
-  var p = el.parentNode;
-  while (p !== parentSelector) {
-      var o = p;
-      parents.push(o);
-      p = o.parentNode;
-  }
-  parents.push(parentSelector);
-  return parents;
-}
 
 const IndexPage = () => {
-  const { dispatch } = useKeyboardManagerState();
-  
+
   const {
     keys,
     trigger,
@@ -45,39 +15,37 @@ const IndexPage = () => {
     id: 'TOGGLE_SHORTCUTS_DIALOG'
   });
   
-  const { keys: alertKeys } = useKeyboardShortcut({
-    id: 'ALERT_USER',
-    handler: () => alert('Hi user'),
-    enableOnInput: false,
-    enableOnTextare: false, 
-  });
+  // const { keys: alertKeys } = useKeyboardShortcut({
+  //   id: 'ALERT_USER',
+  //   handler: () => alert('Hi user')
+  // });
 
-  useKeyboardShortcut({
-    id: 'GO_TO_SUBMIT_BUTTON',
-    handler: () => {
-      console.log('should go to submit form');
-      const focusedElement = document.activeElement;
-      console.log({ focusedElement });
+  // useKeyboardShortcut({
+  //   id: 'GO_TO_SUBMIT_BUTTON',
+  //   handler: () => {
+  //     console.log('should go to submit form');
+  //     const focusedElement = document.activeElement;
+  //     console.log({ focusedElement });
 
 
 
-      if (!focusedElement) {
-        return;
-      }
+  //     if (!focusedElement) {
+  //       return;
+  //     }
 
-      const parentForm = focusedElement.closest('.test');
-      console.log({ parentForm });
+  //     const parentForm = focusedElement.closest('.test');
+  //     console.log({ parentForm });
 
-      const submitEl = parentForm?.querySelector(`button[type='submit']`);
-      // find currently in-focus form and focus its submit button.
+  //     const submitEl = parentForm?.querySelector(`button[type='submit']`);
+  //     // find currently in-focus form and focus its submit button.
 
-      console.log({ submitEl });
+  //     console.log({ submitEl });
 
-      if (submitEl) {
-        submitEl.focus();
-      }
-    }
-  })
+  //     if (submitEl) {
+  //       submitEl.focus();
+  //     }
+  //   }
+  // })
 
   return (
     <main className='h-full w-full max-w-3xl mx-auto flex flex-col space-y-24 items-center justify-center'>
@@ -101,7 +69,7 @@ const IndexPage = () => {
   3. By default, all global shortuts are disabled within input/textarea. Change POC to reflect that and allow enabling
   a specific global shortcut in these conditions.
   2. Encourage teams to use "untaken" shortcuts (shift, control --> CTROL+ALT).
-*/}
+
   <div className="test">
     <div className="test">
       <form>
@@ -124,6 +92,7 @@ const IndexPage = () => {
     </div>
     <button>asdasd</button>
   </div>
+  */}
 
     
       

@@ -16,10 +16,6 @@ const KEY_NAMES: Record<string, { win?: string; mac?: string; }> = {
     win: '→',
     mac: '→',
   },
-  'alt': {
-    win: 'alt',
-    mac: '⌥',
-  },
   'capslock': {
     win: '⇪',
     mac: '⇪',

@@ -49,14 +49,23 @@ export function useKeyboardShortcut({
       () => handler(),
       {
         enabled: shortcutState.isActive,
-        enableOnTags: ['INPUT', 'TEXTAREA']
+        // @ts-ignore
+        enableOnTags: shortcutState.triggersInInputs || shortcutState.triggersInTextareas
+          ? (
+            []
+              // @ts-ignore
+              .concat(shortcutState.triggersInInputs ? ['INPUT'] : [])
+              // @ts-ignore
+              .concat(shortcutState.triggersInTextareas ? ['TEXTAREA'] : [])
+            ) as string[]
+          : undefined
       },
       [...deps, shortcutState.isActive]
     );
   }
 
 
-  const noop = () => alert('noop');
+  const noop = () => {};
   return {
     keys: shortcutState.keys,
     isActive: shortcutState.isActive,

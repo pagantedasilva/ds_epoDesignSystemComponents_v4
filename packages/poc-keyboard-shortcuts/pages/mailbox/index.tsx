@@ -1,13 +1,13 @@
-import { useRouter } from 'next/router'
+// import { useRouter } from 'next/router'
 import { Header } from '../../components/Header';
 
-type Params = {
-  mailId?: string;
-};
+// type Params = {
+//   mailId?: string;
+// };
 
 const Mailbox = () => {
-  const router = useRouter()
-  const { mailId } = router.query as Params;
+  // const router = useRouter()
+  // const { mailId } = router.query as Params;
 
   return (
     <div className="w-screen h-screen flex flex-col overflow-hiddenn">

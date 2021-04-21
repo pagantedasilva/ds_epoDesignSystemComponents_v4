@@ -1,10 +1,10 @@
-import { useState, useCallback } from "react";
-import { useShortcut } from "../utils/shortcuts";
+import { useState } from "react";
+// import { useShortcut } from "../utils/shortcuts";
 
 export function Header () {
   const [openedFlyout, setOpenedFlyout] = useState<number | null>(null);
 
-  function openOrCloseFlyoutAtIndex(index) {
+  function openOrCloseFlyoutAtIndex(index: number) {
     if (openedFlyout === index) {
       setOpenedFlyout(null)
     } else {
@@ -12,19 +12,19 @@ export function Header () {
     }
   }
 
-  useShortcut({
-    name: 'Open/close solution flyuot',
-    handler: useCallback(() => openOrCloseFlyoutAtIndex(1), []),
-    sequence: '1+Control',
-    action: 'keyup'
-  })
+  // useShortcut({
+  //   name: 'Open/close solution flyuot',
+  //   handler: useCallback(() => openOrCloseFlyoutAtIndex(1), []),
+  //   sequence: '1+Control',
+  //   action: 'keyup'
+  // })
 
-  useShortcut({
-    name: 'Open/close more flyuot',
-    handler: useCallback(() => openOrCloseFlyoutAtIndex(1), []),
-    sequence: '2+Control',
-    action: 'keyup'
-  })
+  // useShortcut({
+  //   name: 'Open/close more flyuot',
+  //   handler: useCallback(() => openOrCloseFlyoutAtIndex(1), []),
+  //   sequence: '2+Control',
+  //   action: 'keyup'
+  // })
 
   return (
     <div className="relative bg-white">
