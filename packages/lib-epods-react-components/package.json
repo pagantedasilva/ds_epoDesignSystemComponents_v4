@@ -1,5 +1,5 @@
 {
-  "name": "@epo/epods-react-components-ansera",
+  "name": "@epo/epods-react-components",
   "version": "1.99.111",
   "private": false,
   "main": "lib/index.js",
