@@ -179,7 +179,9 @@
 	/* Image resposive Cards*/
 	/* -------------------------*/
 	--epods--card-img-size: 170px;
-
+	body {
+		background: pink;
+	}
 	// XL and up variables
 	@media screen and (min-width: $epo-laptop-small-xl) {
 		/***/
