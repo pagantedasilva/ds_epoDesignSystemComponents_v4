@@ -1,7 +1,7 @@
+import 'primereact/resources/themes/saga-blue/theme.css';
+import 'primereact/resources/primereact.min.css';
+import 'primeicons/primeicons.css';
 import './sass/main.scss';
-// import 'primereact/resources/primereact.css';
-// import 'primereact/resources/themes/saga-blue/theme.css';
-//import 'primeicons/primeicons.css';
 
 import { ColorPalette as _ColorPalette } from './base/colorPalette';
 export const ColorPalette = _ColorPalette;
