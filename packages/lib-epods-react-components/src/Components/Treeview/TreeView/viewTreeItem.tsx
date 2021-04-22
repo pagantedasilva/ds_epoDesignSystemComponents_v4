@@ -5,6 +5,7 @@ export { TreeView };
 export { flattenTree };
 import { ColorPalette, styled, Theme, useStyletron } from '../../../Themes';
 import { MIcon } from '../../../Components/Icon';
+import { paddingSize } from '../../../Utilities/utils/Theming';
 
 export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...props }: any) => {
 	const isSelected = props['aria-selected'] || props.className.indexOf('tree-node--selected') >= 0;
@@ -13,7 +14,13 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		opacity: props.disabled ? 0.5 : 1,
-		padding: '6px',
+		//padding: '6px',
+		...paddingSize(
+			$theme.treeview.treeviewItemPaddingV,
+			$theme.treeview.treeviewItemPaddingH,
+			$theme.treeview.treeviewItemPaddingV,
+			$theme.treeview.treeviewItemPaddingH,
+		),
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		cursor: 'pointer',
 		color: '#333',
