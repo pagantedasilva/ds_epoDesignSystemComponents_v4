@@ -1,24 +1,20 @@
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
-import { SideBarProps } from './'
-
-
+import { SideBarProps } from './';
 
 export type SidebarItemProps = {
 	hasTooltip?: boolean;
 	isCollapsible?: boolean;
 	icon?: string;
-	iconOnly?: boolean;
-	isActive?: boolean;
+	icononly?: string;
+	isactive?: string;
 };
-
 
 export type SidebarGroupProps = React.ComponentProps<'nav'> & {
-	'aria-label': string,
-	children: React.ReactElement<SidebarItemProps>[] | React.ReactElement<SidebarItemProps>
+	'aria-label': string;
+	children: React.ReactElement<SidebarItemProps>[] | React.ReactElement<SidebarItemProps>;
 };
-
 
 /**
  * ---------------------------------
@@ -28,7 +24,6 @@ export type SidebarGroupProps = React.ComponentProps<'nav'> & {
 interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
 	bottomGroup?: React.ReactElement<SidebarGroupProps>;
-	children?: React.ReactElement<SidebarGroupProps>[] | React.ReactElement<SidebarGroupProps>
 	defaultIsCollapsed?: boolean;
 }
 
@@ -73,5 +68,5 @@ interface IDummyOwnProps {
  * ---------------------------------
  */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+	onIsCollapsedChange?: (isCollansed: boolean) => void;
 }

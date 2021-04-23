@@ -43,7 +43,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	hasTooltip = true,
 	isCollapsible = true,
 	icon,
-	isActive,
+	isactive,
 	children,
 	...rest
 }) => {
@@ -62,9 +62,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 		<Component
 			// ref={ref}
 			icon={icon}
-			isActive={isActive}
-			iconOnly={isCollapsible ? isCollapsed : false}
-			{...(isActive ? { 'aria-current': 'location' } : {})}
+			isactive={isactive}
+			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
+			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
 			// // TODO: we should be using a tooltip, but meanwhile, this
 			// // provides some help for mouse users.
 			{...props} // {...(isCollapsed ? { title: children } : {})}
@@ -120,7 +120,13 @@ function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
 	}, inputs);
 }
 
-export const CustomSidebar: React.FC<IDummyProps> = ({ defaultIsCollapsed = true, bottomGroup, children, ...rest }) => {
+export const CustomSidebar: React.FC<IDummyProps> = ({
+	defaultIsCollapsed = true,
+	bottomGroup,
+	children,
+	onIsCollapsedChange,
+	...rest
+}) => {
 	const [css] = useStyletron();
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
 	const collapseButton = React.useRef<any>();
@@ -134,7 +140,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({ defaultIsCollapsed = true
 			// @ts-ignore
 			Array.from(collapseButton.current.childNodes)[0]?.focus();
 		}
-		console.log('isCollapsed changed');
+		// console.log('isCollapsed changed');
+		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);
 
 	return (
@@ -147,7 +154,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({ defaultIsCollapsed = true
 						<SidebarItem
 							as="button"
 							icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
-							iconOnly={isCollapsed}
+							icononly={isCollapsed?.toString()}
 							onClick={() => {
 								setIsCollapsed(!isCollapsed);
 								// debugger;

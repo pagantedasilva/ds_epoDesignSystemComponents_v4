@@ -17,7 +17,7 @@ export const View = (props: EpoType) => {
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
 	const [colorIconLeft, setColorIconLeft] = React.useState<React.Key>(colorIconDefault);
 	const [colorIconRight, setColorIconRight] = React.useState<React.Key>(colorIconDefault);
-	const { orientation = 'horizontal', fill = 'default', initTab, reverse, ...rest } = props;
+	const { orientation = 'horizontal', fill = 'default', initTab, reverse, activateOnFocus = false, ...rest } = props;
 	const IconRight = IconContainerF(props, 'right');
 	const IconLeft = IconContainerF(props, 'left');
 	const [css] = useStyletron();
@@ -73,6 +73,7 @@ export const View = (props: EpoType) => {
 				onChange={({ activeKey }) => setActiveKey(activeKey)}
 				orientation={orientation}
 				fill={fill}
+				activateOnFocus={activateOnFocus}
 				{...rest}
 				overrides={overrides(props, reverse, orientation)}
 			>

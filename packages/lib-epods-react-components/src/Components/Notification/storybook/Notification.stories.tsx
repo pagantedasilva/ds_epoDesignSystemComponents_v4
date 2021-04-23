@@ -1,7 +1,7 @@
 import React from 'react';
 
 import MemoNotification, { DocNotification as Notification, IPropTypes } from './NotificationDoc';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
@@ -54,9 +54,11 @@ export const Success = ({
 export const Warning = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',
 	externalLink = { text: 'External action', action: () => alert('click') },
-	link = { text: 'Link action', url: 'javascript:void(0)' },
+	link = { text: 'Link action', url: '#' },
 	...args
-}: IPropTypes) => <Notification {...args} theme="warning" text={text} externalLink={externalLink} link={link} />;
+}: IPropTypes) => {
+	return <Notification theme="warning" text={text} externalLink={externalLink} link={link} />;
+};
 
 export const Error = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',

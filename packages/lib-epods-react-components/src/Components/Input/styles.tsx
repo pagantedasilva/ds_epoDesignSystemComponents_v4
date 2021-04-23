@@ -11,9 +11,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 		':hover': {
 			borderColor: $theme.input.inputHoverBorder,
 		},
-		height: _props.size == "large" ? "42px" :
-			_props.size == "compact" ? "26px" 
-			: $theme.input.inputHeight,
+		height: _props.size == 'large' ? '42px' : _props.size == 'compact' ? '26px' : $theme.input.inputHeight,
 		alignItems: 'center',
 		backgroundColor: $theme.colors.white,
 	};
@@ -79,13 +77,19 @@ const InputDisabledStyles = ($theme: any) => {
 	};
 };
 
-export const InputEpoCustoms = ($theme: any, $isFocused: boolean, $error: boolean, $positive: boolean, props: IDummyProps) => {
+export const InputEpoCustoms = (
+	$theme: any,
+	$isFocused: boolean,
+	$error: boolean,
+	$positive: boolean,
+	props: IDummyProps,
+) => {
 	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
-	const readonlyCtrl = props.readonly && !props.disabled ? InputReadonlyStyles($theme) : {};
-	const disabledCtrl = props.disabled && !props.readonly ? InputDisabledStyles($theme) : {};
-	const readOnlyColorType = props.readonly && props.disabled ? { background: $theme.colors.blueGrey50 } : {};
+	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
+	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
+	const readOnlyColorType = props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
 
 	return {
 		...focusCtrl,
@@ -104,7 +108,7 @@ export const ForceRemoveBorders = {
 };
 
 export const InputDisabledStyle = ($theme: any, props: IDummyProps) => {
-	if (props.disabled && !props.readonly) {
+	if (props.disabled && !props.readOnly) {
 		return {
 			opacity: 0.5,
 		};

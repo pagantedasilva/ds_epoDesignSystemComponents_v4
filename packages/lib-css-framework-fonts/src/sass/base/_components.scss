@@ -1,0 +1,8 @@
+/**
+* Tabs
+*/
+[data-epo='epo-tabs'] [role='tablist'] button:focus {
+	outline: none !important;
+	box-shadow: 0 0 0 2px var(--epods--color-focus) inset;
+	border-radius: 4px;
+}

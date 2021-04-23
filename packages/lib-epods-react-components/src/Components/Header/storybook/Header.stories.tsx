@@ -6,10 +6,8 @@ import { DocInput as Input } from "../../Input/storybook/InputDoc";
 import { DocLink as Link } from "../../Link/storybook/LinkDoc";
 import { MIcon } from '../../Icon';
 import { DocDrawer as Drawer } from "../../Drawer/storybook/DrawerDoc";
-import { DrawerSubtitle, DrawerTitle } from "../../Drawer";
+import { DrawerTitle } from "../../Drawer";
 import { Sidebar, SidebarGroup, SidebarItem } from "../../Sidebar";
-import { DocButtonGroup as ButtonGroup } from '../../Button-group';
-import { Button } from '../../Button';
 
 export default {
     title: 'Navigation/Header',
@@ -107,7 +105,6 @@ export const BasicHeader = ({...args}: IPropTypes) => {
     const [displaySidebar, setDisplaySidebar] = useState(false);
 
     return <Header
-      data-xyz="xyz"
       id="header-basic"
       icon={icon}
       iconClass="icon"

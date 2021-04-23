@@ -1,7 +1,7 @@
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
-export const TextareaBaseStyle = ($theme: any, _props: IDummyProps , _isFocused: boolean) => {
+export const TextareaBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
@@ -20,11 +20,17 @@ export const TextareaBaseFontStyle = ($theme: any) => {
 	};
 };
 
-export const TextareaEpoCustoms = ($theme: any, $isFocused: boolean, $error: boolean, $positive: boolean, props: IDummyProps ) => {
+export const TextareaEpoCustoms = (
+	$theme: any,
+	$isFocused: boolean,
+	$error: boolean,
+	$positive: boolean,
+	props: IDummyProps,
+) => {
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
-	const readonlyCtrl = props.readonly ? TextareaReadonlyStyles($theme) : {};
+	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
 
@@ -47,7 +53,7 @@ export const TextareaDisabledInputStyles = ($theme: any, $disabled: boolean) => 
 	};
 };
 
-export const TextareaInputResizable = (props: IDummyProps ) => {
+export const TextareaInputResizable = (props: IDummyProps) => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
@@ -62,10 +68,12 @@ export const TextareaInputResizable = (props: IDummyProps ) => {
 
 export const TextareaSpacing = ($theme: any) => {
 	return {
-		...paddingSize($theme.textarea.paddingTop, 
-			$theme.textarea.paddingRight, 
-			$theme.textarea.paddingBottom, 
-			$theme.textarea.paddingLeft),
+		...paddingSize(
+			$theme.textarea.paddingTop,
+			$theme.textarea.paddingRight,
+			$theme.textarea.paddingBottom,
+			$theme.textarea.paddingLeft,
+		),
 	};
 };
 

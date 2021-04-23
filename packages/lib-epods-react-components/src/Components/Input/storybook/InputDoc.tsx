@@ -18,7 +18,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Renders component in readonly state
 	 */
-	readonly?: boolean;
+	readOnly?: boolean;
 	/**
 	 * Defines the size of the component
 	 */

@@ -15,7 +15,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Renders component in readonly state
 	 */
-	readonly?: boolean;
+	readOnly?: boolean;
 }
 
 // External libraries props shared between smart and dummy

@@ -23,7 +23,7 @@ export interface ISharedOwnProps {
 	 */
 	hasDrawerMenu?: ReactNode;
 	/**
-	 * Defines the menu as ReactNode
+	 * Defines the onClick event for menu
 	 */
 	onClickDrawerMenu?: (event: MouseEvent) => void;
 	/**

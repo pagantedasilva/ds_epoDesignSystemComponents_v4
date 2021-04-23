@@ -5,6 +5,53 @@ import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
+const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) => {
+	const onKeyPress = (e: any) => {
+		const enterOrSpace =
+			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+		if (enterOrSpace) {
+			e.preventDefault();
+			onClick(e);
+		}
+	};
+	return (
+		<div
+			style={notificationCloseStyle}
+			ref={ref}
+			role="button"
+			tabIndex={0}
+			onClick={onClick}
+			onKeyPress={onKeyPress}
+			aria-label="Close icon"
+		>
+			<Delete color="var(--epods--color-grey-950)" />
+		</div>
+	);
+});
+
+/* const CloseComponent = ({ onClick, ...rest }: any) => {
+	const onKeyPress = (e: any) => {
+		const enterOrSpace =
+			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+		if (enterOrSpace) {
+			e.preventDefault();
+			onClick(e);
+		}
+	};
+	return (
+		<div
+			style={notificationCloseStyle}
+			role="button"
+			tabIndex={0}
+			onClick={onClick}
+			onKeyPress={onKeyPress}
+			aria-label="Close icon"
+		>
+			<Delete color="var(--epods--color-grey-950)" />
+		</div>
+	);
+}; */
+
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const kindNotification = props.theme;
@@ -25,28 +72,7 @@ export const overrides = (props: ISmartProps) => {
 			},
 		},
 		CloseIcon: {
-			component: ({ onClick }: any) => {
-				const onKeyPress = (e: any) => {
-					const enterOrSpace =
-						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-					if (enterOrSpace) {
-						e.preventDefault();
-						onClick(e);
-					}
-				};
-				return (
-					<div
-						style={notificationCloseStyle}
-						role="button"
-						tabIndex={0}
-						onClick={onClick}
-						onKeyPress={onKeyPress}
-						aria-label="Close icon"
-					>
-						<Delete color="var(--epods--color-grey-950)" />
-					</div>
-				);
-			},
+			component: CloseComponent,
 		},
 	};
 };

@@ -2,6 +2,7 @@ import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/Sh
 import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
 
 export const overrides = (props: any, dataProps: any, dataAria: any) => {
+	const { ...rest } = props;
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
@@ -50,7 +51,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 					$disabled,
 					$checked,
 					$isIndeterminate,
-					props,
+					rest,
 				);
 			},
 		},

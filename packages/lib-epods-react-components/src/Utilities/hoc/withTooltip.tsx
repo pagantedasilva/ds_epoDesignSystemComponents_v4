@@ -1,17 +1,10 @@
 import * as React from 'react';
-import { StandardEngine, Provider as StyletronProvider } from 'styletron-react';
-import { Client as Styletron } from 'styletron-engine-atomic';
-//import { EpoTooltip, ITooltip } from '../Tooltip';
-// import { Icon } from '../../Components/Icon';
-//import { tooltipBaseStyle, tooltipArrow } from '../Tooltip/styles';
-import { StatefulTooltip } from 'baseui/tooltip';
 import { withPermissionsProps } from '.';
-import { ThemeProvider } from 'baseui';
-import { Theme } from '../../Themes';
+import { StatefulTooltip, TooltipProps } from '../../Components/Tooltip';
 
 interface IInjectedProps {}
-/* 
-export const addTooltip = (tooltipProps: ITooltip = {}) => <TOriginalProps extends {}>(
+
+export const addTooltip = (tooltipProps: TooltipProps = {}) => <TOriginalProps extends {}>(
 	Component:
 		| React.ComponentClass<TOriginalProps & IInjectedProps>
 		| React.StatelessComponent<TOriginalProps & IInjectedProps>,
@@ -24,9 +17,9 @@ export const addTooltip = (tooltipProps: ITooltip = {}) => <TOriginalProps exten
 
 		render(): JSX.Element {
 			return tooltipProps.content ? (
-				<EpoTooltip {...tooltipProps}>
+				<StatefulTooltip {...tooltipProps}>
 					<Component {...this.props} {...this.state} />
-				</EpoTooltip>
+				</StatefulTooltip>
 			) : (
 				<Component {...this.props} {...this.state} />
 			);
@@ -38,51 +31,36 @@ export const addTooltip = (tooltipProps: ITooltip = {}) => <TOriginalProps exten
 
 // eslint-disable-next-line @typescript-eslint/class-name-casing, @typescript-eslint/interface-name-prefix
 export interface withTooltipProps {
-	tooltip?: ITooltip;
+	tooltip?: TooltipProps;
+	RootRef?: any;
 }
 
 export const withTooltip = (WrapperComponent: any) => {
 	return class WithAuth<P> extends React.Component<P & withTooltipProps & withPermissionsProps> {
 		render() {
-			const { tooltip, ...rest } = this.props;
+			const { tooltip, ...rest } = this.props; // , anchorProps
 
 			const pos = tooltip?.position ? tooltip.position : 'auto';
-
-			const tooltipContent = () => {
-				return (
-					<span>
-						{tooltip?.iconBefore && <Icon icon={tooltip.iconBefore} />}
-						{tooltip?.content}
-						{tooltip?.iconAfter && <Icon icon={tooltip.iconAfter} />}
-					</span>
-				);
-			};
 
 			if (tooltip?.content) {
 				return (
 					<StatefulTooltip
 						showArrow
 						placement={pos}
-						content={tooltipContent}
+						content={tooltip?.content}
 						accessibilityType={'tooltip'}
 						returnFocus
 						overrides={{
-							Inner: {
-								style: tooltipBaseStyle,
-							},
 							Body: {
 								style: {
 									zIndex: 9,
 								},
 							},
-							Arrow: {
-								style: tooltipArrow,
-							},
 						}}
 					>
-						<span>
-							<WrapperComponent {...rest} />
-						</span>
+						{/* <span {...anchorProps}> */}
+						<WrapperComponent {...rest} ref={rest.RootRef} />
+						{/* </span> */}
 					</StatefulTooltip>
 				);
 			}
@@ -91,4 +69,3 @@ export const withTooltip = (WrapperComponent: any) => {
 		}
 	};
 };
- */

@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
 import { TreeView } from '../TreeView';
@@ -13,7 +13,7 @@ import { styled, useStyletron } from '../../../Themes';
 import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
 
 export default {
-	title: 'Overlays/TreeView2',
+	title: 'Overlays/TreeView',
 	component: TreeView,
 	argTypes: {
 		...getStorybookBaseTableConfig,

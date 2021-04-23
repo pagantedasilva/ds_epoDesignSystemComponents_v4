@@ -1,17 +1,9 @@
 import React from 'react';
 import { View } from './view';
-import { IDummyProps } from './types';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { ISmartProps } from './types';
 
-/**
- * EpoType
- */
-type EpoType = IDummyProps & withPermissionsProps;
+export type AccordionProps = ISmartProps;
 
-/**
- * Accodion
- */
-
-export const Accordion = (props: EpoType) => {
+export const Accordion = (props: ISmartProps) => {
 	return <View {...props} />;
 };

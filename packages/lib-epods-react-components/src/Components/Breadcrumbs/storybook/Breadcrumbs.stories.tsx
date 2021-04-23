@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { DocBreadcrumbs as Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { Link } from '../../Link';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Theme, useStyletron } from '../../../Themes';
@@ -21,8 +21,6 @@ export default {
 		...getStorybookBaseTableConfig,
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
-		'aria-attr': { table: { disable: true } },
-		ariaLabel: { table: { disable: true } },
 	},
 	parameters: {
 		actions: {
@@ -70,13 +68,13 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 };
 
 const values: IItems[] = [
-	{ home: true, url: 'javascript:void(0)' },
-	{ label: 'Link 1', url: 'javascript:void(0)' },
-	{ label: 'Link 2', url: 'javascript:void(0)' },
-	{ icon: 'search', label: 'Link 3', url: 'javascript:void(0)' },
-	{ label: 'Link 4', url: 'javascript:void(0)' },
-	{ label: 'Link 5', url: 'javascript:void(0)' },
-	{ label: 'Link 6', url: 'javascript:void(0)' },
+	{ home: true, href: '#parent' },
+	{ label: 'Link 1', href: '#parent' },
+	{ label: 'Link 2', href: '#parent' },
+	{ icon: 'search', label: 'Link 3', href: '#parent' },
+	{ label: 'Link 4', href: '#parent' },
+	{ label: 'Link 5', href: '#parent' },
+	{ label: 'Link 6', href: '#parent' },
 ];
 
 export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {

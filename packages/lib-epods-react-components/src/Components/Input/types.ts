@@ -15,7 +15,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Renders component in readonly state
 	 */
-	readonly?: boolean;
+	readOnly?: boolean;
 	/**
 	 * Sets the className property
 	 */
@@ -32,7 +32,7 @@ type ISharedExternalProps = InputProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'ref'>; //ISharedExternalProps
+	Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'ref'>, 'error'>, 'positive'>; //ISharedExternalProps
 
 /**
  * ---------------------------------

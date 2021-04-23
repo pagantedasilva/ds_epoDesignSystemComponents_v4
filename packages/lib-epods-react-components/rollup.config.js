@@ -23,19 +23,19 @@ export default {
 			dir: 'lib_A',
 			format: 'umd',
 			name: 'Example',
-		},
+		},*/
 		{
 			dir: distFolder,
 			format: 'cjs',
 			name: 'Example',
 			sourcemap: true,
-		}, */
-		{
+		},
+		/* {
 			dir: distFolder,
 			format: 'es',
 			name: 'Example',
 			sourcemap: true,
-		},
+		}, */
 	],
 	//external: externals,
 	external: external(),

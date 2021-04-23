@@ -22,7 +22,7 @@ export const View = (props: EpoType) => {
 				<CheckboxDescription
 					data-epo="epo-checkbox"
 					disabled={props.disabled ? 'disabled' : undefined}
-					labelPlacement={props.labelPlacement}
+					labelplacement={props.labelPlacement}
 				>
 					{props.description}
 				</CheckboxDescription>

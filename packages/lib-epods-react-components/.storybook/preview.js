@@ -2,14 +2,14 @@ import { document } from 'global';
 import React, { Fragment, useEffect } from 'react';
 import { Global, ThemeProvider, themes, createReset, convert, styled, useTheme } from '@storybook/theming';
 // import { withCssResources } from '@storybook/addon-cssresources';
-import { DocsPage } from '@storybook/addon-docs/blocks';
+//import { DocsPage } from '@storybook/addon-docs/blocks';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
-import '@epo/css-framework-alpha/lib/index.min.css';
-import '@epo/css-framework-fonts-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
+import '@epo/css-framework-fonts/lib/index.min.css';
 if (process.env.NODE_ENV === 'development') {
 	addHeadWarning('development', 'Under development');
 }
@@ -46,7 +46,8 @@ export const parameters = {
 	},
 	docs: {
 		theme: themes.light,
-		page: () => <DocsPage subtitleSlot={({ kind }) => `Subtitle: ${kind}`} />,
+		// TODO it is giving error to RUI
+		///page: () => <DocsPage subtitleSlot={({ kind }) => `Subtitle: ${kind}`} />,
 	},
 	backgrounds: {
 		values: [

@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { DocCard as Card, IPropTypes } from './CardDoc';
 
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { CardFooter } from '../view';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
-import { MIcon } from "../../Icon";
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Information/Card',
@@ -50,11 +50,10 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '1px solid #f2f2f2',
 			}}
 		>
-			<Card header={header} {...args} icon="home">
+			<Card header={header} {...args} icon="home" headerBackground={'#f2f2f2'} headerEllipsis>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
-							key={index}
 							style={{
 								lineHeight: 'var(--epods--line-height-link)',
 								fontSize: 'var(--epods--font-size-link)',
@@ -131,24 +130,40 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 				border: '1px solid #f2f2f2',
 			}}
 		>
-			<Card expanded header={CustomCardTitle} icon={<div style={{ width: '24px', height: '24px', background: 'red', marginRight: '16px' }}></div>}>
-				{arr.map((_, index) => (
-					<Checkbox
-						key={index}
-						{...args}
-						aria-label="Checkbox label"
-						data-attr="custom attr"
-						className="test-class mb-xs"
-						id={`test-id-${index}`}
-						name={`test-name-${index}`}
-						checked={value[index]}
-						onChange={(e: any) => {
-							const newArr = [...value.slice(0, index), e.target.checked, ...value.slice(index + 1)];
-							setValue(newArr);
+			<Card
+				expanded
+				header={CustomCardTitle}
+				icon={
+					<div
+						style={{
+							width: '24px',
+							height: '24px',
+							background: '#999',
+							border: '1px solid #222',
+							borderRadius: '50%',
+							marginRight: '16px',
 						}}
-					>
-						Checkbox
-					</Checkbox>
+					></div>
+				}
+			>
+				{arr.map((_, index) => (
+					<p key={index}>
+						<Checkbox
+							{...args}
+							aria-label="Checkbox label"
+							data-attr="custom attr"
+							className="test-class mb-xs"
+							id={`test-id-${index}`}
+							name={`test-name-${index}`}
+							checked={value[index]}
+							onChange={(e: any) => {
+								const newArr = [...value.slice(0, index), e.target.checked, ...value.slice(index + 1)];
+								setValue(newArr);
+							}}
+						>
+							Checkbox
+						</Checkbox>
+					</p>
 				))}
 			</Card>
 		</div>
@@ -190,16 +205,20 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 	);
 };
 
-const CustomHeader = <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', paddingTop: 22, paddingBottom: 22 }}>
+const CustomHeader = (
+	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
 		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size={48} />
-		<div style={{paddingLeft: 32, paddingRight: 8}}>
-			<h2 style={{fontWeight: 600, fontSize: '24px', lineHeight: '30px'}}>Training & Development</h2>
-			<p style={{margin: 0, fontWeight: 600, fontSize: '14px', lineHeight: '18px'}}>Upskill yourself with our e-learnings</p>
+		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
+			<h2 style={{ fontWeight: 600, fontSize: '24px', lineHeight: '30px' }}>Training & Development</h2>
+			<p style={{ margin: 0, fontWeight: 600, fontSize: '14px', lineHeight: '18px' }}>
+				Upskill yourself with our e-learnings
+			</p>
 		</div>
-		<Badge className="ml-s" theme="red">
+		<Badge className="ml-l" theme="red">
 			1
 		</Badge>
 	</div>
+);
 
 export const CustomBackground = ({ ...args }: IPropTypes) => {
 	const no = 3;
@@ -252,9 +271,8 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 		>
 			<Card header={header} expanded hideSeparator>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
-							key={index}
 							style={{
 								lineHeight: 'var(--epods--line-height-link)',
 								fontSize: 'var(--epods--font-size-link)',

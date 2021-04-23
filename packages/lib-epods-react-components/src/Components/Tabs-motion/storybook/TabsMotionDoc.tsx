@@ -55,6 +55,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Sets a background for the tabs
 	 */
 	headerColor?: boolean;
+	/**
+	 * Sets the tab active onFocus
+	 */
+	activateOnFocus?: boolean;
 }
 
 export const DocTabs: FC<IPropTypes> = props => {

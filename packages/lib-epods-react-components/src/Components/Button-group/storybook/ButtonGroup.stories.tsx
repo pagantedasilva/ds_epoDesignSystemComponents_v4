@@ -6,6 +6,7 @@ import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -186,6 +187,27 @@ export const Disabled = (args: IPropTypes) => {
 	);
 };
 
+export const Tooltips = (args: IPropTypes) => {
+	const [selected, setSelected] = React.useState<any>([4]);
+
+	const onClickHandle = (_event, index) => {
+		clickControl(args, selected, index, setSelected);
+	};
+	return (
+		<ButtonGroup theme="toggle">
+			<StatefulTooltip content={'AAA'}>
+				<span>
+					<Button iconBefore="library_books" shape="first" />
+				</span>
+			</StatefulTooltip>
+			<StatefulTooltip content={'AAA'}>
+				<span>
+					<Button iconBefore="collections" shape="last" />
+				</span>
+			</StatefulTooltip>
+		</ButtonGroup>
+	);
+};
 export const Size = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import { DocInput as Input, IPropTypes } from './InputDoc';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
@@ -12,7 +12,7 @@ export default {
 	argTypes: {
 		clearable: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
-		readonly: { table: { category: 'Theme and layout' } },
+		readOnly: { table: { category: 'Theme and layout' } },
 		size: { table: { category: 'Theme and layout' } },
 		iconBefore: { table: { category: 'Theme and layout' } },
 		iconAfter: { table: { category: 'Theme and layout' } },
@@ -107,8 +107,8 @@ export const Base = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Readonly'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readonly />
+				<FormControl label={'ReadOnly'}>
+					<Input placeholder="Placeholder" aria-label="Real label" readOnly />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
@@ -138,8 +138,8 @@ export const Icons = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Readonly'} caption={() => 'With icon'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readonly iconBefore="search" />
+				<FormControl label={'ReadOnly'} caption={() => 'With icon'}>
+					<Input placeholder="Placeholder" aria-label="Real label" readOnly iconBefore="search" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
@@ -169,11 +169,11 @@ export const Number = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Readonly'} caption={() => 'Input number'}>
+				<FormControl label={'ReadOnly'} caption={() => 'Input number'}>
 					<Input
 						placeholder="Placeholder"
 						aria-label="Real label"
-						readonly
+						readOnly
 						type="number"
 						inputMode="numeric"
 					/>
@@ -206,8 +206,8 @@ export const Password = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Readonly'} caption={() => 'Input password'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readonly type="password" />
+				<FormControl label={'ReadOnly'} caption={() => 'Input password'}>
+					<Input placeholder="Placeholder" aria-label="Real label" readOnly type="password" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
@@ -237,8 +237,8 @@ export const Color = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Readonly'} caption={() => 'Input color'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readonly type="color" />
+				<FormControl label={'ReadOnly'} caption={() => 'Input color'}>
+					<Input placeholder="Placeholder" aria-label="Real label" readOnly type="color" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
@@ -271,6 +271,30 @@ export const Demo = (args: IPropTypes) => {
 				<b>Value: </b> {value}
 			</p>
 			<Button onClick={() => setValue('Value changed!')}>Change value from external event</Button>
+		</div>
+	);
+};
+
+export const CaptionOptions = (args: IPropTypes) => {
+	return (
+		<div className="d-flex flex-wrap">
+			<div className="w-24-24 pr-m">
+				<FormControl
+					label={'Default'}
+					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
+				>
+					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24" />
+				</FormControl>
+			</div>
+			<div className="w-12-24 pr-m">
+				<FormControl
+					label={'Disabled'}
+					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
+					caption-props={{ className: 'd-inline ml-m' }}
+				>
+					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24 d-inline-block" />
+				</FormControl>
+			</div>
 		</div>
 	);
 };

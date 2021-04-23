@@ -9,6 +9,7 @@ import { ISmartProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: ISmartProps) => {
+	const { collapse, showTrailingSeparator, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		ListItem: {
@@ -27,7 +28,7 @@ export const overrides = (props: ISmartProps) => {
 				return { ...breadcrumbsBaseStyle($theme) };
 			},
 			props: {
-				...props,
+				...rest,
 				...getBaseCustomProps(props),
 				'data-epo': 'epo-breadcrumbs',
 			},
