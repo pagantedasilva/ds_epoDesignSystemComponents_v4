@@ -3,6 +3,10 @@ import { ReactNode } from 'react';
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
+	 * Defines id of the header component
+	 */
+	id?: string;
+	/**
 	 * Defines the icon as ReactNode
 	 */
 	icon?: ReactNode;

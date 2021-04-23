@@ -8,14 +8,14 @@ import { MIcon } from '../../Icon';
 import { DocDrawer as Drawer } from "../../Drawer/storybook/DrawerDoc";
 import { DrawerSubtitle, DrawerTitle } from "../../Drawer";
 import { Sidebar, SidebarGroup, SidebarItem } from "../../Sidebar";
-import { Button } from "../../Button";
+import { DocButtonGroup as ButtonGroup } from '../../Button-group';
+import { Button } from '../../Button';
 
 export default {
     title: 'Navigation/Header',
     component: Header,
     argTypes: {
         ...getStorybookBaseTableConfig,
-        onClick: { table: { category: 'Events' }, action: 'clicked' },
     },
     parameters: {
         actions: {
@@ -33,7 +33,7 @@ export default {
     },
 };
 
-const icon = <img src="https://picsum.photos/96/65" />
+const icon = <img src="https://picsum.photos/96/60" />
 
 const MenuSection = <div style={{display: 'flex'}}>
     <div style={{paddingRight: 10}}>
@@ -52,6 +52,31 @@ const MenuSection = <div style={{display: 'flex'}}>
         </Link>
     </div>
 </div>
+
+// export const ButtonsGroup = () => {
+//     const [selected, setSelected] = React.useState<any>([4]);
+//     const myRef = React.createRef<any>();
+//
+//     return (
+//       <ButtonGroup
+//         id="id-group"
+//         aria-label="asdf"
+//         root-ref={myRef}
+//         className="mr-xs"
+//         onClick={() => console.log('pressed click')}
+//         selected={selected}
+//       >
+//           <Button shape="first">Primary</Button>
+//           <Button iconBefore="edit">Primary</Button>
+//           <Button iconAfter="edit">Primary</Button>
+//           <Button iconBefore="edit"></Button>
+//           <Button>Primary</Button>
+//           <Button>Primary</Button>
+//           <Button disabled>Primary</Button>
+//           <Button shape="last">Primary</Button>
+//       </ButtonGroup>
+//     );
+// };
 
 const SearchSection = <div style={{display: 'flex', alignItems: 'center'}}>
     <Input
@@ -82,6 +107,8 @@ export const BasicHeader = ({...args}: IPropTypes) => {
     const [displaySidebar, setDisplaySidebar] = useState(false);
 
     return <Header
+      data-xyz="xyz"
+      id="header-basic"
       icon={icon}
       iconClass="icon"
       appName="This is a title"
@@ -111,14 +138,6 @@ export const OnlyDrawerMenuInHeader = ({...args}: IPropTypes) => {
       leftSide={MenuSection}
       rightSide={SearchSection}
       {...args}>
-        {/*{displaySidebar && <Sidebar>*/}
-        {/*    <SidebarGroup aria-label='Actions'>*/}
-        {/*        <SidebarItem icon='account_balance' href="#">Menu Item</SidebarItem>*/}
-        {/*        <SidebarItem icon='account_balance' href="#" isActive>Medium menu item</SidebarItem>*/}
-        {/*        <SidebarItem icon='account_balance' href="#">This is a long menu item</SidebarItem>*/}
-        {/*        <SidebarItem icon='account_balance' href="#">This is a very very long menu item, This is a very very long menu item</SidebarItem>*/}
-        {/*    </SidebarGroup>*/}
-        {/*</Sidebar>}*/}
         <Drawer
           {...args}
           showBackdrop={false}
@@ -128,10 +147,24 @@ export const OnlyDrawerMenuInHeader = ({...args}: IPropTypes) => {
               setDisplaySidebar(displaySidebar => !displaySidebar);
           }}
         >
-            <DrawerTitle>Title</DrawerTitle>
-            <DrawerSubtitle>Subtitle</DrawerSubtitle>
-            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-            <Button>Got it</Button>
+            <DrawerTitle>Menu items</DrawerTitle>
+            <div style={{display: 'flex', flexDirection: 'column'}}>
+                <div style={{padding: 10}}>
+                    <Link href={'#'} iconBefore="home" >
+                        Go to Home 2
+                    </Link>
+                </div>
+                <div style={{padding: 10}}>
+                    <Link href={'#'} iconBefore="account_balance">
+                        Go to Orders
+                    </Link>
+                </div>
+                <div style={{padding: 10}}>
+                    <Link href={'#'} iconBefore="receipt">
+                        Go to Invoices
+                    </Link>
+                </div>
+            </div>
         </Drawer>
     </Header>
 }

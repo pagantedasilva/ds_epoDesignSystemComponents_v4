@@ -1,10 +1,12 @@
 import React, { ReactNode } from "react";
 
+import { TooltipDoc as Tooltip } from "../Tooltip/storybook/TooltipDoc";
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 
-
 import './styles.scss';
+import { getHTMLAttributes } from "../../Utilities/utils/Funtions/data-aria-attrs";
+import { getBaseCustomProps } from "../../Utilities/types/SharedProps";
 
 const IconApp = ({icon, iconClass}: {icon?: ReactNode, iconClass?: string}) => {
 	return <div className={iconClass}>{icon}</div>
@@ -25,13 +27,21 @@ const MenuDrawer = ({className, onClickDrawer}:{className: string | undefined, o
 		}
 	}
 
-	return <MIcon icon="apps" className={cssClass} onClick={(event: MouseEvent) => onClick(event)}/>
+	return <MIcon aria-label="Global menu" icon="apps" className={cssClass} onClick={(event: MouseEvent) => onClick(event)}/>
 }
 
 export const View = (props: IDummyProps) => {
 	const {icon, appName, hasDrawerMenu, menuClass, onClickDrawerMenu, leftSide, rightSide} = props;
+	const HTMLAttrs = getHTMLAttributes(props);
 
-	return <div>
+	const restProps = {
+		...HTMLAttrs.dataProps,
+		...HTMLAttrs.ariaProps,
+		...getBaseCustomProps(props),
+		id: props.id,
+	}
+
+	return <div data-epo="epo-header">
 		<div className="header">
 			<div className="left">
 				{icon && <IconApp {...props} />}

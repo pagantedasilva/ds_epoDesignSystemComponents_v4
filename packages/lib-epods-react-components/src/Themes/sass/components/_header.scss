@@ -1,0 +1,8 @@
+/* Header */
+[data-epo='epo-header'] {
+  --epods--header-container-height: 60px;
+
+  @media screen and (min-width: $epo-desktop-2017-xxl-min) {
+    --epods--header-container-height: 65px;
+  }
+}
