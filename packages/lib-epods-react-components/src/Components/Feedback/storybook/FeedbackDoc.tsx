@@ -1,8 +1,14 @@
-import { Feedback, KIND } from '../index';
-import React, { FC, ReactNode } from 'react';
+import { Feedback } from '../index';
+import React, { FC } from 'react';
 
 import { ISmartCustomProps } from '../types';
 
+export interface KIND {
+	info: 'info';
+	positive: 'positive';
+	warning: 'warning';
+	negative: 'negative';
+}
 export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * The number of milliseconds to wait before automatically dismissing a notification. This behavior is disabled when the value is set to 0.
@@ -11,9 +17,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Additional uncontroled elements to render.
 	 */
-	children?:
-	  | ((args: {dismiss: () => void}) => React.ReactNode)
-	  | React.ReactNode;
+	children?: ((args: { dismiss: () => void }) => React.ReactNode) | React.ReactNode;
 	/**
 	 * Shows the cross button at the top right corner.
 	 */
@@ -22,6 +26,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Different colors for different notifications.
 	 */
 	kind?: KIND[keyof KIND];
+	/**
+	 * Shows the title in a tooltip
+	 */
+	tooltip?: boolean;
 	/**
 	 * Triggered with onClose event.
 	 */
@@ -48,10 +56,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	key?: React.Key;
 }
 
-export const DocFeedback: FC<IPropTypes> = (props) => {
-    return (
-        <Feedback {...props}/>
-    )
-}
+export const DocFeedback: FC<IPropTypes> = props => {
+	return <Feedback {...props} />;
+};
 
 export default React.memo(Feedback);

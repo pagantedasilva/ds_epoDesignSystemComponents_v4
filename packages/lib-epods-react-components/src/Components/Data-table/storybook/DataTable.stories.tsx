@@ -132,6 +132,8 @@ export const Base = (args: IPropTypes) => {
 				filterPlaceholder={placeholder}
 				sortable
 				filterMatchMode="contains"
+				filterField="data.text"
+				sortField="data.text"
 			/>
 			<Column
 				field="tag"
@@ -141,6 +143,8 @@ export const Base = (args: IPropTypes) => {
 				filterPlaceholder={placeholder}
 				sortable
 				filterMatchMode="contains"
+				filterField="data.tag"
+				sortField="data.tag"
 			/>
 			<Column
 				field="description"
@@ -150,6 +154,8 @@ export const Base = (args: IPropTypes) => {
 				filterPlaceholder={placeholder}
 				sortable
 				filterMatchMode="contains"
+				filterField="data.description"
+				sortField="data.description"
 			/>
 			<Column
 				field="link"
@@ -159,6 +165,8 @@ export const Base = (args: IPropTypes) => {
 				filterPlaceholder={placeholder}
 				sortable
 				filterMatchMode="contains"
+				filterField="data.link"
+				sortField="data.link"
 			/>
 			<Column
 				field="badge"
@@ -168,6 +176,8 @@ export const Base = (args: IPropTypes) => {
 				filterPlaceholder={placeholder}
 				sortable
 				filterMatchMode="contains"
+				filterField="data.badge"
+				sortField="data.badge"
 			/>
 			<Column
 				field="button"
@@ -177,6 +187,8 @@ export const Base = (args: IPropTypes) => {
 				filterPlaceholder={placeholder}
 				sortable
 				filterMatchMode="contains"
+				filterField="data.button"
+				sortField="data.button"
 			/>
 		</DataTable>
 	);
