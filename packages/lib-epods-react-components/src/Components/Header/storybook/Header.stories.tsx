@@ -8,6 +8,7 @@ import { MIcon } from '../../Icon';
 import { DocDrawer as Drawer } from "../../Drawer/storybook/DrawerDoc";
 import { DrawerTitle } from "../../Drawer";
 import { Sidebar, SidebarGroup, SidebarItem } from "../../Sidebar";
+import { Button } from '../../Button';
 
 export default {
     title: 'Navigation/Header',
@@ -51,31 +52,6 @@ const MenuSection = <div style={{display: 'flex'}}>
     </div>
 </div>
 
-// export const ButtonsGroup = () => {
-//     const [selected, setSelected] = React.useState<any>([4]);
-//     const myRef = React.createRef<any>();
-//
-//     return (
-//       <ButtonGroup
-//         id="id-group"
-//         aria-label="asdf"
-//         root-ref={myRef}
-//         className="mr-xs"
-//         onClick={() => console.log('pressed click')}
-//         selected={selected}
-//       >
-//           <Button shape="first">Primary</Button>
-//           <Button iconBefore="edit">Primary</Button>
-//           <Button iconAfter="edit">Primary</Button>
-//           <Button iconBefore="edit"></Button>
-//           <Button>Primary</Button>
-//           <Button>Primary</Button>
-//           <Button disabled>Primary</Button>
-//           <Button shape="last">Primary</Button>
-//       </ButtonGroup>
-//     );
-// };
-
 const SearchSection = <div style={{display: 'flex', alignItems: 'center'}}>
     <Input
       placeholder="Placeholder"
@@ -85,20 +61,22 @@ const SearchSection = <div style={{display: 'flex', alignItems: 'center'}}>
       iconBefore="search"
       className="w-22-24"
     />
-    <div style={{paddingLeft: '4px', paddingRight: '2px'}}>
+    <button style={{border: 'none', backgroundColor: 'var(--epods--color-white)', paddingLeft: '8px'}}>
         <MIcon icon="create" size="24px" color='var(--epods--color-bluegrey-500)'/>
-    </div>
-    <div style={{paddingLeft: '4px', paddingRight: '2px'}}>
+    </button>
+    <button style={{border: 'none', backgroundColor: 'white', paddingLeft: '8px'}}>
         <MIcon icon="notifications" size="24px" color='var(--epods--color-bluegrey-500)'/>
-    </div>
-    <div>
-
-    </div>
-    <div style={{paddingLeft: '2px'}}>
-        <div style={
-            { borderRadius: '50%', fontSize: '10px', backgroundColor: 'var(--epods--color-bluegrey-500)', padding: '5px', color: 'var(--epods--color-grey-0)'}
-        }>AB</div>
-    </div>
+    </button>
+    <button style={{border: 'none', backgroundColor: 'white', paddingLeft: '8px'}}>
+        <div style={{
+            borderRadius: '50%',
+            fontSize: '10px',
+            backgroundColor: 'var(--epods--color-bluegrey-500)',
+            padding: '5px',
+            color: 'var(--epods--color-grey-0)',
+            lineHeight: '14px'
+        }}>AB</div>
+    </button>
 </div>
 
 export const BasicHeader = ({...args}: IPropTypes) => {
