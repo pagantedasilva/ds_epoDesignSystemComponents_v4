@@ -31,6 +31,10 @@ interface ISharedOwnProps {
 		action?: (e?: any) => void;
 	};
 	hiddenTitle?: any;
+	/**
+	 * Shows the feedback title into a tooltip
+	 */
+	tooltip?: boolean;
 }
 
 // External libraries props shared between smart and dummy
