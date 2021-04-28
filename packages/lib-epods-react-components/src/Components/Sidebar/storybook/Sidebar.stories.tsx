@@ -16,210 +16,10 @@ export default {
 };
 
 export const OnlyTopLinks = () => (
-	<Sidebar>
-		<SidebarGroup aria-label="Actions">
-			<SidebarItem icon="account_balance" href="#">
-				Menu Item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#" isactive="true">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-		</SidebarGroup>
-	</Sidebar>
-);
-
-export const OnlyBottomLinks = () => (
-	<Sidebar
-		bottomGroup={
-			<SidebarGroup aria-label="Actions">
-				<SidebarItem icon="account_balance" href="#">
-					Menu Item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					Medium menu item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					This is a long menu item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					This is a very very long menu item, This is a very very long menu item
-				</SidebarItem>
-			</SidebarGroup>
-		}
-	/>
-);
-
-export const TopAndBottomLinks = () => (
-	<Sidebar
-		bottomGroup={
-			<SidebarGroup aria-label="Actions">
-				<SidebarItem icon="account_balance" href="#">
-					Menu Item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					Medium menu item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					This is a long menu item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					This is a very very long menu item, This is a very very long menu item
-				</SidebarItem>
-			</SidebarGroup>
-		}
-	>
-		<SidebarGroup aria-label="Primary">
-			<SidebarItem icon="account_balance" href="#">
-				Menu Item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#" isactive="true">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-		</SidebarGroup>
-	</Sidebar>
-);
-
-export const MultipleTopAndBottomLinks = () => (
-	<Sidebar
-		bottomGroup={
-			<SidebarGroup aria-label="Actions">
-				<SidebarItem icon="account_balance" href="#">
-					Menu Item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					Medium menu item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					This is a long menu item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					This is a very very long menu item, This is a very very long menu item
-				</SidebarItem>
-			</SidebarGroup>
-		}
-	>
-		<SidebarGroup aria-label="Primary">
-			<SidebarItem icon="account_balance" href="#">
-				Menu Item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#" isactive="true">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-		</SidebarGroup>
-		<SidebarGroup aria-label="Secondary">
-			<SidebarItem icon="account_balance" href="#">
-				Menu Item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-
-			<SidebarItem icon="account_balance" href="#">
-				Menu Item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				Menu Item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-
-			<SidebarItem icon="account_balance" href="#">
-				Menu Item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				Menu Item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-		</SidebarGroup>
-	</Sidebar>
-);
-
-export const LinksAndButtons = () => (
-	<Sidebar>
-		<SidebarGroup aria-label="Primary">
-			<SidebarItem icon="account_balance" as="button">
-				Menu Item (a button)
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#" isactive="true">
-				Medium menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a long menu item
-			</SidebarItem>
-			<SidebarItem icon="account_balance" href="#">
-				This is a very very long menu item, This is a very very long menu item
-			</SidebarItem>
-		</SidebarGroup>
-	</Sidebar>
-);
-
-export const WithReactRouter = () => {
-	// This component simulates the React Router's <Link />
-	function FakeLink({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) {
-		return <span data-to={to} {...rest} />;
-	}
-
-	return (
+	<div style={{ height: '500px' }}>
 		<Sidebar>
-			<SidebarGroup aria-label="Primary">
-				<SidebarItem icon="account_balance" as={FakeLink} to="#">
+			<SidebarGroup aria-label="Actions">
+				<SidebarItem icon="account_balance" href="#">
 					Menu Item
 				</SidebarItem>
 				<SidebarItem icon="account_balance" href="#" isactive="true">
@@ -233,6 +33,218 @@ export const WithReactRouter = () => {
 				</SidebarItem>
 			</SidebarGroup>
 		</Sidebar>
+	</div>
+);
+
+export const OnlyBottomLinks = () => (
+	<div style={{ height: '500px' }}>
+		<Sidebar
+			bottomGroup={
+				<SidebarGroup aria-label="Actions">
+					<SidebarItem icon="account_balance" href="#">
+						Menu Item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						Medium menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a long menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a very very long menu item, This is a very very long menu item
+					</SidebarItem>
+				</SidebarGroup>
+			}
+		/>
+	</div>
+);
+
+export const TopAndBottomLinks = () => (
+	<div style={{ height: '500px' }}>
+		<Sidebar
+			bottomGroup={
+				<SidebarGroup aria-label="Actions">
+					<SidebarItem icon="account_balance" href="#">
+						Menu Item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						Medium menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a long menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a very very long menu item, This is a very very long menu item
+					</SidebarItem>
+				</SidebarGroup>
+			}
+		>
+			<SidebarGroup aria-label="Primary">
+				<SidebarItem icon="account_balance" href="#">
+					Menu Item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#" isactive="true">
+					Medium menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a very very long menu item, This is a very very long menu item
+				</SidebarItem>
+			</SidebarGroup>
+		</Sidebar>
+	</div>
+);
+
+export const MultipleTopAndBottomLinks = () => (
+	<div style={{ height: '500px' }}>
+		<Sidebar
+			bottomGroup={
+				<SidebarGroup aria-label="Actions">
+					<SidebarItem icon="account_balance" href="#">
+						Menu Item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						Medium menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a long menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a very very long menu item, This is a very very long menu item
+					</SidebarItem>
+				</SidebarGroup>
+			}
+		>
+			<SidebarGroup aria-label="Primary">
+				<SidebarItem icon="account_balance" href="#">
+					Menu Item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#" isactive="true">
+					Medium menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a very very long menu item, This is a very very long menu item
+				</SidebarItem>
+			</SidebarGroup>
+			<SidebarGroup aria-label="Secondary">
+				<SidebarItem icon="account_balance" href="#">
+					Menu Item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					Medium menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a very very long menu item, This is a very very long menu item
+				</SidebarItem>
+
+				<SidebarItem icon="account_balance" href="#">
+					Menu Item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					Medium menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a very very long menu item, This is a very very long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					Menu Item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					Medium menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a very very long menu item, This is a very very long menu item
+				</SidebarItem>
+
+				<SidebarItem icon="account_balance" href="#">
+					Menu Item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					Medium menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a very very long menu item, This is a very very long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					Menu Item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					Medium menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a very very long menu item, This is a very very long menu item
+				</SidebarItem>
+			</SidebarGroup>
+		</Sidebar>
+	</div>
+);
+
+export const LinksAndButtons = () => (
+	<div style={{ height: '500px' }}>
+		<Sidebar>
+			<SidebarGroup aria-label="Primary">
+				<SidebarItem icon="account_balance" as="button">
+					Menu Item (a button)
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#" isactive="true">
+					Medium menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a long menu item
+				</SidebarItem>
+				<SidebarItem icon="account_balance" href="#">
+					This is a very very long menu item, This is a very very long menu item
+				</SidebarItem>
+			</SidebarGroup>
+		</Sidebar>
+	</div>
+);
+
+export const WithReactRouter = () => {
+	// This component simulates the React Router's <Link />
+	function FakeLink({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) {
+		return <span data-to={to} {...rest} />;
+	}
+
+	return (
+		<div style={{ height: '500px' }}>
+			<Sidebar>
+				<SidebarGroup aria-label="Primary">
+					<SidebarItem icon="account_balance" as={FakeLink} to="#">
+						Menu Item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#" isactive="true">
+						Medium menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a long menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a very very long menu item, This is a very very long menu item
+					</SidebarItem>
+				</SidebarGroup>
+			</Sidebar>
+		</div>
 	);
 };
 
@@ -295,38 +307,40 @@ export const WithMenuItem = () => {
 		);
 	}
 	return (
-		<Sidebar>
-			<SidebarGroup aria-label="Primary">
-				<SidebarMenuItem
-					icon="account_balance"
-					// hasTooltip={false}
-					id="sidebar-item-1-item-trigger"
-					subItems={({ groupProps }) => (
-						<SidebarGroup {...groupProps} aria-label={'sub group'}>
-							<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
-								Sub item 1
-							</SidebarItem>
-							<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
-								Sub item 2
-							</SidebarItem>
-							<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
-								Sub item 3
-							</SidebarItem>
-						</SidebarGroup>
-					)}
-				>
-					Menu
-				</SidebarMenuItem>
-				<SidebarItem icon="account_balance" href="#" isactive="true">
-					Medium menu item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					This is a long menu item
-				</SidebarItem>
-				<SidebarItem icon="account_balance" href="#">
-					This is a very very long menu item, This is a very very long menu item
-				</SidebarItem>
-			</SidebarGroup>
-		</Sidebar>
+		<div style={{ height: '500px' }}>
+			<Sidebar>
+				<SidebarGroup aria-label="Primary">
+					<SidebarMenuItem
+						icon="account_balance"
+						// hasTooltip={false}
+						id="sidebar-item-1-item-trigger"
+						subItems={({ groupProps }) => (
+							<SidebarGroup {...groupProps} aria-label={'sub group'}>
+								<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
+									Sub item 1
+								</SidebarItem>
+								<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
+									Sub item 2
+								</SidebarItem>
+								<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
+									Sub item 3
+								</SidebarItem>
+							</SidebarGroup>
+						)}
+					>
+						Menu
+					</SidebarMenuItem>
+					<SidebarItem icon="account_balance" href="#" isactive="true">
+						Medium menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a long menu item
+					</SidebarItem>
+					<SidebarItem icon="account_balance" href="#">
+						This is a very very long menu item, This is a very very long menu item
+					</SidebarItem>
+				</SidebarGroup>
+			</Sidebar>
+		</div>
 	);
 };
