@@ -19,7 +19,7 @@ export function itemStyles({
 		borderBottom: 0,
 		textAlign: 'left',
 
-		width: icononly === 'true' ? undefined : '380px',
+		width: icononly === 'true' ? undefined : '100%',
 		minHeight: '54px',
 
 		paddingTop: $theme.sizing.scale600,
@@ -54,13 +54,14 @@ export function itemStyles({
 export const STYLES: Record<string, StyleObject> = {
 	CONTAINER: {
 		display: 'inline-flex',
-		borderLeft: `1px solid ${ColorPalette.grey300}`,
+		/* borderLeft: `1px solid ${ColorPalette.grey300}`,
 		borderRight: `1px solid ${ColorPalette.grey300}`,
 		borderBottom: `1px solid ${ColorPalette.grey300}`,
-		borderTop: `1px solid ${ColorPalette.grey300}`,
+		borderTop: `1px solid ${ColorPalette.grey300}`, */
 		height: '100%',
 		overflowY: 'hidden',
 		flexDirection: 'column',
+		maxWidth: '100%',
 	},
 	SCROLLABLE_CONTAINER: {
 		//background: 'red',

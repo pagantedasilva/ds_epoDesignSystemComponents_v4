@@ -16,7 +16,7 @@ export default {
 };
 
 export const OnlyTopLinks = () => (
-	<div style={{ height: '500px' }}>
+	<div style={{ height: '600px', width: '300px' }}>
 		<Sidebar>
 			<SidebarGroup aria-label="Actions">
 				<SidebarItem icon="account_balance" href="#">
@@ -37,7 +37,7 @@ export const OnlyTopLinks = () => (
 );
 
 export const OnlyBottomLinks = () => (
-	<div style={{ height: '500px' }}>
+	<div style={{ height: '600px', width: '300px' }}>
 		<Sidebar
 			bottomGroup={
 				<SidebarGroup aria-label="Actions">
@@ -60,7 +60,7 @@ export const OnlyBottomLinks = () => (
 );
 
 export const TopAndBottomLinks = () => (
-	<div style={{ height: '500px' }}>
+	<div style={{ height: '600px', width: '300px' }}>
 		<Sidebar
 			bottomGroup={
 				<SidebarGroup aria-label="Actions">
@@ -98,7 +98,7 @@ export const TopAndBottomLinks = () => (
 );
 
 export const MultipleTopAndBottomLinks = () => (
-	<div style={{ height: '500px' }}>
+	<div style={{ height: '600px', width: '300px' }}>
 		<Sidebar
 			bottomGroup={
 				<SidebarGroup aria-label="Actions">
@@ -200,7 +200,7 @@ export const MultipleTopAndBottomLinks = () => (
 );
 
 export const LinksAndButtons = () => (
-	<div style={{ height: '500px' }}>
+	<div style={{ height: '600px', width: '300px' }}>
 		<Sidebar>
 			<SidebarGroup aria-label="Primary">
 				<SidebarItem icon="account_balance" as="button">
@@ -227,7 +227,7 @@ export const WithReactRouter = () => {
 	}
 
 	return (
-		<div style={{ height: '500px' }}>
+		<div style={{ height: '600px', width: '300px' }}>
 			<Sidebar>
 				<SidebarGroup aria-label="Primary">
 					<SidebarItem icon="account_balance" as={FakeLink} to="#">
@@ -307,7 +307,7 @@ export const WithMenuItem = () => {
 		);
 	}
 	return (
-		<div style={{ height: '500px' }}>
+		<div style={{ height: '600px', width: '300px' }}>
 			<Sidebar>
 				<SidebarGroup aria-label="Primary">
 					<SidebarMenuItem
