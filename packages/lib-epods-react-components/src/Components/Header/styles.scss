@@ -3,7 +3,6 @@
     display: flex;
     justify-content: space-between;
     border-bottom: 1px solid var(--epods--color-bluegrey-100);
-    margin-top: 26px;
     height: var(--epods--header-container-height);
 
     .left {
@@ -35,6 +34,7 @@
     .icon {
       padding-right: 27px;
       overflow: hidden;
+      max-width: 155px;
 
       img {
         max-width: 100%;

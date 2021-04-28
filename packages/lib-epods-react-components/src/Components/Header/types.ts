@@ -39,6 +39,14 @@ export interface ISharedOwnProps {
 	 */
 	rightSide?: ReactNode;
 	/**
+	 * Defines the zIndex of the header (e.g. drawer use case)
+	 */
+	zIndex?: number;
+	/**
+	 * Defines the background color of the header
+	 */
+	backgroundColor?: string;
+	/**
 	 * Children of the component
 	 */
 	children?: ReactNode;

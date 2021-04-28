@@ -7,6 +7,7 @@ import { IDummyProps } from './types';
 import './styles.scss';
 import { getHTMLAttributes } from "../../Utilities/utils/Funtions/data-aria-attrs";
 import { getBaseCustomProps } from "../../Utilities/types/SharedProps";
+import { useStyletron } from "../../Themes";
 
 const IconApp = ({icon, iconClass}: {icon?: ReactNode, iconClass?: string}) => {
 	return <div className={iconClass}>{icon}</div>
@@ -31,8 +32,9 @@ const MenuDrawer = ({className, onClickDrawer}:{className: string | undefined, o
 }
 
 export const View = (props: IDummyProps) => {
-	const {icon, appName, hasDrawerMenu, menuClass, onClickDrawerMenu, leftSide, rightSide} = props;
+	const {icon, appName, hasDrawerMenu, menuClass, onClickDrawerMenu, leftSide, rightSide, zIndex, backgroundColor} = props;
 	const HTMLAttrs = getHTMLAttributes(props);
+	const [css]: any = useStyletron();
 
 	const restProps = {
 		...HTMLAttrs.dataProps,
@@ -41,7 +43,7 @@ export const View = (props: IDummyProps) => {
 		id: props.id,
 	}
 
-	return <div data-epo="epo-header">
+	return <div data-epo="epo-header" className={css({position: 'relative', zIndex, backgroundColor})}>
 		<div className="header">
 			<div className="left">
 				{icon && <IconApp {...props} />}

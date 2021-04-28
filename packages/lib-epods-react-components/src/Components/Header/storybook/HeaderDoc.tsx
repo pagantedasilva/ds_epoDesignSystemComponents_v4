@@ -35,6 +35,14 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Defines the right side of the (e.g. search, action bar, alerts, user profile)
 	 */
 	rightSide?: ReactNode;
+	/**
+	 * Defines the zIndex of the header (e.g. drawer use case)
+	 */
+	zIndex?: number;
+	/**
+	 * Defines the background color of the header
+	 */
+	backgroundColor?: string;
 }
 
 export const DocHeader: FC<IPropTypes> = props => {
