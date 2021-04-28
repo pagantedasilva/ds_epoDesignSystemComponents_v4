@@ -14,7 +14,17 @@ import {
 import { IDummyProps } from './types';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
-	const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
+	const {
+		clearOnEscape,
+		autoComplete,
+		autoFocus,
+		inputRef,
+		className,
+		error,
+		positive,
+		iconBefore,
+		...rest
+	} = noDataAriaProps;
 	delete rest['root-props'];
 	delete rest['input-props'];
 

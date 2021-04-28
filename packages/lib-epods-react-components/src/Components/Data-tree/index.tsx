@@ -1,9 +1,15 @@
-import { TreeTableProps } from 'primereact/treetable';
-import React, { useState, useEffect } from 'react';
-import { ISmartProps, ISmartState } from './types';
-import {View} from './view';
+import React, { forwardRef } from 'react';
+import { ISmartProps } from './types';
+import { View } from './view';
+import { Column } from '../Column';
+import { Row } from '../Row';
+import { ColumnGroup } from '../Column-group';
 
-export const DataTree = (props: ISmartProps) => {
-	const { ...rest } = props;
-	return <View ref={props.forwardedRef} {...rest} />;
+export { Column, Row, ColumnGroup };
+export type DataTreeProps = ISmartProps;
+export const _DataTree = (props: ISmartProps, ref: any) => {
+	const { forwardedRef, ...rest } = props;
+	return <View ref={ref} {...rest} />;
 };
+
+export const DataTree = forwardRef(_DataTree);

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { DocCard as Card, IPropTypes } from './CardDoc';
 
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
@@ -50,11 +50,10 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '1px solid #f2f2f2',
 			}}
 		>
-			<Card header={header} {...args} icon="home">
+			<Card header={header} {...args} icon="home" headerBackground={'#f2f2f2'} headerEllipsis>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
-							key={index}
 							style={{
 								lineHeight: 'var(--epods--line-height-link)',
 								fontSize: 'var(--epods--font-size-link)',
@@ -148,22 +147,23 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 				}
 			>
 				{arr.map((_, index) => (
-					<Checkbox
-						key={index}
-						{...args}
-						aria-label="Checkbox label"
-						data-attr="custom attr"
-						className="test-class mb-xs"
-						id={`test-id-${index}`}
-						name={`test-name-${index}`}
-						checked={value[index]}
-						onChange={(e: any) => {
-							const newArr = [...value.slice(0, index), e.target.checked, ...value.slice(index + 1)];
-							setValue(newArr);
-						}}
-					>
-						Checkbox
-					</Checkbox>
+					<p key={index}>
+						<Checkbox
+							{...args}
+							aria-label="Checkbox label"
+							data-attr="custom attr"
+							className="test-class mb-xs"
+							id={`test-id-${index}`}
+							name={`test-name-${index}`}
+							checked={value[index]}
+							onChange={(e: any) => {
+								const newArr = [...value.slice(0, index), e.target.checked, ...value.slice(index + 1)];
+								setValue(newArr);
+							}}
+						>
+							Checkbox
+						</Checkbox>
+					</p>
 				))}
 			</Card>
 		</div>
@@ -271,9 +271,8 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 		>
 			<Card header={header} expanded hideSeparator>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
-							key={index}
 							style={{
 								lineHeight: 'var(--epods--line-height-link)',
 								fontSize: 'var(--epods--font-size-link)',

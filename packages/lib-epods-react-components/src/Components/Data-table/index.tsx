@@ -1,14 +1,16 @@
-import React, { useState, useEffect } from 'react';
-import { ISmartProps, ISmartState } from './types';
+import React, { forwardRef, useState } from 'react';
+import { ISmartProps } from './types';
 import { Dropdown } from '../Dropdown';
 import { View } from './view';
-import { Column } from 'primereact/column'; //TODO: remove, already existing in ../Column
-import { ColumnGroup } from 'primereact/columngroup'; //TODO: remove, already existing in ../ColumnGroup
-import { Row } from 'primereact/row'; //TODO: remove, already existing in ../Row
+import { Column } from '../Column';
+import { Row } from '../Row';
+import { ColumnGroup } from '../Column-group';
+
 export { Column, Row, ColumnGroup };
 
-export const DataTable = (props: ISmartProps) => {
-	const { columns, hideColumns, ...rest } = props;
+export type DataTableProps = ISmartProps;
+export const _DataTable = (props: ISmartProps, ref: any) => {
+	const { columns, hideColumns, forwardedRef } = props;
 
 	const [selectedColumns, setSelectedColumns] = useState(columns);
 
@@ -21,10 +23,6 @@ export const DataTable = (props: ISmartProps) => {
 					return sCol.id === col.field;
 				}),
 			);
-
-		const lala = selectedColumns?.map((value: any) => {
-			return { id: value.field, label: value.header };
-		});
 
 		setSelectedColumns(orderedSelectedColumns);
 	};
@@ -61,11 +59,11 @@ export const DataTable = (props: ISmartProps) => {
 		});
 
 	return (
-		<View ref={props.forwardedRef} {...newProps}>
+		<View ref={ref} {...newProps}>
 			{props.children}
 			{columnComponents && columnComponents}
 		</View>
 	);
 };
 
-/***************** */
+export const DataTable = forwardRef(_DataTable);

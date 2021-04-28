@@ -4,7 +4,12 @@ import { ColorPalette } from '../../Themes/base/colorPalette';
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
+export function itemStyles({
+	icon,
+	isactive,
+	$theme,
+	icononly,
+}: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
 	return {
 		position: 'relative',
 		// Override button default styles
@@ -14,7 +19,7 @@ export function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItemProp
 		borderBottom: 0,
 		textAlign: 'left',
 
-		width: iconOnly ? undefined : '380px',
+		width: icononly === 'true' ? undefined : '380px',
 		minHeight: '54px',
 
 		paddingTop: $theme.sizing.scale600,
@@ -22,29 +27,28 @@ export function itemStyles({ icon, isActive, $theme, iconOnly }: SidebarItemProp
 		borderRightStyle: 'solid',
 		borderRightWidth: 2,
 
-		paddingRight: iconOnly ? $theme.sizing.scale1200 : $theme.sizing.scale700,
+		paddingRight: icononly === 'true' ? $theme.sizing.scale1200 : $theme.sizing.scale700,
 		paddingLeft: $theme.sizing.scale1200,
 
 		cursor: 'pointer',
 		display: 'flex',
 		alignItems: 'center',
-		backgroundColor: isActive ? ColorPalette.blue50 : 'transparent',
-		borderRightColor: isActive ? ColorPalette.blueA100 : 'transparent',
+		backgroundColor: isactive === 'true' ? ColorPalette.blue50 : 'transparent',
+		borderRightColor: isactive === 'true' ? ColorPalette.blueA100 : 'transparent',
 		fontSize: 18,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontWeight: 'normal',
-		lineHeight: 24/18,
-	
+		lineHeight: 24 / 18,
 
 		':hover': {
 			textDecoration: 'none',
-			backgroundColor: isActive ? ColorPalette.blue50 : ColorPalette.blueGrey50
+			backgroundColor: isactive === 'true' ? ColorPalette.blue50 : ColorPalette.blueGrey50,
 		},
 		':focus': {
 			...focusRingOutline,
-			outlineOffset: '-2px'
-		}
-	}
+			outlineOffset: '-2px',
+		},
+	};
 }
 
 export const STYLES: Record<string, StyleObject> = {
@@ -54,12 +58,12 @@ export const STYLES: Record<string, StyleObject> = {
 		borderRight: `1px solid ${ColorPalette.grey300}`,
 		borderBottom: `1px solid ${ColorPalette.grey300}`,
 		borderTop: `1px solid ${ColorPalette.grey300}`,
-		height: '100vh',
+		height: '100%',
 		overflowY: 'hidden',
 		flexDirection: 'column',
 	},
 	SCROLLABLE_CONTAINER: {
-		background: 'red',
+		//background: 'red',
 		display: 'flex',
 		flexDirection: 'column',
 		overflowY: 'auto',
@@ -77,7 +81,7 @@ export const STYLES: Record<string, StyleObject> = {
 		outline: `1px solid ${ColorPalette.grey300}`,
 	},
 	LAST_GROUP: {
-		marginTop: 'auto'
+		marginTop: 'auto',
 	},
 	ICON: {
 		width: Theme.sizing.scale650,
@@ -85,7 +89,7 @@ export const STYLES: Record<string, StyleObject> = {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
-		color: ColorPalette.blueGrey500
+		color: ColorPalette.blueGrey500,
 	},
 	ICON_WITH_TEXT: {
 		marginRight: Theme.sizing.scale300,
@@ -101,5 +105,5 @@ export const STYLES: Record<string, StyleObject> = {
 		// trick to make "fake" borders collapse
 		marginTop: '1px',
 		outline: `1px solid ${ColorPalette.grey300}`,
-	}
+	},
 };

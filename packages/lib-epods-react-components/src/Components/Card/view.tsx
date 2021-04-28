@@ -7,8 +7,9 @@ import { styled, useStyletron } from '../../Themes';
 import { overrides } from './overrides';
 
 export const View = (props: IDummyProps) => {
+	const { headerBackground, headerEllipsis, hideSeparator, expanded, ...rest } = props;
 	return (
-		<Card {...props} title={true} overrides={overrides(props)}>
+		<Card {...rest} title={true} overrides={overrides(props)}>
 			{props.children}
 		</Card>
 	);

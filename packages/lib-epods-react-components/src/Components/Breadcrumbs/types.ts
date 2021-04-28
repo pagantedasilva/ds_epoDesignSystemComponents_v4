@@ -8,7 +8,7 @@ export interface IItems {
 	icon?: string;
 	label?: string;
 	ellipsis?: boolean;
-	url?: string;
+	href?: string;
 	navLink?: any;
 }
 

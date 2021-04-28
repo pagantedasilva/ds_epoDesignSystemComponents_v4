@@ -1,20 +1,21 @@
-import React, { useState, useEffect, useRef } from 'react';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import React, { useState } from 'react';
+import '@epo/css-framework/lib/index.min.css';
 
 import { DocDataTree as DataTree, IPropTypes } from './DataTreeDoc';
 import { Column } from '../../Column';
 import { Input } from '../../Input';
 import { Button } from '../../Button';
-import { exampleData } from '../exampleData';
 import { Link } from '../../Link';
+import { Tag } from '../../Tag';
+import { Badge } from '../../Badge';
+import { data } from '../exampleData';
 
 export default {
 	title: 'Information/DataTree',
 	component: DataTree,
 };
 
-const DataTableExample = (args: IPropTypes) => {
-	//const [items, setItems] = useState([]);
+export const Base = (args: IPropTypes) => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
 
@@ -23,6 +24,8 @@ const DataTableExample = (args: IPropTypes) => {
 	};
 
 	const getHeader = globalFilterKey => {
+		console.log('selection', setSelectedNodeKeys1);
+
 		return (
 			<>
 				<div className="p-treetable-title p-treetable-divider">
@@ -62,8 +65,32 @@ const DataTableExample = (args: IPropTypes) => {
 	let header1 = getHeader('globalFilter1');
 	const placeholder = 'Placeholder';
 
+	const textBodyTemplate = value => {
+		return <p>{value.data.text}</p>;
+	};
+
+	const tagBodyTemplate = value => {
+		return <Tag closeable={false}>{value.data.tag}</Tag>;
+	};
+
+	const linkBodyTemplate = value => {
+		return <Link>{value.data.link}</Link>;
+	};
+	const descriptionBodyTemplate = value => {
+		return <p>{value.data.description}</p>;
+	};
+
+	const badgeBodyTemplate = value => {
+		return <Badge theme="grey">{value.data.badge}</Badge>;
+	};
+
+	const buttonBodyTemplate = value => {
+		return <Button theme="tertiary">{value.data.button}</Button>;
+	};
+
 	return (
 		<DataTree
+			value={data}
 			data-epo="epo-table"
 			selectionKeys={selectedNodeKeys1}
 			globalFilter={globalFilter1}
@@ -72,17 +99,69 @@ const DataTableExample = (args: IPropTypes) => {
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
 			{...args}
 		>
-			<Column field="title" header="Subtitle" expander filter filterPlaceholder={placeholder} sortable></Column>
-			<Column field="text" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-			<Column field="tag" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-			<Column field="description" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-			<Column field="link" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-			<Column field="badge" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
-			<Column field="button" header="Subtitle" filter filterPlaceholder={placeholder} sortable></Column>
+			<Column
+				field="title"
+				header="title"
+				expander
+				filterPlaceholder={placeholder}
+				filter
+				filterMatchMode="contains"
+				sortable
+			></Column>
+			<Column
+				field="text"
+				header="Subtitle"
+				body={textBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				sortable
+			></Column>
+			<Column
+				field="tag"
+				header="Subtitle"
+				body={tagBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				sortable
+			></Column>
+			<Column
+				field="description"
+				header="Subtitle"
+				body={descriptionBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				sortable
+			></Column>
+			<Column
+				field="link"
+				header="Subtitle"
+				body={linkBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				sortable
+			></Column>
+			<Column
+				filterMatchMode="contains"
+				field="badge"
+				header="Subtitle"
+				body={badgeBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				sortable
+			></Column>
+			<Column
+				filterMatchMode="contains"
+				field="button"
+				header="Subtitle"
+				body={buttonBodyTemplate}
+				filter
+				filterPlaceholder={placeholder}
+				sortable
+			></Column>
 		</DataTree>
 	);
-};
-
-export const Base = () => {
-	return <DataTableExample value={exampleData} />;
 };

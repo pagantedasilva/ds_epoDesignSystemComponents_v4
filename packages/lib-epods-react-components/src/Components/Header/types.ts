@@ -1,6 +1,6 @@
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
-import { IItem } from '../side-bar/types';
+import { IItem } from '../SidebarLegacy/types';
 
 export type ActionType = {
 	icon: string;

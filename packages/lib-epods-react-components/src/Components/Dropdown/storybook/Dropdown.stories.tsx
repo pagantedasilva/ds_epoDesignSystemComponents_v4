@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
 import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
@@ -190,6 +190,32 @@ export const PresetMultiTags = (args: IPropTypes) => {
 					name="epo-dropdown-97586"
 					preset={'multi-tags'}
 					placeholder="Placeholder..."
+					value={value}
+					onChange={params => setValue(params.value)}
+					options={[
+						{ label: 'AntiqueWhite', id: '#FAEBD7' },
+						{ label: 'Aqua', id: '#00FFFF' },
+						{ label: 'Aquamarine', id: '#7FFFD4' },
+						{ label: 'Azure', id: '#F0FFFF' },
+						{ label: 'Beige', id: '#F5F5DC' },
+					]}
+				/>
+			</FormControl>
+		</div>
+	);
+};
+export const MultiSearch = (args: IPropTypes) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	return (
+		<div style={{ width: '400px' }}>
+			<FormControl label="Dropdown multi-select with tags">
+				<Dropdown
+					id="epo-dropdown-97586"
+					name="epo-dropdown-97586"
+					multi
+					placeholder="Placeholder..."
+					creatable
+					type="search"
 					value={value}
 					onChange={params => setValue(params.value)}
 					options={[

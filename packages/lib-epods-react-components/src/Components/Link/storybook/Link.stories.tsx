@@ -2,7 +2,7 @@ import React from 'react';
 
 import { DocLink as Link, IPropTypes } from './LinkDoc';
 import { Link as SLink } from '../';
-import '@epo/css-framework-alpha/lib/index.min.css';
+import '@epo/css-framework/lib/index.min.css';
 import { ISmartProps } from '../types';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 

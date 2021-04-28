@@ -24,15 +24,32 @@ export const overrides = (props: IDummyProps) => {
 				...getFormCustomProps(props),
 			},
 		},
+		Label: {
+			props: {
+				$as: 'span',
+			},
+		},
+		ToggleInner: {
+			props: {
+				$as: 'span',
+			},
+		},
 		Toggle: {
-			style: ({ $theme, $error, $checked, $isFocused }: any) =>
-				ToggleCircleStyles({ $theme, $error, $checked, $isFocused }),
+			style: ({ $theme, $error, $checked, $isFocused }: any) => {
+				return ToggleCircleStyles({ $theme, $error, $checked, $isFocused });
+			},
+			props: {
+				$as: 'span',
+			},
 		},
 		ToggleTrack: {
 			style: ({ $theme, $checked, $isHovered, $error, $disabled }: any) => {
 				let toggleProps = {};
 				toggleProps = ToggleTrack($theme, $isHovered, $error, $checked, $disabled);
 				return { ...toggleProps, ...ToggleTrackBaseStyles };
+			},
+			props: {
+				$as: 'span',
 			},
 		},
 	};

@@ -44,6 +44,7 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 
 export const RadioDescription = ($theme: any) => {
 	return {
+		maxWidth: 'none',
 		marginLeft: $theme.radio.descriptionMargin,
 		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
 		alignItems: 'center',

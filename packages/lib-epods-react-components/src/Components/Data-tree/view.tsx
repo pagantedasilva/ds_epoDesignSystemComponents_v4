@@ -1,9 +1,6 @@
 import React, { forwardRef } from 'react';
 
 import { TreeTable, TreeTableProps } from 'primereact/treetable';
-import 'primereact/resources/themes/saga-blue/theme.css';
-import 'primereact/resources/primereact.min.css';
-import 'primeicons/primeicons.css';
 import './icons.scss';
 import './styles.scss';
 
