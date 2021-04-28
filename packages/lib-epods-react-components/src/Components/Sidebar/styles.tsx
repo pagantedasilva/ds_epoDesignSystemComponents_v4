@@ -10,6 +10,7 @@ export function itemStyles({
 	$theme,
 	icononly,
 }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
+	console.log(icononly);
 	return {
 		position: 'relative',
 		// Override button default styles
@@ -19,7 +20,7 @@ export function itemStyles({
 		borderBottom: 0,
 		textAlign: 'left',
 
-		width: icononly === 'true' ? undefined : '100%',
+		width: '100%', //TODO: review if it is really needed :: icononly === 'true' ? undefined : '100%',
 		minHeight: '54px',
 
 		paddingTop: $theme.sizing.scale600,
