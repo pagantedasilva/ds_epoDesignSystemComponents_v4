@@ -92,7 +92,7 @@ export const Info = (args: IPropTypes) => {
 					//minDate={minDate}
 					//maxDate={maxDate}
 					value={value}
-					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+					onChange={({ date }) => {setValue(Array.isArray(date) ? date : [date]); console.log('changed')} }
 				/>
 			</FormControl>
 		</div>
