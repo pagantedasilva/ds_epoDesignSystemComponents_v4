@@ -21,6 +21,7 @@ export const overrides = (props: IDummyProps) => {
 		renderAll,
 		children,
 		content,
+		backgroundWhite,
 		...rest
 	} = props;
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -33,7 +34,7 @@ export const overrides = (props: IDummyProps) => {
 			},
 			style: ({ $theme }: any) => {
 				return {
-					...popoverBaseStyle($theme),
+					...popoverBaseStyle($theme, props),
 				};
 			},
 		},

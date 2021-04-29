@@ -1,4 +1,4 @@
-import { ACCESSIBILITY_TYPE, StatefulPopover, TRIGGER_TYPE } from 'baseui/popover';
+import { StatefulPopover } from '../../Popover';
 import React from 'react';
 import { useUID } from 'react-uid';
 import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps } from '../';
@@ -20,20 +20,20 @@ export const OnlyTopLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div style={{ background: '#fafafa', height: '600px', display: 'flex' }}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
-				style={{
+				className={css({
 					background: '#ffffff',
 					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
-				}}
+				})}
 			>
 				<Sidebar>
 					<SidebarGroup aria-label="Actions">
 						<SidebarItem icon="account_balance" href="#">
-							Menu Item
+							Menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#" isactive="true">
 							Medium menu item
@@ -64,21 +64,21 @@ export const OnlyBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div style={{ background: '#fafafa', height: '600px', display: 'flex' }}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
-				style={{
+				className={css({
 					background: '#ffffff',
 					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
-				}}
+				})}
 			>
 				<Sidebar
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
 							<SidebarItem icon="account_balance" href="#">
-								Menu Item
+								Menu item
 							</SidebarItem>
 							<SidebarItem icon="account_balance" href="#">
 								Medium menu item
@@ -110,22 +110,22 @@ export const TopAndBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div style={{ background: '#fafafa', height: '600px', display: 'flex' }}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
-				style={{
+				className={css({
 					background: '#ffffff',
 					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
-				}}
+				})}
 			>
 				<Sidebar
 					//widthExpanded="300px"
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
 							<SidebarItem icon="account_balance" href="#">
-								Menu Item
+								Menu item
 							</SidebarItem>
 							<SidebarItem icon="account_balance" href="#">
 								Medium menu item
@@ -141,7 +141,7 @@ export const TopAndBottomLinks = () => {
 				>
 					<SidebarGroup aria-label="Primary">
 						<SidebarItem icon="account_balance" href="#">
-							Menu Item
+							Menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#" isactive="true">
 							Medium menu item
@@ -172,21 +172,21 @@ export const MultipleTopAndBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div style={{ background: '#fafafa', height: '600px', display: 'flex' }}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
-				style={{
+				className={css({
 					background: '#ffffff',
 					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
-				}}
+				})}
 			>
 				<Sidebar
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
 							<SidebarItem icon="account_balance" href="#">
-								Menu Item
+								Menu item
 							</SidebarItem>
 							<SidebarItem icon="account_balance" href="#">
 								Medium menu item
@@ -202,7 +202,7 @@ export const MultipleTopAndBottomLinks = () => {
 				>
 					<SidebarGroup aria-label="Primary">
 						<SidebarItem icon="account_balance" href="#">
-							Menu Item
+							Menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#" isactive="true">
 							Medium menu item
@@ -216,7 +216,7 @@ export const MultipleTopAndBottomLinks = () => {
 					</SidebarGroup>
 					<SidebarGroup aria-label="Secondary">
 						<SidebarItem icon="account_balance" href="#">
-							Menu Item
+							Menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#">
 							Medium menu item
@@ -229,7 +229,7 @@ export const MultipleTopAndBottomLinks = () => {
 						</SidebarItem>
 
 						<SidebarItem icon="account_balance" href="#">
-							Menu Item
+							Menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#">
 							Medium menu item
@@ -241,7 +241,7 @@ export const MultipleTopAndBottomLinks = () => {
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#">
-							Menu Item
+							Menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#">
 							Medium menu item
@@ -254,7 +254,7 @@ export const MultipleTopAndBottomLinks = () => {
 						</SidebarItem>
 
 						<SidebarItem icon="account_balance" href="#">
-							Menu Item
+							Menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#">
 							Medium menu item
@@ -266,7 +266,7 @@ export const MultipleTopAndBottomLinks = () => {
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#">
-							Menu Item
+							Menu item
 						</SidebarItem>
 						<SidebarItem icon="account_balance" href="#">
 							Medium menu item
@@ -297,29 +297,20 @@ export const LinksAndButtons = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div style={{ background: '#fafafa', height: '600px', display: 'flex' }}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
-				style={{
+				className={css({
 					background: '#ffffff',
 					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
-				}}
+				})}
 			>
 				<Sidebar>
 					<SidebarGroup aria-label="Primary">
 						<SidebarItem icon="account_balance" as="button">
-							Menu Item (a button)
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#" isactive="true">
-							Medium menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
-							This is a long menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
-							This is a very very long menu item, This is a very very long menu item
+							Button item
 						</SidebarItem>
 					</SidebarGroup>
 				</Sidebar>
@@ -345,29 +336,20 @@ export const WithReactRouter = () => {
 	}
 
 	return (
-		<div style={{ background: '#fafafa', height: '600px', display: 'flex' }}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
-				style={{
+				className={css({
 					background: '#ffffff',
 					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
-				}}
+				})}
 			>
 				<Sidebar>
 					<SidebarGroup aria-label="Primary">
 						<SidebarItem icon="account_balance" as={FakeLink} to="#">
-							Menu Item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#" isactive="true">
-							Medium menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
-							This is a long menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
-							This is a very very long menu item, This is a very very long menu item
+							Router link item
 						</SidebarItem>
 					</SidebarGroup>
 				</Sidebar>
@@ -401,14 +383,7 @@ export const WithMenuItem = () => {
 				ignoreBoundary
 				autoFocus={true}
 				focusLock={true}
-				overrides={{
-					Body: {
-						style: ({ $theme }) => ({
-							background: $theme.colors.background,
-							// transform: `translateX(100%)`
-						}),
-					},
-				}}
+				backgroundWhite={true}
 				content={() =>
 					props.subItems({
 						groupProps: {
@@ -417,14 +392,10 @@ export const WithMenuItem = () => {
 					})
 				}
 				placement="rightTop"
-				accessibilityType={ACCESSIBILITY_TYPE.none}
-				triggerType={TRIGGER_TYPE.click}
-				// animateOutTime={0}
+				accessibilityType={'none'}
+				triggerType={'click'}
 				onOpen={() => setIsOpened(true)}
 				onClose={() => setIsOpened(false)}
-				// initialState={{
-				// 	isOpen: true
-				// }}
 			>
 				{/* for some reason, we do need a div in here,
 					otherwise, baseweb doesn't correctly position
@@ -445,15 +416,15 @@ export const WithMenuItem = () => {
 		);
 	}
 	return (
-		<div style={{ background: '#fafafa', height: '600px', display: 'flex' }}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
-				style={{
+				className={css({
 					background: '#ffffff',
 					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
-				}}
+				})}
 			>
 				<Sidebar>
 					<SidebarGroup aria-label="Primary">
@@ -477,15 +448,6 @@ export const WithMenuItem = () => {
 						>
 							Menu
 						</SidebarMenuItem>
-						<SidebarItem icon="account_balance" href="#" isactive="true">
-							Medium menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
-							This is a long menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
-							This is a very very long menu item, This is a very very long menu item
-						</SidebarItem>
 					</SidebarGroup>
 				</Sidebar>
 			</div>

@@ -72,7 +72,14 @@ export const Neutral = ({
 	externalLink = { text: 'External action', action: () => alert('click') },
 	link = { text: 'Link action', url: 'javascript:void(0)' },
 	...args
-}: IPropTypes) => <Notification {...args} theme="neutral" text={text} externalLink={externalLink} link={link} />;
+}: IPropTypes) => (
+	<Notification
+		theme="neutral"
+		text={'User communication coming from the system or from another user, i.e., inbox message'}
+		externalLink={{ text: 'External action', action: () => alert('click') }}
+		link={{ text: 'Link action', url: 'javascript:void(0)' }}
+	/>
+);
 
 export const MaxLength = ({
 	text = 'Max text length: 200 characters. If text length is more than 200 characters, the text will be cut. Lorem Ipsum is simply dummy text of the printing and typesetting industry.',

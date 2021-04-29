@@ -15,6 +15,7 @@ import {
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
+import { StatefulTooltip, Tooltip } from '../Tooltip';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -38,20 +39,23 @@ export const View = (props: EpoType) => {
 		colorIcon = 'var(--epods--color-deeporange-900)';
 	}
 
-	const { allowed, displayMode, denied } = props;
+	const { tooltip, ...rest } = props;
 
 	const automaticTitle =
 		props.kind === 'info'
-			? 'Information:'
+			? 'Information'
 			: props.kind === 'negative'
-			? 'Error:'
+			? 'Error'
 			: props.kind === 'positive'
-			? 'Success:'
+			? 'Success'
 			: props.kind === 'warning'
-			? 'Warning:'
-			: ' ';
+			? 'Warning'
+			: undefined;
 
-	const title = props.title || automaticTitle;
+	let title = props.title || automaticTitle;
+	if (!tooltip && automaticTitle) {
+		title += ': ';
+	}
 
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
@@ -63,44 +67,51 @@ export const View = (props: EpoType) => {
 	return (
 		<span style={{ display: 'inline-block', maxWidth: '100%' }}>
 			<div className={props.className}>
-				<Toast {...props} overrides={overrides(props) as any}>
+				<Toast {...rest} overrides={overrides(props) as any}>
 					<div className={css(snackbarBodyStyle)}>
 						<div className={css(snackbarIconStyle)}>
-							<MIcon
-								icon={kindIcon}
-								color={colorIcon}
-								size={'24px'}
-								// The icon is decorative as the error message
-								// includes the error type
-								aria-hidden="true"
-							></MIcon>
+							{tooltip ? (
+								<Tooltip content={title}>
+									<span>
+										<MIcon
+											icon={kindIcon}
+											color={colorIcon}
+											size={'24px'}
+											tabIndex={0}
+											// The icon is decorative as the error message
+											// includes the error type
+											aria-hidden="true"
+										></MIcon>
+									</span>
+								</Tooltip>
+							) : (
+								<MIcon
+									icon={kindIcon}
+									color={colorIcon}
+									size={'24px'}
+									// The icon is decorative as the error message
+									// includes the error type
+									aria-hidden="true"
+								></MIcon>
+							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
 							<div className={css(fluidBodyStyle)}>
-								<span className={css(snackbarTitleStyle)}>{title}</span>
+								{!tooltip && <span className={css(snackbarTitleStyle)}>{title}</span>}
 								{textToShow}
 							</div>
 						</div>
 						<div className={css(staticBodyContentStyle)}>
-							{props.link &&
-								props.link.url &&
-								!props.link.action &&
-								(props.displayMode === 2 && props.allowed === false ? null : (
-									<div className={css(snackbarLinkStyle)}>
-										<Link href={props.link.url} disabled={!allowed}>
-											{props.link.text}
-										</Link>
-									</div>
-								))}
-							{props.link &&
-								props.link.action &&
-								(props.displayMode === 2 && props.allowed === false ? null : (
-									<div className={css(snackbarLinkStyle)}>
-										<Link onClick={props.link.action} disabled={!allowed}>
-											{props.link.text}
-										</Link>
-									</div>
-								))}
+							{props.link && props.link.url && !props.link.action && (
+								<div className={css(snackbarLinkStyle)}>
+									<Link href={props.link.url}>{props.link.text}</Link>
+								</div>
+							)}
+							{props.link && props.link.action && (
+								<div className={css(snackbarLinkStyle)}>
+									<Link onClick={props.link.action}>{props.link.text}</Link>
+								</div>
+							)}
 						</div>
 						{props.children}
 					</div>
