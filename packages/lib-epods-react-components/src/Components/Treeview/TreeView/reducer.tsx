@@ -1,8 +1,30 @@
 import { useEffect, useReducer } from 'react';
-import { noop, treeTypes } from './types';
+import { treeTypes } from './types';
 import { difference, focusRef, isBranchNode, propagateSelectChange, symmetricDifference, usePrevious } from './utils';
 
-export const treeReducer = (state: any, action: any) => {
+type actionType = {
+	keepFocus: any;
+	NotUserAction: any;
+	NotUserActions: any;
+	selects: any;
+	select: any;
+	ids: [];
+	id: any;
+	lastInteractedWith: any;
+	type: any;
+	multiSelect: any;
+};
+
+type stateType = {
+	expandedIds: any;
+	disabledIds: any;
+	halfSelectedIds: Set<[]>;
+	selectedIds: Set<[]>;
+	tabbableId: any;
+	lastUserSelect: any;
+};
+
+export const treeReducer: any = (state: stateType, action: actionType) => {
 	switch (action.type) {
 		case treeTypes.collapse: {
 			const expandedIds = new Set(state.expandedIds);
@@ -153,9 +175,10 @@ export const treeReducer = (state: any, action: any) => {
 			const ids = action.ids.filter((id: any) => !state.disabledIds.has(id));
 			if (action.multiSelect) {
 				if (action.select) {
-					selectedIds = new Set([...state.selectedIds, ...ids]);
+					const setIds = new Set(ids);
+					selectedIds = new Set([...Array.from(state.selectedIds), ...Array.from(setIds)]) as Set<[]>;
 				} else {
-					selectedIds = difference(state.selectedIds, new Set(ids));
+					selectedIds = difference(state.selectedIds, new Set(ids)) as Set<[]>;
 				}
 				const halfSelectedIds = difference(state.halfSelectedIds, selectedIds);
 				return {
@@ -170,12 +193,12 @@ export const treeReducer = (state: any, action: any) => {
 		}
 		case treeTypes.exclusiveChangeSelectMany: {
 			let selectedIds;
-			const ids = action.ids.filter((id: any) => !state.disabledIds.has(id));
+			const ids = action.ids && action.ids.filter((id: any) => !state.disabledIds.has(id));
 			if (action.multiSelect) {
 				if (action.select) {
 					selectedIds = new Set(ids);
 				} else {
-					selectedIds = difference(state.selectedIds, new Set(ids));
+					selectedIds = difference(state.selectedIds, new Set(ids)) as Set<[]>;
 				}
 				const halfSelectedIds = difference(state.halfSelectedIds, selectedIds);
 				return {
@@ -218,7 +241,8 @@ export const treeReducer = (state: any, action: any) => {
 			};
 		}
 		default:
-			throw new Error('Invalid action passed to the reducer');
+			//throw new Error("Invalid action passed to the reducer");
+			return {};
 	}
 };
 
@@ -233,7 +257,7 @@ export const useTree = ({
 	multiSelect,
 	propagateSelectUpwards,
 }: any) => {
-	const [state, dispatch] = useReducer(treeReducer, {
+	const [state, dispatch]: any = useReducer(treeReducer, {
 		selectedIds: new Set(defaultSelectedIds),
 		tabbableId: data[0].children[0],
 		isFocused: false,
@@ -252,31 +276,33 @@ export const useTree = ({
 		halfSelectedIds,
 		lastAction,
 		lastInteractedWith,
-	} = state;
-	const prevSelectedIds = usePrevious(selectedIds) || new Set();
-	const toggledIds: any = symmetricDifference(selectedIds, prevSelectedIds);
+	}: any = state;
+	const prevSelectedIds: Set<[]> = usePrevious(selectedIds) || new Set();
+	const toggledIds: any = symmetricDifference(selectedIds, prevSelectedIds) || [];
 
 	useEffect(() => {
-		if (onSelect !== noop) {
-			for (const toggledId of toggledIds) {
-				const isBranch = isBranchNode(data, toggledId);
-				onSelect({
-					element: data[toggledId],
-					isBranch: isBranch,
-					isExpanded: isBranch ? expandedIds.has(toggledId) : undefined,
-					isSelected: selectedIds.has(toggledId),
-					isDisabled: disabledIds.has(toggledId),
-					isHalfSelected: isBranch ? halfSelectedIds.has(toggledId) : undefined,
-					treeState: state,
-				});
+		if (onSelect) {
+			if (toggledIds) {
+				for (const toggledId of toggledIds) {
+					const isBranch = isBranchNode(data, toggledId);
+					onSelect({
+						element: data[toggledId],
+						isBranch: isBranch,
+						isExpanded: isBranch ? expandedIds.has(toggledId) : undefined,
+						isSelected: selectedIds.has(toggledId),
+						isDisabled: disabledIds.has(toggledId),
+						isHalfSelected: isBranch ? halfSelectedIds.has(toggledId) : undefined,
+						treeState: state,
+					});
+				}
 			}
 		}
 	}, [data, selectedIds, expandedIds, disabledIds, halfSelectedIds, toggledIds, onSelect, state]);
 
-	const prevExpandedIds = usePrevious(expandedIds) || new Set();
+	const prevExpandedIds: Set<[]> = usePrevious(expandedIds) || new Set();
 	useEffect(() => {
-		const toggledExpandIds: any = symmetricDifference(expandedIds, prevExpandedIds);
-		if (onExpand !== noop) {
+		const toggledExpandIds: any = symmetricDifference(expandedIds, prevExpandedIds) || [];
+		if (onExpand) {
 			for (const id of toggledExpandIds) {
 				onExpand({
 					element: data[id],
@@ -293,7 +319,7 @@ export const useTree = ({
 	//Update parent if a child changes
 	useEffect(() => {
 		if (propagateSelectUpwards && multiSelect) {
-			let idsToUpdate = new Set(toggledIds);
+			const idsToUpdate: Set<any> = new Set(toggledIds);
 			if (lastInteractedWith) {
 				idsToUpdate.add(lastInteractedWith);
 			}

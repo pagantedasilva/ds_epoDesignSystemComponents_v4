@@ -1,34 +1,48 @@
-import { drawerBodyStyle, StyledClose } from './styles';
+import { drawerBodyStyle, drawerCloseStyles } from './styles';
 import React from 'react';
 import { useStyletron } from 'baseui';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { StatefulTooltip } from '../Tooltip';
+import { StatefulTooltip, Tooltip } from '../Tooltip';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-
-function CustomClose(props: React.ComponentProps<typeof StyledClose>) {
-	const mountNode = React.useRef<HTMLDivElement | null>(null);
-	const [css] = useStyletron();
-	return (
-		<div ref={mountNode} className={css({ position: 'relative' })}>
-			<StatefulTooltip
-				content="Close"
-				// @ts-ignore
-				mountNode={mountNode.current}
-				position="bottomRight"
-			>
-				<StyledClose {...props} />
-			</StatefulTooltip>
-		</div>
-	);
-}
+import { MIcon } from '../Icon';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Close: {
-			component: CustomClose,
+			component: ({ onClick }: any) => {
+				const onKeyPress = (e: any) => {
+					const enterOrSpace =
+						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+					if (enterOrSpace) {
+						e.preventDefault();
+						onClick(e);
+					}
+				};
+				const mountNode = React.useRef<HTMLDivElement | null>(null);
+				return (
+					<div ref={mountNode} className={css({ position: 'relative', ...drawerCloseStyles(props) })}>
+						<StatefulTooltip
+							content="Close"
+							// @ts-ignore
+							mountNode={mountNode.current}
+							position="bottomRight"
+						>
+							<span
+								role="button"
+								tabIndex={0}
+								onClick={onClick}
+								onKeyPress={onKeyPress}
+								aria-label="Close icon"
+							>
+								<MIcon icon="clear" color="var(--epods--color-grey-950)" />
+							</span>
+						</StatefulTooltip>
+					</div>
+				);
+			},
 		},
 		DrawerBody: {
 			style: ({ $theme }: any) => {

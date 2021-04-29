@@ -125,6 +125,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	bottomGroup,
 	children,
 	onIsCollapsedChange,
+	widthExpanded = '380px',
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -146,7 +147,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	return (
 		<SidebarContext.Provider value={{ isCollapsed }}>
-			<div className={css(STYLES.CONTAINER)} {...rest}>
+			<div className={css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded })} {...rest}>
 				<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
 				<div className={css(STYLES.LAST_GROUP)}>
 					{bottomGroup}

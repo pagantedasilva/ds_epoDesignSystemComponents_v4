@@ -121,7 +121,6 @@ export const Base = (args: IPropTypes) => {
 			reorderableColumns
 			onRowReorder={onRowReorder}
 			onColReorder={onColReorder}
-			{...args}
 		>
 			<Column rowReorder style={{ width: '0em' }} />
 			<Column

@@ -15,7 +15,7 @@ export default {
 	component: DataTree,
 };
 
-export const Base = (args: IPropTypes) => {
+export const Base = () => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
 
@@ -97,7 +97,6 @@ export const Base = (args: IPropTypes) => {
 			header={header1}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-			{...args}
 		>
 			<Column
 				field="title"
