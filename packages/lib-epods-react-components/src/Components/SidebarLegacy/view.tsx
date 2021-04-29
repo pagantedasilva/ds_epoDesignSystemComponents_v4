@@ -73,12 +73,12 @@ export const View = (props: EpoType) => {
 			tooltipProps = {};
 		if (!item.wrap && tooltip) {
 			Tooltip = StatefulTooltip as any;
-			tooltipProps = tooltip;
+			tooltipProps = {anchor: {Anchor: 'span', anchorProps: {style: {display: 'block'}}}, ...tooltip};
 		}
 		return item.separator ? (
-			<hr style={separator(!collapsed)} />
+			<hr key={index} style={separator(!collapsed)} />
 		) : (
-			<ItemWrap {...itemWrapProps}>
+			<ItemWrap key={index} {...itemWrapProps}>
 				<ItemWrapAnchor>
 					<Tooltip {...tooltipProps}>
 						<Item
@@ -151,9 +151,7 @@ export const View = (props: EpoType) => {
 									style={sidebarItem(collapsed || hasSubItems)}
 									onClick={() => collapseHandler(!collapsed)}
 									onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
-									tabIndex={props.items && props.items.length + 1}
-									onMouseEnter={() => setHoverCollapsed(true)}
-									onMouseLeave={() => setHoverCollapsed(false)}
+									tabIndex={0}
 								>
 									<Link
 										htmlFor="sideBar"
@@ -187,8 +185,6 @@ export const View = (props: EpoType) => {
 									onClick={() => collapseHandler(!collapsed)}
 									onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
 									tabIndex={props.items && props.items.length + 1}
-									onMouseEnter={() => setHoverCollapsed(true)}
-									onMouseLeave={() => setHoverCollapsed(false)}
 								>
 									<Link
 										htmlFor="sideBar"

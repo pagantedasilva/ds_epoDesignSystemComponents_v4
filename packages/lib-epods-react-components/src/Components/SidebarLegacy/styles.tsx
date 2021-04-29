@@ -3,7 +3,7 @@ export const sidebarWrapperCollapsed = (hasSubItems: any) => ({
 	flexFlow: 'column nowrap',
 	justifyContent: 'space-between',
 	backgroundColor: 'var(--epods--color-white)',
-	width: hasSubItems ? 'inherit' : 'var(--epods--sidebar-width-collapsed)',
+	width: hasSubItems ? 'inherit' : null,
 	height: '100%',
 });
 
@@ -14,7 +14,6 @@ export const sidebarTitle = {
 export const sidebarTopItems = {
 	flexGrow: 1,
 	maxHeight: '100%',
-	overflow: 'auto',
 };
 
 export const sidebarTopList = () => {
