@@ -11,6 +11,7 @@ export const headerRootStyles = (props: any) => {
 		alignItems: 'center',
 		position: 'relative',
 		backgroundColor: props.backgroundColor,
+		zIndex: props.zIndex,
 	};
 };
 

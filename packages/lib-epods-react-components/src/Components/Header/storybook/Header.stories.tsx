@@ -184,6 +184,7 @@ export const OnlyDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
 				onClickDrawerMenu={() => setDisplaySidebar(displaySidebar => !displaySidebar)}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
+				zIndex={99}
 				{...args}
 			>
 				<Drawer
