@@ -224,8 +224,7 @@ export const NoDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
 	return (
 		<div style={{ margin: 0 }}>
 			<Header
-				icon={icon}
-				iconClass="icon"
+				logo={epoLogo}
 				appName="This is a title"
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
