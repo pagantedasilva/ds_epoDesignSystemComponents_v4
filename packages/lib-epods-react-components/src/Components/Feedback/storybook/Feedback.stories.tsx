@@ -1,6 +1,6 @@
 import React from 'react';
 
-import MemoFeedback, { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
+import { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
@@ -25,10 +25,6 @@ export default {
 		key: { table: { category: 'React attributes' } },
 	},
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
 		docs: {
 			source: {
 				type: 'code', // It shows all code of story not only the button definition
@@ -86,6 +82,7 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 	<Feedback
 		{...args}
 		link={{ text: `Undo`, url: 'javascript:void(0)' }}
+		tooltip
 		text={
 			'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 		}
@@ -93,5 +90,5 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 );
 
 export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback tooltip text={'Feedback message'} kind="negative" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+	<Feedback tooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );
