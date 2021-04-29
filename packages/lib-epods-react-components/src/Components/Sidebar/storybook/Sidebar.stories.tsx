@@ -32,16 +32,16 @@ export const OnlyTopLinks = () => {
 			>
 				<Sidebar>
 					<SidebarGroup aria-label="Actions">
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#" isactive="true">
+						<SidebarItem icon="account_balance" href="javascript:void(0)" isactive="true">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 					</SidebarGroup>
@@ -77,16 +77,16 @@ export const OnlyBottomLinks = () => {
 				<Sidebar
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								Menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								Medium menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								This is a long menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								This is a very very long menu item, This is a very very long menu item
 							</SidebarItem>
 						</SidebarGroup>
@@ -124,32 +124,32 @@ export const TopAndBottomLinks = () => {
 					//widthExpanded="300px"
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								Menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								Medium menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								This is a long menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								This is a very very long menu item, This is a very very long menu item
 							</SidebarItem>
 						</SidebarGroup>
 					}
 				>
 					<SidebarGroup aria-label="Primary">
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#" isactive="true">
+						<SidebarItem icon="account_balance" href="javascript:void(0)" isactive="true">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 					</SidebarGroup>
@@ -185,96 +185,96 @@ export const MultipleTopAndBottomLinks = () => {
 				<Sidebar
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								Menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								Medium menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								This is a long menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="#">
+							<SidebarItem icon="account_balance" href="javascript:void(0)">
 								This is a very very long menu item, This is a very very long menu item
 							</SidebarItem>
 						</SidebarGroup>
 					}
 				>
 					<SidebarGroup aria-label="Primary">
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#" isactive="true">
+						<SidebarItem icon="account_balance" href="javascript:void(0)" isactive="true">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 					</SidebarGroup>
 					<SidebarGroup aria-label="Secondary">
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 					</SidebarGroup>
@@ -434,13 +434,13 @@ export const WithMenuItem = () => {
 							id="sidebar-item-1-item-trigger"
 							subItems={({ groupProps }) => (
 								<SidebarGroup {...groupProps} aria-label={'sub group'}>
-									<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
+									<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
 										Sub item 1
 									</SidebarItem>
-									<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
+									<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
 										Sub item 2
 									</SidebarItem>
-									<SidebarItem hasTooltip={false} isCollapsible={false} href="#">
+									<SidebarItem hasTooltip={false} isCollapsible={false} href="javascript:void(0)">
 										Sub item 3
 									</SidebarItem>
 								</SidebarGroup>
