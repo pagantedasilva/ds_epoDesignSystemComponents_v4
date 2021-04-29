@@ -25,6 +25,7 @@ interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
 	bottomGroup?: React.ReactElement<SidebarGroupProps>;
 	defaultIsCollapsed?: boolean;
+	widthExpanded?: string;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

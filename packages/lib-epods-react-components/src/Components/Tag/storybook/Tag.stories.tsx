@@ -42,7 +42,11 @@ export default {
 const label = 'This is a tag';
 
 export const Base = (args: IPropTypes) => {
-	return <Tag {...args}>{label}</Tag>;
+	return (
+		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
+			{label}
+		</Tag>
+	);
 };
 
 export const Variants = (args: IPropTypes) => {
@@ -81,9 +85,17 @@ export const Disabled = (args: IPropTypes) => {
 };
 
 export const Closeable = (args: IPropTypes) => {
-	return <Tag>{label}</Tag>;
+	return (
+		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
+			{label}
+		</Tag>
+	);
 };
 
 export const NonCloseable = (args: IPropTypes) => {
-	return <Tag closeable={false}>{label}</Tag>;
+	return (
+		<Tag closeable={false} onClick={() => alert('onClick event')}>
+			{label}
+		</Tag>
+	);
 };

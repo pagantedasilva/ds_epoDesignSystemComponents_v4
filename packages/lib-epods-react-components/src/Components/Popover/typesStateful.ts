@@ -50,6 +50,7 @@ export interface TETHER_PLACEMENT {
  */
 export interface ISharedOwnProps {
 	anchorProps?: any;
+	backgroundWhite?: boolean;
 }
 
 // External libraries props shared between smart and dummy
