@@ -1,21 +1,21 @@
 import { StyleObject } from 'styletron-react';
 import { borderRadius, paddingSize } from '../../Utilities/utils/Theming';
 
-export const popoverBaseStyle = ($theme: any) => {
+export const popoverBaseStyle = ($theme: any, props: any) => {
 	return {
-		backgroundColor: $theme.popover.popoverBackground,
-		color: $theme.popover.popoverText,
+		backgroundColor: props.backgroundWhite ? 'white' : $theme.popover.popoverBackground,
+		color: props.backgroundWhite ? $theme.colors.grey950 : $theme.popover.popoverText,
 		fontFamily: 'var(--epods--font-secondary)',
 		border: 'none',
 		...paddingSize(
-			$theme.popover.popoverPadding,
-			$theme.popover.popoverPadding,
-			$theme.popover.popoverPadding,
-			$theme.popover.popoverPadding,
+			props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingV : $theme.popover.popoverPadding,
+			props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingH : $theme.popover.popoverPadding,
+			props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingV : $theme.popover.popoverPadding,
+			props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingH : $theme.popover.popoverPadding,
 		),
 		fontSize: $theme.popover.popoverFontSize,
 		lineHeight: $theme.popover.popoverLineHeight,
-		...borderRadius('4px !important'),
+		...borderRadius(props.accessibilityType === 'tooltip' ? '0px !important' : '4px !important'),
 		':hover': {
 			cursor: 'pointer',
 		},

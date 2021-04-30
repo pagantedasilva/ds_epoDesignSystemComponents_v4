@@ -23,6 +23,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		error,
 		positive,
 		iconBefore,
+		clearable,
 		...rest
 	} = noDataAriaProps;
 	delete rest['root-props'];

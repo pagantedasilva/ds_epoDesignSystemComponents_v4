@@ -41,6 +41,7 @@ module.exports = {
 		'../src/Components/Treeview/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Data-tree/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 	],

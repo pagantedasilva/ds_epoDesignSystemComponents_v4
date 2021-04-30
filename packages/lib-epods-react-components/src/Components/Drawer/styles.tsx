@@ -1,17 +1,22 @@
 import { marginSize } from '../../Utilities/utils/Theming';
-import { styled } from '../../Themes';
-import { StyledClose as BaseStyledClose } from 'baseui/drawer'
+import { styled, StyleObject } from '../../Themes';
+import { StyledClose as BaseStyledClose } from 'baseui/drawer';
 import { focusRing } from '../../Themes/base/focusRing';
 
-export const StyledClose = styled(BaseStyledClose, props => {
-  return {
+export const drawerCloseStyles = (props: any) => {
+	/* TODO review the properties forwarding */
+	const closeOffset = props.offset
+		? 'calc(var(--epods--drawer-close-spacing-top) + ' + props.offset + ')'
+		: 'var(--epods--drawer-close-spacing-top)';
+	return {
+		cursor: 'pointer',
+		position: 'relative',
 		right: 'var(--epods--drawer-close-spacing-right)',
-		top: 'var(--epods--drawer-close-spacing-top)',
+		top: closeOffset,
 		fill: 'var(--epods--color-grey-950) !important',
-    ':focus': focusRing,
-  };
-});
-
+		':focus': focusRing,
+	} as StyleObject;
+};
 
 export const drawerBodyStyle = (props: any, $theme: any) => {
 	return {
