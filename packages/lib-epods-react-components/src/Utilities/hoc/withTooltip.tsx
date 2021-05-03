@@ -53,10 +53,13 @@ export const withTooltip = (WrapperComponent: any) => {
 						accessibilityType={'tooltip'}
 						returnFocus
 						ignoreBoundary={ignoreBoundary}
+						onMouseEnterDelay={tooltip?.onMouseEnterDelay}
+						onMouseLeaveDelay={tooltip?.onMouseLeaveDelay}
 						overrides={{
 							Body: {
 								style: {
 									zIndex: 9,
+									...tooltip?.BodyStyle,
 								},
 							},
 						}}
