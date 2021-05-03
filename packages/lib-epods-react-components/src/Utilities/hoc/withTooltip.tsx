@@ -41,6 +41,7 @@ export const withTooltip = (WrapperComponent: any) => {
 			const { tooltip, anchor = {}, ...rest } = this.props;
 
 			const pos = tooltip?.position ? tooltip.position : 'auto';
+			const ignoreBoundary = tooltip?.ignoreBoundary ? tooltip.ignoreBoundary : false;
 			const { Anchor, anchorProps } = anchor;
 
 			if (tooltip?.content) {
@@ -51,6 +52,7 @@ export const withTooltip = (WrapperComponent: any) => {
 						content={tooltip?.content}
 						accessibilityType={'tooltip'}
 						returnFocus
+						ignoreBoundary={ignoreBoundary}
 						overrides={{
 							Body: {
 								style: {
