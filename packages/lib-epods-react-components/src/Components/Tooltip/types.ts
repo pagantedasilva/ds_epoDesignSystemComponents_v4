@@ -64,6 +64,10 @@ export interface ISharedOwnProps {
 	 * Controls how to position the popover relative to the target. (Alias of placement)
 	 */
 	position?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	/**
+	 * Sets a custom set of attributes or replacement for the tooltip wrapper
+	 */
+	anchor?: any;
 }
 
 // External libraries props shared between smart and dummy

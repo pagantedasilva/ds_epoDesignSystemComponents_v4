@@ -1,11 +1,15 @@
-export const sidebarWrapperCollapsed = (hasSubItems: any) => ({
-	display: 'flex',
-	flexFlow: 'column nowrap',
-	justifyContent: 'space-between',
-	backgroundColor: 'var(--epods--color-white)',
-	width: hasSubItems ? 'inherit' : null,
-	height: '100%',
-});
+import { StyleObject } from '../../Themes';
+
+export const sidebarWrapperCollapsed = (hasSubItems: any) => {
+	return {
+		display: 'flex',
+		flexFlow: 'column nowrap',
+		justifyContent: 'space-between',
+		backgroundColor: 'var(--epods--color-white)',
+		width: hasSubItems ? 'inherit' : null,
+		height: '100%',
+	} as StyleObject;
+};
 
 export const sidebarTitle = {
 	flexGrow: 0,
@@ -14,7 +18,9 @@ export const sidebarTitle = {
 export const sidebarTopItems = {
 	flexGrow: 1,
 	maxHeight: '100%',
-};
+	overflowX: 'hidden',
+	overflowY: 'auto',
+} as StyleObject;
 
 export const sidebarTopList = () => {
 	return {
@@ -40,7 +46,7 @@ export const sidebarWrapperExpanded = (alignItems: any) => {
 		width: '100%',
 		height: '100%',
 		textAlign: alignItems,
-	};
+	} as StyleObject;
 };
 
 export const sidebarItem = (collapsed: boolean | undefined) => {
