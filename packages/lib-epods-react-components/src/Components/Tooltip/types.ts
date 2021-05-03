@@ -64,6 +64,11 @@ export interface ISharedOwnProps {
 	 * Controls how to position the popover relative to the target. (Alias of placement)
 	 */
 	position?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+
+	/**
+	 * Add or override styles in the tooltip body
+	 */
+	BodyStyle?: object;
 }
 
 // External libraries props shared between smart and dummy
