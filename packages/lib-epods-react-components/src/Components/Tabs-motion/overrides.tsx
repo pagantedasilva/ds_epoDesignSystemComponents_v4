@@ -2,7 +2,7 @@ import { StyleObject } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { tabHighlightStyles, tabBorderStyles, tabListStyles, tabRootStyles } from './styles';
 
-export const overrides = (props: any, reverse: any, orientation: any) => {
+export const overrides = (props: any, orientation: any) => {
 	const {
 		headerColor,
 		initTab,
@@ -12,6 +12,7 @@ export const overrides = (props: any, reverse: any, orientation: any) => {
 		activeKey,
 		$isFocusVisible,
 		isFocusVisible,
+		reverse,
 		...rest
 	} = props;
 	return {

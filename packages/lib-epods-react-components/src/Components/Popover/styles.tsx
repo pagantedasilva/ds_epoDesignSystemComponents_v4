@@ -22,6 +22,13 @@ export const popoverBaseStyle = ($theme: any, props: any) => {
 	};
 };
 
+export const popoverBodyStyle = ($theme: any) => {
+	return {
+		...borderRadius('4px !important'),
+		boxShadow: '0px 2px 6px rgba(28, 55, 89, 0.16), 0px 8px 24px rgba(28, 51, 79, 0.38)',
+	}
+};
+
 export const popoverArrow = ($theme: any) => {
 	return {
 		backgroundColor: $theme.popover.popoverBackground,
