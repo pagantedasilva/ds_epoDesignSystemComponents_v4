@@ -85,10 +85,15 @@ export const Disabled = (args: IPropTypes) => {
 };
 
 export const Closeable = (args: IPropTypes) => {
+	const [showTag, setShowTag] = React.useState(true);
 	return (
-		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
-			{label}
-		</Tag>
+		<div>
+			{showTag && (
+				<Tag onClick={() => alert('onClick event')} onActionClick={() => setShowTag(false)}>
+					{label}
+				</Tag>
+			)}
+		</div>
 	);
 };
 
