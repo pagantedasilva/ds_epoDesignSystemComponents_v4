@@ -6,7 +6,7 @@ export const Feedback = {
 	toastPositiveBackground: 'var(--epods--color-lightgreen-50)',
 	toastWarningBackground: 'var(--epods--color-amber-50)',
 	toastNegativeBackground: 'var(--epods--color-deeporange-50)',
-	toastText: ThemeColors.black, 
+	toastText: ThemeColors.black,
 };
 
 export const CustomFeedback = {
