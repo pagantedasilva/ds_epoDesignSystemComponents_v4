@@ -2,8 +2,9 @@ import { popoverBaseStyle, popoverBodyStyle, popoverArrow } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './typesStateful';
+import { IDummyProps as StatelesIDummyProps } from './typesStateless';
 
-export const overrides = (props: IDummyProps) => {
+export const overrides = (props: IDummyProps & StatelesIDummyProps) => {
 	const {
 		accessibilityType,
 		focusLock,
@@ -23,8 +24,10 @@ export const overrides = (props: IDummyProps) => {
 		content,
 		overrides = {},
 		backgroundWhite,
+		isOpen,
 		...rest
 	} = props;
+
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Inner: {
