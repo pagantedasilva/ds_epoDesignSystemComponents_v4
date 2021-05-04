@@ -1,4 +1,4 @@
-import { popoverBaseStyle, popoverArrow } from './styles';
+import { popoverBaseStyle, popoverBodyStyle, popoverArrow } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './typesStateful';
@@ -22,6 +22,7 @@ export const overrides = (props: IDummyProps & StatelesIDummyProps) => {
 		renderAll,
 		children,
 		content,
+		overrides = {},
 		backgroundWhite,
 		isOpen,
 		...rest
@@ -38,14 +39,23 @@ export const overrides = (props: IDummyProps & StatelesIDummyProps) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverBaseStyle($theme, props),
+					...(overrides.Inner && overrides.Inner.style),
 				};
 			},
 		},
-		Body: {},
+		Body: {
+			style: ({ $theme }: any) => {
+				return {
+					...popoverBodyStyle($theme),
+					...(overrides.Body && overrides.Body.style),
+				};
+			},
+		},
 		Arrow: {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverArrow($theme),
+					...(overrides.Arrow && overrides.Arrow.style),
 				};
 			},
 		},

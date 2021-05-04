@@ -1,60 +1,75 @@
-import React, { ReactNode } from "react";
-
-import { TooltipDoc as Tooltip } from "../Tooltip/storybook/TooltipDoc";
+import React, { ReactNode } from 'react';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
+import { styled, useStyletron } from '../../Themes';
+import { headerRootStyles, HeaderTitle } from './styles';
 
-import './styles.scss';
-import { getHTMLAttributes } from "../../Utilities/utils/Funtions/data-aria-attrs";
-import { getBaseCustomProps } from "../../Utilities/types/SharedProps";
-import { useStyletron } from "../../Themes";
+const HeaderLogo = styled('img', ({ $theme }: any) => {
+	return {
+		marginRight: 'var(--epods--header-logo-margin)',
+		height: '100%',
+		width: 'auto',
+	};
+});
 
-const IconApp = ({icon, iconClass}: {icon?: ReactNode, iconClass?: string}) => {
-	return <div className={iconClass}>{icon}</div>
-}
+const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
+	const [css]: any = useStyletron();
+	let cssClass = css(headerRootStyles({ backgroundColor, zIndex }));
+	if (className) {
+		cssClass = css(headerRootStyles({ backgroundColor, zIndex })) + ' ' + className;
+	}
 
-const AppName = ({name, appNameClass}:{name?: string, appNameClass?: string}) => {
-	const cssClass = appNameClass ? `appName ${appNameClass}`: 'appName';
+	return (
+		<header data-epo="epo-header" className={cssClass} {...rest}>
+			{children}
+		</header>
+	);
+};
 
-	return <p className={cssClass}>{name}</p>
-}
+const HeaderSubContainer = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		height: '100%',
+		alignItems: 'center',
+	};
+});
 
-const MenuDrawer = ({className, onClickDrawer}:{className: string | undefined, onClickDrawer?: (event: MouseEvent) => void }) => {
-	const cssClass = className ? `menu ${className}`: 'menu';
+const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => void }) => {
+	const [css]: any = useStyletron();
 
 	const onClick = (event: MouseEvent) => {
 		if (onClickDrawer) {
 			onClickDrawer(event);
 		}
-	}
+	};
 
-	return <MIcon aria-label="Global menu" icon="apps" className={cssClass} onClick={(event: MouseEvent) => onClick(event)}/>
-}
+	return (
+		<button
+			aria-label="Global menu"
+			onClick={(event: any) => onClick(event)}
+			className={css({
+				border: '0',
+				background: 'transparent',
+				marginRight: 'var(--epods--header-menu-margin)',
+				padding: '0',
+			})}
+		>
+			<MIcon icon="apps" color="var(--epods--header-menu-color)" />
+		</button>
+	);
+};
 
 export const View = (props: IDummyProps) => {
-	const {icon, appName, hasDrawerMenu, menuClass, onClickDrawerMenu, leftSide, rightSide, zIndex, backgroundColor} = props;
-	const HTMLAttrs = getHTMLAttributes(props);
-	const [css]: any = useStyletron();
-
-	const restProps = {
-		...HTMLAttrs.dataProps,
-		...HTMLAttrs.ariaProps,
-		...getBaseCustomProps(props),
-		id: props.id,
-	}
-
-	return <div data-epo="epo-header" className={css({position: 'relative', zIndex, backgroundColor})}>
-		<div className="header">
-			<div className="left">
-				{icon && <IconApp {...props} />}
-				{hasDrawerMenu && <MenuDrawer className={menuClass} onClickDrawer={onClickDrawerMenu}/>}
-				{appName && <AppName name={appName} />}
+	const { logo, appName, hasDrawerMenu, onClickDrawerMenu, leftSide, rightSide, backgroundColor, ...rest } = props;
+	return (
+		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
+			<HeaderSubContainer>
+				{logo && <HeaderLogo src={logo} />}
+				{hasDrawerMenu && <HeaderGlobalMenu onClickDrawer={onClickDrawerMenu} />}
+				{appName && <HeaderTitle>{appName}</HeaderTitle>}
 				{leftSide}
-			</div>
-			<div className="right">
-				{rightSide}
-			</div>
-		</div>
-		{props.children}
-	</div>
+			</HeaderSubContainer>
+			<HeaderSubContainer>{rightSide}</HeaderSubContainer>
+		</HeaderContainer>
+	);
 };
