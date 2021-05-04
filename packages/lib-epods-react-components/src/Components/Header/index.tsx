@@ -5,5 +5,5 @@ import { View } from './view';
 export type HeaderProps = ISmartCustomProps;
 
 export const Header = (props: HeaderProps) => {
-	return <View {...props}/>;
+	return <View {...props} />;
 };

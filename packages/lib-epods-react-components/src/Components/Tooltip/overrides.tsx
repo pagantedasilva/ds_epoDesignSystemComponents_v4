@@ -23,7 +23,11 @@ export const overrides = (props: TooltipProps) => {
 				};
 			},
 		},
-		Body: {},
+		Body: {
+			style: () => {
+				return { ...props.BodyStyle } as any;
+			},
+		},
 		Arrow: {
 			style: ({ $theme }: any) => {
 				return {

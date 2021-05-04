@@ -5,15 +5,19 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines id of the header component
 	 */
-	id?: string;
+	//id?: string;
 	/**
 	 * Defines the icon as ReactNode
 	 */
-	icon?: ReactNode;
+	//icon?: ReactNode;
+	/**
+	 * Defines the src of the image
+	 */
+	logo?: string;
 	/**
 	 * Defines the menu className
 	 */
-	iconClass?: string;
+	//iconClass?: string;
 	/**
 	 * Defines the brand name as string
 	 */
@@ -29,7 +33,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the menu as ReactNode
 	 */
-	menuClass?: string;
+	//menuClass?: string;
 	/**
 	 * Defines the left side of the (e.g. navigation)
 	 */
@@ -49,7 +53,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Children of the component
 	 */
-	children?: ReactNode;
+	//children?: ReactNode;
 }
 
 /**
@@ -58,8 +62,10 @@ export interface ISharedOwnProps {
  * ---------------------------------
  */
 // export type ISmartProps = ISmartOwnProps;
+type ISharedExternalProps = Omit<React.ComponentProps<'header'>, 'ref'>;
 
 // Props to pass and be only used by smart component
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISharedOwnProps;
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
@@ -75,7 +81,7 @@ interface ISmartOwnStateToDummyProps {}
  *  Dummy Component types
  * ---------------------------------
  */
-export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers;
+export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
 
 // interface IDummyOwnProps = {}
 

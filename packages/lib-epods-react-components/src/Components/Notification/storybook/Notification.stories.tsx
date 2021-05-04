@@ -39,22 +39,22 @@ export default {
 
 export const Info = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',
-	externalLink = { text: 'External action', action: () => alert('click') },
-	link = { text: 'Link action', url: 'javascript:void(0)' },
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
 }: IPropTypes) => <Notification {...args} text={text} externalLink={externalLink} link={link} />;
 
 export const Success = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',
-	externalLink = { text: 'External action', action: () => alert('click') },
-	link = { text: 'Link action', url: 'javascript:void(0)' },
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
 }: IPropTypes) => <Notification {...args} theme="positive" text={text} externalLink={externalLink} link={link} />;
 
 export const Warning = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',
-	externalLink = { text: 'External action', action: () => alert('click') },
-	link = { text: 'Link action', url: '#' },
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: '#' },
 	...args
 }: IPropTypes) => {
 	return <Notification theme="warning" text={text} externalLink={externalLink} link={link} />;
@@ -62,64 +62,64 @@ export const Warning = ({
 
 export const Error = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',
-	externalLink = { text: 'External action', action: () => alert('click') },
-	link = { text: 'Link action', url: 'javascript:void(0)' },
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
 }: IPropTypes) => <Notification {...args} theme="negative" text={text} externalLink={externalLink} link={link} />;
 
 export const Neutral = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',
-	externalLink = { text: 'External action', action: () => alert('click') },
-	link = { text: 'Link action', url: 'javascript:void(0)' },
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
 }: IPropTypes) => (
 	<Notification
 		theme="neutral"
 		text={'User communication coming from the system or from another user, i.e., inbox message'}
-		externalLink={{ text: 'External action', action: () => alert('click') }}
-		link={{ text: 'Link action', url: 'javascript:void(0)' }}
+		externalLink={{ text: 'Take action', action: () => alert('click') }}
+		link={{ text: 'Open page', url: 'javascript:void(0)' }}
 	/>
 );
 
 export const MaxLength = ({
 	text = 'Max text length: 200 characters. If text length is more than 200 characters, the text will be cut. Lorem Ipsum is simply dummy text of the printing and typesetting industry.',
-	externalLink = { text: 'External action', action: () => alert('click') },
-	link = { text: 'Link action', url: 'javascript:void(0)' },
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
 }: IPropTypes) => <Notification {...args} text={text} externalLink={externalLink} link={link} />;
 
 export const Autohide = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',
-	externalLink = { text: 'External action', action: () => alert('click') },
-	link = { text: 'Link action', url: 'javascript:void(0)' },
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
 }: IPropTypes) => (
 	<>
 		<Notification
 			text={'Here is a clear explanation of the message props: autohide'}
 			theme="info"
-			externalLink={{ text: 'External action', action: () => alert('click') }}
-			link={{ text: 'Link action', url: 'javascript:void(0)' }}
+			externalLink={{ text: 'Take action', action: () => alert('click') }}
+			link={{ text: 'Open page', url: 'javascript:void(0)' }}
 		/>
 		<Notification
 			text={'Here is a clear explanation of the message props: autohide'}
 			theme="negative"
-			externalLink={{ text: 'External action', action: () => alert('click') }}
-			link={{ text: 'Link action', url: 'javascript:void(0)' }}
+			externalLink={{ text: 'Take action', action: () => alert('click') }}
+			link={{ text: 'Open page', url: 'javascript:void(0)' }}
 		/>
 		<Notification
 			text={'Here is a clear explanation of the message props: autohide duration= 10000'}
 			theme="warning"
 			autoHideDuration={10000}
-			externalLink={{ text: 'External action', action: () => alert('click') }}
-			link={{ text: 'Link action', url: 'javascript:void(0)' }}
+			externalLink={{ text: 'Take action', action: () => alert('click') }}
+			link={{ text: 'Open page', url: 'javascript:void(0)' }}
 		/>
 		<Notification
 			text={'Here is a clear explanation of the message props: autohide duration= 20000'}
 			theme="positive"
 			autoHideDuration={20000}
-			externalLink={{ text: 'External action', action: () => alert('click') }}
-			link={{ text: 'Link action', url: 'javascript:void(0)' }}
+			externalLink={{ text: 'Take action', action: () => alert('click') }}
+			link={{ text: 'Open page', url: 'javascript:void(0)' }}
 		/>
 	</>
 );

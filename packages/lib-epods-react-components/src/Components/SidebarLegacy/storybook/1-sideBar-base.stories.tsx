@@ -12,6 +12,8 @@ import {
 	contentSideBarBottomSection,
 } from './2-sideBar-data';
 
+import './storiesStyles.css';
+
 export default {
 	title: 'Navigation/SidebarLegacy',
 	parameters: {

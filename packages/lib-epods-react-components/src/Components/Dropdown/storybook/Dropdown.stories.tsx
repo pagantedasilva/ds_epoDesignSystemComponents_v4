@@ -63,7 +63,10 @@ export default {
 		name: { table: { category: 'Input item properties' } },
 		controlRef: { table: { category: 'Input item properties' } },
 		...getStorybookFormTableConfig,
-		PopoverProps: { table: { category: 'Popover item properties' } },
+		PopoverProps: { table: { category: 'Subcomponents properties' } },
+		PopoverBodyProps: { table: { category: 'Subcomponents properties' } },
+		ControlContainerStyle: { table: { category: 'Subcomponents properties' } },
+		DropdownContainerStyle: { table: { category: 'Subcomponents properties' } },
 	},
 	parameters: {
 		docs: {
