@@ -45,12 +45,10 @@ export const linkBaseStyleDisabled = {
 	},
 };
 
-export const linkSideBarStyle = (collapsed: any) => {
+export const linkSideBarStyle = () => {
 	return {
 		paddingTop: 'var(--epods--space-inset-s)',
 		paddingBottom: 'var(--epods--space-inset-s)',
-		paddingRight: collapsed ? 'var(--epods--space-inset-s)' : null,
-		paddingLeft: collapsed ? 'var(--epods--font-size-base-h4)' : null,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineSize: 'var(--epods--line-height-h3)',
@@ -80,11 +78,10 @@ export const containerLinkSidebarExpanded = () => {
 	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' };
 };
 
-export const labelLinkSidebar = () => {
+export const labelLinkSidebar = (labelEnded: boolean) => {
 	return {
 		whiteSpace: 'nowrap' as 'nowrap',
-		overflow: 'hidden',
-		textOverflow: 'ellipsis',
 		lineHeight: 'var(--epods--font-size-base-h4)',
+		paddingRight: labelEnded ? 'var(--epods--space-inset-xs)' : 0,
 	};
 };

@@ -8,7 +8,7 @@ import {
 } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { MIcon as Icon } from '../../Icon';
+import { Icon } from '../../Icon';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../../../Utilities/hoc/withPermissions';
 import { useStyletron } from '../../../Themes';
@@ -70,27 +70,38 @@ export const View = (props: EpoType & IOpenInterface) => {
 					<LinkBW
 						key={props.key || 1}
 						href={props.url}
-						$style={htmlFor === 'sideBar' ? linkSideBarStyle(collapsed) : linkBaseStyle}
+						$style={htmlFor === 'sideBar' ? linkSideBarStyle() : linkBaseStyle}
 						tabIndex={props.tabIndex || 0}
 						title={props.title || props.label || ''}
 						{...rest}
 					>
-						<div style={htmlFor === 'sideBar' && collapsed ? containerLinkSidebarExpanded() : undefined}>
+						<div style={
+							htmlFor === 'sideBar' && collapsed
+								? containerLinkSidebarExpanded()
+								: undefined
+							}
+						>
 							{iconBefore && (
 								<Icon
 									for={htmlFor}
 									size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : null}
 									icon={iconBefore}
 									color={iconColor}
-									className={css({ marginRight: 'var(--epods--space-inset-m)' })}
+									style={
+										htmlFor === 'sideBar' && !props.label && iconAfter
+											? {paddingRight: 0}
+											: undefined
+									}
 								/>
 							)}
-							<div style={htmlFor === 'sideBar' ? labelLinkSidebar() : undefined}>
+							<div style={htmlFor === 'sideBar' ? labelLinkSidebar(!iconAfter) : undefined}>
 								{props.label ? props.label : props.children}
 							</div>
 							{iconAfter && htmlFor == 'sideBar' ? (
-								<span style={{ marginLeft: 'auto' }}>
-									<Icon icon={iconAfter} color="var(--epods--color-brand-blue)" />
+								<span style={props.label ? { marginLeft: 'auto'} : undefined}>
+									<Icon icon={iconAfter}
+										  color="var(--epods--color-brand-blue)"
+										  style={!props.label ? {paddingLeft: 0} : undefined}/>
 								</span>
 							) : (
 								<Icon icon={iconAfter} color="var(--epods--color-brand-blue)" />

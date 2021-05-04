@@ -38,9 +38,11 @@ export interface withTooltipProps {
 export const withTooltip = (WrapperComponent: any) => {
 	return class WithAuth<P> extends React.Component<P & withTooltipProps & withPermissionsProps> {
 		render() {
-			const { tooltip, ...rest } = this.props; // , anchorProps
+			const { tooltip, anchor = {}, ...rest } = this.props;
 
 			const pos = tooltip?.position ? tooltip.position : 'auto';
+			const ignoreBoundary = tooltip?.ignoreBoundary ? tooltip.ignoreBoundary : false;
+			const { Anchor, anchorProps } = anchor;
 
 			if (tooltip?.content) {
 				return (
@@ -50,17 +52,26 @@ export const withTooltip = (WrapperComponent: any) => {
 						content={tooltip?.content}
 						accessibilityType={'tooltip'}
 						returnFocus
+						ignoreBoundary={ignoreBoundary}
+						onMouseEnterDelay={tooltip?.onMouseEnterDelay}
+						onMouseLeaveDelay={tooltip?.onMouseLeaveDelay}
 						overrides={{
 							Body: {
 								style: {
 									zIndex: 9,
+									...tooltip?.BodyStyle,
 								},
 							},
 						}}
 					>
-						{/* <span {...anchorProps}> */}
-						<WrapperComponent {...rest} ref={rest.RootRef} />
-						{/* </span> */}
+						{
+							Anchor
+								?
+								<Anchor {...anchorProps}>
+									<WrapperComponent {...rest} ref={rest.RootRef} />
+								</Anchor>
+								: <WrapperComponent {...rest} ref={rest.RootRef} />
+						}
 					</StatefulTooltip>
 				);
 			}
