@@ -42,7 +42,8 @@ export const Info = (args: ISmartProps) => {
 				className="m-s"
 				data-attr="test-attr"
 				tabIndex={0}
-				aria-label="asdf"
+				aria-label="Link to nowhere"
+				href={'javascript:void(0)'}
 			>
 				Link to nowhere
 			</Link>
@@ -51,12 +52,12 @@ export const Info = (args: ISmartProps) => {
 };
 export const Icons = (args: ISmartProps) => (
 	<p>
-		Lorem ipsum dolor, <Link href={'#'}>Link text</Link> elit. Lorem ipsum dolor,{' '}
-		<Link href={'#'} iconBefore="open_in_new">
+		Lorem ipsum dolor, <Link href={'javascript:void(0)'}>Link text</Link> elit. Lorem ipsum dolor,{' '}
+		<Link href={'javascript:void(0)'} iconBefore="open_in_new">
 			Link text
 		</Link>{' '}
 		adipisicing. Sit amet,{' '}
-		<Link href={'#'} iconAfter="open_in_new">
+		<Link href={'javascript:void(0)'} iconAfter="open_in_new">
 			Link text
 		</Link>
 		.
