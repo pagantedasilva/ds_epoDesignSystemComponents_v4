@@ -1,6 +1,6 @@
 import React from 'react';
 
-import './styles.scss';
+//import './styles.scss';
 
 //import 'primereact/resources/themes/saga-blue/theme.css';
 //import 'primereact/resources/primereact.min.css';

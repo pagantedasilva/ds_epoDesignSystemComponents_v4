@@ -247,7 +247,14 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 	};
 	return (
 		<div style={{ width: '400px' }}>
-			<FormControl label="Item before on options based on the staus">
+			<FormControl
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
 				<Dropdown
 					labelKey="label"
 					valueKey="id"
@@ -285,7 +292,14 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 	};
 	return (
 		<div style={{ width: '400px' }}>
-			<FormControl label="Item before on option based on label info">
+			<FormControl
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
 				<Dropdown
 					options={[
 						{
@@ -330,7 +344,14 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 
 	return (
 		<div style={{ width: '400px' }}>
-			<FormControl label="Item after on option based on label info">
+			<FormControl
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
 				<Dropdown
 					options={[
 						{
@@ -425,7 +446,14 @@ export const CustomValueLabel = (args: IPropTypes) => {
 
 	return (
 		<div style={{ width: '400px' }}>
-			<FormControl label="Custom value indicator">
+			<FormControl
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
 				<Dropdown
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
