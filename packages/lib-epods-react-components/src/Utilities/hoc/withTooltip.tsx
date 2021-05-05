@@ -33,6 +33,7 @@ export const addTooltip = (tooltipProps: TooltipProps = {}) => <TOriginalProps e
 export interface withTooltipProps {
 	tooltip?: TooltipProps;
 	RootRef?: any;
+	anchor?: any;
 }
 
 export const withTooltip = (WrapperComponent: any) => {
@@ -64,14 +65,13 @@ export const withTooltip = (WrapperComponent: any) => {
 							},
 						}}
 					>
-						{
-							Anchor
-								?
-								<Anchor {...anchorProps}>
-									<WrapperComponent {...rest} ref={rest.RootRef} />
-								</Anchor>
-								: <WrapperComponent {...rest} ref={rest.RootRef} />
-						}
+						{Anchor ? (
+							<Anchor {...anchorProps}>
+								<WrapperComponent {...rest} ref={rest.RootRef} />
+							</Anchor>
+						) : (
+							<WrapperComponent {...rest} ref={rest.RootRef} />
+						)}
 					</StatefulTooltip>
 				);
 			}
