@@ -8,7 +8,6 @@
 
 	.p-fileupload {
 		.p-fileupload-content {
-			font-family: var(--epods--font-secondary);
 			position: relative;
 			display: flex;
 			flex-direction: column;
@@ -177,18 +176,18 @@
 
 			div:nth-last-child(2) {
 				flex: 1 1 auto;
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-grey-1000);
 				text-align: center;
 			}
 
 			div:nth-last-child(3) {
 				flex: 1 1 auto;
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-grey-1000);
 				flex-grow: 1;
 			}
 
 			div:nth-last-child(4) {
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-grey-1000);
 				display: none;
 			}
 		}
@@ -384,7 +383,6 @@
 
 	/* THEME */
 	.p-fileupload {
-		font-family: var(--epods--font-secondary-semibold);
 		&.p-progressbar {
 			height: 5px;
 			background-color: rgb(218, 223, 228);
@@ -393,7 +391,7 @@
 		}
 
 		& .p-fileupload-row > div button.p-button-icon-only {
-			color: var(--epods--color-grey-950);
+			color: var(--epods--color-grey-1000);
 			background: transparent;
 			border: 0;
 			padding: 0;
@@ -405,7 +403,7 @@
 			}
 
 			& span.pi:before {
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-grey-1000);
 				font-size: var(--epods--font-size-p);
 			}
 		}

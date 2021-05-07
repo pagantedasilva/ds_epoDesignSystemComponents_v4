@@ -1,3 +1,9 @@
+// // -----------------------------------------------------------------------------
+// // This file contains all application-wide Sass mixins.
+// // -----------------------------------------------------------------------------
+///
+/// String replace
+///
 @function str-replace($string, $search, $replace: '') {
 	$index: str-index($string, $search);
 	@if $index {
@@ -7,6 +13,9 @@
 	@return $string;
 }
 
+///
+/// Font face mixins
+///
 @mixin font-face($name, $path, $weight: null, $style: null, $exts: eot woff2 woff ttf svg) {
 	$src: null;
 	$extmods: (
@@ -30,11 +39,17 @@
 	}
 }
 
+///
+/// Font size mixins
+///
 @mixin font-size($sizeValue: 1.6) {
 	font-size: ($sizeValue * 10) + px;
 	font-size: $sizeValue + rem;
 }
 
+///
+/// Font line height mixins
+///
 @mixin line-height($sizeValue: 2.4) {
 	line-height: ($sizeValue * 10) + px;
 	line-height: $sizeValue + rem;
