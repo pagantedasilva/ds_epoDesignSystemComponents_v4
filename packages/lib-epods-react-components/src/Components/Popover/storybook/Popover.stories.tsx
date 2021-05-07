@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StatefulPopoverDoc as StatefulPopover, IPropTypes } from './PopoverDoc';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
@@ -6,6 +6,9 @@ import { Input } from '../../Input';
 import { Popover, PopoverProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { ISmartProps } from '../typesStateless';
+import { Dropdown } from '../../Dropdown';
+import { Value } from '../../Dropdown/types';
+import { StatefulTooltip } from 'baseui/tooltip';
 
 export default {
 	title: 'Overlays/Popover',
@@ -137,6 +140,55 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 				<Button theme="tertiary">Stateful popover example</Button>
 			</StatefulPopover>
 		</p>
+	);
+};
+
+export const TooltipDropdown = (args: ISmartProps) => {
+	const [isOpen, setIsOpenT] = React.useState<boolean>(false);
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const myRef = React.useRef(null);
+
+	const setIsOpen = (val: boolean, log: string) => {
+		console.log('setIsOpen :: ', log, JSON.stringify(val));
+		setIsOpenT(val);
+	};
+
+	const options = [
+		{ label: 'AntiqueWhite', id: '#FAEBD7' },
+		{ label: 'Aqua', id: '#00FFFF' },
+		{ label: 'Aquamarine', id: '#7FFFD4' },
+		{ label: 'Azure', id: '#F0FFFF' },
+		{ label: 'Beige', id: '#F5F5DC' },
+	];
+	return (
+		<div style={{ width: '400px' }}>
+			<Popover
+				isOpen={isOpen}
+				accessibilityType="tooltip"
+				triggerType="hover"
+				placement="right"
+				content={() => (
+					<div className="m-s">
+						<p>Bla bla bla</p>
+					</div>
+				)}
+			>
+				<span onMouseOver={() => setIsOpen(true, 'onFocus')} onMouseLeave={() => setIsOpen(false, 'onFocus')}>
+					<Dropdown
+						id="epo-dropdown-97586"
+						value={value}
+						onChange={params => setValue(params.value)}
+						options={options}
+						onOpen={() => setIsOpen(false, 'onOpen')}
+						onFocus={() => setIsOpen(true, 'onFocus')}
+						onClose={() => setIsOpen(true, 'onClose')}
+						onBlur={() => setIsOpen(false, 'onBlur')}
+					></Dropdown>
+				</span>
+			</Popover>
+			<br />
+			<Button theme="tertiary">Close</Button>
+		</div>
 	);
 };
 

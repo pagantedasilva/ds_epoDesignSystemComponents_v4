@@ -1,8 +1,8 @@
 import React, { forwardRef } from 'react';
 
 import { TreeTable, TreeTableProps } from 'primereact/treetable';
-import './icons.scss';
-import './styles.scss';
+//import './icons.scss';
+//import './styles.scss';
 
 const ViewTable = (props: TreeTableProps, ref: any) => {
 	const { ...rest } = props;

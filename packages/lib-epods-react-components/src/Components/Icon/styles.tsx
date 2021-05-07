@@ -15,8 +15,8 @@ export const cleanIconStyle = {
 export const sidebarIconStyle = {
 	paddingTop: 'var(--epods--space-inset-xxs)',
 	paddingBottom: 'var(--epods--space-inset-xxs)',
-	paddingLeft: 'var(--epods--padding-sidebar-icon)',
-	paddingRight: 'var(--epods--padding-sidebar-icon)',
+	paddingLeft: 'var(--epods--space-inset-s)',
+	paddingRight: 'var(--epods--space-inset-s)',
 };
 
 export const clearIconStyle = {
@@ -142,7 +142,7 @@ export const svgStyles = (props: any) => {
 	}
 
 	return {
-		iconStyles,
+		iconStyles: {...iconStyles, ...props.style},
 		iconSize,
 		iconColor,
 	};

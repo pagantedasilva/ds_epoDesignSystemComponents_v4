@@ -3,14 +3,14 @@ import { useStyletron } from 'baseui';
 import { StatefulPopover as BWStatefulPopover } from 'baseui/popover';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './typesStateful';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 
 export const StatefulPopover = (props: IDummyProps) => {
-	const { showArrow = true, anchorProps, ...rest } = props;
+	const { showArrow = true, anchorProps, overrides, ...rest } = props;
 
 	return (
-		<BWStatefulPopover showArrow={showArrow} {...rest} overrides={overrides(props)}>
-			<span style={{ display: 'inlineFlex' }} {...anchorProps}>
+		<BWStatefulPopover showArrow={showArrow} {...rest} overrides={customOverrides(props)}>
+			<span style={{ display: 'inline-flex' }} {...anchorProps}>
 				{props.children}
 			</span>
 		</BWStatefulPopover>
