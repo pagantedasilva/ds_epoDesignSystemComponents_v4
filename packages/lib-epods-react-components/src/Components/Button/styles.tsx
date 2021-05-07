@@ -170,8 +170,7 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-blue-900)' : 'var(--epods--color-primary)',
-		//color: 'var(--epods--color-white)',
-		color: 'var(--epods--color-blue-800)',
+		color: 'var(--epods--color-white)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		':hover': {
 			color: 'var(--epods--color-white)',
