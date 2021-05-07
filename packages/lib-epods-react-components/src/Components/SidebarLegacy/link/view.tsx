@@ -53,7 +53,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 								<Icon icon={iconAfter} color={iconColor} />
 							</span>
 						) : (
-							<Icon icon={iconAfter} color={iconColor} />
+							<Icon icon={iconAfter as any} color={iconColor} />
 						)}
 					</LinkBW>
 				)}
@@ -75,21 +75,16 @@ export const View = (props: EpoType & IOpenInterface) => {
 						title={props.title || props.label || ''}
 						{...rest}
 					>
-						<div style={
-							htmlFor === 'sideBar' && collapsed
-								? containerLinkSidebarExpanded()
-								: undefined
-							}
-						>
+						<div style={htmlFor === 'sideBar' && collapsed ? containerLinkSidebarExpanded() : undefined}>
 							{iconBefore && (
 								<Icon
 									for={htmlFor}
-									size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : null}
+									size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : undefined}
 									icon={iconBefore}
 									color={iconColor}
 									style={
 										htmlFor === 'sideBar' && !props.label && iconAfter
-											? {paddingRight: 0}
+											? { paddingRight: 0 }
 											: undefined
 									}
 								/>
@@ -98,13 +93,15 @@ export const View = (props: EpoType & IOpenInterface) => {
 								{props.label ? props.label : props.children}
 							</div>
 							{iconAfter && htmlFor == 'sideBar' ? (
-								<span style={props.label ? { marginLeft: 'auto'} : undefined}>
-									<Icon icon={iconAfter}
-										  color="var(--epods--color-brand-blue)"
-										  style={!props.label ? {paddingLeft: 0} : undefined}/>
+								<span style={props.label ? { marginLeft: 'auto' } : undefined}>
+									<Icon
+										icon={iconAfter}
+										color="var(--epods--color-brand-blue)"
+										style={!props.label ? { paddingLeft: 0 } : undefined}
+									/>
 								</span>
 							) : (
-								<Icon icon={iconAfter} color="var(--epods--color-brand-blue)" />
+								<Icon icon={iconAfter || ''} color="var(--epods--color-brand-blue)" />
 							)}
 						</div>
 					</LinkBW>

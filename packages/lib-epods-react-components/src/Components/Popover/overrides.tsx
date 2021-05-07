@@ -4,7 +4,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './typesStateful';
 import { IDummyProps as StatelesIDummyProps } from './typesStateless';
 
-export const overrides = (props: IDummyProps & StatelesIDummyProps) => {
+export const overrides = (props: any) => {
 	const {
 		accessibilityType,
 		focusLock,

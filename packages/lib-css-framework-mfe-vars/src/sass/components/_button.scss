@@ -1,0 +1,58 @@
+[data-epo='epo-button'],
+.p-fileupload {
+	/***/
+	/* Button colors */
+	/* ------------------------- */
+	--epods--color-background-btn-primary-hover: var(--epods--color-blue-600);
+	--epods--color-background-btn-primary-active: #084fa6;
+	--epods--color-btn-primary-disabled: #9bbde7;
+	--epods--color-background-btn-primary-disabled: #e7f1fc;
+	--epods--color-background-btn-secondary: #f2f4f6;
+	--epods--color-background-btn-secondary-hover: #e6ecee;
+	--epods--color-background-btn-secondary-active: #aec3d0;
+	--epods--color-btn-secondary-active: #084fa6;
+	--epods--color-btn-secondary-disabled: #9bbde7;
+	--epods--color-background-btn-secondary-disabled: #f3f5f7;
+	--epods--color-btn-link-hover: #084fa6;
+	--epods--color-btn-link-active: #063a7c;
+	--epods--color-btn-link-disabled: #a5c9f4;
+	--epods--color-link-text-disabled: var(--epods--color-blue-200);
+	--epods--color-link-text-visited: var(--epods--color-deeppurple-400);
+	--epods--color-link-text-hover: var(--epods--color-blue-800);
+	--epods--color-link-text-active: var(--epods--color-blue-900);
+	--epods--color-link-text: var(--epods--color-blue-a-700);
+	--epods--color-background-btn-outline-hover: #38576e;
+	--epods--color-btn-outline-disabled: #c4cfd7;
+	--epods--color-btn-outline-active: #e1edf5;
+
+	--epods--side-space-button: 11px;
+	--epods--topBottom-space-button: 4px;
+	--epods--space-button-onlyIcon: 6px;
+	--epods--height-button-onlyIcon: 30px;
+	--epods--height-button: 30px;
+	--epods--height-button-large: 42px;
+	--epods--height-button-compact: 26px;
+	--epods--textIcon-space-button: 4px;
+
+	@media screen and (min-width: $epo-laptop-xl2-min) {
+		--epods--side-space-button: 12px;
+		--epods--topBottom-space-button: 4px;
+		--epods--space-button-onlyIcon: 6px;
+		--epods--height-button-onlyIcon: 30px;
+		--epods--height-button: 30px;
+		--epods--height-button-large: 42px;
+		--epods--height-button-compact: 26px;
+		--epods--textIcon-space-button: 4px;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+		--epods--side-space-button: 14px;
+		--epods--topBottom-space-button: 5px;
+		--epods--space-button-onlyIcon: 8px;
+		--epods--height-button-onlyIcon: 36px;
+		--epods--height-button: 35px;
+		--epods--height-button-large: 42px;
+		--epods--height-button-compact: 26p;
+		--epods--textIcon-space-button: 5px;
+	}
+}

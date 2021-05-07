@@ -4,7 +4,22 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { RadioGroupProps } from '.';
 
 export const radiogroupOverrides = (props: RadioGroupProps) => {
-	const { error, ...rest } = props;
+	const {
+		overrides,
+		children,
+		disabled,
+		required,
+		isError,
+		error,
+		autoFocus,
+		labelPlacement,
+		onChange,
+		onMouseEnter,
+		onMouseLeave,
+		onFocus,
+		onBlur,
+		...rest
+	} = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		RadioGroupRoot: {
