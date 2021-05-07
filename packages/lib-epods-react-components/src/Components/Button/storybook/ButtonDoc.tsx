@@ -58,6 +58,7 @@ export interface IPropTypes extends ISmartCustomProps {
 }
 
 export const DocButton: FC<IPropTypes> = props => {
+	// @ts-ignore
 	return <Button {...props} />;
 };
 
