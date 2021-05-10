@@ -1,0 +1,71 @@
+/* Checkbox */
+[data-epo='epo-radio'],
+[data-epo='epo-table'],
+.p-datatable,
+.p-treetable {
+	/* Colors */
+	--epods--checkbox-tickFill: var(--epods--color-bluegrey-200);
+	--epods--checkbox-tickFillHover: var(--epods--color-bluegrey-100);
+	--epods--checkbox-tickFillActive: var(--epods--color-bluegrey-200);
+	--epods--checkbox-tickFillSelected: var(--epods--color-blue-a-700);
+	--epods--checkbox-tickFillSelectedHover: var(--epods--color-blue-600);
+	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-blue-900);
+	--epods--checkbox-tickFillError: var(--epods--color-bluegrey-200);
+	--epods--checkbox-tickFillErrorHover: var(--epods--color-bluegrey-100);
+	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
+	--epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
+	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
+	--epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900);
+	--epods--checkbox-tickFillDisabled: var(--epods--color-bluegrey-50);
+	--epods--checkbox-tickBorder: var(--epods--color-bluegrey-50);
+	--epods--checkbox-tickBorderError: var(--epods--color-deeporange-50);
+	--epods--checkbox-tickMarkFill: var(--epods--color-white);
+	--epods--checkbox-tickMarkFillError: var(--epods--color-white);
+	--epods--checkbox-tickMarkFillDisabled: var(--epods--color-white);
+
+	--epods--checkbox-tickFillDisabled: var(--epods--color-blue-50);
+
+	/* Shapes */
+	--epods--checkbox-label-size: 16px;
+	--epods--checkbox-label-height: 24px;
+	--epods--checkbox-label-color: var(--epods--color-grey-900);
+	--epods--checkbox-label-padding: 7px;
+	--epods--checkbox-label-horizontal-padding: 16px;
+
+	--epods--checkbox-caption-size: 14px;
+	--epods--checkbox-caption-height: 18px;
+	--epods--checkbox-caption-color: var(--epods--color-grey-500);
+	// Autocalculated, not needd to include in mediaqueries
+	// - +2px bacauseof the margin of te focus
+	// TODO: validate
+	--epods--checkbox-caption-margin: calc(
+		var(--epods--checkbox-outer-size) + var(--epods--checkbox-label-padding) + 2px
+	);
+
+	--epods--checkbox-outer-size: 18px;
+	--epods--checkbox-inner-size: 6px;
+
+	// BaseUI theme provider is using the checkbox css-var
+	--epods--checkbox-size-base: var(
+		--epods--checkbox-outer-size
+	); // Autocalculated, not needd to include in mediaqueries
+
+	/* Responsive */
+	@media screen and (min-width: $epo-laptop-xl2-min) {
+		--epods--checkbox-label-padding: 8px;
+		--epods--checkbox-label-horizontal-padding: 16px;
+
+		--epods--checkbox-caption-size: 14px;
+		--epods--checkbox-caption-height: 18px;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+		--epods--checkbox-label-size: 18px;
+		--epods--checkbox-label-height: 28px;
+		--epods--checkbox-label-padding: 9px;
+		--epods--checkbox-label-horizontal-padding: 18px;
+
+		--epods--checkbox-caption-size: 15px;
+		--epods--checkbox-caption-height: 20px;
+	}
+}
