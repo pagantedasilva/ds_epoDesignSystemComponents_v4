@@ -26,6 +26,7 @@ export const overrides = (
 				...rest,
 				'data-epo': 'epo-button',
 				...ariaChecked,
+				'data-testid': 'epo-button'
 			},
 		},
 		StartEnhancer: {
