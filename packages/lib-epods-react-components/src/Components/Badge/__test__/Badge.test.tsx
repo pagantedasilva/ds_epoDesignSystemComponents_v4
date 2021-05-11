@@ -1,13 +1,14 @@
 import * as React from 'react';
 import { render, cleanup, getByTestId } from '@testing-library/react';
 import { Badge } from '../index';
+import { Info } from '../storybook/Badge.stories';
 import { createRenderer } from 'react-test-renderer/shallow';
 import { axe, toHaveNoViolations } from 'jest-axe';
-// import { expect } from '@jest/globals';
 
 import { resizeWindow, withStyletronProvider, withThemeProvider } from '../../../Utilities/test/test-utils';
 
 afterEach(cleanup);
+expect.extend(toHaveNoViolations);
 
 describe('Badge Component Tests', () => {
 	// ================================== TEST ==================================
@@ -16,33 +17,32 @@ describe('Badge Component Tests', () => {
 		//ReactDOM.render(<Badge></Badge>, div);
 		const badge = render(
 			<Badge>
-				<div> </div>
+				<div>This is a div to test the rendering of the Badge component.</div>
 			</Badge>,
 		);
 	});
 
-	// expect.extend(toHaveNoViolations);
-	// test('should demonstrate jest-axe matcher`s usage with react testing library', async () => {
-	// 	const { container } = render(<Badge />);
-	// 	const results = await axe(container);
-	// 	expect(results).toHaveNoViolations();
-	// });
+	// ================================== TEST ==================================
+	test('should demonstrate jest-axe matcher`s usage with react testing library', async () => {
+		const { container } = render(<Badge />);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
+	});
 
 	// ================================== TEST ==================================
-
-	/*test('Snapshot test successfully', () => {
+	test('Snapshot render badge successfully', () => {
 		//Render Badge component
 		const badge = render(
 			<Badge theme="red">
-				<div> This is a badge </div>
+				<div>This is a div to test snapshots of the Badge component.</div>
 			</Badge>,
 		);
 		//Badge snapshot reference should match the new snapshot
 		expect(badge.container).toMatchSnapshot();
-	});*/
+	});
 
 	// ================================== TEST ==================================
-
 	test('Badge has text', () => {
 		//Render Badge component with text
 		const badge = render(
@@ -55,7 +55,6 @@ describe('Badge Component Tests', () => {
 	});
 
 	// ================================== TEST ==================================
-
 	test('Badge has correct color', () => {
 		//const badge = render(<Badge theme="red" data-testid="testBadgeColor"></Badge>);
 
@@ -79,7 +78,6 @@ describe('Badge Component Tests', () => {
 	});
 
 	// ================================== TEST ==================================
-
 	test('Displays correct viewport', () => {
 		//Creating component with Badge corresponding data-testid
 		const TestComponent = withStyletronProvider(
