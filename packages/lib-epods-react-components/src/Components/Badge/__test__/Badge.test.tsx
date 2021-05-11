@@ -3,6 +3,7 @@ import { render, cleanup, getByTestId } from '@testing-library/react';
 import { Badge } from '../index';
 import { createRenderer } from 'react-test-renderer/shallow';
 import { axe, toHaveNoViolations } from 'jest-axe';
+// import { expect } from '@jest/globals';
 
 import { resizeWindow, withStyletronProvider, withThemeProvider } from '../../../Utilities/test/test-utils';
 
@@ -20,13 +21,12 @@ describe('Badge Component Tests', () => {
 		);
 	});
 
-	expect.extend(toHaveNoViolations);
-	test('should demonstrate jest-axe matcher`s usage with react testing library', async () => {
-		const { container } = render(<Badge />);
-		const results = await axe(container);
-
-		expect(results).toHaveNoViolations();
-	});
+	// expect.extend(toHaveNoViolations);
+	// test('should demonstrate jest-axe matcher`s usage with react testing library', async () => {
+	// 	const { container } = render(<Badge />);
+	// 	const results = await axe(container);
+	// 	expect(results).toHaveNoViolations();
+	// });
 
 	// ================================== TEST ==================================
 

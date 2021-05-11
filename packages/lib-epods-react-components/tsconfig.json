@@ -23,9 +23,9 @@
 		"jsx": "react",
 		// extra configuration when using TypeScript in the project
 		"baseUrl": "./",
-    	"types": ["cypress", "cypress-axe"]
+    	"types": ["cypress", "cypress-axe", "node", "jest"]
 	},
-	// "include": ["src/**/*"],
-	"include": ["."],
-	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "src/**/*.test.tsx"]
+	"include": ["src/**/*"],
+	// "include": ["."],
+	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "**/*.spec.ts"]
 }
