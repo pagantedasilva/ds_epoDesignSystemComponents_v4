@@ -12,13 +12,15 @@
   "types": "lib/index.d.ts",
   "dependencies": {
     "baseui": "9.95.1",
-    "styletron-engine-atomic": "1.4.3",
-    "styletron-react": "5.2.6",
 		"classnames": "2.2.6",
 		"primeicons": "4.0.0",
 		"react-contextmenu": "2.11.0",
 		"primereact": "5.0.1",
 		"react-transition-group": "4.4.1"
+  },
+  "peerDependencies": {
+    "styletron-engine-atomic": "1.4.3",
+    "styletron-react": "5.2.6"
   },
   "scripts": {
     "build-prod": "rollup -c ",
@@ -101,6 +103,8 @@
     "rollup-plugin-typescript-paths": "^1.2.0",
     "rollup-plugin-typescript2": "^0.27.0",
     "true-case-path": "*",
+    "styletron-engine-atomic": "1.4.3",
+    "styletron-react": "5.2.6",
     "ts-jest": "*"
   }
 }
