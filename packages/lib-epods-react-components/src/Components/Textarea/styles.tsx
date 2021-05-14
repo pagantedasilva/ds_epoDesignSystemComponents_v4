@@ -3,9 +3,6 @@ import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utiliti
 import { IDummyProps } from './types';
 
 export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _isFocused: boolean) => {
-	console.log('$theme.textarea :: ', $theme.textarea);
-	console.log('$theme.colors :: ', $theme.colors);
-
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
