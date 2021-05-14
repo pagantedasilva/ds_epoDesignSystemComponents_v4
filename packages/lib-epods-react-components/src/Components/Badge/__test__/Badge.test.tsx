@@ -5,10 +5,6 @@ import { Badge } from '../index';
 import { createRenderer, ShallowRenderer } from 'react-test-renderer/shallow';
 
 import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { BaseProvider } from 'baseui';
-import { Theme } from '../../../Themes/themeProvider/ThemeProvider';
-
 import { resizeWindow, withStyletronProvider, withThemeProvider } from '../../../Utilities/test/test-utils';
 
 const engine = new Styletron();
