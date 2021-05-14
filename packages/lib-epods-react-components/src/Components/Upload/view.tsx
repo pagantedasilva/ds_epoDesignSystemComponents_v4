@@ -1,9 +1,4 @@
-import React from 'react';
-
-//import './styles.scss';
-
-//import 'primereact/resources/themes/saga-blue/theme.css';
-//import 'primereact/resources/primereact.min.css';
+import React, { forwardRef } from 'react';
 
 import { Icon } from '../Icon';
 import { useStyletron } from 'baseui';
@@ -22,10 +17,11 @@ const EmptyTmpt = () => {
 	);
 };
 
-export const View = (props: FileUploadProps) => {
+export const ViewUpload = (props: FileUploadProps, ref: any) => {
 	return (
 		<div data-epo="epo-upload" className="epo-upload">
 			<FileUpload
+				ref={ref}
 				chooseLabel={languageProvider.en.chooseLabel}
 				cancelLabel={languageProvider.en.cancelLabel}
 				emptyTemplate={() => <EmptyTmpt />}
@@ -39,3 +35,5 @@ export const View = (props: FileUploadProps) => {
 		</div>
 	);
 };
+
+export const View = forwardRef(ViewUpload);
