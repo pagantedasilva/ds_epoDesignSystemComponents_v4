@@ -4,7 +4,6 @@ import { TooltipProps } from './';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const overrides = (props: TooltipProps) => {
-	console.log('props -- tooltip', props);
 
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
