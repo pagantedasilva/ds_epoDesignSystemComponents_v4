@@ -196,7 +196,7 @@ export const FocusControl = (args: ISmartProps) => {
 	const [isOpen, setIsOpen] = React.useState<boolean>(false);
 	const myRef = React.useRef(null);
 	return (
-		<p style={{ width: '400px' }}>
+		<div style={{ width: '400px' }}>
 			<Popover
 				isOpen={isOpen}
 				placement="right"
@@ -227,6 +227,44 @@ export const FocusControl = (args: ISmartProps) => {
 			<div className="mt-m">
 				<Input aria-label="last input" placeholder="This input should focus after the popover's input"></Input>
 			</div>
+		</div>
+	);
+};
+
+export const PopoverInWebComponent = (args: ISmartProps) => {
+	const [isOpen, setIsOpen] = React.useState<boolean>(false);
+	const myRef = React.useRef(null);
+
+	return (
+		<p style={{ width: '400px' }}>
+			<Popover
+				ref={myRef}
+				onClick={() => setIsOpen(true)}
+				onClickOutside={() => setIsOpen(false)}
+				isOpen={isOpen}
+				placement="bottomLeft"
+				content={
+					<div style={{ border: "solid 1px grey", padding: "1em" }}>
+						<p>Popover Content:</p>
+						<Button
+							onClick={() => alert("button inside popover content clicked.")}
+						>
+							click me
+						</Button>
+						<p>
+							<Button
+								onMouseEnter={() =>
+									alert("button inside popover content was hovered.")
+								}
+							>
+								hover me
+							</Button>
+						</p>
+					</div>
+				}
+			>
+				<Button>click me to open popover</Button>
+			</Popover>
 		</p>
 	);
 };
