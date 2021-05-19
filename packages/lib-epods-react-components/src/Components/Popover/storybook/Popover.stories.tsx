@@ -239,31 +239,35 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 		<p style={{ width: '400px' }}>
 			<Popover
 				ref={myRef}
-				onClick={() => setIsOpen(true)}
+				onClick={() => setIsOpen(!isOpen)}
 				onClickOutside={() => setIsOpen(false)}
 				isOpen={isOpen}
-				placement="bottomLeft"
+				placement="bottom"
 				content={
-					<div style={{ border: "solid 1px grey", padding: "1em" }}>
+					<div style={{ border: "solid 1px var(--epods--color-grey-200)", padding: "1em" }}>
 						<p>Popover Content:</p>
 						<Button
-							onClick={() => alert("button inside popover content clicked.")}
+							style={{ margin: "1em 0" }}
+							onClick={() => {
+								setIsOpen(false);
+							}}
 						>
-							click me
+							Close the popover
 						</Button>
 						<p>
 							<Button
+								style={{ padding: "1em" }}
 								onMouseEnter={() =>
-									alert("button inside popover content was hovered.")
+									alert("Triggered on hover")
 								}
 							>
-								hover me
+								Triggered on hover
 							</Button>
 						</p>
 					</div>
 				}
 			>
-				<Button>click me to open popover</Button>
+				<Button>Open the popover</Button>
 			</Popover>
 		</p>
 	);
