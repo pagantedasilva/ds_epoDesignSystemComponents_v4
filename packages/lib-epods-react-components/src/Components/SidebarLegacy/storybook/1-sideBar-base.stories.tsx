@@ -10,9 +10,8 @@ import {
 	contentSideBarItemSelected,
 	contentSideBarAlignItems,
 	contentSideBarBottomSection,
+	contentSideBarWithSubItems,
 } from './2-sideBar-data';
-
-import './storiesStyles.css';
 
 export default {
 	title: 'Navigation/SidebarLegacy',
@@ -198,5 +197,53 @@ export const SideBarBottomSection = () => {
 				</div>
 			</div>
 		</div>
+	);
+};
+
+export const SideBarCollapseButtonAtTop = (args: any) => {
+	return (
+			<div>
+				<div style={{
+					width: '600px',
+					height: '600px',
+					backgroundColor: '#f9f9f9',
+					border: '1px solid #f2f2f2',
+					display: 'flex',
+				}}>
+					<div>
+						<SidebarLegacy
+								items={contentSideBarItemSelected}
+								isExpanded
+								collapseButton
+								collapseButtonPosition="top"
+								collapseButtonLabel=""
+						></SidebarLegacy>
+					</div>
+				</div>
+			</div>
+	);
+};
+
+export const SideBarWithSubItems = (args: any) => {
+	return (
+			<div>
+				<div style={{
+					width: '600px',
+					height: '600px',
+					backgroundColor: '#f9f9f9',
+					border: '1px solid #f2f2f2',
+					display: 'flex',
+				}}>
+					<div>
+						<SidebarLegacy
+								items={contentSideBarWithSubItems}
+								isExpanded
+								collapseButton
+								collapseButtonPosition="top"
+								collapseButtonLabel=""
+						></SidebarLegacy>
+					</div>
+				</div>
+			</div>
 	);
 };
