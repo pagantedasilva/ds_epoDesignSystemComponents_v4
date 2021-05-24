@@ -1,3 +1,5 @@
+import React from 'react';
+
 import { ISmartProps as ISmartPropsSttFull } from './typesStateful';
 import { StatefulPopover as StatefulView } from './viewStateful';
 import { ISmartProps } from './typesStateless';
