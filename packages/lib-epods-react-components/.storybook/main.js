@@ -12,6 +12,7 @@ module.exports = {
 		'../src/Components/Checkbox/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Context-menu/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Data-table/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Data-table-2/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Datepicker/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dialog/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drawer/**/*.stories.@(tsx|mdx)',
