@@ -16,6 +16,7 @@ import { ISmartProps } from './types';
 import { overridesInput } from './overridesInput';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
+import { Popover } from '../Popover';
 import { borderRadius } from '../../Utilities/utils/Theming';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
@@ -96,19 +97,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: { ...(overridesInput(props as any, dataProps, dataAria, propsRest) as any) },
 			},
 		},
-		Popover: {
-			props: {
-				overrides: {
-					Body: {
-						style: ({ $theme }: any) => ({
-							boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
-							...borderRadius('4px'),
-							overflow: 'hidden',
-						}),
-					},
-				},
-			},
-		},
+		Popover,
 		CalendarHeader: {
 			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
 		},

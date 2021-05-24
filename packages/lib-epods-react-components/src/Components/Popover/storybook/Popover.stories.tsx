@@ -196,7 +196,7 @@ export const FocusControl = (args: ISmartProps) => {
 	const [isOpen, setIsOpen] = React.useState<boolean>(false);
 	const myRef = React.useRef(null);
 	return (
-		<p style={{ width: '400px' }}>
+		<div style={{ width: '400px' }}>
 			<Popover
 				isOpen={isOpen}
 				placement="right"
@@ -227,6 +227,6 @@ export const FocusControl = (args: ISmartProps) => {
 			<div className="mt-m">
 				<Input aria-label="last input" placeholder="This input should focus after the popover's input"></Input>
 			</div>
-		</p>
+		</div>
 	);
 };
