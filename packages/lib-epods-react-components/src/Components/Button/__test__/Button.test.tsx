@@ -1,38 +1,51 @@
-import * as React from 'react';
-import { render, cleanup } from '@testing-library/react';
-import { Info, Themes } from '../storybook/Button.stories';
-import { axe, toHaveNoViolations } from 'jest-axe';
-import { withThemeProvider } from '../../../Utilities/test/test-utils';
+import React from 'react';
+import { render } from "@testing-library/react";
 
-afterEach(cleanup);
-expect.extend(toHaveNoViolations);
+import { Button } from '../';
 
-describe('Datepicker component Tests', () => {
-	// ================================== TEST ==================================
-	test('Renders without crashing', async () => {
-		const info = render(
-			<Info>
-				<div> </div>
-			</Info>,
-		);
+describe('button component', () => {
+	test('is rendered', () => {
+		const { getByTestId } = render(<Button theme="primary" data-testid="epo-button">click me</Button>);
+		expect(getByTestId('epo-button')).toHaveAttribute('theme', 'primary');
 	});
 
-	// ================================== TEST ==================================
-	test('Info', async () => {
-		const { container } = render(<Info />);
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
+	test('is rendered with text', () => {
+		const { getByRole } = render(<Button text="text button" data-testid="epo-button">click me</Button>);
+		getByRole('button', {name: /click me text button/i})
 	});
 
-	// ================================== TEST ==================================
-	test('Themes', async () => {
-		// @ts-ignore
-		const { container } = render(withThemeProvider(() => <Themes />));
-		const results = await axe(container);
-		expect(results).toHaveNoViolations();
+	test('is rendered with shape', () => {
+		const { getByTestId } = render(<Button shape="pill" data-testid="epo-button">click me</Button>);
+		expect(getByTestId('epo-button')).toHaveAttribute('shape', 'pill');
 	});
 
-	// test('Cypress', async () => {
-	// 	cypress.visit('https://todo.app.com');
-	// });
-});
+	test('is rendered with secondary theme and icon before', () => {
+		const { getByTestId, getByText } = render(<Button theme="secondary" iconBefore="warning" data-testid="epo-button">click me</Button>);
+
+		expect(getByTestId('epo-button')).toHaveAttribute('theme', 'secondary');
+		expect(getByText('warning')).toBeInTheDocument();
+	});
+
+	test('is rendered with tertiary theme and icon after', () => {
+		const { getByTestId, getByText } = render(<Button theme="tertiary" iconAfter="check" data-testid="epo-button">click me</Button>);
+
+		expect(getByTestId('epo-button')).toHaveAttribute('theme', 'tertiary');
+		expect(getByText('check')).toBeInTheDocument();
+	});
+
+	test('is rendered in radio mode', () => {
+		const { getByTestId } = render(<Button theme="tertiary" mode="radio" data-testid="epo-button">click me</Button>);
+
+		const button = getByTestId('epo-button');
+		expect(button).toHaveAttribute('mode', 'radio');
+		expect(button).toHaveAttribute('aria-checked', "false");
+	});
+
+	test('is rendered in checkbox mode and is selected', () => {
+		const { getByTestId } = render(<Button theme="tertiary" mode="checkbox" data-testid="epo-button" isSelected>click me</Button>);
+
+		const button = getByTestId('epo-button');
+		expect(button).toHaveAttribute('mode', 'checkbox');
+		expect(button).toHaveAttribute('aria-checked', "true");
+	});
+})

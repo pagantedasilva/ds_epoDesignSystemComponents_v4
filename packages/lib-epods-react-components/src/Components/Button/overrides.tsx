@@ -25,7 +25,7 @@ export const overrides = (
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': 'epo-button',
-				...ariaChecked,
+				...ariaChecked
 			},
 		},
 		StartEnhancer: {

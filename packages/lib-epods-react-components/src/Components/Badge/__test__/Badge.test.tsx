@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { render, cleanup, getByTestId } from '@testing-library/react';
 import { Badge } from '../index';
+
+import { Client as Styletron } from 'styletron-engine-atomic';
 import { Info } from '../storybook/Badge.stories';
 import { createRenderer } from 'react-test-renderer/shallow';
 import { axe, toHaveNoViolations } from 'jest-axe';
