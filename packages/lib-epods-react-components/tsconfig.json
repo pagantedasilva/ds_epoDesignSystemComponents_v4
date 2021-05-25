@@ -3,8 +3,10 @@
 		"rootDir": "src",
 		"declaration": true,
 		"declarationDir": "lib",
-		"target": "es6",
-		"lib": ["dom", "dom.iterable", "esnext"],
+		// "target": "es6",
+		"target": "es5",
+		// "lib": ["dom", "dom.iterable", "esnext"],
+		"lib": ["esnext", "dom"],
 		"sourceMap": true,
 		"allowJs": true,
 		"skipLibCheck": true,
@@ -18,8 +20,12 @@
 		"resolveJsonModule": true,
 		"isolatedModules": true,
 		"noEmit": true,
-		"jsx": "react"
+		"jsx": "react",
+		// extra configuration when using TypeScript in the project
+		"baseUrl": "./",
+    	"types": ["cypress", "cypress-axe", "node", "jest"]
 	},
 	"include": ["src/**/*"],
-	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "src/**/*.test.tsx"]
+	// "include": ["."],
+	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "**/*.spec.ts"]
 }
