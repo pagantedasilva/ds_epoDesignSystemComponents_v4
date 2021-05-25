@@ -4,8 +4,9 @@ import { Icon } from '../Icon';
 import { useStyletron } from 'baseui';
 import { languageProvider } from './i18n';
 
-import { FileUpload, FileUploadProps } from 'primereact/fileupload';
+import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { IDummyProps } from './types';
 
 const EmptyTmpt = () => {
 	const [useCss] = useStyletron();
@@ -17,23 +18,23 @@ const EmptyTmpt = () => {
 	);
 };
 
-export const ViewUpload = (props: FileUploadProps, ref: any) => {
+export const View = (props: IDummyProps) => {
+	const { rootref, ...rest } = props;
 	return (
 		<div data-epo="epo-upload" className="epo-upload">
 			<FileUpload
-				ref={ref}
-				chooseLabel={languageProvider.en.chooseLabel}
-				cancelLabel={languageProvider.en.cancelLabel}
+				ref={rootref}
+				{...rest}
+				chooseLabel={props.chooseLabel || languageProvider.en.chooseLabel}
+				cancelLabel={props.cancelLabel || languageProvider.en.cancelLabel}
+				// emptyTemplate={props.emptyTemplate || (() => <EmptyTmpt />)}
 				emptyTemplate={() => <EmptyTmpt />}
 				multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
 				// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
-				{...props}
 				{...getBaseCustomProps(props)}
 			/>
 		</div>
 	);
 };
-
-export const View = forwardRef(ViewUpload);
