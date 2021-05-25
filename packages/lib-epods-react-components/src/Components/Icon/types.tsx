@@ -5,6 +5,7 @@ export interface IIcon {
 	name?: string;
 	size?: string;
 	color?: string;
+	style?: any;
 }
 
 export interface IIconSVG {
@@ -13,4 +14,5 @@ export interface IIconSVG {
 	color?: string;
 	for?: string;
 	className?: string;
+	style?: any;
 }

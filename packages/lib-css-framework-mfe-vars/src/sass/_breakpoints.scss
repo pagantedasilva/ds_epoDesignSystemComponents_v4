@@ -1,0 +1,121 @@
+:root {
+	--epods--smartphone-xs: 375px;
+	--epods--smartphone-plus-xm: 414px;
+	--epods--tablet-portrait-md: 768px;
+	--epods--tablet-landscape-lg-min: 960px;
+	--epods--tablet-landscape-lg-max: 1279px;
+	--epods--epo-laptop-small-xl-min: 1280px;
+	--epods--epo-laptop-small-xl-max: 1599px;
+	--epods--epo-laptop-xl2-min: 1600px;
+	--epods--epo-laptop-xl2-max: 1920px;
+	--epods--epo-desktop-2017-xxl-min: 1921px;
+	--epods--epo-desktop-2017-xxl-max: 2560px;
+	--epods--ultrawide-4k-xxxl: 3840px;
+	--epods--super-ultrawide-5k-xxxl2: 5120px;
+}
+
+$smartphone-xs: 375px;
+$smartphone-plus-xs: 414px;
+$tablet-portrait-md: 959px;
+$tablet-landscape-lg-min: 960px;
+$tablet-landscape-lg-max: 1279px;
+$epo-laptop-small-xl-min: 1280px;
+$epo-laptop-small-xl-max: 1599px;
+$epo-laptop-xl2-min: 1600px;
+$epo-laptop-xl2-max: 1920px;
+$epo-desktop-2017-xxl-min: 1921px;
+$epo-desktop-2017-xxl-max: 2560px;
+$ultrawide-4k-xxxl: 3840px;
+$super-ultrawide-5k-xxxl2: 5120px;
+
+$grid-superultrawide-columns: 48;
+$grid-superultrawide-sideMargin: 0px;
+$grid-superultrawide-gutter: 24px;
+$grid-superultrawide-breakpoint: 5120px;
+
+$grid-ultrawide-columns: 48;
+$grid-ultrawide-sideMargin: 0px;
+$grid-ultrawide-gutter: 24px;
+$grid-ultrawide-breakpoint: 3840px;
+
+$grid-desktop-columns: 24;
+$grid-desktop-sideMargin: 0px;
+$grid-desktop-gutter: 32px;
+$grid-desktop-breakpoint: 2560px;
+$grid-desktop-breakpoint-min: 1921px;
+
+$grid-laptop-xl2-columns: 16;
+$grid-laptop-xl2-sideMargin: 0px;
+$grid-laptop-xl2-gutter: 16px;
+$grid-laptop-xl2-breakpoint: 1920px;
+$grid-laptop-xl2-breakpoint-min: 1600px;
+
+$grid-laptop-columns: 16;
+$grid-laptop-sideMargin: 0px;
+$grid-laptop-gutter: 16px;
+$grid-laptop-breakpoint: 1599px;
+$grid-laptop-breakpoint-min: 1280px;
+
+$grid-tablet-lg-columns: 12;
+$grid-tablet-lg-sideMargin: 24px;
+$grid-tablet-lg-gutter: 20px;
+$grid-tablet-lg-breakpoint: 1279px;
+$grid-tablet-lg-breakpoint-min: 960px;
+
+$grid-tablet-md-columns: 8;
+$grid-tablet-md-sideMargin: 24px;
+$grid-tablet-md-gutter: 24px;
+$grid-tablet-md-breakpoint-min: 960px;
+$grid-tablet-md-breakpoint-max: 959px;
+$grid-tablet-md-breakpoint: 768px;
+
+$grid-smartphone-sm-columns: 4;
+$grid-smartphone-sm-sideMargin: 24px;
+$grid-smartphone-sm-gutter: 26px;
+$grid-smartphone-sm-breakpoint: 414px;
+
+$grid-smartphone-xs-columns: 4;
+$grid-smartphone-xs-sideMargin: 24px;
+$grid-smartphone-xs-gutter: 26px;
+$grid-smartphone-xs-breakpoint: 375px;
+
+$superultrawide-grid-width: 100% - (($grid-superultrawide-sideMargin * 2 / $grid-superultrawide-breakpoint) * 100%);
+$ultrawide-grid-width: 100% - (($grid-ultrawide-sideMargin * 2 / $grid-ultrawide-breakpoint) * 100%);
+$desktop-grid-width: 100% - (($grid-desktop-sideMargin * 2 / $grid-desktop-breakpoint) * 100%);
+$laptop-xl2-grid-width: 100% - (($grid-laptop-xl2-sideMargin * 2 / $grid-laptop-xl2-breakpoint) * 100%);
+$laptop-grid-width: 100% - (($grid-laptop-sideMargin * 2 / $grid-laptop-breakpoint) * 100%);
+$tablet-lg-grid-width: 100% - (($grid-tablet-lg-sideMargin * 2 / $grid-tablet-lg-breakpoint) * 100%);
+$tablet-md-grid-width: 100% - (($grid-tablet-md-sideMargin * 2 / $grid-tablet-md-breakpoint) * 100%);
+$smartphone-sm-grid-width: 100% - (($grid-smartphone-sm-sideMargin * 2 / $grid-smartphone-sm-breakpoint) * 100%);
+$smartphone-xs-grid-width: 100% - (($grid-smartphone-xs-sideMargin * 2 / $grid-smartphone-xs-breakpoint) * 100%);
+
+$superultrawide-gutter: (
+	($grid-superultrawide-gutter / ($grid-superultrawide-breakpoint - ($grid-superultrawide-sideMargin * 2))) * 100%
+);
+
+$ultrawide-gutter: (
+	($grid-superultrawide-gutter / ($grid-ultrawide-breakpoint - ($grid-ultrawide-sideMargin * 2))) * 100%
+);
+$desktop-gutter: (($grid-desktop-gutter / ($grid-desktop-breakpoint - ($grid-desktop-sideMargin * 2))) * 100%);
+$laptop-xl2-gutter: (
+	($grid-laptop-xl2-gutter / ($grid-laptop-xl2-breakpoint - ($grid-laptop-xl2-sideMargin * 2))) * 100%
+);
+$laptop-gutter: (($grid-laptop-gutter / ($grid-laptop-breakpoint - ($grid-laptop-sideMargin * 2))) * 100%);
+$tablet-lg-gutter: (($grid-tablet-lg-gutter / ($grid-tablet-lg-breakpoint - ($grid-tablet-lg-sideMargin * 2))) * 100%);
+$tablet-md-gutter: (($grid-tablet-md-gutter / ($grid-tablet-md-breakpoint - ($grid-tablet-md-sideMargin * 2))) * 100%);
+
+$smartphone-sm-gutter: (
+	($grid-smartphone-sm-gutter / ($grid-smartphone-sm-breakpoint - ($grid-smartphone-sm-sideMargin * 2))) * 100%
+);
+
+$smartphone-xs-gutter: (
+	($grid-smartphone-xs-gutter / ($grid-smartphone-xs-breakpoint - ($grid-smartphone-xs-sideMargin * 2))) * 100%
+);
+
+$zindex-dropdown: 1000 !default;
+$zindex-sticky: 1020 !default;
+$zindex-fixed: 1030 !default;
+$zindex-modal-backdrop: 1040 !default;
+$zindex-modal: 1050 !default;
+$zindex-popover: 1060 !default;
+$zindex-tooltip: 1070 !default;

@@ -1,38 +1,50 @@
 import * as React from 'react';
-import * as ReactDOM from 'react-dom';
 import { render, cleanup, getByTestId } from '@testing-library/react';
 import { Badge } from '../index';
-import { createRenderer, ShallowRenderer } from 'react-test-renderer/shallow';
 
 import { Client as Styletron } from 'styletron-engine-atomic';
+import { Info } from '../storybook/Badge.stories';
+import { createRenderer } from 'react-test-renderer/shallow';
+import { axe, toHaveNoViolations } from 'jest-axe';
+
 import { resizeWindow, withStyletronProvider, withThemeProvider } from '../../../Utilities/test/test-utils';
 
-const engine = new Styletron();
-
 afterEach(cleanup);
+expect.extend(toHaveNoViolations);
 
 describe('Badge Component Tests', () => {
 	// ================================== TEST ==================================
-	test('Renders without crashing', () => {
-		const div = document.createElement('div');
-		ReactDOM.render(<Badge></Badge>, div);
+	test('Renders without crashing', async () => {
+		//const div = document.createElement('div');
+		//ReactDOM.render(<Badge></Badge>, div);
+		const badge = render(
+			<Badge>
+				<div>This is a div to test the rendering of the Badge component.</div>
+			</Badge>,
+		);
 	});
 
 	// ================================== TEST ==================================
+	test('should demonstrate jest-axe matcher`s usage with react testing library', async () => {
+		const { container } = render(<Badge />);
+		const results = await axe(container);
 
-	/*test('Snapshot test successfully', () => {
+		expect(results).toHaveNoViolations();
+	});
+
+	// ================================== TEST ==================================
+	test('Snapshot render badge successfully', () => {
 		//Render Badge component
 		const badge = render(
 			<Badge theme="red">
-				<div> This is a badge </div>
+				<div>This is a div to test snapshots of the Badge component.</div>
 			</Badge>,
 		);
 		//Badge snapshot reference should match the new snapshot
 		expect(badge.container).toMatchSnapshot();
-	});*/
+	});
 
 	// ================================== TEST ==================================
-
 	test('Badge has text', () => {
 		//Render Badge component with text
 		const badge = render(
@@ -45,7 +57,6 @@ describe('Badge Component Tests', () => {
 	});
 
 	// ================================== TEST ==================================
-
 	test('Badge has correct color', () => {
 		//const badge = render(<Badge theme="red" data-testid="testBadgeColor"></Badge>);
 
@@ -69,7 +80,6 @@ describe('Badge Component Tests', () => {
 	});
 
 	// ================================== TEST ==================================
-
 	test('Displays correct viewport', () => {
 		//Creating component with Badge corresponding data-testid
 		const TestComponent = withStyletronProvider(
@@ -106,38 +116,3 @@ describe('Badge Component Tests', () => {
 		expect(style.height).toBe('22px');
 	});
 });
-
-// ================================== UTILS ==================================
-
-/*
-const resizeWindow = (x: number) => {
-	// Change the viewport to 500px.
-	//global.innerWidth = 500;
-	// Trigger the window resize event.
-	//global.dispatchEvent(new Event('resize'));
-
-	//Object.defineProperty(window, 'innerWidth', { writable: true, configurable: true, value: 500 });
-	///global.window.innerWidth = x;
-	//window.innerHeight = y;
-	window = Object.assign(window, { innerWidth: x });
-	window.dispatchEvent(new Event('resize'));
-};
-
-export const withStyletronProvider = (Component: React.ComponentType<any>) =>
-	function withStyletronProviderHOC(props: {}) {
-		return (
-			<StyletronProvider value={engine}>
-				<Component {...props} />
-			</StyletronProvider>
-		);
-	};
-
-export const withThemeProvider = (Component: React.ComponentType<any>) =>
-	function withThemeProviderHOC(props: {}) {
-		return (
-			<BaseProvider theme={Theme}>
-				<Component {...props} />
-			</BaseProvider>
-		);
-	};
-*/

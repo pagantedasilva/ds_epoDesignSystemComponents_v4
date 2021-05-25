@@ -43,11 +43,11 @@ export const Info = ({ ...args }: IPropTypes) => {
 	return (
 		<>
 			<Breadcrumbs {...args}>
-				<Link href="#parent">Home</Link>
-				<Link href="#parent">Services</Link>
-				<Link href="#parent">Platforms</Link>
-				<Link href="#parent">Technologies</Link>
-				<Link href="#parent">Prices</Link>
+				<Link href="javascript:void(0)">Home</Link>
+				<Link href="javascript:void(0)">Services</Link>
+				<Link href="javascript:void(0)">Platforms</Link>
+				<Link href="javascript:void(0)">Technologies</Link>
+				<Link href="javascript:void(0)">Prices</Link>
 				<span>Current</span>
 			</Breadcrumbs>
 		</>
@@ -58,9 +58,9 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Breadcrumbs {...args}>
-				<Link href="#parent" iconBefore="home" className="icon-small text-brand-light" />
-				<Link href="#parent">Link 1</Link>
-				<Link href="#parent">Link 2</Link>
+				<Link href="javascript:void(0)" iconBefore="home" className="icon-small text-brand-light" />
+				<Link href="javascript:void(0)">Link 1</Link>
+				<Link href="javascript:void(0)">Link 2</Link>
 				<span>current</span>
 			</Breadcrumbs>
 		</>
@@ -68,13 +68,13 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 };
 
 const values: IItems[] = [
-	{ home: true, href: '#parent' },
-	{ label: 'Link 1', href: '#parent' },
-	{ label: 'Link 2', href: '#parent' },
-	{ icon: 'search', label: 'Link 3', href: '#parent' },
-	{ label: 'Link 4', href: '#parent' },
-	{ label: 'Link 5', href: '#parent' },
-	{ label: 'Link 6', href: '#parent' },
+	{ home: true, href: 'javascript:void(0)' },
+	{ label: 'Link 1', href: 'javascript:void(0)' },
+	{ label: 'Link 2', href: 'javascript:void(0)' },
+	{ icon: 'search', label: 'Link 3', href: 'javascript:void(0)' },
+	{ label: 'Link 4', href: 'javascript:void(0)' },
+	{ label: 'Link 5', href: 'javascript:void(0)' },
+	{ label: 'Link 6', href: 'javascript:void(0)' },
 ];
 
 export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {

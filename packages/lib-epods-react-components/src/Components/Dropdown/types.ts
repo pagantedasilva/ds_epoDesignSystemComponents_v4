@@ -55,25 +55,65 @@ export interface ISharedOwnProps {
 	 */
 	itemBefore?: any;
 	/**
-	 * A component rendered at the end of the options
+	 * End enhancer for the option items.
 	 */
 	itemAfter?: any;
 	/**
-	 * Special placeholder for the preset multi when the value is not empty
+	 * Placeholder  when items selected for preset: multi
 	 */
 	textMultiSummary?: ReactNode;
 	/**
-	 * Configuration for the dropdown
+	 * Different configurations of the component
 	 */
 	preset?: 'select' | 'combo' | 'multi-tags' | 'multi' | 'creatable';
 	/**
-	 * Renders component in readonly state
+	 * Defines if the control is not editable.
 	 */
 	readOnly?: boolean;
 	/**
 	 * Object for adding properties to the dropdown
 	 */
-	'popover-props'?: object;
+	PopoverProps?: object;
+	/**
+	 * Object for adding properties to the dropdown
+	 */
+	PopoverBodyProps?: object;
+
+	/**
+	 * Add or override styles in the dropdown control container
+	 */
+	ControlContainerStyle?: object;
+
+	/**
+	 * Add or override styles in the dropdown container
+	 */
+	DropdownContainerStyle?: object;
+
+	/**
+	 * Add or override styles in the dropdown
+	 */
+	DropdownStyle?: object;
+
+	/**
+	 * Add or override styles in the icon container
+	 */
+	IconsContainerStyle?: object;
+
+	/**
+	 * A component rendered at the top of the dropdown pop-up
+	 */
+	dropdownTopElement?: any;
+
+	/**
+	 * A component rendered at the bottom of the dropdown pop-up
+	 */
+	dropdownBottomElement?: any;
+
+	/**
+	 * A custom method to get a display value for a dropdown option.
+	 * Type: ({option}) => option.label
+	 */
+	getOptionLabel?: ({ option: any }: any) => any;
 }
 
 type ISharedExternalProps = SelectProps; // External libraries props shared between smart and dummy

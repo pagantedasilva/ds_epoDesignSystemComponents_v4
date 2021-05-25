@@ -1,22 +1,47 @@
 import { styled, StyletronComponent } from 'styletron-react';
 
-export const Grid: StyletronComponent<any> = styled('div', {
-	display: 'grid',
+export const Wrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex',
+	width: '90vh',
+	height: '80vh',
+});
+
+export const FlexLayoutContainer: StyletronComponent<any> = styled('div', {
+	display: 'flex',
+	overflow: 'hidden',
+	width: '90%',
+	height: '80vh',
+	backgroundColor: 'var(--epods--color-bluegrey-200)',
+	position: 'absolute',
+});
+
+export const FlexLayoutWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex',
+	flexDirection: 'column',
+	justifyContent: 'flex-start',
 	width: '100%',
 	height: '100%',
-	gridTemplateColumns: 'auto 1fr',
-	gridTemplateAreas: `'header header'
-	  'sidebar main'`,
-});
-export const HeaderSection: StyletronComponent<any> = styled('div', {
-	gridArea: 'header',
+
+	padding: 0,
 });
 
-export const MenuSection: StyletronComponent<any> = styled('div', {
-	gridArea: 'sidebar',
-	borderRight: 'solid 1px #c0c5c7',
+export const ToolbarWrapper: StyletronComponent<any> = styled('div', {
+	display: 'flex',
+	alignItems: 'center',
+	padding: '8px 16px',
 });
 
-export const MainSection: StyletronComponent<any> = styled('div', {
-	gridArea: 'main',
+export const LayoutWrapper: StyletronComponent<any> = styled('div', {
+	left: '0px',
+	top: '0px',
+	right: '0px',
+	bottom: '0px',
+	position: 'relative',
+	border: '1px solid #ddd',
+	width: '100%',
+	height: '100%',
+});
+
+export const LayoutContainer: StyletronComponent<any> = styled('div', {
+	padding: '8px 16px',
 });

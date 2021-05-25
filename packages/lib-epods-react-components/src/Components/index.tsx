@@ -4,6 +4,7 @@
 export { Button } from './Button';
 export { ButtonGroup } from './Button-group';
 export { MIcon as Icon } from './Icon';
+export { Icon as IconLegacy } from './Icon';
 
 /**
  * FORM
@@ -69,3 +70,8 @@ export { TreeView } from './Treeview';
 export { Sidebar } from './Sidebar';
 export { SidebarLegacy } from './SidebarLegacy';
 export { Header } from './Header';
+
+/**
+ * PoC
+ */
+export { Shell } from './Shell';

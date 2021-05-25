@@ -197,9 +197,10 @@ export const closeIconStyle = (props: any, $isFocused: boolean) => {
 				color: 'black',
 				fontSize: '18px',
 			},
+			...props.IconsContainerStyle,
 		};
 	}
-	return {};
+	return { ...props.IconsContainerStyle };
 };
 
 /**
