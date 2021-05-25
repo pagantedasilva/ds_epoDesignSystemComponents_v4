@@ -19,7 +19,6 @@ describe('Dialog component', () => {
       );
 
     render(<DialogWithTheme />);
-    expect(screen.getByTestId('epo-dialog')).toHaveAttribute('aria-label', 'Dialog overlay');
     expect(screen.getByText('Open dialog')).toBeInTheDocument();
     expect(screen.getByText('Dialog body text')).not.toBeInTheDocument();
   });
@@ -38,7 +37,6 @@ describe('Dialog component', () => {
       );
 
     render(<DialogWithTheme />);
-    expect(screen.getByTestId('epo-dialog')).toHaveAttribute('aria-label', 'Dialog overlay');
     expect(screen.getByText('Open dialog')).toBeInTheDocument();
     expect(screen.getByText('Dialog body text')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('epo-panel-button'));

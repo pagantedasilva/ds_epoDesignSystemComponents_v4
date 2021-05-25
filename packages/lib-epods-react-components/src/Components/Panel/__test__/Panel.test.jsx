@@ -16,7 +16,6 @@ describe('Panel component', () => {
       );
 
     render(<PanelWithTheme />);
-    expect(screen.getByTestId('epo-panel')).toHaveAttribute('aria-label', 'Panel information');
     expect(screen.getByText('Panel header')).toBeInTheDocument();
     expect(screen.getByText('Panel body text')).not.toBeInTheDocument();
   });
@@ -32,7 +31,6 @@ describe('Panel component', () => {
       );
 
     render(<PanelWithTheme />);
-    expect(screen.getByTestId('epo-panel')).toHaveAttribute('aria-label', 'Panel information');
     expect(screen.getByText('Panel header')).toBeInTheDocument();
     expect(screen.getByText('Panel body text')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('epo-panel'));

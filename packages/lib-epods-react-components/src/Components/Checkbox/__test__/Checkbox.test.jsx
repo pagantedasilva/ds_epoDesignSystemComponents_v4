@@ -21,7 +21,7 @@ describe('Checkbox component', () => {
       );
 
     render(<CheckboxWithTheme />);
-    expect(screen.getByTestId('epo-checkbox')).toHaveAttribute('aria-label', 'Checkbox form');
+    expect(screen.getByTestId('epo-checkbox')).toHaveAttribute('aria-label', 'Checkbox label');
     expect(screen.getByText('Medium description')).toBeInTheDocument();
     expect(screen.getByTestId('epo-checkbox')).toHaveDescription('Medium description');
     expect(screen.getByTestId('epo-checkbox')).toBeChecked();
@@ -44,7 +44,7 @@ describe('Checkbox component', () => {
     );
 
     render(<CheckboxWithTheme />);
-    expect(screen.getByTestId('epo-checkbox')).toHaveAttribute('aria-label', 'Checkbox form');
+    expect(screen.getByTestId('epo-checkbox')).toHaveAttribute('aria-label', 'Checkbox label');
     expect(screen.getByText('Medium description')).toBeInTheDocument();
     expect(screen.getByTestId('epo-checkbox')).toHaveDescription('Medium description');
     expect(screen.getByTestId('epo-checkbox')).toBeChecked();
