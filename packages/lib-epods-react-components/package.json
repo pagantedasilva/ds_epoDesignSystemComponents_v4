@@ -1,6 +1,6 @@
 {
   "name": "@epo/epods-react-components",
-  "version": "2.0.0",
+  "version": "2.0.4",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -17,7 +17,9 @@
     "primereact": "6.3.0",
     "react-contextmenu": "2.11.0",
     "react-table": "^7.6.3",
-    "react-transition-group": "4.4.1",
+    "react-transition-group": "4.4.1"
+  },
+  "peerDependencies": {
     "styletron-engine-atomic": "1.4.3",
     "styletron-react": "5.2.6"
   },
@@ -103,6 +105,8 @@
     "rollup-plugin-typescript-paths": "^1.2.0",
     "rollup-plugin-typescript2": "^0.27.0",
     "true-case-path": "*",
+    "styletron-engine-atomic": "1.4.3",
+    "styletron-react": "5.2.6",
     "ts-jest": "*"
   }
 }

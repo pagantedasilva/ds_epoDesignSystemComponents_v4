@@ -100,20 +100,19 @@ export const Bottom = (args: IPropTypes) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
 			<StatefulPopover content="Popovers display short messages." placement="bottom">
-				<span>
-					<Button theme="tertiary">Popover stateful example</Button>
-				</span>
+				<Button theme="tertiary">Popover stateful example</Button>
 			</StatefulPopover>
 		</p>
 	);
 };
 
 export const PopoverLink = (args: IPropTypes) => {
+	const myRef = React.createRef();
 	return (
 		<StatefulPopover content="Popovers display short messages.">
-			<span>
-				<Link href="javascript:void(0)">Link text</Link>
-			</span>
+			<Link onClick={() => console.log(myRef.current)} href="javascript:void(0)">
+				Link text
+			</Link>
 		</StatefulPopover>
 	);
 };
