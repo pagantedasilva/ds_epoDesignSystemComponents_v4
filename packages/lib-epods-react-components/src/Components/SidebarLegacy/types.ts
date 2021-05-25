@@ -7,7 +7,7 @@ export interface IItem {
 	url?: string;
 	icon?: string;
 	action?: (e?: any) => void;
-	tooltip?: string;
+	tooltip?: { content: string; position: string; onMouseEnterDelay: number; onMouseLeaveDelay: number };
 	itemsGroup?: IItem[] | undefined;
 	/**
 	 * allowed: define whether there are permissions to see a view
