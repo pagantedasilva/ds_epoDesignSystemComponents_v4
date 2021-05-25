@@ -1,0 +1,13 @@
+.shortcuts:focus {
+  outline: none;
+}
+
+#__next {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#__next > * {
+  flex: 1 1 auto;
+}

@@ -6,6 +6,9 @@ import './sass/main.scss';
 import { ColorPalette as _ColorPalette } from './base/colorPalette';
 export const ColorPalette = _ColorPalette;
 
+import { ThemeColors as _ThemeColors } from './themeProvider/theme-colors';
+export const ThemeColors = _ThemeColors;
+
 import { StyleObject as _StyleObject } from 'styletron-react';
 import {
 	useStyletron as _use,

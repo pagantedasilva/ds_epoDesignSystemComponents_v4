@@ -4,6 +4,6 @@ import { View } from './view';
 
 export type ButtonProps = ISmartProps;
 
-export const Button = (props: ButtonProps) => {
-	return <View {...props} />;
-};
+export const Button = React.forwardRef((props: ButtonProps, ref: any) => {
+	return <View {...props} ref={ref} />;
+});

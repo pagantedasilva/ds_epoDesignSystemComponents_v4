@@ -1,7 +1,8 @@
-import React from 'react';
-import {View} from './view';
+import React, { forwardRef } from 'react';
+import { View } from './view';
 
-export const FileUpload = (props: any) => {
-	return <View {...props} />;
+export const _FileUpload = (props: any, ref: any) => {
+	return <View {...props} rootref={ref} />;
 };
 
+export const FileUpload = forwardRef(_FileUpload);
