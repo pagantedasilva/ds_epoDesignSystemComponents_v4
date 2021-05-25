@@ -17,9 +17,7 @@
     "primereact": "6.3.0",
     "react-contextmenu": "2.11.0",
     "react-table": "^7.6.3",
-    "react-transition-group": "4.4.1",
-    "styletron-engine-atomic": "1.4.3",
-    "styletron-react": "5.2.6"
+    "react-transition-group": "4.4.1"
   },
   "peerDependencies": {
     "styletron-engine-atomic": "1.4.3",
