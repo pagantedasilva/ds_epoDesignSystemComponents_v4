@@ -10,9 +10,12 @@ export const StatefulPopover = (props: IDummyProps) => {
 
 	return (
 		<BWStatefulPopover showArrow={showArrow} {...rest} overrides={customOverrides(props)}>
-			<span style={{ display: 'inline-flex' }} {...anchorProps}>
-				{props.children}
-			</span>
+			{anchorProps && (
+				<div style={{ display: 'inline-flex' }} {...anchorProps}>
+					{props.children}
+				</div>
+			)}
+			{!anchorProps && props.children}
 		</BWStatefulPopover>
 	);
 };

@@ -1,15 +1,97 @@
 import TreeNode from 'primereact/components/treenode/TreeNode';
+import { Column } from '../Column';
 
-export const TYPE = {
-	select: 'select',
-	search: 'search',
+type PaginatorPositionType = 'top' | 'bottom' | 'both';
+
+type SortModeType = 'single' | 'multiple';
+
+type SortOrderType = 1 | 0 | -1 | undefined | null;
+
+type MultiSortMetaType = SortMeta[] | undefined | null;
+
+type SelectionModeType = 'single' | 'multiple' | 'checkbox';
+
+type ColumnResizeModeType = 'fit' | 'expand';
+
+type FilterMatchModeType =
+	| 'startsWith'
+	| 'contains'
+	| 'endsWith'
+	| 'equals'
+	| 'notEquals'
+	| 'in'
+	| 'lt'
+	| 'lte'
+	| 'gt'
+	| 'gte'
+	| 'custom';
+
+type GlobalFilterType = string | undefined | null;
+
+type SelectionKeys = string | SelectionKeysType | undefined | null;
+
+type FilterModeType = 'lenient' | 'strict';
+
+interface SelectionKeysType {
+	[key: string]: boolean;
+}
+
+type ExpandedKeysType = {
+	[key: string]: boolean;
 };
 
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
+interface SortMeta {
+	sortField: string;
+	sortOrder: SortOrderType;
+}
+
+interface FilterMetaData {
+	value: any;
+	matchMode: FilterMatchModeType;
+}
+
+interface FilterMeta {
+	[key: string]: FilterMetaData;
+}
+
+interface EventParams {
+	originalEvent: React.SyntheticEvent;
+	node: TreeNode;
+}
+
+interface ToggleParams {
+	originalEvent: React.SyntheticEvent;
+	value: ExpandedKeysType;
+}
+
+interface PageParams {
+	first: number;
+	rows: number;
+}
+
+interface SortParams {
+	sortField: string;
+	sortOrder: SortOrderType;
+	multiSortMeta: MultiSortMetaType;
+}
+
+interface SelectionParams {
+	originalEvent: React.SyntheticEvent;
+	value: SelectionKeysType;
+}
+
+interface ColumnResizeEndParams {
+	element: HTMLElement;
+	column: Column.ColumnProps;
+	delta: number;
+}
+
+interface ColReorderParams {
+	originalEvent: React.DragEvent<HTMLElement>;
+	dragIndex: number;
+	dropIndex: number;
+	columns: React.ReactElement;
+}
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {}
@@ -50,7 +132,7 @@ export interface ISharedExternalProps {
 	/**
 	 * An array of keys to represent the state of the tree expansion state in controlled mode.
 	 */
-	expandedKeys?: any;
+	expandedKeys?: ExpandedKeysType;
 	/**
 	 * When specified as true, enables the pagination.
 	 */
@@ -58,7 +140,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Position of the paginator, options are "top","bottom" or "both".
 	 */
-	paginatorPosition?: string;
+	paginatorPosition?: PaginatorPositionType;
 	/**
 	 * Whether to show it even there is only one page.
 	 */
@@ -66,19 +148,23 @@ export interface ISharedExternalProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: string;
+	// paginatorTemplate?: Paginator.PaginatorTemplate;
 	/**
 	 * Content for the left side of the paginator.
 	 */
-	paginatorLeft?: any;
+	paginatorLeft?: React.ReactNode;
 	/**
 	 * Content for the right side of the paginator.
 	 */
-	paginatorRight?: any;
+	paginatorRight?: React.ReactNode;
 	/**
 	 * Number of page links to display.
 	 */
 	pageLinkSize?: number;
+	/**
+	 * TODO
+	 */
+	paginatorDropdownAppendTo?: HTMLElement | string;
 	/**
 	 * Array of integer values to display inside rows per page dropdown.
 	 */
@@ -110,27 +196,31 @@ export interface ISharedExternalProps {
 	/**
 	 * Order to sort the data by default.
 	 */
-	sortOrder?: number;
+	sortOrder?: SortOrderType;
 	/**
 	 * An array of SortMeta objects to sort the data by default in multiple sort mode.
 	 */
-	multiSortMeta?: any[];
+	multiSortMeta?: MultiSortMetaType;
 	/**
 	 * Defines whether sorting works on single column or on multiple columns.
 	 */
-	sortMode?: string;
+	sortMode?: SortModeType;
 	/**
 	 * Default sort order of an unsorted column.
 	 */
-	defaultSortOrder?: number;
+	defaultSortOrder?: SortOrderType;
+	/**
+	 * TODO
+	 */
+	removableSort?: boolean;
 	/**
 	 * Defines the selection mode, valid values "single", "multiple", and "checkbox".
 	 */
-	selectionMode?: string;
+	selectionMode?: SelectionModeType;
 	/**
 	 * A single or an array of keys to control the selection state.
 	 */
-	selectionKeys?: any;
+	selectionKeys?: SelectionKeys;
 	/**
 	 * A single key to control the selection with the context menu.
 	 */
@@ -154,7 +244,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Function that takes the row data and returns an object in "{'styleclass' : condition}" format to define a classname for a particular now.
 	 */
-	rowClassName?(rowData: any): object;
+	rowClassName?(rowData: TreeNode): object;
 	/**
 	 * Displays a loader to indicate data load is in progress.
 	 */
@@ -166,7 +256,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Index of the element in tabbing order.
 	 */
-	tabIndex?: string;
+	tabIndex?: number;
 	/**
 	 * When specified, enables horizontal and/or vertical scrolling.
 	 */
@@ -182,11 +272,11 @@ export interface ISharedExternalProps {
 	/**
 	 * An array of FilterMetadata objects to provide external filters.
 	 */
-	filters?: object;
+	filters?: FilterMeta;
 	/**
 	 * Value of the global filter to use in filtering.
 	 */
-	globalFilter?: any;
+	globalFilter?: GlobalFilterType;
 	/**
 	 * Mode for filtering valid values are lenient and strict. Default is lenient.
 	 */
@@ -194,19 +284,19 @@ export interface ISharedExternalProps {
 	/**
 	 * ColumnCroup component for header.
 	 */
-	headerColumnGroup?: any;
+	headerColumnGroup?: React.ReactElement;
 	/**
 	 * ColumnCroup component for footer.
 	 */
-	footerColumnGroup?: any;
+	footerColumnGroup?: React.ReactElement;
 	/**
 	 * ColumnCroup component for header of frozen columns.
 	 */
-	frozenHeaderColumnGroup?: any;
+	frozenHeaderColumnGroup?: React.ReactElement;
 	/**
 	 * ColumnCroup component for footer of frozen columns.
 	 */
-	frozenFooterColumnGroup?: any;
+	frozenFooterColumnGroup?: React.ReactElement;
 	/**
 	 * Width of the frozen part in scrollable DataTable.
 	 */
@@ -218,7 +308,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Defines whether the overall table width should change on column resize, valid values are "fit" and "expand".
 	 */
-	columnResizeMode?: string;
+	columnResizeMode?: ColumnResizeModeType;
 	/**
 	 * Text to display when there is no data.
 	 */
@@ -230,59 +320,59 @@ export interface ISharedExternalProps {
 	/**
 	 * Callback to invoke on filtering.
 	 */
-	onFilter?(filters: any[]): void;
+	onFilter?(filters: FilterMeta[]): void;
 	/**
 	 * Callback to invoke when a node is expanded.
 	 */
-	onExpand?(e: { originalEvent: Event; node: TreeNode }): void;
+	onExpand?(e: EventParams): void;
 	/**
 	 * Callback to invoke when a node is collapsed.
 	 */
-	onCollapse?(e: { originalEvent: Event; node: TreeNode }): void;
+	onCollapse?(e: EventParams): void;
 	/**
 	 * Callback to invoke when a node is toggled.
 	 */
-	onToggle?(e: { originalEvent: Event; value: any }): void;
+	onToggle?(e: ToggleParams): void;
 	/**
 	 * Callback to invoke on pagination.
 	 */
-	onPage?(e: { first: number; rows: number }): void;
+	onPage?(e: PageParams): void;
 	/**
 	 * Callback to invoke on sort.
 	 */
-	onSort?(e: { sortField: string; sortOrder: number; multiSortMeta: any }): void;
+	onSort?(e: SortParams): void;
 	/**
 	 * Callback to invoke when a node is selected.
 	 */
-	onSelect?(e: { originalEvent: Event; node: TreeNode }): void;
+	onSelect?(e: EventParams): void;
 	/**
 	 * Callback to invoke when a node is unselected.
 	 */
-	onUnselect?(e: { originalEvent: Event; node: TreeNode }): void;
+	onUnselect?(e: EventParams): void;
 	/**
 	 * Callback to invoke when a row is clicked.
 	 */
-	onRowClick?(e: { originalEvent: Event; node: TreeNode }): void;
+	onRowClick?(e: EventParams): void;
 	/**
 	 * Callback to invoke when selection changes.
 	 */
-	onSelectionChange?(e: { originalEvent: Event; value: any }): void;
+	onSelectionChange?(e: SelectionParams): void;
 	/**
 	 * Callback to invoke when selection changes with a context menu.
 	 */
-	onContextMenuSelectionChange?(e: { originalEvent: Event; value: any }): void;
+	onContextMenuSelectionChange?(e: SelectionParams): void;
 	/**
 	 * Callback to invoke when a column is resized.
 	 */
-	onColumnResizeEnd?(e: { element: HTMLElement; delta: number }): void;
+	onColumnResizeEnd?(e: ColumnResizeEndParams): void;
 	/**
 	 * Callback to invoke when a column is reordered.
 	 */
-	onColReorder?(e: { dragIndex: number; dropIndex: number; columns: any }): void;
+	onColReorder?(e: ColReorderParams): void;
 	/**
 	 * Callback to invoke when a context menu is clicked.
 	 */
-	onContextMenu?(e: { originalEvent: Event; node: any }): void;
+	onContextMenu?(e: EventParams): void;
 	/**
 	 *
 	 */
@@ -310,8 +400,6 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
-	// engine?: StandardEngine;
-	theme?: string;
 }
 
 // // Types for event handlings
