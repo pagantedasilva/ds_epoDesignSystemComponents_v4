@@ -16,7 +16,7 @@ export const View = (props: EpoType) => {
 		<Datepicker
 			{...rest}
 			formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-			overrides={customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)}
+			overrides={customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest) as any}
 		/>
 	);
 };

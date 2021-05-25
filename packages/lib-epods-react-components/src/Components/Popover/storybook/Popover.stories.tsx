@@ -100,20 +100,19 @@ export const Bottom = (args: IPropTypes) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
 			<StatefulPopover content="Popovers display short messages." placement="bottom">
-				<span>
-					<Button theme="tertiary">Popover stateful example</Button>
-				</span>
+				<Button theme="tertiary">Popover stateful example</Button>
 			</StatefulPopover>
 		</p>
 	);
 };
 
 export const PopoverLink = (args: IPropTypes) => {
+	const myRef = React.createRef();
 	return (
 		<StatefulPopover content="Popovers display short messages.">
-			<span>
-				<Link href="javascript:void(0)">Link text</Link>
-			</span>
+			<Link onClick={() => console.log(myRef.current)} href="javascript:void(0)">
+				Link text
+			</Link>
 		</StatefulPopover>
 	);
 };
@@ -244,10 +243,15 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 				isOpen={isOpen}
 				placement="bottom"
 				content={
-					<div style={{ border: "solid 1px var(--epods--color-grey-200)", padding: "1em" }}>
+					<div
+						style={{
+							border: 'solid 1px var(--epods--color-grey-200)',
+							padding: 'var(--epods--space-inset-m)',
+						}}
+					>
 						<p>Popover Content:</p>
 						<Button
-							style={{ margin: "1em 0" }}
+							style={{ margin: 'var(--epods--space-inset-m) 0' }}
 							onClick={() => {
 								setIsOpen(false);
 							}}
@@ -256,10 +260,8 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 						</Button>
 						<p>
 							<Button
-								style={{ padding: "1em" }}
-								onMouseEnter={() =>
-									alert("Triggered on hover")
-								}
+								style={{ padding: 'var(--epods--space-inset-m)' }}
+								onMouseEnter={() => alert('Triggered on hover')}
 							>
 								Triggered on hover
 							</Button>

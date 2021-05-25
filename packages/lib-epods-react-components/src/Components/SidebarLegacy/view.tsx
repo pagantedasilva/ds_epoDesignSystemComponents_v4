@@ -61,6 +61,7 @@ export const View = (props: EpoType) => {
 	}));
 
 	const hasSubItems = props.items && props.items.some((item: any) => item.iconAfter);
+	var tabIndex = 1;
 
 	const getItem = (item: IItem, index: number) => {
 		const {
@@ -94,7 +95,7 @@ export const View = (props: EpoType) => {
 							open={item.subItemsOpen === true}
 							key={item.name}
 							onClick={() => (item.name ? setSelected(item.name) : null)}
-							tabIndex={index + 1}
+							tabIndex={tabIndex++}
 							onKeyDown={(e: any) => handleKeyDown(e, item)}
 						>
 							<Link
@@ -112,6 +113,7 @@ export const View = (props: EpoType) => {
 										: 'var(--epods--color-brand-blue)'
 								}
 								title={item.title}
+								tabIndex={-1}
 							/>
 						</Item>
 					</Tooltip>
@@ -155,7 +157,7 @@ export const View = (props: EpoType) => {
 								style={sidebarItem(collapsed || hasSubItems)}
 								onClick={() => collapseHandler(!collapsed)}
 								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
-								tabIndex={0}
+								tabIndex={tabIndex++}
 							>
 								<Link
 									htmlFor="sideBar"
@@ -167,6 +169,7 @@ export const View = (props: EpoType) => {
 											? 'var(--epods--color-background-btn-outline-hover)'
 											: 'var(--epods--color-brand-blue)'
 									}
+									tabIndex={-1}
 								/>
 							</Item>
 						</div>
@@ -188,7 +191,7 @@ export const View = (props: EpoType) => {
 								style={sidebarItem(collapsed || hasSubItems)}
 								onClick={() => collapseHandler(!collapsed)}
 								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
-								tabIndex={props.items && props.items.length + 1}
+								tabIndex={tabIndex++}
 							>
 								<Link
 									htmlFor="sideBar"
@@ -200,6 +203,7 @@ export const View = (props: EpoType) => {
 											? 'var(--epods--color-background-btn-outline-hover)'
 											: 'var(--epods--color-brand-blue)'
 									}
+									tabIndex={-1}
 								/>
 							</Item>
 						</div>

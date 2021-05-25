@@ -1,0 +1,40 @@
+{
+  "global": {
+    "tabEnableFloat": true
+  },
+  "borders": [],
+  "layout" :{
+    "type": "row",
+    "weight": 100,
+    "children": [
+      {
+        "type": "tabset",
+        "weight": 50,
+        "selected": 0,
+        "id": "fooSet",
+        "children": [
+          {
+            "type": "tab",
+            "id": "foo",
+            "name": "Foo",
+            "component":"foo"
+          }
+        ]
+      },
+      {
+        "type": "tabset",
+        "weight": 50,
+        "selected": 0,
+        "id": "barSet",
+        "children": [
+          {
+            "id": "bar",
+            "type": "tab",
+            "name": "Bar",
+            "component":"bar"
+          }
+        ]
+      }
+    ]
+  }
+}

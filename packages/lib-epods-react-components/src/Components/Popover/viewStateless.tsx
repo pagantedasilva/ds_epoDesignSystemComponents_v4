@@ -23,13 +23,22 @@ export const StatelessPopover = (props: IDummyProps, ref: any) => {
 		}
 
 		onClickOutside === null || onClickOutside === void 0 ? void 0 : onClickOutside(event);
-	}
+	};
 
 	return (
-		<Popover ref={ref} showArrow={showArrow} overrides={customOverrides(props)} onClickOutside={onClickOutsideHandler} {...rest}>
-			<span style={{ display: 'inline-flex' }} {...anchorProps}>
-				{props.children}
-			</span>
+		<Popover
+			ref={ref}
+			showArrow={showArrow}
+			overrides={customOverrides(props)}
+			onClickOutside={onClickOutsideHandler}
+			{...rest}
+		>
+			{anchorProps && (
+				<div style={{ display: 'inline-flex' }} {...anchorProps}>
+					{props.children}
+				</div>
+			)}
+			{!anchorProps && props.children}
 		</Popover>
 	);
 };
