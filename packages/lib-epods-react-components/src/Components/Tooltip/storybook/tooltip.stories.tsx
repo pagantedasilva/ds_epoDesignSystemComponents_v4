@@ -109,3 +109,13 @@ export const TooltipLink = (args: TooltipProps) => {
 		</Tooltip>
 	);
 };
+
+export const TooltipWithAnchor = (args: TooltipProps) => {
+	return (
+		<Tooltip content="Tooltip "
+				 placement="right"
+				 anchor={{Anchor: 'span', anchorProps: {style: {display: 'inline-block'}}}}>
+			<div style={{display: 'inline-block'}}>Some text in DIV</div>
+		</Tooltip>
+	);
+};

@@ -97,6 +97,7 @@ export const ColorPalette = {
 	grey700: 'var(--epods--color-grey-700)',
 	grey800: 'var(--epods--color-grey-800)',
 	grey900: 'var(--epods--color-grey-900)',
+	grey950: 'var(--epods--color-grey-950)',
 	grey1000: 'var(--epods--color-black)',
 	black: 'var(--epods--color-black)',
 
