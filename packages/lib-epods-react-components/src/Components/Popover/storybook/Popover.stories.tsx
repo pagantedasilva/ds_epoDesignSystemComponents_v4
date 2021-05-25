@@ -243,10 +243,15 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 				isOpen={isOpen}
 				placement="bottom"
 				content={
-					<div style={{ border: "solid 1px var(--epods--color-grey-200)", padding: "var(--epods--space-inset-m)" }}>
+					<div
+						style={{
+							border: 'solid 1px var(--epods--color-grey-200)',
+							padding: 'var(--epods--space-inset-m)',
+						}}
+					>
 						<p>Popover Content:</p>
 						<Button
-							style={{ margin: "var(--epods--space-inset-m) 0" }}
+							style={{ margin: 'var(--epods--space-inset-m) 0' }}
 							onClick={() => {
 								setIsOpen(false);
 							}}
@@ -255,10 +260,8 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 						</Button>
 						<p>
 							<Button
-								style={{ padding: "var(--epods--space-inset-m)" }}
-								onMouseEnter={() =>
-									alert("Triggered on hover")
-								}
+								style={{ padding: 'var(--epods--space-inset-m)' }}
+								onMouseEnter={() => alert('Triggered on hover')}
 							>
 								Triggered on hover
 							</Button>
