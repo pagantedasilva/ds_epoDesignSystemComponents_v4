@@ -195,7 +195,7 @@ export const FocusControl = (args: ISmartProps) => {
 	const [isOpen, setIsOpen] = React.useState<boolean>(false);
 	const myRef = React.useRef(null);
 	return (
-		<p style={{ width: '400px' }}>
+		<div style={{ width: '400px' }}>
 			<Popover
 				isOpen={isOpen}
 				placement="right"
@@ -226,6 +226,48 @@ export const FocusControl = (args: ISmartProps) => {
 			<div className="mt-m">
 				<Input aria-label="last input" placeholder="This input should focus after the popover's input"></Input>
 			</div>
+		</div>
+	);
+};
+
+export const PopoverInWebComponent = (args: ISmartProps) => {
+	const [isOpen, setIsOpen] = React.useState<boolean>(false);
+	const myRef = React.useRef(null);
+
+	return (
+		<p style={{ width: '400px' }}>
+			<Popover
+				ref={myRef}
+				onClick={() => setIsOpen(!isOpen)}
+				onClickOutside={() => setIsOpen(false)}
+				isOpen={isOpen}
+				placement="bottom"
+				content={
+					<div style={{ border: "solid 1px var(--epods--color-grey-200)", padding: "var(--epods--space-inset-m)" }}>
+						<p>Popover Content:</p>
+						<Button
+							style={{ margin: "var(--epods--space-inset-m) 0" }}
+							onClick={() => {
+								setIsOpen(false);
+							}}
+						>
+							Close the popover
+						</Button>
+						<p>
+							<Button
+								style={{ padding: "var(--epods--space-inset-m)" }}
+								onMouseEnter={() =>
+									alert("Triggered on hover")
+								}
+							>
+								Triggered on hover
+							</Button>
+						</p>
+					</div>
+				}
+			>
+				<Button>Open the popover</Button>
+			</Popover>
 		</p>
 	);
 };
