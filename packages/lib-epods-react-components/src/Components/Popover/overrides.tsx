@@ -25,6 +25,7 @@ export const overrides = (props: any) => {
 		overrides = {},
 		backgroundWhite,
 		isOpen,
+		onClickOutside,
 		...rest
 	} = props;
 

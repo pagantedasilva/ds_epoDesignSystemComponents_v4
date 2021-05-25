@@ -15,7 +15,7 @@ export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, 
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: $theme.checkbox.descriptionSize,
 
-		color: $disabled ? $theme.colors.labelColorDisabled : $theme.checkbox.descriptionColor,
+		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.descriptionColor,
 	};
 });
 
@@ -87,7 +87,7 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: $theme.radio.labelSize,
 
-		color: $disabled ? $theme.colors.labelColorDisabled : $theme.colors.labelColor,
+		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,
 	};
 };
 
@@ -100,7 +100,7 @@ export const CheckboxInput = ($theme: any) => {
 };
 
 export const CheckboxCheckmark = (
-	$theme: any,
+	$theme: typeof Theme,
 	$isFocused: any,
 	$isHovered: any,
 	$isActive: any,
