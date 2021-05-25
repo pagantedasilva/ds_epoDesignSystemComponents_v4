@@ -1,0 +1,20 @@
+/* Popover */
+[data-epo='epo-popover'],
+[data-epo='epo-tooltip'] {
+	--epods--popover-padding: 7px;
+	--epods--popover-fontSize: var(--epods--font-size-p);
+	--epods--popover-lineHeight: 24px;
+
+	--epods--popover-dsComponentMarginTop: 4px;
+
+	@media screen and (min-width: $epo-laptop-xl2-min) {
+		--epods--popover-padding: 8px;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+		--epods--popover-padding: 9px;
+		--epods--popover-lineHeight: 28px;
+
+		--epods--popover-dsComponentMarginTop: 5px;
+	}
+}

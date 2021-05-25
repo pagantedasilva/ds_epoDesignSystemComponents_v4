@@ -5,7 +5,7 @@ import { overrides } from './overrides';
 import { IDummyProps } from './types';
 
 export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
-	const { content, ...rest } = props;
+	const { content, anchor = {}, ...rest } = props;
 	const pos = props.position ? props.position : 'auto';
 	const newContent = () => {
 		return props.content ? (
@@ -16,6 +16,7 @@ export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 			</div>
 		) : null;
 	};
+	const { Anchor, anchorProps } = anchor;
 
 	return (
 		<BWStatefulTooltip
@@ -25,7 +26,11 @@ export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 			{...rest}
 			overrides={overrides(props)}
 		>
-			{props.children}
+			{
+				Anchor
+					? <Anchor {...anchorProps}>{props.children}</Anchor>
+					: props.children
+			}
 		</BWStatefulTooltip>
 	);
 };

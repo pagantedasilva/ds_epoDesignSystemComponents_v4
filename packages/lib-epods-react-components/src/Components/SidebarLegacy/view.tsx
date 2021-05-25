@@ -61,6 +61,7 @@ export const View = (props: EpoType) => {
 	}));
 
 	const hasSubItems = props.items && props.items.some((item: any) => item.iconAfter);
+	var tabIndex = 1;
 
 	const getItem = (item: IItem, index: number) => {
 		const {
@@ -73,12 +74,16 @@ export const View = (props: EpoType) => {
 			tooltipProps = {};
 		if (!item.wrap && tooltip) {
 			Tooltip = StatefulTooltip as any;
-			tooltipProps = tooltip;
+			tooltipProps = {
+				anchor: { Anchor: 'span', anchorProps: { style: { display: 'block' } } },
+				ignoreBoundary: true,
+				...tooltip,
+			};
 		}
 		return item.separator ? (
-			<hr style={separator(!collapsed)} />
+			<hr key={index} style={separator(!collapsed)} />
 		) : (
-			<ItemWrap {...itemWrapProps}>
+			<ItemWrap key={index} {...itemWrapProps}>
 				<ItemWrapAnchor>
 					<Tooltip {...tooltipProps}>
 						<Item
@@ -90,7 +95,7 @@ export const View = (props: EpoType) => {
 							open={item.subItemsOpen === true}
 							key={item.name}
 							onClick={() => (item.name ? setSelected(item.name) : null)}
-							tabIndex={index + 1}
+							tabIndex={tabIndex++}
 							onKeyDown={(e: any) => handleKeyDown(e, item)}
 						>
 							<Link
@@ -108,6 +113,7 @@ export const View = (props: EpoType) => {
 										: 'var(--epods--color-brand-blue)'
 								}
 								title={item.title}
+								tabIndex={-1}
 							/>
 						</Item>
 					</Tooltip>
@@ -134,79 +140,77 @@ export const View = (props: EpoType) => {
 	};
 
 	return (
-			<div style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed(hasSubItems)}>
-				<div style={sidebarTitle}>
-					{collapsed && props.title && (
-						<div>
-							<h4 style={title}>{props.title}</h4>
-							<hr style={separator(!collapsed)} />
-						</div>
-					)}
-				</div>
-				{props.collapseButtonPosition === 'top' && (
+		<div style={collapsed ? sidebarWrapperExpanded(props.alignItems) : sidebarWrapperCollapsed(hasSubItems)}>
+			<div style={sidebarTitle}>
+				{collapsed && props.title && (
 					<div>
-						{props.collapseButton !== false && (
-							<div style={sidbarCollapse}>
-								<Item
-									style={sidebarItem(collapsed || hasSubItems)}
-									onClick={() => collapseHandler(!collapsed)}
-									onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
-									tabIndex={props.items && props.items.length + 1}
-									onMouseEnter={() => setHoverCollapsed(true)}
-									onMouseLeave={() => setHoverCollapsed(false)}
-								>
-									<Link
-										htmlFor="sideBar"
-										collapsed={collapsed || hasSubItems}
-										iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
-										label={!collapsed ? '' : props.collapseButtonLabel}
-										iconColor={
-											hoverCollapsed
-												? 'var(--epods--color-background-btn-outline-hover)'
-												: 'var(--epods--color-brand-blue)'
-										}
-									/>
-								</Item>
-							</div>
-						)}
-					</div>
-				)}
-				<div id="top" style={sidebarTopItems}>
-					<div id="list" style={sidebarTopList()}>
-						{listItems(props.items)}
-						{props.children}
-					</div>
-				</div>
-				{props.collapseButtonPosition === 'bottom' && (
-					<div id="bottom" style={sidebarBottomItems}>
-						{listItems(props.bottomItems)}
-						{props.collapseButton !== false && (
-							<div style={sidbarCollapse}>
-								<Item
-									style={sidebarItem(collapsed || hasSubItems)}
-									onClick={() => collapseHandler(!collapsed)}
-									onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
-									tabIndex={props.items && props.items.length + 1}
-									onMouseEnter={() => setHoverCollapsed(true)}
-									onMouseLeave={() => setHoverCollapsed(false)}
-								>
-									<Link
-										htmlFor="sideBar"
-										collapsed={collapsed || hasSubItems}
-										iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
-										label={!collapsed ? '' : props.collapseButtonLabel}
-										iconColor={
-											hoverCollapsed
-												? 'var(--epods--color-background-btn-outline-hover)'
-												: 'var(--epods--color-brand-blue)'
-										}
-									/>
-								</Item>
-							</div>
-						)}
+						<h4 style={title}>{props.title}</h4>
+						<hr style={separator(!collapsed)} />
 					</div>
 				)}
 			</div>
+			{props.collapseButtonPosition === 'top' && (
+				<div>
+					{props.collapseButton !== false && (
+						<div style={sidbarCollapse}>
+							<Item
+								style={sidebarItem(collapsed || hasSubItems)}
+								onClick={() => collapseHandler(!collapsed)}
+								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
+								tabIndex={tabIndex++}
+							>
+								<Link
+									htmlFor="sideBar"
+									collapsed={collapsed || hasSubItems}
+									iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
+									label={!collapsed ? '' : props.collapseButtonLabel}
+									iconColor={
+										hoverCollapsed
+											? 'var(--epods--color-background-btn-outline-hover)'
+											: 'var(--epods--color-brand-blue)'
+									}
+									tabIndex={-1}
+								/>
+							</Item>
+						</div>
+					)}
+				</div>
+			)}
+			<div id="top" style={sidebarTopItems}>
+				<div id="list" style={sidebarTopList()}>
+					{listItems(props.items)}
+					{props.children}
+				</div>
+			</div>
+			{props.collapseButtonPosition === 'bottom' && (
+				<div id="bottom" style={sidebarBottomItems}>
+					{listItems(props.bottomItems)}
+					{props.collapseButton !== false && (
+						<div style={sidbarCollapse}>
+							<Item
+								style={sidebarItem(collapsed || hasSubItems)}
+								onClick={() => collapseHandler(!collapsed)}
+								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
+								tabIndex={tabIndex++}
+							>
+								<Link
+									htmlFor="sideBar"
+									collapsed={collapsed || hasSubItems}
+									iconBefore={!collapsed ? 'navigate_next' : 'navigate_before'}
+									label={!collapsed ? '' : props.collapseButtonLabel}
+									iconColor={
+										hoverCollapsed
+											? 'var(--epods--color-background-btn-outline-hover)'
+											: 'var(--epods--color-brand-blue)'
+									}
+									tabIndex={-1}
+								/>
+							</Item>
+						</div>
+					)}
+				</div>
+			)}
+		</div>
 	);
 };
 

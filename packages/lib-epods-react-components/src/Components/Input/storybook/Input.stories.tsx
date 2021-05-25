@@ -193,11 +193,18 @@ export const Number = (args: IPropTypes) => {
 	);
 };
 export const Password = (args: IPropTypes) => {
+	const [value, setValue] = React.useState('1234');
 	return (
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Default'} caption={() => 'Input password'}>
-					<Input placeholder="Placeholder" aria-label="Real label" type="password" />
+					<Input
+						placeholder="Placeholder"
+						aria-label="Real label"
+						onChange={event => setValue(event.currentTarget.value)}
+						type="password"
+						value={value}
+					/>
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">

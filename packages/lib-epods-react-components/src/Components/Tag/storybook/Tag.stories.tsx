@@ -58,21 +58,29 @@ export const Variants = (args: IPropTypes) => {
 	);
 };
 
+const tagColours = {
+	negative: {
+		customColor: ColorPalette.red50,
+		actionHoverColor: ColorPalette.red100,
+		actionActiveColor: ColorPalette.red200,
+	},
+};
+
 export const Color = (args: IPropTypes) => {
 	return (
 		<>
 			<Tag>{label}</Tag>
 			<Tag
-				customColor={ColorPalette.cyan50}
-				actionHoverColor={ColorPalette.cyan100}
-				actionActiveColor={ColorPalette.cyan200}
+				customColor={ColorPalette.red50}
+				actionHoverColor={ColorPalette.red100}
+				actionActiveColor={ColorPalette.red200}
 			>
 				{label}
 			</Tag>
 			<Tag
-				customColor={ColorPalette.blueGrey50}
-				actionHoverColor={ColorPalette.blueGrey100}
-				actionActiveColor={ColorPalette.blueGrey200}
+				customColor={ColorPalette.green50}
+				actionHoverColor={ColorPalette.green50}
+				actionActiveColor={ColorPalette.green50}
 			>
 				{label}
 			</Tag>
@@ -85,10 +93,15 @@ export const Disabled = (args: IPropTypes) => {
 };
 
 export const Closeable = (args: IPropTypes) => {
+	const [showTag, setShowTag] = React.useState(true);
 	return (
-		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
-			{label}
-		</Tag>
+		<div>
+			{showTag && (
+				<Tag onClick={() => alert('onClick event')} onActionClick={() => setShowTag(false)}>
+					{label}
+				</Tag>
+			)}
+		</div>
 	);
 };
 

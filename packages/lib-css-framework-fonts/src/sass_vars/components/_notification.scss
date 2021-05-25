@@ -1,0 +1,28 @@
+/* Notification */
+[data-epo='epo-notification'] {
+	--epods--notification-body-padding-topBottom: 11px;
+	--epods--notification-body-padding-right: 11px;
+	--epods--notification-body-padding-left: 15px;
+	--epods--notification-close-margin-left: 4px;
+	--epods--notification-action-margin-top: 11px;
+	--epods--notification-action-margin-between: 7px;
+
+	@media screen and (min-width: 1600px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--notification-body-padding-topBottom: 12px;
+		--epods--notification-body-padding-right: 12px;
+		--epods--notification-body-padding-left: 16px;
+		--epods--notification-action-margin-top: 12px;
+		--epods--notification-action-margin-between: 8px;
+	}
+
+	@media screen and (min-width: 1921px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--notification-body-padding-topBottom: 14px;
+		--epods--notification-body-padding-right: 14px;
+		--epods--notification-body-padding-left: 19px;
+		--epods--notification-close-margin-left: 5px;
+		--epods--notification-action-margin-top: 14px;
+		--epods--notification-action-margin-between: 9px;
+	}
+}

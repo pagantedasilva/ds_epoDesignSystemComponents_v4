@@ -1,28 +1,20 @@
-import React, { useEffect, useState } from 'react';
-import { withPermissions  } from '../../Utilities/hoc/withPermissions';
-import { View } from './view';
+import React from 'react';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Client as Styletron } from 'styletron-engine-atomic';
+import { BaseProvider } from '../../Themes/';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { ISmartProps } from './types';
-import { IItem } from '../Sidebar/types';
-import { useWindowSize } from '../../Utilities/utils/hooks/hooks';
+import { EpoShell } from './view';
 
-export const EpoShell = (props: ISmartProps) => {
-	const [width] = useWindowSize();
-	const [combineDrawerItems, setCombineDrawerItems] = useState<IItem[] | undefined>([]);
+export type ShellProps = ISmartProps;
+const engine = new Styletron({ prefix: 'epo_' });
 
-	useEffect(() => {
-		if (width <= 1279 && props.menuItems && props.headerDrawerItems) {
-			setCombineDrawerItems([
-				...props.headerDrawerItems,
-				...[
-					{
-						itemsGroup: props.menuItems,
-					},
-				],
-			]);
-		}
-	}, [props.headerDrawerItems, props.menuItems, width]);
-
-	return <View {...props} combineDrawerItems={combineDrawerItems} />;
+export const Shell = (props: ISmartProps) => {
+	return (
+		<StyletronProvider value={engine}>
+			<BaseProvider theme={Theme}>
+				<EpoShell {...props} />
+			</BaseProvider>
+		</StyletronProvider>
+	);
 };
-
-export const Shell = withPermissions(EpoShell);

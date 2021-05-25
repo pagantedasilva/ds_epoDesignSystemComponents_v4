@@ -92,7 +92,12 @@ export const Info = (args: IPropTypes) => {
 					//minDate={minDate}
 					//maxDate={maxDate}
 					value={value}
-					onChange={({ date }) => {setValue(Array.isArray(date) ? date : [date]);} }
+					//@ts-ignore
+					onChange={({ date }) => {
+						//@ts-ignore
+						setValue(Array.isArray(date) ? date : [date]);
+						console.log('changed');
+					}}
 				/>
 			</FormControl>
 		</div>
@@ -163,7 +168,9 @@ export const MinMaxDates = (args: IPropTypes) => {
 					{...args}
 					minDate={minDate}
 					maxDate={maxDate}
+					//@ts-ignore
 					value={value}
+					//@ts-ignore
 					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
 				/>
 			</FormControl>
@@ -187,6 +194,7 @@ export const WithExcludeDates = (args: IPropTypes) => {
 					{...args}
 					excludeDates={excludeDates}
 					value={value}
+					// @ts-ignore
 					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
 				/>
 			</FormControl>

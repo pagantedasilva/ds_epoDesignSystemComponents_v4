@@ -51,10 +51,11 @@ export interface TETHER_PLACEMENT {
 export interface ISharedOwnProps {
 	anchorProps?: any;
 	backgroundWhite?: boolean;
+	overrides?: any;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = StatefulPopoverProps;
+type ISharedExternalProps = Omit<StatefulPopoverProps, 'overrides'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

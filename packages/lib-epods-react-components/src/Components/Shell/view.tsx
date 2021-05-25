@@ -1,44 +1,61 @@
-import React, { useState, useEffect, useLayoutEffect } from 'react';
-import { ThemeProvider } from 'baseui';
-import { Header } from '../Header';
-import { SideBar } from '../Sidebar';
-import { Grid, HeaderSection, MenuSection, MainSection } from './styles';
+import React, { lazy, Suspense, useState } from 'react';
+import 'flexlayout-react/style/light.css';
+import FlexLayout, { Model, TabNode } from 'flexlayout-react';
+import { FlexLayoutContainer, FlexLayoutWrapper, ToolbarWrapper, LayoutWrapper } from './styles';
+import layout from './layout.json';
+import Toolbar from './Toolbar';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { useWindowSize } from '../../Utilities/utils/hooks/hooks';
 
-export const View = (props: IDummyProps) => {
-	const [width] = useWindowSize();
+const Bar = lazy(() => import('./Bar'));
+const Foo = lazy(() => import('./Foo'));
+
+export const EpoShell: React.FC<IDummyProps> = ({}) => {
+	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout));
+	const [counter, setCounter] = useState(0);
+	const [modelChange, setModelChange] = useState(0);
+
+	const incrementor = () => {
+		setCounter(state => state + 1);
+	};
+
+	const factory = (node: TabNode) => {
+		switch (node.getComponent()) {
+			case 'bar':
+				return (
+					<Suspense fallback={<div>Loading...</div>}>
+						<Bar count={counter} incrementor={incrementor} />
+					</Suspense>
+				);
+			case 'foo':
+				return (
+					<Suspense fallback={<div>Loading...</div>}>
+						<Foo count={counter} incrementor={incrementor} />
+					</Suspense>
+				);
+			default:
+				return '';
+		}
+	};
+
+	const onModelChange = (model: Model) => {
+		setModelChange(state => state + 1);
+		console.log(JSON.stringify(model.toJson().layout));
+	};
 
 	return (
-			<Grid>
-				<HeaderSection>
-					<Header
-						appName={props.headerAppName}
-						isDrawer={props.headerDrawer}
-						drawerTitle={props.headerDrawerTitle}
-						drawerItems={width > 1279 ? props.headerDrawerItems : props.combineDrawerItems}
-						headerActions={props.headerActions}
-						centerSection={props.headerCenterSection}
-						isOpenDrawer={props.headerIsOpenDrawer}
-						onOpenDrawer={props.onOpenDrawerHeader}
-						drawerItemSelected={props.headerDrawerItemSelected}
-					/>
-				</HeaderSection>
-				{width > 1279 && (
-					<MenuSection>
-						<SideBar
-							items={props.menuItems}
-							isExpanded={props.menuIsExpanded}
-							title={props.menuTitle}
-							itemSelected={props.menuItemSelected}
-							alignItems={props.menuAlignItems}
-							collapseButton={props.menuCollapseButton}
-							scrollable={props.menuScrollable}
-						/>
-					</MenuSection>
-				)}
-				<MainSection>{props.children}</MainSection>
-			</Grid>
+		<FlexLayoutContainer>
+			<FlexLayoutWrapper>
+				<ToolbarWrapper>
+					<Toolbar model={model} />
+				</ToolbarWrapper>
+				<LayoutWrapper>
+					<FlexLayout.Layout
+						model={model}
+						factory={factory}
+						onModelChange={onModelChange}
+					></FlexLayout.Layout>
+				</LayoutWrapper>
+			</FlexLayoutWrapper>
+		</FlexLayoutContainer>
 	);
 };
