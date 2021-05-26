@@ -17,7 +17,7 @@ describe('Feedback component', () => {
 
   test('is kind of positive', () => {
     const FeedbackWithTheme = wrappedWithTheme(
-        <Feedback text={'Feedback message'} kind="info" data-testid="epo-feedback" />
+        <Feedback text={'Feedback message'} kind="positive" data-testid="epo-feedback" />
       );
 
     render(<FeedbackWithTheme />);
@@ -27,7 +27,7 @@ describe('Feedback component', () => {
 
   test('is kind of warning', () => {
     const FeedbackWithTheme = wrappedWithTheme(
-        <Feedback text={'Feedback message'} kind="info" data-testid="epo-feedback" />
+        <Feedback text={'Feedback message'} kind="warning" data-testid="epo-feedback" />
       );
 
     render(<FeedbackWithTheme />);
@@ -37,7 +37,7 @@ describe('Feedback component', () => {
 
   test('is kind of negative', () => {
     const FeedbackWithTheme = wrappedWithTheme(
-        <Feedback text={'Feedback message'} kind="info" data-testid="epo-feedback" />
+        <Feedback text={'Feedback message'} kind="negative" data-testid="epo-feedback" />
       );
 
     render(<FeedbackWithTheme />);
@@ -45,8 +45,8 @@ describe('Feedback component', () => {
     expect(screen.getByTestId('epo-feedback')).toHaveAttribute('kind', 'negative');
   });
 
-  jest.setTimeout(1000);
   test('is autohide', async () => {
+    jest.setTimeout(1000);
     const FeedbackWithTheme = wrappedWithTheme(
         <Feedback
           text={'Here is a clear explanation of the message props: autohide duration= 1000'}
@@ -73,5 +73,4 @@ describe('Feedback component', () => {
     expect(screen.getByTestId('epo-feedback')).toHaveAttribute('kind', 'negative');
     expect(screen.getByTestId('epo-feedback')).toHaveAttribute('tooltip');
   });
-  
 })

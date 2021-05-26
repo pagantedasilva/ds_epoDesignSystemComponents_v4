@@ -20,11 +20,11 @@ describe('Dialog component', () => {
 
     render(<DialogWithTheme />);
     expect(screen.getByText('Open dialog')).toBeInTheDocument();
-    expect(screen.getByText('Dialog body text')).not.toBeInTheDocument();
+    expect(screen.getByText('Dialog body text')).toBeInTheDocument();
   });
 
   test('is opened', () => {
-    const [isOpen, setIsOpen] = useState(true);
+    const [isOpen, setIsOpen] = useState(false);
     const DialogWithTheme = wrappedWithTheme(
         <>
             <Button onClick={() => setIsOpen(true)} data-testid="epo-dialog-button">Open dialog</Button>
