@@ -82,7 +82,6 @@ describe('Checkbox component', () => {
             name="test-name"
             description={'Medium description'}
             checked
-            disabled={false}
             checkmarkIcon="star"
         >
           Checkbox label
@@ -94,7 +93,6 @@ describe('Checkbox component', () => {
     expect(screen.getByText('Medium description')).toBeInTheDocument();
     expect(screen.getByTestId('epo-checkbox')).toHaveDescription('Medium description');
     expect(screen.getByTestId('epo-checkbox')).toBeChecked();
-    expect(screen.getByTestId('epo-checkbox')).not.toBeDisabled();
     fireEvent.click(screen.getByTestId('epo-checkbox'));
     expect(screen.getByTestId('epo-checkbox').checked).toEqual(false);
   });
