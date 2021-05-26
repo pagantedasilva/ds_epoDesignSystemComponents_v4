@@ -65,7 +65,7 @@ describe('Feedback component', () => {
 
   test('to have a tooltip', () => {
     const FeedbackWithTheme = wrappedWithTheme(
-        <Feedback text={'Feedback message'} kind="info" data-testid="epo-feedback" />
+        <Feedback text="Feedback message" kind="info" data-testid="epo-feedback" />
       );
 
     render(<FeedbackWithTheme />);
