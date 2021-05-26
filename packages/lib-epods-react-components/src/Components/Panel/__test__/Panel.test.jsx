@@ -9,7 +9,7 @@ describe('Panel component', () => {
     const PanelWithTheme = wrappedWithTheme(
         <Panel 
             data-testid="epo-panel"
-            title={'Panel header'}
+            title="Panel header"
         >
             Panel body text
 	    </Panel>
@@ -24,14 +24,13 @@ describe('Panel component', () => {
     const PanelWithTheme = wrappedWithTheme(
         <Panel 
             data-testid="epo-panel"
-            title={'Panel header'}
+            title="Panel header"
         >
             Panel body text
 	    </Panel>
       );
 
     render(<PanelWithTheme />);
-    expect(screen.getByText('Panel header')).toBeInTheDocument();
     expect(screen.getByText('Panel body text')).not.toBeInTheDocument();
     fireEvent.click(screen.getByTestId('epo-panel'));
     expect(screen.getByText('Panel body text')).toBeInTheDocument();
