@@ -27,64 +27,44 @@ describe('Notification component', () => {
       );
 
     render(<NotificationWithTheme />);
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('text');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('externalLink');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('link');
-    expect(screen.getByText(text)).toBeInTheDocument();
     expect(screen.getByTestId('epo-notification')).toHaveAttribute('theme', 'positive');
   });
 
   test('is warning by theme', () => {
     const NotificationWithTheme = wrappedWithTheme(
-        <Notification theme="positive" text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />
+        <Notification theme="warning" text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />
       );
 
     render(<NotificationWithTheme />);
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('text');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('externalLink');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('link');
-    expect(screen.getByText(text)).toBeInTheDocument();
     expect(screen.getByTestId('epo-notification')).toHaveAttribute('theme', 'warning');
   });
 
   test('is negative by theme', () => {
     const NotificationWithTheme = wrappedWithTheme(
-        <Notification theme="positive" text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />
+        <Notification theme="negative" text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />
       );
 
     render(<NotificationWithTheme />);
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('text');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('externalLink');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('link');
-    expect(screen.getByText(text)).toBeInTheDocument();
     expect(screen.getByTestId('epo-notification')).toHaveAttribute('theme', 'negative');
   });
 
   test('is neutral by theme', () => {
     const NotificationWithTheme = wrappedWithTheme(
-        <Notification theme="positive" text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />
+        <Notification theme="neutral" text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />
       );
 
     render(<NotificationWithTheme />);
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('text');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('externalLink');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('link');
-    expect(screen.getByText(text)).toBeInTheDocument();
     expect(screen.getByTestId('epo-notification')).toHaveAttribute('theme', 'neutral');
   });
 
   test('is text max length', () => {
     const NotificationWithTheme = wrappedWithTheme(
-        <Notification theme="positive" text={'Max text length: 200 characters. If text length is more than 200 characters, the text will be cut. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'} externalLink={externalLink} link={link} data-testid="epo-notification" />
+        <Notification theme="positive" text='Max text length: 200 characters. If text length is more than 200 characters, the text will be cut. Lorem Ipsum is simply dummy text of the printing and typesetting industry.' externalLink={externalLink} link={link} data-testid="epo-notification" />
       );
 
     render(<NotificationWithTheme />);
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('text');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('externalLink');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('link');
     expect(screen.getByText(text)).not.toBeInTheDocument();
     expect(screen.getByTestId('epo-notification')).toHaveAttribute('theme', 'positive');
-
   });
 
   jest.setTimeout(1000);
@@ -101,13 +81,9 @@ describe('Notification component', () => {
       );
 
     render(<NotificationWithTheme />);
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('text');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('externalLink');
-    expect(screen.getByTestId('epo-notification')).toHaveAttribute('link');
     expect(screen.getByText('Here is a clear explanation of the message props: autohide duration= 1000')).toBeInTheDocument();
     expect(screen.getByTestId('epo-notification')).toHaveAttribute('theme', 'positive');
     await new Promise((r) => setTimeout(r, 1000));
     expect(screen.getByTestId('epo-notification')).not.toBeInTheDocument();
   });
-  
 })
