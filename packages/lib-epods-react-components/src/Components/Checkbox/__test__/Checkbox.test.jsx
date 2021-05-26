@@ -72,7 +72,7 @@ describe('Checkbox component', () => {
     expect(screen.getByTestId('epo-checkbox')).toBeDisabled();
   });
 
-  test('is unchecked', () => {
+  test('is checked', () => {
     const CheckboxWithTheme = wrappedWithTheme(
         <Checkbox
             data-testid="epo-checkbox"
