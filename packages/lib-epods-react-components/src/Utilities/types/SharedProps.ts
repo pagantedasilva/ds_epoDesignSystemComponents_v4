@@ -8,7 +8,7 @@
 export const getBaseCustomProps = (props: any) => {
 	return {
 		//key: props['root-key'],
-		ref: props['root-ref'],
+		//ref: props['root-ref'],
 		//title: props['root-title'],
 		role: props['root-role'],
 		tabIndex: props['root-tabindex'],

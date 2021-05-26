@@ -1,4 +1,6 @@
 import React from 'react';
+import { StatefulPopover as Popover } from '../../Popover';
+import { List } from '../../List';
 
 export const contentSidebarBase = [
 	{
@@ -765,5 +767,119 @@ export const contentSideBarBottomSection = [
 		},
 		URL: '#',
 		action: () => alert('account_balance'),
+	},
+];
+
+export const contentSideBarWithSubItems = [
+	{
+		name: 'search',
+		label: 'Dosier search',
+		icon: 'search',
+		tooltip: {
+			content: 'Bla',
+			position: 'right',
+			onMouseEnterDelay: 300,
+			onMouseLeaveDelay: 0,
+		},
+		URL: '#',
+		action: () => alert('Dosier Search'),
+		iconAfter: 'chevron_right',
+		wrap: Popover,
+		wrapProps: {
+			anchorProps: {
+				style: {
+					display: 'block'
+				}
+			},
+			overrides: {
+				Inner: {
+					style : {
+						paddingTop: 0,
+						paddingBottom: 0,
+						paddingRight: 0,
+						paddingLeft: 0,
+					}
+				},
+				Body: {
+					style : {
+						zIndex: 10
+					}
+				}
+			},
+			content: () =>
+				<List
+					items={[{label: 'Sub Item 1'}, {label: 'Sub Item 2'}]}
+					onItemSelect={(item) => alert()}
+				/>,
+			triggerType: 'hover',
+			ignoreBoundary: true,
+			returnFocus: true,
+			placement: 'rightTop',
+			onMouseLeaveDelay: 50,
+			showArrow: false,
+			popoverMargin: 5,
+		},
+	},
+	{
+		name: 'events',
+		label: 'Events',
+		icon: 'assessment',
+		tooltip: {
+			content: 'Bla',
+			position: 'right',
+			onMouseEnterDelay: 300,
+			onMouseLeaveDelay: 0,
+		},
+		URL: '#',
+		action: () => alert('Events'),
+	},
+	{
+		name: 'warnings',
+		label: 'Warnings',
+		icon: 'warning',
+		tooltip: {
+			content: 'Bla',
+			position: 'right',
+			onMouseEnterDelay: 300,
+			onMouseLeaveDelay: 0,
+		},
+		URL: '#',
+		action: () => alert('Warnings'),
+		iconAfter: 'chevron_right',
+		wrap: Popover,
+		wrapProps: {
+			anchorProps: {
+				style: {
+					display: 'block'
+				}
+			},
+			overrides: {
+				Inner: {
+					style : {
+						paddingTop: 0,
+						paddingBottom: 0,
+						paddingRight: 0,
+						paddingLeft: 0,
+					}
+				},
+				Body: {
+					style : {
+						zIndex: 10
+					}
+				}
+			},
+			content: () =>
+					<List
+							items={[{label: 'Sub Item 1'}, {label: 'Sub Item 2'}]}
+							onItemSelect={(item) => alert()}
+					/>,
+			triggerType: 'hover',
+			ignoreBoundary: true,
+			returnFocus: true,
+			placement: 'rightTop',
+			onMouseLeaveDelay: 50,
+			showArrow: false,
+			popoverMargin: 5,
+		},
 	},
 ];

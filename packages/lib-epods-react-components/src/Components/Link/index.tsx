@@ -17,7 +17,7 @@ export type LinkProps = ISmartProps & any;
 // 	return <View {...props} />;
 // };
 
-export const Link: ComponentWithAs<any, ISmartProps> = props => {
+const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const Component: StyletronComponent<any> =
@@ -28,7 +28,13 @@ export const Link: ComponentWithAs<any, ISmartProps> = props => {
 			: styled<ISmartProps, any, typeof Theme>(as, itemStyles);
 
 	return (
-		<Component data-epo="epo-link" tabIndex={tabIndex} {...rest} {...getBaseCustomProps(props)}>
+		<Component
+			data-epo="epo-link"
+			tabIndex={tabIndex}
+			{...rest}
+			ref={props['root-ref']}
+			{...getBaseCustomProps(props)}
+		>
 			{props.iconBefore && (
 				<MIcon
 					icon={props.iconBefore}
@@ -45,3 +51,9 @@ export const Link: ComponentWithAs<any, ISmartProps> = props => {
 		</Component>
 	);
 };
+
+export const Link = React.forwardRef((props: ISmartProps & { as?: any }, ref: any) => (
+	<_Link {...props} root-ref={ref}>
+		{props.children}
+	</_Link>
+));

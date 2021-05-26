@@ -70,35 +70,35 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 			backgroundColor: $theme.dialog.dialogPositiveBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorPositive),
-			color: $theme.dialogPositiveText,
+			color: $theme.dialog.dialogPositiveText,
 		};
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: $theme.dialog.dialogWarningBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorWarning),
-			color: $theme.dialogWarningText,
+			color: $theme.dialog.dialogWarningText,
 		};
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: $theme.dialog.dialogNegativeBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorNegative),
-			color: $theme.dialogNegativeText,
+			color: $theme.dialog.dialogNegativeText,
 		};
 	} else if (kind === 'info') {
 		return {
 			backgroundColor: $theme.dialog.dialogInfoBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorInfo),
-			color: $theme.dialogInfoText,
+			color: $theme.dialog.dialogInfoText,
 		};
 	} else {
 		return {
 			backgroundColor: $theme.dialog.dialogNeutralBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorNeutral),
-			color: $theme.dialogNeutralText,
+			color: $theme.dialog.dialogNeutralText,
 		};
 	}
 };

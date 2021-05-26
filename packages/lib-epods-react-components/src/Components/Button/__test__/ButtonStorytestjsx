@@ -1,8 +1,0 @@
-import { Info, Themes } from '../storybook/Button.stories';
-import { render, screen } from '@testing-library/react';
-
-test('should render', () => {
-	render(<Info {...Info.arguments} />);
-	//expect(screen.getByRole('badge')).toHaveTextContent(/badge/i);
-	expect(screen.getByRole('button')).toBe(/button/i);
-});

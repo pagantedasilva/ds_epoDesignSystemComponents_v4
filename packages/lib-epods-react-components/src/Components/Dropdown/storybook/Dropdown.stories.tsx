@@ -135,6 +135,8 @@ export const PresetSelect = (args: IPropTypes) => {
 };
 export const PresetCombo = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const ref = React.useRef(null);
+
 	return (
 		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown combo">
@@ -145,6 +147,7 @@ export const PresetCombo = (args: IPropTypes) => {
 					placeholder="Placeholder..."
 					value={value}
 					onChange={params => setValue(params.value)}
+					root-ref={ref}
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
 						{ label: 'Aqua', id: '#00FFFF' },
