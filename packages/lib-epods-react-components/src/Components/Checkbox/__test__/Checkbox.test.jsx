@@ -56,8 +56,8 @@ describe('Checkbox component', () => {
             id="test-id"
             name="test-name"
             description={'Medium description'}
-            checked
-            disabled={false}
+            checked={false}
+            disabled
             checkmarkIcon="star"
         >
           Checkbox label
@@ -68,8 +68,8 @@ describe('Checkbox component', () => {
     expect(screen.getByTestId('epo-checkbox')).toHaveAttribute('aria-label', 'Checkbox form');
     expect(screen.getByText('Medium description')).toBeInTheDocument();
     expect(screen.getByTestId('epo-checkbox')).toHaveDescription('Medium description');
-    expect(screen.getByTestId('epo-checkbox')).toBeChecked();
-    expect(screen.getByTestId('epo-checkbox')).not.toBeDisabled();
+    expect(screen.getByTestId('epo-checkbox')).not.toBeChecked();
+    expect(screen.getByTestId('epo-checkbox')).toBeDisabled();
   });
 
   test('is unchecked', () => {
