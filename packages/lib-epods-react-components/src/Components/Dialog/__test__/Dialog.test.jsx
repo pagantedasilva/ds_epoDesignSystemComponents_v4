@@ -6,15 +6,13 @@ import { wrappedWithTheme } from "../../../Utilities/test/test-utils";
 
 describe('Dialog component', () => {
   test('is rendered', () => {
-    const [isOpen, setIsOpen] = useState(true);
     const DialogWithTheme = wrappedWithTheme(
         <>
-            <Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-            <Dialog icon="chat" kind="neutral" isOpen={isOpen} data-testid="epo-dialog">
-				<p>
-					Dialog body text
-				</p>
-			</Dialog>
+          <Dialog icon="chat" kind="neutral" isOpen data-testid="epo-dialog">
+            <p>
+              Dialog body text
+            </p>
+          </Dialog>
         </>
       );
 
@@ -27,12 +25,12 @@ describe('Dialog component', () => {
     const [isOpen, setIsOpen] = useState(false);
     const DialogWithTheme = wrappedWithTheme(
         <>
-            <Button onClick={() => setIsOpen(true)} data-testid="epo-dialog-button">Open dialog</Button>
-            <Dialog icon="chat" kind="neutral" isOpen={isOpen} data-testid="epo-dialog">
-				<p>
-					Dialog body text
-				</p>
-			</Dialog>
+          <Button onClick={() => setIsOpen(true)} data-testid="epo-dialog-button">Open dialog</Button>
+          <Dialog icon="chat" kind="neutral" isOpen={isOpen} data-testid="epo-dialog">
+            <p>
+              Dialog body text
+            </p>
+          </Dialog>
         </>
       );
 

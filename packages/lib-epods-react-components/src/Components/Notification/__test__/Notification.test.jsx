@@ -67,8 +67,8 @@ describe('Notification component', () => {
     expect(screen.getByTestId('epo-notification')).toHaveAttribute('theme', 'positive');
   });
 
-  jest.setTimeout(1000);
   test('is autohide', async () => {
+    jest.setTimeout(1000);
     const NotificationWithTheme = wrappedWithTheme(
         <Notification
 			text={'Here is a clear explanation of the message props: autohide duration= 1000'}

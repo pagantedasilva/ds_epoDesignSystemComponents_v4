@@ -13,7 +13,7 @@ describe('Checkbox component', () => {
             data-attr="custom attr"
             id="test-id"
             name="test-name"
-            description={'Medium description'}
+            description="Medium description"
             checked
         >
           Checkbox label
@@ -35,7 +35,7 @@ describe('Checkbox component', () => {
             data-attr="custom attr"
             id="test-id"
             name="test-name"
-            description={'Medium description'}
+            description="Medium description"
             checked
             checkmarkIcon="star"
         >
@@ -55,7 +55,7 @@ describe('Checkbox component', () => {
             data-attr="custom attr"
             id="test-id"
             name="test-name"
-            description={'Medium description'}
+            description="Medium description"
             checked={false}
             disabled
             checkmarkIcon="star"
@@ -80,7 +80,7 @@ describe('Checkbox component', () => {
             data-attr="custom attr"
             id="test-id"
             name="test-name"
-            description={'Medium description'}
+            description="Medium description"
             checked
             checkmarkIcon="star"
         >
