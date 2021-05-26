@@ -37,7 +37,7 @@ export const LayoutWrapper: StyletronComponent<any> = styled('div', {
 	right: '0px',
 	bottom: '0px',
 	position: 'relative',
-	border: '1px solid #ddd',
+	border: '1px solid var(--epods--color-grey-700)',
 	width: '100%',
 	height: '100%',
 });
