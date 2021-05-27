@@ -5,8 +5,35 @@ export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
-			style: {},
-			props: {}
-		}
+			style: ({ $theme, $size }: any) => {
+				return {
+					backgroundColor: $theme.avatar.background,
+					width: $size ? $size : $theme.avatar.size,
+					height: $size ? $size : $theme.avatar.size,
+				};
+			},
+			props: {
+				'data-epo': 'epo-avatar',
+			},
+		},
+
+		Avatar: {
+			style: ({ $theme, $size, $didImageFailToLoad }: any) => {
+				const bg = $didImageFailToLoad ? { backgroundColor: $theme.avatar.background } : {};
+				return {
+					...bg,
+					width: $size ? $size : $theme.avatar.size,
+					height: $size ? $size : $theme.avatar.size,
+				};
+			},
+		},
+
+		Initials: {
+			style: ({ $theme }: any) => {
+				return {
+					fontFamily: $theme.avatar.fontFamily,
+				};
+			},
+		},
 	};
 };

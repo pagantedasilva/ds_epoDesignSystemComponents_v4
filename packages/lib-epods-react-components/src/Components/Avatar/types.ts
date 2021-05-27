@@ -1,4 +1,4 @@
-import { ModalProps } from 'baseui/modal';
+import { AvatarProps } from 'baseui/avatar';
 import React from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
@@ -7,10 +7,10 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * Dummy and Smart shared props
  * ----------------------------------
  */
-interface ISharedOwnProps {}
+export interface ISharedOwnProps {}
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ModalProps & Omit<React.ComponentProps<'div'>, 'ref'>;
+type ISharedExternalProps = AvatarProps & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -23,7 +23,7 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
@@ -31,7 +31,7 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
@@ -40,7 +40,7 @@ interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-interface IDummyOwnProps {}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

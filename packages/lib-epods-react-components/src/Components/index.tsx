@@ -75,4 +75,4 @@ export { Header } from './Header';
 /**
  * PoC
  */
-export { Shell } from './Shell';
+//export { Shell } from './Shell';
