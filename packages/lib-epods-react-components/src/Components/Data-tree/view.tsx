@@ -5,13 +5,11 @@ import { IDummyProps } from './types';
 //import './icons.scss';
 //import './styles.scss';
 
-const ViewTable = (props: IDummyProps, ref: any) => {
-	const { ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { rootref, ...rest } = props;
 	return (
 		<div data-epo="epo-table" className="epo-table">
-			<TreeTable ref={ref} {...rest}></TreeTable>
+			<TreeTable ref={rootref} {...rest}></TreeTable>
 		</div>
 	);
-};
-
-export const View = forwardRef(ViewTable);
+});

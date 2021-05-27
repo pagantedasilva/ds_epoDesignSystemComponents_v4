@@ -16,7 +16,7 @@ export interface ISharedOwnProps {
 	className?: string;
 }
 
-type ISharedExternalProps = Omit<TagProps, 'kind' & 'color'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<TagProps, 'color'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &

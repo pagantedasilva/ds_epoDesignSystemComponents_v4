@@ -32,7 +32,7 @@ export const View = (props: IDummyProps) => {
 	return (
 		<Tag
 			variant={variant}
-			kind="neutral"
+			//kind="neutral"
 			title={props.title}
 			overrides={
 				overrides(

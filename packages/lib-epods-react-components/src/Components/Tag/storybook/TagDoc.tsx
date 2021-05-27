@@ -3,7 +3,7 @@ import React, { FC, ReactNode } from 'react';
 import { VARIANT } from 'baseui/tag';
 import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes extends ISmartCustomProps {
+export interface IPropTypes extends Omit<ISmartCustomProps, 'kind'> {
 	/**
 	 * Visible label
 	 */
@@ -69,6 +69,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Calls an onKeyDown event
 	 * */
 	onKeyDown?: (event: Event) => any;
+	/**
+	 * TODO: Kind
+	 */
+	kind?: 'neutral' | 'positive' | 'warning' | 'negative';
 }
 
 export const DocTag: FC<IPropTypes> = props => {

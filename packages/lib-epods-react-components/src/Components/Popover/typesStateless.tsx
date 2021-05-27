@@ -50,7 +50,6 @@ export interface TETHER_PLACEMENT {
  */
 export interface ISharedOwnProps {
 	anchorProps?: any;
-	backgroundWhite?: boolean;
 	overrides?: any;
 }
 

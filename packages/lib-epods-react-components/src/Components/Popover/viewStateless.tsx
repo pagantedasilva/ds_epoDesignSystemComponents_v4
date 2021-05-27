@@ -2,6 +2,7 @@ import React from 'react';
 import { Popover } from 'baseui/popover';
 import { IDummyProps } from './typesStateless';
 import { overrides as customOverrides } from './overrides';
+import { mergeOverrides } from 'baseui';
 
 export const StatelessPopover = (props: IDummyProps, ref: any) => {
 	const { showArrow = true, anchorProps, overrides, onClickOutside, ...rest } = props;
@@ -29,7 +30,7 @@ export const StatelessPopover = (props: IDummyProps, ref: any) => {
 		<Popover
 			ref={ref}
 			showArrow={showArrow}
-			overrides={customOverrides(props)}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 			onClickOutside={onClickOutsideHandler}
 			{...rest}
 		>

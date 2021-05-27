@@ -4,11 +4,24 @@ import { focusRing } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typeof Theme) => {
+	const BG = props.kind
+		? {}
+		: {
+				backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
+				':hover': {
+					backgroundColor: props.disabled ? '' : props.actionHoverColor,
+					borderLeftColor: props.disabled
+						? $theme.tag.tagDisabledInnerBorderColor
+						: props.customColor || $theme.tag.tagInnerBorderColor,
+				},
+				':active': {
+					backgroundColor: props.disabled ? '' : props.actionActiveColor,
+				},
+		  };
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
 		height: '24px',
-		backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
-		':focus': focusRing,
+		...BG,
 	};
 };
 
@@ -23,6 +36,22 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 };
 
 export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme) => {
+	const BG = props.kind
+		? {}
+		: {
+				backgroundColor: props.disabled ? $theme.tag.tagDisabledColor : props.customColor,
+				':hover': {
+					backgroundColor: props.disabled ? '' : props.actionHoverColor,
+					borderLeftColor: props.disabled
+						? $theme.tag.tagDisabledInnerBorderColor
+						: props.customColor || $theme.tag.tagInnerBorderColor,
+					filter: 'brightness(80%)',
+				},
+				':active': {
+					backgroundColor: props.disabled ? '' : props.actionActiveColor,
+					filter: 'brightness(70%)',
+				},
+		  };
 	return {
 		width: '32px',
 		height: $variant === 'outlined' ? '22px' : '24px',
@@ -32,16 +61,7 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 		borderLeftWidth: $variant === 'outlined' ? '1px' : '',
 		borderLeftStyle: $variant === 'outlined' ? 'solid' : '',
 		borderLeftColor: props.disabled ? $theme.tag.tagDisabledInnerBorderColor : $theme.colors.white,
-
-		':hover': {
-			backgroundColor: props.disabled ? '' : props.actionHoverColor,
-			borderLeftColor: props.disabled
-				? $theme.tag.tagDisabledInnerBorderColor
-				: props.customColor || $theme.tag.tagInnerBorderColor,
-		},
-		':active': {
-			backgroundColor: props.disabled ? '' : props.actionActiveColor,
-		},
+		...BG,
 	};
 };
 
