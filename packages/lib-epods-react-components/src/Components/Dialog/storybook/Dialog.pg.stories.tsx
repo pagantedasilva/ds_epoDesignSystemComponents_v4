@@ -18,7 +18,7 @@ export default {
 		children: { table: { disable: true } },
 		closeable: { table: { category: 'Content' } },
 		size: { table: { category: 'Content' } },
-		isOpen: { table: { category: 'Control' } },
+		isOpen: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		animate: { table: { disable: true } },
 		autofocus: { table: { disable: true } },
@@ -44,7 +44,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'#anchor--drupal-overlays-dialog--info {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--playground-lite     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -63,7 +63,7 @@ export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = '
 	const [isOpen, setIsOpen] = useState(true);
 	const [detail, showDetail] = useState(false);
 	return (
-		<div className="p-m d-flex justify-content-center">
+		<div className="p-m">
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<p>
@@ -79,7 +79,7 @@ export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = '
 				<DialogFooter>
 					<div>
 						<Link as="button" onClick={() => showDetail(!detail)}>
-							{detail ? 'Hide' : 'More'} info...
+							{detail ? 'Hide' : 'Show'} detail
 						</Link>
 					</div>
 					<div>

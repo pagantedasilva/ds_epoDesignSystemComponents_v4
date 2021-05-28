@@ -44,7 +44,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'#anchor--drupal-overlays-dialog--info {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -62,7 +62,7 @@ export default {
 export const PlaygroundLite = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<div className="p-m mx-auto" style={{ width: 600 }}>
+		<div className="p-m">
 			<Tabs {...args}>
 				<Tab title="First">Content 1</Tab>
 				<Tab title="Second">Content 2</Tab>

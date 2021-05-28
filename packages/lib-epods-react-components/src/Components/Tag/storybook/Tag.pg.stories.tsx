@@ -1,11 +1,11 @@
 import React from 'react';
 
-import { DocTag as Tag, IPropTypes } from './TagDoc';
+import { DocTag as _Tag, IPropTypes } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { TagProps } from '..';
+import { Tag, TagProps } from '..';
 export default {
 	title: 'Drupal/Information/Tag',
 	component: Tag,
@@ -15,15 +15,17 @@ export default {
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
 		variant: { table: { category: 'Theme and layout' } },
-		kind: {
+		/*kind: {
 			table: { category: 'Theme and layout' },
 			options: ['neutral', 'positive', 'warning', 'negative'],
 			control: { type: 'select' },
-		},
+		},*/
 		customColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		textColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
-		actionHoverColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
-		actionActiveColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
+		actionHoverColor: { table: { disable: true } },
+		actionActiveColor: { table: { disable: true } },
+		hoverColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
+		activeColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		actionIconColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		children: { table: { disable: true } },
 		title: { table: { disable: true } },
@@ -50,7 +52,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'#anchor--drupal-overlays-dialog--info {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -65,9 +67,9 @@ export default {
 	},
 };
 
-export const PlaygroundLite = (args: IPropTypes) => {
+export const PlaygroundLite = (args: TagProps) => {
 	return (
-		<div className="p-m d-flex justify-content-center">
+		<div className="p-m">
 			<Tag {...args} onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
 				{'This is a tag'}
 			</Tag>

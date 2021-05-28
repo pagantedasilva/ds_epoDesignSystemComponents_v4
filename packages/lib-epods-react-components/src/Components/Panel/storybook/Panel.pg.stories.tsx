@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
-import { PanelFooter } from '..';
+import { PanelFooter, StatefulPanel, Panel } from '..';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
 import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
-import MemoPanel, { DocPanel as Panel, IPropTypes } from './PanelDoc';
+import MemoPanel, { DocPanel as _Panel, IPropTypes } from './PanelDoc';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { PanelState } from 'baseui/accordion';
 export default {
 	title: 'Drupal/Information/Panel',
 	component: Notification,
@@ -49,7 +50,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'#anchor--drupal-overlays-dialog--info {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -64,28 +65,65 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ title = 'Panel header', expanded = true, ...args }: IPropTypes) => (
-	<div
-		className="p-m my-0 mx-auto"
-		style={{
-			width: '500px',
-			height: '250px',
-		}}
-	>
-		<Panel {...args} title={title}>
-			<p>
-				Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero
-				scelerisque, accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in
-				mauris.
-			</p>
-			<PanelFooter>
-				<div>
-					<Link href="#">More info</Link>
+export const PlaygroundLite = ({
+	title = 'Panel header',
+	expanded = true,
+	onClick,
+	onKeyDown,
+	...args
+}: IPropTypes) => {
+	const [status, setStatus] = React.useState(true);
+	const [detail, showDetail] = useState(false);
+	const myref = React.createRef();
+	const handleClick = (e: Event & KeyboardEvent) => {
+		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
+		if (e.type == 'keydown') {
+			if (code == ' ' || code == 'Enter') {
+				setStatus(!status);
+			}
+		} else {
+			setStatus(!status);
+		}
+	};
+
+	return (
+		<div
+			className="p-m my-0"
+			style={{
+				width: '500px',
+				height: '250px',
+			}}
+		>
+			<Panel
+				ref={myref}
+				{...args}
+				title={title}
+				expanded={status}
+				onClick={(e: any) => handleClick(e)}
+				onKeyDown={(e: any) => handleClick(e)}
+			>
+				<p>
+					Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero
+					scelerisque, accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id,
+					lobortis in mauris.
+				</p>
+				<div className={detail ? 'd-block' : 'd-none'}>
+					<p style={{ background: 'var(--epods--color-bluegrey-50)' }} className="p-s bt-1">
+						Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis
+						nisl. Maecenas aliquet mauris ut tempus.
+					</p>
 				</div>
-				<div className="d-flex align-items-center">
-					<Button>Action</Button>
-				</div>
-			</PanelFooter>
-		</Panel>
-	</div>
-);
+				<PanelFooter>
+					<div>
+						<Link as="button" onClick={() => showDetail(!detail)}>
+							{detail ? 'Hide' : 'Show'} detail
+						</Link>
+					</div>
+					<div className="d-flex align-items-center">
+						<Button onClick={(e: any) => handleClick(e)}>Close</Button>
+					</div>
+				</PanelFooter>
+			</Panel>
+		</div>
+	);
+};

@@ -129,7 +129,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'.docstable table.docblock-argstable tr th:not(:first-child):not(:last-child), .docstable table.docblock-argstable tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table .docblock-argstable tr th:not(:first-child):not(:last-child), .docstable table.docblock-argstable tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />

@@ -44,7 +44,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'#anchor--drupal-overlays-dialog--info {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -65,7 +65,7 @@ export const PlaygroundLite = ({
 }: IPropTypes) => {
 	return (
 		<div
-			className="p-m my-0 mx-auto"
+			className="p-m my-0"
 			style={{
 				width: '500px',
 			}}

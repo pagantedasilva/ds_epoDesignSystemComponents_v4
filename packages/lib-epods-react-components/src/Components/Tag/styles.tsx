@@ -9,13 +9,13 @@ export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typ
 		: {
 				backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
 				':hover': {
-					backgroundColor: props.disabled ? '' : props.actionHoverColor,
+					backgroundColor: props.disabled ? '' : props.hoverColor,
 					borderLeftColor: props.disabled
 						? $theme.tag.tagDisabledInnerBorderColor
 						: props.customColor || $theme.tag.tagInnerBorderColor,
 				},
 				':active': {
-					backgroundColor: props.disabled ? '' : props.actionActiveColor,
+					backgroundColor: props.disabled ? '' : props.activeColor,
 				},
 		  };
 	return {
@@ -41,15 +41,15 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 		: {
 				backgroundColor: props.disabled ? $theme.tag.tagDisabledColor : props.customColor,
 				':hover': {
-					backgroundColor: props.disabled ? '' : props.actionHoverColor,
+					backgroundColor: props.disabled ? '' : props.hoverColor,
 					borderLeftColor: props.disabled
 						? $theme.tag.tagDisabledInnerBorderColor
 						: props.customColor || $theme.tag.tagInnerBorderColor,
-					filter: 'brightness(80%)',
+					filter: 'brightness(90%) saturate(2)',
 				},
 				':active': {
-					backgroundColor: props.disabled ? '' : props.actionActiveColor,
-					filter: 'brightness(70%)',
+					backgroundColor: props.disabled ? '' : props.activeColor,
+					filter: 'brightness(80%) saturate(2)',
 				},
 		  };
 	return {

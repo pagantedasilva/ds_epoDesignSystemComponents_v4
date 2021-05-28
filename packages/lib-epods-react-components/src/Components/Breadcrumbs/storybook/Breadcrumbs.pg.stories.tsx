@@ -31,7 +31,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'.docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table  tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -57,7 +57,7 @@ export const PlaygroundLite = ({
 	...args
 }: IPropTypes) => {
 	return (
-		<div className="p-m d-flex justify-content-center">
+		<div className="p-m">
 			<_Breadcrumbs {...args} items={items}>
 				<Link href="javascript:void(0)" iconBefore="home" className="icon-small text-brand-light" />
 			</_Breadcrumbs>

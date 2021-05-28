@@ -40,7 +40,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'#anchor--drupal-overlays-dialog--info {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -58,123 +58,104 @@ export default {
 export const PlaygroundLite = ({
 	maintitle = 'Title',
 	subtitle = 'Subtitle',
-	showBackdrop = false,
+	showBackdrop = true,
 	...args
 }: IPropTypes) => {
 	const [openDrawer1, setOpenDrawer1] = useState(false);
-	const [openDrawer2, setOpenDrawer2] = useState(false);
+	const [openDrawer2, setOpenDrawer2] = useState(true);
 	const [openDrawer3, setOpenDrawer3] = useState(false);
 	const [openDrawer4, setOpenDrawer4] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
-		<div className="p-m d-flex justify-content-center">
-			<section
-				className="w-75 my-l mx-auto"
-				style={{
-					display: 'flex',
-					flexDirection: 'column',
-					flexWrap: 'nowrap',
+		<div className="p-m">
+			<Button
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer1(true);
+				}}
+				iconBefore="arrow_upward"
+			></Button>
+			<Drawer
+				{...args}
+				maintitle={maintitle}
+				subtitle={subtitle}
+				showBackdrop={showBackdrop}
+				anchor="top"
+				isOpen={openDrawer1}
+				onClose={() => {
+					setOpenDrawer1(false);
 				}}
 			>
-				<div style={{ margin: '0 auto' }}>
-					<Button
-						className="m-m"
-						onClick={() => {
-							setOpenDrawer1(true);
-						}}
-					>
-						Open Drawer
-					</Button>
-					<Drawer
-						{...args}
-						maintitle={maintitle}
-						subtitle={subtitle}
-						showBackdrop={showBackdrop}
-						anchor="top"
-						isOpen={openDrawer1}
-						onClose={() => {
-							setOpenDrawer1(false);
-						}}
-					>
-						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-						<Button>Got it</Button>
-					</Drawer>
-				</div>
-				<div style={{ display: 'flex', margin: '0 auto' }}>
-					<div className="mr-l">
-						<Button
-							className="m-m"
-							onClick={() => {
-								setOpenDrawer2(true);
-							}}
-						>
-							Open Drawer
-						</Button>
-						<Drawer
-							{...args}
-							maintitle={maintitle}
-							subtitle={subtitle}
-							showBackdrop={showBackdrop}
-							anchor="left"
-							isOpen={openDrawer2}
-							onClose={() => {
-								setOpenDrawer2(false);
-							}}
-						>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-							<Button>Got it</Button>
-						</Drawer>
-					</div>
-					<div className="ml-l">
-						<Button
-							className="m-m"
-							onClick={() => {
-								setOpenDrawer3(true);
-							}}
-						>
-							Open Drawer
-						</Button>
-						<Drawer
-							{...args}
-							maintitle={maintitle}
-							subtitle={subtitle}
-							showBackdrop={showBackdrop}
-							anchor="right"
-							isOpen={openDrawer3}
-							onClose={() => {
-								setOpenDrawer3(false);
-							}}
-						>
-							<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-							<Button>Got it</Button>
-						</Drawer>
-					</div>
-				</div>
-				<div style={{ margin: '0 auto' }}>
-					<Button
-						className="m-m"
-						onClick={() => {
-							setOpenDrawer4(true);
-						}}
-					>
-						Open Drawer
-					</Button>
-					<Drawer
-						{...args}
-						maintitle={maintitle}
-						subtitle={subtitle}
-						showBackdrop={showBackdrop}
-						anchor="bottom"
-						isOpen={openDrawer4}
-						onClose={() => {
-							setOpenDrawer4(false);
-						}}
-					>
-						<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-						<Button>Got it</Button>
-					</Drawer>
-				</div>
-			</section>
+				<p className="mt-l">
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
+				</p>
+			</Drawer>
+			<Button
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer2(true);
+				}}
+				iconBefore="arrow_back"
+			></Button>
+			<Drawer
+				{...args}
+				maintitle={maintitle}
+				subtitle={subtitle}
+				showBackdrop={showBackdrop}
+				anchor="left"
+				isOpen={openDrawer2}
+				onClose={() => {
+					setOpenDrawer2(false);
+				}}
+			>
+				<p className="mt-l">
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
+				</p>
+			</Drawer>
+			<Button
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer3(true);
+				}}
+				iconBefore="arrow_forward"
+			></Button>
+			<Drawer
+				{...args}
+				maintitle={maintitle}
+				subtitle={subtitle}
+				showBackdrop={showBackdrop}
+				anchor="right"
+				isOpen={openDrawer3}
+				onClose={() => {
+					setOpenDrawer3(false);
+				}}
+			>
+				<p className="mt-l">
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
+				</p>
+			</Drawer>
+			<Button
+				className="m-s"
+				onClick={() => {
+					setOpenDrawer4(true);
+				}}
+				iconBefore="arrow_downward"
+			></Button>
+			<Drawer
+				{...args}
+				maintitle={maintitle}
+				subtitle={subtitle}
+				showBackdrop={showBackdrop}
+				anchor="bottom"
+				isOpen={openDrawer4}
+				onClose={() => {
+					setOpenDrawer4(false);
+				}}
+			>
+				<p className="mt-l">
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
+				</p>
+			</Drawer>
 		</div>
 	);
 };

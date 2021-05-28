@@ -85,7 +85,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'#anchor--drupal-overlays-dialog--info {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -112,7 +112,7 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 	];
 	return (
 		<div
-			className="p-xs my-0 mx-auto"
+			className="p-xs my-0"
 			style={{
 				width: '400px',
 				height: '300px',
@@ -128,6 +128,7 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 			>
 				<Dropdown
 					{...args}
+					startOpen
 					className={css({ maxWidth: '400px' })}
 					id="epo-dropdown-97586"
 					value={value}

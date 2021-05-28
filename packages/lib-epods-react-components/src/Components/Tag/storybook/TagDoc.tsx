@@ -41,6 +41,14 @@ export interface IPropTypes extends Omit<ISmartCustomProps, 'kind'> {
 	 * */
 	actionActiveColor?: string;
 	/**
+	 * 	The hover colour for the action button element
+	 * */
+	hoverColor?: string;
+	/**
+	 * 	The active colour for the action button element
+	 * */
+	activeColor?: string;
+	/**
 	 * 	The icon colour for the action button element
 	 * */
 	actionIconColor?: string;

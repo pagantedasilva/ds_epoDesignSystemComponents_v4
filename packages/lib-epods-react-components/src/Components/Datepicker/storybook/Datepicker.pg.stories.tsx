@@ -67,7 +67,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'.docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table  tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -88,7 +88,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
 	return (
 		<div
-			className="p-xs my-0 mx-auto"
+			className="p-xs my-0"
 			style={{
 				width: '400px',
 				height: '450px',

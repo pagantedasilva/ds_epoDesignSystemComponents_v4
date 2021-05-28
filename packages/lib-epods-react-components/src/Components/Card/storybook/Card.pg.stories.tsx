@@ -37,7 +37,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{
-							'.docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
+							' .sbdocs.sbdocs-content {max-width: none;width: 99%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table  tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }'
 						}
 					</style>
 					{/* <Title />
@@ -58,10 +58,10 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 
 	return (
 		<div
-			className="p-m my-0 mx-auto"
+			className="p-m my-0"
 			style={{
 				height: '300px',
-				width: '600px',
+				width: '500px',
 			}}
 		>
 			<_Card header={header} {...args} icon={icon}>

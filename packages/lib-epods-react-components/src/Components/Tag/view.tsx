@@ -10,7 +10,20 @@ export const View = (props: IDummyProps) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [css, theme]: any = useStyletron();
 
-	const { variant = 'solid', ...rest } = props;
+	const {
+		variant = 'solid',
+		rootref,
+		hoverColor,
+		activeColor,
+		actionHoverColor,
+		actionActiveColor,
+		actionIconColor,
+		...rest
+	} = props;
+
+	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
+	const _activeColor = !activeColor && actionActiveColor ? actionActiveColor : activeColor;
+
 	const dataEpoAttr = 'epo-tag';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const defaultColors = {
@@ -20,19 +33,20 @@ export const View = (props: IDummyProps) => {
 				: props.customColor || theme.tag.tagBaseColor,
 		textColor: props.textColor || theme.tag.tagTextDefaultColor,
 		actionIconColor: props.actionIconColor || props.textColor || theme.tag.tagIconDefaultColor,
-		actionHoverColor:
+		hoverColor:
 			props.variant === 'outlined'
-				? props.actionHoverColor || theme.tag.tagOutlinedHoverDefaultColor
-				: props.actionHoverColor || theme.tag.tagActionHoverDefaultColor,
-		actionActiveColor:
+				? _hoverColor || theme.tag.tagOutlinedHoverDefaultColor
+				: _hoverColor || theme.tag.tagActionHoverDefaultColor,
+		activeColor:
 			props.variant === 'outlined'
-				? props.actionActiveColor || theme.tag.tagOutlinedActionActiveDefaultColor
-				: props.actionActiveColor || theme.tag.tagActionActiveDefaultColor,
+				? _activeColor || theme.tag.tagOutlinedActionActiveDefaultColor
+				: _activeColor || theme.tag.tagActionActiveDefaultColor,
 	};
 	return (
 		<Tag
 			variant={variant}
 			//kind="neutral"
+			ref={rootref}
 			title={props.title}
 			overrides={
 				overrides(
