@@ -7,26 +7,21 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 describe('Panel component', () => {
 	test('is rendered', () => {
 		const PanelWithTheme = wrappedWithTheme(
-			<Panel data-testid="epo-panel" title="Panel header" expanded>
+			<Panel data-testid="epo-panel" title="Panel header">
 				Panel body text
 			</Panel>,
 		);
-
-		const { debug } = render(<PanelWithTheme />);
-		debug();
+		render(<PanelWithTheme />);
 		expect(screen.getByText('Panel header')).toBeInTheDocument();
-		expect(screen.getByText('Panel body text')).toBeVisible();
 	});
-
 	test('is opened', async () => {
 		const PanelWithTheme = wrappedWithTheme(
 			<Panel data-testid="epo-panel" title="Panel header" expanded>
 				Panel body text
 			</Panel>,
 		);
-
 		render(<PanelWithTheme />);
-		expect(screen.getByTestId('epo-panel')).toContainHTML('<div aria-expanded="true"></div>');
+		expect(screen.getByTestId('epo-panel')).toContainHTML('aria-expanded="true"');
 		expect(screen.getByText('Panel body text')).toBeInTheDocument();
 	});
 });
