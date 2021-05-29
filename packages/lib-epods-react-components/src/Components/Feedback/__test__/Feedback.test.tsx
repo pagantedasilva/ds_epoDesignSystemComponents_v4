@@ -4,15 +4,29 @@ import { render, screen } from '@testing-library/react';
 import { Feedback } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
+const text = 'Feedback component body text prop text';
+const title = 'Feedback component body title prop text';
+const link = { text: 'Open page', url: 'http://www.test.com' };
+
 describe('Feedback component', () => {
 	test('is rendered', () => {
+		const FeedbackWithTheme = wrappedWithTheme(
+			<Feedback text={text} title={title} link={link} kind="info" data-testid="epo-feedback" />,
+		);
+
+		render(<FeedbackWithTheme />);
+		expect(screen.getByText(text)).toBeInTheDocument();
+		expect(screen.getByText(title)).toBeInTheDocument();
+		expect(screen.getByText(link.text)).toBeInTheDocument();
+	});
+
+	test('is kind of info', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="info" data-testid="epo-feedback" />,
 		);
 
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('Feedback message')).toBeInTheDocument();
-		expect(screen.getByTestId('epo-feedback')).toHaveAttribute('kind', 'info');
+		expect(screen.getByText('info')).toBeInTheDocument();
 	});
 
 	test('is kind of positive', () => {
@@ -21,8 +35,7 @@ describe('Feedback component', () => {
 		);
 
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('Feedback message')).toBeInTheDocument();
-		expect(screen.getByTestId('epo-feedback')).toHaveAttribute('kind', 'positive');
+		expect(screen.getByText('check')).toBeInTheDocument();
 	});
 
 	test('is kind of warning', () => {
@@ -31,8 +44,7 @@ describe('Feedback component', () => {
 		);
 
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('Feedback message')).toBeInTheDocument();
-		expect(screen.getByTestId('epo-feedback')).toHaveAttribute('kind', 'warning');
+		expect(screen.getByText('warning')).toBeInTheDocument();
 	});
 
 	test('is kind of negative', () => {
@@ -41,16 +53,15 @@ describe('Feedback component', () => {
 		);
 
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('Feedback message')).toBeInTheDocument();
-		expect(screen.getByTestId('epo-feedback')).toHaveAttribute('kind', 'negative');
+		expect(screen.getByText('error')).toBeInTheDocument();
 	});
 
 	test('is autohide', async () => {
 		jest.setTimeout(1000);
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback
-				text="Here is a clear explanation of the message props: autohide duration= 1000"
-				autoHideDuration={1000}
+				text="Here is a clear explanation of the message props: autohide duration = 100"
+				autoHideDuration={100}
 				kind="info"
 				data-testid="epo-feedback"
 			/>,
@@ -58,21 +69,9 @@ describe('Feedback component', () => {
 
 		render(<FeedbackWithTheme />);
 		expect(
-			screen.getByText('Here is a clear explanation of the message props: autohide duration= 1000'),
+			screen.getByText('Here is a clear explanation of the message props: autohide duration = 100'),
 		).toBeInTheDocument();
-		expect(screen.getByTestId('epo-feedback')).toHaveAttribute('kind', 'info');
 		await new Promise(r => setTimeout(r, 1000));
-		expect(screen.getByTestId('epo-feedback')).not.toBeInTheDocument();
-	});
-
-	test('to have a tooltip', () => {
-		const FeedbackWithTheme = wrappedWithTheme(
-			<Feedback text="Feedback message" kind="info" data-testid="epo-feedback" />,
-		);
-
-		render(<FeedbackWithTheme />);
-		expect(screen.getByText('Feedback message')).toBeInTheDocument();
-		expect(screen.getByTestId('epo-feedback')).toHaveAttribute('kind', 'negative');
-		expect(screen.getByTestId('epo-feedback')).toHaveAttribute('tooltip');
+		expect(screen.queryByTestId('epo-feedback')).not.toBeInTheDocument();
 	});
 });
