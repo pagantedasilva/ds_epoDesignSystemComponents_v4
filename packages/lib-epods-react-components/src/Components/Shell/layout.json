@@ -1,8 +1,31 @@
 {
-  "global": {
-    "tabEnableFloat": true
-  },
-  "borders": [],
+  "global": { "tabEnableClose": true, "splitterSize": 16, "tabCloseType": 3, "tabEnableFloat": true },
+  "borders":[
+    {
+      "type": "border",
+      "location":"top",
+      "size": 100,
+      "children": [
+          {
+          "type": "tab",
+          "name": "Top Border",
+          "component": "text"
+          }
+        ]
+    },
+    {
+      "type": "border",
+      "location":"left",
+      "size": 100,
+      "children": [
+        {
+        "type": "tab",
+        "name": "Left Border",
+        "component": "text"
+        }
+      ]
+     }
+  ],
   "layout" :{
     "type": "row",
     "weight": 100,
@@ -11,13 +34,13 @@
         "type": "tabset",
         "weight": 50,
         "selected": 0,
-        "id": "fooSet",
+        "id": "panelOneTabset",
         "children": [
           {
             "type": "tab",
-            "id": "foo",
-            "name": "Foo",
-            "component":"foo"
+            "id": "tabOne",
+            "name": "Tab One",
+            "component": "tabOne"
           }
         ]
       },
@@ -25,13 +48,13 @@
         "type": "tabset",
         "weight": 50,
         "selected": 0,
-        "id": "barSet",
+        "id": "panelTwoTabset",
         "children": [
           {
-            "id": "bar",
             "type": "tab",
-            "name": "Bar",
-            "component":"bar"
+            "id": "tabTwo",
+            "name": "Tab Two",
+            "component": "tabTwo"
           }
         ]
       }
