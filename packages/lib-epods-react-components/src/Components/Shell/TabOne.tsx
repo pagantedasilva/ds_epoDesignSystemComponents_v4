@@ -1,13 +1,15 @@
+import { TabNode } from 'flexlayout-react';
 import React, { useState } from 'react';
 import { Button } from '../Button';
 import { LayoutContainer } from './styles';
 
-type FooProps = {
+type TabOneProps = {
 	count: number;
 	incrementor: Function;
+	node: TabNode;
 };
 
-export default function Foo({ count, incrementor }: FooProps) {
+export default function TabOne({ count, incrementor }: TabOneProps) {
 	const [internalCount, setInternalCount] = useState(0);
 
 	const internalIncrementor = () => {

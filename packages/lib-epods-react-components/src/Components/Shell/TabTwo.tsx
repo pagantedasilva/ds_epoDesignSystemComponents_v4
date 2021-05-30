@@ -1,16 +1,19 @@
+import { TabNode } from 'flexlayout-react';
 import React from 'react';
 import { Button } from '../Button';
 import { LayoutContainer } from './styles';
 
-type FooProps = {
+type TabTwoProps = {
 	count: number;
 	incrementor: Function;
+	node: TabNode;
 };
 
-export default function Foo({ count, incrementor }: FooProps) {
+export default function TabTwo({ count, incrementor, node }: TabTwoProps) {
 	return (
 		<LayoutContainer>
 			<div>
+				Name: {node.getName()}
 				Count: <b>{count}</b>
 			</div>
 			<Button onClick={() => incrementor()}>Increment</Button>

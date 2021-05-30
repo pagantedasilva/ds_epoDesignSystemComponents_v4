@@ -6,8 +6,8 @@ import layout from './layout.json';
 import Toolbar from './Toolbar';
 import { IDummyProps } from './types';
 
-const Bar = lazy(() => import('./Bar'));
-const Foo = lazy(() => import('./Foo'));
+const TabOne = lazy(() => import('./TabOne'));
+const TabTwo = lazy(() => import('./TabTwo'));
 
 export const EpoShell: React.FC<IDummyProps> = ({}) => {
 	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout));
@@ -20,16 +20,16 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 
 	const factory = (node: TabNode) => {
 		switch (node.getComponent()) {
-			case 'bar':
+			case 'tabOne':
 				return (
 					<Suspense fallback={<div>Loading...</div>}>
-						<Bar count={counter} incrementor={incrementor} />
+						<TabOne count={counter} incrementor={incrementor} node={node} />
 					</Suspense>
 				);
-			case 'foo':
+			case 'tabTwo':
 				return (
 					<Suspense fallback={<div>Loading...</div>}>
-						<Foo count={counter} incrementor={incrementor} />
+						<TabTwo count={counter} incrementor={incrementor} node={node} />
 					</Suspense>
 				);
 			default:
@@ -39,7 +39,6 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 
 	const onModelChange = (model: Model) => {
 		setModelChange(state => state + 1);
-		console.log(JSON.stringify(model.toJson().layout));
 	};
 
 	return (
