@@ -61,6 +61,7 @@ export { Feedback } from './Feedback';
  */
 export { Item } from './Item';
 export { Link } from './Link';
+export { Breadcrumbs } from './Breadcrumbs';
 export { List } from './List';
 export { NestedList } from './List-nested';
 export { Tab } from './Tab-motion';
