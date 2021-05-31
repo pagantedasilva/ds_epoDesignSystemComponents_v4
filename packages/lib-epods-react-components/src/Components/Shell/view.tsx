@@ -1,6 +1,8 @@
 import React, { lazy, Suspense, useState } from 'react';
 import 'flexlayout-react/style/light.css';
 import FlexLayout, { Model, TabNode } from 'flexlayout-react';
+import { Button } from '../Button';
+import { MIcon } from '../Icon';
 import { FlexLayoutContainer, FlexLayoutWrapper, ToolbarWrapper, LayoutWrapper } from './styles';
 import layout from './layout.json';
 import Toolbar from './Toolbar';
@@ -37,6 +39,10 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 		}
 	};
 
+	const createCustomButton = () => {
+		return <MIcon tabindex={0} icon="info" color="var(--epods--color-bluegrey-600)"></MIcon>;
+	};
+
 	const onModelChange = (model: Model) => {
 		setModelChange(state => state + 1);
 	};
@@ -52,6 +58,12 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 						model={model}
 						factory={factory}
 						onModelChange={onModelChange}
+						iconFactory={createCustomButton}
+						icons={{
+							close: <Button>X</Button>,
+							maximize: <Button>:)</Button>,
+							restore: <Button>:(</Button>,
+						}}
 					></FlexLayout.Layout>
 				</LayoutWrapper>
 			</FlexLayoutWrapper>

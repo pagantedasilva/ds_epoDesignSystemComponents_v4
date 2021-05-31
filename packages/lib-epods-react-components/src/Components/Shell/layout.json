@@ -45,19 +45,32 @@
         ]
       },
       {
-        "type": "tabset",
+				"type": "tabset",
+				"id": "panelTwoTabset",
         "weight": 50,
-        "selected": 0,
-        "id": "panelTwoTabset",
-        "children": [
+				"selected": 6,
+				"name": "Navigation tab set",
+				"enableDrop": false,
+				"enableDrag": false,
+				"enableDivide": false,
+				"enableTabStrip": false,
+        "enableHeader": true,
+        "enableMaximize": false,
+				"children": [
           {
-            "type": "tab",
+            "type": "grid",
             "id": "tabTwo",
             "name": "Tab Two",
-            "component": "tabTwo"
+            "component": "tabTwo",
+            "enableDrop": false,
+            "enableDrag": false,
+            "enableDivide": false,
+            "enableTabStrip": true,
+            "enableHeader": true,
+            "enableMaximize": true
           }
         ]
-      }
+			}
     ]
   }
 }
