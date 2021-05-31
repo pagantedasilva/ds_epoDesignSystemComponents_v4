@@ -9,7 +9,7 @@ type TabOneProps = {
 	node: TabNode;
 };
 
-export default function TabOne({ count, incrementor }: TabOneProps) {
+export default function TabOne({ count, incrementor, node }: TabOneProps) {
 	const [internalCount, setInternalCount] = useState(0);
 
 	const internalIncrementor = () => {
@@ -18,6 +18,7 @@ export default function TabOne({ count, incrementor }: TabOneProps) {
 	return (
 		<LayoutContainer>
 			<div>
+				Component name: {node.getName()} <br />
 				Global count: <b>{count}</b>
 			</div>
 			<Button onClick={() => incrementor()}>Global increment</Button>

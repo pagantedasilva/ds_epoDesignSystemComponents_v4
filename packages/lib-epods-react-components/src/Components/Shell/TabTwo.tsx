@@ -13,7 +13,7 @@ export default function TabTwo({ count, incrementor, node }: TabTwoProps) {
 	return (
 		<LayoutContainer>
 			<div>
-				Name: {node.getName()}
+				Component name: {node.getName()} <br />
 				Count: <b>{count}</b>
 			</div>
 			<Button onClick={() => incrementor()}>Increment</Button>
