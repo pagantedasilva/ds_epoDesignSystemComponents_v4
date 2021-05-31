@@ -17,26 +17,19 @@ export const View = (props: IDummyProps) => {
 		neutral: theme.dialog.dialogNeutralText,
 	};
 
-	const DialogComponent = () => {
-		return (
-			<Modal {...rest} overrides={overrides(props, theme)} unstable_ModalBackdropScroll={true}>
-				<DialogHeader>
-					{props.icon && (
-						<div className={css(dialogHeaderIconStyles(theme))}>
-							<MIcon
-								icon={icon}
-								size={theme.dialog.iconSize}
-								color={iconColor[kind] || iconColor.neutral}
-							/>
-						</div>
-					)}
-					<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>
-				</DialogHeader>
-				{props.children}
-			</Modal>
-		);
-	};
-	return <DialogComponent />;
+	return (
+		<Modal {...rest} overrides={overrides(props, theme)} unstable_ModalBackdropScroll={true}>
+			<DialogHeader>
+				{props.icon && (
+					<div className={css(dialogHeaderIconStyles(theme))}>
+						<MIcon icon={icon} size={theme.dialog.iconSize} color={iconColor[kind] || iconColor.neutral} />
+					</div>
+				)}
+				<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>
+			</DialogHeader>
+			{props.children}
+		</Modal>
+	);
 };
 
 const DialogHeader = styled('div', ({ $theme }: any) => {
@@ -50,7 +43,7 @@ const DialogHeader = styled('div', ({ $theme }: any) => {
 export const DialogFooter = styled('div', ({ $theme }: any) => {
 	return {
 		display: 'flex',
-		justifyContent: 'space-between',
+		justifyContent: 'flex-end',
 		alignItems: 'center',
 		marginTop: $theme.dialog.footerMargin,
 		width: '100%',

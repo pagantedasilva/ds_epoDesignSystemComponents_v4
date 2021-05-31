@@ -24,6 +24,10 @@ export interface ISharedOwnProps {
 	 * Sets the tabindex attribute
 	 */
 	tabIndex?: number;
+	/**
+	 * Warning
+	 */
+	warning?: boolean;
 }
 
 // External libraries props shared between smart and dummy

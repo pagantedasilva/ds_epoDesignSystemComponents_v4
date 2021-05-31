@@ -61,7 +61,8 @@ h6 * {
 	margin-top: 0px;
 }
 
-p {
+p,
+.p {
 	line-height: var(--epods--line-height-p);
 	/* margin-top: var(--epos--font-size-p)  !important; */
 	margin-top: 0;

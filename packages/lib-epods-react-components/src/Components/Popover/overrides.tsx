@@ -1,8 +1,6 @@
 import { popoverBaseStyle, popoverBodyStyle, popoverArrow } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { IDummyProps } from './typesStateful';
-import { IDummyProps as StatelesIDummyProps } from './typesStateless';
 
 export const overrides = (props: any) => {
 	const {
@@ -36,6 +34,7 @@ export const overrides = (props: any) => {
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': 'epo-popover',
+				$as: 'div',
 			},
 			style: ({ $theme }: any) => {
 				return {

@@ -27,6 +27,8 @@ export const buttonBaseStyle = (_props: any) => {
 		...borderWidth('0'),
 		position: 'relative',
 		transitionDuration: '0 !important',
+
+		textDecoration: 'none',
 		':hover': {
 			cursor: 'pointer',
 		},
@@ -179,6 +181,8 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 				: props.isSelected || isSelected
 				? 'var(--epods--color-blue-900)'
 				: 'var(--epods--color-blue-600)',
+			// Note: we need to override the styles on the css framework
+			textDecoration: 'none !important',
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-blue-900)',
@@ -190,6 +194,9 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			cursor: 'default',
 		},
 		':focus': focusRing,
+		':visited': {
+			color: 'var(--epods--color-white)',
+		},
 	};
 };
 
@@ -205,6 +212,8 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 				: props.isSelected || isSelected
 				? 'var(--epods--color-grey-400)'
 				: 'var(--epods--color-grey-200)',
+			// Note: we need to override the styles on the css framework
+			textDecoration: 'none !important',
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-grey-400)',
@@ -216,6 +225,9 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 			cursor: 'default',
 		},
 		':focus': focusRing,
+		':visited': {
+			color: props.isSelected || isSelected ? 'var(--epods--color-grey-800)' : 'var(--epods--color-grey-700)',
+		},
 	};
 };
 
@@ -239,6 +251,8 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 				: props.isSelected
 				? 'var(--epods--color-bluegrey-100)'
 				: 'var(--epods--color-bluegrey-50)',
+			// Note: we need to override the styles on the css framework
+			textDecoration: 'none !important',
 		},
 		':active': {
 			color: 'var(--epods--color-bluegrey-700)',
@@ -250,6 +264,12 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 			backgroundColor: 'var(--epods--color-white)',
 		},
 		':focus': focusRing,
+		':visited': {
+			color:
+				props.isSelected || isSelected
+					? 'var(--epods--color-bluegrey-700)'
+					: 'var(--epods--color-bluegrey-500)',
+		},
 	};
 };
 

@@ -1,4 +1,4 @@
-import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
 // Toggle base styles
 export const ToggleBaseStyles = {
@@ -20,6 +20,7 @@ export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any
 		...borderWidth($error && !$checked ? '1px' : '0'),
 		...borderStyle('solid'),
 		...borderColor($theme.toggle.toggleTrackErrorBorder),
+		...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
 		boxShadow: $isFocused ? `0 0 0 2px ${$theme.colors.focus}` : '',
 	};
 };

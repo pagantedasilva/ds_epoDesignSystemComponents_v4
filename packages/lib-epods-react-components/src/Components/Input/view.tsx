@@ -6,11 +6,12 @@ import { overrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
 export const View = (props: IDummyProps) => {
-	const HTMLAttrs = getHTMLAttributes(props);
-
+	// remove warning from props
+	const { warning, ...rest } = props;
+	const HTMLAttrs = getHTMLAttributes(rest);
 	return (
 		<Input
-			{...props}
+			{...rest}
 			overrides={overrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest) as any}
 			endEnhancer={
 				props.iconAfter && (

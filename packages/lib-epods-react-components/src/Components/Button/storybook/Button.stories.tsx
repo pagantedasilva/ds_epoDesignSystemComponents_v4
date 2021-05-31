@@ -134,3 +134,32 @@ export const Loading = ({ children = 'Button', ...args }: IPropTypes) => {
 		</>
 	);
 };
+
+export const AsLink = ({ ...args }: IPropTypes) => {
+	return (
+		<>
+			<div className="mb-m">
+				<Button $as="a" href="https://www.google.com" {...args} className="mr-s">
+					Primary Anchor
+				</Button>
+				<Button $as="a" href="https://www.google.com" theme="secondary" {...args} className="mr-s">
+					Secondary Anchor
+				</Button>
+				<Button $as="a" href="https://www.google.com" theme="tertiary" {...args} className="mr-s">
+					Tertiary Anchor
+				</Button>
+			</div>
+			<div className="mb-">
+				<Button $as="button" href="https://www.google.com" {...args} className="mr-s">
+					Primary Button
+				</Button>
+				<Button $as="button" href="https://www.google.com" theme="secondary" {...args} className="mr-s">
+					Secondary Button
+				</Button>
+				<Button $as="button" href="https://www.google.com" theme="tertiary" {...args} className="mr-s">
+					Tertiary Button
+				</Button>
+			</div>
+		</>
+	);
+};

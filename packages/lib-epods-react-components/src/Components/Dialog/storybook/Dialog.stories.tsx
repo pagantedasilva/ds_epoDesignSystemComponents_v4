@@ -74,20 +74,16 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 					</p>
 				</div>
 				<DialogFooter>
-					<div>
-						<Button onClick={() => setIsOpen(false)} theme="tertiary" className="mr-s">
-							Button
-						</Button>
-						<Link as="button" onClick={() => showDetail(!detail)}>
-							{detail ? 'Hide' : 'More'} info...
-						</Link>
-					</div>
-					<div>
-						<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
-							Cancel
-						</Button>
-						<Button onClick={() => setIsOpen(false)}>Accept</Button>
-					</div>
+					<Button onClick={() => setIsOpen(false)} theme="tertiary" className="mr-s">
+						Button
+					</Button>
+					<Link as="button" onClick={() => showDetail(!detail)} className="mr-s">
+						{detail ? 'Hide' : 'More'} info...
+					</Link>
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
+						Cancel
+					</Button>
+					<Button onClick={() => setIsOpen(false)}>Accept</Button>
 				</DialogFooter>
 			</Dialog>
 		</>

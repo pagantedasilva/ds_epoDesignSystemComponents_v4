@@ -23,7 +23,8 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 };
 
 export const dialogBackdropStyles = {
-	backgroundColor: 'transparent',
+	backgroundColor: 'var(--epods--color-bluegrey-950)',
+	opacity: 0.15,
 };
 
 export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) => {

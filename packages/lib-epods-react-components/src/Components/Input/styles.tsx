@@ -49,6 +49,13 @@ const InputContainerError = ($theme: any, $error: boolean) => {
 	};
 };
 
+const InputContainerWarning = ($theme: any, $warning: boolean) => {
+	return {
+		...borderColor($warning ? $theme.colors.inputBorderWarning : $theme.colors.inputBorder),
+		backgroundColor: $warning ? $theme.colors.inputFillWarning : $theme.colors.white,
+	};
+};
+
 const InputContainerPositive = ($theme: any, $positive: boolean) => {
 	return {
 		...borderColor($positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder),
@@ -82,11 +89,13 @@ export const InputEpoCustoms = (
 	$isFocused: boolean,
 	$error: boolean,
 	$positive: boolean,
+	$warning: boolean,
 	props: IDummyProps,
 ) => {
 	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
 	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
+	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
 	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
 	const readOnlyColorType = props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
@@ -95,6 +104,7 @@ export const InputEpoCustoms = (
 		...focusCtrl,
 		...errorCtrl,
 		...positiveCtrl,
+		...warningCtrl,
 		...readonlyCtrl,
 		...disabledCtrl,
 		...readOnlyColorType,
