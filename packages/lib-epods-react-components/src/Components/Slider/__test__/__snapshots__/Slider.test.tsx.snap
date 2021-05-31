@@ -1,0 +1,55 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Slider component is rendered and disabled 1`] = `
+<div
+  class="epo_ae epo_af epo_ag epo_c3"
+  data-baseweb="slider"
+  data-epo="epo-slider"
+  data-testid="epo-slider-disabled"
+>
+  <div
+    class="epo_ai epo_aj epo_ak epo_al epo_am epo_c4"
+  >
+    <div
+      class="epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_af epo_au epo_c4"
+    >
+      <div
+        aria-label="slider-thumb"
+        aria-valuemax="100"
+        aria-valuemin="0"
+        aria-valuenow="15"
+        class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_am epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_c4"
+        disabled=""
+        draggable="false"
+        role="slider"
+        style="position: absolute; z-index: 0; cursor: inherit; user-select: none; transform: translate(NaNpx, NaNpx);"
+        tabindex="0"
+        value="15"
+      >
+        <div
+          class="epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv"
+        >
+          15
+        </div>
+        <div
+          class="epo_bw epo_bx epo_ao epo_ap epo_aq epo_ar epo_by"
+        />
+      </div>
+    </div>
+  </div>
+  <div
+    class="epo_am epo_bz epo_b6 epo_ak epo_al epo_c0"
+  >
+    <div
+      class="epo_bp epo_c1 epo_br epo_c2 epo_bv"
+    >
+      0
+    </div>
+    <div
+      class="epo_bp epo_c1 epo_br epo_c2 epo_bv"
+    >
+      100
+    </div>
+  </div>
+</div>
+`;
