@@ -152,7 +152,7 @@ export const View = (props: EpoType) => {
 			{props.collapseButtonPosition === 'top' && (
 				<div>
 					{props.collapseButton !== false && (
-						<div style={sidbarCollapse}>
+						<div>
 							<Item
 								style={sidebarItem(collapsed || hasSubItems)}
 								onClick={() => collapseHandler(!collapsed)}
