@@ -1,6 +1,9 @@
 import React, { useState } from "react";
-import SelectComponent from "baseui/select/select-component";
+// @ts-ignore
+import SelectComponent from 'baseui/select/select-component';
+// @ts-ignore
 import MultiValue from "baseui/select/multi-value";
+// @ts-ignore
 import SingleValue from "baseui/select/value";
 import { IDummyProps } from './types';
 import { localeDropdown } from './i18n';
