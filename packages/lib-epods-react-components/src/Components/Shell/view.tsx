@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useState } from 'react';
 import 'flexlayout-react/style/light.css';
 import FlexLayout, { Model, TabNode } from 'flexlayout-react';
-import { IJsonModel } from "flexlayout-react";
+// import { IJsonModel } from "flexlayout-react";
 import { FlexLayoutContainer, FlexLayoutWrapper, ToolbarWrapper, LayoutWrapper } from './styles';
 import layout from './layout.json';
 import Toolbar from './Toolbar';
