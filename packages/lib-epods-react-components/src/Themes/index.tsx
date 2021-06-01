@@ -46,4 +46,5 @@ export type ITheme = _ITheme & {
 	panel: object;
 	dialog: object;
 	card: object;
+	list: object;
 };
