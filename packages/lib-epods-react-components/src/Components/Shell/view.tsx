@@ -1,7 +1,7 @@
 import React, { lazy, Suspense, useState } from 'react';
 import 'flexlayout-react/style/light.css';
 import FlexLayout, { Model, TabNode } from 'flexlayout-react';
-// import { IJsonModel } from "flexlayout-react";
+import { IJsonModel } from "flexlayout-react";
 import { FlexLayoutContainer, FlexLayoutWrapper, ToolbarWrapper, LayoutWrapper } from './styles';
 import layout from './layout.json';
 import Toolbar from './Toolbar';
@@ -11,7 +11,7 @@ const Bar = lazy(() => import('./Bar'));
 const Foo = lazy(() => import('./Foo'));
 
 export const EpoShell: React.FC<IDummyProps> = ({}) => {
-	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout as any));
+	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout as IJsonModel));
 	const [counter, setCounter] = useState(0);
 	const [modelChange, setModelChange] = useState(0);
 
