@@ -10,7 +10,7 @@ const Bar = lazy(() => import('./Bar'));
 const Foo = lazy(() => import('./Foo'));
 
 export const EpoShell: React.FC<IDummyProps> = ({}) => {
-	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout));
+	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout as any));
 	const [counter, setCounter] = useState(0);
 	const [modelChange, setModelChange] = useState(0);
 
