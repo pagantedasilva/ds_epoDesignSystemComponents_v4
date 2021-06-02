@@ -12,7 +12,7 @@
 		--epods--tooltip-padding: 0.4rem 0.8rem;
 	}
 
-	@media screen and (min-width: $smartphone-xs$epo-desktop-2017-xxl) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--tooltip-padding: 0.5rem 0.9rem;
 		--epods--tooltip-fontSize: 1.8rem;

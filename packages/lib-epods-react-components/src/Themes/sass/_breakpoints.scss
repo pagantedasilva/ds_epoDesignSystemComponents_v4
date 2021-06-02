@@ -52,19 +52,19 @@ $grid-laptop-xl2-breakpoint: $epo-laptop-xl2;
 
 // desktop grid
 $grid-desktop-columns: 24;
-$grid-desktop-sideMargin: 0rem;
+$grid-desktop-sideMargin: 0;
 $grid-desktop-gutter: 32px;
 $grid-desktop-breakpoint: $epo-desktop-2017-xxl;
 
 // ultrawide grid
 $grid-ultrawide-columns: 48;
-$grid-ultrawide-sideMargin: 0rem;
+$grid-ultrawide-sideMargin: 0;
 $grid-ultrawide-gutter: 24px;
 $grid-ultrawide-breakpoint: $ultrawide-4k-xxxl;
 
 // superultrawide grid
 $grid-superultrawide-columns: 48;
-$grid-superultrawide-sideMargin: 0rem;
+$grid-superultrawide-sideMargin: 0;
 $grid-superultrawide-gutter: 24px;
 $grid-superultrawide-breakpoint: $super-ultrawide-5k-xxxl2;
 
