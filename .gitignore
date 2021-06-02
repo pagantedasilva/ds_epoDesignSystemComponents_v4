@@ -35,3 +35,5 @@
 
 node_modules
 .idea
+
+!packages/lib-epods-react-components/src/Lib
