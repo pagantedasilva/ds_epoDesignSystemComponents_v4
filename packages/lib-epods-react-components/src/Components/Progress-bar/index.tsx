@@ -4,6 +4,4 @@ import { View } from './view';
 
 export type ProgressBarProps = ISmartProps;
 
-export const ProgressBar = (props: ISmartProps) => {
-	return <View {...props} />;
-};
+export const ProgressBar = View;

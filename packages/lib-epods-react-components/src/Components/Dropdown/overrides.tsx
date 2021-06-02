@@ -79,6 +79,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				...getFormCustomProps(props),
 				...props.InputProps,
 				...HTMLAttrs.ariaProps,
+				autocomplete: 'off',
 				readOnly: props.multi && props.searchable ? true : undefined,
 				tabIndex: props.tabIndex || 0,
 			},

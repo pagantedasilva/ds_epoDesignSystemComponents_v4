@@ -383,7 +383,6 @@ export const WithMenuItem = () => {
 				ignoreBoundary
 				autoFocus={true}
 				focusLock={true}
-				backgroundWhite={true}
 				content={() =>
 					props.subItems({
 						groupProps: {
