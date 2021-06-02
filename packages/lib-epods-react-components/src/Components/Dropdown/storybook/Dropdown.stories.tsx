@@ -63,7 +63,10 @@ export default {
 		name: { table: { category: 'Input item properties' } },
 		controlRef: { table: { category: 'Input item properties' } },
 		...getStorybookFormTableConfig,
-		PopoverProps: { table: { category: 'Popover item properties' } },
+		PopoverProps: { table: { category: 'Subcomponents properties' } },
+		PopoverBodyProps: { table: { category: 'Subcomponents properties' } },
+		ControlContainerStyle: { table: { category: 'Subcomponents properties' } },
+		DropdownContainerStyle: { table: { category: 'Subcomponents properties' } },
 	},
 	parameters: {
 		docs: {
@@ -132,6 +135,8 @@ export const PresetSelect = (args: IPropTypes) => {
 };
 export const PresetCombo = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const ref = React.useRef(null);
+
 	return (
 		<div style={{ width: '40rem' }}>
 			<FormControl label="Dropdown combo">
@@ -142,6 +147,7 @@ export const PresetCombo = (args: IPropTypes) => {
 					placeholder="Placeholder..."
 					value={value}
 					onChange={params => setValue(params.value)}
+					root-ref={ref}
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },
 						{ label: 'Aqua', id: '#00FFFF' },
@@ -244,7 +250,14 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 	};
 	return (
 		<div style={{ width: '40rem' }}>
-			<FormControl label="Item before on options based on the staus">
+			<FormControl
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
 				<Dropdown
 					labelKey="label"
 					valueKey="id"
@@ -282,7 +295,14 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 	};
 	return (
 		<div style={{ width: '40rem' }}>
-			<FormControl label="Item before on option based on label info">
+			<FormControl
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
 				<Dropdown
 					options={[
 						{
@@ -327,7 +347,14 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 
 	return (
 		<div style={{ width: '40rem' }}>
-			<FormControl label="Item after on option based on label info">
+			<FormControl
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
 				<Dropdown
 					options={[
 						{
@@ -422,7 +449,14 @@ export const CustomValueLabel = (args: IPropTypes) => {
 
 	return (
 		<div style={{ width: '40rem' }}>
-			<FormControl label="Custom value indicator">
+			<FormControl
+				caption="Optional help text"
+				label={
+					<>
+						Dropdown example <span className="regular">(optional)</span>
+					</>
+				}
+			>
 				<Dropdown
 					options={[
 						{ label: 'AntiqueWhite', id: '#FAEBD7' },

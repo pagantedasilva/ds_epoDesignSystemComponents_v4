@@ -1,0 +1,19 @@
+/* Tag */
+[data-epo='epo-tag'] {
+	--epods--tag-disabled-color: var(--epods--color-grey-100);
+	--epods--tag-text-color: var(--epods--color-bluegrey-200);
+	--epods--tag-border-color: var(--epods--color-indigo-50);
+	--epods--tag-disabled-border-color: var(--epods--color-bluegrey-200);
+	--epods--tag-inner-border-color: var(--epods--color-indigo-50);
+	--epods--tag-disabled-inner-border-color: var(--epods--color-bluegrey-200);
+	--epods--tag-outlined-background-color: var(--epods--color-white);
+	--epods--tag-outlined-base-color: var(--epods--color-bluegrey-800);
+	--epods--tag-base-color: var(--epods--color-indigo-50);
+	--epods--tag-icon-disabled-color: var(--epods--color-bluegrey-200);
+	--epods--tag-text-default-color: var(--epods--color-bluegrey-800);
+	--epods--tag-icon-default-color: var(--epods--color-bluegrey-800);
+	--epods--tag-outlined-hover-default-color: var(--epods--color-grey-100);
+	--epods--tag-action-hover-default-color: var(--epods--color-indigo-100);
+	--epods--tag-outlined-action-active-default-color: var(--epods--color-grey-200);
+	--epods--tag-action-active-default-color: var(--epods--color-indigo-200);
+}

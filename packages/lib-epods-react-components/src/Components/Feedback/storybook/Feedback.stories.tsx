@@ -37,19 +37,19 @@ export default {
 };
 
 export const Info = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} title="Custom title:" text={text} />
+	<Feedback text={'Feedback message'} kind="info" />
 );
 export const Success = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={text} kind="positive" />
+	<Feedback {...args} text={'Feedback message'} kind="positive" />
 );
 export const Warning = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={text} kind="warning" />
+	<Feedback {...args} text={'Feedback message'} kind="warning" />
 );
 export const Error = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={text} kind="negative" />
+	<Feedback {...args} text={'Feedback message'} kind="negative" />
 );
 export const Link = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback {...args} text={text} kind="negative" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+	<Feedback text={'Feedback message'} kind="negative" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );
 export const Autohide = ({ text = 'Feedback message', ...args }: IPropTypes) => (
 	<>
@@ -90,5 +90,5 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 );
 
 export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback {...args} tooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+	<Feedback tooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );

@@ -19,8 +19,8 @@ export default {
 		onChange: { table: { category: 'Events' } },
 		onClick: { table: { category: 'Events' } },
 		onKeyDown: { table: { category: 'Events' } },
-		disabled: { table: { category: 'Control' } },
-		expanded: { table: { category: 'Control' } },
+		disabled: { table: { category: 'Control' }, control: { type: 'boolean' } },
+		expanded: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: true },
 		withoutContainer: { table: { category: 'Control' } },
 		renderPanelContent: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
@@ -62,7 +62,7 @@ export const ActionButton = ({ ...args }: IPropTypes) => (
 		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
 		<PanelFooter>
 			<div>
-				<Link url="#">More info</Link>
+				<Link href="#">More info</Link>
 			</div>
 			<div className="d-flex align-items-center">
 				<Button>Action</Button>

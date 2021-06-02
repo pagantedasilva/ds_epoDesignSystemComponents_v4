@@ -7,7 +7,7 @@ import { MIcon } from '../Icon';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 
 export const View = (props: IDummyProps) => {
-	const { kind = 'neutral', icon = 'chat_bubble', ...rest } = props;
+	const { kind = 'neutral', icon = 'chat_bubble', unstable_ModalBackdropScroll, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const iconColor = {
 		info: theme.dialog.dialogInfoText,
@@ -19,7 +19,7 @@ export const View = (props: IDummyProps) => {
 
 	const DialogComponent = () => {
 		return (
-			<Modal {...rest} overrides={overrides(props, theme)}>
+			<Modal {...rest} overrides={overrides(props, theme)} unstable_ModalBackdropScroll={true}>
 				<DialogHeader>
 					{props.icon && (
 						<div className={css(dialogHeaderIconStyles(theme))}>

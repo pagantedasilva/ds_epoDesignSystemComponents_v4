@@ -2,7 +2,6 @@ import { ThemeColors } from '../theme-colors';
 import { ColorPalette } from '../../base/colorPalette';
 
 export const Buttons = {
-	//TODO: remove css variables and apply color palette and theme media queries
 	buttonPrimaryFill: ThemeColors.primary,
 	buttonPrimaryText: 'var(--epods--color-white)',
 	buttonPrimaryHover: 'var(--epods--color-background-btn-primary-hover)',

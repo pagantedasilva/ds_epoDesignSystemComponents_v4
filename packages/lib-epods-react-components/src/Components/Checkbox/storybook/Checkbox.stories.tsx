@@ -51,7 +51,6 @@ export const Info = (args: IPropTypes) => {
 	return (
 		<>
 			<Checkbox
-				{...args}
 				aria-label="Checkbox label"
 				data-attr="custom attr"
 				className="test-class"
@@ -77,19 +76,18 @@ export const VerticalLayout = (args: IPropTypes) => {
 				<FormControl label="Default:">
 					<>
 						<div style={{ width: '100%' }}>
-							<Checkbox {...args} aria-label="Checkbox label">
+							<Checkbox aria-label="Checkbox label">
 								{args.children || 'Long label. Very long label. Very very long label.'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
-							<Checkbox {...args} aria-label="Checkbox label" className="mt-xs" checked>
+							<Checkbox aria-label="Checkbox label" className="mt-xs" checked>
 								{args.children || 'Medium label. Medium label.'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								className="mt-xs"
-								{...args}
 								aria-label="Checkbox label"
 								description={
 									args.description ||
@@ -108,7 +106,6 @@ export const VerticalLayout = (args: IPropTypes) => {
 					<>
 						<div style={{ width: '100%' }}>
 							<Checkbox
-								{...args}
 								error
 								aria-label="Checkbox label"
 								description={args.description || 'Short Description'}
@@ -118,7 +115,6 @@ export const VerticalLayout = (args: IPropTypes) => {
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description={
 									args.description || 'Medium description. Medium description. Medium description'
@@ -131,7 +127,6 @@ export const VerticalLayout = (args: IPropTypes) => {
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description={
 									args.description ||
@@ -151,7 +146,6 @@ export const VerticalLayout = (args: IPropTypes) => {
 					<>
 						<div style={{ width: '100%' }}>
 							<Checkbox
-								{...args}
 								disabled
 								aria-label="Checkbox label"
 								description={args.description || 'Short Description'}
@@ -161,7 +155,6 @@ export const VerticalLayout = (args: IPropTypes) => {
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description={
 									args.description || 'Medium description. Medium description. Medium description'
@@ -174,7 +167,6 @@ export const VerticalLayout = (args: IPropTypes) => {
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description={
 									args.description ||
@@ -199,17 +191,12 @@ export const HorizontalLayout = (args: IPropTypes) => {
 			<FormControl label="Default:">
 				<div style={{ display: 'flex', width: '100%' }}>
 					<div style={{ width: '32%' }}>
-						<Checkbox
-							{...args}
-							aria-label="Checkbox label"
-							description={args.description || 'Short Description'}
-						>
+						<Checkbox aria-label="Checkbox label" description={args.description || 'Short Description'}>
 							{args.children || 'Long label. Very long label. Very very long label.'}
 						</Checkbox>
 					</div>
 					<div style={{ width: '32%' }}>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description={
 								args.description || 'Medium description. Medium description. Medium description'
@@ -221,7 +208,6 @@ export const HorizontalLayout = (args: IPropTypes) => {
 					</div>
 					<div style={{ width: '32%' }}>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description={
 								args.description ||
@@ -238,7 +224,6 @@ export const HorizontalLayout = (args: IPropTypes) => {
 				<div style={{ display: 'flex', width: '100%' }}>
 					<div style={{ width: '32%' }}>
 						<Checkbox
-							{...args}
 							error
 							aria-label="Checkbox label"
 							description={args.description || 'Short Description'}
@@ -248,7 +233,6 @@ export const HorizontalLayout = (args: IPropTypes) => {
 					</div>
 					<div style={{ width: '32%' }}>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description={
 								args.description || 'Medium description. Medium description. Medium description'
@@ -261,7 +245,6 @@ export const HorizontalLayout = (args: IPropTypes) => {
 					</div>
 					<div style={{ width: '32%' }}>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description={
 								args.description ||
@@ -279,7 +262,6 @@ export const HorizontalLayout = (args: IPropTypes) => {
 				<div style={{ display: 'flex', width: '100%' }}>
 					<div style={{ width: '32%' }}>
 						<Checkbox
-							{...args}
 							disabled
 							aria-label="Checkbox label"
 							description={args.description || 'Short Description'}
@@ -289,7 +271,6 @@ export const HorizontalLayout = (args: IPropTypes) => {
 					</div>
 					<div style={{ width: '32%' }}>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description={
 								args.description || 'Medium description. Medium description. Medium description'
@@ -302,7 +283,6 @@ export const HorizontalLayout = (args: IPropTypes) => {
 					</div>
 					<div style={{ width: '32%' }}>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description={
 								args.description ||
@@ -371,7 +351,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 				<FormControl label="Default:">
 					<div>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description={
 								args.description || 'Medium description. Medium description. Medium description'
@@ -388,7 +367,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 						</Checkbox>
 						<div style={{ ...placement() }}>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description={
 									args.description || 'Medium description. Medium description. Medium description'
@@ -402,7 +380,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 								First subcheckbox
 							</Checkbox>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description={
 									args.description || 'Medium description. Medium description. Medium description'
@@ -423,7 +400,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 				<FormControl label="Error:">
 					<div>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description="Description with a not so quite long text, keep going"
 							error
@@ -439,7 +415,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 						</Checkbox>
 						<div style={{ ...placement() }}>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description="Description with a not so quite long text, keep going"
 								error
@@ -452,7 +427,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 								First subcheckbox
 							</Checkbox>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description="Description with a not so quite long text, keep going"
 								error
@@ -472,7 +446,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 				<FormControl label="Disabled:">
 					<div>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							description="Description with a not so quite long text, keep going"
 							disabled
@@ -488,7 +461,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 						</Checkbox>
 						<div style={{ ...placement() }}>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description="Description with a not so quite long text, keep going"
 								disabled
@@ -501,7 +473,6 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 								First subcheckbox
 							</Checkbox>
 							<Checkbox
-								{...args}
 								aria-label="Checkbox label"
 								description="Description with a not so quite long text, keep going"
 								disabled

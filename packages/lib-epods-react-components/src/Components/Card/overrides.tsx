@@ -72,6 +72,7 @@ export const overrides = (props: any) => {
 			style: cardRootStyle(props),
 			props: {
 				'data-epo': 'epo-card',
+				ref: props.viewref,
 			},
 		},
 

@@ -3,7 +3,6 @@ import { useStyletron } from 'baseui';
 import { Toast } from 'baseui/toast';
 import { Link } from '../Link';
 import { MIcon } from '../Icon';
-import { StatefulTooltip } from '../Tooltip';
 import {
 	snackbarBaseStyles,
 	snackbarLinkStyle,
@@ -16,9 +15,10 @@ import {
 } from './styles';
 import { IDummyProps } from './types';
 import { overrides } from './overrides';
+import { StatefulTooltip, Tooltip } from '../Tooltip';
 
 export const View = (props: IDummyProps) => {
-	const { kind = 'info' } = props;
+	const { kind = 'info', tooltip, ...rest } = props;
 
 	const [css] = useStyletron();
 	let kindIcon = 'info';
@@ -58,7 +58,7 @@ export const View = (props: IDummyProps) => {
 	return (
 		<span className={css(snackbarBaseStyles)}>
 			<div className={props.className}>
-				<Toast {...props} overrides={overrides(props) as any}>
+				<Toast {...rest} overrides={overrides(props) as any}>
 					<div className={css(snackbarBodyStyle)}>
 						<div className={css(snackbarIconStyle)}>
 							{props.tooltip ? (
@@ -73,7 +73,7 @@ export const View = (props: IDummyProps) => {
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
 							<div className={css(fluidBodyStyle)}>
-								<span className={css(snackbarTitleStyle)}>{title}</span>
+								{!tooltip && <span className={css(snackbarTitleStyle)}>{title}</span>}
 								{textToShow}
 							</div>
 						</div>

@@ -4,12 +4,7 @@ import { ColorPalette } from '../../Themes/base/colorPalette';
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export function itemStyles({
-	icon,
-	isactive,
-	$theme,
-	icononly,
-}: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
+export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
 	return {
 		position: 'relative',
 		// Override button default styles
@@ -19,7 +14,7 @@ export function itemStyles({
 		borderBottom: 0,
 		textAlign: 'left',
 
-		width: icononly === 'true' ? undefined : '38rem',
+		width: '100%', //TODO: review if it is really needed :: icononly === 'true' ? undefined : '100%',
 		minHeight: '5.4rem',
 
 		paddingTop: $theme.sizing.scale600,
@@ -54,13 +49,10 @@ export function itemStyles({
 export const STYLES: Record<string, StyleObject> = {
 	CONTAINER: {
 		display: 'inline-flex',
-		borderLeft: `0.1rem solid ${ColorPalette.grey300}`,
-		borderRight: `0.1rem solid ${ColorPalette.grey300}`,
-		borderBottom: `0.1rem solid ${ColorPalette.grey300}`,
-		borderTop: `0.1rem solid ${ColorPalette.grey300}`,
 		height: '100%',
 		overflowY: 'hidden',
 		flexDirection: 'column',
+		maxWidth: '100%',
 	},
 	SCROLLABLE_CONTAINER: {
 		display: 'flex',

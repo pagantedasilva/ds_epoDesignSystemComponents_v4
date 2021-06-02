@@ -46,13 +46,10 @@ export const PanelOverrides = (props: IDummyProps) => {
 			},
 		},
 		ToggleIcon: {
-			component: () => {
+			component: ({ $expanded }: any) => {
 				return (
 					<StyledIconOverrides>
-						<MIcon
-							icon={!props.status ? 'keyboard_arrow_right' : 'keyboard_arrow_down'}
-							aria-hidden="true"
-						/>
+						<MIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" />
 					</StyledIconOverrides>
 				);
 			},

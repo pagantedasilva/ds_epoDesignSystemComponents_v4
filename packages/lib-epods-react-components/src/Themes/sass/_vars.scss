@@ -216,7 +216,7 @@
 	/* ------------------------- */
 	--epods--sidebar-item-height: 5.7rem;
 	--epods--sidebar-width: 292px;
-	--epods--sidebar-width-collapsed: 96px;
+	--epods--sidebar-width-collapsed: 74px;
 	--epods--color-sidebar-selected-border-left: #e8f2fd;
 	--epods--color-sidebar-selected-border-right: #94bdf9;
 	--epods--color-sidebar-hover: #cbd0d6;
@@ -381,11 +381,12 @@
 		--epods--line-height-link: 2rem;
 		--epods--line-height-pre: 1.8rem;
 
-		/***/
 		/* SideBar */
 		/* ------------------------- */
-		--epods--sidebar-item-height: 5rem;
-		--epods--sidebar-width: 202px;
+		--epods--sidebar-item-height: 4rem;
+		--epods--sidebar-width: 11.8rem;
+		--epods--sidebar-width-collapsed: 4.2rem;
+		--epods--sidebar-marker-font-size: 1.4rem;
 		/***/
 		/* Icon Sidebar */
 		/* ------------------------- */
@@ -466,8 +467,14 @@
 		/***/
 		/* SideBar */
 		/* ------------------------- */
+		<<<<<<<HEAD
 		--epods--sidebar-item-height: 5.7rem;
 		--epods--sidebar-width: 292px;
+		=======--epods--sidebar-item-height: 57px;
+		--epods--sidebar-width: 136px;
+		--epods--sidebar-width-collapsed: 52px;
+		--epods--sidebar-marker-font-size: 15px;
+		>>>>>>>develop
 
 		/***/
 		/* Link */

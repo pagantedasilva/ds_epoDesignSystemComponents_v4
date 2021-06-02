@@ -1,9 +1,11 @@
 /* Tooltip */
-[data-epo='epo-tooltip'] {
-	--epods--tooltip-padding-left-right: 0.4rem;
-	--epods--tooltip-padding-top-bottom: 0.7rem;
+[data-epo='epo-tooltip'],
+[data-epo='epo-popover'] {
+	--epods--tooltip-padding: 0.4rem 0.7rem;
 	--epods--tooltip-fontSize: 1.6rem;
 	--epods--tooltip-lineHeight: 2.4rem;
+	--epods--tooltip-padding-v: var(--epods--space-inset-xs);
+	--epods--tooltip-padding-h: var(--epods--space-inset-s);
 
 	@media screen and (min-width: $epo-laptop-xl2-min) {
 		// TODO why cannot use css-vars for min-width?

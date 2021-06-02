@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyledDropdown } from 'baseui/select';
 import {
 	dropdownStatusStyle,
 	valueContainerPaddingStyles,
@@ -25,6 +26,19 @@ import {
 } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 
+const getOverrideDropdownElement = (props: any) => {
+	return React.forwardRef<any, any>((p, ref) => {
+		const { dropdownTopElement = null, dropdownBottomElement = null } = props;
+		return (
+			<>
+				{dropdownTopElement}
+				<StyledDropdown {...p} ref={ref} />
+				{dropdownBottomElement}
+			</>
+		);
+	});
+};
+
 export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
@@ -43,6 +57,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			style: ({ $isFocused, $error, $multi, $theme, $disabled }: any) => {
 				return {
 					...(dropdownStatusStyle($error, positive, $isFocused, $disabled, $theme, props.readOnly) as any),
+					...props.ControlContainerStyle,
 				};
 			},
 			props: { 'data-epo': 'epo-dropdown' },
@@ -64,6 +79,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				...getFormCustomProps(props),
 				...props.InputProps,
 				...HTMLAttrs.ariaProps,
+				autocomplete: 'off',
 				readOnly: props.multi && props.searchable ? true : undefined,
 				tabIndex: props.tabIndex || 0,
 			},
@@ -124,13 +140,14 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 
 		Popover: {
 			props: {
+				...props.PopoverProps,
 				overrides: {
 					Body: {
 						style: () => {
 							return { ...popOverBodyStyle() };
 						},
 						props: {
-							...props.PopoverProps,
+							...props.PopoverBodyProps,
 							'data-epo': 'epo-dropdown',
 						},
 					},
@@ -157,12 +174,19 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					...paddingSize('0', '0', '0', '0'),
 					boxShadow: 'none',
 					':focus': { outline: '0' },
+					...props.DropdownStyle,
 				};
 			},
+			...((props.dropdownTopElement || props.dropdownBottomElement) && {
+				component: getOverrideDropdownElement(props),
+			}),
 		},
 		DropdownContainer: {
 			style: () => {
-				return { boxShadow: 'none' };
+				return {
+					boxShadow: 'none',
+					...props.DropdownContainerStyle,
+				};
 			},
 			props: { 'data-epo': 'epo-dropdown' },
 		},

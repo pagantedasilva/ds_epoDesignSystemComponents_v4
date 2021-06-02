@@ -1,16 +1,12 @@
-import React from 'react';
-
-import './styles.scss';
-
-//import 'primereact/resources/themes/saga-blue/theme.css';
-//import 'primereact/resources/primereact.min.css';
+import React, { forwardRef } from 'react';
 
 import { Icon } from '../Icon';
 import { useStyletron } from 'baseui';
 import { languageProvider } from './i18n';
 
-import { FileUpload, FileUploadProps } from 'primereact/fileupload';
+import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { IDummyProps } from './types';
 
 const EmptyTmpt = () => {
 	const [useCss] = useStyletron();
@@ -22,18 +18,21 @@ const EmptyTmpt = () => {
 	);
 };
 
-export const View = (props: FileUploadProps) => {
+export const View = (props: IDummyProps) => {
+	const { rootref, ...rest } = props;
 	return (
 		<div data-epo="epo-upload" className="epo-upload">
 			<FileUpload
-				chooseLabel={languageProvider.en.chooseLabel}
-				cancelLabel={languageProvider.en.cancelLabel}
+				ref={rootref}
+				{...rest}
+				chooseLabel={props.chooseLabel || languageProvider.en.chooseLabel}
+				cancelLabel={props.cancelLabel || languageProvider.en.cancelLabel}
+				// emptyTemplate={props.emptyTemplate || (() => <EmptyTmpt />)}
 				emptyTemplate={() => <EmptyTmpt />}
 				multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
 				// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG
-				{...props}
 				{...getBaseCustomProps(props)}
 			/>
 		</div>

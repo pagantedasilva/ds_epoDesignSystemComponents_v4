@@ -1,0 +1,89 @@
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+
+import { Checkbox } from '..';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+
+describe('Checkbox component', () => {
+	test('is rendered', () => {
+		const CheckboxWithTheme = wrappedWithTheme(
+			<Checkbox
+				data-testid="epo-checkbox"
+				aria-label="Checkbox label"
+				data-attr="custom attr"
+				id="test-id"
+				name="test-name"
+				description="Medium description"
+				checked={false}
+			>
+				Checkbox label
+			</Checkbox>,
+		);
+
+		render(<CheckboxWithTheme />);
+		expect(screen.getByText('Checkbox label')).toBeInTheDocument();
+		expect(screen.getByText('Medium description')).toBeInTheDocument();
+		expect(screen.getByTestId('epo-checkbox')).toContainHTML('aria-checked="false"');
+	});
+
+	test('is rendered with icons', () => {
+		const CheckboxWithTheme = wrappedWithTheme(
+			<Checkbox
+				data-testid="epo-checkbox"
+				aria-label="Checkbox label"
+				data-attr="custom attr"
+				id="test-id"
+				name="test-name"
+				description="Medium description"
+				checked
+				checkmarkIcon="star"
+			>
+				Checkbox label
+			</Checkbox>,
+		);
+
+		render(<CheckboxWithTheme />);
+		expect(screen.getByText('star'));
+	});
+
+	test('is disabled', () => {
+		const CheckboxWithTheme = wrappedWithTheme(
+			<Checkbox
+				data-testid="epo-checkbox"
+				aria-label="Checkbox label"
+				data-attr="custom attr"
+				id="test-id"
+				name="test-name"
+				description="Medium description"
+				checked={false}
+				disabled
+				checkmarkIcon="star"
+			>
+				Checkbox label
+			</Checkbox>,
+		);
+
+		render(<CheckboxWithTheme />);
+		expect(screen.getByTestId('epo-checkbox')).toContainHTML('disabled');
+	});
+
+	test('is checked', async () => {
+		const CheckboxWithTheme = wrappedWithTheme(
+			<Checkbox
+				data-testid="epo-checkbox"
+				aria-label="Checkbox label"
+				data-attr="custom attr"
+				id="test-id"
+				name="test-name"
+				description="Medium description"
+				checked
+				checkmarkIcon="star"
+			>
+				Checkbox label
+			</Checkbox>,
+		);
+
+		render(<CheckboxWithTheme />);
+		expect(screen.getByTestId('epo-checkbox')).toContainHTML('aria-checked="true"');
+	});
+});

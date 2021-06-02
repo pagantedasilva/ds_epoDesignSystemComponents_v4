@@ -1,14 +1,142 @@
-export const TYPE = {
-	select: 'select',
-	search: 'search',
-};
+import { Column } from '../Column';
 
-export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
+type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
+type SortModeType = 'single' | 'multiple';
+
+type SortOrderType = 1 | 0 | -1 | undefined | null;
+
+type EmptyMessageType = React.ReactNode | ((frozen: boolean) => React.ReactNode);
+
+type SelectionModeType = 'single' | 'multiple' | 'checkbox' | 'radiobutton';
+
+type ColumnResizeModeType = 'fit' | 'expand';
+
+type FilterMatchModeType =
+	| 'startsWith'
+	| 'contains'
+	| 'endsWith'
+	| 'equals'
+	| 'notEquals'
+	| 'in'
+	| 'lt'
+	| 'lte'
+	| 'gt'
+	| 'gte'
+	| 'custom';
+
+type GlobalFilterType = string | undefined | null;
+
+type MultiSortMetaType = SortMeta[] | undefined | null;
+
+type CompareSelectionByType = 'deepEquals' | 'equals';
+
+type StateStorageType = 'session' | 'local' | 'custom';
+
+interface SortMeta {
+	field: string;
+	order: SortOrderType;
+}
+
+interface FilterMetaData {
+	value: any;
+	matchMode: FilterMatchModeType;
+}
+
+interface FilterMeta {
+	[key: string]: FilterMetaData;
+}
+
+interface ExpandedRows {
+	[key: string]: boolean;
+}
+
+interface EditingRows {
+	[key: string]: boolean;
+}
+
+interface ShowElementParams {
+	data: any;
+}
+
+interface EventParams {
+	originalEvent: React.SyntheticEvent;
+	value: any;
+}
+
+interface PageParams {
+	first: number;
+	rows: number;
+}
+
+interface RowToggleParams {
+	data: any[];
+}
+
+interface ColumnResizeEndParams {
+	element: HTMLElement;
+	column: Column.ColumnProps;
+	delta: number;
+}
+
+interface SortParams {
+	sortField: string;
+	sortOrder: SortOrderType;
+	multiSortMeta: MultiSortMetaType;
+}
+
+interface FilterParams {
+	filters: FilterMeta;
+}
+
+interface RowEventParams extends EventParams {
+	index: number;
+}
+
+interface RowClickEventParams extends Omit<RowEventParams, 'originalEvent'> {
+	originalEvent: React.MouseEvent<HTMLElement>;
+}
+
+interface CellClickEventParams {
+	originalEvent: React.MouseEvent<HTMLElement>;
+	value: any;
+	field: string;
+	rowData: any;
+	rowIndex: number;
+	cellIndex: number;
+	selected: boolean;
+}
+
+interface RowEditSaveParams extends RowEventParams {
+	valid: boolean;
+}
+
+interface SelectParams {
+	originalEvent: React.SyntheticEvent;
+	data: any;
+	type: string;
+}
+
+interface UnselectParams extends SelectParams {}
+
+interface ExportFunctionParams {
+	data: any;
+	field: string;
+}
+
+interface ColReorderParams {
+	originalEvent: React.DragEvent<HTMLElement>;
+	dragIndex: number;
+	dropIndex: number;
+	columns: React.ReactElement;
+}
+
+interface RowReorderParams {
+	originalEvent: React.DragEvent<HTMLElement>;
+	value: any;
+	dragIndex: number;
+	dropIndex: number;
+}
 export interface ISmartState {}
 
 // // Dummy and Smart shared props
@@ -61,7 +189,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Position of the paginator, options are "top","bottom" or "both".
 	 */
-	paginatorPosition?: string;
+	paginatorPosition?: 'bottom' | 'top' | 'both' | undefined;
 	/**
 	 * Whether to show it even there is only one page.
 	 */
@@ -113,7 +241,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Order to sort the data by default.
 	 */
-	sortOrder?: number;
+	sortOrder?: 1 | 0 | -1 | undefined | null;
 	/**
 	 * An array of SortMeta objects to sort the data by default in multiple sort mode.
 	 */
@@ -121,11 +249,11 @@ export interface ISharedExternalProps {
 	/**
 	 * Defines whether sorting works on single column or on multiple columns.
 	 */
-	sortMode?: string;
+	sortMode?: 'multiple' | 'single' | undefined;
 	/**
 	 * Default sort order of an unsorted column.
 	 */
-	defaultSortOrder?: number;
+	defaultSortOrder?: 0 | 1 | -1 | null | undefined;
 	/**
 	 * When enabled, columns can have an un-sorted state.
 	 */
@@ -137,7 +265,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Specifies the selection mode, valid values are "single" and "multiple".
 	 */
-	selectionMode?: string;
+	selectionMode?: 'multiple' | 'single' | 'checkbox' | 'radiobutton' | undefined;
 	/**
 	 * Selected row in single mode or an array of values in multiple mode.
 	 */
@@ -149,7 +277,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Algorithm to define if a row is selected, valid values are "equals" that compares by reference and "deepEquals" that compares all fields.
 	 */
-	compareSelectionBy?: string;
+	compareSelectionBy?: 'deepEquals' | 'equals' | undefined;
 	/**
 	 * A property to uniquely identify a record in data.
 	 */
@@ -195,7 +323,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Defines whether the overall table width should change on column resize, valid values are "fit" and "expand".
 	 */
-	columnResizeMode?: string;
+	columnResizeMode?: 'fit' | 'expand' | undefined;
 	/**
 	 * When enabled, columns can be reordered using drag and drop.
 	 */
@@ -203,7 +331,7 @@ export interface ISharedExternalProps {
 	/**
 	 * An array of FilterMetadata objects to provide external filters.
 	 */
-	filters?: object;
+	filters?: FilterMeta;
 	/**
 	 * Value of the global filter to use in filtering.
 	 */
@@ -279,7 +407,7 @@ export interface ISharedExternalProps {
 	/**
 	 * 	Index of the element in tabbing order.
 	 */
-	tabIndex?: string;
+	tabIndex?: number;
 	/**
 	 * Unique identifier of a stateful table to use in state storage.
 	 */
@@ -287,7 +415,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Defines where a stateful table keeps its state, valid values are "session" for sessionStorage, "local" for localStorage and "custom".
 	 */
-	stateStorage?: string;
+	stateStorage?: 'custom' | 'local' | 'session' | undefined;
 	/**
 	 * Defines editing mode, options are "cell" and "row".
 	 */
@@ -321,11 +449,11 @@ export interface ISharedExternalProps {
 	/**
 	 * Callback to invoke when selection changes.
 	 */
-	onSelectionChange?(e: { originalEvent: Event; value: any }): void;
+	onSelectionChange?(e: { originalEvent: React.SyntheticEvent; value: any }): void;
 	/**
 	 * Callback to invoke when a row selected with right click.
 	 */
-	onContextMenuSelectionChange?(e: { originalEvent: Event; value: any }): void;
+	onContextMenuSelectionChange?(e: { originalEvent: React.SyntheticEvent; value: any }): void;
 	/**
 	 * Callback to invoke when a row is toggled or collapsed.
 	 */
@@ -337,7 +465,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Callback to invoke on sort.
 	 */
-	onSort?(e: { sortField: string; sortOrder: number; multiSortMeta: any }): void;
+	onSort?(e: SortParams): void;
 	/**
 	 * Callback to invoke on pagination.
 	 */
@@ -353,39 +481,39 @@ export interface ISharedExternalProps {
 	/**
 	 * Callback to invoke when a row is clicked.
 	 */
-	onRowClick?(e: { originalEvent: Event; data: any; index: number }): void;
+	onRowClick?(e: RowClickEventParams): void;
 	/**
 	 * Callback to invoke when a row is double clicked.
 	 */
-	onRowDoubleClick?(e: { originalEvent: Event; data: any; index: number }): void;
+	onRowDoubleClick?(e: RowClickEventParams): void;
 	/**
 	 * Callback to invoke when a row is selected.
 	 */
-	onRowSelect?(e: { originalEvent: Event; data: any; type: string }): void;
+	onRowSelect?(e: SelectParams): void;
 	/**
 	 * Callback to invoke when a row is unselected.
 	 */
-	onRowUnselect?(e: { originalEvent: Event; data: any; type: string }): void;
+	onRowUnselect?(e: SelectParams): void;
 	/**
 	 * Callback to invoke when a row is expanded.
 	 */
-	onRowExpand?(e: { originalEvent: Event; data: any }): void;
+	onRowExpand?(e: EventParams): void;
 	/**
 	 * Callback to invoke when a row is collapsed.
 	 */
-	onRowCollapse?(e: { originalEvent: Event; data: any }): void;
+	onRowCollapse?(e: EventParams): void;
 	/**
 	 * Callback to invoke when a context menu is clicked.
 	 */
-	onContextMenu?(e: { originalEvent: Event; data: any }): void;
+	onContextMenu?(e: EventParams): void;
 	/**
 	 * Callback to invoke when a column is reordered.
 	 */
-	onColReorder?(e: { originalEvent: Event; dragIndex: number; dropIndex: number; columns: any }): void;
+	onColReorder?(e: ColReorderParams): void;
 	/**
 	 * Callback to invoke when a row is reordered.
 	 */
-	onRowReorder?(e: { originalEvent: Event; value: any; dragIndex: number; dropIndex: number }): void;
+	onRowReorder?(e: RowReorderParams): void;
 	/**
 	 * Callback to invoke after filtering and sorting to pass the rendered value.
 	 */
@@ -397,15 +525,15 @@ export interface ISharedExternalProps {
 	/**
 	 * Callback to invoke when the editing icon is clicked on row editing mode.
 	 */
-	onRowEditInit?(e: { originalEvent: Event; data: any }): void;
+	onRowEditInit?(e: EventParams): void;
 	/**
 	 * Callback to invoke when the save icon is clicked on row editing mode.
 	 */
-	onRowEditSave?(e: { originalEvent: Event; data: any }): void;
+	onRowEditSave?(e: EventParams): void;
 	/**
 	 * Callback to invoke when the cancel icon is clicked on row editing mode.
 	 */
-	onRowEditCancel?(e: { originalEvent: Event; data: any; index: number }): void;
+	onRowEditCancel?(e: RowEventParams): void;
 	/**
 	 * A function to implement custom saveState with stateStorage="custom".
 	 * state: the object to be stored.
@@ -450,10 +578,7 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
-	// engine?: StandardEngine;
-	theme?: string;
-	fit?: 'full-height' | 'full-width';
-	space?: 'm-0' | 'm-xs' | 'm-s' | 'm-m' | 'm-l' | 'm-xl' | 'm-auto';
+	rootref?: any;
 }
 
 // // Types for event handlings

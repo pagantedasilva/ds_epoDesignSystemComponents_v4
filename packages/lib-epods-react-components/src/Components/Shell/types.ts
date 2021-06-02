@@ -1,65 +1,56 @@
 import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
-import { IItem } from '../Sidebar/types';
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export type ActionType = {
-	icon: string;
-	action?: () => void;
-	number?: number;
-};
-
-// // Dummy and Smart shared props
-export interface ISharedOwnProps {
+/**
+ * ---------------------------------
+ * Dummy and Smart shared props
+ * ----------------------------------
+ */
+interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
-	headerDrawer?: boolean;
-	headerAppName?: string;
-	headerDrawerTitle?: string;
-	headerDrawerItems?: IItem[];
-	headerActions?: ActionType[];
-	headerCenterSection?: ReactNode;
-	headerRightSection?: ReactNode;
-	headerIsOpenDrawer?: boolean;
-	menuItems?: IItem[];
-	menuIsExpanded?: boolean;
-	menuTitle?: string;
-	menuItemSelected?: string;
-	menuAlignItems?: string;
-	menuCollapseButton?: boolean;
-	menuScrollable?: boolean;
-	children?: any;
-	onOpenDrawerHeader?: (boolean: boolean) => void;
-	headerDrawerItemSelected?: string;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+type ISharedProps = ISharedOwnProps & Omit<React.ComponentProps<'div'>, 'ref'>;
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+
+// Props to pass and be only used by smart component
+interface ISmartOwnProps {}
+
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
+
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
+
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+
+interface IDummyOwnProps {
+	fit?: 'full-height' | 'full-width';
 }
 
-interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
-
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
-
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-	combineDrawerItems?: IItem[];
-}
-
-// // Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
+	onIsCollapsedChange?: (isCollansed: boolean) => void;
 }

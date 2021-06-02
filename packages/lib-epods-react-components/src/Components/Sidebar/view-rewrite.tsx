@@ -125,6 +125,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	bottomGroup,
 	children,
 	onIsCollapsedChange,
+	widthExpanded = '380px',
+	collapseButtonPlacement = 'bottom',
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -146,10 +148,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	return (
 		<SidebarContext.Provider value={{ isCollapsed }}>
-			<div className={css(STYLES.CONTAINER)} {...rest}>
-				<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
-				<div className={css(STYLES.LAST_GROUP)}>
-					{bottomGroup}
+			<div className={css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded })} {...rest}>
+				{collapseButtonPlacement == 'top' && (
 					<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 						<SidebarItem
 							as="button"
@@ -165,6 +165,27 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 							{isCollapsed ? 'Expand' : 'Collapse'}
 						</SidebarItem>
 					</div>
+				)}
+				<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
+				<div className={css(STYLES.LAST_GROUP)}>
+					{bottomGroup}
+					{collapseButtonPlacement == 'bottom' && (
+						<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
+							<SidebarItem
+								as="button"
+								icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
+								icononly={isCollapsed?.toString()}
+								onClick={() => {
+									setIsCollapsed(!isCollapsed);
+									// debugger;
+								}}
+								aria-pressed={isCollapsed}
+								aria-label="collapse"
+							>
+								{isCollapsed ? 'Expand' : 'Collapse'}
+							</SidebarItem>
+						</div>
+					)}
 				</div>
 			</div>
 		</SidebarContext.Provider>

@@ -75,7 +75,7 @@ export const View = (props: EpoType) => {
 				fill={fill}
 				activateOnFocus={activateOnFocus}
 				{...rest}
-				overrides={overrides(props, reverse, orientation)}
+				overrides={overrides(props, orientation)}
 			>
 				{props.items &&
 					props.items.map((item: any, index: number) => {

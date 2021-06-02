@@ -50,10 +50,11 @@ export interface TETHER_PLACEMENT {
  */
 export interface ISharedOwnProps {
 	anchorProps?: any;
+	overrides?: any;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = PopoverProps;
+type ISharedExternalProps = Omit<PopoverProps, 'overrides'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -66,7 +67,7 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
@@ -74,7 +75,7 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------

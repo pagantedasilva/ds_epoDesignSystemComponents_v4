@@ -1,7 +1,70 @@
-import { BaseCustomProps } from "../../Utilities/types/SharedProps";
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
+type ModeType = 'basic' | 'advanced';
 
-interface ISharedOwnProps {
+interface OptionsType {
+	label?: string;
+	icon?: string;
+	iconOnly?: boolean;
+	className?: string;
+	style?: object;
+}
+
+interface HeaderTemplateOptions {
+	className: string;
+	chooseButton: JSX.Element;
+	uploadButton: JSX.Element;
+	cancelButton: JSX.Element;
+	element: JSX.Element;
+	props: ISharedOwnProps;
+}
+
+type HeaderTemplateType = React.ReactNode | ((options: HeaderTemplateOptions) => React.ReactNode);
+
+interface ItemTemplateOptions {
+	onRemove(event: React.SyntheticEvent): void;
+	previewElement: JSX.Element;
+	fileNameElement: JSX.Element;
+	sizeElement: JSX.Element;
+	removeElement: JSX.Element;
+	formatSize: string;
+	element: JSX.Element;
+	props: ISharedOwnProps;
+}
+
+type ItemTemplateType = React.ReactNode | ((file: object, options: ItemTemplateOptions) => React.ReactNode);
+
+type EmptyTemplateType = React.ReactNode | ((props: ISharedOwnProps) => React.ReactNode);
+
+interface BeforeUploadParams {
+	xhr: XMLHttpRequest;
+	formData: FormData;
+}
+
+interface BeforeSendParams extends BeforeUploadParams {}
+
+interface FilesParam {
+	files: File[];
+}
+
+interface UploadParams extends FilesParam {
+	xhr: XMLHttpRequest;
+}
+
+interface ErrorParams extends UploadParams {}
+
+interface SelectParams extends FilesParam {
+	originalEvent: React.SyntheticEvent;
+}
+
+interface ProgressParams {
+	originalEvent: React.SyntheticEvent;
+	progress: number;
+}
+
+interface RemoveParams extends SelectParams {}
+
+export interface ISharedOwnProps {
 	/**
 	 * Unique identifier of the element.
 	 */
@@ -90,43 +153,43 @@ interface ISharedOwnProps {
 	/**
 	 * Callback to invoke before file upload begins to customize the request such as post parameters before the files.
 	 */
-	onBeforeUpload: ({ xhr: Request, formData: FormData }: any) => any;
+	onBeforeUpload?(e: BeforeUploadParams): void;
 	/**
 	 * Callback to invoke before file send begins to customize the request such as adding headers.
 	 */
-	onBeforeSend: ({ xhr: Request, formData: FormData }: any) => any;
+	onBeforeSend?(e: BeforeSendParams): void;
 	/**
 	 * Callback to invoke when file upload is complete.
 	 */
-	onUpload: ({ xhr: Request, files: [] }: any) => any;
+	onUpload?(e: UploadParams): void;
 	/**
 	 * Callback to invoke if file upload fails.
 	 */
-	onError: ({ xhr: Request, files: [] }: any) => any;
+	onError?(e: ErrorParams): void;
 	/**
 	 * Callback to invoke when files in queue are removed without uploading.
 	 */
-	onClear: () => any;
+	onClear?(): void;
 	/**
 	 * Callback to invoke when file upload is complete.
 	 */
-	onSelect: ({ originalEvent: Request, files: [] }: any) => any;
+	onSelect?(e: SelectParams): void;
 	/**
 	 * Callback to invoke when files are selected.
 	 */
-	onProgress: ({ originalEvent, event }: any) => any;
+	onProgress?(e: ProgressParams): void;
 	/**
 	 * Callback to invoke when a validation file fails.
 	 */
-	onValidationFail: ({ originalEvent, event }: any) => any;
+	onValidationFail?(file: File): void;
 	/**
 	 * Callback to invoke in custom upload mode to upload the files manually.
 	 */
-	uploadHandler: ({ files: [] }: any) => any;
+	uploadHandler?(e: FilesParam): void;
 	/**
 	 * Callback to invoke when a file is removed without uploading using clear button of a file.
 	 */
-	onRemove: ({ originalEvent: Request, file: any }: any) => any;
+	onRemove?(e: RemoveParams): void;
 	/**
 	 * Uploads the selected files.
 	 */
@@ -135,9 +198,50 @@ interface ISharedOwnProps {
 	 * Clears the files list.
 	 */
 	clear: () => void;
+
+	/**
+	 * NEW PROPS: TODO
+	 */
+	invalidFileSizeMessageDetail?: string;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	chooseOptions?: OptionsType;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	uploadOptions?: OptionsType;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	cancelOptions?: OptionsType;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	headerClassName?: string;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	headerStyle?: object;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	contentClassName?: string;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	contentStyle?: object;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	headerTemplate?: HeaderTemplateType;
+	/**
+	 * NEW PROPS: TODO
+	 */
+	itemTemplate?: ItemTemplateType;
 }
 
-type ISharedProps = ISharedOwnProps;
+export type ISharedProps = ISharedOwnProps;
 
 // // Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
@@ -158,8 +262,7 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
-	// engine?: StandardEngine;
-	theme?: string;
+	rootref?: any;
 }
 
 // // Types for event handlings

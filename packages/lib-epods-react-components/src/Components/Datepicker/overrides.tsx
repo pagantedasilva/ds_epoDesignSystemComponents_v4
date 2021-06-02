@@ -15,6 +15,7 @@ import { ISmartProps } from './types';
 import { overridesInput } from './overridesInput';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
+import { Popover } from '../Popover';
 import { borderRadius } from '../../Utilities/utils/Theming';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
@@ -55,6 +56,14 @@ const InputIcon = () => {
 	);
 };
 
+const CustomPopover = (props: any) => (
+	<Popover
+		overrides={{ Inner: { style: { paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 } } }}
+		showArrow={false}
+		{...props}
+	/>
+);
+
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any) => {
 	const calIcon = () => {
 		return <MIcon icon="warning"></MIcon>;
@@ -91,17 +100,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			},
 		},
 		Popover: {
-			props: {
-				overrides: {
-					Body: {
-						style: ({ $theme }: any) => ({
-							boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
-							...borderRadius('0.4rem'),
-							overflow: 'hidden',
-						}),
-					},
-				},
-			},
+			component: CustomPopover,
 		},
 		CalendarHeader: {
 			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),

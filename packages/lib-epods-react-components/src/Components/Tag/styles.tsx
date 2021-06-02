@@ -1,14 +1,26 @@
 import { borderRadius, borderWidth, paddingSize, borderColor } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
-import { focusRing } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typeof Theme) => {
+	const BG = props.kind
+		? {}
+		: {
+				backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
+				':hover': {
+					backgroundColor: props.disabled ? '' : props.hoverColor,
+					borderLeftColor: props.disabled
+						? $theme.tag.tagDisabledInnerBorderColor
+						: props.customColor || $theme.tag.tagInnerBorderColor,
+				},
+				':active': {
+					backgroundColor: props.disabled ? '' : props.activeColor,
+				},
+		  };
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
 		height: '2.4rem',
-		backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
-		':focus': focusRing,
+		...BG,
 	};
 };
 
@@ -23,6 +35,22 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 };
 
 export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme) => {
+	const BG = props.kind
+		? {}
+		: {
+				backgroundColor: props.disabled ? $theme.tag.tagDisabledColor : props.customColor,
+				':hover': {
+					backgroundColor: props.disabled ? '' : props.hoverColor,
+					borderLeftColor: props.disabled
+						? $theme.tag.tagDisabledInnerBorderColor
+						: props.customColor || $theme.tag.tagInnerBorderColor,
+					filter: 'brightness(90%) saturate(2)',
+				},
+				':active': {
+					backgroundColor: props.disabled ? '' : props.activeColor,
+					filter: 'brightness(80%) saturate(2)',
+				},
+		  };
 	return {
 		width: '3.2rem',
 		height: $variant === 'outlined' ? '2.2rem' : '2.4rem',
@@ -32,16 +60,7 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 		borderLeftWidth: $variant === 'outlined' ? '0.1rem' : '',
 		borderLeftStyle: $variant === 'outlined' ? 'solid' : '',
 		borderLeftColor: props.disabled ? $theme.tag.tagDisabledInnerBorderColor : $theme.colors.white,
-
-		':hover': {
-			backgroundColor: props.disabled ? '' : props.actionHoverColor,
-			borderLeftColor: props.disabled
-				? $theme.tag.tagDisabledInnerBorderColor
-				: props.customColor || $theme.tag.tagInnerBorderColor,
-		},
-		':active': {
-			backgroundColor: props.disabled ? '' : props.actionActiveColor,
-		},
+		...BG,
 	};
 };
 

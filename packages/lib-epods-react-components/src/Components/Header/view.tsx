@@ -1,76 +1,75 @@
-import React, { useState, useEffect } from 'react';
-import { Drawer } from '../Drawer';
-import { Button } from '../Button';
-import {
-	StyledHeader,
-	StyledTitleSection,
-	StyledTitleContainer,
-	StyledTitle,
-	StyledCenterSection,
-	Separator,
-	StyledCenterInternalSection,
-	StyledRightSection,
-	StyledCenterInternalRightSection,
-} from './styles';
+import React, { ReactNode } from 'react';
+import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
-import { SidebarLegacy } from '../SidebarLegacy';
-import { useWindowSize } from '../../Utilities/utils/hooks/hooks';
+import { styled, useStyletron } from '../../Themes';
+import { headerRootStyles, HeaderTitle } from './styles';
 
-export const View = (props: IDummyProps) => {
-	const [isOpenDrawer, setStateDrawer] = useState<boolean | undefined>(false);
-	const [width] = useWindowSize();
+const HeaderLogo = styled('img', ({ $theme }: any) => {
+	return {
+		marginRight: 'var(--epods--header-logo-margin)',
+		height: '100%',
+		width: 'auto',
+	};
+});
 
-	useEffect(() => {
-		isOpenDrawer !== props.isOpenDrawer ? setStateDrawer(props.isOpenDrawer) : null;
-	}, [isOpenDrawer, props.isOpenDrawer]);
+const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest }: IDummyProps) => {
+	const [css]: any = useStyletron();
+	let cssClass = css(headerRootStyles({ backgroundColor, zIndex }));
+	if (className) {
+		cssClass = css(headerRootStyles({ backgroundColor, zIndex })) + ' ' + className;
+	}
 
-	const handleStateDrawer = (state: boolean) => {
-		setStateDrawer(state);
-		props.onOpenDrawer && props.onOpenDrawer(state);
+	return (
+		<header data-epo="epo-header" className={cssClass} {...rest}>
+			{children}
+		</header>
+	);
+};
+
+const HeaderSubContainer = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		height: '100%',
+		alignItems: 'center',
+	};
+});
+
+const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => void }) => {
+	const [css]: any = useStyletron();
+
+	const onClick = (event: MouseEvent) => {
+		if (onClickDrawer) {
+			onClickDrawer(event);
+		}
 	};
 
 	return (
-		<StyledHeader>
-			<div style={StyledTitleSection()}>
-				{props.isDrawer && (
-					<Button
-						aria-label="Global menu"
-						iconAfter={width > 1279 ? 'apps' : 'menu'}
-						theme="minimal"
-						onClick={() => handleStateDrawer(true)}
-					></Button>
-				)}
-				<div style={StyledTitleContainer()}>
-					<StyledTitle>{props.appName}</StyledTitle>
-				</div>
-			</div>
-			<StyledCenterSection>
-				<div style={StyledCenterInternalSection(props.justifyCenterSection)}>{props.centerSection}</div>
-			</StyledCenterSection>
-			<StyledRightSection>
-				<StyledCenterInternalRightSection>
-					<div>{props.rightSection}</div>
-				</StyledCenterInternalRightSection>
-			</StyledRightSection>
-			{props.isDrawer && (
-				<Drawer
-					onClose={() => handleStateDrawer(false)}
-					isOpen={isOpenDrawer}
-					anchor={'left'}
-					maintitle={props.appName}
-					showBackdrop={props.drawerShowBackdrop}
-				>
-					<Separator />
-					<h4>{props.drawerTitle}</h4>
-					<SidebarLegacy
-						items={props.drawerItems}
-						itemSelected={props.drawerItemSelected}
-						isExpanded={true}
-						collapseButton={false}
-					/>
-					{props.drawerChildren}
-				</Drawer>
-			)}
-		</StyledHeader>
+		<button
+			aria-label="Global menu"
+			onClick={(event: any) => onClick(event)}
+			className={css({
+				border: '0',
+				background: 'transparent',
+				marginRight: 'var(--epods--header-menu-margin)',
+				padding: '0',
+			})}
+		>
+			<MIcon icon="apps" color="var(--epods--header-menu-color)" />
+		</button>
+	);
+};
+
+export const View = (props: IDummyProps) => {
+	const { logo, appName, hasDrawerMenu, onClickDrawerMenu, leftSide, rightSide, backgroundColor, ...rest } = props;
+	return (
+		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
+			<HeaderSubContainer>
+				{logo && <HeaderLogo src={logo} />}
+				{hasDrawerMenu && <HeaderGlobalMenu onClickDrawer={onClickDrawerMenu} />}
+				{appName && <HeaderTitle>{appName}</HeaderTitle>}
+				{leftSide}
+			</HeaderSubContainer>
+			<HeaderSubContainer>{rightSide}</HeaderSubContainer>
+		</HeaderContainer>
 	);
 };

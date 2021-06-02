@@ -7,9 +7,7 @@ import { ColumnGroup } from '../Column-group';
 
 export { Column, Row, ColumnGroup };
 export type DataTreeProps = ISmartProps;
-export const _DataTree = (props: ISmartProps, ref: any) => {
+export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { forwardedRef, ...rest } = props;
-	return <View ref={ref} {...rest} />;
-};
-
-export const DataTree = forwardRef(_DataTree);
+	return <View rootref={ref} {...rest} />;
+});
