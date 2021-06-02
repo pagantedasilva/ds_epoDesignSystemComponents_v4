@@ -3,7 +3,7 @@
 	/* Corporate colors */
 	/* ------------------------- */
 	--epods--color-brand-red: var(--epods--color-red-900); //EPO corporate color
-	--epods--color-brand-blue: var(--epods--color-bluegrey-500); //Terciary color
+	--epods--color-brand-blue: var(--epods--color-bluegrey-500); //Tertiary color
 	--epods--color-primary: var(--epods--color-blue-a-700);
 	--epods--color-focus: var(--epods--color-cyan-a-400);
 	--epods--color-white: var(--epods--color-grey-0);
@@ -163,14 +163,7 @@
 
 	/***/
 	/* Icon sizes */
-	/* TODO: review this old definition */
 	/* ------------------------- */
-	--epods--icon-size-x-small: 1.6rem;
-	--epods--icon-size-small: 2rem;
-	--epods--icon-size-medium: 2.4rem;
-	--epods--icon-size-large: 3.6rem;
-	--epods--icon-size-x-large: 4.8rem;
-	/* New definition */
 	--epods--icon-small: 1.8rem;
 	--epods--icon-medium: 2.4rem;
 	--epods--icon-large: 3.6rem;
@@ -179,7 +172,8 @@
 	/***/
 	/* Image resposive Cards*/
 	/* -------------------------*/
-	--epods--card-img-size: 170px;
+	/* TODO: review the use of this variable */
+	--epods--card-img-size: 17rem;
 
 	// XL and up variables
 	@media screen and (min-width: $epo-laptop-small-xl) {
