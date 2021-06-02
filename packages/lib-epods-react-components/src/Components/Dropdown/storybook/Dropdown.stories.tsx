@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
 import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown as DropdownWC } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
@@ -576,6 +577,25 @@ export const Sizes = (args: IPropTypes) => {
 				searchable={false}
 				clearable={false}
 			/>
+		</div>
+	);
+};
+
+export const DropdownInWebComponent = (args: IPropTypes) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css, theme] = useStyletron();
+	const ref = React.useRef();
+
+	return (
+		<div style={{ width: '400px' }}>
+			<DropdownWC
+				ref={ref}
+				className={css({ maxWidth: '400px' })}
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+			></DropdownWC>
 		</div>
 	);
 };

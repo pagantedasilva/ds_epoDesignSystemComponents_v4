@@ -1,12 +1,17 @@
-import React, { useState } from 'react';
-import { Select } from 'baseui/select';
+import React, { useState } from "react";
+// @ts-ignore
+import SelectComponent from 'baseui/select/select-component';
+// @ts-ignore
+import MultiValue from "baseui/select/multi-value";
+// @ts-ignore
+import SingleValue from "baseui/select/value";
 import { IDummyProps } from './types';
 import { localeDropdown } from './i18n';
 import { presets } from './presets';
 import { overrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		error,
 		backspaceRemoves = false,
@@ -18,6 +23,32 @@ export const View = (props: IDummyProps) => {
 	} = props;
 	const [css, theme] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
+
+	const containsNode = (parent:HTMLElement, child: HTMLElement) => {
+		return child && parent && parent.contains(child);
+	};
+
+	React.useEffect(() => {
+		const innerRef = ref?.current;
+
+		if (innerRef) {
+			innerRef.handleClickOutside = function (event: MouseEvent) {
+				const target = event.composedPath()[0];
+				if (innerRef.justSelected) {
+					innerRef.justSelected = false;
+					return;
+				}
+				if (containsNode(innerRef.dropdown.current, target as HTMLElement)) {
+					return;
+				}
+
+				const isFocused = innerRef.state.isFocused || innerRef.state.isPseudoFocused;
+				if (isFocused && !containsNode(innerRef.anchor.current, target as HTMLElement)) {
+					innerRef.handleBlur(event);
+				}
+			};
+		}
+	}, []);
 
 	const elementBefore = (props: any, option: any, item: any) => {
 		if (props.itemBefore) {
@@ -52,8 +83,10 @@ export const View = (props: IDummyProps) => {
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
-			<Select
+			<SelectComponent
 				{...props}
+				ref={ref}
+				valueComponent={props.multi ? MultiValue : SingleValue}
 				error={error}
 				onBlurResetsInput={false}
 				backspaceRemoves={backspaceRemoves}
@@ -73,4 +106,4 @@ export const View = (props: IDummyProps) => {
 			/>
 		</LocaleProvider>
 	);
-};
+});
