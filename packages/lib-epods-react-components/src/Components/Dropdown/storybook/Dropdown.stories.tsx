@@ -210,7 +210,7 @@ export const PresetMultiTags = (args: IPropTypes) => {
 export const MultiSearch = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
 					id="epo-dropdown-97586"
