@@ -28,15 +28,22 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 			},
 		},
 		Label: {
+			// TODO see if we can remove this
 			// props: {
 			// 	$as: 'span',
 			// },
-			style: () => ({
-				...marginSize('0', '0', '0', '0'),
+			style: ({ $theme }: any) => {
+				return {
+					...marginSize('0', '0', '0', '0'),
 				...paddingSize('0', '0', '0', '0'),
-			}),
+					lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+					fontFamily: 'var(--epods--font-secondary)',
+					fontSize: $theme.radio.labelSize,
+				};
+			},
 		},
 		ToggleInner: {
+			// TODO see if we can remove this
 			// props: {
 			// 	$as: 'span',
 			// },
@@ -53,6 +60,7 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 						: {}),
 				};
 			},
+			// TODO see if we can remove this
 			// props: {
 			// 	$as: 'span',
 			// },

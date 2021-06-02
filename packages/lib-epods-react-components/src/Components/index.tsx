@@ -29,6 +29,7 @@ export { FileUpload } from './Upload';
  * INFORMATION
  */
 export { Accordion } from './Accordion';
+export { Avatar } from './Avatar';
 export { Badge } from './Badge';
 export { Card } from './Card';
 export { Column } from './Column';
@@ -74,4 +75,4 @@ export { Header } from './Header';
 /**
  * PoC
  */
-export { Shell } from './Shell';
+//export { Shell } from './Shell';

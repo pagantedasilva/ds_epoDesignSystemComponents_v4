@@ -21,7 +21,7 @@ export const overrides = (props: any) => {
 		children,
 		content,
 		overrides = {},
-		backgroundWhite,
+		BgColor,
 		isOpen,
 		onClickOutside,
 		...rest
@@ -39,7 +39,7 @@ export const overrides = (props: any) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverBaseStyle($theme, props),
-					...(overrides.Inner && overrides.Inner.style),
+					//...(overrides.Inner && overrides.Inner.style),
 				};
 			},
 		},
@@ -47,15 +47,15 @@ export const overrides = (props: any) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverBodyStyle($theme),
-					...(overrides.Body && overrides.Body.style),
+					//...(overrides.Body && overrides.Body.style),
 				};
 			},
 		},
 		Arrow: {
 			style: ({ $theme }: any) => {
 				return {
-					...popoverArrow($theme),
-					...(overrides.Arrow && overrides.Arrow.style),
+					...popoverArrow($theme, props),
+					//...(overrides.Arrow && overrides.Arrow.style),
 				};
 			},
 		},

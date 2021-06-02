@@ -1,89 +1,94 @@
 {
-	"name": "@epo/epods-react-components",
-	"version": "1.99.131",
-	"private": false,
-	"main": "lib/index.js",
-	"files": [
-		"lib"
-	],
-	"browser": {
-		"index.js": "lib/index.js"
-	},
-	"types": "lib/index.d.ts",
-	"dependencies": {
-		"@types/react-speech-recognition": "^3.6.0",
-		"baseui": "9.95.1",
-		"classnames": "2.2.6",
-		"flexlayout-react": "^0.5.6",
-		"fuse.js": "^6.4.6",
-		"keycode": "^2.2.0",
-		"primeicons": "4.0.0",
-		"primereact": "5.0.1",
-		"react-contextmenu": "2.11.0",
-		"react-hotkeys-hook": "^3.3.0",
-		"react-speech-recognition": "^3.8.0",
-		"react-to-print": "^2.12.4",
-		"react-transition-group": "4.4.1",
-		"react-use": "^17.2.1",
-		"styletron-engine-atomic": "1.4.3",
-		"styletron-react": "5.2.6",
-		"fuse.js": "^6.4.6",
-		"keycode": "^2.2.0",
-		"react-hotkeys-hook": "^3.3.0",
-		"react-speech-recognition": "^3.8.0",
-		"react-to-print": "^2.12.4",
-		"react-use": "^17.2.1"
-	},
-	"scripts": {
-		"build-prod": "rollup -c ",
-		"test": "jest --coverage --env=jsdom --passWithNoTests",
-		"storybook": "start-storybook",
-		"build-storybook": "build-storybook  -c .storybook -o .out",
-		"build-storybook-docs": "build-storybook --docs",
-		"prepublishOnly": "npm run build-prod",
-		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
-	},
-	"eslintConfig": {
-		"extends": "react-app"
-	},
-	"browserslist": {
-		"production": [
-			">0.2%",
-			"not dead",
-			"not op_mini all"
-		],
-		"development": [
-			"last 1 chrome version",
-			"last 1 firefox version",
-			"last 1 safari version"
-		]
-	},
-	"devDependencies": {
-		"react": "16.13.1",
-		"react-dom": "16.13.1",
-		"react-scripts": "3.4.1",
-		"typescript": "3.7.5",
-		"@types/react-test-renderer": "^17.0.1",
-		"react-test-renderer": "^16.13.1",
-		"chromatic": "5.6.2",
-		"@babel/preset-env": "7.13.15",
+  "name": "@epo/epods-react-components",
+  "version": "2.0.6",
+  "private": false,
+  "main": "lib/index.js",
+  "files": [
+    "lib"
+  ],
+  "browser": {
+    "index.js": "lib/index.js"
+  },
+  "types": "lib/index.d.ts",
+  "dependencies": {
+    "baseui": "9.95.1",
+    "classnames": "2.2.6",
+    "flexlayout-react": "^0.5.6",
+    "primeicons": "4.0.0",
+    "primereact": "6.3.0",
+    "react-contextmenu": "2.11.0",
+    "react-table": "^7.6.3",
+    "react-transition-group": "4.4.1",
+	"@types/react-speech-recognition": "^3.6.0",
+	"styletron-engine-atomic": "1.4.3",
+	"styletron-react": "5.2.6",
+	"fuse.js": "^6.4.6",
+	"keycode": "^2.2.0",
+	"react-hotkeys-hook": "^3.3.0",
+	"react-speech-recognition": "^3.8.0",
+	"react-to-print": "^2.12.4",
+	"react-use": "^17.2.1"
+  },
+  "peerDependencies": {
+    "styletron-engine-atomic": "1.4.3",
+    "styletron-react": "5.2.6",
+    "classnames": "2.2.6",
+    "primeicons": "4.0.0",
+    "react-contextmenu": "2.11.0",
+    "primereact": "5.0.1",
+    "react-transition-group": "4.4.1"
+  },
+  "scripts": {
+    "build-prod": "rollup -c ",
+    "test": "jest --coverage --env=jsdom --passWithNoTests",
+    "storybook": "start-storybook",
+    "build-storybook": "build-storybook  -c .storybook -o .out",
+    "build-storybook-docs": "build-storybook --docs",
+    "prepublishOnly": "npm run build-prod",
+    "lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
+  },
+  "eslintConfig": {
+    "extends": "react-app"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+	"typescript": "3.7.5",
+	"react-test-renderer": "^16.13.1",
+	
+    "@babel/preset-env": "7.13.15",
+    "@epo/css-framework": "*",
+    "@epo/css-framework-fonts": "*",
+    "@rollup/plugin-commonjs": "17.0.0",
+    "@rollup/plugin-json": "4.1.0",
+    "@sambego/storybook-state": "2.0.1",
+    "@storybook/addon-a11y": "6.0.28",
+    "@storybook/addon-docs": "6.0.28",
+    "@storybook/addon-essentials": "6.0.28",
+    "@storybook/addon-links": "6.0.28",
+    "@storybook/addon-storyshots": "6.2.7",
+    "@storybook/addon-viewport": "6.0.28",
+    "@storybook/addons": "6.0.28",
+    "@storybook/react": "6.0.28",
+    "@storybook/theming": "6.0.28",
+    "react": "16.13.1",
+    "react-dom": "16.13.1",
+    "react-scripts": "3.4.1",
+		"@types/react-test-renderer": "17.0.1",
+		"chromatic": "5.6.2",		
 		"jest-cucumber": "3.0.1",
 		"@babel/core": "^7.10.3",
 		"@babel/preset-react": "7.13.13",
-		"@epo/css-framework-fonts": "*",
-		"@epo/css-framework": "*",
-		"@rollup/plugin-commonjs": "^17.0.0",
-		"@rollup/plugin-json": "^4.1.0",
-		"@sambego/storybook-state": "^2.0.1",
-		"@storybook/addon-a11y": "^6.0.28",
-		"@storybook/addon-docs": "^6.0.28",
-		"@storybook/addon-essentials": "^6.0.28",
-		"@storybook/addon-links": "^6.0.28",
-		"@storybook/addon-storyshots": "^6.2.7",
-		"@storybook/addon-viewport": "^6.0.28",
-		"@storybook/addons": "^6.0.28",
-		"@storybook/react": "^6.0.28",
-		"@storybook/theming": "^6.0.28",
 		"@testing-library/jest-dom": "^4.2.4",
 		"@testing-library/react": "^9.4.0",
 		"@testing-library/user-event": "^7.2.1",
