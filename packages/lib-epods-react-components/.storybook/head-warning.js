@@ -15,6 +15,7 @@ export default function addHeadWarning(id, text) {
 		warning.style.bottom = '0';
 		warning.style.right = '20px';
 
+		// It adds a "under development" notification
 		//document.body.insertBefore(warning, document.body.firstChild);
 	}
 }
