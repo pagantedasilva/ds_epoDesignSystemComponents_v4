@@ -16,6 +16,8 @@ export default {
 		textColor: { table: { category: 'Theme and layout' } },
 		actionHoverColor: { table: { category: 'Theme and layout' } },
 		actionActiveColor: { table: { category: 'Theme and layout' } },
+		hoverColor: { table: { category: 'Theme and layout' } },
+		activeColor: { table: { category: 'Theme and layout' } },
 		actionIconColor: { table: { category: 'Theme and layout' } },
 		variant: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
@@ -42,7 +44,11 @@ export default {
 const label = 'This is a tag';
 
 export const Base = (args: IPropTypes) => {
-	return <Tag {...args}>{label}</Tag>;
+	return (
+		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
+			{label}
+		</Tag>
+	);
 };
 
 export const Variants = (args: IPropTypes) => {
@@ -54,21 +60,25 @@ export const Variants = (args: IPropTypes) => {
 	);
 };
 
+const tagColours = {
+	negative: {
+		customColor: ColorPalette.red50,
+		hoverColor: ColorPalette.red100,
+		activeColor: ColorPalette.red200,
+	},
+};
+
 export const Color = (args: IPropTypes) => {
 	return (
 		<>
 			<Tag>{label}</Tag>
-			<Tag
-				customColor={ColorPalette.cyan50}
-				actionHoverColor={ColorPalette.cyan100}
-				actionActiveColor={ColorPalette.cyan200}
-			>
+			<Tag customColor={ColorPalette.red50} hoverColor={ColorPalette.red100} activeColor={ColorPalette.red200}>
 				{label}
 			</Tag>
 			<Tag
-				customColor={ColorPalette.blueGrey50}
-				actionHoverColor={ColorPalette.blueGrey100}
-				actionActiveColor={ColorPalette.blueGrey200}
+				customColor={ColorPalette.green50}
+				hoverColor={ColorPalette.green50}
+				activeColor={ColorPalette.green50}
 			>
 				{label}
 			</Tag>
@@ -81,9 +91,22 @@ export const Disabled = (args: IPropTypes) => {
 };
 
 export const Closeable = (args: IPropTypes) => {
-	return <Tag>{label}</Tag>;
+	const [showTag, setShowTag] = React.useState(true);
+	return (
+		<div>
+			{showTag && (
+				<Tag onClick={() => alert('onClick event')} onActionClick={() => setShowTag(false)}>
+					{label}
+				</Tag>
+			)}
+		</div>
+	);
 };
 
 export const NonCloseable = (args: IPropTypes) => {
-	return <Tag closeable={false}>{label}</Tag>;
+	return (
+		<Tag closeable={false} onClick={() => alert('onClick event')}>
+			{label}
+		</Tag>
+	);
 };

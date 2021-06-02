@@ -265,11 +265,11 @@ const overrides = {
 			fontFamily: 'var(--epods--font-secondary-bold)',
 			fontSize: '5.2rem',
 			fontWeight: 500,
-			lineHeight: '64px',
+			lineHeight: '6.4rem',
 		},
 		font1450: {
 			fontFamily: 'var(--epods--font-secondary-bold)',
-			fontSize: '96px',
+			fontSize: '9.6rem',
 			fontWeight: 500,
 			lineHeight: '11.2rem',
 		},
@@ -280,8 +280,8 @@ const overrides = {
 		scale200: '0.6rem',
 		scale300: '0.8rem',
 		scale400: '1rem',
-		scale500: '1.2rem', // base?
-		scale550: '0.8remremrem', // Button
+		scale500: '1.2rem',
+		scale550: '0.8rem', // Button
 		scale600: '1.6rem', // base
 		scale650: '1.8rem',
 		scale700: '2rem',
@@ -289,25 +289,25 @@ const overrides = {
 		scale800: '2.4rem',
 		scale900: '3.2rem',
 		scale1000: '4rem',
-		scale1200: '48px',
-		scale1400: '56px',
-		scale1600: '64px',
-		scale2400: '96px',
-		scale3200: '128px',
-		scale4800: '192px',
+		scale1200: '4.8rem',
+		scale1400: '5.6rem',
+		scale1600: '6.4rem',
+		scale2400: '9.6rem',
+		scale3200: '12.8rem',
+		scale4800: '19.2rem',
 	},
 	lighting: {
-		shadow400: '0 0.1r0.4rem0.4rem hsla(0, 0%, 0%, 0.16)',
-		shadow500: '0 0.2remr0.8rem0.8remrem hsla(0, 0%, 0%, 0.16)',
+		shadow400: '0 0.1rem 0.4rem 0.4rem hsla(0, 0%, 0%, 0.16)',
+		shadow500: '0 0.2rem 0.8rem 0.8rem hsla(0, 0%, 0%, 0.16)',
 		shadow600: '0 0.4rem 1.6rem hsla(0, 0%, 0%, 0.16)',
-		shadow700: '0 0.8remremrem 2.4rem hsla(0, 0%, 0%, 0.16)',
-		overlay0: 'inset 0 0 0 1000px hsla(0, 0%, 0%, 0)',
-		overlay100: 'inset 0 0 0 1000px hsla(0, 0%, 0%, 0.04)',
-		overlay200: 'inset 0 0 0 1000px hsla(0, 0%, 0%, 0.08)',
-		overlay300: 'inset 0 0 0 1000px hsla(0, 0%, 0%, 0.12)',
-		overlay400: 'inset 0 0 0 1000px hsla(0, 0%, 0%, 0.16)',
-		overlay500: 'inset 0 0 0 1000px hsla(0, 0%, 0%, 0.2)',
-		overlay600: 'inset 0 0 0 1000px hsla(0, 0%, 0%, 0.24)',
+		shadow700: '0 0.8rem 2.4rem hsla(0, 0%, 0%, 0.16)',
+		overlay0: 'inset 0 0 0 100rem hsla(0, 0%, 0%, 0)',
+		overlay100: 'inset 0 0 0 100rem hsla(0, 0%, 0%, 0.04)',
+		overlay200: 'inset 0 0 0 100rem hsla(0, 0%, 0%, 0.08)',
+		overlay300: 'inset 0 0 0 100rem hsla(0, 0%, 0%, 0.12)',
+		overlay400: 'inset 0 0 0 100rem hsla(0, 0%, 0%, 0.16)',
+		overlay500: 'inset 0 0 0 100rem hsla(0, 0%, 0%, 0.2)',
+		overlay600: 'inset 0 0 0 100rem hsla(0, 0%, 0%, 0.24)',
 	},
 	borders: {
 		borderCustom: '0.1rem solid black',
@@ -392,6 +392,9 @@ const baseTheme = createTheme(primitives, overrides);
 export const Theme: any = {
 	...baseTheme,
 	//Add here custom colors and vars
+	avatar: {
+		...components.CustomAvatar,
+	},
 	textarea: {
 		...components.CustomTextarea,
 		...components.CustomTextareaColors,

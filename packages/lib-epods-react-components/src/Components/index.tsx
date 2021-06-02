@@ -4,6 +4,7 @@
 export { Button } from './Button';
 export { ButtonGroup } from './Button-group';
 export { MIcon as Icon } from './Icon';
+export { Icon as IconLegacy } from './Icon';
 
 /**
  * FORM
@@ -28,6 +29,7 @@ export { FileUpload } from './Upload';
  * INFORMATION
  */
 export { Accordion } from './Accordion';
+export { Avatar } from './Avatar';
 export { Badge } from './Badge';
 export { Card } from './Card';
 export { Column } from './Column';
@@ -69,3 +71,8 @@ export { TreeView } from './Treeview';
 export { Sidebar } from './Sidebar';
 export { SidebarLegacy } from './SidebarLegacy';
 export { Header } from './Header';
+
+/**
+ * PoC
+ */
+//export { Shell } from './Shell';

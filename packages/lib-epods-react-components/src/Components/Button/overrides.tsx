@@ -18,14 +18,14 @@ export const overrides = (
 					...buttonSizes(props, props, childrenText),
 					...buttonKinds(newProps, isSelected, props.navigationStyle),
 					...shapes(props),
-					position: 'relative'
+					position: 'relative',
 				};
 			},
 			props: {
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': 'epo-button',
-				...ariaChecked,
+				...ariaChecked
 			},
 		},
 		StartEnhancer: {

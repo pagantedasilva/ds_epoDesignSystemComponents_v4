@@ -1,5 +1,6 @@
 /* Popover */
-[data-epo='epo-popover'] {
+[data-epo='epo-popover'],
+[data-epo='epo-tooltip'] {
 	--epods--popover-padding: 0.7rem;
 	--epods--popover-fontSize: var(--epods--font-size-p);
 	--epods--popover-lineHeight: 2.4rem;

@@ -3,6 +3,7 @@ const path = require('path');
 // Export a function. Accept the base config as the only param.
 module.exports = {
 	stories: [
+		'../src/Components/Avatar/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Accordion/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Badge/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Breadcrumbs/**/*.stories.@(tsx|mdx)',
@@ -12,6 +13,7 @@ module.exports = {
 		'../src/Components/Checkbox/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Context-menu/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Data-table/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Data-table-2/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Datepicker/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dialog/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Drawer/**/*.stories.@(tsx|mdx)',
@@ -41,7 +43,9 @@ module.exports = {
 		'../src/Components/Treeview/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Data-tree/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
+		// TODO to be restored '../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',

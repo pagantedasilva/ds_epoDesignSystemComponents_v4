@@ -26,6 +26,4 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
 }

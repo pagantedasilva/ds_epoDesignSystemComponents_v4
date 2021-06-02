@@ -3,6 +3,7 @@ import { KIND } from '.';
 import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { focusRing } from '../../Themes/base/focusRing';
 import { IDummyProps } from './types';
+import { isConstructorDeclaration } from 'typescript';
 
 export const sliderRootStyles = (props: IDummyProps) => {
 	return {
@@ -26,14 +27,19 @@ export const sliderTrackStyles = () => {
 };
 
 export const sliderInnerTrackStyles = (props: IDummyProps) => {
+	const minP = props.min || 0;
+	const maxP = props.max || 100;
+	const percent0 = ((props.value[0] - minP) / (maxP - minP)) * 100;
+	const percent1 = ((props.value[1] - minP) / (maxP - minP)) * 100;
+
 	const thumbsNumber = props.value.length;
 	return {
 		style: ({ $theme }: any) => {
 			return {
 				background:
 					thumbsNumber > 1
-						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${props.value[0]}%, ${$theme.slider.trackActiveBackground} ${props.value[0]}%, ${$theme.slider.trackActiveBackground} ${props.value[1]}%, ${$theme.slider.trackBackground} ${props.value[1]}%, ${$theme.slider.trackBackground} 100%)`
-						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${props.value[0]}%, ${$theme.slider.trackBackground} ${props.value[0]}%, ${$theme.slider.trackBackground} 100%)`,
+						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
+						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`,
 				height: $theme.slider.trackHeight,
 			} as StyleObject;
 		},

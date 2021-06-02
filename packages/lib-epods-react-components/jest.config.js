@@ -1,3 +1,5 @@
+const {defaults} = require('jest-config');
+
 module.exports = {
 	preset: 'ts-jest',
 	testEnvironment: 'node',
@@ -11,8 +13,8 @@ module.exports = {
 		'/src/Utilities',
 	],
 	testRegex: '(/test/.*|\\.(test|spec))\\.(ts|tsx|js)$',
-	moduleFileExtensions: ['ts', 'tsx', 'js', 'json'],
-	// moduleFileExtensions: [...defaults.moduleFileExtensions, 'ts', 'tsx'],
+	// moduleFileExtensions: ['ts', 'tsx', 'js', 'json'],
+	moduleFileExtensions: [...defaults.moduleFileExtensions, 'ts', 'tsx'],
 	// testMatch: ['**/__tests__/**/*.(unit|snapshot).test.ts?(x)'],
 	// testMatch: ["**/*.steps.js"],
 	moduleNameMapper: {

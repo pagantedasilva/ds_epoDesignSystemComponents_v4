@@ -121,7 +121,6 @@ export const Base = (args: IPropTypes) => {
 			reorderableColumns
 			onRowReorder={onRowReorder}
 			onColReorder={onColReorder}
-			{...args}
 		>
 			<Column rowReorder style={{ width: '0em' }} />
 			<Column
@@ -251,7 +250,7 @@ const DataTableFilterDemo2 = (props: any) => {
 	};
 	const header = (
 		<div style={{ textAlign: 'left' }}>
-			<i className="pi pi-search" style={{ margin: '4px 4px 0 0' }}></i>
+			<i className="pi pi-search" style={{ margin: '0.4rem 0.4rem 0 0' }}></i>
 			<InputText
 				type="search"
 				onInput={(e: any) => setGlobalFilter((e.target as HTMLInputElement).value)}

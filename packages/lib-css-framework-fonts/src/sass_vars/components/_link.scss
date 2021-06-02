@@ -1,0 +1,15 @@
+/* Link */
+[data-epo='epo-link'] {
+	--epods--link-text: var(--epods--color-blue-a-700);
+	--epods--link-visited: var(--epods--color-deeppurple-400);
+	--epods--link-hover: var(--epods--color-blue-800);
+	--epods--link-active: var(--epods--color-blue-900);
+	--epods--link-disabled: var(--epods--color-blue-200);
+	--epods--link-icon-margin: 0.4rem;
+	--epods--link-icon-size: 1.8rem;
+
+	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+		--epods--link-icon-margin: 0.5rem;
+		--epods--link-icon-size: 2rem;
+	}
+}

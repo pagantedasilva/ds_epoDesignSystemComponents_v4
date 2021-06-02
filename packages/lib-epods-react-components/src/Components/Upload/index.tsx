@@ -1,7 +1,8 @@
-import React from 'react';
-import {View} from './view';
+import React, { forwardRef } from 'react';
+import { ISmartProps } from './types';
+import { View } from './view';
 
-export const FileUpload = (props: any) => {
-	return <View {...props} />;
-};
-
+export type FileUploadProps = ISmartProps;
+export const FileUpload = React.forwardRef((props: FileUploadProps, ref: any) => {
+	return <View {...props} rootref={ref} />;
+});

@@ -50,7 +50,7 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} {...args} icon="home" headerBackground={'#f2f2f2'} headerEllipsis>
+			<Card header={header} {...args} icon="home" headerEllipsis>
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link

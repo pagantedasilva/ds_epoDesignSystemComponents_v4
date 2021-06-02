@@ -9,6 +9,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 	if (kind === 'positive') {
 		return {
 			color: $theme.feedback.toastPositiveBackground,
+			backgroundColor: $theme.colors.toastPositiveBackground,
 			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorPositive,
@@ -16,6 +17,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 	} else if (kind === 'warning') {
 		return {
 			color: $theme.feedback.toastWarningBackground,
+			backgroundColor: $theme.colors.toastWarningBackground,
 			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorWarning,
@@ -23,6 +25,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 	} else if (kind === 'negative') {
 		return {
 			color: $theme.feedback.toastNegativeBackground,
+			backgroundColor: $theme.colors.toastNegativeBackground,
 			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorNegative,
@@ -30,6 +33,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 	} else {
 		return {
 			color: $theme.feedback.toastInfoBackground,
+			backgroundColor: $theme.colors.toastInfoBackground,
 			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorInfo,

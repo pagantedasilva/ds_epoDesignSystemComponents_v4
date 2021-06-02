@@ -1,6 +1,6 @@
 {
   "name": "@epo/css-framework-fonts",
-  "version": "2.0.4",
+  "version": "2.0.9",
   "description": "EPO Design System - SASS/CSS Framework Library",
   "author": "Maximiliano Tomasello <maximiliano.tomasello@everis.com>",
   "main": "index.js",

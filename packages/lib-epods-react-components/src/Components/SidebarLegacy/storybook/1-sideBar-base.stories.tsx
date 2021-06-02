@@ -10,6 +10,7 @@ import {
 	contentSideBarItemSelected,
 	contentSideBarAlignItems,
 	contentSideBarBottomSection,
+	contentSideBarWithSubItems,
 } from './2-sideBar-data';
 
 export default {
@@ -32,7 +33,7 @@ export const SidebarBase = () => {
 					width: '600px',
 					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '1px solid #f2f2f2',
+					border: '0.1rem solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -91,7 +92,7 @@ export const SideBarScrollable = () => {
 					width: '600px',
 					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '1px solid #f2f2f2',
+					border: '0.1rem solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -127,7 +128,7 @@ export const SideBarItemSelected = (args: any) => {
 					width: '600px',
 					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '1px solid #f2f2f2',
+					border: '0.1rem solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -153,7 +154,7 @@ export const SideBarAlignItems = () => {
 					width: '600px',
 					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '1px solid #f2f2f2',
+					border: '0.1rem solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -180,7 +181,7 @@ export const SideBarBottomSection = () => {
 					width: '600px',
 					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '1px solid #f2f2f2',
+					border: '0.1rem solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -192,6 +193,58 @@ export const SideBarBottomSection = () => {
 						collapseButton
 						title="Title"
 						itemSelected="search"
+					></SidebarLegacy>
+				</div>
+			</div>
+		</div>
+	);
+};
+
+export const SideBarCollapseButtonAtTop = (args: any) => {
+	return (
+		<div>
+			<div
+				style={{
+					width: '600px',
+					height: '600px',
+					backgroundColor: '#f9f9f9',
+					border: '0.1rem solid #f2f2f2',
+					display: 'flex',
+				}}
+			>
+				<div>
+					<SidebarLegacy
+						items={contentSideBarItemSelected}
+						isExpanded
+						collapseButton
+						collapseButtonPosition="top"
+						collapseButtonLabel=""
+					></SidebarLegacy>
+				</div>
+			</div>
+		</div>
+	);
+};
+
+export const SideBarWithSubItems = (args: any) => {
+	return (
+		<div>
+			<div
+				style={{
+					width: '600px',
+					height: '600px',
+					backgroundColor: '#f9f9f9',
+					border: '0.1rem solid #f2f2f2',
+					display: 'flex',
+				}}
+			>
+				<div>
+					<SidebarLegacy
+						items={contentSideBarWithSubItems}
+						isExpanded
+						collapseButton
+						collapseButtonPosition="top"
+						collapseButtonLabel=""
 					></SidebarLegacy>
 				</div>
 			</div>

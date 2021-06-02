@@ -1,98 +1,95 @@
-import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
-import { IItem } from '../SidebarLegacy/types';
 
-export type ActionType = {
-	icon: string;
-	action?: () => void;
-	number?: number;
-};
-
-// // Dummy and Smart shared props
+// Dummy and Smart shared props
 export interface ISharedOwnProps {
-	// Custom props shared between smart and dummy
 	/**
-	 * Whether an icon appears to open the drawer
+	 * Defines id of the header component
 	 */
-	isDrawer?: boolean;
+	//id?: string;
 	/**
-	 * Brand name for the header
+	 * Defines the icon as ReactNode
+	 */
+	//icon?: ReactNode;
+	/**
+	 * Defines the src of the image
+	 */
+	logo?: string;
+	/**
+	 * Defines the menu className
+	 */
+	//iconClass?: string;
+	/**
+	 * Defines the brand name as string
 	 */
 	appName?: string;
 	/**
-	 * Title for the drawer
+	 * Defines the menu as ReactNode
 	 */
-	drawerTitle?: string;
+	hasDrawerMenu?: ReactNode;
 	/**
-	 * Items for the sidebar placed in the drawer
+	 * Defines the onClick event for menu
 	 */
-	drawerItems?: IItem[] | undefined;
+	onClickDrawerMenu?: (event: MouseEvent) => void;
 	/**
-	 * Other nodes to add in the drawer
+	 * Defines the menu as ReactNode
 	 */
-	drawerChildren?: ReactNode;
+	//menuClass?: string;
 	/**
-	 * center empty section width
+	 * Defines the left side of the (e.g. navigation)
 	 */
-	centerSection?: ReactNode;
+	leftSide?: ReactNode;
 	/**
-	 * right empty section width, next to actions
+	 * Defines the right side of the (e.g. search, action bar, alerts, user profile)
 	 */
-	rightSection?: ReactNode;
+	rightSide?: ReactNode;
 	/**
-	 * whether the drawer is rendered
+	 * Defines the zIndex of the header (e.g. drawer use case)
 	 */
-	isOpenDrawer?: boolean;
+	zIndex?: number;
 	/**
-	 * event on openDrawer
+	 * Defines the background color of the header
 	 */
-	onOpenDrawer?: (boolean: boolean) => void;
+	backgroundColor?: string;
 	/**
-	 * key of the sidebar elements selected by default
+	 * Children of the component
 	 */
-	drawerItemSelected?: string;
-	/**
-	 * Set the title div width
-	 */
-	titleWidth?: string;
-	/**
-	 * Whether the backdrop should be shown.
-	 */
-	drawerShowBackdrop?: boolean;
-	/**
-	 * JustifyCenterSection into the center
-	 */
-	justifyCenterSection?: boolean;
+	//children?: ReactNode;
 }
 
-type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
+/**
+ * ---------------------------------
+ * Smart Component types
+ * ---------------------------------
+ */
+// export type ISmartProps = ISmartOwnProps;
+type ISharedExternalProps = Omit<React.ComponentProps<'header'>, 'ref'>;
 
-type ISharedProps = ISharedOwnProps & ISharedExternalProps;
+// Props to pass and be only used by smart component
+export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartCustomProps = ISharedOwnProps;
 
-// // Smart Component types
-export type ISmartProps = ISmartOwnProps & ISharedProps;
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
-export interface ISmartOwnProps {
-	// Props to pass and be only used by smart component
-}
+// State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+interface ISmartOwnState {}
 
-export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
+// Smart state to be passed to dummy through its props
+interface ISmartOwnStateToDummyProps {}
 
-export interface ISmartOwnStateToDummyProps {
-	// Smart state to be passed to dummy through its props
-}
+/**
+ * ---------------------------------
+ *  Dummy Component types
+ * ---------------------------------
+ */
+export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
 
-// // Dummy Component types
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+// interface IDummyOwnProps = {}
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	engine?: StandardEngine;
-	theme?: string;
-}
-
-// // Types for event handlings
+/**
+ * ---------------------------------
+ * Types for event handlings
+ * ---------------------------------
+ */
 export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 }

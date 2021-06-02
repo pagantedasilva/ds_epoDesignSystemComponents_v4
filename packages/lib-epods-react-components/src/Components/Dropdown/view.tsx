@@ -14,6 +14,7 @@ export const View = (props: IDummyProps) => {
 		labelKey = 'label',
 		valueKey = 'id',
 		positive = false,
+		getOptionLabel,
 	} = props;
 	const [css, theme] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
@@ -56,7 +57,7 @@ export const View = (props: IDummyProps) => {
 				error={error}
 				onBlurResetsInput={false}
 				backspaceRemoves={backspaceRemoves}
-				getOptionLabel={getLabel}
+				getOptionLabel={getOptionLabel || getLabel}
 				labelKey={labelKey}
 				valueKey={valueKey}
 				disabled={props.disabled || props.readOnly}

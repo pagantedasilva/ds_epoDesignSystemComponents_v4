@@ -14,6 +14,7 @@
 		"build-all": "npm run lib-css:build-prod && npm run lib-react-ui:build-prod && npm run lib-react-wc:build-prod",
 		"build-prod": "lerna run build-prod",
 		"test": "lerna run test --stream",
+		"e2e": "cypress open",
 		"test:coverage": "react-scripts test --watchAll=false --coverage",
 		"lint": "lerna run lint --stream",
 		"fix": "stylelint ./**/*.scss --fix",
@@ -27,6 +28,10 @@
 		"lib-css-fonts:build-dev": "lerna run build-dev --scope=@epo/css-framework-fonts --stream",
 		"lib-css-fonts:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-fonts --stream",
 		"lib-css-fonts:lint": "lerna run lint --scope=@epo/css-framework-fonts --stream",
+		"lib-css-mfe-vars:build-prod": "lerna run build-prod --scope=@epo/css-framework-mfe-vars --stream",
+		"lib-css-mfe-vars:build-dev": "lerna run build-dev --scope=@epo/css-framework-mfe-vars --stream",
+		"lib-css-mfe-vars:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-mfe-vars --stream",
+		"lib-css-mfe-vars:lint": "lerna run lint --scope=@epo/css-framework-fonts --stream",
 		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components --stream",
@@ -52,6 +57,7 @@
 		"@types/enzyme": "3.10.3",
 		"@types/enzyme-adapter-react-16": "1.0.5",
 		"@types/jest": "24.0.25",
+		"@types/jest-axe": "3.5.1",
 		"@types/node": "12.12.22",
 		"@types/object-assign": "^4.0.30",
 		"@types/react": "16.9.19",
@@ -64,9 +70,12 @@
 		"@typescript-eslint/parser": "2.9.0",
 		"@yelo/rollup-node-external": "1.0.1",
 		"awesome-typescript-loader": "5.2.1",
+		"axe-core": "4.2.0",
 		"babel-loader": "8.1.0",
 		"babel-preset-react-app": "9.1.2",
 		"concurrently": "5.0.0",
+		"cypress": "6.9.1",
+		"cypress-axe": "0.12.2",
 		"enzyme": "3.10.0",
 		"enzyme-adapter-react-16": "1.15.1",
 		"enzyme-to-json": "3.4.3",
@@ -83,6 +92,7 @@
 		"husky": "3.1.0",
 		"identity-obj-proxy": "3.0.0",
 		"jest": "24.9.0",
+		"jest-axe": "4.1.0",
 		"jest-enzyme": "7.1.2",
 		"lerna": "3.19.0",
 		"mini-css-extract-plugin": "0.9.0",
@@ -125,8 +135,8 @@
 	},
 	"dependencies": {
 		"all": "0.0.0",
-		"yarn": "^1.22.10",
-		"rollup-plugin-modulepreload": "1.2.2"
+		"rollup-plugin-modulepreload": "1.2.2",
+		"yarn": "^1.22.10"
 	},
 	"husky": {
 		"hooks": {}
