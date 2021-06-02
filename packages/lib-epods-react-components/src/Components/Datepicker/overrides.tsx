@@ -8,7 +8,6 @@ import {
 	DatepickerSpacingGlobal,
 	DatepickerSpacingWeek,
 	DatepickerMothSelectorOption,
-	MonthYearSelectIconContainer,
 	DatepickerSpacingMonthSelector,
 } from './styles';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
@@ -21,7 +20,6 @@ import { borderRadius } from '../../Utilities/utils/Theming';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	const [css, theme]: any = useStyletron();
-	//className={css({ width: theme.calendar.dayWidth })}
 	return (
 		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
 			<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
@@ -31,12 +29,11 @@ const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 
 const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 	const [css, theme]: any = useStyletron();
-	//className={css({ width: theme.calendar.dayWidth })}
 	return (
 		<MIcon
 			icon="keyboard_arrow_down"
 			color="#404955"
-			size="18px"
+			size="1.8rem"
 			className={css({ marginLeft: 'var(--epods--space-inset-xs)' })}
 		/>
 	);
@@ -47,10 +44,10 @@ const InputIcon = () => {
 	return (
 		<MIcon
 			icon="calendar_today"
-			size="18px"
+			size="1.8rem"
 			color="var(--epods--color-grey-950)"
 			className={css({
-				marginRight: 'calc(0px - var(--epods--padding-right-iconBefore-input))',
+				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
 				display: 'block',
 				width: '1em',
 				direction: 'rtl',
@@ -82,9 +79,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				},
 			},
 		},
-		InputWrapper: {
-			//style: () => ({ backgroundColor: 'white' }),
-		},
 		Input: {
 			props: {
 				id: props.id,
@@ -100,7 +94,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					: 'dd.mm.yyyy',
 				startEnhancer: <InputIcon />,
 				clearOnEscape: true,
-				// tabIndex: props.tabIndex || 0, // TODO : review
+				// tabIndex: props.tabIndex || 0, // TODO: review
 				// TODO: get the props from the method
 				overrides: { ...(overridesInput(props as any, dataProps, dataAria, propsRest) as any) },
 			},
@@ -117,11 +111,11 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 		MonthYearSelectButton: {
 			style: ({ $theme }: any) => {
 				return {
-					height: '26px',
-					...borderRadius('4px'),
+					height: '2.6rem',
+					...borderRadius('0.4rem'),
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 2px var(--epods--color-focus)',
+						boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
 					},
 				};
 			},
@@ -135,7 +129,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: {
 					List: {
 						style: () => ({
-							...borderRadius('4px'),
+							...borderRadius('0.4rem'),
 						}),
 					},
 					Option: {

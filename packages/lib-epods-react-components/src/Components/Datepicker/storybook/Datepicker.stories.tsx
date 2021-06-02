@@ -74,7 +74,7 @@ export const Info = (args: IPropTypes) => {
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl
 				label={
 					<>

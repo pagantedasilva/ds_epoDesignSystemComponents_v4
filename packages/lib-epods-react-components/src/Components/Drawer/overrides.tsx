@@ -56,7 +56,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 		},
 		DrawerContainer: {
 			style: () => ({
-				boxShadow: '0px 8px 16px 0px rgba(94, 124, 143,0.3)',
+				boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143,0.3)',
 			}),
 		},
 		Root: {

@@ -88,7 +88,7 @@ const ActionTemplate = (props: any) => {
 		position: 'absolute',
 		right: 'var(--epods--space-inset-xs)',
 		textAlign: 'left',
-		width: '250px',
+		width: '25rem',
 		zIndex: 9,
 	});
 
@@ -108,7 +108,7 @@ const ActionTemplate = (props: any) => {
 				onClick={(e: any) => handleClick(e)}
 			></Button>
 			<Container>
-				<StatefulPopover expanded={isExpanded} >
+				<StatefulPopover expanded={isExpanded}>
 					<div>
 						<Checkbox checked={checkboxes[0] || false} onChange={(e: any) => handleoptions(e, 0)}>
 							Checkbox

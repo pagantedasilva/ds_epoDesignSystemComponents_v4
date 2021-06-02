@@ -304,7 +304,7 @@ export const CustomWithIcons = (args: IPropTypes) => {
 	const [checkA, setCheckA] = useState(false);
 	const [checkB, setCheckB] = useState(true);
 	return (
-		<div style={{ width: '25px' }}>
+		<div style={{ width: '2.5rem' }}>
 			<div>
 				<Checkbox
 					aria-label="Checkbox label"
@@ -347,7 +347,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 	};
 	return (
 		<>
-			<div style={{ display: 'inline-block', width: '300px' }}>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
 				<FormControl label="Default:">
 					<div>
 						<Checkbox
@@ -396,7 +396,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 					</div>
 				</FormControl>
 			</div>
-			<div style={{ display: 'inline-block', width: '300px' }}>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
 				<FormControl label="Error:">
 					<div>
 						<Checkbox
@@ -442,7 +442,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 					</div>
 				</FormControl>
 			</div>
-			<div style={{ display: 'inline-block', width: '300px' }}>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
 				<FormControl label="Disabled:">
 					<div>
 						<Checkbox

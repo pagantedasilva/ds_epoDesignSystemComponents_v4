@@ -1,6 +1,5 @@
 import { borderRadius, borderWidth, paddingSize, borderColor } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
-import { focusRing } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typeof Theme) => {
@@ -20,14 +19,14 @@ export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typ
 		  };
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
-		height: '24px',
+		height: '2.4rem',
 		...BG,
 	};
 };
 
 export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	return {
-		...borderWidth('1px'),
+		...borderWidth('0.1rem'),
 		...borderColor(
 			props.disabled ? $theme.tag.tagDisabledBorderColor : props.customColor || $theme.tag.tagBorderColor,
 		),
@@ -53,12 +52,12 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 				},
 		  };
 	return {
-		width: '32px',
-		height: $variant === 'outlined' ? '22px' : '24px',
+		width: '3.2rem',
+		height: $variant === 'outlined' ? '2.2rem' : '2.4rem',
 		display: 'flex',
 		justifyContent: 'center',
-		...paddingSize('0', '6px', '0', '2px'),
-		borderLeftWidth: $variant === 'outlined' ? '1px' : '',
+		...paddingSize('0', '0.6rem', '0', '0.2rem'),
+		borderLeftWidth: $variant === 'outlined' ? '0.1rem' : '',
 		borderLeftStyle: $variant === 'outlined' ? 'solid' : '',
 		borderLeftColor: props.disabled ? $theme.tag.tagDisabledInnerBorderColor : $theme.colors.white,
 		...BG,
@@ -67,8 +66,8 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 
 export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	return {
-		lineHeight: '24px',
-		fontSize: '18px',
+		lineHeight: '2.4rem',
+		fontSize: '1.8rem',
 		color: props.disabled ? $theme.tag.tagTextColor : props.textColor,
 	};
 };

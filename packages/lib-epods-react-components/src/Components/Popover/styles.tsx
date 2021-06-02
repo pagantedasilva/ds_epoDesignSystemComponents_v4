@@ -17,7 +17,7 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 		),
 		fontSize: $theme.popover.popoverFontSize,
 		lineHeight: $theme.popover.popoverLineHeight,
-		...borderRadius(props.accessibilityType === 'tooltip' ? '0px !important' : '4px !important'),
+		...borderRadius(props.accessibilityType === 'tooltip' ? '0px !important' : '0.4rem !important'),
 		':hover': {
 			cursor: 'pointer',
 		},
@@ -26,8 +26,8 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 
 export const popoverBodyStyle = ($theme: typeof Theme) => {
 	return {
-		...borderRadius('4px !important'),
-		boxShadow: '0px 2px 6px rgba(28, 55, 89, 0.16), 0px 8px 24px rgba(28, 51, 79, 0.38)',
+		...borderRadius('0.4rem !important'),
+		boxShadow: '0px 0.2rem 0.6rem rgba(28, 55, 89, 0.16), 0px 0.8rem 2.4rem rgba(28, 51, 79, 0.38)',
 	};
 };
 

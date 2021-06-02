@@ -3,7 +3,7 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
-	height: '20px',
+	height: '2rem',
 });
 
 export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
@@ -34,25 +34,25 @@ export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $select
 		marginBottom: $theme.calendar.marginBottom,
 		fontFamily: 'var(--epods--font-secondary)',
 		':after': {
-			...borderRadius('4px'),
+			...borderRadius('0.4rem'),
 			...borderWidth('0'),
-			boxShadow: $isHighlighted ? '0 0 0 2px var(--epods--color-focus) inset' : 'transparent',
+			boxShadow: $isHighlighted ? '0 0 0 0.2rem var(--epods--color-focus) inset' : 'transparent',
 			fontSize: 'var(--epods--font-size-p)',
 			...dayBG,
 		},
 		':before': {
-			...borderRadius('0px'),
+			...borderRadius('0rem'),
 			...borderColor('var(--epods--color-bluegrey-50)'), // range bg
 			fontSize: 'var(--epods--font-size-p)',
 			//...dayBG,
 		},
 		':last-child:before': {
-			borderBottomRightRadius: '4px !important',
-			borderTopRightRadius: '4px !important',
+			borderBottomRightRadius: '0.4rem !important',
+			borderTopRightRadius: '0.4rem !important',
 		},
 		':first-child:before': {
-			borderBottomLeftRadius: '4px !important',
-			borderTopLeftRadius: '4px !important',
+			borderBottomLeftRadius: '0.4rem !important',
+			borderTopLeftRadius: '0.4rem !important',
 		},
 	};
 };
@@ -84,21 +84,21 @@ export const DatepickerSpacingWeek = (theme: typeof Theme) => {
 };
 
 export const DatepickerMothSelectorOption = {
-	...borderWidth('1px'),
+	...borderWidth('0.1rem'),
 	...borderColor('transparent'),
 	...borderStyle('solid'),
-	...borderRadius('4px'),
-	marginLeft: '4px',
-	marginRight: '4px',
+	...borderRadius('0.4rem'),
+	marginLeft: '0.4rem',
+	marginRight: '0.4rem',
 	color: '#404955',
 	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: '16px',
-	lineHeight: '24px',
-	paddingTop: '5px',
-	paddingBottom: '5px',
+	fontSize: '1.6rem',
+	lineHeight: '2.4rem',
+	paddingTop: '0.5rem',
+	paddingBottom: '0.5remrem',
 	fontWeiht: '100',
 	':hover': {
-		border: `1px solid #404955`,
+		border: `0.1rem solid #404955`,
 		backgroundColor: 'white',
 		color: '#404955',
 	},

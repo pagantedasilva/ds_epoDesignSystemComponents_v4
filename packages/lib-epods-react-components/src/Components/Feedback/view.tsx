@@ -64,11 +64,11 @@ export const View = (props: IDummyProps) => {
 							{props.tooltip ? (
 								<StatefulTooltip position={'bottom'} content={props.title || automaticTitles[kind]}>
 									<span>
-										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
+										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
 									</span>
 								</StatefulTooltip>
 							) : (
-								<MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
+								<MIcon icon={kindIcon} color={colorIcon} size={'2.4rem'} aria-hidden="true"></MIcon>
 							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>

@@ -22,7 +22,7 @@ export default {
 };
 export const Base = ({ children = 50, ...args }: any) => {
 	return (
-		<div style={{ width: '400px', marginLeft: '40px' }}>
+		<div style={{ width: '400px', marginLeft: '4rem' }}>
 			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>
 				<Panel accordionList title="Panel 1">
@@ -40,7 +40,7 @@ export const Base = ({ children = 50, ...args }: any) => {
 };
 export const Multiple = ({ children = 50, ...args }: any) => {
 	return (
-		<div style={{ width: '400px', marginLeft: '40px' }}>
+		<div style={{ width: '400px', marginLeft: '4rem' }}>
 			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)} accordion={false}>
 				<StatefulPanel accordionList title="Panel 1">

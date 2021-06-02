@@ -18,22 +18,22 @@
 }
 
 .p-checkbox {
-	width: 20px;
-	height: 20px;
+	width: 2rem;
+	height: 2rem;
 }
 .p-checkbox .p-checkbox-box {
-	border: 2px solid #ced4da;
+	border: 0.2rem solid #ced4da;
 	background: #ffffff;
-	width: 20px;
-	height: 20px;
+	width: 2rem;
+	height: 2rem;
 	color: #495057;
-	border-radius: 3px;
+	border-radius: 0.3rem;
 	transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 }
 .p-checkbox .p-checkbox-box .p-checkbox-icon {
 	transition-duration: 0.2s;
 	color: #ffffff;
-	font-size: 14px;
+	font-size: 1.4rem;
 }
 .p-checkbox .p-checkbox-box.p-highlight {
 	border-color: #2196f3;
@@ -64,14 +64,14 @@
 }
 
 .p-radiobutton {
-	width: 20px;
-	height: 20px;
+	width: 2rem;
+	height: 2rem;
 }
 .p-radiobutton .p-radiobutton-box {
-	border: 2px solid #ced4da;
+	border: 0.2rem solid #ced4da;
 	background: #ffffff;
-	width: 20px;
-	height: 20px;
+	width: 2rem;
+	height: 2rem;
 	color: #495057;
 	border-radius: 50%;
 	transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
@@ -86,8 +86,8 @@
 	border-color: #2196f3;
 }
 .p-radiobutton .p-radiobutton-box .p-radiobutton-icon {
-	width: 12px;
-	height: 12px;
+	width: 1.2rem;
+	height: 1.2rem;
 	transition-duration: 0.2s;
 	background-color: #ffffff;
 }
@@ -121,11 +121,11 @@
 .p-button {
 	color: #ffffff;
 	background: #2196f3;
-	border: 1px solid #2196f3;
+	border: 0.1rem solid #2196f3;
 	padding: 0.5rem 1rem;
 	font-size: 1rem;
 	transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
-	border-radius: 3px;
+	border-radius: 0.3rem;
 }
 .p-button:enabled:hover {
 	background: #0d89ec;
@@ -140,17 +140,17 @@
 .p-button.p-button-outlined {
 	background-color: transparent;
 	color: #2196f3;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-outlined:enabled:hover {
 	background: rgba(33, 150, 243, 0.04);
 	color: #2196f3;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-outlined:enabled:active {
 	background: rgba(33, 150, 243, 0.16);
 	color: #2196f3;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-outlined.p-button-plain {
 	color: #6c757d;
@@ -216,7 +216,8 @@
 	background-color: #ffffff;
 }
 .p-button.p-button-raised {
-	box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
+	box-shadow: 0 0.3rem 0.1rem -0.2rem rgba(0, 0, 0, 0.2), 0 0.2rem 0.2rem 0 rgba(0, 0, 0, 0.14),
+		0 0.1rem 0.5rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-button.p-button-rounded {
 	border-radius: 2rem;
@@ -266,7 +267,7 @@
 .p-splitbutton.p-button-secondary > .p-button {
 	color: #ffffff;
 	background: #607d8b;
-	border: 1px solid #607d8b;
+	border: 0.1rem solid #607d8b;
 }
 .p-button.p-button-secondary:enabled:hover,
 .p-buttonset.p-button-secondary > .p-button:enabled:hover,
@@ -292,21 +293,21 @@
 .p-splitbutton.p-button-secondary > .p-button.p-button-outlined {
 	background-color: transparent;
 	color: #607d8b;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-secondary.p-button-outlined:enabled:hover,
 .p-buttonset.p-button-secondary > .p-button.p-button-outlined:enabled:hover,
 .p-splitbutton.p-button-secondary > .p-button.p-button-outlined:enabled:hover {
 	background: rgba(96, 125, 139, 0.04);
 	color: #607d8b;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-secondary.p-button-outlined:enabled:active,
 .p-buttonset.p-button-secondary > .p-button.p-button-outlined:enabled:active,
 .p-splitbutton.p-button-secondary > .p-button.p-button-outlined:enabled:active {
 	background: rgba(96, 125, 139, 0.16);
 	color: #607d8b;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-secondary.p-button-text,
 .p-buttonset.p-button-secondary > .p-button.p-button-text,
@@ -335,7 +336,7 @@
 .p-splitbutton.p-button-info > .p-button {
 	color: #ffffff;
 	background: #0288d1;
-	border: 1px solid #0288d1;
+	border: 0.1rem solid #0288d1;
 }
 .p-button.p-button-info:enabled:hover,
 .p-buttonset.p-button-info > .p-button:enabled:hover,
@@ -361,21 +362,21 @@
 .p-splitbutton.p-button-info > .p-button.p-button-outlined {
 	background-color: transparent;
 	color: #0288d1;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-info.p-button-outlined:enabled:hover,
 .p-buttonset.p-button-info > .p-button.p-button-outlined:enabled:hover,
 .p-splitbutton.p-button-info > .p-button.p-button-outlined:enabled:hover {
 	background: rgba(2, 136, 209, 0.04);
 	color: #0288d1;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-info.p-button-outlined:enabled:active,
 .p-buttonset.p-button-info > .p-button.p-button-outlined:enabled:active,
 .p-splitbutton.p-button-info > .p-button.p-button-outlined:enabled:active {
 	background: rgba(2, 136, 209, 0.16);
 	color: #0288d1;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-info.p-button-text,
 .p-buttonset.p-button-info > .p-button.p-button-text,
@@ -404,7 +405,7 @@
 .p-splitbutton.p-button-success > .p-button {
 	color: #ffffff;
 	background: #689f38;
-	border: 1px solid #689f38;
+	border: 0.1rem solid #689f38;
 }
 .p-button.p-button-success:enabled:hover,
 .p-buttonset.p-button-success > .p-button:enabled:hover,
@@ -430,21 +431,21 @@
 .p-splitbutton.p-button-success > .p-button.p-button-outlined {
 	background-color: transparent;
 	color: #689f38;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-success.p-button-outlined:enabled:hover,
 .p-buttonset.p-button-success > .p-button.p-button-outlined:enabled:hover,
 .p-splitbutton.p-button-success > .p-button.p-button-outlined:enabled:hover {
 	background: rgba(104, 159, 56, 0.04);
 	color: #689f38;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-success.p-button-outlined:enabled:active,
 .p-buttonset.p-button-success > .p-button.p-button-outlined:enabled:active,
 .p-splitbutton.p-button-success > .p-button.p-button-outlined:enabled:active {
 	background: rgba(104, 159, 56, 0.16);
 	color: #689f38;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-success.p-button-text,
 .p-buttonset.p-button-success > .p-button.p-button-text,
@@ -473,7 +474,7 @@
 .p-splitbutton.p-button-warning > .p-button {
 	color: #212529;
 	background: #fbc02d;
-	border: 1px solid #fbc02d;
+	border: 0.1rem solid #fbc02d;
 }
 .p-button.p-button-warning:enabled:hover,
 .p-buttonset.p-button-warning > .p-button:enabled:hover,
@@ -499,21 +500,21 @@
 .p-splitbutton.p-button-warning > .p-button.p-button-outlined {
 	background-color: transparent;
 	color: #fbc02d;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-warning.p-button-outlined:enabled:hover,
 .p-buttonset.p-button-warning > .p-button.p-button-outlined:enabled:hover,
 .p-splitbutton.p-button-warning > .p-button.p-button-outlined:enabled:hover {
 	background: rgba(251, 192, 45, 0.04);
 	color: #fbc02d;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-warning.p-button-outlined:enabled:active,
 .p-buttonset.p-button-warning > .p-button.p-button-outlined:enabled:active,
 .p-splitbutton.p-button-warning > .p-button.p-button-outlined:enabled:active {
 	background: rgba(251, 192, 45, 0.16);
 	color: #fbc02d;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-warning.p-button-text,
 .p-buttonset.p-button-warning > .p-button.p-button-text,
@@ -542,7 +543,7 @@
 .p-splitbutton.p-button-help > .p-button {
 	color: #ffffff;
 	background: #9c27b0;
-	border: 1px solid #9c27b0;
+	border: 0.1rem solid #9c27b0;
 }
 .p-button.p-button-help:enabled:hover,
 .p-buttonset.p-button-help > .p-button:enabled:hover,
@@ -568,21 +569,21 @@
 .p-splitbutton.p-button-help > .p-button.p-button-outlined {
 	background-color: transparent;
 	color: #9c27b0;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-help.p-button-outlined:enabled:hover,
 .p-buttonset.p-button-help > .p-button.p-button-outlined:enabled:hover,
 .p-splitbutton.p-button-help > .p-button.p-button-outlined:enabled:hover {
 	background: rgba(156, 39, 176, 0.04);
 	color: #9c27b0;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-help.p-button-outlined:enabled:active,
 .p-buttonset.p-button-help > .p-button.p-button-outlined:enabled:active,
 .p-splitbutton.p-button-help > .p-button.p-button-outlined:enabled:active {
 	background: rgba(156, 39, 176, 0.16);
 	color: #9c27b0;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-help.p-button-text,
 .p-buttonset.p-button-help > .p-button.p-button-text,
@@ -611,7 +612,7 @@
 .p-splitbutton.p-button-danger > .p-button {
 	color: #ffffff;
 	background: #d32f2f;
-	border: 1px solid #d32f2f;
+	border: 0.1rem solid #d32f2f;
 }
 .p-button.p-button-danger:enabled:hover,
 .p-buttonset.p-button-danger > .p-button:enabled:hover,
@@ -637,21 +638,21 @@
 .p-splitbutton.p-button-danger > .p-button.p-button-outlined {
 	background-color: transparent;
 	color: #d32f2f;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-danger.p-button-outlined:enabled:hover,
 .p-buttonset.p-button-danger > .p-button.p-button-outlined:enabled:hover,
 .p-splitbutton.p-button-danger > .p-button.p-button-outlined:enabled:hover {
 	background: rgba(211, 47, 47, 0.04);
 	color: #d32f2f;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-danger.p-button-outlined:enabled:active,
 .p-buttonset.p-button-danger > .p-button.p-button-outlined:enabled:active,
 .p-splitbutton.p-button-danger > .p-button.p-button-outlined:enabled:active {
 	background: rgba(211, 47, 47, 0.16);
 	color: #d32f2f;
-	border: 1px solid;
+	border: 0.1rem solid;
 }
 .p-button.p-button-danger.p-button-text,
 .p-buttonset.p-button-danger > .p-button.p-button-text,
@@ -700,34 +701,34 @@
 }
 
 .p-datatable .p-paginator-top {
-	border-width: 0 0 1px 0;
+	border-width: 0 0 0.1rem 0;
 	border-radius: 0;
 }
 .p-datatable .p-paginator-bottom {
-	border-width: 0 0 1px 0;
+	border-width: 0 0 0.1rem 0;
 	border-radius: 0;
 }
 .p-datatable .p-datatable-header {
 	background: #f8f9fa;
 	color: #495057;
-	border: 1px solid #e9ecef;
-	border-width: 1px 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0.1rem 0 0.1rem 0;
 	padding: 1rem 1rem;
 	font-weight: 600;
 }
 .p-datatable .p-datatable-footer {
 	background: #f8f9fa;
 	color: #495057;
-	border: 1px solid #e9ecef;
-	border-width: 0 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0 0 0.1rem 0;
 	padding: 1rem 1rem;
 	font-weight: 600;
 }
 .p-datatable .p-datatable-thead > tr > th {
 	text-align: left;
 	padding: 1rem 1rem;
-	border: 1px solid #e9ecef;
-	border-width: 0 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0 0 0.1rem 0;
 	font-weight: 600;
 	color: #495057;
 	background: #f8f9fa;
@@ -736,8 +737,8 @@
 .p-datatable .p-datatable-tfoot > tr > td {
 	text-align: left;
 	padding: 1rem 1rem;
-	border: 1px solid #e9ecef;
-	border-width: 0 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0 0 0.1rem 0;
 	font-weight: 600;
 	color: #495057;
 	background: #f8f9fa;
@@ -788,8 +789,8 @@
 }
 .p-datatable .p-datatable-tbody > tr > td {
 	text-align: left;
-	border: 1px solid #e9ecef;
-	border-width: 0 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0 0 0.1rem 0;
 	padding: 1rem 1rem;
 }
 .p-datatable .p-datatable-tbody > tr > td .p-row-toggler,
@@ -828,10 +829,10 @@
 	color: #495057;
 }
 .p-datatable .p-datatable-tbody > tr.p-datatable-dragpoint-top > td {
-	box-shadow: inset 0 2px 0 0 #e3f2fd;
+	box-shadow: inset 0 0.2rem 0 0 #e3f2fd;
 }
 .p-datatable .p-datatable-tbody > tr.p-datatable-dragpoint-bottom > td {
-	box-shadow: inset 0 -2px 0 0 #e3f2fd;
+	box-shadow: inset 0 -0.2rem 0 0 #e3f2fd;
 }
 .p-datatable.p-datatable-hoverable-rows .p-datatable-tbody > tr:not(.p-highlight):hover {
 	background: #e9ecef;
@@ -848,25 +849,25 @@
 	font-size: 2rem;
 }
 .p-datatable.p-datatable-gridlines .p-datatable-header {
-	border-width: 1px 1px 0 1px;
+	border-width: 0.1rem 0.1rem 0 0.1rem;
 }
 .p-datatable.p-datatable-gridlines .p-datatable-footer {
-	border-width: 0 1px 1px 1px;
+	border-width: 0 0.1rem 0.1rem 0.1rem;
 }
 .p-datatable.p-datatable-gridlines .p-paginator-top {
-	border-width: 0 1px 0 1px;
+	border-width: 0 0.1rem 0 0.1rem;
 }
 .p-datatable.p-datatable-gridlines .p-paginator-bottom {
-	border-width: 0 1px 1px 1px;
+	border-width: 0 0.1rem 0.1rem 0.1rem;
 }
 .p-datatable.p-datatable-gridlines .p-datatable-thead > tr > th {
-	border-width: 1px 1px 1px 1px;
+	border-width: 0.1rem 0.1rem 0.1rem 0.1rem;
 }
 .p-datatable.p-datatable-gridlines .p-datatable-tbody > tr > td {
-	border-width: 1px;
+	border-width: 0.1rem;
 }
 .p-datatable.p-datatable-gridlines .p-datatable-tfoot > tr > td {
-	border-width: 1px;
+	border-width: 0.1rem;
 }
 .p-datatable.p-datatable-striped .p-datatable-tbody > tr:nth-child(even) {
 	background: #fcfcfc;
@@ -918,7 +919,7 @@
 	border: solid #e9ecef;
 	border-width: 0;
 	padding: 0.5rem 1rem;
-	border-radius: 3px;
+	border-radius: 0.3rem;
 }
 .p-paginator .p-paginator-first,
 .p-paginator .p-paginator-prev,
@@ -931,7 +932,7 @@
 	height: 2.357rem;
 	margin: 0.143rem;
 	transition: box-shadow 0.2s;
-	border-radius: 3px;
+	border-radius: 0.3rem;
 }
 .p-paginator .p-paginator-first:not(.p-disabled):not(.p-highlight):hover,
 .p-paginator .p-paginator-prev:not(.p-disabled):not(.p-highlight):hover,
@@ -942,12 +943,12 @@
 	color: #495057;
 }
 .p-paginator .p-paginator-first {
-	border-top-left-radius: 3px;
-	border-bottom-left-radius: 3px;
+	border-top-left-radius: 0.3rem;
+	border-bottom-left-radius: 0.3rem;
 }
 .p-paginator .p-paginator-last {
-	border-top-right-radius: 3px;
-	border-bottom-right-radius: 3px;
+	border-top-right-radius: 0.3rem;
+	border-bottom-right-radius: 0.3rem;
 }
 .p-paginator .p-dropdown {
 	margin-left: 0.5rem;
@@ -973,7 +974,7 @@
 	height: 2.357rem;
 	margin: 0.143rem;
 	transition: box-shadow 0.2s;
-	border-radius: 3px;
+	border-radius: 0.3rem;
 }
 .p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
 	background: #e3f2fd;
@@ -987,17 +988,17 @@
 }
 
 .p-tree {
-	border: 1px solid #dee2e6;
+	border: 0.1rem solid #dee2e6;
 	background: #ffffff;
 	color: #495057;
 	padding: 1rem;
-	border-radius: 3px;
+	border-radius: 0.3rem;
 }
 .p-tree .p-tree-container .p-treenode {
 	padding: 0.143rem;
 }
 .p-tree .p-tree-container .p-treenode .p-treenode-content {
-	border-radius: 3px;
+	border-radius: 0.3rem;
 	transition: box-shadow 0.2s;
 	padding: 0.5rem;
 }
@@ -1071,34 +1072,34 @@
 }
 
 .p-treetable .p-paginator-top {
-	border-width: 0 0 1px 0;
+	border-width: 0 0 0.1rem 0;
 	border-radius: 0;
 }
 .p-treetable .p-paginator-bottom {
-	border-width: 0 0 1px 0;
+	border-width: 0 0 0.1rem 0;
 	border-radius: 0;
 }
 .p-treetable .p-treetable-header {
 	background: #f8f9fa;
 	color: #495057;
-	border: 1px solid #e9ecef;
-	border-width: 1px 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0.1rem 0 0.1rem 0;
 	padding: 1rem 1rem;
 	font-weight: 600;
 }
 .p-treetable .p-treetable-footer {
 	background: #f8f9fa;
 	color: #495057;
-	border: 1px solid #e9ecef;
-	border-width: 0 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0 0 0.1rem 0;
 	padding: 1rem 1rem;
 	font-weight: 600;
 }
 .p-treetable .p-treetable-thead > tr > th {
 	text-align: left;
 	padding: 1rem 1rem;
-	border: 1px solid #e9ecef;
-	border-width: 0 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0 0 0.1rem 0;
 	font-weight: 600;
 	color: #495057;
 	background: #f8f9fa;
@@ -1107,8 +1108,8 @@
 .p-treetable .p-treetable-tfoot > tr > td {
 	text-align: left;
 	padding: 1rem 1rem;
-	border: 1px solid #e9ecef;
-	border-width: 0 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0 0 0.1rem 0;
 	font-weight: 600;
 	color: #495057;
 	background: #f8f9fa;
@@ -1151,8 +1152,8 @@
 }
 .p-treetable .p-treetable-tbody > tr > td {
 	text-align: left;
-	border: 1px solid #e9ecef;
-	border-width: 0 0 1px 0;
+	border: 0.1rem solid #e9ecef;
+	border-width: 0 0 0.1rem 0;
 	padding: 1rem 1rem;
 }
 .p-treetable .p-treetable-tbody > tr > td .p-treetable-toggler {
@@ -1209,25 +1210,25 @@
 	font-size: 2rem;
 }
 .p-treetable.p-treetable-gridlines .p-datatable-header {
-	border-width: 1px 1px 0 1px;
+	border-width: 0.1rem 0.1rem 0 0.1rem;
 }
 .p-treetable.p-treetable-gridlines .p-treetable-footer {
-	border-width: 0 1px 1px 1px;
+	border-width: 0 0.1rem 0.1rem 0.1rem;
 }
 .p-treetable.p-treetable-gridlines .p-treetable-top {
-	border-width: 0 1px 0 1px;
+	border-width: 0 0.1rem 0 0.1rem;
 }
 .p-treetable.p-treetable-gridlines .p-treetable-bottom {
-	border-width: 0 1px 1px 1px;
+	border-width: 0 0.1rem 0.1rem 0.1rem;
 }
 .p-treetable.p-treetable-gridlines .p-treetable-thead > tr > th {
-	border-width: 1px;
+	border-width: 0.1rem;
 }
 .p-treetable.p-treetable-gridlines .p-treetable-tbody > tr > td {
-	border-width: 1px;
+	border-width: 0.1rem;
 }
 .p-treetable.p-treetable-gridlines .p-treetable-tfoot > tr > td {
-	border-width: 1px;
+	border-width: 0.1rem;
 }
 .p-treetable.p-treetable-sm .p-treetable-header {
 	padding: 0.875rem 0.875rem;
@@ -1263,11 +1264,11 @@
 .p-fileupload .p-fileupload-buttonbar {
 	background: #f8f9fa;
 	padding: 1rem;
-	border: 1px solid #dee2e6;
+	border: 0.1rem solid #dee2e6;
 	color: #495057;
 	border-bottom: 0 none;
-	border-top-right-radius: 3px;
-	border-top-left-radius: 3px;
+	border-top-right-radius: 0.3rem;
+	border-top-left-radius: 0.3rem;
 }
 .p-fileupload .p-fileupload-buttonbar .p-button {
 	margin-right: 0.5rem;
@@ -1280,10 +1281,10 @@
 .p-fileupload .p-fileupload-content {
 	background: #ffffff;
 	padding: 2rem 1rem;
-	border: 1px solid #dee2e6;
+	border: 0.1rem solid #dee2e6;
 	color: #495057;
-	border-bottom-right-radius: 3px;
-	border-bottom-left-radius: 3px;
+	border-bottom-right-radius: 0.3rem;
+	border-bottom-left-radius: 0.3rem;
 }
 .p-fileupload .p-progressbar {
 	height: 0.25rem;

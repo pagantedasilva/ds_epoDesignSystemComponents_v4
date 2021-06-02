@@ -1,5 +1,5 @@
 html {
-	//font-size: 62.5%; // 10px = 16px * 0.625
+	//font-size: 62.5%; // 10px = 1.6rem * 0.625
 	//height: 100vh;
 	body {
 		//max-width: 1280px;
@@ -239,7 +239,7 @@ a {
 	}
 	&.success3 {
 		background-color: var(--epods--color-signal-success-background);
-		border-right: 5px solid var(--epods--color-signal-success-stroke);
+		border-right: 0.5rem solid var(--epods--color-signal-success-stroke);
 		.material-icons {
 			padding: var(--epods--space-inset-m);
 			color: var(--epods--color-white);
@@ -253,7 +253,7 @@ a {
 	}
 	&.success4 {
 		background-color: var(--epods--color-signal-success-background);
-		border-right: 5px solid var(--epods--color-signal-success-stroke);
+		border-right: 0.5rem solid var(--epods--color-signal-success-stroke);
 		.material-icons {
 			padding: var(--epods--space-inset-m);
 			color: var(--epods--color-white);
@@ -295,7 +295,7 @@ a {
 	}
 	&.warning3 {
 		background-color: var(--epods--color-signal-warning-background);
-		border-right: 5px solid var(--epods--color-signal-warning-stroke);
+		border-right: 0.5rem solid var(--epods--color-signal-warning-stroke);
 		.material-icons {
 			padding: var(--epods--space-inset-m);
 			color: var(--epods--color-white);
@@ -309,7 +309,7 @@ a {
 	}
 	&.warning4 {
 		background-color: var(--epods--color-signal-warning-background);
-		border-right: 5px solid var(--epods--color-signal-warning-stroke);
+		border-right: 0.5rem solid var(--epods--color-signal-warning-stroke);
 		.material-icons {
 			padding: var(--epods--space-inset-m);
 			color: var(--epods--color-white);
@@ -351,7 +351,7 @@ a {
 	}
 	&.error3 {
 		background-color: var(--epods--color-signal-error-background);
-		border-right: 5px solid var(--epods--color-signal-error-stroke);
+		border-right: 0.5rem solid var(--epods--color-signal-error-stroke);
 		.material-icons {
 			padding: var(--epods--space-inset-m);
 			color: var(--epods--color-white);
@@ -365,7 +365,7 @@ a {
 	}
 	&.error4 {
 		background-color: var(--epods--color-signal-error-background);
-		border-right: 5px solid var(--epods--color-signal-error-stroke);
+		border-right: 0.5rem solid var(--epods--color-signal-error-stroke);
 		.material-icons {
 			padding: var(--epods--space-inset-m);
 			color: var(--epods--color-white);
@@ -407,7 +407,7 @@ a {
 	}
 	&.info3 {
 		background-color: var(--epods--color-signal-info-background);
-		border-right: 5px solid var(--epods--color-signal-info-stroke);
+		border-right: 0.5rem solid var(--epods--color-signal-info-stroke);
 		.material-icons {
 			padding: var(--epods--space-inset-m);
 			color: var(--epods--color-white);
@@ -421,7 +421,7 @@ a {
 	}
 	&.info4 {
 		background-color: var(--epods--color-signal-info-background);
-		border-right: 5px solid var(--epods--color-signal-info-stroke);
+		border-right: 0.5rem solid var(--epods--color-signal-info-stroke);
 		.material-icons {
 			padding: var(--epods--space-inset-m);
 			color: var(--epods--color-white);

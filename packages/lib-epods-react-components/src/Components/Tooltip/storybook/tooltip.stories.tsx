@@ -36,8 +36,8 @@ export const Default = (args: TooltipProps) => {
 
 export const Left = (args: TooltipProps) => {
 	return (
-		<div style={{ marginLeft: '250px' }}>
-			<Tooltip content="Tooltips display short messages" placement="left">
+		<div style={{ marginLeft: '25rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="left">
 				<span>
 					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
@@ -50,8 +50,8 @@ export const Left = (args: TooltipProps) => {
 
 export const Right = (args: TooltipProps) => {
 	return (
-		<div style={{ marginRight: '50px' }}>
-			<Tooltip content="Tooltips display short messages" placement="right">
+		<div style={{ marginRight: '5rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="right">
 				<span>
 					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
@@ -64,8 +64,8 @@ export const Right = (args: TooltipProps) => {
 
 export const Top = (args: TooltipProps) => {
 	return (
-		<div style={{ marginTop: '50px' }}>
-			<Tooltip content="Tooltips display short messages" placement="top">
+		<div style={{ marginTop: '5rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="top">
 				<span>
 					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
