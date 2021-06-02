@@ -5,7 +5,7 @@
 	--epods--header-menu-margin: var(--epods--space-inset-s);
 	--epods--header-menu-color: var(--epods--color-bluegrey-500);
 
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--header-container-height: 6.5rem;
 	}
 }

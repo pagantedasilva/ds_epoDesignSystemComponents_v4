@@ -10,12 +10,12 @@
 	--epods--treeview-border-style: solid;
 	--epods--treeview-border-width: 0.5rem;
 
-	@media screen and (min-width: $epo-laptop-xl2-min) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--treeview-item-padding-v: 1.8rem;
 		--epods--treeview-item-padding-h: 1.6rem;
 	}
 
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--treeview-item-padding-v: 2.1rem;
 		--epods--treeview-item-padding-h: 1.8rem;
 	}

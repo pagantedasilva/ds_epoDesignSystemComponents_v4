@@ -65,7 +65,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 export const snackbarTitleStyle = {
 	fontFamily: 'var(--epods--font-secondary-semibold)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
-	color: 'var(--epods--color-text-snackbar)',
+	color: 'var(--epods--color-signal-text)',
 	marginRight: 'var(--epods--feedback-title-margin)',
 	lineHeight: 'var(--epods--feedback-staticText-line-height)',
 };
@@ -82,7 +82,7 @@ export const staticBodyContentStyle = {
 export const fluidBodyContentStyle = {
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
-	color: 'var(--epods--color-text-snackbar)',
+	color: 'var(--epods--color-signal-text)',
 	lineHeight: 'var(--epods--feedback-text-line-height)',
 	overflow: 'hidden',
 };
@@ -101,7 +101,7 @@ export const snackbarBodyStyle = {
 export const snackbarLinkStyle = {
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
-	color: 'var(--epods--color-icon-info)',
+	color: 'var(--epods--color-signal-info-icon)',
 	paddingLeft: 'var(--epods--feedback-link-padding)',
 	paddingRight: 'var(--epods--feedback-link-padding)',
 	flexShrink: 0,

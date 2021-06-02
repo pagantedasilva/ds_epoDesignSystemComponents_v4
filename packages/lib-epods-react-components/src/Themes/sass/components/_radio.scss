@@ -53,7 +53,7 @@
 	); // Autocalculated, not needd to include in mediaqueries
 
 	/* Responsive */
-	@media screen and (min-width: $epo-laptop-xl2-min) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--checkbox-label-padding: 0.8rem;
 		--epods--checkbox-label-horizontal-padding: 1.6rem;
 
@@ -61,7 +61,7 @@
 		--epods--checkbox-caption-height: 1.8rem;
 	}
 
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--checkbox-label-size: 1.8rem;
 		--epods--checkbox-label-height: 2.8rem;
 		--epods--checkbox-label-padding: 0.9rem;
