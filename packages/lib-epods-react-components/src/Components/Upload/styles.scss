@@ -42,7 +42,7 @@
 					align-items: center;
 					height: 4.6rem;
 					border: 0.2rem solid var(--epods--color-deeporange-700);
-					border-radius: 4px;
+					border-radius: 0.4rem;
 
 					.pi {
 						&.pi-times-circle:before {
@@ -228,7 +228,7 @@
 			}
 
 			button.p-button:last-child:not(.p-disabled):focus {
-				box-shadow: 0 0 0 2px var(--epods--color-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 			}
 
 			button.p-button:last-child:not(.p-disabled):active {
@@ -251,7 +251,7 @@
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):focus {
-				box-shadow: 0 0 0 2px var(--epods--color-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):hover {

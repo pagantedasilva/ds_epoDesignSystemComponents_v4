@@ -66,7 +66,7 @@ export default {
 						
 						.docblock-argstable-body tr[title*="Hide"] td {
 							background: #f7f7f7 !important;
-							border-bottom: 1px solid #d9d9d9;
+							border-bottom: 0.1rem solid #d9d9d9;
 						}
 						
 						.docblock-argstable-body tr:not([title*="Hide"]) td:first-child span {
@@ -75,25 +75,25 @@ export default {
 						
 						tbody.docblock-argstable-body {
 							border-radius: 0 !important;
-							box-shadow: 0 0 0 1px var(--epods--color-bluegrey-100) !important;
+							box-shadow: 0 0 0 0.1rem var(--epods--color-bluegrey-100) !important;
 						}
 						
 						.sbdocs.sbdocs-preview {
-							border: 1px solid var(--epods--color-bluegrey-100) !important;
+							border: 0.1rem solid var(--epods--color-bluegrey-100) !important;
 							box-shadow: none;
 							border-radius: 0;
 						}
 						
 						.os-content {
-							padding-left: 6px !important;
+							padding-left: 0.6rem !important;
 							background: #f7f7f7;
-							border-bottom: 1px solid #d9d9d9;
+							border-bottom: 0.1rem solid #d9d9d9;
 						}
 						
 						button[title="Reset controls"] {
-    border-radius: 4px;
-    height: 30px;
-    margin-top: -6px;
+    border-radius: 0.4rem;
+    height: 3rem;
+    margin-top: -0.6rem;
     background: white;
     color: var(--epods--color-bluegrey-500);
 }
@@ -104,14 +104,14 @@ thead.docblock-argstable-head tr th {
 
 .os-content pre {
     background: #333;
-    margin-left: -6px;
+    margin-left: -0.6rem;
 }
 .os-content button {
 
-							height: 30px;
-							width: 30px;
+							height: 3rem;
+							width: 3rem;
 							border-radius: 0;
-							margin-top: 5px;
+							margin-top: 0.5rem;
 							margin-left: 0;
 
 							color: #333;

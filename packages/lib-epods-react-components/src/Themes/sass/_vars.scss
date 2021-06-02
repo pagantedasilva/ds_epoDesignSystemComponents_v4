@@ -173,7 +173,7 @@
 	--epods--space-inset-base-s: 0.8rem;
 	--epods--space-inset-base-m: 1.6rem;
 	--epods--space-inset-base-l: 3.2rem;
-	--epods--space-inset-base-xl: 64px;
+	--epods--space-inset-base-xl: 6.4rem;
 	/***/
 	/* Spacing - Inset squish */
 	/* ------------------------- */
@@ -186,21 +186,15 @@
 	/***/
 	/* Icon sizes */
 	/* ------------------------- */
-	--epods--icon-size-x-small: 1.6rem;
-	--epods--icon-size-small: 2rem;
-	--epods--icon-size-medium: 2.4rem;
-	--epods--icon-size-large: 3.6rem;
-	--epods--icon-size-x-large: 48px;
-	/* New definition */
 	--epods--icon-small: 1.8rem;
 	--epods--icon-medium: 2.4rem;
 	--epods--icon-large: 3.6rem;
-	--epods--icon-x-large: 48px;
+	--epods--icon-x-large: 4.8rem;
 
 	/***/
 	/* Image responsive Cards*/
 	/* -------------------------*/
-	--epods--card-img-size: 170px;
+	--epods--card-img-size: 17rem;
 
 	/***/
 	/* Header */
@@ -215,8 +209,8 @@
 	/* SideBar */
 	/* ------------------------- */
 	--epods--sidebar-item-height: 5.7rem;
-	--epods--sidebar-width: 292px;
-	--epods--sidebar-width-collapsed: 74px;
+	--epods--sidebar-width: 29.2rem;
+	--epods--sidebar-width-collapsed: 7.4rem;
 	--epods--color-sidebar-selected-border-left: #e8f2fd;
 	--epods--color-sidebar-selected-border-right: #94bdf9;
 	--epods--color-sidebar-hover: #cbd0d6;
@@ -230,7 +224,7 @@
 		--epods--space-inset-s: 0.7rem;
 		--epods--space-inset-m: 1.4rem;
 		--epods--space-inset-l: 2.8rem;
-		--epods--space-inset-xl: 56px;
+		--epods--space-inset-xl: 5.6rem;
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
@@ -250,7 +244,7 @@
 		--epods--space-stack-s: 0 0 0.7rem 0;
 		--epods--space-stack-m: 0 0 1.4rem 0;
 		--epods--space-stack-l: 0 0 2.8rem 0;
-		--epods--space-stack-xl: 0 0 56px 0;
+		--epods--space-stack-xl: 0 0 5.6rem 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
@@ -259,7 +253,7 @@
 		--epods--space-inline-s: 0 0.7rem 0 0;
 		--epods--space-inline-m: 0 1.4rem 0 0;
 		--epods--space-inline-l: 0 2.8rem 0 0;
-		--epods--space-inline-xl: 0 56px 0 0;
+		--epods--space-inline-xl: 0 5.6rem 0 0;
 		/***/
 		/* Font size Typography */
 		/* ------------------------- */
@@ -309,7 +303,7 @@
 	@media screen and (min-width: $tablet-landscape-lg-min) and (orientation: landscape) {
 		/* SideBar */
 		/* ------------------------- */
-		--epods--sidebar-item-height: 48px;
+		--epods--sidebar-item-height: 4.8rem;
 		--epods--sidebar-width: 202px;
 	}
 
@@ -326,7 +320,7 @@
 		--epods--space-inset-s: 0.8rem;
 		--epods--space-inset-m: 1.6rem;
 		--epods--space-inset-l: 3.2rem;
-		--epods--space-inset-xl: 64px;
+		--epods--space-inset-xl: 6.4rem;
 		/***/
 		/* Spacing - Inset squish */
 		/* ------------------------- */
@@ -346,7 +340,7 @@
 		--epods--space-stack-s: 0 0 0.8rem 0;
 		--epods--space-stack-m: 0 0 1.6rem 0;
 		--epods--space-stack-l: 0 0 3.2rem 0;
-		--epods--space-stack-xl: 0 0 64px 0;
+		--epods--space-stack-xl: 0 0 6.4rem 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
@@ -355,7 +349,7 @@
 		--epods--space-inline-s: 0 0.8rem 0 0;
 		--epods--space-inline-m: 0 1.6rem 0 0;
 		--epods--space-inline-l: 0 3.2rem 0 0;
-		--epods--space-inline-xl: 0 64px 0 0;
+		--epods--space-inline-xl: 0 6.4rem 0 0;
 		/***/
 		/* Font size Typography */
 		/* ------------------------- */
@@ -467,15 +461,10 @@
 		/***/
 		/* SideBar */
 		/* ------------------------- */
-		<<<<<<<HEAD
 		--epods--sidebar-item-height: 5.7rem;
-		--epods--sidebar-width: 292px;
-		=======--epods--sidebar-item-height: 57px;
-		--epods--sidebar-width: 136px;
-		--epods--sidebar-width-collapsed: 52px;
-		--epods--sidebar-marker-font-size: 15px;
-		>>>>>>>develop
-
+		--epods--sidebar-width: 13.6rem;
+		--epods--sidebar-width-collapsed: 5.2rem;
+		--epods--sidebar-marker-font-size: 1.5rem;
 		/***/
 		/* Link */
 		/* ------------------------- */

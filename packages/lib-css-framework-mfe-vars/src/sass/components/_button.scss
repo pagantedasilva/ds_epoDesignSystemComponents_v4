@@ -25,34 +25,34 @@
 	--epods--color-btn-outline-disabled: #c4cfd7;
 	--epods--color-btn-outline-active: #e1edf5;
 
-	--epods--side-space-button: 11px;
-	--epods--topBottom-space-button: 4px;
-	--epods--space-button-onlyIcon: 6px;
-	--epods--height-button-onlyIcon: 30px;
-	--epods--height-button: 30px;
-	--epods--height-button-large: 42px;
-	--epods--height-button-compact: 26px;
-	--epods--textIcon-space-button: 4px;
+	--epods--side-space-button: 1.1rem;
+	--epods--topBottom-space-button: 0.4rem;
+	--epods--space-button-onlyIcon: 0.6rem;
+	--epods--height-button-onlyIcon: 3rem;
+	--epods--height-button: 3rem;
+	--epods--height-button-large: 4.2rem;
+	--epods--height-button-compact: 2.6rem;
+	--epods--textIcon-space-button: 0.4rem;
 
 	@media screen and (min-width: $epo-laptop-xl2-min) {
-		--epods--side-space-button: 12px;
-		--epods--topBottom-space-button: 4px;
-		--epods--space-button-onlyIcon: 6px;
-		--epods--height-button-onlyIcon: 30px;
-		--epods--height-button: 30px;
-		--epods--height-button-large: 42px;
-		--epods--height-button-compact: 26px;
-		--epods--textIcon-space-button: 4px;
+		--epods--side-space-button: 1.2rem;
+		--epods--topBottom-space-button: 0.4rem;
+		--epods--space-button-onlyIcon: 0.6rem;
+		--epods--height-button-onlyIcon: 3rem;
+		--epods--height-button: 3rem;
+		--epods--height-button-large: 4.2rem;
+		--epods--height-button-compact: 2.6rem;
+		--epods--textIcon-space-button: 0.4rem;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
-		--epods--side-space-button: 14px;
-		--epods--topBottom-space-button: 5px;
-		--epods--space-button-onlyIcon: 8px;
-		--epods--height-button-onlyIcon: 36px;
-		--epods--height-button: 35px;
-		--epods--height-button-large: 42px;
+		--epods--side-space-button: 1.4rem;
+		--epods--topBottom-space-button: 0.5rem;
+		--epods--space-button-onlyIcon: 0.8rem;
+		--epods--height-button-onlyIcon: 3.6rem;
+		--epods--height-button: 3.5rem;
+		--epods--height-button-large: 4.2rem;
 		--epods--height-button-compact: 26p;
-		--epods--textIcon-space-button: 5px;
+		--epods--textIcon-space-button: 0.5rem;
 	}
 }

@@ -242,7 +242,7 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 				content={
 					<div
 						style={{
-							border: 'solid 1px var(--epods--color-grey-200)',
+							border: 'solid 0.1rem var(--epods--color-grey-200)',
 							padding: 'var(--epods--space-inset-m)',
 						}}
 					>

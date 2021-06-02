@@ -30,53 +30,53 @@ $super-ultrawide-5k-xxxl2: 5120px;
 
 $grid-superultrawide-columns: 48;
 $grid-superultrawide-sideMargin: 0px;
-$grid-superultrawide-gutter: 24px;
+$grid-superultrawide-gutter: 2.4rem;
 $grid-superultrawide-breakpoint: 5120px;
 
 $grid-ultrawide-columns: 48;
 $grid-ultrawide-sideMargin: 0px;
-$grid-ultrawide-gutter: 24px;
+$grid-ultrawide-gutter: 2.4rem;
 $grid-ultrawide-breakpoint: 3840px;
 
 $grid-desktop-columns: 24;
 $grid-desktop-sideMargin: 0px;
-$grid-desktop-gutter: 32px;
+$grid-desktop-gutter: 3.2rem;
 $grid-desktop-breakpoint: 2560px;
 $grid-desktop-breakpoint-min: 1921px;
 
 $grid-laptop-xl2-columns: 16;
 $grid-laptop-xl2-sideMargin: 0px;
-$grid-laptop-xl2-gutter: 16px;
+$grid-laptop-xl2-gutter: 1.6rem;
 $grid-laptop-xl2-breakpoint: 1920px;
 $grid-laptop-xl2-breakpoint-min: 1600px;
 
 $grid-laptop-columns: 16;
 $grid-laptop-sideMargin: 0px;
-$grid-laptop-gutter: 16px;
+$grid-laptop-gutter: 1.6rem;
 $grid-laptop-breakpoint: 1599px;
 $grid-laptop-breakpoint-min: 1280px;
 
 $grid-tablet-lg-columns: 12;
-$grid-tablet-lg-sideMargin: 24px;
-$grid-tablet-lg-gutter: 20px;
+$grid-tablet-lg-sideMargin: 2.4rem;
+$grid-tablet-lg-gutter: 2rem;
 $grid-tablet-lg-breakpoint: 1279px;
 $grid-tablet-lg-breakpoint-min: 960px;
 
 $grid-tablet-md-columns: 8;
-$grid-tablet-md-sideMargin: 24px;
-$grid-tablet-md-gutter: 24px;
+$grid-tablet-md-sideMargin: 2.4rem;
+$grid-tablet-md-gutter: 2.4rem;
 $grid-tablet-md-breakpoint-min: 960px;
 $grid-tablet-md-breakpoint-max: 959px;
 $grid-tablet-md-breakpoint: 768px;
 
 $grid-smartphone-sm-columns: 4;
-$grid-smartphone-sm-sideMargin: 24px;
-$grid-smartphone-sm-gutter: 26px;
+$grid-smartphone-sm-sideMargin: 2.4rem;
+$grid-smartphone-sm-gutter: 2.6rem;
 $grid-smartphone-sm-breakpoint: 414px;
 
 $grid-smartphone-xs-columns: 4;
-$grid-smartphone-xs-sideMargin: 24px;
-$grid-smartphone-xs-gutter: 26px;
+$grid-smartphone-xs-sideMargin: 2.4rem;
+$grid-smartphone-xs-gutter: 2.6rem;
 $grid-smartphone-xs-breakpoint: 375px;
 
 $superultrawide-grid-width: 100% - (($grid-superultrawide-sideMargin * 2 / $grid-superultrawide-breakpoint) * 100%);

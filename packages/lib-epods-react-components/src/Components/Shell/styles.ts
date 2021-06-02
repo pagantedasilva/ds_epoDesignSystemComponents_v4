@@ -37,11 +37,11 @@ export const LayoutWrapper: StyletronComponent<any> = styled('div', {
 	right: '0px',
 	bottom: '0px',
 	position: 'relative',
-	border: '1px solid #ddd',
+	border: '0.1rem solid #ddd',
 	width: '100%',
 	height: '100%',
 });
 
 export const LayoutContainer: StyletronComponent<any> = styled('div', {
-	padding: '8px 16px',
+	padding: '0.8rem 1.6rem',
 });
