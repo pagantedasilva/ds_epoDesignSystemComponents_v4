@@ -59,6 +59,14 @@ const InputIcon = () => {
 	);
 };
 
+const CustomPopover = (props: any) => (
+	<Popover
+		overrides={{ Inner: { style: { paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 } } }}
+		showArrow={false}
+		{...props}
+	/>
+);
+
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any) => {
 	const calIcon = () => {
 		return <MIcon icon="warning"></MIcon>;
@@ -98,7 +106,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			},
 		},
 		Popover: {
-			component: Popover
+			component: CustomPopover,
 		},
 		CalendarHeader: {
 			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),

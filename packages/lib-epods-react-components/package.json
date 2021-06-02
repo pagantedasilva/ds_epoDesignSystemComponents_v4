@@ -1,6 +1,6 @@
 {
-  "name": "@epo/epods-react-components-123",
-  "version": "2.0.5",
+  "name": "@epo/epods-react-components",
+  "version": "2.0.6",
   "private": false,
   "main": "lib/index.js",
   "files": [
@@ -23,13 +23,14 @@
     "react-transition-group": "4.4.1"
   },
   "peerDependencies": {
+    "styletron-engine-atomic": "1.4.3",
+    "styletron-react": "5.2.6",
     "classnames": "2.2.6",
     "primeicons": "4.0.0",
     "primereact": "5.0.1",
     "react-contextmenu": "2.11.0",
-    "react-transition-group": "4.4.1",
-    "styletron-engine-atomic": "1.4.3",
-    "styletron-react": "5.2.6"
+    "primereact": "5.0.1",
+    "react-transition-group": "4.4.1"
   },
   "scripts": {
     "build-prod": "rollup -c ",
@@ -112,10 +113,10 @@
     "rollup-plugin-scss": "1.0.2",
     "rollup-plugin-typescript-paths": "1.2.0",
     "rollup-plugin-typescript2": "0.27.0",
-    "styletron-engine-atomic": "1.4.3",
-    "styletron-react": "5.2.6",
     "true-case-path": "*",
     "ts-jest": "*",
-    "typescript": "3.7.5"
+    "typescript": "3.7.5",
+    "styletron-engine-atomic": "1.4.3",
+    "styletron-react": "5.2.6"
   }
 }

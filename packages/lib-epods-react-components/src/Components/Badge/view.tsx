@@ -2,21 +2,14 @@ import { useStyletron } from 'baseui';
 import React from 'react';
 import { BadgeStyles } from './styles';
 import { IBadgeProps } from './types';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export const View = (props: IBadgeProps) => {
+export const View = (props: IBadgeProps & { rootref: any }) => {
+	const { rootref, className, ...rest } = props;
 	const [css, theme] = useStyletron();
-	const HTMLAttrs = getHTMLAttributes(props);
+	const classNames = className ? css(BadgeStyles(props.theme)) + ' ' + className : css(BadgeStyles(props.theme));
 
 	return (
-		<span
-			id={props.id}
-			{...getBaseCustomProps(props)}
-			{...HTMLAttrs.dataProps}
-			{...HTMLAttrs.ariaProps}
-			className={css(BadgeStyles(props.theme)) + ' ' + props.className}
-		>
+		<span ref={rootref} className={classNames} {...rest}>
 			{props.children}
 		</span>
 	);

@@ -30,7 +30,7 @@ interface ISharedOwnProps {
 		url?: string;
 		action?: (e?: any) => void;
 	};
-	hiddenTitle?: any;
+	//hiddenTitle?: any;
 	/**
 	 * Shows the feedback title into a tooltip
 	 */
