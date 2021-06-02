@@ -3,7 +3,7 @@ import React, { FC, ReactNode } from 'react';
 import { VARIANT } from 'baseui/tag';
 import { ISmartCustomProps } from '../types';
 
-export interface IPropTypes extends ISmartCustomProps {
+export interface IPropTypes extends Omit<ISmartCustomProps, 'kind'> {
 	/**
 	 * Visible label
 	 */
@@ -41,6 +41,14 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * */
 	actionActiveColor?: string;
 	/**
+	 * 	The hover colour for the action button element
+	 * */
+	hoverColor?: string;
+	/**
+	 * 	The active colour for the action button element
+	 * */
+	activeColor?: string;
+	/**
 	 * 	The icon colour for the action button element
 	 * */
 	actionIconColor?: string;
@@ -69,6 +77,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Calls an onKeyDown event
 	 * */
 	onKeyDown?: (event: Event) => any;
+	/**
+	 * TODO: Kind
+	 */
+	kind?: 'neutral' | 'positive' | 'warning' | 'negative';
 }
 
 export const DocTag: FC<IPropTypes> = props => {

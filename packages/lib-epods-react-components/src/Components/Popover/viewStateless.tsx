@@ -2,14 +2,46 @@ import React from 'react';
 import { Popover } from 'baseui/popover';
 import { IDummyProps } from './typesStateless';
 import { overrides as customOverrides } from './overrides';
+import { mergeOverrides } from 'baseui';
+
+type TPopoverInstance = {
+	popperRef: any;
+	anchorRef: any;
+};
+
+/**
+ * Used to use the expected ref - to be removed when we update bseui library
+ * @param refs
+ */
+function useCombinedRefs(...refs: any) {
+	const targetRef = React.useRef(null);
+
+	React.useEffect(() => {
+		refs.forEach((ref:any) => {
+			if (!ref) return
+
+			if (typeof ref === 'function') {
+				ref(targetRef.current)
+			} else {
+				ref.current = targetRef.current
+			}
+		})
+	}, [refs])
+
+	return targetRef;
+}
 
 export const StatelessPopover = (props: IDummyProps, ref: any) => {
 	const { showArrow = true, anchorProps, overrides, onClickOutside, ...rest } = props;
+	const innerRef = React.useRef(null);
+	const combinedRef = useCombinedRefs(ref, innerRef);
 
 	const onClickOutsideHandler = (event: MouseEvent) => {
-		const popoverInstance = ref.current;
+		// Dirty fix - to be removed when we update baseui library
+		const popoverInstance: TPopoverInstance = combinedRef.current || {popperRef: null, anchorRef: null};
 
 		if (!props.isOpen) return;
+
 		const target = event.composedPath()[0];
 		const contentEl = popoverInstance.popperRef.current;
 		const anchorEl = popoverInstance.anchorRef.current;
@@ -27,9 +59,9 @@ export const StatelessPopover = (props: IDummyProps, ref: any) => {
 
 	return (
 		<Popover
-			ref={ref}
+			ref={combinedRef}
 			showArrow={showArrow}
-			overrides={customOverrides(props)}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
 			onClickOutside={onClickOutsideHandler}
 			{...rest}
 		>
