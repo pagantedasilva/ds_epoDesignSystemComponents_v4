@@ -1,10 +1,10 @@
-import React, { useState } from "react";
-// @ts-ignore
+import React, { useState } from 'react';
+/* // @ts-ignore
 import SelectComponent from 'baseui/select/select-component';
 // @ts-ignore
 import MultiValue from "baseui/select/multi-value";
 // @ts-ignore
-import SingleValue from "baseui/select/value";
+import SingleValue from "baseui/select/value"; */
 import { IDummyProps } from './types';
 import { localeDropdown } from './i18n';
 import { presets } from './presets';
@@ -24,15 +24,15 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [css, theme] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
 
-	const containsNode = (parent:HTMLElement, child: HTMLElement) => {
+	/* const containsNode = (parent: HTMLElement, child: HTMLElement) => {
 		return child && parent && parent.contains(child);
-	};
+	}; */
 
-	React.useEffect(() => {
+	/* 	React.useEffect(() => {
 		const innerRef = ref?.current;
 
 		if (innerRef) {
-			innerRef.handleClickOutside = function (event: MouseEvent) {
+			innerRef.handleClickOutside = function(event: MouseEvent) {
 				const target = event.composedPath()[0];
 				if (innerRef.justSelected) {
 					innerRef.justSelected = false;
@@ -48,7 +48,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}
 			};
 		}
-	}, []);
+	}, []); */
 
 	const elementBefore = (props: any, option: any, item: any) => {
 		if (props.itemBefore) {
@@ -83,10 +83,29 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
-			<SelectComponent
+			{/* <SelectComponent
 				{...props}
 				ref={ref}
 				valueComponent={props.multi ? MultiValue : SingleValue}
+				error={error}
+				onBlurResetsInput={false}
+				backspaceRemoves={backspaceRemoves}
+				getOptionLabel={getOptionLabel || getLabel}
+				labelKey={labelKey}
+				valueKey={valueKey}
+				disabled={props.disabled || props.readOnly}
+				onOpen={() => {
+					setIsExpanded(true);
+					props.onOpen && props.onOpen();
+				}}
+				onClose={() => {
+					setIsExpanded(false);
+					props.onClose && props.onClose();
+				}}
+				overrides={overrides(props, isExpanded, positive, icon, css) as any}
+			/> */}
+			<Select
+				{...props}
 				error={error}
 				onBlurResetsInput={false}
 				backspaceRemoves={backspaceRemoves}
