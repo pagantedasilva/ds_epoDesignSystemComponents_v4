@@ -27,7 +27,7 @@ export const View = (props: IDummyProps) => {
 			{...rest}
 			overrides={
 				overrides
-					? mergeOverrides(customOverrides(props, disabled), overrides)
+					? mergeOverrides(customOverrides(props, disabled), overrides as any)
 					: customOverrides(props, disabled)
 			}
 		/>
