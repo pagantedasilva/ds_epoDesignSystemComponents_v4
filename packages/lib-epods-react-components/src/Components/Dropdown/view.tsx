@@ -10,6 +10,7 @@ import { localeDropdown } from './i18n';
 import { presets } from './presets';
 import { overrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
+import { Select } from 'baseui/select';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
