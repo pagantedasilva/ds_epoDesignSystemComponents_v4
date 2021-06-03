@@ -2,7 +2,8 @@
 import React from 'react';
 import { Textarea } from 'baseui/textarea';
 import { IDummyProps } from './types';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
+import { mergeOverrides } from 'baseui';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -12,6 +13,7 @@ export const View = (props: IDummyProps) => {
 		positive = false,
 		disabled = false,
 		rootref,
+		overrides,
 		...rest
 	} = props;
 
@@ -23,7 +25,11 @@ export const View = (props: IDummyProps) => {
 			error={error}
 			positive={positive}
 			{...rest}
-			overrides={overrides(props, disabled)}
+			overrides={
+				overrides
+					? mergeOverrides(customOverrides(props, disabled), overrides)
+					: customOverrides(props, disabled)
+			}
 		/>
 	);
 };
