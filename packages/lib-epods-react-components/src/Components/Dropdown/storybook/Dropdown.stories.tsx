@@ -581,7 +581,7 @@ export const Sizes = (args: IPropTypes) => {
 	);
 };
 
-export const DropdownInWebComponent = (args: IPropTypes) => {
+/* export const DropdownInWebComponent = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	const ref = React.useRef();
@@ -598,4 +598,4 @@ export const DropdownInWebComponent = (args: IPropTypes) => {
 			></DropdownWC>
 		</div>
 	);
-};
+}; */
