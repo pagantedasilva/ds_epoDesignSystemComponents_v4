@@ -1,7 +1,7 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { IDummyProps } from './types';
 import { DataTable } from 'primereact/datatable';
-//import './styles.scss';
+import './styles.scss'; // These styles overrides the prime react styles, please don't remove
 
 export const View = (props: IDummyProps) => {
 	const { value, rootref, ...rest } = props;
