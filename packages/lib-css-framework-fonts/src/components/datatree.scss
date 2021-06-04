@@ -1,4 +1,4 @@
-.epo-table {
+.epo-data-tree {
 	border: 0.1rem solid var(--epods--color-bluegrey-100);
 	.p-treetable {
 		&-header {
@@ -7,7 +7,6 @@
 			padding: 0;
 			font-weight: normal;
 			border: 0;
-			border-bottom-width: 0;
 		}
 		&-divider {
 			border-bottom: 0.1rem solid var(--epods--color-bluegrey-100);
@@ -20,22 +19,22 @@
 			padding: 0.9rem 3.6rem;
 		}
 		&-search {
-			max-width: 300px;
+			max-width: 30rem;
 		}
 		&-buttons {
 			display: flex;
 			align-items: center;
-			padding: 0.9rem 3.6rem 10px;
+			padding: 0.9rem 3.6rem 1rem;
 		}
 		&-thead {
 			border-bottom: 0.1rem solid var(--epods--color-bluegrey-100);
 
 			& > tr > th {
 				border: none;
-				padding: 10px 3.2rem;
+				padding: 1rem 3.2rem;
 				background: var(--epods--table-header-background);
 				color: var(--epods--color-grey-950);
-				border-bottom-width: 0;
+
 				@media screen and (min-width: --epods--epo-laptop-xl2-min) {
 					padding: 1.2rem 3.4rem;
 				}
@@ -64,6 +63,7 @@
 		}
 		.p-inputtext {
 			font-family: var(--epods--font-secondary);
+			font-size: var(--epods--font-size-input);
 			color: var(--epods--color-input-text);
 			width: 100%;
 			padding: var(--epods--padding-topBottom-input) var(--epods--padding-left-input);
@@ -105,7 +105,7 @@
 				}
 			}
 			& > tr > td {
-				padding: 10px 3.2rem;
+				padding: 1rem 3.2rem;
 
 				@media screen and (min-width: --epods--epo-laptop-xl2-min) {
 					padding: 1.2rem 3.4rem;
@@ -116,7 +116,7 @@
 				}
 
 				&:first-child {
-					padding: 10px 0.6rem;
+					padding: 1rem 0.6rem;
 
 					@media screen and (min-width: --epods--epo-laptop-xl2-min) {
 						padding: 1.2rem 0.6rem;

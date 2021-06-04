@@ -1,7 +1,8 @@
 import React from 'react';
 import { IDummyProps } from './types';
 import { DataTable } from 'primereact/datatable';
-import './styles.scss'; // These styles overrides the prime react styles, please don't remove
+// TODO: commented line because pending check the rollup config for sass files for mfe
+// import './styles.scss';
 
 export const View = (props: IDummyProps) => {
 	const { value, rootref, ...rest } = props;

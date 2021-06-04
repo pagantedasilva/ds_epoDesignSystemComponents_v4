@@ -2,8 +2,9 @@ import React, { forwardRef } from 'react';
 
 import { TreeTable } from 'primereact/treetable';
 import { IDummyProps } from './types';
-import './icons.scss';
-import './styles.scss'; // These styles overrides the prime react styles, please don't remove
+// TODO: commented lines because pending check the rollup config for sass files for mfe
+// import './icons.scss';
+// import './styles.scss';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { rootref, ...rest } = props;
