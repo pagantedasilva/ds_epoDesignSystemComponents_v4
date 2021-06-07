@@ -35,7 +35,7 @@ export const wDrawer = (args: IDrawerPropTypes) => {
 				{...args}
 				showBackdrop={false}
 				anchor="top"
-				isOpen={false}
+				isOpen={isDrawerOpen}
 				size="full"
 				onClose={() => {
 					setIsDrawerOpen(false);

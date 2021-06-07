@@ -45,3 +45,13 @@ export const LayoutWrapper: StyletronComponent<any> = styled('div', {
 export const LayoutContainer: StyletronComponent<any> = styled('div', {
 	padding: '8px 16px',
 });
+
+export const BoldText: StyletronComponent<any> = styled('span', {
+	fontWeight: 500,
+	outline: 'none',
+});
+
+export const ItalicText: StyletronComponent<any> = styled('span', {
+	fontStyle: 'italic',
+	outline: 'none',
+});

@@ -1,7 +1,7 @@
 import { TabNode } from 'flexlayout-react';
 import React, { useState } from 'react';
 import { Button } from '../Button';
-import { LayoutContainer } from './styles';
+import { LayoutContainer, BoldText, ItalicText } from './styles';
 
 type TabOneProps = {
 	count: number;
@@ -18,20 +18,22 @@ export default function TabOne({ count, incrementor, node }: TabOneProps) {
 	return (
 		<LayoutContainer>
 			<div>
-				Component name: {node.getName()} <br />
-				Global count: <b>{count}</b>
+				<div>Component name: {node.getName()} </div>
+				Global count: <BoldText>{count}</BoldText>
 			</div>
 			<Button onClick={() => incrementor()}>Global increment</Button>
 			<p>
-				<em>The state of this counter is still available when this tab is floated and docked</em>
+				<ItalicText>
+					The state of this counter is still available when this tab is floated and docked
+				</ItalicText>
 			</p>
-			<hr />
+
 			<div>
-				Internal count: <b>{internalCount}</b>
+				Internal count: <BoldText>{internalCount}</BoldText>
 			</div>
 			<Button onClick={internalIncrementor}>Internal increment</Button>
 			<p>
-				<em>The state of this counter is lost when this tab is floated and docked</em>
+				<ItalicText>The state of this counter is lost when this tab is floated and docked</ItalicText>
 			</p>
 		</LayoutContainer>
 	);

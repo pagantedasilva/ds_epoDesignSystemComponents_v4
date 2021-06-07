@@ -1,7 +1,7 @@
 import { TabNode } from 'flexlayout-react';
 import React from 'react';
 import { Button } from '../Button';
-import { LayoutContainer } from './styles';
+import { LayoutContainer, BoldText } from './styles';
 
 type TabTwoProps = {
 	count: number;
@@ -13,8 +13,8 @@ export default function TabTwo({ count, incrementor, node }: TabTwoProps) {
 	return (
 		<LayoutContainer>
 			<div>
-				Component name: {node.getName()} <br />
-				Count: <b>{count}</b>
+				<div>Component name: {node.getName()}</div>
+				Count: <BoldText>{count}</BoldText>
 			</div>
 			<Button onClick={() => incrementor()}>Increment</Button>
 		</LayoutContainer>
