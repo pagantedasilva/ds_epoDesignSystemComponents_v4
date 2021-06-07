@@ -7,7 +7,7 @@
 	--epods--tooltip-padding-v: var(--epods--space-inset-xs);
 	--epods--tooltip-padding-h: var(--epods--space-inset-s);
 
-	@media screen and (min-width: $epo-laptop-xl2-min) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--tooltip-padding: 0.4rem 0.8rem;
 	}

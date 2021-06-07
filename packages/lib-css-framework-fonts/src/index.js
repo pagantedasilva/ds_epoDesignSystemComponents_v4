@@ -1,6 +1,5 @@
 import './sass/main.scss';
 import './sass_vars/main.scss';
-//import './components/primeicons/primeicons.css';
 import './components/primereact.scss';
 import './components/theme.scss';
 import './components/datatable.scss';
