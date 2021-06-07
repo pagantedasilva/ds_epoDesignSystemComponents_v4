@@ -6,7 +6,7 @@ export const overrides = (props: any) => {
 			style: ({ $theme, $disabled, $error, $positive }: any) => {
 				return {
 					...LabelBase($theme, $disabled, $error, $positive),
-					marginBottom: '5px',
+					marginBottom: '0.5rem',
 				};
 			},
 			props: {
@@ -17,7 +17,7 @@ export const overrides = (props: any) => {
 			style: ({ $theme, $disabled, $error, $positive }: any) => {
 				return {
 					...CaptionBase($theme, $disabled, $error, $positive),
-					marginTop: '5px',
+					marginTop: '0.5rem',
 				};
 			},
 			props: {

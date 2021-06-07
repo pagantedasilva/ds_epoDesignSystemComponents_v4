@@ -30,7 +30,7 @@ hr {
 }
 
 hr:not([size]) {
-	height: 1px;
+	height: 0.1rem;
 }
 
 abbr[title],
@@ -198,7 +198,7 @@ label {
 }
 
 button {
-	border-radius: 4px;
+	border-radius: 0.4rem;
 }
 
 input,
@@ -238,7 +238,7 @@ button,
 }
 
 button::-moz-focus-inner {
-	outline-width: 2px;
+	outline-width: 0.2rem;
 	outline-style: solid !important; // TODO: important because of firefox
 }
 
@@ -250,7 +250,7 @@ button:not(:disabled),
 }
 
 button:focus {
-	outline-width: 2px;
+	outline-width: 0.2rem;
 	outline-style: solid !important; // TODO: important because of firefox
 }
 
@@ -304,7 +304,7 @@ progress {
 }
 
 [type='search'] {
-	outline-offset: -2px;
+	outline-offset: -0.2rem;
 	-webkit-appearance: textfield;
 }
 

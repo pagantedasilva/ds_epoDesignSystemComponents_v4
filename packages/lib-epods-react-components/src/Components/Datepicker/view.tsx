@@ -6,6 +6,7 @@ import { IDummyProps } from './types';
 //import './styles.scss';
 import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { mergeOverrides } from 'baseui';
 
 type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType) => {
@@ -16,7 +17,14 @@ export const View = (props: EpoType) => {
 		<Datepicker
 			{...rest}
 			formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-			overrides={customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest) as any}
+			overrides={
+				overrides
+					? mergeOverrides(
+							customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
+							overrides as any,
+					  )
+					: customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
+			}
 		/>
 	);
 };

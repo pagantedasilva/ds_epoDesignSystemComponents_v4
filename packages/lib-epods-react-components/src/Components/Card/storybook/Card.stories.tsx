@@ -43,11 +43,11 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={header} {...args} icon="home" headerEllipsis>
@@ -83,11 +83,11 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={CustomCardTitle}>
@@ -96,7 +96,7 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					<img width="25rem" className="ml-s" src="https://picsum.photos/130" />
 				</div>
 				<CardFooter>
 					<Button theme="secondary">
@@ -123,11 +123,11 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card
@@ -136,12 +136,12 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 				icon={
 					<div
 						style={{
-							width: '24px',
-							height: '24px',
+							width: '2.4rem',
+							height: '2.4rem',
 							background: '#999',
-							border: '1px solid #222',
+							border: '0.1rem solid #222',
 							borderRadius: '50%',
-							marginRight: '16px',
+							marginRight: '1.6rem',
 						}}
 					></div>
 				}
@@ -177,11 +177,11 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={header} expanded>
@@ -209,8 +209,8 @@ const CustomHeader = (
 	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
 		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size={48} />
 		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
-			<h2 style={{ fontWeight: 600, fontSize: '24px', lineHeight: '30px' }}>Training & Development</h2>
-			<p style={{ margin: 0, fontWeight: 600, fontSize: '14px', lineHeight: '18px' }}>
+			<h2 style={{ fontWeight: 600, fontSize: '2.4rem', lineHeight: '3rem' }}>Training & Development</h2>
+			<p style={{ margin: 0, fontWeight: 600, fontSize: '1.4rem', lineHeight: '1.8rem' }}>
 				Upskill yourself with our e-learnings
 			</p>
 		</div>
@@ -227,11 +227,11 @@ export const CustomBackground = ({ ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={CustomHeader} expanded headerBackground="var(--epods--color-bluegrey-50)">
@@ -262,11 +262,11 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={header} expanded hideSeparator>

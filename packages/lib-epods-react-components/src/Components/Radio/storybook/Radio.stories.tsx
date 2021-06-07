@@ -46,11 +46,11 @@ export const Info = ({
 		<RadioGroup name="radio-g" value={value} onChange={radioHandler}>
 			<Radio value="1" description={description} data-test="manu-test">
 				{children}
-				<MIcon icon="info" color="lightblue" size="16px" className={css({ verticalAlign: 'text-top' })}></MIcon>
+				<MIcon icon="info" color="lightblue" size="1.6rem" className={css({ verticalAlign: 'text-top' })}></MIcon>
 			</Radio>
 			<Radio value="2" description={description}>
 				{'Medium label'}
-				<MIcon icon="info" color="lightblue" size="16px" className={css({ verticalAlign: 'text-top' })}></MIcon>
+				<MIcon icon="info" color="lightblue" size="1.6rem" className={css({ verticalAlign: 'text-top' })}></MIcon>
 			</Radio>
 		</RadioGroup>
 	);

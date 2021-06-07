@@ -10,7 +10,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 		return {
 			color: $theme.feedback.toastPositiveBackground,
 			backgroundColor: $theme.colors.toastPositiveBackground,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorPositive,
 		};
@@ -18,7 +18,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 		return {
 			color: $theme.feedback.toastWarningBackground,
 			backgroundColor: $theme.colors.toastWarningBackground,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorWarning,
 		};
@@ -26,7 +26,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 		return {
 			color: $theme.feedback.toastNegativeBackground,
 			backgroundColor: $theme.colors.toastNegativeBackground,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorNegative,
 		};
@@ -34,7 +34,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 		return {
 			color: $theme.feedback.toastInfoBackground,
 			backgroundColor: $theme.colors.toastInfoBackground,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			borderColor: $theme.feedback.borderColorInfo,
 		};
@@ -47,7 +47,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		maxWidth: '100%',
 		height: 'auto',
 		...borderRadius('var(--epods--space-inset-xs)'),
-		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
+		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
@@ -65,7 +65,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 export const snackbarTitleStyle = {
 	fontFamily: 'var(--epods--font-secondary-semibold)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
-	color: 'var(--epods--color-text-snackbar)',
+	color: 'var(--epods--color-signal-text)',
 	marginRight: 'var(--epods--feedback-title-margin)',
 	lineHeight: 'var(--epods--feedback-staticText-line-height)',
 };
@@ -82,7 +82,7 @@ export const staticBodyContentStyle = {
 export const fluidBodyContentStyle = {
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
-	color: 'var(--epods--color-text-snackbar)',
+	color: 'var(--epods--color-signal-text)',
 	lineHeight: 'var(--epods--feedback-text-line-height)',
 	overflow: 'hidden',
 };
@@ -101,7 +101,7 @@ export const snackbarBodyStyle = {
 export const snackbarLinkStyle = {
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
-	color: 'var(--epods--color-icon-info)',
+	color: 'var(--epods--color-signal-info-icon)',
 	paddingLeft: 'var(--epods--feedback-link-padding)',
 	paddingRight: 'var(--epods--feedback-link-padding)',
 	flexShrink: 0,

@@ -3,6 +3,7 @@ import 'flexlayout-react/style/light.css';
 import FlexLayout, { Model, TabNode } from 'flexlayout-react';
 import { Button } from '../Button';
 import { MIcon } from '../Icon';
+import { IJsonModel } from 'flexlayout-react';
 import { FlexLayoutContainer, FlexLayoutWrapper, ToolbarWrapper, LayoutWrapper } from './styles';
 import layout from './layout.json';
 import Toolbar from './Toolbar';
@@ -12,7 +13,7 @@ const TabOne = lazy(() => import('./TabOne'));
 const TabTwo = lazy(() => import('./TabTwo'));
 
 export const EpoShell: React.FC<IDummyProps> = ({}) => {
-	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout));
+	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout as IJsonModel));
 	const [counter, setCounter] = useState(0);
 	const [modelChange, setModelChange] = useState(0);
 

@@ -16,6 +16,8 @@ export default {
 		textColor: { table: { category: 'Theme and layout' } },
 		actionHoverColor: { table: { category: 'Theme and layout' } },
 		actionActiveColor: { table: { category: 'Theme and layout' } },
+		hoverColor: { table: { category: 'Theme and layout' } },
+		activeColor: { table: { category: 'Theme and layout' } },
 		actionIconColor: { table: { category: 'Theme and layout' } },
 		variant: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
@@ -61,8 +63,8 @@ export const Variants = (args: IPropTypes) => {
 const tagColours = {
 	negative: {
 		customColor: ColorPalette.red50,
-		actionHoverColor: ColorPalette.red100,
-		actionActiveColor: ColorPalette.red200,
+		hoverColor: ColorPalette.red100,
+		activeColor: ColorPalette.red200,
 	},
 };
 
@@ -70,17 +72,13 @@ export const Color = (args: IPropTypes) => {
 	return (
 		<>
 			<Tag>{label}</Tag>
-			<Tag
-				customColor={ColorPalette.red50}
-				actionHoverColor={ColorPalette.red100}
-				actionActiveColor={ColorPalette.red200}
-			>
+			<Tag customColor={ColorPalette.red50} hoverColor={ColorPalette.red100} activeColor={ColorPalette.red200}>
 				{label}
 			</Tag>
 			<Tag
 				customColor={ColorPalette.green50}
-				actionHoverColor={ColorPalette.green50}
-				actionActiveColor={ColorPalette.green50}
+				hoverColor={ColorPalette.green50}
+				activeColor={ColorPalette.green50}
 			>
 				{label}
 			</Tag>

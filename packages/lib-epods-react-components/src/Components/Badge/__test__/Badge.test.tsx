@@ -96,23 +96,23 @@ describe('Badge Component Tests', () => {
 		//console.log('result: ' + JSON.stringify(renderer));
 		//console.log('result.props.className: ' + result);
 		//console.log('result.type: ' + result);
-		//expect(result.key).toBe('22px');
+		//expect(result.key).toBe('2.2rem');
 
 		// Change the width to 2500px.
 		resizeWindow(2500);
 		//console.log('window.innerWidthOriginal ' + window.innerWidth);
 		//console.info('innerWidthOriginal ' + innerWidth);
-		// Badge height should be 24px
-		expect(style.height).toBe('24px');
+		// Badge height should be 2.4rem
+		expect(style.height).toBe('2.4rem');
 
 		// Change the width to 500px.
 		resizeWindow(500);
 		//console.log('window.innerWidthResize ' + window.innerWidth);
 		//console.info('innerWidthResize ' + innerWidth);
 		if (innerWidth < 1920) {
-			style.height = '22px';
+			style.height = '2.2rem';
 		}
-		// Badge height should be 22px
-		expect(style.height).toBe('22px');
+		// Badge height should be 2.2rem
+		expect(style.height).toBe('2.2rem');
 	});
 });
