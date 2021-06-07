@@ -28,7 +28,7 @@ export const FlexLayoutWrapper: StyletronComponent<any> = styled('div', {
 export const ToolbarWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
-	padding: '8px 16px',
+	padding: '0.8rem 1.6rem',
 });
 
 export const LayoutWrapper: StyletronComponent<any> = styled('div', {
@@ -43,7 +43,7 @@ export const LayoutWrapper: StyletronComponent<any> = styled('div', {
 });
 
 export const LayoutContainer: StyletronComponent<any> = styled('div', {
-	padding: '8px 16px',
+	padding: '0.8rem 1.6rem',
 });
 
 export const BoldText: StyletronComponent<any> = styled('span', {
