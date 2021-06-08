@@ -1,0 +1,68 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Input component is rendered 1`] = `
+<div
+  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6"
+  data-baseweb="input"
+  data-epo="epo-input"
+  data-test="test"
+  data-testid="epo-input"
+>
+  <div
+    class="epo_b7 epo_ai epo_aj epo_b8 epo_b9 epo_ba epo_bb epo_b1 epo_b0 epo_ay epo_az epo_bc epo_bd epo_be epo_au epo_ax epo_av epo_aw epo_ae epo_bf epo_ag epo_bg epo_bh epo_at epo_as epo_aq epo_ar epo_bi epo_ak epo_bj"
+    data-baseweb="base-input"
+  >
+    <input
+      aria-invalid="false"
+      aria-label="Real label"
+      aria-required="false"
+      autocomplete="on"
+      class="epo_b7 epo_bi epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_aj epo_ak epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_ae epo_af epo_ag epo_ah epo_bz epo_c0 epo_al"
+      id="id-input"
+      inputmode="text"
+      name="name"
+      placeholder=""
+      tabindex="0"
+      type="text"
+      value="test123"
+    />
+  </div>
+</div>
+`;
+
+exports[`Input component is rendered as number 1`] = `
+<div
+  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6"
+  data-baseweb="input"
+  data-epo="epo-input"
+  data-testid="epo-input"
+>
+  <div
+    class="epo_ai epo_b5 epo_c1 epo_c2 epo_bd epo_be epo_au epo_ax epo_c3 epo_c4 epo_ae epo_bf epo_ag epo_bg epo_c5 epo_c6 epo_bh epo_bi"
+  >
+    <i
+      class="undefined material-icons"
+      style="font-size: 18px; color: rgb(11, 12, 12);"
+    >
+      search
+    </i>
+  </div>
+  <div
+    class="epo_b7 epo_ai epo_aj epo_b8 epo_b9 epo_ba epo_bb epo_b1 epo_b0 epo_ay epo_az epo_bc epo_bd epo_be epo_c7 epo_c8 epo_av epo_aw epo_ae epo_bf epo_ag epo_bg epo_bh epo_at epo_as epo_aq epo_ar epo_bi epo_ak epo_bj"
+    data-baseweb="base-input"
+  >
+    <input
+      aria-invalid="false"
+      aria-label="Real label"
+      aria-required="false"
+      autocomplete="on"
+      class="epo_b7 epo_bi epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_aj epo_ak epo_bt epo_bu epo_bv epo_bw epo_c9 epo_by epo_ae epo_af epo_ag epo_ah epo_bz epo_c0 epo_al"
+      inputmode="numeric"
+      placeholder="Placeholder"
+      tabindex="0"
+      type="number"
+      value="test123"
+    />
+  </div>
+</div>
+`;

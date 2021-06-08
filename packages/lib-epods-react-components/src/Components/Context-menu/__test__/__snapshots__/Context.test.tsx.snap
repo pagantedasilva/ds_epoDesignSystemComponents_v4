@@ -1,0 +1,705 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Context-menu component is rendered 1`] = `
+<nav
+  class="react-contextmenu"
+  role="menu"
+  style="position: fixed; opacity: 0; pointer-events: none;"
+  tabindex="-1"
+>
+  <div
+    aria-disabled="false"
+    class="react-contextmenu-item"
+    role="menuitem"
+    tabindex="-1"
+  >
+    Menu Item 1
+  </div>
+  <div
+    aria-disabled="false"
+    class="react-contextmenu-item"
+    role="menuitem"
+    tabindex="-1"
+  >
+    Menu Item 2
+  </div>
+  <div
+    aria-disabled="false"
+    aria-orientation="horizontal"
+    class="react-contextmenu-item react-contextmenu-item--divider"
+    role="menuitem"
+    tabindex="-1"
+  />
+  <div
+    aria-disabled="false"
+    class="react-contextmenu-item"
+    role="menuitem"
+    tabindex="-1"
+  >
+    Menu Item 3
+  </div>
+</nav>
+`;
+
+exports[`Context-menu component is rendered in nested mode 1`] = `
+<nav
+  class="react-contextmenu"
+  role="menu"
+  style="position: fixed; opacity: 0; pointer-events: none;"
+  tabindex="-1"
+>
+  <div
+    class="react-contextmenu-wrapper"
+  >
+    <div
+      class="well"
+    >
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </div>
+  </div>
+</nav>
+`;
+
+exports[`Context-menu component is rendered when the user adds nested component 1`] = `
+<nav
+  class="react-contextmenu"
+  role="menu"
+  style="position: fixed; opacity: 0; pointer-events: none;"
+  tabindex="-1"
+>
+  <div
+    class="epo_ae epo_af epo_ag epo_ah epo_ai"
+    data-epo="epo-radio-group"
+    name="option"
+  >
+    <div
+      class="undefined epo_aj"
+    >
+      <label
+        class="epo_ak epo_ae epo_al epo_ai epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at"
+        data-baseweb="radio"
+        data-epo="epo-radio"
+      >
+        <div
+          class="epo_al epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_ae epo_b0 epo_b1 epo_am epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf"
+        >
+          <div
+            class="epo_au epo_av epo_aw epo_ax epo_ay epo_bg epo_b9 epo_ba epo_bh"
+          />
+        </div>
+        <input
+          class="epo_bi epo_b7 epo_bj epo_bk epo_bl epo_bm epo_ai epo_b0"
+          name="option"
+          tabindex="0"
+          type="radio"
+          value="1"
+        />
+        <div
+          class="epo_b6 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_b3 epo_al epo_bj epo_bt epo_bu epo_bv"
+        >
+          label 001
+        </div>
+      </label>
+    </div>
+    <div
+      class="undefined epo_aj"
+    >
+      <label
+        class="epo_ak epo_ae epo_al epo_ai epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at"
+        data-baseweb="radio"
+        data-epo="epo-radio"
+      >
+        <div
+          class="epo_al epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_ae epo_b0 epo_b1 epo_am epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf"
+        >
+          <div
+            class="epo_au epo_av epo_aw epo_ax epo_ay epo_bg epo_b9 epo_ba epo_bh"
+          />
+        </div>
+        <input
+          class="epo_bi epo_b7 epo_bj epo_bk epo_bl epo_bm epo_ai epo_b0"
+          name="option"
+          tabindex="-1"
+          type="radio"
+          value="2"
+        />
+        <div
+          class="epo_b6 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_b3 epo_al epo_bj epo_bt epo_bu epo_bv"
+        >
+          label 002
+        </div>
+      </label>
+    </div>
+  </div>
+  <div
+    class="epo_bw epo_bx epo_bp epo_by"
+    data-baseweb="slider"
+    data-epo="epo-slider"
+  >
+    <div
+      class="epo_bz epo_c0 epo_c1 epo_c2 epo_ae epo_ai"
+    >
+      <div
+        class="epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_bx epo_c9 epo_ca"
+      >
+        <div
+          aria-label="slider-thumb"
+          aria-valuemax="100"
+          aria-valuemin="0"
+          aria-valuenow="30"
+          class="epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_ae epo_cj epo_b1 epo_al epo_be epo_bd epo_bb epo_bc epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ca epo_ct epo_cu epo_cv"
+          draggable="false"
+          max="100"
+          min="0"
+          role="slider"
+          style="position: absolute; z-index: 0; cursor: grab; user-select: none; transform: translate(NaNpx, NaNpx);"
+          tabindex="0"
+          value="30"
+        >
+          <div
+            class="epo_bm epo_cw epo_cx epo_cy epo_br epo_cz epo_d0 epo_bt epo_d1"
+          >
+            30
+          </div>
+          <div
+            class="epo_bg epo_d2 epo_c3 epo_c4 epo_c5 epo_c6 epo_d3"
+          />
+        </div>
+      </div>
+    </div>
+    <div
+      class="epo_ae epo_d4 epo_al epo_c1 epo_c2 epo_d5"
+    >
+      <div
+        class="epo_cx epo_d6 epo_br epo_d7 epo_d1"
+      >
+        0
+      </div>
+      <div
+        class="epo_cx epo_d6 epo_br epo_d7 epo_d1"
+      >
+        100
+      </div>
+    </div>
+  </div>
+</nav>
+`;
+
+exports[`Context-menu component is rendered when the user have disabled items 1`] = `
+Array [
+  <nav
+    class="react-contextmenu"
+    role="menu"
+    style="position: fixed; opacity: 0; pointer-events: none;"
+    tabindex="-1"
+  >
+    <div
+      aria-disabled="true"
+      class="react-contextmenu-item react-contextmenu-item--disabled"
+      role="menuitem"
+      tabindex="-1"
+    >
+      <div
+        style="display: flex;"
+      >
+        <div
+          style="flex-shrink: 0;"
+        >
+          <i
+            class="undefined material-icons"
+          >
+            attachment
+          </i>
+        </div>
+        <div
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+        >
+          Attachment
+        </div>
+      </div>
+    </div>
+    <div
+      aria-disabled="false"
+      class="react-contextmenu-item"
+      role="menuitem"
+      tabindex="-1"
+    >
+      <div
+        style="display: flex;"
+      >
+        <div
+          style="flex-shrink: 0;"
+        >
+          <i
+            class="undefined material-icons"
+          >
+            delete
+          </i>
+        </div>
+        <div
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+        >
+          Delete (delete delete delete delete delete delete delete)
+        </div>
+      </div>
+    </div>
+    <div
+      aria-disabled="false"
+      aria-orientation="horizontal"
+      class="react-contextmenu-item react-contextmenu-item--divider"
+      role="menuitem"
+      tabindex="-1"
+    />
+    <nav
+      aria-haspopup="true"
+      class="react-contextmenu-item react-contextmenu-submenu"
+      role="menuitem"
+      style="position: relative;"
+      tabindex="-1"
+    >
+      <div
+        class="react-contextmenu-item"
+      >
+        <div
+          style="display: flex;"
+        >
+          <div
+            style="flex-shrink: 0;"
+          >
+            <i
+              class="undefined material-icons"
+            >
+              cloud_queue
+            </i>
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+          >
+            Cloud (cloud cloud cloud cloud cloud cloud cloud)
+          </div>
+        </div>
+      </div>
+      <nav
+        class="react-contextmenu"
+        role="menu"
+        style="position: absolute; transition: opacity 1ms; top: 0px; left: 100%;"
+        tabindex="-1"
+      >
+        <div
+          aria-disabled="false"
+          class="react-contextmenu-item"
+          role="menuitem"
+          tabindex="-1"
+        >
+          <div
+            style="display: flex;"
+          >
+            <div
+              style="flex-shrink: 0;"
+            >
+              <i
+                class="undefined material-icons"
+              >
+                room
+              </i>
+            </div>
+            <div
+              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+            >
+              Room
+            </div>
+          </div>
+        </div>
+        <nav
+          aria-haspopup="true"
+          class="react-contextmenu-item react-contextmenu-submenu"
+          role="menuitem"
+          style="position: relative;"
+          tabindex="-1"
+        >
+          <div
+            class="react-contextmenu-item"
+          >
+            Another SubMenu
+          </div>
+          <nav
+            class="react-contextmenu"
+            role="menu"
+            style="position: absolute; transition: opacity 1ms; top: 0px; left: 100%;"
+            tabindex="-1"
+          >
+            <div
+              aria-disabled="false"
+              class="react-contextmenu-item"
+              role="menuitem"
+              tabindex="-1"
+            >
+              <div
+                style="display: flex;"
+              >
+                <div
+                  style="flex-shrink: 0;"
+                >
+                  <i
+                    class="undefined material-icons"
+                  >
+                    label
+                  </i>
+                </div>
+                <div
+                  style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+                >
+                  Move file
+                </div>
+              </div>
+            </div>
+            <div
+              aria-disabled="false"
+              class="react-contextmenu-item"
+              role="menuitem"
+              tabindex="-1"
+            >
+              <div
+                style="display: flex;"
+              >
+                <div
+                  style="flex-shrink: 0;"
+                >
+                  <i
+                    class="undefined material-icons"
+                  >
+                    label
+                  </i>
+                </div>
+                <div
+                  style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+                >
+                  Upload folder
+                </div>
+              </div>
+            </div>
+          </nav>
+        </nav>
+        <nav
+          aria-haspopup="true"
+          class="react-contextmenu-item react-contextmenu-submenu"
+          role="menuitem"
+          style="position: relative;"
+          tabindex="-1"
+        >
+          <div
+            class="react-contextmenu-item react-contextmenu-item--disabled"
+          >
+            Yet Another SubMenu
+          </div>
+          <nav
+            class="react-contextmenu"
+            role="menu"
+            style="position: absolute; transition: opacity 1ms; top: 0px; left: 100%;"
+            tabindex="-1"
+          >
+            <div
+              aria-disabled="false"
+              class="react-contextmenu-item"
+              role="menuitem"
+              tabindex="-1"
+            >
+              SubSubItem 3
+            </div>
+            <div
+              aria-disabled="false"
+              class="react-contextmenu-item"
+              role="menuitem"
+              tabindex="-1"
+            >
+              SubSubItem 4
+            </div>
+          </nav>
+        </nav>
+        <div
+          aria-disabled="false"
+          aria-orientation="horizontal"
+          class="react-contextmenu-item react-contextmenu-item--divider"
+          role="menuitem"
+          tabindex="-1"
+        />
+        <div
+          aria-disabled="false"
+          class="react-contextmenu-item"
+          role="menuitem"
+          tabindex="-1"
+        >
+          <div
+            style="display: flex;"
+          >
+            <div
+              style="flex-shrink: 0;"
+            >
+              <i
+                class="undefined material-icons"
+              >
+                filter_3
+              </i>
+            </div>
+            <div
+              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+            >
+              SubItem 2
+            </div>
+          </div>
+        </div>
+      </nav>
+    </nav>
+  </nav>,
+  <nav
+    class="react-contextmenu"
+    role="menu"
+    style="position: absolute; transition: opacity 1ms; top: 0px; left: 100%;"
+    tabindex="-1"
+  >
+    <div
+      aria-disabled="false"
+      class="react-contextmenu-item"
+      role="menuitem"
+      tabindex="-1"
+    >
+      <div
+        style="display: flex;"
+      >
+        <div
+          style="flex-shrink: 0;"
+        >
+          <i
+            class="undefined material-icons"
+          >
+            room
+          </i>
+        </div>
+        <div
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+        >
+          Room
+        </div>
+      </div>
+    </div>
+    <nav
+      aria-haspopup="true"
+      class="react-contextmenu-item react-contextmenu-submenu"
+      role="menuitem"
+      style="position: relative;"
+      tabindex="-1"
+    >
+      <div
+        class="react-contextmenu-item"
+      >
+        Another SubMenu
+      </div>
+      <nav
+        class="react-contextmenu"
+        role="menu"
+        style="position: absolute; transition: opacity 1ms; top: 0px; left: 100%;"
+        tabindex="-1"
+      >
+        <div
+          aria-disabled="false"
+          class="react-contextmenu-item"
+          role="menuitem"
+          tabindex="-1"
+        >
+          <div
+            style="display: flex;"
+          >
+            <div
+              style="flex-shrink: 0;"
+            >
+              <i
+                class="undefined material-icons"
+              >
+                label
+              </i>
+            </div>
+            <div
+              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+            >
+              Move file
+            </div>
+          </div>
+        </div>
+        <div
+          aria-disabled="false"
+          class="react-contextmenu-item"
+          role="menuitem"
+          tabindex="-1"
+        >
+          <div
+            style="display: flex;"
+          >
+            <div
+              style="flex-shrink: 0;"
+            >
+              <i
+                class="undefined material-icons"
+              >
+                label
+              </i>
+            </div>
+            <div
+              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+            >
+              Upload folder
+            </div>
+          </div>
+        </div>
+      </nav>
+    </nav>
+    <nav
+      aria-haspopup="true"
+      class="react-contextmenu-item react-contextmenu-submenu"
+      role="menuitem"
+      style="position: relative;"
+      tabindex="-1"
+    >
+      <div
+        class="react-contextmenu-item react-contextmenu-item--disabled"
+      >
+        Yet Another SubMenu
+      </div>
+      <nav
+        class="react-contextmenu"
+        role="menu"
+        style="position: absolute; transition: opacity 1ms; top: 0px; left: 100%;"
+        tabindex="-1"
+      >
+        <div
+          aria-disabled="false"
+          class="react-contextmenu-item"
+          role="menuitem"
+          tabindex="-1"
+        >
+          SubSubItem 3
+        </div>
+        <div
+          aria-disabled="false"
+          class="react-contextmenu-item"
+          role="menuitem"
+          tabindex="-1"
+        >
+          SubSubItem 4
+        </div>
+      </nav>
+    </nav>
+    <div
+      aria-disabled="false"
+      aria-orientation="horizontal"
+      class="react-contextmenu-item react-contextmenu-item--divider"
+      role="menuitem"
+      tabindex="-1"
+    />
+    <div
+      aria-disabled="false"
+      class="react-contextmenu-item"
+      role="menuitem"
+      tabindex="-1"
+    >
+      <div
+        style="display: flex;"
+      >
+        <div
+          style="flex-shrink: 0;"
+        >
+          <i
+            class="undefined material-icons"
+          >
+            filter_3
+          </i>
+        </div>
+        <div
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+        >
+          SubItem 2
+        </div>
+      </div>
+    </div>
+  </nav>,
+  <nav
+    class="react-contextmenu"
+    role="menu"
+    style="position: absolute; transition: opacity 1ms; top: 0px; left: 100%;"
+    tabindex="-1"
+  >
+    <div
+      aria-disabled="false"
+      class="react-contextmenu-item"
+      role="menuitem"
+      tabindex="-1"
+    >
+      <div
+        style="display: flex;"
+      >
+        <div
+          style="flex-shrink: 0;"
+        >
+          <i
+            class="undefined material-icons"
+          >
+            label
+          </i>
+        </div>
+        <div
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+        >
+          Move file
+        </div>
+      </div>
+    </div>
+    <div
+      aria-disabled="false"
+      class="react-contextmenu-item"
+      role="menuitem"
+      tabindex="-1"
+    >
+      <div
+        style="display: flex;"
+      >
+        <div
+          style="flex-shrink: 0;"
+        >
+          <i
+            class="undefined material-icons"
+          >
+            label
+          </i>
+        </div>
+        <div
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+        >
+          Upload folder
+        </div>
+      </div>
+    </div>
+  </nav>,
+  <nav
+    class="react-contextmenu"
+    role="menu"
+    style="position: absolute; transition: opacity 1ms; top: 0px; left: 100%;"
+    tabindex="-1"
+  >
+    <div
+      aria-disabled="false"
+      class="react-contextmenu-item"
+      role="menuitem"
+      tabindex="-1"
+    >
+      SubSubItem 3
+    </div>
+    <div
+      aria-disabled="false"
+      class="react-contextmenu-item"
+      role="menuitem"
+      tabindex="-1"
+    >
+      SubSubItem 4
+    </div>
+  </nav>,
+]
+`;
