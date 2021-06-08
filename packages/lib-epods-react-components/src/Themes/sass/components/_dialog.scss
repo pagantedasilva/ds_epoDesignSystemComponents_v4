@@ -2,8 +2,8 @@
 	/**
     DIALOG MODAL
     */
-	--epods--dialog-body-padding-horizontal: 26px;
-	--epods--dialog-body-padding-vertical: 18px;
+	--epods--dialog-body-padding-horizontal: 2.6rem;
+	--epods--dialog-body-padding-vertical: 1.8rem;
 	--epods--dialog-text-color: var(--epods--color-bluegrey-950);
 
 	/**
@@ -28,17 +28,17 @@
 	/**
     FOOTER
     */
-	--epods--dialog-footer-margin: 16px;
+	--epods--dialog-footer-margin: 1.6rem;
 
 	/**
     HEADER
     */
-	--epods--dialog-header-icon-size: 36px;
-	--epods--dialog-header-icon-margin: 9px;
-	--epods--dialog-header-closeicon-top: 24px;
-	--epods--dialog-header-closeicon-right: 26px;
+	--epods--dialog-header-icon-size: 3.6rem;
+	--epods--dialog-header-icon-margin: 0.9rem;
+	--epods--dialog-header-closeicon-top: 2.4rem;
+	--epods--dialog-header-closeicon-right: 2.6rem;
 	--epods--dialog-header-font-size: var(--epods--font-size-h4);
 	--epods--dialog-header-font-height: var(--epods--line-height-h4);
 	--epods--dialog-header-font-font: var(--epods--font-secondary-semibold);
-	--epods--dialog-header-margin: 18px;
+	--epods--dialog-header-margin: 1.8rem;
 }

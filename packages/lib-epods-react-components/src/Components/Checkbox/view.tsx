@@ -2,21 +2,31 @@ import React from 'react';
 import { Checkbox } from 'baseui/checkbox';
 import { IDummyProps } from './types';
 import { CheckboxDescription } from './styles';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
+import { mergeOverrides } from 'baseui';
 
 type EpoType = IDummyProps;
-export const View = (props: EpoType) => {
+export const View = React.forwardRef((props: EpoType, ref: any) => {
+	const { overrides, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [css, theme]: any = useStyletron();
 
 	return (
 		<div>
 			<Checkbox
+				ref={ref}
 				{...props}
 				checkmarkType="default"
-				overrides={overrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme)}
+				overrides={
+					overrides
+						? mergeOverrides(
+								customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme),
+								overrides as any,
+						  )
+						: customOverrides(props, HTMLAttrs.ariaProps, HTMLAttrs.dataProps, theme)
+				}
 			/>
 			{props.description && (
 				<CheckboxDescription
@@ -29,4 +39,4 @@ export const View = (props: EpoType) => {
 			)}
 		</div>
 	);
-};
+});

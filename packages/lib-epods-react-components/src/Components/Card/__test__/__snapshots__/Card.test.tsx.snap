@@ -29,6 +29,7 @@ exports[`Card component is rendered with react node body 1`] = `
           </div>
           <span
             class="epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 ml-s"
+            theme="grey"
           >
             1
           </span>
@@ -36,7 +37,7 @@ exports[`Card component is rendered with react node body 1`] = `
       </div>
     </div>
     <div
-      style="margin-top: 0px; margin-bottom: 0px; height: 1px; background-color: rgb(216, 216, 216);"
+      style="margin-top: 0px; margin-bottom: 0rem; height: 0.1rem; background-color: rgb(216, 216, 216);"
     />
     <div
       class="epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp"
@@ -70,6 +71,7 @@ exports[`Card component is rendered with thumbnail 1`] = `
           </div>
           <span
             class="epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 ml-s"
+            theme="grey"
           >
             1
           </span>
@@ -77,7 +79,7 @@ exports[`Card component is rendered with thumbnail 1`] = `
       </div>
     </div>
     <div
-      style="margin-top: 0px; margin-bottom: 0px; height: 1px; background-color: rgb(216, 216, 216);"
+      style="margin-top: 0px; margin-bottom: 0rem; height: 0.1rem; background-color: rgb(216, 216, 216);"
     />
     <div
       class="epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp"
@@ -134,7 +136,7 @@ exports[`Card component is rendered without icon 1`] = `
       />
     </div>
     <div
-      style="margin-top: 0px; margin-bottom: 0px; height: 1px; background-color: rgb(216, 216, 216);"
+      style="margin-top: 0px; margin-bottom: 0rem; height: 0.1rem; background-color: rgb(216, 216, 216);"
     />
     <div
       class="epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp"

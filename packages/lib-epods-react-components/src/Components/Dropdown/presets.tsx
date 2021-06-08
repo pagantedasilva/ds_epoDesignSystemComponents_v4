@@ -7,24 +7,24 @@ import { TYPE } from './types';
 export const CheckboxOn = styled('span', ({ ishighlighted, $theme }: any) => {
 	return {
 		display: 'flex',
-		height: '18px',
-		width: '18px',
-		borderRadius: '4px',
+		height: '1.8rem',
+		width: '1.8rem',
+		borderRadius: '0.4rem',
 		backgroundColor: ishighlighted ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-primary)',
-		marginRight: '8px',
-		paddingLeft: '0px',
+		marginRight: '0.8rem',
+		paddingLeft: '0rem',
 	};
 });
 
 export const CheckboxOff = styled('span', ({ ishighlighted, $theme }: any) => {
 	return {
 		display: 'flex',
-		height: '18px',
-		width: '18px',
-		borderRadius: '4px',
+		height: '1.8rem',
+		width: '1.8rem',
+		borderRadius: '0.4rem',
 		backgroundColor: ishighlighted ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-200)',
-		marginRight: '8px',
-		paddingLeft: '0px',
+		marginRight: '0.8remremrem',
+		paddingLeft: '0rem',
 	};
 });
 
@@ -71,12 +71,12 @@ export const presets = (option: any) => {
 			itemBefore: {
 				default: (
 					<CheckboxOff ishighlighted={option?.isHighlighted ? 'true' : undefined}>
-						<MIcon icon="check" color="transparent" size="18px" />
+						<MIcon icon="check" color="transparent" size="1.8rem" />
 					</CheckboxOff>
 				),
 				selected: (
 					<CheckboxOn ishighlighted={option?.isHighlighted ? 'true' : undefined}>
-						<MIcon icon="check" color="var(--epods--color-white)" size="18px" />
+						<MIcon icon="check" color="var(--epods--color-white)" size="1.8rem" />
 					</CheckboxOn>
 				),
 			},

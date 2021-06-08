@@ -55,14 +55,14 @@ export const Info = (args: IPropTypes) => {
 export const Icon = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<Tabs activateOnFocus>
-			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+		<Tabs>
+			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 1
 			</Tab>
-			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 2
 			</Tab>
-			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 3
 			</Tab>
 		</Tabs>
@@ -97,13 +97,13 @@ export const Vertical = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
 		<Tabs orientation={'vertical'}>
-			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 1
 			</Tab>
-			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 2
 			</Tab>
-			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 3
 			</Tab>
 		</Tabs>

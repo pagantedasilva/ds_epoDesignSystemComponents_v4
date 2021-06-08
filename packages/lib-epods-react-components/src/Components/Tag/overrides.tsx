@@ -9,9 +9,12 @@ import { Tag } from '.';
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any, theme: any) => {
 	return {
 		Root: {
-			style: ({ $disabled, $theme }: any) => {
+			style: ({ $disabled, $theme, $isHovered }: any) => {
 				if (props.variant === VARIANT.outlined) {
-					return { ...tagDefaultStyles(props, $disabled, $theme), ...tagOutlinedStyles(props, $theme) };
+					return {
+						...tagDefaultStyles(props, $disabled, $theme),
+						...tagOutlinedStyles(props, $theme),
+					};
 				} else return tagDefaultStyles(props, $disabled, $theme);
 			},
 			props: {
@@ -23,7 +26,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 			},
 		},
 		Action: {
-			style: ({ $variant, $theme }: any) => {
+			style: ({ $variant, $theme, $isHovered }: any) => {
 				return {
 					...tagActionStyles(props, $variant, $theme),
 				};

@@ -9,6 +9,7 @@ import { barrel } from './rollup.barrel.ts';
 import { externals } from './rollup.externals.ts';
 import pkg from './package.json';
 import rootPkg from './../../package.json';
+import json from '@rollup/plugin-json';
 var external = require('@yelo/rollup-node-external');
 
 const clear = require('rollup-plugin-clear');
@@ -84,5 +85,6 @@ export default {
 			targets: [distFolder], // required, point out which directories should be cleared.
 			watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
 		}),
+		json()
 	],
 };

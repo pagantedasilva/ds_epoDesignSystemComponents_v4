@@ -37,7 +37,7 @@ export default {
 const icon = <img src={epoLogo} />;
 
 const MenuSection = (
-	<div style={{ display: 'flex', marginLeft: '60px' }}>
+	<div style={{ display: 'flex', marginLeft: '6rem' }}>
 		<div className="mr-l">
 			<Link href={'#'} iconBefore="home">
 				Go to Home 2
@@ -108,11 +108,11 @@ const UtilityComponent = () => {
 			>
 				<span
 					className={css({
-						padding: '7px',
-						fontSize: '14px',
+						padding: '0.7rem',
+						fontSize: '1.4rem',
 						borderRadius: '50%',
 						color: 'var(--epods--color-white)',
-						lineHeight: '18px',
+						lineHeight: '1.8rem',
 						backgroundColor: 'var(--epods--color-bluegrey-500)',
 					})}
 				>
@@ -126,7 +126,7 @@ const UtilityComponent = () => {
 				onClose={() => {
 					setActiveKeyDrawer({ ...activeKeyDrawer, [activeKey]: false });
 				}}
-				offset="75px"
+				offset="7.5rem"
 			>
 				<DrawerTitle>{activeKey.substring(0, 1).toUpperCase() + activeKey.substring(1)}</DrawerTitle>
 			</Drawer>

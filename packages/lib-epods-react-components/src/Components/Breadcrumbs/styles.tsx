@@ -41,7 +41,7 @@ export const breadcrumbsSeparatorStyle = (theme: typeof Theme) => {
 
 export const breadcrumbsHomeIconStyle = (theme: typeof Theme) => {
 	return {
-		fontSize: '18px',
+		fontSize: '1.8rem',
 		color: theme.colors.blueGrey500 + ' !important',
 	};
 };

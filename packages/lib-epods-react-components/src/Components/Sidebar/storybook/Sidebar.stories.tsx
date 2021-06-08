@@ -24,7 +24,7 @@ export const OnlyTopLinks = () => {
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '3px 0px 3px -3px gray',
+					boxShadow: '0.3rem 0px 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -68,7 +68,7 @@ export const OnlyBottomLinks = () => {
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '3px 0px 3px -3px gray',
+					boxShadow: '0.3rem 0px 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -114,7 +114,7 @@ export const TopAndBottomLinks = () => {
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '3px 0px 3px -3px gray',
+					boxShadow: '0.3rem 0px 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -176,7 +176,7 @@ export const MultipleTopAndBottomLinks = () => {
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '3px 0px 3px -3px gray',
+					boxShadow: '0.3rem 0px 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -301,7 +301,7 @@ export const LinksAndButtons = () => {
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '3px 0px 3px -3px gray',
+					boxShadow: '0.3rem 0px 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -340,7 +340,7 @@ export const WithReactRouter = () => {
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '3px 0px 3px -3px gray',
+					boxShadow: '0.3rem 0px 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -383,7 +383,6 @@ export const WithMenuItem = () => {
 				ignoreBoundary
 				autoFocus={true}
 				focusLock={true}
-				backgroundWhite={true}
 				content={() =>
 					props.subItems({
 						groupProps: {
@@ -420,7 +419,7 @@ export const WithMenuItem = () => {
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '3px 0px 3px -3px gray',
+					boxShadow: '0.3rem 0px 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',

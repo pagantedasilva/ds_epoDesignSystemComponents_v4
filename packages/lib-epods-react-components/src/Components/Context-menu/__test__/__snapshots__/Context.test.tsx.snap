@@ -162,21 +162,21 @@ exports[`Context-menu component is rendered when the user adds nested component 
             30
           </div>
           <div
-            class="epo_bg epo_d2 epo_c3 epo_c4 epo_c5 epo_c6 epo_d3"
+            class="epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8"
           />
         </div>
       </div>
     </div>
     <div
-      class="epo_ae epo_d4 epo_al epo_c1 epo_c2 epo_d5"
+      class="epo_ae epo_d9 epo_al epo_c1 epo_c2 epo_da"
     >
       <div
-        class="epo_cx epo_d6 epo_br epo_d7 epo_d1"
+        class="epo_cx epo_db epo_br epo_dc epo_d1"
       >
         0
       </div>
       <div
-        class="epo_cx epo_d6 epo_br epo_d7 epo_d1"
+        class="epo_cx epo_db epo_br epo_dc epo_d1"
       >
         100
       </div>
@@ -212,7 +212,7 @@ Array [
           </i>
         </div>
         <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
         >
           Attachment
         </div>
@@ -237,7 +237,7 @@ Array [
           </i>
         </div>
         <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
         >
           Delete (delete delete delete delete delete delete delete)
         </div>
@@ -273,7 +273,7 @@ Array [
             </i>
           </div>
           <div
-            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
           >
             Cloud (cloud cloud cloud cloud cloud cloud cloud)
           </div>
@@ -304,7 +304,7 @@ Array [
               </i>
             </div>
             <div
-              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
             >
               Room
             </div>
@@ -347,7 +347,7 @@ Array [
                   </i>
                 </div>
                 <div
-                  style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+                  style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
                 >
                   Move file
                 </div>
@@ -372,7 +372,7 @@ Array [
                   </i>
                 </div>
                 <div
-                  style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+                  style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
                 >
                   Upload folder
                 </div>
@@ -442,7 +442,7 @@ Array [
               </i>
             </div>
             <div
-              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
             >
               SubItem 2
             </div>
@@ -476,7 +476,7 @@ Array [
           </i>
         </div>
         <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
         >
           Room
         </div>
@@ -519,7 +519,7 @@ Array [
               </i>
             </div>
             <div
-              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
             >
               Move file
             </div>
@@ -544,7 +544,7 @@ Array [
               </i>
             </div>
             <div
-              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
             >
               Upload folder
             </div>
@@ -614,7 +614,7 @@ Array [
           </i>
         </div>
         <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
         >
           SubItem 2
         </div>
@@ -646,7 +646,7 @@ Array [
           </i>
         </div>
         <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
         >
           Move file
         </div>
@@ -671,7 +671,7 @@ Array [
           </i>
         </div>
         <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 16px;"
+          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
         >
           Upload folder
         </div>

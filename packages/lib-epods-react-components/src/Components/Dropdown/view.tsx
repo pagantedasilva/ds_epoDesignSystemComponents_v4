@@ -1,12 +1,22 @@
 import React, { useState } from 'react';
-import { Select } from 'baseui/select';
+/* // @ts-ignore
+import SelectComponent from 'baseui/select/select-component';
+// @ts-ignore
+import MultiValue from "baseui/select/multi-value";
+// @ts-ignore
+import SingleValue from "baseui/select/value"; */
 import { IDummyProps } from './types';
 import { localeDropdown } from './i18n';
 import { presets } from './presets';
 import { overrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
+// import { Select } from 'baseui/select';
 
-export const View = (props: IDummyProps) => {
+const SelectComponent = require('baseui/select/select-component').default;
+const MultiValue = require('baseui/select/multi-value').default;
+const SingleValue = require('baseui/select/value').default;
+
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		error,
 		backspaceRemoves = false,
@@ -18,6 +28,32 @@ export const View = (props: IDummyProps) => {
 	} = props;
 	const [css, theme] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
+
+	const containsNode = (parent: HTMLElement, child: HTMLElement) => {
+		return child && parent && parent.contains(child);
+	};
+
+	React.useEffect(() => {
+		const innerRef = ref?.current;
+
+		if (innerRef) {
+			innerRef.handleClickOutside = function(event: MouseEvent) {
+				const target = event.composedPath()[0];
+				if (innerRef.justSelected) {
+					innerRef.justSelected = false;
+					return;
+				}
+				if (containsNode(innerRef.dropdown.current, target as HTMLElement)) {
+					return;
+				}
+
+				const isFocused = innerRef.state.isFocused || innerRef.state.isPseudoFocused;
+				if (isFocused && !containsNode(innerRef.anchor.current, target as HTMLElement)) {
+					innerRef.handleBlur(event);
+				}
+			};
+		}
+	}, []);
 
 	const elementBefore = (props: any, option: any, item: any) => {
 		if (props.itemBefore) {
@@ -52,8 +88,10 @@ export const View = (props: IDummyProps) => {
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
-			<Select
+			<SelectComponent
 				{...props}
+				ref={ref}
+				valueComponent={props.multi ? MultiValue : SingleValue}
 				error={error}
 				onBlurResetsInput={false}
 				backspaceRemoves={backspaceRemoves}
@@ -71,6 +109,25 @@ export const View = (props: IDummyProps) => {
 				}}
 				overrides={overrides(props, isExpanded, positive, icon, css) as any}
 			/>
+			{/*<Select*/}
+			{/*	{...props}*/}
+			{/*	error={error}*/}
+			{/*	onBlurResetsInput={false}*/}
+			{/*	backspaceRemoves={backspaceRemoves}*/}
+			{/*	getOptionLabel={getOptionLabel || getLabel}*/}
+			{/*	labelKey={labelKey}*/}
+			{/*	valueKey={valueKey}*/}
+			{/*	disabled={props.disabled || props.readOnly}*/}
+			{/*	onOpen={() => {*/}
+			{/*		setIsExpanded(true);*/}
+			{/*		props.onOpen && props.onOpen();*/}
+			{/*	}}*/}
+			{/*	onClose={() => {*/}
+			{/*		setIsExpanded(false);*/}
+			{/*		props.onClose && props.onClose();*/}
+			{/*	}}*/}
+			{/*	overrides={overrides(props, isExpanded, positive, icon, css) as any}*/}
+			{/*/>*/}
 		</LocaleProvider>
 	);
-};
+});

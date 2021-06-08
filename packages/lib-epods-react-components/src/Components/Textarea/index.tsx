@@ -5,10 +5,8 @@ import { Theme } from '../../Themes/index';
 import { ISmartProps } from './types';
 import { View } from './view';
 
-export type TextareaProps = ISmartProps ;
+export type TextareaProps = ISmartProps;
 
-export const EpoTextarea = (props: ISmartProps ) => {
-	return (<View {...props} />);
-};
-
-export const Textarea = EpoTextarea;
+export const Textarea = React.forwardRef((props: ISmartProps, ref: any) => {
+	return <View rootref={ref} {...props} />;
+});

@@ -9,8 +9,8 @@ import { ColumnGroup } from '../Column-group';
 export { Column, Row, ColumnGroup };
 
 export type DataTableProps = ISmartProps;
-export const _DataTable = (props: ISmartProps, ref: any) => {
-	const { columns, hideColumns, forwardedRef } = props;
+export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
+	const { columns, hideColumns } = props;
 
 	const [selectedColumns, setSelectedColumns] = useState(columns);
 
@@ -59,11 +59,9 @@ export const _DataTable = (props: ISmartProps, ref: any) => {
 		});
 
 	return (
-		<View ref={ref} {...newProps}>
+		<View rootref={ref} {...newProps}>
 			{props.children}
 			{columnComponents && columnComponents}
 		</View>
 	);
-};
-
-export const DataTable = forwardRef(_DataTable);
+});
