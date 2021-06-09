@@ -7,6 +7,7 @@ import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { MIcon } from '../../Icon';
+import { IDummyProps } from '../types';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -37,7 +38,8 @@ export default {
 	},
 };
 
-const clickControl = (args, selected, index, setSelected) => {
+const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected: any) => {
+	// TODO: check for setSelected type, should not be any
 	if (args.mode === 'checkbox') {
 		if (!selected.includes(index)) {
 			setSelected([...selected, index]);
@@ -53,7 +55,7 @@ export const Base = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 	const myRef = React.createRef<any>();
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
@@ -80,7 +82,7 @@ export const Base = (args: IPropTypes) => {
 export const Variants = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
@@ -155,7 +157,7 @@ export const Variants = (args: IPropTypes) => {
 export const Icon = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
@@ -170,7 +172,7 @@ export const Icon = (args: IPropTypes) => {
 export const Disabled = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
@@ -190,7 +192,7 @@ export const Disabled = (args: IPropTypes) => {
 export const Tooltips = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
@@ -211,7 +213,7 @@ export const Tooltips = (args: IPropTypes) => {
 export const Size = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
@@ -270,7 +272,7 @@ export const Size = (args: IPropTypes) => {
 export const Radio = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 
@@ -293,7 +295,7 @@ export const Checkbox = (args: IPropTypes) => {
 
 	const [selected, setSelected] = React.useState<any>([0]);
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (
@@ -344,7 +346,7 @@ export const Dropdown = (args: IPropTypes) => {
 export const Playground = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
-	const onClickHandle = (_event, index) => {
+	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
 	return (

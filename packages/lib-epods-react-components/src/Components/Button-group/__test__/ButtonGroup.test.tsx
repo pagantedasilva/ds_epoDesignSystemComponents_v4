@@ -5,35 +5,12 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { ButtonGroup } from '..';
 import { Base } from '../storybook/ButtonGroup.stories';
 import { Button } from '../../Button';
-
-const [selected, setSelected] = React.useState<any>([4]);
-const myRef = React.createRef<any>();
-const clickControl = (args, selected, index, setSelected) => {
-	if (args.mode === 'checkbox') {
-		if (!selected.includes(index)) {
-			setSelected([...selected, index]);
-		} else {
-			setSelected(selected.filter(value => value !== index));
-		}
-	} else {
-		setSelected(index);
-	}
-};
-const onClickHandle = (_event, index) => {
-	clickControl(args, selected, index, setSelected);
-};
+import { IDummyProps } from '../types';
 
 describe('Button-group component', () => {
 	test('is rendered', () => {
 		const IconWithTheme = wrappedWithTheme(
-			<ButtonGroup
-				id="id-group"
-				aria-label="asdf"
-				root-ref={myRef}
-				className="mr-xs"
-				onClick={onClickHandle}
-				selected={selected}
-			>
+			<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs" selected={[1]}>
 				<Button shape="first">Primary</Button>
 				<Button iconBefore="edit">Primary</Button>
 				<Button iconAfter="edit">Primary</Button>
@@ -45,7 +22,7 @@ describe('Button-group component', () => {
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<IconWithTheme />);
-		expect(getByTestId('epo-icon')).toMatchSnapshot();
+		expect(getByTestId('epo-buttongroup')).toMatchSnapshot();
 	});
 
 	// test('is rendered with buttons', () => {
@@ -79,6 +56,3 @@ describe('Button-group component', () => {
 	// 	expect(getByTestId('epo-icon')).toMatchSnapshot();
 	// });
 });
-function args(args: any, selected: any, index: any, setSelected: React.Dispatch<any>) {
-	throw new Error('Function not implemented.');
-}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, render } from '@testing-library/react';
+import { fireEvent, getByPlaceholderText, getByText, render } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Tabs } from '../';
@@ -19,7 +19,7 @@ describe('Tabs component', () => {
 		expect(getByTestId('epo-tabs')).toMatchSnapshot();
 	});
 
-	xtest('while the user navigates through tabs', () => {
+	test('while the user navigates through tabs', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs-navigate">
 				<Tab title="First">Content 1</Tab>
@@ -30,11 +30,20 @@ describe('Tabs component', () => {
 		const { getByTestId } = render(<TabsWithTheme />);
 		const tabsTestId = getByTestId('epo-tabs-navigate');
 
-		expect(tabsTestId).toHaveAttribute('aria-selected', 'true');
-		fireEvent.click(tabsTestId);
+		expect(getByText(tabsTestId, 'First')).toHaveAttribute('aria-selected', 'true');
+		expect(getByText(tabsTestId, 'Second')).toHaveAttribute('aria-selected', 'false');
+		expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'false');
+		fireEvent.click(getByText(tabsTestId, 'Second'));
+		expect(getByText(tabsTestId, 'First')).toHaveAttribute('aria-selected', 'false');
+		expect(getByText(tabsTestId, 'Second')).toHaveAttribute('aria-selected', 'true');
+		expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'false');
+		fireEvent.click(getByText(tabsTestId, 'Third'));
+		expect(getByText(tabsTestId, 'First')).toHaveAttribute('aria-selected', 'false');
+		expect(getByText(tabsTestId, 'Second')).toHaveAttribute('aria-selected', 'false');
+		expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'true');
 	});
 
-	xtest('with icons', () => {
+	test('with icons', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs-icon">
 				<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
@@ -49,7 +58,8 @@ describe('Tabs component', () => {
 			</Tabs>,
 		);
 		const { getByTestId } = render(<TabsWithTheme />);
-		expect(getByTestId('epo-tabs')).toMatchSnapshot();
+		// expect(getByText(getByTestId('epo-tabs-icon'), 'First')).toHaveAttribute('icon', 'open_in_new');
+		expect(getByTestId('epo-tabs-icon')).toMatchSnapshot();
 	});
 
 	xtest('with active tab', () => {
