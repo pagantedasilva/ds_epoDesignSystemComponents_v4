@@ -1,5 +1,7 @@
 /* Checkbox */
 [data-epo='epo-checkbox'],
+[data-epo='epo-radio'],
+[data-epo='epo-toggle'],
 [data-epo='epo-table'],
 .p-datatable,
 .p-treetable {
@@ -46,7 +48,7 @@
 		--epods--checkbox-outer-size
 	); // Autocalculated, not needd to include in mediaqueries
 
-	@media screen and (min-width: 300px) {
+	@media screen and (min-width: 30rem) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--checkbox-label-size: 1.6rem;
 		--epods--checkbox-label-height: 2.4rem;
