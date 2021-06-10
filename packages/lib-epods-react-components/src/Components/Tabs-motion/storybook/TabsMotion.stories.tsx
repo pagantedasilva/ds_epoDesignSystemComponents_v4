@@ -17,6 +17,7 @@ export default {
 		fill: { table: { category: 'Theme and layout' } },
 		orientation: { table: { category: 'Theme and layout' } },
 		arrows: { table: { category: 'Theme and layout' } },
+		fitTabs: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
 		items: { table: { category: 'Content' } },
 		activeKey: { table: { category: 'Control' } },
@@ -163,5 +164,15 @@ export const JsonDefinition = (args: IPropTypes) => {
 				},
 			]}
 		></Tabs>
+	);
+};
+
+export const fitTabs = () => {
+	return (
+		<Tabs fitTabs>
+			<Tab title="First">Content 1</Tab>
+			<Tab title="Second">Content 2</Tab>
+			<Tab title="Third">Content 3</Tab>
+		</Tabs>
 	);
 };
