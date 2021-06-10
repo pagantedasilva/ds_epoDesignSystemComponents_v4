@@ -13,7 +13,7 @@
 	--epods--progressbar-label-height: var(--epods--font-height-p);
 	--epods--progressbar-label-color: var(--epods--color-grey-950);
 
-	@media screen and (min-width: $epo-laptop-xl2-min) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--progressbar-margin-bottom: 0.8rem;
 	}
 
