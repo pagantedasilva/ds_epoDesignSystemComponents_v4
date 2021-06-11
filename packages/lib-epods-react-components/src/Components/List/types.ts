@@ -2,9 +2,11 @@ import { MenuProps } from 'baseui/menu';
 import { StandardEngine } from 'styletron-react';
 
 export type TItem = {
+	id?: number;
 	label: string;
 	disabled?: boolean;
-	icon?: string
+	icon?: string;
+	checked?: boolean;
 }
 
 /**

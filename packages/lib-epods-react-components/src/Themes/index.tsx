@@ -3,12 +3,7 @@
 // import 'primeicons/primeicons.css';
 import './sass/main.scss';
 
-import { ColorPalette as _ColorPalette } from './base/colorPalette';
-export const ColorPalette = _ColorPalette;
-
 import { ThemeColors as _ThemeColors } from './themeProvider/theme-colors';
-export const ThemeColors = _ThemeColors;
-
 import { StyleObject as _StyleObject } from 'styletron-react';
 import {
 	useStyletron as _use,
@@ -19,6 +14,11 @@ import {
 } from 'baseui';
 
 import { Theme as _Theme } from './themeProvider/ThemeProvider';
+
+import { ColorPalette as _ColorPalette } from './base/colorPalette';
+export const ColorPalette = _ColorPalette;
+
+export const ThemeColors = _ThemeColors;
 
 export const useStyletron = _use;
 export const withStyle = _withStyle;
