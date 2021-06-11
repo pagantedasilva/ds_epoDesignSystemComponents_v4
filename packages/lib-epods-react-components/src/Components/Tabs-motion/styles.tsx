@@ -57,8 +57,12 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 
 export const tabBorderStyles = (props: IDummyProps) => {
 	return {
-		height: props?.orientation === 'vertical' && !props?.fitTabs ? 'inherit' : 
-				props?.orientation !== 'vertical' && props?.fitTabs ? '0rem' : '0.1rem',
+		height:
+			props?.orientation === 'vertical' && !props?.fitTabs
+				? 'inherit'
+				: props?.orientation !== 'vertical' && props?.fitTabs
+				? '0rem'
+				: '0.1rem',
 		width: props?.orientation === 'vertical' ? '0.1rem' : 'inherit',
 	};
 };
@@ -72,7 +76,7 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 		justifyContent: 'flex-start',
 		paddingBottom: '0rem',
 		paddingRight: '0rem',
-		display: fitTabs ? 'inline-flex' : 'inherit',
+		display: fitTabs ? 'inline-flex' : 'flex',
 		borderBottom: fitTabs ? '0.06rem solid rgb(226, 226, 226)' : 'inherit',
 	};
 	if (headerColor) {
