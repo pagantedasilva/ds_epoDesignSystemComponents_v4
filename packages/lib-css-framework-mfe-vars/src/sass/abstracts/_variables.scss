@@ -9,7 +9,7 @@ $tablet-landscape-lg-min: 960px;
 $tablet-landscape-lg-max: 1279px;
 $epo-laptop-small-xl-min: 1280px;
 $epo-laptop-small-xl-max: 1599px;
-$epo-laptop-xl2-min: 1600px;
+$epo-laptop-xl2: 1600px;
 $epo-laptop-xl2-max: 1920px;
 $epo-desktop-2017-xxl: 1921px;
 $epo-desktop-2017-xxl-max: 2560px;
@@ -54,7 +54,7 @@ $grid-laptop-breakpoint: $epo-laptop-small-xl-min;
 $grid-laptop-xl2-columns: 24;
 $grid-laptop-xl2-sideMargin: 2rem;
 $grid-laptop-xl2-gutter: 2.4rem;
-$grid-laptop-xl2-breakpoint: $epo-laptop-xl2-min;
+$grid-laptop-xl2-breakpoint: $epo-laptop-xl2;
 
 // desktop grid
 $grid-desktop-columns: 24;

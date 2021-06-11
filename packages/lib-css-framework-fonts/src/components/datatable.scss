@@ -45,6 +45,51 @@
 					@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
 						padding: 1.3rem 3.6rem;
 					}
+
+					&.p-filter-column {
+						padding: 0 2.8rem 1.8rem 2.8rem;
+
+						@media screen and (min-width: --epods--epo-laptop-xl2-min) {
+							padding: 0 3.2rem 1.8rem 3.2rem;
+						}
+
+						@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
+							padding: 0 3.6rem 1.8rem 3.6rem;
+						}
+					}
+				}
+			}
+			&-tbody {
+				& > tr {
+					color: var(--epods--color-grey-950);
+					outline-color: var(--epods--color-focus);
+
+					&:hover {
+						background: var(--epods--table-hover-highlighted);
+					}
+				}
+				& > tr > td {
+					padding: 1rem 3.2rem;
+
+					@media screen and (min-width: --epods--epo-laptop-xl2-min) {
+						padding: 1.2rem 3.4rem;
+					}
+
+					@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
+						padding: 1.3rem 3.6rem;
+					}
+
+					.p-datatable-reorderablerow-handle {
+						margin-left: -2.5em;
+					}
+					.p-datatable-toggler {
+						width: 1.8rem;
+						height: 1.8rem;
+						border-radius: 0;
+						&:enabled:hover {
+							background: none;
+						}
+					}
 				}
 			}
 		}
@@ -53,17 +98,6 @@
 			white-space: nowrap;
 			overflow: hidden;
 			text-overflow: ellipsis;
-		}
-		.p-filter-column {
-			padding: 0 2.8rem 1.8rem 2.8rem;
-
-			@media screen and (min-width: --epods--epo-laptop-xl2-min) {
-				padding: 0 3.2rem 1.8rem 3.2rem;
-			}
-
-			@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
-				padding: 0 3.6rem 1.8rem 3.6rem;
-			}
 		}
 		.p-inputtext {
 			font-family: var(--epods--font-secondary);
@@ -97,42 +131,6 @@
 			&.p-highlight {
 				color: var(--epods--color-primary);
 				background: var(--epods--table-header-background);
-			}
-		}
-		.p-datatable-tbody {
-			& > tr {
-				color: var(--epods--color-grey-950);
-				outline-color: var(--epods--color-focus);
-
-				&:hover {
-					background: var(--epods--table-hover-highlighted);
-				}
-			}
-			& > tr > td {
-				padding: 1rem 3.2rem;
-
-				@media screen and (min-width: --epods--epo-laptop-xl2-min) {
-					padding: 1.2rem 3.4rem;
-				}
-
-				@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
-					padding: 1.3rem 3.6rem;
-				}
-
-				&:first-child {
-					// padding: 1.6rem 0.6rem 1rem;
-				}
-				.p-datatable-reorderablerow-handle {
-					margin-left: -2em;
-				}
-				.p-datatable-toggler {
-					width: 1.8rem;
-					height: 1.8rem;
-					border-radius: 0;
-					&:enabled:hover {
-						background: none;
-					}
-				}
 			}
 		}
 		.p-checkbox {

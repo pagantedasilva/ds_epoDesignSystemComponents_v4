@@ -6,7 +6,7 @@ import { Tag } from '../../Tag';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
-import { data } from '../../Data-tree/exampleData';
+import { data } from '../exampleData';
 import { InputText } from 'primereact/inputtext';
 import { Dropdown } from 'primereact/dropdown';
 import { MultiSelect } from 'primereact/multiselect';
@@ -92,12 +92,7 @@ export const Base = (args: IPropTypes) => {
 	};
 
 	const linkBodyTemplate = value => {
-		return (
-			<>
-				<span className="p-column-title">Link</span>
-				<Link>{value.data.link}</Link>
-			</>
-		);
+		return <Link>{value.data.link}</Link>;
 	};
 
 	const badgeBodyTemplate = value => {
