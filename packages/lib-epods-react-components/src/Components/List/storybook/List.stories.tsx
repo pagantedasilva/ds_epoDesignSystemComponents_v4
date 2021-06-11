@@ -91,7 +91,7 @@ export const ListWithCheckboxes = () => {
 	);
 };
 
-export const getItemLabel = (item: TItem) => {
+const getItemLabel = (item: TItem) => {
 	const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0
 
 	return <div style={{ display: 'flex', justifyContent: 'space-between' }}>
@@ -107,24 +107,23 @@ export const getItemLabel = (item: TItem) => {
 
 const parentListStyle = {
 	style: {
-		width: '400px'
+		width: '300px'
 	}
 }
 
 const listItemStyle = ({$isHighlighted }:{ $isHighlighted: boolean }) => {
 	const listItemColor = 'var(--epods--color-grey-950)';
-	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)'
+	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)';
 
 	return {
 		color: listItemColor,
 		marginLeft: '4px',
 		marginRight: '4px',
-		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-950)' : 'none',
+		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
 		borderRadius: '4px',
 		':hover': {
-			border: listItemHoverBorder,
+			borderWidth: listItemHoverBorder,
 			backgroundColor: 'transparent',
-			borderColor: 'var(--epods--color-grey-950)',
 		},
 	}
 }
@@ -200,7 +199,7 @@ export const NestedLists = () => {
 				}}
 				items={items}
 				styleListContainer={{
-					width: '250px'
+					width: '300px'
 				}}
 				overrides={overridesSample}
 			/>
