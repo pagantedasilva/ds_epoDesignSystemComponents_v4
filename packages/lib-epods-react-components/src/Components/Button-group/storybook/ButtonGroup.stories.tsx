@@ -413,17 +413,11 @@ export const RefOverrides = () => {
 				</_ButtonGroup>
 			</>
 			<div className="m-xl p-l border rounded">
-				<Button
-					className="mb-l"
-					onClick={() => {
-						setValue('Check console log \n -------------------------\n\n' + JSON.stringify(myRef, f, 4));
-						console.log(myRef);
-					}}
-				>
+				<Button className="mb-l" disabled>
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
