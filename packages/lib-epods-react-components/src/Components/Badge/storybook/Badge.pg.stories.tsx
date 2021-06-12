@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { DocBadge as _Badge, IPropTypes } from './BadgeDoc';
-import '@epo/css-framework/lib/index.min.css';
+// import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';

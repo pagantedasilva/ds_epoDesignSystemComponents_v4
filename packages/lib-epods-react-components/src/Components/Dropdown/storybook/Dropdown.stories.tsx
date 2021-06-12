@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
 import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
 import { Dropdown as DropdownWC } from '../';
-import '@epo/css-framework/lib/index.min.css';
+// import '@epo/css-framework/lib/index.min.css';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';

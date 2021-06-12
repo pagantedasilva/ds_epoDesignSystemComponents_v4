@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 import MemoNotification, { DocNotification as Notification, IPropTypes } from './NotificationDoc';
-import '@epo/css-framework/lib/index.min.css';
+// import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';

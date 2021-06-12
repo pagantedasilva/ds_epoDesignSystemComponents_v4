@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import '@epo/css-framework/lib/index.min.css';
+// import '@epo/css-framework/lib/index.min.css';
 
 import { DocDataTree as DataTree, IPropTypes } from './DataTreeDoc';
 import { Column } from '../../Column';
