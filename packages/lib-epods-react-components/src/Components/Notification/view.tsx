@@ -15,15 +15,20 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [css, theme] = useStyletron();
 	const { overrides, ...rest } = props;
 
-	const contentLength =
-		props.text.length +
-		(props.externalLink ? props.externalLink.text.length : 0) +
-		(props.link ? props.link?.text?.length : 0);
-	const limit =
-		200 - (props.externalLink ? props.externalLink.text.length : 0) - (props.link ? props.link?.text?.length : 0);
 	let textToShow = props.text;
-	if (contentLength > 200) {
-		textToShow = props.text.substring(0, limit) + '';
+	if (typeof props.text == 'string') {
+		const contentLength =
+			props.text.length +
+			(props.externalLink ? props.externalLink.text.length : 0) +
+			(props.link ? props.link?.text?.length : 0);
+		const limit =
+			200 -
+			(props.externalLink ? props.externalLink.text.length : 0) -
+			(props.link ? props.link?.text?.length : 0);
+
+		if (contentLength > 200) {
+			textToShow = props.text.substring(0, limit) + '';
+		}
 	}
 
 	return (
@@ -33,6 +38,11 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			kind={undefined}
 			overrides={overrides ? mergeOverrides(customOverrides(rest), overrides as any) : customOverrides(rest)}
 		>
+			{props.title && (
+				<div>
+					<h4>{props.title}</h4>
+				</div>
+			)}
 			<span style={notificationTextStyle}>{textToShow}</span>
 			{props.children}
 			{props.externalLink || props.link ? (

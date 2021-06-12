@@ -12,8 +12,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			// ref={ref}  // TODO : not accepted review on the next version
 			overrides={
 				overrides
-					? mergeOverrides(customOverrides(props) as any, overrides as any)
-					: (customOverrides(props) as any)
+					? mergeOverrides(customOverrides(props, ref) as any, overrides as any)
+					: (customOverrides(props, ref) as any)
 			}
 		/>
 	);

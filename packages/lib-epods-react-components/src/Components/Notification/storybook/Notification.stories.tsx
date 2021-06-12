@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import MemoNotification, { DocNotification as Notification, IPropTypes } from './NotificationDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
+import { Notification as _Notification } from '../';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Overlays/Notification',
@@ -130,3 +134,70 @@ export const noActions = ({
 	link,
 	...args
 }: IPropTypes) => <Notification {...args} text={text} />;
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = useState<any>('');
+	const [ivalue, setIValue] = useState('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+				}}
+			>
+				<_Notification
+					theme="positive"
+					ref={myRef}
+					text={text}
+					overrides={{
+						Body: {
+							style: {
+								backgroundColor: 'var(--epods--color-lime-200)',
+							},
+						},
+					}}
+				/>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Body: {
+								style: {
+									backgroundColor: 'var(--epods--color-lime-200)',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
+	);
+};

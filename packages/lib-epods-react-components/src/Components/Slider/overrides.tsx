@@ -10,7 +10,7 @@ import {
 	sliderThumbValueStyles,
 } from './styles';
 
-export const overrides = (props: ISmartProps) => {
+export const overrides = (props: ISmartProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const { className, children, onFinalChange, ...rest } = HTMLAttrs.rest;
 
@@ -23,6 +23,7 @@ export const overrides = (props: ISmartProps) => {
 				'data-epo': 'epo-slider',
 				...HTMLAttrs.dataProps,
 				key: props.key,
+				ref: ref,
 			},
 		},
 		Track: {

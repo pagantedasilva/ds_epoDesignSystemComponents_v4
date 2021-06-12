@@ -1,4 +1,5 @@
 import { ToastProps } from 'baseui/toast';
+import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface KIND {
@@ -18,7 +19,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Notification content
 	 */
-	text: string;
+	text: ReactNode;
 	/**
 	 * Notification title (bold text)
 	 */

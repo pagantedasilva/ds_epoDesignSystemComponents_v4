@@ -3,6 +3,10 @@ import React from 'react';
 import { DocTag as Tag, IPropTypes } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
+import { Tag as _Tag } from '../';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Information/Tag',
@@ -108,5 +112,117 @@ export const NonCloseable = (args: IPropTypes) => {
 		<Tag closeable={false} onClick={() => alert('onClick event')}>
 			{label}
 		</Tag>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = React.useState<any>('');
+	const [svalue, setSValue] = React.useState([20]);
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<_Tag
+					ref={myRef}
+					overrides={{
+						Root: {
+							style: {
+								borderTopLeftRadius: '4px',
+								borderTopRightRadius: '4px',
+								borderBottomLeftRadius: '4px',
+								borderBottomRightRadius: '4px',
+								height: '20px',
+								paddingRight: '2px',
+							},
+						},
+						Text: {
+							style: {
+								fontSize: '14px',
+							},
+						},
+						Action: {
+							style: {
+								borderTopLeftRadius: '0px',
+								borderTopRightRadius: '4px',
+								borderBottomLeftRadius: '0px',
+								borderBottomRightRadius: '4px',
+								height: '20px',
+								marginLeft: '3px',
+								marginRight: '0px',
+								width: 'auto',
+							},
+						},
+					}}
+				>
+					{label}
+				</_Tag>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Root: {
+								style: {
+									borderTopLeftRadius: '4px',
+									borderTopRightRadius: '4px',
+									borderBottomLeftRadius: '4px',
+									borderBottomRightRadius: '4px',
+									height: '20px',
+									paddingRight: '2px',
+								},
+							},
+							Text: {
+								style: {
+									fontSize: '14px',
+								},
+							},
+							Action: {
+								style: {
+									borderTopLeftRadius: '0px',
+									borderTopRightRadius: '4px',
+									borderBottomLeftRadius: '0px',
+									borderBottomRightRadius: '4px',
+									height: '20px',
+									marginLeft: '3px',
+									marginRight: '0px',
+									width: 'auto',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
+import { Feedback as _Feedback } from '../';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Overlays/Feedback',
@@ -92,3 +96,72 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
 	<Feedback tooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = useState<any>('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<_Feedback
+					text={'Some text'}
+					ref={myRef}
+					overrides={{
+						Body: {
+							style: {
+								borderTopLeftRadius: '50px',
+								borderTopRightRadius: '50px',
+								borderBottomLeftRadius: '50px',
+								borderBottomRightRadius: '50px',
+							},
+						},
+					}}
+				/>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Body: {
+								style: {
+									borderTopLeftRadius: '50px',
+									borderTopRightRadius: '50px',
+									borderBottomLeftRadius: '50px',
+									borderBottomRightRadius: '50px',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
+	);
+};
