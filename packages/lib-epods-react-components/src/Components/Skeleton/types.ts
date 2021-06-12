@@ -1,3 +1,4 @@
+import { OverridesT } from 'baseui/skeleton';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
@@ -5,7 +6,7 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * Dummy and Smart shared props
  * ----------------------------------
  */
-interface ISharedOwnProps {
+export interface ISharedOwnProps {
 	/**
 	 * Lets you choose whether the skeleton has an animation
 	 */
@@ -34,6 +35,10 @@ interface ISharedOwnProps {
 	 * rowHeight
 	 */
 	rowHeight?: string;
+	/**
+	 *
+	 */
+	overrides?: OverridesT;
 }
 
 // External libraries props shared between smart and dummy
@@ -50,7 +55,7 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 

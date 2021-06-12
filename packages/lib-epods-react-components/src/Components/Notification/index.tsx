@@ -5,8 +5,8 @@ import { NotificationFooter, View } from './view';
 export type NotificationProps = ISmartProps;
 export type KIND = IKind;
 
-export const Notification = (props: ISmartProps) => {
-	return <View {...props} />;
-};
+export const Notification = React.forwardRef((props: ISmartProps, ref: any) => {
+	return <View {...props} ref={ref} />;
+});
 
 export { NotificationFooter };

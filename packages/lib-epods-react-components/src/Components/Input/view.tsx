@@ -2,16 +2,26 @@ import React from 'react';
 import { Input } from 'baseui/input';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+	const { overrides, ...rest } = props;
 
 	return (
 		<Input
-			{...props}
-			overrides={overrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest) as any}
+			ref={ref}
+			{...rest}
+			overrides={
+				overrides
+					? mergeOverrides(
+							customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest),
+							overrides as any,
+					  )
+					: customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
+			}
 			endEnhancer={
 				props.iconAfter && (
 					<MIcon
@@ -34,4 +44,4 @@ export const View = (props: IDummyProps) => {
 			}
 		/>
 	);
-};
+});

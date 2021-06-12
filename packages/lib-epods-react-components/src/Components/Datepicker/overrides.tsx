@@ -17,6 +17,7 @@ import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
 import { Popover } from '../Popover';
 import { borderRadius } from '../../Utilities/utils/Theming';
+import { mergeOverrides } from 'baseui';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	const [css, theme]: any = useStyletron();
@@ -64,10 +65,18 @@ const CustomPopover = (props: any) => (
 	/>
 );
 
-export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any) => {
+export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
 	const calIcon = () => {
 		return <MIcon icon="warning"></MIcon>;
 	};
+
+	const InputOver = IOverrides
+		? mergeOverrides(
+				overridesInput(props as any, dataProps, dataAria, propsRest) as any,
+				IOverrides?.props?.overrides as any,
+		  )
+		: overridesInput(props as any, dataProps, dataAria, propsRest);
+
 	return {
 		Root: {
 			props: {
@@ -96,7 +105,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				clearOnEscape: true,
 				// tabIndex: props.tabIndex || 0, // TODO: review
 				// TODO: get the props from the method
-				overrides: { ...(overridesInput(props as any, dataProps, dataAria, propsRest) as any) },
+				overrides: { ...InputOver },
 			},
 		},
 		Popover: {

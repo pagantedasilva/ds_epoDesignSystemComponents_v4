@@ -7,6 +7,9 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Theme, useStyletron } from '../../../Themes';
 import { MIcon } from '../../Icon';
 import { IItems } from '..';
+import { Button } from '../../Button';
+import { Textarea } from '../../Textarea';
+import { Breadcrumbs as _Breadcrumbs } from '../';
 
 export default {
 	title: 'Navigation/Breadcrumbs',
@@ -90,5 +93,60 @@ export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => 
 		<>
 			<Breadcrumbs items={values} />
 		</>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<>
+				<_Breadcrumbs
+					items={values}
+					ref={myRef}
+					overrides={{
+						Separator: {
+							component: () => {
+								return <div className="mx-s"> {'--'} </div>;
+							},
+						},
+					}}
+				/>
+			</>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n' + JSON.stringify(myRef, f, 4));
+						console.log(myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Separator: {
+								component: '() => { return <div className="mx-s"> {"--"} </div> }',
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

@@ -7,8 +7,8 @@ import { useStyletron } from '../../Themes';
 import { lastButtonStyles, firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
-	const { children, overrides, viewref, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { children, overrides, ...rest } = { ...props, ref };
 	const dataEpoAttr = 'buttongroup';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
@@ -16,6 +16,7 @@ export const View = (props: IDummyProps) => {
 	return (
 		<ButtonGroup
 			{...rest}
+			// ref={ref} //TODO: check with future versions
 			overrides={
 				overrides
 					? mergeOverrides(
@@ -54,4 +55,4 @@ export const View = (props: IDummyProps) => {
 			})}
 		</ButtonGroup>
 	);
-};
+});

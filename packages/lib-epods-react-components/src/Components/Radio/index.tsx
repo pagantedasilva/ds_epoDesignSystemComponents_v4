@@ -4,6 +4,6 @@ import { View } from './view';
 
 export type RadioProps = ISmartProps;
 
-export const Radio = (props: ISmartProps) => {
-	return <View {...props} />;
-};
+export const Radio = React.forwardRef((props: ISmartProps, ref: any) => {
+	return <View {...props} ref={ref} />;
+});

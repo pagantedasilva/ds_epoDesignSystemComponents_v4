@@ -4,16 +4,23 @@ import { IDummyProps } from './types';
 import { Card } from 'baseui/card';
 import { styled, useStyletron } from '../../Themes';
 
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
+import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
-	const { headerBackground, headerEllipsis, hideSeparator, expanded, viewref, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { headerBackground, headerEllipsis, hideSeparator, expanded, overrides, ...rest } = props;
 	return (
-		<Card {...rest} title={true} overrides={overrides(props)}>
+		<Card
+			{...rest}
+			title={true}
+			overrides={
+				overrides ? mergeOverrides(customOverrides(props, ref), overrides as any) : customOverrides(props, ref)
+			}
+		>
 			{props.children}
 		</Card>
 	);
-};
+});
 
 export const CardFooter = styled('div', ({ $theme }: any) => {
 	return {

@@ -8,8 +8,9 @@ import SingleValue from "baseui/select/value"; */
 import { IDummyProps } from './types';
 import { localeDropdown } from './i18n';
 import { presets } from './presets';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
+import { mergeOverrides } from 'baseui';
 // import { Select } from 'baseui/select';
 
 const SelectComponent = require('baseui/select/select-component').default;
@@ -24,6 +25,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		labelKey = 'label',
 		valueKey = 'id',
 		positive = false,
+		overrides,
 		getOptionLabel,
 	} = props;
 	const [css, theme] = useStyletron();
@@ -107,7 +109,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					setIsExpanded(false);
 					props.onClose && props.onClose();
 				}}
-				overrides={overrides(props, isExpanded, positive, icon, css) as any}
+				overrides={
+					overrides
+						? mergeOverrides(
+								customOverrides(props, isExpanded, positive, icon, css) as any,
+								overrides as any,
+						  )
+						: (customOverrides(props, isExpanded, positive, icon, css) as any)
+				}
 			/>
 			{/*<Select*/}
 			{/*	{...props}*/}

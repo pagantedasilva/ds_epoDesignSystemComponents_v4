@@ -4,14 +4,16 @@ import { IDummyProps } from './types';
 import { Link } from '../Link';
 import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { Button } from '../Button';
 import { styled, useStyletron } from '../../Themes';
+import { mergeOverrides } from 'baseui';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-export const View = (props: EpoType) => {
+export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [css, theme] = useStyletron();
+	const { overrides, ...rest } = props;
 
 	const contentLength =
 		props.text.length +
@@ -25,7 +27,12 @@ export const View = (props: EpoType) => {
 	}
 
 	return (
-		<ToastBW {...props} kind={undefined} overrides={overrides(props) as any}>
+		<ToastBW
+			ref={ref}
+			{...rest}
+			kind={undefined}
+			overrides={overrides ? mergeOverrides(customOverrides(rest), overrides as any) : customOverrides(rest)}
+		>
 			<span style={notificationTextStyle}>{textToShow}</span>
 			{props.children}
 			{props.externalLink || props.link ? (
@@ -56,7 +63,7 @@ export const View = (props: EpoType) => {
 			) : null}
 		</ToastBW>
 	);
-};
+});
 
 export const NotificationFooter = styled('div', ({ $theme }: any) => {
 	return {

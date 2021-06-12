@@ -43,7 +43,7 @@ export const barLabelStyle = ($theme: any) => {
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--progressbar-label-size)',
 		lineHeight: 'var(--epods--progressbar-label-height)',
-		fontWeight: '400',
+		fontWeight: 400,
 		color: 'var(--epods--progressbar-label-color)',
 	};
 };

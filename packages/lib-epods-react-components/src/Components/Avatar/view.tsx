@@ -10,20 +10,14 @@ export const View = (props: IDummyProps, ref: any) => {
 	const [css, theme] = useStyletron();
 	const tt: typeof Theme = theme;
 	const { overrides, size = tt.avatar.size, ...rest } = props;
-	const AvatarComponent = () => {
-		return (
-			<Avatar
-				{...rest}
-				//size={size ? size : theme.avatar.size}
-				size={size}
-				ref={ref}
-				overrides={
-					overrides
-						? mergeOverrides(customOverrides(props), overrides as Overrides<any>)
-						: customOverrides(props)
-				}
-			/>
-		);
-	};
-	return <AvatarComponent />;
+	return (
+		<Avatar
+			{...rest}
+			size={size}
+			ref={ref}
+			overrides={
+				overrides ? mergeOverrides(customOverrides(props), overrides as Overrides<any>) : customOverrides(props)
+			}
+		/>
+	);
 };
