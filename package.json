@@ -117,7 +117,7 @@
 		"rollup-plugin-node-resolve": "5.2.0",
 		"rollup-plugin-peer-deps-external": "2.2.0",
 		"rollup-plugin-postcss": "2.0.3",
-		"rollup-plugin-scss": "1.0.2",
+		"rollup-plugin-scss": "2.6.0",
 		"rollup-plugin-typescript-paths": "1.2.0",
 		"rollup-plugin-typescript2": "0.27.0",
 		"sass-loader": "8.0.0",
