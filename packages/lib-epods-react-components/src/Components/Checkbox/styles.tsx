@@ -28,13 +28,13 @@ export const CheckboxIcon = (theme: any) => {
 	return {
 		color: theme.colors.tickMarkFill,
 		fontSize: theme.checkbox.tickSize,
-		verticalAlign: '0',
+	/* 	verticalAlign: '0',
 		marginLeft: '-0.1rem',
 		height: '1.6rem',
 		width: '1.6rem',
 		textAlign: 'center',
 		lineHeight: '1.6rem',
-		display: 'block',
+		display: 'block', */
 	};
 };
 
