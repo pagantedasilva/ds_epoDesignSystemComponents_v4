@@ -2,7 +2,10 @@ import React from 'react';
 import { IDummyProps } from './types';
 import { DataTable } from 'primereact/datatable';
 // TODO: commented line because pending check the rollup config for sass files for mfe
-// import './styles.scss';
+import './theme.scss';
+import './primereact.scss';
+import './styles.scss';
+import './icons.scss';
 
 export const View = (props: IDummyProps) => {
 	const { value, rootref, ...rest } = props;

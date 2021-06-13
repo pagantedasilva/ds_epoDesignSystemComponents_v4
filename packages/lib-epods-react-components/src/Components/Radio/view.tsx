@@ -5,6 +5,8 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
+import './scss/radio.scss';
+import './scss/checkbox.scss';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);

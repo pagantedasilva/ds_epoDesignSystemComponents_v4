@@ -1,5 +1,15 @@
 .pi {
 	font-family: 'Material Icons';
+	font-style: normal;
+	color: var(--epods--color-brand-blue);
+	font-size: 1.8rem;
+}
+
+.pi:before {
+	font-size: 1.8em;
+}
+.pi-bars:before {
+	font-size: 1.8em;
 }
 
 .pi-check:before {

@@ -64,6 +64,7 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 	},
 );
 
+
 export const CheckboxRoot = ($theme: any, props: any) => {
 	const aligment = props.labelPlacement == 'left' ? { justifyContent: 'end' } : {};
 	return {

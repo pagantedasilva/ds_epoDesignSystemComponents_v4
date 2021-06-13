@@ -12,6 +12,8 @@ import {
 	CheckboxLabel,
 	CheckboxRoot,
 } from './styles';
+import CheckIcon from '@material-ui/icons/Check';
+import RemoveIcon from '@material-ui/icons/Remove';
 
 export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -78,11 +80,14 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			},
 			props: {
 				children: (
-					<MIcon
-						icon={props.checked ? 'checked' : props.isIndeterminate ? 'remove' : null}
-						size="1.8rem"
-						style={CheckboxIcon(theme)}
-					/>
+					<>
+					{props.checked &&
+						<CheckIcon style={{...CheckboxIcon(theme), size:"1.8rem"}} />
+					}
+					{!props.checked && props.isIndeterminate &&
+						<RemoveIcon style={{...CheckboxIcon(theme), size:"1.8rem"}} />
+					}
+					</>
 				),
 			},
 		},
