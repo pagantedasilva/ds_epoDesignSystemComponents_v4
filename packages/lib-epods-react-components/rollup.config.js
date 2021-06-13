@@ -52,7 +52,7 @@ export default {
 		postcss({
 			extract: false,
 			modules: false,
-			use: ['sass'],
+			use: ['sass', 'css'],
 		}),
 		commonjs(),
 		typescript({

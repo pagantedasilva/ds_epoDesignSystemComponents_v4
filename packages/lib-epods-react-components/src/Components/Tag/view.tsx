@@ -5,6 +5,7 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
+import './scss/tag.css'
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	//need css var to use the theme properly
