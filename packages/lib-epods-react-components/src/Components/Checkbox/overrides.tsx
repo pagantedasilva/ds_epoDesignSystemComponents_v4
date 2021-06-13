@@ -82,10 +82,10 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				children: (
 					<>
 					{props.checked &&
-						<CheckIcon style={{...CheckboxIcon(theme), size:"1.8rem"}} />
+						<CheckIcon style={{...CheckboxIcon(theme), fontSize:"1.8rem"}} />
 					}
 					{!props.checked && props.isIndeterminate &&
-						<RemoveIcon style={{...CheckboxIcon(theme), size:"1.8rem"}} />
+						<RemoveIcon style={{...CheckboxIcon(theme), fontSize:"1.8rem"}} />
 					}
 					</>
 				),
