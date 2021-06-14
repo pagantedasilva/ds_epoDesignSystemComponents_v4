@@ -10,10 +10,18 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 		fontFamily: 'var(--epods--font-secondary)',
 		border: 'none',
 		...paddingSize(
-			props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingV : $theme.popover.popoverPadding,
-			props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingH : $theme.popover.popoverPadding,
-			props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingV : $theme.popover.popoverPadding,
-			props.accessibilityType === 'tooltip' ? $theme.tooltip.tooltipPaddingH : $theme.popover.popoverPadding,
+			props.accessibilityType === 'tooltip'
+				? $theme.tooltip.tooltipPaddingTopBottom
+				: $theme.popover.popoverPadding,
+			props.accessibilityType === 'tooltip'
+				? $theme.tooltip.tooltipPaddingLeftRight
+				: $theme.popover.popoverPadding,
+			props.accessibilityType === 'tooltip'
+				? $theme.tooltip.tooltipPaddingTopBottom
+				: $theme.popover.popoverPadding,
+			props.accessibilityType === 'tooltip'
+				? $theme.tooltip.tooltipPaddingLeftRight
+				: $theme.popover.popoverPadding,
 		),
 		fontSize: $theme.popover.popoverFontSize,
 		lineHeight: $theme.popover.popoverLineHeight,

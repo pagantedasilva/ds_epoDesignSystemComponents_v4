@@ -91,58 +91,58 @@ export const svgStyles = (props: any) => {
 	switch (props.for) {
 		case 'tag':
 			iconStyles = tagIconStyle;
-			iconSize = 'var(--epods--icon-size-x-small)';
+			iconSize = 'var(--epods--icon-x-small)';
 			break;
 
 		case 'buttonBefore':
 			iconStyles = buttonIconStyleBefore;
-			iconSize = 'var(--epods--icon-size-small)';
+			iconSize = 'var(--epods--icon-small)';
 			break;
 
 		case 'buttonAfter':
 			iconStyles = buttonIconStyleAfter;
-			iconSize = 'var(--epods--icon-size-small)';
+			iconSize = 'var(--epods--icon-small)';
 			break;
 
 		case 'onlyIconButton':
 			iconStyles = buttonOnlyIconStyle;
-			iconSize = 'var(--epods--icon-size-small)';
+			iconSize = 'var(--epods--icon-small)';
 			break;
 
 		case 'checkboxInset':
 			iconStyles = buttonOnlyIconStyle;
-			iconSize = 'var(--epods--icon-size-small)';
+			iconSize = 'var(--epods--icon-small)';
 			break;
 
 		case 'notification':
 			iconStyles = notificationIconStyle;
-			iconSize = 'var(--epods--icon-size-x-large)';
+			iconSize = 'var(--epods--icon-x-large)';
 			break;
 
 		case 'dialog':
 			iconStyles = dialogIconStyle;
-			iconSize = 'var(--epods--icon-size-large)';
+			iconSize = 'var(--epods--icon-large)';
 			iconColor = 'var(--epods--color-brand-grey)';
 			break;
 
 		case 'sideBar':
 			iconStyles = sidebarIconStyle;
-			iconSize = 'var(--epods--icon-size-small)';
+			iconSize = 'var(--epods--icon-small)';
 			break;
 
 		case 'clean':
 			iconStyles = cleanIconStyle;
-			iconSize = 'var(--epods--icon-size-small)';
+			iconSize = 'var(--epods--icon-small)';
 			break;
 
 		default:
 			iconStyles = iconBaseStyle;
-			iconSize = 'var(--epods--icon-size-small)';
+			iconSize = 'var(--epods--icon-small)';
 			break;
 	}
 
 	return {
-		iconStyles: {...iconStyles, ...props.style},
+		iconStyles: { ...iconStyles, ...props.style },
 		iconSize,
 		iconColor,
 	};

@@ -8,5 +8,5 @@ import { View } from './view';
 export type TextareaProps = ISmartProps;
 
 export const Textarea = React.forwardRef((props: ISmartProps, ref: any) => {
-	return <View rootref={ref} {...props} />;
+	return <View ref={ref} {...props} />;
 });

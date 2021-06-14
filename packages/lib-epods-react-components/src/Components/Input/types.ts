@@ -32,7 +32,7 @@ type ISharedExternalProps = InputProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'ref'>, 'error'>, 'positive'>; //ISharedExternalProps
+	Omit<Omit<Omit<Omit<React.ComponentProps<'input'>, 'size'>, 'inputMode'>, 'error'>, 'positive'>; //ISharedExternalProps
 
 /**
  * ---------------------------------
@@ -43,15 +43,15 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+export interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
@@ -60,7 +60,7 @@ interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-interface IDummyOwnProps {}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

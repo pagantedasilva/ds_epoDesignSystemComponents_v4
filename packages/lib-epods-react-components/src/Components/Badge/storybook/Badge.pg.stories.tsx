@@ -10,6 +10,7 @@ export default {
 	component: _Badge,
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' } },
+		color: { table: { category: 'Theme and layout' } },
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
 		className: { table: { disable: true } },

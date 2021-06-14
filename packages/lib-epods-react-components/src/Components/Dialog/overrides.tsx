@@ -21,11 +21,11 @@ export const overrides = (props: ISmartProps, theme: any) => {
 				'data-epo': 'epo-dialog',
 			},
 		},
-		Backdrop: {
+		/* Backdrop: {
 			style: {
 				...dialogBackdropStyles,
 			},
-		},
+		}, */
 		Dialog: {
 			style: ({ $theme }: any) => {
 				return dialogDialogStyles(props, $theme) as StyleObject;
@@ -36,7 +36,11 @@ export const overrides = (props: ISmartProps, theme: any) => {
 				...HTMLAttrs.ariaProps,
 			},
 		},
-		DialogContainer: {},
+		DialogContainer: {
+			style: {
+				...dialogBackdropStyles,
+			},
+		},
 		Close: {
 			props: {},
 			component: ({ onClick }: any) => {

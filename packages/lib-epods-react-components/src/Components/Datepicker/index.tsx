@@ -4,6 +4,6 @@ import { View } from './view';
 
 export type DatepickerProps = ISmartProps;
 
-export const Datepicker = (props: DatepickerProps) => {
-	return <View {...props} />;
-};
+export const Datepicker = React.forwardRef((props: DatepickerProps, ref: any) => {
+	return <View {...props} ref={ref} />;
+});

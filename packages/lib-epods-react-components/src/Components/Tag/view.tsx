@@ -1,23 +1,24 @@
 import React from 'react';
 import { Tag } from 'baseui/tag';
 import { IDummyProps } from './types';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
+import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	//need css var to use the theme properly
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const [css, theme]: any = useStyletron();
 
 	const {
 		variant = 'solid',
-		rootref,
 		hoverColor,
 		activeColor,
 		actionHoverColor,
 		actionActiveColor,
 		actionIconColor,
+		overrides,
 		...rest
 	} = props;
 
@@ -46,23 +47,37 @@ export const View = (props: IDummyProps) => {
 		<Tag
 			variant={variant}
 			//kind="neutral"
-			ref={rootref}
+			ref={ref}
 			title={props.title}
 			overrides={
-				overrides(
-					{
-						...props,
-						...defaultColors,
-					},
-					HTMLAttrs.dataProps,
-					HTMLAttrs.ariaProps,
-					dataEpoAttr,
-					theme,
-				) as any
+				overrides
+					? mergeOverrides(
+							customOverrides(
+								{
+									...props,
+									...defaultColors,
+								},
+								HTMLAttrs.dataProps,
+								HTMLAttrs.ariaProps,
+								dataEpoAttr,
+								theme,
+							) as any,
+							overrides as any,
+					  )
+					: (customOverrides(
+							{
+								...props,
+								...defaultColors,
+							},
+							HTMLAttrs.dataProps,
+							HTMLAttrs.ariaProps,
+							dataEpoAttr,
+							theme,
+					  ) as any)
 			}
 			{...rest}
 		>
 			{props.children}
 		</Tag>
 	);
-};
+});

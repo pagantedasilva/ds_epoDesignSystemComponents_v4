@@ -14,7 +14,6 @@ export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr
 				...getBaseCustomProps(props),
 				...rest,
 				className: `${props.className} buttongroup`,
-				ref: { viewref },
 				role: props.mode,
 				'data-epo': dataEpoAttr,
 				'aria-hidden': !props.children ? true : null,
