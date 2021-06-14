@@ -9,71 +9,70 @@ $tablet-landscape-lg-min: 960px;
 $tablet-landscape-lg-max: 1279px;
 $epo-laptop-small-xl-min: 1280px;
 $epo-laptop-small-xl-max: 1599px;
-$epo-laptop-xl2-min: 1600px;
+$epo-laptop-xl2: 1600px;
 $epo-laptop-xl2-max: 1920px;
-$epo-desktop-2017-xxl-min: 1921px;
+$epo-desktop-2017-xxl: 1921px;
 $epo-desktop-2017-xxl-max: 2560px;
 $ultrawide-4k-xxxl: 3840px;
 $super-ultrawide-5k-xxxl2: 5120px;
 
 // FLEXBOX CSS GRID
-// 
+//
 // VARiABLES
 
 // smartphone-xs grid
 $grid-smartphone-xs-columns: 12;
-$grid-smartphone-xs-sideMargin: 24px;
-$grid-smartphone-xs-gutter: 25px;
+$grid-smartphone-xs-sideMargin: 2.4rem;
+$grid-smartphone-xs-gutter: 2.5rem;
 $grid-smartphone-xs-breakpoint: $smartphone-xs-min;
 
 // smartphone-sm grid
 $grid-smartphone-sm-columns: 12;
-$grid-smartphone-sm-sideMargin: 24px;
-$grid-smartphone-sm-gutter: 26px;
+$grid-smartphone-sm-sideMargin: 2.4rem;
+$grid-smartphone-sm-gutter: 2.6rem;
 $grid-smartphone-sm-breakpoint: $smartphone-plus-xs;
 
-// tablet-md grid 
+// tablet-md grid
 $grid-tablet-md-columns: 12;
-$grid-tablet-md-sideMargin: 20px;
-$grid-tablet-md-gutter: 28px;
+$grid-tablet-md-sideMargin: 2rem;
+$grid-tablet-md-gutter: 2.8rem;
 $grid-tablet-md-breakpoint: $tablet-portrait-md;
 
 // tablet-lg grid
 $grid-tablet-lg-columns: 12;
-$grid-tablet-lg-sideMargin: 20px;
-$grid-tablet-lg-gutter: 24px;
+$grid-tablet-lg-sideMargin: 2rem;
+$grid-tablet-lg-gutter: 2.4rem;
 $grid-tablet-lg-breakpoint: $tablet-landscape-lg-min;
 
 // laptop grid
 $grid-laptop-columns: 12;
-$grid-laptop-sideMargin: 20px;
-$grid-laptop-gutter: 28px;
+$grid-laptop-sideMargin: 2rem;
+$grid-laptop-gutter: 2.8rem;
 $grid-laptop-breakpoint: $epo-laptop-small-xl-min;
 
 // laptop-xl2 grid
 $grid-laptop-xl2-columns: 24;
-$grid-laptop-xl2-sideMargin: 20px;
-$grid-laptop-xl2-gutter: 24px;
-$grid-laptop-xl2-breakpoint: $epo-laptop-xl2-min;
+$grid-laptop-xl2-sideMargin: 2rem;
+$grid-laptop-xl2-gutter: 2.4rem;
+$grid-laptop-xl2-breakpoint: $epo-laptop-xl2;
 
 // desktop grid
 $grid-desktop-columns: 24;
 $grid-desktop-sideMargin: 0px;
-$grid-desktop-gutter: 32px;
-$grid-desktop-breakpoint: $epo-desktop-2017-xxl-min;
+$grid-desktop-gutter: 3.2rem;
+$grid-desktop-breakpoint: $epo-desktop-2017-xxl;
 
 // ultrawide grid
 $grid-ultrawide-columns: 48;
 $grid-ultrawide-sideMargin: 0px;
-$grid-ultrawide-gutter: 24px;
+$grid-ultrawide-gutter: 2.4rem;
 $grid-ultrawide-breakpoint: $ultrawide-4k-xxxl;
 
 // superultrawide grid
 $grid-superultrawide-columns: 48;
 $grid-superultrawide-sideMargin: 0px;
-$grid-superultrawide-gutter: 24px;
+$grid-superultrawide-gutter: 2.4rem;
 $grid-superultrawide-breakpoint: $super-ultrawide-5k-xxxl2;
-
 
 ///Z-index
 $zindex-dropdown: 1000 !default;

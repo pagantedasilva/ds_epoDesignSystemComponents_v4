@@ -31,7 +31,7 @@ storiesOf('Experimental/Toolbar', module)
 	})
 	.add('Toolbar', () => (
 		<>
-			<div style={{ padding: '8px', marginTop: '8px' }}>
+			<div style={{ padding: '0.8rem', marginTop: '0.8rem' }}>
 				<Toolbar>
 					<ButtonGroup mode={'checkbox'}>
 						<Button>One</Button>

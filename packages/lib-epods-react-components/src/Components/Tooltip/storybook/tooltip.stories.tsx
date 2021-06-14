@@ -25,7 +25,7 @@ export const Default = (args: TooltipProps) => {
 		<p>
 			<Tooltip content="Tooltips display short messages">
 				<span>
-					<Link tabIndex={0} url="#" target="_blank">
+					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
 					</Link>
 				</span>
@@ -36,10 +36,10 @@ export const Default = (args: TooltipProps) => {
 
 export const Left = (args: TooltipProps) => {
 	return (
-		<div style={{ marginLeft: '250px' }}>
-			<Tooltip content="Tooltips display short messages" placement="left">
+		<div style={{ marginLeft: '25rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="left">
 				<span>
-					<Link tabIndex={0} url="#" target="_blank">
+					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
 					</Link>
 				</span>
@@ -50,10 +50,10 @@ export const Left = (args: TooltipProps) => {
 
 export const Right = (args: TooltipProps) => {
 	return (
-		<div style={{ marginRight: '50px' }}>
-			<Tooltip content="Tooltips display short messages" placement="right">
+		<div style={{ marginRight: '5rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="right">
 				<span>
-					<Link tabIndex={0} url="#" target="_blank">
+					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
 					</Link>
 				</span>
@@ -64,10 +64,10 @@ export const Right = (args: TooltipProps) => {
 
 export const Top = (args: TooltipProps) => {
 	return (
-		<div style={{ marginTop: '50px' }}>
-			<Tooltip content="Tooltips display short messages" placement="top">
+		<div style={{ marginTop: '5rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="top">
 				<span>
-					<Link tabIndex={0} url="#" target="_blank">
+					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
 					</Link>
 				</span>
@@ -80,7 +80,7 @@ export const Bottom = (args: TooltipProps) => {
 	return (
 		<Tooltip content="Tooltips display short messages" placement="bottom">
 			<span>
-				<Link tabIndex={0} url="#" target="_blank">
+				<Link tabIndex={0} href="#" target="_blank">
 					Tooltip stateful example in links
 				</Link>
 			</span>
@@ -102,7 +102,7 @@ export const TooltipLink = (args: TooltipProps) => {
 	return (
 		<Tooltip content="Tooltips display short messages">
 			<span>
-				<Link tabIndex={0} url="#" target="_blank">
+				<Link tabIndex={0} href="#" target="_blank">
 					Link text
 				</Link>
 			</span>
@@ -112,10 +112,12 @@ export const TooltipLink = (args: TooltipProps) => {
 
 export const TooltipWithAnchor = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Tooltip "
-				 placement="right"
-				 anchor={{Anchor: 'span', anchorProps: {style: {display: 'inline-block'}}}}>
-			<div style={{display: 'inline-block'}}>Some text in DIV</div>
+		<Tooltip
+			content="Tooltip "
+			placement="right"
+			anchor={{ Anchor: 'span', anchorProps: { style: { display: 'inline-block' } } }}
+		>
+			<div style={{ display: 'inline-block' }}>Some text in DIV</div>
 		</Tooltip>
 	);
 };

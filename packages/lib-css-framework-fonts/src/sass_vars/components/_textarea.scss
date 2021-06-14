@@ -1,47 +1,49 @@
 /* Textarea */
-[data-epo="epo-textarea"] {
-	--epods--border-width-input: 1px;
-	--epods--focus-width-input: 2px;
+[data-epo='epo-textarea'] {
+	--epods--border-width-input: 0.1rem;
+	--epods--focus-width-input: 0.2rem;
 
-	--epods--textarea-text-size: 16px;
-	--epods--textarea-text-height: 24px;
-	
-	--epods--textarea-padding-top: 4px;
-	--epods--textarea-padding-bottom: 4px;
-	--epods--textarea-padding-right: 9px;
-	--epods--textarea-padding-left: 8px;
-	
-	--epods--textarea-text-color: 16px;
-	--epods--textarea-placeholder-color: 24px;
-	
-	@media screen and (min-width: 300px) { // TODO why cannot use css-vars for min-width?
-        --epods--textarea-text-size: 16px;
-		--epods--textarea-text-height: 24px;
+	--epods--textarea-text-size: 1.6rem;
+	--epods--textarea-text-height: 2.4rem;
 
-		--epods--textarea-padding-top: 4px;
-		--epods--textarea-padding-bottom: 4px;
-		--epods--textarea-padding-right: 8px;
-		--epods--textarea-padding-left: 7px;
-    }
+	--epods--textarea-padding-top: 0.4rem;
+	--epods--textarea-padding-bottom: 0.4rem;
+	--epods--textarea-padding-right: 0.9rem;
+	--epods--textarea-padding-left: 0.8rem;
 
-	@media screen and (min-width: 1600px) { // TODO why cannot use css-vars for min-width?
-        --epods--textarea-text-size: 16px;
-		--epods--textarea-text-height: 24px;
+	--epods--textarea-text-color: 1.6rem;
+	--epods--textarea-placeholder-color: 2.4rem;
 
-		--epods--textarea-padding-top: 4px;
-		--epods--textarea-padding-bottom: 4px;
-		--epods--textarea-padding-right: 9px;
-		--epods--textarea-padding-left: 8px;
-    }
+	@media screen and (min-width: 30rem) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--textarea-text-size: 1.6rem;
+		--epods--textarea-text-height: 2.4rem;
 
-	@media screen and (min-width: 1921px) { // TODO why cannot use css-vars for min-width?
-        --epods--textarea-text-size: 18px;
-		--epods--textarea-text-height: 28px;
+		--epods--textarea-padding-top: 0.4rem;
+		--epods--textarea-padding-bottom: 0.4rem;
+		--epods--textarea-padding-right: 0.8rem;
+		--epods--textarea-padding-left: 0.7rem;
+	}
 
-		--epods--textarea-padding-top: 5px;
-		--epods--textarea-padding-bottom: 5px;
-		--epods--textarea-padding-right: 10px;
-		--epods--textarea-padding-left: 9px;
-    }
+	@media screen and (min-width: 1600px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--textarea-text-size: 1.6rem;
+		--epods--textarea-text-height: 2.4rem;
+
+		--epods--textarea-padding-top: 0.4rem;
+		--epods--textarea-padding-bottom: 0.4rem;
+		--epods--textarea-padding-right: 0.9rem;
+		--epods--textarea-padding-left: 0.8rem;
+	}
+
+	@media screen and (min-width: 1921px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--textarea-text-size: 1.8rem;
+		--epods--textarea-text-height: 2.8rem;
+
+		--epods--textarea-padding-top: 0.5rem;
+		--epods--textarea-padding-bottom: 0.5rem;
+		--epods--textarea-padding-right: 1rem;
+		--epods--textarea-padding-left: 0.9rem;
+	}
 }
-

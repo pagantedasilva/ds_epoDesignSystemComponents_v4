@@ -33,7 +33,7 @@ export const tagIconStyle = {
 	paddingBottom: '0',
 	paddingLeft: '0',
 	paddingRight: '0',
-	marginTop: '-1px',
+	marginTop: '-0.1rem',
 };
 
 export const buttonIconStyle = {
@@ -71,13 +71,13 @@ export const buttonOnlyIconStyle = {
 };
 
 export const notificationIconStyle = {
-	lineHeight: '50px',
+	lineHeight: '5rem',
 };
 
 export const dialogIconStyle = {
 	verticalAlign: 'middle',
-	paddingTop: '0px',
-	paddingBottom: '0px',
+	paddingTop: '0rem',
+	paddingBottom: '0rem',
 	paddingLeft: '0',
 	paddingRight: 'var(--epods--space-inset-m)',
 	margin: '0',

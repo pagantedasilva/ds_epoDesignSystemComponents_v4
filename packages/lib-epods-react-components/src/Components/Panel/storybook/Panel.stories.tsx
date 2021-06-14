@@ -19,8 +19,8 @@ export default {
 		onChange: { table: { category: 'Events' } },
 		onClick: { table: { category: 'Events' } },
 		onKeyDown: { table: { category: 'Events' } },
-		disabled: { table: { category: 'Control' } },
-		expanded: { table: { category: 'Control' } },
+		disabled: { table: { category: 'Control' }, control: { type: 'boolean' } },
+		expanded: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: true },
 		withoutContainer: { table: { category: 'Control' } },
 		renderPanelContent: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
@@ -32,7 +32,7 @@ export default {
 	},
 	decorators: [
 		Story => (
-			<div style={{ width: '500px' }}>
+			<div style={{ width: '50rem' }}>
 				<Story />
 			</div>
 		),
@@ -62,7 +62,7 @@ export const ActionButton = ({ ...args }: IPropTypes) => (
 		accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in mauris.
 		<PanelFooter>
 			<div>
-				<Link url="#">More info</Link>
+				<Link href="#">More info</Link>
 			</div>
 			<div className="d-flex align-items-center">
 				<Button>Action</Button>
@@ -79,7 +79,7 @@ export const Variants = (args: IPropTypes) => {
 		<Panel
 			onChange={(e: any) => setValue(e.expanded)}
 			title={
-				<div className={'d-flex justify-content-between align-items-center w-100 ' + css({ height: '18px' })}>
+				<div className={'d-flex justify-content-between align-items-center w-100 ' + css({ height: '1.8rem' })}>
 					<div>Panel header</div>
 					<div className="d-flex align-items-center">
 						<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some sumary '}</p>
@@ -111,7 +111,7 @@ const WithDSComponent = ({ ...args }: IPropTypes) => {
 	const [checkB, setCheckB] = useState(true);
 	return (
 		<Panel title={'Panel header'}>
-			<div style={{ display: 'inline-block', width: '300px' }}>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
 				<FormControl label="Default:">
 					<div>
 						<Checkbox

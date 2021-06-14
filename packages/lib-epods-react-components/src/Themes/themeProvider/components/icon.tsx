@@ -2,11 +2,11 @@ import { styled } from 'baseui';
 import React from 'react';
 
 export const Icon = {
-	iconSizeXS: '16px',
-	iconSizeS: '20px',
-	iconSizeM: '24px',
-	iconSizeL: '36px',
-	iconSizeXL: '42px',
+	iconSizeXS: '1.6rem',
+	iconSizeS: '2rem',
+	iconSizeM: '2.4rem',
+	iconSizeL: '3.6rem',
+	iconSizeXL: '4.2rem',
 };
 
 interface ICheckboxIcon {

@@ -15,6 +15,9 @@ export const BreadcrumbsStylesList = (theme: typeof Theme) => {
 	return {
 		display: 'flex',
 		alignItems: 'baseline',
+		flex: '0 1 auto',
+		minWidth: '0',
+		flexWrap: 'wrap',
 	};
 };
 
@@ -28,6 +31,8 @@ export const breadcrumbsBaseStyle = (theme: typeof Theme) => {
 		lineHeight: theme.breadcrumbs.baseFontHeight,
 		alignItems: 'last baseline',
 		color: theme.colors.breadcrumbsText,
+		flex: '0 1 auto',
+		minWidth: '0',
 	};
 };
 
@@ -41,7 +46,7 @@ export const breadcrumbsSeparatorStyle = (theme: typeof Theme) => {
 
 export const breadcrumbsHomeIconStyle = (theme: typeof Theme) => {
 	return {
-		fontSize: '18px',
+		fontSize: '1.8rem',
 		color: theme.colors.blueGrey500 + ' !important',
 	};
 };

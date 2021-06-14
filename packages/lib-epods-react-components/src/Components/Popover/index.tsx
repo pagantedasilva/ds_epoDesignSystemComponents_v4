@@ -15,5 +15,5 @@ export type ACCESSIBILITY_TYPE = _ACCESSIBILITY_TYPE;
 export type TRIGGER_TYPE = _TRIGGER_TYPE;
 export type TETHER_PLACEMENT = _TETHER_PLACEMENT;
 
-export const StatefulPopover = StatefulView;
+export const StatefulPopover = React.forwardRef(StatefulView);
 export const Popover = React.forwardRef(StatelessView);

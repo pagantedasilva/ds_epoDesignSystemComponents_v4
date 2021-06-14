@@ -47,7 +47,7 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
@@ -68,7 +68,9 @@ export interface ISmartOwnStateToDummyProps {
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
 // exported because of STORYBOOK
-export interface IDummyOwnProps {}
+export interface IDummyOwnProps {
+	rootref?: any;
+}
 
 /**
  * ---------------------------------

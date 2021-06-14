@@ -42,7 +42,7 @@ exports[`Input component is rendered as number 1`] = `
   >
     <i
       class="undefined material-icons"
-      style="font-size: 18px; color: rgb(11, 12, 12);"
+      style="font-size: 1.8rem; color: rgb(11, 12, 12);"
     >
       search
     </i>
