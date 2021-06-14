@@ -1,8 +1,11 @@
 import React from 'react';
 
 import { DocButton as Button, IPropTypes } from './ButtonDoc';
+import { Textarea } from '../../Textarea';
+import { Button as _Button } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Basics/Button',
@@ -132,5 +135,53 @@ export const Loading = ({ children = 'Button', ...args }: IPropTypes) => {
 				After
 			</Button>
 		</>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<_Button
+				className="mr-s"
+				ref={myRef}
+				onClick={() => {
+					setValue(JSON.stringify(myRef, f, 4));
+				}}
+				overrides={{
+					BaseButton: {
+						style: { backgroundColor: 'red', height: '24px', fontFamily: 'var(--epods--font-secondary)' },
+					},
+				}}
+			>
+				Press to get the REF
+			</_Button>
+			<h4>Ref result</h4>
+			<Textarea value={value} className={css({ minHeight: '100px' })}></Textarea>
+			<h4>Override</h4>
+			<Textarea
+				className={css({ minHeight: '300px' })}
+				value={JSON.stringify(
+					{
+						BaseButton: {
+							style: {
+								backgroundColor: 'red',
+								height: '24px',
+								fontFamily: 'var(--epods--font-secondary)',
+							},
+						},
+					},
+					null,
+					4,
+				)}
+			></Textarea>
+		</div>
 	);
 };

@@ -59,7 +59,7 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
@@ -68,9 +68,7 @@ interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-export interface IDummyOwnProps {
-	viewref?: any;
-}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

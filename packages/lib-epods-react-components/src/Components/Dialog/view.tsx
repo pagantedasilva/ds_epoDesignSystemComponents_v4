@@ -1,13 +1,14 @@
 import React from 'react';
 import { Modal } from 'baseui/modal';
 import { IDummyProps } from './types';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { styled, useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
+import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
-	const { kind = 'neutral', icon = 'chat_bubble', unstable_ModalBackdropScroll, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { kind = 'neutral', icon = 'chat_bubble', unstable_ModalBackdropScroll, overrides, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const iconColor = {
 		info: theme.dialog.dialogInfoText,
@@ -19,7 +20,16 @@ export const View = (props: IDummyProps) => {
 
 	const DialogComponent = () => {
 		return (
-			<Modal {...rest} overrides={overrides(props, theme)} unstable_ModalBackdropScroll={true}>
+			<Modal
+				{...rest}
+				ref={ref}
+				overrides={
+					overrides
+						? mergeOverrides(customOverrides(props, theme), overrides as any)
+						: customOverrides(props, theme)
+				}
+				unstable_ModalBackdropScroll={true}
+			>
 				<DialogHeader>
 					{props.icon && (
 						<div className={css(dialogHeaderIconStyles(theme))}>
@@ -37,7 +47,7 @@ export const View = (props: IDummyProps) => {
 		);
 	};
 	return <DialogComponent />;
-};
+});
 
 const DialogHeader = styled('div', ({ $theme }: any) => {
 	return {

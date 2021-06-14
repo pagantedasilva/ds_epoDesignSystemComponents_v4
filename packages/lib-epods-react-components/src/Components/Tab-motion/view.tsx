@@ -11,18 +11,17 @@ import { Link } from '../Link';
 type EpoType = IDummyProps & withPermissionsProps;
 
 //TODO: remove/refactor this component tab-motion render issue without tabs */
-export const View = (props: EpoType) => {
+export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { children, ...rest } = props;
-	console.log('tag-args', props);
 	return (
 		<Tab
 			{...rest}
+			// ref={ref}  // TODO : not accepted review on the next version
 			overrides={{
 				Tab: {
 					style: ({ ...args }) => {
 						return {};
 					},
-					props: { 'data-test': 'manu' },
 					// TODO: not working in the current BaseWeb version
 					// once it is done remove styles.scss
 					component: Link,
@@ -32,4 +31,4 @@ export const View = (props: EpoType) => {
 			{props.allowed ? children : null}
 		</Tab>
 	);
-};
+});

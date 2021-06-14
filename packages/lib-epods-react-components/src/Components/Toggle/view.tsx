@@ -1,12 +1,18 @@
 import React from 'react';
 import { Checkbox, STYLE_TYPE } from 'baseui/checkbox';
 import { IDummyProps } from './types';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
+import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef(({ overrides, ...props }: IDummyProps, ref: any) => {
 	return (
-		<Checkbox {...props} checkmarkType={STYLE_TYPE.toggle_round} overrides={overrides(props) as any}>
+		<Checkbox
+			{...props}
+			ref={ref}
+			checkmarkType={STYLE_TYPE.toggle_round}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
+		>
 			{props.children}
 		</Checkbox>
 	);
-};
+});

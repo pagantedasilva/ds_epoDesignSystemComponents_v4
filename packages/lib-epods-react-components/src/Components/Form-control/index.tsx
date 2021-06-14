@@ -5,9 +5,7 @@ import { View } from './view';
 
 export type FormGroupProps = ISmartProps;
 
-export const FormControl = (props: ISmartProps) => {
-	return <View {...props} />;
-};
+export const FormControl = View;
 
 export const FormControlFieldset = (props: ISmartProps) => {
 	const { overrides = {}, ...rest } = props;

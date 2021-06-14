@@ -1,6 +1,10 @@
 import React from 'react';
 import { DocSlider as Slider } from './SliderDoc';
+import { Slider as _Slider } from '../';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Form/Slider',
@@ -101,5 +105,95 @@ export const CircleDisabled = (args: any) => {
 			onChange={({ value }) => value && setValue(value)}
 			onFinalChange={({ value }) => console.log(value)}
 		/>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = React.useState<any>('');
+	const [svalue, setSValue] = React.useState([20]);
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<_Slider
+					ref={myRef}
+					value={svalue}
+					onChange={({ value }) => value && setSValue(value)}
+					onFinalChange={({ value }) => console.log(svalue)}
+					step={20}
+					overrides={{
+						Root: {
+							style: {
+								background: 'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
+								backgroundSize: 'calc((100% - 4*2px)/5 + 2px) 100%',
+								padding: 0,
+							},
+						},
+						Track: {
+							style: {
+								paddingLeft: 0,
+								paddingRight: 0,
+							},
+						},
+					}}
+				/>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue(
+							'Check console log \n -------------------------\n ' +
+								'(Ref injected via overrides) \n -------------------------\n\n ' +
+								JSON.stringify(myRef, f, 4),
+						);
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Root: {
+								style: {
+									background: 'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
+									backgroundSize: 'calc((100% - 4*2px)/5 + 2px) 100%',
+									padding: 0,
+								},
+							},
+							Track: {
+								style: {
+									paddingLeft: 0,
+									paddingRight: 0,
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

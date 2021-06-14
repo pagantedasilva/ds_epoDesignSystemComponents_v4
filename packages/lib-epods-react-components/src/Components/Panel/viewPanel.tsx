@@ -6,22 +6,31 @@ import { contentStyles } from './styles';
 import { styled, useStyletron } from '../../Themes';
 import { PanelOverrides } from './overrides';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { mergeOverrides } from 'baseui';
 
 export const StatefulViewPanel = (props: IDummyProps & StatefulPanelProps) => {
 	const [css, theme] = useStyletron();
+	const { overrides, ...rest } = props;
 
 	return (
-		<StatefulPanel {...props} overrides={PanelOverrides(props)}>
+		<StatefulPanel
+			{...rest}
+			overrides={overrides ? mergeOverrides(PanelOverrides(props), overrides as any) : PanelOverrides(props)}
+		>
 			<div className={css(contentStyles(props, theme))}>{props.children}</div>
 		</StatefulPanel>
 	);
 };
 export const ViewPanel = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [css, theme] = useStyletron();
-	const { rootref, ...rest } = props;
+	const { rootref, overrides, ...rest } = props;
 
 	return (
-		<Panel ref={ref} {...rest} overrides={PanelOverrides(props)}>
+		<Panel
+			ref={ref}
+			{...rest}
+			overrides={overrides ? mergeOverrides(PanelOverrides(props), overrides as any) : PanelOverrides(props)}
+		>
 			<div className={css(contentStyles(props, theme))}>{props.children}</div>
 		</Panel>
 	);

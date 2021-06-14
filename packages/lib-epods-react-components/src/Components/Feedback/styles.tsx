@@ -1,4 +1,12 @@
-import { borderRadius, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { sortedLastIndex } from 'cypress/types/lodash';
+import {
+	borderColor,
+	borderRadius,
+	borderStyle,
+	borderWidth,
+	marginSize,
+	paddingSize,
+} from '../../Utilities/utils/Theming';
 
 export const snackbarBaseStyles = {
 	display: 'inline-block',
@@ -11,32 +19,33 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 			color: $theme.feedback.toastPositiveBackground,
 			backgroundColor: $theme.colors.toastPositiveBackground,
 			...borderWidth('0.1rem'),
-			...borderStyle('solid'),
-			borderColor: $theme.feedback.borderColorPositive,
+			borderStyle: 'solid',
+			...borderColor($theme.feedback.borderColorPositive),
 		};
 	} else if (kind === 'warning') {
 		return {
 			color: $theme.feedback.toastWarningBackground,
 			backgroundColor: $theme.colors.toastWarningBackground,
 			...borderWidth('0.1rem'),
-			...borderStyle('solid'),
-			borderColor: $theme.feedback.borderColorWarning,
+			borderStyle: 'solid',
+			...borderColor($theme.feedback.borderColorWarning),
 		};
 	} else if (kind === 'negative') {
 		return {
 			color: $theme.feedback.toastNegativeBackground,
 			backgroundColor: $theme.colors.toastNegativeBackground,
+			borderStyle: 'solid',
 			...borderWidth('0.1rem'),
-			...borderStyle('solid'),
-			borderColor: $theme.feedback.borderColorNegative,
+			//...borderStyle('solid'),
+			...borderColor($theme.feedback.borderColorNegative),
 		};
 	} else {
 		return {
 			color: $theme.feedback.toastInfoBackground,
 			backgroundColor: $theme.colors.toastInfoBackground,
 			...borderWidth('0.1rem'),
-			...borderStyle('solid'),
-			borderColor: $theme.feedback.borderColorInfo,
+			borderStyle: 'solid',
+			...borderColor($theme.feedback.borderColorInfo),
 		};
 	}
 };

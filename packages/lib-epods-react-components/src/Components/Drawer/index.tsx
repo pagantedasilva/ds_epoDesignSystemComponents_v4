@@ -4,9 +4,9 @@ import { DrawerSubtitleView, DrawerTitleView, View } from './view';
 
 export type DrawerProps = ISmartProps;
 
-export const Drawer = (props: ISmartProps) => {
-	return <View {...props} />;
-};
+export const Drawer = React.forwardRef((props: ISmartProps, ref: any) => {
+	return <View {...props} ref={ref} />;
+});
 
 export const DrawerTitle = (props: ISmartProps) => {
 	return <DrawerTitleView {...props} />;
@@ -15,4 +15,3 @@ export const DrawerTitle = (props: ISmartProps) => {
 export const DrawerSubtitle = (props: ISmartProps) => {
 	return <DrawerSubtitleView {...props} />;
 };
-
