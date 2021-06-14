@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, getByPlaceholderText, getByText, render } from '@testing-library/react';
+import { fireEvent, getByText, render } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Tabs } from '../';
@@ -19,7 +19,7 @@ describe('Tabs component', () => {
 		expect(getByTestId('epo-tabs')).toMatchSnapshot();
 	});
 
-	test('while the user navigates through tabs', () => {
+	test('while the user navigates through tabs and checks active tab', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs-navigate">
 				<Tab title="First">Content 1</Tab>
@@ -43,7 +43,7 @@ describe('Tabs component', () => {
 		expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'true');
 	});
 
-	test('with icons', () => {
+	test('is rendered with icons', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs-icon">
 				<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
@@ -58,13 +58,6 @@ describe('Tabs component', () => {
 			</Tabs>,
 		);
 		const { getByTestId } = render(<TabsWithTheme />);
-		// expect(getByText(getByTestId('epo-tabs-icon'), 'First')).toHaveAttribute('icon', 'open_in_new');
 		expect(getByTestId('epo-tabs-icon')).toMatchSnapshot();
-	});
-
-	xtest('with active tab', () => {
-		const TabsWithTheme = wrappedWithTheme(<Tabs data-testid="epo-tabs" />);
-		const { getByTestId } = render(<TabsWithTheme />);
-		expect(getByTestId('epo-tabs')).toMatchSnapshot();
 	});
 });

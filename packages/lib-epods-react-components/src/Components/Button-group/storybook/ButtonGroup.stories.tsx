@@ -40,14 +40,16 @@ export default {
 
 const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected: any) => {
 	// TODO: check for setSelected type, should not be any
-	if (args.mode === 'checkbox') {
-		if (!selected.includes(index)) {
-			setSelected([...selected, index]);
+	if (index >= -1) {
+		if (args.mode === 'checkbox') {
+			if (!selected.includes(index)) {
+				setSelected([...selected, index]);
+			} else {
+				setSelected(selected.filter(value => value !== index));
+			}
 		} else {
-			setSelected(selected.filter(value => value !== index));
+			setSelected(index);
 		}
-	} else {
-		setSelected(index);
 	}
 };
 
@@ -313,6 +315,10 @@ export const Checkbox = (args: IPropTypes) => {
 };
 
 export const Dropdown = (args: IPropTypes) => {
+	const [selected, setSelected] = React.useState<any>([]);
+	const onClickHandle = (_event: MouseEvent, index: number) => {
+		clickControl(args, selected, index, setSelected);
+	};
 	const items = [
 		{ label: 'deploy' },
 		{ label: 'restart' },
@@ -335,7 +341,7 @@ export const Dropdown = (args: IPropTypes) => {
 		);
 	};
 	return (
-		<ButtonGroup {...args}>
+		<ButtonGroup {...args} onClick={onClickHandle} selected={selected}>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Dropdown>Primary</Dropdown>

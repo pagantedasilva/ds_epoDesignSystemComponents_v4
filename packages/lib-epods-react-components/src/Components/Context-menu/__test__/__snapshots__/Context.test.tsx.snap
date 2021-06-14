@@ -1,5 +1,24 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Context-menu component in nested mode 1`] = `
+<nav
+  class="react-contextmenu"
+  role="menu"
+  style="position: fixed; opacity: 0; pointer-events: none;"
+  tabindex="-1"
+>
+  <div
+    class="react-contextmenu-wrapper"
+  >
+    <div
+      class="well"
+    >
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+    </div>
+  </div>
+</nav>
+`;
+
 exports[`Context-menu component is rendered 1`] = `
 <nav
   class="react-contextmenu"
@@ -41,26 +60,7 @@ exports[`Context-menu component is rendered 1`] = `
 </nav>
 `;
 
-exports[`Context-menu component is rendered in nested mode 1`] = `
-<nav
-  class="react-contextmenu"
-  role="menu"
-  style="position: fixed; opacity: 0; pointer-events: none;"
-  tabindex="-1"
->
-  <div
-    class="react-contextmenu-wrapper"
-  >
-    <div
-      class="well"
-    >
-      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-    </div>
-  </div>
-</nav>
-`;
-
-exports[`Context-menu component is rendered when the user adds nested component 1`] = `
+exports[`Context-menu component when the user adds nested component 1`] = `
 <nav
   class="react-contextmenu"
   role="menu"
@@ -185,7 +185,7 @@ exports[`Context-menu component is rendered when the user adds nested component 
 </nav>
 `;
 
-exports[`Context-menu component is rendered when the user have disabled items 1`] = `
+exports[`Context-menu component when the user have disabled items 1`] = `
 Array [
   <nav
     class="react-contextmenu"

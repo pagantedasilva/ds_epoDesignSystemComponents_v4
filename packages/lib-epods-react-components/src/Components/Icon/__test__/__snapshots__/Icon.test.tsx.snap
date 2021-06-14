@@ -12,7 +12,6 @@ exports[`Icon component is rendered  1`] = `
 
 exports[`Icon component is rendered with tooltip 1`] = `
 <i
-  aria-expanded="true"
   class="undefined material-icons"
   data-testid="epo-icon-tooltip"
   role="button"

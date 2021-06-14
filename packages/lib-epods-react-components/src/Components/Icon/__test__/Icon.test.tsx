@@ -1,10 +1,9 @@
 import React from 'react';
-import { fireEvent, getByRole, getByTestId, render, screen } from '@testing-library/react';
+import { fireEvent, getByText, render, screen } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Icon, MIcon } from '../';
+import { MIcon } from '../';
 import { AlternativeText, Tooltip } from '../storybook/Icon.stories';
-import { StatefulTooltip } from 'baseui/tooltip';
 
 describe('Icon component', () => {
 	test('is rendered ', () => {
@@ -24,10 +23,11 @@ describe('Icon component', () => {
 	});
 
 	test('is rendered with tooltip', () => {
-		const IconTooltipWithTheme = wrappedWithTheme(
-			<Tooltip data-testid="epo-icon-tooltip" icon="warning" aria-expanded="true" />,
-		);
+		const IconTooltipWithTheme = wrappedWithTheme(<Tooltip data-testid="epo-icon-tooltip" icon="warning" />);
 		const { getByTestId } = render(<IconTooltipWithTheme />);
+
 		expect(getByTestId('epo-icon-tooltip')).toMatchSnapshot();
+		fireEvent.focus(getByText(getByTestId('epo-icon-tooltip'), 'warning'));
+		expect(screen.getByText('Hello :)'));
 	});
 });

@@ -12,7 +12,7 @@ describe('Context-menu component', () => {
 		expect(screen.getByRole('menu')).toMatchSnapshot();
 	});
 
-	test('is rendered in nested mode', () => {
+	test('in nested mode', () => {
 		const ContextNestedWithTheme = wrappedWithTheme(
 			<ContextMenu data-testid="epo-contextmenu-nested">
 				<ContextMenuTrigger id="contextmenu-nested">
@@ -30,13 +30,13 @@ describe('Context-menu component', () => {
 		expect(screen.getByRole('menu')).toMatchSnapshot();
 	});
 
-	test('is rendered when the user adds nested component', () => {
+	test('when the user adds nested component', () => {
 		const ContextWithTheme = wrappedWithTheme(<NestedComponents data-testid="epo-contextmenu" />);
 		render(<ContextWithTheme />);
 		expect(screen.getByRole('menu')).toMatchSnapshot();
 	});
 
-	test('is rendered when the user have disabled items', () => {
+	test('when the user have disabled items', () => {
 		const ContextWithTheme = wrappedWithTheme(<NestedDisabled data-testid="epo-contextmenu-disabled" />);
 		render(<ContextWithTheme />);
 		const contextMenu = screen.queryAllByRole('menu');
