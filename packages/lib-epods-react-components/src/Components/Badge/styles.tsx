@@ -21,6 +21,8 @@ export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 		height: '2.2rem',
 		lineHeight: '2.3rem',
 		minWidth: '2.2rem',
+		fontSize: 'var(--epods--font-size-p)',
+		fontFamily: 'var(--epods--font-secondary-semibold)',
 		['@media screen and (min-width: 1921px)']: {
 			height: '2.4rem',
 			lineHeight: '2.5rem',

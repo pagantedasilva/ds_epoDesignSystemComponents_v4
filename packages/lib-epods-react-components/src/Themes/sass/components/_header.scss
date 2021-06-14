@@ -1,5 +1,6 @@
 /* Header */
-[data-epo='epo-header'] {
+[data-epo='epo-header'], 
+:root ::part(epo-header) {
 	--epods--header-container-height: 6rem;
 	--epods--header-logo-margin: var(--epods--space-inset-l);
 	--epods--header-menu-margin: var(--epods--space-inset-s);

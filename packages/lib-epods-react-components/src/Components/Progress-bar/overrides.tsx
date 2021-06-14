@@ -10,6 +10,7 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': 'epo-progressbar',
+				part: 'epo-progressbar',
 			},
 		},
 		BarContainer: {

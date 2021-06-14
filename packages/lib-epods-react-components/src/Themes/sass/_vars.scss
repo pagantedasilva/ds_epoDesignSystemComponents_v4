@@ -45,23 +45,16 @@
 	/***/
 	/* Font Family Primary - Corporate theme */
 	/* ------------------------- */
-	--epods--font-primary: 'opensans-regular', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', Helvetica, Arial,
-		sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-	--epods--font-primary-semibold: 'opensans-semibold', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI',
-		Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-	--epods--font-primary-bold: 'opensans-bold', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', Helvetica,
-		Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+	--epods--font-primary: 'opensans-regular', Lato, "Lucida Grande", Tahoma, sans-serif;
+	--epods--font-primary-semibold: 'opensans-semibold', Lato, "Lucida Grande", Tahoma, sans-serif;
+	--epods--font-primary-bold: 'opensans-bold', Lato, "Lucida Grande", Tahoma, sans-serif;
 
 	/***/
 	/* Font Family Secondary - Neutral theme */
 	/* ------------------------- */
-	--epods--font-secondary: 'sourcesanspro-regular', 'Source Sans Pro', 'source sans pro', -apple-system,
-		BlinkMacSystemFont, 'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-		'Segoe UI Symbol';
-	--epods--font-secondary-semibold: 'sourcesanspro-semibold', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI',
-		Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-	--epods--font-secondary-bold: 'sourcesanspro-bold', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI',
-		Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+	--epods--font-secondary: 'sourcesanspro-regular', Lato, "Lucida Grande", Tahoma, sans-serif;
+	--epods--font-secondary-semibold: 'sourcesanspro-semibold', Lato, "Lucida Grande", Tahoma, sans-serif;
+	--epods--font-secondary-bold: 'sourcesanspro-bold', Lato, "Lucida Grande", Tahoma, sans-serif;
 
 	/***/
 	/* Font Family Droid_Sans_Mono */

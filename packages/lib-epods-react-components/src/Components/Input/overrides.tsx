@@ -1,3 +1,4 @@
+import React from 'react';
 import { focusRing } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import {
@@ -12,6 +13,7 @@ import {
 	InputColorStyle,
 } from './styles';
 import { IDummyProps } from './types';
+import {CloseIcon} from '../../Utilities/utils/Theming';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const {
@@ -44,6 +46,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				...dataProps,
 				className: props.className,
 				'data-epo': 'epo-input',
+				part: 'epo-input',
 				key: props.key,
 			},
 		},
@@ -69,6 +72,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				...getFormCustomProps(props),
 				...dataAria,
 				...rest,
+				autoComplete: 'off',
 				tabIndex: props.tabIndex || 0,
 				name: props.name,
 				readOnly: props.readOnly ? 'readonly' : false,
@@ -83,6 +87,17 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					':focus': focusRing,
 				};
 			},
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => <CloseIcon {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {

@@ -4,7 +4,13 @@
 [data-epo='epo-toggle'],
 [data-epo='epo-table'],
 .p-datatable,
-.p-treetable {
+.p-treetable, 
+:root ::part(epo-radio), 
+:root ::part(epo-checkbox), 
+:root ::part(epo-toggle), 
+:root ::part(epo-table), 
+:root ::part(p-datatable), 
+:root ::part(p-treetable) {
 	/* Colors */
 	--epods--checkbox-tickFill: var(--epods--color-bluegrey-200);
 	--epods--checkbox-tickFillHover: var(--epods--color-bluegrey-100);

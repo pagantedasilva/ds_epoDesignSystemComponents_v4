@@ -36,6 +36,7 @@ export const overrides = (props: any) => {
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': 'epo-popover',
+				part: 'epo-popover',
 			},
 			style: ({ $theme }: any) => {
 				return {

@@ -16,6 +16,7 @@
 		"@react-aria/focus": "^3.3.0",
 		"@rollup/plugin-json": "^4.1.0",
 		"@types/baseui": "^8.0.0",
+		"@types/styled-components": "^5.1.10",
 		"baseui": "9.95.1",
 		"classnames": "2.2.6",
 		"flexlayout-react": "^0.5.6",
@@ -23,7 +24,8 @@
 		"primereact": "6.3.0",
 		"react-contextmenu": "2.11.0",
 		"react-table": "^7.6.3",
-		"react-transition-group": "4.4.1"
+		"react-transition-group": "4.4.1",
+		"styled-components": "^5.3.0"
 	},
 	"peerDependencies": {
 		"classnames": "2.2.6",
@@ -86,6 +88,7 @@
 		"@types/react-table": "^7.0.29",
 		"@types/react-test-renderer": "17.0.1",
 		"@types/storybook__react": "*",
+		"@types/styled-components": "^5.1.10",
 		"@types/styletron-engine-atomic": "1.1.0",
 		"@types/styletron-react": "5.0.2",
 		"@types/styletron-standard": "*",

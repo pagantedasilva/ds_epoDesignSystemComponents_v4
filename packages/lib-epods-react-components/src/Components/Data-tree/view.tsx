@@ -11,7 +11,7 @@ import './icons.scss';
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { rootref, ...rest } = props;
 	return (
-		<div data-epo="epo-table" className="epo-table">
+		<div data-epo="epo-table" {...{part:"epo-table"}} className="epo-table">
 			<TreeTable ref={rootref} {...rest}></TreeTable>
 		</div>
 	);

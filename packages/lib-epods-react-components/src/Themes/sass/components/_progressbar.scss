@@ -1,4 +1,5 @@
-[data-epo='epo-progressbar'] {
+[data-epo='epo-progressbar'], 
+:root ::part(epo-progressbar) {
 	--epods--progressbar-size-small-height: 0.2rem;
 	--epods--progressbar-size-default-height: 0.4rem;
 	--epods--progressbar-size-large-height: 2.2rem;

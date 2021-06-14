@@ -57,6 +57,7 @@ export const TreeView = React.forwardRef(function TreeView(
       style={{ margin: "0", padding: "0" }}
       role="tree"
       data-epo="epo-treeview"
+      {...{part:"epo-treeview"}}
       aria-multiselectable={multiSelect}
       ref={innerRef}
       onBlur={(event) => {

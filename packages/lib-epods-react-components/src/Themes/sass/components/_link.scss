@@ -1,5 +1,6 @@
 /* Link */
-[data-epo='epo-link'] {
+[data-epo='epo-link'], 
+:root ::part(epo-link) {
 	--epods--link-text: var(--epods--color-blue-a-700);
 	--epods--link-visited: var(--epods--color-deeppurple-400);
 	--epods--link-hover: var(--epods--color-blue-800);

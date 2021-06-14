@@ -1,5 +1,6 @@
 /* Notification */
-[data-epo='epo-notification'] {
+[data-epo='epo-notification'], 
+:root ::part(epo-notification) {
 	--epods--notification-body-padding-topBottom: 1.1rem;
 	--epods--notification-body-padding-right: 1.1rem;
 	--epods--notification-body-padding-left: 1.5rem;

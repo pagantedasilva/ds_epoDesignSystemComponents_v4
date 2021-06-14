@@ -30,6 +30,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	return (
 		<Component
 			data-epo="epo-link"
+			part="epo-link"
 			tabIndex={tabIndex}
 			{...rest}
 			ref={props['root-ref']}

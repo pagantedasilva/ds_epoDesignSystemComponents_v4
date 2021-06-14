@@ -7,6 +7,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { StatefulTooltip, Tooltip } from '../Tooltip';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
+import {CloseIcon} from '../../Utilities/utils/Theming';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -37,7 +38,10 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 								onKeyPress={onKeyPress}
 								aria-label="Close icon"
 							>
-								<MIcon icon="clear" color="var(--epods--color-grey-950)" />
+								<CloseIcon
+								role="none"
+								style={{color:"var(--epods--color-grey-950)"}}
+							/>
 							</span>
 						</StatefulTooltip>
 					</div>
@@ -52,6 +56,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 			},
 			props: {
 				'data-epo': 'epo-drawer',
+				part: 'epo-drawer',
 			},
 		},
 		DrawerContainer: {
@@ -65,6 +70,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 			},
 			props: {
 				'data-epo': 'epo-drawer',
+				part: 'epo-drawer',
 				id: props.id,
 				className: props.className,
 				...HTMLAttrs.ariaProps,

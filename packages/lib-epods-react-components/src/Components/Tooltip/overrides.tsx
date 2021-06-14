@@ -10,6 +10,7 @@ export const overrides = (props: TooltipProps) => {
 		Inner: {
 			props: {
 				'data-epo': 'epo-tooltip',
+				part: 'epo-tooltip',
 				className: props.className,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,

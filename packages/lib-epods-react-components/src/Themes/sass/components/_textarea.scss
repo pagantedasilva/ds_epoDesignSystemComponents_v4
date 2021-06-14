@@ -1,5 +1,6 @@
 /* Textarea */
-:shadow [data-epo='epo-textarea'] {
+[data-epo='epo-textarea'], 
+:root ::part(epo-textarea) {
 	--epods--border-width-input: 0.1rem;
 	--epods--focus-width-input: 0.2rem;
 

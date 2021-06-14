@@ -50,6 +50,7 @@ export const LabelContainer = (props: any) => {
 		<div
 			{...rest}
 			data-epo="treeview-label-container"
+			part="treeview-label-container"
 			style={{
 				flexGrow: 1,
 				display: 'flex',
@@ -69,6 +70,7 @@ export const LabelActions = (props: any) => {
 		<div
 			{...props}
 			data-epo="treeview-label-actions"
+			part="treeview-label-actions"
 			style={{ marginLeft: 'var(--epods--space-inset-s)', display: 'flex' }}
 			onKeyDown={(e: any) => {
 				e.stopPropagation();
@@ -86,6 +88,7 @@ export const Label = ({ ...args }: any) => {
 		<span
 			{...args}
 			data-epo="treeview-label-label"
+			part="treeview-label-label"
 			className={
 				css({
 					flexGrow: 1,
@@ -160,6 +163,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 			return (
 				<span
 					data-epo="epo-checkbox"
+					part="epo-checkbox"
 					className={css({
 						display: 'flex',
 						height: '1.8rem',
@@ -179,6 +183,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 			return (
 				<span
 					data-epo="epo-checkbox"
+					part="epo-checkbox"
 					className={css({
 						display: 'flex',
 						height: '1.8rem',
@@ -198,6 +203,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 			return (
 				<span
 					data-epo="epo-checkbox"
+					part="epo-checkbox"
 					className={css({
 						display: 'flex',
 						height: '1.8rem',

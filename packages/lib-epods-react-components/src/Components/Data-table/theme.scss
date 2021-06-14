@@ -19,9 +19,9 @@
 }
 
 .p-component {
-	font-family: 'var(--epods--font-secondary)';
-	font-size: 'var(--epods--font-size-p)';
-	line-height: 'var(--epods--card-header-font-height)';
+	font-family: var(--epods--font-secondary);
+	font-size: var(--epods--font-size-p);
+	line-height: var(--epods--card-header-font-height);
 	font-weight: 100;
 }
 

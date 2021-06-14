@@ -8,6 +8,9 @@ import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './s
 import { IDummyProps } from './types';
 import { useUID } from 'react-uid';
 
+import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
+import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown'
+
 export const PanelOverrides = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
@@ -25,6 +28,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			...PanelContainerStyles(),
 			props: {
 				'data-epo': 'epo-panel',
+				part: 'epo-panel',
 				$as: props.accordionList ? 'li' : 'div',
 				id: props.id,
 				...HTMLAttrs.dataProps,
@@ -37,6 +41,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			...(panelHeaderStyles(props, HTMLAttrs) as object),
 			props: {
 				'data-epo': 'epo-panel',
+				part: 'epo-panel',
 				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
 				id: uniqueIdHeader,
@@ -49,7 +54,8 @@ export const PanelOverrides = (props: IDummyProps) => {
 			component: ({ $expanded }: any) => {
 				return (
 					<StyledIconOverrides>
-						<MIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" />
+						{$expanded ? <KeyboardArrowDownIcon aria-hidden="true"  style={{color: '#0B0C0C', fontSize: "2.2rem"}} /> : <KeyboardArrowRightIcon aria-hidden="true" style={{color: '#0B0C0C', fontSize: "2.2rem"}} />}
+						{/* <MIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" /> */}
 					</StyledIconOverrides>
 				);
 			},
@@ -58,6 +64,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			...panelContentStyles(),
 			props: {
 				'data-epo': 'epo-panel',
+				part: 'epo-panel',
 				id: uniqueIdContent,
 				'aria-labelledby': uniqueIdHeader,
 			},

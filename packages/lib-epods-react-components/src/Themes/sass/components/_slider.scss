@@ -1,5 +1,6 @@
 /* Slider */
-[data-epo='epo-slider'] {
+[data-epo='epo-slider'], 
+:root ::part(epo-slider) {
 	--epods-slider-fontSize: 1.6rem;
 	--epods-slider-lineHeight: 2.2rem;
 	--epods-slider-trackHeight: 0.4rem;

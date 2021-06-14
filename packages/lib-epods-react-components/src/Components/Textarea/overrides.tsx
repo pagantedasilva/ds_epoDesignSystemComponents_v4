@@ -39,6 +39,7 @@ export const overrides = (props: any, disabled: any) => {
 				...HTMLAttrs.dataProps,
 				className: props.className,
 				'data-epo': 'epo-textarea',
+				part: 'epo-textarea',
 				key: props.key,
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {

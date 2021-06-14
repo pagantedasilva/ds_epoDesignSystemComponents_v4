@@ -64,6 +64,7 @@ export const overrides = (props: ISmartProps) => {
 			},
 			props: {
 				'data-epo': 'epo-notification',
+				part: 'epo-notification',
 				className: props.className,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,

@@ -1,6 +1,9 @@
 .p-component,
 .p-component * {
 	box-sizing: border-box;
+	font-family: var(--epods--font-secondary);
+	font-size: var(--epods--font-size-p);
+	line-height: var(--epods--card-header-font-height);
 }
 
 .p-hidden {

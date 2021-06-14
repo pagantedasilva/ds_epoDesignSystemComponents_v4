@@ -1,5 +1,6 @@
 /* Tag */
-[data-epo='epo-tag'] {
+[data-epo='epo-tag'],
+:root ::part(epo-tag) {
 	--epods--tag-disabled-color: var(--epods--color-grey-100);
 	--epods--tag-text-color: var(--epods--color-bluegrey-200);
 	--epods--tag-border-color: var(--epods--color-indigo-50);

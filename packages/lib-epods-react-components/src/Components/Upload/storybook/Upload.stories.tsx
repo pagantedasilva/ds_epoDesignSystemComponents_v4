@@ -74,7 +74,7 @@ export const CustomClear = () => {
 	const myRef: any = React.createRef();
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<div data-epo="epo-upload" className="epo-upload">
+			<div data-epo="epo-upload" {...{part:"epo-upload"}} className="epo-upload">
 				<FileUpload
 					ref={myRef}
 					name="uploadErrorMessage"

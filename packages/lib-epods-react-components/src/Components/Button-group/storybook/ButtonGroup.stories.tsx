@@ -11,7 +11,8 @@ import { ButtonGroup as _ButtonGroup } from '../';
 import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
-
+import CheckIcon from '@material-ui/icons/Check';
+import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
 export default {
 	title: 'Basics/ButtonGroup',
 	component: ButtonGroup,

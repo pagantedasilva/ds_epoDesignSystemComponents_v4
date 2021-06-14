@@ -12,6 +12,7 @@ export const overrides = (props: IDummyProps) => {
 			style: ToggleBaseStyles,
 			props: {
 				'data-epo': 'epo-toggle',
+				part: 'epo-toggle',
 				...HTMLAttrs.dataProps,
 				className: props.className,
 				...getBaseCustomProps(props),

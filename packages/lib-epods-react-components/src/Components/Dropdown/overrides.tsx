@@ -25,6 +25,12 @@ import {
 	paddingSize,
 } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import KeyboardArrowUpIcon from '@material-ui/icons/KeyboardArrowUp'
+import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown'
+import { useStyletron } from '../../Themes';
+import ClearIcon from '@material-ui/icons/Clear';
+import SearchIcon from '@material-ui/icons/Search';
+import { focusRing } from '../../Themes/base/focusRing';
 
 const getOverrideDropdownElement = (props: any) => {
 	return React.forwardRef<any, any>((p, ref) => {
@@ -37,6 +43,26 @@ const getOverrideDropdownElement = (props: any) => {
 			</>
 		);
 	});
+};
+
+
+const CloseIcon = ({ style, ...args }: any) => {
+	const [css, theme]: any = useStyletron();
+	return (
+
+		<ClearIcon
+			{...args}
+			onKeyPress={args.onClick}
+			role="button"
+			tabIndex={0}
+			style={{
+				fontSize:"1.6rem",
+				cursor: 'pointer',
+				':focus': focusRing,width: "2.0rem",
+				height: "2.0rem",
+			}}
+		/>
+	);
 };
 
 export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
@@ -60,7 +86,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					...props.ControlContainerStyle,
 				};
 			},
-			props: { 'data-epo': 'epo-dropdown' },
+			props: { 'data-epo': 'epo-dropdown', part: 'epo-dropdown' },
 		},
 		/* SPACING */
 		SingleValue: {
@@ -106,11 +132,10 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		SelectArrow: {
 			component: () => (
 				<span className={css({ display: 'block', height: '2rem', lineHeight: 'var(--epods--font-size-p)' })}>
-					<MIcon
-						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-						color={props.disabled ? '#9E9E9E' : '#0B0C0C'}
-						size="2.2rem"
-					/>{' '}
+					{isExpanded 
+					? <KeyboardArrowUpIcon style={{color: props.disabled ? '#9E9E9E' : '#0B0C0C', fontSize: "2.2rem"}}/> 
+					: <KeyboardArrowDownIcon style={{color: props.disabled ? '#9E9E9E' : '#0B0C0C', fontSize: "2.2rem"}} />
+					}					
 					{/* grey 950 */}
 				</span>
 			),
@@ -120,10 +145,22 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			style: ({ $isFocused }: any) => {
 				return {
 					...(clearIconStyle() as any),
-					display: $isFocused ? 'inherit' : 'none',
+					//display: $isFocused ? 'inherit' : 'none',
 				};
 			},
 			props: { tabIndex: 0 },
+			
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => <CloseIcon {...args} />,
 		},
 		IconsContainer: {
 			style: ({ $isFocused }: any) => {
@@ -134,7 +171,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		},
 		/* ICON AND SEARCH ICON */
 		SearchIcon: {
-			component: () => <MIcon icon={icon} size="1.8rem" color={'#0B0C0C'} />,
+			component: () => <SearchIcon  style={{fontSize:"1.6rem", color:'#0B0C0C', fill:'#0B0C0C'}} />,
 		},
 		/* DROPDOWN */
 
@@ -149,6 +186,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 						props: {
 							...props.PopoverBodyProps,
 							'data-epo': 'epo-dropdown',
+							part: 'epo-dropdown',
 						},
 					},
 				},
@@ -188,7 +226,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					...props.DropdownContainerStyle,
 				};
 			},
-			props: { 'data-epo': 'epo-dropdown' },
+			props: { 'data-epo': 'epo-dropdown', part: 'epo-dropdown' },
 		},
 		/* TAGS OVERRIDES */
 		MultiValue: {

@@ -31,6 +31,7 @@ export const overrides = (props: ISmartProps) => {
 				...rest,
 				...getBaseCustomProps(props),
 				'data-epo': 'epo-breadcrumbs',
+				part: 'epo-breadcrumbs',
 			},
 		},
 		Separator: {

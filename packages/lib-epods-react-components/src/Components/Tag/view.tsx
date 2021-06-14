@@ -5,7 +5,8 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-import './scss/tag.css'
+//import './theme/tag.css'
+//import GlobalStyle from './theme/globalSytles';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	//need css var to use the theme properly
@@ -45,6 +46,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				: _activeColor || theme.tag.tagActionActiveDefaultColor,
 	};
 	return (
+		<>
+		{/* <GlobalStyle /> */}
 		<Tag
 			variant={variant}
 			//kind="neutral"
@@ -80,5 +83,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		>
 			{props.children}
 		</Tag>
+		</>
 	);
 });

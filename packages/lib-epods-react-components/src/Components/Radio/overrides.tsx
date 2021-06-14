@@ -10,6 +10,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 			},
 			props: {
 				'data-epo': 'epo-radio',
+				part: 'epo-radio',
 				className: props.className,
 				...dataProps,
 				...getBaseCustomProps(props),
@@ -39,6 +40,7 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 			},
 			props: {
 				'data-epo': 'epo-radio',
+				part: 'epo-radio',
 			},
 		},
 		RadioMarkOuter: {

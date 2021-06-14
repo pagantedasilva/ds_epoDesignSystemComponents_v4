@@ -7,12 +7,13 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import ChatIcon from '@material-ui/icons/Chat'
 export default {
 	title: 'Drupal/Overlays/Dialog',
 	component: Dialog,
 	argTypes: {
 		header: { table: { category: 'Content' }, defaultValue: 'Lorem ipsum dolor sit amet' },
-		icon: { table: { category: 'Content' }, defaultValue: 'chat' },
+		icon: { table: { category: 'Content' }, defaultValue: <ChatIcon className="icon-large" /> },
 		headerEllipsis: { table: { category: 'Content' } },
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },
@@ -124,13 +125,13 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = 'chat', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(true);
 	const [detail, showDetail] = useState(false);
 	return (
 		<div className="p-m">
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<p>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.

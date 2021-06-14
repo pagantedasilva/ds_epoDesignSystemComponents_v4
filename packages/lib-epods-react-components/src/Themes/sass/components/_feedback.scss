@@ -1,5 +1,6 @@
 /* Feedback */
-[data-epo='epo-feedback'] {
+[data-epo='epo-feedback'], 
+:root ::part(epo-feedback) {
 	--epods--feedback-height: 3.8rem;
 	--epods--feedback-body-padding-topBottom: 0.7rem;
 	--epods--feedback-body-padding-rightLeft: 1.1rem;

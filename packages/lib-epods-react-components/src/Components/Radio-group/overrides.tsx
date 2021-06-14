@@ -28,6 +28,7 @@ export const radiogroupOverrides = (props: RadioGroupProps) => {
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': 'epo-radio-group',
+				part: 'epo-radio-group',
 			},
 		},
 	};

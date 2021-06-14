@@ -31,6 +31,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			{props.description && (
 				<CheckboxDescription
 					data-epo="epo-checkbox"
+					part="epo-checkbox"
 					disabled={props.disabled ? 'disabled' : undefined}
 					labelplacement={props.labelPlacement}
 				>

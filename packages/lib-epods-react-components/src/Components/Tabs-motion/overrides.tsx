@@ -26,6 +26,7 @@ export const overrides = (props: any, orientation: any) => {
 				...rest,
 				...getBaseCustomProps(props),
 				'data-epo': 'epo-tabs',
+				part: 'epo-tabs',
 			},
 		},
 		TabBorder: {

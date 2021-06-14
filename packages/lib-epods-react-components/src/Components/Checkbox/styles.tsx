@@ -27,7 +27,9 @@ interface ICheckboxIcon {
 export const CheckboxIcon = (theme: any) => {
 	return {
 		fill: theme.colors.tickMarkFill,
-		fontSize: theme.checkbox.tickSize,
+		fontSize: "1.6rem",
+		width: "1.6rem",
+		height: "1.6rem",
 	/* 	verticalAlign: '0',
 		marginLeft: '-0.1rem',
 		height: '1.6rem',

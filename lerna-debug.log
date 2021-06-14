@@ -1,14 +1,18 @@
 0 silly argv {
-0 silly argv   _: [ 'run' ],
-0 silly argv   scope: '@epo/epods-react-components',
-0 silly argv   stream: true,
+0 silly argv   _: [ 'add' ],
+0 silly argv   scope: '@epo/epods-react-components-ref',
+0 silly argv   globs: [],
 0 silly argv   lernaVersion: '3.19.0',
-0 silly argv   '$0': 'node_modules\\lerna\\cli.js',
-0 silly argv   script: 'storybook'
+0 silly argv   '$0': 'C:\\Users\\mcalvoca\\AppData\\Roaming\\npm\\node_modules\\lerna\\cli.js',
+0 silly argv   pkg: 'styled-components'
 0 silly argv }
 1 notice cli v3.19.0
 2 verbose rootPath C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components
 3 info versioning independent
-4 error JSONError: Unexpected token } in JSON at position 3793 while parsing near '...react": "5.2.6",  }}' in packages\lib-epods-react-components\package.json
-4 error     at module.exports (C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components\node_modules\@lerna\project\node_modules\parse-json\index.js:26:19)
-4 error     at parse (C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components\node_modules\@lerna\project\node_modules\load-json-file\index.js:15:9)
+4 error FetchError: request to https://registry.npmjs.org/styled-components failed, reason: connect ETIMEDOUT 104.16.21.35:443
+4 error     at ClientRequest.<anonymous> (C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components\node_modules\node-fetch-npm\src\index.js:68:14)
+4 error     at ClientRequest.emit (events.js:314:20)
+4 error     at TLSSocket.socketErrorListener (_http_client.js:469:9)
+4 error     at TLSSocket.emit (events.js:314:20)
+4 error     at emitErrorNT (internal/streams/destroy.js:100:8)
+4 error     at emitErrorCloseNT (internal/streams/destroy.js:68:3)

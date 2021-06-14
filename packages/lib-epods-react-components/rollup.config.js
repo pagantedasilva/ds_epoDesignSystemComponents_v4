@@ -51,8 +51,8 @@ export default {
 		peerDepsExternal(),
 		postcss({
 			extract: false,
-			modules: false,
-			use: ['sass', 'css'],
+			modules: true,
+			use: ['sass'],
 		}),
 		commonjs(),
 		typescript({

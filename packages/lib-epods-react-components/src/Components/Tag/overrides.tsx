@@ -4,6 +4,31 @@ import { Delete } from 'baseui/icon';
 import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
 import { IDummyProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { useStyletron } from '../../Themes';
+import ClearIcon from '@material-ui/icons/Clear';
+import { focusRing } from '../../Themes/base/focusRing';
+
+
+const CloseIcon = ({ color, ...args }: any) => {
+	const [css, theme]: any = useStyletron();
+	return (
+
+		<ClearIcon
+			{...args}
+			onKeyPress={args.onClick}
+			role="button"
+			tabIndex={0}
+			style={{
+				color: color,
+				fill: color,
+				fontSize:"1.6rem",
+				cursor: 'pointer',
+				':focus': focusRing,width: "2.0rem",
+				height: "2.0rem",
+			}}
+		/>
+	);
+};
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any, theme: any) => {
 	return {
@@ -21,6 +46,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 				...dataProps,
 				...dataAria,
 				'data-epo': dataEpoAttr,
+				part: dataEpoAttr,
 				className: `tag ${props.className}`,
 			},
 		},
@@ -32,7 +58,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 			},
 		},
 		ActionIcon: {
-			component: () => <Delete color={props.disabled ? theme.tag.tagIconDisabledColor : props.actionIconColor} />,
+			component: () => <CloseIcon color={props.disabled ? theme.tag.tagIconDisabledColor : props.actionIconColor} />,
 		},
 		Text: {
 			style: ({ $theme }: any) => {

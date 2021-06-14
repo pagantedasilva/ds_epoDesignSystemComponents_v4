@@ -1,4 +1,5 @@
-[data-epo='epo-datepicker'] {
+[data-epo='epo-datepicker'], 
+:root ::part(epo-datepicker) {
 	// Global background and text colors
 	--epods--calendar-background: white;
 	--epods--calendar-foreground: var(--epods--color-grey-950);

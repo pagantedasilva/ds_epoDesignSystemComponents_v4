@@ -1,5 +1,6 @@
 /* Checkbox */
-[data-epo='epo-dropdown'] {
+[data-epo='epo-dropdown'], 
+:root ::part(epo-dropdown) {
 	--epods--dropdown-input-size-small: 2.2rem;
 	--epods--dropdown-input-size-default: 2.4rem;
 	--epods--dropdown-input-size-large: 3.6rem;

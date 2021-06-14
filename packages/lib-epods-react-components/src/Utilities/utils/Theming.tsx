@@ -1,3 +1,25 @@
+
+import React from 'react';
+import { focusRing } from '../../Themes/base/focusRing';
+import ClearIcon from '@material-ui/icons/Clear';
+
+export const CloseIcon = ({ role="button", tabIndex=0, style={}, ...args }: any) => {
+	return (
+		<ClearIcon
+			{...args}
+			role={role}
+			tabIndex={tabIndex}
+			style={{...{
+				fontSize:"1.6rem",
+				cursor: 'pointer',
+				':focus': focusRing,
+				width: "2.0rem",
+				height: "2.0rem",
+			}, ...style}}
+		/>
+	);
+};
+
 export const borderWidth = (value: string) => {
 	return {
 		borderTopWidth: value,
