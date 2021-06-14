@@ -132,9 +132,11 @@
 			}
 		}
 
-		.p-sortable-column {
+		.p-column-title {
 			font-family: var(--epods--font-secondary-bold);
 			font-weight: 100;
+		}
+		.p-sortable-column {
 			&:not(.p-highlight):hover {
 				background: var(--epods--table-header-background);
 			}
