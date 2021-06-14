@@ -41,7 +41,7 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 	};
 
 	const createCustomButton = () => {
-		return <MIcon tabindex={0} icon="info" color="var(--epods--color-bluegrey-600)"></MIcon>;
+		return <MIcon tabindex={0} icon="info" style={{marginRight: "6px", color:"var(--epods--color-bluegrey-600)"}}></MIcon>;
 	};
 
 	const onModelChange = (model: Model) => {
@@ -61,9 +61,9 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 						onModelChange={onModelChange}
 						iconFactory={createCustomButton}
 						icons={{
-							close: <Button>X</Button>,
-							maximize: <Button>:)</Button>,
-							restore: <Button>:(</Button>,
+							close: <Button theme="secondary" size="compact" iconBefore="clear"></Button>,
+							maximize: <Button theme="secondary" size="compact">:)</Button>,
+							restore: <Button theme="secondary" size="compact">:(</Button>,
 						}}
 					></FlexLayout.Layout>
 				</LayoutWrapper>
