@@ -1,15 +1,15 @@
 [data-epo='epo-card'] {
 	--epods--card-header-icon-color: var(--epods--color-bluegrey-500);
-	--epods--card-header-icon-size: 24px;
+	--epods--card-header-icon-size: 2.4rem;
 	--epods--card-header-icon-margin: var(--epods--space-inset-s);
 
-	--epods--card-header-font-size: 18px;
-	--epods--card-header-font-height: 24px;
+	--epods--card-header-font-size: 1.8rem;
+	--epods--card-header-font-height: 2.4rem;
 	--epods--card-header-font-font: var(--epods--font-secondary-semibold);
-	--epods--card-header-margin: 18px;
+	--epods--card-header-margin: 1.8rem;
 
 	@media screen and (min-width: 1921px) {
-		--epods--card-header-font-size: 20px;
-		--epods--card-header-font-height: 27px;
+		--epods--card-header-font-size: 2rem;
+		--epods--card-header-font-height: 2.7rem;
 	}
 }

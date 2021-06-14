@@ -56,7 +56,7 @@ export const View = (props: EpoType) => {
 		background: open ? 'var(--epods--color-sidebar-hover)' : 'inherit',
 		':hover': {
 			background: 'var(--epods--color-sidebar-hover)',
-			borderRight: '4px solid var(--epods--color-sidebar-hover)',
+			borderRight: '0.4rem solid var(--epods--color-sidebar-hover)',
 		},
 	}));
 
@@ -152,7 +152,7 @@ export const View = (props: EpoType) => {
 			{props.collapseButtonPosition === 'top' && (
 				<div>
 					{props.collapseButton !== false && (
-						<div style={sidbarCollapse}>
+						<div>
 							<Item
 								style={sidebarItem(collapsed || hasSubItems)}
 								onClick={() => collapseHandler(!collapsed)}

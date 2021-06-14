@@ -17,6 +17,7 @@ export default {
 		fill: { table: { category: 'Theme and layout' } },
 		orientation: { table: { category: 'Theme and layout' } },
 		arrows: { table: { category: 'Theme and layout' } },
+		fitTabs: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
 		items: { table: { category: 'Content' } },
 		activeKey: { table: { category: 'Control' } },
@@ -55,14 +56,14 @@ export const Info = (args: IPropTypes) => {
 export const Icon = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<Tabs activateOnFocus>
-			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+		<Tabs>
+			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 1
 			</Tab>
-			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 2
 			</Tab>
-			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 3
 			</Tab>
 		</Tabs>
@@ -97,13 +98,13 @@ export const Vertical = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
 		<Tabs orientation={'vertical'}>
-			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 1
 			</Tab>
-			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 2
 			</Tab>
-			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 3
 			</Tab>
 		</Tabs>
@@ -163,5 +164,15 @@ export const JsonDefinition = (args: IPropTypes) => {
 				},
 			]}
 		></Tabs>
+	);
+};
+
+export const fitTabs = () => {
+	return (
+		<Tabs fitTabs>
+			<Tab title="First">Content 1</Tab>
+			<Tab title="Second">Content 2</Tab>
+			<Tab title="Third">Content 3</Tab>
+		</Tabs>
 	);
 };

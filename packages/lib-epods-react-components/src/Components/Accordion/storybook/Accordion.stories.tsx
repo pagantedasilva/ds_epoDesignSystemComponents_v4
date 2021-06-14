@@ -2,7 +2,7 @@ import React from 'react';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Accordion } from '..';
-import { Panel } from '../../Panel';
+import { Panel, StatefulPanel } from '../../Panel';
 
 export default {
 	title: 'Experimental/Accordion',
@@ -22,7 +22,7 @@ export default {
 };
 export const Base = ({ children = 50, ...args }: any) => {
 	return (
-		<div style={{ width: '400px', marginLeft: '40px' }}>
+		<div style={{ width: '400px', marginLeft: '4rem' }}>
 			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>
 				<Panel accordionList title="Panel 1">
@@ -40,18 +40,18 @@ export const Base = ({ children = 50, ...args }: any) => {
 };
 export const Multiple = ({ children = 50, ...args }: any) => {
 	return (
-		<div style={{ width: '400px', marginLeft: '40px' }}>
+		<div style={{ width: '400px', marginLeft: '4rem' }}>
 			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)} accordion={false}>
-				<Panel accordionList title="Panel 1">
+				<StatefulPanel accordionList title="Panel 1">
 					Content 1
-				</Panel>
-				<Panel accordionList title="Panel 2">
+				</StatefulPanel>
+				<StatefulPanel accordionList title="Panel 2">
 					Content 2
-				</Panel>
-				<Panel accordionList title="Panel 3">
+				</StatefulPanel>
+				<StatefulPanel accordionList title="Panel 3">
 					Content 3
-				</Panel>
+				</StatefulPanel>
 			</Accordion>
 		</div>
 	);

@@ -50,7 +50,6 @@ export interface TETHER_PLACEMENT {
  */
 export interface ISharedOwnProps {
 	anchorProps?: any;
-	backgroundWhite?: boolean;
 	overrides?: any;
 }
 
@@ -76,7 +75,7 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------

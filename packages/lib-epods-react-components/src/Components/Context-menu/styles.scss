@@ -2,27 +2,27 @@
 	background-color: var(--epods--color-white);
 	background-clip: padding-box;
 	border: none;
-	border-radius: 4px;
+	border-radius: 0.4rem;
 	color: var(--epods--color-grey-950);
-	min-width: 228px;
-	max-width: 228px;
-	max-height: 391px;
+	min-width: 22.8rem;
+	max-width: 22.8rem;
+	max-height: 391rem;
 	outline: none;
 	opacity: 0;
-	padding: 7px 4px;
+	padding: 0.7rem 0.4rem;
 	pointer-events: none;
 	text-align: left;
 	transition: opacity 250ms ease !important;
-	box-shadow: 0px 4px 8px rgba(94, 124, 143, 0.3);
+	box-shadow: 0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3);
 
 	@media screen and (min-width: 1600px) {
-		max-height: 393px;
-		padding: 8px 4px;
+		max-height: 39.3rem;
+		padding: 0.8rem 0.4rem;
 	}
 
 	@media screen and (min-width: 1921px) {
-		max-height: 455px;
-		padding: 9px 5px;
+		max-height: 45.5rem;
+		padding: 0.9rem 0.5rem;
 	}
 }
 
@@ -34,17 +34,17 @@
 
 .react-contextmenu-item {
 	background: 0 0;
-	border: 1px solid transparent;
-	border-radius: 4px;
+	border: 0.1rem solid transparent;
+	border-radius: 0.4rem;
 	color: var(--epods--color-grey-950);
 	cursor: pointer;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	font-size: 16px;
+	font-size: 1.6rem;
 	font-weight: 400;
-	height: 32px;
-	line-height: 24px;
+	height: 3.2rem;
+	line-height: 2.4rem;
 	padding-left: var(--epods--space-inset-s);
 	padding-right: var(--epods--space-inset-s);
 	text-align: inherit;
@@ -54,23 +54,23 @@
 	}
 
 	@media screen and (min-width: 1921px) {
-		height: 38px;
-		line-height: 28px;
-		font-size: 18px;
+		height: 3.8rem;
+		line-height: 2.8rem;
+		font-size: 1.8rem;
 	}
 
 	&:not(:first-child) {
-		margin-top: 5px;
+		margin-top: 0.5rem;
 	}
 
 	.itemWithIcon {
-		margin-left: 4px;
+		margin-left: 0.4rem;
 		@media screen and (min-width: 1600px) {
-			margin-left: 5px;
+			margin-left: 0.5rem;
 		}
 
 		@media screen and (min-width: 1921px) {
-			margin-left: 6px;
+			margin-left: 0.6rem;
 		}
 	}
 }
@@ -82,8 +82,8 @@
 	border-color: var(--epods--color-grey-950);
 
 	&:focus {
-		box-shadow: 0 0 0 2px var(--epods--color-cyan-a-400);
-		outline: 2px solid transparent;
+		box-shadow: 0 0 0 0.2rem var(--epods--color-cyan-a-400);
+		outline: 0.2rem solid transparent;
 		outline-offset: 0;
 		border-color: transparent;
 	}
@@ -102,7 +102,7 @@
 }
 
 .react-contextmenu-item--divider {
-	border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+	border-bottom: 0.1rem solid rgba(0, 0, 0, 0.15);
 	border-radius: 0;
 	height: 0;
 	cursor: inherit;
@@ -120,16 +120,16 @@
 .react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item:after {
 	display: inline-block;
 	position: absolute;
-	right: 7px;
+	right: 0.7rem;
 	font-family: 'Material Icons';
 	content: 'chevron_right';
 
 	@media screen and (min-width: 1600px) {
-		right: 8px;
+		right: 0.8rem;
 	}
 
 	@media screen and (min-width: 1921px) {
-		right: 9px;
+		right: 0.9rem;
 	}
 }
 

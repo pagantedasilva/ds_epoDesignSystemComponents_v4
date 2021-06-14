@@ -64,7 +64,7 @@ export const View = (props: EpoType) => {
 									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
 								}}
 							>
-								<MIcon size="24px" color={colorIconLeft} icon="chevron_left" />
+								<MIcon size="2.4rem" color={colorIconLeft} icon="chevron_left" />
 							</button>
 						</IconLeft>
 				  )}

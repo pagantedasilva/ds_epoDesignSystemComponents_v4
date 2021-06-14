@@ -84,7 +84,7 @@ const ActionTemplate = (props: any) => {
 		position: 'absolute',
 		right: 'var(--epods--space-inset-xs)',
 		textAlign: 'left',
-		width: '250px',
+		width: '25rem',
 		zIndex: 9,
 	});
 

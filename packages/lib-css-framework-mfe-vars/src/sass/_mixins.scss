@@ -156,22 +156,22 @@
 }
 
 /// Border Radius
-/// @param {Size} $radius [4px] - Radius
+/// @param {Size} $radius [0.4rem] - Radius
 /// @require {mixin} css3-prefix
-@mixin border-radius($radius: 4px) {
+@mixin border-radius($radius: 0.4rem) {
 	@include css3-prefix('border-radius', $radius);
 }
 
 /// Border Radius Separate
-/// @param {Size} $topLeftRadius [4px] - Top Left
-/// @param {Size} $topRightRadius [4px] - Top Right
-/// @param {Size} $bottomLeftRadius [4px] - Bottom Left
-/// @param {Size} $bottomRightRadius [4px] - Bottom Right
+/// @param {Size} $topLeftRadius [0.4rem] - Top Left
+/// @param {Size} $topRightRadius [0.4rem] - Top Right
+/// @param {Size} $bottomLeftRadius [0.4rem] - Bottom Left
+/// @param {Size} $bottomRightRadius [0.4rem] - Bottom Right
 @mixin border-radius-separate(
-	$topLeftRadius: 4px,
-	$topRightRadius: 4px,
-	$bottomLeftRadius: 4px,
-	$bottomRightRadius: 4px
+	$topLeftRadius: 0.4rem,
+	$topRightRadius: 0.4rem,
+	$bottomLeftRadius: 0.4rem,
+	$bottomRightRadius: 0.4rem
 ) {
 	-webkit-border-top-left-radius: $topLeftRadius;
 	-webkit-border-top-right-radius: $topRightRadius;
@@ -216,12 +216,12 @@
 }
 
 /// Box Shadow
-/// @param {Size} $x [2px] - X
-/// @param {Size} $y [2px] - Y
-/// @param {Size} $blur [5px] - Blur
+/// @param {Size} $x [0.2rem] - X
+/// @param {Size} $y [0.2rem] - Y
+/// @param {Size} $blur [0.5rem] - Blur
 /// @param {Color} $color [rgba(0,0,0,.4)] - Color
 /// @param {Boolean} $inset - Inset
-@mixin box-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba(0, 0, 0, 0.4), $inset: '') {
+@mixin box-shadow($x: 0.2rem, $y: 0.2rem, $blur: 0.5rem, $color: rgba(0, 0, 0, 0.4), $inset: '') {
 	@if ($inset != '') {
 		@include css3-prefix('box-shadow', $inset $x $y $blur $color);
 	} @else {
@@ -252,8 +252,8 @@
 /// @require {mixin} css3-prefix
 /// @require {mixin} border-radius
 @mixin double-borders($colorOne: #3c3c3c, $colorTwo: #999999, $radius: 0) {
-	border: 1px solid $colorOne;
-	@include css3-prefix('box-shadow', 0 0 0 1px $colorTwo);
+	border: 0.1rem solid $colorOne;
+	@include css3-prefix('box-shadow', 0 0 0 0.1rem $colorTwo);
 	@include border-radius($radius);
 }
 
@@ -284,9 +284,9 @@
 }
 
 /// Outline Radius
-/// @param {Size} $radius [5px] - Radius
+/// @param {Size} $radius [0.5rem] - Radius
 /// @require {mixin} css3-prefix
-@mixin outline-radius($radius: 5px) {
+@mixin outline-radius($radius: 0.5rem) {
 	@include css3-prefix('outline-radius', $radius);
 }
 
@@ -317,11 +317,11 @@
 }
 
 /// Text Shadow
-/// @param {Size} $x [2px] - X
-/// @param {Size} $y [2px] - Y
-/// @param {Size} $blur [2px] - Blur
+/// @param {Size} $x [0.2rem] - X
+/// @param {Size} $y [0.2rem] - Y
+/// @param {Size} $blur [0.2rem] - Blur
 /// @param {Color} $color [rgba(0,0,0,.4)] - Color
-@mixin text-shadow($x: 2px, $y: 2px, $blur: 5px, $color: rgba(0, 0, 0, 0.4)) {
+@mixin text-shadow($x: 0.2rem, $y: 0.2rem, $blur: 0.5rem, $color: rgba(0, 0, 0, 0.4)) {
 	text-shadow: $x $y $blur $color;
 }
 
@@ -365,9 +365,9 @@
 /// @require {mixin} border-radius
 /// @require {mixin} css3-prefix
 @mixin triple-borders($colorOne: #3c3c3c, $colorTwo: #999999, $colorThree: #000000, $radius: 0) {
-	border: 1px solid $colorOne;
+	border: 0.1rem solid $colorOne;
 	@include border-radius($radius);
-	@include css3-prefix('box-shadow', '0 0 0 1px #{$colorTwo}, 0 0 0 2px #{$colorThree}');
+	@include css3-prefix('box-shadow', '0 0 0 0.1rem #{$colorTwo}, 0 0 0 0.2rem #{$colorThree}');
 }
 
 /// Keyframes

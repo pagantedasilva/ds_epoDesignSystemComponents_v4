@@ -4,13 +4,7 @@ import { ColorPalette } from '../../Themes/base/colorPalette';
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-export function itemStyles({
-	icon,
-	isactive,
-	$theme,
-	icononly,
-}: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
-	console.log(icononly);
+export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { $theme: typeof Theme }): StyleObject {
 	return {
 		position: 'relative',
 		// Override button default styles
@@ -21,7 +15,7 @@ export function itemStyles({
 		textAlign: 'left',
 
 		width: '100%', //TODO: review if it is really needed :: icononly === 'true' ? undefined : '100%',
-		minHeight: '54px',
+		minHeight: '5.4rem',
 
 		paddingTop: $theme.sizing.scale600,
 		paddingBottom: $theme.sizing.scale600,
@@ -47,7 +41,7 @@ export function itemStyles({
 		},
 		':focus': {
 			...focusRingOutline,
-			outlineOffset: '-2px',
+			outlineOffset: '-0.2rem',
 		},
 	};
 }
@@ -55,17 +49,12 @@ export function itemStyles({
 export const STYLES: Record<string, StyleObject> = {
 	CONTAINER: {
 		display: 'inline-flex',
-		/* borderLeft: `1px solid ${ColorPalette.grey300}`,
-		borderRight: `1px solid ${ColorPalette.grey300}`,
-		borderBottom: `1px solid ${ColorPalette.grey300}`,
-		borderTop: `1px solid ${ColorPalette.grey300}`, */
 		height: '100%',
 		overflowY: 'hidden',
 		flexDirection: 'column',
 		maxWidth: '100%',
 	},
 	SCROLLABLE_CONTAINER: {
-		//background: 'red',
 		display: 'flex',
 		flexDirection: 'column',
 		overflowY: 'auto',
@@ -79,8 +68,8 @@ export const STYLES: Record<string, StyleObject> = {
 	GROUP: {
 		background: ColorPalette.white,
 		// trick to make "fake" borders collapse
-		marginTop: '1px',
-		outline: `1px solid ${ColorPalette.grey300}`,
+		marginTop: '0.1rem',
+		outline: `0.1rem solid ${ColorPalette.grey300}`,
 	},
 	LAST_GROUP: {
 		marginTop: 'auto',
@@ -105,7 +94,7 @@ export const STYLES: Record<string, StyleObject> = {
 	},
 	COLLAPSE_BUTTON_CONTAINER: {
 		// trick to make "fake" borders collapse
-		marginTop: '1px',
-		outline: `1px solid ${ColorPalette.grey300}`,
+		marginTop: '0.1rem',
+		outline: `0.1rem solid ${ColorPalette.grey300}`,
 	},
 };

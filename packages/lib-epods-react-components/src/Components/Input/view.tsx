@@ -16,7 +16,7 @@ export const View = (props: IDummyProps) => {
 				props.iconAfter && (
 					<MIcon
 						icon={props.iconAfter}
-						size="18px"
+						size="1.8rem"
 						color={props.disabled ? 'var(--epods--color-grey-500)' : 'rgb(11, 12, 12)'}
 						aria-hidden="true"
 						focusable="false"
@@ -27,7 +27,7 @@ export const View = (props: IDummyProps) => {
 				props.iconBefore && (
 					<MIcon
 						icon={props.iconBefore}
-						size="18px"
+						size="1.8rem"
 						color={props.disabled ? 'var(--epods--color-grey-500)' : 'rgb(11, 12, 12)'}
 					/>
 				)

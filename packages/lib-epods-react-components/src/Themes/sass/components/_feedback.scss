@@ -1,35 +1,35 @@
 /* Feedback */
 [data-epo='epo-feedback'] {
-	--epods--feedback-height: 38px;
-	--epods--feedback-body-padding-topBottom: 7px;
-	--epods--feedback-body-padding-rightLeft: 11px;
-	--epods--feedback-title-margin: 4px;
-	--epods--feedback-icons-margin: 4px;
-	--epods--feedback-icon-padding-right: 4px;
-	--epods--feedback-link-padding: 11px;
-	--epods--feedback-text-line-height: 24px;
-	--epods--feedback-staticText-line-height: 22px;
-	--epods--feedback-text-font-size: 16px;
+	--epods--feedback-height: 3.8rem;
+	--epods--feedback-body-padding-topBottom: 0.7rem;
+	--epods--feedback-body-padding-rightLeft: 1.1rem;
+	--epods--feedback-title-margin: 0.4rem;
+	--epods--feedback-icons-margin: 0.4rem;
+	--epods--feedback-icon-padding-right: 0.4rem;
+	--epods--feedback-link-padding: 1.1rem;
+	--epods--feedback-text-line-height: 2.4rem;
+	--epods--feedback-staticText-line-height: 2.2rem;
+	--epods--feedback-text-font-size: 1.6rem;
 
 	@media screen and (min-width: 1600px) {
 		// TODO why cannot use css-vars for min-width?
-		--epods--feedback-height: 40px;
-		--epods--feedback-body-padding-topBottom: 8px;
-		--epods--feedback-body-padding-rightLeft: 12px;
-		--epods--feedback-link-padding: 12px;
+		--epods--feedback-height: 4rem;
+		--epods--feedback-body-padding-topBottom: 0.8rem;
+		--epods--feedback-body-padding-rightLeft: 1.2rem;
+		--epods--feedback-link-padding: 1.2rem;
 	}
 
 	@media screen and (min-width: 1921px) {
 		// TODO why cannot use css-vars for min-width?
-		--epods--feedback-height: 46px;
-		--epods--feedback-body-padding-topBottom: 9px;
-		--epods--feedback-body-padding-rightLeft: 14px;
-		--epods--feedback-title-margin: 5px;
-		--epods--feedback-icons-margin: 5px;
-		--epods--feedback-icon-padding-right: 5px;
-		--epods--feedback-link-padding: 14px;
-		--epods--feedback-text-line-height: 28px;
-		--epods--feedback-staticText-line-height: 24px;
-		--epods--feedback-text-font-size: 18px;
+		--epods--feedback-height: 4.6rem;
+		--epods--feedback-body-padding-topBottom: 0.9rem;
+		--epods--feedback-body-padding-rightLeft: 1.4rem;
+		--epods--feedback-title-margin: 0.5rem;
+		--epods--feedback-icons-margin: 0.5rem;
+		--epods--feedback-icon-padding-right: 0.5rem;
+		--epods--feedback-link-padding: 1.4rem;
+		--epods--feedback-text-line-height: 2.8rem;
+		--epods--feedback-staticText-line-height: 2.4rem;
+		--epods--feedback-text-font-size: 1.8rem;
 	}
 }
