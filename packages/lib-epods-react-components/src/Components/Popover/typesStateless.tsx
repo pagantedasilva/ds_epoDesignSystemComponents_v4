@@ -50,7 +50,6 @@ export interface TETHER_PLACEMENT {
  */
 export interface ISharedOwnProps {
 	anchorProps?: any;
-	backgroundWhite?: boolean;
 	overrides?: any;
 }
 
@@ -68,7 +67,7 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 

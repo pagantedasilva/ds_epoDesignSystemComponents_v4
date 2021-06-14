@@ -2,47 +2,49 @@
 [data-epo='epo-input'],
 [data-epo='epo-table'],
 [data-epo='epo-data-table'] {
-	--epods--border-width-input: 1px;
-	--epods--focus-width-input: 2px;
+	--epods--border-width-input: 0.1rem;
+	--epods--focus-width-input: 0.2rem;
 	--epods--color-input-text: var(--epods--color-grey-950);
 	--epods--color-input-placeholder: var(--epods--color-grey-600);
-	--epods--input-border: 1px solid var(--epods--color-bluegrey-100);
+	--epods--input-border: 0.1rem solid var(--epods--color-bluegrey-100);
 
 	/***/
 	/* Input */
 	/* ------------------------- */
-	--epods--height-input: 30px;
-	--epods--height-color-input: 14px;
-	--epods--padding-left-iconBefore-input: 7px;
-	--epods--padding-right-iconBefore-input: 4px;
-	--epods--padding-right-iconAfter-input: 7px;
-	--epods--padding-topBottom-input: 3px;
-	--epods--padding-left-input: 8px;
-	--epods--padding-color-height-input: 14px;
+	--epods--height-input: 3rem;
+	--epods--font-size-input: 1.6rem;
+	--epods--height-color-input: 1.4rem;
+	--epods--padding-left-iconBefore-input: 0.7rem;
+	--epods--padding-right-iconBefore-input: 0.4rem;
+	--epods--padding-right-iconAfter-input: 0.7rem;
+	--epods--padding-topBottom-input: 0.3rem;
+	--epods--padding-left-input: 0.8rem;
+	--epods--padding-color-height-input: 1.4rem;
 
-	@media screen and (min-width: $epo-laptop-xl2-min) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		/***/
 		/* Input */
 		/* ------------------------- */
-		--epods--padding-left-iconBefore-input: 8px;
-		--epods--padding-right-iconBefore-input: 4px;
-		--epods--padding-right-iconAfter-input: 8px;
-		--epods--padding-topBottom-input: 3px;
-		--epods--padding-left-input: 8px;
-		--epods--padding-color-height-input: 14px;
+		--epods--padding-left-iconBefore-input: 0.8rem;
+		--epods--padding-right-iconBefore-input: 0.4rem;
+		--epods--padding-right-iconAfter-input: 0.8rem;
+		--epods--padding-topBottom-input: 0.3rem;
+		--epods--padding-left-input: 0.8rem;
+		--epods--padding-color-height-input: 1.4rem;
 	}
 
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		/***/
 		/* Input */
 		/* ------------------------- */
-		--epods--height-input: 36px;
-		--epods--height-color-input: 20px;
-		--epods--padding-left-iconBefore-input: 9px;
-		--epods--padding-right-iconBefore-input: 5px;
-		--epods--padding-right-iconAfter-input: 9px;
-		--epods--padding-topBottom-input: 4px;
-		--epods--padding-left-input: 9px;
-		--epods--padding-color-height-input: 20px;
+		--epods--height-input: 3.6rem;
+		--epods--font-size-input: 1.8rem;
+		--epods--height-color-input: 2rem;
+		--epods--padding-left-iconBefore-input: 0.9rem;
+		--epods--padding-right-iconBefore-input: 0.5rem;
+		--epods--padding-right-iconAfter-input: 0.9rem;
+		--epods--padding-topBottom-input: 0.4rem;
+		--epods--padding-left-input: 0.9rem;
+		--epods--padding-color-height-input: 2rem;
 	}
 }

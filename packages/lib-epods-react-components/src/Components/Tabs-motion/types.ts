@@ -29,6 +29,7 @@ export interface ISharedOwnProps {
 	reverse?: boolean;
 	headerColor?: boolean;
 	className?: string;
+	fitTabs?: boolean
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}

@@ -28,12 +28,12 @@ export const Default = () => {
 	};
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: 700 }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
 			<Upload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
-			<div style={{ paddingTop: '18px' }}>
+			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
-						<div style={{ minWidth: 585 }}>Files uploaded</div>
+						<div style={{ minWidth: '58.5rem' }}>Files uploaded</div>
 					</Feedback>
 				)}
 			</div>
@@ -43,7 +43,7 @@ export const Default = () => {
 
 export const UploadMaxSizeExceeded = () => {
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: 700 }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
 			<Upload name="uploadErrorMessage" accept="image/*" maxFileSize={60000} url="./upload.php" />
 		</div>
 	);
@@ -57,9 +57,9 @@ export const UploadWithError = () => {
 	};
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', flexDirection: 'column', width: 700 }}>
+		<div style={{ display: 'flex', justifyContent: 'center', flexDirection: 'column', width: '70rem' }}>
 			<Upload name="uploadErrorMessage" accept="image/*" onError={onError} url="//www.example.com" />
-			<div style={{ paddingTop: '18px' }}>
+			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadError && (
 					<Feedback text="" title="Error:" kind="negative">
 						<div style={{ minWidth: 580 }}>An error has occurred while uploading the files</div>
@@ -73,7 +73,7 @@ export const UploadWithError = () => {
 export const CustomClear = () => {
 	const myRef: any = React.createRef();
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: 700 }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
 			<div data-epo="epo-upload" className="epo-upload">
 				<FileUpload
 					ref={myRef}

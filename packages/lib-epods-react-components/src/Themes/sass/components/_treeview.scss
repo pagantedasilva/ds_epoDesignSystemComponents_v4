@@ -1,22 +1,22 @@
 [data-epo='epo-treeview'] {
-	--epods--treeview-item-padding-v: 16px;
-	--epods--treeview-item-padding-h: 14px;
-	--epods--treeview-chevron-size: 18px;
+	--epods--treeview-item-padding-v: 1.6rem;
+	--epods--treeview-item-padding-h: 1.4rem;
+	--epods--treeview-chevron-size: 1.8rem;
 	--epods--treeview-children-ul-margin: calc(
 		var(--epods--treeview-item-padding-h) + (var(--epods--treeview-chevron-size) / 2)
 	);
 	--epods--treeview-border-color: transparent;
 	--epods--treeview-border-color-selected: #82b1ff;
 	--epods--treeview-border-style: solid;
-	--epods--treeview-border-width: 5px;
+	--epods--treeview-border-width: 0.5rem;
 
-	@media screen and (min-width: $epo-laptop-xl2-min) {
-		--epods--treeview-item-padding-v: 18px;
-		--epods--treeview-item-padding-h: 16px;
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--treeview-item-padding-v: 1.8rem;
+		--epods--treeview-item-padding-h: 1.6rem;
 	}
 
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
-		--epods--treeview-item-padding-v: 21px;
-		--epods--treeview-item-padding-h: 18px;
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--treeview-item-padding-v: 2.1rem;
+		--epods--treeview-item-padding-h: 1.8rem;
 	}
 }

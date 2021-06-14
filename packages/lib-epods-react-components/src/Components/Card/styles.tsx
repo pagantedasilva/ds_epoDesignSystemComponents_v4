@@ -11,13 +11,13 @@ import { IDummyProps } from './types';
 
 export const cardRootStyle = (props: IDummyProps) => {
 	return {
-		...paddingSize('0px', '0px', '0px', '0px'),
+		...paddingSize('0rem', '0rem', '0rem', '0rem'),
 		height: props.expanded ? '100%' : 'auto',
-		...borderRadius('4px'),
-		...borderWidth('1px'),
+		...borderRadius('0.4rem'),
+		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
 		...borderColor('#CFD8DC'),
-		boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
+		boxShadow: '0rem 0.20.4rem 0.4rem rgba(94, 124, 143, 0.15)',
 	} as StyleObject;
 };
 
@@ -25,7 +25,7 @@ export const CardGeneralStyles = {
 	cardTitleContiner: (props: IDummyProps, theme: any) => {
 		return {
 			paddingBottom: 'var(--epods--space-inset-m)',
-			borderBottom: 'solid 1px #d8d8d8',
+			borderBottom: 'solid 0.1rem #d8d8d8',
 			display: 'flex',
 			alignItems: 'flex-end',
 		} as StyleObject;
@@ -52,7 +52,7 @@ export const CardGeneralStyles = {
 		} as StyleObject;
 	},
 	cardContentStyle: () => {
-		const paddingValue = '0px';
+		const paddingValue = '0rem';
 
 		return {
 			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
