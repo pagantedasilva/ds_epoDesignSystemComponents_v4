@@ -9,7 +9,7 @@ import { View } from './view';
 export type IItems = _items;
 export type BreadcrumbsProps = ISmartProps;
 
-export const Breadcrumbs = (props: ISmartProps) => {
+export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { items, uncollapsedItems = 2, ...rest } = props;
 	const [newItems, updateItems] = useState<any>([]);
 	const [css, theme]: any = useStyletron();
@@ -29,9 +29,10 @@ export const Breadcrumbs = (props: ISmartProps) => {
 
 	let arrayLast: IItems[] = [];
 	if (uncollapsedItems > (items?.length || 0) / 2) {
-		arrayLast = items?.slice((items?.length - 1) / 2, items.length - 1) || [];
+		arrayLast = items?.slice((items?.length - 1) / 2) || [];
 	} else {
-		arrayLast = items?.slice(items.length - uncollapsedItems - 1, items.length - 1) || [];
+		arrayLast = items?.slice(items.length - uncollapsedItems) || [];
+		console.log('HERE :: ', items, arrayLast);
 	}
 
 	useEffect(() => {
@@ -43,7 +44,7 @@ export const Breadcrumbs = (props: ISmartProps) => {
 	}, [props.collapse, items]);
 
 	return (
-		<View {...rest}>
+		<View {...rest} ref={ref}>
 			{props.children}
 			{newItems &&
 				newItems.map((item: any, index: number) => {
@@ -65,15 +66,18 @@ export const Breadcrumbs = (props: ISmartProps) => {
 							/>
 						);
 					}
-					if (newItems && index == newItems.length - 1) {
+					if (newItems && index == newItems.length) {
 						return <span key={index}>{item.label}</span>;
 					}
-					return (
-						<Link key={index} iconBefore={item.icon} {...item}>
-							{item.label}
-						</Link>
-					);
+					if (item.href) {
+						return (
+							<Link key={index} iconBefore={item.icon} {...item}>
+								{item.label}
+							</Link>
+						);
+					}
+					return <span>{item.label}</span>;
 				})}
 		</View>
 	);
-};
+});

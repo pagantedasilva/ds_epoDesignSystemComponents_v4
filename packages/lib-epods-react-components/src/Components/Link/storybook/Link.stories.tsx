@@ -1,10 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { DocLink as Link, IPropTypes } from './LinkDoc';
 import { Link as SLink } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { ISmartProps } from '../types';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Navigation/Link',
@@ -74,5 +77,54 @@ export const WithReactRouter = (args: ISmartProps) => {
 		<SLink iconBefore="account_balance" as={FakeLink} to="/foo">
 			Menu Item
 		</SLink>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = useState<any>('');
+	const [ivalue, setIValue] = useState('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+				}}
+			>
+				<SLink iconBefore="account_balance" ref={myRef} className={css({ color: '#ff00c8', fontWeight: 800 })}>
+					Menu Item
+				</SLink>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={
+						'StyledComponent. Overriden via className:\n-----------------------------------\n\n' +
+						'className={css({ color: "#ff00c8", fontWeight: 800 })}'
+					}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

@@ -4,6 +4,9 @@ import '@epo/css-framework/lib/index.min.css';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Button } from '../../Button';
+import { Textarea } from '../../Textarea';
+import { Checkbox as _Checkbox } from '../';
 
 export default {
 	title: 'Form/Checkbox',
@@ -304,7 +307,7 @@ export const CustomWithIcons = (args: IPropTypes) => {
 	const [checkA, setCheckA] = useState(false);
 	const [checkB, setCheckB] = useState(true);
 	return (
-		<div style={{ width: '25px' }}>
+		<div style={{ width: '2.5rem' }}>
 			<div>
 				<Checkbox
 					aria-label="Checkbox label"
@@ -347,7 +350,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 	};
 	return (
 		<>
-			<div style={{ display: 'inline-block', width: '300px' }}>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
 				<FormControl label="Default:">
 					<div>
 						<Checkbox
@@ -396,7 +399,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 					</div>
 				</FormControl>
 			</div>
-			<div style={{ display: 'inline-block', width: '300px' }}>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
 				<FormControl label="Error:">
 					<div>
 						<Checkbox
@@ -442,7 +445,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 					</div>
 				</FormControl>
 			</div>
-			<div style={{ display: 'inline-block', width: '300px' }}>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
 				<FormControl label="Disabled:">
 					<div>
 						<Checkbox
@@ -489,5 +492,71 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 		</>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<_Checkbox
+					ref={myRef}
+					overrides={{
+						Label: {
+							style: {
+								fontStyle: 'oblique',
+								color: theme.colors.primary,
+							},
+						},
+					}}
+					checked={true}
+				>
+					{'Checkbox label'}
+				</_Checkbox>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Label: {
+								style: {
+									fontStyle: 'oblique',
+									color: theme.colors.primary,
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

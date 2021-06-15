@@ -7,20 +7,20 @@ export const ToggleBaseStyles = {
 };
 
 export const ToggleTrackBaseStyles = {
-	minHeight: '22px',
-	...borderRadius('13px'),
-	paddingLeft: '2px',
+	minHeight: '2.2rem',
+	...borderRadius('1.3rem'),
+	paddingLeft: '0.2rem',
 };
 
 export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any) => {
 	return {
-		width: '18px',
-		height: '18px',
+		width: '1.8rem',
+		height: '1.8rem',
 		backgroundColor: $theme.toggle.toggleCircleBackground,
-		...borderWidth($error && !$checked ? '1px' : '0'),
-		...borderStyle('solid'),
+		...borderWidth($error && !$checked ? '0.1rem' : '0'),
+		borderStyle: 'solid',
 		...borderColor($theme.toggle.toggleTrackErrorBorder),
-		boxShadow: $isFocused ? `0 0 0 2px ${$theme.colors.focus}` : '',
+		boxShadow: $isFocused ? `0 0 0 0.2rem ${$theme.colors.focus}` : '',
 	};
 };
 
@@ -29,7 +29,7 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 	// Default
 	let result = {
 		backgroundColor: $theme.colors.toggleTrackFill,
-		...borderWidth('0px'),
+		...borderWidth('0rem'),
 	};
 	if ($isHovered) {
 		result = { ...result, backgroundColor: $theme.toggle.toggleTrackHover };
@@ -47,7 +47,7 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 	if ($error) {
 		result = {
 			...result,
-			...borderWidth('1px'),
+			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			...borderColor($theme.toggle.toggleTrackErrorBorder),
 		};
@@ -61,7 +61,7 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 		if ($checked) {
 			result = {
 				...result,
-				...borderWidth('0px'),
+				...borderWidth('0rem'),
 				...borderStyle('solid'),
 				backgroundColor: $theme.toggle.toggleTrackErrorChecked,
 			};

@@ -2,7 +2,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { groupStyles } from './styles';
 
 export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr: any) => {
-	const { ariaLabel, ...rest } = props;
+	const { ariaLabel, viewref, ...rest } = props;
 	return {
 		Root: {
 			style: () => {

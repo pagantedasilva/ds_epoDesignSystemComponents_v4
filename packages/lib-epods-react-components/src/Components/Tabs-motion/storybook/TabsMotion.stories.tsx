@@ -6,6 +6,9 @@ import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab-motion';
 import { MIcon } from '../../Icon';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
+import { Tabs as _Tabs } from '../';
 
 export default {
 	title: 'Navigation/Tabs',
@@ -17,6 +20,7 @@ export default {
 		fill: { table: { category: 'Theme and layout' } },
 		orientation: { table: { category: 'Theme and layout' } },
 		arrows: { table: { category: 'Theme and layout' } },
+		fitTabs: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
 		items: { table: { category: 'Content' } },
 		activeKey: { table: { category: 'Control' } },
@@ -55,14 +59,14 @@ export const Info = (args: IPropTypes) => {
 export const Icon = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<Tabs activateOnFocus>
-			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+		<Tabs>
+			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 1
 			</Tab>
-			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 2
 			</Tab>
-			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 3
 			</Tab>
 		</Tabs>
@@ -97,13 +101,13 @@ export const Vertical = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
 		<Tabs orientation={'vertical'}>
-			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 1
 			</Tab>
-			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 2
 			</Tab>
-			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
 				Content 3
 			</Tab>
 		</Tabs>
@@ -163,5 +167,115 @@ export const JsonDefinition = (args: IPropTypes) => {
 				},
 			]}
 		></Tabs>
+	);
+};
+
+export const fitTabs = () => {
+	return (
+		<Tabs fitTabs>
+			<Tab title="First">Content 1</Tab>
+			<Tab title="Second">Content 2</Tab>
+			<Tab title="Third">Content 3</Tab>
+		</Tabs>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = React.useState<any>('');
+	const [svalue, setSValue] = React.useState([20]);
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<_Tabs
+					ref={myRef}
+					overrides={{
+						TabHighlight: {
+							style: {
+								':after': {
+									boxShadow: 'var(--epods--color-signal-success-icon) 0px 0px 6px -1px',
+									backgroundColor: 'var(--epods--color-signal-success-stroke)',
+									width: '10px',
+									minWidth: 'none',
+									maxHeight: 'none',
+									height: '10px',
+									borderRadius: '50%',
+								},
+							},
+						},
+						TabList: {
+							style: {
+								backgroundColor: 'var(--epods--color-signal-success)',
+							},
+						},
+					}}
+				>
+					<Tab title="First">Content 1</Tab>
+					<Tab title="Second">Content 2</Tab>
+					<Tab title="Third">Content 3</Tab>
+				</_Tabs>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue(
+							'Check console log \n -------------------------\n ' +
+								'(Ref injected via overrides) \n -------------------------\n\n ' +
+								JSON.stringify(myRef, f, 4),
+						);
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							TabHighlight: {
+								style: {
+									':after': {
+										boxShadow: 'var(--epods--color-signal-success-icon) 0px 0px 6px -1px',
+										backgroundColor: 'var(--epods--color-signal-success-stroke)',
+										width: '10px',
+										minWidth: 'none',
+										maxHeight: 'none',
+										height: '10px',
+										borderRadius: '50%',
+									},
+								},
+							},
+							TabList: {
+								style: {
+									backgroundColor: 'var(--epods--color-signal-success)',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

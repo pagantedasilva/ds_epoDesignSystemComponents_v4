@@ -43,10 +43,10 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
-		...borderWidth('1px'),
-		...borderStyle('solid'),
+		...borderWidth('0.1rem'),
+		borderStyle: 'solid',
 		...borderRadius('var(--epods--space-inset-xs)'),
-		boxShadow: '0px 8px 16px 0px rgba(94, 124, 143, 0.3)',
+		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
 		...paddingSize(
 			$theme.notification.notificationBodyPaddingTopBottom,
 			$theme.notification.notificationBodyPaddingRight,
@@ -56,7 +56,7 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		...notificationColor(kind, $theme),
 		['@media screen and (min-width: 1921px)']: {
 			// TODO: not working $theme.mediaQuery.large
-			maxWidth: '400px',
+			maxWidth: '40rem',
 		},
 	};
 };
@@ -78,8 +78,8 @@ export const notificationExternalLinkStyle = {
 export const notificationCloseStyle = {
 	color: 'var(--epods--color-grey-950)',
 	fill: 'var(--epods--color-grey-950)',
-	width: '24px',
-	height: '24px',
+	width: '2.4rem',
+	height: '2.4rem',
 	alignSelf: 'flex-start',
 	marginLeft: 'var(--epods--notification-close-margin-left)',
 	cursor: 'pointer',

@@ -14,7 +14,7 @@
 			align-items: center;
 			justify-content: center;
 			background: var(--epods--color-grey-0);
-			border: 1.6px dashed rgba(28, 55, 89, 0.16); //rgb(218, 223, 228)
+			border: 1.6rem dashed rgba(28, 55, 89, 0.16); //rgb(218, 223, 228)
 			color: var(--epods--color-grey-600);
 			border-radius: var(--epods--border-radius);
 			padding: var(--epods--space-inset-base-l) var(--epods--space-inset-base-l);
@@ -37,20 +37,20 @@
 				margin-bottom: var(--epods--space-inset-base-m);
 
 				.p-message-wrapper {
-					padding: 11px 10px;
+					padding: 1.1rem 1rem;
 					display: flex;
 					align-items: center;
-					height: 46px;
-					border: 2px solid var(--epods--color-deeporange-700);
-					border-radius: 4px;
+					height: 4.6rem;
+					border: 0.2rem solid var(--epods--color-deeporange-700);
+					border-radius: 0.4rem;
 
 					.pi {
 						&.pi-times-circle:before {
 							font-family: 'Material Icons';
 							content: 'error';
 							display: block;
-							font-size: 24px;
-							line-height: 20px;
+							font-size: 2.4rem;
+							line-height: 2rem;
 						}
 					}
 				}
@@ -77,7 +77,7 @@
 					margin-left: auto;
 					line-height: var(--epods--line-height-p);
 					padding: 0;
-					margin-top: 4px;
+					margin-top: 0.4rem;
 				}
 
 				.p-message-close:hover {
@@ -93,14 +93,14 @@
 				.pi.pi-times:before {
 					font-family: 'Material Icons';
 					content: 'clear';
-					font-size: 24px;
+					font-size: 2.4rem;
 					font-weight: 400;
-					line-height: 20px;
+					line-height: 2rem;
 				}
 
 				.p-message-icon {
-					font-size: 24px;
-					margin-right: 8px;
+					font-size: 2.4rem;
+					margin-right: 0.8rem;
 					line-height: var(--epods--line-height-pre);
 				}
 
@@ -122,7 +122,7 @@
 		.p-message-error {
 			background: var(--epods--color-deeporange-50);
 			border: 0;
-			box-shadow: 0 0 0 1px rgba(63, 63, 68, 0.07), 0 1px 3px rgba(63, 63, 68, 0.12);
+			box-shadow: 0 0 0 0.1rem rgba(63, 63, 68, 0.07), 0 0.1rem 0.3rem rgba(63, 63, 68, 0.12);
 			color: var(--epods--color-grey-950);
 
 			.p-message-close {
@@ -130,14 +130,14 @@
 			}
 
 			.p-message-icon {
-				color: var(--epods--color-icon-error);
+				color: var(--epods--color-signal-error-icon);
 			}
 		}
 
 		.p-fileupload-content > .p-m-0 {
 			span {
-				padding-left: 7px;
-				line-height: 28px;
+				padding-left: 0.7rem;
+				line-height: 2.8rem;
 				font-weight: 400;
 				font-size: var(--epods--font-size-p);
 			}
@@ -193,15 +193,15 @@
 		}
 
 		.p-fileupload-row:first-child {
-			margin-top: 4px;
+			margin-top: 0.4rem;
 		}
 
 		.p-fileupload-row:last-child {
-			padding-bottom: 4px;
+			padding-bottom: 0.4rem;
 		}
 
 		.p-fileupload-row:not(:last-child) {
-			padding-bottom: 14px;
+			padding-bottom: 1.4rem;
 		}
 
 		.p-fileupload-buttonbar {
@@ -216,19 +216,19 @@
 			}
 
 			button.p-button:last-child {
-				margin-right: 12px;
+				margin-right: 1.2rem;
 				order: 2;
 			}
 
 			button.p-button:last-child:not(.p-disabled) {
-				transition-duration: 0 !important;
+				transition-duration: 0s !important;
 				background: var(--epods--color-grey-300); // EPO Button
 				color: var(--epods--color-grey-700);
 				border-color: var(--epods--color-grey-300); // EPO Button
 			}
 
 			button.p-button:last-child:not(.p-disabled):focus {
-				box-shadow: 0 0 0 2px var(--epods--color-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 			}
 
 			button.p-button:last-child:not(.p-disabled):active {
@@ -244,14 +244,14 @@
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled) {
-				transition-duration: 0 !important;
+				transition-duration: 0s !important;
 				background: var(--epods--color-blue-a-700); // EPO primary
 				color: var(--epods--color-grey-0);
 				border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):focus {
-				box-shadow: 0 0 0 2px var(--epods--color-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):hover {
@@ -284,7 +284,7 @@
 				&.pi-upload,
 				&.pi-times {
 					margin-right: var(--epods--textIcon-space-button);
-					width: 18px;
+					width: 1.8rem;
 				}
 			}
 
@@ -294,12 +294,12 @@
 					margin-right: auto;
 
 					&:focus {
-						box-shadow: 0 0 0 2px var(--epods--color-focus);
+						box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 					}
 				}
 
 				&:focus {
-					box-shadow: 0 0 0 2px var(--epods--color-focus);
+					box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 				}
 			}
 
@@ -355,7 +355,7 @@
 		border-radius: var(--epods--border-radius);
 		align-items: center;
 		display: flex;
-		transition-duration: 0 !important;
+		transition-duration: 0s !important;
 		.p-button-label {
 			font-weight: 100;
 			font-size: var(--epods--font-size-p);
@@ -384,10 +384,10 @@
 	/* THEME */
 	.p-fileupload {
 		&.p-progressbar {
-			height: 5px;
+			height: 0.5rem;
 			background-color: rgb(218, 223, 228);
-			margin-top: -2px;
-			border-radius: 2px;
+			margin-top: -0.2rem;
+			border-radius: 0.2rem;
 		}
 
 		& .p-fileupload-row > div button.p-button-icon-only {
@@ -399,7 +399,7 @@
 			width: var(--epods--line-height-p);
 
 			&:focus {
-				box-shadow: 0 0 0 2px var(--epods--color-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 			}
 
 			& span.pi:before {

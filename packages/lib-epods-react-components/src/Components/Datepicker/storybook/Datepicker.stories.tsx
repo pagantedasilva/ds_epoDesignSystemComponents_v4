@@ -4,6 +4,10 @@ import { FormControl } from '../../Form-control';
 import { DocDatepicker as Datepicker, IPropTypes } from './DatepickerDoc';
 import nl from 'date-fns/locale/nl';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
+import { Datepicker as _Datepicker } from '../';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Form/Datepicker',
@@ -74,7 +78,7 @@ export const Info = (args: IPropTypes) => {
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl
 				label={
 					<>
@@ -212,5 +216,85 @@ export const Range = (args: IPropTypes) => {
 		<FormControl label={'label'} caption={() => 'caption'}>
 			<Datepicker range monthsShown={2} onChange={myOnChange} value={value} />
 		</FormControl>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [dvalue, setDValue] = React.useState([new Date()]);
+
+	const myOnChange = ({ date }: any) => {
+		setDValue(Array.isArray(date) ? date : [date]);
+	};
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<_Datepicker
+					ref={myRef}
+					overrides={{
+						Input: {
+							props: {
+								overrides: {
+									Root: {
+										style: {
+											height: '64px',
+										},
+									},
+								},
+							},
+						},
+					}}
+					onChange={myOnChange}
+					value={dvalue}
+				/>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Input: {
+								props: {
+									overrides: {
+										Root: {
+											style: {
+												height: '64px',
+											},
+										},
+									},
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

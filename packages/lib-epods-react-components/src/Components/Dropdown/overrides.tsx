@@ -79,6 +79,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				...getFormCustomProps(props),
 				...props.InputProps,
 				...HTMLAttrs.ariaProps,
+				autoComplete: 'off',
 				readOnly: props.multi && props.searchable ? true : undefined,
 				tabIndex: props.tabIndex || 0,
 			},
@@ -104,11 +105,11 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		/* CHEVRON */
 		SelectArrow: {
 			component: () => (
-				<span className={css({ display: 'block', height: '20px', lineHeight: 'var(--epods--font-size-p)' })}>
+				<span className={css({ display: 'block', height: '2rem', lineHeight: 'var(--epods--font-size-p)' })}>
 					<MIcon
 						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
 						color={props.disabled ? '#9E9E9E' : '#0B0C0C'}
-						size="22px"
+						size="2.2rem"
 					/>{' '}
 					{/* grey 950 */}
 				</span>
@@ -133,7 +134,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		},
 		/* ICON AND SEARCH ICON */
 		SearchIcon: {
-			component: () => <MIcon icon={icon} size="18px" color={'#0B0C0C'} />,
+			component: () => <MIcon icon={icon} size="1.8rem" color={'#0B0C0C'} />,
 		},
 		/* DROPDOWN */
 

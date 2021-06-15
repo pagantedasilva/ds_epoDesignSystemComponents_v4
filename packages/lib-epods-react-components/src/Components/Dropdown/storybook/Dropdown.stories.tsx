@@ -1,11 +1,14 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
 import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown as DropdownWC } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Value } from '../types';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
 
 export default {
 	title: 'Form/Dropdown',
@@ -93,7 +96,7 @@ export const Info = (args: IPropTypes) => {
 			}
 		>
 			<Dropdown
-				className={css({ maxWidth: '400px' })}
+				className={css({ maxWidth: '40rem' })}
 				id="epo-dropdown-97586"
 				value={value}
 				onChange={params => setValue(params.value)}
@@ -113,7 +116,7 @@ const options = [
 export const PresetSelect = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl label="Dropdown select">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -138,7 +141,7 @@ export const PresetCombo = (args: IPropTypes) => {
 	const ref = React.useRef(null);
 
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl label="Dropdown combo">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -163,7 +166,7 @@ export const PresetCombo = (args: IPropTypes) => {
 export const PresetMulti = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl label="Dropdown multi-select">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -186,7 +189,7 @@ export const PresetMulti = (args: IPropTypes) => {
 export const PresetMultiTags = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -210,7 +213,7 @@ export const PresetMultiTags = (args: IPropTypes) => {
 export const MultiSearch = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -238,18 +241,18 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
 		default: (
-			<span style={{ paddingRight: '8px' }}>
+			<span style={{ paddingRight: '0.8rem' }}>
 				<MIcon icon="check" color="transparent" />
 			</span>
 		),
 		selected: (
-			<span style={{ paddingRight: '8px' }}>
+			<span style={{ paddingRight: '0.8remremrem' }}>
 				<MIcon icon="check" color="var(--epods--color-primary)" />
 			</span>
 		),
 	};
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -284,17 +287,17 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 
 	const beforeOptions = (color: string) => {
 		return {
-			marginRight: '8px',
-			height: '16px',
-			width: '16px',
-			borderRadius: '4px',
+			marginRight: '0.8remremrem',
+			height: '1.6rem',
+			width: '1.6rem',
+			borderRadius: '0.4rem',
 			display: 'inline-block',
 			backgroundColor: color,
-			border: '1px solid #999',
+			border: '0.1rem solid #999',
 		};
 	};
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -335,18 +338,18 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
-			marginRight: '8px',
-			height: '16px',
-			width: '16px',
-			borderRadius: '4px',
+			marginRight: '0.8remremrem',
+			height: '1.6rem',
+			width: '1.6rem',
+			borderRadius: '0.4rem',
 			display: 'inline-block',
 			backgroundColor: color,
-			border: '1px solid #999',
+			border: '0.1rem solid #999',
 		};
 	};
 
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -429,13 +432,13 @@ export const CustomValueLabel = (args: IPropTypes) => {
 	const customValueLabel = ({ option }: any) => {
 		const styles = (color: string) => {
 			return {
-				marginRight: '8px',
-				height: '16px',
-				width: '16px',
-				borderRadius: '4px',
+				marginRight: '0.8remremrem',
+				height: '1.6rem',
+				width: '1.6rem',
+				borderRadius: '0.4rem',
 				display: 'inline-block',
 				backgroundColor: color,
-				border: '1px solid #999',
+				border: '0.1rem solid #999',
 			};
 		};
 		return (
@@ -448,7 +451,7 @@ export const CustomValueLabel = (args: IPropTypes) => {
 	};
 
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -479,7 +482,7 @@ export const CustomValueLabel = (args: IPropTypes) => {
 };
 export const Variants = (args: IPropTypes) => {
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<Dropdown
 				options={[
 					{ label: 'AntiqueWhite', id: '#FAEBD7' },
@@ -531,7 +534,7 @@ export const Variants = (args: IPropTypes) => {
 };
 export const Sizes = (args: IPropTypes) => {
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<Dropdown
 				size={'compact'}
 				options={[
@@ -576,6 +579,97 @@ export const Sizes = (args: IPropTypes) => {
 				searchable={false}
 				clearable={false}
 			/>
+		</div>
+	);
+};
+
+export const DropdownInWebComponent = (args: IPropTypes) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css, theme] = useStyletron();
+	const ref = React.useRef();
+
+	return (
+		<div style={{ width: '400px' }}>
+			<DropdownWC
+				ref={ref}
+				className={css({ maxWidth: '400px' })}
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+			></DropdownWC>
+		</div>
+	);
+};
+
+export const RefOverrides = () => {
+	const [isOpen, setIsOpen] = useState(false);
+	const myRef = React.createRef();
+	const [dvalue, setDValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<any>('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<DropdownWC
+					ref={myRef}
+					overrides={{
+						ControlContainer: {
+							style: {
+								backgroundColor: 'var(--epods--color-primary)',
+								color: 'white',
+							},
+						},
+					}}
+					className={css({ maxWidth: '400px' })}
+					id="epo-dropdown-97586"
+					value={dvalue}
+					onChange={params => setDValue(params.value)}
+					options={options}
+				></DropdownWC>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setIsOpen(true);
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							ControlContainer: {
+								style: {
+									backgroundColor: 'var(--epods--color-primary)',
+									color: 'white',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
 		</div>
 	);
 };

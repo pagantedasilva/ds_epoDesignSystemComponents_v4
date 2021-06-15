@@ -5,10 +5,13 @@ import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
+import { Card as _Card } from '../';
 import { CardFooter } from '../view';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
 import { MIcon } from '../../Icon';
+import { useStyletron } from '../../../Themes';
+import { Textarea } from '../../Textarea';
 
 export default {
 	title: 'Information/Card',
@@ -43,11 +46,11 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={header} {...args} icon="home" headerEllipsis>
@@ -83,11 +86,11 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={CustomCardTitle}>
@@ -123,11 +126,11 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card
@@ -136,12 +139,12 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 				icon={
 					<div
 						style={{
-							width: '24px',
-							height: '24px',
+							width: '2.4rem',
+							height: '2.4rem',
 							background: '#999',
-							border: '1px solid #222',
+							border: '0.1rem solid #222',
 							borderRadius: '50%',
-							marginRight: '16px',
+							marginRight: '1.6rem',
 						}}
 					></div>
 				}
@@ -177,11 +180,11 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={header} expanded>
@@ -209,8 +212,8 @@ const CustomHeader = (
 	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
 		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size={48} />
 		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
-			<h2 style={{ fontWeight: 600, fontSize: '24px', lineHeight: '30px' }}>Training & Development</h2>
-			<p style={{ margin: 0, fontWeight: 600, fontSize: '14px', lineHeight: '18px' }}>
+			<h2 style={{ fontWeight: 600, fontSize: '2.4rem', lineHeight: '3rem' }}>Training & Development</h2>
+			<p style={{ margin: 0, fontWeight: 600, fontSize: '1.4rem', lineHeight: '1.8rem' }}>
 				Upskill yourself with our e-learnings
 			</p>
 		</div>
@@ -227,11 +230,11 @@ export const CustomBackground = ({ ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={CustomHeader} expanded headerBackground="var(--epods--color-bluegrey-50)">
@@ -262,11 +265,11 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 	return (
 		<div
 			style={{
-				height: '300px',
-				width: '600px',
+				height: '30rem',
+				width: '60rem',
 				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
 			}}
 		>
 			<Card header={header} expanded hideSeparator>
@@ -285,6 +288,81 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 					</div>
 				))}
 			</Card>
+		</div>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					height: '30rem',
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<_Card
+					expanded
+					header={'Header'}
+					ref={myRef}
+					overrides={{
+						Root: {
+							style: {
+								borderWidth: 0,
+							},
+						},
+					}}
+				>
+					<div style={{ display: 'flex', justifyContent: 'space-between' }}>
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
+						</p>
+						<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					</div>
+				</_Card>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue(
+							'Check console log \n -------------------------\n\n (ref attached through overrides) \n ------------------------------------------\n\n' +
+								JSON.stringify(myRef, f, 4),
+						);
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Body: {
+								style: {
+									borderWidth: 0,
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
 		</div>
 	);
 };

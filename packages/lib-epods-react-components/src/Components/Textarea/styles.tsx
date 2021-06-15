@@ -6,7 +6,7 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
-		...marginSize('2px', '2px', '2px', '2px'),
+		...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
 		':hover': {
 			...borderColor($theme.colors.grey700),
 		},
@@ -58,8 +58,8 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
-			minHeight: '100px',
-			minWidth: '300px',
+			minHeight: '10rem',
+			minWidth: '30rem',
 			width: '100vw', // fill all available space up to parent max-width
 			resize: 'both',
 		};

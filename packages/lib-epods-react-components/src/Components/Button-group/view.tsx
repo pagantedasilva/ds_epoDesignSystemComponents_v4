@@ -1,19 +1,31 @@
 import React from 'react';
 import { ButtonGroup } from 'baseui/button-group';
 import { IDummyProps } from './types';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { lastButtonStyles, firstButtonStyles, buttonBaseStyles } from './styles';
+import { mergeOverrides } from 'baseui';
 
 export const View = (props: IDummyProps) => {
-	const { children, ...rest } = props;
+	const { children, overrides, ...rest } = props;
 	const dataEpoAttr = 'buttongroup';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
 
 	return (
-		<ButtonGroup {...rest} overrides={overrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)}>
+		<ButtonGroup
+			{...rest}
+			//ref={ref} //TODO: check with future versions
+			overrides={
+				overrides
+					? mergeOverrides(
+							customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr),
+							overrides as any,
+					  )
+					: customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)
+			}
+		>
 			{React.Children.map(children, (item, index) => {
 				if (!props.shape || props.shape === 'default') {
 					if (index === 0) {

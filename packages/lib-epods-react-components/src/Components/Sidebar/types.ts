@@ -26,6 +26,7 @@ interface ISharedOwnProps {
 	bottomGroup?: React.ReactElement<SidebarGroupProps>;
 	defaultIsCollapsed?: boolean;
 	widthExpanded?: string;
+	collapseButtonPlacement?: 'top' | 'bottom';
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

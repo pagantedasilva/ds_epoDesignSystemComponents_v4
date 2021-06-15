@@ -28,6 +28,13 @@ export const overrides = (props: IDummyProps) => {
 			props: {
 				$as: 'span',
 			},
+			style: ({ $theme }: any) => {
+				return {
+					lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+					fontFamily: 'var(--epods--font-secondary)',
+					fontSize: $theme.radio.labelSize,
+				};
+			},
 		},
 		ToggleInner: {
 			props: {

@@ -77,9 +77,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		ClearIcon: {
 			style: () => {
 				return {
-					position: 'relative',
+					position: 'relative' as any,
 					zIndex: 2,
-					paddingRight: '18px', // Trick to hide the original icon
+					paddingRight: '1.8rem', // Trick to hide the original icon
 					':focus': focusRing,
 				};
 			},
@@ -94,15 +94,15 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		ClearIconContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
 					':before': {
 						content: "'close' !important",
 						fontFamily: 'Material Icons',
 						display: 'block',
-						position: 'absolute',
+						position: 'absolute' as any,
 						zIndex: 1,
 						color: '#5E7C8F',
-						fontSize: '18px',
+						fontSize: '1.8rem',
 					},
 				};
 			},
