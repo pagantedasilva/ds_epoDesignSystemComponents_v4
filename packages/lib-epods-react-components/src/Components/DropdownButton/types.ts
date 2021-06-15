@@ -1,5 +1,4 @@
 import { MenuProps } from 'baseui/menu';
-import { StandardEngine } from 'styletron-react';
 import { ReactNode } from "react";
 
 export type TItem = {
@@ -39,7 +38,6 @@ type ISharedProps = ISharedOwnProps & ISharedExternalProps;
  * Smart Component types
  *
  */
-
 // Props to pass and be only used by smart component
 export interface ISmartOwnProps {}
 
@@ -60,7 +58,6 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
  */
 // Props needed only by the dummy component
 export interface IDummyOwnProps {
-	engine?: StandardEngine;
 	theme?: string;
 }
 

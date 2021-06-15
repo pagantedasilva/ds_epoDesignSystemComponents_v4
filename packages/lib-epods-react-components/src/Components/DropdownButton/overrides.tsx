@@ -29,14 +29,12 @@ export const RenderBasicItemsList = (item: TItem) => {
 }
 
 export const RenderCheckboxItemsList = (item: TItem) => {
-  return <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+  return <div style={{ display: 'flex' }}>
     <Checkbox
       aria-label="Dropdown checkbox label"
       name="test-name"
       checked={item.checked}
-    >
-      {item.label}
-    </Checkbox>
+    />{item.label}
   </div>
 }
 
@@ -68,7 +66,7 @@ const RenderChildComponents = ({items: itemsParameter}:{items: any}) =>
     }}
   />
 
-  export const overrides = (props: IDummyProps, ref: any) => {
+  export const overrides = (props: IDummyProps) => {
   const {
     styleListContainer = {},
   } = props;
@@ -80,7 +78,6 @@ const RenderChildComponents = ({items: itemsParameter}:{items: any}) =>
       },
       props: {
         'data-epo': 'epo-list',
-        // ref,
       }
     },
     Option: {

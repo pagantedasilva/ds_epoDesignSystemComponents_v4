@@ -5,13 +5,20 @@ import { useStyletron } from "../../../Themes";
 import { TItem } from "../../List/types";
 
 export default {
-	title: 'Information/DropdownButton',
+	title: 'Basics/DropdownButton',
 	component: DropdownButton,
-	argTypes: {},
+	argTypes: {
+		theme: { table: { category: 'Theming and layout' } },
+		styleListContainer: { table: { category: 'Theming and layout' } },
+		items: { table: { category: 'Content' } },
+		multiselect: { table: { category: 'Content' } },
+		disabled: { table: { category: 'Content' } },
+		onItemSelect: { table: { category: 'Events' }, action: 'onItemSelect'},
+	},
 	parameters: {
 		docs: {
 			source: {
-				// type: 'code' // It shows all code of story not only the button definition
+				type: 'code' // It shows all code of story not only the button definition
 			},
 			description: {
 				component: '',
@@ -61,7 +68,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 		{ id: 3, label: 'Item Three', checked: false },
 		{ id: 4, label: 'Item Four', checked: true },
 	];
-	const [items, setItems] = React.useState<TItem>(initialState);
+	const [items, setItems] = React.useState(initialState);
 
 	const sampleReactNode = {
 		color: 'var(--epods--color-grey-0)',
@@ -81,11 +88,8 @@ export const TertiaryThemeWithCheckboxes = () => {
 			}}
 			onItemSelect={(data: any) => {
 				const { item } = data;
-				console.log('selected', data);
 
 				const newArrayState = items.map((localItem) => {
-					// console.log('local', localItem, item);
-
 					if (localItem.id !== item.id) {
 						return localItem;
 					}
@@ -95,8 +99,6 @@ export const TertiaryThemeWithCheckboxes = () => {
 						checked: !item.checked
 					}
 				});
-
-				console.log('newArrayState', newArrayState);
 
 				setItems(newArrayState);
 			}}
@@ -151,41 +153,5 @@ export const DisabledVariant = () => {
 		>
 			<div className={css(sampleReactNode)}>2</div>
 		</DropdownButton>
-	);
-};
-
-export const DropdownButtonWithCheckboxes = () => {
-	const initialState = [
-		{ id: 1, label: 'Item One', checked: true },
-		{ id: 2, label: 'Item Two', checked: true },
-		{ id: 3, label: 'Item Three', checked: false },
-		{ id: 4, label: 'Item Four', checked: true },
-	];
-
-	const [items, setItems] = React.useState<TItem>(initialState);
-
-	return (
-		<DropdownButton
-			styleListContainer={{
-				width: '300px'
-			}}
-			onItemSelect={(data: any) => {
-				const { item } = data;
-
-				const newArrayState = items.map((localItem) => {
-					if (localItem.id !== item.id) {
-						return localItem;
-					}
-
-					return {
-						...localItem,
-						checked: !item.checked
-					}
-				});
-
-				setItems(newArrayState);
-			}}
-			items={items}
-		/>
 	);
 };
