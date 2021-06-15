@@ -4,28 +4,45 @@ import { IDummyProps } from './types';
 import { Link } from '../Link';
 import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { Button } from '../Button';
 import { styled, useStyletron } from '../../Themes';
+import { mergeOverrides } from 'baseui';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-export const View = (props: EpoType) => {
+export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [css, theme] = useStyletron();
+	const { overrides, ...rest } = props;
 
-	const contentLength =
-		props.text.length +
-		(props.externalLink ? props.externalLink.text.length : 0) +
-		(props.link ? props.link?.text?.length : 0);
-	const limit =
-		200 - (props.externalLink ? props.externalLink.text.length : 0) - (props.link ? props.link?.text?.length : 0);
 	let textToShow = props.text;
-	if (contentLength > 200) {
-		textToShow = props.text.substring(0, limit) + '';
+	if (typeof props.text == 'string') {
+		const contentLength =
+			props.text.length +
+			(props.externalLink ? props.externalLink.text.length : 0) +
+			(props.link ? props.link?.text?.length : 0);
+		const limit =
+			200 -
+			(props.externalLink ? props.externalLink.text.length : 0) -
+			(props.link ? props.link?.text?.length : 0);
+
+		if (contentLength > 200) {
+			textToShow = props.text.substring(0, limit) + '';
+		}
 	}
 
 	return (
-		<ToastBW {...props} kind={undefined} overrides={overrides(props) as any}>
+		<ToastBW
+			ref={ref}
+			{...rest}
+			kind={undefined}
+			overrides={overrides ? mergeOverrides(customOverrides(rest), overrides as any) : customOverrides(rest)}
+		>
+			{props.title && (
+				<div>
+					<h4>{props.title}</h4>
+				</div>
+			)}
 			<span style={notificationTextStyle}>{textToShow}</span>
 			{props.children}
 			{props.externalLink || props.link ? (
@@ -56,7 +73,7 @@ export const View = (props: EpoType) => {
 			) : null}
 		</ToastBW>
 	);
-};
+});
 
 export const NotificationFooter = styled('div', ({ $theme }: any) => {
 	return {

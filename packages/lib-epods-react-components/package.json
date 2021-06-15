@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "2.0.9",
+	"version": "2.0.10",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -11,6 +11,7 @@
 	},
 	"types": "lib/index.d.ts",
 	"dependencies": {
+		"@react-aria/focus": "^3.3.0",
 		"@rollup/plugin-json": "^4.1.0",
 		"@types/baseui": "^8.0.0",
 		"baseui": "9.95.1",
@@ -23,13 +24,13 @@
 		"react-transition-group": "4.4.1"
 	},
 	"peerDependencies": {
-		"styletron-engine-atomic": "1.4.3",
-		"styletron-react": "5.2.6",
 		"classnames": "2.2.6",
 		"primeicons": "4.0.0",
-		"primereact": "5.0.1",
+		"primereact": "6.3.0",
 		"react-contextmenu": "2.11.0",
-		"react-transition-group": "4.4.1"
+		"react-transition-group": "4.4.1",
+		"styletron-engine-atomic": "1.4.3",
+		"styletron-react": "5.2.6"
 	},
 	"scripts": {
 		"build-prod": "rollup -c ",
@@ -64,15 +65,15 @@
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@sambego/storybook-state": "2.0.1",
-		"@storybook/addon-a11y": "6.0.28",
-		"@storybook/addon-docs": "6.0.28",
-		"@storybook/addon-essentials": "6.0.28",
-		"@storybook/addon-links": "6.0.28",
+		"@storybook/addon-a11y": "^6.2.0",
+		"@storybook/addon-docs": "^6.2.0",
+		"@storybook/addon-essentials": "^6.2.0",
+		"@storybook/addon-links": "^6.2.0",
 		"@storybook/addon-storyshots": "6.2.7",
-		"@storybook/addon-viewport": "6.0.28",
-		"@storybook/addons": "6.0.28",
-		"@storybook/react": "6.0.28",
-		"@storybook/theming": "6.0.28",
+		"@storybook/addon-viewport": "^6.2.0",
+		"@storybook/addons": "^6.2.0",
+		"@storybook/react": "^6.2.0",
+		"@storybook/theming": "^6.2.0",
 		"@testing-library/jest-dom": "4.2.4",
 		"@testing-library/react": "9.4.0",
 		"@testing-library/user-event": "7.2.1",
@@ -112,10 +113,10 @@
 		"rollup-plugin-scss": "1.0.2",
 		"rollup-plugin-typescript-paths": "1.2.0",
 		"rollup-plugin-typescript2": "0.27.0",
+		"styletron-engine-atomic": "1.4.3",
+		"styletron-react": "5.2.6",
 		"true-case-path": "*",
 		"ts-jest": "*",
-		"typescript": "3.7.5",
-		"styletron-engine-atomic": "1.4.3",
-		"styletron-react": "5.2.6"
+		"typescript": "3.7.5"
 	}
 }

@@ -1,23 +1,31 @@
 import React, { useEffect } from 'react';
 import { Tabs } from 'baseui/tabs-motion';
-import { BaseProvider, useStyletron } from 'baseui';
+import { BaseProvider, mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { Theme } from '../../Themes/index';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Tab } from '../Tab-motion';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { Icon, MIcon } from '../Icon';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
-export const View = (props: EpoType) => {
+export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const colorIconDefault = 'var(--epods--color-brand-blue)';
 	const colorIconActive = 'var(--epods--color-bluegrey-700)';
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
 	const [colorIconLeft, setColorIconLeft] = React.useState<React.Key>(colorIconDefault);
 	const [colorIconRight, setColorIconRight] = React.useState<React.Key>(colorIconDefault);
-	const { orientation = 'horizontal', fill = 'default', initTab, reverse, activateOnFocus = false, ...rest } = props;
+	const {
+		orientation = 'horizontal',
+		fill = 'default',
+		initTab,
+		reverse,
+		activateOnFocus = false,
+		overrides,
+		...rest
+	} = props;
 	const IconRight = IconContainerF(props, 'right');
 	const IconLeft = IconContainerF(props, 'left');
 	const [css] = useStyletron();
@@ -49,7 +57,7 @@ export const View = (props: EpoType) => {
 	};
 
 	return (
-		<div className={`${css(tabWrapperStyles(props))} ${props.className}`}>
+		<div className={`${css(tabWrapperStyles(props))} ${props.className}`} ref={ref}>
 			{orientation === 'vertical'
 				? null
 				: props.arrows && (
@@ -64,18 +72,23 @@ export const View = (props: EpoType) => {
 									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
 								}}
 							>
-								<MIcon size="2.4rem" color={colorIconLeft} icon="chevron_left" />
+								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="chevron_left" />
 							</button>
 						</IconLeft>
 				  )}
 			<Tabs
+				// ref={ref}  // TODO : not accepted review on the next version
 				activeKey={activeKey}
 				onChange={({ activeKey }) => setActiveKey(activeKey)}
 				orientation={orientation}
 				fill={fill}
 				activateOnFocus={activateOnFocus}
 				{...rest}
-				overrides={overrides(props, orientation)}
+				overrides={
+					overrides
+						? mergeOverrides(customOverrides(props, orientation), overrides as any)
+						: customOverrides(props, orientation)
+				}
 			>
 				{props.items &&
 					props.items.map((item: any, index: number) => {
@@ -103,14 +116,10 @@ export const View = (props: EpoType) => {
 									setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 								}}
 							>
-								<MIcon
-									size={'var(--epods--icon-size-medium)'}
-									color={colorIconRight}
-									icon="chevron_right"
-								/>
+								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="chevron_right" />
 							</button>
 						</IconRight>
 				  )}
 		</div>
 	);
-};
+});

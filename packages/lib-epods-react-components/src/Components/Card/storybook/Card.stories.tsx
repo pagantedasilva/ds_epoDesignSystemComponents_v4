@@ -5,10 +5,13 @@ import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
+import { Card as _Card } from '../';
 import { CardFooter } from '../view';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
 import { MIcon } from '../../Icon';
+import { useStyletron } from '../../../Themes';
+import { Textarea } from '../../Textarea';
 
 export default {
 	title: 'Information/Card',
@@ -96,7 +99,7 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="25rem" className="ml-s" src="https://picsum.photos/130" />
+					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
 				</div>
 				<CardFooter>
 					<Button theme="secondary">
@@ -285,6 +288,81 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 					</div>
 				))}
 			</Card>
+		</div>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					height: '30rem',
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<_Card
+					expanded
+					header={'Header'}
+					ref={myRef}
+					overrides={{
+						Root: {
+							style: {
+								borderWidth: 0,
+							},
+						},
+					}}
+				>
+					<div style={{ display: 'flex', justifyContent: 'space-between' }}>
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
+						</p>
+						<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					</div>
+				</_Card>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue(
+							'Check console log \n -------------------------\n\n (ref attached through overrides) \n ------------------------------------------\n\n' +
+								JSON.stringify(myRef, f, 4),
+						);
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Body: {
+								style: {
+									borderWidth: 0,
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
 		</div>
 	);
 };

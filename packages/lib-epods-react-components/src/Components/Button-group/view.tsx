@@ -8,7 +8,7 @@ import { lastButtonStyles, firstButtonStyles, buttonBaseStyles } from './styles'
 import { mergeOverrides } from 'baseui';
 
 export const View = (props: IDummyProps) => {
-	const { children, overrides, viewref, ...rest } = props;
+	const { children, overrides, ...rest } = props;
 	const dataEpoAttr = 'buttongroup';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
@@ -16,6 +16,7 @@ export const View = (props: IDummyProps) => {
 	return (
 		<ButtonGroup
 			{...rest}
+			//ref={ref} //TODO: check with future versions
 			overrides={
 				overrides
 					? mergeOverrides(

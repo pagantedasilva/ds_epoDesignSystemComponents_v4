@@ -8,6 +8,7 @@ export const focusRing: StyleObject = {
 	// https://sarahmhigley.com/writing/whcm-quick-tips/
 	outline: '0.2rem solid transparent !important',
 	outlineOffset: 0,
+	zIndex: 1,
 };
 
 export const focusRingOutline: StyleObject = {

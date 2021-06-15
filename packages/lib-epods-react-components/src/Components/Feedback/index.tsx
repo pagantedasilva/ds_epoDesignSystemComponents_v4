@@ -5,7 +5,6 @@ import { View } from './view';
 export type FeedbackProps = ISmartProps;
 export type KIND = IKind;
 
-export const Feedback = (props: ISmartProps) => {
-	return <View {...props} />;
-};
-
+export const Feedback = React.forwardRef((props: ISmartProps, ref: any) => {
+	return <View {...props} ref={ref} />;
+});

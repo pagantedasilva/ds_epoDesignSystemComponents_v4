@@ -8,7 +8,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { children, label, overrides: passedOverrides, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	let finalLabel = label;
@@ -41,6 +41,7 @@ export const View = (props: IDummyProps) => {
 			}}
 		>
 			<FormControl
+				ref={ref}
 				{...rest}
 				label={finalLabel || <>&nbsp;</>}
 				// @ts-ignore
@@ -50,4 +51,4 @@ export const View = (props: IDummyProps) => {
 			</FormControl>
 		</div>
 	);
-};
+});

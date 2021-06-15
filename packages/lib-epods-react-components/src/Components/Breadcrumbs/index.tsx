@@ -44,7 +44,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 	}, [props.collapse, items]);
 
 	return (
-		<View {...rest} rootref={ref}>
+		<View {...rest} ref={ref}>
 			{props.children}
 			{newItems &&
 				newItems.map((item: any, index: number) => {

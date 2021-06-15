@@ -8,6 +8,10 @@ import { StatefulMenu } from 'baseui/menu';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { MIcon } from '../../Icon';
 import { IDummyProps } from '../types';
+import { ButtonGroup as _ButtonGroup } from '../';
+import { useFocusManager } from '@react-aria/focus';
+import { Textarea } from '../../Textarea';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -60,6 +64,23 @@ export const Base = (args: IPropTypes) => {
 	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
+
+	function ToolbarButton(props) {
+		let focusManager = useFocusManager();
+		let onKeyDown = e => {
+			switch (e.key) {
+				case 'ArrowRight':
+					focusManager.focusNext({ wrap: true });
+					break;
+				case 'ArrowLeft':
+					focusManager.focusPrevious({ wrap: true });
+					break;
+			}
+		};
+
+		return <Button onKeyDown={onKeyDown} {...props} />;
+	}
+
 	return (
 		<ButtonGroup
 			id="id-group"
@@ -69,14 +90,14 @@ export const Base = (args: IPropTypes) => {
 			onClick={onClickHandle}
 			selected={selected}
 		>
-			<Button shape="first">Primary</Button>
-			<Button iconBefore="edit">Primary</Button>
-			<Button iconAfter="edit">Primary</Button>
-			<Button iconBefore="edit"></Button>
-			<Button>Primary</Button>
-			<Button>Primary</Button>
-			<Button disabled>Primary</Button>
-			<Button shape="last">Primary</Button>
+			<ToolbarButton shape="first">Primary</ToolbarButton>
+			<ToolbarButton iconBefore="edit">Primary</ToolbarButton>
+			<ToolbarButton iconAfter="edit">Primary</ToolbarButton>
+			<ToolbarButton iconBefore="edit"></ToolbarButton>
+			<ToolbarButton>Primary</ToolbarButton>
+			<ToolbarButton>Primary</ToolbarButton>
+			<ToolbarButton disabled>Primary</ToolbarButton>
+			<ToolbarButton shape="last">Primary</ToolbarButton>
 		</ButtonGroup>
 	);
 };
@@ -370,5 +391,58 @@ export const Playground = (args: IPropTypes) => {
 				</span>
 			</StatefulTooltip>
 		</ButtonGroup>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<>
+				<_ButtonGroup
+					ref={myRef}
+					overrides={{
+						Root: {
+							style: {
+								columnGap: '1rem',
+							},
+						},
+					}}
+				>
+					<Button>Option 1</Button>
+					<Button>Option 2</Button>
+				</_ButtonGroup>
+			</>
+			<div className="m-xl p-l border rounded">
+				<Button className="mb-l" disabled>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '300px' })}
+					value={JSON.stringify(
+						{
+							Root: {
+								style: {
+									columnGap: '1rem',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

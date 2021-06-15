@@ -5,10 +5,10 @@ import { Badge } from '../index';
 import { Themes } from '../storybook/Badge.stories';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
-
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 afterEach(cleanup);
+
 expect.extend(toHaveNoViolations);
 
 describe('Badge Component Tests', () => {

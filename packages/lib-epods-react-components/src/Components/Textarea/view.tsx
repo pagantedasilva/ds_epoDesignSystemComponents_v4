@@ -5,21 +5,20 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		clearable = false,
 		required = false,
 		error = false,
 		positive = false,
 		disabled = false,
-		rootref,
 		overrides,
 		...rest
 	} = props;
 
 	return (
 		<Textarea
-			ref={rootref}
+			ref={ref}
 			clearable={clearable}
 			required={required}
 			error={error}
@@ -32,4 +31,4 @@ export const View = (props: IDummyProps) => {
 			}
 		/>
 	);
-};
+});

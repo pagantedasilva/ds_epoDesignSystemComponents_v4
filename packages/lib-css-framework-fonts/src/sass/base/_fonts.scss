@@ -1,6 +1,14 @@
 // -----------------------------------------------------------------------------
 // This file contains all @font-face declarations, if any.
 // -----------------------------------------------------------------------------
+html {
+	font-size: 62.5%;
+	body {
+		margin: 0 auto;
+		font-size: var(--epods--font-size-p);
+		font-family: 'opensans-regular', Arial, Helvetica, sans-serif;
+	}
+}
 
 @font-face {
 	font-family: 'Material Icons';

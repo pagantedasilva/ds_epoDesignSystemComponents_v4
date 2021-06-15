@@ -14,7 +14,7 @@
 	--epods--textarea-text-color: 1.6rem;
 	--epods--textarea-placeholder-color: 2.4rem;
 
-	@media screen and (min-width: 300px) {
+	@media screen and (min-width: 30rem) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--textarea-text-size: 1.6rem;
 		--epods--textarea-text-height: 2.4rem;
@@ -43,7 +43,7 @@
 
 		--epods--textarea-padding-top: 0.5rem;
 		--epods--textarea-padding-bottom: 0.5rem;
-		--epods--textarea-padding-right: 10px;
+		--epods--textarea-padding-right: 1rem;
 		--epods--textarea-padding-left: 0.9rem;
 	}
 }

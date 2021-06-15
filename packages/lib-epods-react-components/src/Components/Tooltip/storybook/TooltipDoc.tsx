@@ -68,32 +68,36 @@ interface ITooltip extends StatefulTooltipProps {
 	/**
 	 * The content of the popover.
 	 */
-	content?: React.ReactNode | ((args: {close: () => void}) => React.ReactNode);
+	content?: React.ReactNode | ((args: { close: () => void }) => React.ReactNode);
 	/**
-	 * 
+	 *
 	 */
 	dismissOnClickOutside?: boolean;
 	/**
-	 * 
+	 *
 	 */
 	dismissOnEsc?: boolean;
 	/**
-	 * 
+	 *
 	 */
 	initialState?: State;
 	/**
-	 * 
+	 *
 	 */
 	onClose?: () => any;
 	/**
-	 * 
+	 *
 	 */
 	onOpen?: () => any;
 	/**
-	 * 
+	 *
 	 */
+	/**
+	 *
+	 */
+	anchor?: any;
 
-	 // TODO: Review, this is what the Documentation says, avove, what the real props are (stateful vs stateless ??)
+	// TODO: Review, this is what the Documentation says, avove, what the real props are (stateful vs stateless ??)
 	// stateReducer?: StateReducer;
 	// /**
 	//  * Called the onBlur event triggers.
@@ -115,8 +119,6 @@ interface ITooltip extends StatefulTooltipProps {
 	//  * 	Called when mouseLeave triggers.
 	//  */
 	// onMouseLeave: (e: any) => any;
-	
-
 }
 
 export const TooltipDoc: FC<ITooltip> = props => {

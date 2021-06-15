@@ -21,7 +21,7 @@ export const sliderTrackStyles = () => {
 		style: ({ $theme }: any) => {
 			return {
 				paddingBottom: $theme.slider.trackPaddingBottom,
-			} as StyleObject;
+			};
 		},
 	};
 };
@@ -41,7 +41,7 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
 						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`,
 				height: $theme.slider.trackHeight,
-			} as StyleObject;
+			};
 		},
 	};
 };
@@ -53,10 +53,10 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 				return {
 					height: $theme.slider.thumbCircleWidh,
 					width: $theme.slider.thumbCircleHeight,
-					display: 'flex',
+					display: 'flex' as any,
 					alignItems: 'center',
 					justifyContent: 'center',
-					...borderRadius('var(--epods--icon-size-large)'),
+					...borderRadius('50%'),
 					...borderWidth('0'),
 					textAlign: 'center' as 'center',
 					backgroundColor: $theme.slider.thumbBackground,
@@ -69,11 +69,11 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 				height: $theme.slider.thumbHeight,
 				width: $theme.slider.thumbWidth,
 				...borderWidth('0'),
-				...borderRadius('2.0.5rem'),
+				...borderRadius('0.5rem'),
 				backgroundColor: $theme.slider.thumbBackground,
-				boxShadow: '0rem0.4r0.8remrem 0.8remrem rgba(94, 124, 143, 0.3)',
+				boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
 				':focus': props.disabled ? null : focusRing,
-			};
+			} as StyleObject;
 		},
 	};
 };
@@ -83,8 +83,8 @@ export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 		style: () => {
 			if (kind === 'circle') {
 				return {
-					display: 'none',
-				} as StyleObject;
+					display: 'none' as any,
+				};
 			}
 		},
 	};
@@ -106,7 +106,7 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				fontSize: $theme.slider.fontSize,
 				lineHeight: $theme.slider.lineHeight,
 				top: $theme.slider.thumbValueTop,
-			} as StyleObject;
+			};
 		},
 	};
 };

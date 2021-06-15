@@ -44,7 +44,7 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
 		...borderWidth('0.1rem'),
-		...borderStyle('solid'),
+		borderStyle: 'solid',
 		...borderRadius('var(--epods--space-inset-xs)'),
 		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
 		...paddingSize(
