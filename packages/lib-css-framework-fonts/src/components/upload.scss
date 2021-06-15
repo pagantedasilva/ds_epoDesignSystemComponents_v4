@@ -18,7 +18,7 @@
 			border: 1px dashed rgba(28, 55, 89, 0.16); //rgb(218, 223, 228)
 			color: var(--epods--color-grey-600);
 			border-radius: var(--epods--border-radius);
-			padding: var(--epods--space-inset-base-l) var(--epods--space-inset-base-l);
+			padding: var(--epods--space-inset-l) var(--epods--space-inset-l);
 
 			.p-fileupload-files {
 				width: 100%;
@@ -35,7 +35,7 @@
 
 			.p-message {
 				border-radius: var(--epods--border-radius);
-				margin-bottom: var(--epods--space-inset-base-m);
+				margin-bottom: var(--epods--space-inset-m);
 
 				.p-message-wrapper {
 					padding: 1.1rem 10px;
@@ -131,7 +131,7 @@
 			}
 
 			.p-message-icon {
-				color: var(--epods--color-icon-error);
+				color: var(--epods--color-signal-error-icon);
 			}
 		}
 

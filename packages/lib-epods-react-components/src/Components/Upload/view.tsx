@@ -7,6 +7,7 @@ import { languageProvider } from './i18n';
 import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
+//import './styles.scss';
 
 const EmptyTmpt = () => {
 	const [useCss] = useStyletron();
