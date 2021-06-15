@@ -7,7 +7,7 @@ import { languageProvider } from './i18n';
 import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
-import './upload.scss'
+//import './upload.scss'
 
 const EmptyTmpt = () => {
 	const [useCss] = useStyletron();
@@ -22,7 +22,7 @@ const EmptyTmpt = () => {
 export const View = (props: IDummyProps) => {
 	const { rootref, ...rest } = props;
 	return (
-		<div data-epo="epo-upload" {...{part:"epo-upload"}} className="epo-upload">
+		<div data-epo="epo-upload" {...{ part: 'epo-upload' }} className="epo-upload">
 			<FileUpload
 				ref={rootref}
 				{...rest}
