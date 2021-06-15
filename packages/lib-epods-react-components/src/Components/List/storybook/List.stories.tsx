@@ -3,10 +3,7 @@ import * as React from 'react';
 import { StatefulMenu } from "baseui/menu";
 import { List } from '../';
 import { TItem } from "../types";
-import { useStyletron } from "../../../Themes";
 import { MIcon } from "../../Icon";
-import { Theme } from "../../../Themes/themeProvider/ThemeProvider";
-import { borderWidth } from "../../../Utilities/utils/Theming";
 
 export default {
 	title: 'Information/List',

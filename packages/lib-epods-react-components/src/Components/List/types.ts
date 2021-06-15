@@ -16,10 +16,15 @@ export type TItem = {
  */
 // Custom props shared between smart and dummy
 export interface ISharedOwnProps {
+	/**
+	 * Defines the variant of the component
+	 */
+	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle';
 	items?: TItem[];
 	onItemSelect?: (item: any) => void,
 	styleListContainer?: object,
-	multiselect?: boolean
+	multiselect?: boolean,
+	disabled?: boolean,
 }
 
 // External libraries props shared between smart and dummy
