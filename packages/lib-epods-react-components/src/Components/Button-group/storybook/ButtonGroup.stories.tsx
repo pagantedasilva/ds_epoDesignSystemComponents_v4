@@ -65,9 +65,10 @@ export const Base = (args: IPropTypes) => {
 		clickControl(args, selected, index, setSelected);
 	};
 
-	function ToolbarButton(props) {
+	//fix any type
+	function ToolbarButton(props: any) {
 		let focusManager = useFocusManager();
-		let onKeyDown = e => {
+		let onKeyDown = (e: { key: any }) => {
 			switch (e.key) {
 				case 'ArrowRight':
 					focusManager.focusNext({ wrap: true });

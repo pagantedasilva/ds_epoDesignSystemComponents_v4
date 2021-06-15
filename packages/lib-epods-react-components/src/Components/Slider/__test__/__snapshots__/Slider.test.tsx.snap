@@ -2,23 +2,23 @@
 
 exports[`Slider component is rendered and disabled 1`] = `
 <div
-  class="epo_ae epo_af epo_ag epo_c7"
+  class="epo_ae epo_af epo_ag epo_c8"
   data-baseweb="slider"
   data-epo="epo-slider"
   data-testid="epo-slider-disabled"
 >
   <div
-    class="epo_ai epo_aj epo_ak epo_al epo_am epo_c8"
+    class="epo_ai epo_aj epo_ak epo_al epo_am epo_c9"
   >
     <div
-      class="epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_af epo_au epo_c8"
+      class="epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_af epo_au epo_c9"
     >
       <div
         aria-label="slider-thumb"
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="15"
-        class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_am epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_c8"
+        class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_am epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_c9"
         disabled=""
         draggable="false"
         role="slider"
@@ -27,26 +27,26 @@ exports[`Slider component is rendered and disabled 1`] = `
         value="15"
       >
         <div
-          class="epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv"
+          class="epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
         >
           15
         </div>
         <div
-          class="epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2"
+          class="epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3"
         />
       </div>
     </div>
   </div>
   <div
-    class="epo_am epo_c3 epo_b6 epo_ak epo_al epo_c4"
+    class="epo_am epo_c4 epo_b6 epo_ak epo_al epo_c5"
   >
     <div
-      class="epo_bp epo_c5 epo_br epo_c6 epo_bv"
+      class="epo_bq epo_c6 epo_bs epo_c7 epo_bw"
     >
       0
     </div>
     <div
-      class="epo_bp epo_c5 epo_br epo_c6 epo_bv"
+      class="epo_bq epo_c6 epo_bs epo_c7 epo_bw"
     >
       100
     </div>

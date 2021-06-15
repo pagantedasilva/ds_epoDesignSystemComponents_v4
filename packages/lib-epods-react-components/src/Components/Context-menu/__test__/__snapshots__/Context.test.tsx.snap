@@ -147,7 +147,7 @@ exports[`Context-menu component when the user adds nested component 1`] = `
           aria-valuemax="100"
           aria-valuemin="0"
           aria-valuenow="30"
-          class="epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_ae epo_cj epo_b1 epo_al epo_be epo_bd epo_bb epo_bc epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ca epo_ct epo_cu epo_cv"
+          class="epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_ae epo_cj epo_b1 epo_al epo_be epo_bd epo_bb epo_bc epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ca epo_ct epo_cu epo_cv epo_cw"
           draggable="false"
           max="100"
           min="0"
@@ -157,26 +157,26 @@ exports[`Context-menu component when the user adds nested component 1`] = `
           value="30"
         >
           <div
-            class="epo_bm epo_cw epo_cx epo_cy epo_br epo_cz epo_d0 epo_bt epo_d1"
+            class="epo_bm epo_cx epo_cy epo_cz epo_br epo_d0 epo_d1 epo_bt epo_d2"
           >
             30
           </div>
           <div
-            class="epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8"
+            class="epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9"
           />
         </div>
       </div>
     </div>
     <div
-      class="epo_ae epo_d9 epo_al epo_c1 epo_c2 epo_da"
+      class="epo_ae epo_da epo_al epo_c1 epo_c2 epo_db"
     >
       <div
-        class="epo_cx epo_db epo_br epo_dc epo_d1"
+        class="epo_cy epo_dc epo_br epo_dd epo_d2"
       >
         0
       </div>
       <div
-        class="epo_cx epo_db epo_br epo_dc epo_d1"
+        class="epo_cy epo_dc epo_br epo_dd epo_d2"
       >
         100
       </div>
