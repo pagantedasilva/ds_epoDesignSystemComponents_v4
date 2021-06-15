@@ -222,7 +222,7 @@
 			}
 
 			button.p-button:last-child:not(.p-disabled) {
-				transition-duration: 0 !important;
+				transition-duration: 0s !important;
 				background: var(--epods--color-grey-300); // EPO Button
 				color: var(--epods--color-grey-700);
 				border-color: var(--epods--color-grey-300); // EPO Button
@@ -245,7 +245,7 @@
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled) {
-				transition-duration: 0 !important;
+				transition-duration: 0s !important;
 				background: var(--epods--color-blue-a-700); // EPO primary
 				color: var(--epods--color-grey-0);
 				border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
@@ -349,14 +349,14 @@
 		color: var(--epods--color-grey-0);
 		background: var(--epods--color-blue-a-700); // EPO primary
 		border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
-		padding: 0 calc(var(--epods--space-inset-base-m) - (var(--epods--space-inset-base-xs) / 2));
+		padding: 0 var(--epods--space-inset-s);
 		height: var(--epods--height-button);
 		font-size: var(--epods--font-size-p);
 		transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 		border-radius: var(--epods--border-radius);
 		align-items: center;
 		display: flex;
-		transition-duration: 0 !important;
+		transition-duration: 0s !important;
 		.p-button-label {
 			font-weight: 100;
 			font-size: var(--epods--font-size-p);
