@@ -17,7 +17,7 @@ export const BreadcrumbsStylesList = (theme: typeof Theme) => {
 		alignItems: 'baseline',
 		flex: '0 1 auto',
 		minWidth: '0',
-		flexWrap: 'wrap',
+		flexWrap: 'wrap' as any,
 	};
 };
 
