@@ -1,12 +1,12 @@
 import { Info, Themes } from '../storybook/Badge.stories';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 
 import * as React from 'react';
 
 describe('Badge component story tests', () => {
 	test('should render Info', () => {
-		var renderResult = render(<Info root-props={{ role: 'badge' }}>badge</Info>);
-		expect(renderResult.getByRole('badge').textContent).toBe('badge');
+		render(<Info>badge</Info>);
+		expect(screen.getByText('badge')).toBeInTheDocument();
 	});
 
 
