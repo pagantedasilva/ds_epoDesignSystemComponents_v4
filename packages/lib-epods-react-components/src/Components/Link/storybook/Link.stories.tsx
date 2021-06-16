@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocLink as Link, IPropTypes } from './LinkDoc';
+import { DocLink as Link } from './LinkDoc';
 import { Link as SLink } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { ISmartProps } from '../types';
@@ -82,9 +82,7 @@ export const WithReactRouter = (args: ISmartProps) => {
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = useState<any>('');
-	const [ivalue, setIValue] = useState('');
 
 	const [css, theme] = useStyletron();
 
@@ -114,11 +112,11 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={
 						'StyledComponent. Overriden via className:\n-----------------------------------\n\n' +
 						'className={css({ color: "#ff00c8", fontWeight: 800 })}'

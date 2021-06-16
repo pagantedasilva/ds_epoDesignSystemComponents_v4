@@ -11,7 +11,7 @@ export const tabWrapperStyles = (props: IDummyProps) => {
 
 export const tabRootStyles = (reverse: boolean, orientation: string) => {
 	return {
-		flexDirection: reverse ? (orientation == 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
+		flexDirection: reverse ? (orientation === 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
 		display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--font-size-p)',
@@ -21,21 +21,21 @@ export const tabRootStyles = (reverse: boolean, orientation: string) => {
 export const tabHighlightStyles = (props: IDummyProps) => {
 	let bRadius = '0.4rem 0 0 0.4rem';
 	if (props?.orientation === 'vertical' && props.reverse) {
-		bRadius = '0 0.4remr0.4rem0.4rem 0';
+		bRadius = '0 0.4rem 0.4rem 0';
 	}
-	if (props?.orientation != 'vertical' && !props.reverse) {
-		bRadius = '0.4remr0.4rem0.4rem 0 0';
+	if (props?.orientation !== 'vertical' && !props.reverse) {
+		bRadius = '0.4rem 0.4rem 0 0';
 	}
-	if (props?.orientation != 'vertical' && props.reverse) {
-		bRadius = '0 0 0.4remr0.4rem0.4rem';
+	if (props?.orientation !== 'vertical' && props.reverse) {
+		bRadius = '0 0 0.4rem 0.4rem';
 	}
 
 	return {
 		backgroundColor: 'transparent',
 		transitionDuration: '0 !important',
 		position: 'absolute',
-		left: props.reverse && props.orientation == 'vertical' ? '0rem' : 'inherit',
-		top: props.reverse && props.orientation != 'vertical' ? '-0.3rem' : 'inherit',
+		left: props.reverse && props.orientation === 'vertical' ? '0rem' : 'inherit',
+		top: props.reverse && props.orientation !== 'vertical' ? '-0.3rem' : 'inherit',
 		':after': {
 			content: '""',
 			display: 'block',

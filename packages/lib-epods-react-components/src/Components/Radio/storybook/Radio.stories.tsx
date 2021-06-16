@@ -101,14 +101,14 @@ export const RefOverrides = () => {
 						overrides={{
 							RadioMarkOuter: {
 								style: {
-									height: '42px',
-									width: '42px',
+									height: '4.2rem',
+									width: '4.2rem',
 								},
 							},
 							RadioMarkInner: {
 								style: {
-									height: '16px',
-									width: '16px',
+									height: '0.6rem',
+									width: '0.6rem',
 								},
 							},
 							Label: {
@@ -116,14 +116,14 @@ export const RefOverrides = () => {
 									className: 'bg-brand-light text-white p-xs ml-s rounded',
 								},
 								style: {
-									marginLeft: '8px',
+									marginLeft: '0.8rem',
 								},
 							},
 							Description: {
 								style: {
-									marginLeft: '50px',
-									marginTop: '8px',
-									marginBottom: '24px',
+									marginLeft: '5rem',
+									marginTop: '0.8rem',
+									marginBottom: '2.4rem',
 								},
 							},
 						}}
@@ -136,14 +136,14 @@ export const RefOverrides = () => {
 						overrides={{
 							RadioMarkOuter: {
 								style: {
-									height: '42px',
-									width: '42px',
+									height: '4.2rem',
+									width: '4.2rem',
 								},
 							},
 							RadioMarkInner: {
 								style: {
-									height: '16px',
-									width: '16px',
+									height: '0.6rem',
+									width: '0.6rem',
 								},
 							},
 							Label: {
@@ -151,14 +151,14 @@ export const RefOverrides = () => {
 									className: 'bg-brand-light text-white p-xs ml-s rounded',
 								},
 								style: {
-									marginLeft: '8px',
+									marginLeft: '0.8rem',
 								},
 							},
 							Description: {
 								style: {
-									marginLeft: '50px',
-									marginTop: '8px',
-									marginBottom: '24px',
+									marginLeft: '5rem',
+									marginTop: '0.8rem',
+									marginBottom: '2.4rem',
 								},
 							},
 						}}
@@ -184,23 +184,23 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							RadioMarkOuter: {
 								style: {
-									height: '42px',
-									width: '42px',
+									height: '4.2rem',
+									width: '4.2rem',
 								},
 							},
 							RadioMarkInner: {
 								style: {
-									height: '16px',
-									width: '16px',
+									height: '1.6rem',
+									width: '1.6rem',
 								},
 							},
 							Label: {
@@ -208,14 +208,14 @@ export const RefOverrides = () => {
 									className: 'bg-brand-light text-white p-xs ml-s rounded',
 								},
 								style: {
-									marginLeft: '8px',
+									marginLeft: '0.8rem',
 								},
 							},
 							Description: {
 								style: {
-									marginLeft: '50px',
-									marginTop: '8px',
-									marginBottom: '24px',
+									marginLeft: '5rem',
+									marginTop: '0.8rem',
+									marginBottom: '2.4rem',
 								},
 							},
 						},

@@ -124,7 +124,7 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 				dismissOnEsc={true}
 				dismissOnClickOutside={true}
 				content={({ close }) => (
-					<div style={{ maxWidth: '350px' }}>
+					<div style={{ maxWidth: '35rem' }}>
 						<p>
 							Content render prop is passed a <code>close()</code> callback so it you can manually trigger
 							popover close from within
@@ -159,7 +159,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 		{ label: 'Beige', id: '#F5F5DC' },
 	];
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<Popover
 				isOpen={isOpen}
 				accessibilityType="tooltip"
@@ -234,7 +234,7 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 	const myRef = React.useRef(null);
 
 	return (
-		<p style={{ width: '400px' }}>
+		<p style={{ width: '40rem' }}>
 			<Popover
 				ref={myRef}
 				onClick={() => setIsOpen(!isOpen)}
@@ -331,11 +331,11 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Inner: {

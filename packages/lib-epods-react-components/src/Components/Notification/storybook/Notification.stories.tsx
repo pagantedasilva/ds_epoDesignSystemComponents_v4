@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 
-import MemoNotification, { DocNotification as Notification, IPropTypes } from './NotificationDoc';
-import '@epo/css-framework/lib/index.min.css';
+import { DocNotification as Notification, IPropTypes } from './NotificationDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Notification as _Notification } from '../';
 import { useStyletron } from '../../../Themes';
+import '@epo/css-framework/lib/index.min.css';
 
 export default {
 	title: 'Overlays/Notification',
@@ -180,11 +180,11 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Body: {

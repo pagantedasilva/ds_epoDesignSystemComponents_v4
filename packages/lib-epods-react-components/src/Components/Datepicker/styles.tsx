@@ -8,6 +8,7 @@ export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div
 
 export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	return {
+		//TODO: Change hex/rgba colors for color palette variables
 		color: '#404955',
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-secondary)',
@@ -23,7 +24,6 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $selected: boolean, $isHovered: boolean) => {
 	const dayBG = $selected ? {} : { backgroundColor: 'var(--epods--color-bluegrey-100)' };
 	return {
-		//color: $selected ? '#1674F0' : '#404955',
 		width: $theme.calendar.dayWidth,
 		height: $theme.calendar.dayHeight,
 		lineHeight: $theme.calendar.dayHeight,
@@ -44,7 +44,6 @@ export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $select
 			...borderRadius('0rem'),
 			...borderColor('var(--epods--color-bluegrey-50)'), // range bg
 			fontSize: 'var(--epods--font-size-p)',
-			//...dayBG,
 		},
 		':last-child:before': {
 			borderBottomRightRadius: '0.4rem !important',
@@ -95,7 +94,7 @@ export const DatepickerMothSelectorOption = {
 	fontSize: '1.6rem',
 	lineHeight: '2.4rem',
 	paddingTop: '0.5rem',
-	paddingBottom: '0.5remrem',
+	paddingBottom: '0.5rem',
 	fontWeiht: '100',
 	':hover': {
 		border: `0.1rem solid #404955`,
