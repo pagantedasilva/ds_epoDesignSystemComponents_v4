@@ -20,10 +20,10 @@ const barDefaultStyle = () => {
 
 export const barStyle = (props: any, $theme: any) => {
 	let sizeBar = barDefaultStyle();
-	if (props.size == 'large') {
+	if (props.size === 'large') {
 		sizeBar = barLargeStyle();
 	}
-	if (props.size == 'small') {
+	if (props.size === 'small') {
 		sizeBar = barSmallStyle();
 	}
 	return {

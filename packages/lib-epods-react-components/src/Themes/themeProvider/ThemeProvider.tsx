@@ -360,7 +360,7 @@ const overrides = {
 		},
 		radius100: '0.2rem',
 		radius200: '0.4rem',
-		radius300: '0.8remremrem',
+		radius300: '0.8rem',
 		radius400: '1.2rem',
 		useRoundedCorners: true,
 		buttonBorderRadius: '0.4rem',

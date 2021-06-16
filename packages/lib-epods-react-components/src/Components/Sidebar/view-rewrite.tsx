@@ -120,7 +120,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	bottomGroup,
 	children,
 	onIsCollapsedChange,
-	widthExpanded = '380px',
+	widthExpanded = '38rem',
 	collapseButtonPlacement = 'bottom',
 	...rest
 }) => {
