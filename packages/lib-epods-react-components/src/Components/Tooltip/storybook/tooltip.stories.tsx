@@ -148,7 +148,7 @@ export const RefOverrides = () => {
 			>
 				<_Tooltip
 					ref={myRef}
-					content="Tooltops display short messages."
+					content="Tooltips display short messages."
 					placement="left"
 					overrides={{
 						Inner: {
