@@ -114,7 +114,7 @@
 	border: 0 none;
 	border-radius: 0.3rem;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-autocomplete-panel .p-autocomplete-items {
 	padding: 0.5rem 0;
@@ -153,7 +153,7 @@
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-datepicker:not(.p-datepicker-inline) .p-datepicker-header {
 	background: #ffffff;
@@ -452,7 +452,7 @@
 
 .p-colorpicker-overlay-panel {
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 
 .p-dropdown {
@@ -506,7 +506,7 @@
 	border: 0 none;
 	border-radius: 0.3rem;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-dropdown-panel .p-dropdown-header {
 	padding: 0.5rem 1rem;
@@ -600,7 +600,7 @@
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 	border-radius: 0.3rem;
 }
 .p-editor-container .p-editor-toolbar.ql-snow .ql-picker.ql-expanded .ql-picker-options .ql-picker-item {
@@ -966,7 +966,7 @@
 	border: 0 none;
 	border-radius: 0.3rem;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-multiselect-panel .p-multiselect-header {
 	padding: 0.5rem 1rem;
@@ -1057,7 +1057,7 @@
 	color: #495057;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 	border-radius: 0.3rem;
 }
 .p-password-panel .p-password-meter {
@@ -3091,8 +3091,8 @@
 
 .p-dialog {
 	border-radius: 0.3rem;
-	box-shadow: 0px 1.1rem 1.5rem -0.7rem rgba(0, 0, 0, 0.2), 0px 2.4rem 3.8rem 0.3rem rgba(0, 0, 0, 0.14),
-		0px 0.9rem 4.6rem 0.8rem rgba(0, 0, 0, 0.12);
+	box-shadow: 0rem 1.1rem 1.5rem -0.7rem rgba(0, 0, 0, 0.2), 0rem 2.4rem 3.8rem 0.3rem rgba(0, 0, 0, 0.14),
+		0rem 0.9rem 4.6rem 0.8rem rgba(0, 0, 0, 0.12);
 	border: 0 none;
 }
 .p-dialog .p-dialog-header {
@@ -3158,8 +3158,8 @@
 	color: #495057;
 	border: 0 none;
 	border-radius: 0.3rem;
-	box-shadow: 0px 1.1rem 1.5rem -0.7rem rgba(0, 0, 0, 0.2), 0px 2.4rem 3.8rem 0.3rem rgba(0, 0, 0, 0.14),
-		0px 0.9rem 4.6rem 0.8rem rgba(0, 0, 0, 0.12);
+	box-shadow: 0rem 1.1rem 1.5rem -0.7rem rgba(0, 0, 0, 0.2), 0rem 2.4rem 3.8rem 0.3rem rgba(0, 0, 0, 0.14),
+		0rem 0.9rem 4.6rem 0.8rem rgba(0, 0, 0, 0.12);
 }
 .p-overlaypanel .p-overlaypanel-content {
 	padding: 1rem;
@@ -3201,8 +3201,8 @@
 	color: #495057;
 	padding: 1rem;
 	border: 0 none;
-	box-shadow: 0px 1.1rem 1.5rem -0.7rem rgba(0, 0, 0, 0.2), 0px 2.4rem 3.8rem 0.3rem rgba(0, 0, 0, 0.14),
-		0px 0.9rem 4.6rem 0.8rem rgba(0, 0, 0, 0.12);
+	box-shadow: 0rem 1.1rem 1.5rem -0.7rem rgba(0, 0, 0, 0.2), 0rem 2.4rem 3.8rem 0.3rem rgba(0, 0, 0, 0.14),
+		0rem 0.9rem 4.6rem 0.8rem rgba(0, 0, 0, 0.12);
 }
 .p-sidebar .p-sidebar-close,
 .p-sidebar .p-sidebar-icon {
@@ -3236,7 +3236,7 @@
 	color: #ffffff;
 	padding: 0.5rem 0.5rem;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 	border-radius: 0.3rem;
 }
 .p-tooltip.p-tooltip-right .p-tooltip-arrow {
@@ -3336,7 +3336,7 @@
 	color: #495057;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 	width: 12.5rem;
 }
 .p-contextmenu .p-menuitem-link {
@@ -3378,7 +3378,7 @@
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-contextmenu .p-menuitem.p-menuitem-active > .p-menuitem-link {
 	background: #e9ecef;
@@ -3507,7 +3507,7 @@
 	color: #495057;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-megamenu .p-megamenu-submenu-header {
 	margin: 0;
@@ -3587,7 +3587,7 @@
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-menu .p-submenu-header {
 	margin: 0;
@@ -3712,7 +3712,7 @@
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 	width: 12.5rem;
 }
 .p-menubar .p-submenu-list .p-menu-separator {
@@ -3761,7 +3761,7 @@
 		background: #ffffff;
 		border: 0 none;
 		box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-			0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+			0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 		width: 100%;
 	}
 	.p-menubar .p-menubar-root-list .p-menu-separator {
@@ -4023,14 +4023,14 @@
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-slidemenu .p-slidemenu-list {
 	padding: 0.25rem 0;
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-slidemenu .p-slidemenu.p-slidemenu-active > .p-slidemenu-link {
 	background: #e9ecef;
@@ -4185,14 +4185,14 @@
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-tieredmenu .p-submenu-list {
 	padding: 0.25rem 0;
 	background: #ffffff;
 	border: 0 none;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 }
 .p-tieredmenu .p-menuitem.p-menuitem-active > .p-menuitem-link {
 	background: #e9ecef;
@@ -4220,7 +4220,7 @@
 .p-inline-message.p-inline-message-info {
 	background: #b3e5fc;
 	border: solid #0891cf;
-	border-width: 0px;
+	border-width: 0rem;
 	color: #044868;
 }
 .p-inline-message.p-inline-message-info .p-inline-message-icon {
@@ -4229,7 +4229,7 @@
 .p-inline-message.p-inline-message-success {
 	background: #c8e6c9;
 	border: solid #439446;
-	border-width: 0px;
+	border-width: 0rem;
 	color: #224a23;
 }
 .p-inline-message.p-inline-message-success .p-inline-message-icon {
@@ -4238,7 +4238,7 @@
 .p-inline-message.p-inline-message-warn {
 	background: #ffecb3;
 	border: solid #d9a300;
-	border-width: 0px;
+	border-width: 0rem;
 	color: #6d5100;
 }
 .p-inline-message.p-inline-message-warn .p-inline-message-icon {
@@ -4247,7 +4247,7 @@
 .p-inline-message.p-inline-message-error {
 	background: #ffcdd2;
 	border: solid #e60017;
-	border-width: 0px;
+	border-width: 0rem;
 	color: #73000c;
 }
 .p-inline-message.p-inline-message-error .p-inline-message-icon {
@@ -4349,7 +4349,7 @@
 .p-toast .p-toast-message {
 	margin: 0 0 1rem 0;
 	box-shadow: 0 0.2rem 0.4rem -0.1rem rgba(0, 0, 0, 0.2), 0 0.4rem 0.5rem 0 rgba(0, 0, 0, 0.14),
-		0 0.1rem 10px 0 rgba(0, 0, 0, 0.12);
+		0 0.1rem 1rem 0 rgba(0, 0, 0, 0.12);
 	border-radius: 0.3rem;
 }
 .p-toast .p-toast-message .p-toast-message-content {
