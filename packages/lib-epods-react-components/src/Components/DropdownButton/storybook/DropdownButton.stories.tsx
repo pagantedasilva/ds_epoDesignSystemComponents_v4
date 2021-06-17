@@ -3,6 +3,9 @@ import * as React from 'react';
 import { DropdownButton } from '../';
 import { useStyletron } from "../../../Themes";
 import { TItem } from "../../List/types";
+import { List } from "../../List";
+import { StatefulMenu } from "baseui/menu";
+import { MIcon } from "../../Icon";
 
 export default {
 	title: 'Basics/DropdownButton',
@@ -153,5 +156,120 @@ export const DisabledVariant = () => {
 		>
 			<div className={css(sampleReactNode)}>2</div>
 		</DropdownButton>
+	);
+};
+
+const listItemStyle = ({$isHighlighted }:{ $isHighlighted: boolean }) => {
+	const listItemColor = 'var(--epods--color-grey-950)';
+	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)';
+
+	return {
+		color: listItemColor,
+		marginLeft: '4px',
+		marginRight: '4px',
+		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
+		borderRadius: '4px',
+		':hover': {
+			borderWidth: listItemHoverBorder,
+			backgroundColor: 'transparent',
+		},
+	}
+}
+
+const getItemLabel = (item: TItem) => {
+	const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0
+
+	return <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+		<div style={{ display: 'flex', alignItems: 'center' }}>
+			{item.label}
+		</div>
+		{hasSubItems(item) && <MIcon
+			icon="chevron_right"
+			size="var(--epods--icon-size-small)"
+			title="chevron_right" />}
+	</div>
+}
+
+const overridesSample = {
+	Option: {
+		props: {
+			getItemLabel,
+			getChildMenu: (item: any) => {
+				return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+			},
+			overrides: {
+				ListItem: {
+					style: listItemStyle
+				},
+			},
+		}
+	}
+}
+
+const parentListStyle = {
+	style: {
+		width: '300px'
+	}
+}
+
+const RenderChildComponents = ({ items: itemsParameter }:{ items: any }) =>
+	<StatefulMenu
+		size="compact"
+		items={itemsParameter}
+		overrides={{
+			List: parentListStyle,
+			Option: {
+				props: {
+					getItemLabel,
+					getChildMenu: (item: any) => {
+						return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+					},
+					overrides: {
+						ListItem: {
+							style: listItemStyle
+						},
+					},
+				}
+			}
+		}}
+	/>
+
+export const NestedLists = () => {
+	const THIRD_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' }
+	];
+
+	const SECOND_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props', subList: THIRD_CHILD },
+		{ label: 'with a custom component' }
+	];
+
+	const FIRST_CHILD = [
+		{ label: 'You have to update the style', subList: SECOND_CHILD },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' }
+	];
+
+	const items = [
+		{ label: 'Nested item One', subList: FIRST_CHILD },
+		{ label: 'Nested item Two', subList: SECOND_CHILD },
+		{ label: 'Nested item Three', subList: THIRD_CHILD },
+		{ label: 'Nested item Four' },
+	];
+
+	return (
+		<DropdownButton
+			onItemSelect={({ item }: {item: any}) => {
+				console.log(`${item.label} selected`);
+			}}
+			items={items}
+			styleListContainer={{
+				width: '300px'
+			}}
+			overrides={overridesSample}
+		/>
 	);
 };
