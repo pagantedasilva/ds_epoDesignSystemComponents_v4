@@ -23,6 +23,7 @@ const overrides = {
 		large: 1921,
 	},
 	mediaQuery: {
+		//TODO: try to use variables for the min-width breakpoints
 		small: '@media screen and (min-width: 320px)',
 		medium: '@media screen and (min-width: 1600px)',
 		large: '@media screen and (min-width: 1921px)',

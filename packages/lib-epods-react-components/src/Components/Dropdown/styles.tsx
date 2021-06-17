@@ -335,8 +335,7 @@ export const tagOverrideDropdown = (props: any) => {
 									: 'var(--epods--dropdown-multi-tag-bg-color-focus)',
 							},
 							height: '2rem',
-							//TODO: use breakpoin variable for the min-width
-							'@media screen and (min-width: 1921px)': {
+							[$theme.mediaQuery.large]: {
 								height: '2.2rem',
 							},
 						};
