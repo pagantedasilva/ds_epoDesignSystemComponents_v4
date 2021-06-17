@@ -21,7 +21,7 @@ export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 		height: '2.2rem',
 		lineHeight: '2.3rem',
 		minWidth: '2.2rem',
-		[$theme.mediaQuery.large]: {
+		[Theme.mediaQuery.large]: {
 			height: '2.4rem',
 			lineHeight: '2.5rem',
 			minWidth: '2.4rem',
