@@ -76,32 +76,150 @@ describe('Datepicker component', () => {
 
 	test('is rendered with min max dates', async () => {
 		const onChange = jest.fn();
-		const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
-		const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
+		const date = new Date('6 04 2021');
+
+		const minDate = new Date(date.getFullYear(), date.getMonth(), 4);
+		const maxDate = new Date(date.getFullYear(), date.getMonth(), 28);
 
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
 				<Datepicker
 					minDate={minDate}
 					maxDate={maxDate}
-					value={[new Date()]}
+					value={[date]}
 					onChange={onChange}
 				/>
 			</FormControl>);
 
-		const { debug, container } = render(<DPComponent />);
-
+		const { container } = render(<DPComponent />);
 		const element = container.querySelector('input');
-
-		console.log('element', element);
 
 		if (element) {
 			element.focus();
 			await fireEvent.click(element);
 
-			debug();
+			expect(screen.getByText("2")).toHaveAttribute('aria-label', 'Not available. Wednesday, June 2nd 2021. ');
+			expect(screen.getByText("9")).toHaveAttribute('aria-label', 'Choose Wednesday, June 9th 2021. It\'s available.');
+		}
+	});
 
-			expect(screen.getByText("2")).toHaveAttribute('aria-label', 'Not avail22able. Wednesday, June 2nd 2021. ');
+	test('is rendered with excluded dates', async () => {
+		const onChange = jest.fn();
+		const date = new Date('6 04 2021');
+		const beforeExcludedDate = new Date('6 03 2021');
+		const afterExcludedDate = new Date('6 05 2021');
+		const excludeDates = [beforeExcludedDate, afterExcludedDate];
+
+		const DPComponent = wrappedWithTheme(
+			<FormControl positive label={'label'} caption={() => 'caption'}>
+				<Datepicker
+					excludeDates={excludeDates}
+					value={[date]}
+					onChange={onChange}
+				/>
+			</FormControl>);
+
+		const { container } = render(<DPComponent />);
+		const element = container.querySelector('input');
+
+		if (element) {
+			element.focus();
+			await fireEvent.click(element);
+
+			expect(screen.getByText("3")).toHaveAttribute('aria-label', 'Not available. Thursday, June 3rd 2021. ');
+			expect(screen.getByText("5")).toHaveAttribute('aria-label', 'Not available. Saturday, June 5th 2021. ');
+			expect(screen.getByText("2")).toHaveAttribute('aria-label', 'Choose Wednesday, June 2nd 2021. It\'s available.');
+			expect(screen.getByText("6")).toHaveAttribute('aria-label', 'Choose Sunday, June 6th 2021. It\'s available.');
+		}
+	});
+
+	test('is rendered in range mode', async () => {
+		const onChange = jest.fn();
+		const date = new Date('6 04 2021');
+
+		const DPComponent = wrappedWithTheme(
+			<FormControl positive label={'label'} caption={() => 'caption'}>
+				<Datepicker range monthsShown={2} onChange={onChange} value={date} />
+			</FormControl>);
+
+		const { container } = render(<DPComponent />);
+		const element = container.querySelector('input');
+
+		if (element) {
+			element.focus();
+			await fireEvent.click(element);
+
+			expect(screen.getByText("June 2021")).toBeInTheDocument();
+			expect(screen.getByText("July 2021")).toBeInTheDocument();
+		}
+	});
+
+	test('lets the user to select a date', async () => {
+		const onChange = jest.fn();
+		const date = new Date('6 04 2021');
+
+		const DPComponent = wrappedWithTheme(
+			<FormControl positive label={'label'} caption={() => 'caption'}>
+				<Datepicker onChange={onChange} value={date} />
+			</FormControl>);
+
+		const { container } = render(<DPComponent />);
+		const element = container.querySelector('input');
+
+		if (element) {
+			element.focus();
+			await fireEvent.click(element);
+
+			expect(screen.getByText("Selected date is 04.06.2021.")).toBeInTheDocument();
+
+			await fireEvent.click(screen.getByText("16"));
+
+			expect(screen.getByText("Selected date is 16.06.2021.")).toBeInTheDocument();
+			expect(onChange).toHaveBeenCalledTimes(1);
+		}
+	});
+
+	test('lets the user navigates using back/forward buttons', async () => {
+		const onChange = jest.fn();
+		const date = new Date('6 04 2021');
+
+		const DPComponent = wrappedWithTheme(
+			<FormControl positive label={'label'} caption={() => 'caption'}>
+				<Datepicker onChange={onChange} value={date} />
+			</FormControl>);
+
+		const { container } = render(<DPComponent />);
+		const element = container.querySelector('input');
+
+		if (element) {
+			element.focus();
+			await fireEvent.click(element);
+			expect(screen.getByText("June 2021")).toBeInTheDocument();
+
+			await fireEvent.click(screen.getByText("chevron_right"));
+			expect(screen.getByText("July 2021")).toBeInTheDocument();
+		}
+	});
+
+	test('lets the user to change the month', async () => {
+		const onChange = jest.fn();
+		const date = new Date('6 04 2021');
+
+		const DPComponent = wrappedWithTheme(
+			<FormControl positive label={'label'} caption={() => 'caption'}>
+				<Datepicker onChange={onChange} value={date} />
+			</FormControl>);
+
+		const { container } = render(<DPComponent />);
+		const element = container.querySelector('input');
+
+		if (element) {
+			element.focus();
+			await fireEvent.click(element);
+			await fireEvent.click(screen.getByText("June 2021"));
+			await fireEvent.click(screen.getByText("April 2021"));
+
+			expect(screen.getByText("April 2021")).toBeInTheDocument();
 		}
 	});
 })
