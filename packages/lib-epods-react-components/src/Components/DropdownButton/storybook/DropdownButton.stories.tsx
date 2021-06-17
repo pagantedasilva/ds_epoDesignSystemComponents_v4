@@ -262,7 +262,7 @@ export const NestedLists = () => {
 
 	return (
 		<DropdownButton
-			onItemSelect={({ item }: {item: any}) => {
+			onItemSelect={(item: any) => {
 				console.log(`${item.label} selected`);
 			}}
 			items={items}
