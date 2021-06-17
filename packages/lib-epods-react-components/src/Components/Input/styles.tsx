@@ -22,7 +22,7 @@ export const InputBaseFontStyle = ($theme: any) => {
 		maxWidth: '100%',
 		minWidth: '0',
 		...$theme.typography.fontBaseP,
-		fontSize: '1.6rem',
+		fontSize: 'var(--epods--font-size-p)',
 		color: $theme.colors.grey950,
 	};
 };
