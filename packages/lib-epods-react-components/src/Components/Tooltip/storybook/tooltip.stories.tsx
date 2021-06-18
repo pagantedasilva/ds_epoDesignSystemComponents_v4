@@ -174,12 +174,12 @@ export const RefOverrides = () => {
 				<Textarea
 					readOnly
 					value={'NO AVAILABLE IN STATEFULL COMPONENTS'}
-					className={`mb-l ${css({ minHeight: '200px' })}`}
+					className={`mb-l ${css({ minHeight: '20rem' })}`}
 				></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Inner: {

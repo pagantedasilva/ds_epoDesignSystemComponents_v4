@@ -1,5 +1,4 @@
 import { ButtonGroupProps } from 'baseui/button-group';
-import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface CustomKind {

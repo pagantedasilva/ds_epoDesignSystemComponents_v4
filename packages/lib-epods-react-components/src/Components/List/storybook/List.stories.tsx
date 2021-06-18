@@ -62,7 +62,7 @@ export const ListGrouped = () => {
 				overrides={{
 					List: {
 						style: {
-							width: '200px',
+							width: '20rem',
 						},
 					},
 					Option: {
@@ -106,7 +106,7 @@ export const ListNested = () => {
 					items={FILE}
 					renderAll
 					overrides={{
-						List: { style: { width: '350px', overflow: 'auto' } },
+						List: { style: { width: '35rem', overflow: 'auto' } },
 						Option: {
 							props: {
 								getChildMenu: (item: { label: string }) => {
@@ -115,7 +115,7 @@ export const ListNested = () => {
 											<List
 												items={SSR_SUB_MENU}
 												overrides={{
-													List: { style: { width: '200px' } },
+													List: { style: { width: '20rem' } },
 													//Option: { props: { size: 'compact' } },
 												}}
 											/>
@@ -126,7 +126,7 @@ export const ListNested = () => {
 											<List
 												items={SERVER_SUB_MENU}
 												overrides={{
-													List: { style: { width: '200px' } },
+													List: { style: { width: '20rem' } },
 													//Option: { props: { size: 'compact' } },
 												}}
 											/>
@@ -164,8 +164,8 @@ export const ListCustomSidebar = () => {
 				overrides={{
 					List: {
 						style: {
-							height: '300px',
-							width: '450px',
+							height: '30rem',
+							width: '45rem',
 						},
 					},
 					Option: {
@@ -208,8 +208,8 @@ export const ListCustomBase = () => {
 				overrides={{
 					List: {
 						style: {
-							height: '300px',
-							width: '450px',
+							height: '30rem',
+							width: '45rem',
 						},
 					},
 					Option: {

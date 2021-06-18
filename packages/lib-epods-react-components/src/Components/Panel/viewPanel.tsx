@@ -1,11 +1,9 @@
 import React from 'react';
-import { Button } from '../Button';
-import { Panel, StatefulPanel, Accordion, StatefulPanelProps } from 'baseui/accordion';
+import { Panel, StatefulPanel, StatefulPanelProps } from 'baseui/accordion';
 import { IDummyProps } from './types';
 import { contentStyles } from './styles';
 import { styled, useStyletron } from '../../Themes';
 import { PanelOverrides } from './overrides';
-import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { mergeOverrides } from 'baseui';
 
 export const StatefulViewPanel = (props: IDummyProps & StatefulPanelProps) => {

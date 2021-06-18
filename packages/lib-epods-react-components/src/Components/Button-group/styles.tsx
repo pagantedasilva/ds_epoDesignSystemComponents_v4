@@ -7,7 +7,7 @@ export const groupStyles = (props: any): StyleObject => {
 	};
 };
 
-//TODO: remove !important when refactor Button
+//TODO: check to remove !important
 export const firstButtonStyles = {
 	borderTopLeftRadius: '0.4rem!important',
 	borderBottomLeftRadius: '0.4rem!important',

@@ -1,6 +1,5 @@
 import { KIND } from './';
-import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
-import { ISmartProps } from './types';
+import { borderColor, borderRadius, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 
 export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: any) => {
 	if (kind === 'positive') {
@@ -39,13 +38,15 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: an
 export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme: any) => {
 	return {
 		width: 'fit-content',
-		maxWidth: '375px',
+		maxWidth: '37.5rem',
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
 		...borderWidth('0.1rem'),
 		borderStyle: 'solid',
 		...borderRadius('var(--epods--space-inset-xs)'),
+
+		//TODO: change rgba colors for color palette variables
 		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
 		...paddingSize(
 			$theme.notification.notificationBodyPaddingTopBottom,
@@ -54,7 +55,8 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 			$theme.notification.notificationBodyPaddingLeft,
 		),
 		...notificationColor(kind, $theme),
-		['@media screen and (min-width: 1921px)']: {
+		//TODO: Update media queries and use the corresponding breakpoint css-variable
+		'@media screen and (min-width: 1921px)': {
 			// TODO: not working $theme.mediaQuery.large
 			maxWidth: '40rem',
 		},

@@ -10,9 +10,6 @@ export const stepStyle = {
 };
 
 export const stepIconStyle = {
-	// width: "var(--epods--line-height-h6)",
-	// height: "var(--epods--line-height-h6)",
-	// marginLeft: "var(--epods--space-inset-xxs)",
 	marginBotttom: '0',
 };
 
@@ -20,7 +17,6 @@ export const stepTitleStyle = {
 	height: 'var(--epods--line-height-h2)',
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--font-size-h4)',
-	// fontWeight: 'normal',
 	fontStretch: 'normal',
 	fontStyle: 'normal',
 	lineHeight: 'var(--epods--line-height-progress-steps)',
@@ -30,7 +26,6 @@ export const stepTitleStyle = {
 
 export const stepCurrentStyle = {
 	fontFamily: 'var(--epods--font-secondary)',
-	// fontWeight: 'var(--epods--font-width-progress-steps)',
 	height: 'var(--epods--line-height-h2)',
 	fontSize: 'var(--epods--font-size-h4)',
 	fontStretch: 'normal',
