@@ -79,7 +79,7 @@ const UnstyledList = styled('ul', {
 	...paddingSize('0', '0', '0', '0'),
 });
 
-const CustomStatelessAccordion: React.FC<{
+export const CustomStatelessAccordion: React.FC<{
 	expanded: React.Key[];
 	setExpanded: (value: React.SetStateAction<React.Key[]>) => void;
 }> = ({ children, expanded, setExpanded }) => {
@@ -190,7 +190,8 @@ const CustomPanel: React.FC<PanelProps> = props => (
 
 export const ShortcutsPanel: React.FC<{
 	onClose: () => void;
-}> = ({ onClose }) => {
+	id?: string;
+}> = ({ onClose, id: parentId }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();
 	const handlePrint = useReactToPrint({
@@ -221,6 +222,17 @@ export const ShortcutsPanel: React.FC<{
 		const shortcuts = await fileChangeEventHandler<Record<string, { isActive: boolean; keys: string }>>(event);
 		if (shortcuts) {
 			dispatch({ type: 'IMPORT_SHORTCUTS', payload: { contents: shortcuts } });
+			// @ts-ignore
+			document.dispatchEvent(
+				new CustomEvent('ds-keyboard-shortcuts-import', {
+					bubbles: true, // bubble event to containing elements
+					composed: true, // let the event pass through the shadowDOM boundary
+					detail: {
+						id: parentId,
+						payload: { contents: shortcuts },
+					},
+				}),
+			);
 		}
 	}
 
@@ -245,6 +257,17 @@ export const ShortcutsPanel: React.FC<{
 		focusOnShortcutResetButton(conflict.id);
 
 		dispatch({ type: 'OVERRIDE_CONNFLICT', payload: conflict });
+		// @ts-ignore
+		document.dispatchEvent(
+			new CustomEvent('ds-keyboard-shortcuts-override-conflict', {
+				bubbles: true, // bubble event to containing elements
+				composed: true, // let the event pass through the shadowDOM boundary
+				detail: {
+					id: parentId,
+					payload: { conflict },
+				},
+			}),
+		);
 		setConflict(null);
 	}
 
@@ -298,6 +321,7 @@ export const ShortcutsPanel: React.FC<{
 																htmlFor={`shortcut-is-in-page-${id}`}
 																title={name}
 															>
+																{/* @ts-ignore */}
 																<StringWithMatches text={name} matches={matches} />
 															</label>
 															{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
@@ -317,6 +341,20 @@ export const ShortcutsPanel: React.FC<{
 																			type: 'RESET_SHORTCUT_KEYS',
 																			payload: { id },
 																		});
+																		// @ts-ignore
+																		document.dispatchEvent(
+																			new CustomEvent(
+																				'ds-keyboard-shortcuts-reset-keys',
+																				{
+																					bubbles: true, // bubble event to containing elements
+																					composed: true, // let the event pass through the shadowDOM boundary
+																					detail: {
+																						id: parentId,
+																						payload: { id },
+																					},
+																				},
+																			),
+																		);
 																	},
 																}}
 																onComplete={value => {
@@ -338,6 +376,24 @@ export const ShortcutsPanel: React.FC<{
 																			type: 'SET_SHORTCUT_KEYS',
 																			payload: { id, keys: value },
 																		});
+
+																		// @ts-ignore
+																		document.dispatchEvent(
+																			new CustomEvent(
+																				'ds-keyboard-shortcuts-set-keys',
+																				{
+																					bubbles: true, // bubble event to containing elements
+																					composed: true, // let the event pass through the shadowDOM boundary
+																					detail: {
+																						id: parentId,
+																						payload: {
+																							id,
+																							keys: value,
+																						},
+																					},
+																				},
+																			),
+																		);
 																		setSavedNotificationId(id);
 																	}
 																}}
@@ -364,6 +420,21 @@ export const ShortcutsPanel: React.FC<{
 																			type: 'TOGGLE_IS_ACTIVE',
 																			payload: { id },
 																		});
+
+																		// @ts-ignore
+																		document.dispatchEvent(
+																			new CustomEvent(
+																				'ds-keyboard-shortcuts-toggle-is-active',
+																				{
+																					bubbles: true, // bubble event to containing elements
+																					composed: true, // let the event pass through the shadowDOM boundary
+																					detail: {
+																						id: parentId,
+																						payload: { id },
+																					},
+																				},
+																			),
+																		);
 																	}
 																}}
 																checked={itemState.isActive}
@@ -427,7 +498,6 @@ export const ShortcutsPanel: React.FC<{
 					<CustomStatefulPopover
 						className="p-0"
 						placement="topRight"
-						backgroundWhite
 						showArrow={false}
 						dismissOnEsc={true}
 						dismissOnClickOutside={true}
@@ -435,6 +505,13 @@ export const ShortcutsPanel: React.FC<{
 						accessibilityType="menu"
 						autoFocus={true}
 						focusLock={true}
+						overrides={{
+							Inner: {
+								style: {
+									background: 'var(--epods--color-white)',
+								},
+							},
+						}}
 						content={({ close }) => (
 							<StatefulMenu
 								items={items}
@@ -447,6 +524,17 @@ export const ShortcutsPanel: React.FC<{
 
 									if (item.id === 'reset-all') {
 										dispatch({ type: 'RESET_ALL_SHORTCUT_KEYS' });
+										// @ts-ignore
+										document.dispatchEvent(
+											new CustomEvent('ds-keyboard-shortcuts-reset-all', {
+												bubbles: true, // bubble event to containing elements
+												composed: true, // let the event pass through the shadowDOM boundary
+												detail: {
+													id: parentId,
+													payload: {},
+												},
+											}),
+										);
 										return;
 									}
 								}}
@@ -572,7 +660,7 @@ export const ShortcutsPanel: React.FC<{
 							</>
 						)}
 						<DialogFooter>
-							<Button onClick={conflictDiscard} theme="secondary" className="mr-s">
+							<Button onClick={conflictDiscard} theme="secondary" className="mr-s ml-auto">
 								Discard changes
 							</Button>
 							{state.shortcuts[conflict.conflictingKey]?.isDesactivatable === false ? null : (

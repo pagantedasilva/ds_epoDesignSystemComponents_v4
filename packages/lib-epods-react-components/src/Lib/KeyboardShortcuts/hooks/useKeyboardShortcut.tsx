@@ -1,11 +1,13 @@
 import React from 'react';
 import { useHotkeys } from 'react-hotkeys-hook';
 import { KeyboardShortcutsContext } from '../KeyboardShortcutsProvider';
+import { shortcutToString } from '../utils/shortcutToString';
 
 type UseKeyboardShortcutConfig = {
 	id: string;
 	handler?: Function;
 	deps?: any[];
+	focusedScope?: React.MutableRefObject<HTMLElement | null>;
 };
 type UseKeyboardShortcutReturnedValue = {
 	keys: string;
@@ -17,6 +19,7 @@ export function useKeyboardShortcut({
 	id,
 	handler,
 	deps = [],
+	focusedScope,
 }: UseKeyboardShortcutConfig): UseKeyboardShortcutReturnedValue {
 	const context = React.useContext(KeyboardShortcutsContext);
 
@@ -35,6 +38,10 @@ export function useKeyboardShortcut({
 		);
 	}
 
+	if (shortcutState.isLocal && !focusedScope && handler) {
+		throw new Error(`shortcut ${id} is a local shortcut but no "focusedScope" was supplied.`);
+	}
+
 	React.useEffect(() => {
 		dispatch({ type: 'SET_IS_IN_PAGE', payload: { id, isInPage: true } });
 		if (handler) {
@@ -46,9 +53,33 @@ export function useKeyboardShortcut({
 		// eslint-disable-next-line
 	}, []);
 
+	const wrappedHandler = React.useCallback(
+		event => {
+			if (!handler) {
+				return;
+			}
+
+			console.log(`(${id}) shortcutState.instances`, shortcutState.instances);
+			if (focusedScope) {
+				const activeElement = document.activeElement?.shadowRoot
+					? document.activeElement.shadowRoot.activeElement
+					: document.activeElement;
+				if (shortcutState.triggerIfUnfocusedSingleInstance && shortcutState.instances === 1) {
+					handler(event);
+					return;
+				} else if (focusedScope.current && activeElement && focusedScope.current.contains(activeElement)) {
+					handler(event);
+				}
+			} else {
+				handler(event);
+			}
+		},
+		[focusedScope, handler, id, shortcutState.instances, shortcutState.triggerIfUnfocusedSingleInstance],
+	);
+
 	useHotkeys(
 		shortcutState.keys,
-		() => handler && handler(),
+		wrappedHandler,
 		// @ts-ignorefconsl
 		{
 			enabled: shortcutState.isActive,
@@ -67,7 +98,7 @@ export function useKeyboardShortcut({
 
 	const noop = () => {};
 	return {
-		keys: shortcutState.keys,
+		keys: shortcutToString(shortcutState.keys),
 		isActive: shortcutState.isActive,
 		trigger: shortcutState.isActive ? shortcutState.handler ?? noop : noop,
 	} as UseKeyboardShortcutReturnedValue;

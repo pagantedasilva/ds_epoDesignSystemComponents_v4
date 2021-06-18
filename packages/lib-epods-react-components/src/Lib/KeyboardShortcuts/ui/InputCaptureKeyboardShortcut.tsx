@@ -1,10 +1,10 @@
 import React from 'react';
 import { KeyboardShortcutState } from '../redux/types';
 import keycode from 'keycode';
-import { normalizeKeyName } from './normalizeKeycode';
 import { Input } from '../../../Components/Input';
 import { MIcon } from '../../../Components/Icon';
 import { styled } from 'baseui';
+import { shortcutToString } from '../utils/shortcutToString';
 
 const Wrapper = styled('div', {
 	position: 'relative',
@@ -125,37 +125,18 @@ export const InputCaptureKeyboardShortcut: React.FC<{
 		setCurrentlyPressedKeycodes(removeKeyFromObject(currentlyPressedKeycodes, keycodeValue));
 	};
 
-	function isModified(key: string) {
-		return ['meta', 'shift', 'control', 'ctrl', 'alt'].includes(key);
-	}
-
-	function shortcutToString(keysStr: string) {
-		// return keysStr;
-		const keys = keysStr.split('+');
-		type ModifiersAndKeysTuple = [string[], string[]];
-		const dividedKeys: ModifiersAndKeysTuple = keys.reduce(
-			([modifiers, others]: ModifiersAndKeysTuple, cur: string): ModifiersAndKeysTuple => {
-				if (isModified(cur)) {
-					return [modifiers.concat([cur]), others];
-				} else {
-					return [modifiers, others.concat([cur])];
-				}
-			},
-			[[], []],
-		);
-
-		const uiValue = [...dividedKeys[0], ...dividedKeys[1]].map(w => normalizeKeyName(w)).join(' ');
-		return uiValue;
-	}
+	const value: string = isRecording ? '' : shortcutToString(state.keys) ?? '';
 
 	return (
 		<Wrapper className={className}>
 			<Input
+				type="text"
 				onFocus={onFocus}
 				onBlur={onBlur}
 				onKeyDown={onKeyDown}
 				onKeyUp={onKeyUp}
-				value={isRecording ? '' : shortcutToString(state.keys) ?? ''}
+				// @ts-ignore
+				value={value}
 				warning={hasConflict}
 				disabled={isOverridable === false}
 				placeholder={'Recording'}

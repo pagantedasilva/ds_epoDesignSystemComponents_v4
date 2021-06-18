@@ -7,7 +7,7 @@
   "private": false,
   "publishConfig": {
     "registry": "https://steps.everis.com/nexus/repository/EPODS.npm.hosted"
-  }, 
+  },
   "scripts": {
     "build-prod": "rollup --config config-files/prod/rollup.config.js",
     "build-dev": "rollup --config config-files/dev/rollup.config.js",
@@ -29,8 +29,7 @@
       "last 1 safari version"
     ]
   },
-  "devDependencies": {
-  },
+  "devDependencies": {},
   "sass": "main.scss",
   "style": "index.min.css",
   "dependencies": {

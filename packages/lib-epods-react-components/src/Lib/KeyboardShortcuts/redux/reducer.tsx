@@ -15,35 +15,47 @@ export function getPotencialConflict(state: State, id: string, newKeys?: string)
 	}
 
 	// const keysToCompre = newKeys ?? toCompare?.keys;
-	const potencialConflict = Object.keys(state.shortcuts).find(currentId => {
-		if (currentId === id) {
-			return false;
-		}
-		const current = state.shortcuts[currentId];
-		// check conflict by changing keys
-		if (newKeys) {
-			if (current.isActive && current.keys === newKeys) {
-				return true;
-			} else {
+	const potencialConflict = Object.keys(state.shortcuts)
+		.filter(currentId => {
+			const shortcut = state.shortcuts[currentId];
+			if (shortcut?.isLocal) {
 				return false;
 			}
-		} else {
-			// check conflict by activating shortcut
+			return true;
+		})
+		.find(currentId => {
+			if (currentId === id) {
+				return false;
+			}
+			const current = state.shortcuts[currentId];
+			// check conflict by changing keys
+			if (newKeys) {
+				if (current.isActive && current.keys === newKeys) {
+					return true;
+				} else {
+					return false;
+				}
+			} else {
+				// check conflict by activating shortcut
 
-			if (toCompare.keys === current.keys && current.isActive) {
-				return true;
-			} else {
-				return false;
+				if (toCompare.keys === current.keys && current.isActive) {
+					return true;
+				} else {
+					return false;
+				}
 			}
-		}
-	});
+		});
 	return potencialConflict ?? null;
 }
 
 export function keyboardShortcutReducer(state: State, action: Action): State {
+	console.log('reducer', action);
 	switch (action.type) {
 		case 'DESACTIVATE_SHORTCUT_BY_ID': {
 			const { id } = action.payload;
+			if (!state.shortcuts[id]) {
+				return state;
+			}
 			return {
 				...state,
 				shortcuts: {
@@ -57,6 +69,9 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 		}
 		case 'ADD_HANDLER': {
 			const { id, handler } = action.payload;
+			if (!state.shortcuts[id]) {
+				return state;
+			}
 			return {
 				...state,
 				shortcuts: {
@@ -70,6 +85,9 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 		}
 		case 'TOGGLE_IS_ACTIVE': {
 			const { id } = action.payload;
+			if (!state.shortcuts[id]) {
+				return state;
+			}
 			return {
 				...state,
 				shortcuts: {
@@ -83,6 +101,9 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 		}
 		case 'SET_IS_IN_PAGE': {
 			const { id, isInPage } = action.payload;
+			if (!state.shortcuts[id]) {
+				return state;
+			}
 			return {
 				...state,
 				shortcuts: {
@@ -90,14 +111,18 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 					[id]: {
 						...state.shortcuts[id],
 						isInPage: isInPage,
+						instances: isInPage ? state.shortcuts[id].instances + 1 : state.shortcuts[id].instances - 1,
 					},
 				},
 			};
 		}
 		case 'SET_SHORTCUT_KEYS': {
 			const { id, keys } = action.payload;
+			if (!state.shortcuts[id]) {
+				return state;
+			}
 
-			return {
+			const newState = {
 				...state,
 				shortcuts: {
 					...state.shortcuts,
@@ -107,9 +132,14 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 					},
 				},
 			};
+
+			return newState;
 		}
 		case 'RESET_SHORTCUT_KEYS': {
 			const { id } = action.payload;
+			if (!state.shortcuts[id]) {
+				return state;
+			}
 			return {
 				...state,
 				shortcuts: {
@@ -165,6 +195,9 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 
 			if (type === 'KEYS') {
 				const { conflictingKey, keys, id } = action.payload as ConflictKeys;
+				if (!state.shortcuts[id] || !state.shortcuts[conflictingKey]) {
+					return state;
+				}
 				return {
 					...state,
 					shortcuts: {
@@ -181,6 +214,10 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 				};
 			} else {
 				const { conflictingKey, id } = action.payload;
+				if (!state.shortcuts[id] || !state.shortcuts[conflictingKey]) {
+					return state;
+				}
+
 				return {
 					...state,
 					shortcuts: {
@@ -196,6 +233,17 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 					},
 				};
 			}
+		}
+		case 'ADD_CHILD_SHORTCUTS': {
+			const { state: childState } = action.payload;
+
+			return {
+				...state,
+				shortcuts: {
+					...state.shortcuts,
+					...childState.shortcuts,
+				},
+			};
 		}
 		default: {
 			throw new Error(`Unhandled action type: ${JSON.stringify(action, null, 2)}`);

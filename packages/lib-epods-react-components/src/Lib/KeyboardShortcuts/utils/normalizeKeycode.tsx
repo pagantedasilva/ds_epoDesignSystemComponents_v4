@@ -57,8 +57,7 @@ const KEY_NAMES: Record<string, { win?: string; mac?: string }> = {
 	},
 };
 
-const capitalize = s => {
-	if (typeof s !== 'string') return '';
+const capitalize = (s: string) => {
 	return s.charAt(0).toUpperCase() + s.slice(1);
 };
 
