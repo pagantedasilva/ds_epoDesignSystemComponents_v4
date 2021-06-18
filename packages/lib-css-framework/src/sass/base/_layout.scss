@@ -91,7 +91,7 @@ dl dt {
 
 ol,
 ol li {
-	margin-left: 0;
+	margin-left: 0rem;
 	font-family: var(--epods--font-secondary);
 	font-size: var(--epods--font-size-p);
 	list-style-type: decimal;
@@ -105,7 +105,9 @@ i:not(.material-icons):not(.pi):not([class*='icon-']) {
 
 ul,
 ol {
-	margin-left: calc(var(--epods--font-size-p) * 1.125);
+	margin-left: calc(
+		1.6rem * 1.125
+	); // margin-left: calc(var(--epods--font-size-p) * 1.125); // https://stackoverflow.com/questions/61258207/errors-in-css-variables-and-calculations-how-can-i-get-error-output
 	li {
 		font-family: var(--epods--font-secondary);
 		font-size: var(--epods--font-size-p);

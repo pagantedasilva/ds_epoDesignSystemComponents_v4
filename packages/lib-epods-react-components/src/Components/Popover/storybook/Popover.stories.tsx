@@ -163,6 +163,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 			<Popover
 				isOpen={isOpen}
 				accessibilityType="tooltip"
+				ignoreBoundary
 				triggerType="hover"
 				placement="right"
 				content={() => (
@@ -171,7 +172,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 					</div>
 				)}
 			>
-				<span onMouseOver={() => setIsOpen(true, 'onFocus')} onMouseLeave={() => setIsOpen(false, 'onFocus')}>
+				<div onMouseOver={() => setIsOpen(true, 'onFocus')} onMouseLeave={() => setIsOpen(false, 'onFocus')}>
 					<Dropdown
 						id="epo-dropdown-97586"
 						value={value}
@@ -182,7 +183,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 						onClose={() => setIsOpen(true, 'onClose')}
 						onBlur={() => setIsOpen(false, 'onBlur')}
 					></Dropdown>
-				</span>
+				</div>
 			</Popover>
 			<br />
 			<Button theme="tertiary">Close</Button>
@@ -199,6 +200,7 @@ export const FocusControl = (args: ISmartProps) => {
 				isOpen={isOpen}
 				placement="right"
 				onClickOutside={() => setIsOpen(false)}
+				onClick={() => setIsOpen(true)}
 				onEsc={() => setIsOpen(false)}
 				mountNode={myRef.current}
 				content={
@@ -214,7 +216,7 @@ export const FocusControl = (args: ISmartProps) => {
 					</div>
 				}
 			>
-				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)} onClick={() => setIsOpen(true)}>
+				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)}>
 					Popover stateful example
 				</span>
 			</Popover>

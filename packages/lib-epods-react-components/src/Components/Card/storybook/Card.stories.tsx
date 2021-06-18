@@ -99,7 +99,9 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="25rem" className="ml-s" src="https://picsum.photos/130" />
+					<div style={{ width: '25rem' }}>
+						<img className="ml-s" src="https://picsum.photos/130" />
+					</div>
 				</div>
 				<CardFooter>
 					<Button theme="secondary">
@@ -327,7 +329,9 @@ export const RefOverrides = () => {
 							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 							labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 						</p>
-						<img width="25rem" className="ml-s" src="https://picsum.photos/130" />
+						<div style={{ width: '25rem' }}>
+							<img className="ml-s" src="https://picsum.photos/130" />
+						</div>
 					</div>
 				</_Card>
 			</div>

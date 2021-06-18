@@ -83,11 +83,11 @@
 }
 
 .shadow {
-	box-shadow: 0 var(--epods--space-inset-s) var(--epods--space-inset-m) rgba(0, 0, 0, 0.15) !important;
+	box-shadow: 0 0.7rem 1.4rem rgba(0, 0, 0, 0.15) !important;
 }
 
 .shadow-lg {
-	box-shadow: 0 var(--epods--space-inset-m) var(--epods--space-inset-xl) rgba(0, 0, 0, 0.175) !important;
+	box-shadow: 0 1.4rem 5.6rem rgba(0, 0, 0, 0.175) !important;
 }
 
 .shadow-none {
@@ -924,7 +924,7 @@
 .ml-auto {
 	margin-left: auto !important;
 }
-
+/*
 .m-n-xs {
 	margin: calc(-1 * var(--epods--space-inset-xs)) !important;
 }
@@ -1074,7 +1074,7 @@
 .ml-n-xl {
 	margin-left: calc(-1 * var(--epods--space-inset-xl)) !important;
 }
-
+*/
 .p-0 {
 	padding: 0 !important;
 }
