@@ -8,9 +8,22 @@ import { FlexLayoutContainer, FlexLayoutWrapper, ToolbarWrapper, LayoutWrapper }
 import layout from './layout.json';
 import Toolbar from './Toolbar';
 import { IDummyProps } from './types';
+import { FlexLayoutProvider } from 'src/Lib/FlexLayout';
 
 const TabOne = lazy(() => import('./TabOne'));
 const TabTwo = lazy(() => import('./TabTwo'));
+
+// function Foo() {
+
+// }
+
+// export const EpoShell2: React.FC = () => {
+// 	return (
+// 		<FlexLayoutProvider>
+
+// 		</FlexLayoutProvider>
+// 	)
+// }
 
 export const EpoShell: React.FC<IDummyProps> = ({}) => {
 	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout as IJsonModel));
@@ -41,7 +54,13 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 	};
 
 	const createCustomButton = () => {
-		return <MIcon tabindex={0} icon="info" style={{marginRight: "6px", color:"var(--epods--color-bluegrey-600)"}}></MIcon>;
+		return (
+			<MIcon
+				tabindex={0}
+				icon="info"
+				style={{ marginRight: '6px', color: 'var(--epods--color-bluegrey-600)' }}
+			></MIcon>
+		);
 	};
 
 	const onModelChange = (model: Model) => {
@@ -62,8 +81,16 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 						iconFactory={createCustomButton}
 						icons={{
 							close: <Button theme="secondary" size="compact" iconBefore="clear"></Button>,
-							maximize: <Button theme="secondary" size="compact">:)</Button>,
-							restore: <Button theme="secondary" size="compact">:(</Button>,
+							maximize: (
+								<Button theme="secondary" size="compact">
+									:)
+								</Button>
+							),
+							restore: (
+								<Button theme="secondary" size="compact">
+									:(
+								</Button>
+							),
 						}}
 					></FlexLayout.Layout>
 				</LayoutWrapper>
