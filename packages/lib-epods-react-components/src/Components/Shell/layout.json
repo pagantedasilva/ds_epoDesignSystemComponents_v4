@@ -1,8 +1,31 @@
 {
-  "global": {
-    "tabEnableFloat": true
-  },
-  "borders": [],
+  "global": { "tabEnableClose": true, "splitterSize": 16, "tabCloseType": 3, "tabEnableFloat": true },
+  "borders":[
+    {
+      "type": "border",
+      "location":"top",
+      "size": 100,
+      "children": [
+          {
+          "type": "tab",
+          "name": "Top Border",
+          "component": "text"
+          }
+        ]
+    },
+    {
+      "type": "border",
+      "location":"left",
+      "size": 100,
+      "children": [
+        {
+        "type": "tab",
+        "name": "Left Border",
+        "component": "text"
+        }
+      ]
+     }
+  ],
   "layout" :{
     "type": "row",
     "weight": 100,
@@ -11,30 +34,43 @@
         "type": "tabset",
         "weight": 50,
         "selected": 0,
-        "id": "fooSet",
+        "id": "panelOneTabset",
         "children": [
           {
             "type": "tab",
-            "id": "foo",
-            "name": "Foo",
-            "component":"foo"
+            "id": "tabOne",
+            "name": "Tab One",
+            "component": "tabOne"
           }
         ]
       },
       {
-        "type": "tabset",
+				"type": "tabset",
+				"id": "panelTwoTabset",
         "weight": 50,
-        "selected": 0,
-        "id": "barSet",
-        "children": [
+				"selected": 6,
+				"name": "Navigation tab set",
+				"enableDrop": false,
+				"enableDrag": false,
+				"enableDivide": false,
+				"enableTabStrip": false,
+        "enableHeader": true,
+        "enableMaximize": false,
+				"children": [
           {
-            "id": "bar",
-            "type": "tab",
-            "name": "Bar",
-            "component":"bar"
+            "type": "grid",
+            "id": "tabTwo",
+            "name": "Tab Two",
+            "component": "tabTwo",
+            "enableDrop": false,
+            "enableDrag": false,
+            "enableDivide": false,
+            "enableTabStrip": true,
+            "enableHeader": true,
+            "enableMaximize": true
           }
         ]
-      }
+			}
     ]
   }
 }
