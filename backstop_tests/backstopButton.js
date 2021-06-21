@@ -40,7 +40,7 @@ module.exports = {
     scenarios: [
         {
             label: "EPO DS - Button primary",
-            url: "http://localhost:56539/iframe.html?id=basics-button--themes&args=&viewMode=story",
+            url: "http://localhost:56266/iframe.html?id=basics-button--themes&args=&viewMode=story",
             selectors: ["#root button:first-child"],
             selectorExpansion: true,
             misMatchThreshold: 0,
@@ -48,7 +48,7 @@ module.exports = {
         },
         {
             label: "EPO DS - Button toggle",
-            url: "http://localhost:56539/iframe.html?id=basics-button--themes&args=&viewMode=story",
+            url: "http://localhost:56266/iframe.html?id=basics-button--themes&args=&viewMode=story",
             selectors: ["#root button:last-child"],
             selectorExpansion: true,
             misMatchThreshold: 0,

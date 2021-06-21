@@ -18,22 +18,20 @@
 // ***********************************************
 
 const severityIndicators = {
-    // minor: 'white-circle',
-    // moderate: '<p>&#128512;</p>',
-    // serious: 'orange-circle',
-    // critical: 'red-circle',
-    minor: 'Minor severity',
-    moderate: 'Moderate severity',
-    serious: 'Serious severity',
-    critical: 'Critical severity'
+    minor: '⚪',
+    moderate: '🟡',
+    serious: '🟠',
+    critical: '🔴'
 }
 
+// Shows severity indicators and where to fix on the cypress-axe report
+// It also displays a help URL sending the user to a deque-university page
 function callback(violations) {
     violations.forEach(violation => {
         const nodes = Cypress.$(violation.nodes.map(node => node.target).join(','))
 
         Cypress.log({
-            name:`${severityIndicators[violation.impact]} - A11Y - `,
+            name: `${severityIndicators[violation.impact]} - Help URL - `,
             consoleProps: () => violation,
             $el: nodes,
             message: `[${violation.help}](${violation.helpUrl})`
@@ -41,8 +39,7 @@ function callback(violations) {
 
         violation.nodes.forEach(({ target }) => {
             Cypress.log({
-                // name: 'Wrench-tool',
-                name: 'Fix',
+                name: '🛠',
                 consoleProps: () => violation,
                 $el: Cypress.$(target.join(',')),
                 message: target
