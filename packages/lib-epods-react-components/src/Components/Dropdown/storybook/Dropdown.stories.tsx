@@ -338,7 +338,7 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
-			marginRight: '0.8remremrem',
+			marginRight: '0.8rem',
 			height: '1.6rem',
 			width: '1.6rem',
 			borderRadius: '0.4rem',
