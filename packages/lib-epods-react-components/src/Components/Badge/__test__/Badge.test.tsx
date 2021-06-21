@@ -60,15 +60,8 @@ describe('Badge Component Tests', () => {
 		const renderer = createRenderer();
 		renderer.render(<Badge data-testid="test-badge-viewport" />);
 		const result = renderer.getMountedInstance();
-		//console.log('result: ' + JSON.stringify(renderer));
-		//console.log('result.props.className: ' + result);
-		//console.log('result.type: ' + result);
-		//expect(result.key).toBe('2.2rem');
 
 		resizeWindow(2500);
-		//console.log('window.innerWidthOriginal ' + window.innerWidth);
-		//console.info('innerWidthOriginal ' + innerWidth);
-		// Badge height should be 2.4rem
 		expect(style.height).toBe('2.4rem');
 
 		resizeWindow(500);
