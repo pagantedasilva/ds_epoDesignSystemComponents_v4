@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { DocBreadcrumbs as Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
-// import '@epo/css-framework/lib/index.min.css';
+
 import { Link } from '../../Link';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Theme, useStyletron } from '../../../Themes';

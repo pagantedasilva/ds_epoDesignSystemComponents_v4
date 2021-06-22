@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { DocButton as _Button, IPropTypes } from './ButtonDoc';
-// import '@epo/css-framework/lib/index.min.css';
+
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {

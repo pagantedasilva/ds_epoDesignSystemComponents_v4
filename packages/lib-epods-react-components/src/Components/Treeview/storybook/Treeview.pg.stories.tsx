@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 
-// import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
 import { TreeView } from '../TreeView';

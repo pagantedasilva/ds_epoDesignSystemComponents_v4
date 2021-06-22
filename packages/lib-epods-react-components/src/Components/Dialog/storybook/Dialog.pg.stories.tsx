@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { DocDialog as Dialog, IPropTypes } from './DialogDoc';
-// import '@epo/css-framework/lib/index.min.css';
+
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import ChatIcon from '@material-ui/icons/Chat'
+import ChatIcon from '@material-ui/icons/Chat';
 export default {
 	title: 'Drupal/Overlays/Dialog',
 	component: Dialog,

@@ -3,11 +3,11 @@ import React from 'react';
 import { DocButton as Button, IPropTypes } from './ButtonDoc';
 import { Textarea } from '../../Textarea';
 import { Button as _Button } from '../';
-// import '@epo/css-framework/lib/index.min.css';
+
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
 import CheckIcon from '@material-ui/icons/Check';
-import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
+import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
 
 export default {
 	title: 'Basics/Button',
@@ -125,7 +125,12 @@ export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button {...args} className="mr-s" endEnhancer={<KeyboardArrowRightIcon className="icon-small" />}>
 				Afters
 			</Button>
-			<Button {...args} className="mr-s" startEnhancer={<CheckIcon className="icon-small" />} aria-label="action_name" />
+			<Button
+				{...args}
+				className="mr-s"
+				startEnhancer={<CheckIcon className="icon-small" />}
+				aria-label="action_name"
+			/>
 		</>
 	);
 };

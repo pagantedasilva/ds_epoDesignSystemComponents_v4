@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DocDialog as Dialog, IPropTypes } from './DialogDoc';
-// import '@epo/css-framework/lib/index.min.css';
+
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';

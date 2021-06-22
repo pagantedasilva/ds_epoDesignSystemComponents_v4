@@ -1,5 +1,5 @@
 import React from 'react';
-// import '@epo/css-framework/lib/index.min.css';
+
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Accordion } from '..';
 import { Panel, StatefulPanel } from '../../Panel';
