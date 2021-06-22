@@ -5,6 +5,7 @@ import { BaseProvider } from '../../Themes/';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { ISmartProps } from './types';
 import { EpoShell } from './view';
+import './styles.scss';
 
 export type ShellProps = ISmartProps;
 const engine = new Styletron({ prefix: 'epo_' });

@@ -1,12 +1,11 @@
 import React, { useEffect } from 'react';
 import { Tabs } from 'baseui/tabs-motion';
-import { BaseProvider, mergeOverrides, useStyletron } from 'baseui';
+import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/index';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Tab } from '../Tab-motion';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
-import { Icon, MIcon } from '../Icon';
+import { MIcon } from '../Icon';
 import { overrides as customOverrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;

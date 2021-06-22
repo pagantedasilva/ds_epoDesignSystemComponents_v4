@@ -182,14 +182,14 @@ export const PlaygroundLite = () => {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
+		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
-					width: '350px',
+					width: '35rem',
 					padding: '0.2rem',
 					margin: '-0.2rem',
 					background: '#ffffff',
-					boxShadow: '0.3rem 0px 0.3rem -0.3rem gray',
+					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',

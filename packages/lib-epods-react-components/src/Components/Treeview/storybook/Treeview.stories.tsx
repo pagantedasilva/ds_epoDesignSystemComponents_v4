@@ -78,7 +78,7 @@ export function BasicTreeview() {
 		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
-					width: '350px',
+					width: '35rem',
 					padding: '0.2rem',
 					margin: '-0.2rem',
 					background: '#ffffff',
@@ -135,7 +135,7 @@ export function DirectoryTreeView() {
 		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
-					width: '350px',
+					width: '35rem',
 					padding: '0.2rem',
 					margin: '-0.2rem',
 					background: '#ffffff',
@@ -215,7 +215,7 @@ export function Multiselect() {
 		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
-					width: '350px',
+					width: '35rem',
 					padding: '0.2rem',
 					margin: '-0.2rem',
 					background: '#ffffff',
@@ -322,7 +322,7 @@ export function Multiselect2() {
 		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
-					width: '350px',
+					width: '35rem',
 					padding: '0.2rem',
 					margin: '-0.2rem',
 					background: '#ffffff',
@@ -424,7 +424,7 @@ export function Multiselect3() {
 		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
-					width: '350px',
+					width: '35rem',
 					padding: '0.2rem',
 					margin: '-0.2rem',
 					background: '#ffffff',

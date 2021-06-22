@@ -1,4 +1,3 @@
-import { styled } from 'baseui';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
@@ -13,20 +12,23 @@ const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD:
 
 const onlyIcon = (childrenText: any, initProps: any) => {
 	return (
-		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconBefore && initProps?.iconAfter) ||
-		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
+		((!childrenText || childrenText === '') &&
+			!initProps?.text &&
+			!initProps?.iconBefore &&
+			initProps?.iconAfter) ||
+		((!childrenText || childrenText === '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
 	);
 };
 
 export const buttonBaseStyle = (_props: any) => {
 	return {
-		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
+		fontSize: '1.6rem',
 		...marginSize('0', '0', '0', '0'),
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
 		position: 'relative',
-		transitionDuration: '0 !important',
+		transitionDuration: '0 !important', //TODO: check to remove !important
 		':hover': {
 			cursor: 'pointer',
 		},

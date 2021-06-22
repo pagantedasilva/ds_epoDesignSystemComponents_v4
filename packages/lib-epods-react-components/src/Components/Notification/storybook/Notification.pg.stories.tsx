@@ -1,16 +1,14 @@
 import React from 'react';
 
-import MemoNotification, { DocNotification as Notification, IPropTypes } from './NotificationDoc';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { DocNotification as Notification, IPropTypes } from './NotificationDoc';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/Notification',
 	component: Notification,
 	argTypes: {
 		theme: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
-		//tooltip: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
 		title: { table: { disable: true } },
 		text: {
@@ -133,7 +131,7 @@ export const PlaygroundLite = ({
 	<div
 		className="p-m my-0"
 		style={{
-			width: '500px',
+			width: '50rem',
 		}}
 	>
 		<Notification {...args} text={text} externalLink={externalLink} link={link} />

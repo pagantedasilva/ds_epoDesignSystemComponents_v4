@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
 import { PanelFooter } from '..';
 import { useStyletron } from '../../../Themes';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
 import { Panel as _Panel } from '../';
 import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
 import { Textarea } from '../../Textarea';
-import MemoPanel, { DocPanel as Panel, IPropTypes } from './PanelDoc';
+import { DocPanel as Panel, IPropTypes } from './PanelDoc';
 
 export default {
 	title: 'Information/Panel',
@@ -16,8 +16,6 @@ export default {
 	argTypes: {
 		title: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
-		//action: { table: { category: 'Content' } },
-		//onAction: { table: { category: 'Content' } },
 		onChange: { table: { category: 'Events' } },
 		onClick: { table: { category: 'Events' } },
 		onKeyDown: { table: { category: 'Events' } },
@@ -28,7 +26,6 @@ export default {
 		renderAll: { table: { disable: true } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
-		//...getStorybookFormTableConfig,
 		tabIndex: { table: { category: 'Header item properties' } },
 		'header-props': { table: { category: 'Header item properties' } },
 	},
@@ -184,7 +181,6 @@ const WithDSComponent = ({ ...args }: IPropTypes) => {
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = useState<any>('');
 	const [expanded, setExpanded] = useState(false);
 
@@ -242,11 +238,11 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							PanelContainer: {
@@ -260,6 +256,7 @@ export const RefOverrides = () => {
 							},
 							Content: {
 								style: {
+									//TODO: use a color palette variable instead of hex colors
 									backgroundColor: '#f2f2f2',
 								},
 							},

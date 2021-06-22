@@ -1,14 +1,9 @@
 import React from 'react';
 import { StatefulMenu } from 'baseui/menu';
-import { ThemeProvider } from 'baseui';
 
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const View = (props: IDummyProps) => {
 	const { items = [], ...rest } = props;
-	return (
-			<StatefulMenu items={items} {...rest} />
-	);
+	return <StatefulMenu items={items} {...rest} />;
 };
