@@ -52,6 +52,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
+		lineHeight: 'var(--epods--feedback-staticText-line-height)',
 		...marginSize('0', '0', '0', '0'),
 		...paddingSize(
 			$theme.feedback.feedbackBodyPaddingTopBottom,
@@ -100,13 +101,10 @@ export const snackbarBodyStyle = {
 };
 
 export const snackbarLinkStyle = {
-	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: 'var(--epods--feedback-text-font-size)',
 	color: 'var(--epods--color-signal-info-icon)',
 	paddingLeft: 'var(--epods--feedback-link-padding)',
 	paddingRight: 'var(--epods--feedback-link-padding)',
 	flexShrink: 0,
-	lineHeight: 'var(--epods--feedback-staticText-line-height)',
 };
 
 export const snackbarCloseStyle = {

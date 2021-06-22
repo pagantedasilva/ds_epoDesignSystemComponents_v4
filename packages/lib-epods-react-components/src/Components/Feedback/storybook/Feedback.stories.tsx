@@ -95,11 +95,18 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 );
 export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 	<div style={{ width: '40rem' }}>
-		<Feedback
+		<_Feedback
 			{...args}
 			link={{ text: `Undo`, url: 'javascript:void(0)' }}
 			tooltip
 			noEllipsis
+			overrides={{
+				Body: {
+					style: {
+						fontSize: '0.8rem',
+					},
+				},
+			}}
 			text={
 				'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 			}
