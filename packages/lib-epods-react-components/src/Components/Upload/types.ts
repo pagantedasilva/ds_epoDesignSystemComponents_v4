@@ -88,7 +88,6 @@ export interface ISharedOwnProps {
 	/**
 	 * Pattern to restrict the allowed file types such as "image/*".
 	 */
-
 	accept?: string; //	false
 	/**
 	 * Disables the upload functionality.
@@ -97,7 +96,6 @@ export interface ISharedOwnProps {
 	/**
 	 * When enabled, upload begins automatically after selection is completed.
 	 */
-
 	auto?: boolean; //	false
 	/**
 	 * Maximum file size allowed in bytes.
@@ -153,43 +151,43 @@ export interface ISharedOwnProps {
 	/**
 	 * Callback to invoke before file upload begins to customize the request such as post parameters before the files.
 	 */
-	onBeforeUpload?(e: BeforeUploadParams): void;
+	onBeforeUpload?: (e: BeforeUploadParams) => void;
 	/**
 	 * Callback to invoke before file send begins to customize the request such as adding headers.
 	 */
-	onBeforeSend?(e: BeforeSendParams): void;
+	onBeforeSend?: (e: BeforeSendParams) => void;
 	/**
 	 * Callback to invoke when file upload is complete.
 	 */
-	onUpload?(e: UploadParams): void;
+	onUpload?: (e: UploadParams) => void;
 	/**
 	 * Callback to invoke if file upload fails.
 	 */
-	onError?(e: ErrorParams): void;
+	onError?: (e: ErrorParams) => void;
 	/**
 	 * Callback to invoke when files in queue are removed without uploading.
 	 */
-	onClear?(): void;
+	onClear?: () => void;
 	/**
 	 * Callback to invoke when file upload is complete.
 	 */
-	onSelect?(e: SelectParams): void;
+	onSelect?: (e: SelectParams) => void;
 	/**
 	 * Callback to invoke when files are selected.
 	 */
-	onProgress?(e: ProgressParams): void;
+	onProgress?: (e: ProgressParams) => void;
 	/**
 	 * Callback to invoke when a validation file fails.
 	 */
-	onValidationFail?(file: File): void;
+	onValidationFail?: (file: File) => void;
 	/**
 	 * Callback to invoke in custom upload mode to upload the files manually.
 	 */
-	uploadHandler?(e: FilesParam): void;
+	uploadHandler?: (e: FilesParam) => void;
 	/**
 	 * Callback to invoke when a file is removed without uploading using clear button of a file.
 	 */
-	onRemove?(e: RemoveParams): void;
+	onRemove?: (e: RemoveParams) => void;
 	/**
 	 * Uploads the selected files.
 	 */
