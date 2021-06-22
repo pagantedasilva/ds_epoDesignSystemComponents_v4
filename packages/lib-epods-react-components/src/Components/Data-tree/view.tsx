@@ -7,9 +7,9 @@ import { IDummyProps } from './types';
 // import './styles.scss';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { rootref, ...rest } = props;
+	const { rootref, testId = 'epo-data-tree', ...rest } = props;
 	return (
-		<div data-epo="epo-table" className="epo-table">
+		<div data-testid={testId} data-epo="epo-table" className="epo-table">
 			<TreeTable ref={rootref} {...rest}></TreeTable>
 		</div>
 	);
