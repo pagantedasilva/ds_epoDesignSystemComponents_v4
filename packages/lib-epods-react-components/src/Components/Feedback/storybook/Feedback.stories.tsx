@@ -15,6 +15,7 @@ export default {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
+		noEllipsis: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
 		text: { table: { category: 'Content' } },
 		externalLink: { table: { category: 'Content' } },
@@ -91,6 +92,19 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 			'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 		}
 	/>
+);
+export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
+	<div style={{ width: '40rem' }}>
+		<Feedback
+			{...args}
+			link={{ text: `Undo`, url: 'javascript:void(0)' }}
+			tooltip
+			noEllipsis
+			text={
+				'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
+			}
+		/>
+	</div>
 );
 
 export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
