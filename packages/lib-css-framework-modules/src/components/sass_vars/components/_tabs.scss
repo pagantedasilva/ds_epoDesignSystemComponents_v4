@@ -1,0 +1,35 @@
+/* Tabs and Tab */
+[data-epo='epo-tabs'] {
+	/* Colors */
+	--epods--tab-color-default: var(--epods--color-brand-blue);
+	--epods--tab-color-active: var(--epods--color-primary);
+	--epods--tab-color-disabled: var(--epods--color-grey-500);
+	--epods--tab-color-hover: var(--epods--color-grey-700);
+
+	/* Highlight bar */
+	--epods--tab-selected-clue-height: 0.2rem;
+
+	/* Measurements */
+	--epods--tab-height: 2.2rem;
+	--epods--tab-padding-vertical: 0.6rem;
+	--epods--tabl--padding-horzontal: calc(2.8rem / 2);
+	--epods--tab-padding: var(--epods--tab-padding-vertical) var(--epods--tabl--padding-horzontal);
+	--epods--tab-icon-size: 1.8rem;
+	--epods--tab-icon-margin: 0.4rem;
+	--epods--tab-font-size: 1.6rem;
+
+	/* Responsive */
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--tab-height: 2.2rem;
+		--epods--tab-padding-vertical: 0.6rem;
+		--epods--tabl--padding-horzontal: calc(3.2rem / 2);
+	}
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--tab-height: 2.5rem;
+		--epods--tab-padding-vertical: 0.7rem;
+		--epods--tabl--padding-horzontal: calc(3.6rem / 2);
+		--epods--tab-icon-size: 2rem;
+		--epods--tab-icon-margin: 0.5rem;
+		--epods--tab-font-size: 1.8rem;
+	}
+}
