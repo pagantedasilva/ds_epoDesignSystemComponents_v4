@@ -125,8 +125,8 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 		<div
 			className="p-m my-0"
 			style={{
-				height: '300px',
-				width: '500px',
+				height: '30rem',
+				width: '50rem',
 			}}
 		>
 			<_Card header={header} {...args} icon={icon}>
@@ -135,7 +135,7 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					<img width="25rem" className="ml-s" src="https://picsum.photos/130" />
 				</div>
 				<CardFooter>
 					<Button theme="secondary">Button</Button>

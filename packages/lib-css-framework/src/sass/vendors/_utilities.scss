@@ -83,11 +83,11 @@
 }
 
 .shadow {
-	box-shadow: 0 var(--epods--space-inset-s) var(--epods--space-inset-m) rgba(0, 0, 0, 0.15) !important;
+	box-shadow: 0 0.7rem 1.4rem rgba(0, 0, 0, 0.15) !important;
 }
 
 .shadow-lg {
-	box-shadow: 0 var(--epods--space-inset-m) var(--epods--space-inset-xl) rgba(0, 0, 0, 0.175) !important;
+	box-shadow: 0 1.4rem 5.6rem rgba(0, 0, 0, 0.175) !important;
 }
 
 .shadow-none {

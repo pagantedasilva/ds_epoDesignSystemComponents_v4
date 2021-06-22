@@ -219,7 +219,7 @@ button {
 
 .p-autocomplete-dd .p-autocomplete-dropdown {
 	border-top-left-radius: 0;
-	border-bottom-left-radius: 0px;
+	border-bottom-left-radius: 0rem;
 }
 
 .p-autocomplete .p-autocomplete-panel {
@@ -706,25 +706,25 @@ button {
 }
 
 .p-colorpicker-panel .p-colorpicker-color-selector {
-	width: 150px;
-	height: 150px;
+	width: 15rem;
+	height: 15rem;
 	top: 0.8rem;
 	left: 0.8rem;
 	position: absolute;
 }
 
 .p-colorpicker-panel .p-colorpicker-color {
-	width: 150px;
-	height: 150px;
+	width: 15rem;
+	height: 15rem;
 }
 
 .p-colorpicker-panel .p-colorpicker-color-handle {
 	position: absolute;
-	top: 0px;
-	left: 150px;
+	top: 0rem;
+	left: 15rem;
 	border-radius: 100%;
-	width: 10px;
-	height: 10px;
+	width: 1rem;
+	height: 1rem;
 	border-width: 0.1rem;
 	border-style: solid;
 	margin: -0.5rem 0 0 -0.5rem;
@@ -734,21 +734,21 @@ button {
 
 .p-colorpicker-panel .p-colorpicker-hue {
 	width: 1.7rem;
-	height: 150px;
+	height: 15rem;
 	top: 0.8rem;
-	left: 167px;
+	left: 16.7rem;
 	position: absolute;
 	opacity: 0.85;
 }
 
 .p-colorpicker-panel .p-colorpicker-hue-handle {
 	position: absolute;
-	top: 150px;
-	left: 0px;
+	top: 15rem;
+	left: 0rem;
 	width: 2.1rem;
 	margin-left: -0.2rem;
 	margin-top: -0.5rem;
-	height: 10px;
+	height: 1rem;
 	border-width: 0.2rem;
 	border-style: solid;
 	opacity: 0.85;
@@ -813,7 +813,7 @@ button {
 .p-datascroller .p-datascroller-footer {
 	text-align: center;
 	padding: 0.25em 0.625em;
-	border-top: 0px none;
+	border-top: 0rem none;
 }
 
 .p-datascroller .p-datascroller-content {
@@ -966,7 +966,7 @@ button {
 	margin: 0;
 	width: 0.5rem;
 	height: 100%;
-	padding: 0px;
+	padding: 0rem;
 	cursor: col-resize;
 	border: 0.1rem solid transparent;
 }
@@ -1114,12 +1114,12 @@ button {
 
 .p-dialog-top .p-dialog-enter,
 .p-dialog-top .p-dialog-exit-active {
-	transform: translate3d(0px, -100%, 0px);
+	transform: translate3d(0rem, -100%, 0rem);
 }
 
 .p-dialog-bottom .p-dialog-enter,
 .p-dialog-bottom .p-dialog-exit-active {
-	transform: translate3d(0px, 100%, 0px);
+	transform: translate3d(0rem, 100%, 0rem);
 }
 
 .p-dialog-left .p-dialog-enter,
@@ -1128,7 +1128,7 @@ button {
 .p-dialog-top-left .p-dialog-exit-active,
 .p-dialog-bottom-left .p-dialog-enter,
 .p-dialog-bottom-left .p-dialog-exit-active {
-	transform: translate3d(-100%, 0px, 0px);
+	transform: translate3d(-100%, 0rem, 0rem);
 }
 
 .p-dialog-right .p-dialog-enter,
@@ -1137,7 +1137,7 @@ button {
 .p-dialog-top-right .p-dialog-exit-active,
 .p-dialog-bottom-right .p-dialog-enter,
 .p-dialog-bottom-right .p-dialog-exit-active {
-	transform: translate3d(100%, 0px, 0px);
+	transform: translate3d(100%, 0rem, 0rem);
 }
 
 .p-dialog-top .p-dialog-enter-active,
@@ -1148,7 +1148,7 @@ button {
 .p-dialog-right .p-dialog-enter-active,
 .p-dialog-top-right .p-dialog-enter-active,
 .p-dialog-bottom-right .p-dialog-enter-active {
-	transform: translate3d(0px, 0px, 0px);
+	transform: translate3d(0rem, 0rem, 0rem);
 }
 
 /* Maximize */
@@ -2342,7 +2342,7 @@ input.p-dropdown-label {
 }
 
 .p-organizationchart-line-right {
-	border-radius: 0px;
+	border-radius: 0rem;
 }
 
 .p-organizationchart-line-left {
@@ -2355,12 +2355,12 @@ input.p-dropdown-label {
 
 .p-overlaypanel {
 	position: absolute;
-	margin-top: 10px;
+	margin-top: 1rem;
 }
 
 .p-overlaypanel-flipped {
 	margin-top: 0;
-	margin-bottom: 10px;
+	margin-bottom: 1rem;
 }
 
 .p-overlaypanel-close {
@@ -2413,8 +2413,8 @@ input.p-dropdown-label {
 }
 
 .p-overlaypanel:before {
-	border-width: 10px;
-	margin-left: -10px;
+	border-width: 1rem;
+	margin-left: -1rem;
 }
 
 .p-overlaypanel-flipped:after,
@@ -3649,7 +3649,7 @@ input.p-dropdown-label {
 	margin: 0;
 	width: 0.5rem;
 	height: 100%;
-	padding: 0px;
+	padding: 0rem;
 	cursor: col-resize;
 	border: 0.1rem solid transparent;
 }
@@ -3687,8 +3687,8 @@ input.p-dropdown-label {
 
 .p-treetable-unfrozen-view {
 	position: absolute;
-	top: 0px;
-	left: 0px;
+	top: 0rem;
+	left: 0rem;
 }
 
 /* Reorder */

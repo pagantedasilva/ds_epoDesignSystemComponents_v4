@@ -116,6 +116,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 						display: 'block',
 						position: 'absolute' as any,
 						zIndex: 1,
+						//TODO: change hex colors for color palette variables
 						color: '#5E7C8F',
 						fontSize: '1.8rem',
 					},
@@ -125,7 +126,6 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		EndEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					//...inputBackStyle,
 					...IconAfterInputStyles($theme),
 					backgroundColor: 'transparent',
 				};
@@ -134,7 +134,6 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		StartEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					//...inputBackStyle,
 					...IconBeforeInputStyles($theme),
 					backgroundColor: 'transparent',
 				};

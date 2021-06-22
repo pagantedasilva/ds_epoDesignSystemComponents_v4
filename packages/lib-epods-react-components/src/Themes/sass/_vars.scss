@@ -132,22 +132,22 @@
 	/***/
 	/* Spacing - Stack */
 	/* ------------------------- */
-	--epods--space-stack-xxs: 0 0 --epods--space-inset-xxs 0;
-	--epods--space-stack-xs: 0 0 --epods--space-inset-xs 0;
-	--epods--space-stack-s: 0 0 --epods--space-inset-s 0;
-	--epods--space-stack-m: 0 0 --epods--space-inset-m 0;
-	--epods--space-stack-l: 0 0 --epods--space-inset-l 0;
-	--epods--space-stack-xl: 0 0 --epods--space-inset-xl 0;
+	--epods--space-stack-xxs: 0 0 var(--epods--space-inset-xxs) 0;
+	--epods--space-stack-xs: 0 0 var(--epods--space-inset-xs) 0;
+	--epods--space-stack-s: 0 0 var(--epods--space-inset-s) 0;
+	--epods--space-stack-m: 0 0 var(--epods--space-inset-m) 0;
+	--epods--space-stack-l: 0 0 var(--epods--space-inset-l) 0;
+	--epods--space-stack-xl: 0 0 var(--epods--space-inset-xl) 0;
 
 	/***/
 	/* Spacing - Inline */
 	/* ------------------------- */
-	--epods--space-inline-xxs: 0 --epods--space-inset-xxs 0 0;
-	--epods--space-inline-xs: 0 --epods--space-inset-xs 0 0;
-	--epods--space-inline-s: 0 --epods--space-inset-s 0 0;
-	--epods--space-inline-m: 0 --epods--space-inset-m 0 0;
-	--epods--space-inline-l: 0 --epods--space-inset-l 0 0;
-	--epods--space-inline-xl: 0 --epods--space-inset-xl 0 0;
+	--epods--space-inline-xxs: 0 var(--epods--space-inset-xxs) 0 0;
+	--epods--space-inline-xs: 0 var(--epods--space-inset-xs) 0 0;
+	--epods--space-inline-s: 0 var(--epods--space-inset-s) 0 0;
+	--epods--space-inline-m: 0 var(--epods--space-inset-m) 0 0;
+	--epods--space-inline-l: 0 var(--epods--space-inset-l) 0 0;
+	--epods--space-inline-xl: 0 var(--epods--space-inset-xl) 0 0;
 
 	/***/
 	/* Icon sizes */
@@ -177,21 +177,21 @@
 		/***/
 		/* Spacing - Stack */
 		/* ------------------------- */
-		--epods--space-stack-xxs: 0 0 --epods--space-inset-xxs 0;
-		--epods--space-stack-xs: 0 0 --epods--space-inset-xs 0;
-		--epods--space-stack-s: 0 0 --epods--space-inset-s 0;
-		--epods--space-stack-m: 0 0 --epods--space-inset-m 0;
-		--epods--space-stack-l: 0 0 --epods--space-inset-l 0;
-		--epods--space-stack-xl: 0 0 --epods--space-inset-xl 0;
+		--epods--space-stack-xxs: 0 0 var(--epods--space-inset-xxs) 0;
+		--epods--space-stack-xs: 0 0 var(--epods--space-inset-xs) 0;
+		--epods--space-stack-s: 0 0 var(--epods--space-inset-s) 0;
+		--epods--space-stack-m: 0 0 var(--epods--space-inset-m) 0;
+		--epods--space-stack-l: 0 0 var(--epods--space-inset-l) 0;
+		--epods--space-stack-xl: 0 0 var(--epods--space-inset-xl) 0;
 		/***/
 		/* Spacing - Inline */
 		/* ------------------------- */
-		--epods--space-inline-xxs: 0 --epods--space-inset-xxs 0 0;
-		--epods--space-inline-xs: 0 --epods--space-inset-xs 0 0;
-		--epods--space-inline-s: 0 --epods--space-inset-s 0 0;
-		--epods--space-inline-m: 0 --epods--space-inset-m 0 0;
-		--epods--space-inline-l: 0 --epods--space-inset-l 0 0;
-		--epods--space-inline-xl: 0 --epods--space-inset-xl 0 0;
+		--epods--space-inline-xxs: 0 var(--epods--space-inset-xxs) 0 0;
+		--epods--space-inline-xs: 0 var(--epods--space-inset-xs) 0 0;
+		--epods--space-inline-s: 0 var(--epods--space-inset-s) 0 0;
+		--epods--space-inline-m: 0 var(--epods--space-inset-m) 0 0;
+		--epods--space-inline-l: 0 var(--epods--space-inset-l) 0 0;
+		--epods--space-inline-xl: 0 var(--epods--space-inset-xl) 0 0;
 	}
 
 	// XXL and up variables

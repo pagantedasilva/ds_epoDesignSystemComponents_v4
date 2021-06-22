@@ -23,7 +23,7 @@ export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 		minWidth: '2.2rem',
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-secondary-semibold)',
-		['@media screen and (min-width: 1921px)']: {
+		[Theme.mediaQuery.large]: {
 			height: '2.4rem',
 			lineHeight: '2.5rem',
 			minWidth: '2.4rem',

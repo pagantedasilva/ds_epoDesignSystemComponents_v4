@@ -23,7 +23,7 @@ export const CheckboxOff = styled('span', ({ ishighlighted, $theme }: any) => {
 		width: '1.8rem',
 		borderRadius: '0.4rem',
 		backgroundColor: ishighlighted ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-200)',
-		marginRight: '0.8remremrem',
+		marginRight: '0.8rem',
 		paddingLeft: '0rem',
 	};
 });

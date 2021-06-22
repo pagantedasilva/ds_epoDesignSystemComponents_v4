@@ -139,8 +139,8 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								background: 'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
-								backgroundSize: 'calc((100% - 4*2px)/5 + 2px) 100%',
+								background: 'linear-gradient(to right, transparent calc(100% - 0.2rem), #aaaaaa 0)',
+								backgroundSize: 'calc((100% - 4 * 0.2rem)/5 + 0.2rem) 100%',
 								padding: 0,
 							},
 						},
@@ -168,17 +168,17 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Root: {
 								style: {
-									background: 'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
-									backgroundSize: 'calc((100% - 4*2px)/5 + 2px) 100%',
+									background: 'linear-gradient(to right, transparent calc(100% - 0.2rem), #aaaaaa 0)',
+									backgroundSize: 'calc((100% - 4 * 0.2rem)/5 + 0.2rem) 100%',
 									padding: 0,
 								},
 							},

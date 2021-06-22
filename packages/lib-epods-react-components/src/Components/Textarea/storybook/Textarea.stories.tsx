@@ -198,7 +198,7 @@ export const RefOverrides = () => {
 					overrides={{
 						InputContainer: {
 							style: ({ $isFocused }) => {
-								const bs = $isFocused ? {} : { boxShadow: '0 0 12px -6px black inset' };
+								const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
 								return {
 									...bs,
 									background: '#f2f2f2',
@@ -220,15 +220,15 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={`{
 	InputContainer: {
 		style: ({ $isFocused }) => {
-			const bs = $isFocused ? {} : { boxShadow: '0 0 12px -6px black inset' };
+			const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
 			return {
 				...bs,
 				background: '#f2f2f2',

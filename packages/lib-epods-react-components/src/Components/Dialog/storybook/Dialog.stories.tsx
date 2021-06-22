@@ -170,7 +170,7 @@ export const RefOverrides = () => {
 					overrides={{
 						Dialog: {
 							style: {
-								borderLeftWidth: '16px',
+								borderLeftWidth: '1.6rem',
 							},
 						},
 					}}
@@ -189,16 +189,16 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Dialog: {
 								style: {
-									borderLeftWidth: '16px',
+									borderLeftWidth: '1.6rem',
 								},
 							},
 						},

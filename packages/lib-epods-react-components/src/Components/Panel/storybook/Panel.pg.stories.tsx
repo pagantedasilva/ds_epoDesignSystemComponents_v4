@@ -155,8 +155,8 @@ export const PlaygroundLite = ({
 		<div
 			className="p-m my-0"
 			style={{
-				width: '500px',
-				height: '250px',
+				width: '50rem',
+				height: '25rem',
 			}}
 		>
 			<Panel

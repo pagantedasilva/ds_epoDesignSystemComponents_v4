@@ -37,7 +37,7 @@ export const overrides = (props: any) => {
 				return (
 					<div
 						ref={ref}
-						style={feedbackCloseStyle}
+						style={props.noEllipsis ? { ...feedbackCloseStyle, alignSelf: 'baseline' } : feedbackCloseStyle}
 						role="button"
 						tabIndex={0}
 						onClick={onClick}

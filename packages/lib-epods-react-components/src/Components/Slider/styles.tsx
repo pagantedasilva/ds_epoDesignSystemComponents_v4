@@ -3,7 +3,6 @@ import { KIND } from '.';
 import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { focusRing } from '../../Themes/base/focusRing';
 import { IDummyProps } from './types';
-import { isConstructorDeclaration } from 'typescript';
 
 export const sliderRootStyles = (props: IDummyProps) => {
 	return {

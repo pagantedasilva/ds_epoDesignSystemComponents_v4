@@ -1,21 +1,15 @@
 import React from 'react';
 import { ISmartProps } from './types';
-//import { View } from './view';
-import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink, linkStyles } from './styles';
-import { IDummyProps } from './types';
+import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink } from './styles';
 import { MIcon } from '../Icon';
 import { styled, useStyletron } from '../../Themes';
 import { ComponentWithAs } from '../../Utilities/types/As';
-import { StyleObject, StyletronComponent } from 'styletron-react';
+import { StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { itemStyles, StyledLinkAsButton } from './view';
 
 export type LinkProps = ISmartProps & any;
-
-// export const Link = (props: ISmartProps) => {
-// 	return <View {...props} />;
-// };
 
 const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', ...rest } = props;

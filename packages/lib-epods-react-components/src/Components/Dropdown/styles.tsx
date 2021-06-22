@@ -1,5 +1,4 @@
 import React from 'react';
-import { isPropertySignature } from 'typescript';
 import {
 	borderColor,
 	borderRadius,
@@ -227,7 +226,7 @@ export const popOverBodyStyle = () => {
 
 export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: any, props: any) => {
 	return {
-		...marginSize('0', '0', '0.5remrem', '0'),
+		...marginSize('0', '0', '0.5rem', '0'),
 		...paddingSize(
 			'var(--epods--dropdown-popover-option-padding-v)',
 			'var(--epods--dropdown-popover-option-padding-h)',
@@ -291,7 +290,7 @@ export const tagOverrideDropdown = (props: any) => {
 					style: ({ $theme, $disabled }: any) => {
 						return {
 							paddingRight: $disabled ? '0.8rem' : '0',
-							paddingLeft: '0.8remremrem',
+							paddingLeft: '0.8rem',
 							...borderRadius('var(--epods--dropdown-multi-tag-border-radius)'),
 							...borderWidth('0.1rem'),
 							...tagBorderColor($disabled),
@@ -359,7 +358,7 @@ export const tagOverrideDropdown = (props: any) => {
 									: 'var(--epods--dropdown-multi-tag-bg-color-focus)',
 							},
 							height: '2rem',
-							['@media screen and (min-width: 1921px)']: {
+							[$theme.mediaQuery.large]: {
 								height: '2.2rem',
 							},
 						};
@@ -385,7 +384,7 @@ export const tagOverrideDropdown = (props: any) => {
  * CONFIGURATION FOR THE MULTI WITH BAGDE: FROM PRESETS
  */
 export const multiSumaryDropdown = (props: any, css: any) => {
-	if (props.preset == 'multi') {
+	if (props.preset === 'multi') {
 		return {
 			component: (_props: any) => {
 				return (
@@ -402,12 +401,12 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 								{props.textMultiSummary && props.textMultiSummary}
 							</span>
 						)}
-						{props.value?.length == 0 && (
+						{props.value?.length === 0 && (
 							<span className={css({ color: 'var(--epods--placeholder-color)' })}>
 								{props.placeholder && props.placeholder}
 							</span>
 						)}
-						{props.preset == 'multi' && (
+						{props.preset === 'multi' && (
 							<div>
 								<Badge className="ml-xs" theme="grey">
 									{props.value?.length ? props.value?.length : 0}

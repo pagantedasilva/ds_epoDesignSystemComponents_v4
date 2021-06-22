@@ -15,6 +15,7 @@ export default {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
+		noEllipsis: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
 		text: { table: { category: 'Content' } },
 		externalLink: { table: { category: 'Content' } },
@@ -92,6 +93,26 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 		}
 	/>
 );
+export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
+	<div style={{ width: '40rem' }}>
+		<_Feedback
+			{...args}
+			link={{ text: `Undo`, url: 'javascript:void(0)' }}
+			tooltip
+			noEllipsis
+			overrides={{
+				Body: {
+					style: {
+						fontSize: '0.8rem',
+					},
+				},
+			}}
+			text={
+				'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
+			}
+		/>
+	</div>
+);
 
 export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
 	<Feedback tooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
@@ -121,10 +142,10 @@ export const RefOverrides = () => {
 					overrides={{
 						Body: {
 							style: {
-								borderTopLeftRadius: '50px',
-								borderTopRightRadius: '50px',
-								borderBottomLeftRadius: '50px',
-								borderBottomRightRadius: '50px',
+								borderTopLeftRadius: '5rem',
+								borderTopRightRadius: '5rem',
+								borderBottomLeftRadius: '5rem',
+								borderBottomRightRadius: '5rem',
 							},
 						},
 					}}
@@ -141,19 +162,19 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Body: {
 								style: {
-									borderTopLeftRadius: '50px',
-									borderTopRightRadius: '50px',
-									borderBottomLeftRadius: '50px',
-									borderBottomRightRadius: '50px',
+									borderTopLeftRadius: '5rem',
+									borderTopRightRadius: '5rem',
+									borderBottomLeftRadius: '5rem',
+									borderBottomRightRadius: '5rem',
 								},
 							},
 						},
