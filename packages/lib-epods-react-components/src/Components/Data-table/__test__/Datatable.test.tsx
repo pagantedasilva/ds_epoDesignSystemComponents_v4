@@ -139,14 +139,31 @@ const DatatableComponent = () => {
 
 describe('Datatable component', () => {
 	test('is rendered', () => {
-		// const { debug } = render(<DataTable/>);
-		const { debug } = render(
+		render(
 			<BaseProvider theme={Theme}>
 				<DatatableComponent />
 			</BaseProvider>);
 
-		debug();
-		// expect(screen.getByText('Press the down arrow')).toBeInTheDocument();
+		expect(screen.getByText('Cloud text')).toBeInTheDocument();
+		expect(screen.getByText('Downloads text')).toBeInTheDocument();
+		expect(screen.getByText('Desktop text')).toBeInTheDocument();
+		expect(screen.getByText('Tag 4')).toBeInTheDocument();
 	});
 
+	// The search is not applied for the moment - the input is not in our control
+	xtest('filters the data', () => {
+		const { debug, container} = render(
+			<BaseProvider theme={Theme}>
+				<DatatableComponent />
+			</BaseProvider>);
+		const input = container.querySelector('input');
+
+		// await fireEvent.click(screen.getByText('search'));
+		fireEvent.change(input as HTMLInputElement, {target: { value: 'mm'}})
+
+		expect(screen.getByText('Cloud text')).toBeInTheDocument();
+		expect(screen.getByText('Downloads text')).toBeInTheDocument();
+		expect(screen.getByText('Desktop text')).toBeInTheDocument();
+		expect(screen.getByText('Tag 4')).toBeInTheDocument();
+	});
 })
