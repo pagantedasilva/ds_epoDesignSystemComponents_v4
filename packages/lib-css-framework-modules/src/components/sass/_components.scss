@@ -1,0 +1,13 @@
+/**
+* Tabs
+*/
+[data-epo='epo-tabs'] [role='tablist'] button:focus {
+	outline: none !important;
+	box-shadow: 0 0 0 0.2rem var(--epods--color-focus) inset;
+	border-radius: 0.4rem;
+}
+
+.tree-node__branch[data-selected='true'] {
+	background-color: #e3f2fd;
+	border-right-color: #82b1ff;
+}
