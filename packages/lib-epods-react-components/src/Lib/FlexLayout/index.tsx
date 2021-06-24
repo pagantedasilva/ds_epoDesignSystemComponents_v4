@@ -1,10 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { IJsonModel } from 'flexlayout-react';
 import FlexLayout, { Model, TabNode } from 'flexlayout-react';
 import { Actions, DockLocation } from 'flexlayout-react';
 import { Button } from '../../Components/Button';
 import { MIcon } from '../../Components/Icon';
 import { JsxElement } from 'typescript';
+import { Wrapper, FlexLayoutContainer, FlexLayoutWrapper, LayoutWrapper } from './styles';
 
 type State = {
 	model: Model;
@@ -67,6 +68,27 @@ export function reducer(state: State, action: Action): State {
 		}
 	}
 }
+
+export const RootComponent: React.FC = () => {
+	const { addTab } = useFlexLayout();
+
+	return (
+		<div>
+			<Button
+				theme="primary"
+				iconBefore="create"
+				className="h-100 px-l border-0 rounded"
+				onClick={() => {
+					console.log('Header btn clicked');
+					addTab({ component: 'detailView', name: `Tab-BTNTest`, id: 'test', props: {} });
+				}}
+			>
+				Test btn
+			</Button>
+		</div>
+	);
+};
+
 const initialState: State = {
 	model: FlexLayout.Model.fromJson({
 		global: { tabEnableClose: true, splitterSize: 16, tabCloseType: 3, tabEnableFloat: true },
@@ -97,6 +119,7 @@ const initialState: State = {
 	componentMap: {
 		detailView: DetailView,
 		tabManager: TabManagerDemo,
+		root: RootComponent,
 	},
 	instanceProps: {},
 };
@@ -145,6 +168,7 @@ type UseFlexLayoutReturnValue = {
 	addTab: (config: TabConfig) => void;
 	// addBorder: (config: BorderConfig) => void;
 };
+
 export function useFlexLayout(): UseFlexLayoutReturnValue {
 	const { state, dispatch } = useFlexLayoutState();
 
@@ -208,24 +232,31 @@ export const FlexLayoutRenderer: React.FC = () => {
 	console.log('sstsate', state);
 
 	return (
-		<>
-			<FlexLayout.Layout
-				model={state.model}
-				factory={factory}
-				icons={{
-					close: <Button theme="secondary" size="compact" iconBefore="clear"></Button>,
-					maximize: (
-						<Button theme="secondary" size="compact">
-							:)
-						</Button>
-					),
-					restore: (
-						<Button theme="secondary" size="compact">
-							:(
-						</Button>
-					),
-				}}
-			></FlexLayout.Layout>
-		</>
+		<Wrapper>
+			<RootComponent />
+			<FlexLayoutContainer>
+				<FlexLayoutWrapper>
+					<LayoutWrapper>
+						<FlexLayout.Layout
+							model={state.model}
+							factory={factory}
+							icons={{
+								close: <Button theme="secondary" size="compact" iconBefore="clear"></Button>,
+								maximize: (
+									<Button theme="secondary" size="compact">
+										:)
+									</Button>
+								),
+								restore: (
+									<Button theme="secondary" size="compact">
+										:(
+									</Button>
+								),
+							}}
+						></FlexLayout.Layout>
+					</LayoutWrapper>
+				</FlexLayoutWrapper>
+			</FlexLayoutContainer>
+		</Wrapper>
 	);
 };
