@@ -27,10 +27,10 @@ interface ICheckboxIcon {
 export const CheckboxIcon = (theme: any) => {
 	return {
 		fill: theme.colors.tickMarkFill,
-		fontSize: "1.6rem",
-		width: "1.6rem",
-		height: "1.6rem",
-	/* 	verticalAlign: '0',
+		fontSize: '1.6rem',
+		width: '1.6rem',
+		height: '1.6rem',
+		/* 	verticalAlign: '0',
 		marginLeft: '-0.1rem',
 		height: '1.6rem',
 		width: '1.6rem',
@@ -65,7 +65,6 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 		};
 	},
 );
-
 
 export const CheckboxRoot = ($theme: any, props: any) => {
 	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
@@ -194,6 +193,7 @@ export const CheckboxCheckmark = (
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 		backgroundImage: 'none',
+		display: 'flex',
 		outline: 'none !important', //TODO: check to remove the !important
 		boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-focus)' : 'none',
 		marginRight: 0,

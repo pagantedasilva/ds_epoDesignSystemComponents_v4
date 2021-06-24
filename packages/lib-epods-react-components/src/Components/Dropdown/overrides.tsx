@@ -18,8 +18,8 @@ import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import KeyboardArrowUpIcon from '@material-ui/icons/KeyboardArrowUp'
-import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown'
+import KeyboardArrowUpIcon from '@material-ui/icons/KeyboardArrowUp';
+import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
 import { useStyletron } from '../../Themes';
 import ClearIcon from '@material-ui/icons/Clear';
 import SearchIcon from '@material-ui/icons/Search';
@@ -38,21 +38,20 @@ const getOverrideDropdownElement = (props: any) => {
 	});
 };
 
-
 const CloseIcon = ({ style, ...args }: any) => {
 	const [css, theme]: any = useStyletron();
 	return (
-
 		<ClearIcon
 			{...args}
 			onKeyPress={args.onClick}
 			role="button"
 			tabIndex={0}
 			style={{
-				fontSize:"1.6rem",
+				fontSize: '1.6rem',
 				cursor: 'pointer',
-				':focus': focusRing,width: "2.0rem",
-				height: "2.0rem",
+				':focus': focusRing,
+				width: '2.0rem',
+				height: '2.0rem',
 			}}
 		/>
 	);
@@ -125,10 +124,15 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		SelectArrow: {
 			component: () => (
 				<span className={css({ display: 'block', height: '2rem', lineHeight: 'var(--epods--font-size-p)' })}>
-					{isExpanded 
-					? <KeyboardArrowUpIcon style={{color: props.disabled ? '#9E9E9E' : '#0B0C0C', fontSize: "2.2rem"}}/> 
-					: <KeyboardArrowDownIcon style={{color: props.disabled ? '#9E9E9E' : '#0B0C0C', fontSize: "2.2rem"}} />
-					}					
+					{isExpanded ? (
+						<KeyboardArrowUpIcon
+							style={{ color: props.disabled ? '#9E9E9E' : '#0B0C0C', fontSize: '2.2rem' }}
+						/>
+					) : (
+						<KeyboardArrowDownIcon
+							style={{ color: props.disabled ? '#9E9E9E' : '#0B0C0C', fontSize: '2.2rem' }}
+						/>
+					)}
 					{/* grey 950 */}
 				</span>
 			),
@@ -142,7 +146,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				};
 			},
 			props: { tabIndex: 0 },
-			
+
 			component: ({
 				$isFocused,
 				$isFocusVisible,
@@ -164,7 +168,11 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		},
 		/* ICON AND SEARCH ICON */
 		SearchIcon: {
-			component: () => <SearchIcon  style={{fontSize:"1.6rem", color:'#0B0C0C', fill:'#0B0C0C'}} />,
+			component: () => (
+				<SearchIcon
+					style={{ fontSize: '2rem', width: '2rem', height: '2rem', color: '#0B0C0C', fill: '#0B0C0C' }}
+				/>
+			),
 		},
 		/* DROPDOWN */
 

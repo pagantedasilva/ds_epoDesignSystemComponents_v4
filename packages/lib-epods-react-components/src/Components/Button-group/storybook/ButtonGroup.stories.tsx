@@ -11,7 +11,7 @@ import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import CheckIcon from '@material-ui/icons/Check';
-import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
+import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
 export default {
 	title: 'Basics/ButtonGroup',
 	component: ButtonGroup,
@@ -42,14 +42,16 @@ export default {
 };
 
 const clickControl = (args, selected, index, setSelected) => {
-	if (args.mode === 'checkbox') {
-		if (!selected.includes(index)) {
-			setSelected([...selected, index]);
+	if (index >= 0) {
+		if (args.mode === 'checkbox') {
+			if (!selected.includes(index)) {
+				setSelected([...selected, index]);
+			} else {
+				setSelected(selected.filter(value => value !== index));
+			}
 		} else {
-			setSelected(selected.filter(value => value !== index));
+			setSelected(index);
 		}
-	} else {
-		setSelected(index);
 	}
 };
 

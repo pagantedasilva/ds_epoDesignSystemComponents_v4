@@ -5,8 +5,6 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-//import './theme/tag.css'
-//import GlobalStyle from './theme/globalSytles';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	//need css var to use the theme properly
@@ -47,16 +45,27 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	};
 	return (
 		<>
-		{/* <GlobalStyle /> */}
-		<Tag
-			variant={variant}
-			//kind="neutral"
-			ref={ref}
-			title={props.title}
-			overrides={
-				overrides
-					? mergeOverrides(
-							customOverrides(
+			<Tag
+				variant={variant}
+				//kind="neutral"
+				ref={ref}
+				title={props.title}
+				overrides={
+					overrides
+						? mergeOverrides(
+								customOverrides(
+									{
+										...props,
+										...defaultColors,
+									},
+									HTMLAttrs.dataProps,
+									HTMLAttrs.ariaProps,
+									dataEpoAttr,
+									theme,
+								) as any,
+								overrides as any,
+						  )
+						: (customOverrides(
 								{
 									...props,
 									...defaultColors,
@@ -65,24 +74,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								HTMLAttrs.ariaProps,
 								dataEpoAttr,
 								theme,
-							) as any,
-							overrides as any,
-					  )
-					: (customOverrides(
-							{
-								...props,
-								...defaultColors,
-							},
-							HTMLAttrs.dataProps,
-							HTMLAttrs.ariaProps,
-							dataEpoAttr,
-							theme,
-					  ) as any)
-			}
-			{...rest}
-		>
-			{props.children}
-		</Tag>
+						  ) as any)
+				}
+				{...rest}
+			>
+				{props.children}
+			</Tag>
 		</>
 	);
 });

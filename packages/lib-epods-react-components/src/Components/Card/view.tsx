@@ -6,7 +6,6 @@ import { styled, useStyletron } from '../../Themes';
 
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
-import './scss/card.scss';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { headerBackground, headerEllipsis, hideSeparator, expanded, overrides, ...rest } = props;
