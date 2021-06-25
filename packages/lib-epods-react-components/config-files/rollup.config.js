@@ -6,6 +6,7 @@ import sass from 'rollup-plugin-sass';
 import del from 'rollup-plugin-delete';
 import { barrel } from './rollup.barrel.ts';
 import json from '@rollup/plugin-json';
+import pkg from '../package.json';
 
 var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
