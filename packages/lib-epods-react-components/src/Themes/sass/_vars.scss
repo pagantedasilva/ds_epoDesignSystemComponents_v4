@@ -277,18 +277,14 @@
 		--epods--max-width-4: 540px;
 		--epods--max-width-5: 480px;
 	}
+
+	/* TODO: MOVE STYLES :: LEGACY COMPONENTS (SIDEBAR - ANSERA) */
+	--epods--toolbar-button-height: 36px;
+	--epods--toolbar-button-width: 40px;
+	--epods--sidebar-item-height: 57px;
+	--epods--sidebar-width: 292px;
+	--epods--sidebar-width-collapsed: 96px;
+	--epods--color-sidebar-selected-border-left: #e8f2fd;
+	--epods--color-sidebar-selected-border-right: #94bdf9;
+	--epods--color-sidebar-hover: #cbd0d6;
 }
-
-/* TODO: MOVE STYLES :: LEGACY COMPONENTS (SIDEBAR) */
---epods--toolbar-button-height: 36px;
---epods--toolbar-button-width: 40px;
-
-/***/
-/* SideBar */
-/* ------------------------- */
---epods--sidebar-item-height: 57px;
---epods--sidebar-width: 292px;
---epods--sidebar-width-collapsed: 96px;
---epods--color-sidebar-selected-border-left: #e8f2fd;
---epods--color-sidebar-selected-border-right: #94bdf9;
---epods--color-sidebar-hover: #cbd0d6;
