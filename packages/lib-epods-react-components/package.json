@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-components",
+	"name": "@epo/epods-react-components-dev",
 	"version": "2.0.15",
 	"private": false,
 	"main": "lib/index.js",
@@ -37,7 +37,14 @@
 		"styletron-react": "5.2.6"
 	},
 	"scripts": {
-		"build-prod": "rollup -c ",
+		"build-prod": "npm run build-lib && npm run build-css-init && npm run build-css-components && npm run build-css-base && npm run build-css-typography && npm run build-css-utilities && npm run build-css-layout",
+		"build-lib": "rollup --config config-files/rollup.config.js",
+		"build-css-init": "rollup --config config-files/css/rollup.config.js",
+		"build-css-components": "rollup --config config-files/css/rollup.components.config.js",
+		"build-css-base": "rollup --config config-files/css/rollup.base.config.js",
+		"build-css-typography": "rollup --config config-files/css/rollup.typography.config.js",
+		"build-css-utilities": "rollup --config config-files/css/rollup.utilities.config.js",
+		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --env=jsdom --passWithNoTests",
 		"storybook": "start-storybook",
 		"build-storybook": "build-storybook  -c .storybook -o .out",

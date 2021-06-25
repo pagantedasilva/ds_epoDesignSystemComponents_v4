@@ -1,5 +1,6 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (
 	props: any,
@@ -25,7 +26,7 @@ export const overrides = (
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': 'epo-button',
-				part: 'epo-button', //TODO suffix the global version for MFE with different versions
+				part: `epo-button-${meta.version}`, //TODO suffix the global version for MFE with different versions
 				...ariaChecked,
 			},
 		},

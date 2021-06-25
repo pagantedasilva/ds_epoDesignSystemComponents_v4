@@ -20,7 +20,7 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest
 	}
 
 	return (
-		<header data-epo="epo-header" {...{part:"epo-header"}} className={cssClass} {...rest}>
+		<header data-epo="epo-header" {...{ part: 'epo-header' }} className={cssClass} {...rest}>
 			{children}
 		</header>
 	);

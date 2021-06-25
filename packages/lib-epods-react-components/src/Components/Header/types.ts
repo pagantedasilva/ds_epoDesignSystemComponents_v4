@@ -21,7 +21,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the brand name as string
 	 */
-	appName?: string;
+	appName?: ReactNode;
 	/**
 	 * Defines the menu as ReactNode
 	 */

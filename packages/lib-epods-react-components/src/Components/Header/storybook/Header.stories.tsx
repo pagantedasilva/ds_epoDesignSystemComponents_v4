@@ -38,17 +38,17 @@ const icon = <img src={epoLogo} />;
 
 const MenuSection = (
 	<div style={{ display: 'flex', marginLeft: '6rem' }}>
-		<div className="mr-l">
+		<div className="mr-l text-nowrap">
 			<Link href={'#'} iconBefore="home">
 				Go to Home 2
 			</Link>
 		</div>
-		<div className="mr-l">
+		<div className="mr-l text-nowrap">
 			<Link href={'#'} iconBefore="account_balance">
 				Go to Orders
 			</Link>
 		</div>
-		<div className="mr-l">
+		<div className="mr-l text-nowrap">
 			<Link href={'#'} iconBefore="receipt">
 				Go to Invoices
 			</Link>
@@ -142,7 +142,7 @@ export const BasicHeader = ({ ...args }: IPropTypes) => {
 			<Header
 				id="header-basic"
 				logo={epoLogo}
-				appName="This is a title"
+				appName={<span className="text-nowrap">"This is a title"</span>}
 				hasDrawerMenu
 				onClickDrawerMenu={() => {
 					setDisplaySidebar(displaySidebar => !displaySidebar);
@@ -179,7 +179,7 @@ export const OnlyDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
 	return (
 		<div style={{ margin: 0 }}>
 			<Header
-				appName="This is a title"
+				appName={<span className="text-nowrap">"This is a title"</span>}
 				hasDrawerMenu
 				onClickDrawerMenu={() => setDisplaySidebar(displaySidebar => !displaySidebar)}
 				leftSide={MenuSection}
@@ -225,7 +225,7 @@ export const NoDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
 		<div style={{ margin: 0 }}>
 			<Header
 				logo={epoLogo}
-				appName="This is a title"
+				appName={<span className="text-nowrap">"This is a title"</span>}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
 				{...args}
