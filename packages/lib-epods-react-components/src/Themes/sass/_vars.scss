@@ -9,7 +9,9 @@
 	--epods--color-white: var(--epods--color-grey-0);
 	--epods--color-black: var(--epods--color-grey-1000);
 	--epods--color-text-primary: var(--epods--color-grey-950); //Base font colors
-	--epods--color-text-secondary: var(--epods--color-grey-500); //Placeholders, Disabled..
+	--epods--color-text-secondary: var(--epods--color-grey-600); //Placeholders, Disabled..
+	--epods--color-border: var(--epods-color-grey-400);
+	--epods--color-link: var(--epods--color-text-primary);
 
 	/***/
 	/* Signal colors */
@@ -32,7 +34,7 @@
 	--epods--color-signal-info-stroke: var(--epods--color-blue-700);
 	--epods--color-signal-info-icon: var(--epods--color-blue-900);
 
-	/***/
+	/**  TODO: MOVE TO COMPONentS StyLES */
 	/* Border radius, color, width */
 	/* ------------------------- */
 	--epods--border-color: var(--epods--color-grey-200);
@@ -42,54 +44,24 @@
 	--epods--border-width: 0.1rem;
 
 	/***/
-	/* Properties */
-	/* ------------------------- */
-	--epods--property-bottom: bottom;
-	--epods--property-normal: normal;
-	--epods--property-center: center;
-	--epods--property-flex: flex;
-	--epods--property-bold: bold;
-	--epods--property-display-inline: inline;
-	--epods--property-justify-content-space-between: space-between;
-	--epods--property-fit-content: fit-content;
-	--epods--property-position-relative: relative;
-	--epods--property-position-absolute: absolute;
-	--epods--property-hidden: hidden;
-	--epods--property-ellipsis: ellipsis;
-	--epods--property-visible: visible;
-	--epods--property-inline-block: inline-block;
-	--epods--property-transparent: transparent;
-	--epods--property-none: none;
-	--epods--property-underline: underline;
-	--epods--property-pointer: pointer;
-	--epods--vertical-align-middle: middle;
-	--epods--letter-spacing-normal: normal;
-	--epods--display-inline-block: inline-block;
-	--epods--property-transparent: transparent;
-	--epods--property-none: none;
-	--epods--text-decoration-underline: underline;
-	--epods--cursor-pointer: pointer;
-
-	/***/
 	/* Font Family Primary - Corporate theme */
 	/* ------------------------- */
 	--epods--font-primary: 'opensans-regular', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', Helvetica, Arial,
-		sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		sans-serif;
 	--epods--font-primary-semibold: 'opensans-semibold', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI',
-		Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		Helvetica, Arial, sans-serif;
 	--epods--font-primary-bold: 'opensans-bold', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI', Helvetica,
-		Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		Arial, sans-serif;
 
 	/***/
 	/* Font Family Secondary - Neutral theme */
 	/* ------------------------- */
 	--epods--font-secondary: 'sourcesanspro-regular', 'Source Sans Pro', 'source sans pro', -apple-system,
-		BlinkMacSystemFont, 'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-		'Segoe UI Symbol';
+		BlinkMacSystemFont, 'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif;
 	--epods--font-secondary-semibold: 'sourcesanspro-semibold', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI',
-		Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		Helvetica, Arial, sans-serif;
 	--epods--font-secondary-bold: 'sourcesanspro-bold', -apple-system, BlinkMacSystemFont, 'Roboto', 'Segoe UI',
-		Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		Helvetica, Arial, sans-serif;
 
 	/***/
 	/* Font Family Droid_Sans_Mono */
@@ -157,12 +129,22 @@
 	/***/
 	/* Spacing - Inset square */
 	/* ------------------------- */
-	--epods--space-inset-xxs: 2rem;
+	--epods--space-inset-xxs: 0.2rem;
 	--epods--space-inset-xs: 0.4rem;
 	--epods--space-inset-s: 0.7rem;
 	--epods--space-inset-m: 1.4rem;
 	--epods--space-inset-l: 2.8rem;
 	--epods--space-inset-xl: 5.6rem;
+
+	/***/
+	/* Spacing - NEGATIVE Inset :: CSS checker have issues with minimized css and calc() operations */
+	/* ------------------------- */
+	--epods--space-inset-negative-xxs: -0.2rem;
+	--epods--space-inset-negative-xs: -0.4rem;
+	--epods--space-inset-negative-s: -0.7rem;
+	--epods--space-inset-negative-m: -1.4rem;
+	--epods--space-inset-negative-l: -2.8rem;
+	--epods--space-inset-negative-xl: -5.6rem;
 
 	/***/
 	/* Spacing - Stack */
@@ -187,6 +169,7 @@
 	/***/
 	/* Icon sizes */
 	/* ------------------------- */
+	--epods--icon-x-small: 1.6rem;
 	--epods--icon-small: 1.8rem;
 	--epods--icon-medium: 2.4rem;
 	--epods--icon-large: 3.6rem;
@@ -195,6 +178,7 @@
 	/***/
 	/* Image resposive Cards*/
 	/* -------------------------*/
+	/* TODO: review the use of this variable */
 	--epods--card-img-size: 17rem;
 
 	// XL and up variables
@@ -208,6 +192,15 @@
 		--epods--space-inset-m: 1.6rem;
 		--epods--space-inset-l: 3.2rem;
 		--epods--space-inset-xl: 6.4rem;
+		/***/
+		/* Spacing - Inset NEATIVE */
+		/* ------------------------- */
+		--epods--space-inset-negative-xxs: -0.2rem;
+		--epods--space-inset-negative-xs: -0.4rem;
+		--epods--space-inset-negative-s: -0.8rem;
+		--epods--space-inset-negative-m: -1.6rem;
+		--epods--space-inset-negative-l: -3.2rem;
+		--epods--space-inset-negative-xl: -6.4rem;
 
 		/***/
 		/* Spacing - Stack */
@@ -267,6 +260,15 @@
 		--epods--space-inset-l: 3.6rem;
 		--epods--space-inset-xl: 7.2rem;
 		/***/
+		/* Spacing - Inset NEGATIVE */
+		/* ------------------------- */
+		--epods--space-inset-negative-xxs: -0.3rem;
+		--epods--space-inset-negative-xs: -0.5rem;
+		--epods--space-inset-negative-s: -0.9rem;
+		--epods--space-inset-negative-m: -1.8rem;
+		--epods--space-inset-negative-l: -3.6rem;
+		--epods--space-inset-negative-xl: -7.2rem;
+		/***/
 		/* Max width headers and paragraphs */
 		/* ------------------------- */
 		--epods--max-width-1: 960px;
@@ -276,3 +278,17 @@
 		--epods--max-width-5: 480px;
 	}
 }
+
+/* TODO: MOVE STYLES :: LEGACY COMPONENTS (SIDEBAR) */
+--epods--toolbar-button-height: 36px;
+--epods--toolbar-button-width: 40px;
+
+/***/
+/* SideBar */
+/* ------------------------- */
+--epods--sidebar-item-height: 57px;
+--epods--sidebar-width: 292px;
+--epods--sidebar-width-collapsed: 96px;
+--epods--color-sidebar-selected-border-left: #e8f2fd;
+--epods--color-sidebar-selected-border-right: #94bdf9;
+--epods--color-sidebar-hover: #cbd0d6;
