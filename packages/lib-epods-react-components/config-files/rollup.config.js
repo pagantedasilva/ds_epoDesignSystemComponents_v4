@@ -55,21 +55,6 @@ export default [
 		input: 'src/Themes/CssFramework/base/index.js',
 		external: Object.keys(pkg.peerDependencies || {}),
 		plugins: [
-			generatePackageJson({
-				baseContents: {
-					name: pkg.name,
-					version: pkg.version,
-					description: pkg.description,
-					license: pkg.license,
-					private: true,
-					sass: `${sassFolder}${pkg.sass}`,
-					style: `${pkg.style}`,
-				},
-			}),
-			copy({
-				targets: [{ src: 'src/base/', dest: 'lib/' }],
-				hook: 'writeBundle',
-			}),
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/base.min.css`,
