@@ -1,45 +1,52 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 
-import { DataTree } from '../..';
-import { Column } from '../../Column';
+import { DataTree, Badge, Button, Column } from '../..';
+import { Tag } from '../../Tag';
 import { Input } from '../../Input';
-import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { data } from '../exampleData';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
-describe('DataTree component', () => {
-	const testId = 'epo-data-tree';
+const DataTreeComponent = (props: any) => {
+	const onChange = jest.fn((event: any) => event.value);
+	const onSelectionChange = jest.fn((event: any) => event.value);
 
-	test('is rendered', () => {
-		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTree testId={testId} value={data} selectionMode="checkbox">
-				<Column
-					field="title"
-					header="Title header"
-					expander
-					filter
-					filterMatchMode="contains"
-					sortable
-				></Column>
-			</DataTree>,
-		);
+	const textBodyTemplate = (value: { data: { text: string } }) => {
+		return <p>{value.data.text}</p>;
+	};
+	const descriptionBodyTemplate = (value: { data: { description: string } }) => {
+		return <p>{value.data.description}</p>;
+	};
+	const tagBodyTemplate = (value: { data: { tag: string } }) => {
+		return <Tag closeable={false}>{value.data.tag}</Tag>;
+	};
+	const linkBodyTemplate = (value: { data: { link: string } }) => {
+		return <Link>{value.data.link}</Link>;
+	};
+	const badgeBodyTemplate = (value: { data: { badge: string } }) => {
+		return <Badge theme="grey">{value.data.badge}</Badge>;
+	};
+	const buttonBodyTemplate = (value: { data: { button: string } }) => {
+		return <Button theme="tertiary">{value.data.button}</Button>;
+	};
 
-		render(<DataTreeWithTheme />);
-		expect(screen.getByTestId('epo-data-tree')).toMatchSnapshot();
-		expect(screen.getByText('Title header')).toBeInTheDocument();
-	});
-
-	const CustomHeader = (
+	const header = (
 		<>
 			<div className="p-treetable-title p-treetable-divider">
 				<h3>Table title</h3>
 				<div className="p-treetable-search">
-					<Input type="search" placeholder="Global Search" aria-label="Real label" iconBefore="search" />
+					<Input
+						type="search"
+						onChange={onChange}
+						placeholder="Global Search"
+						aria-label="Real label"
+						iconBefore="search"
+					/>
 				</div>
 			</div>
+
 			<div className="p-treetable-buttons p-treetable-divider flex">
 				<h5 className="mr-m">3 Selected</h5>
 				<Button theme="tertiary" className="mr-m">
@@ -50,56 +57,113 @@ describe('DataTree component', () => {
 		</>
 	);
 
-	test('is rendered with react node header', () => {
-		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTree testId={`${testId}-header`} value={data} data-epo="epo-table" selectionMode="checkbox">
-				<Column
-					field="title"
-					header={CustomHeader}
-					expander
-					filter
-					filterMatchMode="contains"
-					sortable
-				></Column>
-			</DataTree>,
-		);
+	return (
+		<DataTree
+			value={data}
+			testId={props.testId}
+			data-epo="epo-table"
+			header={header}
+			emptyMessage="No records found."
+			selectionMode="checkbox"
+			onSelectionChange={onSelectionChange}
+		>
+			<Column
+				field="text"
+				header="Subtitle"
+				body={textBodyTemplate}
+				filter
+				filterPlaceholder="Placeholder"
+				sortable
+				filterMatchMode="contains"
+				filterField="data.text"
+				sortField="data.text"
+			/>
+			<Column
+				field="tag"
+				header="Subtitle"
+				body={tagBodyTemplate}
+				filter
+				filterPlaceholder="Placeholder"
+				sortable
+				filterMatchMode="contains"
+				filterField="data.tag"
+				sortField="data.tag"
+			/>
+			<Column
+				field="description"
+				header="Subtitle"
+				body={descriptionBodyTemplate}
+				filter
+				filterPlaceholder="Placeholder"
+				sortable
+				filterMatchMode="contains"
+				filterField="data.description"
+				sortField="data.description"
+			/>
+			<Column
+				field="link"
+				header="Subtitle"
+				body={linkBodyTemplate}
+				filter
+				filterPlaceholder="Placeholder"
+				sortable
+				filterMatchMode="contains"
+				filterField="data.link"
+				sortField="data.link"
+			/>
+			<Column
+				field="badge"
+				header="Subtitle"
+				body={badgeBodyTemplate}
+				filter
+				filterPlaceholder="Placeholder"
+				sortable
+				filterMatchMode="contains"
+				filterField="data.badge"
+				sortField="data.badge"
+			/>
+			<Column
+				field="button"
+				header="Subtitle"
+				body={buttonBodyTemplate}
+				filter
+				filterPlaceholder="Placeholder"
+				sortable
+				filterMatchMode="contains"
+				filterField="data.button"
+				sortField="data.button"
+			/>
+		</DataTree>
+	);
+};
+
+describe('DataTree component', () => {
+	const testId = 'epo-data-tree';
+
+	test('is rendered', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={testId} />);
+
 		render(<DataTreeWithTheme />);
-		expect(screen.getByTestId('epo-data-tree-header')).toMatchSnapshot();
+		expect(screen.getByTestId('epo-data-tree')).toMatchSnapshot();
+		expect(screen.getByText('Table title')).toBeInTheDocument();
+		expect(screen.getByText('Cloud text')).toBeInTheDocument();
+		expect(screen.getByText('Downloads text')).toBeInTheDocument();
+		expect(screen.getByText('Desktop text')).toBeInTheDocument();
+		expect(screen.getByText('Tag 4')).toBeInTheDocument();
 	});
 
-	test('is filtered', () => {
-		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTree testId={`${testId}-filter`} value={data} data-epo="epo-table" selectionMode="checkbox">
-				<Column
-					field="title"
-					header="Title header"
-					expander
-					filter
-					filterMatchMode="contains"
-					sortable
-				></Column>
-			</DataTree>,
-		);
+	test('filters the data', () => {
+		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={`${testId}-filter`} />);
+		const { container } = render(<DataTreeWithTheme />);
 
-		render(<DataTreeWithTheme />);
+		const input = container.querySelector('input');
+
+		fireEvent.change(input as HTMLInputElement, { target: { value: 'ta' } });
 		expect(screen.getByTestId('epo-data-tree-filter')).toMatchSnapshot();
-	});
-
-	test('is rendered with data', () => {
-		const DataTreeWithTheme = wrappedWithTheme(
-			<DataTree testId={`${testId}-data`} value={data} data-epo="epo-table" selectionMode="checkbox">
-				<Column
-					field="title"
-					header="Title header"
-					expander
-					filter
-					filterMatchMode="contains"
-					sortable
-				></Column>
-			</DataTree>,
-		);
-
-		render(<DataTreeWithTheme />);
-		expect(screen.getByTestId('epo-data-tree-data')).toMatchSnapshot();
+		expect(screen.getByText('Table title')).toBeInTheDocument();
+		expect(screen.getByText('Cloud text')).toBeInTheDocument();
+		expect(screen.getByText('Downloads text')).toBeInTheDocument();
+		expect(screen.getByText('Desktop text')).toBeInTheDocument();
+		expect(screen.getByText('Tag 4')).toBeInTheDocument();
 	});
 });
