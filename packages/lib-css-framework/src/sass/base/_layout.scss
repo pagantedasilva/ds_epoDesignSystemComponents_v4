@@ -105,7 +105,7 @@ i:not(.material-icons):not(.pi):not([class*='icon-']) {
 
 ul,
 ol {
-	margin-left: calc(var(--epods--font-size-p) * 1.125);
+	margin-left: var(--epods--font-size-h4);
 	li {
 		font-family: var(--epods--font-secondary);
 		font-size: var(--epods--font-size-p);
