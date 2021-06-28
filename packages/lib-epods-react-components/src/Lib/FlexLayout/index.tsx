@@ -1,50 +1,12 @@
-import React, { useState } from 'react';
-import { IJsonModel } from 'flexlayout-react';
-import FlexLayout, { Model, TabNode } from 'flexlayout-react';
-import { Actions, DockLocation } from 'flexlayout-react';
+import React from 'react';
+import FlexLayout, { TabNode } from 'flexlayout-react';
 import { Button } from '../../Components/Button';
-import { MIcon } from '../../Components/Icon';
-import { JsxElement } from 'typescript';
 import { Wrapper, FlexLayoutContainer, FlexLayoutWrapper, LayoutWrapper } from './styles';
-
-type State = {
-	model: Model;
-	componentMap: Record<string, any>;
-	instanceProps: Record<string, object>;
-};
-
-type Action = { type: 'ADD_COMPONENT_INSTANCE'; payload: { instanceId: string; props?: object } };
-
-function Foo() {
-	return <div>Foo....</div>;
-}
-
-export function TabManagerDemo() {
-	const [id, setId] = React.useState('');
-	const { addTab } = useFlexLayout();
-
-	return (
-		<form
-			onSubmit={event => {
-				event.preventDefault();
-				addTab({ component: 'detailView', name: `Tab-${id}`, id, props: { id } });
-				setId('');
-			}}
-		>
-			<input type="text" value={id} onChange={event => setId(event.target.value)} />
-			<button type="submit">Add Tab</button>
-		</form>
-	);
-}
-
-function DetailView(props: { id: string }) {
-	return (
-		<div>
-			Detial View
-			<pre>{JSON.stringify(props, null, 2)}</pre>
-		</div>
-	);
-}
+import { State, Action } from './types';
+import { initialLayoutState } from './initialLayoutState';
+import { OuterComponent } from './OuterComponent';
+import { FlexLayoutContext } from './utils/context/FlexLayoutContext';
+import { useFlexLayoutState } from './utils/hooks/useFlexLayoutState';
 
 export function reducer(state: State, action: Action): State {
 	switch (action.type) {
@@ -69,70 +31,11 @@ export function reducer(state: State, action: Action): State {
 	}
 }
 
-export const RootComponent: React.FC = () => {
-	const { addTab } = useFlexLayout();
-
-	return (
-		<div>
-			<Button
-				theme="primary"
-				iconBefore="create"
-				className="h-100 px-l border-0 rounded"
-				onClick={() => {
-					console.log('Header btn clicked');
-					addTab({ component: 'detailView', name: `Tab-BTNTest`, id: 'test', props: {} });
-				}}
-			>
-				Test btn
-			</Button>
-		</div>
-	);
-};
-
-const initialState: State = {
-	model: FlexLayout.Model.fromJson({
-		global: { tabEnableClose: true, splitterSize: 16, tabCloseType: 3, tabEnableFloat: true },
-		tabset: { height: 40, name: 'NAME TAB' },
-		borders: [],
-		layout: {
-			type: 'row',
-			weight: 100,
-			children: [
-				{
-					type: 'tabset',
-					weight: 50,
-					tabStripHeight: 42,
-					selected: 0,
-					id: 'panelContainer',
-					children: [
-						{
-							type: 'tab',
-							id: 'manager',
-							name: 'Tab Manager',
-							component: 'tabManager',
-						},
-					],
-				},
-			],
-		},
-	} as IJsonModel),
-	componentMap: {
-		detailView: DetailView,
-		tabManager: TabManagerDemo,
-		root: RootComponent,
-	},
-	instanceProps: {},
-};
-
-const FlexLayoutContext = React.createContext<{ state: State; dispatch: React.Dispatch<Action> } | undefined>(
-	undefined,
-);
-
 export const FlexLayoutProvider: React.FC<{
 	componentMap: Record<string, any>;
 }> = ({ componentMap, children }) => {
 	// @ts-ignore
-	const [state, dispatch] = React.useReducer(reducer, initialState);
+	const [state, dispatch] = React.useReducer(reducer, initialLayoutState);
 
 	return (
 		// @ts-ignore
@@ -143,63 +46,6 @@ export const FlexLayoutProvider: React.FC<{
 		</FlexLayoutContext.Provider>
 	);
 };
-
-export function useFlexLayoutState() {
-	const context = React.useContext(FlexLayoutContext);
-
-	if (context === undefined) {
-		throw new Error('useFlexLayoutState must be used within a FlexLayoutProvider');
-	}
-
-	return context;
-}
-
-type BorderConfig = {
-	id: string;
-	Component: any;
-};
-type TabConfig = {
-	id: string;
-	component: string;
-	name: string;
-	props?: object;
-};
-type UseFlexLayoutReturnValue = {
-	addTab: (config: TabConfig) => void;
-	// addBorder: (config: BorderConfig) => void;
-};
-
-export function useFlexLayout(): UseFlexLayoutReturnValue {
-	const { state, dispatch } = useFlexLayoutState();
-
-	return {
-		addTab: config => {
-			const Component = state.componentMap[config.component];
-			if (!Component) {
-				// return;
-				throw new Error('Component not in the store');
-			}
-
-			dispatch({ type: 'ADD_COMPONENT_INSTANCE', payload: { instanceId: config.id, props: config.props } });
-
-			// dispatch({ type: 'ADD_COMPONENT_TYPE', payload: config });
-			state.model.doAction(
-				Actions.addNode(
-					{
-						type: 'tab',
-						...config,
-					},
-					'panelContainer',
-					DockLocation.RIGHT,
-					-1,
-				),
-			);
-		},
-		// addBorder: config => {
-		// 	dispatch({ type: 'ADD_COMPONENT_TO_FACTORY', payload: config });
-		// },
-	};
-}
 
 export const FlexLayoutRenderer: React.FC = () => {
 	const { state, dispatch } = useFlexLayoutState();
@@ -233,7 +79,7 @@ export const FlexLayoutRenderer: React.FC = () => {
 
 	return (
 		<Wrapper>
-			<RootComponent />
+			<OuterComponent />
 			<FlexLayoutContainer>
 				<FlexLayoutWrapper>
 					<LayoutWrapper>
