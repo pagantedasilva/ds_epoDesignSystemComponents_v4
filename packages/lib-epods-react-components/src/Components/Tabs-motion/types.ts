@@ -30,6 +30,7 @@ export interface ISharedOwnProps {
 	headerColor?: boolean;
 	className?: string;
 	fitTabs?: boolean;
+	noUnderline?: boolean;
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}

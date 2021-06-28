@@ -1,3 +1,4 @@
+import { ButtonProps } from '.';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
@@ -35,8 +36,8 @@ export const buttonBaseStyle = (_props: any) => {
 	};
 };
 
-export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
-	props.size === 'action'
+export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) =>
+	props.size === 'compact'
 		? {
 				paddingTop: 'var(--epods--topBottom-space-button)',
 				paddingBottom: 'var(--epods--topBottom-space-button)',
@@ -46,34 +47,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				paddingRight: onlyIcon(childrenText, initProps)
 					? 'var(--epods--space-button-onlyIcon)'
 					: 'var(--epods--side-space-button)',
-				width: '100%',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button)',
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button)', // button height
-		  }
-		: props.size === 'compact'
-		? {
-				paddingTop: 'var(--epods--topBottom-space-button)',
-				paddingBottom: 'var(--epods--topBottom-space-button)',
-				paddingLeft: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				paddingRight: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button-compact)', // button height
+				height: 'var(--epods--height-button-compact)', // button height
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-compact)' : 'unset',
 		  }
 		: props.size === 'default'
@@ -86,12 +60,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				paddingRight: onlyIcon(childrenText, initProps)
 					? 'var(--epods--space-button-onlyIcon)'
 					: 'var(--epods--side-space-button)',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button)',
+				height: 'var(--epods--height-button)',
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  }
 		: props.size === 'large'
@@ -104,12 +73,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				paddingRight: onlyIcon(childrenText, initProps)
 					? 'var(--epods--space-button-onlyIcon)'
 					: 'var(--epods--side-space-button)',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button-large)',
+				height: 'var(--epods--height-button-large)',
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-large)' : 'unset',
 		  }
 		: {
@@ -121,12 +85,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				paddingRight: onlyIcon(childrenText, initProps)
 					? 'var(--epods--space-button-onlyIcon)'
 					: 'var(--epods--side-space-button)',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button)',
+				height: 'var(--epods--height-button)',
 
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  };

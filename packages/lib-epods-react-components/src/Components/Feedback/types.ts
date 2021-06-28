@@ -34,10 +34,11 @@ export interface ISharedOwnProps {
 	 * Shows the feedback title into a tooltip
 	 */
 	tooltip?: boolean;
+	noEllipsis?: boolean;
 	/**
 	 * A ref to access to the close button element.
 	 */
-	ref?: string;
+	ref?: any;
 }
 
 // External libraries props shared between smart and dummy

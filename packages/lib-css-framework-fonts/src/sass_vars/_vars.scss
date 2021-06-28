@@ -70,6 +70,30 @@
 	/***/
 	/* Font size Typography */
 	/* ------------------------- */
+	--epods--font-size-base-p: 1.6rem;
+	--epods--font-size-base-h1: 2.8rem;
+	--epods--font-size-base-h2: 2.4rem;
+	--epods--font-size-base-h3: 2.2rem;
+	--epods--font-size-base-h4: 1.8rem;
+	--epods--font-size-base-h5: 1.6rem;
+	--epods--font-size-base-h6: 1.4rem;
+	--epods--font-size-base-link: 1.6rem;
+	--epods--font-size-base-c5: 1.6rem;
+	--epods--font-size-base-c6: 1.4rem;
+	/***/
+	/* Line height Typography */
+	/* ------------------------- */
+	--epods--line-height-base-p: 2.4rem;
+	--epods--line-height-base-h1: 4.2rem;
+	--epods--line-height-base-h2: 3rem;
+	--epods--line-height-base-h3: 2.8rem;
+	--epods--line-height-base-h4: 2.4rem;
+	--epods--line-height-base-h5: 2.2rem;
+	--epods--line-height-base-h6: 1.8rem;
+	--epods--line-height-base-link: 2.2rem;
+	--epods--line-height-base-c5: 2.2rem;
+	--epods--line-height-base-c6: 1.8rem;
+
 	--epods--font-size-p: 1.6rem;
 	--epods--font-size-h1: 2.8rem;
 	--epods--font-size-h2: 2.4rem;
@@ -105,12 +129,22 @@
 	/***/
 	/* Spacing - Inset square */
 	/* ------------------------- */
-	--epods--space-inset-xxs: 2rem;
+	--epods--space-inset-xxs: 0.2rem;
 	--epods--space-inset-xs: 0.4rem;
 	--epods--space-inset-s: 0.7rem;
 	--epods--space-inset-m: 1.4rem;
 	--epods--space-inset-l: 2.8rem;
 	--epods--space-inset-xl: 5.6rem;
+
+	/***/
+	/* Spacing - NEGATIVE Inset :: CSS checker have issues with minimized css and calc() operations */
+	/* ------------------------- */
+	--epods--space-inset-negative-xxs: -0.2rem;
+	--epods--space-inset-negative-xs: -0.4rem;
+	--epods--space-inset-negative-s: -0.7rem;
+	--epods--space-inset-negative-m: -1.4rem;
+	--epods--space-inset-negative-l: -2.8rem;
+	--epods--space-inset-negative-xl: -5.6rem;
 
 	/***/
 	/* Spacing - Stack */
@@ -158,6 +192,15 @@
 		--epods--space-inset-m: 1.6rem;
 		--epods--space-inset-l: 3.2rem;
 		--epods--space-inset-xl: 6.4rem;
+		/***/
+		/* Spacing - Inset NEATIVE */
+		/* ------------------------- */
+		--epods--space-inset-negative-xxs: -0.2rem;
+		--epods--space-inset-negative-xs: -0.4rem;
+		--epods--space-inset-negative-s: -0.8rem;
+		--epods--space-inset-negative-m: -1.6rem;
+		--epods--space-inset-negative-l: -3.2rem;
+		--epods--space-inset-negative-xl: -6.4rem;
 
 		/***/
 		/* Spacing - Stack */
@@ -217,6 +260,15 @@
 		--epods--space-inset-l: 3.6rem;
 		--epods--space-inset-xl: 7.2rem;
 		/***/
+		/* Spacing - Inset NEGATIVE */
+		/* ------------------------- */
+		--epods--space-inset-negative-xxs: -0.3rem;
+		--epods--space-inset-negative-xs: -0.5rem;
+		--epods--space-inset-negative-s: -0.9rem;
+		--epods--space-inset-negative-m: -1.8rem;
+		--epods--space-inset-negative-l: -3.6rem;
+		--epods--space-inset-negative-xl: -7.2rem;
+		/***/
 		/* Max width headers and paragraphs */
 		/* ------------------------- */
 		--epods--max-width-1: 960px;
@@ -225,4 +277,14 @@
 		--epods--max-width-4: 540px;
 		--epods--max-width-5: 480px;
 	}
+
+	/* TODO: MOVE STYLES :: LEGACY COMPONENTS (SIDEBAR - ANSERA) */
+	--epods--toolbar-button-height: 36px;
+	--epods--toolbar-button-width: 40px;
+	--epods--sidebar-item-height: 57px;
+	--epods--sidebar-width: 292px;
+	--epods--sidebar-width-collapsed: 96px;
+	--epods--color-sidebar-selected-border-left: #e8f2fd;
+	--epods--color-sidebar-selected-border-right: #94bdf9;
+	--epods--color-sidebar-hover: #cbd0d6;
 }
