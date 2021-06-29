@@ -6,7 +6,22 @@ export type State = {
     instanceProps: Record<string, object>;
 };
 
-export type Action = { type: 'ADD_COMPONENT_INSTANCE'; payload: { instanceId: string; props?: object } };
+type ADD_TAB_ACTION = {
+    type: 'ADD_COMPONENT_INSTANCE';
+    payload: { instanceId: string; props?: object }
+}
+
+type DELETE_TAB_ACTION = {
+    type: 'DELETE_COMPONENT_INSTANCE';
+    payload: { instanceId: string; }
+}
+
+type GET_LIST_TABS_ACTION = {
+    type: 'GET_COMPONENT_INSTANCES';
+    payload: { instanceId: string; }
+}
+
+export type Action = ADD_TAB_ACTION | DELETE_TAB_ACTION | GET_LIST_TABS_ACTION;
 
 export type BorderConfig = {
     id: string;
@@ -20,5 +35,5 @@ export type TabConfig = {
 };
 export type UseFlexLayoutReturnValue = {
     addTab: (config: TabConfig) => void;
-    // addBorder: (config: BorderConfig) => void;
+    deleteTab: (id: string) => void;
 };

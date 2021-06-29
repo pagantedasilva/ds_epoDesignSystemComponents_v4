@@ -1,10 +1,11 @@
 import { styled, StyletronComponent } from 'styletron-react';
 
-export const Wrapper: StyletronComponent<any> = styled('div', {
+export const Container: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	flexDirection: 'column',
-	width: '95vw',
-	height: '95vh',
+	width: '100vw',
+	height: '100vh',
+	overflow: 'hidden',
 });
 
 export const FlexLayoutContainer: StyletronComponent<any> = styled('div', {
@@ -55,12 +56,4 @@ export const BoldText: StyletronComponent<any> = styled('span', {
 export const ItalicText: StyletronComponent<any> = styled('span', {
 	fontStyle: 'italic',
 	outline: 'none',
-});
-
-export const Container = styled('div', {
-	display: 'flex',
-	flexDirection: 'column',
-	width: '100vw',
-	height: '100vh',
-	overflow: 'hidden',
 });

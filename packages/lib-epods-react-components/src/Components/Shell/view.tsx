@@ -1,6 +1,7 @@
 import React from 'react';
+import 'flexlayout-react/style/light.css';
 import { FlexLayoutProvider, FlexLayoutRenderer } from '../../Lib/FlexLayout';
-import { Container } from './styles';
+import { Container, FlexLayoutContainer, FlexLayoutWrapper } from './styles';
 
 type IDummyProps = {
 	header?: (props: {
@@ -21,20 +22,24 @@ export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, childr
 
 	return (
 		<Container>
-			<FlexLayoutProvider componentMap={[]}>
-				{header ? header({ isKeyboardShortcutsDrawerOpened, toggleKeyboardShortcutDrawer }) : null}
-				<div className="d-flex flex-grow-1 overflow-hidden">
-					{sidebar
-						? React.cloneElement(sidebar, {
-								className: `${sidebar.props.className || ''} flex-shrink-0 border-right`,
-						  })
-						: null}
-					<main className="flex-grow-1 scrollable-y">
-						<FlexLayoutRenderer>{children}</FlexLayoutRenderer>
-					</main>
-					{other ? other : null}
-				</div>
-			</FlexLayoutProvider>
+			<FlexLayoutContainer>
+				<FlexLayoutWrapper>
+					<FlexLayoutProvider componentMap={[]}>
+						{header ? header({ isKeyboardShortcutsDrawerOpened, toggleKeyboardShortcutDrawer }) : null}
+						<div className="d-flex flex-grow-1 overflow-hidden">
+							{sidebar
+								? React.cloneElement(sidebar, {
+										className: `${sidebar.props.className || ''} flex-shrink-0 border-right`,
+								})
+								: null}
+							<main className="flex-grow-1 scrollable-y">
+								<FlexLayoutRenderer>{children}</FlexLayoutRenderer>
+							</main>
+							{other ? other : null}
+						</div>
+					</FlexLayoutProvider>
+				</FlexLayoutWrapper>
+			</FlexLayoutContainer>
 		</Container>
 	);
 };

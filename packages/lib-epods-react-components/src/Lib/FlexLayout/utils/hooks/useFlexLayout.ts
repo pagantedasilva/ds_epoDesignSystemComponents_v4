@@ -9,27 +9,29 @@ export default function useFlexLayout(): UseFlexLayoutReturnValue {
         addTab: config => {
             const Component = state.componentMap[config.component];
             if (!Component) {
-                // return;
                 throw new Error('Component not in the store');
             }
 
             dispatch({ type: 'ADD_COMPONENT_INSTANCE', payload: { instanceId: config.id, props: config.props } });
 
-            // dispatch({ type: 'ADD_COMPONENT_TYPE', payload: config });
-            state.model.doAction(
-                Actions.addNode(
-                    {
-                        type: 'tab',
-                        ...config,
-                    },
-                    'panelContainer',
-                    DockLocation.RIGHT,
-                    -1,
-                ),
-            );
+            state.model.doAction(Actions.setActiveTabset('masterTabset'));
+            const tabsetNode = state.model.getActiveTabset();
+
+            if (tabsetNode) {
+                state.model.doAction(Actions.addNode({
+                    type: 'tab',
+                    name: config.name,
+                    component: config.component,
+                    id: config.id,
+                }, tabsetNode.getId(), DockLocation.CENTER, -1));
+            }
         },
-        // addBorder: config => {
-        // 	dispatch({ type: 'ADD_COMPONENT_TO_FACTORY', payload: config });
-        // },
+        deleteTab: id => {
+            dispatch({ type: 'DELETE_COMPONENT_INSTANCE', payload: { instanceId: id } });
+
+            console.log('id for delete', id)
+
+            state.model.doAction(Actions.deleteTab(id));
+        },
     };
 }

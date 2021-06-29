@@ -12,6 +12,6 @@ const engine = new Styletron({ prefix: 'epo_' });
 
 export const Shell = (props: ISmartProps) => {
 	return (
-				<EpoShell {...props} />
+		<EpoShell {...props} />
 	);
 };

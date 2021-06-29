@@ -13,10 +13,10 @@ export function reducer(state: State, action: Action): State {
 		case 'ADD_COMPONENT_INSTANCE': {
 			const { instanceId, props } = action.payload;
 			if (!props) {
-				console.log('no pprops received');
+				console.log('no props received');
 				return state;
 			}
-			debugger;
+
 			return {
 				...state,
 				instanceProps: {
@@ -24,7 +24,18 @@ export function reducer(state: State, action: Action): State {
 					[instanceId]: props,
 				},
 			};
-		}
+		};
+		// eslint-disable-next-line no-lone-blocks
+		case 'DELETE_COMPONENT_INSTANCE': {
+			console.log('state', state);
+
+			return {
+				...state,
+				instanceProps: {
+					...state.instanceProps,
+				},
+			};
+		};
 		default: {
 			throw new Error(`Unhandled action type: ${JSON.stringify(action, null, 2)}`);
 		}
@@ -41,7 +52,6 @@ export const FlexLayoutProvider: React.FC<{
 		// @ts-ignore
 		<FlexLayoutContext.Provider value={{ state, dispatch }}>
 			<h1>Shell</h1>
-
 			{children}
 		</FlexLayoutContext.Provider>
 	);
@@ -74,8 +84,6 @@ export const FlexLayoutRenderer: React.FC = () => {
 
 		return <div>Component with id {componentType} not found in factory;</div>;
 	};
-
-	console.log('sstsate', state);
 
 	return (
 		<Wrapper>

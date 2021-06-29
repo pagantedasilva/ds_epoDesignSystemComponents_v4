@@ -1,22 +1,37 @@
 import React from 'react';
+import { nanoid } from 'nanoid';
 import { Button } from '../../Components/Button';
+import { DocInput as Input } from '../../Components/Input/storybook/InputDoc';
 import useFlexLayout from './utils/hooks/useFlexLayout';
 
 export const OuterComponent: React.FC = () => {
-	const { addTab } = useFlexLayout();
+	const [value, setValue] = React.useState('')
+	const { addTab, deleteTab, } = useFlexLayout();
 
 	return (
-		<div>
+		<div style={{height: '200px'}}>
+			<Input placeholder="Enter an id tab" aria-label="Real label" value={value} onChange={event => setValue(event.currentTarget.value)} />
 			<Button
 				theme="primary"
 				iconBefore="create"
-				className="h-100 px-l border-0 rounded"
+				className="h-40 px-m border-0 rounded"
 				onClick={() => {
-					console.log('Header btn clicked');
-					addTab({ component: 'detailView', name: `Tab-BTNTest`, id: 'test', props: {} });
+					const id = nanoid();
+					addTab({ component: 'detailView', name: `${id}`, id, props: { name: `${id}` }});
 				}}
 			>
-				Test btn
+				Create tab
+			</Button>
+			<Button
+				theme="primary"
+				iconBefore="create"
+				className="h-40 px-m border-0 rounded"
+				onClick={() => {
+					console.log('Clicked from outside');
+					deleteTab(value);
+				}}
+			>
+				Delete tab
 			</Button>
 		</div>
 	);
