@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "2.0.10",
+	"version": "2.0.17",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -118,7 +118,7 @@
 		"styletron-engine-atomic": "1.4.3",
 		"styletron-react": "5.2.6",
 		"true-case-path": "*",
-		"ts-jest": "*",
+		"ts-jest": "27.0.1",
 		"typescript": "3.7.5"
 	}
 }

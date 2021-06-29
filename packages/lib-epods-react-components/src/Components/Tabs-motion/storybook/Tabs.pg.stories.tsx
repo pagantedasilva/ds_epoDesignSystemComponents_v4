@@ -19,6 +19,7 @@ export default {
 		orientation: { table: { category: 'Theme and layout' } },
 		arrows: { table: { category: 'Theme and layout' } },
 		fitTabs: { table: { category: 'Theme and layout' } },
+		noUnderline: { table: { category: 'Theme and layout' } },
 		children: { table: { disable: true } },
 		items: { table: { disable: true } },
 		activeKey: { table: { disable: true } },
@@ -139,6 +140,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				fitTabs={args.fitTabs}
 				initTab={args.initTab}
 				activateOnFocus={args.activateOnFocus}
+				noUnderline
 			>
 				<Tab title="First">Content 1</Tab>
 				<Tab title="Second">Content 2</Tab>

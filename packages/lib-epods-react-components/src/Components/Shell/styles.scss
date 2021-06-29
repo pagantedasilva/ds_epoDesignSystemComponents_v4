@@ -1,0 +1,11 @@
+.flexlayout__tabset_header {
+	background-color: 'var(--epods--color-bluegrey-200)';
+}
+
+.flexlayout__tab_button {
+	background-color: 'var(--epods--color-bluegrey-200)',
+
+	&:hover {
+		background-color: 'var(--epods--color-white)';
+	}
+}

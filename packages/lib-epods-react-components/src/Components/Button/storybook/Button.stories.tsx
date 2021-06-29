@@ -157,23 +157,23 @@ export const RefOverrides = () => {
 				}}
 				overrides={{
 					BaseButton: {
-						style: { backgroundColor: 'red', height: '24px', fontFamily: 'var(--epods--font-secondary)' },
+						style: { backgroundColor: 'red', height: '2.4rem', fontFamily: 'var(--epods--font-secondary)' },
 					},
 				}}
 			>
 				Press to get the REF
 			</_Button>
 			<h4>Ref result</h4>
-			<Textarea value={value} className={css({ minHeight: '100px' })}></Textarea>
+			<Textarea value={value} className={css({ minHeight: '10rem' })}></Textarea>
 			<h4>Override</h4>
 			<Textarea
-				className={css({ minHeight: '300px' })}
+				className={css({ minHeight: '30rem' })}
 				value={JSON.stringify(
 					{
 						BaseButton: {
 							style: {
 								backgroundColor: 'red',
-								height: '24px',
+								height: '2.4rem',
 								fontFamily: 'var(--epods--font-secondary)',
 							},
 						},

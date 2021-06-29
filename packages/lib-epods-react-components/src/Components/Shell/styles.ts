@@ -32,16 +32,26 @@ export const ToolbarWrapper: StyletronComponent<any> = styled('div', {
 });
 
 export const LayoutWrapper: StyletronComponent<any> = styled('div', {
-	left: '0px',
-	top: '0px',
-	right: '0px',
-	bottom: '0px',
+	left: '0rem',
+	top: '0rem',
+	right: '0rem',
+	bottom: '0rem',
 	position: 'relative',
-	border: '0.1rem solid #ddd',
+	border: '1px solid var(--epods--color-grey-700)',
 	width: '100%',
 	height: '100%',
 });
 
 export const LayoutContainer: StyletronComponent<any> = styled('div', {
 	padding: '0.8rem 1.6rem',
+});
+
+export const BoldText: StyletronComponent<any> = styled('span', {
+	fontWeight: 500,
+	outline: 'none',
+});
+
+export const ItalicText: StyletronComponent<any> = styled('span', {
+	fontStyle: 'italic',
+	outline: 'none',
 });

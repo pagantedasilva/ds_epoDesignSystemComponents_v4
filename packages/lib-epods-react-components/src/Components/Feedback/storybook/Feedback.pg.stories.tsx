@@ -11,6 +11,7 @@ export default {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
 		tooltip: { table: { category: 'Theming and layout' } },
+		noEllipsis: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
 		text: {
@@ -132,7 +133,7 @@ export const PlaygroundLite = ({
 		<div
 			className="p-m my-0"
 			style={{
-				width: '500px',
+				width: '50rem',
 			}}
 		>
 			<Feedback {...args} text={text} />

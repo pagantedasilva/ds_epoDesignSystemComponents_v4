@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, ButtonOverrides } from 'baseui/button';
+import { Button } from 'baseui/button';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';

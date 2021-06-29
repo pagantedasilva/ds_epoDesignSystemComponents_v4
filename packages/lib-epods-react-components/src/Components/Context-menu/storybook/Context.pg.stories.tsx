@@ -1,8 +1,7 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu, Label } from '../';
-import { RadioGroup } from '../../Radio-group';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/ContextMenu',
 	component: ContextMenu,
@@ -114,7 +113,7 @@ export const PlaygroundLite = () => {
 		<div
 			className="p-m my-0"
 			style={{
-				width: '500px',
+				width: '50rem',
 			}}
 		>
 			<ContextMenuTrigger id="same_unique_identifier">

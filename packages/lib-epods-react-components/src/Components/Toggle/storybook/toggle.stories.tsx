@@ -106,18 +106,18 @@ export const RefOverrides = () => {
 					overrides={{
 						Toggle: {
 							style: {
-								borderTopLeftRadius: '3px',
-								borderTopRightRadius: '3px',
-								borderBottomLeftRadius: '3px',
-								borderBottomRightRadius: '3px',
+								borderTopLeftRadius: '0.3rem',
+								borderTopRightRadius: '0.3rem',
+								borderBottomLeftRadius: '0.3rem',
+								borderBottomRightRadius: '0.3rem',
 							},
 						},
 						ToggleTrack: {
 							style: {
-								borderTopLeftRadius: '4px',
-								borderTopRightRadius: '4px',
-								borderBottomLeftRadius: '4px',
-								borderBottomRightRadius: '4px',
+								borderTopLeftRadius: '0.4rem',
+								borderTopRightRadius: '0.4rem',
+								borderBottomLeftRadius: '0.4rem',
+								borderBottomRightRadius: '0.4rem',
 							},
 						},
 					}}
@@ -136,26 +136,26 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={`{
 	Toggle: {
 		style: {
-			borderTopLeftRadius: '3px',
-			borderTopRightRadius: '3px',
-			borderBottomLeftRadius: '3px',
-			borderBottomRightRadius: '3px',
+			borderTopLeftRadius: '0.3rem',
+			borderTopRightRadius: '0.3rem',
+			borderBottomLeftRadius: '0.3rem',
+			borderBottomRightRadius: '0.3rem',
 		},
 	},
 	ToggleTrack: {
 		style: {
-			borderTopLeftRadius: '4px',
-			borderTopRightRadius: '4px',
-			borderBottomLeftRadius: '4px',
-			borderBottomRightRadius: '4px',
+			borderTopLeftRadius: '0.4rem',
+			borderTopRightRadius: '0.4rem',
+			borderBottomLeftRadius: '0.4rem',
+			borderBottomRightRadius: '0.4rem',
 		},
 	},
 }`}

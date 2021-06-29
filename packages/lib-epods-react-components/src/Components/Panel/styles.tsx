@@ -6,6 +6,7 @@ export const PanelContainerStyles = () => {
 	return {
 		style: ({ $theme }: any) => {
 			return {
+				//TODO: Change hex/rgba colors for color palette variables
 				boxShadow: '0rem 0.2rem 0.4rem rgba(94, 124, 143, 0.15)',
 				...borderColor($theme.panel.panelBorderColor),
 				...borderStyle('solid'),

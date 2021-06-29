@@ -124,7 +124,7 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 				dismissOnEsc={true}
 				dismissOnClickOutside={true}
 				content={({ close }) => (
-					<div style={{ maxWidth: '350px' }}>
+					<div style={{ maxWidth: '35rem' }}>
 						<p>
 							Content render prop is passed a <code>close()</code> callback so it you can manually trigger
 							popover close from within
@@ -159,10 +159,11 @@ export const TooltipDropdown = (args: ISmartProps) => {
 		{ label: 'Beige', id: '#F5F5DC' },
 	];
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<Popover
 				isOpen={isOpen}
 				accessibilityType="tooltip"
+				ignoreBoundary
 				triggerType="hover"
 				placement="right"
 				content={() => (
@@ -171,7 +172,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 					</div>
 				)}
 			>
-				<span onMouseOver={() => setIsOpen(true, 'onFocus')} onMouseLeave={() => setIsOpen(false, 'onFocus')}>
+				<div onMouseOver={() => setIsOpen(true, 'onFocus')} onMouseLeave={() => setIsOpen(false, 'onFocus')}>
 					<Dropdown
 						id="epo-dropdown-97586"
 						value={value}
@@ -182,7 +183,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 						onClose={() => setIsOpen(true, 'onClose')}
 						onBlur={() => setIsOpen(false, 'onBlur')}
 					></Dropdown>
-				</span>
+				</div>
 			</Popover>
 			<br />
 			<Button theme="tertiary">Close</Button>
@@ -199,6 +200,7 @@ export const FocusControl = (args: ISmartProps) => {
 				isOpen={isOpen}
 				placement="right"
 				onClickOutside={() => setIsOpen(false)}
+				onClick={() => setIsOpen(true)}
 				onEsc={() => setIsOpen(false)}
 				mountNode={myRef.current}
 				content={
@@ -214,7 +216,7 @@ export const FocusControl = (args: ISmartProps) => {
 					</div>
 				}
 			>
-				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)} onClick={() => setIsOpen(true)}>
+				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)}>
 					Popover stateful example
 				</span>
 			</Popover>
@@ -234,7 +236,7 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 	const myRef = React.useRef(null);
 
 	return (
-		<p style={{ width: '400px' }}>
+		<p style={{ width: '40rem' }}>
 			<Popover
 				ref={myRef}
 				onClick={() => setIsOpen(!isOpen)}
@@ -331,11 +333,11 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Inner: {

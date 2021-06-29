@@ -1,16 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { StatefulPopoverDoc as StatefulPopover, IPropTypes } from './PopoverDoc';
 import { Button } from '../../Button';
-import { Link } from '../../Link';
-import { Input } from '../../Input';
-import { Popover, PopoverProps } from '../';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { ISmartProps } from '../typesStateless';
-import { Dropdown } from '../../Dropdown';
-import { Value } from '../../Dropdown/types';
-import { StatefulTooltip } from 'baseui/tooltip';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/StatefulPopover',
 	component: StatefulPopover,
@@ -151,7 +143,7 @@ export const PlaygroundLite = ({
 	<div
 		className="py-xl my-0"
 		style={{
-			width: '600px',
+			width: '60rem',
 		}}
 	>
 		<StatefulPopover
@@ -161,12 +153,8 @@ export const PlaygroundLite = ({
 			dismissOnEsc={dismissOnEsc}
 			dismissOnClickOutside={dismissOnClickOutside}
 			ignoreBoundary={ignoreBoundary}
-			/* overrides={{
-				Inner: { style: { backgroundColor: 'white', color: '#333' } },
-				Arrow: { style: { backgroundColor: 'white' } },
-			}} */
 			content={({ close }) => (
-				<div style={{ maxWidth: '350px' }}>
+				<div style={{ maxWidth: '35rem' }}>
 					<p>
 						Content render prop is passed a <code>close()</code> callback so it you can manually trigger
 						popover close from within
