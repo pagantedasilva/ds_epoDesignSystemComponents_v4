@@ -1,100 +1,40 @@
-import React, { lazy, Suspense, useState } from 'react';
-import 'flexlayout-react/style/light.css';
-import FlexLayout, { Model, TabNode } from 'flexlayout-react';
-import { Button } from '../Button';
-import { MIcon } from '../Icon';
-import { IJsonModel } from 'flexlayout-react';
-import { FlexLayoutContainer, FlexLayoutWrapper, ToolbarWrapper, LayoutWrapper } from './styles';
-import layout from './layout.json';
-import Toolbar from './Toolbar';
-import { IDummyProps } from './types';
-import { FlexLayoutProvider } from 'src/Lib/FlexLayout';
+import React from 'react';
+import { FlexLayoutProvider, FlexLayoutRenderer } from '../../Lib/FlexLayout';
+import { Container } from './styles';
 
-const TabOne = lazy(() => import('./TabOne'));
-const TabTwo = lazy(() => import('./TabTwo'));
+type IDummyProps = {
+	header?: (props: {
+		isKeyboardShortcutsDrawerOpened: boolean;
+		toggleKeyboardShortcutDrawer: Function;
+	}) => JSX.Element;
+	sidebar?: JSX.Element;
+	other?: JSX.Element;
+};
 
-// function Foo() {
+export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, children }) => {
+	const [isKeyboardShortcutsDrawerOpened, setIsKeyboardShortcutsDrawerOpened] = React.useState(false);
+	const toggleKeyboardShortcutDrawer = () => setIsKeyboardShortcutsDrawerOpened(cur => !cur);
 
-// }
-
-// export const EpoShell2: React.FC = () => {
-// 	return (
-// 		<FlexLayoutProvider>
-
-// 		</FlexLayoutProvider>
-// 	)
-// }
-
-export const EpoShell: React.FC<IDummyProps> = ({}) => {
-	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout as IJsonModel));
-	const [counter, setCounter] = useState(0);
-	const [modelChange, setModelChange] = useState(0);
-
-	const incrementor = () => {
-		setCounter(state => state + 1);
-	};
-
-	const factory = (node: TabNode) => {
-		switch (node.getComponent()) {
-			case 'tabOne':
-				return (
-					<Suspense fallback={<div>Loading...</div>}>
-						<TabOne count={counter} incrementor={incrementor} node={node} />
-					</Suspense>
-				);
-			case 'tabTwo':
-				return (
-					<Suspense fallback={<div>Loading...</div>}>
-						<TabTwo count={counter} incrementor={incrementor} node={node} />
-					</Suspense>
-				);
-			default:
-				return '';
-		}
-	};
-
-	const createCustomButton = () => {
-		return (
-			<MIcon
-				tabindex={0}
-				icon="info"
-				style={{ marginRight: '6px', color: 'var(--epods--color-bluegrey-600)' }}
-			></MIcon>
-		);
-	};
-
-	const onModelChange = (model: Model) => {
-		setModelChange(state => state + 1);
-	};
+	if (!children) {
+		throw new Error('Shell component requires children to be passed.');
+	}
 
 	return (
-		<FlexLayoutContainer>
-			<FlexLayoutWrapper>
-				<ToolbarWrapper>
-					<Toolbar model={model} />
-				</ToolbarWrapper>
-				<LayoutWrapper>
-					<FlexLayout.Layout
-						model={model}
-						factory={factory}
-						onModelChange={onModelChange}
-						iconFactory={createCustomButton}
-						icons={{
-							close: <Button theme="secondary" size="compact" iconBefore="clear"></Button>,
-							maximize: (
-								<Button theme="secondary" size="compact">
-									:)
-								</Button>
-							),
-							restore: (
-								<Button theme="secondary" size="compact">
-									:(
-								</Button>
-							),
-						}}
-					></FlexLayout.Layout>
-				</LayoutWrapper>
-			</FlexLayoutWrapper>
-		</FlexLayoutContainer>
+		<Container>
+			<FlexLayoutProvider componentMap={[]}>
+				{header ? header({ isKeyboardShortcutsDrawerOpened, toggleKeyboardShortcutDrawer }) : null}
+				<div className="d-flex flex-grow-1 overflow-hidden">
+					{sidebar
+						? React.cloneElement(sidebar, {
+								className: `${sidebar.props.className || ''} flex-shrink-0 border-right`,
+						  })
+						: null}
+					<main className="flex-grow-1 scrollable-y">
+						<FlexLayoutRenderer>{children}</FlexLayoutRenderer>
+					</main>
+					{other ? other : null}
+				</div>
+			</FlexLayoutProvider>
+		</Container>
 	);
 };
