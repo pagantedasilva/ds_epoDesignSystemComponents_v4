@@ -33,23 +33,25 @@ function callback(violations) {
         Cypress.log({
             name: `${severityIndicators[violation.impact]} - Help URL - `,
             consoleProps: () => violation,
-            $el: nodes,
+            $element: nodes,
             message: `[${violation.help}](${violation.helpUrl})`
         })
 
         violation.nodes.forEach(({ target }) => {
             Cypress.log({
-                name: '🛠',
+                name: `🛠 - Fix `,
                 consoleProps: () => violation,
-                $el: Cypress.$(target.join(',')),
+                $element: Cypress.$(target.join(',')),
                 message: target
             })
         })
     });
 }
 
+// function to call on the tests (checkPageA11y)
 Cypress.Commands.add("checkPageA11y", (path) => {
-    cy.visit(path);
+    const localhost = "localhost:62134/";
+    cy.visit(localhost + path);
     cy.injectAxe();
     cy.checkA11y(null, null, callback);
 })
