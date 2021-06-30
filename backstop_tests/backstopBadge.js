@@ -40,7 +40,7 @@ module.exports = {
   scenarios: [
     {
       label: "EPO DS - Badge red",
-      url: "http://localhost:58610/iframe.html?id=information-badge--themes&args=&viewMode=story",
+      url: "http://localhost:65477/iframe.html?id=information-badge--themes&args=&viewMode=story",
       selectors: ["#root span:first-child"],
       selectorExpansion: true,
       misMatchThreshold: 0,
@@ -48,7 +48,7 @@ module.exports = {
     },
     {
       label: "EPO DS - Badge green",
-      url: "http://localhost:58610/iframe.html?id=information-badge--themes&args=&viewMode=story",
+      url: "http://localhost:65477/iframe.html?id=information-badge--themes&args=&viewMode=story",
       selectors: ["#root span:nth-child(2)"],
       selectorExpansion: true,
       misMatchThreshold: 0,
@@ -56,7 +56,7 @@ module.exports = {
     },
     {
       label: "EPO DS - Badge grey",
-      url: "http://localhost:58610/iframe.html?id=information-badge--themes&args=&viewMode=story",
+      url: "http://localhost:65477/iframe.html?id=information-badge--themes&args=&viewMode=story",
       selectors: ["#root span:nth-child(3)"],
       selectorExpansion: true,
       misMatchThreshold: 0,
