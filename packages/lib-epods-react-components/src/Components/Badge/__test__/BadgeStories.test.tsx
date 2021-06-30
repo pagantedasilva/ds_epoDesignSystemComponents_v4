@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Info, Themes } from '../storybook/Badge.stories';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 
 describe('Badge component story tests', () => {
 	test('Snapshot render Info successfully', () => {
