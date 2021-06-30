@@ -48,8 +48,6 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	...rest
 }) => {
 	const [css] = useStyletron();
-	// const elementContainer = React.useRef<HTMLDivElement | null>(null);
-
 	const { isCollapsed } = React.useContext(SidebarContext);
 	const Component: StyletronComponent<any> =
 		as === 'a'
@@ -94,10 +92,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				autoFocus={false}
 				focusLock={false}
 				returnFocus={false}
-				// triggerType={TRIGGER_TYPE.hover}
 				position="right"
-				//showArrow
-				// mountNode={elementContainer.current ?? undefined}
 			>
 				<div>
 					<Item />
@@ -117,7 +112,7 @@ function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
 	React.useEffect(() => {
 		if (didMountRef.current) fn();
 		else didMountRef.current = true;
-	}, inputs);
+	}, [fn]);
 }
 
 export const CustomSidebar: React.FC<IDummyProps> = ({
@@ -125,7 +120,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	bottomGroup,
 	children,
 	onIsCollapsedChange,
-	widthExpanded = '380px',
+	widthExpanded = '38rem',
 	collapseButtonPlacement = 'bottom',
 	...rest
 }) => {
@@ -142,14 +137,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 			// @ts-ignore
 			Array.from(collapseButton.current.childNodes)[0]?.focus();
 		}
-		// console.log('isCollapsed changed');
 		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);
 
 	return (
 		<SidebarContext.Provider value={{ isCollapsed }}>
 			<div className={css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded })} {...rest}>
-				{collapseButtonPlacement == 'top' && (
+				{collapseButtonPlacement === 'top' && (
 					<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 						<SidebarItem
 							as="button"
@@ -169,7 +163,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 				<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
 				<div className={css(STYLES.LAST_GROUP)}>
 					{bottomGroup}
-					{collapseButtonPlacement == 'bottom' && (
+					{collapseButtonPlacement === 'bottom' && (
 						<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 							<SidebarItem
 								as="button"

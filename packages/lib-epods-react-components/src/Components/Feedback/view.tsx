@@ -14,11 +14,12 @@ import {
 	staticBodyContentStyle,
 } from './styles';
 import { IDummyProps } from './types';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { StatefulTooltip, Tooltip } from '../Tooltip';
+import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
-	const { kind = 'info', tooltip, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { kind = 'info', tooltip, overrides, ...rest } = props;
 
 	const [css] = useStyletron();
 	let kindIcon = 'info';
@@ -58,9 +59,19 @@ export const View = (props: IDummyProps) => {
 	return (
 		<span className={css(snackbarBaseStyles)}>
 			<div className={props.className}>
-				<Toast {...rest} overrides={overrides(props) as any}>
+				<Toast
+					ref={ref}
+					{...rest}
+					overrides={
+						overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)
+					}
+				>
 					<div className={css(snackbarBodyStyle)}>
-						<div className={css(snackbarIconStyle)}>
+						<div
+							className={css(
+								props.noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
+							)}
+						>
 							{props.tooltip ? (
 								<StatefulTooltip position={'bottom'} content={props.title || automaticTitles[kind]}>
 									<span>
@@ -72,7 +83,7 @@ export const View = (props: IDummyProps) => {
 							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
-							<div className={css(fluidBodyStyle)}>
+							<div className={css(props.noEllipsis ? {} : fluidBodyStyle)}>
 								{!tooltip && <span className={css(snackbarTitleStyle)}>{title}</span>}
 								{textToShow}
 							</div>
@@ -91,4 +102,4 @@ export const View = (props: IDummyProps) => {
 			</div>
 		</span>
 	);
-};
+});

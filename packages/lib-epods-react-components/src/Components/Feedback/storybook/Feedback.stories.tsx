@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
+import { Feedback as _Feedback } from '../';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Overlays/Feedback',
@@ -11,6 +15,7 @@ export default {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
+		noEllipsis: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
 		text: { table: { category: 'Content' } },
 		externalLink: { table: { category: 'Content' } },
@@ -88,7 +93,96 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 		}
 	/>
 );
+export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
+	<div style={{ width: '40rem' }}>
+		<_Feedback
+			{...args}
+			link={{ text: `Undo`, url: 'javascript:void(0)' }}
+			tooltip
+			noEllipsis
+			overrides={{
+				Body: {
+					style: {
+						fontSize: '0.8rem',
+					},
+				},
+			}}
+			text={
+				'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
+			}
+		/>
+	</div>
+);
 
 export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
 	<Feedback tooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = useState<any>('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<_Feedback
+					text={'Some text'}
+					ref={myRef}
+					overrides={{
+						Body: {
+							style: {
+								borderTopLeftRadius: '5rem',
+								borderTopRightRadius: '5rem',
+								borderBottomLeftRadius: '5rem',
+								borderBottomRightRadius: '5rem',
+							},
+						},
+					}}
+				/>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							Body: {
+								style: {
+									borderTopLeftRadius: '5rem',
+									borderTopRightRadius: '5rem',
+									borderBottomLeftRadius: '5rem',
+									borderBottomRightRadius: '5rem',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
+	);
+};

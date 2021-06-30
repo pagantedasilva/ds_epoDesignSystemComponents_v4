@@ -35,11 +35,11 @@
 				background: var(--epods--table-header-background);
 				color: var(--epods--color-grey-950);
 
-				@media screen and (min-width: --epods--epo-laptop-xl2-min) {
+				@media screen and (min-width: 1600px) {
 					padding: 1.2rem 3.4rem;
 				}
 
-				@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
+				@media screen and (min-width: 2560px) {
 					padding: 1.3rem 3.6rem;
 				}
 			}
@@ -53,15 +53,17 @@
 		.p-filter-column {
 			padding: 0 2.8rem 1.8rem 2.8rem;
 
-			@media screen and (min-width: --epods--epo-laptop-xl2-min) {
+			@media screen and (min-width: 1600px) {
 				padding: 0 3.2rem 1.8rem 3.2rem;
 			}
 
-			@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
+			@media screen and (min-width: 2560px) {
 				padding: 0 3.6rem 1.8rem 3.6rem;
 			}
 		}
 		.p-inputtext {
+			font-family: var(--epods--font-secondary);
+			font-size: var(--epods--font-size-input);
 			color: var(--epods--color-input-text);
 			width: 100%;
 			padding: var(--epods--padding-topBottom-input) var(--epods--padding-left-input);
@@ -105,22 +107,22 @@
 			& > tr > td {
 				padding: 1rem 3.2rem;
 
-				@media screen and (min-width: --epods--epo-laptop-xl2-min) {
+				@media screen and (min-width: 1600px) {
 					padding: 1.2rem 3.4rem;
 				}
 
-				@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
+				@media screen and (min-width: 2560px) {
 					padding: 1.3rem 3.6rem;
 				}
 
 				&:first-child {
 					padding: 1rem 0.6rem;
 
-					@media screen and (min-width: --epods--epo-laptop-xl2-min) {
+					@media screen and (min-width: 1600px) {
 						padding: 1.2rem 0.6rem;
 					}
 
-					@media screen and (min-width: --epods--epo-desktop-2017-xxl-min) {
+					@media screen and (min-width: 2560px) {
 						padding: 1.3rem 0.6rem;
 					}
 

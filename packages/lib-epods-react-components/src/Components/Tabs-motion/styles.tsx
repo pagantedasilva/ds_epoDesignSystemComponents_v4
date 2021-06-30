@@ -11,7 +11,7 @@ export const tabWrapperStyles = (props: IDummyProps) => {
 
 export const tabRootStyles = (reverse: boolean, orientation: string) => {
 	return {
-		flexDirection: reverse ? (orientation == 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
+		flexDirection: reverse ? (orientation === 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
 		display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--font-size-p)',
@@ -21,21 +21,21 @@ export const tabRootStyles = (reverse: boolean, orientation: string) => {
 export const tabHighlightStyles = (props: IDummyProps) => {
 	let bRadius = '0.4rem 0 0 0.4rem';
 	if (props?.orientation === 'vertical' && props.reverse) {
-		bRadius = '0 0.4remr0.4rem0.4rem 0';
+		bRadius = '0 0.4rem 0.4rem 0';
 	}
-	if (props?.orientation != 'vertical' && !props.reverse) {
-		bRadius = '0.4remr0.4rem0.4rem 0 0';
+	if (props?.orientation !== 'vertical' && !props.reverse) {
+		bRadius = '0.4rem 0.4rem 0 0';
 	}
-	if (props?.orientation != 'vertical' && props.reverse) {
-		bRadius = '0 0 0.4remr0.4rem0.4rem';
+	if (props?.orientation !== 'vertical' && props.reverse) {
+		bRadius = '0 0 0.4rem 0.4rem';
 	}
 
 	return {
 		backgroundColor: 'transparent',
 		transitionDuration: '0 !important',
 		position: 'absolute',
-		left: props.reverse && props.orientation == 'vertical' ? '0rem' : 'inherit',
-		top: props.reverse && props.orientation != 'vertical' ? '-0.3rem' : 'inherit',
+		left: props.reverse && props.orientation === 'vertical' ? '0rem' : 'inherit',
+		top: props.reverse && props.orientation !== 'vertical' ? '-0.3rem' : 'inherit',
 		':after': {
 			content: '""',
 			display: 'block',
@@ -46,7 +46,7 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 			maxWidth: 'calc(100% - 4rem)',
 			width: props?.orientation === 'vertical' ? '0.2rem' : '100%',
 			position: 'absolute',
-			background: 'var(--epods--color-primary)',
+			background: props.noUnderline ? 'transparent' : 'var(--epods--color-primary)',
 			margin: '0 auto',
 			left: props?.orientation === 'vertical' ? (props.reverse ? '0.1rem' : 'calc(100% - 0.1rem)') : '50%',
 			transform: 'translate(-50%, 50%)',
@@ -56,13 +56,23 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 };
 
 export const tabBorderStyles = (props: IDummyProps) => {
+	if (props.noUnderline) {
+		return {
+			opacity: 0,
+		};
+	}
 	return {
-		height: props?.orientation === 'vertical' ? 'inherit' : '0.1rem',
+		height:
+			props?.orientation === 'vertical' && !props?.fitTabs
+				? 'inherit'
+				: props?.orientation !== 'vertical' && props?.fitTabs
+				? '0rem'
+				: '0.1rem',
 		width: props?.orientation === 'vertical' ? '0.1rem' : 'inherit',
 	};
 };
 
-export const tabListStyles = ({ arrows, headerColor }: IDummyProps) => {
+export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => {
 	const base = {
 		marginBottom: '0rem',
 		marginLeft: arrows ? '4rem' : '0rem',
@@ -71,6 +81,8 @@ export const tabListStyles = ({ arrows, headerColor }: IDummyProps) => {
 		justifyContent: 'flex-start',
 		paddingBottom: '0rem',
 		paddingRight: '0rem',
+		display: fitTabs ? 'inline-flex' : 'flex',
+		borderBottom: fitTabs ? '0.06rem solid rgb(226, 226, 226)' : 'inherit',
 	};
 	if (headerColor) {
 		return { ...base, backgroundColor: 'var(--epods--color-bluegrey-50)' };
@@ -88,7 +100,7 @@ export const IconContainerF = (props: any, pos: string) => {
 				position: $theme?.tab?.icon?.position || 'absolute',
 				width: '4rem',
 				height:
-					'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 0.2rem)',
+					'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 0.2rem)',
 				paddingTop: '0',
 				background: 'transparent',
 				cursor: 'pointer',
@@ -105,8 +117,7 @@ export const iconContainerButton = {
 	display: 'block',
 	cursor: 'pointer',
 	borderWidth: 0,
-	height:
-		'calc(var(--epods--line-height-base-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 0.2rem)',
+	height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 0.2rem)',
 	width: '100%',
 	paddingLeft: '0.4rem',
 };

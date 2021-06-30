@@ -16,14 +16,7 @@ import {
 } from './styles';
 import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import {
-	borderColor,
-	borderRadius,
-	borderStyle,
-	borderWidth,
-	marginSize,
-	paddingSize,
-} from '../../Utilities/utils/Theming';
+import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 
 const getOverrideDropdownElement = (props: any) => {
@@ -79,14 +72,14 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				...getFormCustomProps(props),
 				...props.InputProps,
 				...HTMLAttrs.ariaProps,
-				autocomplete: 'off',
+				autoComplete: 'off',
 				readOnly: props.multi && props.searchable ? true : undefined,
 				tabIndex: props.tabIndex || 0,
 			},
 		},
 		Placeholder: {
 			style: () => {
-				const display = props.preset == 'multi' ? { display: 'none' } : {};
+				const display = props.preset === 'multi' ? { display: 'none' } : {};
 				return {
 					...display,
 					...inputSizesStyle(props),
@@ -96,7 +89,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		ValueContainer: {
 			style: ({ $theme }: any) => {
 				return {
-					cursor: props.preset == 'multi' ? 'pointer' : undefined,
+					cursor: props.preset === 'multi' ? 'pointer' : undefined,
 					...(valueContainerInputBadge(props) as any),
 					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
 				};

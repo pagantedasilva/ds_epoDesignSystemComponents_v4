@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
 import { StatefulPopoverDoc as StatefulPopover, IPropTypes } from './PopoverDoc';
-import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Input } from '../../Input';
-import { Popover } from '../';
 import { ISmartProps } from '../typesStateless';
 import { Dropdown } from '../../Dropdown';
 import { Value } from '../../Dropdown/types';
+import { Textarea } from '../../Textarea';
+import { Popover } from '../';
+import { Button } from '../../Button';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Overlays/Popover',
@@ -122,7 +124,7 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 				dismissOnEsc={true}
 				dismissOnClickOutside={true}
 				content={({ close }) => (
-					<div style={{ maxWidth: '350px' }}>
+					<div style={{ maxWidth: '35rem' }}>
 						<p>
 							Content render prop is passed a <code>close()</code> callback so it you can manually trigger
 							popover close from within
@@ -157,10 +159,11 @@ export const TooltipDropdown = (args: ISmartProps) => {
 		{ label: 'Beige', id: '#F5F5DC' },
 	];
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<Popover
 				isOpen={isOpen}
 				accessibilityType="tooltip"
+				ignoreBoundary
 				triggerType="hover"
 				placement="right"
 				content={() => (
@@ -169,7 +172,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 					</div>
 				)}
 			>
-				<span onMouseOver={() => setIsOpen(true, 'onFocus')} onMouseLeave={() => setIsOpen(false, 'onFocus')}>
+				<div onMouseOver={() => setIsOpen(true, 'onFocus')} onMouseLeave={() => setIsOpen(false, 'onFocus')}>
 					<Dropdown
 						id="epo-dropdown-97586"
 						value={value}
@@ -180,7 +183,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 						onClose={() => setIsOpen(true, 'onClose')}
 						onBlur={() => setIsOpen(false, 'onBlur')}
 					></Dropdown>
-				</span>
+				</div>
 			</Popover>
 			<br />
 			<Button theme="tertiary">Close</Button>
@@ -197,6 +200,7 @@ export const FocusControl = (args: ISmartProps) => {
 				isOpen={isOpen}
 				placement="right"
 				onClickOutside={() => setIsOpen(false)}
+				onClick={() => setIsOpen(true)}
 				onEsc={() => setIsOpen(false)}
 				mountNode={myRef.current}
 				content={
@@ -212,7 +216,7 @@ export const FocusControl = (args: ISmartProps) => {
 					</div>
 				}
 			>
-				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)} onClick={() => setIsOpen(true)}>
+				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)}>
 					Popover stateful example
 				</span>
 			</Popover>
@@ -232,7 +236,7 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 	const myRef = React.useRef(null);
 
 	return (
-		<p style={{ width: '400px' }}>
+		<p style={{ width: '40rem' }}>
 			<Popover
 				ref={myRef}
 				onClick={() => setIsOpen(!isOpen)}
@@ -269,5 +273,90 @@ export const PopoverInWebComponent = (args: ISmartProps) => {
 				<Button>Open the popover</Button>
 			</Popover>
 		</p>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = useState<any>('');
+	const [expanded, setExpanded] = useState(false);
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<Popover
+					ref={myRef}
+					isOpen={expanded}
+					onClick={() => {
+						setExpanded(!expanded);
+					}}
+					content="Popovers display short messages."
+					overrides={{
+						Inner: {
+							style: {
+								backgroundColor: 'white',
+								color: '#222',
+							},
+						},
+						Arrow: {
+							style: {
+								background: 'white',
+							},
+						},
+					}}
+				>
+					<Button>Open popover</Button>
+				</Popover>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							Inner: {
+								style: {
+									background: 'white',
+									color: '#222',
+								},
+							},
+							Arrow: {
+								style: {
+									background: 'white',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

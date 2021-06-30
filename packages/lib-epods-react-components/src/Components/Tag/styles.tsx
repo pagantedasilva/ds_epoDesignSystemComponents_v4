@@ -38,7 +38,11 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 	const BG = props.kind
 		? {}
 		: {
-				backgroundColor: props.disabled ? $theme.tag.tagDisabledColor : props.customColor,
+				backgroundColor: props.disabled
+					? $theme.tag.tagDisabledColor
+					: $variant === 'outlined'
+					? $theme.tag.tagOutlinedBackgroundColor
+					: props.customColor,
 				':hover': {
 					backgroundColor: props.disabled ? '' : props.hoverColor,
 					borderLeftColor: props.disabled

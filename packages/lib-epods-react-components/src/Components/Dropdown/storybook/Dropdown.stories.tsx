@@ -7,6 +7,8 @@ import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Value } from '../types';
+import { Textarea } from '../../Textarea';
+import { Button } from '../../Button';
 
 export default {
 	title: 'Form/Dropdown',
@@ -244,7 +246,7 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 			</span>
 		),
 		selected: (
-			<span style={{ paddingRight: '0.8remremrem' }}>
+			<span style={{ paddingRight: '0.8rem' }}>
 				<MIcon icon="check" color="var(--epods--color-primary)" />
 			</span>
 		),
@@ -285,7 +287,7 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 
 	const beforeOptions = (color: string) => {
 		return {
-			marginRight: '0.8remremrem',
+			marginRight: '0.8rem',
 			height: '1.6rem',
 			width: '1.6rem',
 			borderRadius: '0.4rem',
@@ -336,7 +338,7 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
-			marginRight: '0.8remremrem',
+			marginRight: '0.8rem',
 			height: '1.6rem',
 			width: '1.6rem',
 			borderRadius: '0.4rem',
@@ -430,7 +432,7 @@ export const CustomValueLabel = (args: IPropTypes) => {
 	const customValueLabel = ({ option }: any) => {
 		const styles = (color: string) => {
 			return {
-				marginRight: '0.8remremrem',
+				marginRight: '0.8rem',
 				height: '1.6rem',
 				width: '1.6rem',
 				borderRadius: '0.4rem',
@@ -587,15 +589,87 @@ export const DropdownInWebComponent = (args: IPropTypes) => {
 	const ref = React.useRef();
 
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<DropdownWC
 				ref={ref}
-				className={css({ maxWidth: '400px' })}
+				className={css({ maxWidth: '40rem' })}
 				id="epo-dropdown-97586"
 				value={value}
 				onChange={params => setValue(params.value)}
 				options={options}
 			></DropdownWC>
+		</div>
+	);
+};
+
+export const RefOverrides = () => {
+	const [isOpen, setIsOpen] = useState(false);
+	const myRef = React.createRef();
+	const [dvalue, setDValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<any>('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<DropdownWC
+					ref={myRef}
+					overrides={{
+						ControlContainer: {
+							style: {
+								backgroundColor: 'var(--epods--color-primary)',
+								color: 'white',
+							},
+						},
+					}}
+					className={css({ maxWidth: '40rem' })}
+					id="epo-dropdown-97586"
+					value={dvalue}
+					onChange={params => setDValue(params.value)}
+					options={options}
+				></DropdownWC>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setIsOpen(true);
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							ControlContainer: {
+								style: {
+									backgroundColor: 'var(--epods--color-primary)',
+									color: 'white',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
 		</div>
 	);
 };

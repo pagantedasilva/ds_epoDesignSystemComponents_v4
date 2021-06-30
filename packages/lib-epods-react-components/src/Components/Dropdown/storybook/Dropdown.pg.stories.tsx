@@ -1,12 +1,10 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
 import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
-import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Value } from '../types';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Forms/Dropdown',
 	component: Dropdown,
@@ -179,8 +177,8 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '400px',
-				height: '300px',
+				width: '40rem',
+				height: '30rem',
 			}}
 		>
 			<FormControl
@@ -194,7 +192,7 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 				<Dropdown
 					{...args}
 					startOpen
-					className={css({ maxWidth: '400px' })}
+					className={css({ maxWidth: '40rem' })}
 					id="epo-dropdown-97586"
 					value={value}
 					onChange={params => setValue(params.value)}

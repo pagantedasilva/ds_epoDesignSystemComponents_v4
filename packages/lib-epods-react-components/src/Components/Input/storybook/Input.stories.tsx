@@ -4,7 +4,10 @@ import { DocInput as Input, IPropTypes } from './InputDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
+import { Input as _Input } from '../';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Textarea } from '../../Textarea';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Form/Input',
@@ -301,6 +304,95 @@ export const CaptionOptions = (args: IPropTypes) => {
 				>
 					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24 d-inline-block" />
 				</FormControl>
+			</div>
+		</div>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = useState<any>('');
+	const [ivalue, setIValue] = useState('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+				}}
+			>
+				<_Input
+					ref={myRef}
+					overrides={{
+						Root: {
+							style: {
+								height: '6.4rem',
+								minWidth: '100%',
+							},
+						},
+						Input: {
+							style: {
+								fontSize: 'var(--epods--font-size-h2)',
+							},
+						},
+					}}
+					placeholder="Type a title"
+					inputRef={myIRef}
+					value={ivalue}
+					aria-label="Real label"
+					onChange={(e: any) => {
+						setIValue(e.target.value);
+					}}
+					className="w-8-24"
+				/>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue(
+							'Check console log \n -------------------------\n\n ' +
+								JSON.stringify(myRef, f, 4) +
+								'\n inputRef \n -------------------------\n\n ' +
+								JSON.stringify(myIRef, f, 4),
+						);
+						console.log('myRef :: ', myRef);
+						console.log('myIRef :: ', myIRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							Root: {
+								style: {
+									height: '6.4rem',
+									minWidth: '100%',
+								},
+							},
+							Input: {
+								style: {
+									fontSize: 'var(--epods--font-size-h2)',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
 			</div>
 		</div>
 	);

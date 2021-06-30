@@ -4,6 +4,9 @@ import '@epo/css-framework/lib/index.min.css';
 import { DrawerSubtitle, DrawerTitle } from '..';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { useStyletron } from '../../../Themes';
+import { Textarea } from '../../Textarea';
+import { Drawer as _Drawer } from '../';
 
 export default {
 	title: 'Overlays/Drawer',
@@ -27,7 +30,15 @@ export default {
 	},
 	decorators: [
 		Story => (
-			<div style={{ backgroundColor: '#f2f2f2', minHeight: '40rem', margin: '-1em' }}>
+			<div
+				style={{
+					backgroundColor: '#f2f2f2',
+					minHeight: '40rem',
+					margin: '-1em',
+					height: '100vh',
+					overflowY: 'hidden',
+				}}
+			>
 				<Story />
 			</div>
 		),
@@ -197,6 +208,79 @@ export const DrawerOffset = (args: IPropTypes) => {
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
 				<Button>Got it</Button>
 			</Drawer>
+		</div>
+	);
+};
+
+export const RefOverrides = () => {
+	const [isOpen, setIsOpen] = useState(false);
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<_Drawer
+					ref={myRef}
+					overrides={{
+						Backdrop: {
+							style: {
+								backgroundColor: 'var(--epods--color-lime-600)',
+							},
+						},
+					}}
+					anchor="left"
+					isOpen={isOpen}
+					onClose={() => {
+						setIsOpen(false);
+					}}
+				>
+					<DrawerTitle>Title</DrawerTitle>
+					<DrawerSubtitle>Subtitle</DrawerSubtitle>
+					<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
+				</_Drawer>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setIsOpen(true);
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							Backdrop: {
+								style: {
+									backgroundColor: 'var(--epods--color-lime-600)',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
 		</div>
 	);
 };

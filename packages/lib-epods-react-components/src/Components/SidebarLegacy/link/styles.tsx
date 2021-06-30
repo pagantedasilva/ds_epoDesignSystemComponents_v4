@@ -81,7 +81,7 @@ export const containerLinkSidebarExpanded = () => {
 export const labelLinkSidebar = (labelEnded: boolean) => {
 	return {
 		whiteSpace: 'nowrap' as 'nowrap',
-		lineHeight: 'var(--epods--font-size-base-h4)',
+		lineHeight: 'var(--epods--font-size-h4)',
 		paddingRight: labelEnded ? 'var(--epods--space-inset-xs)' : 0,
 	};
 };

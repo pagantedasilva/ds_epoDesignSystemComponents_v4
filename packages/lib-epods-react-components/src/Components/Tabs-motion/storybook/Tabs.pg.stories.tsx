@@ -18,6 +18,8 @@ export default {
 		fill: { table: { category: 'Theme and layout' } },
 		orientation: { table: { category: 'Theme and layout' } },
 		arrows: { table: { category: 'Theme and layout' } },
+		fitTabs: { table: { category: 'Theme and layout' } },
+		noUnderline: { table: { category: 'Theme and layout' } },
 		children: { table: { disable: true } },
 		items: { table: { disable: true } },
 		activeKey: { table: { disable: true } },
@@ -128,7 +130,18 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
 		<div className="p-m">
-			<Tabs {...args}>
+			<Tabs
+				disabled={args.disabled}
+				reverse={args.reverse}
+				headerColor={args.headerColor}
+				fill={args.fill}
+				orientation={args.orientation}
+				arrows={args.arrows}
+				fitTabs={args.fitTabs}
+				initTab={args.initTab}
+				activateOnFocus={args.activateOnFocus}
+				noUnderline
+			>
 				<Tab title="First">Content 1</Tab>
 				<Tab title="Second">Content 2</Tab>
 				<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>

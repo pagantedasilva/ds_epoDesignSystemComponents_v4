@@ -3,7 +3,7 @@
 exports[`Badge component story tests Snapshot render Info successfully 1`] = `
 <div>
   <span
-    class=" undefined"
+    class=""
   >
     <div>
       This is a div to test snapshots of the Badge component's story Info.
@@ -16,21 +16,24 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
 <div>
   <span
     class=" mr-l"
+    theme="red"
   >
     5
   </span>
   <span
     class=" mr-l"
+    theme="green"
   >
     20
   </span>
   <span
     class=" mr-l"
+    theme="grey"
   >
     400
   </span>
   <span
-    class=" undefined"
+    class=""
   >
     5000
   </span>
