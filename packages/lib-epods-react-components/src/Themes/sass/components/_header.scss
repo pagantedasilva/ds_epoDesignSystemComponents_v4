@@ -1,11 +1,11 @@
 /* Header */
 [data-epo='epo-header'] {
-	--epods--header-container-height: 60px;
+	--epods--header-container-height: 6rem;
 	--epods--header-logo-margin: var(--epods--space-inset-l);
 	--epods--header-menu-margin: var(--epods--space-inset-s);
 	--epods--header-menu-color: var(--epods--color-bluegrey-500);
 
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
-		--epods--header-container-height: 65px;
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--header-container-height: 6.5rem;
 	}
 }

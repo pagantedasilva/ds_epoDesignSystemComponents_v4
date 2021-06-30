@@ -6,6 +6,9 @@ import { DialogFooter } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
+import { Textarea } from '../../Textarea';
+import { Dialog as _Dialog } from '../';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Overlays/Dialog',
@@ -127,5 +130,79 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 				</DialogFooter>
 			</Dialog>
 		</>
+	);
+};
+
+export const RefOverrides = () => {
+	const [isOpen, setIsOpen] = useState(false);
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [dvalue, setDValue] = React.useState([new Date()]);
+
+	const myOnChange = ({ date }: any) => {
+		setDValue(Array.isArray(date) ? date : [date]);
+	};
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<_Dialog
+					icon="warning"
+					kind="warning"
+					header={'Header'}
+					isOpen={isOpen}
+					onClose={() => setIsOpen(false)}
+					ref={myRef}
+					overrides={{
+						Dialog: {
+							style: {
+								borderLeftWidth: '1.6rem',
+							},
+						},
+					}}
+					onChange={myOnChange}
+				/>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setIsOpen(true);
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							Dialog: {
+								style: {
+									borderLeftWidth: '1.6rem',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

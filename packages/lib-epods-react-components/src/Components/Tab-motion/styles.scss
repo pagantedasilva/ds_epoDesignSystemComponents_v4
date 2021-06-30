@@ -11,15 +11,15 @@
 		border-radius: 0;
 
 		&:hover {
-			background-color: var(--epods--color-white);
+			background-color: var(--epods--property-transparent);
 			color: var(--epods--color-bluegrey-700);
 		}
 		&:disabled {
-			background-color: var(--epods--color-white);
+			background-color: var(--epods--property-transparent);
 			color: var(--epods--color-grey-500);
 		}
 		&[aria-selected='true'] {
-			background-color: var(--epods--color-white);
+			background-color: var(--epods--property-transparent);
 			color: var(--epods--color-primary);
 		}
 	}

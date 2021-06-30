@@ -4,13 +4,13 @@ import { IDummyProps } from './types';
 import { radiogroupOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
-export const View = (props: IDummyProps) => {
-	const { overrides, rootref, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { overrides, ...rest } = props;
 
 	return (
 		<RadioGroup
 			{...rest}
-			ref={rootref}
+			ref={ref}
 			overrides={
 				overrides
 					? mergeOverrides(radiogroupOverrides(rest) as any, overrides as any)
@@ -20,4 +20,4 @@ export const View = (props: IDummyProps) => {
 			{props.children}
 		</RadioGroup>
 	);
-};
+});

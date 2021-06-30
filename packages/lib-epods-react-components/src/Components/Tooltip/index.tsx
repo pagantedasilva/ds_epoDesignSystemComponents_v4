@@ -6,16 +6,18 @@ import React from 'react';
 export type TooltipProps = ISmartProps;
 
 export const StatefulTooltip = StatefullView;
-export const Tooltip = ({
-	triggerType = 'hover',
-	ignoreBoundary = true,
-	accessibilityType = 'tooltip',
-	...props
-}: StatefulPopoverProps) => (
-	<StatefulPopover
-		triggerType={triggerType}
-		accessibilityType={accessibilityType}
-		ignoreBoundary={ignoreBoundary}
-		{...props}
-	/>
+
+export const Tooltip = React.forwardRef(
+	(
+		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', ...props }: StatefulPopoverProps,
+		ref: any,
+	) => (
+		<StatefulPopover
+			ref={ref}
+			triggerType={triggerType}
+			accessibilityType={accessibilityType}
+			ignoreBoundary={ignoreBoundary}
+			{...props}
+		/>
+	),
 );

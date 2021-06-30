@@ -1,9 +1,13 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { TooltipDoc as Tooltip } from './TooltipDoc';
-import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { TooltipProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+
+import { Textarea } from '../../Textarea';
+import { Tooltip as _Tooltip } from '../';
+import { Button } from '../../Button';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Overlays/Tooltip',
@@ -36,8 +40,8 @@ export const Default = (args: TooltipProps) => {
 
 export const Left = (args: TooltipProps) => {
 	return (
-		<div style={{ marginLeft: '250px' }}>
-			<Tooltip content="Tooltips display short messages" placement="left">
+		<div style={{ marginLeft: '25rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="left">
 				<span>
 					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
@@ -50,8 +54,8 @@ export const Left = (args: TooltipProps) => {
 
 export const Right = (args: TooltipProps) => {
 	return (
-		<div style={{ marginRight: '50px' }}>
-			<Tooltip content="Tooltips display short messages" placement="right">
+		<div style={{ marginRight: '5rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="right">
 				<span>
 					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
@@ -64,8 +68,8 @@ export const Right = (args: TooltipProps) => {
 
 export const Top = (args: TooltipProps) => {
 	return (
-		<div style={{ marginTop: '50px' }}>
-			<Tooltip content="Tooltips display short messages" placement="top">
+		<div style={{ marginTop: '5rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="top">
 				<span>
 					<Link tabIndex={0} href="#" target="_blank">
 						Tooltip stateful example in links
@@ -119,5 +123,81 @@ export const TooltipWithAnchor = (args: TooltipProps) => {
 		>
 			<div style={{ display: 'inline-block' }}>Some text in DIV</div>
 		</Tooltip>
+	);
+};
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = useState<any>('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<_Tooltip
+					ref={myRef}
+					content="Tooltips display short messages."
+					placement="left"
+					overrides={{
+						Inner: {
+							style: {
+								backgroundColor: 'purple',
+							},
+						},
+						Arrow: {
+							style: {
+								backgroundColor: 'purple',
+							},
+						},
+					}}
+				>
+					<Button>Open tooltip</Button>
+				</_Tooltip>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button className="mb-l" disabled>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea
+					readOnly
+					value={'NO AVAILABLE IN STATEFULL COMPONENTS'}
+					className={`mb-l ${css({ minHeight: '20rem' })}`}
+				></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							Inner: {
+								style: {
+									backgroundColor: 'purple',
+								},
+							},
+							Arrow: {
+								style: {
+									backgroundColor: 'purple',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

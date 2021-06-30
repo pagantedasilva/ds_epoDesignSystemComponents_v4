@@ -2542,7 +2542,7 @@
 }
 
 // laptop variables
-@media screen and (min-width: $epo-laptop-small-xl-min) {
+@media screen and (min-width: $epo-laptop-small-xl) {
 	.float-xl-left {
 		float: left !important;
 	}
@@ -3390,7 +3390,7 @@
 }
 
 // laptop-xl2 variables
-@media screen and (min-width: $epo-laptop-xl2-min) {
+@media screen and (min-width: $epo-laptop-xl2) {
 	.float-xl2-left {
 		float: left !important;
 	}
@@ -4238,7 +4238,7 @@
 }
 
 // desktop variables
-@media screen and (min-width: $epo-desktop-2017-xxl-min) {
+@media screen and (min-width: $epo-desktop-2017-xxl) {
 	.float-xxl-left {
 		float: left !important;
 	}

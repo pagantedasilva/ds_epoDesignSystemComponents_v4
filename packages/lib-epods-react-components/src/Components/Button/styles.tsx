@@ -1,4 +1,4 @@
-import { styled } from 'baseui';
+import { ButtonProps } from '.';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
@@ -13,21 +13,23 @@ const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD:
 
 const onlyIcon = (childrenText: any, initProps: any) => {
 	return (
-		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconBefore && initProps?.iconAfter) ||
-		((!childrenText || childrenText == '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
+		((!childrenText || childrenText === '') &&
+			!initProps?.text &&
+			!initProps?.iconBefore &&
+			initProps?.iconAfter) ||
+		((!childrenText || childrenText === '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
 	);
 };
 
 export const buttonBaseStyle = (_props: any) => {
 	return {
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: '1.6rem',
 		...marginSize('0', '0', '0', '0'),
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
 		position: 'relative',
-		transitionDuration: '0 !important',
-
+		transitionDuration: '0 !important', //TODO: check to remove !important,
 		textDecoration: 'none',
 		':hover': {
 			cursor: 'pointer',
@@ -35,8 +37,8 @@ export const buttonBaseStyle = (_props: any) => {
 	};
 };
 
-export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
-	props.size === 'action'
+export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) =>
+	props.size === 'compact'
 		? {
 				paddingTop: 'var(--epods--topBottom-space-button)',
 				paddingBottom: 'var(--epods--topBottom-space-button)',
@@ -46,34 +48,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				paddingRight: onlyIcon(childrenText, initProps)
 					? 'var(--epods--space-button-onlyIcon)'
 					: 'var(--epods--side-space-button)',
-				width: '100%',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button)',
-				minWidth:
-					initProps.for === 'buttongroups'
-						? 'var(--epods--toolbar-button-width)'
-						: 'var(--epods--height-button)', // button height
-		  }
-		: props.size === 'compact'
-		? {
-				paddingTop: 'var(--epods--topBottom-space-button)',
-				paddingBottom: 'var(--epods--topBottom-space-button)',
-				paddingLeft: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				paddingRight: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button-compact)', // button height
+				height: 'var(--epods--height-button-compact)', // button height
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-compact)' : 'unset',
 		  }
 		: props.size === 'default'
@@ -86,12 +61,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				paddingRight: onlyIcon(childrenText, initProps)
 					? 'var(--epods--space-button-onlyIcon)'
 					: 'var(--epods--side-space-button)',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button)',
+				height: 'var(--epods--height-button)',
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  }
 		: props.size === 'large'
@@ -104,12 +74,7 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				paddingRight: onlyIcon(childrenText, initProps)
 					? 'var(--epods--space-button-onlyIcon)'
 					: 'var(--epods--side-space-button)',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button-large)',
+				height: 'var(--epods--height-button-large)',
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-large)' : 'unset',
 		  }
 		: {
@@ -121,30 +86,25 @@ export const buttonSizes = (props: any, initProps: any, childrenText: any) =>
 				paddingRight: onlyIcon(childrenText, initProps)
 					? 'var(--epods--space-button-onlyIcon)'
 					: 'var(--epods--side-space-button)',
-				height:
-					initProps.for === 'buttongroups'
-						? initProps.navigationStyle
-							? '100%'
-							: 'var(--epods--toolbar-button-height)'
-						: 'var(--epods--height-button)',
+				height: 'var(--epods--height-button)',
 
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  };
 
 export const shapes = (props: any) => {
 	return props.shape === 'default'
-		? { ...borderRadius('0px') }
+		? { ...borderRadius('0rem') }
 		: props.shape === 'pill'
-		? { ...borderRadius('18px') }
+		? { ...borderRadius('1.8rem') }
 		: props.shape === 'round'
-		? { ...borderRadius('4px') }
+		? { ...borderRadius('0.4rem') }
 		: props.shape === 'square'
-		? { ...borderRadius('0px') }
+		? { ...borderRadius('0rem') }
 		: props.shape === 'last'
-		? { ...getshapeComplex('0px', '4px', '4px', '0px') }
+		? { ...getshapeComplex('0rem', '0.4rem', '0.4rem', '0rem') }
 		: props.shape === 'first'
-		? { ...getshapeComplex('4px', '0px', '0px', '4px') }
-		: { ...borderRadius('4px') };
+		? { ...getshapeComplex('0.4rem', '0rem', '0rem', '0.4rem') }
+		: { ...borderRadius('0.4rem') };
 };
 
 export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) =>
@@ -173,7 +133,7 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-blue-900)' : 'var(--epods--color-primary)',
 		color: 'var(--epods--color-white)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
 			color: 'var(--epods--color-white)',
 			backgroundColor: props.disabled
@@ -205,7 +165,7 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-grey-400)' : 'var(--epods--color-grey-300)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-grey-800)' : 'var(--epods--color-grey-700)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
 			backgroundColor: props.disabled
 				? 'var(--epods--color-grey-100)'
@@ -234,15 +194,15 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
 		...borderColor('var(--epods--color-bluegrey-100)'),
-		...borderWidth('1px'),
+		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 
 		'button:first-child': {
-			borderLeft: '1px',
+			borderLeft: '0.1rem',
 		},
 		':hover': {
 			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
@@ -277,9 +237,9 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		...borderColor('var(--epods--color-bluegrey-100)'),
-		...borderWidth('1px'),
+		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
 		':hover': {
 			color: props.disabled
@@ -313,7 +273,7 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 			props.isSelected || isSelected
 				? 'var(--epods--color-progress-steps)'
 				: 'var(--epods--color-progress-steps)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
 			color: 'var(--epods--color-progress-steps)',
 			backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
@@ -335,7 +295,7 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-blue)' : 'white',
 		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
 			color: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours
 			backgroundColor:
@@ -357,13 +317,13 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 
 const buttonThemeOutline = (props: any, isSelected: boolean) => {
 	return {
-		...borderWidth('1px'),
+		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
 		...borderColor('var(--epods--border-color)'),
 		...borderRadius('0'),
-		marginRight: '0px',
+		marginRight: '0rem',
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-btn-outline-active)' : 'white',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		zIndex: props.isSelected || isSelected ? 1 : 0,
 		':hover': {
 			backgroundColor: 'var(--epods--border-color)',
@@ -386,7 +346,7 @@ const buttonThemeTab = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: 'white',
 		color: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--tab-color-default)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
 			color: 'var(--epods--tab-color-hover)',
 		},
@@ -408,7 +368,7 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 		flexGrow: '0',
 		flexShrink: '0',
 		flexBasis: 'var(--epods-button-theme-navigation-width)',
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		width: 'var(--epods-button-theme-navigation-width)',
 		height: 'var(--epods-button-theme-navigation-height)',
 		':hover': {
@@ -426,7 +386,7 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 		':focus': {
 			outlineColor: 'var(--epods--color-header-navigation-focus)',
 			outlineStyle: 'solid',
-			outlineWidth: '2px',
+			outlineWidth: '0.2rem',
 		},
 	};
 };

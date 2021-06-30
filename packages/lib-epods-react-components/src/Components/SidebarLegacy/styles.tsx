@@ -31,11 +31,11 @@ export const sidebarTopList = () => {
 
 export const sidebarBottomItems = {
 	flexGrow: 0,
-	borderTop: '1px solid #f2f2f2',
+	borderTop: '0.1rem solid #f2f2f2',
 };
 
 export const sidbarCollapse = {
-	borderTop: '1px solid #f2f2f2',
+	borderTop: '0.1rem solid #f2f2f2',
 };
 
 export const sidebarWrapperExpanded = (alignItems: any) => {
@@ -51,7 +51,7 @@ export const sidebarWrapperExpanded = (alignItems: any) => {
 
 export const sidebarItem = (collapsed: boolean | undefined) => {
 	return {
-		borderRight: '4px solid transparent',
+		borderRight: '0.4rem solid transparent',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
 		justifyContent: collapsed ? '' : 'center',
@@ -63,7 +63,7 @@ export const sidebarItem = (collapsed: boolean | undefined) => {
 export const sidebarItemSelected = (collapsed: boolean | undefined) => {
 	return {
 		background: 'var(--epods--color-sidebar-selected-border-left)',
-		borderRight: '4px solid var(--epods--color-sidebar-selected-border-right)',
+		borderRight: '0.4rem solid var(--epods--color-sidebar-selected-border-right)',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
 		justifyContent: collapsed ? '' : 'center',
@@ -79,7 +79,7 @@ export const title = {
 
 export const separator = (collapsed: boolean | undefined) => ({
 	width: collapsed ? '100%' : 'calc(100% - 2 * var(--epods--space-inset-s))',
-	border: 'solid 1px #9daab1',
-	margin: collapsed ? '0px 0px' : '0px 0px 0px calc(var(--epods--space-inset-s))',
-	borderWidth: '1px 0 0 0',
+	border: 'solid 0.1rem #9daab1',
+	margin: collapsed ? '0rem 0rem' : '0rem 0rem 0rem calc(var(--epods--space-inset-s))',
+	borderWidth: '0.1rem 0 0 0',
 });

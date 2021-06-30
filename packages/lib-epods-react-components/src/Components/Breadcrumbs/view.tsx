@@ -4,14 +4,14 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
-export const View: React.FC<IDummyProps> = (props: IDummyProps) => {
-	const { overrides, rootref, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { overrides, ...rest } = props;
 
 	return (
 		<Breadcrumbs
-			ref={rootref}
+			ref={ref}
 			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
 			{...rest}
 		/>
 	);
-};
+});

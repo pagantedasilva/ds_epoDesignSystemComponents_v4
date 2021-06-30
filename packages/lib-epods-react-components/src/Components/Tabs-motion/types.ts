@@ -29,6 +29,8 @@ export interface ISharedOwnProps {
 	reverse?: boolean;
 	headerColor?: boolean;
 	className?: string;
+	fitTabs?: boolean;
+	noUnderline?: boolean;
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}
@@ -57,10 +59,10 @@ export interface ISmartOwnProps {}
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+export interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
@@ -69,7 +71,7 @@ interface ISmartOwnStateToDummyProps {}
  */
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-interface IDummyOwnProps {}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

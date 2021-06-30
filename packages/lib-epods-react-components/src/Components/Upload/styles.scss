@@ -8,16 +8,17 @@
 
 	.p-fileupload {
 		.p-fileupload-content {
+			font-family: var(--epods--font-secondary);
 			position: relative;
 			display: flex;
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
 			background: var(--epods--color-grey-0);
-			border: 1.6px dashed rgba(28, 55, 89, 0.16); //rgb(218, 223, 228)
+			border: 0.15rem dashed rgba(28, 55, 89, 0.16); //rgb(218, 223, 228)
 			color: var(--epods--color-grey-600);
 			border-radius: var(--epods--border-radius);
-			padding: var(--epods--space-inset-base-l) var(--epods--space-inset-base-l);
+			padding: var(--epods--space-inset-l) var(--epods--space-inset-l);
 
 			.p-fileupload-files {
 				width: 100%;
@@ -34,23 +35,23 @@
 
 			.p-message {
 				border-radius: var(--epods--border-radius);
-				margin-bottom: var(--epods--space-inset-base-m);
+				margin-bottom: var(--epods--space-inset-m);
 
 				.p-message-wrapper {
-					padding: 11px 10px;
+					padding: 1.1rem 1rem;
 					display: flex;
 					align-items: center;
-					height: 46px;
-					border: 2px solid var(--epods--color-deeporange-700);
-					border-radius: 4px;
+					height: 4.6rem;
+					border: 0.2rem solid var(--epods--color-deeporange-700);
+					border-radius: 0.4rem;
 
 					.pi {
 						&.pi-times-circle:before {
 							font-family: 'Material Icons';
 							content: 'error';
 							display: block;
-							font-size: 24px;
-							line-height: 20px;
+							font-size: 2.4rem;
+							line-height: 2rem;
 						}
 					}
 				}
@@ -77,7 +78,7 @@
 					margin-left: auto;
 					line-height: var(--epods--line-height-p);
 					padding: 0;
-					margin-top: 4px;
+					margin-top: 0.4rem;
 				}
 
 				.p-message-close:hover {
@@ -93,14 +94,14 @@
 				.pi.pi-times:before {
 					font-family: 'Material Icons';
 					content: 'clear';
-					font-size: 24px;
+					font-size: 2.4rem;
 					font-weight: 400;
-					line-height: 20px;
+					line-height: 2rem;
 				}
 
 				.p-message-icon {
-					font-size: 24px;
-					margin-right: 8px;
+					font-size: 2.4rem;
+					margin-right: 0.8rem;
 					line-height: var(--epods--line-height-pre);
 				}
 
@@ -122,7 +123,7 @@
 		.p-message-error {
 			background: var(--epods--color-deeporange-50);
 			border: 0;
-			box-shadow: 0 0 0 1px rgba(63, 63, 68, 0.07), 0 1px 3px rgba(63, 63, 68, 0.12);
+			box-shadow: 0 0 0 0.1rem rgba(63, 63, 68, 0.07), 0 0.1rem 0.3rem rgba(63, 63, 68, 0.12);
 			color: var(--epods--color-grey-950);
 
 			.p-message-close {
@@ -130,14 +131,14 @@
 			}
 
 			.p-message-icon {
-				color: var(--epods--color-icon-error);
+				color: var(--epods--color-signal-error-icon);
 			}
 		}
 
 		.p-fileupload-content > .p-m-0 {
 			span {
-				padding-left: 7px;
-				line-height: 28px;
+				padding-left: 0.7rem;
+				line-height: 2.8rem;
 				font-weight: 400;
 				font-size: var(--epods--font-size-p);
 			}
@@ -176,32 +177,32 @@
 
 			div:nth-last-child(2) {
 				flex: 1 1 auto;
-				color: var(--epods--color-grey-1000);
+				color: var(--epods--color-grey-950);
 				text-align: center;
 			}
 
 			div:nth-last-child(3) {
 				flex: 1 1 auto;
-				color: var(--epods--color-grey-1000);
+				color: var(--epods--color-grey-950);
 				flex-grow: 1;
 			}
 
 			div:nth-last-child(4) {
-				color: var(--epods--color-grey-1000);
+				color: var(--epods--color-grey-950);
 				display: none;
 			}
 		}
 
 		.p-fileupload-row:first-child {
-			margin-top: 4px;
+			margin-top: 0.4rem;
 		}
 
 		.p-fileupload-row:last-child {
-			padding-bottom: 4px;
+			padding-bottom: 0.4rem;
 		}
 
 		.p-fileupload-row:not(:last-child) {
-			padding-bottom: 14px;
+			padding-bottom: 1.4rem;
 		}
 
 		.p-fileupload-buttonbar {
@@ -216,19 +217,19 @@
 			}
 
 			button.p-button:last-child {
-				margin-right: 12px;
+				margin-right: 1.2rem;
 				order: 2;
 			}
 
 			button.p-button:last-child:not(.p-disabled) {
-				transition-duration: 0 !important;
+				transition-duration: 0s !important;
 				background: var(--epods--color-grey-300); // EPO Button
 				color: var(--epods--color-grey-700);
 				border-color: var(--epods--color-grey-300); // EPO Button
 			}
 
 			button.p-button:last-child:not(.p-disabled):focus {
-				box-shadow: 0 0 0 2px var(--epods--color-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 			}
 
 			button.p-button:last-child:not(.p-disabled):active {
@@ -244,14 +245,14 @@
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled) {
-				transition-duration: 0 !important;
+				transition-duration: 0s !important;
 				background: var(--epods--color-blue-a-700); // EPO primary
 				color: var(--epods--color-grey-0);
 				border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):focus {
-				box-shadow: 0 0 0 2px var(--epods--color-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):hover {
@@ -284,7 +285,7 @@
 				&.pi-upload,
 				&.pi-times {
 					margin-right: var(--epods--textIcon-space-button);
-					width: 18px;
+					width: 1.8rem;
 				}
 			}
 
@@ -294,12 +295,12 @@
 					margin-right: auto;
 
 					&:focus {
-						box-shadow: 0 0 0 2px var(--epods--color-focus);
+						box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 					}
 				}
 
 				&:focus {
-					box-shadow: 0 0 0 2px var(--epods--color-focus);
+					box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 				}
 			}
 
@@ -348,14 +349,14 @@
 		color: var(--epods--color-grey-0);
 		background: var(--epods--color-blue-a-700); // EPO primary
 		border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
-		padding: 0 calc(var(--epods--space-inset-base-m) - (var(--epods--space-inset-base-xs) / 2));
+		padding: 0 var(--epods--space-inset-s);
 		height: var(--epods--height-button);
 		font-size: var(--epods--font-size-p);
 		transition: background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
 		border-radius: var(--epods--border-radius);
 		align-items: center;
 		display: flex;
-		transition-duration: 0 !important;
+		transition-duration: 0s !important;
 		.p-button-label {
 			font-weight: 100;
 			font-size: var(--epods--font-size-p);
@@ -383,15 +384,16 @@
 
 	/* THEME */
 	.p-fileupload {
+		font-family: var(--epods--font-secondary-semibold);
 		&.p-progressbar {
-			height: 5px;
+			height: 0.5rem;
 			background-color: rgb(218, 223, 228);
-			margin-top: -2px;
-			border-radius: 2px;
+			margin-top: -0.2rem;
+			border-radius: 0.2rem;
 		}
 
 		& .p-fileupload-row > div button.p-button-icon-only {
-			color: var(--epods--color-grey-1000);
+			color: var(--epods--color-grey-950);
 			background: transparent;
 			border: 0;
 			padding: 0;
@@ -399,11 +401,11 @@
 			width: var(--epods--line-height-p);
 
 			&:focus {
-				box-shadow: 0 0 0 2px var(--epods--color-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 			}
 
 			& span.pi:before {
-				color: var(--epods--color-grey-1000);
+				color: var(--epods--color-grey-950);
 				font-size: var(--epods--font-size-p);
 			}
 		}

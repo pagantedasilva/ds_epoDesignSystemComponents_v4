@@ -3,87 +3,69 @@
 	position: absolute;
 	left: -10000px;
 	top: auto;
-	width: 1px;
-	height: 1px;
+	width: 0.1rem;
+	height: 0.1rem;
 	overflow: hidden;
 	clip: rect(0, 0, 0, 0);
 	border: 0;
 	padding: 0;
-	margin: -1px;
+	margin: -0.1rem;
 }
 
 #skiplinks a {
-    position: absolute;
-    top: -40px;
-    left: 0px;
-    color: black;
-    background: white;
-    -webkit-transition: top 0.5s ease-out;
-    transition: top 0.5s ease-out;
-    z-index: 100;
+	position: absolute;
+	top: -4rem;
+	left: 0rem;
+	color: black;
+	background: white;
+	-webkit-transition: top 0.5s ease-out;
+	transition: top 0.5s ease-out;
+	z-index: 100;
 }
 
 #skiplinks a:focus {
-		top: 5px;
-		left: 5px;
-		padding: 10px;
-		-webkit-transition: top 0.5s ease-in;
-    	transition: top 0.5s ease-in;
-	}
+	top: 0.5rem;
+	left: 0.5rem;
+	padding: 1rem;
+	-webkit-transition: top 0.5s ease-in;
+	transition: top 0.5s ease-in;
+}
 
 :focus {
 	outline-color: var(--epods--color-focus);
-	outline-offset: -1px;
+	outline-offset: -0.1rem;
 	outline-style: solid;
-	outline-width: 2px;
+	outline-width: 0.2rem;
 }
 
 .p-hidden-accessible {
-    opacity: 0;
+	opacity: 0;
 }
 
-/**
- * TODO: Review why it is comment
- * - At first, aour layout is always fluid (100% width)
- *
- * Main content containers
- * 1. Make the container full-width with a maximum width
- * 2. Center it in the viewport
- * 3. Leave some space on the edges, especially valuable on small screens
- */
-/* .container {
-  max-width: $max-width; /* 1 * /
-  margin-left: auto; /* 2 * /
-  margin-right: auto; /* 2 * /
-  padding-left: 20px; /* 3 * /
-  padding-right: 20px; /* 3 * /
-  width: 100%; /* 1 * /
- }
- */
 /**
  * Hide text while making it readable for screen readers
  * 1. Needed in WebKit-based browsers because of an implementation bug;
  *    See: https://code.google.com/p/chromium/issues/detail?id=457146
  */
- .hide-text {
+.hide-text {
 	overflow: hidden;
 	padding: 0; /* 1 */
 	text-indent: 101%;
 	white-space: nowrap;
-  }
-  
-  /**
+}
+
+/**
    * Hide element while making it readable for screen readers
    * Shamelessly borrowed from HTML5Boilerplate:
    * https://github.com/h5bp/html5-boilerplate/blob/master/src/css/main.css#L119-L133
    */
-  .visually-hidden {
+.visually-hidden {
 	border: 0;
 	clip: rect(0 0 0 0);
-	height: 1px;
-	margin: -1px;
+	height: 0.1rem;
+	margin: -0.1rem;
 	overflow: hidden;
 	padding: 0;
 	position: absolute;
-	width: 1px;
-  }
+	width: 0.1rem;
+}

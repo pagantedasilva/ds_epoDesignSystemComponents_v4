@@ -1,8 +1,12 @@
 import React from 'react';
 
 import { DocBadge as Badge, IPropTypes } from './BadgeDoc';
+import { Badge as _Badge } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { Button } from '../../Button';
+import { Textarea } from '../../Textarea';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Information/Badge',
@@ -46,5 +50,44 @@ export const Themes = ({ children = 'Badge', ...args }: IPropTypes) => {
 			</Badge>
 			<Badge>5000</Badge>
 		</>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const [value, setValue] = React.useState('');
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<>
+				<_Badge ref={myRef} className={css({ backgroundColor: 'purple' })}>
+					50
+				</_Badge>
+			</>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n\n' + JSON.stringify(myRef, f, 4));
+						console.log(myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={'Customizable via className: \n\n className={css({ backgroundColor: "purple" })}'}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

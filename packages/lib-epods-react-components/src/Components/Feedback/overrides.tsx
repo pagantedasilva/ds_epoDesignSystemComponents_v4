@@ -24,7 +24,7 @@ export const overrides = (props: any) => {
 		},
 		CloseIcon: {
 			style: snackbarCloseStyle,
-			component: ({ onClick }: any) => {
+			component: React.forwardRef(({ onClick }: any, ref: any) => {
 				const onKeyPress = (e: any) => {
 					const enterOrSpace =
 						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -35,7 +35,8 @@ export const overrides = (props: any) => {
 				};
 				return (
 					<div
-						style={feedbackCloseStyle}
+						ref={ref}
+						style={props.noEllipsis ? { ...feedbackCloseStyle, alignSelf: 'baseline' } : feedbackCloseStyle}
 						role="button"
 						tabIndex={0}
 						onClick={onClick}
@@ -45,7 +46,7 @@ export const overrides = (props: any) => {
 						<Delete color="var(--epods--color-grey-950)" />
 					</div>
 				);
-			},
+			}),
 		},
 		InnerContainer: {
 			style: () => {

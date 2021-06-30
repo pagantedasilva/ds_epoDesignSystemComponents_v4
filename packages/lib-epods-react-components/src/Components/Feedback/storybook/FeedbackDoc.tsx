@@ -27,6 +27,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	kind?: KIND[keyof KIND];
 	/**
+	 * Shows the title in a tooltip
+	 */
+	tooltip?: boolean;
+	/**
 	 * Triggered with onClose event.
 	 */
 	onClose?: () => any;

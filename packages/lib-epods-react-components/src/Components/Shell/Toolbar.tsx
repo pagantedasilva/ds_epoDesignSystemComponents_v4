@@ -11,17 +11,17 @@ export default function Toolbar({ model }: ToolbarProps) {
 		return model.toJson().layout.children;
 	}
 
-	function addBarTab() {
+	function addTabTwo() {
 		if (getChildren().length < 2) {
 			model.doAction(
 				Actions.addNode(
 					{
 						type: 'tab',
-						name: 'Bar Tab',
-						component: 'bar',
-						id: 'bar',
+						id: 'tabTwo',
+						name: 'Tab Two',
+						component: 'tabTwo',
 					},
-					'fooSet',
+					'panelOneTabset',
 					DockLocation.RIGHT,
 					-1,
 				),
@@ -29,16 +29,16 @@ export default function Toolbar({ model }: ToolbarProps) {
 		}
 	}
 
-	function removeBarTab() {
-		model.doAction(Actions.deleteTab('bar'));
+	function removeTabTwo() {
+		model.doAction(Actions.deleteTab('tabTwo'));
 	}
 
 	return (
 		<div>
 			<span style={{ color: 'var(--epods--color-black)' }}>Toolbar:</span>
 			<ButtonGroup>
-				<Button onClick={addBarTab}>Add bar tab</Button>
-				<Button onClick={removeBarTab}>Remove bar tab</Button>
+				<Button onClick={addTabTwo}>Add tab Two</Button>
+				<Button onClick={removeTabTwo}>Remove tab Two</Button>
 			</ButtonGroup>
 		</div>
 	);

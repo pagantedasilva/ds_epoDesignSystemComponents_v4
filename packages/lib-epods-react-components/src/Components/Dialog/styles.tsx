@@ -16,8 +16,8 @@ export const dialogRootStyles = (theme: typeof Theme) => {
 export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 	return {
 		position: 'relative',
-		boxShadow: '0px 16px 32px rgba(69, 90, 100, 0.3)',
-		...paddingSize('18px', '26px', '18px', '26px'),
+		boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
+		...paddingSize('1.8rem', '2.6rem', '1.8rem', '2.6rem'),
 		...dialogDialogColor(props.kind, theme),
 	};
 };
@@ -41,7 +41,7 @@ export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) 
 		fontSize: theme.dialog.headerTextSize,
 		fontHeight: theme.dialog.headerTextHeight,
 		fontFamily: theme.dialog.headerTextFont,
-		paddingRight: '45px',
+		paddingRight: '4.5rem',
 		flexGrow: 1,
 		...withEllipsis,
 	};
@@ -62,9 +62,9 @@ export const dialogCloseIconStyle = (theme: typeof Theme) => {
 
 const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Theme) => {
 	const borderSetup = {
-		...borderRadius('4px'),
+		...borderRadius('0.4rem'),
 		...borderStyle('solid'),
-		...borderWidth('1px'),
+		...borderWidth('0.1rem'),
 	};
 	if (kind === 'positive') {
 		return {

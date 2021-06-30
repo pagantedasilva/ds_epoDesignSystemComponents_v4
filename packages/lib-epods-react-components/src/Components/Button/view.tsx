@@ -1,5 +1,5 @@
 import React from 'react';
-import { Button, ButtonOverrides } from 'baseui/button';
+import { Button } from 'baseui/button';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
@@ -32,14 +32,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
-					<MIcon icon={props.iconBefore} size="18px" title={props.iconBefore} />
+					<MIcon icon={props.iconBefore} size="1.8rem" title={props.iconBefore} />
 				) : (
 					props.startEnhancer
 				)
 			}
 			endEnhancer={
 				props.iconAfter ? (
-					<MIcon icon={props.iconAfter} size="18px" title={props.iconBefore} />
+					<MIcon icon={props.iconAfter} size="1.8rem" title={props.iconBefore} />
 				) : (
 					props.endEnhancer
 				)

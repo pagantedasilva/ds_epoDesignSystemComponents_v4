@@ -4,6 +4,8 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
 import { RadioGroup } from '../../Radio-group';
+import { Radio as _Radio } from '../';
+import { Textarea } from '../../Textarea';
 import MemoRadio, { DocRadio as Radio, IPropTypes } from './RadioDoc';
 
 export default {
@@ -46,12 +48,182 @@ export const Info = ({
 		<RadioGroup name="radio-g" value={value} onChange={radioHandler}>
 			<Radio value="1" description={description} data-test="manu-test">
 				{children}
-				<MIcon icon="info" color="lightblue" size="16px" className={css({ verticalAlign: 'text-top' })}></MIcon>
+				<MIcon
+					icon="info"
+					color="lightblue"
+					size="1.6rem"
+					className={css({ verticalAlign: 'text-top' })}
+				></MIcon>
 			</Radio>
 			<Radio value="2" description={description}>
 				{'Medium label'}
-				<MIcon icon="info" color="lightblue" size="16px" className={css({ verticalAlign: 'text-top' })}></MIcon>
+				<MIcon
+					icon="info"
+					color="lightblue"
+					size="1.6rem"
+					className={css({ verticalAlign: 'text-top' })}
+				></MIcon>
 			</Radio>
 		</RadioGroup>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myGRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = useState<any>('');
+
+	const [rvalue, setRValue] = useState('1');
+	const [css, theme] = useStyletron();
+	const radioHandler = (e: any) => {
+		setRValue(e.target.value);
+	};
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<RadioGroup ref={myGRef} name="radio-g" value={rvalue} onChange={radioHandler}>
+					<_Radio
+						ref={myRef}
+						value="1"
+						description={'Medium description. Medium description.'}
+						overrides={{
+							RadioMarkOuter: {
+								style: {
+									height: '4.2rem',
+									width: '4.2rem',
+								},
+							},
+							RadioMarkInner: {
+								style: {
+									height: '0.6rem',
+									width: '0.6rem',
+								},
+							},
+							Label: {
+								props: {
+									className: 'bg-brand-light text-white p-xs ml-s rounded',
+								},
+								style: {
+									marginLeft: '0.8rem',
+								},
+							},
+							Description: {
+								style: {
+									marginLeft: '5rem',
+									marginTop: '0.8rem',
+									marginBottom: '2.4rem',
+								},
+							},
+						}}
+					>
+						{'Medium label. Medium label.'}
+					</_Radio>
+					<_Radio
+						value="2"
+						description={'Medium description. Medium description.'}
+						overrides={{
+							RadioMarkOuter: {
+								style: {
+									height: '4.2rem',
+									width: '4.2rem',
+								},
+							},
+							RadioMarkInner: {
+								style: {
+									height: '0.6rem',
+									width: '0.6rem',
+								},
+							},
+							Label: {
+								props: {
+									className: 'bg-brand-light text-white p-xs ml-s rounded',
+								},
+								style: {
+									marginLeft: '0.8rem',
+								},
+							},
+							Description: {
+								style: {
+									marginLeft: '5rem',
+									marginTop: '0.8rem',
+									marginBottom: '2.4rem',
+								},
+							},
+						}}
+					>
+						{'Medium label'}
+					</_Radio>
+				</RadioGroup>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue(
+							'Check console log \n -------------------------\n' +
+								JSON.stringify(myRef, f, 4) +
+								'\n\nRadio group ref \n -------------------------\n' +
+								JSON.stringify(myGRef, f, 4),
+						);
+						console.log('myRef :: ', myRef);
+						console.log('myGRef :: ', myGRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							RadioMarkOuter: {
+								style: {
+									height: '4.2rem',
+									width: '4.2rem',
+								},
+							},
+							RadioMarkInner: {
+								style: {
+									height: '1.6rem',
+									width: '1.6rem',
+								},
+							},
+							Label: {
+								props: {
+									className: 'bg-brand-light text-white p-xs ml-s rounded',
+								},
+								style: {
+									marginLeft: '0.8rem',
+								},
+							},
+							Description: {
+								style: {
+									marginLeft: '5rem',
+									marginTop: '0.8rem',
+									marginBottom: '2.4rem',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

@@ -4,7 +4,7 @@ import { useStyletron } from '../../Themes';
 import { CardGeneralStyles, cardRootStyle } from './styles';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
-export const overrides = (props: any) => {
+export const overrides = (props: any, ref: any) => {
 	const CardTitle = () => {
 		const [css, theme]: any = useStyletron();
 
@@ -58,8 +58,8 @@ export const overrides = (props: any) => {
 				</div>
 				<div
 					style={{
-						...marginSize('0px', 'var(--epods--space-inset-m)', '0px', 'var(--epods--space-inset-m)'),
-						height: '1px',
+						...marginSize('0rem', 'var(--epods--space-inset-m)', '0rem', 'var(--epods--space-inset-m)'),
+						height: '0.1rem',
 						backgroundColor: !props.hideSeparator ? '#d8d8d8' : 'transparent',
 					}}
 				/>
@@ -72,7 +72,7 @@ export const overrides = (props: any) => {
 			style: cardRootStyle(props),
 			props: {
 				'data-epo': 'epo-card',
-				ref: props.viewref,
+				ref: ref,
 			},
 		},
 

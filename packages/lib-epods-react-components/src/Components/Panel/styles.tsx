@@ -6,10 +6,11 @@ export const PanelContainerStyles = () => {
 	return {
 		style: ({ $theme }: any) => {
 			return {
-				boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
+				//TODO: Change hex/rgba colors for color palette variables
+				boxShadow: '0rem 0.2rem 0.4rem rgba(94, 124, 143, 0.15)',
 				...borderColor($theme.panel.panelBorderColor),
 				...borderStyle('solid'),
-				...borderWidth('1px'),
+				...borderWidth('0.1rem'),
 			} as StyleObject;
 		},
 	};
@@ -33,7 +34,7 @@ export const contentStyles = (props: IDummyProps, $theme: any) => {
 		...paddingSize($theme.panel.panelPadding, '0', '0', '0'),
 		borderTopColor: $theme.panel.panelBorderColor,
 		borderTopStyle: 'solid',
-		borderTopWidth: '1px',
+		borderTopWidth: '0.1rem',
 		color: $theme.panel.panelTextColor,
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--panel-content_text-size)',
@@ -51,7 +52,7 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				...borderWidth('0'),
 				justifyContent: 'flex-end',
 				flexFlow: 'row-reverse',
-				outline: $isFocused ? '2px solid ' + $theme.colors.focus : undefined,
+				outline: $isFocused ? '0.2rem solid ' + $theme.colors.focus : undefined,
 				outlineOffset: '0',
 				...paddingSize(
 					$theme.panel.panelPadding,

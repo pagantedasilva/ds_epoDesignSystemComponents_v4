@@ -4,7 +4,9 @@ import { DocTextarea as Textarea, IPropTypes } from './TextareaDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { FormControl } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-//import { Textarea } from '..';
+import { Textarea as _Textarea } from '..';
+import { Button } from '../../Button';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Form/Textarea',
@@ -165,3 +167,77 @@ export const Resizable = (args: IPropTypes) => (
 		></Textarea>
 	</FormControl>
 );
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = React.useState<any>('');
+	const [svalue, setSValue] = React.useState([20]);
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<_Textarea
+					ref={myRef}
+					resizable
+					placeholder="Placeholder"
+					id="textarea-r"
+					overrides={{
+						InputContainer: {
+							style: ({ $isFocused }) => {
+								const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
+								return {
+									...bs,
+									background: '#f2f2f2',
+								};
+							},
+						},
+					}}
+					value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+				></_Textarea>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={`{
+	InputContainer: {
+		style: ({ $isFocused }) => {
+			const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
+			return {
+				...bs,
+				background: '#f2f2f2',
+			};
+		},
+	},
+}`}
+				></Textarea>
+			</div>
+		</div>
+	);
+};

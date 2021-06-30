@@ -32,7 +32,6 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 		arrayLast = items?.slice((items?.length - 1) / 2) || [];
 	} else {
 		arrayLast = items?.slice(items.length - uncollapsedItems) || [];
-		console.log('HERE :: ', items, arrayLast);
 	}
 
 	useEffect(() => {
@@ -44,7 +43,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 	}, [props.collapse, items]);
 
 	return (
-		<View {...rest} rootref={ref}>
+		<View {...rest} ref={ref}>
 			{props.children}
 			{newItems &&
 				newItems.map((item: any, index: number) => {

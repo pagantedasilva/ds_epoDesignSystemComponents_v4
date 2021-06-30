@@ -1,9 +1,9 @@
 [data-epo='epo-progressbar'] {
-	--epods--progressbar-size-small-height: 2px;
-	--epods--progressbar-size-default-height: 4px;
-	--epods--progressbar-size-large-height: 22px;
+	--epods--progressbar-size-small-height: 0.2rem;
+	--epods--progressbar-size-default-height: 0.4rem;
+	--epods--progressbar-size-large-height: 2.2rem;
 
-	--epods--progressbar-margin-bottom: 7px;
+	--epods--progressbar-margin-bottom: 0.7rem;
 
 	--epods--progressbar-trackbar-bg: var(--epods--color-bluegrey-100);
 
@@ -13,15 +13,15 @@
 	--epods--progressbar-label-height: var(--epods--font-height-p);
 	--epods--progressbar-label-color: var(--epods--color-grey-950);
 
-	@media screen and (min-width: $epo-laptop-xl2-min) {
-		--epods--progressbar-margin-bottom: 8px;
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--progressbar-margin-bottom: 0.8rem;
 	}
 
-	@media screen and (min-width: $epo-desktop-2017-xxl-min) {
-		--epods--progressbar-size-small-height: 3px;
-		--epods--progressbar-size-default-height: 4px;
-		--epods--progressbar-size-large-height: 24px;
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--progressbar-size-small-height: 0.3rem;
+		--epods--progressbar-size-default-height: 0.4rem;
+		--epods--progressbar-size-large-height: 2.4rem;
 
-		--epods--progressbar-margin-bottom: 9px;
+		--epods--progressbar-margin-bottom: 0.9rem;
 	}
 }

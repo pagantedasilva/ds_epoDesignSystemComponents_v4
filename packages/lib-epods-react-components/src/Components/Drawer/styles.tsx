@@ -1,6 +1,5 @@
 import { marginSize } from '../../Utilities/utils/Theming';
-import { styled, StyleObject } from '../../Themes';
-import { StyledClose as BaseStyledClose } from 'baseui/drawer';
+import { StyleObject } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
 export const drawerCloseStyles = (props: any) => {
@@ -24,7 +23,7 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 		fontFamily: 'var(--epods--font-secondary)',
 		paddingTop: 'var(--epods--drawer-base-spacing-top)',
 		...marginSize(
-			props.offset || '0px',
+			props.offset || '0rem',
 			'var(--epods--drawer-base-spacing-right)',
 			'var(--epods--drawer-base-spacing-bottom)',
 			'var(--epods--drawer-base-spacing-left)',
@@ -35,12 +34,12 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 export const drawerTitlesText = (heading: string) => {
 	return {
 		fontSize: 'var(--epods--drawer-' + heading + '-size)',
-		fontFamily: heading == 'h1' ? 'var(--epods--font-secondary-bold)' : 'var(--epods--font-secondary-semibold)',
+		fontFamily: heading === 'h1' ? 'var(--epods--font-secondary-bold)' : 'var(--epods--font-secondary-semibold)',
 		lineHeight: 'var(--epods--drawer-' + heading + '-height)',
 		fontStyle: 'normal',
-		letterSpacing: '0px',
+		letterSpacing: '0rem',
 		textAlign: 'left',
-		marginBottom: '0px',
-		marginTop: '0px',
+		marginBottom: '0rem',
+		marginTop: '0rem',
 	};
 };

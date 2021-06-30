@@ -1,6 +1,6 @@
-// import 'primereact/resources/themes/saga-blue/theme.css';
-// import 'primereact/resources/primereact.min.css';
-// import 'primeicons/primeicons.css';
+import './sass/components/primereact.scss';
+import './sass/components/theme.scss';
+import './sass/components/icons.scss';
 import './sass/main.scss';
 
 import { ColorPalette as _ColorPalette } from './base/colorPalette';

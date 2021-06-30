@@ -20,10 +20,10 @@ const barDefaultStyle = () => {
 
 export const barStyle = (props: any, $theme: any) => {
 	let sizeBar = barDefaultStyle();
-	if (props.size == 'large') {
+	if (props.size === 'large') {
 		sizeBar = barLargeStyle();
 	}
-	if (props.size == 'small') {
+	if (props.size === 'small') {
 		sizeBar = barSmallStyle();
 	}
 	return {
@@ -43,7 +43,7 @@ export const barLabelStyle = ($theme: any) => {
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--progressbar-label-size)',
 		lineHeight: 'var(--epods--progressbar-label-height)',
-		fontWeight: '400',
+		fontWeight: 400,
 		color: 'var(--epods--progressbar-label-color)',
 	};
 };
@@ -57,7 +57,7 @@ export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined
 			fontSize: 'var(--epods--progressbar-label-size)',
 			position: 'absolute',
 			content: showLabel && value > 5 ? `"${value}%"` : '',
-			right: '9px',
+			right: '0.9rem',
 			lineHeight: 'var(--epods--progressbar-size-large-height)',
 		},
 	};

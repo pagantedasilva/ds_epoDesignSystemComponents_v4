@@ -7,8 +7,8 @@ export type ROLE = _ROLE;
 export type CLOSE_SOURCE = _CLOSE_SOURCE;
 export type DialogProps = ISmartProps;
 
-export const Dialog = (props: ISmartProps) => {
-	return <View {...props} />;
-};
+export const Dialog = React.forwardRef((props: ISmartProps, ref: any) => {
+	return <View {...props} ref={ref} />;
+});
 
 export { DialogFooter } from './view';

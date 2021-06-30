@@ -1,17 +1,17 @@
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
-import { IDummyProps, ISmartProps } from './types';
+import { IDummyProps } from './types';
 
 export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.input.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
-		...borderRadius('4px'),
+		...borderRadius('0.4rem'),
 		...borderStyle('solid'),
-		margin: '2px',
+		margin: '0.2rem',
 		':hover': {
 			borderColor: $theme.input.inputHoverBorder,
 		},
-		height: _props.size == 'large' ? '42px' : _props.size == 'compact' ? '26px' : $theme.input.inputHeight,
+		height: _props.size === 'large' ? '4.2rem' : _props.size === 'compact' ? '2.6rem' : $theme.input.inputHeight,
 		alignItems: 'center',
 		backgroundColor: $theme.colors.white,
 	};
@@ -22,7 +22,7 @@ export const InputBaseFontStyle = ($theme: any) => {
 		maxWidth: '100%',
 		minWidth: '0',
 		...$theme.typography.fontBaseP,
-		fontSize: 'max(var(--epods--font-size-p), 16px)',
+		fontSize: 'var(--epods--font-size-p)',
 		color: $theme.colors.grey950,
 	};
 };
@@ -112,6 +112,7 @@ export const InputEpoCustoms = (
 };
 
 export const ForceRemoveBorders = {
+	//TODO: remove !important
 	maxWidth: '100%',
 	boxShadow: 'none !important',
 	...borderWidth('0 !important'),

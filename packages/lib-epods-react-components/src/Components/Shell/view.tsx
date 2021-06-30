@@ -1,16 +1,19 @@
 import React, { lazy, Suspense, useState } from 'react';
 import 'flexlayout-react/style/light.css';
 import FlexLayout, { Model, TabNode } from 'flexlayout-react';
+import { Button } from '../Button';
+import { MIcon } from '../Icon';
+import { IJsonModel } from 'flexlayout-react';
 import { FlexLayoutContainer, FlexLayoutWrapper, ToolbarWrapper, LayoutWrapper } from './styles';
 import layout from './layout.json';
 import Toolbar from './Toolbar';
 import { IDummyProps } from './types';
 
-const Bar = lazy(() => import('./Bar'));
-const Foo = lazy(() => import('./Foo'));
+const TabOne = lazy(() => import('./TabOne'));
+const TabTwo = lazy(() => import('./TabTwo'));
 
 export const EpoShell: React.FC<IDummyProps> = ({}) => {
-	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout));
+	const [model, setModel] = useState(FlexLayout.Model.fromJson(layout as IJsonModel));
 	const [counter, setCounter] = useState(0);
 	const [modelChange, setModelChange] = useState(0);
 
@@ -20,16 +23,16 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 
 	const factory = (node: TabNode) => {
 		switch (node.getComponent()) {
-			case 'bar':
+			case 'tabOne':
 				return (
 					<Suspense fallback={<div>Loading...</div>}>
-						<Bar count={counter} incrementor={incrementor} />
+						<TabOne count={counter} incrementor={incrementor} node={node} />
 					</Suspense>
 				);
-			case 'foo':
+			case 'tabTwo':
 				return (
 					<Suspense fallback={<div>Loading...</div>}>
-						<Foo count={counter} incrementor={incrementor} />
+						<TabTwo count={counter} incrementor={incrementor} node={node} />
 					</Suspense>
 				);
 			default:
@@ -37,9 +40,12 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 		}
 	};
 
+	const createCustomButton = () => {
+		return <MIcon tabindex={0} icon="info" color="var(--epods--color-bluegrey-600)"></MIcon>;
+	};
+
 	const onModelChange = (model: Model) => {
 		setModelChange(state => state + 1);
-		console.log(JSON.stringify(model.toJson().layout));
 	};
 
 	return (
@@ -53,6 +59,12 @@ export const EpoShell: React.FC<IDummyProps> = ({}) => {
 						model={model}
 						factory={factory}
 						onModelChange={onModelChange}
+						iconFactory={createCustomButton}
+						icons={{
+							close: <Button>X</Button>,
+							maximize: <Button>:)</Button>,
+							restore: <Button>:(</Button>,
+						}}
 					></FlexLayout.Layout>
 				</LayoutWrapper>
 			</FlexLayoutWrapper>

@@ -22,7 +22,7 @@ const CloseIcon = ({ style, ...args }: any) => {
 		<MIcon
 			{...args}
 			icon="clear"
-			size="18px"
+			size="1.8rem"
 			role="button"
 			tabIndex={0}
 			className={css({
@@ -76,7 +76,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			// 		fill: 'var(--epods--color-grey-950)',
 			// 		position: 'relative',
 			// 		zIndex: 2,
-			// 		paddingRight: '18px', // Trick to hide the original icon
+			// 		paddingRight: '1.8rem', // Trick to hide the original icon
 			// 		':focus': focusRing,
 			// 	};
 			// },
@@ -102,7 +102,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		ClearIconContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
+					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
 					// ':before': {
 					// 	content: "'close' !important",
 					// 	fontFamily: 'Material Icons',
@@ -110,7 +110,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 					// 	position: 'absolute',
 					// 	zIndex: 1,
 					// 	color: '#5E7C8F',
-					// 	fontSize: '18px',
+					// 	fontSize: '1.8rem',
 					// },
 				};
 			},

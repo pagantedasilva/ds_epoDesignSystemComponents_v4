@@ -1,5 +1,9 @@
 import React from 'react';
+import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Button } from '../../Button';
+import { Textarea } from '../../Textarea';
+import { Toggle as _Toggle } from '../';
 import { ToggleDoc as Toggle, IPropTypes } from './ToggleDoc';
 
 export default {
@@ -88,5 +92,93 @@ export const HiddenLabel = (onChange, checked, args: IPropTypes) => {
 		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
 			<span className="sr-only">Toggle label</span>
 		</Toggle>
+	);
+};
+
+export const RefOverrides = () => {
+	const myRef = React.createRef();
+	const myIRef = React.createRef<HTMLInputElement>();
+	const [value, setValue] = React.useState<any>('');
+	const [isChecked, setChecked] = React.useState(false);
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	const text = 'User communication coming from the system or from another user, i.e., inbox message';
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<_Toggle
+					ref={myRef}
+					checked={isChecked}
+					onChange={(e: any) => setChecked(e.target.checked)}
+					overrides={{
+						Toggle: {
+							style: {
+								borderTopLeftRadius: '0.3rem',
+								borderTopRightRadius: '0.3rem',
+								borderBottomLeftRadius: '0.3rem',
+								borderBottomRightRadius: '0.3rem',
+							},
+						},
+						ToggleTrack: {
+							style: {
+								borderTopLeftRadius: '0.4rem',
+								borderTopRightRadius: '0.4rem',
+								borderBottomLeftRadius: '0.4rem',
+								borderBottomRightRadius: '0.4rem',
+							},
+						},
+					}}
+				>
+					Toggle label
+				</_Toggle>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue('Check console log \n -------------------------\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={`{
+	Toggle: {
+		style: {
+			borderTopLeftRadius: '0.3rem',
+			borderTopRightRadius: '0.3rem',
+			borderBottomLeftRadius: '0.3rem',
+			borderBottomRightRadius: '0.3rem',
+		},
+	},
+	ToggleTrack: {
+		style: {
+			borderTopLeftRadius: '0.4rem',
+			borderTopRightRadius: '0.4rem',
+			borderBottomLeftRadius: '0.4rem',
+			borderBottomRightRadius: '0.4rem',
+		},
+	},
+}`}
+				></Textarea>
+			</div>
+		</div>
 	);
 };

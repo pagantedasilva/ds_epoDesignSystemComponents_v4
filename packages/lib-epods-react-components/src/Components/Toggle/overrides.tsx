@@ -35,8 +35,8 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 			style: ({ $theme }: any) => {
 				return {
 					...marginSize('0', '0', '0', '0'),
-				...paddingSize('0', '0', '0', '0'),
-					lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+					...paddingSize('0', '0', '0', '0'),
+					lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
 					fontFamily: 'var(--epods--font-secondary)',
 					fontSize: $theme.radio.labelSize,
 				};
