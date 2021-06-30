@@ -20,12 +20,33 @@ export interface ISharedOwnProps {
 	 * Defines the variant of the component
 	 */
 	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle';
+	/**
+	 * Defines the icon for each item list
+	 */
 	icon?: string,
+	/**
+	 * Content of the Dropdown button
+	 */
 	children?: ReactNode;
+	/**
+	 * Defines the shape of the item list
+	 */
 	items?: TItem[];
+	/**
+	 * Event triggered when an item is selected
+	 */
 	onItemSelect?: (item: any) => void,
+	/**
+	 * The style object used for list
+	 */
 	styleListContainer?: object,
+	/**
+	 * Renders the list items should be checkboxes
+	 */
 	multiselect?: boolean,
+	/**
+	 * Renders the dropdown list in disabled mode
+	 */
 	disabled?: boolean,
 }
 
@@ -58,7 +79,6 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
  */
 // Props needed only by the dummy component
 export interface IDummyOwnProps {
-	theme?: string;
 }
 
 /**
@@ -67,7 +87,7 @@ export interface IDummyOwnProps {
  *
  */
 export interface IHandlers {
-	onItemSelect: (item: TItem) => void
+	onItemSelect?: ((item: TItem) => void) | undefined
 }
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;

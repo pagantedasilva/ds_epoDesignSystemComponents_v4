@@ -1,9 +1,8 @@
 import * as React from 'react';
 
-import { DropdownButton } from '../';
+import { DropdownButtonDoc as DropdownButton } from './DropdownButtonDoc';
 import { useStyletron } from "../../../Themes";
-import { TItem } from "../../List/types";
-import { List } from "../../List";
+import { TItem } from "../../DropdownButton/types";
 import { StatefulMenu } from "baseui/menu";
 import { MIcon } from "../../Icon";
 
@@ -11,11 +10,13 @@ export default {
 	title: 'Basics/DropdownButton',
 	component: DropdownButton,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' } },
-		styleListContainer: { table: { category: 'Theming and layout' } },
+		theme: { table: { category: 'Theme and layout' } },
+		styleListContainer: { table: { category:'Theme and layout' } },
+		icon: { table: { category:'Theme and layout' } },
 		items: { table: { category: 'Content' } },
+		children: { table: { category: 'Content' } },
 		multiselect: { table: { category: 'Content' } },
-		disabled: { table: { category: 'Content' } },
+		disabled: { table: { category:'Theme and layout' } },
 		onItemSelect: { table: { category: 'Events' }, action: 'onItemSelect'},
 	},
 	parameters: {
@@ -34,7 +35,7 @@ export const PrimaryBasic = () => {
 	return (
 		<DropdownButton
 			styleListContainer={{
-				width: '300px'
+				width: '300px',
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[{ label: 'Item One' },
@@ -261,15 +262,19 @@ export const NestedLists = () => {
 	];
 
 	return (
-		<DropdownButton
-			onItemSelect={(item: any) => {
-				console.log(`${item.label} selected`);
-			}}
-			items={items}
-			styleListContainer={{
-				width: '300px'
-			}}
-			overrides={overridesSample}
-		/>
+		<>
+			<p>The current sample is a custom implementation using <i><b>overrides</b></i> prop from baseui</p>
+			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
+			<DropdownButton
+				onItemSelect={(item: any) => {
+					console.log(`${item.label} selected`);
+				}}
+				items={items}
+				styleListContainer={{
+					width: '300px'
+				}}
+				overrides={overridesSample}
+			/>
+		</>
 	);
 };

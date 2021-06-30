@@ -1,8 +1,8 @@
 import React from 'react';
 import { StatefulMenu, NestedMenus } from 'baseui/menu';
-import {StatefulPopover, PLACEMENT} from 'baseui/popover';
+import { StatefulPopover, PLACEMENT } from 'baseui/popover';
 import { mergeOverrides } from "baseui";
-import { IDummyProps, TItem } from "./types";
+import { IDummyProps } from "./types";
 import { MIcon } from '../Icon';
 import { Button } from '../Button';
 
@@ -38,7 +38,9 @@ export const View = (props: IDummyProps) => {
 								if (!multiselect) {
 									close();
 								}
-								onItemSelect(item);
+								if (onItemSelect) {
+									onItemSelect(item);
+								}
 							}}
 							// @ts-ignore
 							overrides={mergeOverrides(overrides(props), clientOverrides)}
