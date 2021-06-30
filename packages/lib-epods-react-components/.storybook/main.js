@@ -47,7 +47,6 @@ module.exports = {
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 		'../src/Components/DropdownButton/**/*.stories.@(tsx|mdx)',
-		// TODO to be restored '../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
