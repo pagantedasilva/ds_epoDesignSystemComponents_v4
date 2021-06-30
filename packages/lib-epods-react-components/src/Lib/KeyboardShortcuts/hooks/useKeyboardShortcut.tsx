@@ -59,7 +59,6 @@ export function useKeyboardShortcut({
 				return;
 			}
 
-			console.log(`(${id}) shortcutState.instances`, shortcutState.instances);
 			if (focusedScope) {
 				const activeElement = document.activeElement?.shadowRoot
 					? document.activeElement.shadowRoot.activeElement
@@ -74,7 +73,7 @@ export function useKeyboardShortcut({
 				handler(event);
 			}
 		},
-		[focusedScope, handler, id, shortcutState.instances, shortcutState.triggerIfUnfocusedSingleInstance],
+		[focusedScope, handler, shortcutState.instances, shortcutState.triggerIfUnfocusedSingleInstance],
 	);
 
 	useHotkeys(

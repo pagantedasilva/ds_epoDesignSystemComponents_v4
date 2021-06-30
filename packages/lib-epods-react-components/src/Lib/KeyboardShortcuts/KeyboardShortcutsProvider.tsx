@@ -19,7 +19,6 @@ function KeyboardPanelController(props: { id?: string }) {
 	useKeyboardShortcut({
 		id: 'TOGGLE_SHORTCUTS_PANEL',
 		handler: () => {
-			console.log('KeyboardPanelController... toggling');
 			setIsOpened(isOpened => !isOpened);
 		},
 	});
@@ -88,7 +87,6 @@ export const KeyboardShortcutsProvider: React.FC<{
 	listenParentEvents = true,
 	children,
 }) => {
-	console.log(`KeyboardShortcutsProvider (${id})`);
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
 		initializeStateFromDefinition(allShortcuts, {
@@ -106,15 +104,12 @@ export const KeyboardShortcutsProvider: React.FC<{
 				const { state: childState } = event.detail;
 
 				dispatch({ type: 'ADD_CHILD_SHORTCUTS', payload: { state: childState } });
-
-				console.log(`got child state initialization ${id}`, childState); // 1
 			});
 		}
 
 		if (listenParentEvents && !listenChildrenEvents) {
 			Object.keys(EVENT_TO_REDUX_ACTION).forEach(eventName => {
 				document.addEventListener(eventName, event => {
-					debugger;
 					// @ts-ignore
 					const { id: eventId, payload } = event.detail;
 					if (id === eventId) {
@@ -122,7 +117,6 @@ export const KeyboardShortcutsProvider: React.FC<{
 					}
 					// @ts-ignore
 					dispatch({ type: EVENT_TO_REDUX_ACTION[eventName], payload });
-					console.log(`(${id}):`, eventName, payload);
 				});
 			});
 		}
@@ -135,12 +129,15 @@ export const KeyboardShortcutsProvider: React.FC<{
 			},
 		});
 
-		console.log(`(${id}) dispatching`, state);
 		// @ts-ignore
 		document.dispatchEvent(myEvent);
 	}
 
 	React.useEffect(onKeyboardShortcutStarter, []);
+
+	React.useEffect(() => {
+		localStorage.setItem('EPO_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));
+	}, [state]);
 
 	return (
 		// @ts-ignore

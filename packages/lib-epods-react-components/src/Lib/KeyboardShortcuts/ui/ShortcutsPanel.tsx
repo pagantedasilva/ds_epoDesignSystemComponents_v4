@@ -25,7 +25,6 @@ import { borderStyle, marginSize, paddingSize } from '../../../Utilities/utils/T
 import { StyleObject } from 'styletron-standard';
 import { StatefulPopover as CustomStatefulPopover } from '../../../Components/Popover';
 import { StatefulMenu } from 'baseui/menu';
-import { useStyletron } from 'styletron-react';
 import { StatefulTooltip } from '../../../Components/Tooltip/viewStateful';
 import { focusRing } from '../../../Themes/base/focusRing';
 
@@ -36,22 +35,8 @@ const Aside = styled('aside', {
 	color: 'var(--epods--color-bluegrey-950)',
 
 	// TODO: this needs to be integrated with the header panels
-	border: '1px solid var(--epods--color-bluegrey-100)',
-	background: 'white',
-	width: '350px',
-	height: '100vh',
-	position: 'fixed',
-	right: 0,
-	top: 0,
-	bottom: 0,
+	height: '100%',
 });
-
-const ButtonClose = styled('button', {
-	background: 'none',
-	display: 'flex',
-	...borderStyle('none'),
-	...paddingSize('0', '0', '0', '0'),
-} as StyleObject);
 
 const ShortcutsScrollableContainer = styled('div', {
 	overflowY: 'auto',
@@ -88,7 +73,6 @@ export const CustomStatelessAccordion: React.FC<{
 			accordion={false}
 			expanded={expanded}
 			onChange={({ key, expanded }) => {
-				console.log(key, expanded);
 				setExpanded(expanded);
 			}}
 			overrides={{
@@ -189,9 +173,8 @@ const CustomPanel: React.FC<PanelProps> = props => (
 );
 
 export const ShortcutsPanel: React.FC<{
-	onClose: () => void;
 	id?: string;
-}> = ({ onClose, id: parentId }) => {
+}> = ({ id: parentId }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();
 	const handlePrint = useReactToPrint({
@@ -245,7 +228,6 @@ export const ShortcutsPanel: React.FC<{
 	function focusOnShortcutResetButton(id: string) {
 		setTimeout(() => {
 			const resetButton = document.getElementById(`input-capture-reset-${id}`);
-			console.log('resetButton', resetButton);
 			resetButton?.focus();
 		}, 100);
 	}
@@ -287,18 +269,6 @@ export const ShortcutsPanel: React.FC<{
 		<>
 			<Aside ref={selfRef}>
 				<div className="px-m py-m">
-					<div className="d-flex justify-content-end">
-						<ButtonClose
-							className="print:hidden"
-							type="button"
-							onClick={() => {
-								onClose();
-							}}
-						>
-							<MIcon icon="close" aria-hidden="true" size="24px" />
-							<span className="sr-only">Close</span>
-						</ButtonClose>
-					</div>
 					<h2 className="h3 mb-s">Keyboard Shortcuts</h2>
 					<Input placeholder="Search shortcuts" aria-label="Real label" iconBefore="search" {...inputProps} />
 				</div>
@@ -566,13 +536,16 @@ export const ShortcutsPanel: React.FC<{
 							/>
 						)}
 					>
-						<StatefulTooltip content={<span>More Actions</span>} placement="left">
-							<div className="d-inline ">
-								<Button theme="tertiary" className="px-xs" tabIndex={0}>
-									<MIcon icon="more_vert" />
-								</Button>
-							</div>
-						</StatefulTooltip>
+						{/* <StatefulTooltip
+							content={<span>More Actions</span>}
+							placement="left"
+						>
+							<div className="d-inline "> */}
+						<Button theme="tertiary" className="px-xs" tabIndex={0}>
+							<MIcon icon="more_vert" />
+						</Button>
+						{/* </div>
+						</StatefulTooltip> */}
 					</CustomStatefulPopover>
 				</ShortcutsActions>
 			</Aside>

@@ -125,6 +125,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	...rest
 }) => {
 	const [css] = useStyletron();
+	const { className, ...restWithoutClassName } = rest;
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
 	const collapseButton = React.useRef<any>();
 
@@ -142,7 +143,12 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	return (
 		<SidebarContext.Provider value={{ isCollapsed }}>
-			<div className={css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded })} {...rest}>
+			<div
+				className={
+					css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) + ` ${className || ''}`
+				}
+				{...restWithoutClassName}
+			>
 				{collapseButtonPlacement === 'top' && (
 					<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 						<SidebarItem

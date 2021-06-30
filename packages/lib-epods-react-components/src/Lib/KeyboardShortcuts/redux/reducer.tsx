@@ -49,7 +49,6 @@ export function getPotencialConflict(state: State, id: string, newKeys?: string)
 }
 
 export function keyboardShortcutReducer(state: State, action: Action): State {
-	console.log('reducer', action);
 	switch (action.type) {
 		case 'DESACTIVATE_SHORTCUT_BY_ID': {
 			const { id } = action.payload;

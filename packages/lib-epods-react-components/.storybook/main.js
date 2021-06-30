@@ -45,8 +45,7 @@ module.exports = {
 		'../src/Components/Upload/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
-		// TODO to be restored '../src/Components/Shell/**/*.stories.@(tsx|mdx)',
-		'../src/Lib/KeyboardShortcuts/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
