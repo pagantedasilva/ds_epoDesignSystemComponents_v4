@@ -67,7 +67,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					}
 				>
 					<div className={css(snackbarBodyStyle)}>
-						<div className={css(snackbarIconStyle)}>
+						<div
+							className={css(
+								props.noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
+							)}
+						>
 							{props.tooltip ? (
 								<StatefulTooltip position={'bottom'} content={props.title || automaticTitles[kind]}>
 									<span>
@@ -79,7 +83,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
-							<div className={css(fluidBodyStyle)}>
+							<div className={css(props.noEllipsis ? {} : fluidBodyStyle)}>
 								{!tooltip && <span className={css(snackbarTitleStyle)}>{title}</span>}
 								{textToShow}
 							</div>

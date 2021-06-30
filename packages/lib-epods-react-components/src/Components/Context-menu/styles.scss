@@ -12,9 +12,10 @@
 	padding: 0.7rem 0.4rem;
 	pointer-events: none;
 	text-align: left;
-	transition: opacity 250ms ease !important;
-	box-shadow: 0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3);
+	transition: opacity 250ms ease !important; //TODO: chech to remove the !important
+	box-shadow: 0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3); //TODO: check for the corresponding variable
 
+	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: 1600px) {
 		max-height: 39.3rem;
 		padding: 0.8rem 0.4rem;
@@ -50,9 +51,7 @@
 	text-align: inherit;
 	white-space: nowrap;
 
-	@media screen and (min-width: 1600px) {
-	}
-
+	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: 1921px) {
 		height: 3.8rem;
 		line-height: 2.8rem;
@@ -65,6 +64,8 @@
 
 	.itemWithIcon {
 		margin-left: 0.4rem;
+
+		//TODO: use css-variables for min-width sizes
 		@media screen and (min-width: 1600px) {
 			margin-left: 0.5rem;
 		}
@@ -75,6 +76,7 @@
 	}
 }
 
+//TODO: consider to improve the scss indentation
 .react-contextmenu-item.react-contextmenu-item--active,
 .react-contextmenu-item.react-contextmenu-item--selected {
 	line-height: 1.5;
@@ -124,6 +126,7 @@
 	font-family: 'Material Icons';
 	content: 'chevron_right';
 
+	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: 1600px) {
 		right: 0.8rem;
 	}

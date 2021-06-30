@@ -5,11 +5,11 @@ import { IDummyProps } from './types';
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement }) => {
 	return {
-		marginLeft: labelplacement == 'left' ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
+		marginLeft: labelplacement === 'left' ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
 		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
-		marginRight: labelplacement == 'left' ? '4.2rem' : $theme.checkbox.labelHPadding,
+		marginRight: labelplacement === 'left' ? '4.2rem' : $theme.checkbox.labelHPadding,
 		//alignItems: 'center',
-		textAlign: labelplacement == 'left' ? 'right' : 'left',
+		textAlign: labelplacement === 'left' ? 'right' : 'left',
 
 		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
 		fontFamily: 'var(--epods--font-secondary)',
@@ -65,7 +65,7 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 );
 
 export const CheckboxRoot = ($theme: any, props: any) => {
-	const aligment = props.labelPlacement == 'left' ? { justifyContent: 'end' } : {};
+	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
 	return {
 		alignItems: 'center',
 		...marginSize('0', $theme.checkbox.labelHPadding, '0', '0.2rem'),
@@ -191,7 +191,7 @@ export const CheckboxCheckmark = (
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 		backgroundImage: 'none',
-		outline: 'none !important',
+		outline: 'none !important', //TODO: check to remove the !important
 		boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-focus)' : 'none',
 		marginRight: 0,
 		marginTop: 0,

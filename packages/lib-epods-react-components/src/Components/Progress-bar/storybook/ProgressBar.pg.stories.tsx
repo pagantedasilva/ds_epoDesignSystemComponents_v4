@@ -123,7 +123,7 @@ export const PlaygroundLite = ({ successValue = 100, size = 'large', showLabel =
 		<div
 			className="p-m my-0"
 			style={{
-				width: '500px',
+				width: '50rem',
 			}}
 		>
 			<ProgressBar

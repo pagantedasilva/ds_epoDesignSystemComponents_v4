@@ -80,6 +80,6 @@ export const title = {
 export const separator = (collapsed: boolean | undefined) => ({
 	width: collapsed ? '100%' : 'calc(100% - 2 * var(--epods--space-inset-s))',
 	border: 'solid 0.1rem #9daab1',
-	margin: collapsed ? '0px 0px' : '0px 0px 0px calc(var(--epods--space-inset-s))',
+	margin: collapsed ? '0rem 0rem' : '0rem 0rem 0rem calc(var(--epods--space-inset-s))',
 	borderWidth: '0.1rem 0 0 0',
 });

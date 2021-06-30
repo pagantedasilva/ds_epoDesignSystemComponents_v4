@@ -129,7 +129,7 @@
 	background: -webkit-gradient(
 		radial,
 		center center,
-		0px,
+		0rem,
 		center center,
 		100%,
 		color-stop($startPos, $startColor),
@@ -227,7 +227,7 @@
 /// @param {Size} $blur [0.5rem] - Blur
 /// @param {Color} $color [rgba(0,0,0,.4)] - Color
 /// @param {Boolean} $inset - Inset
-@mixin box-shadow($x: 0.2rem, $y: 0.2rem, $blur: 0.5remrem, $color: rgba(0, 0, 0, 0.4), $inset: '') {
+@mixin box-shadow($x: 0.2rem, $y: 0.2rem, $blur: 0.5rem, $color: rgba(0, 0, 0, 0.4), $inset: '') {
 	@if ($inset != '') {
 		@include css3-prefix('box-shadow', $inset $x $y $blur $color);
 	} @else {
@@ -290,9 +290,9 @@
 }
 
 /// Outline Radius
-/// @param {Size} $radius [0.5remrem] - Radius
+/// @param {Size} $radius [0.5rem] - Radius
 /// @require {mixin} css3-prefix
-@mixin outline-radius($radius: 0.5remrem) {
+@mixin outline-radius($radius: 0.5rem) {
 	@include css3-prefix('outline-radius', $radius);
 }
 
@@ -327,7 +327,7 @@
 /// @param {Size} $y [0.2rem] - Y
 /// @param {Size} $blur [0.2rem] - Blur
 /// @param {Color} $color [rgba(0,0,0,.4)] - Color
-@mixin text-shadow($x: 0.2rem, $y: 0.2rem, $blur: 0.5remrem, $color: rgba(0, 0, 0, 0.4)) {
+@mixin text-shadow($x: 0.2rem, $y: 0.2rem, $blur: 0.5rem, $color: rgba(0, 0, 0, 0.4)) {
 	text-shadow: $x $y $blur $color;
 }
 

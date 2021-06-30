@@ -2,9 +2,6 @@ import React from 'react';
 import { StatefulMenu, NestedMenus } from 'baseui/menu';
 import { mergeOverrides } from 'baseui';
 import { IDummyProps, TItem } from './types';
-import { Button } from '../Button';
-import { MIcon } from '../Icon';
-import { Badge } from '../Badge';
 
 import { overrides } from './overrides';
 

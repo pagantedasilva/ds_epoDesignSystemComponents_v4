@@ -20,13 +20,13 @@ export default {
 };
 
 export const wDrawer = (args: IDrawerPropTypes) => {
-	const [openDrawer, setOpenDrawer] = useState(false);
+	const [isDrawerOpen, setIsDrawerOpen] = useState(true);
 	return (
 		<div>
 			<Button
 				className="m-m"
 				onClick={() => {
-					setOpenDrawer(true);
+					setIsDrawerOpen(true);
 				}}
 			>
 				Open Drawer
@@ -35,10 +35,10 @@ export const wDrawer = (args: IDrawerPropTypes) => {
 				{...args}
 				showBackdrop={false}
 				anchor="top"
-				isOpen={openDrawer}
+				isOpen={isDrawerOpen}
 				size="full"
 				onClose={() => {
-					setOpenDrawer(false);
+					setIsDrawerOpen(false);
 				}}
 			>
 				<DrawerTitle>Title</DrawerTitle>

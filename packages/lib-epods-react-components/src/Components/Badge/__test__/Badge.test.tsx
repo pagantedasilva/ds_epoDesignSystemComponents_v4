@@ -59,6 +59,8 @@ describe('Badge Component Tests', () => {
 
 		const renderer = createRenderer();
 		renderer.render(<Badge data-testid="test-badge-viewport" />);
+		const result = renderer.getMountedInstance();
+
 		resizeWindow(2500);
 		expect(style.height).toBe('2.4rem');
 

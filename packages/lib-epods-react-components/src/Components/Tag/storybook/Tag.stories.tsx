@@ -142,28 +142,28 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								borderTopLeftRadius: '4px',
-								borderTopRightRadius: '4px',
-								borderBottomLeftRadius: '4px',
-								borderBottomRightRadius: '4px',
-								height: '20px',
-								paddingRight: '2px',
+								borderTopLeftRadius: '0.4rem',
+								borderTopRightRadius: '0.4rem',
+								borderBottomLeftRadius: '0.4rem',
+								borderBottomRightRadius: '0.4rem',
+								height: '2rem',
+								paddingRight: '0.2rem',
 							},
 						},
 						Text: {
 							style: {
-								fontSize: '14px',
+								fontSize: '1.4rem',
 							},
 						},
 						Action: {
 							style: {
-								borderTopLeftRadius: '0px',
-								borderTopRightRadius: '4px',
-								borderBottomLeftRadius: '0px',
-								borderBottomRightRadius: '4px',
-								height: '20px',
-								marginLeft: '3px',
-								marginRight: '0px',
+								borderTopLeftRadius: '0rem',
+								borderTopRightRadius: '0.4rem',
+								borderBottomLeftRadius: '0rem',
+								borderBottomRightRadius: '0.4rem',
+								height: '2rem',
+								marginLeft: '0.3rem',
+								marginRight: '0rem',
 								width: 'auto',
 							},
 						},
@@ -183,37 +183,37 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Root: {
 								style: {
-									borderTopLeftRadius: '4px',
-									borderTopRightRadius: '4px',
-									borderBottomLeftRadius: '4px',
-									borderBottomRightRadius: '4px',
-									height: '20px',
-									paddingRight: '2px',
+									borderTopLeftRadius: '0.4rem',
+									borderTopRightRadius: '0.4rem',
+									borderBottomLeftRadius: '0.4rem',
+									borderBottomRightRadius: '0.4rem',
+									height: '2rem',
+									paddingRight: '0.2rem',
 								},
 							},
 							Text: {
 								style: {
-									fontSize: '14px',
+									fontSize: '1.4rem',
 								},
 							},
 							Action: {
 								style: {
-									borderTopLeftRadius: '0px',
-									borderTopRightRadius: '4px',
-									borderBottomLeftRadius: '0px',
-									borderBottomRightRadius: '4px',
-									height: '20px',
-									marginLeft: '3px',
-									marginRight: '0px',
+									borderTopLeftRadius: '0rem',
+									borderTopRightRadius: '0.4rem',
+									borderBottomLeftRadius: '0rem',
+									borderBottomRightRadius: '0.4rem',
+									height: '2rem',
+									marginLeft: '0.3rem',
+									marginRight: '0rem',
 									width: 'auto',
 								},
 							},

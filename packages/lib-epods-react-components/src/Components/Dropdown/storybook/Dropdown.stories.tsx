@@ -246,7 +246,7 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 			</span>
 		),
 		selected: (
-			<span style={{ paddingRight: '0.8remremrem' }}>
+			<span style={{ paddingRight: '0.8rem' }}>
 				<MIcon icon="check" color="var(--epods--color-primary)" />
 			</span>
 		),
@@ -287,7 +287,7 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 
 	const beforeOptions = (color: string) => {
 		return {
-			marginRight: '0.8remremrem',
+			marginRight: '0.8rem',
 			height: '1.6rem',
 			width: '1.6rem',
 			borderRadius: '0.4rem',
@@ -338,7 +338,7 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
-			marginRight: '0.8remremrem',
+			marginRight: '0.8rem',
 			height: '1.6rem',
 			width: '1.6rem',
 			borderRadius: '0.4rem',
@@ -432,7 +432,7 @@ export const CustomValueLabel = (args: IPropTypes) => {
 	const customValueLabel = ({ option }: any) => {
 		const styles = (color: string) => {
 			return {
-				marginRight: '0.8remremrem',
+				marginRight: '0.8rem',
 				height: '1.6rem',
 				width: '1.6rem',
 				borderRadius: '0.4rem',
@@ -589,10 +589,10 @@ export const DropdownInWebComponent = (args: IPropTypes) => {
 	const ref = React.useRef();
 
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '40rem' }}>
 			<DropdownWC
 				ref={ref}
-				className={css({ maxWidth: '400px' })}
+				className={css({ maxWidth: '40rem' })}
 				id="epo-dropdown-97586"
 				value={value}
 				onChange={params => setValue(params.value)}
@@ -632,7 +632,7 @@ export const RefOverrides = () => {
 							},
 						},
 					}}
-					className={css({ maxWidth: '400px' })}
+					className={css({ maxWidth: '40rem' })}
 					id="epo-dropdown-97586"
 					value={dvalue}
 					onChange={params => setDValue(params.value)}
@@ -651,11 +651,11 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							ControlContainer: {

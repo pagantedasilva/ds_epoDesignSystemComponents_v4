@@ -99,7 +99,9 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					<div style={{ width: '25rem' }}>
+						<img className="ml-s" src="https://picsum.photos/130" />
+					</div>
 				</div>
 				<CardFooter>
 					<Button theme="secondary">
@@ -327,7 +329,9 @@ export const RefOverrides = () => {
 							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 							labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 						</p>
-						<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+						<div style={{ width: '25rem' }}>
+							<img className="ml-s" src="https://picsum.photos/130" />
+						</div>
 					</div>
 				</_Card>
 			</div>
@@ -345,11 +349,11 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '300px' })}
+					className={css({ minHeight: '30rem' })}
 					value={JSON.stringify(
 						{
 							Body: {

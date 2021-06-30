@@ -18,14 +18,14 @@ const primitives = {
 const overrides = {
 	...components.IconsOverwrite,
 	breakpoints: {
-		small: 320,
+		small: 1024,
 		medium: 1600,
-		large: 1921,
+		large: 2560,
 	},
 	mediaQuery: {
-		small: '@media screen and (min-width: 320px)',
+		small: '@media screen and (min-width: 1024px)',
 		medium: '@media screen and (min-width: 1600px)',
-		large: '@media screen and (min-width: 1921px)',
+		large: '@media screen and (min-width: 2560px)',
 	},
 	colors: {
 		...ThemeColors,
@@ -360,7 +360,7 @@ const overrides = {
 		},
 		radius100: '0.2rem',
 		radius200: '0.4rem',
-		radius300: '0.8remremrem',
+		radius300: '0.8rem',
 		radius400: '1.2rem',
 		useRoundedCorners: true,
 		buttonBorderRadius: '0.4rem',
