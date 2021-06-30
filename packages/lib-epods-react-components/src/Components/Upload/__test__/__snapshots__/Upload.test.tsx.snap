@@ -89,3 +89,93 @@ exports[`Upload component is rendered 1`] = `
   </div>
 </div>
 `;
+
+exports[`Upload component upload list Delete All button is pressed 1`] = `
+<div
+  class="epo-upload"
+  data-epo="epo-upload"
+  data-testid="epo-upload-clear"
+>
+  <div
+    class="p-fileupload p-fileupload-advanced p-component"
+  >
+    <div
+      class="p-fileupload-buttonbar"
+    >
+      <span
+        class="p-button p-fileupload-choose p-component"
+        tabindex="0"
+      >
+        <input
+          accept="image/*"
+          multiple=""
+          type="file"
+        />
+        <span
+          class="p-button-icon p-button-icon-left p-clickable pi pi-fw pi-plus"
+        />
+        <span
+          class="p-button-label p-clickable"
+        >
+          Select files
+        </span>
+      </span>
+      <button
+        class="p-button p-component p-disabled"
+        disabled=""
+        type="button"
+      >
+        <span
+          class="p-button-icon p-c pi pi-upload p-button-icon-left"
+        />
+        <span
+          class="p-button-label p-c"
+        >
+          Upload
+        </span>
+      </button>
+      <button
+        class="p-button p-component p-disabled"
+        disabled=""
+        type="button"
+      >
+        <span
+          class="p-button-icon p-c pi pi-times p-button-icon-left"
+        />
+        <span
+          class="p-button-label p-c"
+        >
+          Delete all
+        </span>
+      </button>
+    </div>
+    <div
+      class="p-fileupload-content"
+    >
+      <div>
+        <div />
+      </div>
+      <div
+        class="p-m-0 epo_ae epo_af"
+      >
+        <span
+          style="display: flex;"
+        >
+          <svg
+            class="epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an"
+            viewBox="0 0 500 500"
+          >
+            <path
+              class="epo_ao"
+              d="M107 213l149 150l149 -150h-85v-128h-128v128h-85zM107 427h298v-43h-298v43z"
+            />
+          </svg>
+        </span>
+        <span>
+          Drag and drop files to here to upload.
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+`;

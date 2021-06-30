@@ -1,8 +1,8 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { UploadDoc as Upload } from '../storybook/UploadDoc';
+import { FileUpload } from '../../Upload';
 import { Feedback } from '../../Feedback';
 
 const UploadComponent = (props: any) => {
@@ -11,10 +11,18 @@ const UploadComponent = (props: any) => {
 	const onUpload = () => {
 		setIsUploadSuccessFull(true);
 	};
+	const myRef: any = React.createRef();
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<Upload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
+			<FileUpload
+				ref={myRef}
+				testId={props.testId}
+				name="defaultUpload"
+				onUpload={onUpload}
+				accept="image/*"
+				url="./upload.php"
+			/>
 			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
@@ -22,20 +30,34 @@ const UploadComponent = (props: any) => {
 					</Feedback>
 				)}
 			</div>
+			<button data-testid="delete-all" onClick={() => myRef.current.clear()}></button>
 		</div>
 	);
 };
 
 describe('Upload component', () => {
+	const testId = 'epo-upload';
+
 	test('is rendered', () => {
-		const UploadWithTheme = wrappedWithTheme(<UploadComponent testId="epo-upload" />);
+		const UploadWithTheme = wrappedWithTheme(<UploadComponent testId={testId} />);
 
 		render(<UploadWithTheme />);
 		expect(screen.getByTestId('epo-upload')).toMatchSnapshot();
-		// expect(screen.getByText('Table title')).toBeInTheDocument();
-		// expect(screen.getByText('Cloud text')).toBeInTheDocument();
-		// expect(screen.getByText('Downloads text')).toBeInTheDocument();
-		// expect(screen.getByText('Desktop text')).toBeInTheDocument();
-		// expect(screen.getByText('Tag 4')).toBeInTheDocument();
+		expect(screen.getByText('Drag and drop files to here to upload.')).toBeInTheDocument();
+	});
+
+	test('upload list Delete All button is pressed', () => {
+		const onTemplateClear = jest.fn();
+
+		const UploadWithTheme = wrappedWithTheme(
+			<UploadComponent testId={`${testId}-clear`} onClear={onTemplateClear} />,
+		);
+
+		render(<UploadWithTheme />);
+
+		expect(screen.getByTestId('epo-upload-clear')).toMatchSnapshot();
+		expect(screen.getByText('Drag and drop files to here to upload.')).toBeInTheDocument();
+		const btn = screen.getByTestId('delete-all');
+		fireEvent.click(btn);
 	});
 });
