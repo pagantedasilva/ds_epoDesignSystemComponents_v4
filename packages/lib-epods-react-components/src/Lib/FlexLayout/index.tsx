@@ -4,7 +4,6 @@ import { Button } from '../../Components/Button';
 import { Wrapper, FlexLayoutContainer, FlexLayoutWrapper, LayoutWrapper } from './styles';
 import { State, Action } from './types';
 import { initialLayoutState } from './initialLayoutState';
-import { OuterComponent } from './OuterComponent';
 import { FlexLayoutContext } from './utils/context/FlexLayoutContext';
 import { useFlexLayoutState } from './utils/hooks/useFlexLayoutState';
 
@@ -51,7 +50,6 @@ export const FlexLayoutProvider: React.FC<{
 	return (
 		// @ts-ignore
 		<FlexLayoutContext.Provider value={{ state, dispatch }}>
-			<h1>Shell</h1>
 			{children}
 		</FlexLayoutContext.Provider>
 	);
@@ -87,7 +85,6 @@ export const FlexLayoutRenderer: React.FC = () => {
 
 	return (
 		<Wrapper>
-			<OuterComponent />
 			<FlexLayoutContainer>
 				<FlexLayoutWrapper>
 					<LayoutWrapper>

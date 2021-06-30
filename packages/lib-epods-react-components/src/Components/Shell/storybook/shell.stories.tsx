@@ -3,9 +3,11 @@ import { Shell } from '..';
 import { Button } from '../../Button';
 import { Header } from '../../Header';
 import { DocDrawer as Drawer } from '../../Drawer/storybook/DrawerDoc';
+import { OuterComponent } from '../../../Lib/FlexLayout/OuterComponent';
 import { Sidebar, SidebarItem, SidebarGroup } from '../../Sidebar';
 import { Input } from '../../Input';
 import { useStyletron } from '../../../Themes';
+import logo from './assets/logo.gif';
 
 export default {
 	title: 'Experimental/Shell',
@@ -52,7 +54,7 @@ export function ShellV2() {
 			header={({ isKeyboardShortcutsDrawerOpened, toggleKeyboardShortcutDrawer }) => (
 				<Header
 					className="flex-shrink-0"
-					leftSide={<b className="pl-s">This is a title</b>}
+					leftSide={<img src={logo} alt="EPO logo" className="h-100" />}
 					rightSide={
 						<div className="d-flex align-items-center h-100">
 							<Input
@@ -68,7 +70,7 @@ export function ShellV2() {
 								theme="toggle"
 								size="large"
 								iconBefore="keyboard"
-								className="h-100 px-l border-0"
+								className="h-100 px-l border-0 rounded-0"
 								isSelected={activeDrawer === UtilityPanels.KeyboardShortcuts}
 								onClick={() => {
 									setActiveDrawer(UtilityPanels.KeyboardShortcuts);
@@ -79,7 +81,7 @@ export function ShellV2() {
 								theme="toggle"
 								size="large"
 								iconBefore="help_outline"
-								className="h-100 px-l border-0 rounded"
+								className="h-100 px-l border-0 rounded-0"
 								isSelected={activeDrawer === UtilityPanels.Help}
 								onClick={() => setActiveDrawer(UtilityPanels.Help)}
 							/>
@@ -87,11 +89,11 @@ export function ShellV2() {
 								theme="toggle"
 								size="large"
 								iconBefore="settings"
-								className="h-100 px-l border-0 rounded"
+								className="h-100 px-l border-0 rounded-0"
 								isSelected={activeDrawer === UtilityPanels.Settings}
 								onClick={() => setActiveDrawer(UtilityPanels.Settings)}
 							/>
-							<Button theme="toggle" className="h-100 border-0 rounded">
+							<Button theme="toggle" className="h-100 border-0 rounded-0">
 								<span
 									className={css({
 										padding: '0.7rem',
@@ -120,7 +122,7 @@ export function ShellV2() {
 						<h1>Todo: keyboard shortcuts panel go here</h1>
 					) : null}
 					{activeDrawer === UtilityPanels.Help ? <h1>Help Panel goes here</h1> : null}
-					{activeDrawer === UtilityPanels.Settings ? <h1>Settings Panels Go here</h1> : null}
+					{activeDrawer === UtilityPanels.Settings ? (<><h1>Settings Panels Go here</h1><OuterComponent /></>) : null}
 				</Drawer>
 			}
 		>

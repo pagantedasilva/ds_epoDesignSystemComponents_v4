@@ -2,6 +2,7 @@ import React from 'react';
 import { nanoid } from 'nanoid';
 import { Button } from '../../Components/Button';
 import { DocInput as Input } from '../../Components/Input/storybook/InputDoc';
+import { LayoutContainer } from './styles';
 import useFlexLayout from './utils/hooks/useFlexLayout';
 
 export const OuterComponent: React.FC = () => {
@@ -9,12 +10,12 @@ export const OuterComponent: React.FC = () => {
 	const { addTab, deleteTab, } = useFlexLayout();
 
 	return (
-		<div style={{height: '200px'}}>
-			<Input placeholder="Enter an id tab" aria-label="Real label" value={value} onChange={event => setValue(event.currentTarget.value)} />
+		<LayoutContainer>
+			<Input placeholder="Enter an id tab" aria-label="Real label" value={value} onChange={event => setValue(event.currentTarget.value)} className="mb-m" />
 			<Button
 				theme="primary"
 				iconBefore="create"
-				className="h-40 px-m border-0 rounded"
+				className="h-40 px-m mr-m border-0 rounded"
 				onClick={() => {
 					const id = nanoid();
 					addTab({ component: 'detailView', name: `${id}`, id, props: { name: `${id}` }});
@@ -33,6 +34,6 @@ export const OuterComponent: React.FC = () => {
 			>
 				Delete tab
 			</Button>
-		</div>
+		</LayoutContainer>
 	);
 };
