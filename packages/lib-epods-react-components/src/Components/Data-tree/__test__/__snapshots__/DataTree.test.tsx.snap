@@ -2,8 +2,8 @@
 
 exports[`DataTree component filters the data 1`] = `
 <div
-  class="epo-table"
-  data-epo="epo-table"
+  class="epo-data-tree"
+  data-epo="epo-data-tree"
   data-testid="epo-data-tree-filter"
 >
   <div
@@ -516,8 +516,8 @@ exports[`DataTree component filters the data 1`] = `
 
 exports[`DataTree component is rendered 1`] = `
 <div
-  class="epo-table"
-  data-epo="epo-table"
+  class="epo-data-tree"
+  data-epo="epo-data-tree"
   data-testid="epo-data-tree"
 >
   <div

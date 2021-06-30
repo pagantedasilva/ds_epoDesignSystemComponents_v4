@@ -61,7 +61,7 @@ const DataTreeComponent = (props: any) => {
 		<DataTree
 			value={data}
 			testId={props.testId}
-			data-epo="epo-table"
+			data-epo="epo-data-tree"
 			header={header}
 			emptyMessage="No records found."
 			selectionMode="checkbox"

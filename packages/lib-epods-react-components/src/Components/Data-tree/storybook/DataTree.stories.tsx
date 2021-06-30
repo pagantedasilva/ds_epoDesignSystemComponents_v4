@@ -91,7 +91,7 @@ export const Base = () => {
 	return (
 		<DataTree
 			value={data}
-			data-epo="epo-table"
+			data-epo="epo-data-tree"
 			selectionKeys={selectedNodeKeys1}
 			globalFilter={globalFilter1}
 			header={header1}
