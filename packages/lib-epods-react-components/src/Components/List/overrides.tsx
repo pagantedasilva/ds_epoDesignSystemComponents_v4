@@ -1,101 +1,102 @@
-import React from "react";
-import { ListItemStyle } from "./styles";
-import { useStyletron } from "../../Themes";
-import { DocCheckbox as Checkbox } from "../Checkbox/storybook/CheckboxDoc";
-import { StatefulMenu } from "baseui/menu";
-import { IDummyProps, TItem } from "./types";
-import { MIcon } from "../Icon";
+import React from 'react';
+import { ListItemStyle } from './styles';
+import { useStyletron } from '../../Themes';
+import { DocCheckbox as Checkbox } from '../Checkbox/storybook/CheckboxDoc';
+import { StatefulMenu } from 'baseui/menu';
+import { IDummyProps, TItem } from './types';
+import { MIcon } from '../Icon';
 
-const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0
+const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
 export const RenderBasicItemsList = (item: TItem) => {
-  const [css] = useStyletron();
+	const [css] = useStyletron();
 
-  return <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-    <div style={{ display: 'flex', alignItems: 'center' }}>
-      <MIcon
-        icon={item.icon}
-        size="var(--epods--icon-size-small)"
-        color="var(--epods--color-grey-900)"
-        title={item.icon}
-        className={css({ paddingRight: 'var(--epods--space-inset-s)' })} />
-      {item.label}
-    </div>
-    {hasSubItems(item) && <MIcon
-      icon="chevron_right"
-      size="var(--epods--icon-size-small)"
-      title="chevron_right" />}
-  </div>
-}
+	return (
+		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+			<div style={{ display: 'flex', alignItems: 'center' }}>
+				<MIcon
+					icon={item.icon}
+					size="var(--epods--icon-size-small)"
+					color="var(--epods--color-grey-900)"
+					title={item.icon}
+					className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
+				/>
+				{item.label}
+			</div>
+			{hasSubItems(item) && (
+				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+			)}
+		</div>
+	);
+};
 
 export const RenderCheckboxItemsList = (item: TItem) => {
-  return <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-    <Checkbox
-      aria-label="List Checkbox label"
-      name="test-name"
-      checked={item.checked}
-    >
-      {item.label}
-    </Checkbox>
-  </div>
-}
+	return (
+		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+			<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked}>
+				{item.label}
+			</Checkbox>
+		</div>
+	);
+};
 
-const RenderChildComponents = ({items: itemsParameter}:{items: any}) =>
-  <StatefulMenu
-    size="compact"
-    items={itemsParameter}
-    overrides={{
-      List: {
-        style: {
-          width: '300px'
-        }
-      },
-      Option: {
-        props: {
-          getItemLabel: (item: any) => {
-            return <RenderBasicItemsList {...item} />;
-          },
-          getChildMenu: (item: any) => {
-            return item.subList ? <RenderChildComponents items={item.subList} /> : null;
-          },
-          overrides: {
-            ListItem: {
-              style: ListItemStyle
-            },
-          }
-        }
-      }
-    }}
-  />
+const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
+	<StatefulMenu
+		size="compact"
+		items={itemsParameter}
+		overrides={{
+			List: {
+				style: {
+					width: '300px',
+				},
+			},
+			Option: {
+				props: {
+					getItemLabel: (item: any) => {
+						return <RenderBasicItemsList {...item} />;
+					},
+					getChildMenu: (item: any) => {
+						return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+					},
+					overrides: {
+						ListItem: {
+							style: ListItemStyle,
+						},
+					},
+				},
+			},
+		}}
+	/>
+);
 
 export const overrides = (props: IDummyProps) => {
-  const {
-    styleListContainer = {},
-  } = props;
+	const { styleListContainer = {} } = props;
 
-  return {
-    List: {
-      style: {
-      ...styleListContainer
-      }
-    },
-    Option: {
-      props: {
-        getItemLabel: (item: any) => {
-          return props.multiselect ?
-            <RenderCheckboxItemsList {...item} /> :
-            <RenderBasicItemsList {...item} />;
-        },
-        getChildMenu: (item: any) => {
-          return item.subList ? <RenderChildComponents items={item.subList} /> : null;
-        },
-        'data-epo': 'epo-list',
-        overrides: {
-          ListItem: {
-            style: ListItemStyle
-          },
-        }
-      },
-    }
-  }
+	return {
+		List: {
+			style: {
+				...styleListContainer,
+			},
+		},
+		Option: {
+			props: {
+				getItemLabel: (item: any) => {
+					return props.multiselect ? (
+						<RenderCheckboxItemsList {...item} />
+					) : (
+						<RenderBasicItemsList {...item} />
+					);
+				},
+				getChildMenu: (item: any) => {
+					return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+				},
+				'data-epo': 'epo-list',
+				overrides: {
+					ListItem: {
+						style: ListItemStyle,
+					},
+				},
+			},
+		},
+	};
 };

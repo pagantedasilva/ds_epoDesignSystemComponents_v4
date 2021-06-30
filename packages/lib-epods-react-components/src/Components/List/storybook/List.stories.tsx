@@ -1,9 +1,9 @@
 import * as React from 'react';
 
-import { StatefulMenu } from "baseui/menu";
+import { StatefulMenu } from 'baseui/menu';
 import { List } from '../';
-import { TItem } from "../types";
-import { MIcon } from "../../Icon";
+import { TItem } from '../types';
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Information/List',
@@ -25,11 +25,7 @@ export const ListBase = () => {
 	return (
 		<>
 			<List
-				items={[{ label: 'Item One' },
-					{ label: 'Item Two' },
-					{ label: 'Item Three' },
-					{ label: 'Item Four' },
-				]}
+				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
 			/>
 		</>
 	);
@@ -37,17 +33,18 @@ export const ListBase = () => {
 
 export const ListWithIcons = () => {
 	return (
-			<List
-				styleListContainer={{
-					width: '300px'
-				}}
-				onItemSelect={(item: any) => console.log('selected item', item)}
-				items={[{ label: 'Item One', icon: "create" },
-					{ label: 'Item Two', icon: 'search' },
-					{ label: 'Item Three' },
-					{ label: 'Item Four' },
-				]}
-			/>
+		<List
+			styleListContainer={{
+				width: '300px',
+			}}
+			onItemSelect={(item: any) => console.log('selected item', item)}
+			items={[
+				{ label: 'Item One', icon: 'create' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three' },
+				{ label: 'Item Four' },
+			]}
+		/>
 	);
 };
 
@@ -62,70 +59,74 @@ export const ListWithCheckboxes = () => {
 	const [items, setItems] = React.useState<TItem>(initialState);
 
 	return (
-			<List
-				styleListContainer={{
-					width: '300px'
-				}}
-				onItemSelect={(data: any) => {
-					const { item } = data;
+		<List
+			styleListContainer={{
+				width: '300px',
+			}}
+			onItemSelect={(data: any) => {
+				const { item } = data;
 
-					const newArrayState = items.map((localItem) => {
-						if (localItem.id !== item.id) {
-							return localItem;
-						}
+				const newArrayState = items.map(localItem => {
+					if (localItem.id !== item.id) {
+						return localItem;
+					}
 
-						return {
-							...localItem,
-							checked: !item.checked
-						}
-					});
+					return {
+						...localItem,
+						checked: !item.checked,
+					};
+				});
 
-					setItems(newArrayState);
-				}}
-				items={items}
-				multiselect
-			/>
+				setItems(newArrayState);
+			}}
+			items={items}
+			multiselect
+		/>
 	);
 };
 
 const getItemLabel = (item: TItem) => {
-	const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0
+	const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
-	return <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-		<div style={{ display: 'flex', alignItems: 'center' }}>
-			{item.label}
+	return (
+		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+			<div style={{ display: 'flex', alignItems: 'center' }}>{item.label}</div>
+			{hasSubItems(item) && (
+				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+			)}
 		</div>
-		{hasSubItems(item) && <MIcon
-			icon="chevron_right"
-			size="var(--epods--icon-size-small)"
-			title="chevron_right" />}
-	</div>
-}
+	);
+};
 
 const parentListStyle = {
 	style: {
-		width: '300px'
-	}
-}
+		width: '300px',
+	},
+};
 
-const listItemStyle = ({$isHighlighted }:{ $isHighlighted: boolean }) => {
+const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 	const listItemColor = 'var(--epods--color-grey-950)';
 	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)';
+	const listItemTransparentBorder = '1px solid transparent';
 
 	return {
 		color: listItemColor,
 		marginLeft: '4px',
 		marginRight: '4px',
+		paddingTop: 'var(--epods--space-inset-xs)',
+		paddingBottom: 'var(--epods--space-inset-xs)',
+		lineHeight: 'var(--epods--line-height-p)',
 		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
 		borderRadius: '4px',
+		border: listItemTransparentBorder,
 		':hover': {
-			borderWidth: listItemHoverBorder,
+			border: listItemHoverBorder,
 			backgroundColor: 'transparent',
 		},
-	}
-}
+	};
+};
 
-const RenderChildComponents = ({ items: itemsParameter }:{ items: any }) =>
+const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
 	<StatefulMenu
 		size="compact"
 		items={itemsParameter}
@@ -139,13 +140,14 @@ const RenderChildComponents = ({ items: itemsParameter }:{ items: any }) =>
 					},
 					overrides: {
 						ListItem: {
-							style: listItemStyle
+							style: listItemStyle,
 						},
 					},
-				}
-			}
+				},
+			},
 		}}
 	/>
+);
 
 const overridesSample = {
 	Option: {
@@ -156,30 +158,30 @@ const overridesSample = {
 			},
 			overrides: {
 				ListItem: {
-					style: listItemStyle
+					style: listItemStyle,
 				},
 			},
-		}
-	}
-}
+		},
+	},
+};
 
 export const NestedLists = () => {
 	const THIRD_CHILD = [
 		{ label: 'You have to update the style' },
 		{ label: '..and then the overrides props' },
-		{ label: 'with a custom component' }
+		{ label: 'with a custom component' },
 	];
 
 	const SECOND_CHILD = [
 		{ label: 'You have to update the style' },
 		{ label: '..and then the overrides props', subList: THIRD_CHILD },
-		{ label: 'with a custom component' }
+		{ label: 'with a custom component' },
 	];
 
 	const FIRST_CHILD = [
 		{ label: 'You have to update the style', subList: SECOND_CHILD },
 		{ label: '..and then the overrides props' },
-		{ label: 'with a custom component' }
+		{ label: 'with a custom component' },
 	];
 
 	const items = [
@@ -190,15 +192,15 @@ export const NestedLists = () => {
 	];
 
 	return (
-			<List
-				onItemSelect={({ item }: {item: any}) => {
-					console.log(`${item.label} selected`);
-				}}
-				items={items}
-				styleListContainer={{
-					width: '300px'
-				}}
-				overrides={overridesSample}
-			/>
+		<List
+			onItemSelect={({ item }: { item: any }) => {
+				console.log(`${item.label} selected`);
+			}}
+			items={items}
+			styleListContainer={{
+				width: '300px',
+			}}
+			overrides={overridesSample}
+		/>
 	);
 };

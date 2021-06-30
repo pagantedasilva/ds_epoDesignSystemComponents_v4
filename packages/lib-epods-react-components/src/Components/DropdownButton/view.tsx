@@ -1,13 +1,13 @@
 import React from 'react';
 import { StatefulMenu, NestedMenus } from 'baseui/menu';
 import { StatefulPopover, PLACEMENT } from 'baseui/popover';
-import { mergeOverrides } from "baseui";
-import { IDummyProps } from "./types";
+import { mergeOverrides } from 'baseui';
+import { IDummyProps } from './types';
 import { MIcon } from '../Icon';
 import { Button } from '../Button';
 
 import { overrides } from './overrides';
-import { COLOR_OPTIONS } from "./styles";
+import { COLOR_OPTIONS } from './styles';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -15,8 +15,8 @@ export const View = (props: IDummyProps) => {
 		onItemSelect,
 		styleListContainer = {},
 		overrides: clientOverrides,
-		icon = "create",
-		theme = "primary",
+		icon = 'create',
+		theme = 'primary',
 		disabled = false,
 		multiselect,
 		children,
@@ -30,11 +30,11 @@ export const View = (props: IDummyProps) => {
 			<StatefulPopover
 				focusLock
 				placement={PLACEMENT.bottomLeft}
-				content={({close}) => (
+				content={({ close }) => (
 					<NestedMenus>
 						<StatefulMenu
 							items={items}
-							onItemSelect={(item) => {
+							onItemSelect={item => {
 								if (!multiselect) {
 									close();
 								}
@@ -44,25 +44,21 @@ export const View = (props: IDummyProps) => {
 							}}
 							// @ts-ignore
 							overrides={mergeOverrides(overrides(props), clientOverrides)}
-							{...rest} />
+							{...rest}
+						/>
 					</NestedMenus>
 				)}
 			>
 				<Button
 					theme={theme}
 					disabled={disabled}
-					size="large"
 					className="mb-s"
-					startEnhancer={() =>
+					startEnhancer={() => (
 						<>
-							<MIcon icon={icon}
-										 size="var(--epods--icon-size-small)"
-										 color={color} />
-							<MIcon icon="keyboard_arrow_down"
-										 size="var(--epods--icon-size-small)"
-										 color={color}/>
+							<MIcon icon={icon} size="var(--epods--icon-size-small)" color={color} />
+							<MIcon icon="keyboard_arrow_down" size="var(--epods--icon-size-small)" color={color} />
 						</>
-					}
+					)}
 				>
 					{props.children}
 				</Button>
