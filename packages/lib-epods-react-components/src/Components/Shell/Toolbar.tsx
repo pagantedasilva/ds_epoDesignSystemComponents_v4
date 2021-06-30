@@ -34,12 +34,12 @@ export default function Toolbar({ model }: ToolbarProps) {
 	}
 
 	return (
-		<div>
+		<>
 			<span style={{ color: 'var(--epods--color-black)' }}>Toolbar:</span>
-			<ButtonGroup>
+			<ButtonGroup theme="toggle">
 				<Button onClick={addTabTwo}>Add tab Two</Button>
 				<Button onClick={removeTabTwo}>Remove tab Two</Button>
 			</ButtonGroup>
-		</div>
+		</>
 	);
 }
