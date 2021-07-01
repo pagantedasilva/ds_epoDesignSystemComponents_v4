@@ -1492,3 +1492,11 @@
 .invisible {
 	visibility: hidden !important;
 }
+
+
+
+.scrollable-y {
+	overflow-y: auto !important;
+	// smooth scrolling on ios
+	-webkit-overflow-scrolling: touch !important;
+}
