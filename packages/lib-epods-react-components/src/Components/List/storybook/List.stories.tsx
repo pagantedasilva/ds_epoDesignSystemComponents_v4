@@ -1,13 +1,12 @@
-import { Search } from 'baseui/icon';
-import { ListItemLabel, MenuAdapter } from 'baseui/list';
-import { NestedMenus } from 'baseui/menu';
-import React from 'react';
+import * as React from 'react';
+
+import { StatefulMenu } from 'baseui/menu';
 import { List } from '../';
-import { Button } from '../../Button';
+import { TItem } from '../types';
 import { MIcon } from '../../Icon';
 
 export default {
-	title: 'Experimental/List',
+	title: 'Information/List',
 	component: List,
 	argTypes: {},
 	parameters: {
@@ -25,237 +24,183 @@ export default {
 export const ListBase = () => {
 	return (
 		<>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 			<List
-				items={[
-					{ label: 'Item One', disabled: true },
-					{ label: 'Item Two' },
-					{ label: 'Item Three' },
-					{ label: 'Item Four' },
-				]}
+				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
 			/>
 		</>
 	);
 };
 
-const ITEMS = {
-	__ungrouped: [{ id: 'Black', color: '#000000' }],
-	Blueish: [
-		{ id: 'AliceBlue', color: '#F0F8FF' },
-		{ id: 'Aqua', color: '#00FFFF' },
-		{ id: 'Aquamarine', color: '#7FFFD4' },
-	],
-	Whiteish: [
-		{ id: 'AntiqueWhite', color: '#FAEBD7' },
-		{ id: 'Azure', color: '#F0FFFF' },
-		{ id: 'Beige', color: '#F5F5DC' },
-	],
-};
-
-export const ListGrouped = () => {
+export const ListWithIcons = () => {
 	return (
-		<>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
-			<List
-				items={ITEMS}
-				onItemSelect={({ item }: any) => console.log(item)}
-				overrides={{
-					List: {
-						style: {
-							width: '20rem',
-						},
-					},
-					Option: {
-						props: {
-							getItemLabel: (item: any) => item.id,
-						},
-					},
-				}}
-			/>
-		</>
+		<List
+			styleListContainer={{
+				width: '300px',
+			}}
+			onItemSelect={(item: any) => console.log('selected item', item)}
+			items={[
+				{ label: 'Item One', icon: 'create' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three' },
+				{ label: 'Item Four' },
+			]}
+		/>
 	);
 };
 
-const SSR = 'Rendered ->';
-const SERVER = 'Server ->';
-const FILE = [{ label: SERVER }, { label: 'Side' }, { label: 'Up' }, { label: SSR }];
-const SERVER_SUB_MENU = [
-	{ label: 'DKR130' },
-	{ label: 'GKE135' },
-	{ label: 'FPF009' },
-	{ label: 'GKP399' },
-	{ label: 'GPO123' },
-	{ label: 'KKC453' },
-	{ label: 'ZPS118' },
-];
-const SSR_SUB_MENU = [
-	{ label: 'Rendered' },
-	{ label: 'SSR' },
-	{ label: '(check source!)' },
-	{ label: 'And' },
-	{ label: 'When' },
-	{ label: 'Closed' },
-];
+export const ListWithCheckboxes = () => {
+	const initialState = [
+		{ id: 1, label: 'Item One', checked: true },
+		{ id: 2, label: 'Item Two', checked: true },
+		{ id: 3, label: 'Item Three', checked: false },
+		{ id: 4, label: 'Item Four', checked: true },
+	];
 
-export const ListNested = () => {
+	const [items, setItems] = React.useState<TItem>(initialState);
+
 	return (
-		<>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
-			<NestedMenus>
-				<List
-					items={FILE}
-					renderAll
-					overrides={{
-						List: { style: { width: '35rem', overflow: 'auto' } },
-						Option: {
-							props: {
-								getChildMenu: (item: { label: string }) => {
-									if (item.label === SSR) {
-										return (
-											<List
-												items={SSR_SUB_MENU}
-												overrides={{
-													List: { style: { width: '20rem' } },
-													//Option: { props: { size: 'compact' } },
-												}}
-											/>
-										);
-									}
-									if (item.label === SERVER) {
-										return (
-											<List
-												items={SERVER_SUB_MENU}
-												overrides={{
-													List: { style: { width: '20rem' } },
-													//Option: { props: { size: 'compact' } },
-												}}
-											/>
-										);
-									}
-									return undefined;
-								},
-							},
-						},
-					}}
-				/>
-			</NestedMenus>
-		</>
+		<List
+			styleListContainer={{
+				width: '300px',
+			}}
+			onItemSelect={(data: any) => {
+				const { item } = data;
+
+				const newArrayState = items.map(localItem => {
+					if (localItem.id !== item.id) {
+						return localItem;
+					}
+
+					return {
+						...localItem,
+						checked: !item.checked,
+					};
+				});
+
+				setItems(newArrayState);
+			}}
+			items={items}
+			multiselect
+		/>
 	);
 };
 
-const ITEMS2 = Array.from({ length: 10 }, () => ({
-	title: 'Jane Smith',
-	subtitle: 'Senior Engineering Manager',
-	icon: <MIcon icon="search"></MIcon>,
-	name: 'search',
-	label: 'Dosier search',
-	tooltip: 'Dosier search',
-	url: 'javascript:void(0)',
-	action: () => alert('Dosier Search'),
-}));
+const getItemLabel = (item: TItem) => {
+	const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
-export const ListCustomSidebar = () => {
 	return (
-		<>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
-			<List
-				items={ITEMS2}
-				onItemSelect={() => console.log('select')}
-				overrides={{
-					List: {
-						style: {
-							height: '30rem',
-							width: '45rem',
-						},
-					},
-					Option: {
-						props: {
-							overrides: {
-								ListItem: {
-									component: React.forwardRef((props: any, ref) => (
-										<MenuAdapter
-											{...props}
-											ref={ref}
-											artwork={() => props.item.icon}
-											artworkSize={'SMALL'}
-										>
-											<ListItemLabel>{props.item.title}</ListItemLabel>
-										</MenuAdapter>
-									)),
-								},
-							},
-						},
-					},
-				}}
-			/>
-		</>
+		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+			<div style={{ display: 'flex', alignItems: 'center' }}>{item.label}</div>
+			{hasSubItems(item) && (
+				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+			)}
+		</div>
 	);
 };
 
-const ITEMS3 = Array.from({ length: 10 }, () => ({
-	title: 'toMigrate/Jane Smith',
-	subtitle: 'toMigrate/Senior Engineering Manager',
-	icon: Search,
-}));
+const parentListStyle = {
+	style: {
+		width: '300px',
+	},
+};
 
-export const ListCustomBase = () => {
+const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
+	const listItemColor = 'var(--epods--color-grey-950)';
+	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)';
+	const listItemTransparentBorder = '1px solid transparent';
+
+	return {
+		color: listItemColor,
+		marginLeft: '4px',
+		marginRight: '4px',
+		paddingTop: 'var(--epods--space-inset-xs)',
+		paddingBottom: 'var(--epods--space-inset-xs)',
+		lineHeight: 'var(--epods--line-height-p)',
+		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
+		borderRadius: '4px',
+		border: listItemTransparentBorder,
+		':hover': {
+			border: listItemHoverBorder,
+			backgroundColor: 'transparent',
+		},
+	};
+};
+
+const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
+	<StatefulMenu
+		size="compact"
+		items={itemsParameter}
+		overrides={{
+			List: parentListStyle,
+			Option: {
+				props: {
+					getItemLabel,
+					getChildMenu: (item: any) => {
+						return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+					},
+					overrides: {
+						ListItem: {
+							style: listItemStyle,
+						},
+					},
+				},
+			},
+		}}
+	/>
+);
+
+const overridesSample = {
+	Option: {
+		props: {
+			getItemLabel,
+			getChildMenu: (item: any) => {
+				return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+			},
+			overrides: {
+				ListItem: {
+					style: listItemStyle,
+				},
+			},
+		},
+	},
+};
+
+export const NestedLists = () => {
+	const THIRD_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const SECOND_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props', subList: THIRD_CHILD },
+		{ label: 'with a custom component' },
+	];
+
+	const FIRST_CHILD = [
+		{ label: 'You have to update the style', subList: SECOND_CHILD },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const items = [
+		{ label: 'Nested item One', subList: FIRST_CHILD },
+		{ label: 'Nested item Two', subList: SECOND_CHILD },
+		{ label: 'Nested item Three', subList: THIRD_CHILD },
+		{ label: 'Nested item Four' },
+	];
+
 	return (
-		<>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
-			<List
-				items={ITEMS3}
-				onItemSelect={() => console.log('select')}
-				overrides={{
-					List: {
-						style: {
-							height: '30rem',
-							width: '45rem',
-						},
-					},
-					Option: {
-						props: {
-							overrides: {
-								ListItem: {
-									component: React.forwardRef((props: any, ref) => (
-										<MenuAdapter
-											{...props}
-											ref={ref}
-											artwork={() => <MIcon icon="check" />}
-											artworkSize={'SMALL'}
-											endEnhancer={() => (
-												<React.Fragment>
-													<Button iconBefore="check" theme="secondary"></Button>
-													<Button iconBefore="search" theme="secondary"></Button>
-												</React.Fragment>
-											)}
-										>
-											<ListItemLabel description={props.item.subtitle}>
-												{props.item.title}
-											</ListItemLabel>
-
-											{/* <EpoItem
-											// transparent
-											artwork={props.item.icon}
-											artworkSize={ARTWORK_SIZES.LARGE}
-											endEnhancer={() => (
-												<React.Fragment>
-													<Button iconBefore="check" theme="secondary"></Button>
-													<Button iconBefore="search" theme="secondary"></Button>
-												</React.Fragment>
-											)}
-										>
-											Label
-											<br />
-											<small>description</small>
-										</EpoItem>  */}
-										</MenuAdapter>
-									)),
-								},
-							},
-						},
-					},
-				}}
-			/>
-		</>
+		<List
+			onItemSelect={({ item }: { item: any }) => {
+				console.log(`${item.label} selected`);
+			}}
+			items={items}
+			styleListContainer={{
+				width: '300px',
+			}}
+			overrides={overridesSample}
+		/>
 	);
 };

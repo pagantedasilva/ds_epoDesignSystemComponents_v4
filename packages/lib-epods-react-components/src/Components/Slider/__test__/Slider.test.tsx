@@ -1,9 +1,23 @@
 import React from 'react';
-import { render, fireEvent, screen, getByRole, getAllByRole } from '@testing-library/react';
+import { render, fireEvent, getByRole, getByLabelText, getByText } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Slider } from '..';
 import { DefaultDisabled, SliderRange } from '../storybook/Slider.stories';
+
+const DefaultSliderChange = (props: any) => {
+	const [value, setValue] = React.useState([15]);
+	return (
+		<Slider
+			value={value}
+			onChange={({ value }) => value && setValue(value)}
+			onFinalChange={({ value }) => console.log(value)}
+			data-testid={props['data-testid']}
+		>
+			Slider label
+		</Slider>
+	);
+};
 
 describe('Slider component', () => {
 	test('is rendered', () => {
@@ -11,9 +25,9 @@ describe('Slider component', () => {
 		const { getByTestId } = render(<SliderWithTheme />);
 		const slider = getByTestId('epo-slider');
 
-		expect(screen.getByText('15')).toBeInTheDocument();
-		expect(screen.getByText('0')).toBeInTheDocument();
-		expect(screen.getByText('100')).toBeInTheDocument();
+		expect(getByText(slider, '15')).toBeInTheDocument();
+		expect(getByText(slider, '0')).toBeInTheDocument();
+		expect(getByText(slider, '100')).toBeInTheDocument();
 		expect(getByRole(slider, 'slider')).toHaveAttribute('value', '15');
 		expect(getByRole(slider, 'slider')).toHaveAttribute('aria-valuemin', '0');
 		expect(getByRole(slider, 'slider')).toHaveAttribute('aria-valuemax', '100');
@@ -29,39 +43,29 @@ describe('Slider component', () => {
 
 	test('is rendered with range', () => {
 		const SliderRangeWithTheme = wrappedWithTheme(<SliderRange data-testid="epo-slider-range" />);
-		render(<SliderRangeWithTheme />);
+		const { getByTestId } = render(<SliderRangeWithTheme />);
+		const sliderRange = getByTestId('epo-slider-range');
 
-		expect(screen.getByText('15')).toBeInTheDocument();
-		expect(screen.getByText('35')).toBeInTheDocument();
-		expect(screen.getByText('0')).toBeInTheDocument();
-		expect(screen.getByText('100')).toBeInTheDocument();
+		expect(getByText(sliderRange, '15')).toBeInTheDocument();
+		expect(getByText(sliderRange, '35')).toBeInTheDocument();
+		expect(getByText(sliderRange, '0')).toBeInTheDocument();
+		expect(getByText(sliderRange, '100')).toBeInTheDocument();
 	});
 
-	xtest('is rendered and cursor moved', async () => {
+	xtest('is rendered and cursor moved', () => {
 		// TODO
-		const cursorMove = jest.fn();
-		const SliderWithTheme = wrappedWithTheme(
-			<Slider
-				value={[15]}
-				onChange={({ value }) => value && cursorMove(value)}
-				onFinalChange={({ value }) => console.log(value)}
-				data-testid="epo-slider-range"
-			/>,
-		);
+		const SliderWithTheme = wrappedWithTheme(<DefaultSliderChange data-testid="epo-slider-range" />);
 		const { getByTestId } = render(<SliderWithTheme />);
 		const slider = getByTestId('epo-slider-range');
 
 		expect(getByRole(slider, 'slider')).toHaveAttribute('value', '15');
 
-		await fireEvent.mouseDown(getByTestId('epo-slider-range'), { target: { value: [15] } });
-		await fireEvent.mouseMove(getByTestId('epo-slider-range'), { target: { value: [50] } });
-		await fireEvent.click(screen.getByText('100'));
-		await fireEvent.mouseDown(screen.getByText('15'));
-		await fireEvent.mouseMove(screen.getByText('100'));
-		await fireEvent.change(slider, { target: { value: 50 } });
+		fireEvent.keyDown(getByRole(slider, 'slider'), [50]);
+		// fireEvent.keyUp(getByRole(slider, 'slider'), [50]);
+		// await fireEvent.mouseDown(getByRole(slider, 'slider'), { target: { value: [15] } });
+		// await fireEvent.mouseMove(getByRole(slider, 'slider'), { target: { value: [50] } });
+		// await fireEvent.change(getByRole(slider, 'slider', { target: { value: 50 } });
 
-		expect(slider).toHaveAttribute('value', '50');
 		expect(getByRole(slider, 'slider')).toHaveAttribute('value', '50');
-		expect(cursorMove).toBeCalled();
 	});
 });
