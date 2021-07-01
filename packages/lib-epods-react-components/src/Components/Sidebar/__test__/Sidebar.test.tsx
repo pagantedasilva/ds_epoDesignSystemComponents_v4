@@ -1,10 +1,9 @@
 /* eslint-disable no-script-url */
 import React from 'react';
-import { render, fireEvent, screen } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 
-import { Sidebar, SidebarItem, SidebarGroup, SidebarGroupProps } from "../";
+import { Sidebar, SidebarItem, SidebarGroup } from "../";
 import { wrappedWithTheme } from "../../../Utilities/test/test-utils";
-import { Button } from "../../Button";
 
 describe('Sidebar component', () => {
   test('is rendered', () => {
@@ -47,6 +46,4 @@ describe('Sidebar component', () => {
     expect(screen.getByText('This is a long menu item')).toBeInTheDocument();
     expect(screen.getByText('This is a very very long menu item, This is a very very long menu item')).toBeInTheDocument();
   });
-
-
 })
