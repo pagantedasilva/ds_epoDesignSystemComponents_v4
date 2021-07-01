@@ -2,7 +2,8 @@
 [data-epo='epo-checkbox'],
 [data-epo='epo-radio'],
 [data-epo='epo-toggle'],
-[data-epo='epo-table'],
+[data-epo='epo-data-tree'],
+[data-epo='epo-data-table'],
 .p-datatable,
 .p-treetable {
 	--epods--checkbox-tickFill: var(--epods--color-bluegrey-200);
@@ -54,8 +55,8 @@
 		--epods--checkbox-label-height: 2.4rem;
 		--epods--checkbox-label-color: var(--epods--color-grey-900);
 		--epods--checkbox-label-padding: 0.7rem;
-	--epods--checkbox-caption-margin: 2.7rem;
-	--epods--checkbox-caption-extra--margin: 0.9rem;
+		--epods--checkbox-caption-margin: 2.7rem;
+		--epods--checkbox-caption-extra--margin: 0.9rem;
 		--epods--checkbox-label-horizontal-padding: 1.4rem;
 
 		--epods--checkbox-caption-size: 1.4rem;
@@ -72,8 +73,8 @@
 		--epods--checkbox-label-height: 2.4rem;
 		--epods--checkbox-label-color: var(--epods--color-grey-900);
 		--epods--checkbox-label-padding: 0.8rem;
-	--epods--checkbox-caption-margin: 2.8rem;
-	--epods--checkbox-caption-extra--margin: 1rem;
+		--epods--checkbox-caption-margin: 2.8rem;
+		--epods--checkbox-caption-extra--margin: 1rem;
 		--epods--checkbox-label-horizontal-padding: 1.6rem;
 
 		--epods--checkbox-caption-size: 1.4rem;
