@@ -12,10 +12,6 @@ const engine = new Styletron({ prefix: 'epo_' });
 
 export const Shell = (props: ISmartProps) => {
 	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<EpoShell {...props} />
-			</BaseProvider>
-		</StyletronProvider>
+		<EpoShell {...props} />
 	);
 };
