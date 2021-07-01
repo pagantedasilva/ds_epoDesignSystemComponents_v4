@@ -1,15 +1,9 @@
+import React from 'react';
+
 import { Info, Themes } from '../storybook/Badge.stories';
 import { render, screen } from '@testing-library/react';
 
-import * as React from 'react';
-
 describe('Badge component story tests', () => {
-	test('should render Info', () => {
-		render(<Info>badge</Info>);
-		expect(screen.getByText('badge')).toBeInTheDocument();
-	});
-
-
 	test('Snapshot render Info successfully', () => {
 		const badgeInfo = render(
 			<Info>
