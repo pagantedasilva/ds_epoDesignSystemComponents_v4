@@ -237,6 +237,10 @@ export interface ISharedOwnProps {
 	 * NEW PROPS: TODO
 	 */
 	itemTemplate?: ItemTemplateType;
+	/**
+	 * Unique identifier for test purposes.
+	 */
+	testId?: string;
 }
 
 export type ISharedProps = ISharedOwnProps;

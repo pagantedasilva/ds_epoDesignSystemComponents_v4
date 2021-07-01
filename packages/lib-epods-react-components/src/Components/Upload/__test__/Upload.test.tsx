@@ -1,0 +1,63 @@
+import React from 'react';
+import { render, screen, fireEvent } from '@testing-library/react';
+
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { FileUpload } from '../../Upload';
+import { Feedback } from '../../Feedback';
+
+const UploadComponent = (props: any) => {
+	const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
+
+	const onUpload = () => {
+		setIsUploadSuccessFull(true);
+	};
+	const myRef: any = React.createRef();
+
+	return (
+		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+			<FileUpload
+				ref={myRef}
+				testId={props.testId}
+				name="defaultUpload"
+				onUpload={onUpload}
+				accept="image/*"
+				url="./upload.php"
+			/>
+			<div style={{ paddingTop: '1.8rem' }}>
+				{isUploadSuccessFull && (
+					<Feedback text="" title="Success:" kind="positive">
+						<div style={{ minWidth: '58.5rem' }}>Files uploaded</div>
+					</Feedback>
+				)}
+			</div>
+			<button data-testid="delete-all" onClick={() => myRef.current.clear()}></button>
+		</div>
+	);
+};
+
+describe('Upload component', () => {
+	const testId = 'epo-upload';
+
+	test('is rendered', () => {
+		const UploadWithTheme = wrappedWithTheme(<UploadComponent testId={testId} />);
+
+		render(<UploadWithTheme />);
+		expect(screen.getByTestId('epo-upload')).toMatchSnapshot();
+		expect(screen.getByText('Drag and drop files to here to upload.')).toBeInTheDocument();
+	});
+
+	test('upload list Delete All button is pressed', () => {
+		const onTemplateClear = jest.fn();
+
+		const UploadWithTheme = wrappedWithTheme(
+			<UploadComponent testId={`${testId}-clear`} onClear={onTemplateClear} />,
+		);
+
+		render(<UploadWithTheme />);
+
+		expect(screen.getByTestId('epo-upload-clear')).toMatchSnapshot();
+		expect(screen.getByText('Drag and drop files to here to upload.')).toBeInTheDocument();
+		const btn = screen.getByTestId('delete-all');
+		fireEvent.click(btn);
+	});
+});
