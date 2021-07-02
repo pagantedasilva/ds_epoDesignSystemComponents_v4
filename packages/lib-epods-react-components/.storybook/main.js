@@ -46,6 +46,7 @@ module.exports = {
 		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
 		// TODO to be restored '../src/Components/Shell/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
