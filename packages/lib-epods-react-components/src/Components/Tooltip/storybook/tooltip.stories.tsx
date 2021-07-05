@@ -29,9 +29,9 @@ export const Default = (args: TooltipProps) => {
 	return (
 		<p>
 			<Tooltip content="Tooltips display short messages">
-				<span>
-					<Button theme="primary">Hello</Button>
-				</span>
+				<Link tabIndex={0} href="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
 			</Tooltip>
 		</p>
 	);
@@ -41,7 +41,9 @@ export const Left = (args: TooltipProps) => {
 	return (
 		<div style={{ marginLeft: '25rem' }}>
 			<Tooltip content="Tooltips display short messages." placement="left">
-				<Button theme="primary">Hello</Button>
+				<Link tabIndex={0} href="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
 			</Tooltip>
 		</div>
 	);
