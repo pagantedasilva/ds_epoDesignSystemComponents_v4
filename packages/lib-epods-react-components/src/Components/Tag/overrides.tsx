@@ -56,6 +56,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 					...tagActionStyles(props, $variant, $theme),
 				};
 			},
+			props: {
+				'data-testid': 'tag-close-button',
+			},
 		},
 		ActionIcon: {
 			component: () => <CloseIcon color={props.disabled ? theme.tag.tagIconDisabledColor : props.actionIconColor} />,

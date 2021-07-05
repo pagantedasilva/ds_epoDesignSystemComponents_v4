@@ -1,9 +1,21 @@
 import React from 'react';
-import { render, getByRole, fireEvent, screen, getByLabelText } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { render, fireEvent, getByLabelText } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Toggle } from '../';
+
+const DefaultToggle = (props: any) => {
+	const [isChecked, setChecked] = React.useState(false);
+	return (
+		<Toggle
+			checked={isChecked}
+			onChange={(e: any) => setChecked(e.target.checked)}
+			data-testid={props['data-testid']}
+		>
+			Toggle label
+		</Toggle>
+	);
+};
 
 describe('Toggle component', () => {
 	test('is rendered', () => {
@@ -22,28 +34,13 @@ describe('Toggle component', () => {
 		expect(getByTestId('epo-toggle-disabled')).toMatchSnapshot();
 	});
 
-	xtest('is rendered with on state then user clicks and check the state', () => {
-		// TODO
-		const ToggleStateWithTheme = wrappedWithTheme(
-			<Toggle data-testid="epo-toggle-state" checked={true}>
-				Toggle label
-			</Toggle>,
-		);
+	test('is rendered with default state (off) then user clicks and check the state (on)', () => {
+		const ToggleStateWithTheme = wrappedWithTheme(<DefaultToggle data-testid="epo-toggle-state" />);
 		const { getByTestId } = render(<ToggleStateWithTheme />);
 		const toggle = getByTestId('epo-toggle-state');
 
-		expect(getByRole(toggle, 'checkbox')).toHaveAttribute('checked', 'true');
-		expect(getByLabelText(toggle, 'toggle')).toHaveAttribute('aria-checked', 'true');
-		expect(toggle).toHaveAttribute('aria-checked', 'true');
-
-		fireEvent.click(getByLabelText(toggle, 'toggle'));
-		fireEvent.click(screen.getByTestId('epo-toggle-state'));
-		fireEvent.change(toggle, { checked: false });
-		fireEvent.change(toggle, { target: { checked: false } });
-		userEvent.click(screen.getByLabelText('toggle'));
-
 		expect(getByLabelText(toggle, 'toggle')).toHaveAttribute('aria-checked', 'false');
-		expect(getByRole(toggle, 'checkbox')).toHaveAttribute('checked', 'false');
-		expect(getByTestId('epo-toggle-state')).toMatchSnapshot();
+		fireEvent.click(toggle);
+		expect(getByLabelText(toggle, 'toggle')).toHaveAttribute('aria-checked', 'true');
 	});
 });

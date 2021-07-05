@@ -17,9 +17,9 @@ const EmptyTmpt = () => {
 };
 
 export const View = (props: IDummyProps) => {
-	const { rootref, ...rest } = props;
+	const { rootref, testId = 'epo-upload', ...rest } = props;
 	return (
-		<div data-epo="epo-upload" {...{ part: 'epo-upload' }} className="epo-upload">
+		<div data-testid={testId} data-epo="epo-upload" {...{ part: 'epo-upload' }} className="epo-upload">
 			<FileUpload
 				ref={rootref}
 				{...rest}

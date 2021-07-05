@@ -46,6 +46,8 @@
 		"build-css-utilities": "rollup --config config-files/css/rollup.utilities.config.js",
 		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --env=jsdom --passWithNoTests",
+		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
+		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
 		"build-storybook": "build-storybook  -c .storybook -o .out",
 		"build-storybook-docs": "build-storybook --docs",

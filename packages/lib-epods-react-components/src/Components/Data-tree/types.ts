@@ -378,6 +378,10 @@ export interface ISharedExternalProps {
 	 */
 	forwardedRef?: any;
 	children?: React.ReactNode;
+	/**
+	 * Unique identifier for test purposes.
+	 */
+	testId?: string;
 } // = DataTreeProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;

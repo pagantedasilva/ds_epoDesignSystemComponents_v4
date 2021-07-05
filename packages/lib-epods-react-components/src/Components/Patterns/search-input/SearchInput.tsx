@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Button, Dialog, Input } from 'index';
 
-import '@epo/css-framework/lib/index.min.css';
+// import '@epo/css-framework/lib/index.min.css';
 
 const SearchInput = () => {
 	const [input, setInput] = useState();

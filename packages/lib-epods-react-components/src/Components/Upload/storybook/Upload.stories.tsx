@@ -3,7 +3,7 @@ import { UploadDoc as Upload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { DocFeedback as Feedback } from '../../Feedback/storybook/FeedbackDoc';
 import { FileUpload } from '..';
-import '@epo/css-framework-fonts/lib/index.min.css';
+// import '@epo/css-framework-fonts/lib/index.min.css';
 
 export default {
 	title: 'Form/Upload',
@@ -75,7 +75,7 @@ export const CustomClear = () => {
 	const myRef: any = React.createRef();
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<div data-epo="epo-upload" {...{part:"epo-upload"}} className="epo-upload">
+			<div data-epo="epo-upload" {...{ part: 'epo-upload' }} className="epo-upload">
 				<FileUpload
 					ref={myRef}
 					name="uploadErrorMessage"

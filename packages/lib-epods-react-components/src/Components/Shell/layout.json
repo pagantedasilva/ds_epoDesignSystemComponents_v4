@@ -1,10 +1,12 @@
 {
   "global": { "tabEnableClose": true, "splitterSize": 16, "tabCloseType": 3, "tabEnableFloat": true },
+  "tabset": { "height": 40, "name": "NAME TAB"},
   "borders":[
     {
       "type": "border",
       "location":"top",
       "size": 100,
+      "barSize": 42,
       "children": [
           {
           "type": "tab",
@@ -17,6 +19,7 @@
       "type": "border",
       "location":"left",
       "size": 100,
+      "barSize": 42,
       "children": [
         {
         "type": "tab",
@@ -33,6 +36,7 @@
       {
         "type": "tabset",
         "weight": 50,
+        "tabStripHeight": 42,
         "selected": 0,
         "id": "panelOneTabset",
         "children": [
@@ -48,6 +52,8 @@
 				"type": "tabset",
 				"id": "panelTwoTabset",
         "weight": 50,
+        "tabStripHeight": 42,
+        "headerHeight": 42,
 				"selected": 6,
 				"name": "Navigation tab set",
 				"enableDrop": false,

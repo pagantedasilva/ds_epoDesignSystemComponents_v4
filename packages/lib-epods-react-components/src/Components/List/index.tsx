@@ -1,8 +1,7 @@
-/* eslint-disable @typescript-eslint/no-use-before-define */
 import React from 'react';
-import { ISmartProps } from './types';
+import { IDummyProps } from './types';
 import { View } from './view';
 
-export const List = (props: ISmartProps) => {
+export const List = (props: IDummyProps) => {
 	return <View {...props} />;
 };

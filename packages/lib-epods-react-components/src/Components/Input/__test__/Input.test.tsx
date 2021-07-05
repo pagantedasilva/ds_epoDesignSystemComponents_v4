@@ -1,7 +1,7 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 
-import { wrappedWithTheme, withStyletronProvider, withThemeProvider } from '../../../Utilities/test/test-utils';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Input } from '../';
 
 describe('Input component', () => {
@@ -18,7 +18,6 @@ describe('Input component', () => {
 				data-testid="epo-input"
 			/>,
 		);
-
 		const { getByTestId } = render(<InputWithTheme />);
 		expect(getByTestId('epo-input')).toMatchSnapshot();
 	});
@@ -37,37 +36,38 @@ describe('Input component', () => {
 				iconBefore="search"
 			/>,
 		);
-
 		const { getByText } = render(<InputWithTheme />);
 		expect(getByText('search')).toBeInTheDocument();
 	});
 
 	test('is rendered as number', () => {
 		const InputWithTheme = wrappedWithTheme(
-			<Input type="number"
-						 placeholder="Placeholder"
-						 aria-label="Real label"
-						 className="w-8-24"
-						 value="test123"
-						 data-testid="epo-input"
-						 iconBefore="search"
-						 inputMode="numeric" />,
+			<Input
+				type="number"
+				placeholder="Placeholder"
+				aria-label="Real label"
+				className="w-8-24"
+				value="test123"
+				data-testid="epo-input"
+				iconBefore="search"
+				inputMode="numeric"
+			/>,
 		);
-
 		const { getByTestId } = render(<InputWithTheme />);
 		expect(getByTestId('epo-input')).toMatchSnapshot();
 	});
 
 	test('is rendered as password', () => {
 		const InputWithTheme = wrappedWithTheme(
-			<Input className="w-8-24"
-						 value="test123"
-						 data-testid="epo-input"
-						 placeholder="Placeholder"
-						 aria-label="Real label"
-						 type="password" />,
+			<Input
+				className="w-8-24"
+				value="test123"
+				data-testid="epo-input"
+				placeholder="Placeholder"
+				aria-label="Real label"
+				type="password"
+			/>,
 		);
-
 		const { getByText } = render(<InputWithTheme />);
 		expect(getByText('Show password text')).toBeInTheDocument();
 	});

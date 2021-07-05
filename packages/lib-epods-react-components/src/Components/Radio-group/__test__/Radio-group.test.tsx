@@ -1,0 +1,102 @@
+import React from 'react';
+import { getByText, render, screen, fireEvent } from '@testing-library/react';
+
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { RadioGroup } from '../';
+import { Radio } from '../../Radio';
+
+describe('Radio-group component', () => {
+	test('is rendered', () => {
+		const RadioGroupWithTheme = wrappedWithTheme(
+			<RadioGroup
+				data-testid="epo-radio-group"
+				name="option"
+				items={[
+					{ label: 'label 001', value: '1' },
+					{ label: 'label 002', value: '2', disabled: true },
+					{
+						label: 'label 003',
+						value: '3',
+						description:
+							'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
+					},
+				]}
+			></RadioGroup>,
+		);
+		const { getByTestId } = render(<RadioGroupWithTheme />);
+		const radioGroupTestId = getByTestId('epo-radio-group');
+
+		expect(getByText(radioGroupTestId, 'label 001')).toBeInTheDocument();
+		expect(getByText(radioGroupTestId, 'label 002')).toBeInTheDocument();
+		expect(getByText(radioGroupTestId, 'label 003')).toBeInTheDocument();
+		expect(
+			getByText(
+				radioGroupTestId,
+				'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
+			),
+		).toBeInTheDocument();
+	});
+
+	test('is rendered with custom descriptions', () => {
+		const RadioGroupWithTheme = wrappedWithTheme(
+			<RadioGroup data-testid="epo-radio-group-custom" name="option">
+				<Radio value="1" description={'Medium description. Medium description.'}>
+					Medium label. Medium label.
+				</Radio>
+
+				<Radio value="2" description={'Medium description. Medium description.'}>
+					Long label. Very long label. Very very long label.
+				</Radio>
+
+				<Radio value="3" description={'Medium description. Medium description.'}>
+					<div>Radio label</div>
+				</Radio>
+			</RadioGroup>,
+		);
+		const { getByTestId } = render(<RadioGroupWithTheme />);
+		const radioGroupTestId = getByTestId('epo-radio-group-custom');
+		const nodes = screen.queryAllByText('Medium description. Medium description.');
+
+		expect(getByText(radioGroupTestId, 'Medium label. Medium label.')).toBeInTheDocument();
+		expect(getByText(radioGroupTestId, 'Long label. Very long label. Very very long label.')).toBeInTheDocument();
+		expect(getByText(radioGroupTestId, 'Radio label')).toBeInTheDocument();
+		expect(getByText(nodes[0], 'Medium description. Medium description.')).toBeInTheDocument();
+		expect(getByText(nodes[1], 'Medium description. Medium description.')).toBeInTheDocument();
+		expect(getByText(nodes[2], 'Medium description. Medium description.')).toBeInTheDocument();
+	});
+
+	test('is rendered with horizontal alignment', () => {
+		const RadioGroupWithTheme = wrappedWithTheme(
+			<RadioGroup data-testid="epo-radio-group-horizontal" name="option2" align={'horizontal'}>
+				<Radio
+					value="1"
+					description="Medium description. Medium description. "
+					className={'w-6-24 ' + { minWidth: '25rem' }}
+				>
+					Medium label. Medium label.
+				</Radio>
+				<Radio value="2" description="Short Description" className={'w-6-24 ' + { minWidth: '25rem' }}>
+					Long label. Very long label. Very very long label.
+				</Radio>
+				<Radio
+					value="3"
+					className={'w-6-24 ' + { minWidth: '25rem' }}
+					description="Large description. Large description. Large description"
+				>
+					Radio label
+				</Radio>
+				<Radio value="4" className={'w-6-24 ' + { minWidth: '25rem' }}>
+					Medium label. Medium label.
+				</Radio>
+				<Radio value="5" className={'w-6-24 ' + { minWidth: '25rem' }}>
+					Long label. Very long label. Very very long label.
+				</Radio>
+				<Radio value="6" className={'w-6-24 ' + { minWidth: '25rem' }}>
+					Radio label
+				</Radio>
+			</RadioGroup>,
+		);
+		const { getByTestId } = render(<RadioGroupWithTheme />);
+		expect(getByTestId('epo-radio-group-horizontal')).toHaveAttribute('align', 'horizontal');
+	});
+});

@@ -31,8 +31,9 @@ export const parameters = {
 		storySort: {
 			order: [
 				'Intro',
+				'CssFramework',
 				'Pages',
-				['Home', 'Login', 'Admin'],
+				['CssFramework', 'Home', 'Login', 'Admin'],
 				'Components',
 				'Basics',
 				'Form',

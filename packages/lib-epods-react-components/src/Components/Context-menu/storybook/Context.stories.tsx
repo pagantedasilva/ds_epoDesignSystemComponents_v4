@@ -17,7 +17,7 @@ export default {
 	},
 };
 
-export function info() {
+export function Info() {
 	const handleClick = (e: any, data: any) => {
 		console.log(e, data);
 	};
@@ -49,7 +49,7 @@ export function info() {
 	);
 }
 
-export function nested() {
+export function Nested() {
 	const handleClick = (e: any, data: any) => {
 		console.log(e, data);
 	};
@@ -120,7 +120,7 @@ export const NestedComponents = (args: any) => {
 						{ label: 'label 002', value: '2' },
 					]}
 					value={value}
-					onChange={e => setValue(e.target.value)}
+					onChange={(e: any) => setValue(e.target.value)}
 				></RadioGroup>
 				<Slider
 					min={0}
@@ -133,7 +133,7 @@ export const NestedComponents = (args: any) => {
 	);
 };
 
-export function nestedDisabled() {
+export function NestedDisabled() {
 	const handleClick = (e: any, data: any) => {
 		console.log(e, data);
 	};

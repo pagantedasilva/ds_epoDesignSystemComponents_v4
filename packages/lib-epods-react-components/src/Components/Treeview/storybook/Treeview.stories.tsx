@@ -261,9 +261,9 @@ export function Multiselect() {
 								<LabelContainer>
 									<LabelArrow isOpen={isExpanded} isBranch={isBranch} onClick={handleExpand} />
 									<LabelCheckBox
-										onClick={e => {
-											handleSelect(e);
-											e.stopPropagation();
+										onClick={(event: MouseEvent)=> {
+											handleSelect(event);
+											event.stopPropagation();
 										}}
 										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
 									/>
@@ -363,9 +363,9 @@ export function Multiselect2() {
 								<LabelContainer>
 									<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
 									<LabelCheckBox
-										onClick={e => {
-											handleSelect(e);
-											e.stopPropagation();
+										onClick={(event: MouseEvent) => {
+											handleSelect(event);
+											event.stopPropagation();
 										}}
 										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
 									/>
@@ -470,9 +470,9 @@ export function Multiselect3() {
 								<LabelContainer>
 									<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
 									<LabelCheckBox
-										onClick={e => {
-											handleSelect(e);
-											e.stopPropagation();
+										onClick={(event:MouseEvent) => {
+											handleSelect(event);
+											event.stopPropagation();
 										}}
 										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
 									/>

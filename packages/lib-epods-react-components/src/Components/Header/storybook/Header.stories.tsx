@@ -56,7 +56,7 @@ const MenuSection = (
 	</div>
 );
 
-const UtilityComponent = () => {
+export const UtilityComponent = () => {
 	const defaultConfig = {
 		create: false,
 		notifications: false,

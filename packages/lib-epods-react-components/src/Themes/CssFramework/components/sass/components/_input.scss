@@ -1,10 +1,12 @@
 /* Textarea */
 [data-epo='epo-input'],
 [data-epo='epo-table'],
-[data-epo='epo-data-table'], 
-:root ::part(epo-input), 
-:root ::part(epo-table), 
-:root ::part(epo-data-table) {
+[data-epo='epo-data-table'],
+:root ::part(epo-input),
+:root ::part(epo-table),
+:root ::part(epo-data-table),
+[data-epo='epo-data-tree'],
+[data-epo='epo-data-table'] {
 	--epods--border-width-input: 0.1rem;
 	--epods--focus-width-input: 0.2rem;
 	--epods--color-input-text: var(--epods--color-grey-950);

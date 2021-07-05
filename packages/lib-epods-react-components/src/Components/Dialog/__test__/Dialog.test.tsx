@@ -13,7 +13,6 @@ describe('Dialog component', () => {
 				</Dialog>
 			</>,
 		);
-
 		render(<DialogWithTheme />);
 		expect(screen.getByText('Test header')).toBeInTheDocument();
 	});
@@ -24,7 +23,6 @@ describe('Dialog component', () => {
 				<p>Dialog body text</p>
 			</Dialog>,
 		);
-
 		render(<DialogWithTheme />);
 		expect(screen.getByText('Dialog body text')).toBeInTheDocument();
 	});

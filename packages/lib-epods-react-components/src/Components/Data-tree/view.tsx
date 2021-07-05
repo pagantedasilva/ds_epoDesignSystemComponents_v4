@@ -4,9 +4,9 @@ import { TreeTable } from 'primereact/treetable';
 import { IDummyProps } from './types';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { rootref, ...rest } = props;
+	const { rootref, testId = 'epo-data-tree', ...rest } = props;
 	return (
-		<div data-epo="epo-table" {...{ part: 'epo-table' }} className="epo-table">
+		<div data-testid={testId} data-epo="epo-data-tree" {...{ part: 'epo-table' }} className="epo-data-tree">
 			<TreeTable ref={rootref} {...rest}></TreeTable>
 		</div>
 	);
