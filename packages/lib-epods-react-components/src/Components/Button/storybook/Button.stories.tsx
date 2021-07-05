@@ -61,6 +61,9 @@ export const Themes = ({ children = 'Button', ...args }: IPropTypes) => {
 			</Button>{' '}
 			<Button {...args} theme="tertiary">
 				Tertiary
+			</Button>{' '}
+			<Button {...args} theme="tertiary-phantom">
+				Tertiary phantom
 			</Button>
 		</>
 	);
@@ -72,6 +75,13 @@ export const Toggle = ({ children = 'Button', ...args }: IPropTypes) => {
 				Toggle
 			</Button>
 			<Button theme="toggle" isSelected>
+				Toggle
+			</Button>
+			<hr />
+			<Button theme="toggle-phantom" className="mr-s">
+				Toggle
+			</Button>
+			<Button theme="toggle-phantom" isSelected>
 				Toggle
 			</Button>
 		</>
