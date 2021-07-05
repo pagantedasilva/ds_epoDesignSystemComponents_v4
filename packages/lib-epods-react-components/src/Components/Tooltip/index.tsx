@@ -1,6 +1,6 @@
 import { ISmartProps } from './types';
 import { StatefulTooltip as StatefullView } from './viewStateful';
-import { StatefulPopover, StatefulPopoverProps } from '../Popover';
+import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '../Popover';
 import React from 'react';
 
 export type TooltipProps = ISmartProps;
@@ -13,6 +13,22 @@ export const Tooltip = React.forwardRef(
 		ref: any,
 	) => (
 		<StatefulPopover
+			ref={ref}
+			triggerType={triggerType}
+			accessibilityType={accessibilityType}
+			ignoreBoundary={ignoreBoundary}
+			{...props}
+		/>
+	),
+);
+
+export const StalessTooltip = React.forwardRef(
+	(
+		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', isOpen, ...props }: PopoverProps,
+		ref: any,
+	) => (
+		<Popover
+			isOpen={isOpen}
 			ref={ref}
 			triggerType={triggerType}
 			accessibilityType={accessibilityType}

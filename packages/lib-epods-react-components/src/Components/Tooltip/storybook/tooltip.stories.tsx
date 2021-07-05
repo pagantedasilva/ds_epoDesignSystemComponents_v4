@@ -3,6 +3,7 @@ import { TooltipDoc as Tooltip } from './TooltipDoc';
 import { Link } from '../../Link';
 import { TooltipProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { StalessTooltip } from '../../Tooltip';
 
 import { Textarea } from '../../Textarea';
 import { Tooltip as _Tooltip } from '../';
@@ -29,9 +30,7 @@ export const Default = (args: TooltipProps) => {
 		<p>
 			<Tooltip content="Tooltips display short messages">
 				<span>
-					<Link tabIndex={0} href="#" target="_blank">
-						Tooltip stateful example in links
-					</Link>
+					<Button theme="primary">Hello</Button>
 				</span>
 			</Tooltip>
 		</p>
@@ -42,11 +41,7 @@ export const Left = (args: TooltipProps) => {
 	return (
 		<div style={{ marginLeft: '25rem' }}>
 			<Tooltip content="Tooltips display short messages." placement="left">
-				<span>
-					<Link tabIndex={0} href="#" target="_blank">
-						Tooltip stateful example in links
-					</Link>
-				</span>
+				<Button theme="primary">Hello</Button>
 			</Tooltip>
 		</div>
 	);
@@ -56,11 +51,9 @@ export const Right = (args: TooltipProps) => {
 	return (
 		<div style={{ marginRight: '5rem' }}>
 			<Tooltip content="Tooltips display short messages." placement="right">
-				<span>
-					<Link tabIndex={0} href="#" target="_blank">
-						Tooltip stateful example in links
-					</Link>
-				</span>
+				<Link tabIndex={0} href="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
 			</Tooltip>
 		</div>
 	);
@@ -70,11 +63,9 @@ export const Top = (args: TooltipProps) => {
 	return (
 		<div style={{ marginTop: '5rem' }}>
 			<Tooltip content="Tooltips display short messages." placement="top">
-				<span>
-					<Link tabIndex={0} href="#" target="_blank">
-						Tooltip stateful example in links
-					</Link>
-				</span>
+				<Link tabIndex={0} href="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
 			</Tooltip>
 		</div>
 	);
@@ -83,11 +74,9 @@ export const Top = (args: TooltipProps) => {
 export const Bottom = (args: TooltipProps) => {
 	return (
 		<Tooltip content="Tooltips display short messages" placement="bottom">
-			<span>
-				<Link tabIndex={0} href="#" target="_blank">
-					Tooltip stateful example in links
-				</Link>
-			</span>
+			<Link tabIndex={0} href="#" target="_blank">
+				Tooltip stateful example in links
+			</Link>
 		</Tooltip>
 	);
 };
@@ -95,9 +84,7 @@ export const Bottom = (args: TooltipProps) => {
 export const TooltipButton = (args: TooltipProps) => {
 	return (
 		<Tooltip content="Tooltips display short messages" placement="right">
-			<span>
-				<Button theme="primary">Hover here</Button>
-			</span>
+			<Button theme="primary">Hover here</Button>
 		</Tooltip>
 	);
 };
@@ -105,11 +92,9 @@ export const TooltipButton = (args: TooltipProps) => {
 export const TooltipLink = (args: TooltipProps) => {
 	return (
 		<Tooltip content="Tooltips display short messages">
-			<span>
-				<Link tabIndex={0} href="#" target="_blank">
-					Link text
-				</Link>
-			</span>
+			<Link tabIndex={0} href="#" target="_blank">
+				Link text
+			</Link>
 		</Tooltip>
 	);
 };
@@ -125,6 +110,7 @@ export const TooltipWithAnchor = (args: TooltipProps) => {
 		</Tooltip>
 	);
 };
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const myIRef = React.createRef<HTMLInputElement>();
@@ -199,5 +185,19 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const TooltipDisabledButton = (args: TooltipProps) => {
+	const [isOpen, setOpen] = React.useState(false);
+
+	return (
+		<span onMouseLeave={() => setOpen(isOpen => !isOpen)} onMouseEnter={() => setOpen(isOpen => !isOpen)}>
+			<StalessTooltip content="Tooltips display short messages" isOpen={isOpen} placement="right">
+				<Button theme="primary" style={{ pointerEvents: 'none' }} disabled>
+					Hover here
+				</Button>
+			</StalessTooltip>
+		</span>
 	);
 };
