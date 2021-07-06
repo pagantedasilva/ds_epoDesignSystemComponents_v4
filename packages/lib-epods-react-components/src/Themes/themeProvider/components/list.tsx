@@ -1,8 +1,7 @@
-import { ThemeColors } from '../theme-colors';
-
 export const List = {
-	listHeaderFill: ThemeColors.white,
-	listBodyFill: '#F6F6F6',
-	listIconFill: '#CBCBCB',
-	listBorder: '#CBCBCB',
+	listItemColor: 'var(--epods--color-grey-950)',
+	listItemDefaultBorder: '1px solid transparent',
+	listItemHoverBorder: '1px solid var(--epods--color-grey-950)',
+	listItemTransparentBorder: '1px solid transparent',
+	listItemBorderRadius: '4px',
 };

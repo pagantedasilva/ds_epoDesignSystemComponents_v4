@@ -35,6 +35,8 @@
 	"scripts": {
 		"build-prod": "rollup -c ",
 		"test": "jest --coverage --env=jsdom --passWithNoTests",
+		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
+		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
 		"build-storybook": "build-storybook  -c .storybook -o .out",
 		"build-storybook-docs": "build-storybook --docs",

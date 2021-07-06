@@ -14,6 +14,7 @@ exports[`Tag component is rendered 1`] = `
   <span
     aria-hidden="true"
     class="epo_ai epo_bl epo_bm epo_bn epo_bo epo_bp epo_b9 epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_ba epo_bx epo_bb epo_by epo_bz epo_b0 epo_c0 epo_c1 epo_c2 epo_c3 epo_aj epo_bd epo_c4"
+    data-testid="tag-close-button"
     role="presentation"
   >
     <span
@@ -47,6 +48,7 @@ exports[`Tag component is rendered in disabled mode 1`] = `
   <span
     aria-hidden="true"
     class="epo_ai epo_bl epo_bm epo_cg epo_bo epo_bp epo_b9 epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_ch epo_cl epo_ci epo_by epo_bz epo_b0 epo_c0 epo_c1 epo_c2 epo_cm epo_ce epo_cj epo_c4"
+    data-testid="tag-close-button"
     role="presentation"
   >
     <span
@@ -64,6 +66,47 @@ exports[`Tag component is rendered in disabled mode 1`] = `
     </span>
   </span>
 </span>
+`;
+
+exports[`Tag component is rendered with closed button and onClick event 1`] = `
+<div
+  data-testid="tag-off-button"
+>
+  <span
+    aria-label="This is a tag, close by backspace"
+    class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_bn epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bx epo_bc epo_bd"
+    data-baseweb="tag"
+    data-epo="epo-tag"
+    data-testid="epo-tag-click"
+  >
+    <span
+      class="epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+      title="This is a tag"
+    >
+      This is a tag
+    </span>
+    <span
+      aria-hidden="true"
+      class="epo_ai epo_bl epo_bm epo_bn epo_bo epo_bp epo_b9 epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_ba epo_bx epo_bb epo_by epo_bz epo_b0 epo_c0 epo_c1 epo_c2 epo_c3 epo_aj epo_bd epo_c4"
+      data-testid="tag-close-button"
+      role="presentation"
+    >
+      <span
+        style="display: flex;"
+      >
+        <svg
+          class="epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc"
+          viewBox="0 0 500 500"
+        >
+          <path
+            class="epo_cd"
+            d="M405 375l-119 -119l119 -119l-30 -30l-119 119l-119 -119l-30 30l119 119l-119 119l30 30l119 -119l119 119z"
+          />
+        </svg>
+      </span>
+    </span>
+  </span>
+</div>
 `;
 
 exports[`Tag component is rendered without closed button 1`] = `

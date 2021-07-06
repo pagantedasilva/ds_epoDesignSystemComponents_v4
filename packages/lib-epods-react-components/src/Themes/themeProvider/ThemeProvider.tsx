@@ -462,4 +462,7 @@ export const Theme: any = {
 	treeview: {
 		...components.CustomTreeview,
 	},
+	list: {
+		...components.List
+	}
 };

@@ -18,41 +18,40 @@
 // ***********************************************
 
 const severityIndicators = {
-    // minor: 'white-circle',
-    // moderate: '<p>&#128512;</p>',
-    // serious: 'orange-circle',
-    // critical: 'red-circle',
-    minor: 'Minor severity',
-    moderate: 'Moderate severity',
-    serious: 'Serious severity',
-    critical: 'Critical severity'
+    minor: '⚪',
+    moderate: '🟡',
+    serious: '🟠',
+    critical: '🔴'
 }
 
+// Shows severity indicators and where to fix on the cypress-axe report
+// It also displays a help URL sending the user to a deque-university page
 function callback(violations) {
     violations.forEach(violation => {
         const nodes = Cypress.$(violation.nodes.map(node => node.target).join(','))
 
         Cypress.log({
-            name:`${severityIndicators[violation.impact]} - A11Y - `,
+            name: `${severityIndicators[violation.impact]} - Help URL - `,
             consoleProps: () => violation,
-            $el: nodes,
+            $element: nodes,
             message: `[${violation.help}](${violation.helpUrl})`
         })
 
         violation.nodes.forEach(({ target }) => {
             Cypress.log({
-                // name: 'Wrench-tool',
-                name: 'Fix',
+                name: `🛠 - Fix `,
                 consoleProps: () => violation,
-                $el: Cypress.$(target.join(',')),
+                $element: Cypress.$(target.join(',')),
                 message: target
             })
         })
     });
 }
 
+// function to call on the tests (checkPageA11y)
 Cypress.Commands.add("checkPageA11y", (path) => {
-    cy.visit(path);
+    const localhost = "localhost:62134/";
+    cy.visit(localhost + path);
     cy.injectAxe();
     cy.checkA11y(null, null, callback);
 })
