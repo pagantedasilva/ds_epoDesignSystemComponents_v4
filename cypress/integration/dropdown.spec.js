@@ -3,7 +3,7 @@
 import { reportConfig } from '../support/commands.js'
 
 describe("Dropdown component", () => {
-    it('check for a11y errors on the default page', () => {
+    it('check for a11y errors on the default dropdown', () => {
         cy.visitPage('iframe.html?id=form-dropdown--info&args=&viewMode=story');
         cy.checkA11y('#root div', null, reportConfig);
     });

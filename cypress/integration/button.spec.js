@@ -14,12 +14,10 @@ describe("Button component", () => {
     });
 
     it('check for a11y errors in theme secondary', () => {
-        cy.visitPage('iframe.html?id=basics-button--themes&args=&viewMode=story');
         cy.checkA11y('#root button:nth-child(2)', null, reportConfig);
     });
 
     it('check for a11y errors in theme tertiary', () => {
-        cy.visitPage('iframe.html?id=basics-button--themes&args=&viewMode=story');
         cy.checkA11y('#root button:last-child', null, reportConfig);
     });
 
@@ -29,12 +27,10 @@ describe("Button component", () => {
     });
 
     it('check for a11y errors in icon with word after', () => {
-        cy.visitPage('iframe.html?id=basics-button--icons&args=&viewMode=story');
         cy.checkA11y('#root button:nth-child(2)', null, reportConfig);
     });
 
     it('check for a11y errors in icon pencil', () => {
-        cy.visitPage('iframe.html?id=basics-button--icons&args=&viewMode=story');
         cy.checkA11y('#root button:last-child', null, reportConfig);
     });
 });

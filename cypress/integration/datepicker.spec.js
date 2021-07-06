@@ -8,22 +8,22 @@ describe("Datepicker component", () => {
         cy.checkA11y('#root', null, reportConfig);
     });
 
-    it('check for a11y errors with disabled form', () => {
+    it('check for a11y errors on datepicker with disabled form', () => {
         cy.visitPage('iframe.html?id=form-datepicker--disabled&args=&viewMode=story');
         cy.checkA11y('#root div', null, reportConfig);
     });
 
-    it('check for a11y errors with error form', () => {
+    it('check for a11y errors on datepicker with error form', () => {
         cy.visitPage('iframe.html?id=form-datepicker--error&args=&viewMode=story');
         cy.checkA11y('#root div', null, reportConfig);
     });
 
-    it('check for a11y errors with positive form', () => {
+    it('check for a11y errors on datepicker with positive form', () => {
         cy.visitPage('iframe.html?id=form-datepicker--positive&args=&viewMode=story');
         cy.checkA11y('#root div', null, reportConfig);
     });
 
-    it('check for a11y errors with clearable form', () => {
+    it('check for a11y errors on datepicker with clearable form', () => {
         cy.visitPage('iframe.html?id=form-datepicker--clearable&args=&viewMode=story');
         cy.checkA11y('#root div', null, reportConfig);
     });
