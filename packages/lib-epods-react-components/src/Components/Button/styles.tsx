@@ -15,11 +15,13 @@ const onlyIcon = (childrenText: any, initProps: any) => {
 	return (
 		((!childrenText || childrenText == '') &&
 			!initProps?.text &&
-			!initProps?.iconBefore && !initProps.startEnhancer &&
+			!initProps?.iconBefore &&
+			!initProps.startEnhancer &&
 			(initProps?.iconAfter || initProps?.endEnhancer)) ||
 		((!childrenText || childrenText == '') &&
 			!initProps?.text &&
-			!initProps?.iconAfter && !initProps.endEnhancer &&
+			!initProps?.iconAfter &&
+			!initProps.endEnhancer &&
 			(initProps?.iconBefore || initProps?.startEnhancer))
 	);
 };
