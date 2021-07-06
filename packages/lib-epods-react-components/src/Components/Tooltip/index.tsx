@@ -22,7 +22,7 @@ export const Tooltip = React.forwardRef(
 	),
 );
 
-export const StalessTooltip = React.forwardRef(
+export const StatelessTooltip = React.forwardRef(
 	(
 		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', isOpen, ...props }: PopoverProps,
 		ref: any,

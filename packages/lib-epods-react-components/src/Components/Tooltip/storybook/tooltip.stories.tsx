@@ -3,7 +3,7 @@ import { TooltipDoc as Tooltip } from './TooltipDoc';
 import { Link } from '../../Link';
 import { TooltipProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { StalessTooltip } from '../../Tooltip';
+import { StatelessTooltip } from '../../Tooltip';
 
 import { Textarea } from '../../Textarea';
 import { Tooltip as _Tooltip } from '../';
@@ -195,11 +195,11 @@ export const TooltipDisabledButton = (args: TooltipProps) => {
 
 	return (
 		<span onMouseLeave={() => setOpen(isOpen => !isOpen)} onMouseEnter={() => setOpen(isOpen => !isOpen)}>
-			<StalessTooltip content="Tooltips display short messages" isOpen={isOpen} placement="right">
+			<StatelessTooltip content="Tooltips display short messages" isOpen={isOpen} placement="right">
 				<Button theme="primary" style={{ pointerEvents: 'none' }} disabled>
 					Hover here
 				</Button>
-			</StalessTooltip>
+			</StatelessTooltip>
 		</span>
 	);
 };
