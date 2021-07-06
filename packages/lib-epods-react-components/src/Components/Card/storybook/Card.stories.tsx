@@ -516,33 +516,41 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 						value={query}
 						className="mb-m"
 					/>
-					{carResults.map((car, index) => (
-						<div key={index}>
+					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+						<div className="h4">Pre-defined filters</div>
+						<Badge className="ml-s" theme="grey">
+							{carResults.length}
+						</Badge>
+					</div>
+					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '1.6rem' }}>
+						{carResults.map((car, index) => (
 							<div key={index}>
-								<Checkbox
-									{...args}
-									aria-label="Checkbox label"
-									data-attr="custom attr"
-									className={`test-class mb-m`}
-									id={`test-id-${index}`}
-									name={`test-name-${index}`}
-									checked={car.value}
-									onChange={(e: any) => {
-										const target = e.target as HTMLInputElement;
-										const newArr = [...checkedCars.slice(0, index), target.checked, ...checkedCars.slice(index + 1)];
-										setCheckedCars(newArr);
-									}}
-								>
-									<div>
-										<span>{car.brand}, </span>
-										<span>{car.model}, </span>
-										<span>{car.type}, </span>
-										<span>{car.year}</span>
-									</div>
-								</Checkbox>
+								<div key={index}>
+									<Checkbox
+										{...args}
+										aria-label="Checkbox label"
+										data-attr="custom attr"
+										className={`test-class mb-m`}
+										id={`test-id-${index}`}
+										name={`test-name-${index}`}
+										checked={car.value}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											const newArr = [...checkedCars.slice(0, index), target.checked, ...checkedCars.slice(index + 1)];
+											setCheckedCars(newArr);
+										}}
+									>
+										<div>
+											<span>{car.brand}, </span>
+											<span>{car.model}, </span>
+											<span>{car.type}, </span>
+											<span>{car.year}</span>
+										</div>
+									</Checkbox>
+								</div>
 							</div>
-						</div>
-					))}
+						))}
+					</div>
 				</Card>
 			</div>
 		</div>
@@ -597,35 +605,41 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 						value={query}
 						className="mb-m"
 					/>
-					{cars.map((car, index) => (
-						<div key={index}>
-							<div key={index}>
-								<Checkbox
-									{...args}
-									aria-label="Checkbox label"
-									data-attr="custom attr"
-									className={`test-class mb-m`}
-									id={`test-id-${index}`}
-									name={`test-name-${index}`}
-									checked={car.value}
-									onChange={(e: any) => {
-										const target = e.target as HTMLInputElement;
-										const newArr = [...checkedCars.slice(0, index), target.checked, ...checkedCars.slice(index + 1)];
-										setCheckedCars(newArr);
-									}}
-								>
-									<div>
-										<Highlighter
-											highlightClassName="font-weight-bolder"
-											searchWords={[query]}
-											autoEscape={true}
-											textToHighlight={car.brand}
-										/>
+					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '1.6rem' }}>
+						{cars.map((car, index) => {
+							const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
+							return (
+								<div key={index}>
+									<div key={index}>
+										<Checkbox
+											{...args}
+											aria-label="Checkbox label"
+											data-attr="custom attr"
+											className={`test-class mb-m`}
+											id={`test-id-${index}`}
+											name={`test-name-${index}`}
+											checked={car.value}
+											onChange={(e: any) => {
+												const target = e.target as HTMLInputElement;
+												const newArr = [...checkedCars.slice(0, index), target.checked, ...checkedCars.slice(index + 1)];
+												setCheckedCars(newArr);
+											}}
+										>
+											<div>
+												<Highlighter
+													highlightClassName="font-weight-bolder"
+													searchWords={[query]}
+													autoEscape={true}
+													textToHighlight={concatCarString}
+												/>
+											</div>
+										</Checkbox>
 									</div>
-								</Checkbox>
-							</div>
-						</div>
-					))}
+								</div>
+								)
+							}
+						)}
+					</div>
 				</Card>
 			</div>
 		</div>
