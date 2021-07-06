@@ -45,7 +45,7 @@ export default {
 };
 
 export const Info = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
-	const [isOpen, setIsOpen] = useState(true);
+	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
@@ -60,7 +60,7 @@ export const Info = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTy
 };
 
 export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
-	const [isOpen, setIsOpen] = useState(true);
+	const [isOpen, setIsOpen] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
 		<>
@@ -98,7 +98,7 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 };
 
 export const CustomHeader = ({ header, ...args }: IPropTypes) => {
-	const [isOpen, setIsOpen] = useState(true);
+	const [isOpen, setIsOpen] = useState(false);
 	const customHeader = () => {
 		return (
 			<div style={{ display: 'flex', justifyContent: 'space-between', width: '100%' }}>
