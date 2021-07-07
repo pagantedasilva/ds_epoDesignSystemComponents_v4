@@ -1,0 +1,22 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Icon component is rendered  1`] = `
+<i
+  aria-hidden="true"
+  class="undefined material-icons"
+  data-testid="epo-icon"
+>
+  warning
+</i>
+`;
+
+exports[`Icon component is rendered with tooltip 1`] = `
+<i
+  class="undefined material-icons"
+  data-testid="epo-icon-tooltip"
+  role="button"
+  tabindex="0"
+>
+  warning
+</i>
+`;

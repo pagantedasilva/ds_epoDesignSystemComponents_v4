@@ -1,18 +1,20 @@
 import { styled, StyletronComponent } from 'styletron-react';
 
-export const Wrapper: StyletronComponent<any> = styled('div', {
+export const Container: StyletronComponent<any> = styled('div', {
 	display: 'flex',
-	width: '90vh',
-	height: '80vh',
+	flexDirection: 'column',
+	width: '100vw',
+	height: '100vh',
+	overflow: 'hidden',
 });
 
 export const FlexLayoutContainer: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	overflow: 'hidden',
-	width: '90%',
-	height: '80vh',
-	backgroundColor: 'var(--epods--color-bluegrey-200)',
-	position: 'absolute',
+	width: '100%',
+	height: '100%',
+	backgroundColor: 'var(--epods--color-grey-50)',
+	//position: 'absolute',
 });
 
 export const FlexLayoutWrapper: StyletronComponent<any> = styled('div', {
@@ -29,6 +31,7 @@ export const ToolbarWrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	alignItems: 'center',
 	padding: '0.8rem 1.6rem',
+	borderBottom: '1px solid var(--epods--color-grey-300)',
 });
 
 export const LayoutWrapper: StyletronComponent<any> = styled('div', {
@@ -37,7 +40,6 @@ export const LayoutWrapper: StyletronComponent<any> = styled('div', {
 	right: '0rem',
 	bottom: '0rem',
 	position: 'relative',
-	border: '1px solid var(--epods--color-grey-700)',
 	width: '100%',
 	height: '100%',
 });

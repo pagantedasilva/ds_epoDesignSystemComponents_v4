@@ -4,6 +4,7 @@ import { Delete } from 'baseui/icon';
 import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
 import { IDummyProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { Tag } from '.';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any, theme: any) => {
 	return {
@@ -29,6 +30,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 				return {
 					...tagActionStyles(props, $variant, $theme),
 				};
+			},
+			props: {
+				'data-testid': 'tag-close-button',
 			},
 		},
 		ActionIcon: {

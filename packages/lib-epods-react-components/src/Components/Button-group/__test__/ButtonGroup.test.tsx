@@ -1,0 +1,96 @@
+import React from 'react';
+import { fireEvent, getByText, render, screen } from '@testing-library/react';
+
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { ButtonGroup } from '..';
+import { Dropdown, Disabled, Tooltips, Radio, Checkbox } from '../storybook/ButtonGroup.stories';
+import { Button } from '../../Button';
+
+describe('Button-group component', () => {
+	test('is rendered with buttons and icons', () => {
+		const IconWithTheme = wrappedWithTheme(
+			<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs">
+				<Button shape="first">Primary</Button>
+				<Button iconBefore="edit">Primary</Button>
+				<Button iconAfter="edit">Primary</Button>
+				<Button iconBefore="edit"></Button>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+				<Button disabled>Primary</Button>
+				<Button shape="last">Primary</Button>
+			</ButtonGroup>,
+		);
+		const { getByTestId } = render(<IconWithTheme />);
+		expect(getByTestId('epo-buttongroup')).toMatchSnapshot();
+	});
+
+	test('is rendered with disabled state', () => {
+		const ButtonGroupWithTheme = wrappedWithTheme(
+			<Disabled data-testid="epo-buttongroup-disabled">Disabled</Disabled>,
+		);
+		const { getByTestId } = render(<ButtonGroupWithTheme />);
+		expect(getByTestId('epo-buttongroup-disabled')).toMatchSnapshot();
+	});
+
+	test('is rendered with tooltip', () => {
+		const ButtonGroupWithTheme = wrappedWithTheme(
+			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
+		);
+		render(<ButtonGroupWithTheme />);
+
+		expect(screen.getByTitle('library_books')).toBeInTheDocument();
+		expect(screen.getByTitle('collections')).toBeInTheDocument();
+		fireEvent.focus(screen.getByTitle('library_books'));
+		expect(screen.getByText('AAA')).toBeInTheDocument();
+	});
+
+	test('is rendered with radio buttons', () => {
+		const ButtonGroupWithTheme = wrappedWithTheme(<Radio data-testid="epo-buttongroup-radio">Radio</Radio>);
+		const { getByTestId } = render(<ButtonGroupWithTheme />);
+		expect(getByTestId('epo-buttongroup-radio')).toMatchSnapshot();
+	});
+
+	test('is rendered with checkbox buttons', () => {
+		const ButtonGroupWithTheme = wrappedWithTheme(
+			<Checkbox data-testid="epo-buttongroup-checkbox">Checkbox</Checkbox>,
+		);
+		render(<ButtonGroupWithTheme />);
+		const nodes = screen.queryAllByText('Checkbox');
+
+		expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+		expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		fireEvent.click(getByText(nodes[2], 'Checkbox'));
+		fireEvent.click(getByText(nodes[nodes.length - 2], 'Checkbox'));
+		expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+		expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+		expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		fireEvent.click(getByText(nodes[0], 'Checkbox'));
+		fireEvent.click(getByText(nodes[1], 'Checkbox'));
+		fireEvent.click(getByText(nodes[nodes.length - 1], 'Checkbox'));
+		expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+		expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+		expect(getByText(nodes[nodes.length - 2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
+		expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
+	});
+
+	xtest('is rendered with dropdown buttons', () => {
+		//TODO when feature is implemented
+		const ButtonGroupWithTheme = wrappedWithTheme(
+			<Dropdown data-testid="epo-buttongroup-dropdown">Primary</Dropdown>,
+		);
+		const { getByTestId } = render(<ButtonGroupWithTheme />);
+		const buttonGroupTestId = getByTestId('epo-buttongroup-dropdown');
+
+		expect(getByText(buttonGroupTestId, 'arrow_drop_down')).toHaveAttribute('aria-expanded', 'false');
+		expect(getByText(buttonGroupTestId, 'arrow_drop_down')).toBeInTheDocument();
+		fireEvent.click(screen.getByText('arrow_drop_down'));
+		expect(getByText(buttonGroupTestId, 'deploy')).toBeInTheDocument();
+		expect(getByText(buttonGroupTestId, 'arrow_drop_down')).toHaveAttribute('aria-expanded', 'true');
+	});
+});
