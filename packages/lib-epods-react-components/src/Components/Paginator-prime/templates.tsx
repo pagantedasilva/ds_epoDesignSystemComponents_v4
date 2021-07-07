@@ -4,11 +4,12 @@ import { Dropdown } from 'primereact/dropdown';
 import { Input } from '../Input';
 import { Ripple } from 'primereact/ripple';
 import { PaginatorTemplateOptions } from './types';
+import { Dropdown as DSDropdown } from '../Dropdown';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks = 'FirstPageLink PrevPageLink PageLinks NextPageLink LastPageLink RowsPerPageDropdown CurrentPageReport';
 const layout = 'RowsPerPageDropdown CurrentPageReport PrevPageLink NextPageLink';
-const layoutToolbar = 'FirstPageLink PrevPageLink RowsPerPageDropdown NextPageLink LastPageLink';
+const layoutToolbar = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 
 const dropdownOptions = [
     { label: 5, value: 5 },
@@ -19,49 +20,49 @@ const dropdownOptions = [
 
 const FirstPageLink = (options: any) => {
     return (
-        <Button aria-label="First Page" iconAfter="first_page" theme="minimal" onClick={options.onClick} disabled={options.disabled}></Button>
+        <Button aria-label="First Page" iconAfter="first_page" className="first-page-link" theme="minimal" onClick={options.onClick} disabled={options.disabled}></Button>
     )
 };
 
 const PrevPageLink = (options: any) => {
     return (
-        <Button aria-label="Prev" iconAfter="chevron_left" theme="minimal" style={{margin: '8px'}} onClick={options.onClick} disabled={options.disabled}></Button>
+        <Button aria-label="Prev" iconAfter="chevron_left" theme="minimal" className="prev-page-link" onClick={options.onClick} disabled={options.disabled}></Button>
     )
 };
 
 const NextPageLink = (options: any) => {
     return (
-        <Button aria-label="Next" iconAfter="chevron_right" theme="minimal" style={{margin: '8px'}} onClick={options.onClick} disabled={options.disabled}></Button>
+        <Button aria-label="Next" iconAfter="chevron_right" theme="minimal" className="next-page-link" onClick={options.onClick} disabled={options.disabled}></Button>
     )
 };
 
 const LastPageLink = (options: any) => {
     return (
-        <Button aria-label="Last Page" iconAfter="last_page" theme="minimal" onClick={options.onClick} disabled={options.disabled}></Button>
+        <Button aria-label="Last Page" iconAfter="last_page" theme="minimal" className="last-page-link" onClick={options.onClick} disabled={options.disabled}></Button>
     )
 }
 
 const FirstPageLinkWithBorder = (options: any) => {
     return (
-        <Button aria-label="First Page" iconAfter="first_page" theme="tertiary" onClick={options.onClick} disabled={options.disabled}></Button>
+        <Button aria-label="First Page" iconAfter="first_page" theme="tertiary" className="first-page-link-border" onClick={options.onClick} disabled={options.disabled}></Button>
     )
 };
 
 const PrevPageLinkWithBorder = (options: any) => {
     return (
-        <Button aria-label="Prev" iconAfter="chevron_left" theme="tertiary" style={{margin: '8px'}} onClick={options.onClick} disabled={options.disabled}></Button>
+        <Button aria-label="Prev" iconAfter="chevron_left" theme="tertiary" className="prev-page-link-border"  onClick={options.onClick} disabled={options.disabled}></Button>
     )
 };
 
 const NextPageLinkWithBorder = (options: any) => {
     return (
-        <Button aria-label="Next" iconAfter="chevron_right" theme="tertiary" style={{margin: '8px'}} onClick={options.onClick} disabled={options.disabled}></Button>
+        <Button aria-label="Next" iconAfter="chevron_right" theme="tertiary" className="next-page-link-border" onClick={options.onClick} disabled={options.disabled}></Button>
     )
 };
 
 const LastPageLinkWithBorder = (options: any) => {
     return (
-        <Button aria-label="Last Page" iconAfter="last_page" theme="tertiary" onClick={options.onClick} disabled={options.disabled}></Button>
+        <Button aria-label="Last Page" iconAfter="last_page" theme="tertiary" className="last-page-link-border" onClick={options.onClick} disabled={options.disabled}></Button>
     )
 }
 
@@ -76,7 +77,7 @@ const RowsPerPageDropdownDropdownTemplate = (options: any) => {
 const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
     return (
         <>
-            <span style={{ userSelect: 'none', marginRight: '12px' }}>Items per page </span>
+            <span style={{ userSelect: 'none', marginRight: '1.2rem' }}>Items per page </span>
             <Dropdown value={options.value} options={dropdownOptions} onChange={options.onChange} appendTo={document.body}/>
         </>
     )
@@ -85,16 +86,18 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 const CurrentPageReportWithSimpleInput = (props: any) => {
     return (
         <span>
-            <Input style={{ width: '60px'}} value={props.page} onKeyDown={(e) => onPageInputKeyDown(e, props)} onChange={(e) => onPageInputChange(e, props)}/>
+            <Input style={{ width: '6rem', height: '3rem' }} value={props.page} onKeyDown={(e) => onPageInputKeyDown(e, props)} onChange={(e) => onPageInputChange(e, props)}/>
         </span>
     )
 }
 
 const CurrentPageReportWithInputAndLabel = (props: any) => {
+    const totalPages = Math.ceil(props.totalRecords / props.rows);
+
     return  (
         <div style={{ display: 'flex'}} >
-            <Input style={{ width: '60px' }} value={props.page} onKeyDown={(e) => onPageInputKeyDown(e, props)} onChange={(e) => onPageInputChange(e, props)}/>
-            <span style={{ whiteSpace: 'nowrap', marginLeft: '12px', marginRight: '12px', marginBottom: 'auto', marginTop: 'auto'}}>of {props.rows}</span>
+            <Input style={{ width: '6rem', height: '3rem' }} value={props.page} onKeyDown={(e) => onPageInputKeyDown(e, props)} onChange={(e) => onPageInputChange(e, props)}/>
+            <span style={{ whiteSpace: 'nowrap', marginLeft: '1.2rem', marginRight: '1.2rem', marginBottom: 'auto', marginTop: 'auto'}}>of {totalPages}</span>
         </div>
     )
 }
@@ -102,9 +105,42 @@ const CurrentPageReportWithInputAndLabel = (props: any) => {
 const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
     return  (
         <div style={{ display: 'flex'}} >
-            <span style={{ whiteSpace: 'nowrap', marginLeft: '12px', marginRight: '12px', marginBottom: 'auto', marginTop: 'auto'}}>Go to</span>
-            <Input style={{ width: '60px' }} value={props.page} onKeyDown={(e) => onPageInputKeyDown(e, props)} onChange={(e) => onPageInputChange(e, props)}/>
+            <span style={{ whiteSpace: 'nowrap', marginLeft: '1.2rem', marginRight: '1.2rem', marginBottom: 'auto', marginTop: 'auto'}}>Go to</span>
+            <Input style={{ width: '6rem', height: '3rem' }} value={props.page} onKeyDown={(e) => onPageInputKeyDown(e, props)} onChange={(e) => onPageInputChange(e, props)}/>
         </div>
+    )
+}
+
+const CurrentPageReportWithSearch = (props: any) => {
+    let items = [];
+    const totalPages = Math.ceil(props.totalRecords / props.rows);
+
+    for (let i = 1; i < totalPages + 1; i++) {
+        items.push({
+             label: i, id: i 
+        });
+    };
+
+    return  (
+        <span>
+            <DSDropdown
+                id="epo-dropdown-97586"
+                name="epo-dropdown-97586"
+                ControlContainerStyle={{ minWidth: '5.6rem', maxWidth: '7rem' }}
+                clearable={false}
+                preset="combo"
+                placeholder=" "
+                value={props.page}
+                onChange={(e) => onDropdownPageChange(e, props)}
+                options={items}
+                className="combo-select"
+                maxDropdownHeight="20rem"
+                IconsContainerStyle={{ paddingRight: '0' }} 
+                noResultsMsg=" "
+                aria-label="paginator-dropdown"
+                DropdownContainerStyle={{ maxWidth: '10rem'}}
+            />
+        </span>
     )
 }
 
@@ -118,6 +154,10 @@ const onPageInputKeyDown = (event: any, props: any) => {
 
 const onPageInputChange = (event: any, props: any) => {
     props.setCurrentPage(event.target.value);
+}
+
+const onDropdownPageChange = (event: any, props: any) => {
+    props.setCurrentPage(event.value);
 }
 
 export const Label: PaginatorTemplateOptions = {
@@ -174,7 +214,7 @@ export const ItemsLabel: PaginatorTemplateOptions = {
     RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
         CurrentPageReport: (options: any) => {
             return (
-                <span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
+                <span style={{ userSelect: 'none', width: '10rem', textAlign: 'center' }}>
                     {options.first} - {options.last} of {options.totalRecords}
                 </span>
             )
@@ -188,7 +228,7 @@ export const ItemsLabelBorder: PaginatorTemplateOptions = {
     RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
     CurrentPageReport: (options: any) => {
         return (
-            <span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
+            <span style={{ userSelect: 'none', width: '10rem', textAlign: 'center' }}>
                 {options.first} - {options.last} of {options.totalRecords}
             </span>
         )
@@ -202,8 +242,10 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
     FirstPageLink: FirstPageLink,
     PrevPageLink: PrevPageLink,
     PageLinks: (options: any) => {
+        const highlightClass = options.currentPage === options.page ? 'p-highlight' : '';
+
         return (
-            <Button style={{ marginRight: '4px'}} className={options.className} theme="minimal" onClick={options.onClick}>
+            <Button style={{ marginRight: '0.4rem'}} className={highlightClass} theme="minimal" onClick={options.onClick}>
                 {options.page + 1}
                 <Ripple />
             </Button>
@@ -217,17 +259,26 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
 export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
     layout: layoutWithPageLinks,
     FirstPageLink: FirstPageLinkWithBorder,
-    PrevPageLink: PrevPageLinkWithBorder,
-    PageLinks: (options: any) => {
-        console.log(options);
+    PrevPageLink: (options: any) => {
         return (
-            <Button style={{ marginRight: '4px'}} className={options.className} theme="tertiary" onClick={options.onClick}>
+            <Button aria-label="Prev" iconAfter="chevron_left" theme="tertiary" style={{margin: '0.4rem'}} onClick={options.onClick} disabled={options.disabled}></Button>
+        )
+    },
+    PageLinks: (options: any) => {
+        const highlightClass = options.currentPage === options.page ? 'p-highlight' : '';
+
+        return (
+            <Button style={{ marginRight: '0.4rem'}} className={highlightClass} theme="tertiary" onClick={options.onClick}>
                 {options.page + 1}
                 <Ripple />
             </Button>
         )
     },
-    NextPageLink: NextPageLinkWithBorder,
+    NextPageLink: (options: any) => {
+        return (
+            <Button aria-label="Next" iconAfter="chevron_right" theme="tertiary" style={{ marginRight: '0.4rem'}} onClick={options.onClick} disabled={options.disabled}></Button>
+        )
+    },
     LastPageLink: LastPageLinkWithBorder,
     RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplate
 };
@@ -236,7 +287,7 @@ export const Toolbar: PaginatorTemplateOptions = {
     layout: layoutToolbar,
     FirstPageLink: (options: any) => {
         return (
-            <Button aria-label="Prev" iconAfter="first_page" theme="tertiary" style={{ margin: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 }} onClick={options.onClick} disabled={options.disabled}></Button>
+            <Button aria-label="First page" iconAfter="first_page" theme="tertiary" style={{ margin: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 }} onClick={options.onClick} disabled={options.disabled}></Button>
         )
     },
     PrevPageLink: (options: any) => {
@@ -244,7 +295,6 @@ export const Toolbar: PaginatorTemplateOptions = {
             <Button aria-label="Prev" iconAfter="chevron_left" theme="tertiary" style={{ margin: 0, borderRadius: 0}} onClick={options.onClick} disabled={options.disabled}></Button>
         )
     },
-    RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplate,
     NextPageLink: (options: any) => {
         return (
             <Button aria-label="Next" iconAfter="chevron_right" theme="tertiary" style={{ margin: 0, borderRadius: 0}} onClick={options.onClick} disabled={options.disabled}></Button>
@@ -252,19 +302,20 @@ export const Toolbar: PaginatorTemplateOptions = {
     },
     LastPageLink: (options: any) => {
         return (
-            <Button aria-label="Next" iconAfter="last_page" theme="tertiary" style={{ margin: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }} onClick={options.onClick} disabled={options.disabled}></Button>
+            <Button aria-label="Last page" iconAfter="last_page" theme="tertiary" style={{ margin: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }} onClick={options.onClick} disabled={options.disabled}></Button>
         )
     }
 }
 
 export const getPaginatorTemplate = (props: any) => {
     let paginatorStyle: any;
+
 	switch(props.paginatorTemplate) {
 		case 'Label':
 			paginatorStyle = Label;
 			break;
 
-		case 'LabelBorders':
+		case 'LabelBorder':
 			paginatorStyle = LabelBorders;
 			break;
 
@@ -306,12 +357,13 @@ export const getPaginatorTemplate = (props: any) => {
 			paginatorStyle = ItemsLabelBorder;
 			break;
 
-		case 'templateToolbar':
+		case 'Toolbar':
+            Toolbar.CurrentPageReport = CurrentPageReportWithSearch(props);
 			paginatorStyle = Toolbar;
 			break;
 			
 		default:
-			paginatorStyle = undefined;
+			paginatorStyle = {};
 			break;
 	}
 

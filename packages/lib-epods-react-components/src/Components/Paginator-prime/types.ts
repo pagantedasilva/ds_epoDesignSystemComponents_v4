@@ -13,7 +13,7 @@ type RowsPerPageDropdownType = React.ReactNode;
 type CurrentPageReportType = React.ReactNode;
 
 export interface PaginatorTemplateOptions {
-	layout: string;
+	layout?: string;
 	FirstPageLink?: FirstPageLinkType;
 	PrevPageLink?: PrevPageLinkType;
 	PageLinks?: PageLinksType;
@@ -40,41 +40,33 @@ export interface ISharedExternalProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: 'Label' | 'LabelBorders' | 'GoTo' | 'GoToBorder' | 'GoToLabel' | 'GoToLabelBorder' | 'ButtonsItemsGoTo' | 'ButtonsItemsGoToBorder' | 'ItemsLabel' | 'ItemsLabelBorder' | 'Toolbar' | '';
+	paginatorTemplate?: 'Label' | 'LabelBorder' | 'GoTo' | 'GoToBorder' | 'GoToLabel' | 'GoToLabelBorder' | 'ButtonsItemsGoTo' | 'ButtonsItemsGoToBorder' | 'ItemsLabel' | 'ItemsLabelBorder' | 'Toolbar' | PaginatorTemplateOptions;
 	/**
-	 *
-	 */
-	template?: PaginatorTemplateOptions
-	/**
-	 *
-	 */
-	forwardedRef?: any;
-	/**
-	 *
+	 *	Number of total records
 	 */
 	totalRecords: number;
 	/**
-	 *
+	 * Data count to display per page
 	 */
 	rows: number;
 	/**
-	 *
+	 * Zero-relative number of the first row to be displayed
 	 */
 	first: number;
 	/**
-	 *
+	 * The page number
 	 */
-	page: number;
+	page: any;
 	/**
-	 *
+	 * Callback to invoke when page changes, the event object contains information about the new state
 	 */
 	onPageChange?: (e: any) => any;
 	/**
-	 *
+	 * Set the internal page state
 	 */
 	setCurrentPage: (e: any) => any;
 	/**
-	 *
+	 * Set the Zero-relative number of the first row
 	 */
 	setCustomFirst: (e: any) => any;
 } // External libraries props shared between smart and dummy

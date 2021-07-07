@@ -52,7 +52,7 @@ export const PaginatorLabelWithBorder = () => {
 
 	return (
 		<Paginator 
-			paginatorTemplate="LabelBorders" 
+			paginatorTemplate="LabelBorder" 
 			first={customFirst} 
 			page={currentPage} 
 			rows={customRows} 
@@ -267,12 +267,12 @@ export const PaginatorButtonsItemsGoToWithBorder = () => {
 export const PaginatorToolbar = () => {
 	const [customFirst, setCustomFirst] = useState(0);
 	const [customRows, setCustomRows] = useState(10);
-	const [currentPage, setCurrentPage] = useState(1);
+	const [currentPage, setCurrentPage] = useState([{ label: 1, id: 1 }]);
 
 	const onCustomPageChange = (event) => {
         setCustomFirst(event.first);
         setCustomRows(event.rows);
-        setCurrentPage(event.page + 1);
+        setCurrentPage([{ label: (event.page + 1), id: (event.page + 1) }]);
     }
 
 	return (
