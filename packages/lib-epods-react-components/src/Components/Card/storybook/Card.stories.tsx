@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Fuse from 'fuse.js';
-import Highlighter from "react-highlight-words";
+import Highlighter from 'react-highlight-words';
 import { DocCard as Card, IPropTypes } from './CardDoc';
 
 import '@epo/css-framework/lib/index.min.css';
@@ -389,7 +389,7 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 			<div style={{ display: 'flex', padding: '8px' }}>
 				<div className="h4">Pre-defined filters</div>
 				<Badge className="ml-s" theme="grey">
-					1
+					1 0 1
 				</Badge>
 			</div>
 			<Tag onClick={() => setIsPizzaHighlighted(true)} onActionClick={() => setIsPizzaHighlighted(false)}>
@@ -412,6 +412,22 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 					header={CustomCardTitle}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>}
 				>
+					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+						<div className="h4">Pre-defined filters</div>
+						<Badge className="ml-s" theme="grey">
+							{isPizzaHighlighted ? (
+								isBurgerHighlighted ? (
+									<span>{valuePizza.length + valueBurger.length}</span>
+								) : (
+									<span>{valuePizza.length}</span>
+								)
+							) : isBurgerHighlighted ? (
+								<span>{valueBurger.length}</span>
+							) : (
+								'0'
+							)}
+						</Badge>
+					</div>
 					{arr.map((_, index) => (
 						<div key={index}>
 							<div key={index}>
@@ -424,11 +440,17 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 									name={`test-name-${index}`}
 									checked={valuePizza[index]}
 									onChange={(e: any) => {
-										const newArr = [...valuePizza.slice(0, index), e.target.checked, ...valuePizza.slice(index + 1)];
+										const newArr = [
+											...valuePizza.slice(0, index),
+											e.target.checked,
+											...valuePizza.slice(index + 1),
+										];
 										setValuePizza(newArr);
 									}}
 								>
-									<div className={`${isPizzaHighlighted && 'font-weight-bolder'}`}>Pizza {index+1}</div>
+									<div className={`${isPizzaHighlighted && 'font-weight-bolder'}`}>
+										Pizza {index + 1}
+									</div>
 								</Checkbox>
 							</div>
 							<div key={index}>
@@ -441,11 +463,17 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 									name={`test-name-${index}`}
 									checked={valueBurger[index]}
 									onChange={(e: any) => {
-										const newArr = [...valueBurger.slice(0, index), e.target.checked, ...valueBurger.slice(index + 1)];
+										const newArr = [
+											...valueBurger.slice(0, index),
+											e.target.checked,
+											...valueBurger.slice(index + 1),
+										];
 										setValueBurger(newArr);
 									}}
 								>
-									<div className={`${isBurgerHighlighted && 'font-weight-bolder'}`}>Burger {index+1}</div>
+									<div className={`${isBurgerHighlighted && 'font-weight-bolder'}`}>
+										Burger {index + 1}
+									</div>
 								</Checkbox>
 							</div>
 						</div>
@@ -461,12 +489,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 	const [query, setQuery] = useState('');
 
 	const fuse = new Fuse(cars, {
-		keys: [
-			'brand',
-			'model',
-			'type',
-			'year'
-		]
+		keys: ['brand', 'model', 'type', 'year'],
 	});
 
 	const results = fuse.search(query);
@@ -475,7 +498,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 	function handleOnSearch({ currentTarget = {} }: any) {
 		const { value } = currentTarget;
 		setQuery(value);
-	};
+	}
 
 	return (
 		<div>
@@ -536,7 +559,11 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 										checked={car.value}
 										onChange={(e: any) => {
 											const target = e.target as HTMLInputElement;
-											const newArr = [...checkedCars.slice(0, index), target.checked, ...checkedCars.slice(index + 1)];
+											const newArr = [
+												...checkedCars.slice(0, index),
+												target.checked,
+												...checkedCars.slice(index + 1),
+											];
 											setCheckedCars(newArr);
 										}}
 									>
@@ -564,7 +591,7 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 	function handleOnSearch({ currentTarget = {} }: any) {
 		const { value } = currentTarget;
 		setQuery(value);
-	};
+	}
 
 	return (
 		<div>
@@ -621,7 +648,11 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 											checked={car.value}
 											onChange={(e: any) => {
 												const target = e.target as HTMLInputElement;
-												const newArr = [...checkedCars.slice(0, index), target.checked, ...checkedCars.slice(index + 1)];
+												const newArr = [
+													...checkedCars.slice(0, index),
+													target.checked,
+													...checkedCars.slice(index + 1),
+												];
 												setCheckedCars(newArr);
 											}}
 										>
@@ -636,9 +667,8 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 										</Checkbox>
 									</div>
 								</div>
-								)
-							}
-						)}
+							);
+						})}
 					</div>
 				</Card>
 			</div>
