@@ -76,7 +76,6 @@ export interface ISharedOwnProps {
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = StatefulTooltipProps;
-
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
 /**
