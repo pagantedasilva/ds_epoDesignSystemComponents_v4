@@ -47,10 +47,21 @@ export const Borders = () => {
                 border-width: .2rem;
             }
             .highlight {
+				line-height: var(--epods--line-height-base-p);
                 padding: 1rem;
                 margin-bottom: 1rem;
                 background-color: #f8f9fa;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
+            }
+            .highlighter-rouge {
+                    padding: 2px 4px;
+                    font-size: 90%;
+                    color: #c7254e;
+                    background-color: #f9f2f4;
+                    border-radius: 4px;
+                    font-size: 14px; 
+                    font-weight: 700; 
+                    line-height: 28px;
             }
             `}
 			</style>
@@ -207,7 +218,8 @@ export const Borders = () => {
 				<span className="bd-content-title">Sizes</span>
 			</h2>
 			<p>
-				Use <code>.rounded-lg</code> or <code>.rounded-sm</code> for larger or smaller border-radius.
+				Use <code className="highlighter-rouge">.rounded-lg</code> or{' '}
+				<code className="highlighter-rouge">.rounded-sm</code> for larger or smaller border-radius.
 			</p>
 			<hr />
 			<div className="bd-example  bd-example-border-utils">

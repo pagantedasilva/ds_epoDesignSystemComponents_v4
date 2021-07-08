@@ -27,10 +27,21 @@ export const Flex = () => {
                 border-width: .2rem;
             }
             .highlight {
+				line-height: var(--epods--line-height-base-p);
                 padding: 1rem;
                 margin-bottom: 1rem;
                 background-color: #f8f9fa;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
+            }
+            .highlighter-rouge {
+                    padding: 2px 4px;
+                    font-size: 90%;
+                    color: #c7254e;
+                    background-color: #f9f2f4;
+                    border-radius: 4px;
+                    font-size: 14px; 
+                    font-weight: 700; 
+                    line-height: 28px;
             }
             `}
 			</style>
@@ -50,9 +61,9 @@ export const Flex = () => {
 				<span className="bd-content-title">Enable flex behaviors</span>
 			</h2>
 			<p>
-				Apply <code>display</code> utilities to create a flexbox container and transform{' '}
-				<strong>direct children elements</strong> into flex items. Flex containers and items are able to be
-				modified further with additional flex properties.
+				Apply <code className="highlighter-rouge">display</code> utilities to create a flexbox container and
+				transform <strong>direct children elements</strong> into flex items. Flex containers and items are able
+				to be modified further with additional flex properties.
 			</p>
 			<hr />
 			<div className="bd-example">
@@ -103,13 +114,15 @@ export const Flex = () => {
 			</h2>
 			<p>
 				Set the direction of flex items in a flex container with direction utilities. In most cases you can omit
-				the horizontal class here as the browser default is <code>row</code>. However, you may encounter
-				situations where you needed to explicitly set this value (like responsive layouts).
+				the horizontal class here as the browser default is <code className="highlighter-rouge">row</code>.
+				However, you may encounter situations where you needed to explicitly set this value (like responsive
+				layouts).
 			</p>
 			<hr />
 			<p>
-				Use <code>.flex-row</code> to set a horizontal direction (the browser default), or{' '}
-				<code>.flex-row-reverse</code> to start the horizontal direction from the opposite side.
+				Use <code className="highlighter-rouge">.flex-row</code> to set a horizontal direction (the browser
+				default), or <code className="highlighter-rouge">.flex-row-reverse</code> to start the horizontal
+				direction from the opposite side.
 			</p>
 			<div className="bd-example">
 				<div className="d-flex flex-row bg-secondary mb-m">
@@ -141,8 +154,9 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Use <code>.flex-column</code> to set a vertical direction, or <code>.flex-column-reverse</code> to start
-				the vertical direction from the opposite side.
+				Use <code className="highlighter-rouge">.flex-column</code> to set a vertical direction, or{' '}
+				<code className="highlighter-rouge">.flex-column-reverse</code> to start the vertical direction from the
+				opposite side.
 			</p>
 			<div className="bd-example">
 				<div className="d-flex flex-column bg-secondary mb-m">
@@ -174,7 +188,7 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>flex-direction</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">flex-direction</code>.
 			</p>
 			<ul>
 				<li>
@@ -210,10 +224,13 @@ export const Flex = () => {
 				<span className="bd-content-title">Justify content</span>
 			</h2>
 			<p>
-				Use <code>justify-content</code> utilities on flexbox containers to change the alignment of flex items
-				on the main axis (the x-axis to start, y-axis if <code>flex-direction: column</code>). Choose from{' '}
-				<code>start</code> (browser default), <code>end</code>, <code>center</code>, <code>between</code>, or{' '}
-				<code>around</code>.
+				Use <code className="highlighter-rouge">justify-content</code> utilities on flexbox containers to change
+				the alignment of flex items on the main axis (the x-axis to start, y-axis if{' '}
+				<code className="highlighter-rouge">flex-direction: column</code>). Choose from{' '}
+				<code className="highlighter-rouge">start</code> (browser default),{' '}
+				<code className="highlighter-rouge">end</code>, <code className="highlighter-rouge">center</code>,{' '}
+				<code className="highlighter-rouge">between</code>, or <code className="highlighter-rouge">around</code>
+				.
 			</p>
 			<hr />
 			<div className="bd-example">
@@ -256,7 +273,7 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>justify-content</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">justify-content</code>.
 			</p>
 			<ul>
 				<li>
@@ -298,10 +315,12 @@ export const Flex = () => {
 				<span className="bd-content-title">Align items</span>
 			</h2>
 			<p>
-				Use <code>align-items</code> utilities on flexbox containers to change the alignment of flex items on
-				the cross axis (the y-axis to start, x-axis if <code>flex-direction: column</code>). Choose from{' '}
-				<code>start</code>, <code>end</code>, <code>center</code>, <code>baseline</code>, or{' '}
-				<code>stretch</code> (browser default).
+				Use <code className="highlighter-rouge">align-items</code> utilities on flexbox containers to change the
+				alignment of flex items on the cross axis (the y-axis to start, x-axis if{' '}
+				<code className="highlighter-rouge">flex-direction: column</code>). Choose from{' '}
+				<code className="highlighter-rouge">start</code>, <code className="highlighter-rouge">end</code>,{' '}
+				<code className="highlighter-rouge">center</code>, <code className="highlighter-rouge">baseline</code>,
+				or <code className="highlighter-rouge">stretch</code> (browser default).
 			</p>
 			<hr />
 			<div className="bd-example">
@@ -344,7 +363,7 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>align-items</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">align-items</code>.
 			</p>
 			<ul>
 				<li>
@@ -386,10 +405,13 @@ export const Flex = () => {
 				<span className="bd-content-title">Align self</span>
 			</h2>
 			<p>
-				Use <code>align-self</code> utilities on flexbox items to individually change their alignment on the
-				cross axis (the y-axis to start, x-axis if <code>flex-direction: column</code>). Choose from the same
-				options as <code>align-items</code>: <code>start</code>, <code>end</code>, <code>center</code>,{' '}
-				<code>baseline</code>, or <code>stretch</code> (browser default).
+				Use <code className="highlighter-rouge">align-self</code> utilities on flexbox items to individually
+				change their alignment on the cross axis (the y-axis to start, x-axis if{' '}
+				<code className="highlighter-rouge">flex-direction: column</code>). Choose from the same options as{' '}
+				<code className="highlighter-rouge">align-items</code>: <code className="highlighter-rouge">start</code>
+				, <code className="highlighter-rouge">end</code>, <code className="highlighter-rouge">center</code>,{' '}
+				<code className="highlighter-rouge">baseline</code>, or{' '}
+				<code className="highlighter-rouge">stretch</code> (browser default).
 			</p>
 			<hr />
 			<div className="bd-example">
@@ -432,7 +454,7 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>align-self</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">align-self</code>.
 			</p>
 			<ul>
 				<li>
@@ -474,9 +496,9 @@ export const Flex = () => {
 				<span className="bd-content-title">Fill</span>
 			</h2>
 			<p>
-				Use the <code>.flex-fill</code> class on a series of sibling elements to force them into widths equal to
-				their content (or equal widths if their content does not surpass their border-boxes) while taking up all
-				available horizontal space.
+				Use the <code className="highlighter-rouge">.flex-fill</code> class on a series of sibling elements to
+				force them into widths equal to their content (or equal widths if their content does not surpass their
+				border-boxes) while taking up all available horizontal space.
 			</p>
 			<hr />
 			<div className="bd-example">
@@ -499,7 +521,7 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>flex-fill</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">flex-fill</code>.
 			</p>
 			<ul>
 				<li>
@@ -517,8 +539,9 @@ export const Flex = () => {
 				<span className="bd-content-title">Grow and shrink</span>
 			</h2>
 			<p>
-				Use <code>.flex-grow-*</code> utilities to toggle a flex item’s ability to grow to fill available space.
-				In the example below, the <code>.flex-grow-1</code> elements uses all available space it can, while
+				Use <code className="highlighter-rouge">.flex-grow-*</code> utilities to toggle a flex item’s ability to
+				grow to fill available space. In the example below, the{' '}
+				<code className="highlighter-rouge">.flex-grow-1</code> elements uses all available space it can, while
 				allowing the remaining two flex items their necessary space.
 			</p>
 			<hr />
@@ -536,9 +559,11 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Use <code>.flex-shrink-*</code> utilities to toggle a flex item’s ability to shrink if necessary. In the
-				example below, the second flex item with <code>.flex-shrink-1</code> is forced to wrap its contents to a
-				new line, “shrinking” to allow more space for the previous flex item with <code>.w-100</code>.
+				Use <code className="highlighter-rouge">.flex-shrink-*</code> utilities to toggle a flex item’s ability
+				to shrink if necessary. In the example below, the second flex item with{' '}
+				<code className="highlighter-rouge">.flex-shrink-1</code> is forced to wrap its contents to a new line,
+				“shrinking” to allow more space for the previous flex item with{' '}
+				<code className="highlighter-rouge">.w-100</code>.
 			</p>
 			<div className="bd-example">
 				<div className="d-flex bg-secondary">
@@ -553,7 +578,8 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>flex-grow</code> and <code>flex-shrink</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">flex-grow</code> and{' '}
+				<code className="highlighter-rouge">flex-shrink</code>.
 			</p>
 			<ul>
 				<li>
@@ -594,13 +620,14 @@ export const Flex = () => {
 			<p>
 				Flexbox can do some pretty awesome things when you mix flex alignments with auto margins. Shown below
 				are three examples of controlling flex items via auto margins: default (no auto margin), pushing two
-				items to the right (<code>.mr-auto</code>), and pushing two items to the left (<code>.ml-auto</code>).
+				items to the right (<code className="highlighter-rouge">.mr-auto</code>), and pushing two items to the
+				left (<code className="highlighter-rouge">.ml-auto</code>).
 			</p>
 			<hr />
 			<p>
 				<strong>
 					Unfortunately, IE10 and IE11 do not properly support auto margins on flex items whose parent has a
-					non-default <code>justify-content</code> value.
+					non-default <code className="highlighter-rouge">justify-content</code> value.
 				</strong>{' '}
 				<a href="https://stackoverflow.com/a/37535548">See this StackOverflow answer</a> for more details.
 			</p>
@@ -633,9 +660,11 @@ export const Flex = () => {
 				<span className="bd-content-title">With align-items</span>
 			</h3>
 			<p>
-				Vertically move one flex item to the top or bottom of a container by mixing <code>align-items</code>,{' '}
-				<code>flex-direction: column</code>, and <code>margin-top: auto</code> or{' '}
-				<code>margin-bottom: auto</code>.
+				Vertically move one flex item to the top or bottom of a container by mixing{' '}
+				<code className="highlighter-rouge">align-items</code>,{' '}
+				<code className="highlighter-rouge">flex-direction: column</code>, and{' '}
+				<code className="highlighter-rouge">margin-top: auto</code> or{' '}
+				<code className="highlighter-rouge">margin-bottom: auto</code>.
 			</p>
 			<div className="bd-example">
 				<div className="d-flex align-items-start flex-column bg-secondary mb-m" style={{ height: '200px' }}>
@@ -661,8 +690,9 @@ export const Flex = () => {
 			</h2>
 			<p>
 				Change how flex items wrap in a flex container. Choose from no wrapping at all (the browser default)
-				with <code>.flex-nowrap</code>, wrapping with <code>.flex-wrap</code>, or reverse wrapping with{' '}
-				<code>.flex-wrap-reverse</code>.
+				with <code className="highlighter-rouge">.flex-nowrap</code>, wrapping with{' '}
+				<code className="highlighter-rouge">.flex-wrap</code>, or reverse wrapping with{' '}
+				<code className="highlighter-rouge">.flex-wrap-reverse</code>.
 			</p>
 			<hr />
 			<div className="bd-example">
@@ -731,7 +761,7 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>flex-wrap</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">flex-wrap</code>.
 			</p>
 			<ul>
 				<li>
@@ -785,10 +815,11 @@ export const Flex = () => {
 				<span className="bd-content-title">Order</span>
 			</h2>
 			<p>
-				Change the <em>visual</em> order of specific flex items with a handful of <code>order</code> utilities.
-				We only provide options for making an item first or last, as well as a reset to use the DOM order. As{' '}
-				<code>order</code> takes any integer value (e.g., <code>5</code>), add custom CSS for any additional
-				values needed.
+				Change the <em>visual</em> order of specific flex items with a handful of{' '}
+				<code className="highlighter-rouge">order</code> utilities. We only provide options for making an item
+				first or last, as well as a reset to use the DOM order. As{' '}
+				<code className="highlighter-rouge">order</code> takes any integer value (e.g.,{' '}
+				<code className="highlighter-rouge">5</code>), add custom CSS for any additional values needed.
 			</p>
 			<hr />
 			<div className="bd-example">
@@ -805,7 +836,7 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>order</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">order</code>.
 			</p>
 			<ul>
 				<li>
@@ -1009,10 +1040,13 @@ export const Flex = () => {
 				<span className="bd-content-title">Align content</span>
 			</h2>
 			<p>
-				Use <code>align-content</code> utilities on flexbox containers to align flex items <em>together</em> on
-				the cross axis. Choose from <code>start</code> (browser default), <code>end</code>, <code>center</code>,{' '}
-				<code>between</code>, <code>around</code>, or <code>stretch</code>. To demonstrate these utilities,
-				we’ve enforced <code>flex-wrap: wrap</code> and increased the number of flex items.
+				Use <code className="highlighter-rouge">align-content</code> utilities on flexbox containers to align
+				flex items <em>together</em> on the cross axis. Choose from{' '}
+				<code className="highlighter-rouge">start</code> (browser default),{' '}
+				<code className="highlighter-rouge">end</code>, <code className="highlighter-rouge">center</code>,{' '}
+				<code className="highlighter-rouge">between</code>, <code className="highlighter-rouge">around</code>,
+				or <code className="highlighter-rouge">stretch</code>. To demonstrate these utilities, we’ve enforced{' '}
+				<code className="highlighter-rouge">flex-wrap: wrap</code> and increased the number of flex items.
 			</p>
 			<hr />
 			<p>
@@ -1177,7 +1211,7 @@ export const Flex = () => {
 				</pre>
 			</div>
 			<p>
-				Responsive variations also exist for <code>align-content</code>.
+				Responsive variations also exist for <code className="highlighter-rouge">align-content</code>.
 			</p>
 			<ul>
 				<li>

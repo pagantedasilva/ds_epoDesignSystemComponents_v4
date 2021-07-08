@@ -550,7 +550,7 @@
 // --------------------------------------------------
 // Create row for grid system
 @mixin make-row($gutter) {
-	width: 100%;
+	// width: 100%;
 	display: flex;
 	flex-wrap: wrap;
 	margin-right: $gutter / -2;
@@ -579,6 +579,10 @@
 // Columns Loop
 @mixin columns-loop($name, $columns, $gutter) {
 	@for $i from 0 through $columns {
+		/* &-#{$i} {
+			@include col-props($i, $columns, $gutter);
+		} */
+
 		&-#{$name}-#{$i} {
 			@include col-props($i, $columns, $gutter);
 		}
@@ -627,4 +631,22 @@
 		padding-left: 0;
 		padding-right: 0;
 	}
+}
+
+@mixin container-base($margin) {
+	margin-right: $margin;
+	margin-left: $margin;
+	width: auto;
+	padding-right: $grid-gutter-side;
+	padding-left: $grid-gutter-side;
+	@include no-gutter();
+}
+
+@mixin container-base-important($margin) {
+	margin-right: $margin !important;
+	margin-left: $margin !important;
+	width: auto;
+	padding-right: $grid-gutter-side;
+	padding-left: $grid-gutter-side;
+	@include no-gutter();
 }

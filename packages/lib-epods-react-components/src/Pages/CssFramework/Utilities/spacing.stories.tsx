@@ -27,10 +27,21 @@ export const Spacing = () => {
                 border-width: .2rem;
             }
             .highlight {
+				line-height: var(--epods--line-height-base-p);
                 padding: 1rem;
                 margin-bottom: 1rem;
                 background-color: #f8f9fa;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
+            }
+            .highlighter-rouge {
+                    padding: 2px 4px;
+                    font-size: 90%;
+                    color: #c7254e;
+                    background-color: #f9f2f4;
+                    border-radius: 4px;
+                    font-size: 14px; 
+                    font-weight: 700; 
+                    line-height: 28px;
             }
             `}
 			</style>
@@ -421,12 +432,12 @@ export const Spacing = () => {
 				that with <code>.mx-md-n5</code> on the parent <code>.row</code>.
 			</p>
 			<div className="bd-example">
-				<div class="epo-row mx-md-nxl">
-					<div class="epo-col px-md-xl">
-						<div class="p-m border bg-light">Custom column padding</div>
+				<div className="row mx-md-nxl">
+					<div className="col px-md-xl">
+						<div className="p-m border bg-light">Custom column padding</div>
 					</div>
-					<div class="epo-col px-md-xl">
-						<div class="p-m border bg-light">Custom column padding</div>
+					<div className="col px-md-xl">
+						<div className="p-m border bg-light">Custom column padding</div>
 					</div>
 				</div>
 			</div>
@@ -434,9 +445,9 @@ export const Spacing = () => {
 			<div className="highlight">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<div class="epo-row mx-md-nxl">
-  <div class="epo-col px-md-xl"><div class="p-m border bg-light">Custom column padding</div></div>
-  <div class="epo-col px-md-xl"><div class="p-m border bg-light">Custom column padding</div></div>
+						{`<div class="row mx-md-nxl">
+  <div class="col px-md-xl"><div class="p-m border bg-light">Custom column padding</div></div>
+  <div class="col px-md-xl"><div class="p-m border bg-light">Custom column padding</div></div>
 </div>`}
 					</code>
 				</pre>

@@ -27,10 +27,21 @@ export const Colors = () => {
                 border-width: .2rem;
             }
             .highlight {
+				line-height: var(--epods--line-height-base-p);
                 padding: 1rem;
                 margin-bottom: 1rem;
                 background-color: #f8f9fa;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
+            }
+            .highlighter-rouge {
+                    padding: 2px 4px;
+                    font-size: 90%;
+                    color: #c7254e;
+                    background-color: #f9f2f4;
+                    border-radius: 4px;
+                    font-size: 14px; 
+                    font-weight: 700; 
+                    line-height: 28px;
             }
             `}
 			</style>
@@ -48,8 +59,8 @@ export const Colors = () => {
 				<h4 id="dealing-with-specificity">Dealing with specificity</h4>
 				<p>
 					Sometimes contextual classes cannot be applied due to the specificity of another selector. In some
-					cases, a sufficient workaround is to wrap your element’s content in a <code>&lt;div&gt;</code> with
-					the class.
+					cases, a sufficient workaround is to wrap your element’s content in a{' '}
+					<code className="highlighter-rouge">&lt;div&gt;</code> with the class.
 				</p>
 			</div>
 			<div className="bd-callout bd-callout-warning">
@@ -58,7 +69,8 @@ export const Colors = () => {
 					Using color to add meaning only provides a visual indication, which will not be conveyed to users of
 					assistive technologies – such as screen readers. Ensure that information denoted by the color is
 					either obvious from the content itself (e.g. the visible text), or is included through alternative
-					means, such as additional text hidden with the <code>.sr-only</code> class.
+					means, such as additional text hidden with the <code className="highlighter-rouge">.sr-only</code>{' '}
+					class.
 				</p>
 			</div>
 			<h2 id="color" className="mt-l">
@@ -158,9 +170,9 @@ export const Colors = () => {
 				Similar to the contextual text color classes, easily set the background of an element to any contextual
 				class. Anchor components will darken on hover, just like the text classes. Background utilities{' '}
 				<strong>
-					do not set <code>color</code>
+					do not set <code className="highlighter-rouge">color</code>
 				</strong>
-				, so in some cases you’ll want to use <code>.text-*</code> utilities.
+				, so in some cases you’ll want to use <code className="highlighter-rouge">.text-*</code> utilities.
 			</p>
 			<hr />
 			<div className="bd-example">
