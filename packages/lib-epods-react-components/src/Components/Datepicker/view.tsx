@@ -15,25 +15,20 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const InputOverrides = { ...overrides?.Input };
 	delete overrides?.Input;
 
+	const customOverridesResults = customOverrides(
+		props,
+		HTMLAttrs.dataProps,
+		HTMLAttrs.ariaProps,
+		HTMLAttrs.rest,
+		InputOverrides,
+	);
+
 	return (
 		<Datepicker
 			{...rest}
 			ref={ref}
 			formatString={props.timeSelectStart ? 'dd.MM.yyyy hh:mm' : 'dd.MM.yyyy'}
-			overrides={
-				overrides
-					? mergeOverrides(
-							customOverrides(
-								props,
-								HTMLAttrs.dataProps,
-								HTMLAttrs.ariaProps,
-								HTMLAttrs.rest,
-								InputOverrides,
-							),
-							overrides as any,
-					  )
-					: customOverrides(props, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest, InputOverrides)
-			}
+			overrides={overrides ? mergeOverrides(customOverridesResults, overrides as any) : customOverridesResults}
 		/>
 	);
 });

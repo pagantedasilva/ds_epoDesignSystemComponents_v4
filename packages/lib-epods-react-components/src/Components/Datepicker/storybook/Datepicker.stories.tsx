@@ -77,6 +77,9 @@ export const Info = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
+
+	const ref = React.useRef();
+
 	return (
 		<div style={{ width: '40rem' }}>
 			<FormControl
@@ -102,8 +105,10 @@ export const Info = (args: IPropTypes) => {
 						setValue(Array.isArray(date) ? date : [date]);
 						console.log('changed');
 					}}
+					mountNode={ref.current}
 				/>
 			</FormControl>
+			<span ref={ref}>Hello</span>
 		</div>
 	);
 };
