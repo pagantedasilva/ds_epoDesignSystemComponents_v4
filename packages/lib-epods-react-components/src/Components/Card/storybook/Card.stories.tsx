@@ -488,9 +488,12 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 	const [checkedCars, setCheckedCars] = useState(cars);
 	const [query, setQuery] = useState('');
 
-	const fuse = new Fuse(cars, {
+	const options = {
+		includeScore: true,
 		keys: ['brand', 'model', 'type', 'year'],
-	});
+	};
+
+	const fuse = new Fuse(cars, options);
 
 	const results = fuse.search(query);
 	const carResults = query ? results.map(result => result.item) : cars;
@@ -500,6 +503,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 		setQuery(value);
 	}
 
+	console.log('results ', results);
 	return (
 		<div>
 			<div style={{ display: 'flex', padding: '8px' }}>
@@ -579,6 +583,12 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 						))}
 					</div>
 				</Card>
+				<pre className="mt-xl">
+					<div>Search results score</div>
+					{results.map(res => {
+						return <div>{Number(res.score)}</div>;
+					})}
+				</pre>
 			</div>
 		</div>
 	);
