@@ -18,7 +18,6 @@ describe("Breadcrumbs component", () => {
         cy.checkA11y('#root li', null, reportConfig);
 
     });
-
     it('check for a11y errors on breadcrumbs after removing colapsed mode', () => {
         cy.get('#root button').click();
         cy.checkA11y('#root li', null, reportConfig);

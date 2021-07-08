@@ -48,9 +48,9 @@ export function reportConfig(violations) {
     });
 }
 
-// function to call on the tests (checkPageA11y)
+// function to call on the tests (visitPage)
 Cypress.Commands.add("visitPage", (path) => {
-    const localhost = "localhost:63880/";
+    const localhost = "localhost:64740/";
     cy.visit(localhost + path);
     cy.injectAxe();
     // cy.checkA11y(null, null, reportConfig);
