@@ -3,7 +3,7 @@ import { styled, StyletronComponent } from 'styletron-react';
 export const Wrapper: StyletronComponent<any> = styled('div', {
 	display: 'flex',
 	flexDirection: 'column',
-	width: '95vw',
+	width: '90vw',
 	height: '95vh',
 });
 
@@ -13,7 +13,6 @@ export const FlexLayoutContainer: StyletronComponent<any> = styled('div', {
 	width: '100%',
 	height: '100%',
 	backgroundColor: 'var(--epods--color-grey-50)',
-	//position: 'absolute',
 });
 
 export const FlexLayoutWrapper: StyletronComponent<any> = styled('div', {
@@ -55,4 +54,49 @@ export const BoldText: StyletronComponent<any> = styled('span', {
 export const ItalicText: StyletronComponent<any> = styled('span', {
 	fontStyle: 'italic',
 	outline: 'none',
+});
+
+export const WidgetContainer: StyletronComponent<any> = styled('div', {
+	display: 'flex',
+	flexDirection: 'column',
+	justifyContent: 'flex-start',
+	width: '100%',
+	height: '100%',
+	padding: '1.8rem',
+	backgroundColor: 'var(--epods--color-white)',
+	fontFamily: 'var(--epods--font-secondary)',
+	fontSize: 'var(--epods--font-size-base-p)',
+	color: 'var(--epods--color-bluegrey-500)',
+});
+
+export const WidgetHeader: StyletronComponent<any> = styled('div', {
+	position: 'absolute',
+	textAlign: 'center',
+	top: '1.8rem',
+	left: '1.8rem',
+	right: '1.8rem',
+	minHeight: '36px',
+	padding: '0.4rem',
+	backgroundColor: 'var(--epods--color-grey-100)',
+});
+
+export const WidgetBody: StyletronComponent<any> = styled('div', {
+	width: '100%',
+	padding: '0.4rem',
+	backgroundColor: 'var(--epods--color-grey-100)',
+	margin: '60px 0',
+	height: '-webkit-fill-available',
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'center',
+});
+
+export const WidgetFooter: StyletronComponent<any> = styled('div', {
+	position: 'absolute',
+	textAlign: 'center',
+	bottom: '1.8rem',
+	left: '1.8rem',
+	right: '1.8rem',
+	padding: '0.4rem',
+	backgroundColor: 'var(--epods--color-grey-100)',
 });
