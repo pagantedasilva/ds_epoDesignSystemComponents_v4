@@ -50,7 +50,7 @@ export function reportConfig(violations) {
 
 // function to call on the tests (visitPage)
 Cypress.Commands.add("visitPage", (path) => {
-    const localhost = "localhost:64740/";
+    const localhost = "localhost:55054/";
     cy.visit(localhost + path);
     cy.injectAxe();
     // cy.checkA11y(null, null, reportConfig);
