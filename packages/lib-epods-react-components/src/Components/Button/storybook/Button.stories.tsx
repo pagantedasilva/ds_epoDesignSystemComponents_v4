@@ -6,7 +6,6 @@ import { Button as _Button } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
-import { Link } from '../../Link'
 
 export default {
 	title: 'Basics/Button',
@@ -62,9 +61,9 @@ export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 				<Button {...args} theme="toggle" isSelected>
 					Full screen
 				</Button>{' '}
-				<Link as="button">
+				<Button {...args} theme="minimal">
 					Read more
-				</Link>
+				</Button>{' '}
 			</div>
 			<div>
 				<Button {...args} theme="secondary">
@@ -165,10 +164,10 @@ export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button {...args} theme="tertiary-phantom">
 				Print
 			</Button>
-			<Button {...args} theme="tertiary-phantom" iconAfter="print">
-				Print
+			<Button {...args} theme="tertiary-phantom" iconAfter="edit">
+				Button
 			</Button>
-			<Button {...args} className="mr-s" iconBefore="filter_alt" theme="tertiary-phantom" />
+			<Button {...args} className="mr-s" iconBefore="print" theme="tertiary-phantom" />
 		</>
 	);
 };
