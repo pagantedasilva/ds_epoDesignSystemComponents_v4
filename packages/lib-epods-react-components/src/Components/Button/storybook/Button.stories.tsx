@@ -6,6 +6,7 @@ import { Button as _Button } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
+import { Link } from '../../Link'
 
 export default {
 	title: 'Basics/Button',
@@ -50,6 +51,31 @@ export default {
 };
 
 export const Info = ({ children = 'Button', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
+
+export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
+	return (
+		<div style={{ display: 'flex', justifyContent: 'space-between' }}>
+			<div>
+				<Button {...args} theme="tertiary">
+					Download
+				</Button>{' '}
+				<Button {...args} theme="toggle" isSelected>
+					Full screen
+				</Button>{' '}
+				<Link as="button">
+					Read more
+				</Link>
+			</div>
+			<div>
+				<Button {...args} theme="secondary">
+					Cancel
+				</Button>{' '}
+				<Button {...args}>Send</Button>{' '}
+			</div>
+		</div>
+	);
+};
+
 export const Themes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
@@ -70,17 +96,10 @@ export const Toggle = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button theme="toggle" className="mr-s">
-				Toggle
+				Closed
 			</Button>
 			<Button theme="toggle" isSelected>
-				Toggle
-			</Button>
-			<hr />
-			<Button theme="toggle-phantom" className="mr-s">
-				Toggle
-			</Button>
-			<Button theme="toggle-phantom" isSelected>
-				Toggle
+				Open
 			</Button>
 		</>
 	);
@@ -124,19 +143,36 @@ export const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
 		</>
 	);
 };
+
 export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} className="mr-s" iconBefore="warning">
-				Before
+			<Button {...args} className="mr-s" iconAfter="file_download" theme="toggle">
+				Download
 			</Button>
-			<Button {...args} className="mr-s" iconAfter="check">
-				After
+			<Button {...args} className="mr-s" iconBefore="fullscreen" theme="toggle" isSelected>
+				Full screen
 			</Button>
-			<Button {...args} className="mr-s" iconBefore="edit" aria-label="action_name" />
+			<Button {...args} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary"/>
+			<Button {...args} className="mr-s" iconBefore="send" aria-label="action_name" />
 		</>
 	);
 };
+
+export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
+	return (
+		<>
+			<Button {...args} theme="tertiary-phantom">
+				Print
+			</Button>
+			<Button {...args} theme="tertiary-phantom" iconAfter="print">
+				Print
+			</Button>
+			<Button {...args} className="mr-s" iconBefore="filter_alt" theme="tertiary-phantom" />
+		</>
+	);
+};
+
 export const Loading = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
