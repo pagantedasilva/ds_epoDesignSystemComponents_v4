@@ -168,7 +168,7 @@ export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button {...args} theme="tertiary-phantom" iconAfter="print">
 				Print
 			</Button>
-			<Button {...args} className="mr-s" iconBefore="filter_alt" theme="tertiary-phantom" />
+			<Button {...args} className="mr-s" iconBefore="print" theme="tertiary-phantom" />
 		</>
 	);
 };
