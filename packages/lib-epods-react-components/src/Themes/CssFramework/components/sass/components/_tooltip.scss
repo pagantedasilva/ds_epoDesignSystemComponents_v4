@@ -1,8 +1,8 @@
 /* Tooltip */
-[data-epo='epo-tooltip'],
-[data-epo='epo-popover'], 
-:root ::part(epo-tooltip), 
-:root ::part(epo-popover) {
+[data-epo='epo-tooltip-#{$version}'],
+[data-epo='epo-popover-#{$version}'],
+:root ::part(epo-tooltip-#{$version}),
+:root ::part(epo-popover-#{$version}) {
 	--epods--tooltip-padding: 0.4rem 0.7rem;
 	--epods--tooltip-fontSize: 1.6rem;
 	--epods--tooltip-lineHeight: 2.4rem;

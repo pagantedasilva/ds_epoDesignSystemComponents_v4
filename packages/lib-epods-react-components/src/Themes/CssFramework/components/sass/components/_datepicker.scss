@@ -1,5 +1,5 @@
-[data-epo='epo-datepicker'], 
-:root ::part(epo-datepicker) {
+[data-epo='epo-datepicker-#{$version}'],
+:root ::part(epo-datepicker-#{$version}) {
 	--epods--datepicker-font-base: var(--epods--font-secondary);
 	--epods--datepicker-font-size: var(--epods--font-size-p);
 }

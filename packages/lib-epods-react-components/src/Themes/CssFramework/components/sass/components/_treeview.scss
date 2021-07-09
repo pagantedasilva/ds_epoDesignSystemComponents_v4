@@ -1,5 +1,5 @@
-[data-epo='epo-treeview'], 
-:root ::part(epo-treeview) {
+[data-epo='epo-treeview-#{$version}'],
+:root ::part(epo-treeview-#{$version}) {
 	--epods--treeview-item-padding-v: 1.6rem;
 	--epods--treeview-item-padding-h: 1.4rem;
 	--epods--treeview-chevron-size: 1.8rem;

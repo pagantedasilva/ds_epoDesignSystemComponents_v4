@@ -592,6 +592,13 @@
 		}
 	}
 
+	&-#{$name} {
+		@include flex-basis(0);
+		@include flex-grow(1);
+		@include gutter($grid-gutter);
+		max-width: 100%;
+	}
+
 	&-#{$name}-#{'none'} {
 		display: none;
 	}
@@ -613,6 +620,43 @@
 		padding-right: 0 !important;
 	}
 }
+// Columns Loop
+@mixin columns-loop-default($columns, $gutter) {
+	@for $i from 0 through $columns {
+		/* &-#{$i} {
+			@include col-props($i, $columns, $gutter);
+		} */
+
+		&-#{$i} {
+			@include col-props($i, $columns, $gutter);
+		}
+
+		&-shift-#{$i} {
+			margin-left: col-width($i, $columns);
+		}
+	}
+
+	&-#{'none'} {
+		display: none;
+	}
+
+	&-#{'block'} {
+		display: block;
+	}
+
+	&-#{'no-gutter'} {
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	&-#{'no-gutter-left'} {
+		padding-left: 0 !important;
+	}
+
+	&-#{'no-gutter-right'} {
+		padding-right: 0 !important;
+	}
+}
 
 // Grid base
 @mixin grid-base($width, $side-margin) {
@@ -626,8 +670,8 @@
 
 // Useful when need columns without gutter
 @mixin no-gutter {
-	.epo-no-gutter,
-	.row.epo-no-gutter [class*='col'] {
+	.no-gutter,
+	.row.no-gutter [class*='col'] {
 		padding-left: 0;
 		padding-right: 0;
 	}

@@ -204,8 +204,8 @@ export const RefOverrides = () => {
 					expanded={expanded}
 					onChange={() => setExpanded(!expanded)}
 					title={
-						<div className="d-flex p-xl justify-content-space-between">
-							Panel header<div>1324</div>1324
+						<div className="d-flex p-xl justify-content-space-between w-100">
+							Panel header<div>1324</div>
 						</div>
 					}
 					ref={myRef}
@@ -217,13 +217,6 @@ export const RefOverrides = () => {
 								borderRightWidth: 0,
 								borderLeftWidth: 0,
 								boxShadow: 'none',
-							},
-						},
-						Header: {
-							style: {
-								backgroundColor: 'red',
-								color: 'blue',
-								padding: '0px',
 							},
 						},
 						Content: {
@@ -263,13 +256,6 @@ export const RefOverrides = () => {
 									borderRightWidth: 0,
 									borderLeftWidth: 0,
 									boxShadow: 'none',
-								},
-							},
-							Header: {
-								style: {
-									backgroundColor: 'red',
-									color: 'blue',
-									padding: '0px',
 								},
 							},
 							Content: {

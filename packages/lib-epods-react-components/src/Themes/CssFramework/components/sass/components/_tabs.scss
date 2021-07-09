@@ -1,6 +1,6 @@
 /* Tabs and Tab */
-[data-epo='epo-tabs'], 
-:root ::part(epo-tabs) {
+[data-epo='epo-tabs-#{$version}'],
+:root ::part(epo-tabs-#{$version}) {
 	/* Colors */
 	--epods--tab-color-default: var(--epods--color-brand-blue);
 	--epods--tab-color-active: var(--epods--color-primary);

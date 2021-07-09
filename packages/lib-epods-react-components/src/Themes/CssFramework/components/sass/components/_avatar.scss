@@ -1,6 +1,6 @@
 /* Panel */
-[data-epo='epo-avatar'], 
-:root ::part(epo-avatar) {
+[data-epo='epo-avatar-#{$version}'],
+:root ::part(epo-avatar-#{$version}) {
 	--epods--avatar-background: var(--epods--color-bluegrey-500);
 	--epods--avartar-size: 3rem;
 

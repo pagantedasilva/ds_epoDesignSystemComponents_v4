@@ -1,17 +1,17 @@
 /* Checkbox */
-[data-epo='epo-checkbox'],
-[data-epo='epo-radio'],
-[data-epo='epo-toggle'],
-[data-epo='epo-data-tree'],
-[data-epo='epo-data-table'],
-.p-datatable,
-.p-treetable, 
-:root ::part(epo-checkbox), 
-:root ::part(epo-radio), 
-:root ::part(epo-toggle), 
-:root ::part(epo-table), 
-:root ::part(p-datatable), 
-:root ::part(p-treetable) {
+[data-epo='epo-checkbox-#{$version}'],
+[data-epo='epo-radio-#{$version}'],
+[data-epo='epo-toggle-#{$version}'],
+[data-epo='epo-data-tree-#{$version}'],
+[data-epo='epo-data-table-#{$version}'],
+.p-datatable-#{$version},
+.p-treetable-#{$version},
+:root ::part(epo-checkbox-#{$version}),
+:root ::part(epo-radio-#{$version}),
+:root ::part(epo-toggle-#{$version}),
+:root ::part(epo-table-#{$version}),
+:root ::part(p-datatable-#{$version}),
+:root ::part(p-treetable-#{$version}) {
 	--epods--checkbox-tickFill: var(--epods--color-bluegrey-200);
 	--epods--checkbox-tickFillHover: var(--epods--color-bluegrey-100);
 	--epods--checkbox-tickFillActive: var(--epods--color-bluegrey-200);

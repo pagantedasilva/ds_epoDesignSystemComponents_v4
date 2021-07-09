@@ -1,6 +1,6 @@
 /* Link */
-[data-epo='epo-breadcrumbs'], 
-:root ::part(epo-breadcrumbs)  {
+[data-epo='epo-breadcrumbs-#{$version}'],
+:root ::part(epo-breadcrumbs-#{$version}) {
 	--epods--breadcrumbs-base-font: var(--epods--font-secondary);
 	--epods--breadcrumbs-base-font-color: var(--epods--color-bluegrey-800);
 	--epods--breadcrumbs-base-font-size: var(--epods--font-size-p);

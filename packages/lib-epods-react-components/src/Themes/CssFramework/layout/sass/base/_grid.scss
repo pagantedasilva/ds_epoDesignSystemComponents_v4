@@ -184,6 +184,7 @@
 }
 
 .col {
+	@include columns-loop-default($grid-smartphone-xs-columns, $grid-smartphone-xs-gutter);
 	@include columns-loop(xs, $grid-smartphone-xs-columns, $grid-smartphone-xs-gutter);
 
 	@media screen and (min-width: $grid-smartphone-sm-breakpoint) {
@@ -218,6 +219,7 @@
 		@include columns-loop(xxxl2, $grid-superultrawide-columns, $grid-superultrawide-gutter);
 	}
 }
+@include no-gutter();
 
 /* 
 @media screen and (min-width: $grid-smartphone-sm-breakpoint) {

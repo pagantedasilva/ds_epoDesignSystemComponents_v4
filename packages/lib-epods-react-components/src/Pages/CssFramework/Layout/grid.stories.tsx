@@ -588,31 +588,31 @@ export const Grid = () => {
 			</p>
 			<p>
 				Here’s an example of customizing the Bootstrap grid at the large (<code>lg</code>) breakpoint and above.
-				We’ve increased the <code>.col</code> padding with <code>.px-lg-5</code>, counteracted that with{' '}
-				<code>.mx-lg-n5</code> on the parent <code>.row</code> and then adjusted the <code>.container</code>{' '}
-				wrapper with <code>.px-lg-5</code>.
+				We’ve increased the <code>.col</code> padding with <code>.px-lg-xl</code>, counteracted that with{' '}
+				<code>.mx-lg-nxl</code> on the parent <code>.row</code> and then adjusted the <code>.container</code>{' '}
+				wrapper with <code>.px-lg-xl</code>.
 			</p>
 			<div className="bd-example">
-				<div className="container px-lg-5">
-					<div className="row mx-lg-n5">
-						<div className="col py-3 px-lg-5 border bg-light">Custom column padding</div>
-						<div className="col py-3 px-lg-5 border bg-light">Custom column padding</div>
+				<div className="container px-lg-xl">
+					<div className="row mx-lg-nxl">
+						<div className="col py-m px-lg-xl border bg-light">Custom column padding</div>
+						<div className="col py-m px-lg-xl border bg-light">Custom column padding</div>
 					</div>
 				</div>
 			</div>
 			<div className="highlight">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<div className="container px-lg-5">
-	<div className="row mx-lg-n5">
-		<div className="col py-3 px-lg-5 border bg-light">Custom column padding</div>
-		<div className="col py-3 px-lg-5 border bg-light">Custom column padding</div>
+						{`<div className="container px-lg-xl">
+	<div className="row mx-lg-nxl">
+		<div className="col py-m px-lg-xl border bg-light">Custom column padding</div>
+		<div className="col py-m px-lg-xl border bg-light">Custom column padding</div>
 	</div>
 </div>`}
 					</code>
 				</pre>
 			</div>
-			<h3 id="row-columns">
+			{/* <h3 id="row-columns">
 				<span className="bd-content-title">Row columns</span>
 			</h3>
 			<p>
@@ -740,8 +740,8 @@ export const Grid = () => {
 	</div>
 </div>`}
 					</code>
-				</pre>
-			</div>
+				</pre> 
+			</div> */}
 			<h2 id="alignment">
 				<span className="bd-content-title">Alignment</span>
 			</h2>
@@ -759,17 +759,17 @@ export const Grid = () => {
 			</h3>
 			<div className="bd-example bd-example-row bd-example-row-flex-cols">
 				<div className="container">
-					<div className="row align-items-start">
+					<div className="row align-items-start bg-light mb-s" style={{ height: '100px' }}>
 						<div className="col">One of three columns</div>
 						<div className="col">One of three columns</div>
 						<div className="col">One of three columns</div>
 					</div>
-					<div className="row align-items-center">
+					<div className="row align-items-center bg-light mb-s" style={{ height: '100px' }}>
 						<div className="col">One of three columns</div>
 						<div className="col">One of three columns</div>
 						<div className="col">One of three columns</div>
 					</div>
-					<div className="row align-items-end">
+					<div className="row align-items-end bg-light mb-s" style={{ height: '100px' }}>
 						<div className="col">One of three columns</div>
 						<div className="col">One of three columns</div>
 						<div className="col">One of three columns</div>
@@ -780,17 +780,17 @@ export const Grid = () => {
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
-	<div className="row align-items-start">
+	<div className="row align-items-start bg-light mb-s" style={{ height: '100px' }}>
 		<div className="col">One of three columns</div>
 		<div className="col">One of three columns</div>
 		<div className="col">One of three columns</div>
 	</div>
-	<div className="row align-items-center">
+	<div className="row align-items-center bg-light mb-s" style={{ height: '100px' }}>
 		<div className="col">One of three columns</div>
 		<div className="col">One of three columns</div>
 		<div className="col">One of three columns</div>
 	</div>
-	<div className="row align-items-end">
+	<div className="row align-items-end bg-light mb-s" style={{ height: '100px' }}>
 		<div className="col">One of three columns</div>
 		<div className="col">One of three columns</div>
 		<div className="col">One of three columns</div>
@@ -801,7 +801,7 @@ export const Grid = () => {
 			</div>
 			<div className="bd-example bd-example-row bd-example-row-flex-cols">
 				<div className="container">
-					<div className="row">
+					<div className="row bg-light mb-s" style={{ height: '100px' }}>
 						<div className="col align-self-start">One of three columns</div>
 						<div className="col align-self-center">One of three columns</div>
 						<div className="col align-self-end">One of three columns</div>
@@ -812,7 +812,7 @@ export const Grid = () => {
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
-	<div className="row">
+	<div className="row bg-light mb-s" style={{ height: '100px' }}>
 		<div className="col align-self-start">One of three columns</div>
 		<div className="col align-self-center">One of three columns</div>
 		<div className="col align-self-end">One of three columns</div>
@@ -905,7 +905,7 @@ export const Grid = () => {
 				classes (including column widths, responsive tiers, reorders, and more).
 			</p>
 			<div className="bd-example bd-example-row">
-				<div className="row no-gutters">
+				<div className="row no-gutter">
 					<div className="col-sm-6 col-md-8">.col-sm-6 .col-md-8</div>
 					<div className="col-6 col-md-4">.col-6 .col-md-4</div>
 				</div>
@@ -913,7 +913,7 @@ export const Grid = () => {
 			<div className="highlight">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<div className="row no-gutters">
+						{`<div className="row no-gutter">
 	<div className="col-sm-6 col-md-8">.col-sm-6 .col-md-8</div>
 	<div className="col-6 col-md-4">.col-6 .col-md-4</div>
 </div>`}
@@ -1274,112 +1274,6 @@ export const Grid = () => {
 					</code>
 				</pre>
 			</div>
-			<h2 id="sass-mixins">
-				<span className="bd-content-title">Sass mixins</span>
-			</h2>
-			<hr />
-			<p>
-				When using Bootstrap’s source Sass files, you have the option of using Sass variables and mixins to
-				create custom, semantic, and responsive page layouts. Our predefined grid classes use these same
-				variables and mixins to provide a whole suite of ready-to-use classes for fast responsive layouts.
-			</p>
-			<h3 id="variables">
-				<span className="bd-content-title">Variables</span>
-			</h3>
-			<p>
-				Variables and maps determine the number of columns, the gutter width, and the media query point at which
-				to begin floating columns. We use these to generate the predefined grid classes documented above, as
-				well as for the custom mixins listed below.
-			</p>
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-scss" data-lang="scss"></code>
-				</pre>
-			</div>
-			<h3 id="mixins">
-				<span className="bd-content-title">Mixins</span>
-			</h3>
-			<p>
-				Mixins are used in conjunction with the grid variables to generate semantic CSS for individual grid
-				columns.
-			</p>
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-scss" data-lang="scss"></code>
-				</pre>
-			</div>
-			<h3 id="example-usage">
-				<span className="bd-content-title">Example usage</span>
-			</h3>
-			<p>
-				You can modify the variables to your own custom values, or just use the mixins with their default
-				values. Here’s an example of using the default settings to create a two-column layout with a gap
-				between.
-			</p>
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-scss" data-lang="scss"></code>
-				</pre>
-			</div>
-			<div className="bd-example">
-				<div className="example-container">
-					<div className="example-row">
-						<div className="example-content-main">Main content</div>
-						<div className="example-content-secondary">Secondary content</div>
-					</div>
-				</div>
-			</div>
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-html" data-lang="html">
-						{`<div className="example-row">
-	<div className="example-content-main">Main content</div>
-	<div className="example-content-secondary">Secondary content</div>
-</div>`}
-					</code>
-				</pre>
-			</div>
-			<h2 id="customizing-the-grid">
-				<span className="bd-content-title">Customizing the grid</span>
-			</h2>
-			<hr />
-			<p>
-				Using our built-in grid Sass variables and maps, it’s possible to completely customize the predefined
-				grid classes. Change the number of tiers, the media query dimensions, and the container widths—then
-				recompile.
-			</p>
-			<h3 id="columns-and-gutters">
-				<span className="bd-content-title">Columns and gutters</span>
-			</h3>
-			<p>
-				The number of grid columns can be modified via Sass variables. <code>$grid-columns</code> is used to
-				generate the widths (in percent) of each individual column while <code>$grid-gutter-width</code> sets
-				the width for the column gutters.
-			</p>
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-scss" data-lang="scss"></code>
-				</pre>
-			</div>
-			<h3 id="grid-tiers">
-				<span className="bd-content-title">Grid tiers</span>
-			</h3>
-			<p>
-				Moving beyond the columns themselves, you may also customize the number of grid tiers. If you wanted
-				just four grid tiers, you’d update the <code>$grid-breakpoints</code> and{' '}
-				<code>$container-max-widths</code> to something like this:
-			</p>
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-scss" data-lang="scss"></code>
-				</pre>
-			</div>
-			<p>
-				When making any changes to the Sass variables or maps, you’ll need to save your changes and recompile.
-				Doing so will output a brand new set of predefined grid classes for column widths, offsets, and
-				ordering. Responsive visibility utilities will also be updated to use the custom breakpoints. Make sure
-				to set grid values in <code>px</code> (not <code>rem</code>, <code>em</code>, or <code>%</code>).
-			</p>
 		</main>
 	);
 };

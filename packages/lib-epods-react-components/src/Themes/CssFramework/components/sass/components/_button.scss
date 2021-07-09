@@ -1,7 +1,7 @@
-[data-epo='epo-button'],
-.p-fileupload,
+[data-epo='epo-button-#{$version}'],
+.p-fileupload-#{$version},
 :root ::part(epo-button-#{$version}),
-:root ::part(p-fileupload) {
+:root ::part(p-fileupload-#{$version}) {
 	/***/
 	/* Button colors */
 	/* ------------------------- */

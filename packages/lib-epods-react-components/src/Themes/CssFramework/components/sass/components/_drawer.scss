@@ -1,5 +1,5 @@
-[data-epo='epo-drawer'], 
-:root ::part(epo-drawer) {
+[data-epo='epo-drawer-#{$version}'],
+:root ::part(epo-drawer-#{$version}) {
 	--epods--drawer-text-size: var(--epods--font-size-p);
 	--epods--drawer-text-height: var(--epods--font-height-p);
 	--epods--drawer-text-color: var(--epods--color-grey-950);

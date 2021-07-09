@@ -1,5 +1,5 @@
-[data-epo='epo-dialog'], 
-:root ::part(epo-dialog) {
+[data-epo='epo-dialog-#{$version}'],
+:root ::part(epo-dialog-#{$version}) {
 	/**
     DIALOG MODAL
     */

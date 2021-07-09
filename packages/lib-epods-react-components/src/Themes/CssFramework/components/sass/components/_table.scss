@@ -1,10 +1,10 @@
 /* Table */
-[data-epo='epo-table'],
-[data-epo='epo-data-table'],
-:root ::part(epo-table),
-:root ::part(epo-data-table),
-[data-epo='epo-data-tree'],
-[data-epo='epo-data-table'] {
+[data-epo='epo-table-#{$version}'],
+[data-epo='epo-data-table-#{$version}'],
+:root ::part(epo-table-#{$version}),
+:root ::part(epo-data-table-#{$version}),
+[data-epo='epo-data-tree-#{$version}'],
+[data-epo='epo-data-table-#{$version}'] {
 	--epods--table-header-background: var(--epods--color-grey-100);
 	--epods--table-hover-highlighted: var(--epods--color-bluegrey-50);
 }

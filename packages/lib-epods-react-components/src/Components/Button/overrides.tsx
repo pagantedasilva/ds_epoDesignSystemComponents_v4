@@ -25,7 +25,7 @@ export const overrides = (
 			props: {
 				...getBaseCustomProps(props),
 				...rest,
-				'data-epo': 'epo-button',
+				'data-epo': `epo-button-${meta.version}`,
 				part: `epo-button-${meta.version}`, //TODO suffix the global version for MFE with different versions
 				...ariaChecked,
 			},

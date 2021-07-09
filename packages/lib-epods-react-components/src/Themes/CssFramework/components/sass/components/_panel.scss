@@ -1,6 +1,6 @@
 /* Panel */
-[data-epo='epo-panel'], 
-:root ::part(epo-panel) {
+[data-epo='epo-panel-#{$version}'],
+:root ::part(epo-panel-#{$version}) {
 	--epods--panel-border-color: var(--epods--color-bluegrey-100);
 	--epods--panel-padding: var(--epods--space-inset-m);
 	--epods--panel-header-padding-margin-icon: var(--epods--space-inset-s);
