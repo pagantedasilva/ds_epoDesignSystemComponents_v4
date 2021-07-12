@@ -38,6 +38,13 @@ Development:
 
 * Run _npm run lib-react-ui:storybook_
 
+## Testing
+
+### Running unit tests
+
+To run the unit tests use:
+### `npm run lib-react-ui:test`
+
 ### DevOpts Section
 
 Build Docker image: docker build . -t <APP_NAME>
