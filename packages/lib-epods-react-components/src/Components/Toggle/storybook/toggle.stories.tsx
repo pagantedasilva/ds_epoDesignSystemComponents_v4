@@ -77,6 +77,24 @@ export const Disabled = (args: IPropTypes) => {
 	);
 };
 
+export const InnerLabels = (onChange, checked, args: IPropTypes) => {
+	const [isChecked, setChecked] = React.useState(false);
+	return (
+		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)} innerLabels={['On', 'Off']}>
+			Toggle label
+		</Toggle>
+	);
+};
+
+export const HiddenLabel = (onChange, checked, args: IPropTypes) => {
+	const [isChecked, setChecked] = React.useState(false);
+	return (
+		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
+			<span className="sr-only">Toggle label</span>
+		</Toggle>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const myIRef = React.createRef<HTMLInputElement>();

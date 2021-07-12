@@ -51,5 +51,6 @@ export const barrel = {
 		'src/Components/Upload/index.tsx',
 		'src/Components/SidebarLegacy/index.tsx',
 		'src/Components/Header/index.tsx',
+		'src/Lib/KeyboardShortcuts/index.ts',
 	],
 };

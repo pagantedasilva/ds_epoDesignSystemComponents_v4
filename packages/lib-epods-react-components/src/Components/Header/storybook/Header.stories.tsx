@@ -173,7 +173,7 @@ export const BasicHeader = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const OnlyDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
+export const OnlyDrawerMenuInHeader = () => {
 	const [displaySidebar, setDisplaySidebar] = useState(false);
 
 	return (
@@ -185,10 +185,8 @@ export const OnlyDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
 				zIndex={99}
-				{...args}
 			>
 				<Drawer
-					{...args}
 					showBackdrop={false}
 					anchor="left"
 					isOpen={displaySidebar}
@@ -220,16 +218,10 @@ export const OnlyDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const NoDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
+export const NoDrawerMenuInHeader = () => {
 	return (
 		<div style={{ margin: 0 }}>
-			<Header
-				logo={epoLogo}
-				appName="This is a title"
-				leftSide={MenuSection}
-				rightSide={<UtilityComponent />}
-				{...args}
-			/>
+			<Header logo={epoLogo} appName="This is a title" leftSide={MenuSection} rightSide={<UtilityComponent />} />
 		</div>
 	);
 };

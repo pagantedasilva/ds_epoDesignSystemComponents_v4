@@ -1,0 +1,82 @@
+[
+    {
+        "id": 1,
+        "brand": "BMW",
+        "model": "3",
+        "type": "Coupe",
+        "year": "2020",
+        "value": true
+    },
+    {
+        "id": 2,
+        "brand": "BMW",
+        "model": "3",
+        "type": "wagon",
+        "year": "2020",
+        "value": true
+    },
+    {
+        "id": 3,
+        "brand": "BMW",
+        "model": "5",
+        "type": "saloon",
+        "year": "2020",
+        "value": false
+    },
+    {
+        "id": 4,
+        "brand": "BMW",
+        "model": "5",
+        "type": "wagon",
+        "year": "2020",
+        "value": false
+    },
+    {
+        "id": 5,
+        "brand": "BMW",
+        "model": "3",
+        "type": "wagon",
+        "year": "2021",
+        "value": false
+    },
+    {
+        "id": 6,
+        "brand": "Audi",
+        "model": "Q4 e-tron",
+        "type": "SUV",
+        "year": "2021",
+        "value": true
+    },
+    {
+        "id": 7,
+        "brand": "Audi",
+        "model": "Q5",
+        "type": "SUV",
+        "year": "2020",
+        "value": false
+    },
+    {
+        "id": 8,
+        "brand": "Audi",
+        "model": "A6",
+        "type": "saloon",
+        "year": "2021",
+        "value": false
+    },
+    {
+        "id": 1,
+        "brand": "VW",
+        "model": "Touareg",
+        "type": "SUV",
+        "year": "2021",
+        "value": true
+    },
+    {
+        "id": 9,
+        "brand": "VW",
+        "model": "Arteon",
+        "type": "saloon",
+        "year": "2020",
+        "value": false
+    }
+]

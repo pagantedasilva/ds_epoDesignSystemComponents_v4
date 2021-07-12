@@ -6,6 +6,7 @@ exports[`Textarea component is rendered in disabled mode 1`] = `
   data-baseweb="textarea"
   data-epo="epo-textarea"
   data-testid="epo-textarea-disabled"
+  tabindex="0"
 >
   <textarea
     aria-invalid="false"
@@ -31,6 +32,7 @@ exports[`Textarea component is rendered in error mode 1`] = `
   data-baseweb="textarea"
   data-epo="epo-textarea"
   data-testid="epo-textarea-error"
+  tabindex="0"
 >
   <textarea
     aria-invalid="true"
@@ -55,6 +57,7 @@ exports[`Textarea component is rendered in read mode 1`] = `
   data-baseweb="textarea"
   data-epo="epo-textarea"
   data-testid="epo-textarea-read"
+  tabindex="0"
 >
   <textarea
     aria-invalid="false"

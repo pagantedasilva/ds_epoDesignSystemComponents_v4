@@ -3,7 +3,10 @@ import './sass/components/theme.scss';
 import './sass/components/icons.scss';
 import './sass/main.scss';
 
+import { ColorPalette as _ColorPalette } from './base/colorPalette';
+
 import { ThemeColors as _ThemeColors } from './themeProvider/theme-colors';
+
 import { StyleObject as _StyleObject } from 'styletron-react';
 import {
 	useStyletron as _use,
@@ -15,9 +18,9 @@ import {
 
 import { Theme as _Theme } from './themeProvider/ThemeProvider';
 
-import { ColorPalette as _ColorPalette } from './base/colorPalette';
+//TODO: review // do
+import { Theme as _ITheme } from 'baseui/theme';
 export const ColorPalette = _ColorPalette;
-
 export const ThemeColors = _ThemeColors;
 
 export const useStyletron = _use;
@@ -27,9 +30,6 @@ export const Theme = _Theme;
 export const BaseProvider = _BaseProvider;
 export const styled = _styled;
 export const LocaleProvider = _LocaleProvider;
-
-//TODO: review // do
-import { Theme as _ITheme } from 'baseui/theme';
 export type ITheme = _ITheme & {
 	textarea: object;
 	input: object;
