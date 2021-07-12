@@ -8,6 +8,7 @@ import { StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { itemStyles, StyledLinkAsButton } from './view';
+import * as meta from '../../meta-data.json';
 
 export type LinkProps = ISmartProps & any;
 
@@ -23,8 +24,8 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 
 	return (
 		<Component
-			data-epo="epo-link"
-			part="epo-link"
+			data-epo={`epo-link-${meta.version}`}
+			part={`epo-link-${meta.version}`}
 			tabIndex={tabIndex}
 			{...rest}
 			ref={props['root-ref']}

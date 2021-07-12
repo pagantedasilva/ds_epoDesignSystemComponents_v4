@@ -394,9 +394,9 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 
 const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 	return {
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-blue)' : 'white',
-		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)',
-		fill: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)',
+		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-dark)' : 'white',
+		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-dark)',
+		fill: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-dark)',
 		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
 			color: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours

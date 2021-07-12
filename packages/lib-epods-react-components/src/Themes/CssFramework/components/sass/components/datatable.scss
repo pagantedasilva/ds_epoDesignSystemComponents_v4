@@ -1,4 +1,4 @@
-.epo-data-table {
+.epo-data-table-#{$version} {
 	.p-datatable {
 		border: 0.1rem solid var(--epods--color-bluegrey-100);
 		.p-datatable {
@@ -80,7 +80,8 @@
 					}
 
 					.p-datatable-reorderablerow-handle {
-						margin-left: -2.5em;
+						margin-left: -1.5em;
+						cursor: grab;
 					}
 					.p-datatable-toggler {
 						width: 1.8rem;

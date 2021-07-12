@@ -307,7 +307,7 @@ export const ColorPalette = {
 
 	//Corporate colors
 	brandRed: 'var(--epods--color-brand-red)',
-	brandBlue: 'var(--epods--color-brand-blue)',
+	brandBlue: 'var(--epods--color-brand-dark)',
 	focus: 'var(--epods--color-focus)',
 	textPrimary: 'var(--epods--color-text-primary)',
 	textSecondary: 'var(--epods--color-text-secondary)',

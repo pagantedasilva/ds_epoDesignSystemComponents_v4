@@ -11,7 +11,7 @@ import { overrides as customOverrides } from './overrides';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const colorIconDefault = 'var(--epods--color-brand-blue)';
+	const colorIconDefault = 'var(--epods--color-brand-dark)';
 	const colorIconActive = 'var(--epods--color-bluegrey-700)';
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
 	const [colorIconLeft, setColorIconLeft] = React.useState<React.Key>(colorIconDefault);

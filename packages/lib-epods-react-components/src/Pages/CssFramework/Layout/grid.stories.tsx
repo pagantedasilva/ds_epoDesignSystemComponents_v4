@@ -1056,7 +1056,7 @@ export const Grid = () => {
 				<div className="container">
 					<div className="row">
 						<div className="col">First in DOM, no order applied</div>
-						<div className="col order-12">Second in DOM, with a larger order</div>
+						<div className="col order-3">Second in DOM, with a larger order</div>
 						<div className="col order-1">Third in DOM, with an order of 1</div>
 					</div>
 				</div>
@@ -1067,7 +1067,7 @@ export const Grid = () => {
 						{`<div className="container">
 	<div className="row">
 		<div className="col">First in DOM, no order applied</div>
-		<div className="col order-12">Second in DOM, with a larger order</div>
+		<div className="col order-3">Second in DOM, with a larger order</div>
 		<div className="col order-1">Third in DOM, with an order of 1</div>
 	</div>
 </div>`}
