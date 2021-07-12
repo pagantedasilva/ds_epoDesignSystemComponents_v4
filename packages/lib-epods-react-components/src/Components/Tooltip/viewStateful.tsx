@@ -3,6 +3,7 @@ import { StatefulTooltip as BWStatefulTooltip } from 'baseui/tooltip';
 import { MIcon } from '../Icon';
 import { overrides } from './overrides';
 import { IDummyProps } from './types';
+import { Button } from '../Button';
 
 export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 	const { content, anchor = {}, ...rest } = props;
@@ -19,18 +20,8 @@ export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 	const { Anchor, anchorProps } = anchor;
 
 	return (
-		<BWStatefulTooltip
-			showArrow
-			placement={pos}
-			content={newContent}
-			{...rest}
-			overrides={overrides(props)}
-		>
-			{
-				Anchor
-					? <Anchor {...anchorProps}>{props.children}</Anchor>
-					: props.children
-			}
+		<BWStatefulTooltip showArrow placement={pos} content={newContent} {...rest} overrides={overrides(props)}>
+			{Anchor ? <Anchor {...anchorProps}>{props.children}</Anchor> : props.children}
 		</BWStatefulTooltip>
 	);
 };

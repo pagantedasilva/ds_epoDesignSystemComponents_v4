@@ -12,7 +12,16 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme?: 'primary' | 'secondary' | 'tertiary' | 'minimal' | 'bluebrand' | 'tab' | 'toggle';
+	theme?:
+		| 'primary'
+		| 'secondary'
+		| 'tertiary'
+		| 'minimal'
+		| 'bluebrand'
+		| 'tab'
+		| 'toggle'
+		| 'tertiary-phantom'
+		| 'toggle-phantom';
 	/**
 	 * Text within the button
 	 */
