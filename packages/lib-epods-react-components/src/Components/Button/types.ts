@@ -46,6 +46,13 @@ export interface ISharedOwnProps {
 	 * Sets the key property
 	 */
 	key?: any;
+
+	ref?: React.MutableRefObject<HTMLButtonElement>;
+
+	/**
+	 * Rendered HTML element
+	 */
+	$as?: 'a' | 'button';
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

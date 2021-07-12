@@ -8,9 +8,11 @@ export const Input = {
 	inputFillDisabled: ThemeColors.white,
 	inputFillActive: ThemeColors.white,
 	inputFillPositive: 'var(--epods--color-lightgreen-50)',
+	inputFillWarning: 'var(--epods--color-amber-50)',
 	inputTextDisabled: 'var(--epods--color-grey-500 )',
 	inputBorderError: 'var(--epods--color-deeporange-700)',
 	inputBorderPositive: 'var(--epods--color-lightgreen-700)',
+	inputBorderWarning: 'var(--epods--color-amber-700)',
 	inputEnhancerFill: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerFillDisabled: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerTextDisabled: '#AFAFAF', // TODO: dont know what it is

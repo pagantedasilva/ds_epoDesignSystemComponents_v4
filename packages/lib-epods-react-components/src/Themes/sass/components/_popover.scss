@@ -7,6 +7,8 @@
 
 	--epods--popover-dsComponentMarginTop: 0.4rem;
 
+	z-index: 99;
+
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--popover-padding: 0.8rem;
 	}
@@ -17,4 +19,9 @@
 
 		--epods--popover-dsComponentMarginTop: 0.5rem;
 	}
+}
+
+// TODO: how can we do this is a nice way? (problem: popover inside drawer)
+[data-baseweb='popover']:not([data-epo='epo-popover']) {
+	z-index: 99;
 }
