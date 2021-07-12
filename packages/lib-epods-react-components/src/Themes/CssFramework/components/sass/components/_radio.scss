@@ -46,6 +46,7 @@
 	--epods--checkbox-caption-color: var(--epods--color-grey-500);
 	// Autocalculated, not needd to include in mediaqueries
 	// - +0.2rem bacauseof the margin of te focus
+	--epods--checkbox-caption-extra--margin: 0.9rem;
 	// TODO: validate
 	// --epods--checkbox-caption-margin: calc(
 	// 	var(--epods--checkbox-outer-size) + var(--epods--checkbox-label-padding) + 0.2rem
@@ -63,6 +64,7 @@
 	/* Responsive */
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--checkbox-label-padding: 0.8rem;
+		--epods--checkbox-caption-extra--margin: 1rem;
 		--epods--checkbox-caption-margin: 2.8rem;
 		--epods--checkbox-label-horizontal-padding: 1.6rem;
 
@@ -74,6 +76,7 @@
 		--epods--checkbox-label-size: 1.8rem;
 		--epods--checkbox-label-height: 2.8rem;
 		--epods--checkbox-label-padding: 0.9rem;
+		--epods--checkbox-caption-extra--margin: 1.1rem;
 		--epods--checkbox-caption-margin: 2.9rem;
 		--epods--checkbox-label-horizontal-padding: 1.8rem;
 
