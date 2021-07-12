@@ -1,4 +1,13 @@
-import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+import { StyleObject } from 'styletron-standard';
+import {
+	borderColor,
+	borderRadius,
+	borderStyle,
+	borderWidth,
+	marginSize,
+	paddingSize,
+} from '../../Utilities/utils/Theming';
+import { ISmartCustomProps } from './types';
 
 // Toggle base styles
 export const ToggleBaseStyles = {
@@ -20,6 +29,7 @@ export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any
 		...borderWidth($error && !$checked ? '0.1rem' : '0'),
 		borderStyle: 'solid',
 		...borderColor($theme.toggle.toggleTrackErrorBorder),
+		...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
 		boxShadow: $isFocused ? `0 0 0 0.2rem ${$theme.colors.focus}` : '',
 	};
 };
@@ -91,3 +101,48 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 
 	return result;
 };
+
+export const ToggleTrackInnerLabelStyles = ({ $theme, $checked }: any, props: ISmartCustomProps): StyleObject =>
+	props.innerLabels
+		? {
+				position: 'relative',
+				width: '54px',
+				'::before': {
+					position: 'absolute',
+					left: '10px',
+					top: '50%',
+					transform: 'translateY(-50%)',
+					// Note: what comes after "/" is the alternative text
+					content: `"${props.innerLabels[0]}" / ""`,
+					opacity: $checked ? 1 : 0,
+				},
+				'::after': {
+					position: 'absolute',
+					right: '10px',
+					top: '50%',
+					transform: 'translateY(-50%)',
+					// Note: what comes after "/" is the alternative text
+					content: `"${props.innerLabels[1]}" / ""`,
+					opacity: $checked ? 0 : 1,
+				},
+				'::before, ::after': {
+					color: $theme.colors.white,
+					transition: 'opacity 200ms ease-out',
+				},
+		  }
+		: {};
+
+export const ToggleInnerLabelStyles = ({ $theme, $checked }: any, props: ISmartCustomProps): StyleObject =>
+	props.innerLabels
+		? {
+				transform: $checked ? 'translateX(calc(100% + 14px))' : 'translateX(0)',
+		  }
+		: {};
+
+export const ToggleLabelStyles = ({ $theme }: any): StyleObject => ({
+	...marginSize('0', '0', '0', '0'),
+	...paddingSize('0', '0', '0', '0'),
+	lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+	fontFamily: 'var(--epods--font-secondary)',
+	fontSize: $theme.radio.labelSize,
+});

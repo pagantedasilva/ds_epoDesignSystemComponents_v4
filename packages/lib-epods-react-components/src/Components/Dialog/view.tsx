@@ -62,7 +62,7 @@ const DialogHeader = styled('div', ({ $theme }: any) => {
 export const DialogFooter = styled('div', ({ $theme }: any) => {
 	return {
 		display: 'flex',
-		justifyContent: 'space-between',
+		justifyContent: 'flex-end',
 		alignItems: 'center',
 		marginTop: $theme.dialog.footerMargin,
 		width: '100%',

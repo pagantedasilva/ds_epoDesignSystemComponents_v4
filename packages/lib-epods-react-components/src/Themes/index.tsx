@@ -2,7 +2,10 @@ import './CssFramework/base/sass/main.scss';
 import './CssFramework/typography/sass/main.scss';
 import './CssFramework/components/sass/main.scss';
 
+import { ColorPalette as _ColorPalette } from './base/colorPalette';
+
 import { ThemeColors as _ThemeColors } from './themeProvider/theme-colors';
+
 import { StyleObject as _StyleObject } from 'styletron-react';
 import {
 	useStyletron as _use,
@@ -14,12 +17,9 @@ import {
 
 import { Theme as _Theme } from './themeProvider/ThemeProvider';
 
-import { ColorPalette as _ColorPalette } from './base/colorPalette';
-
 //TODO: review // do
 import { Theme as _ITheme } from 'baseui/theme';
 export const ColorPalette = _ColorPalette;
-
 export const ThemeColors = _ThemeColors;
 
 export const useStyletron = _use;

@@ -7,7 +7,9 @@ import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/Shar
  * ----------------------------------
  */
 // Custom props shared between smart and dummy
-export interface ISharedOwnProps {}
+export interface ISharedOwnProps {
+	innerLabels?: [string, string];
+}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = CheckboxProps;

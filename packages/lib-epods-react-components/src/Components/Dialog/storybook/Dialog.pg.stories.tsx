@@ -126,7 +126,7 @@ thead.docblock-argstable-head tr th {
 };
 
 export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
-	const [isOpen, setIsOpen] = useState(true);
+	const [isOpen, setIsOpen] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
 		<div className="p-m">

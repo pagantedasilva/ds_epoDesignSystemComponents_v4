@@ -1,11 +1,19 @@
-import { ToggleTrackBaseStyles, ToggleBaseStyles, ToggleTrack, ToggleCircleStyles } from './styles';
+import {
+	ToggleTrackBaseStyles,
+	ToggleBaseStyles,
+	ToggleTrack,
+	ToggleCircleStyles,
+	ToggleTrackInnerLabelStyles,
+	ToggleInnerLabelStyles,
+	ToggleLabelStyles,
+} from './styles';
 import { IDummyProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import React from 'react';
-import { styled } from '../../Themes';
+import { CheckboxOverrides } from 'baseui/checkbox';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { StyleObject } from 'styletron-standard';
 
-export const overrides = (props: IDummyProps) => {
+export const overrides = (props: IDummyProps): CheckboxOverrides => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
@@ -26,35 +34,46 @@ export const overrides = (props: IDummyProps) => {
 			},
 		},
 		Label: {
-			props: {
-				$as: 'span',
-			},
-			style: ({ $theme }: any) => {
-				return {
-					lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-					fontFamily: 'var(--epods--font-secondary)',
-					fontSize: $theme.radio.labelSize,
-				};
+			// TODO see if we can remove this
+			// props: {
+			// 	$as: 'span',
+			// },
+			style: props => {
+				return ToggleLabelStyles(props);
 			},
 		},
 		ToggleInner: {
-			props: {
-				$as: 'span',
-			},
+			// TODO see if we can remove this
+			// props: {
+			// 	$as: 'span',
+			// },
 		},
 		Toggle: {
 			style: ({ $theme, $error, $checked, $isFocused }: any) => {
-				return ToggleCircleStyles({ $theme, $error, $checked, $isFocused });
+				const styles = ToggleCircleStyles({ $theme, $error, $checked, $isFocused }) as StyleObject;
+				return {
+					...styles,
+					...(props.innerLabels
+						? ToggleInnerLabelStyles({ $theme, $error, $checked, $isFocused }, props)
+						: {}),
+				};
 			},
-			props: {
-				$as: 'span',
-			},
+			// TODO see if we can remove this
+			// props: {
+			// 	$as: 'span',
+			// },
 		},
 		ToggleTrack: {
 			style: ({ $theme, $checked, $isHovered, $error, $disabled }: any) => {
 				let toggleProps = {};
 				toggleProps = ToggleTrack($theme, $isHovered, $error, $checked, $disabled);
-				return { ...toggleProps, ...ToggleTrackBaseStyles };
+				return {
+					...toggleProps,
+					...ToggleTrackBaseStyles,
+					...(props.innerLabels
+						? ToggleTrackInnerLabelStyles({ $theme, $checked, $isHovered, $error, $disabled }, props)
+						: {}),
+				};
 			},
 			props: {
 				$as: 'span',

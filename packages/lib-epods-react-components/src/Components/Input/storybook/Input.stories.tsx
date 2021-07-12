@@ -21,6 +21,7 @@ export default {
 		iconAfter: { table: { category: 'Theme and layout' } },
 		placeholder: { table: { category: 'Theme and layout' } },
 		positive: { table: { category: 'Theme and layout' } },
+		warning: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
 		type: { table: { category: 'Theme and layout' } },
 		value: { table: { category: 'Options' } },
@@ -124,6 +125,11 @@ export const Base = (args: IPropTypes) => {
 					<Input placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
+			<div className="w-6-24 pr-m">
+				<FormControl label={'Warning'}>
+					<Input placeholder="Placeholder" aria-label="Real label" warning />
+				</FormControl>
+			</div>
 		</div>
 	);
 };
@@ -153,6 +159,11 @@ export const Icons = (args: IPropTypes) => {
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'With icon'} positive>
 					<Input iconBefore="search" placeholder="Placeholder" aria-label="Real label" />
+				</FormControl>
+			</div>
+			<div className="w-6-24 pr-m">
+				<FormControl label={'Warning'} caption={() => 'With icon'}>
+					<Input iconBefore="search" placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
 		</div>
@@ -190,6 +201,17 @@ export const Number = (args: IPropTypes) => {
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'Input number'} positive>
 					<Input type="number" placeholder="Placeholder" aria-label="Real label" inputMode="numeric" />
+				</FormControl>
+			</div>
+			<div className="w-6-24 pr-m">
+				<FormControl label={'Warning'} caption={() => 'Input number'}>
+					<Input
+						type="number"
+						placeholder="Placeholder"
+						aria-label="Real label"
+						inputMode="numeric"
+						warning
+					/>
 				</FormControl>
 			</div>
 		</div>
@@ -230,6 +252,11 @@ export const Password = (args: IPropTypes) => {
 					<Input type="password" placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
+			<div className="w-6-24 pr-m">
+				<FormControl label={'Warning'} caption={() => 'Input password'}>
+					<Input type="password" placeholder="Placeholder" aria-label="Real label" warning />
+				</FormControl>
+			</div>
 		</div>
 	);
 };
@@ -259,6 +286,11 @@ export const Color = (args: IPropTypes) => {
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'Input color'} positive>
 					<Input type="color" placeholder="Placeholder" aria-label="Real label" />
+				</FormControl>
+			</div>
+			<div className="w-6-24 pr-m">
+				<FormControl label={'Warning'} caption={() => 'Input color'}>
+					<Input type="color" placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
 		</div>

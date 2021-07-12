@@ -591,7 +591,6 @@ export const DropdownInWebComponent = (args: IPropTypes) => {
 	return (
 		<div style={{ width: '40rem' }}>
 			<DropdownWC
-				ref={ref}
 				className={css({ maxWidth: '40rem' })}
 				id="epo-dropdown-97586"
 				value={value}

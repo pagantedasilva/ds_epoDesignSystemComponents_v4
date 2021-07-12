@@ -1,21 +1,36 @@
 import React, { useState } from 'react';
-/* // @ts-ignore
-import SelectComponent from 'baseui/select/select-component';
-// @ts-ignore
-import MultiValue from "baseui/select/multi-value";
-// @ts-ignore
-import SingleValue from "baseui/select/value"; */
 import { IDummyProps } from './types';
 import { localeDropdown } from './i18n';
 import { presets } from './presets';
 import { overrides as customOverrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-// import { Select } from 'baseui/select';
 
 const SelectComponent = require('baseui/select/select-component').default;
 const MultiValue = require('baseui/select/multi-value').default;
 const SingleValue = require('baseui/select/value').default;
+
+/**
+ * Used to use the expected ref - to be removed when we update bseui library
+ * @param refs
+ */
+function useCombinedRefs(...refs: any) {
+	const targetRef = React.useRef(null);
+
+	React.useEffect(() => {
+		refs.forEach((ref: any) => {
+			if (!ref) return;
+
+			if (typeof ref === 'function') {
+				ref(targetRef.current);
+			} else {
+				ref.current = targetRef.current;
+			}
+		});
+	}, [refs]);
+
+	return targetRef;
+}
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
@@ -34,24 +49,25 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const containsNode = (parent: HTMLElement, child: HTMLElement) => {
 		return child && parent && parent.contains(child);
 	};
+	const innerRef = ref?.current;
+	const combinedRef = useCombinedRefs(ref, innerRef);
 
 	React.useEffect(() => {
-		const innerRef = ref?.current;
-
-		if (innerRef) {
-			innerRef.handleClickOutside = function(event: MouseEvent) {
+		const localRef: any = combinedRef.current;
+		if (localRef) {
+			localRef.handleClickOutside = function(event: MouseEvent) {
 				const target = event.composedPath()[0];
-				if (innerRef.justSelected) {
-					innerRef.justSelected = false;
+				if (localRef.justSelected) {
+					localRef.justSelected = false;
 					return;
 				}
-				if (containsNode(innerRef.dropdown.current, target as HTMLElement)) {
+				if (containsNode(localRef.dropdown.current, target as HTMLElement)) {
 					return;
 				}
 
-				const isFocused = innerRef.state.isFocused || innerRef.state.isPseudoFocused;
-				if (isFocused && !containsNode(innerRef.anchor.current, target as HTMLElement)) {
-					innerRef.handleBlur(event);
+				const isFocused = localRef.state.isFocused || localRef.state.isPseudoFocused;
+				if (isFocused && !containsNode(localRef.anchor.current, target as HTMLElement)) {
+					localRef.handleBlur(event);
 				}
 			};
 		}
@@ -92,7 +108,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<LocaleProvider locale={localeDropdown(props)}>
 			<SelectComponent
 				{...props}
-				ref={ref}
+				ref={combinedRef}
 				valueComponent={props.multi ? MultiValue : SingleValue}
 				error={error}
 				onBlurResetsInput={false}
@@ -118,25 +134,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						: (customOverrides(props, isExpanded, positive, icon, css) as any)
 				}
 			/>
-			{/*<Select*/}
-			{/*	{...props}*/}
-			{/*	error={error}*/}
-			{/*	onBlurResetsInput={false}*/}
-			{/*	backspaceRemoves={backspaceRemoves}*/}
-			{/*	getOptionLabel={getOptionLabel || getLabel}*/}
-			{/*	labelKey={labelKey}*/}
-			{/*	valueKey={valueKey}*/}
-			{/*	disabled={props.disabled || props.readOnly}*/}
-			{/*	onOpen={() => {*/}
-			{/*		setIsExpanded(true);*/}
-			{/*		props.onOpen && props.onOpen();*/}
-			{/*	}}*/}
-			{/*	onClose={() => {*/}
-			{/*		setIsExpanded(false);*/}
-			{/*		props.onClose && props.onClose();*/}
-			{/*	}}*/}
-			{/*	overrides={overrides(props, isExpanded, positive, icon, css) as any}*/}
-			{/*/>*/}
 		</LocaleProvider>
 	);
 });

@@ -9,7 +9,7 @@ export const drawerCloseStyles = (props: any) => {
 		: 'var(--epods--drawer-close-spacing-top)';
 	return {
 		cursor: 'pointer',
-		position: 'relative',
+		position: 'absolute',
 		right: 'var(--epods--drawer-close-spacing-right)',
 		top: closeOffset,
 		fill: 'var(--epods--color-grey-950) !important',

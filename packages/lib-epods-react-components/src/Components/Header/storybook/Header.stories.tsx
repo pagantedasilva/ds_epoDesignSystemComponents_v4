@@ -218,16 +218,10 @@ export const OnlyDrawerMenuInHeader = () => {
 	);
 };
 
-export const NoDrawerMenuInHeader = ({ ...args }: IPropTypes) => {
+export const NoDrawerMenuInHeader = () => {
 	return (
 		<div style={{ margin: 0 }}>
-			<Header
-				logo={epoLogo}
-				appName={<span className="text-nowrap">"This is a title"</span>}
-				leftSide={MenuSection}
-				rightSide={<UtilityComponent />}
-				{...args}
-			/>
+			<Header logo={epoLogo} appName="This is a title" leftSide={MenuSection} rightSide={<UtilityComponent />} />
 		</div>
 	);
 };

@@ -8,6 +8,13 @@ import { Sidebar, SidebarItem, SidebarGroup } from '../../Sidebar';
 import { Input } from '../../Input';
 import { useStyletron } from '../../../Themes';
 import logo from './assets/logo.gif';
+import {
+	useKeyboardShortcut,
+	KeyboardShortcutsProvider,
+	ShortcutsPanel,
+	SHORTCUT_PANEL_SHORTCUT,
+} from '../../../Lib/KeyboardShortcuts';
+import { Tooltip } from '../../Tooltip';
 
 export default {
 	title: 'Experimental/Shell',
@@ -31,6 +38,16 @@ enum UtilityPanels {
 export function ShellV2() {
 	const [css]: any = useStyletron();
 	const [activeDrawer, setActiveDrawer] = React.useState<UtilityPanels | null>(null);
+	const { keys } = useKeyboardShortcut({
+		id: 'TOGGLE_SHORTCUTS_PANEL',
+		handler: () => {
+			if (activeDrawer === UtilityPanels.KeyboardShortcuts) {
+				setActiveDrawer(null);
+			} else {
+				setActiveDrawer(UtilityPanels.KeyboardShortcuts);
+			}
+		},
+	});
 	return (
 		<Shell
 			sidebar={
@@ -66,17 +83,22 @@ export function ShellV2() {
 								className="w-22-24"
 							/>
 
-							<Button
-								theme="toggle"
-								size="large"
-								iconBefore="keyboard"
-								className="h-100 px-l border-0 rounded-0"
-								isSelected={activeDrawer === UtilityPanels.KeyboardShortcuts}
-								onClick={() => {
-									setActiveDrawer(UtilityPanels.KeyboardShortcuts);
-									toggleKeyboardShortcutDrawer();
-								}}
-							/>
+							<Tooltip content={`Keyboard Shortcuts (${keys})`} placement="bottom">
+								<div className="h-100">
+									<Button
+										theme="toggle"
+										size="large"
+										iconBefore="keyboard"
+										className="h-100 px-l border-0 rounded-0"
+										isSelected={activeDrawer === UtilityPanels.KeyboardShortcuts}
+										onClick={() => {
+											setActiveDrawer(UtilityPanels.KeyboardShortcuts);
+											toggleKeyboardShortcutDrawer();
+										}}
+									/>
+								</div>
+							</Tooltip>
+
 							<Button
 								theme="toggle"
 								size="large"
@@ -117,88 +139,38 @@ export function ShellV2() {
 					anchor="right"
 					isOpen={activeDrawer !== null}
 					onClose={() => setActiveDrawer(null)}
+					overrides={{
+						DrawerBody: {
+							style: {
+								margin: '0 !important',
+							},
+						},
+						Close: {
+							style: {
+								position: 'absolute',
+							},
+						},
+					}}
 				>
-					{activeDrawer === UtilityPanels.KeyboardShortcuts ? (
-						<h1>Todo: keyboard shortcuts panel go here</h1>
-					) : null}
+					{activeDrawer === UtilityPanels.KeyboardShortcuts ? <ShortcutsPanel id={'DEMO'} /> : null}
 					{activeDrawer === UtilityPanels.Help ? <h1>Help Panel goes here</h1> : null}
-					{activeDrawer === UtilityPanels.Settings ? (<><h1>Settings Panels Go here</h1><OuterComponent /></>) : null}
+					{activeDrawer === UtilityPanels.Settings ? (
+						<>
+							<h1>Settings Panels Go here</h1>
+							<OuterComponent />
+						</>
+					) : null}
 				</Drawer>
 			}
 		>
-			<div style={{ background: 'yellow' }}>
-				<h1>This is my appp</h1>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-				<p>
-					Lorem, ipsum dolor sit amet consectetur adipisicing elit. Minus, perspiciatis placeat. Quidem
-					delectus quod ratione, quos soluta repellat non sapiente temporibus minus odit nam at modi nesciunt
-					illo voluptas voluptatem.
-				</p>
-			</div>
+			{/* TODO: children aren't used */}
+			<p>Children go here</p>
 		</Shell>
 	);
 }
+const KEYBOARD_SHORTCUT_PROVIDER_DECORATOR = Story => (
+	<KeyboardShortcutsProvider id="DEMO" allShortcuts={[SHORTCUT_PANEL_SHORTCUT]} disableManagement>
+		<Story />
+	</KeyboardShortcutsProvider>
+);
+ShellV2.decorators = [KEYBOARD_SHORTCUT_PROVIDER_DECORATOR];
