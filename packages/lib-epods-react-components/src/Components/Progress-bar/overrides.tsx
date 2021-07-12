@@ -1,6 +1,7 @@
 import { ISmartProps } from './types';
 import { barLabelStyle, barProgressLargeStyle, barContainerStyle, barStyle } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 	const { showLabel, successValue, getProgressLabel, ...rest } = props;
@@ -9,8 +10,8 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 			props: {
 				...getBaseCustomProps(props),
 				...rest,
-				'data-epo': 'epo-progressbar',
-				part: 'epo-progressbar',
+				'data-epo': `epo-progressbar-${meta.version}`,
+				part: `epo-progressbar-${meta.version}`,
 			},
 		},
 		BarContainer: {

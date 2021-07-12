@@ -13,7 +13,8 @@ import {
 	InputColorStyle,
 } from './styles';
 import { IDummyProps } from './types';
-import {CloseIcon} from '../../Utilities/utils/Theming';
+import { CloseIcon } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const {
@@ -48,8 +49,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				...getBaseCustomProps(props),
 				...dataProps,
 				className: props.className,
-				'data-epo': 'epo-input',
-				part: 'epo-input',
+				'data-epo': `epo-input-${meta.version}`,
+				part: `epo-input-${meta.version}`,
 				key: props.key,
 			},
 		},

@@ -4,6 +4,7 @@ import { notificationBaseStyle, notificationCloseStyle } from './styles';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
 
 const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) => {
 	const onKeyPress = (e: any) => {
@@ -40,8 +41,8 @@ export const overrides = (props: ISmartProps) => {
 				};
 			},
 			props: {
-				'data-epo': 'epo-notification',
-				part: 'epo-notification',
+				'data-epo': `epo-notification-${meta.version}`,
+				part: `epo-notification-${meta.version}`,
 				className: props.className,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,

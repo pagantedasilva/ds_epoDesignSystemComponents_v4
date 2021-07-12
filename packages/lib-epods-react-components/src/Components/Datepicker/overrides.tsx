@@ -22,6 +22,7 @@ import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
 import CalendarTodayIcon from '@material-ui/icons/CalendarToday';
 import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
 import ChevronRightIcon from '@material-ui/icons/ChevronRight';
+import * as meta from '../../meta-data.json';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	const [css, theme]: any = useStyletron();
@@ -94,8 +95,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			props: {
 				...{
 					className: props.className,
-					'data-epo': 'epo-datepicker',
-					part: 'epo-datepicker',
+					'data-epo': `epo-datepicker-${meta.version}`,
+					part: `epo-datepicker-${meta.version}`,
 					...getBaseCustomProps(props),
 					...dataProps,
 				},

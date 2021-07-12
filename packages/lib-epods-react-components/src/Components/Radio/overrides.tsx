@@ -1,5 +1,6 @@
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { RadioCheckmark, RadioCheckmarkInner, RadioDescription, RadioInput, RadioLabel, RadioRoot } from './styles';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, dataProps: any, dataAria: any) => {
 	const { ...rest } = props;
@@ -9,8 +10,8 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 				return RadioRoot($theme);
 			},
 			props: {
-				'data-epo': 'epo-radio',
-				part: 'epo-radio',
+				'data-epo': `epo-radio-${meta.version}`,
+				part: `epo-radio-${meta.version}`,
 				className: props.className,
 				...dataProps,
 				...getBaseCustomProps(props),
@@ -39,8 +40,8 @@ export const overrides = (props: any, dataProps: any, dataAria: any) => {
 				};
 			},
 			props: {
-				'data-epo': 'epo-radio',
-				part: 'epo-radio',
+				'data-epo': `epo-radio-${meta.version}`,
+				part: `epo-radio-${meta.version}`,
 			},
 		},
 		RadioMarkOuter: {

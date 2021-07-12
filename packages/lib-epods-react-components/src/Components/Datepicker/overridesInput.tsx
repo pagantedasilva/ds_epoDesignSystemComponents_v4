@@ -16,20 +16,21 @@ import {
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
 import ClearIcon from '@material-ui/icons/Clear';
+import * as meta from '../../meta-data.json';
 
 const CloseIcon = ({ style, ...args }: any) => {
 	const [css, theme]: any = useStyletron();
 	return (
-
 		<ClearIcon
 			{...args}
 			role="button"
 			tabIndex={0}
 			style={{
-				fontSize:"1.6rem",
+				fontSize: '1.6rem',
 				cursor: 'pointer',
-				':focus': focusRing,width: "2.0rem",
-				height: "2.0rem",
+				':focus': focusRing,
+				width: '2.0rem',
+				height: '2.0rem',
 			}}
 		/>
 	);
@@ -50,8 +51,8 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				};
 			},
 			props: {
-				'data-epo': 'epo-input',
-				part: 'epo-input',
+				'data-epo': `epo-input-${meta.version}`,
+				part: `epo-input-${meta.version}`,
 			},
 		},
 		InputContainer: {

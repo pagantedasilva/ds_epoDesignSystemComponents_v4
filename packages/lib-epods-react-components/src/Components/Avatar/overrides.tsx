@@ -1,5 +1,6 @@
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -13,8 +14,8 @@ export const overrides = (props: ISmartProps) => {
 				};
 			},
 			props: {
-				'data-epo': 'epo-avatar',
-				part: 'epo-avatar',
+				'data-epo': `epo-avatar-${meta.version}`,
+				part: `epo-avatar-${meta.version}`,
 			},
 		},
 

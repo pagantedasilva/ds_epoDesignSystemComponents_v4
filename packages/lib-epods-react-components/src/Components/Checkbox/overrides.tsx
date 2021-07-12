@@ -14,6 +14,7 @@ import {
 } from './styles';
 import CheckIcon from '@material-ui/icons/Check';
 import RemoveIcon from '@material-ui/icons/Remove';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -39,8 +40,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				className: props.className,
-				'data-epo': 'epo-checkbox',
-				part: 'epo-checkbox',
+				'data-epo': `epo-checkbox-${meta.version}`,
+				part: `epo-checkbox-${meta.version}`,
 				key: props.key,
 			},
 		},
@@ -82,12 +83,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			props: {
 				children: (
 					<>
-					{props.checked &&
-						<CheckIcon style={{...CheckboxIcon(theme)}} />
-					}
-					{!props.checked && props.isIndeterminate &&
-						<RemoveIcon style={{...CheckboxIcon(theme)}} />
-					}
+						{props.checked && <CheckIcon style={{ ...CheckboxIcon(theme) }} />}
+						{!props.checked && props.isIndeterminate && <RemoveIcon style={{ ...CheckboxIcon(theme) }} />}
 					</>
 				),
 			},

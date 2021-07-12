@@ -25,7 +25,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
 	const _activeColor = !activeColor && actionActiveColor ? actionActiveColor : activeColor;
 
-	const dataEpoAttr = 'epo-tag';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const defaultColors = {
 		customColor:
@@ -60,7 +59,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									},
 									HTMLAttrs.dataProps,
 									HTMLAttrs.ariaProps,
-									dataEpoAttr,
 									theme,
 								) as any,
 								overrides as any,
@@ -72,7 +70,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								},
 								HTMLAttrs.dataProps,
 								HTMLAttrs.ariaProps,
-								dataEpoAttr,
 								theme,
 						  ) as any)
 				}

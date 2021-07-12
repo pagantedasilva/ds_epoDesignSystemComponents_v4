@@ -7,9 +7,10 @@ import { MIcon } from '../Icon';
 import { PanelContainerStyles, panelContentStyles, panelHeaderStyles } from './styles';
 import { IDummyProps } from './types';
 import { useUID } from 'react-uid';
+import * as meta from '../../meta-data.json';
 
-import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
-import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown'
+import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
+import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
 
 export const PanelOverrides = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -27,8 +28,8 @@ export const PanelOverrides = (props: IDummyProps) => {
 		PanelContainer: {
 			...PanelContainerStyles(),
 			props: {
-				'data-epo': 'epo-panel',
-				part: 'epo-panel',
+				'data-epo': `epo-panel-${meta.version}`,
+				part: `epo-panel-${meta.version}`,
 				$as: props.accordionList ? 'li' : 'div',
 				id: props.id,
 				...HTMLAttrs.dataProps,
@@ -40,8 +41,8 @@ export const PanelOverrides = (props: IDummyProps) => {
 		Header: {
 			...(panelHeaderStyles(props, HTMLAttrs) as object),
 			props: {
-				'data-epo': 'epo-panel',
-				part: 'epo-panel',
+				'data-epo': `epo-panel-${meta.version}`,
+				part: `epo-panel-${meta.version}`,
 				...HTMLAttrs.ariaProps,
 				...getFormCustomProps(props),
 				id: uniqueIdHeader,
@@ -54,7 +55,17 @@ export const PanelOverrides = (props: IDummyProps) => {
 			component: ({ $expanded }: any) => {
 				return (
 					<StyledIconOverrides>
-						{$expanded ? <KeyboardArrowDownIcon aria-hidden="true"  style={{color: '#0B0C0C', fontSize: "2.2rem"}} /> : <KeyboardArrowRightIcon aria-hidden="true" style={{color: '#0B0C0C', fontSize: "2.2rem"}} />}
+						{$expanded ? (
+							<KeyboardArrowDownIcon
+								aria-hidden="true"
+								style={{ color: '#0B0C0C', fontSize: '2.2rem' }}
+							/>
+						) : (
+							<KeyboardArrowRightIcon
+								aria-hidden="true"
+								style={{ color: '#0B0C0C', fontSize: '2.2rem' }}
+							/>
+						)}
 						{/* <MIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" /> */}
 					</StyledIconOverrides>
 				);
@@ -63,8 +74,8 @@ export const PanelOverrides = (props: IDummyProps) => {
 		Content: {
 			...panelContentStyles(),
 			props: {
-				'data-epo': 'epo-panel',
-				part: 'epo-panel',
+				'data-epo': `epo-panel-${meta.version}`,
+				part: `epo-panel-${meta.version}`,
 				id: uniqueIdContent,
 				'aria-labelledby': uniqueIdHeader,
 			},

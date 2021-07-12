@@ -24,6 +24,7 @@ import { useStyletron } from '../../Themes';
 import ClearIcon from '@material-ui/icons/Clear';
 import SearchIcon from '@material-ui/icons/Search';
 import { focusRing } from '../../Themes/base/focusRing';
+import * as meta from '../../meta-data.json';
 
 const getOverrideDropdownElement = (props: any) => {
 	return React.forwardRef<any, any>((p, ref) => {
@@ -78,7 +79,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					...props.ControlContainerStyle,
 				};
 			},
-			props: { 'data-epo': 'epo-dropdown', part: 'epo-dropdown' },
+			props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
 		},
 		/* SPACING */
 		SingleValue: {
@@ -186,8 +187,8 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 						},
 						props: {
 							...props.PopoverBodyProps,
-							'data-epo': 'epo-dropdown',
-							part: 'epo-dropdown',
+							'data-epo': `epo-dropdown-${meta.version}`,
+							part: `epo-dropdown-${meta.version}`,
 						},
 					},
 				},
@@ -227,7 +228,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					...props.DropdownContainerStyle,
 				};
 			},
-			props: { 'data-epo': 'epo-dropdown', part: 'epo-dropdown' },
+			props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
 		},
 		/* TAGS OVERRIDES */
 		MultiValue: {

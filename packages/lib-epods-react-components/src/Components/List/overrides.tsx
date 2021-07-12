@@ -5,6 +5,7 @@ import { DocCheckbox as Checkbox } from '../Checkbox/storybook/CheckboxDoc';
 import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon } from '../Icon';
+import * as meta from '../../meta-data.json';
 
 const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
@@ -90,7 +91,8 @@ export const overrides = (props: IDummyProps) => {
 				getChildMenu: (item: any) => {
 					return item.subList ? <RenderChildComponents items={item.subList} /> : null;
 				},
-				'data-epo': 'epo-list',
+				'data-epo': `epo-list-${meta.version}`,
+				part: `epo-list-${meta.version}`,
 				overrides: {
 					ListItem: {
 						style: ListItemStyle,

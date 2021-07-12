@@ -3,6 +3,7 @@ import React from 'react';
 import { feedbackCloseStyle, snackbarBaseStyle, snackbarCloseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -14,8 +15,8 @@ export const overrides = (props: any) => {
 				};
 			},
 			props: {
-				'data-epo': 'epo-feedback',
-				part: 'epo-feedback',
+				'data-epo': `epo-feedback-${meta.version}`,
+				part: `epo-feedback-${meta.version}`,
 				className: props.className,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
