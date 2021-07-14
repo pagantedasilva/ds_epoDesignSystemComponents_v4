@@ -1,6 +1,7 @@
 import './CssFramework/base/sass/main.scss';
 import './CssFramework/typography/sass/main.scss';
 import './CssFramework/components/sass/main.scss';
+import './CssFramework/componentsDark/sass/main.scss';
 
 import { ColorPalette as _ColorPalette } from './base/colorPalette';
 

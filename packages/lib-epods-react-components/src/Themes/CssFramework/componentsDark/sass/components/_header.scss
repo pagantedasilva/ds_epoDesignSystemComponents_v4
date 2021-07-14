@@ -1,0 +1,12 @@
+/* Header */
+[data-epo='epo-header-#{$version}'],
+:root ::part(epo-header-#{$version}) {
+	--epods--header-container-height: 6rem;
+	--epods--header-logo-margin: var(--epods--space-inset-l);
+	--epods--header-menu-margin: var(--epods--space-inset-s);
+	--epods--header-menu-color: var(--epods--color-bluegrey-500);
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--header-container-height: 6.5rem;
+	}
+}

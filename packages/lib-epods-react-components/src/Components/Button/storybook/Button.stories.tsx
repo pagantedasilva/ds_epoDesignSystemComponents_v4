@@ -52,6 +52,11 @@ export default {
 };
 
 export const Info = ({ children = 'Button', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
+export const Dark = ({ children = 'Button', ...args }: IPropTypes) => (
+	<div className="dark" epo-theme="dark">
+		<Button isSelected>{children}</Button>
+	</div>
+);
 
 export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
@@ -154,7 +159,7 @@ export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button {...args} className="mr-s" iconBefore="fullscreen" theme="toggle" isSelected>
 				Full screen
 			</Button>
-			<Button {...args} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary"/>
+			<Button {...args} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary" />
 			<Button {...args} className="mr-s" iconBefore="send" aria-label="action_name" />
 		</>
 	);

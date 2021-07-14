@@ -140,7 +140,9 @@ export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: bo
 const buttonThemePrimary = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor:
-			props.isSelected || isSelected ? 'var(--epods--color-blue-900)' : 'var(--epods--color-primary)',
+			props.isSelected || isSelected
+				? 'var(--epods--color-background-btn-primary-active)'
+				: 'var(--epods--color-primary)',
 		color: 'var(--epods--color-white)',
 		fill: 'var(--epods--color-white)',
 		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
@@ -150,13 +152,13 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			backgroundColor: props.disabled
 				? 'var(--epods--color-blue-100)'
 				: props.isSelected || isSelected
-				? 'var(--epods--color-blue-900)'
-				: 'var(--epods--color-blue-600)',
+				? 'var(--epods--color-background-btn-primary-active)'
+				: 'var(--epods--color-background-btn-primary-hover)',
 			// Note: we need to override the styles on the css framework
 			textDecoration: 'none !important',
 		},
 		':active': {
-			backgroundColor: 'var(--epods--color-blue-900)',
+			backgroundColor: 'var(--epods--color-background-btn-primary-active)',
 			color: 'var(--epods--color-white)',
 			fill: 'var(--epods--color-white)',
 		},

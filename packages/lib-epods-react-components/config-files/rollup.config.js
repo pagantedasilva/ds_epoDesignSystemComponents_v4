@@ -18,7 +18,7 @@ export default [
 		output: [
 			{
 				dir: distFolder,
-				format: 'cjs',
+				format: 'esm',
 				name: 'Example',
 				sourcemap: true,
 			},
@@ -87,6 +87,26 @@ export default [
 			{
 				name: pkg.name,
 				file: distFolder + 'CSS/components.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
+		input: 'src/Themes/CssFramework/componentsDark/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/components-dark.min.css`,
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + 'CSS/componentsDark.js',
 				format: 'umd',
 			},
 		],

@@ -285,6 +285,16 @@
 		--epods--max-width-5: 480px;
 	}
 
+	/* z-Index */
+	--epods--zindex-dropdown: 1000;
+	--epods--zindex-sticky: 1020;
+	--epods--zindex-fixed: 1030;
+	--epods--zindex-modal-backdrop: 1040;
+	--epods--zindex-offcanvas: 1050;
+	--epods--zindex-modal: 1060;
+	--epods--zindex-popover: 1070;
+	--epods--zindex-tooltip: 1080;
+
 	/* TODO: MOVE STYLES :: LEGACY COMPONENTS (SIDEBAR - ANSERA) */
 	--epods--toolbar-button-height: 36px;
 	--epods--toolbar-button-width: 40px;
