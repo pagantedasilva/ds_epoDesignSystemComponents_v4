@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
-import { useStyletron } from '../../../Themes';
+import React from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Button } from '../../Button';
-import { MIcon } from '../../Icon';
-import MemoSpinner, { DocSpinner as Spinner, IPropTypes } from './SpinnerDoc';
+import { IPropTypes } from './SpinnerDoc';
+
+import { Spinner } from '../index';
 
 export default {
 	title: 'Experimental/Spinner',
@@ -25,4 +24,20 @@ export default {
 
 export const Info = (args: IPropTypes) => {
 	return <Spinner {...args} />;
+};
+
+export const Warning = (args: IPropTypes) => {
+	return <Spinner {...args} theme="warning" />;
+};
+
+export const Error = (args: IPropTypes) => {
+	return <Spinner {...args} theme="error" />;
+};
+
+export const Positive = (args: IPropTypes) => {
+	return <Spinner {...args} theme="positive" />;
+};
+
+export const CustomSize = ({ size = 200, ...rest }: IPropTypes) => {
+	return <Spinner size={size} {...rest} />;
 };
