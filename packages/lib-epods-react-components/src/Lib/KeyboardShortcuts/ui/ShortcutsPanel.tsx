@@ -174,6 +174,7 @@ const CustomPanel: React.FC<PanelProps> = props => (
 
 export const ShortcutsPanel: React.FC<{
 	id?: string;
+	onClose?: () => any;
 }> = ({ id: parentId }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();

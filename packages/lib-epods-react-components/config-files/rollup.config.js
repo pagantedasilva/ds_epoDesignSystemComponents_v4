@@ -18,7 +18,7 @@ export default [
 		output: [
 			{
 				dir: distFolder,
-				format: 'esm',
+				format: 'cjs',
 				name: 'Example',
 				sourcemap: true,
 			},
@@ -67,6 +67,26 @@ export default [
 			{
 				name: pkg.name,
 				file: distFolder + 'CSS/base.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
+		input: 'src/Themes/CssFramework/baseDark/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/base-dark.min.css`,
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + 'CSS/baseDark.js',
 				format: 'umd',
 			},
 		],

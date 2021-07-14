@@ -46,17 +46,36 @@ export const parameters = {
 		},
 	},
 	docs: {
-		theme: themes.light,
+		theme: themes.default,
 		// TODO it is giving error to RUI
 		///page: () => <DocsPage subtitleSlot={({ kind }) => `Subtitle: ${kind}`} />,
 	},
 	backgrounds: {
 		values: [
 			{ name: 'white', value: '#fff' },
-			{ name: 'lightgray', value: '#f9f9f9' },
 			{ name: 'gray', value: '#f2f2f2' },
 			{ name: 'dark', value: '#333' },
 		],
+	},
+
+	themes: {
+		default: 'corporate',
+		list: [
+			{ name: 'corporate', class: '', color: '#00aced' },
+			{ name: 'dark', class: 'dark', color: '#333333' },
+		],
+	},
+
+	darkMode: {
+		// Override the corporate dark theme
+		dark: { ...themes.dark, appBg: '#333' },
+		// Override the corporate light theme
+		light: { ...themes.light, appBg: 'white' },
+		current: 'light',
+		darkClass: 'dark',
+		lightClass: 'light',
+		classTarget: 'body',
+		stylePreview: true,
 	},
 	/*
     layout: 'centered'

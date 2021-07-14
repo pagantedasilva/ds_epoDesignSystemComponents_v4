@@ -1,6 +1,4 @@
 import React from 'react';
-import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
-import Fuse from 'fuse.js';
 import { useKeyboardManagerState } from '../hooks/useKeyboardManagerState';
 import { StringWithMatches } from './StringWithMatches';
 import { styled } from 'baseui';
@@ -16,12 +14,16 @@ import {
 	SelectProps,
 	StyledIconsContainer,
 	StyledPlaceholder,
-	StyledInputContainer,
+	//StyledInputContainer,
 } from 'baseui/select';
 import { ButtonProps } from '../../../Components/Button';
 import { KeyboardShortcutState } from '../redux/types';
 import { optionContentStyle, popOverBodyStyle } from '../../../Components/Dropdown/styles';
 import { VOICE_SHORTCUTS } from '../voice-shortcuts.ts';
+import Fuse from 'fuse.js';
+import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
+/* const SpeechRecognition = require('react-speech-recognition').default;
+const { useSpeechRecognition } = require('react-speech-recognition'); */
 
 const Container = styled('div', {
 	position: 'relative',
@@ -80,7 +82,7 @@ const CustomSelect: React.FC<SelectProps & {
 						...paddingSize('0', '0', '0', '0'),
 					},
 					props: {
-						'data-epo': 'epo-dropdown',
+						'data-epo': 'epo-dropdown', // TODO add version suffix
 					},
 				},
 				Placeholder: {
@@ -245,6 +247,7 @@ export const ShortcutsSpotlight: React.FC<{
 		threshold: 0.5,
 	});
 	const [results, setResults] = React.useState<Array<Fuse.FuseResult<KeyboardShortcutState>>>([]);
+	// TODO: stackoverflow.com/questions/63288798/typescript-error-on-importing-fuse-js-library
 
 	React.useEffect(() => {
 		if (transcript.indexOf('stop') !== -1) {

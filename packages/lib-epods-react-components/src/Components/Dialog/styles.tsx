@@ -10,7 +10,7 @@ export const dialogRootStyles = (theme: typeof Theme) => {
 		fontSize: 'var(--epods--font-size-p)',
 		fontHeight: 'var(--epods--line-height-p)',
 		fontFamily: 'var(--epods--font-secondary)',
-		zIndex: 'var(--epods--zindex-modal)',
+		zIndex: 'var(--epods--zindex-modal)' as any,
 	};
 };
 

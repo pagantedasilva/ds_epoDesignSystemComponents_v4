@@ -15,5 +15,5 @@ addons.setConfig({
 	initialActive: 'sidebar',
 	showRoots: true,
 	// theme: themes.dark,
-	theme: epoTheme,
+	// theme: epoTheme,
 });
