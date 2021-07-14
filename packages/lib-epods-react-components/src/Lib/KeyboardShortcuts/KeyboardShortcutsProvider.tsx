@@ -24,7 +24,7 @@ function KeyboardPanelController(props: { id?: string }) {
 	});
 
 	if (isOpened) {
-		return <ShortcutsPanel id={props.id} onClose={() => setIsOpened(isOpened => !isOpened)} />;
+		return <ShortcutsPanel id={props.id} />;
 	}
 
 	return null;
