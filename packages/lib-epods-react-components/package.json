@@ -39,7 +39,7 @@
 	},
 	"scripts": {
 		"build-prod": "rollup -c ",
-		"test": "jest --coverage --env=jsdom --passWithNoTests",
+		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
