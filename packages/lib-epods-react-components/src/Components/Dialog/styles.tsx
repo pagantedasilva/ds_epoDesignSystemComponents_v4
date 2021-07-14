@@ -10,6 +10,7 @@ export const dialogRootStyles = (theme: typeof Theme) => {
 		fontSize: 'var(--epods--font-size-p)',
 		fontHeight: 'var(--epods--line-height-p)',
 		fontFamily: 'var(--epods--font-secondary)',
+		zIndex: 'var(--epods--zindex-modal)',
 	};
 };
 
@@ -22,9 +23,9 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 	};
 };
 
+// TODO change background color to var(--epods--color-bluegrey-950) with color opacity (needed alignment with UX team)
 export const dialogBackdropStyles = {
-	backgroundColor: 'var(--epods--color-bluegrey-950)',
-	opacity: 0.15,
+	backgroundColor: 'rgba(11, 12, 12, 0.15)',
 };
 
 export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) => {
