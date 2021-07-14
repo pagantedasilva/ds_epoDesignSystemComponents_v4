@@ -5,7 +5,6 @@
 	"main": "index.js",
 	"private": true,
 	"scripts": {
-		"custom-install": "lerna add @babel/preset-env  --scope=@epo/epods-react-components-next",
 		"install-all-ci": "npm ci && npm run lerna-ci",
 		"postBootstrap-ci": "lerna run postBootstrap-ci --stream",
 		"install-all": "npm install && lerna bootstrap --hoist",
