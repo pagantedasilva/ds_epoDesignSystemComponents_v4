@@ -3,7 +3,7 @@ import { ArrowDirection, FocusManager } from '.';
 import { ButtonGroup } from '../../Components/Button-group';
 import { Button } from '../../Components/Button';
 import { Accordion } from '../../Components/Accordion';
-import { StatefulPanel } from '../../Components/Panel';
+import { StatefulPanel, Panel } from '../../Components/Panel';
 
 export default {
 	title: 'Experimental/FocusManager',
@@ -92,20 +92,18 @@ export function SeveralButtonGroups() {
 export function ComplexAccordion() {
 	return (
 		<Accordion accordion={false}>
-			<FocusManager>
-				<StatefulPanel accordionList title="Panel 1">
-					<h2>Content 1</h2>
-					<Button>Button 1</Button>
-				</StatefulPanel>
-				<StatefulPanel accordionList title="Panel 2">
-					<h2>Content 2</h2>
-					<Button>Button 2</Button>
-				</StatefulPanel>
-				<StatefulPanel accordionList title="Panel 3">
-					<h2>Content 3</h2>
-					<Button>Button 3</Button>
-				</StatefulPanel>
-			</FocusManager>
+			<StatefulPanel accordionList title="Panel 1">
+				<h2>Content 1</h2>
+				<Button>Button 1</Button>
+			</StatefulPanel>
+			<StatefulPanel accordionList title="Panel 2">
+				<h2>Content 2</h2>
+				<Button>Button 2</Button>
+			</StatefulPanel>
+			<StatefulPanel accordionList title="Panel 3">
+				<h2>Content 3</h2>
+				<Button>Button 3</Button>
+			</StatefulPanel>
 		</Accordion>
 	);
 }
