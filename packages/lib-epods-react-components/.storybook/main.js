@@ -32,7 +32,7 @@ module.exports = {
 		'../src/Components/Radio-group/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Sidebar/**/*.stories.@(tsx|mdx)',
 		'../src/Components/SidebarLegacy/**/*.stories.@(tsx|mdx)',
-		//'../src/Components/Skeleton/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Skeleton/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Slider/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Spinner/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tabs-motion/**/*.stories.@(tsx|mdx)',
