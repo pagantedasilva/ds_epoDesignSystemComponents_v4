@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Toggle component visual tests',
+	id: 'EPO Design System - Toggle component visual tests',
 	viewports: [
 		{
 			label: 'phone_v',
@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'EPO DS - Toggle button with off state and inner label',
+			label: 'Toggle button with off state and inner label',
 			url: 'http://localhost:57289/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
@@ -49,10 +49,10 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Toggle label with on state and inner label after click',
+			label: 'Toggle label with on state and inner label after click',
 			// url: 'http://localhost:57289/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
 			url: 'http://localhost:57289/iframe.html?id=form-toggle--inner-labels-activated&args=&viewMode=story',
-			delay: 5000,
+			// delay: 5000,
 			selectors: ['#root label:first-child'],
 			// keyPressSelectors: ['#toggle-trigger'],
 			// clickSelector: '#toggle-trigger',
@@ -61,37 +61,21 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Toggle label/button with error mode and off/on state',
+			label: 'Toggle label/button with error mode and off/on state',
 			url: 'http://localhost:57289/iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
-		// {
-		// 	label: 'EPO DS - Toggle label/button with error mode and on state',
-		// 	url: 'http://localhost:57289/iframe.html?id=form-toggle--error&args=&viewMode=story',
-		// 	selectors: ['#root label:last-child'],
-		// 	selectorExpansion: true,
-		// 	misMatchThreshold: 0,
-		// 	requireSameDimensions: true,
-		// },
 		{
-			label: 'EPO DS - Toggle label/button with disabled mode and off/on state',
+			label: 'Toggle label/button with disabled mode and off/on state',
 			url: 'http://localhost:57289/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
-		// {
-		// 	label: 'EPO DS - Toggle label/button with disabled mode and /on state',
-		// 	url: 'http://localhost:57289/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
-		// 	selectors: ['#root label:last-child'],
-		// 	// selectorExpansion: true,
-		// 	misMatchThreshold: 0,
-		// 	requireSameDimensions: true,
-		// },
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/toggle_test/bitmaps_reference',

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Textarea component visual tests',
+	id: 'EPO Design System - Textarea component visual tests',
 	viewports: [
 		{
 			label: 'phone_v',
@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'EPO DS - Textarea label with disabled mode',
+			label: 'Textarea label with disabled mode',
 			url: 'http://localhost:65333/iframe.html?id=form-textarea--disabled&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
@@ -49,7 +49,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Textarea text field with disabled mode',
+			label: 'Textarea text field with disabled mode',
 			url: 'http://localhost:65333/iframe.html?id=form-textarea--disabled&args=&viewMode=story',
 			selectors: ['#root textarea:first-child'],
 			selectorExpansion: true,
@@ -57,7 +57,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Textarea label with error mode',
+			label: 'Textarea label with error mode',
 			url: 'http://localhost:65333/iframe.html?id=form-textarea--error&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
@@ -65,7 +65,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Textarea text field with error mode',
+			label: 'Textarea text field with error mode',
 			url: 'http://localhost:65333/iframe.html?id=form-textarea--error&args=&viewMode=story',
 			selectors: ['#root textarea:first-child'],
 			selectorExpansion: true,
@@ -73,7 +73,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Textarea label with positive mode',
+			label: 'Textarea label with positive mode',
 			url: 'http://localhost:65333/iframe.html?id=form-textarea--positive&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
@@ -81,7 +81,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Textarea text field with positive mode',
+			label: 'Textarea text field with positive mode',
 			url: 'http://localhost:65333/iframe.html?id=form-textarea--positive&args=&viewMode=story',
 			selectors: ['#root textarea:first-child'],
 			selectorExpansion: true,
@@ -89,7 +89,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Textarea label with readonly mode',
+			label: 'Textarea label with readonly mode',
 			url: 'http://localhost:65333/iframe.html?id=form-textarea--readonly&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
@@ -97,7 +97,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Textarea text field with readonly mode',
+			label: 'Textarea text field with readonly mode',
 			url: 'http://localhost:65333/iframe.html?id=form-textarea--readonly&args=&viewMode=story',
 			selectors: ['#root textarea:first-child'],
 			selectorExpansion: true,

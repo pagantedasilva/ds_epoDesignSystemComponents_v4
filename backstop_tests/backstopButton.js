@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Button component visual tests',
+	id: 'EPO Desygn System - Button component visual tests',
 	viewports: [
 		{
 			label: 'phone_v',
@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'EPO DS - Button primary',
+			label: 'Button primary',
 			url: 'http://localhost:65477/iframe.html?id=basics-button--themes&args=&viewMode=story',
 			selectors: ['#root button:first-child'],
 			selectorExpansion: true,
@@ -49,7 +49,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Button toggle',
+			label: 'Button toggle',
 			url: 'http://localhost:65477/iframe.html?id=basics-button--themes&args=&viewMode=story',
 			selectors: ['#root button:last-child'],
 			selectorExpansion: true,

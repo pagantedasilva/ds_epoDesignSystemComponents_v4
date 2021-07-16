@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Badge component visual tests',
+	id: 'EPO Design System - Badge component visual tests',
 	viewports: [
 		{
 			label: 'phone_v',
@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'EPO DS - Badge red',
+			label: 'Badge red',
 			url: 'http://localhost:57289/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:first-child'],
 			selectorExpansion: true,
@@ -49,7 +49,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Badge green',
+			label: 'Badge green',
 			url: 'http://localhost:57289/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:nth-child(2)'],
 			selectorExpansion: true,
@@ -57,7 +57,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'EPO DS - Badge grey',
+			label: 'Badge grey',
 			url: 'http://localhost:57289/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:nth-child(3)'],
 			selectorExpansion: true,

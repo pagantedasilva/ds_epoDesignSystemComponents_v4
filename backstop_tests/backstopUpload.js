@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Upload component visual tests',
+	id: 'EPO Design System - Upload component visual tests',
 	viewports: [
 		{
 			label: 'phone_v',
@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'EPO DS - Upload button with label',
+			label: 'Upload button with label',
 			url: 'http://localhost:57289/iframe.html?id=form-upload--default&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
