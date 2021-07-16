@@ -26,18 +26,21 @@ export const Info = (args: IPropTypes) => {
 	return <Spinner {...args} />;
 };
 
-export const Warning = (args: IPropTypes) => {
-	return <Spinner {...args} theme="warning" />;
+export const Themes = (args: IPropTypes) => {
+	return (
+		<div style={{ display: 'flex', justifyContent: 'space-between', width: '300px' }}>
+			<Spinner {...args} theme="default" />
+			<Spinner {...args} theme="warning" />
+			<Spinner {...args} theme="error" />
+			<Spinner {...args} theme="positive" />
+		</div>
+	);
 };
 
-export const Error = (args: IPropTypes) => {
-	return <Spinner {...args} theme="error" />;
+export const PresetSize = ({ presetSize = 'large', ...rest }: IPropTypes) => {
+	return <Spinner presetSize={presetSize} {...rest} />;
 };
 
-export const Positive = (args: IPropTypes) => {
-	return <Spinner {...args} theme="positive" />;
-};
-
-export const CustomSize = ({ size = 200, ...rest }: IPropTypes) => {
+export const CustomSize = ({ size = 150, ...rest }: IPropTypes) => {
 	return <Spinner size={size} {...rest} />;
 };

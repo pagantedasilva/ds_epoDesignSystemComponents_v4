@@ -1,4 +1,4 @@
-import { spinnerActivePathKind, spinnerTrackPathKind } from './styles';
+import { spinnerActivePath, spinnerTrackPath, spinnerSvgSize } from './styles';
 import { ISmartProps } from './types';
 
 export const overrides = (props: ISmartProps) => {
@@ -6,28 +6,22 @@ export const overrides = (props: ISmartProps) => {
 		ActivePath: {
 			style: () => {
 				return {
-					...spinnerActivePathKind(props),
+					...spinnerActivePath(props),
 				};
 			},
 		},
 		TrackPath: {
 			style: () => {
 				return {
-					...spinnerTrackPathKind(props),
+					...spinnerTrackPath(props),
 				};
 			},
 		},
 		Svg: {
-			style: ({ $theme }: any) => {
-				if (props.size) return {};
-
+			style: () => {
 				return {
-					height: $theme.spinner.size,
-					width: $theme.spinner.size,
+					...spinnerSvgSize(props),
 				};
-			},
-			props: {
-				'data-epo': 'epo-spinner',
 			},
 		},
 	};

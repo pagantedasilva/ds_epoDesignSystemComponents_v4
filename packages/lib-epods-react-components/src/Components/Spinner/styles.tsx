@@ -1,6 +1,6 @@
 import { IDummyProps } from './types';
 
-export const spinnerActivePathKind = (props: IDummyProps) => {
+export const spinnerActivePath = (props: IDummyProps) => {
 	return {
 		fill:
 			props.theme === 'warning'
@@ -13,7 +13,7 @@ export const spinnerActivePathKind = (props: IDummyProps) => {
 	};
 };
 
-export const spinnerTrackPathKind = (props: IDummyProps) => {
+export const spinnerTrackPath = (props: IDummyProps) => {
 	return {
 		opacity: 1,
 		fill:
@@ -25,4 +25,19 @@ export const spinnerTrackPathKind = (props: IDummyProps) => {
 				? `var(--epods--color-deeporange-100)`
 				: `var(--epods--color-grey-200)`,
 	};
+};
+
+export const spinnerSvgSize = (props: IDummyProps) => {
+	const presetSizes = {
+		small: '2.4rem',
+		medium: '3.2rem',
+		large: '4rem',
+	};
+
+	return (
+		props.presetSize && {
+			height: presetSizes[props.presetSize],
+			width: presetSizes[props.presetSize],
+		}
+	);
 };

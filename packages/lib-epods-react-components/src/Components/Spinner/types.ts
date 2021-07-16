@@ -12,6 +12,10 @@ export interface ISharedOwnProps {
 	 */
 	size?: number;
 	/**
+	 * Preset size attribute.
+	 */
+	presetSize?: 'small' | 'medium' | 'large';
+	/**
 	 * Theme attribute.
 	 */
 	theme?: 'default' | 'warning' | 'positive' | 'error';
