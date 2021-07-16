@@ -1,5 +1,5 @@
 import { Spinner } from '../index';
-import React, { FC, ReactNode } from 'react';
+import React, { FC } from 'react';
 
 import { ISmartCustomProps } from '../types';
 
