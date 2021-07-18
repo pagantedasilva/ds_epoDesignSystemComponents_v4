@@ -181,6 +181,18 @@
 	/* TODO: review the use of this variable */
 	--epods--card-img-size: 17rem;
 
+	/***/
+	/* z-index */
+	/* ------------------------- */
+	--epods--zindex-dropdown: 1000;
+	--epods--zindex-sticky: 1020;
+	--epods--zindex-fixed: 1030;
+	--epods--zindex-modal-backdrop: 1040;
+	--epods--zindex-offcanvas: 1050;
+	--epods--zindex-modal: 1060;
+	--epods--zindex-popover: 1070;
+	--epods--zindex-tooltip: 1080;
+
 	// XL and up variables
 	@media screen and (min-width: $epo-laptop-small-xl) {
 		/***/

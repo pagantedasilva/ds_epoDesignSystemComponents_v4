@@ -11,7 +11,7 @@ export const View = React.forwardRef(({ overrides, ...props }: IDummyProps, ref:
 			ref={ref}
 			checkmarkType={STYLE_TYPE.toggle_round}
 			overrides={
-				overrides // TODO: review as any in customOverrides()
+				overrides
 					? mergeOverrides(customOverrides(props) as any, overrides as any)
 					: (customOverrides(props) as any)
 			}

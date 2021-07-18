@@ -23,6 +23,7 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 	};
 };
 
+// TODO change background color to var(--epods--color-bluegrey-950) with color opacity (needed alignment with UX team)
 export const dialogBackdropStyles = {
 	backgroundColor: 'rgba(69, 90, 100, 0.15)',
 	//opacity: 0.15,
