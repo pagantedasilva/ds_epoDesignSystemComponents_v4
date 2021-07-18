@@ -10,7 +10,7 @@ import pkg from '../package.json';
 
 var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
-const distFolder = './';
+const distFolder = 'lib';
 
 export default [
 	{
@@ -50,10 +50,10 @@ export default [
 				targets: '../node_modules',
 				hook: 'buildEnd',
 			}),
-			// clear({
-			// 	targets: [distFolder], // required, point out which directories should be cleared.
-			// 	watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
-			// }),
+			clear({
+				targets: [distFolder], // required, point out which directories should be cleared.
+				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+			}),
 			json(),
 		],
 	},
