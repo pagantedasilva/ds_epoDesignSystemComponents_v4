@@ -10,7 +10,7 @@ import pkg from '../package.json';
 
 var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
-const distFolder = 'lib';
+const distFolder = '';
 
 export default [
 	{
@@ -50,10 +50,10 @@ export default [
 				targets: '../node_modules',
 				hook: 'buildEnd',
 			}),
-			clear({
-				targets: [distFolder], // required, point out which directories should be cleared.
-				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
-			}),
+			// clear({
+			// 	targets: [distFolder], // required, point out which directories should be cleared.
+			// 	watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+			// }),
 			json(),
 		],
 	},
@@ -63,7 +63,7 @@ export default [
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: `lib/CSS/base.min.css`,
+				extract: `CSS/base.min.css`,
 				minimize: false,
 				use: ['sass'],
 				plugins: [],
@@ -72,7 +72,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/base.js',
+				file: 'CSS/base.js',
 				format: 'umd',
 			},
 		],
@@ -83,7 +83,7 @@ export default [
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: `lib/CSS/base-dark.min.css`,
+				extract: `CSS/base-dark.min.css`,
 				minimize: false,
 				use: ['sass'],
 				plugins: [],
@@ -92,7 +92,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/baseDark.js',
+				file: 'CSS/baseDark.js',
 				format: 'umd',
 			},
 		],
@@ -103,7 +103,7 @@ export default [
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: `lib/CSS/components.min.css`,
+				extract: `CSS/components.min.css`,
 				minimize: false,
 				use: ['sass'],
 				plugins: [],
@@ -112,7 +112,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/components.js',
+				file: 'CSS/components.js',
 				format: 'umd',
 			},
 		],
@@ -123,7 +123,7 @@ export default [
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: `lib/CSS/components-dark.min.css`,
+				extract: `CSS/components-dark.min.css`,
 				minimize: false,
 				use: ['sass'],
 				plugins: [],
@@ -132,7 +132,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/componentsDark.js',
+				file: 'CSS/componentsDark.js',
 				format: 'umd',
 			},
 		],
@@ -143,7 +143,7 @@ export default [
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: `lib/CSS/layout.min.css`,
+				extract: `CSS/layout.min.css`,
 				minimize: false,
 				use: ['sass'],
 				plugins: [],
@@ -152,7 +152,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/layout.js',
+				file: 'CSS/layout.js',
 				format: 'umd',
 			},
 		],
@@ -163,7 +163,7 @@ export default [
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: `lib/CSS/typography.min.css`,
+				extract: `CSS/typography.min.css`,
 				minimize: false,
 				use: ['sass'],
 				plugins: [],
@@ -172,7 +172,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/typography.js',
+				file: 'CSS/typography.js',
 				format: 'umd',
 			},
 		],
@@ -183,7 +183,7 @@ export default [
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: `lib/CSS/utilities.min.css`,
+				extract: `CSS/utilities.min.css`,
 				minimize: false,
 				use: ['sass'],
 				plugins: [],
@@ -192,7 +192,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/utilities.js',
+				file: 'CSS/utilities.js',
 				format: 'umd',
 			},
 		],
