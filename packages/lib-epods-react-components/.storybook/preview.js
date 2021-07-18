@@ -10,6 +10,8 @@ import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
 /* import '@epo/css-framework/lib/index.min.css';
 import '@epo/css-framework-fonts/lib/index.min.css'; */
+
+import '../src/Themes/CssFramework/componentsDark/sass/main.scss';
 if (process.env.NODE_ENV === 'development') {
 	addHeadWarning('development', 'Under development');
 }
@@ -32,6 +34,9 @@ export const parameters = {
 			order: [
 				'Intro',
 				'CssFramework',
+				'ComponentsLibrary',
+				['GettingStarted'],
+				['Instalation', 'SimpleReactApp', 'ShadowRoot', 'StylingWithStyletron'],
 				'Pages',
 				['CssFramework', 'Home', 'Login', 'Admin'],
 				'Components',

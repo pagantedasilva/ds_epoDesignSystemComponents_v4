@@ -8,6 +8,7 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 import { useStyletron } from '../../../Themes';
 import CheckIcon from '@material-ui/icons/Check';
 import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
+import '../../../Themes/CssFramework/componentsDark/sass/main.scss';
 
 export default {
 	title: 'Basics/Button',

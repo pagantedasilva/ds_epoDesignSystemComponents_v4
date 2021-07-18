@@ -148,7 +148,6 @@ export const RefOverrides = () => {
 	};
 
 	const text = 'User communication coming from the system or from another user, i.e., inbox message';
-
 	return (
 		<div>
 			<div
@@ -158,6 +157,7 @@ export const RefOverrides = () => {
 			>
 				<_Notification
 					theme="positive"
+					className={css({ position: 'fixed' })}
 					ref={myRef}
 					text={text}
 					overrides={{

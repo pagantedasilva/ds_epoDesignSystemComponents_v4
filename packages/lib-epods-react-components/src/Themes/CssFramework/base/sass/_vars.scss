@@ -6,17 +6,23 @@
 	--epods--color-brand-light: var(--epods--color-bluegrey-100);
 	--epods--color-brand-dark: var(--epods--color-bluegrey-500);
 	--epods--color-primary: var(--epods--color-blue-a-700);
+	--epods--color-text-primary: var(--epods--color-grey-950); //Base font colors
+	--epods--color-text-primary-contast: var(--epods--color-grey-0);
 	--epods--color-secondary: var(--epods--color-grey-700);
 	--epods--color-secondary: var(--epods--color-grey-300);
 	--epods--color-light: #f2f2f2;
 	--epods--color-focus: var(--epods--color-cyan-a-400);
 	--epods--color-white: var(--epods--color-grey-0);
 	--epods--color-black: var(--epods--color-grey-1000);
-	--epods--color-text-primary: var(--epods--color-grey-950); //Base font colors
 	--epods--color-text-secondary: var(
 		--epods--color-grey-700
 	); // TODO REVIEW :: CHANGE TO MUTTED :: Placeholders, Disabled..
 	--epods--color-text-mutted: var(--epods--color-grey-500); //Placeholders, Disabled..
+	--epods--color-btn-link-hover: #084fa6;
+	--epods--color-btn-link-active: #063a7c;
+	--epods--color-btn-link-disabled: #a5c9f4;
+	--epods--color-link-text-disabled: #a5c9f4;
+	--epods--color-link-text-visited: #8652af;
 
 	/***/
 	/* Signal colors */

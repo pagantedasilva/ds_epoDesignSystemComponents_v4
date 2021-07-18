@@ -1,9 +1,7 @@
-import React, { useState } from 'react';
-import { useStyletron } from '../../../Themes';
+import React from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Button } from '../../Button';
-import { MIcon } from '../../Icon';
-import MemoSkeleton, { DocSkeleton as Skeleton, IPropTypes } from './SkeletonDoc';
+// import MemoSkeleton, { DocSkeleton as Skeleton, IPropTypes } from './SkeletonDoc';
+import { Skeleton, SkeletonProps } from '..';
 
 export default {
 	title: 'Experimental/Skeleton',
@@ -23,6 +21,6 @@ export default {
 	},
 };
 
-export const Info = (args: IPropTypes) => {
+export const Info = (args: SkeletonProps) => {
 	return <Skeleton {...args} />;
 };
