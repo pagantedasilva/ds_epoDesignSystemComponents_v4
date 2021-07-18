@@ -21,9 +21,9 @@ import { KeyboardShortcutState } from '../redux/types';
 import { optionContentStyle, popOverBodyStyle } from '../../../Components/Dropdown/styles';
 import { VOICE_SHORTCUTS } from '../voice-shortcuts.ts';
 import Fuse from 'fuse.js';
-import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
-/* const SpeechRecognition = require('react-speech-recognition').default;
-const { useSpeechRecognition } = require('react-speech-recognition'); */
+//import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
+const SpeechRecognition = require('react-speech-recognition').default;
+const { useSpeechRecognition } = require('react-speech-recognition');
 
 const Container = styled('div', {
 	position: 'relative',
