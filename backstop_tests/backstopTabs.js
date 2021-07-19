@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'Tabs wtih default form',
-			url: 'http://localhost:57289/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'Tabs wtih icons',
-			url: 'http://localhost:57289/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +58,7 @@ module.exports = {
 		},
 		{
 			label: 'Tabs wtih header colour',
-			url: 'http://localhost:57289/iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -66,7 +66,7 @@ module.exports = {
 		},
 		{
 			label: 'Tabs wtih vertical layout',
-			url: 'http://localhost:57289/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -74,7 +74,7 @@ module.exports = {
 		},
 		{
 			label: 'Tabs wtih fill space',
-			url: 'http://localhost:57289/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -82,7 +82,7 @@ module.exports = {
 		},
 		{
 			label: 'Tabs to fit space',
-			url: 'http://localhost:57289/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

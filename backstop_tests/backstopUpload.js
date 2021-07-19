@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'Upload button with label',
-			url: 'http://localhost:57289/iframe.html?id=form-upload--default&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=form-upload--default&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

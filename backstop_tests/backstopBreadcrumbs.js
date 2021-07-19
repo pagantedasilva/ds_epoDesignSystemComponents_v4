@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'breadcrumbs with default form',
-			url: 'http://localhost:57289/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'breadcrumbs with icons',
-			url: 'http://localhost:57289/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +58,7 @@ module.exports = {
 		},
 		{
 			label: 'breadcrumbs with colapsed mode',
-			url: 'http://localhost:57289/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -67,7 +67,7 @@ module.exports = {
 		{
 			// TODO
 			label: 'breadcrumbs after removing colapsed mode',
-			url: 'http://localhost:57289/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			clickSelector: '#root button',

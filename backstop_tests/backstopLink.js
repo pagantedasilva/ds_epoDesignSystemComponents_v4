@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'Link with default form',
-			url: 'http://localhost:57289/iframe.html?id=navigation-link--info&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-link--info&args=&viewMode=story',
 			selectors: ['#root a:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'Link with icons',
-			url: 'http://localhost:57289/iframe.html?id=navigation-link--icons&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-link--icons&args=&viewMode=story',
 			selectors: ['#root p:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +58,7 @@ module.exports = {
 		},
 		{
 			label: 'Link with react router',
-			url: 'http://localhost:57289/iframe.html?id=navigation-link--with-react-router&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=navigation-link--with-react-router&args=&viewMode=story',
 			selectors: ['#root span:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'Badge red',
-			url: 'http://localhost:57289/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'Badge green',
-			url: 'http://localhost:57289/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:nth-child(2)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +58,7 @@ module.exports = {
 		},
 		{
 			label: 'Badge grey',
-			url: 'http://localhost:57289/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:nth-child(3)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'Toggle button with off state and inner label',
-			url: 'http://localhost:57289/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,8 +50,8 @@ module.exports = {
 		},
 		{
 			label: 'Toggle label with on state and inner label after click',
-			// url: 'http://localhost:57289/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
-			url: 'http://localhost:57289/iframe.html?id=form-toggle--inner-labels-activated&args=&viewMode=story',
+			// url: 'http://localhost:50953/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=form-toggle--inner-labels-activated&args=&viewMode=story',
 			// delay: 5000,
 			selectors: ['#root label:first-child'],
 			// keyPressSelectors: ['#toggle-trigger'],
@@ -62,7 +62,7 @@ module.exports = {
 		},
 		{
 			label: 'Toggle label/button with error mode and off/on state',
-			url: 'http://localhost:57289/iframe.html?id=form-toggle--error&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -70,7 +70,7 @@ module.exports = {
 		},
 		{
 			label: 'Toggle label/button with disabled mode and off/on state',
-			url: 'http://localhost:57289/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
+			url: 'http://localhost:50953/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
