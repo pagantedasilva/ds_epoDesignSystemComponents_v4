@@ -34,12 +34,6 @@ export default {
 	},
 };
 
-const menuLinkStyleItem = {
-	overflow: 'hidden',
-	textOverflow: 'ellipsis',
-	whiteSpace: 'nowrap',
-};
-
 const MenuSection = (
 	<div style={{ display: 'flex', marginLeft: '6rem' }}>
 		<div
