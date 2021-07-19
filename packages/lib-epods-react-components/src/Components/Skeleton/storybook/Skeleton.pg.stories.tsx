@@ -5,7 +5,7 @@ import '@epo/css-framework/lib/index.min.css';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Drupal/Experimental/Skeleton',
+	title: 'Drupal/Information/Skeleton',
 	component: _Skeleton,
 	argTypes: {
 		height: { table: { category: 'Layout' } },

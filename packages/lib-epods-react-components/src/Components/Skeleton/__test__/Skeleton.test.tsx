@@ -8,7 +8,9 @@ describe('skeleton component', () => {
 	test('is rendered', () => {
 		const SkeletonWithTheme = wrappedWithTheme(<Skeleton data-testid="epo-skeleton"></Skeleton>);
 
-		render(<SkeletonWithTheme />);
+		const { container } = render(<SkeletonWithTheme />);
+
+		expect(container.querySelector('[testid="loader"]')).toBeInTheDocument();
 	});
 
 	test('is rendered with 3 rows', () => {

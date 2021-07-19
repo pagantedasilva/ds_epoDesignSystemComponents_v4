@@ -3,7 +3,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { DocSkeleton as Skeleton, IPropTypes } from './SkeletonDoc';
 
 export default {
-	title: 'Experimental/Skeleton',
+	title: 'Information/Skeleton',
 	component: Skeleton,
 	argTypes: {
 		...getStorybookBaseTableConfig,
@@ -33,19 +33,7 @@ export const Shapes = ({ width = '200px', rows = 3, ...rest }: IPropTypes) => {
 		<div style={{ display: 'flex', flexDirection: 'row', width: '350px', justifyContent: 'space-between' }}>
 			<Skeleton height="100px" width="100px" {...rest} />
 			<Skeleton height="100px" width="100px" borderRadius="50%" {...rest} />
-			<Skeleton
-				width="100px"
-				{...rest}
-				rows={rows}
-				overrides={{
-					Row: {
-						style: {
-							height: '2.2rem',
-							marginBottom: '1.6rem',
-						},
-					},
-				}}
-			/>
+			<Skeleton width="100px" rows={rows} rowHeight="2.2rem" {...rest} />
 		</div>
 	);
 };
