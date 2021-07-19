@@ -7,7 +7,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Size attribute.
 	 */
-	size?: number;
+	size?: string;
 	/**
 	 * Theme attribute.
 	 */

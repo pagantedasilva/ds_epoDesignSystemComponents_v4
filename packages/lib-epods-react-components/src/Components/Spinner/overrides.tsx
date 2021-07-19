@@ -18,10 +18,13 @@ export const overrides = (props: ISmartProps) => {
 			},
 		},
 		Svg: {
-			style: () => {
+			style: ({ $theme }: any) => {
 				return {
-					...spinnerSvgSize(props),
+					...spinnerSvgSize(props, $theme),
 				};
+			},
+			props: {
+				'data-epo': 'epo-spinner',
 			},
 		},
 	};

@@ -10,7 +10,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Size attribute.
 	 */
-	size?: number;
+	size?: string;
 	/**
 	 * Preset size attribute.
 	 */

@@ -3,20 +3,16 @@ import React from 'react';
 import { DocSpinner as _Spinner, IPropTypes } from './SpinnerDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 export default {
-	title: 'Drupal/Experimental/Spinner',
+	title: 'Drupal/Information/Spinner',
 	component: _Spinner,
 	argTypes: {
 		presetSize: { table: { category: 'Theming and size' } },
 		size: { table: { category: 'Theming and size' } },
 		theme: { table: { category: 'Theming and size' } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
-		mode: { table: { disable: true } },
-		key: { table: { disable: true } },
-		className: { table: { disable: true } },
+		id: { table: { category: 'Root item properties' } },
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		docs: {

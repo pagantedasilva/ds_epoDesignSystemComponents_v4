@@ -5,9 +5,13 @@ import { IPropTypes } from './SpinnerDoc';
 import { Spinner } from '../index';
 
 export default {
-	title: 'Experimental/Spinner',
+	title: 'Information/Spinner',
 	component: Spinner,
 	argTypes: {
+		presetSize: { table: { category: 'Theming and size' } },
+		theme: { table: { category: 'Theming and size' } },
+		size: { table: { category: 'Theming and size' } },
+		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {

@@ -1,43 +1,51 @@
 import { IDummyProps } from './types';
 
-export const spinnerActivePath = (props: IDummyProps) => {
-	return {
-		fill:
-			props.theme === 'warning'
-				? `var(--epods--color-amber-900)`
-				: props.theme === 'positive'
-				? `var(--epods--color-green-900)`
-				: props.theme === 'error'
-				? `var(--epods--color-deeporange-900)`
-				: `var(--epods--color-blue-a-700)`,
-	};
+type themeOptions = {
+	[key: string]: string;
 };
 
-export const spinnerTrackPath = (props: IDummyProps) => {
-	return {
-		opacity: 1,
-		fill:
-			props.theme === 'warning'
-				? `var(--epods--color-amber-100)`
-				: props.theme === 'positive'
-				? `var(--epods--color-green-100)`
-				: props.theme === 'error'
-				? `var(--epods--color-deeporange-100)`
-				: `var(--epods--color-grey-200)`,
-	};
+const activePathThemes: themeOptions = {
+	default: 'var(--epods--color-blue-a-700)',
+	error: 'var(--epods--color-deeporange-900)',
+	positive: 'var(--epods--color-green-900)',
+	warning: 'var(--epods--color-amber-900)',
 };
 
-export const spinnerSvgSize = (props: IDummyProps) => {
-	const presetSizes = {
-		small: '2.4rem',
-		medium: '3.2rem',
-		large: '4rem',
-	};
+const trackPathThemes: themeOptions = {
+	default: 'var(--epods--color-grey-200)',
+	error: 'var(--epods--color-deeporange-100)',
+	positive: 'var(--epods--color-green-100)',
+	warning: 'var(--epods--color-amber-100)',
+};
 
+const presetSizes = {
+	small: 'var(--epods--spinner-small-size)',
+	medium: 'var(--epods--spinner-medium-size)',
+	large: 'var(--epods--spinner-large-size)',
+};
+
+export const spinnerActivePath = ({ theme }: IDummyProps) => {
+	if (theme) {
+		return {
+			fill: activePathThemes[theme],
+		};
+	}
+};
+
+export const spinnerTrackPath = ({ theme }: IDummyProps) => {
+	if (theme) {
+		return {
+			opacity: 1,
+			fill: trackPathThemes[theme],
+		};
+	}
+};
+
+export const spinnerSvgSize = ({ presetSize }: IDummyProps, $theme: any) => {
 	return (
-		props.presetSize && {
-			height: presetSizes[props.presetSize],
-			width: presetSizes[props.presetSize],
+		presetSize && {
+			height: presetSizes[presetSize],
+			width: presetSizes[presetSize],
 		}
 	);
 };
