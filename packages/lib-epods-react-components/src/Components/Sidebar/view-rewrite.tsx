@@ -9,6 +9,7 @@ import { SidebarGroupProps, SidebarItemProps } from '.';
 import { STYLES, itemStyles } from './styles';
 import { IDummyProps } from './types';
 import { StatefulTooltip } from '../Tooltip';
+import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
 
 export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest }) => {
 	const [css] = useStyletron();
@@ -63,6 +64,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			isactive={isactive}
 			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
 			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
+			data-epo="epo-sidebar-item"
 			// // TODO: we should be using a tooltip, but meanwhile, this
 			// // provides some help for mouse users.
 			{...props} // {...(isCollapsed ? { title: children } : {})}
@@ -143,33 +145,15 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	return (
 		<SidebarContext.Provider value={{ isCollapsed }}>
-			<div
-				className={
-					css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) + ` ${className || ''}`
-				}
-				{...restWithoutClassName}
-			>
-				{collapseButtonPlacement === 'top' && (
-					<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
-						<SidebarItem
-							as="button"
-							icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
-							icononly={isCollapsed?.toString()}
-							onClick={() => {
-								setIsCollapsed(!isCollapsed);
-								// debugger;
-							}}
-							aria-pressed={isCollapsed}
-							aria-label="collapse"
-						>
-							{isCollapsed ? 'Expand' : 'Collapse'}
-						</SidebarItem>
-					</div>
-				)}
-				<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
-				<div className={css(STYLES.LAST_GROUP)}>
-					{bottomGroup}
-					{collapseButtonPlacement === 'bottom' && (
+			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
+				<div
+					className={
+						css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) +
+						` ${className || ''}`
+					}
+					{...restWithoutClassName}
+				>
+					{collapseButtonPlacement === 'top' && (
 						<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 							<SidebarItem
 								as="button"
@@ -181,13 +165,36 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								}}
 								aria-pressed={isCollapsed}
 								aria-label="collapse"
+								data-epo="epo-sidebar-collapse"
 							>
 								{isCollapsed ? 'Expand' : 'Collapse'}
 							</SidebarItem>
 						</div>
 					)}
+					<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
+					<div className={css(STYLES.LAST_GROUP)}>
+						{bottomGroup}
+						{collapseButtonPlacement === 'bottom' && (
+							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
+								<SidebarItem
+									as="button"
+									icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
+									icononly={isCollapsed?.toString()}
+									onClick={() => {
+										setIsCollapsed(!isCollapsed);
+										// debugger;
+									}}
+									aria-pressed={isCollapsed}
+									aria-label="collapse"
+									data-epo="epo-sidebar-collapse"
+								>
+									{isCollapsed ? 'Expand' : 'Collapse'}
+								</SidebarItem>
+							</div>
+						)}
+					</div>
 				</div>
-			</div>
+			</FocusManager>
 		</SidebarContext.Provider>
 	);
 };
