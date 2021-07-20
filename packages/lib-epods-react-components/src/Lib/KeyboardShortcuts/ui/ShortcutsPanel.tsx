@@ -133,7 +133,7 @@ export const CustomStatelessAccordion: React.FC<{
 	);
 };
 
-const CustomPanel: React.FC<PanelProps> = props => (
+export const CustomPanel: React.FC<PanelProps> = props => (
 	<Panel
 		{...props}
 		onKeyDown={event => {
