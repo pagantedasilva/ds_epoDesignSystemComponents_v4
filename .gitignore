@@ -42,5 +42,6 @@ node_modules
 # BackstopJS exceptions
 .DS_Store
 backstop_data/*
+!backstop_data/engine_scripts
 node_modules/
 
