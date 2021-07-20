@@ -465,4 +465,10 @@ export const Theme: any = {
 	list: {
 		...components.List,
 	},
+	skeleton: {
+		...components.Skeleton,
+	},
+	spinner: {
+		...components.Spinner,
+	},
 };
