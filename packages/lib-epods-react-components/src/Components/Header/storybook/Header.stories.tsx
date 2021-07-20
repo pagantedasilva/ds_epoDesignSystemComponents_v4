@@ -216,15 +216,38 @@ export const BrandNameAndDrawerMenuInHeader = () => {
 };
 
 export const OnlyDrawerMenuInHeader = () => {
+	const [displaySidebar, setDisplaySidebar] = useState(false);
+
 	return (
 		<div style={{ margin: 0 }}>
 			<Header
 				hasDrawerMenu
+				onClickDrawerMenu={() => {
+					setDisplaySidebar(displaySidebar => !displaySidebar);
+				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
 				backgroundColor="white"
 				zIndex={101}
 			/>
+			{displaySidebar && (
+				<Sidebar>
+					<SidebarGroup aria-label="Actions">
+						<SidebarItem icon="account_balance" href="#">
+							Menu Item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#" isActive>
+							Medium menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#">
+							This is a long menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#">
+							This is a very very long menu item, This is a very very long menu item
+						</SidebarItem>
+					</SidebarGroup>
+				</Sidebar>
+			)}
 		</div>
 	);
 };
