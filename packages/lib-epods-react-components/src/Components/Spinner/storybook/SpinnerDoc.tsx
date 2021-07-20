@@ -1,21 +1,17 @@
 import { Spinner } from '../index';
-import React, { FC, ReactNode } from 'react';
+import React, { FC } from 'react';
 
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
-	 * Size used for the spinner.
+	 * Size attribute.
 	 */
-	size?: number | string;
+	size?: string;
 	/**
-	 * Color used for the spinner.
+	 * Theme attribute.
 	 */
-	color?: string;
-	/**
-	 * Title attribute.
-	 */
-	title?: string;
+	theme?: 'default' | 'warning' | 'positive' | 'error';
 }
 
 export const DocSpinner: FC<IPropTypes> = props => {

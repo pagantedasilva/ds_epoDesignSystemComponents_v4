@@ -463,6 +463,6 @@ export const Theme: any = {
 		...components.CustomTreeview,
 	},
 	list: {
-		...components.List
-	}
+		...components.List,
+	},
 };
