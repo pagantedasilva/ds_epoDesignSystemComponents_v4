@@ -12,14 +12,14 @@
 :root ::part(epo-table-#{$version}),
 :root ::part(p-datatable-#{$version}),
 :root ::part(p-treetable-#{$version}) {
-	--epods--checkbox-tickFill: var(--epods--color-bluegrey-200);
-	--epods--checkbox-tickFillHover: var(--epods--color-bluegrey-100);
-	--epods--checkbox-tickFillActive: var(--epods--color-bluegrey-200);
-	--epods--checkbox-tickFillSelected: var(--epods--color-blue-a-700);
-	--epods--checkbox-tickFillSelectedHover: var(--epods--color-blue-600);
-	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-blue-900);
-	--epods--checkbox-tickFillError: var(--epods--color-bluegrey-200);
-	--epods--checkbox-tickFillErrorHover: var(--epods--color-bluegrey-100);
+	--epods--checkbox-tickFill: var(--epods--input-boxes-bg);
+	--epods--checkbox-tickFillHover: var(--epods--input-boxes-bg-hover);
+	--epods--checkbox-tickFillActive: var(--epods--input-boxes-bg);
+	--epods--checkbox-tickFillSelected: var(--epods--color-primary);
+	--epods--checkbox-tickFillSelectedHover: var(--epods--color-primary-hover);
+	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-primary-active);
+	--epods--checkbox-tickFillError: var(--epods--input-boxes-bg);
+	--epods--checkbox-tickFillErrorHover: var(--epods--input-boxes-bg-hover);
 	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
 	--epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
 	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
@@ -34,13 +34,13 @@
 	/* Shapes */
 	--epods--checkbox-label-size: 1.6rem;
 	--epods--checkbox-label-height: 2.4rem;
-	--epods--checkbox-label-color: var(--epods--color-grey-900);
+	--epods--checkbox-label-color: var(--epods--color-text-primary);
 	--epods--checkbox-label-padding: 0.8rem;
 	--epods--checkbox-label-horizontal-padding: 1.6rem;
 
 	--epods--checkbox-caption-size: 1.4rem;
 	--epods--checkbox-caption-height: 1.8rem;
-	--epods--checkbox-caption-color: var(--epods--color-grey-500);
+	--epods--checkbox-caption-color: var(--epods--color-text-mutted);
 	// Autocalculated, not needd to include in mediaqueries
 	// - +0.2rem bacauseof the margin of te focus
 	--epods--checkbox-caption-extra--margin: 1rem;
@@ -59,7 +59,7 @@
 		// TODO why cannot use css-vars for min-width?
 		--epods--checkbox-label-size: 1.6rem;
 		--epods--checkbox-label-height: 2.4rem;
-		--epods--checkbox-label-color: var(--epods--color-grey-900);
+		--epods--checkbox-label-color: var(--epods--color-text-primary);
 		--epods--checkbox-label-padding: 0.7rem;
 		--epods--checkbox-caption-margin: 2.7rem;
 		--epods--checkbox-caption-extra--margin: 0.9rem;
@@ -67,7 +67,7 @@
 
 		--epods--checkbox-caption-size: 1.4rem;
 		--epods--checkbox-caption-height: 1.8rem;
-		--epods--checkbox-caption-color: var(--epods--color-grey-500);
+		--epods--checkbox-caption-color: var(--epods--color-text-mutted);
 
 		--epods--checkbox-outer-size: 1.8rem;
 		--epods--checkbox-inner-size: 0.6rem;
@@ -77,7 +77,7 @@
 		// TODO why cannot use css-vars for min-width?
 		--epods--checkbox-label-size: 1.6rem;
 		--epods--checkbox-label-height: 2.4rem;
-		--epods--checkbox-label-color: var(--epods--color-grey-900);
+		--epods--checkbox-label-color: var(--epods--color-text-primary);
 		--epods--checkbox-label-padding: 0.8rem;
 		--epods--checkbox-caption-margin: 2.8rem;
 		--epods--checkbox-caption-extra--margin: 1rem;
@@ -85,7 +85,7 @@
 
 		--epods--checkbox-caption-size: 1.4rem;
 		--epods--checkbox-caption-height: 1.8rem;
-		--epods--checkbox-caption-color: var(--epods--color-grey-500);
+		--epods--checkbox-caption-color: var(--epods--color-text-mutted);
 
 		--epods--checkbox-outer-size: 1.8rem;
 		--epods--checkbox-inner-size: 0.6rem;
@@ -95,13 +95,13 @@
 		// TODO why cannot use css-vars for min-width?
 		--epods--checkbox-label-size: 1.8rem;
 		--epods--checkbox-label-height: 2.8rem;
-		--epods--checkbox-label-color: var(--epods--color-grey-900);
+		--epods--checkbox-label-color: var(--epods--color-text-primary);
 		--epods--checkbox-label-padding: 0.9rem;
 		--epods--checkbox-label-horizontal-padding: 1.8rem;
 
 		--epods--checkbox-caption-size: 1.5rem;
 		--epods--checkbox-caption-height: 2rem;
-		--epods--checkbox-caption-color: var(--epods--color-grey-500);
+		--epods--checkbox-caption-color: var(--epods--color-text-mutted);
 
 		--epods--checkbox-outer-size: 1.8rem;
 		--epods--checkbox-inner-size: 0.6rem;

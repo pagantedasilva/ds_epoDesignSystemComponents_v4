@@ -39,7 +39,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 								onKeyPress={onKeyPress}
 								aria-label="Close icon"
 							>
-								<CloseIcon role="none" style={{ color: 'var(--epods--color-grey-950)' }} />
+								<CloseIcon role="none" style={{ color: 'var(--epods--color-text-primary)' }} />
 							</span>
 						</StatefulTooltip>
 					</div>

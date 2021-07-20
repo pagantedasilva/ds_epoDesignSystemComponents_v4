@@ -4,7 +4,7 @@
 		.p-treetable {
 			&-header {
 				background: var(--epods--table-header-background);
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-text-primary);
 				padding: 0;
 				font-weight: normal;
 				border: 0;
@@ -35,7 +35,7 @@
 					border: none;
 					padding: 1rem 3.2rem;
 					background: var(--epods--table-header-background);
-					color: var(--epods--color-grey-950);
+					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
 					@media screen and (min-width: 1600px) {
 						padding: 1.2rem 3.4rem;
@@ -60,7 +60,7 @@
 			}
 			&-tbody {
 				& > tr {
-					color: var(--epods--color-grey-950);
+					color: var(--epods--color-text-primary);
 					outline-color: var(--epods--color-focus);
 
 					&:hover {
@@ -152,7 +152,7 @@
 				background: var(--epods--checkbox-tickFill);
 				width: 1.8rem;
 				height: 1.8rem;
-				border-radius: 0.4rem;
+				border-radius: var(--epods--border-radius);
 
 				&.p-highlight {
 					border-color: var(--epods--checkbox-tickFillSelected);

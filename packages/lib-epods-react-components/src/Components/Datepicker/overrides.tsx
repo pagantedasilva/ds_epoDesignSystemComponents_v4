@@ -65,7 +65,7 @@ const InputIcon = () => {
 		<CalendarTodayIcon
 			style={{
 				fontSize: '1.8rem',
-				fill: 'var(--epods--color-grey-950)',
+				fill: 'var(--epods--color-text-primary)',
 				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
 				width: '1.6rem',
 				height: '1.6rem',
@@ -135,7 +135,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => {
 				return {
 					height: '2.6rem',
-					...borderRadius('0.4rem'),
+					...borderRadius('var(--epods--border-radius)'),
 					':focus': {
 						outline: '0',
 						boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
@@ -152,7 +152,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: {
 					List: {
 						style: () => ({
-							...borderRadius('0.4rem'),
+							...borderRadius('var(--epods--border-radius)'),
 						}),
 					},
 					Option: {

@@ -4,13 +4,17 @@
 	box-sizing: border-box;
 }
 
+* {
+	color: var(--epods--color-text-primary);
+}
+
 html {
 	font-size: 62.5%;
 	body {
 		margin: 0 auto;
 		font-size: var(--epods--font-size-p);
 		font-family: var(--epods--font-secondary);
-		color: var(--epods--color-grey-950);
+		color: var(--epods--color-text-primary);
 		font-weight: 100;
 	}
 }
@@ -23,7 +27,8 @@ html {
 
 body {
 	margin: 0;
-	background-color: #fff;
+	background-color: var(--epods--color-bg);
+	color: var(--epods--color-text-primary);
 	-webkit-text-size-adjust: 100%;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 }
@@ -185,7 +190,7 @@ label {
 }
 
 button {
-	border-radius: 0.4rem;
+	border-radius: var(--epods--border-radius);
 }
 
 input,

@@ -3,7 +3,7 @@ import { IBadgeColors } from './types';
 
 export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 	return {
-		borderRadius: '0.4rem',
+		borderRadius: 'var(--epods--border-radius)',
 		backgroundColor:
 			theme === 'red'
 				? Theme.colors.red900

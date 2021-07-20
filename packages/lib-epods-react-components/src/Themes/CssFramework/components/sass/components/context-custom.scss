@@ -1,9 +1,9 @@
 .react-contextmenu {
-	background-color: var(--epods--color-white);
+	background-color: var(--epods--color-bg);
 	background-clip: padding-box;
 	border: none;
-	border-radius: 0.4rem;
-	color: var(--epods--color-grey-950);
+	border-radius: var(--epods--border-radius);
+	color: var(--epods--color-text-primary);
 	min-width: 22.8rem;
 	max-width: 22.8rem;
 	max-height: 391rem;
@@ -36,8 +36,8 @@
 .react-contextmenu-item {
 	background: 0 0;
 	border: 0.1rem solid transparent;
-	border-radius: 0.4rem;
-	color: var(--epods--color-grey-950);
+	border-radius: var(--epods--border-radius);
+	color: var(--epods--color-text-primary);
 	cursor: pointer;
 	display: flex;
 	flex-direction: column;
@@ -81,7 +81,7 @@
 .react-contextmenu-item.react-contextmenu-item--selected {
 	line-height: 1.5;
 	text-decoration: none;
-	border-color: var(--epods--color-grey-950);
+	border-color: var(--epods--color-text-primary);
 
 	&:focus {
 		box-shadow: 0 0 0 0.2rem var(--epods--color-cyan-a-400);

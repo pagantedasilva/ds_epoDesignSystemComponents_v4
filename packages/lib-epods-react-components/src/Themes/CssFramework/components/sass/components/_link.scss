@@ -1,11 +1,11 @@
 /* Link */
 [data-epo='epo-link-#{$version}'],
 :root ::part(epo-link-#{$version}) {
-	--epods--link-text: var(--epods--color-blue-a-700);
-	--epods--link-visited: var(--epods--color-deeppurple-400);
-	--epods--link-hover: var(--epods--color-blue-800);
-	--epods--link-active: var(--epods--color-blue-900);
-	--epods--link-disabled: var(--epods--color-blue-200);
+	--epods--link-text: var(--epods--color-link-text);
+	--epods--link-visited: var(--epods--color-link-text-visited);
+	--epods--link-hover: var(--epods--color-link-text-hover);
+	--epods--link-active: var(--epods--color-link-text-active);
+	--epods--link-disabled: var(--epods--color-link-text-disabled);
 	--epods--link-icon-margin: 0.4rem;
 	--epods--link-icon-size: 1.8rem;
 

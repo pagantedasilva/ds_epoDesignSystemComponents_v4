@@ -70,6 +70,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					...InputDisabledStyle($theme, props),
 					...InputColorStyle($theme, props),
 					backgroundColor: 'transparent',
+					color: 'var(--epods--color-text-primary)',
 				};
 			},
 			props: {
@@ -121,7 +122,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 						position: 'absolute' as any,
 						zIndex: 1,
 						//TODO: change hex colors for color palette variables
-						color: '#5E7C8F',
+						color: 'var(--epods--color-text-primary)',
 						fontSize: '1.8rem',
 					},
 				};
