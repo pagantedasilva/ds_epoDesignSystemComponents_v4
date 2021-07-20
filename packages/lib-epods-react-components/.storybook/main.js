@@ -33,9 +33,9 @@ module.exports = {
 		'../src/Components/Radio-group/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Sidebar/**/*.stories.@(tsx|mdx)',
 		'../src/Components/SidebarLegacy/**/*.stories.@(tsx|mdx)',
-		//'../src/Components/Skeleton/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Skeleton/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Slider/**/*.stories.@(tsx|mdx)',
-		//'../src/Components/Spinner/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Spinner/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tabs-motion/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tag/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Textarea/**/*.stories.@(tsx|mdx)',
@@ -47,7 +47,10 @@ module.exports = {
 		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
+		//
 		'../src/Components/DropdownButton/**/*.stories.@(tsx|mdx)',
+		'../src/Lib/FocusManager/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',

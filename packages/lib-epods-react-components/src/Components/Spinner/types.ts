@@ -1,3 +1,4 @@
+import { SpinnerProps } from 'baseui/spinner';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
@@ -5,22 +6,22 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * Dummy and Smart shared props
  * ----------------------------------
  */
-interface ISharedOwnProps {
+export interface ISharedOwnProps {
 	/**
-	 * Size used for the spinner.
+	 * Size attribute.
 	 */
-	size?: number | string;
+	size?: string;
 	/**
-	 * Color used for the spinner.
+	 * Preset size attribute.
 	 */
-	color?: string;
+	presetSize?: 'small' | 'medium' | 'large';
 	/**
-	 * Title attribute.
+	 * Theme attribute.
 	 */
-	title?: string;
+	theme?: 'default' | 'warning' | 'positive' | 'error';
 }
 
-type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
+export type ISharedExternalProps = SpinnerProps; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 
@@ -33,7 +34,7 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-interface ISmartOwnProps {}
+export interface ISmartOwnProps {}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
@@ -41,7 +42,7 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
@@ -51,7 +52,7 @@ interface ISmartOwnStateToDummyProps {}
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
 
-interface IDummyOwnProps {}
+export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------

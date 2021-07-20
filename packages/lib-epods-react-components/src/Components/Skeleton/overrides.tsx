@@ -1,22 +1,26 @@
-export const overrides = (backgroundColor: any, borderRadius: any, rowHeight: any) => {
+import { rootStyle, rowStyle } from './styles';
+import { IDummyProps } from './types';
+
+export const overrides = (props: IDummyProps) => {
 	return {
 		Root: {
-			style: () => {
-				return backgroundColor
-					? {
-							backgroundColor: backgroundColor ? backgroundColor : '#EEEEEE',
-							borderRadius: borderRadius ? borderRadius : '0.2rem',
-					  }
-					: {
-							borderRadius: borderRadius ? borderRadius : '0.2rem',
-					  };
+			style: ({ $theme }: any) => {
+				return {
+					...rootStyle(props),
+				};
+			},
+			props: {
+				'data-epo': 'epo-skeleton',
 			},
 		},
 		Row: {
-			style: {
-				height: rowHeight ? rowHeight : '3.2rem',
-				marginBottom: '1.6rem',
-				borderRadius: borderRadius ? borderRadius : '0.2rem',
+			style: ({ $theme }: any) => {
+				return {
+					...rowStyle(props),
+				};
+			},
+			props: {
+				'data-epo': 'epo-skeleton',
 			},
 		},
 	};

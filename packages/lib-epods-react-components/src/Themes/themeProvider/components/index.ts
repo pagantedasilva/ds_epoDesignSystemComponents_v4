@@ -26,3 +26,5 @@ export * from './slider';
 export * from './card';
 export * from './treeview';
 export * from './avatar';
+export * from './skeleton';
+export * from './spinner';
