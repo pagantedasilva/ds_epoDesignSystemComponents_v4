@@ -1,0 +1,31 @@
+$epo-desktop-2017-xxl: 2560px; // XXL
+$epo-laptop-xl2: 1600px; // XL2
+$tablet-landscape-lg: 1024px; // LG
+
+[data-epo='epo-paginator'] {
+	--epods--paginator--page-link-width: 3rem;
+	--epods--paginator--page-link-max-width: 3rem;
+	--epods--paginator--page-link-height: 3rem;
+	--epods--paginator--page-link-margin: 0.8rem;
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--paginator--page-link-width: 3.6rem;
+		--epods--paginator--page-link-max-width: 3.6rem;
+		--epods--paginator--page-link-height: 3.6rem;
+		--epods--paginator--page-link-margin: 0.9rem;
+	}
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--paginator--page-link-width: 3rem;
+		--epods--paginator--page-link-max-width: 3rem;
+		--epods--paginator--page-link-height: 3rem;
+		--epods--paginator--page-link-margin: 0.8rem;
+	}
+
+	@media screen and (min-width: $tablet-landscape-lg) {
+		--epods--paginator--page-link-width: 4.2rem;
+		--epods--paginator--page-link-max-width: 4.2rem;
+		--epods--paginator--page-link-height: 3rem;
+		--epods--paginator--page-link-margin: 0.7rem;
+	}
+}

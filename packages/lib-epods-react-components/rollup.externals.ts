@@ -254,4 +254,5 @@ export const _externals = [
 	'primereact/treetable',
 	'primereact/fileupload',
 	'primeicons/primeicons.css', // TODO: remove
+	'primereact/paginator'
 ];
