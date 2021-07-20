@@ -41,7 +41,7 @@ const Story = () => (
             `}
 		</style>
 
-		<h3>0. Creating a new project</h3>
+		<h1>Creating a new project</h1>
 
 		<hr />
 		<p>You will need to have Node installed on your machine to handle dependencies.</p>
@@ -67,7 +67,7 @@ cd myApp npm run start`}
 
 		<p>&nbsp;</p>
 
-		<h3>2. Installing components library</h3>
+		<h2>Installing components library</h2>
 
 		<hr />
 		<h4>Install the library as a dependency</h4>
@@ -81,7 +81,7 @@ cd myApp npm run start`}
 		</div>
 
 		<p>The components available in this library are:</p>
-		<div style={{ height: '400px', overflowY: 'auto' }}>
+		{/* 		<div style={{ height: '400px', overflowY: 'auto' }}>
 			<table className="table table-bordered table-striped w-100">
 				<thead>
 					<tr>
@@ -312,38 +312,10 @@ cd myApp npm run start`}
 					</tr>
 				</tbody>
 			</table>
-		</div>
+		</div> */}
 		<p>&nbsp;</p>
 
-		<h3>3. Installing a CSS framework</h3>
-
-		<hr />
-		<div className="highlight">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					npm install @epo/css-framework
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>4. Adding a CSS framework to your project</h3>
-
-		<hr />
-		<p>In the main index file of your React project you can add a built CSS file in this way:</p>
-
-		<div className="highlight">
-			<pre>
-				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import '@epo/css-framework/lib/index.min.css'`}
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>5. Peer dependencies</h3>
+		<h2>Peer dependencies</h2>
 
 		<hr />
 		<h4>React</h4>
@@ -412,23 +384,34 @@ ReactDOM.render(
 
 		<p>&nbsp;</p>
 
-		<h3>6. Adding your first component</h3>
+		<h2>Adding the components styles to your project</h2>
 
 		<hr />
-		<p>
-			Once the components installation is finished, import the components in your application to make them
-			available to your browser.
-		</p>
+		<p>Once the components installation is finished, import the built CSS file the the components in this way.</p>
+
+		<div className="highlight">
+			<pre>
+				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
+					{`import '@epo/epods-react-components-alpha/lib/CSS/components.min.css';`}
+				</code>
+			</pre>
+		</div>
+
+		<p>&nbsp;</p>
+
+		<h2>Adding your first component</h2>
+
+		<hr />
+		<p>Import the components in your application to make them available to your browser.</p>
 
 		<p>
-			If you want to use&nbsp;a <a href="/designsystemmaster/assets/forms/checkbox">Checkbox</a>&nbsp;component:
+			If you want to use&nbsp;a <a href="#">Checkbox</a>&nbsp;component:
 		</p>
 
 		<div className="highlight">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import { Checkbox } from '@epo/epods-react-components/lib/Components/Checkbox';
-import from '@epo/css-framework-fonts/lib/index.min.css';`}
+					{`import { Checkbox } from '@epo/epods-react-components/lib/Components/Checkbox';`}
 				</code>
 			</pre>
 		</div>
@@ -438,50 +421,21 @@ import from '@epo/css-framework-fonts/lib/index.min.css';`}
 		<div className="highlight">
 			<pre>
 				<code className="language-haml hljs xml" style={{ overflowX: 'auto' }}>
-					{`<Checkbox checked>Testing</Checkbox>`}
+					{`import { Checkbox } from '@epo/epods-react-components-alpha/lib/Components/Checkbox';
+import  '@epo/epods-react-components-alpha/lib/CSS/components.min.css';
+
+function App() {
+  return (
+    <div className="App">
+      <Checkbox checked>Testing</Checkbox>
+    </div>
+  );
+}
+
+export default App;`}
 				</code>
 			</pre>
 		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>Extra 1:&nbsp;avoid typical cache errors</h3>
-
-		<hr />
-		<p>
-			Sometimes npm needs to remove the cache, or maybe you want&nbsp;to be sure you are doing a clean
-			installation.
-		</p>
-
-		<p>Here&nbsp;are 3 commands to clean the project:</p>
-
-		<p>
-			<strong>Clear npm cache:</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">npm cache clean --force</code>
-		</p>
-
-		<p>
-			<strong>Remove all node_modules folders (recursively):</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">find . -type d -name 'node_modules' -exec rm -rf {} \;</code>
-		</p>
-
-		<p>
-			<strong>Remove all package-lock.json files&nbsp;(recursively):</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">find . -type f -name 'package-lock.json' -exec rm -rf {} \;</code>
-		</p>
-
-		<p className="alert alert-warning">
-			These are Linux native commands. Under Windows OS it can be run with a Git Bash application.
-		</p>
 	</>
 );
 
