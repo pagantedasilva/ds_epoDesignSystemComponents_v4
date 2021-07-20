@@ -1,5 +1,5 @@
 export const Link = {
-	linkText: 'var(--epods--link-text)',
+	linkText: 'var(--epods--color-primary)',
 	linkVisited: 'var(--epods--link-visited)',
 	linkHover: 'var(--epods--link-hover)',
 	linkActive: 'var(--epods--link-active)',

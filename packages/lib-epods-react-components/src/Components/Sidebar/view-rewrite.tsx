@@ -147,6 +147,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		<SidebarContext.Provider value={{ isCollapsed }}>
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
 				<div
+					data-epo="epo-sidebar"
 					className={
 						css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) +
 						` ${className || ''}`

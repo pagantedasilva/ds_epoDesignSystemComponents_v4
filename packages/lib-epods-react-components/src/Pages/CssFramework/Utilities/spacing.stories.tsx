@@ -167,7 +167,7 @@ export const Spacing = () => {
 			<p>
 				Where <em>size</em> per viewport is one of:
 			</p>
-			<table style={{ width: '100%' }} className="epo-table tree-table" data-epo="epo-table">
+			<table className="table table-bordered table-striped w-100">
 				<thead>
 					<tr>
 						<th style={{ width: '8%' }} scope="row" className="text-right pr-xs">

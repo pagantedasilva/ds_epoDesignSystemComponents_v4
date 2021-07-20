@@ -153,7 +153,7 @@ export const Typography = () => {
 				to enable <a href="#responsive-font-sizes">responsive font sizes</a>.
 			</p>
 			<div className="bd-example bd-example-type">
-				<table className="table">
+				<table className="table table-bordered table-striped w-100">
 					<tbody>
 						<tr>
 							<td>

@@ -53,6 +53,7 @@ export const STYLES: Record<string, StyleObject> = {
 		overflowY: 'hidden',
 		flexDirection: 'column',
 		maxWidth: '100%',
+		background: 'var(--epods--color-bg)',
 	},
 	SCROLLABLE_CONTAINER: {
 		display: 'flex',
@@ -66,7 +67,7 @@ export const STYLES: Record<string, StyleObject> = {
 		listStyle: 'none',
 	},
 	GROUP: {
-		background: ColorPalette.white,
+		background: 'var(--epods--color-bg)',
 		// trick to make "fake" borders collapse
 		marginTop: '0.1rem',
 		outline: `0.1rem solid ${ColorPalette.grey300}`,
