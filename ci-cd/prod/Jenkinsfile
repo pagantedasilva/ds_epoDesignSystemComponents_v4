@@ -15,10 +15,10 @@ staticAnalysis = [
     ]
 ]
 
-unitTests = [
-  dir : ".",
-  testCmds: "npm run lib-react-ui:test"
-]
+// unitTests = [
+//   dir : ".",
+//   testCmds: "npm run lib-react-ui:test"
+// ]
 
 //   release = [
 //     dir: "./dist",

@@ -32,8 +32,8 @@ interface FocusScopeProps {
 }
 function FocusScope(props: FocusScopeProps) {
 	let { children } = props;
-	let startRef = React.useRef<HTMLSpanElement>();
-	let endRef = React.useRef<HTMLSpanElement>();
+	let startRef = React.useRef<HTMLSpanElement | any>();
+	let endRef = React.useRef<HTMLSpanElement | any>();
 	let scopeRef = React.useRef<HTMLElement[]>([]);
 
 	React.useLayoutEffect(() => {
