@@ -3,10 +3,10 @@ import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';
 import { headerRootStyles, HeaderTitle } from './styles';
+import * as meta from '../../meta-data.json';
 
 const HeaderLogo = styled('img', ({ $theme }: any) => {
 	return {
-		marginRight: 'var(--epods--header-logo-margin)',
 		height: '100%',
 		width: 'auto',
 	};
@@ -20,7 +20,7 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest
 	}
 
 	return (
-		<header data-epo="epo-header" {...{ part: 'epo-header' }} className={cssClass} {...rest}>
+		<header data-epo={`epo-header-${meta.version}`} className={cssClass} {...rest}>
 			{children}
 		</header>
 	);
@@ -50,7 +50,8 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 			className={css({
 				border: '0',
 				background: 'transparent',
-				marginRight: 'var(--epods--header-menu-margin)',
+				marginLeft: 'var(--epods--header-menu-margin-left)',
+				marginRight: 'var(--epods--header-menu-margin-right)',
 				padding: '0',
 			})}
 		>
