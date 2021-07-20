@@ -1,12 +1,12 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Textarea } from '../';
 
 describe('Textarea component', () => {
 	test('is rendered in read mode', () => {
-		const TextareatWithTheme = wrappedWithTheme(
+		const TextareaWithTheme = wrappedWithTheme(
 			<Textarea
 				readOnly
 				placeholder="Placeholder"
@@ -15,12 +15,18 @@ describe('Textarea component', () => {
 				data-testid="epo-textarea-read"
 			/>,
 		);
-		const { getByTestId } = render(<TextareatWithTheme />);
-		expect(getByTestId('epo-textarea-read')).toMatchSnapshot();
+
+		render(<TextareaWithTheme />);
+
+		expect(
+			screen.getByText(
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+			),
+		).toBeInTheDocument();
 	});
 
 	test('is rendered in disabled mode', () => {
-		const TextareatWithTheme = wrappedWithTheme(
+		const TextareaWithTheme = wrappedWithTheme(
 			<Textarea
 				disabled
 				placeholder="Placeholder"
@@ -29,12 +35,20 @@ describe('Textarea component', () => {
 				data-testid="epo-textarea-disabled"
 			/>,
 		);
-		const { getByTestId } = render(<TextareatWithTheme />);
-		expect(getByTestId('epo-textarea-disabled')).toMatchSnapshot();
+
+		const { container } = render(<TextareaWithTheme />);
+
+		expect(
+			screen.getByText(
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+			),
+		).toBeInTheDocument();
+
+		expect(container.querySelector('textarea')).toHaveAttribute('disabled');
 	});
 
 	test('is rendered in error mode', () => {
-		const TextareatWithTheme = wrappedWithTheme(
+		const TextareaWithTheme = wrappedWithTheme(
 			<Textarea
 				error
 				placeholder="Placeholder"
@@ -43,7 +57,15 @@ describe('Textarea component', () => {
 				data-testid="epo-textarea-error"
 			/>,
 		);
-		const { getByTestId } = render(<TextareatWithTheme />);
-		expect(getByTestId('epo-textarea-error')).toMatchSnapshot();
+
+		const { container } = render(<TextareaWithTheme />);
+
+		expect(
+			screen.getByText(
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+			),
+		).toBeInTheDocument();
+
+		expect(container.querySelector('textarea')).toHaveAttribute('aria-invalid', 'true');
 	});
 });
