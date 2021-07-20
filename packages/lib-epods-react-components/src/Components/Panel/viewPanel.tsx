@@ -22,7 +22,6 @@ export const StatefulViewPanel = (props: IDummyProps & StatefulPanelProps) => {
 export const ViewPanel = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [css, theme] = useStyletron();
 	const { rootref, overrides, ...rest } = props;
-	console.log('View Panel', props);
 
 	return (
 		<Panel
