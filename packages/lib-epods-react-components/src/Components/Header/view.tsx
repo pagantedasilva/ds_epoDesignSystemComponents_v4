@@ -6,7 +6,6 @@ import { headerRootStyles, HeaderTitle } from './styles';
 
 const HeaderLogo = styled('img', ({ $theme }: any) => {
 	return {
-		marginRight: 'var(--epods--header-logo-margin)',
 		height: '100%',
 		width: 'auto',
 	};
@@ -50,7 +49,8 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 			className={css({
 				border: '0',
 				background: 'transparent',
-				marginRight: 'var(--epods--header-menu-margin)',
+				marginLeft: 'var(--epods--header-menu-margin-left)',
+				marginRight: 'var(--epods--header-menu-margin-right)',
 				padding: '0',
 			})}
 		>

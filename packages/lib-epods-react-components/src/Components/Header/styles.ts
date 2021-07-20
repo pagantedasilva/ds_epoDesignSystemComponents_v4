@@ -21,4 +21,7 @@ export const HeaderTitle: StyletronComponent<any> = styled('h4', {
 	fontWeight: 100,
 	paddingRight: 'var(--epods--header-menu-margin)',
 	fontFamily: 'var(--epods--font-secondary-semibold)',
+	overflow: 'hidden',
+	textOverflow: 'ellipsis',
+	whiteSpace: 'nowrap',
 });
