@@ -140,8 +140,8 @@ export const DisabledVariant = () => {
 };
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
-	const listItemColor = 'var(--epods--color-grey-950)';
-	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)';
+	const listItemColor = 'var(--epods--color-text-primary)';
+	const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
 	const listItemTransparentBorder = '1px solid transparent';
 
 	return {

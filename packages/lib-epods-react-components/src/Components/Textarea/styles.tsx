@@ -15,9 +15,9 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 
 export const TextareaBaseFontStyle = ($theme: typeof Theme) => {
 	return {
-		size: $theme.textarea.textSize,
+		fontSize: $theme.textarea.textSize,
 		lineHeight: $theme.textarea.textHeight,
-		color: $theme.colors.grey950,
+		color: $theme.textarea.textareaTextColor,
 	};
 };
 
@@ -47,7 +47,7 @@ export const TextareaEpoCustoms = (
 
 export const TextareaDisabledInputStyles = ($theme: typeof Theme, $disabled: boolean) => {
 	return {
-		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
+		color: $disabled ? $theme.textarea.textareaPlaceholderColor : $theme.textarea.textareaTextColor,
 		boxShadow: 'none', // it shouldn't be manipulated by the theme provider
 		...borderWidth('0'), // it shouldn't be manipulated by the theme provider
 		backgroundColor: 'transparent', // it shouldn't be manipulated by the theme provider
@@ -82,20 +82,21 @@ const TextareaContainerFocused = ($theme: typeof Theme, $isFocused: boolean) => 
 	return {
 		boxShadow: $isFocused ? '0 0 0 ' + $theme.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
 		...borderColor($theme.colors.inputBorder),
+		backgroundColor: $theme.colors.inputFill,
 	};
 };
 
 const TextareaContainerError = ($theme: typeof Theme, $error: boolean) => {
 	return {
 		...borderColor($error ? $theme.colors.inputBorderError : $theme.colors.inputBorder),
-		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,
+		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.inputFill,
 	};
 };
 
 const TextareaContainerPositive = ($theme: typeof Theme, $positive: boolean) => {
 	return {
 		...borderColor($positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder),
-		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,
+		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.inputFill,
 	};
 };
 
@@ -112,10 +113,10 @@ const TextareaDisabledStyles = ($theme: typeof Theme) => {
 	return {
 		...borderColor($theme.colors.inputBorder),
 		...borderWidth($theme.textarea.inputBorderWidth),
-		backgroundColor: $theme.colors.white,
+		backgroundColor: $theme.colors.inputFill,
 		color: $theme.colors.grey500,
 		':hover': {
-			backgroundColor: $theme.colors.white,
+			backgroundColor: $theme.colors.inputFill,
 		},
 	};
 };

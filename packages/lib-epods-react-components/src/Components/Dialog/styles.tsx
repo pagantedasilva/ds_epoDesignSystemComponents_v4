@@ -64,7 +64,7 @@ export const dialogCloseIconStyle = (theme: typeof Theme) => {
 
 const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Theme) => {
 	const borderSetup = {
-		...borderRadius('0.4rem'),
+		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
 		...borderWidth('0.1rem'),
 	};

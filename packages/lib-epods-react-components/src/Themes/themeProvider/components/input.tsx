@@ -2,22 +2,22 @@ import { ThemeColors } from '../theme-colors';
 
 // Used in Input, Textarea, (maybe datepicker)
 export const Input = {
-	inputBorder: 'var(--epods--color-bluegrey-100)',
-	inputFill: ThemeColors.white,
+	inputBorder: 'var(--epods--border-color)',
+	inputFill: 'var(--epods--color-input-bg)',
 	inputFillError: 'var(--epods--color-deeporange-50)',
-	inputFillDisabled: ThemeColors.white,
-	inputFillActive: ThemeColors.white,
+	inputFillDisabled: 'var(--epods--color-input-bg)',
+	inputFillActive: 'var(--epods--color-input-bg)',
 	inputFillPositive: 'var(--epods--color-lightgreen-50)',
 	inputFillWarning: 'var(--epods--color-amber-50)',
-	inputTextDisabled: 'var(--epods--color-grey-500 )',
+	inputTextDisabled: 'var(--epods--color-text-mutted)',
 	inputBorderError: 'var(--epods--color-deeporange-700)',
 	inputBorderPositive: 'var(--epods--color-lightgreen-700)',
 	inputBorderWarning: 'var(--epods--color-amber-700)',
 	inputEnhancerFill: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerFillDisabled: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerTextDisabled: '#AFAFAF', // TODO: dont know what it is
-	inputPlaceholder: 'var(--epods--color-grey-500)',
-	inputPlaceholderDisabled: 'var(--epods--color-grey-500)',
+	inputPlaceholder: 'var(--epods--color-text-mutted)',
+	inputPlaceholderDisabled: 'var(--epods--color-text-mutted)',
 };
 
 export const CustomInput = {
@@ -35,8 +35,8 @@ export const CustomInput = {
 };
 
 export const CustomTextareaColors = {
-	textareaTextColor: 'var(--epods--textarea-text-color)',
-	textareaPlaceholderColor: 'var(--epods--textarea-placeholder-color)',
+	textareaTextColor: 'var(--epods--color-text-primary)',
+	textareaPlaceholderColor: 'var(--epods--color-text-mutted)',
 };
 
 export const CustomTextarea = {

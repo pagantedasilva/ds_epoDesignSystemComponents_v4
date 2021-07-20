@@ -19,15 +19,15 @@ export const tabRootStyles = (reverse: boolean, orientation: string) => {
 };
 
 export const tabHighlightStyles = (props: IDummyProps) => {
-	let bRadius = '0.4rem 0 0 0.4rem';
+	let bRadius = 'var(--epods--border-radius) 0 0 var(--epods--border-radius)';
 	if (props?.orientation === 'vertical' && props.reverse) {
-		bRadius = '0 0.4rem 0.4rem 0';
+		bRadius = '0 var(--epods--border-radius) var(--epods--border-radius) 0';
 	}
 	if (props?.orientation !== 'vertical' && !props.reverse) {
-		bRadius = '0.4rem 0.4rem 0 0';
+		bRadius = 'var(--epods--border-radius) var(--epods--border-radius) 0 0';
 	}
 	if (props?.orientation !== 'vertical' && props.reverse) {
-		bRadius = '0 0 0.4rem 0.4rem';
+		bRadius = '0 0 var(--epods--border-radius) var(--epods--border-radius)';
 	}
 
 	return {

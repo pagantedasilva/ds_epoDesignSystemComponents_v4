@@ -4,7 +4,7 @@
 	font-size: var(--epods--font-size-p);
 	line-height: var(--epods--line-height-p);
 	font-family: var(--epods--font-secondary);
-	color: var(--epods--color-gray-950);
+	color: var(--epods--color-text-primary);
 
 	.p-fileupload {
 		.p-fileupload-content {
@@ -26,7 +26,7 @@
 				font-size: var(--epods--font-size-p);
 				line-height: var(--epods--line-height-p);
 				font-family: var(--epods--font-secondary);
-				color: var(--epods--color-gray-950);
+				color: var(--epods--color-text-primary);
 			}
 
 			div:nth-child(2) {
@@ -43,7 +43,7 @@
 					align-items: center;
 					height: 4.6rem;
 					border: 0.2rem solid var(--epods--color-deeporange-700);
-					border-radius: 0.4rem;
+					border-radius: var(--epods--border-radius);
 
 					.pi {
 						&.pi-times-circle:before {
@@ -61,14 +61,14 @@
 					font-size: var(--epods--font-size-p);
 					line-height: var(--epods--line-height-p);
 					font-family: var(--epods--font-secondary-semibold);
-					color: var(--epods--color-gray-950);
+					color: var(--epods--color-text-primary);
 				}
 
 				.p-message-detail {
 					font-weight: 400;
 					font-size: var(--epods--font-size-p);
 					line-height: var(--epods--line-height-p);
-					color: var(--epods--color-gray-950);
+					color: var(--epods--color-text-primary);
 				}
 
 				.p-message-close {
@@ -88,7 +88,7 @@
 				.p-message-close:focus {
 					outline: 0 none;
 					outline-offset: 0;
-					box-shadow: 0 0 0 0.2rem var(--epods--color-grey-950);
+					box-shadow: 0 0 0 0.2rem var(--epods--color-text-primary);
 				}
 
 				.pi.pi-times:before {
@@ -124,7 +124,7 @@
 			background: var(--epods--color-deeporange-50);
 			border: 0;
 			box-shadow: 0 0 0 0.1rem rgba(63, 63, 68, 0.07), 0 0.1rem 0.3rem rgba(63, 63, 68, 0.12);
-			color: var(--epods--color-grey-950);
+			color: var(--epods--color-text-primary);
 
 			.p-message-close {
 				color: var(--epods--color-bluegrey-500);
@@ -146,7 +146,7 @@
 
 		.p-fileupload-highlight {
 			background-color: var(--epods--color-blue-50);
-			border: var(--epods--border-width) dashed var(--epods--color-blue-a-700);
+			border: var(--epods--border-width) dashed var(--epods--color-primary);
 		}
 
 		.p-fileupload-row {
@@ -177,18 +177,18 @@
 
 			div:nth-last-child(2) {
 				flex: 1 1 auto;
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-text-primary);
 				text-align: center;
 			}
 
 			div:nth-last-child(3) {
 				flex: 1 1 auto;
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-text-primary);
 				flex-grow: 1;
 			}
 
 			div:nth-last-child(4) {
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-text-primary);
 				display: none;
 			}
 		}
@@ -246,9 +246,9 @@
 
 			button.p-button:nth-child(2):not(.p-disabled) {
 				transition-duration: 0s !important;
-				background: var(--epods--color-blue-a-700); // EPO primary
+				background: var(--epods--color-primary); // EPO primary
 				color: var(--epods--color-grey-0);
-				border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
+				border: var(--epods--border-width) solid var(--epods--color-primary); // EPO primary
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):focus {
@@ -347,8 +347,8 @@
 
 	.p-button {
 		color: var(--epods--color-grey-0);
-		background: var(--epods--color-blue-a-700); // EPO primary
-		border: var(--epods--border-width) solid var(--epods--color-blue-a-700); // EPO primary
+		background: var(--epods--color-primary); // EPO primary
+		border: var(--epods--border-width) solid var(--epods--color-primary); // EPO primary
 		padding: 0 var(--epods--space-inset-s);
 		height: var(--epods--height-button);
 		font-size: var(--epods--font-size-p);
@@ -393,7 +393,7 @@
 		}
 
 		& .p-fileupload-row > div button.p-button-icon-only {
-			color: var(--epods--color-grey-950);
+			color: var(--epods--color-text-primary);
 			background: transparent;
 			border: 0;
 			padding: 0;
@@ -405,7 +405,7 @@
 			}
 
 			& span.pi:before {
-				color: var(--epods--color-grey-950);
+				color: var(--epods--color-text-primary);
 				font-size: var(--epods--font-size-p);
 			}
 		}

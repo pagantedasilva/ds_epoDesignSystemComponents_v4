@@ -13,19 +13,19 @@
 	--epods--dropdown-padding-left-icon: 3.8rem;
 
 	/* Shapes */
-	--epods--dropdrown-border-radius: 0.4rem;
+	--epods--dropdrown-border-radius: var(--epods--border-radius);
 	--epods--dropdrown-border-width: 0.1rem;
 	--epods--dropdrown-text-size: 1.6rem;
 	--epods--dropdrown-text-height: 2.4rem;
-	--epods--dropdrown-text-color: var(--epods--color-grey-950);
+	--epods--dropdrown-text-color: var(--epods--color-text-primary);
 
 	/* States*/
 	--epods--dropdown-border-color: #cbd0d6;
-	--epods--dropdown-background-color: var(--epods--color-white);
+	--epods--dropdown-background-color: var(--epods--color-bg);
 	--epods--dropdown-background-color-hover: var(--epods--color-bluegrey-800);
 
 	--epods--dropdown-border-focus-color: var(--epods--dropdown-border-color);
-	--epods--dropdown-background-focus-color: var(--epods--color-white);
+	--epods--dropdown-background-focus-color: var(--epods--color-bg);
 
 	--epods--dropdown-border-error-color: var(--epods--color-signal-error);
 	--epods--dropdown-background-error-color: var(--epods--color-deeporange-50);
@@ -66,8 +66,8 @@
 	// TODO why cannot use css-vars for min-width?
 	--epods--dropdrown-text-size: 1.6rem;
 	--epods--dropdrown-text-height: 2.4rem;
-	--epods--dropdrown-text-color: var(--epods--color-grey-950);
-	--epods--placeholder-color: var(--epods--color-grey-500);
+	--epods--dropdrown-text-color: var(--epods--color-text-primary);
+	--epods--placeholder-color: var(--epods--color-text-mutted);
 
 	@media screen and (min-width: 1600px) {
 		// TODO why cannot use css-vars for min-width?

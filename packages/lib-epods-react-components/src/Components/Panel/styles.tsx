@@ -22,7 +22,7 @@ export const panelContentStyles = () => {
 			return {
 				...paddingSize('0', '0', '0', '0'),
 				transitionDuration: '0s',
-				backgroundColor: 'var(--epods--color-white)',
+				backgroundColor: 'var(--epods--color-bg)',
 			} as StyleObject;
 		},
 	};

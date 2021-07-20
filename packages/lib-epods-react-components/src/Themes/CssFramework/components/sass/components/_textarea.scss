@@ -4,32 +4,19 @@
 	--epods--border-width-input: 0.1rem;
 	--epods--focus-width-input: 0.2rem;
 
-	--epods--textarea-text-size: 1.6rem;
-	--epods--textarea-text-height: 2.4rem;
+	--epods--textarea-text-size: var(--epods--font-size-p);
+	--epods--textarea-text-height: var(--epods--line-height-p);
+
+	--epods--textarea-text-color: var(--epods--color-text-primary);
+	--epods--textarea-placeholder-color: var(--epods--color-text-mutted);
 
 	--epods--textarea-padding-top: 0.4rem;
 	--epods--textarea-padding-bottom: 0.4rem;
-	--epods--textarea-padding-right: 0.9rem;
-	--epods--textarea-padding-left: 0.8rem;
-
-	--epods--textarea-text-color: 1.6rem;
-	--epods--textarea-placeholder-color: 2.4rem;
-
-	@media screen and (min-width: 30rem) {
-		// TODO why cannot use css-vars for min-width?
-		--epods--textarea-text-size: 1.6rem;
-		--epods--textarea-text-height: 2.4rem;
-
-		--epods--textarea-padding-top: 0.4rem;
-		--epods--textarea-padding-bottom: 0.4rem;
-		--epods--textarea-padding-right: 0.8rem;
-		--epods--textarea-padding-left: 0.7rem;
-	}
+	--epods--textarea-padding-right: 0.8rem;
+	--epods--textarea-padding-left: 0.7rem;
 
 	@media screen and (min-width: 1600px) {
 		// TODO why cannot use css-vars for min-width?
-		--epods--textarea-text-size: 1.6rem;
-		--epods--textarea-text-height: 2.4rem;
 
 		--epods--textarea-padding-top: 0.4rem;
 		--epods--textarea-padding-bottom: 0.4rem;
@@ -39,8 +26,6 @@
 
 	@media screen and (min-width: 1921px) {
 		// TODO why cannot use css-vars for min-width?
-		--epods--textarea-text-size: 1.8rem;
-		--epods--textarea-text-height: 2.8rem;
 
 		--epods--textarea-padding-top: 0.5rem;
 		--epods--textarea-padding-bottom: 0.5rem;

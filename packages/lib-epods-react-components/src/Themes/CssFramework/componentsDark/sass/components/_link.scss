@@ -1,7 +1,7 @@
 /* Link */
 [data-epo='epo-link-#{$version}'],
 :root ::part(epo-link-#{$version}) {
-	--epods--link-text: var(--epods--color-blue-a-700);
+	--epods--link-text: var(--epods--color-primary);
 	--epods--link-visited: var(--epods--color-deeppurple-400);
 	--epods--link-hover: var(--epods--color-blue-800);
 	--epods--link-active: var(--epods--color-blue-900);

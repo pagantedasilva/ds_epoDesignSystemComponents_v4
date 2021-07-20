@@ -5,29 +5,48 @@
 	--epods--color-brand-red: var(--epods--color-red-900);
 	--epods--color-brand-light: var(--epods--color-bluegrey-100);
 	--epods--color-brand-dark: var(--epods--color-bluegrey-500);
+
 	--epods--color-primary: var(--epods--color-blue-a-700);
+	--epods--color-primary-hover: var(--epods--color-blue-600);
+	--epods--color-primary-active: var(--epods--color-blue-900);
+	--epods--color-primary-disabled: var(--epods--color-blue-100);
+
 	--epods--color-text-primary: var(--epods--color-grey-950); //Base font colors
-	--epods--color-text-primary-contast: var(--epods--color-grey-0);
-	--epods--color-secondary: var(--epods--color-grey-700);
+	--epods--color-text-primary-contrast: var(--epods--color-grey-0);
 	--epods--color-secondary: var(--epods--color-grey-300);
+	--epods--color-text-secondary: var(--epods--color-grey-700);
 	--epods--color-light: #f2f2f2;
+	--epods--color-bg-light: #e9e9e9;
 	--epods--color-focus: var(--epods--color-cyan-a-400);
 	--epods--color-white: var(--epods--color-grey-0);
+	--epods--color-bg: var(--epods--color-grey-0);
+	--epods--color-bg-contrast: var(--epods--color-grey-900);
 	--epods--color-black: var(--epods--color-grey-1000);
-	--epods--color-text-secondary: var(
-		--epods--color-grey-700
-	); // TODO REVIEW :: CHANGE TO MUTTED :: Placeholders, Disabled..
 	--epods--color-text-mutted: var(--epods--color-grey-500); //Placeholders, Disabled..
-	--epods--color-btn-link-hover: #084fa6;
-	--epods--color-btn-link-active: #063a7c;
-	--epods--color-btn-link-disabled: #a5c9f4;
-	--epods--color-link-text-disabled: #a5c9f4;
-	--epods--color-link-text-visited: #8652af;
+
+	/*
+	INPUTS
+	*/
+	--epods--input-boxes-bg: var(--epods--color-bluegrey-200);
+	--epods--input-boxes-bg-hover: var(--epods--color-bluegrey-100);
+	--epods--color-input-bg: var(--epods--color-grey-0);
+
+	/**
+	LINKS
+	*/
+	--epods--color-btn-link-hover: var(--epods--color-blue-800);
+	--epods--color-btn-link-active: var(--epods--color-blue-900);
+	--epods--color-btn-link-disabled: var(--epods--color-blue-200);
+	--epods--color-link-text: var(--epods--color-blue-a-700);
+	--epods--color-link-text-hover: var(--epods--color-blue-800);
+	--epods--color-link-text-active: var(--epods--color-blue-900);
+	--epods--color-link-text-visited: var(--epods--color-deeppurple-400);
+	--epods--color-link-text-disabled: var(--epods--color-blue-200);
 
 	/***/
 	/* Signal colors */
 	/* ------------------------- */
-	--epods--color-signal-text: var(--epods--color-text-primary);
+	--epods--color-signal-text: var(--epods--color-grey-950);
 
 	--epods--color-signal-success: var(--epods--color-green-50);
 	--epods--color-signal-success-stroke: var(--epods--color-green-700);

@@ -48,7 +48,7 @@ export const CustomCheckbox = {
 	tickFillPositiveSelectedHover: 'var(--epods--color-lightgreen-600)', // TODO: not defined yet
 	tickFillPositiveSelectedHoverActive: 'var(--epods--color-lightgreen-900)', // TODO: not defined yet
 	tickBorderPositive: 'var(--epods--color-bluegrey-100)', // TODO: not defined yet
-	labelColorDisabled: 'var(--epods--color-grey-500)',
+	labelColorDisabled: 'var(--epods--color-text-mutted)',
 	tickFillCustomIcon: 'grey', // TODO: tbd #
 	tickFillCustomIconChecked: 'black', // TODO: tbd #
 };

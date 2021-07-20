@@ -2,7 +2,7 @@ import React from 'react';
 import { MIcon } from '../Icon';
 import { useStyletron } from '../../Themes';
 import { CardGeneralStyles, cardRootStyle } from './styles';
-import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, ref: any) => {
@@ -28,7 +28,7 @@ export const overrides = (props: any, ref: any) => {
 						display: 'flex',
 						alignItems: 'center',
 						flex: '0 0 auto',
-						background: props.headerBackground || '#fff',
+						background: props.headerBackground || 'var(--epods--color-bg)',
 					}}
 				>
 					{props.icon && typeof props.icon == 'string' && (

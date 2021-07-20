@@ -4,7 +4,7 @@
 [data-epo='epo-tabs'] [role='tablist'] button:focus {
 	outline: none !important;
 	box-shadow: 0 0 0 0.2rem var(--epods--color-focus) inset;
-	border-radius: 0.4rem;
+	border-radius: var(--epods--border-radius);
 }
 
 .tree-node__branch[data-selected='true'] {
@@ -30,7 +30,7 @@
 		}
 		&:disabled {
 			background-color: var(--epods--property-transparent);
-			color: var(--epods--color-grey-500);
+			color: var(--epods--color-text-mutted);
 		}
 		&[aria-selected='true'] {
 			background-color: var(--epods--property-transparent);

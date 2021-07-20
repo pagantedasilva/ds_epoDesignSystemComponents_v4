@@ -1,29 +1,29 @@
 [data-epo='epo-datepicker-#{$version}'],
 :root ::part(epo-datepicker-#{$version}) {
 	// Global background and text colors
-	--epods--calendar-background: white;
-	--epods--calendar-foreground: var(--epods--color-grey-950);
+	--epods--calendar-background: var(--epods--color-bg);
+	--epods--calendar-foreground: var(--epods--color-text-primary);
 
 	// Days out of the month (not working property finxed in newest versions of base web)
 	// Days not allowed because of the minDate/maxDate props
 	// Days included in excludedDays
-	--epods--calendar-foreground-disabled: var(--epods--color-grey-500);
+	--epods--calendar-foreground-disabled: var(--epods--color-text-mutted);
 
 	// Header background and text colors
 	--epods--calendar-header-background: var(--epods--color-bluegrey-50); //
-	--epods--calendar-header-foreground: var(--epods--color-grey-950);
+	--epods--calendar-header-foreground: var(--epods--color-text-primary);
 	--epods--calendar-header-background-active: var(--epods--color-grey-950); // Unknown
-	--epods--calendar-header-foreground-disabled: var(--epods--color-grey-500);
+	--epods--calendar-header-foreground-disabled: var(--epods--color-text-mutted);
 
 	//
 	--epods--calendar-day-background-pseudo-selected: green; // Unknown
 
 	// Text color in range
-	--epods--calendar-day-foreground-pseudo-selected: var(--epods--color-grey-950);
+	--epods--calendar-day-foreground-pseudo-selected: var(--epods--color-text-primary);
 
 	// Hover the selected range
 	--epods--calendar-day-background-pseudo-selected-highlighted: var(--epods--color-bluegrey-100); // Unknown
-	--epods--calendar-day-foreground-pseudo-selected-highlighted: var(--epods--color-grey-950); // Unknown
+	--epods--calendar-day-foreground-pseudo-selected-highlighted: var(--epods--color-text-primary); // Unknown
 
 	// Selected status (also hover other days)
 	--epods--calendar-day-background-selected: var(--epods--color-bluegrey-500);

@@ -34,7 +34,7 @@ export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $select
 		marginBottom: $theme.calendar.marginBottom,
 		fontFamily: 'var(--epods--font-secondary)',
 		':after': {
-			...borderRadius('0.4rem'),
+			...borderRadius('var(--epods--border-radius)'),
 			...borderWidth('0'),
 			boxShadow: $isHighlighted ? '0 0 0 0.2rem var(--epods--color-focus) inset' : 'transparent',
 			fontSize: 'var(--epods--font-size-p)',
@@ -46,12 +46,12 @@ export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $select
 			fontSize: 'var(--epods--font-size-p)',
 		},
 		':last-child:before': {
-			borderBottomRightRadius: '0.4rem !important',
-			borderTopRightRadius: '0.4rem !important',
+			borderBottomRightRadius: 'var(--epods--border-radius) !important',
+			borderTopRightRadius: 'var(--epods--border-radius) !important',
 		},
 		':first-child:before': {
-			borderBottomLeftRadius: '0.4rem !important',
-			borderTopLeftRadius: '0.4rem !important',
+			borderBottomLeftRadius: 'var(--epods--border-radius) !important',
+			borderTopLeftRadius: 'var(--epods--border-radius) !important',
 		},
 	};
 };
@@ -86,7 +86,7 @@ export const DatepickerMothSelectorOption = {
 	...borderWidth('0.1rem'),
 	...borderColor('transparent'),
 	...borderStyle('solid'),
-	...borderRadius('0.4rem'),
+	...borderRadius('var(--epods--border-radius)'),
 	marginLeft: '0.4rem',
 	marginRight: '0.4rem',
 	color: '#404955',

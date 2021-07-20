@@ -102,14 +102,14 @@ export const shapes = (props: any) => {
 		: props.shape === 'pill'
 		? { ...borderRadius('1.8rem') }
 		: props.shape === 'round'
-		? { ...borderRadius('0.4rem') }
+		? { ...borderRadius('var(--epods--border-radius)') }
 		: props.shape === 'square'
 		? { ...borderRadius('0rem') }
 		: props.shape === 'last'
-		? { ...getshapeComplex('0rem', '0.4rem', '0.4rem', '0rem') }
+		? { ...getshapeComplex('0rem', 'var(--epods--border-radius)', 'var(--epods--border-radius)', '0rem') }
 		: props.shape === 'first'
-		? { ...getshapeComplex('0.4rem', '0rem', '0rem', '0.4rem') }
-		: { ...borderRadius('0.4rem') };
+		? { ...getshapeComplex('var(--epods--border-radius)', '0rem', '0rem', 'var(--epods--border-radius)') }
+		: { ...borderRadius('var(--epods--border-radius)') };
 };
 
 export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) =>
@@ -143,14 +143,14 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			props.isSelected || isSelected
 				? 'var(--epods--color-background-btn-primary-active)'
 				: 'var(--epods--color-primary)',
-		color: 'var(--epods--color-white)',
-		fill: 'var(--epods--color-white)',
+		color: 'var(--epods--color-text-primary-contrast)',
+		fill: 'var(--epods--color-text-primary-contrast)',
 		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
-			color: 'var(--epods--color-white)',
-			fill: 'var(--epods--color-white)',
+			color: 'var(--epods--color-text-primary-contrast)',
+			fill: 'var(--epods--color-text-primary-contrast)',
 			backgroundColor: props.disabled
-				? 'var(--epods--color-blue-100)'
+				? 'var(--epods--color-primary-disabled)'
 				: props.isSelected || isSelected
 				? 'var(--epods--color-background-btn-primary-active)'
 				: 'var(--epods--color-background-btn-primary-hover)',
@@ -159,18 +159,18 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-background-btn-primary-active)',
-			color: 'var(--epods--color-white)',
-			fill: 'var(--epods--color-white)',
+			color: 'var(--epods--color-text-primary-contrast)',
+			fill: 'var(--epods--color-text-primary-contrast)',
 		},
 		':disabled': {
-			backgroundColor: 'var(--epods--color-blue-100)',
-			color: 'var(--epods--color-white)',
-			fill: 'var(--epods--color-white)',
+			backgroundColor: 'var(--epods--color-primary-disabled)',
+			color: 'var(--epods--color-text-primary-contrast)',
+			fill: 'var(--epods--color-text-primary-contrast)',
 			cursor: 'default',
 		},
 		':focus': focusRing,
 		':visited': {
-			color: 'var(--epods--color-white)',
+			color: 'var(--epods--color-text-primary-contrast)',
 		},
 	};
 };
@@ -214,8 +214,7 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 		...borderColor('var(--epods--color-bluegrey-100)'),
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
-		backgroundColor:
-			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
+		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bg)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
 		fill: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
 		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
@@ -227,7 +226,7 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
 			fill: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
 			backgroundColor: props.disabled
-				? 'var(--epods--color-white)'
+				? 'var(--epods--color-bg)'
 				: props.isSelected
 				? 'var(--epods--color-bluegrey-100)'
 				: 'var(--epods--color-bluegrey-50)',
@@ -243,7 +242,7 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 			cursor: 'default',
 			color: 'var(--epods--color-bluegrey-100)',
 			fill: 'var(--epods--color-bluegrey-100)',
-			backgroundColor: 'var(--epods--color-white)',
+			backgroundColor: 'var(--epods--color-bg)',
 		},
 		':focus': focusRing,
 		':visited': {
@@ -270,7 +269,7 @@ const buttonThemePhantomTertiary = (props: any, isSelected: boolean) => {
 		':hover': {
 			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
 			backgroundColor: props.disabled
-				? 'var(--epods--color-white)'
+				? 'var(--epods--color-bg)'
 				: props.isSelected
 				? 'var(--epods--color-bluegrey-100)'
 				: 'var(--epods--color-bluegrey-50)',
@@ -282,7 +281,7 @@ const buttonThemePhantomTertiary = (props: any, isSelected: boolean) => {
 		':disabled': {
 			cursor: 'default',
 			color: 'var(--epods--color-bluegrey-100)',
-			backgroundColor: 'var(--epods--color-white)',
+			backgroundColor: 'var(--epods--color-bg)',
 		},
 		':focus': focusRing,
 	};
@@ -290,9 +289,9 @@ const buttonThemePhantomTertiary = (props: any, isSelected: boolean) => {
 
 const buttonThemeToggle = (props: any, isSelected: boolean) => {
 	return {
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
-		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
-		fill: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
+		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-bg)',
+		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-bluegrey-500)',
+		fill: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-bluegrey-500)',
 		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		...borderColor('var(--epods--color-bluegrey-100)'),
 		...borderWidth('0.1rem'),
@@ -301,29 +300,29 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 			color: props.disabled
 				? 'var(--epods--color-bluegrey-100)'
 				: props.isSelected
-				? 'var(--epods--color-blue-a-700)'
+				? 'var(--epods--color-primary)'
 				: 'var(--epods--color-bluegrey-700)',
 			fill: props.disabled
 				? 'var(--epods--color-bluegrey-100)'
 				: props.isSelected
-				? 'var(--epods--color-blue-a-700)'
+				? 'var(--epods--color-primary)'
 				: 'var(--epods--color-bluegrey-700)',
 			backgroundColor: props.disabled
-				? 'var(--epods--color-white)'
+				? 'var(--epods--color-bg)'
 				: props.isSelected
 				? 'var(--epods--color-blue-50)'
 				: 'var(--epods--color-bluegrey-100)',
 		},
 		':active': {
-			color: 'var(--epods--color-blue-a-700)',
-			fill: 'var(--epods--color-blue-a-700)',
+			color: 'var(--epods--color-primary)',
+			fill: 'var(--epods--color-primary)',
 			backgroundColor: 'var(--epods--color-blue-50)',
 		},
 		':disabled': {
 			cursor: 'default',
 			color: 'var(--epods--color-bluegrey-100)',
 			fill: 'var(--epods--color-bluegrey-100)',
-			backgroundColor: 'var(--epods--color-white)',
+			backgroundColor: 'var(--epods--color-bg)',
 		},
 		':focus': focusRing,
 	};
@@ -332,7 +331,7 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 const buttonThemePhantomToggle = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'transparent',
-		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
+		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-bluegrey-500)',
 		fontSize: 'max(var(--epods--font-size-p), 16px)',
 		...borderColor('transparent'),
 		...borderWidth('1px'),
@@ -341,22 +340,22 @@ const buttonThemePhantomToggle = (props: any, isSelected: boolean) => {
 			color: props.disabled
 				? 'var(--epods--color-bluegrey-100)'
 				: props.isSelected
-				? 'var(--epods--color-blue-a-700)'
+				? 'var(--epods--color-primary)'
 				: 'var(--epods--color-bluegrey-700)',
 			backgroundColor: props.disabled
-				? 'var(--epods--color-white)'
+				? 'var(--epods--color-bg)'
 				: props.isSelected
 				? 'var(--epods--color-blue-50)'
 				: 'var(--epods--color-bluegrey-100)',
 		},
 		':active': {
-			color: 'var(--epods--color-blue-a-700)',
+			color: 'var(--epods--color-primary)',
 			backgroundColor: 'var(--epods--color-blue-50)',
 		},
 		':disabled': {
 			cursor: 'default',
 			color: 'var(--epods--color-bluegrey-100)',
-			backgroundColor: 'var(--epods--color-white)',
+			backgroundColor: 'var(--epods--color-bg)',
 		},
 		':focus': focusRing,
 	};

@@ -25,7 +25,7 @@ const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) =
 			onKeyPress={onKeyPress}
 			aria-label="Close icon"
 		>
-			<Delete color="var(--epods--color-grey-950)" />
+			<Delete color="var(--epods--color-text-primary)" />
 		</div>
 	);
 });

@@ -44,12 +44,12 @@ const overrides = {
 		...components.Breadcrumbs,
 		...components.Treeview,
 
-		background: ThemeColors.white,
-		backgroundAlt: ThemeColors.white,
-		backgroundInv: ThemeColors.black,
-		foreground: ThemeColors.black,
+		background: 'var(--epods--color-bg)',
+		backgroundAlt: 'var(--epods--color-bg-light)',
+		backgroundInv: 'var(--epods--color-bg-contrast)',
+		foreground: 'var(--epods--color-text-primary)',
 		foregroundAlt: 'var(--epods--color-tag-active)',
-		foregroundInv: ThemeColors.white,
+		foregroundInv: 'var(--epods--color-text-primary-contrast)',
 
 		accent: ColorPalette.focus,
 
@@ -359,12 +359,12 @@ const overrides = {
 			borderRightWidth: '0.1rem',
 		},
 		radius100: '0.2rem',
-		radius200: '0.4rem',
+		radius200: 'var(--epods--border-radius)',
 		radius300: '0.8rem',
 		radius400: '1.2rem',
 		useRoundedCorners: true,
-		buttonBorderRadius: '0.4rem',
-		inputBorderRadius: '0.4rem',
+		buttonBorderRadius: 'var(--epods--border-radius)',
+		inputBorderRadius: 'var(--epods--border-radius)',
 		popoverBorderRadius: '0rem',
 		surfaceBorderRadius: '0rem',
 	},
@@ -463,6 +463,6 @@ export const Theme: any = {
 		...components.CustomTreeview,
 	},
 	list: {
-		...components.List
-	}
+		...components.List,
+	},
 };
