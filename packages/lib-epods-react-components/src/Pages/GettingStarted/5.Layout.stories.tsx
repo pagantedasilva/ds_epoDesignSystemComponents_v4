@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Story = () => (
-	<>
+	<div className="p-m w-lg-16-24 mx-auto">
 		<h1>Tools</h1>
 		<hr />
 		<div className="px-l">
@@ -87,11 +87,11 @@ export const FooComponent = (props: FooComponentProps) => {
 }`}</code>
 			</pre>
 		</div>
-	</>
+	</div>
 );
 
 export default {
 	title: 'ComponentsLibrary/GettingStarted',
 };
 
-export const StylingWithStyletron = Story.bind({});
+export const CreatingLayout = Story.bind({});

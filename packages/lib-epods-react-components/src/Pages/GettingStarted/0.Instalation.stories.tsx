@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Story = () => (
-	<>
+	<div className="p-m w-lg-16-24 mx-auto">
 		<style>
 			{`
             .bd-example-border-utils [class^="border"] {
@@ -312,45 +312,6 @@ loglevel=notice`}
 			</pre>
 		</div>
 
-		<h3 className="mt-l">TsConfig file</h3>
-
-		<div className="highlight" style={{ height: '300px', overflowY: 'auto' }}>
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`{
-	"compilerOptions": {
-		"rootDir": "src",
-		"declaration": true,
-		"declarationDir": "lib",
-		// "target": "es6",
-		"target": "es5",
-		// "lib": ["dom", "dom.iterable", "esnext"],
-		"lib": ["esnext", "dom"],
-		"sourceMap": true,
-		"allowJs": true,
-		"skipLibCheck": true,
-		"esModuleInterop": true,
-		"downlevelIteration": true,
-		"allowSyntheticDefaultImports": true,
-		"strict": true,
-		"forceConsistentCasingInFileNames": false,
-		"module": "esnext",
-		"moduleResolution": "node",
-		"resolveJsonModule": true,
-		"isolatedModules": true,
-		"noEmit": true,
-		"jsx": "react",
-		"baseUrl": "./",
-    	"types": ["cypress", "cypress-axe", "node", "jest", "@testing-library/jest-dom"]
-	},
-	"include": ["src/**/*"],
-	"exclude": ["node_modules", "build", "storybook-static", "src/**/*.stories.tsx", "**/*.spec.ts"]
-}
-`}
-				</code>
-			</pre>
-		</div>
-
 		<p>&nbsp;</p>
 
 		<h2>Avoid typical cache errors</h2>
@@ -390,11 +351,11 @@ loglevel=notice`}
 		<p className="alert alert-warning">
 			These are Linux native commands. Under Windows OS it can be run with a Git Bash application.
 		</p>
-	</>
+	</div>
 );
 
 export default {
 	title: 'ComponentsLibrary/GettingStarted',
 };
 
-export const Instalation = Story.bind({});
+export const InitialSteps = Story.bind({});

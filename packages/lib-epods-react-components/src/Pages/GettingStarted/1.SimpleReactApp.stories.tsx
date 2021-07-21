@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Story = () => (
-	<>
+	<div className="p-m w-lg-16-24 mx-auto">
 		<style>
 			{`
             .bd-example-border-utils [class^="border"] {
@@ -392,7 +392,8 @@ ReactDOM.render(
 		<div className="highlight">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import '@epo/epods-react-components-alpha/lib/CSS/components.min.css';`}
+					{`import '@epo/epods-react-components-alpha/lib/CSS/components.min.css';
+import '@epo/epods-react-components-alpha/lib/CSS/typography.min.css';`}
 				</code>
 			</pre>
 		</div>
@@ -423,6 +424,7 @@ ReactDOM.render(
 				<code className="language-haml hljs xml" style={{ overflowX: 'auto' }}>
 					{`import { Checkbox } from '@epo/epods-react-components-alpha/lib/Components/Checkbox';
 import  '@epo/epods-react-components-alpha/lib/CSS/components.min.css';
+import '@epo/epods-react-components-alpha/lib/CSS/typography.min.css';
 
 function App() {
   return (
@@ -436,7 +438,7 @@ export default App;`}
 				</code>
 			</pre>
 		</div>
-	</>
+	</div>
 );
 
 export default {

@@ -1,7 +1,7 @@
 import React from 'react';
-
+//w-lg-16-24 mx-auto
 const Story = () => (
-	<>
+	<div className="p-m w-lg-16-24 mx-auto">
 		<style>
 			{`
             .bd-example-border-utils [class^="border"] {
@@ -42,7 +42,6 @@ const Story = () => (
 		</style>
 		<h2>Micro-frontend Architecture</h2>
 		<hr />
-
 		<p>
 			<strong>Micro Frontend</strong>&nbsp;is a micro service approach to front end web development. The concept
 			of&nbsp;<strong>Micro Frontend</strong>&nbsp;is to think about a web application as a&nbsp;
@@ -50,31 +49,25 @@ const Story = () => (
 			every team in the&nbsp;company can be truly cross-functional and have an end-to-end autonomous deployment,
 			decreasing the time to market for the features to be developed.&nbsp;
 		</p>
-
 		<p>
 			The micro frontend implementation&nbsp;can vary, but one approach that is widely spread is by using Web
 			Components.
 		</p>
-
 		<p>&nbsp;</p>
 		<h2>Web components</h2>
 		<hr />
-
 		<p>
 			Web components are low-level browser API that helps us to extend the browser with new components, they
 			provide us a standard interface for defining new components. Web components have a standard way of creating
 			components that use HTML and DOM API that every other front end framework uses and a common way of receiving
 			and sending data using props and events.
 		</p>
-
 		<p>
 			A more simple definition to Web&nbsp;Components is that it is a&nbsp;technology that lets you create atomic
 			UI elements with any tooling you want, and then share it with other projects that use different technology
 			stack.&nbsp;
 		</p>
-
 		<p id="98ad">Web Components comprises of 3 concepts:</p>
-
 		<ol>
 			<li id="a3d6">
 				<strong>Custom Elements:</strong>&nbsp;Set of JavaScript APIs that allow you to create your own HTML
@@ -92,17 +85,14 @@ const Story = () => (
 		<p>&nbsp;</p>
 		<h2>DS components inside Web component</h2>
 		<hr />
-
 		<p>
 			As React doesn't have out-of-the-box support for web components, we will have to write a little more code to
 			wrap a standard React component and present it as a native web component.
 		</p>
-
 		<p>
 			Much like React components, web components also have lifecycle hooks which you can access via callback
 			methods. These callback methods fire at different points in the element's lifecycle.
 		</p>
-
 		<ul>
 			<li>
 				<code>connectedCallback</code>: Invoked&nbsp;each time the custom element is appended into a
@@ -123,18 +113,15 @@ const Story = () => (
 			</li>
 		</ul>
 		<p>&nbsp;</p>
-
 		<h2>Create a functionality or part of it using the DS components</h2>
-
 		<hr />
 		<p>
 			For this tutorial we create a very simple example with the Radio and RadioGroup components from Design
 			System
 		</p>
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+				<code style={{ overflowX: 'auto' }}>
 					{`import React, { useState } from 'react';
 import { Radio } from "@epo/epods-react-components-alpha/lib/Components/Radio"
 import { RadioGroup } from "@epo/epods-react-components-alpha/lib/Components/Radio-group"
@@ -164,17 +151,13 @@ export default Example;;`}
 				</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
-
 		<h2>Create the Web Component class</h2>
-
 		<hr />
 		<p>
 			We create a JavaScript file and define a class called TestWebComponent, which extends the generic
 			HTMLElement class
 		</p>
-
 		<div className="highlight">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
@@ -191,12 +174,9 @@ export default Example;;`}
 				</code>
 			</pre>
 		</div>
-
 		<p>The constructor will always call super() first so that the correct prototype chain is established.</p>
 		<p>&nbsp;</p>
-
 		<h3>Define the functionality of the Web component</h3>
-
 		<hr />
 		<p>
 			Inside the constructor, we define the functionality that the element will have when an instance of it is
@@ -204,10 +184,9 @@ export default Example;;`}
 			the element's internal shadow DOM structure, which is then attached to the shadow root, attach some CSS to
 			the shadow root to style it and render the {`<Example />`} component into the 'root' DOM node.
 		</p>
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+				<code style={{ overflowX: 'auto' }}>
 					{`import React from 'react';
 import ReactDOM from 'react-dom';
 
@@ -245,9 +224,7 @@ export class TestWebComponent extends HTMLElement {
 				</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
-
 		<h2>Register the custom element</h2>
 		<hr />
 		<p>
@@ -255,20 +232,18 @@ export class TestWebComponent extends HTMLElement {
 			In the parameters we specify the element name (test-web-component), and then the class name
 			(TestWebComponent) that defines its functionality.
 		</p>
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+				<code style={{ overflowX: 'auto' }}>
 					{`// Register the element
 customElements.define("test-web-component", TestWebComponent);`}
 				</code>
 			</pre>
 		</div>
 		<p>e.g.: src/index.ts</p>
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+				<code style={{ overflowX: 'auto' }}>
 					{`...
 
 ReactDOM.render(
@@ -290,15 +265,11 @@ customElements.define("test-web-component", TestWebComponent);
 				</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
-
 		<h2>Use the web-component</h2>
-
 		<hr />
 		<p>The web component is ready to be used like in the following example:</p>
 		<p>public/index.html</p>
-
 		<div className="highlight">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
@@ -310,42 +281,29 @@ customElements.define("test-web-component", TestWebComponent);
 				</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
-
 		<h2>Import the CSS within the shadow-root</h2>
-
 		<hr />
-
 		<p>
 			Base and Components CSS variables are loaded at the root level. Components based on the PrimeReact library
 			need to import plain CSS.
 		</p>
 		<p>The iconography, the layout system, the CSS utility classes also are imported independently.</p>
-
 		<p>&nbsp;</p>
-
 		<h3>Gulp to get styles locally</h3>
-
 		<hr />
-
 		<h4>Install gulp</h4>
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					npm install gulp
-				</code>
+				<code style={{ overflowX: 'auto' }}>npm install gulp</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
 		<h4>Create gulpfile.js</h4>
 		<hr />
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+				<code style={{ overflowX: 'auto' }}>
 					{`var gulp = require('gulp');
 
 gulp.task('default', function (done) {
@@ -370,14 +328,12 @@ gulp.task('default', function (done) {
 				</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
 		<h4>Add gulp scripts into package.json file</h4>
 		<hr />
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+				<code style={{ overflowX: 'auto' }}>
 					{`...
 "scripts": {
     "gulp": "gulp",
@@ -391,14 +347,12 @@ gulp.task('default', function (done) {
 				</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
 		<h3>Import styles</h3>
 		<hr />
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+				<code style={{ overflowX: 'auto' }}>
 					{`...   
 // Render the React component into the 'root' DOM node
 ReactDOM.render(
@@ -420,16 +374,152 @@ ReactDOM.render(
 		<p>&nbsp;</p>
 		<h4>Other styles</h4>
 		<hr />
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
+				<code style={{ overflowX: 'auto' }}>
 					{`<link rel="stylesheet" href="/dist/assets/layout.min.css" />
 <link rel="stylesheet" href="/dist/assets/utilities.min.css" />`}
 				</code>
 			</pre>
 		</div>
-	</>
+		<p>&nbsp;</p>
+		<h2>Use webpack</h2>
+		<hr />
+		<div className="alert alert-warning">
+			For the moment there no alternative via <code className="highlighter-rouge">react-app-rewired</code>.
+		</div>
+		<p>
+			For using a custom webpack configuration, remove the{' '}
+			<code className="highlighter-rouge">react-scripts</code> dependency.
+		</p>
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>{`npm un react-scripts`}</code>
+			</pre>
+		</div>
+		<h4>Install webpack.</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`npm install --save-dev webpack webpack-cli 
+npm install --save-dev webpack-dev-server`}
+				</code>
+			</pre>
+		</div>
+		<h4>Install webpack plugins and loaders</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`npm install --save-dev ts-loader babel-loader
+npm install --save-dev css-loader style-loader
+npm install --save-dev copy-webpack-plugin html-webpack-plugin`}
+				</code>
+			</pre>
+		</div>
+		<h4>Create a webpack config file</h4>
+		<hr />
+		<p>
+			Create in the root fonder a file (<code className="highlighter-rouge">webpack.config.js</code>). Add the
+			following configuration
+		</p>
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`var path = require("path");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const CopyPlugin = require("copy-webpack-plugin");
+
+module.exports = {
+  entry: "./src/index",
+  output: {
+    path: path.resolve(__dirname, "dist"),
+    filename: "app.bundle.js",
+  },
+  resolve: {
+    extensions: [".ts", ".tsx", ".js", ".json", ".css", ".scss"],
+  },
+  module: {
+    rules: [
+      {
+        test: /\.(ts|js)x?$/,
+        exclude: /node_modules/,
+        loader: "babel-loader",
+      },
+      {
+        test: /\.(css|scss)$/,
+        use: ["style-loader", "css-loader"],
+      },
+    ],
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: path.join(__dirname, "public", "index.html"),
+    }),
+    new CopyPlugin({
+      patterns: [
+        {
+          from: path.resolve(__dirname, "src/dist"),
+          to: path.resolve(__dirname, "dist/dist"),
+        },
+      ],
+    }),
+  ],
+};`}
+				</code>
+			</pre>
+		</div>
+		<h4>Update package.json scripts</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`- "start": "gulp && react-scripts start",
+- "build": "react-scripts build",
+- "test": "react-scripts test",
+- "eject": "react-scripts eject"
+
++ "start": "gulp && webpack s --config ./webpack.config.js --mode=development",
++ "build": "gulp && webpack --progress --mode=production",
++ "start:prod": "gulp && npm run build && http-server dist -p 9999 -o"`}
+				</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h2>Install Babel</h2>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`npm install --save-dev @babel/core @babel/cli @babel/plugin-proposal-class-properties @babel/preset-env @babel/preset-typescript @babel/preset-react`}
+				</code>
+			</pre>
+		</div>
+
+		<h4>Create a babel config</h4>
+		<hr />
+		<p>
+			Create in the root fonder a file (<code className="highlighter-rouge">.babelrc</code>). Add the following
+			configuration
+		</p>
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`{
+  "presets": ["@babel/preset-env", "@babel/preset-typescript", "@babel/react"],
+  "plugins": ["@babel/plugin-proposal-class-properties"]
+}
+`}
+				</code>
+			</pre>
+		</div>
+
+		<p>&nbsp;</p>
+		<h2>Considerations for having several web-component declarations</h2>
+		<hr />
+		<p>TODO: Ask for help to @Florinel</p>
+	</div>
 );
 
 export default {
