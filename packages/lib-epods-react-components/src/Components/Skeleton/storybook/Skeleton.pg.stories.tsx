@@ -14,6 +14,8 @@ export default {
 		rowHeight: { table: { category: 'Layout' } },
 		borderRadius: { table: { category: 'Layout' } },
 		animation: { table: { category: 'Behaviour' } },
+		overrides: { table: { disable: true } },
+		id: { table: { disable: true, category: 'Root item properties' } },
 		'root-ref': { table: { disable: true } },
 		'root-role': { table: { disable: true } },
 		'root-tabindex': { table: { disable: true } },
