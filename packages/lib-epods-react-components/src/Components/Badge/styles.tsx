@@ -13,7 +13,13 @@ export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 				? Theme.colors.blueGrey50
 				: Theme.colors.primary,
 		color:
-			theme === 'red' ? 'white' : theme === 'green' ? 'white' : theme === 'grey' ? Theme.colors.primary : 'white',
+			theme === 'red'
+				? 'white'
+				: theme === 'green'
+				? 'white'
+				: theme === 'grey'
+				? Theme.colors.primary
+				: 'var(--epods--color-text-primary-contrast)',
 		display: 'inline-block',
 		textAlign: 'center' as const,
 		paddingLeft: '0.3rem',

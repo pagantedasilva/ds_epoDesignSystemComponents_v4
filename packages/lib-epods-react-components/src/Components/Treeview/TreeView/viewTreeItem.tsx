@@ -176,7 +176,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					})}
 					{...rest}
 				>
-					<MIcon icon="check" color="var(--epods--color-white)" size="1.8rem" />
+					<MIcon icon="check" color="var(--epods--color-text-primary-contrast)" size="1.8rem" />
 				</span>
 			);
 		case 'none':
@@ -216,7 +216,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					})}
 					{...rest}
 				>
-					<MIcon icon="remove" color="var(--epods--color-white)" size="1.8rem" />
+					<MIcon icon="remove" color="var(--epods--color-text-primary-contrast)" size="1.8rem" />
 				</span>
 			);
 		default:

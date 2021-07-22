@@ -17,7 +17,7 @@ export const Checkbox = {
 	tickFillDisabled: 'var(--epods--checkbox-tickFillDisabled)',
 	tickBorder: 'var(--epods--checkbox-tickBorder)',
 	tickBorderError: 'var(--epods--checkbox-tickBorderError)', // TODO: not defined yet
-	tickMarkFill: ThemeColors.white,
+	tickMarkFill: 'var(--epods--color-text-primary-contrast)',
 	tickMarkFillError: ThemeColors.white,
 	tickMarkFillDisabled: ThemeColors.white,
 };

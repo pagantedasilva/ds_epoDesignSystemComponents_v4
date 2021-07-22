@@ -26,7 +26,7 @@ export default {
 };
 export const Typography = () => {
 	return (
-		<main role="main" className="p-m">
+		<main role="main" className="p-m w-lg-16-24 mx-auto">
 			<style>
 				{`
             .bd-example-border-utils [class^="border"] {
@@ -153,7 +153,7 @@ export const Typography = () => {
 				to enable <a href="#responsive-font-sizes">responsive font sizes</a>.
 			</p>
 			<div className="bd-example bd-example-type">
-				<table className="table">
+				<table className="table table-bordered table-striped w-100">
 					<tbody>
 						<tr>
 							<td>

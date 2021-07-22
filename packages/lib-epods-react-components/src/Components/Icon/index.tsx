@@ -52,7 +52,7 @@ export const MIcon = React.forwardRef((props: any, ref: any) => {
 	return (
 		<i
 			ref={ref}
-			className={`props.className epo-icons icon-${props.icon}`}
+			className={`${props.className} epo-icons icon-${props.icon}`}
 			style={{
 				...{
 					fontSize: size,

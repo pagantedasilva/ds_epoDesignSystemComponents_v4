@@ -1,7 +1,7 @@
 import React from 'react';
-
+//w-lg-16-24 mx-auto
 const Story = () => (
-	<>
+	<div className="p-m w-lg-16-24 mx-auto">
 		<style>
 			{`
             .bd-example-border-utils [class^="border"] {
@@ -40,313 +40,486 @@ const Story = () => (
             }
             `}
 		</style>
-		<p>
-			The components of the EPO design system are both available as a React library and as a web components
-			library (the latter for use in non-React applications). The underlying implementation of the
-			components&nbsp;is the same, but the components are wrapped to provide the two APIs.
-		</p>
-
-		<p>
-			This tutorial teaches you how to use and interact with the React component library&nbsp;of the EPO design
-			system.
-		</p>
-
-		<p>
-			Components are distributed as ES modules and as UDM modules. To use them efficiently, you need to have a
-			project that&nbsp;handles them, like the one that is created with{' '}
-			<a href="https://github.com/facebook/create-react-app">Create React App</a>.
-		</p>
-
-		<p>If you already have an existing project that handles ES modules, feel free to skip directly to step #1.</p>
-
-		<p>&nbsp;</p>
-
-		<h3>0. Creating a new project</h3>
-
-		<hr />
-		<p>You will need to have Node installed on your machine to handle dependencies.</p>
-
-		<p>
-			<strong>npm&nbsp;</strong>is a package manager for <strong>Node.js</strong> based projects. npm&nbsp;comes
-			pre-installed with <a href="https://nodejs.org/en/">Node.js. </a>
-			<strong>Git</strong> application is also highly&nbsp;recommended.
-		</p>
-
-		<p>For EPO employees using an EPO computer, please send a request for installing all the software needed.</p>
-
-		<p>Create a new project by running:</p>
-
-		<div className="highlight">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`npx create-react-app myApp
-cd myApp npm run start`}
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>1. Setup npm for internal EPO components</h3>
-
+		<h2>Micro-frontend Architecture</h2>
 		<hr />
 		<p>
-			Edit or create a&nbsp;<code>.npmrc</code> file or run <code> npm config edit </code> command, and add these
-			lines:
+			<strong>Micro Frontend</strong>&nbsp;is a micro service approach to front end web development. The concept
+			of&nbsp;<strong>Micro Frontend</strong>&nbsp;is to think about a web application as a&nbsp;
+			<strong>composition of features</strong>&nbsp;owned by different&nbsp;<strong>independent teams</strong>. So
+			every team in the&nbsp;company can be truly cross-functional and have an end-to-end autonomous deployment,
+			decreasing the time to market for the features to be developed.&nbsp;
 		</p>
-
-		<div className="highlight">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`@epo:registry=https://npms.internal.epo.org/repository/npm-private
-proxy=http://thproxylb.internal.epo.org:8080/
-https-proxy=http://thproxylb.internal.epo.org:8080/
-loglevel=notice`}
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>2. Installing components library</h3>
-
-		<hr />
-		<h4>Install the library as a dependency</h4>
-
-		<div className="highlight">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					npm install @epo/epods-react-components npm install @epo/css-framework-fonts
-				</code>
-			</pre>
-		</div>
-
-		<p>The components available in this library are:</p>
-
-		<table
-			border="0"
-			cellpadding="0"
-			cellspacing="0"
-			height="132"
-			width="705"
-			className="tablesaw tablesaw-stack"
-			data-tablesaw-mode="stack"
-			data-tablesaw-minimap=""
-		>
-			<tbody>
-				<tr>
-					<td>
-						<ul>
-							<li>Dropdown</li>
-							<li>RadioButton</li>
-							<li>Checkbox</li>
-							<li>Tabs</li>
-							<li>ContextMenu</li>
-							<li>Upload</li>
-							<li>Table</li>
-							<li>Item</li>
-							<li>ListBox</li>
-							<li>ComboBox</li>
-							<li>TextField</li>
-							<li>Panel</li>
-							<li>Icon</li>
-							<li>Card</li>
-							<li>ProgressBar</li>
-							<li>Slider</li>
-						</ul>
-					</td>
-					<td>
-						<ul>
-							<li>Feedback</li>
-							<li>Notification</li>
-							<li>Tag</li>
-							<li>Toggle</li>
-							<li>Tooltip</li>
-							<li>TableTree</li>
-							<li>Link</li>
-							<li>Button</li>
-							<li>ProgressSteps</li>
-							<li>NumberedSteps</li>
-							<li>Dialog</li>
-							<li>Drawer</li>
-							<li>Datepicker</li>
-							<li>Input</li>
-							<li>Breadcrumbs</li>
-						</ul>
-					</td>
-				</tr>
-			</tbody>
-		</table>
-		<p>&nbsp;</p>
-
-		<h3>3. Installing a CSS framework</h3>
-
-		<hr />
-		<div className="highlight">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					npm install @epo/css-framework
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>4. Adding a CSS framework to your project</h3>
-
-		<hr />
-		<p>In the main index file of your React project you can add a built CSS file in this way:</p>
-
-		<div className="highlight">
-			<pre>
-				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import '@epo/css-framework/lib/index.min.css'`}
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>5. Peer dependencies</h3>
-
-		<hr />
-		<h4>React</h4>
-
 		<p>
-			Not surprisingly, in order to use the EPO design system React components, your application's
-			package.json&nbsp;will need a dependency on&nbsp;a compatible version of React.
+			The micro frontend implementation&nbsp;can vary, but one approach that is widely spread is by using Web
+			Components.
 		</p>
-
-		<h4>Styletron</h4>
-
+		<p>&nbsp;</p>
+		<h2>Web components</h2>
+		<hr />
 		<p>
-			Styletron is a toolkit for component-oriented styling, one of the open-source libraries currently available
-			for&nbsp;CSS-in-JS styling. Many of the EPO Design System components are based on the open-source library
-			"Base Web" and this&nbsp;uses Styletron as a peer dependency to style all the elements, so you need to add
-			them as dependencies too.
+			Web components are low-level browser API that helps us to extend the browser with new components, they
+			provide us a standard interface for defining new components. Web components have a standard way of creating
+			components that use HTML and DOM API that every other front end framework uses and a common way of receiving
+			and sending data using props and events.
 		</p>
-
+		<p>
+			A more simple definition to Web&nbsp;Components is that it is a&nbsp;technology that lets you create atomic
+			UI elements with any tooling you want, and then share it with other projects that use different technology
+			stack.&nbsp;
+		</p>
+		<p id="98ad">Web Components comprises of 3 concepts:</p>
+		<ol>
+			<li id="a3d6">
+				<strong>Custom Elements:</strong>&nbsp;Set of JavaScript APIs that allow you to create your own HTML
+				elements and define the way they behave.
+			</li>
+			<li id="cfe9">
+				<strong>Shadow DOM: &nbsp;</strong>A private DOM that is scoped to your component only and capable of
+				isolating CSS and JavaScript.
+			</li>
+			<li id="c8d1">
+				<strong>HTML templates:</strong>&nbsp;New HTML tags that allows us to create templates for your
+				components.
+			</li>
+		</ol>
+		<p>&nbsp;</p>
+		<h2>DS components inside Web component</h2>
+		<hr />
+		<p>
+			As React doesn't have out-of-the-box support for web components, we will have to write a little more code to
+			wrap a standard React component and present it as a native web component.
+		</p>
+		<p>
+			Much like React components, web components also have lifecycle hooks which you can access via callback
+			methods. These callback methods fire at different points in the element's lifecycle.
+		</p>
+		<ul>
+			<li>
+				<code>connectedCallback</code>: Invoked&nbsp;each time the custom element is appended into a
+				document-connected element. This will happen each time the node is moved, and may happen before the
+				element's contents have been fully parsed.
+			</li>
+			<li>
+				<code>disconnectedCallback</code>: Invoked each time the custom element is disconnected from the
+				document's DOM.
+			</li>
+			<li>
+				<code>adoptedCallback</code>: Invoked each time the custom element is moved to a new document.
+			</li>
+			<li>
+				<code>attributeChangedCallback</code>: Invoked each time one of the custom element's attributes is
+				added, removed, or changed. Which attributes to notice change for is specified in a static get&nbsp;
+				<code>observedAttributes</code>&nbsp;method
+			</li>
+		</ul>
+		<p>&nbsp;</p>
+		<h2>Create a functionality or part of it using the DS components</h2>
+		<hr />
+		<p>
+			For this tutorial we create a very simple example with the Radio and RadioGroup components from Design
+			System
+		</p>
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					npm install styletron-engine-atomic styletron-react
+				<code style={{ overflowX: 'auto' }}>
+					{`import React, { useState } from 'react';
+import { Radio } from "@epo/epods-react-components-alpha/lib/Components/Radio"
+import { RadioGroup } from "@epo/epods-react-components-alpha/lib/Components/Radio-group"
+
+const Example = () => {
+    const [value, setValue] = useState('Val');
+    return (
+        <>
+            <h1>DS Radio button component</h1>
+            <RadioGroup
+                value={value}
+                onChange={(e: any) => {
+                    setValue(e.target.value)
+				}}>
+				<Radio value="1" description="Medium description. Medium description. ">
+					Medium label. Medium label.
+				</Radio>
+				<Radio value="2" description="Short Description">
+					Long label. Very long label. Very very long label.
+				</Radio>
+            </RadioGroup>
+        </>
+    );
+}
+
+export default Example;;`}
 				</code>
 			</pre>
 		</div>
-
+		<p>&nbsp;</p>
+		<h2>Create the Web Component class</h2>
+		<hr />
 		<p>
-			If your project is using typescript&nbsp;please&nbsp;do not forget to install the types of those libraries
-			too as devDependencies:
+			We create a JavaScript file and define a class called TestWebComponent, which extends the generic
+			HTMLElement class
 		</p>
-
 		<div className="highlight">
 			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`npm install --save-dev @types/styletron-react @types/styletron-engine-atomic`}
+				<code style={{ overflowX: 'auto' }}>
+					{`class TestWebComponent extends HTMLElement {
+  constructor() {
+    // Always call super first in constructor
+    super();
+
+    // write element functionality in here
+
+    ...
+  }
+}`}
 				</code>
 			</pre>
 		</div>
-
+		<p>The constructor will always call super() first so that the correct prototype chain is established.</p>
+		<p>&nbsp;</p>
+		<h3>Define the functionality of the Web component</h3>
+		<hr />
 		<p>
-			To use EPO Components, you need to do a small setup and wrap the root of your application with
-			StyletronProvider components. Following our app example, go to src/index.js and wrap the App component like
-			this:
+			Inside the constructor, we define the functionality that the element will have when an instance of it is
+			instantiated. In our case we attach a shadow root to the custom element, use some DOM manipulation to create
+			the element's internal shadow DOM structure, which is then attached to the shadow root, attach some CSS to
+			the shadow root to style it and render the {`<Example />`} component into the 'root' DOM node.
 		</p>
-
 		<div className="highlight">
 			<pre>
-				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import {Client as Styletron} from 'styletron-engine-atomic';
-import {Provider as StyletronProvider} from 'styletron-react';
+				<code style={{ overflowX: 'auto' }}>
+					{`import React from 'react';
+import ReactDOM from 'react-dom';
+
+import { Provider as StyletronProvider } from "styletron-react";
+import { Client as Styletron } from "styletron-engine-atomic";
+
 import { Theme, BaseProvider } from "@epo/epods-react-components/lib/Themes";
 
-const engine = new Styletron();
+export class TestWebComponent extends HTMLElement {
+  constructor() {
+    super();
+    
+   // DOM node "root" , everything inside it will be managed by React DOM
+    const wrapper = document.createElement("div");
+    wrapper.id = "root-wc";
+
+   // Create a shadow root
+    let shadow = this.attachShadow({ mode: "open" });
+    
+   // Attach the created element to the shadow DOM
+    shadow.appendChild(wrapper);
+    const styletron = new Styletron({ container: this.shadowRoot as any});
+  
+   // Render the React component into the 'root' DOM node
+    ReactDOM.render(
+      <StyletronProvider value={styletron}>
+        <BaseProvider theme={Theme}>
+          <Example />
+        </BaseProvider>
+      </StyletronProvider>,
+      wrapper
+    );
+  }
+}`}
+				</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h2>Register the custom element</h2>
+		<hr />
+		<p>
+			Inside the same file, we register our custom element on the CustomElementRegistry using the define() method.
+			In the parameters we specify the element name (test-web-component), and then the class name
+			(TestWebComponent) that defines its functionality.
+		</p>
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`// Register the element
+customElements.define("test-web-component", TestWebComponent);`}
+				</code>
+			</pre>
+		</div>
+		<p>e.g.: src/index.ts</p>
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`...
 
 ReactDOM.render(
-	<StyletronProvider value={engine}>
+  <React.StrictMode>
+    <StyletronProvider value={engine}>
 		<BaseProvider theme={Theme}>
 			<App />
 		</BaseProvider>
-	</StyletronProvider>,
-	document.getElementById('root'),
-);`}
+	</StyletronProvider>
+  </React.StrictMode>,
+  document.getElementById('root')
+);
+
+// Register the element
+customElements.define("test-web-component", TestWebComponent);
+
+...
+`}
 				</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
-
-		<h3>6. Adding your first component</h3>
-
+		<h2>Use the web-component</h2>
 		<hr />
-		<p>
-			Once the components installation is finished, import the components in your application to make them
-			available to your browser.
-		</p>
-
-		<p>
-			If you want to use&nbsp;a <a href="/designsystemmaster/assets/forms/checkbox">Checkbox</a>&nbsp;component:
-		</p>
-
+		<p>The web component is ready to be used like in the following example:</p>
+		<p>public/index.html</p>
 		<div className="highlight">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import { Checkbox } from '@epo/epods-react-components/lib/Components/Checkbox';
-import from '@epo/css-framework-fonts/lib/index.min.css';`}
+					{`...
+    <div id="root"></div>
+    <test-web-component />
+...
+`}
+				</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h2>Import the CSS within the shadow-root</h2>
+		<hr />
+		<p>
+			Base and Components CSS variables are loaded at the root level. Components based on the PrimeReact library
+			need to import plain CSS.
+		</p>
+		<p>The iconography, the layout system, the CSS utility classes also are imported independently.</p>
+		<p>&nbsp;</p>
+		<h3>Gulp to get styles locally</h3>
+		<hr />
+		<h4>Install gulp</h4>
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>npm install gulp</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h4>Create gulpfile.js</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`var gulp = require('gulp');
+
+gulp.task('default', function (done) {
+	gulp.src('node_modules/@epo/epods-react-components/lib/CSS/base.min.css').pipe(
+		gulp.dest('./src/dist/assets'),
+	);
+	gulp.src('node_modules/@epo/epods-react-components/lib/CSS/layout.min.css').pipe(
+		gulp.dest('./src/dist/assets'),
+	);
+	gulp.src('node_modules/@epo/epods-react-components/lib/CSS/utilities.min.css').pipe(
+		gulp.dest('./src/dist/assets'),
+	);
+	gulp.src('node_modules/@epo/epods-react-components/lib/CSS/typography.min.css').pipe(
+		gulp.dest('./src/dist/assets'),
+	);
+	gulp.src('node_modules/@epo/epods-react-components/lib/CSS/components.min.css').pipe(
+		gulp.dest('./src/dist/assets'),
+	);
+	done();
+});
+`}
+				</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h4>Add gulp scripts into package.json file</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`...
+"scripts": {
+    "gulp": "gulp",
+    "start": "gulp && react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject"
+},
+...
+`}
+				</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h3>Import styles</h3>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`...   
+// Render the React component into the 'root' DOM node
+ReactDOM.render(
+	<StyletronProvider value={styletron}>
+	<BaseProvider theme={Theme}>
+		<link rel="stylesheet" href="/dist/assets/base.min.css" />
+		<link rel="stylesheet" href="/dist/assets/components.min.css" />
+		<link rel="stylesheet" href="/dist/assets/typography.min.css" />
+		<Example />
+	</BaseProvider>
+	</StyletronProvider>,
+	wrapper
+);
+...
+`}
+				</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h4>Other styles</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`<link rel="stylesheet" href="/dist/assets/layout.min.css" />
+<link rel="stylesheet" href="/dist/assets/utilities.min.css" />`}
+				</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h2>Use webpack</h2>
+		<hr />
+		<div className="alert alert-warning">
+			For the moment there no alternative via <code className="highlighter-rouge">react-app-rewired</code>.
+		</div>
+		<p>
+			For using a custom webpack configuration, remove the{' '}
+			<code className="highlighter-rouge">react-scripts</code> dependency.
+		</p>
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>{`npm un react-scripts`}</code>
+			</pre>
+		</div>
+		<h4>Install webpack.</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`npm install --save-dev webpack webpack-cli 
+npm install --save-dev webpack-dev-server`}
+				</code>
+			</pre>
+		</div>
+		<h4>Install webpack plugins and loaders</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`npm install --save-dev ts-loader babel-loader
+npm install --save-dev css-loader style-loader
+npm install --save-dev copy-webpack-plugin html-webpack-plugin`}
+				</code>
+			</pre>
+		</div>
+		<h4>Create a webpack config file</h4>
+		<hr />
+		<p>
+			Create in the root fonder a file (<code className="highlighter-rouge">webpack.config.js</code>). Add the
+			following configuration
+		</p>
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`var path = require("path");
+const HtmlWebpackPlugin = require("html-webpack-plugin");
+const CopyPlugin = require("copy-webpack-plugin");
+
+module.exports = {
+  entry: "./src/index",
+  output: {
+    path: path.resolve(__dirname, "dist"),
+    filename: "app.bundle.js",
+  },
+  resolve: {
+    extensions: [".ts", ".tsx", ".js", ".json", ".css", ".scss"],
+  },
+  module: {
+    rules: [
+      {
+        test: /\.(ts|js)x?$/,
+        exclude: /node_modules/,
+        loader: "babel-loader",
+      },
+      {
+        test: /\.(css|scss)$/,
+        use: ["style-loader", "css-loader"],
+      },
+    ],
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: path.join(__dirname, "public", "index.html"),
+    }),
+    new CopyPlugin({
+      patterns: [
+        {
+          from: path.resolve(__dirname, "src/dist"),
+          to: path.resolve(__dirname, "dist/dist"),
+        },
+      ],
+    }),
+  ],
+};`}
+				</code>
+			</pre>
+		</div>
+		<h4>Update package.json scripts</h4>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`- "start": "gulp && react-scripts start",
+- "build": "react-scripts build",
+- "test": "react-scripts test",
+- "eject": "react-scripts eject"
+
++ "start": "gulp && webpack s --config ./webpack.config.js --mode=development",
++ "build": "gulp && webpack --progress --mode=production",
++ "start:prod": "gulp && npm run build && http-server dist -p 9999 -o"`}
+				</code>
+			</pre>
+		</div>
+		<p>&nbsp;</p>
+		<h2>Install Babel</h2>
+		<hr />
+		<div className="highlight">
+			<pre>
+				<code style={{ overflowX: 'auto' }}>
+					{`npm install --save-dev @babel/core @babel/cli @babel/plugin-proposal-class-properties @babel/preset-env @babel/preset-typescript @babel/preset-react`}
 				</code>
 			</pre>
 		</div>
 
-		<p>Later in your app, use them as any other react component:</p>
-
+		<h4>Create a babel config</h4>
+		<hr />
+		<p>
+			Create in the root fonder a file (<code className="highlighter-rouge">.babelrc</code>). Add the following
+			configuration
+		</p>
 		<div className="highlight">
 			<pre>
-				<code className="language-haml hljs xml" style={{ overflowX: 'auto' }}>
-					{`<Checkbox checked>Testing</Checkbox>`}
+				<code style={{ overflowX: 'auto' }}>
+					{`{
+  "presets": ["@babel/preset-env", "@babel/preset-typescript", "@babel/react"],
+  "plugins": ["@babel/plugin-proposal-class-properties"]
+}
+`}
 				</code>
 			</pre>
 		</div>
 
 		<p>&nbsp;</p>
-
-		<h3>Extra 1:&nbsp;avoid typical cache errors</h3>
-
+		<h2>Considerations for having several web-component declarations</h2>
 		<hr />
-		<p>
-			Sometimes npm needs to remove the cache, or maybe you want&nbsp;to be sure you are doing a clean
-			installation.
-		</p>
-
-		<p>Here&nbsp;are 3 commands to clean the project:</p>
-
-		<p>
-			<strong>Clear npm cache:</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">npm cache clean --force</code>
-		</p>
-
-		<p>
-			<strong>Remove all node_modules folders (recursively):</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">find . -type d -name 'node_modules' -exec rm -rf {} \;</code>
-		</p>
-
-		<p>
-			<strong>Remove all package-lock.json files&nbsp;(recursively):</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">find . -type f -name 'package-lock.json' -exec rm -rf {} \;</code>
-		</p>
-
-		<p className="alert alert-warning">
-			These are Linux native commands. Under Windows OS it can be run with a Git Bash application.
-		</p>
-	</>
+		<p>TODO: Ask for help to @Florinel</p>
+	</div>
 );
 
 export default {

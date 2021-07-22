@@ -80,6 +80,22 @@ export const Disabled = (args: IPropTypes) => {
 export const InnerLabels = (onChange, checked, args: IPropTypes) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
+		<_Toggle
+			checked={isChecked}
+			onChange={(e: any) => setChecked(e.target.checked)}
+			innerLabels={['On', 'Off']}
+			overrides={{
+				Toggle: { props: { id: 'toggle-trigger' } },
+			}}
+		>
+			Toggle label
+		</_Toggle>
+	);
+};
+
+export const InnerLabelsActivated = (onChange, checked, args: IPropTypes) => {
+	const [isChecked, setChecked] = React.useState(true);
+	return (
 		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)} innerLabels={['On', 'Off']}>
 			Toggle label
 		</Toggle>

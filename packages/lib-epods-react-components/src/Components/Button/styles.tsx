@@ -503,3 +503,255 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 		},
 	};
 };
+
+export const buttonIconKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) =>
+	navigationStyle
+		? buttonIconThemeNavigation(props, isSelected)
+		: props.theme === 'primary'
+		? buttonIconThemePrimary(props, isSelected)
+		: props.theme === 'secondary'
+		? buttonIconThemeSecondary(props, isSelected)
+		: props.theme === 'tertiary'
+		? buttonIconThemeTertiary(props, isSelected)
+		: props.theme === 'tertiary-phantom'
+		? buttonIconThemePhantomTertiary(props, isSelected)
+		: props.theme === 'toggle'
+		? buttonIconThemeToggle(props, isSelected)
+		: props.theme === 'toggle-phantom'
+		? buttonIconThemePhantomToggle(props, isSelected)
+		: props.theme === 'minimal'
+		? buttonIconThemeMinimal(props, isSelected)
+		: props.theme === 'bluebrand'
+		? buttonIconThemeBluebrand(props, isSelected)
+		: props.theme === 'outline'
+		? buttonIconThemeOutline(props, isSelected)
+		: props.theme === 'tab'
+		? buttonIconThemeTab(props, isSelected)
+		: buttonIconThemePrimary(props, isSelected);
+
+const buttonIconThemePrimary = (props: any, isSelected: boolean) => {
+	return {
+		color: 'var(--epods--color-text-primary-contrast)',
+		fill: 'var(--epods--color-text-primary-contrast)',
+		':hover': {
+			color: 'var(--epods--color-text-primary-contrast)',
+			fill: 'var(--epods--color-text-primary-contrast)',
+			textDecoration: 'none !important',
+		},
+		':active': {
+			color: 'var(--epods--color-text-primary-contrast)',
+			fill: 'var(--epods--color-text-primary-contrast)',
+		},
+		':disabled': {
+			color: 'var(--epods--color-text-primary-contrast)',
+			fill: 'var(--epods--color-text-primary-contrast)',
+			cursor: 'default',
+		},
+		':visited': {
+			color: 'var(--epods--color-text-primary-contrast)',
+		},
+	};
+};
+
+const buttonIconThemeSecondary = (props: any, isSelected: boolean) => {
+	return {
+		color: props.isSelected || isSelected ? 'var(--epods--color-grey-800)' : 'var(--epods--color-grey-700)',
+		fill: props.isSelected || isSelected ? 'var(--epods--color-grey-800)' : 'var(--epods--color-grey-700)',
+		':hover': {
+			textDecoration: 'none !important',
+		},
+		':active': {
+			backgroundColor: 'var(--epods--color-grey-400)',
+			color: props.disabled ? 'var(--epods--color-grey-400)' : 'var(--epods--color-grey-800)',
+			fill: props.disabled ? 'var(--epods--color-grey-400)' : 'var(--epods--color-grey-800)',
+		},
+		':disabled': {
+			color: 'var(--epods--color-grey-400)',
+			fill: 'var(--epods--color-grey-400)',
+			cursor: 'default',
+		},
+		':visited': {
+			color: props.isSelected || isSelected ? 'var(--epods--color-grey-800)' : 'var(--epods--color-grey-700)',
+		},
+	};
+};
+
+const buttonIconThemeTertiary = (props: any, isSelected: boolean) => {
+	return {
+		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
+		fill: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
+
+		':hover': {
+			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
+			fill: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
+			textDecoration: 'none !important',
+		},
+		':active': {
+			color: 'var(--epods--color-bluegrey-700)',
+			fill: 'var(--epods--color-bluegrey-700)',
+		},
+		':disabled': {
+			cursor: 'default',
+			color: 'var(--epods--color-bluegrey-100)',
+			fill: 'var(--epods--color-bluegrey-100)',
+		},
+		':visited': {
+			color:
+				props.isSelected || isSelected
+					? 'var(--epods--color-bluegrey-700)'
+					: 'var(--epods--color-bluegrey-500)',
+		},
+	};
+};
+
+const buttonIconThemePhantomTertiary = (props: any, isSelected: boolean) => {
+	return {
+		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-500)',
+
+		':hover': {
+			color: props.disabled ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bluegrey-600)',
+		},
+		':active': {
+			color: 'var(--epods--color-bluegrey-700)',
+		},
+		':disabled': {
+			cursor: 'default',
+			color: 'var(--epods--color-bluegrey-100)',
+		},
+	};
+};
+
+const buttonIconThemeToggle = (props: any, isSelected: boolean) => {
+	return {
+		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-bluegrey-500)',
+		fill: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-bluegrey-500)',
+		':hover': {
+			color: props.disabled
+				? 'var(--epods--color-bluegrey-100)'
+				: props.isSelected
+				? 'var(--epods--color-primary)'
+				: 'var(--epods--color-bluegrey-700)',
+			fill: props.disabled
+				? 'var(--epods--color-bluegrey-100)'
+				: props.isSelected
+				? 'var(--epods--color-primary)'
+				: 'var(--epods--color-bluegrey-700)',
+		},
+		':active': {
+			color: 'var(--epods--color-primary)',
+			fill: 'var(--epods--color-primary)',
+		},
+		':disabled': {
+			cursor: 'default',
+			color: 'var(--epods--color-bluegrey-100)',
+			fill: 'var(--epods--color-bluegrey-100)',
+		},
+	};
+};
+
+const buttonIconThemePhantomToggle = (props: any, isSelected: boolean) => {
+	return {
+		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-bluegrey-500)',
+		':hover': {
+			color: props.disabled
+				? 'var(--epods--color-bluegrey-100)'
+				: props.isSelected
+				? 'var(--epods--color-primary)'
+				: 'var(--epods--color-bluegrey-700)',
+		},
+		':active': {
+			color: 'var(--epods--color-primary)',
+		},
+		':disabled': {
+			cursor: 'default',
+			color: 'var(--epods--color-bluegrey-100)',
+		},
+	};
+};
+
+const buttonIconThemeMinimal = (props: any, isSelected: boolean) => {
+	return {
+		color:
+			props.isSelected || isSelected
+				? 'var(--epods--color-progress-steps)'
+				: 'var(--epods--color-progress-steps)',
+		fill:
+			props.isSelected || isSelected
+				? 'var(--epods--color-progress-steps)'
+				: 'var(--epods--color-progress-steps)',
+		':hover': {
+			color: 'var(--epods--color-progress-steps)',
+			fill: 'var(--epods--color-progress-steps)',
+		},
+		':active': {
+			color: 'var(--epods--color-progress-steps)',
+			fill: 'var(--epods--color-progress-steps)',
+		},
+		':disabled': {
+			cursor: 'default',
+			color: 'var(--epods--color-btn-link-disabled)',
+			fill: 'var(--epods--color-btn-link-disabled)',
+		},
+	};
+};
+
+const buttonIconThemeBluebrand = (props: any, isSelected: boolean) => {
+	return {
+		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-dark)',
+		fill: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-dark)',
+		':hover': {
+			color: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours
+			fill: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours
+		},
+		':active': {
+			color: 'white',
+			fill: 'white',
+		},
+		':disabled': {
+			cursor: 'default',
+			color: 'var(--epods--color-btn-link-disabled)',
+			fill: 'var(--epods--color-btn-link-disabled)',
+		},
+	};
+};
+
+const buttonIconThemeOutline = (props: any, isSelected: boolean) => {
+	return {};
+};
+
+const buttonIconThemeTab = (props: any, isSelected: boolean) => {
+	return {
+		color: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--tab-color-default)',
+		fill: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--tab-color-default)',
+		':hover': {
+			color: 'var(--epods--tab-color-hover)',
+			fill: 'var(--epods--tab-color-hover)',
+		},
+		':active': {
+			color: 'var(--epods--tab-color-active)',
+			fill: 'var(--epods--tab-color-active)',
+		},
+		':disabled': {
+			cursor: 'default',
+			color: 'var(--epods--tab-color-disabled)',
+			fill: 'var(--epods--tab-color-disabled)',
+		},
+	};
+};
+
+const buttonIconThemeNavigation = (props: any, isSelected: boolean) => {
+	return {
+		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
+		fill: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
+		':hover': {},
+		':active': {
+			color: 'var(--epods--tab-color-active)',
+			fill: 'var(--epods--tab-color-active)',
+		},
+		':disabled': {
+			cursor: 'default',
+			color: 'var(--epods--tab-color-disabled)',
+			fill: 'var(--epods--tab-color-disabled)',
+		},
+	};
+};

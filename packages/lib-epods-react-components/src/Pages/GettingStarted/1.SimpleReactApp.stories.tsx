@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Story = () => (
-	<>
+	<div className="p-m w-lg-16-24 mx-auto">
 		<style>
 			{`
             .bd-example-border-utils [class^="border"] {
@@ -40,28 +40,8 @@ const Story = () => (
             }
             `}
 		</style>
-		<p>
-			The components of the EPO design system are both available as a React library and as a web components
-			library (the latter for use in non-React applications). The underlying implementation of the
-			components&nbsp;is the same, but the components are wrapped to provide the two APIs.
-		</p>
 
-		<p>
-			This tutorial teaches you how to use and interact with the React component library&nbsp;of the EPO design
-			system.
-		</p>
-
-		<p>
-			Components are distributed as ES modules and as UDM modules. To use them efficiently, you need to have a
-			project that&nbsp;handles them, like the one that is created with{' '}
-			<a href="https://github.com/facebook/create-react-app">Create React App</a>.
-		</p>
-
-		<p>If you already have an existing project that handles ES modules, feel free to skip directly to step #1.</p>
-
-		<p>&nbsp;</p>
-
-		<h3>0. Creating a new project</h3>
+		<h1>Creating a new project</h1>
 
 		<hr />
 		<p>You will need to have Node installed on your machine to handle dependencies.</p>
@@ -79,7 +59,7 @@ const Story = () => (
 		<div className="highlight">
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`npx create-react-app myApp
+					{`npx create-react-app myApp --template typescript
 cd myApp npm run start`}
 				</code>
 			</pre>
@@ -87,28 +67,7 @@ cd myApp npm run start`}
 
 		<p>&nbsp;</p>
 
-		<h3>1. Setup npm for internal EPO components</h3>
-
-		<hr />
-		<p>
-			Edit or create a&nbsp;<code>.npmrc</code> file or run <code> npm config edit </code> command, and add these
-			lines:
-		</p>
-
-		<div className="highlight">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`@epo:registry=https://npms.internal.epo.org/repository/npm-private
-proxy=http://thproxylb.internal.epo.org:8080/
-https-proxy=http://thproxylb.internal.epo.org:8080/
-loglevel=notice`}
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>2. Installing components library</h3>
+		<h2>Installing components library</h2>
 
 		<hr />
 		<h4>Install the library as a dependency</h4>
@@ -116,98 +75,247 @@ loglevel=notice`}
 		<div className="highlight">
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					npm install @epo/epods-react-components npm install @epo/css-framework-fonts
+					npm install @epo/epods-react-components
 				</code>
 			</pre>
 		</div>
 
 		<p>The components available in this library are:</p>
-
-		<table
-			border="0"
-			cellpadding="0"
-			cellspacing="0"
-			height="132"
-			width="705"
-			className="tablesaw tablesaw-stack"
-			data-tablesaw-mode="stack"
-			data-tablesaw-minimap=""
-		>
-			<tbody>
-				<tr>
-					<td>
-						<ul>
-							<li>Dropdown</li>
-							<li>RadioButton</li>
-							<li>Checkbox</li>
-							<li>Tabs</li>
-							<li>ContextMenu</li>
-							<li>Upload</li>
-							<li>Table</li>
-							<li>Item</li>
-							<li>ListBox</li>
-							<li>ComboBox</li>
-							<li>TextField</li>
-							<li>Panel</li>
-							<li>Icon</li>
-							<li>Card</li>
-							<li>ProgressBar</li>
-							<li>Slider</li>
-						</ul>
-					</td>
-					<td>
-						<ul>
-							<li>Feedback</li>
-							<li>Notification</li>
-							<li>Tag</li>
-							<li>Toggle</li>
-							<li>Tooltip</li>
-							<li>TableTree</li>
-							<li>Link</li>
-							<li>Button</li>
-							<li>ProgressSteps</li>
-							<li>NumberedSteps</li>
-							<li>Dialog</li>
-							<li>Drawer</li>
-							<li>Datepicker</li>
-							<li>Input</li>
-							<li>Breadcrumbs</li>
-						</ul>
-					</td>
-				</tr>
-			</tbody>
-		</table>
+		{/* 		<div style={{ height: '400px', overflowY: 'auto' }}>
+			<table className="table table-bordered table-striped w-100">
+				<thead>
+					<tr>
+						<th>Group</th>
+						<th>Asset</th>
+						<th>Type</th>
+						<th>Version</th>
+						<th>Based on</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Basics</td>
+						<td>Dropdown</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>RadioButton</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Checkbox</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Tabs</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>ContextMenu</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Upload</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Table</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Item</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>ListBox</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>ComboBox</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>TextField</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Panel</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Icon</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Card</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>ProgressBar</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Slider</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Feedback</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Notification</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Tag</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Toggle</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Tooltip</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>TableTree</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Link</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Button</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>ProgressSteps</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>NumberedSteps</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Dialog</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Drawer</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Datepicker</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Input</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+					<tr>
+						<td>Basics</td>
+						<td>Breadcrumbs</td>
+						<td>Component</td>
+						<td>2.1</td>
+						<td>Base UI</td>
+					</tr>
+				</tbody>
+			</table>
+		</div> */}
 		<p>&nbsp;</p>
 
-		<h3>3. Installing a CSS framework</h3>
-
-		<hr />
-		<div className="highlight">
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					npm install @epo/css-framework
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>4. Adding a CSS framework to your project</h3>
-
-		<hr />
-		<p>In the main index file of your React project you can add a built CSS file in this way:</p>
-
-		<div className="highlight">
-			<pre>
-				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import '@epo/css-framework/lib/index.min.css'`}
-				</code>
-			</pre>
-		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>5. Peer dependencies</h3>
+		<h2>Peer dependencies</h2>
 
 		<hr />
 		<h4>React</h4>
@@ -276,23 +384,35 @@ ReactDOM.render(
 
 		<p>&nbsp;</p>
 
-		<h3>6. Adding your first component</h3>
+		<h2>Adding the components styles to your project</h2>
 
 		<hr />
-		<p>
-			Once the components installation is finished, import the components in your application to make them
-			available to your browser.
-		</p>
+		<p>Once the components installation is finished, import the built CSS file the the components in this way.</p>
+
+		<div className="highlight">
+			<pre>
+				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
+					{`import '@epo/epods-react-components-alpha/lib/CSS/components.min.css';
+import '@epo/epods-react-components-alpha/lib/CSS/typography.min.css';`}
+				</code>
+			</pre>
+		</div>
+
+		<p>&nbsp;</p>
+
+		<h2>Adding your first component</h2>
+
+		<hr />
+		<p>Import the components in your application to make them available to your browser.</p>
 
 		<p>
-			If you want to use&nbsp;a <a href="/designsystemmaster/assets/forms/checkbox">Checkbox</a>&nbsp;component:
+			If you want to use&nbsp;a <a href="#">Checkbox</a>&nbsp;component:
 		</p>
 
 		<div className="highlight">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`import { Checkbox } from '@epo/epods-react-components/lib/Components/Checkbox';
-import from '@epo/css-framework-fonts/lib/index.min.css';`}
+					{`import { Checkbox } from '@epo/epods-react-components/lib/Components/Checkbox';`}
 				</code>
 			</pre>
 		</div>
@@ -302,51 +422,23 @@ import from '@epo/css-framework-fonts/lib/index.min.css';`}
 		<div className="highlight">
 			<pre>
 				<code className="language-haml hljs xml" style={{ overflowX: 'auto' }}>
-					{`<Checkbox checked>Testing</Checkbox>`}
+					{`import { Checkbox } from '@epo/epods-react-components-alpha/lib/Components/Checkbox';
+import  '@epo/epods-react-components-alpha/lib/CSS/components.min.css';
+import '@epo/epods-react-components-alpha/lib/CSS/typography.min.css';
+
+function App() {
+  return (
+    <div className="App">
+      <Checkbox checked>Testing</Checkbox>
+    </div>
+  );
+}
+
+export default App;`}
 				</code>
 			</pre>
 		</div>
-
-		<p>&nbsp;</p>
-
-		<h3>Extra 1:&nbsp;avoid typical cache errors</h3>
-
-		<hr />
-		<p>
-			Sometimes npm needs to remove the cache, or maybe you want&nbsp;to be sure you are doing a clean
-			installation.
-		</p>
-
-		<p>Here&nbsp;are 3 commands to clean the project:</p>
-
-		<p>
-			<strong>Clear npm cache:</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">npm cache clean --force</code>
-		</p>
-
-		<p>
-			<strong>Remove all node_modules folders (recursively):</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">find . -type d -name 'node_modules' -exec rm -rf {} \;</code>
-		</p>
-
-		<p>
-			<strong>Remove all package-lock.json files&nbsp;(recursively):</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">find . -type f -name 'package-lock.json' -exec rm -rf {} \;</code>
-		</p>
-
-		<p className="alert alert-warning">
-			These are Linux native commands. Under Windows OS it can be run with a Git Bash application.
-		</p>
-	</>
+	</div>
 );
 
 export default {

@@ -26,7 +26,7 @@ export default {
 
 export const Overview = () => {
 	return (
-		<main role="main" className="p-m">
+		<main role="main" className="p-m w-lg-16-24 mx-auto">
 			<style>
 				{`
             .bd-example {
@@ -90,7 +90,7 @@ export const Overview = () => {
 				<code className="highlighter-rouge">!important</code> declaraton, there is a limitation for setting
 				fixed-container for bigger viewports after setting a fluid-container from media-query.
 			</p>
-			<table style={{ width: '100%' }}>
+			<table className="table table-bordered table-striped w-100">
 				<thead>
 					<tr>
 						<th scope="col">Breakpoint</th>

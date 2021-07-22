@@ -36,6 +36,7 @@ export const ListWithIcons = () => {
 		<List
 			styleListContainer={{
 				width: '300px',
+				backgroundColor: 'var(--epods--color-bg)',
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
@@ -62,6 +63,7 @@ export const ListWithCheckboxes = () => {
 		<List
 			styleListContainer={{
 				width: '300px',
+				backgroundColor: 'var(--epods--color-bg)',
 			}}
 			onItemSelect={(data: any) => {
 				const { item } = data;
@@ -199,6 +201,7 @@ export const NestedLists = () => {
 			items={items}
 			styleListContainer={{
 				width: '300px',
+				backgroundColor: 'var(--epods--color-bg)',
 			}}
 			overrides={overridesSample}
 		/>
