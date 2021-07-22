@@ -1,4 +1,5 @@
 import React from 'react';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render } from '@testing-library/react';
 
 import { Paginator } from '..';
@@ -9,7 +10,7 @@ describe('Paginator component', () => {
 		const setCurrentPage = jest.fn();
 		const setCustomFirst = jest.fn();
 
-		const { container } = render(
+		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="Label"
 				first={0}
@@ -21,12 +22,15 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-		const paginatorElement = container.firstChild;
+
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
 
 		expect(container).toBeInTheDocument();
-		expect(paginatorElement).toBeInTheDocument();
-		// expect(paginatorElement).toHaveClass('p-paginator p-component');
-		expect(paginatorElement).toHaveClass('epo-paginator');
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
 	});
 
 	test('should display the Paginator with the LabelBorder template', () => {
@@ -34,7 +38,7 @@ describe('Paginator component', () => {
 		const setCurrentPage = jest.fn();
 		const setCustomFirst = jest.fn();
 
-		const { container } = render(
+		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="LabelBorder"
 				first={0}
@@ -46,166 +50,191 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-		const paginatorElement = container.firstChild;
+
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
 
 		expect(container).toBeInTheDocument();
-		expect(paginatorElement).toBeInTheDocument();
-		// expect(paginatorElement).toHaveClass('p-paginator p-component');
-		expect(paginatorElement).toHaveClass('epo-paginator');
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
 	});
 
-	// the tests commented from line 58 to 201 are generating the same error:
-	// "TypeError: Cannot read property 'inputBorderWidth' of undefined"
-	// test('should display the Paginator with the GoTo template', () => {
-	// 	const onCustomPageChange = jest.fn();
-	// 	const setCurrentPage = jest.fn();
-	// 	const setCustomFirst = jest.fn();
+	test('should display the Paginator with the GoTo template', () => {
+		const onCustomPageChange = jest.fn();
+		const setCurrentPage = jest.fn();
+		const setCustomFirst = jest.fn();
 
-	// 	const { container } = render(
-	// 		<Paginator
-	// 			paginatorTemplate="GoTo"
-	// 			first={0}
-	// 			page={0}
-	// 			rows={0}
-	// 			totalRecords={120}
-	// 			setCurrentPage={setCurrentPage}
-	// 			setCustomFirst={setCustomFirst}
-	// 			onPageChange={onCustomPageChange}
-	// 		/>,
-	// 	);
-	// 	const paginatorElement = container.firstChild;
+		const EPOPaginator = wrappedWithTheme(
+			<Paginator
+				paginatorTemplate="GoTo"
+				first={0}
+				page={0}
+				rows={0}
+				totalRecords={120}
+				setCurrentPage={setCurrentPage}
+				setCustomFirst={setCustomFirst}
+				onPageChange={onCustomPageChange}
+			/>,
+		);
 
-	// 	expect(container).toBeInTheDocument();
-	// 	expect(paginatorElement).toBeInTheDocument();
-	// 	expect(paginatorElement).toHaveClass('p-paginator p-component');
-	// });
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
 
-	// test('should display the Paginator with the GoToBorder template', () => {
-	// 	const onCustomPageChange = jest.fn();
-	// 	const setCurrentPage = jest.fn();
-	// 	const setCustomFirst = jest.fn();
+		expect(container).toBeInTheDocument();
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
+	});
 
-	// 	const { container } = render(
-	// 		<Paginator
-	// 			paginatorTemplate="GoToBorder"
-	// 			first={0}
-	// 			page={0}
-	// 			rows={0}
-	// 			totalRecords={120}
-	// 			setCurrentPage={setCurrentPage}
-	// 			setCustomFirst={setCustomFirst}
-	// 			onPageChange={onCustomPageChange}
-	// 		/>,
-	// 	);
-	// 	const paginatorElement = container.firstChild;
+	test('should display the Paginator with the GoToBorder template', () => {
+		const onCustomPageChange = jest.fn();
+		const setCurrentPage = jest.fn();
+		const setCustomFirst = jest.fn();
 
-	// 	expect(container).toBeInTheDocument();
-	// 	expect(paginatorElement).toBeInTheDocument();
-	// 	expect(paginatorElement).toHaveClass('p-paginator p-component');
-	// });
+		const EPOPaginator = wrappedWithTheme(
+			<Paginator
+				paginatorTemplate="GoToBorder"
+				first={0}
+				page={0}
+				rows={0}
+				totalRecords={120}
+				setCurrentPage={setCurrentPage}
+				setCustomFirst={setCustomFirst}
+				onPageChange={onCustomPageChange}
+			/>,
+		);
 
-	// test('should display the Paginator with the GoToLabel template', () => {
-	// 	const onCustomPageChange = jest.fn();
-	// 	const setCurrentPage = jest.fn();
-	// 	const setCustomFirst = jest.fn();
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
 
-	// 	const { container } = render(
-	// 		<Paginator
-	// 			paginatorTemplate="GoToLabel"
-	// 			first={0}
-	// 			page={0}
-	// 			rows={0}
-	// 			totalRecords={120}
-	// 			setCurrentPage={setCurrentPage}
-	// 			setCustomFirst={setCustomFirst}
-	// 			onPageChange={onCustomPageChange}
-	// 		/>,
-	// 	);
-	// 	const paginatorElement = container.firstChild;
+		expect(container).toBeInTheDocument();
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
+	});
 
-	// 	expect(container).toBeInTheDocument();
-	// 	expect(paginatorElement).toBeInTheDocument();
-	// 	expect(paginatorElement).toHaveClass('p-paginator p-component');
-	// });
+	test('should display the Paginator with the GoToLabel template', () => {
+		const onCustomPageChange = jest.fn();
+		const setCurrentPage = jest.fn();
+		const setCustomFirst = jest.fn();
 
-	// test('should display the Paginator with the GoToLabelBorder template', () => {
-	// 	const onCustomPageChange = jest.fn();
-	// 	const setCurrentPage = jest.fn();
-	// 	const setCustomFirst = jest.fn();
+		const EPOPaginator = wrappedWithTheme(
+			<Paginator
+				paginatorTemplate="GoToLabel"
+				first={0}
+				page={0}
+				rows={0}
+				totalRecords={120}
+				setCurrentPage={setCurrentPage}
+				setCustomFirst={setCustomFirst}
+				onPageChange={onCustomPageChange}
+			/>,
+		);
 
-	// 	const { container } = render(
-	// 		<Paginator
-	// 			paginatorTemplate="GoToLabelBorder"
-	// 			first={0}
-	// 			page={0}
-	// 			rows={0}
-	// 			totalRecords={120}
-	// 			setCurrentPage={setCurrentPage}
-	// 			setCustomFirst={setCustomFirst}
-	// 			onPageChange={onCustomPageChange}
-	// 		/>,
-	// 	);
-	// 	const paginatorElement = container.firstChild;
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
 
-	// 	expect(container).toBeInTheDocument();
-	// 	expect(paginatorElement).toBeInTheDocument();
-	// 	expect(paginatorElement).toHaveClass('p-paginator p-component');
-	// });
+		expect(container).toBeInTheDocument();
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
+	});
 
-	// test('should display the Paginator with the ButtonsItemsGoTo template', () => {
-	// 	const onCustomPageChange = jest.fn();
-	// 	const setCurrentPage = jest.fn();
-	// 	const setCustomFirst = jest.fn();
+	test('should display the Paginator with the GoToLabelBorder template', () => {
+		const onCustomPageChange = jest.fn();
+		const setCurrentPage = jest.fn();
+		const setCustomFirst = jest.fn();
 
-	// 	const { container } = render(
-	// 		<Paginator
-	// 			paginatorTemplate="ButtonsItemsGoTo"
-	// 			first={0}
-	// 			page={0}
-	// 			rows={0}
-	// 			totalRecords={120}
-	// 			setCurrentPage={setCurrentPage}
-	// 			setCustomFirst={setCustomFirst}
-	// 			onPageChange={onCustomPageChange}
-	// 		/>,
-	// 	);
-	// 	const paginatorElement = container.firstChild;
+		const EPOPaginator = wrappedWithTheme(
+			<Paginator
+				paginatorTemplate="GoToLabelBorder"
+				first={0}
+				page={0}
+				rows={0}
+				totalRecords={120}
+				setCurrentPage={setCurrentPage}
+				setCustomFirst={setCustomFirst}
+				onPageChange={onCustomPageChange}
+			/>,
+		);
 
-	// 	expect(container).toBeInTheDocument();
-	// 	expect(paginatorElement).toBeInTheDocument();
-	// 	expect(paginatorElement).toHaveClass('p-paginator p-component');
-	// });
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
 
-	// test('should display the Paginator with the ButtonsItemsGoToBorder template', () => {
-	// 	const onCustomPageChange = jest.fn();
-	// 	const setCurrentPage = jest.fn();
-	// 	const setCustomFirst = jest.fn();
+		expect(container).toBeInTheDocument();
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
+	});
 
-	// 	const { container } = render(
-	// 		<Paginator
-	// 			paginatorTemplate="ButtonsItemsGoToBorder"
-	// 			first={0}
-	// 			page={0}
-	// 			rows={0}
-	// 			totalRecords={120}
-	// 			setCurrentPage={setCurrentPage}
-	// 			setCustomFirst={setCustomFirst}
-	// 			onPageChange={onCustomPageChange}
-	// 		/>,
-	// 	);
-	// 	const paginatorElement = container.firstChild;
+	test('should display the Paginator with the ButtonsItemsGoTo template', () => {
+		const onCustomPageChange = jest.fn();
+		const setCurrentPage = jest.fn();
+		const setCustomFirst = jest.fn();
 
-	// 	expect(container).toBeInTheDocument();
-	// 	expect(paginatorElement).toBeInTheDocument();
-	// 	expect(paginatorElement).toHaveClass('p-paginator p-component');
-	// });
+		const EPOPaginator = wrappedWithTheme(
+			<Paginator
+				paginatorTemplate="ButtonsItemsGoTo"
+				first={0}
+				page={0}
+				rows={0}
+				totalRecords={120}
+				setCurrentPage={setCurrentPage}
+				setCustomFirst={setCustomFirst}
+				onPageChange={onCustomPageChange}
+			/>,
+		);
+
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
+
+		expect(container).toBeInTheDocument();
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
+	});
+
+	test('should display the Paginator with the ButtonsItemsGoToBorder template', () => {
+		const onCustomPageChange = jest.fn();
+		const setCurrentPage = jest.fn();
+		const setCustomFirst = jest.fn();
+
+		const EPOPaginator = wrappedWithTheme(
+			<Paginator
+				paginatorTemplate="ButtonsItemsGoToBorder"
+				first={0}
+				page={0}
+				rows={0}
+				totalRecords={120}
+				setCurrentPage={setCurrentPage}
+				setCustomFirst={setCustomFirst}
+				onPageChange={onCustomPageChange}
+			/>,
+		);
+
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
+
+		expect(container).toBeInTheDocument();
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
+	});
 
 	test('should display the Paginator with the ItemsLabel template', () => {
 		const onCustomPageChange = jest.fn();
 		const setCurrentPage = jest.fn();
 		const setCustomFirst = jest.fn();
 
-		const { container } = render(
+		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="ItemsLabel"
 				first={0}
@@ -217,12 +246,15 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-		const paginatorElement = container.firstChild;
+
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
 
 		expect(container).toBeInTheDocument();
-		expect(paginatorElement).toBeInTheDocument();
-		// expect(paginatorElement).toHaveClass('p-paginator p-component');
-		expect(paginatorElement).toHaveClass('epo-paginator');
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
 	});
 
 	test('should display the Paginator with the ItemsLabelBorder template', () => {
@@ -230,7 +262,7 @@ describe('Paginator component', () => {
 		const setCurrentPage = jest.fn();
 		const setCustomFirst = jest.fn();
 
-		const { container } = render(
+		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="ItemsLabelBorder"
 				first={0}
@@ -242,36 +274,14 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-		const paginatorElement = container.firstChild;
+
+		const { container } = render(<EPOPaginator />);
+		const paginatorParent = container.firstChild;
+		const paginator = paginatorParent?.firstChild;
 
 		expect(container).toBeInTheDocument();
-		expect(paginatorElement).toBeInTheDocument();
-		// expect(paginatorElement).toHaveClass('p-paginator p-component');
-		expect(paginatorElement).toHaveClass('epo-paginator');
+		expect(paginatorParent).toBeInTheDocument();
+		expect(paginatorParent).not.toHaveClass();
+		expect(paginator).toHaveClass('epo-paginator');
 	});
-
-	// test('should display the Paginator with the Toolbar template', () => {
-	// ERROR: this test is triggering an issue of out of memory heap
-	// 	const onCustomPageChange = jest.fn();
-	// 	const setCurrentPage = jest.fn();
-	// 	const setCustomFirst = jest.fn();
-
-	// 	const { container } = render(
-	// 		<Paginator
-	// 			paginatorTemplate="Toolbar"
-	// 			first={0}
-	// 			page={0}
-	// 			rows={0}
-	// 			totalRecords={120}
-	// 			setCurrentPage={setCurrentPage}
-	// 			setCustomFirst={setCustomFirst}
-	// 			onPageChange={onCustomPageChange}
-	// 		/>,
-	// 	);
-	// 	const paginatorElement = container.firstChild;
-
-	// 	expect(container).toBeInTheDocument();
-	// 	expect(paginatorElement).toBeInTheDocument();
-	// 	expect(paginatorElement).toHaveClass('p-paginator p-component');
-	// });
 });
