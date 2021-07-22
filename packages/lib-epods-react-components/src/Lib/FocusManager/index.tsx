@@ -32,8 +32,8 @@ interface FocusScopeProps {
 }
 function FocusScope(props: FocusScopeProps) {
 	let { children } = props;
-	let startRef = React.useRef<HTMLSpanElement>();
-	let endRef = React.useRef<HTMLSpanElement>();
+	let startRef = React.useRef<HTMLSpanElement>(null);
+	let endRef = React.useRef<HTMLSpanElement>(null);
 	let scopeRef = React.useRef<HTMLElement[]>([]);
 
 	React.useLayoutEffect(() => {
@@ -57,10 +57,8 @@ function FocusScope(props: FocusScopeProps) {
 
 	return (
 		<FocusContext.Provider value={focusManager}>
-			{/* @ts-ignore */}
 			<span hidden ref={startRef} />
 			{children}
-			{/* @ts-ignore */}
 			<span hidden ref={endRef} />
 		</FocusContext.Provider>
 	);
