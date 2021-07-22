@@ -35,8 +35,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	rowHeight?: string;
 }
 
-export const DocSkeleton: FC<IPropTypes> = props => {
-	return <Skeleton {...props} />;
+export const DocSkeleton: FC<IPropTypes> = ({ height = '100px', width = '100px', ...rest }: IPropTypes) => {
+	return <Skeleton {...rest} height={height} width={width} />;
 };
 
 export default React.memo(Skeleton);
