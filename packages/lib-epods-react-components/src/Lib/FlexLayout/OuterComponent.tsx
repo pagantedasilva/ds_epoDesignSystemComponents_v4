@@ -1,24 +1,29 @@
 import React from 'react';
 import { nanoid } from 'nanoid';
 import { Button } from '../../Components/Button';
-import { DocInput as Input } from '../../Components/Input/storybook/InputDoc';
 import { LayoutContainer } from './styles';
 import useFlexLayout from './utils/hooks/useFlexLayout';
+import { TabType } from './types';
 
 export const OuterComponent: React.FC = () => {
-	const [value, setValue] = React.useState('')
-	const { addTab, deleteTab, } = useFlexLayout();
+	const [tabsList, setTabsList] = React.useState<TabType[]>([]);
+	const { addTab, deleteTab, getTabs, addTabSet } = useFlexLayout();
+
+	const onGetTabsList = () => {
+		const tabsList = getTabs();
+		setTabsList(tabsList);
+	};
 
 	return (
 		<LayoutContainer>
-			<Input placeholder="Enter an id tab" aria-label="Real label" value={value} onChange={event => setValue(event.currentTarget.value)} className="mb-m" />
 			<Button
 				theme="primary"
 				iconBefore="create"
 				className="h-40 px-m mr-m border-0 rounded"
 				onClick={() => {
 					const id = nanoid();
-					addTab({ component: 'detailView', name: `${id}`, id, props: { name: `${id}` }});
+					addTab({ component: 'detailView', name: `${id}`, id, props: { name: `${id}` } });
+					onGetTabsList();
 				}}
 			>
 				Create tab
@@ -26,14 +31,33 @@ export const OuterComponent: React.FC = () => {
 			<Button
 				theme="primary"
 				iconBefore="create"
-				className="h-40 px-m border-0 rounded"
+				className="h-40 px-m mr-m border-0 rounded"
 				onClick={() => {
-					console.log('Clicked from outside');
-					deleteTab(value);
+					const id = nanoid();
+					addTabSet({ component: 'detailView', name: `${id}`, id, props: { name: `${id}` } });
+					// onGetTabsList();
 				}}
 			>
-				Delete tab
+				Create tabset
 			</Button>
+			<ul className="m-m">
+				{tabsList.map(item => (
+					<li className="m-m d-flex justify-content-between">
+						{item.id}
+						<Button
+							theme="primary"
+							iconBefore="create"
+							className="h-40 px-m border-0 rounded"
+							onClick={() => {
+								deleteTab(item.id);
+								onGetTabsList();
+							}}
+						>
+							Delete tab
+						</Button>
+					</li>
+				))}
+			</ul>
 		</LayoutContainer>
 	);
 };
