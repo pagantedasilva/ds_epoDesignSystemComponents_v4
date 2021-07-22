@@ -70,11 +70,21 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 });
 
 /** Icons */
-export const iconStyles = ({ iconBefore, iconAfter }: IDummyProps, theme: typeof Theme) => {
+export const iconStyles = ({ iconBefore, iconAfter, disabled }: IDummyProps, theme: typeof Theme) => {
 	return {
 		fontSize: theme.link.iconSize,
 		lineHeight: theme.link.linkTextHeight,
 		verticalAlign: 'top',
+		color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
+		':hover': {
+			color: disabled ? theme.link.linkDisabled : theme.colors.linkHover,
+		},
+		':active': {
+			color: disabled ? theme.link.linkDisabled : theme.colors.linkActive,
+		},
+		':visited': {
+			color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
+		},
 	};
 };
 

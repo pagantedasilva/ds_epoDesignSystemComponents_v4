@@ -34,14 +34,20 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{props.iconBefore && (
 				<MIcon
 					icon={props.iconBefore}
-					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
+					className={css({
+						...iconBeforeStyles(props, theme),
+						...iconStyles({ ...props, disabled: props.disabled }, theme),
+					})}
 				/>
 			)}
 			{props.children}
 			{props.iconAfter && (
 				<MIcon
 					icon={props.iconAfter}
-					className={css({ ...iconAfterStyles(props, theme), ...iconStyles(props, theme) })}
+					className={css({
+						...iconAfterStyles(props, theme),
+						...iconStyles({ ...props, disabled: props.disabled }, theme),
+					})}
 				/>
 			)}
 		</Component>

@@ -54,7 +54,21 @@
   */
 	--epods--input-boxes-bg: var(--epods--color-grey-300);
 	--epods--input-boxes-bg-hover: var(--epods--color-grey-200);
+	--epods--input-border: #5e7c8f;
 	--epods--color-input-bg: #263238;
+
+	/*
+	LIST ITEMS
+	*/
+	--epods--item-bg: transparent;
+	--epods--item-text: var(--epods--color-text-primary);
+	--epods--item-selected: rgba(69, 90, 100, 1);
+	--epods--item-selected-mark: rgba(179, 229, 252, 1);
+	--epods--item-selected-text: var(--epods--color-text-primary);
+	--epods--item-hover: rgba(55, 71, 79, 1);
+	--epods--item-text-hover: var(--epods--color-text-primary);
+	--epods--item-selected-icon: var(--epods--color-text-primary);
+	--epods--item-selected-icon-headers: var(--epods--color-text-primary);
 
 	/**
   LINKS
@@ -91,6 +105,7 @@
 	/* Border radius, color, width */
 	/* ------------------------- */
 	--epods--border-color: #5e7c8f;
+	--epods--border-color-separator: #567385;
 	--epods--border-color-dark: var(--epods--color-bluegrey-700);
 	--epods--border-color-light: var(--epods--color-bluegrey-100);
 	--epods--border-radius: 0.4rem;

@@ -16,7 +16,7 @@
 	--epods--color-secondary: var(--epods--color-grey-300);
 	--epods--color-text-secondary: var(--epods--color-grey-700);
 	--epods--color-light: #f2f2f2;
-	--epods--color-bg-light: #e9e9e9;
+	--epods--color-bg-light: var(--epods--color-bluegrey-50);
 	--epods--color-focus: var(--epods--color-cyan-a-400);
 	--epods--color-white: var(--epods--color-grey-0);
 	--epods--color-bg: var(--epods--color-grey-0);
@@ -29,7 +29,21 @@
 	*/
 	--epods--input-boxes-bg: var(--epods--color-bluegrey-200);
 	--epods--input-boxes-bg-hover: var(--epods--color-bluegrey-100);
+	--epods--input-border: #cbd0d6;
 	--epods--color-input-bg: var(--epods--color-grey-0);
+
+	/*
+	LIST ITEMS
+	*/
+	--epods--item-bg: transparent;
+	--epods--item-text: var(--epods--color-text-primary);
+	--epods--item-selected: var(--epods--color-blue-50);
+	--epods--item-selected-mark: var(--epods--color-blue-a-100);
+	--epods--item-selected-text: var(--epods--color-text-primary);
+	--epods--item-hover: var(--epods--color-bluegrey-50);
+	--epods--item-text-hover: var(--epods--color-text-primary);
+	--epods--item-selected-icon: var(--epods--color-text-primary);
+	--epods--item-selected-icon-headers: var(--epods--color-bluegrey-500);
 
 	/**
 	LINKS
@@ -72,7 +86,8 @@
 	/***/
 	/* Border radius, color, width */
 	/* ------------------------- */
-	--epods--border-color: var(--epods--color-bluegrey-100);
+	--epods--border-color: #cfd8dc;
+	--epods--border-color-separator: var(--epods--color-grey-300);
 	--epods--border-color-dark: var(--epods--color-bluegrey-700);
 	--epods--border-color-light: var(--epods--color-bluegrey-100);
 	--epods--border-radius: 0.4rem;

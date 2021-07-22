@@ -80,7 +80,14 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				/>
 			) : null}
 
-			<span className={css(STYLES.LABEL)} hidden={isCollapsible ? isCollapsed : false}>
+			<span
+				className={css({
+					...STYLES.LABEL,
+					color:
+						isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--color-text-primary)',
+				})}
+				hidden={isCollapsible ? isCollapsed : false}
+			>
 				{children}
 			</span>
 		</Component>
