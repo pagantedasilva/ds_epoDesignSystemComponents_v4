@@ -156,8 +156,8 @@ const CurrentPageReportWithSimpleInput = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={(e: any) => onPageInputKeyDown(e, props)}
-				onChange={(e: any) => onPageInputChange(e, props)}
+				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 		</span>
 	);
@@ -171,8 +171,8 @@ const CurrentPageReportWithInputAndLabel = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={(e: any) => onPageInputKeyDown(e, props)}
-				onChange={(e: any) => onPageInputChange(e, props)}
+				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 			<span
 				style={{
@@ -206,8 +206,8 @@ const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={(e: any) => onPageInputKeyDown(e, props)}
-				onChange={(e: any) => onPageInputChange(e, props)}
+				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 		</div>
 	);

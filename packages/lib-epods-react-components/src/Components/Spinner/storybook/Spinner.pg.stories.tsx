@@ -11,8 +11,12 @@ export default {
 		presetSize: { table: { category: 'Theming and size' } },
 		size: { table: { category: 'Theming and size' } },
 		theme: { table: { category: 'Theming and size' } },
-		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
+		id: { table: { disable: true, category: 'Root item properties' } },
+		'root-ref': { table: { disable: true, category: 'Root item properties' } },
+		'root-role': { table: { disable: true, category: 'Root item properties' } },
+		'root-tabindex': { table: { disable: true, category: 'Root item properties' } },
+		'root-props': { table: { disable: true, category: 'Root item properties' } },
 	},
 	parameters: {
 		docs: {

@@ -7,7 +7,6 @@ export const CustomTreeview = {
 	treeviewItemPaddingV: 'var(--epods--treeview-item-padding-v)',
 	treeviewItemPaddingH: 'var(--epods--treeview-item-padding-h)',
 	treeviewChevronSize: 'var(--epods--treeview-chevron-size)',
-	treeviewChildrenUlMargin: 'var(--epods--treeview-children-ul-margin)',
 
 	treeviewBorderColor: 'var(--epods--treeview-border-color)',
 	treeviewBorderColorSelected: 'var(--epods--treeview-border-color-selected)',
