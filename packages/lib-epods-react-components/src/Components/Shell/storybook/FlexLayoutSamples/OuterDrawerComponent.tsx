@@ -5,8 +5,6 @@ import { LayoutContainer } from '../../../../Lib/FlexLayout/styles';
 import useFlexLayout from '../../../../Lib/FlexLayout/utils/hooks/useFlexLayout';
 import { TabType } from '../../../../Lib/FlexLayout/types';
 import { Dropdown } from '../../../Dropdown';
-import { FormControl } from '../../../Form-control';
-import { Value } from '../../../Dropdown/types';
 import { useStyletron } from '../../../../Themes';
 
 export const OuterDrawerComponent: React.FC = () => {
