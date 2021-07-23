@@ -1,9 +1,9 @@
 import React from 'react';
-import FlexLayout, { TabNode } from 'flexlayout-react';
+import { Layout, TabNode } from 'flexlayout-react';
 import { Button } from '../../Components/Button';
 import { Wrapper, FlexLayoutContainer, FlexLayoutWrapper, LayoutWrapper } from './styles';
 import { State, Action } from './types';
-import { initialLayoutState } from './initialLayoutState';
+import { setInitialState } from './initialLayoutState';
 import { FlexLayoutContext } from './utils/context/FlexLayoutContext';
 import { useFlexLayoutState } from './utils/hooks/useFlexLayoutState';
 
@@ -23,7 +23,7 @@ export function reducer(state: State, action: Action): State {
 					[instanceId]: props,
 				},
 			};
-		};
+		}
 		// eslint-disable-next-line no-lone-blocks
 		case 'DELETE_COMPONENT_INSTANCE': {
 			console.log('state', state);
@@ -34,7 +34,7 @@ export function reducer(state: State, action: Action): State {
 					...state.instanceProps,
 				},
 			};
-		};
+		}
 		default: {
 			throw new Error(`Unhandled action type: ${JSON.stringify(action, null, 2)}`);
 		}
@@ -42,16 +42,15 @@ export function reducer(state: State, action: Action): State {
 }
 
 export const FlexLayoutProvider: React.FC<{
-	componentMap: Record<string, any>;
+	componentMap: Record<string, unknown>;
 }> = ({ componentMap, children }) => {
 	// @ts-ignore
-	const [state, dispatch] = React.useReducer(reducer, initialLayoutState);
+	const [state, dispatch] = React.useReducer(reducer, setInitialState(componentMap));
+	console.log('components', componentMap);
 
 	return (
 		// @ts-ignore
-		<FlexLayoutContext.Provider value={{ state, dispatch }}>
-			{children}
-		</FlexLayoutContext.Provider>
+		<FlexLayoutContext.Provider value={{ state, dispatch }}>{children}</FlexLayoutContext.Provider>
 	);
 };
 
@@ -88,7 +87,7 @@ export const FlexLayoutRenderer: React.FC = () => {
 			<FlexLayoutContainer>
 				<FlexLayoutWrapper>
 					<LayoutWrapper>
-						<FlexLayout.Layout
+						<Layout
 							model={state.model}
 							factory={factory}
 							icons={{
@@ -104,7 +103,7 @@ export const FlexLayoutRenderer: React.FC = () => {
 									</Button>
 								),
 							}}
-						></FlexLayout.Layout>
+						></Layout>
 					</LayoutWrapper>
 				</FlexLayoutWrapper>
 			</FlexLayoutContainer>

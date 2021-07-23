@@ -9,6 +9,7 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  */
 interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
+	componentMap: Record<string, unknown>;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

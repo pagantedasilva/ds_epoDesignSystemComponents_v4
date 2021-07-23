@@ -7,6 +7,8 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 
 	return {
 		addTab: config => {
+			console.log(state.componentMap, 'state componentMap', config);
+
 			const Component = state.componentMap[config.component];
 			if (!Component) {
 				throw new Error('Component not in the store');
@@ -50,7 +52,7 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 
 			dispatch({ type: 'ADD_COMPONENT_INSTANCE', payload: { instanceId: config.id, props: config.props } });
 
-			console.log('pana adaugare', state.model);
+			console.log('before adding', state.model);
 
 			state.model.doAction(Actions.setActiveTabset('masterTabset'));
 			const tabsetNode = state.model.getActiveTabset();
@@ -58,24 +60,31 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 			console.log('rowNode --->', state.model.getNodeById('rowMaster').getId());
 
 			// if (tabsetNode) {
-			state.model.doAction(
-				Actions.addNode(
-					{
-						type: 'tabset',
-						weight: 50,
-						selected: 0,
-						name: config.name,
-						component: config.component,
-						id: config.id,
-					},
-					tabsetNode.getId(),
-					DockLocation.CENTER,
-					-1,
-				),
-			);
-			// }
+			// state.model.doAction(Actions.setActiveTabset(tabsetNode.getParent().getId()));
+			console.log('hereee');
 
-			console.log('dupa adaugare', state.model);
+			// const result = state.model.doAction(
+			// 	Actions.addNode(
+			// 		{
+			// 			type: 'tabset',
+			// 			selected: 0,
+			// 			children: [
+			// 				{
+			// 					type: 'tab',
+			// 					name: 'FI',
+			// 					component: config.component,
+			// 				},
+			// 			],
+			// 		},
+			// 		tabsetNode.getId(),
+			// 		DockLocation.CENTER,
+			// 		-1,
+			// 	),
+			// );
+
+			// console.log('after adding', JSON.stringify(result.getModel().toJson(), null, 2));
+			console.log('after adding', state.model);
+			// }
 		},
 	};
 }
