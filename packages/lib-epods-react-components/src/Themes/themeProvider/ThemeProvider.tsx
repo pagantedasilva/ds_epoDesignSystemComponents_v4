@@ -98,9 +98,9 @@ const overrides = {
 		sliderBorderDisabled: '#AFAFAF',
 
 		// Menu
-		menuFill: ThemeColors.white,
-		menuFillHover: '#F6F6F6',
-		menuFontDefault: '#545454',
+		menuFill: 'var(--epods--dropdown-panels-color-bg)',
+		menuFillHover: 'var(--epods--item-hover)',
+		menuFontDefault: 'var(--epods--color-text-primary)',
 		menuFontDisabled: '#CBCBCB',
 		menuFontHighlighted: ThemeColors.black,
 		menuFontSelected: ThemeColors.black,

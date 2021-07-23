@@ -6,7 +6,7 @@ export const headerRootStyles = (props: any) => {
 		justifyContent: 'space-between',
 		borderBottomWidth: '0.1rem',
 		borderBottomStyle: 'solid',
-		borderBottomColor: 'var(--epods--color-bluegrey-100)',
+		borderBottomColor: 'var(--epods--border-color)',
 		height: 'var(--epods--header-container-height)',
 		alignItems: 'center',
 		position: 'relative',

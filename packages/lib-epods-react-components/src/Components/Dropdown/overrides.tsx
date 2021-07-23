@@ -183,7 +183,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				overrides: {
 					Body: {
 						style: () => {
-							return { ...popOverBodyStyle() };
+							return { ...popOverBodyStyle(), backgroundColor: 'var(--epods--dropdown-panels-color-bg)' };
 						},
 						props: {
 							...props.PopoverBodyProps,
@@ -204,7 +204,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				return {
 					...marginSize('0', '0', '0', '0'),
 					...paddingSize('0', '0', '0', '0'),
-					backgroundColor: 'transparent',
+					backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 				};
 			},
 		},
@@ -225,6 +225,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			style: () => {
 				return {
 					boxShadow: 'none',
+					backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 					...props.DropdownContainerStyle,
 				};
 			},

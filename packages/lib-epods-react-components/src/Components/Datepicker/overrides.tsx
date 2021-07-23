@@ -28,15 +28,25 @@ const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	const [css, theme]: any = useStyletron();
 	return (
 		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
-			<Button theme="minimal" size="compact" {...rest}>
-				{icon == 'chevron_right' && (
+			<Button theme="minimal" size="compact" style={{ backgroundColor: 'transparent' }} {...rest}>
+				{icon === 'chevron_right' && (
 					<ChevronRightIcon
-						style={{ fill: '#404955', fontSize: '1.8rem', width: '2.0rem', height: '2.0rem' }}
+						style={{
+							fill: 'var(--epods--color-text-primary)',
+							fontSize: '1.8rem',
+							width: '2.0rem',
+							height: '2.0rem',
+						}}
 					/>
 				)}
-				{icon == 'chevron_left' && (
+				{icon === 'chevron_left' && (
 					<ChevronLeftIcon
-						style={{ fill: '#404955', fontSize: '1.8rem', width: '2.0rem', height: '2.0rem' }}
+						style={{
+							fill: 'var(--epods--color-text-primary)',
+							fontSize: '1.8rem',
+							width: '2.0rem',
+							height: '2.0rem',
+						}}
 					/>
 				)}
 			</Button>
@@ -49,7 +59,7 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 	return (
 		<KeyboardArrowDownIcon
 			style={{
-				fill: '#404955',
+				fill: 'var(--epods--color-text-primary)',
 				fontSize: '1.8rem',
 				marginLeft: 'var(--epods--space-inset-xs)',
 				width: '2.0rem',
@@ -153,6 +163,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					List: {
 						style: () => ({
 							...borderRadius('var(--epods--border-radius)'),
+							backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 						}),
 					},
 					Option: {
