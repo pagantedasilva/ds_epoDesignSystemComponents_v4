@@ -4,15 +4,15 @@ import { ThemeColors } from '../theme-colors';
 export const Input = {
 	inputBorder: 'var(--epods--border-color)',
 	inputFill: 'var(--epods--color-input-bg)',
-	inputFillError: 'var(--epods--color-deeporange-50)',
+	inputFillError: 'var(--epods--color-signal-warning)',
 	inputFillDisabled: 'var(--epods--color-input-bg)',
 	inputFillActive: 'var(--epods--color-input-bg)',
-	inputFillPositive: 'var(--epods--color-lightgreen-50)',
-	inputFillWarning: 'var(--epods--color-amber-50)',
+	inputFillPositive: 'var(--epods--color-signal-success)',
+	inputFillWarning: 'var(--epods--color-signal-warning)',
 	inputTextDisabled: 'var(--epods--color-text-mutted)',
-	inputBorderError: 'var(--epods--color-deeporange-700)',
-	inputBorderPositive: 'var(--epods--color-lightgreen-700)',
-	inputBorderWarning: 'var(--epods--color-amber-700)',
+	inputBorderError: 'var(--epods--color-signal-error-stroke)',
+	inputBorderPositive: 'var(--epods--color-signal-success-stroke)',
+	inputBorderWarning: 'var(--epods--color-signal-warning-stroke)',
 	inputEnhancerFill: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerFillDisabled: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerTextDisabled: '#AFAFAF', // TODO: dont know what it is
@@ -24,7 +24,7 @@ export const CustomInput = {
 	inputHeight: 'var(--epods--height-input)',
 	inputColorHeight: 'var(--epods--height-color-input)',
 	inputBorderWidth: 'var(--epods--border-width-input)',
-	inputHoverBorder: 'var(--epods--color-grey-700)',
+	inputHoverBorder: 'var(--epods--border-color-dark)',
 	inputFocusWidth: 'var(--epods--focus-width-input)',
 	inputPaddingLeftIconBefore: 'var(--epods--padding-left-iconBefore-input)',
 	inputPaddingRightIconBefore: 'var(--epods--padding-right-iconBefore-input)',

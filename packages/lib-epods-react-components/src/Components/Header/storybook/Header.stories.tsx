@@ -266,12 +266,12 @@ export const SampleHeaderWithoutFlexLayout = () => {
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
-				backgroundColor="white"
+				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
 			/>
 			<div
 				className={css({
-					background: '#fffff',
+					background: 'var(--epods--color-bg)',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100vh',
 					overflow: 'hidden',
@@ -280,7 +280,7 @@ export const SampleHeaderWithoutFlexLayout = () => {
 			>
 				{displaySidebar && (
 					<Sidebar>
-						<SidebarGroup aria-label="Actions">
+						<SidebarGroup aria-label="Actions" className="border-top-0">
 							<SidebarItem icon="account_balance" href="#">
 								Menu Item
 							</SidebarItem>

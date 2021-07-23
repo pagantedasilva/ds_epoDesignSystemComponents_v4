@@ -8,8 +8,8 @@
 }
 
 .tree-node__branch[data-selected='true'] {
-	background-color: #e3f2fd;
-	border-right-color: #82b1ff;
+	background-color: var(--epods--item-selected);
+	border-right-color: var(--epods--item-selected-mark);
 }
 
 //TODO: refactor the styles with css-in-jss using ThemeProvider vars

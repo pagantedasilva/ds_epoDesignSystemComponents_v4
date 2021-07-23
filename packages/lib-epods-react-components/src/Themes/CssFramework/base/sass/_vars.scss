@@ -1,4 +1,5 @@
-:root {
+:root,
+.light {
 	/* - */
 	/* Corporate colors */
 	/* ------------------------- */
@@ -15,8 +16,8 @@
 	--epods--color-text-primary-contrast: var(--epods--color-grey-0);
 	--epods--color-secondary: var(--epods--color-grey-300);
 	--epods--color-text-secondary: var(--epods--color-grey-700);
-	--epods--color-light: #f2f2f2;
-	--epods--color-bg-light: var(--epods--color-bluegrey-50);
+	--epods--color-light: #757575;
+	--epods--color-bg-light: #fafafa;
 	--epods--color-focus: var(--epods--color-cyan-a-400);
 	--epods--color-white: var(--epods--color-grey-0);
 	--epods--color-bg: var(--epods--color-grey-0);
@@ -25,12 +26,32 @@
 	--epods--color-text-mutted: var(--epods--color-grey-500); //Placeholders, Disabled..
 
 	/*
+	DROPDOWN PANELS
+	*/
+	--epods--dropdown-panels-color-bg: var(--epods--color-grey-0);
+	--epods--dropdown-panels-color-bg-2: var(--epods--color-bluegrey-50);
+
+	/*
+	PANELS
+	*/
+	--epods--panels-color-bg: var(--epods--color-grey-0);
+
+	/*
 	INPUTS
 	*/
 	--epods--input-boxes-bg: var(--epods--color-bluegrey-200);
 	--epods--input-boxes-bg-hover: var(--epods--color-bluegrey-100);
 	--epods--input-border: #cbd0d6;
+
 	--epods--color-input-bg: var(--epods--color-grey-0);
+
+	--epods--color-input-disabled: #f1f8e9;
+	--epods--color-input-disabled-stroke: #689f38;
+	--epods--color-input-disabled-text: #33691e;
+
+	--epods--color-input-readonly: #f1f8e9;
+	--epods--color-input-readonly-stroke: #689f38;
+	--epods--color-input-readonly-text: #33691e;
 
 	/*
 	LIST ITEMS
@@ -63,32 +84,32 @@
 	/* ------------------------- */
 	--epods--color-signal-text: var(--epods--color-grey-950);
 
-	--epods--color-signal-success: var(--epods--color-green-50);
-	--epods--color-signal-success-stroke: var(--epods--color-green-700);
-	--epods--color-signal-success-text: var(--epods--color-green-900);
-	--epods--color-signal-success-icon: var(--epods--color-green-900);
+	--epods--color-signal-success: #f1f8e9;
+	--epods--color-signal-success-stroke: #689f38;
+	--epods--color-signal-success-text: #33691e;
+	--epods--color-signal-success-icon: #33691e;
 
-	--epods--color-signal-warning: var(--epods--color-amber-50);
-	--epods--color-signal-warning-stroke: var(--epods--color-amber-700);
-	--epods--color-signal-warning-text: var(--epods--color-amber-900);
-	--epods--color-signal-warning-icon: var(--epods--color-amber-900);
+	--epods--color-signal-warning: #fff8e1;
+	--epods--color-signal-warning-stroke: #ffa000;
+	--epods--color-signal-warning-text: #ff6f00;
+	--epods--color-signal-warning-icon: #ff6f00;
 
-	--epods--color-signal-error: var(--epods--color-deeporange-50);
-	--epods--color-signal-error-stroke: var(--epods--color-deeporange-700);
-	--epods--color-signal-error-text: var(--epods--color-deeporange-900);
-	--epods--color-signal-error-icon: var(--epods--color-deeporange-900);
+	--epods--color-signal-error: #fbe9e7;
+	--epods--color-signal-error-stroke: #e64a19;
+	--epods--color-signal-error-text: #bf360c;
+	--epods--color-signal-error-icon: #bf360c;
 
-	--epods--color-signal-info: var(--epods--color-blue-50);
-	--epods--color-signal-info-stroke: var(--epods--color-blue-700);
-	--epods--color-signal-info-text: var(--epods--color-blue-900);
-	--epods--color-signal-info-icon: var(--epods--color-blue-900);
+	--epods--color-signal-info: #e3f2fd;
+	--epods--color-signal-info-stroke: #1976d2;
+	--epods--color-signal-info-text: #0d47a1;
+	--epods--color-signal-info-icon: #0d47a1;
 
 	/***/
 	/* Border radius, color, width */
 	/* ------------------------- */
 	--epods--border-color: #cfd8dc;
 	--epods--border-color-separator: var(--epods--color-grey-300);
-	--epods--border-color-dark: var(--epods--color-bluegrey-700);
+	--epods--border-color-dark: #37474f;
 	--epods--border-color-light: var(--epods--color-bluegrey-100);
 	--epods--border-radius: 0.4rem;
 	--epods--border-radius-sm: 0.2rem;

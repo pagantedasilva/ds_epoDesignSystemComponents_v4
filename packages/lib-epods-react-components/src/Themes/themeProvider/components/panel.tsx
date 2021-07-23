@@ -1,7 +1,7 @@
 export const Panel = {};
 
 export const CustomPanel = {
-	panelBorderColor: 'var(--epods--panel-border-color)',
+	panelBorderColor: 'var(--epods--border-color)',
 	panelPadding: 'var(--epods--panel-padding)',
 	panelHeaderIconMarginRight: 'var(--epods--panel-header-padding-margin-icon)',
 	panelHeaderHeight: 'var(--epods--panel-header-height)',
@@ -9,7 +9,7 @@ export const CustomPanel = {
 	panelHeaderTextHeight: 'var(--epods--panel-header_text-height)',
 	panelContentTextSize: 'var(--epods--panel-content_text-size)',
 	panelContentTextHeight: 'var(--epods--panel-content_text-height)',
-	panelTextColor: 'var(--epods--panel_text-color)',
+	panelTextColor: 'var(--epods--color-text-primary)',
 	panelHeaderTextWeight: 'var(--epods--panel-header_text-weight)',
 	panelContentTextWeight: 'var(--epods--panel-content_text-weight)',
 };

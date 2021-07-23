@@ -23,13 +23,13 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 		),
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		cursor: 'pointer',
-		color: '#333',
-		backgroundColor: isSelected ? '#E3F2FD' : 'white',
+		color: isSelected ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)',
+		backgroundColor: isSelected ? 'var(--epods--item-selected)' : 'var(--epods--item-bg)',
 		borderRightStyle: $theme.treeview.treeviewBorderStyle,
 		borderRightWidth: $theme.treeview.treeviewBorderWidth,
-		borderRightColor: isSelected ? '#82B1FF' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
+		borderRightColor: isSelected ? 'var(--epods--item-selected-mark)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
 		':hover': {
-			backgroundColor: '#ECEFF1',
+			backgroundColor: 'var(--epods--item-hover)',
 		},
 	};
 });

@@ -18,7 +18,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				<MIcon
 					icon={item.icon}
 					size="var(--epods--icon-size-small)"
-					color="var(--epods--color-grey-900)"
+					color="var(--epods--color-text-primary)"
 					title={item.icon}
 					className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
 				/>

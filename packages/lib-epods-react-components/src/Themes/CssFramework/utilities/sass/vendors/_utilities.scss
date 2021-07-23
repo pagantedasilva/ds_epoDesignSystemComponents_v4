@@ -1435,7 +1435,9 @@
 .bg-brand-dark {
 	background-color: var(--epods--color-brand-dark) !important;
 }
-
+.bg {
+	background-color: var(--epods--color-bg) !important;
+}
 .bg-white {
 	background-color: #fff !important;
 }
@@ -1523,8 +1525,6 @@
 .invisible {
 	visibility: hidden !important;
 }
-
-
 
 .line-clamp-2 {
 	overflow: hidden;

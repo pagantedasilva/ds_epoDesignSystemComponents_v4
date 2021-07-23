@@ -27,7 +27,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<MIcon
 						icon={props.iconAfter}
 						size="1.8rem"
-						color={props.disabled ? 'var(--epods--color-text-mutted)' : 'rgb(11, 12, 12)'}
+						color={props.disabled ? 'var(--epods--color-text-mutted)' : 'var(--epods--color-text-primary)'}
 						aria-hidden="true"
 						focusable="false"
 					/>
@@ -38,7 +38,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					<MIcon
 						icon={props.iconBefore}
 						size="1.8rem"
-						color={props.disabled ? 'var(--epods--color-text-mutted)' : 'rgb(11, 12, 12)'}
+						color={props.disabled ? 'var(--epods--color-text-mutted)' : 'var(--epods--color-text-primary)'}
 					/>
 				)
 			}

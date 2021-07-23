@@ -1,5 +1,5 @@
 .react-contextmenu {
-	background-color: var(--epods--color-bg);
+	background-color: var(--epods--dropdown-panels-color-bg);
 	background-clip: padding-box;
 	border: none;
 	border-radius: var(--epods--border-radius);
@@ -37,7 +37,7 @@
 	background: 0 0;
 	border: 0.1rem solid transparent;
 	border-radius: var(--epods--border-radius);
-	color: var(--epods--color-text-primary);
+	color: var(--epods--item-text);
 	cursor: pointer;
 	display: flex;
 	flex-direction: column;
@@ -81,7 +81,8 @@
 .react-contextmenu-item.react-contextmenu-item--selected {
 	line-height: 1.5;
 	text-decoration: none;
-	border-color: var(--epods--color-text-primary);
+	border-color: var(--epods--item-selected-text);
+	color: var(--epods--item-selected-text);
 
 	&:focus {
 		box-shadow: 0 0 0 0.2rem var(--epods--color-cyan-a-400);
@@ -95,7 +96,7 @@
 .react-contextmenu-item.react-contextmenu-item--disabled:hover {
 	background-color: transparent;
 	border-color: transparent;
-	color: var(--epods--color-grey-600);
+	color: var(--epods--color-text-mutted);
 	cursor: default;
 
 	&:focus {
@@ -115,7 +116,7 @@
 }
 
 .react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item--active {
-	background-color: var(--epods--color-bluegrey-50);
+	background-color: var(--epods--item-hover);
 	border-color: transparent;
 }
 

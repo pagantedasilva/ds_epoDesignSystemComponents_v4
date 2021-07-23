@@ -213,7 +213,7 @@ export const popOverBodyStyle = () => {
 		zIndex: 100,
 		boxShadow: '0rem 0rem 1rem rgba(0, 0, 0, 0.25)',
 		...borderRadius('var(--epods--dropdrown-border-radius)'),
-		backgroundColor: 'white',
+		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 		overflow: 'hidden',
 		...paddingSize(
 			'var(--epods--dropdown-popover-padding-v)',
@@ -234,25 +234,24 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			'var(--epods--dropdown-popover-option-padding-h)',
 		),
 		fontWeight: '400',
-		color: 'var(--epods--dropdrown-text-color)',
+		color: 'var(--epods--item-text)',
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
 		...borderColor($isHighlighted ? 'var(--epods--color-focus)' : 'transparent'),
-		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--color-blue-50)' : 'transparent',
+		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--item-selected)' : 'transparent',
 		':hover': {
-			...borderColor('var(--epods--dropdown-popover-option-border-color-hover)'),
+			...borderColor('var(--epods--item-text)'),
 		},
-		...borderRadius('var(--epods--dropdrown-border-radius)'),
+		...borderRadius('var(--epods--border-radius)'),
 	};
 };
 
 /**
  * TAGS OVERRIDES
  */
- const CloseIcon = ({ color, ...args }: any) => {
+const CloseIcon = ({ color, ...args }: any) => {
 	const [css, theme]: any = useStyletron();
 	return (
-
 		<ClearIcon
 			{...args}
 			onKeyPress={args.onClick}
@@ -261,10 +260,11 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			style={{
 				color: color,
 				fill: color,
-				fontSize:"1.6rem",
+				fontSize: '1.6rem',
 				cursor: 'pointer',
-				':focus': focusRing,width: "2.0rem",
-				height: "2.0rem",
+				':focus': focusRing,
+				width: '2.0rem',
+				height: '2.0rem',
 			}}
 		/>
 	);
@@ -369,7 +369,7 @@ export const tagOverrideDropdown = (props: any) => {
 						fontFamily: 'var(--epods--font-secondary)',
 						fontSize: 'var(--epods--dropdrown-text-size)',
 						lineHeight: '2.5rem',
-						paddingLeft: '0.8rem'
+						paddingLeft: '0.8rem',
 					},
 				},
 				ActionIcon: {

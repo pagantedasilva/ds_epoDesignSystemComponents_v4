@@ -19,6 +19,8 @@ if (process.env.NODE_ENV === 'development') {
 
 const engine = new Styletron({ prefix: 'epo-gsb-' });
 
+console.log('primitives::theme', Theme);
+
 export const parameters = {
 	exportedParameter: 'exportedParameter',
 	a11y: {
@@ -68,13 +70,13 @@ export const parameters = {
 		default: 'corporate',
 		list: [
 			{ name: 'corporate', class: '', color: '#00aced' },
-			{ name: 'dark', class: 'dark', color: '#333333' },
+			{ name: 'dark', class: 'dark', color: '#2f3a40' },
 		],
 	},
 
 	darkMode: {
 		// Override the corporate dark theme
-		dark: { ...themes.dark, appBg: '#333' },
+		dark: { ...themes.dark, appBg: '#2f3a40' },
 		// Override the corporate light theme
 		light: { ...themes.light, appBg: 'white' },
 		current: 'light',

@@ -9,7 +9,7 @@ export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div
 export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	return {
 		//TODO: Change hex/rgba colors for color palette variables
-		color: '#404955',
+		color: 'var(--epods--color-text-primary)',
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-secondary)',
 		width: $theme.calendar.dayWidth,
@@ -89,16 +89,17 @@ export const DatepickerMothSelectorOption = {
 	...borderRadius('var(--epods--border-radius)'),
 	marginLeft: '0.4rem',
 	marginRight: '0.4rem',
-	color: '#404955',
+	color: 'var(--epods--color-text-primary)',
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: '1.6rem',
 	lineHeight: '2.4rem',
 	paddingTop: '0.5rem',
 	paddingBottom: '0.5rem',
+	backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 	fontWeiht: '100',
 	':hover': {
-		border: `0.1rem solid #404955`,
-		backgroundColor: 'white',
-		color: '#404955',
+		border: `0.1rem solid var(--epods--color-text-primary)`,
+		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+		color: 'var(--epods--color-text-primary)',
 	},
 };
