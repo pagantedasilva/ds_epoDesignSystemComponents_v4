@@ -18,40 +18,40 @@
 // ***********************************************
 
 const severityIndicators = {
-    minor: '⚪',
-    moderate: '🟡',
-    serious: '🟠',
-    critical: '🔴'
-}
+	minor: '⚪',
+	moderate: '🟡',
+	serious: '🟠',
+	critical: '🔴',
+};
 
 // Shows severity indicators and where to fix on the cypress-axe report
 // It also displays a help URL sending the user to a deque-university page
 export function reportConfig(violations) {
-    violations.forEach(violation => {
-        const nodes = Cypress.$(violation.nodes.map(node => node.target).join(','))
+	violations.forEach(violation => {
+		const nodes = Cypress.$(violation.nodes.map(node => node.target).join(','));
 
-        Cypress.log({
-            name: `${severityIndicators[violation.impact]} - Help URL - `,
-            consoleProps: () => violation,
-            $element: nodes,
-            message: `[${violation.help}](${violation.helpUrl})`
-        })
+		Cypress.log({
+			name: `${severityIndicators[violation.impact]} - Help URL - `,
+			consoleProps: () => violation,
+			$element: nodes,
+			message: `[${violation.help}](${violation.helpUrl})`,
+		});
 
-        violation.nodes.forEach(({ target }) => {
-            Cypress.log({
-                name: `🛠- Fix element -`,
-                consoleProps: () => violation,
-                $element: Cypress.$(target.join(',')),
-                message: target
-            })
-        })
-    });
+		violation.nodes.forEach(({ target }) => {
+			Cypress.log({
+				name: `🛠- Fix element -`,
+				consoleProps: () => violation,
+				$element: Cypress.$(target.join(',')),
+				message: target,
+			});
+		});
+	});
 }
 
 // function to call on the tests (visitPage)
-Cypress.Commands.add("visitPage", (path) => {
-    const localhost = "localhost:55054/";
-    cy.visit(localhost + path);
-    cy.injectAxe();
-    // cy.checkA11y(null, null, reportConfig);
-})
+Cypress.Commands.add('visitPage', path => {
+	const localhost = 'localhost:55054/';
+	cy.visit(localhost + path);
+	cy.injectAxe();
+	// cy.checkA11y(null, null, reportConfig);
+});
