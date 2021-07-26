@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { DocSkeleton as _Skeleton, IPropTypes } from './SkeletonDoc';
-import '@epo/css-framework/lib/index.min.css';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 
 export default {

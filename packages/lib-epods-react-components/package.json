@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-alpha",
-	"version": "2.0.28",
+	"version": "2.0.29",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -80,8 +80,6 @@
 		"@babel/core": "7.10.3",
 		"@babel/preset-env": "7.13.15",
 		"@babel/preset-react": "^7.13.13",
-		"@epo/css-framework": "*",
-		"@epo/css-framework-fonts": "*",
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@sambego/storybook-state": "2.0.1",

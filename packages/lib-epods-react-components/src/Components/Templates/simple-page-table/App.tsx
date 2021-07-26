@@ -6,7 +6,6 @@ import { actions } from './Data';
 
 // TODO: need to define templates
 // NOTE: to developers: if you copy the entire file please uncomment this line.
-// import '@epo/css-framework/lib/index.min.css';
 
 const App: React.FC = () => {
 	return (
