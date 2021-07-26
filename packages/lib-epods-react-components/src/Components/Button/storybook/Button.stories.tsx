@@ -4,11 +4,8 @@ import { DocButton as Button, IPropTypes } from './ButtonDoc';
 import { Textarea } from '../../Textarea';
 import { Button as _Button } from '../';
 
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
-import CheckIcon from '@material-ui/icons/Check';
-import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
-//import '../../../Themes/CssFramework/componentsDark/sass/main.scss';
 
 export default {
 	title: 'Basics/Button',
@@ -53,11 +50,6 @@ export default {
 };
 
 export const Info = ({ children = 'Button', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
-export const Dark = ({ children = 'Button', ...args }: IPropTypes) => (
-	<div className="dark" epo-theme="dark">
-		<Button isSelected>{children}</Button>
-	</div>
-);
 
 export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (

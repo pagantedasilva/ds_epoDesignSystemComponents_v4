@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { DocSpinner as _Spinner, IPropTypes } from './SpinnerDoc';
-import '@epo/css-framework/lib/index.min.css';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 export default {

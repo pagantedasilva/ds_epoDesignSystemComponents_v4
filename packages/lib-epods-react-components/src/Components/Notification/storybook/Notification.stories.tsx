@@ -6,7 +6,6 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Notification as _Notification } from '../';
 import { useStyletron } from '../../../Themes';
-// import '@epo/css-framework/lib/index.min.css';
 
 export default {
 	title: 'Overlays/Notification',
