@@ -40,7 +40,7 @@ export const Grid = () => {
             line-height: var(--epods--line-height-base-p);
             padding: 1rem;
             margin-bottom: 1rem;
-            background-color: #f8f9fa;
+            background-color: var(--epods--color-brand-light);;
             -ms-overflow-style: -ms-autohiding-scrollbar;
         }
         .highlighter-rouge {
