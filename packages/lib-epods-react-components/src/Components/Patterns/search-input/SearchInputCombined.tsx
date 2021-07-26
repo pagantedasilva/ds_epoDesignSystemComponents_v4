@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { Button, Dialog, Input, Dropdown } from 'index';
 
-// import '@epo/css-framework/lib/index.min.css';
-
 const SearchInputCombined = () => {
 	const [input, setInput] = useState();
 	const [search, setSearch] = useState<any>([]);

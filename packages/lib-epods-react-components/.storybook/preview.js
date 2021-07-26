@@ -1,15 +1,11 @@
 import { document } from 'global';
 import React, { Fragment, useEffect } from 'react';
 import { Global, ThemeProvider, themes, createReset, convert, styled, useTheme } from '@storybook/theming';
-// import { withCssResources } from '@storybook/addon-cssresources';
-//import { DocsPage } from '@storybook/addon-docs/blocks';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
-/* import '@epo/css-framework/lib/index.min.css';
-import '@epo/css-framework-fonts/lib/index.min.css'; */
 import '../src/Themes/CssFramework/components/sass/main.scss';
 import '../src/Themes/CssFramework/baseDark/sass/main.scss';
 
