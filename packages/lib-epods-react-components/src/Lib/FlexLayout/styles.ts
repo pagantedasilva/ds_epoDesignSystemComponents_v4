@@ -72,7 +72,7 @@ export const WidgetContainer: StyletronComponent<any> = styled('div', {
 export const WidgetHeader: StyletronComponent<any> = styled('div', {
 	position: 'absolute',
 	textAlign: 'center',
-	top: '1.8rem',
+	top: '0.9rem',
 	left: '1.8rem',
 	right: '1.8rem',
 	minHeight: '36px',
@@ -84,7 +84,8 @@ export const WidgetBody: StyletronComponent<any> = styled('div', {
 	width: '100%',
 	padding: '0.4rem',
 	backgroundColor: 'var(--epods--color-grey-100)',
-	margin: '60px 0',
+	marginTop: '36px',
+	marginBottom: '26px',
 	height: '-webkit-fill-available',
 	display: 'flex',
 	alignItems: 'center',
@@ -94,7 +95,7 @@ export const WidgetBody: StyletronComponent<any> = styled('div', {
 export const WidgetFooter: StyletronComponent<any> = styled('div', {
 	position: 'absolute',
 	textAlign: 'center',
-	bottom: '1.8rem',
+	bottom: '0.9rem',
 	left: '1.8rem',
 	right: '1.8rem',
 	padding: '0.4rem',
