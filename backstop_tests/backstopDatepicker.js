@@ -6,31 +6,31 @@ module.exports = {
 			width: 320,
 			height: 480,
 		},
-		// {
-		// 	label: 'iPhone_v',
-		// 	width: 375,
-		// 	height: 667,
-		// 	deviceScaleFactor: 2.0,
-		// 	pageScaleFactor: 1.0,
-		// 	mobile: true,
-		// 	userAgent:
-		// 		'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
-		// },
-		// {
-		// 	label: 'tablet_h',
-		// 	width: 1024,
-		// 	height: 768,
-		// },
-		// {
-		// 	label: 'iPad_h',
-		// 	width: 1024,
-		// 	height: 768,
-		// 	deviceScaleFactor: 1.0,
-		// 	pageScaleFactor: 1.0,
-		// 	mobile: true,
-		// 	userAgent:
-		// 		'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
-		// },
+		{
+			label: 'iPhone_v',
+			width: 375,
+			height: 667,
+			deviceScaleFactor: 2.0,
+			pageScaleFactor: 1.0,
+			mobile: true,
+			userAgent:
+				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
+		},
+		{
+			label: 'tablet_h',
+			width: 1024,
+			height: 768,
+		},
+		{
+			label: 'iPad_h',
+			width: 1024,
+			height: 768,
+			deviceScaleFactor: 1.0,
+			pageScaleFactor: 1.0,
+			mobile: true,
+			userAgent:
+				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
+		},
 		{
 			label: 'desktop full HD',
 			width: 1920,
