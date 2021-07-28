@@ -113,44 +113,175 @@ const Story = () => (
 			</li>
 		</ul>
 		<p>&nbsp;</p>
-		<h2>Create a functionality or part of it using the DS components</h2>
+		<h2>Create some content examples</h2>
 		<hr />
-		<p>
-			For this tutorial we create a very simple example with the Radio and RadioGroup components from Design
-			System
-		</p>
-		<div className="highlight">
-			<pre>
-				<code style={{ overflowX: 'auto' }}>
-					{`import React, { useState } from 'react';
-import { Radio } from "@epo/epods-react-components-alpha/lib/Components/Radio"
-import { RadioGroup } from "@epo/epods-react-components-alpha/lib/Components/Radio-group"
+		<p>Later for this tutorial, we will include some components for building the layout.</p>
+		<p>Add this file structure:</p>
+		<ul>
+			<li style={{ listStyle: 'none' }}>
+				<b>src</b>
+				<ul className="ul-tree">
+					<li>
+						assets
+						<ul className="ul-tree">
+							<li>ContentRoot</li>
+							<li>WebComponentContent</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+		</ul>
+		<h4>ContentRoot</h4>
+		<div className="highlight scrollable" style={{ height: '30rem', overflow: 'auto' }}>
+			<pre style={{ overflow: 'unset' }}>
+				<code>
+					{`import React, { useState } from "react";
+import { Button } from "@epo/epods-react-components-alpha/lib/Components/Button";
+import { Checkbox } from "@epo/epods-react-components-alpha/lib/Components/Checkbox";
+import { Card } from "@epo/epods-react-components-alpha/lib/Components/Card";
+import { Tag } from "@epo/epods-react-components-alpha/lib/Components/Tag";
+import { Textarea } from "@epo/epods-react-components-alpha/lib/Components/Textarea";
+import { Input } from "@epo/epods-react-components-alpha/lib/Components/Input";
+import { Link } from "@epo/epods-react-components-alpha/lib/Components/Link";
 
-const Example = () => {
-    const [value, setValue] = useState('Val');
-    return (
-        <>
-            <h1>DS Radio button component</h1>
-            <RadioGroup
-                value={value}
-                onChange={(e: any) => {
-                    setValue(e.target.value)
-				}}>
-				<Radio value="1" description="Medium description. Medium description. ">
-					Medium label. Medium label.
-				</Radio>
-				<Radio value="2" description="Short Description">
-					Long label. Very long label. Very very long label.
-				</Radio>
-            </RadioGroup>
-        </>
-    );
-}
+const DemoInput = () => {
+  const [value, setValue] = useState("Default");
+  const changeHandler = (e: any) => {
+    console.log(e.target.value);
+    setValue(e.target.value);
+    if (e.target.value) {
+    } else {
+      alert("value cleared");
+    }
+  };
+  return (
+    <div className="">
+      <p>
+        Lorem ipsum dolor, <Link href={"javascript:void(0)"}>Link text</Link>{" "}
+        elit. Lorem ipsum dolor,{" "}
+        <Link href={"javascript:void(0)"} iconBefore="open_in_new">
+          Link text
+        </Link>{" "}
+        adipisicing. Sit amet,{" "}
+        <Link href={"javascript:void(0)"} iconAfter="open_in_new">
+          Link text
+        </Link>
+        .
+      </p>
+      <Input
+        placeholder="Placeholder"
+        clearable
+        value={value}
+        aria-label="Real label"
+        onChange={changeHandler}
+        iconBefore="search"
+        className="w-8-24"
+      />
+      <p>
+        <b>Value: </b> {value}
+      </p>
+      <Button onClick={() => setValue("Value changed!")}>
+        Change value from external event
+      </Button>
+    </div>
+  );
+};
 
-export default Example;;`}
+export const ContentRoot = () => {
+  const [value, setValue] = useState("Default");
+  const changeHandler = (e: any) => {
+    console.log(e.target.value);
+    setValue(e.target.value);
+    if (e.target.value) {
+    } else {
+      alert("value cleared");
+    }
+  };
+  return (
+    <>
+      <h1>Outside web-component</h1>
+      <div className="d-flex">
+        <div className="w-12-24 p-s">
+          <Button iconBefore="warning" />
+          <Checkbox checked>Testing</Checkbox>
+
+          <Textarea value="Textarea example" />
+          <br />
+          <DemoInput />
+          <br />
+          <Tag>asdf</Tag>
+        </div>
+        <div className="w-12-24 p-s">
+          <Card header={"Header"}>
+            <div style={{ display: "flex", justifyContent: "space-between" }}>
+              <p>
+                Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do
+                eiusmod tempor incididunt ut labore et dolore elitmagna aliqua
+                ut labore et dolor eiusmod.
+              </p>
+              <img
+                width="250px"
+                className="ml-s"
+                src="https://picsum.photos/130"
+              />
+            </div>
+          </Card>
+        </div>
+      </div>
+    </>
+  );
+};
+`}
 				</code>
 			</pre>
 		</div>
+		<p>&nbsp;</p>
+		<h4>ContentWebComponent</h4>
+		<div className="highlight scrollable-y" style={{ height: '30rem', overflow: 'auto' }}>
+			<pre>
+				<code style={{ overflow: 'unset' }}>{`import React, { useState } from "react";
+import { Button } from "@epo/epods-react-components-alpha/lib/Components/Button";
+import { Radio } from "@epo/epods-react-components-alpha/lib/Components/Radio";
+import { RadioGroup } from "@epo/epods-react-components-alpha/lib/Components/Radio-group";
+import { ThemeSwitcher } from "../ThemeSwitcher";
+
+export const ContentWebComponent = () => {
+  const [value, setValue] = useState("1");
+  const [darkStatus, setDarkStatus] = useState("theme-undefined");
+  return (
+    <div
+      style={{
+        backgroundColor: "var(--epods--color-light)",
+      }}
+      className={\`border rounded p-m mb-l bg \${darkStatus}\`}
+    >
+      <link rel="stylesheet" href="../dist/assets/material.css" />
+      <ThemeSwitcher
+        getStatus={(isDark: string) => {
+          setDarkStatus(isDark);
+        }}
+      />
+      <h1>Inside web-component</h1>
+      <RadioGroup
+        value={value}
+        onChange={(e: any) => {
+          setValue(e.target.value);
+        }}
+      >
+        <Radio value="1" description="Medium description. Medium description. ">
+          Medium label. Medium label.
+        </Radio>
+        <Radio value="2" description="Short Description">
+          Long label. Very long label. Very very long label.
+        </Radio>
+      </RadioGroup>
+    </div>
+  );
+};
+`}</code>
+			</pre>
+		</div>
+
 		<p>&nbsp;</p>
 		<h2>Create the Web Component class</h2>
 		<hr />
@@ -158,6 +289,20 @@ export default Example;;`}
 			We create a JavaScript file and define a class called TestWebComponent, which extends the generic
 			HTMLElement class
 		</p>
+		<p>Create this file:</p>
+		<ul>
+			<li style={{ listStyle: 'none' }}>
+				<b>src</b>
+				<ul className="ul-tree">
+					<li>
+						webComponents
+						<ul className="ul-tree">
+							<li>WebComponent.tsx</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+		</ul>
 		<div className="highlight">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
@@ -187,30 +332,34 @@ export default Example;;`}
 		<div className="highlight">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
-					{`import React from 'react';
-import ReactDOM from 'react-dom';
+					{`import React from "react";
+import ReactDOM from "react-dom";
 
 import { Provider as StyletronProvider } from "styletron-react";
 import { Client as Styletron } from "styletron-engine-atomic";
 
-import { Theme, BaseProvider } from "@epo/epods-react-components/lib/Themes";
+import {
+  Theme,
+  BaseProvider,
+} from "@epo/epods-react-components-alpha/lib/Themes";
+import Example from "../assets/Content.WebComponent";
 
 export class TestWebComponent extends HTMLElement {
   constructor() {
     super();
-    
-   // DOM node "root" , everything inside it will be managed by React DOM
-    const wrapper = document.createElement("div");
-    wrapper.id = "root-wc";
 
-   // Create a shadow root
+    // DOM node "root" , everything inside it will be managed by React DOM
+    const wrapper = document.createElement("div");
+    wrapper.id = "root";
+
+    // Create a shadow root
     let shadow = this.attachShadow({ mode: "open" });
-    
-   // Attach the created element to the shadow DOM
+
+    // Attach the created element to the shadow DOM
     shadow.appendChild(wrapper);
-    const styletron = new Styletron({ container: this.shadowRoot as any});
-  
-   // Render the React component into the 'root' DOM node
+    const styletron = new Styletron({ container: this.shadowRoot as any });
+
+    // Render the React component into the 'root' DOM node
     ReactDOM.render(
       <StyletronProvider value={styletron}>
         <BaseProvider theme={Theme}>
@@ -220,7 +369,8 @@ export class TestWebComponent extends HTMLElement {
       wrapper
     );
   }
-}`}
+}
+`}
 				</code>
 			</pre>
 		</div>
@@ -240,7 +390,15 @@ customElements.define("test-web-component", TestWebComponent);`}
 				</code>
 			</pre>
 		</div>
-		<p>e.g.: src/index.ts</p>
+		<p>Edit the file:</p>
+		<ul>
+			<li style={{ listStyle: 'none' }}>
+				<b>src</b>
+				<ul className="ul-tree">
+					<li>index.ts</li>
+				</ul>
+			</li>
+		</ul>
 		<div className="highlight">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
@@ -269,14 +427,33 @@ customElements.define("test-web-component", TestWebComponent);
 		<h2>Use the web-component</h2>
 		<hr />
 		<p>The web component is ready to be used like in the following example:</p>
-		<p>public/index.html</p>
+		<p>Edit the file:</p>
+		<ul>
+			<li style={{ listStyle: 'none' }}>
+				<b>src</b>
+				<ul className="ul-tree">
+					<li>App.tsx</li>
+				</ul>
+			</li>
+		</ul>
 		<div className="highlight">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
-					{`...
-    <div id="root"></div>
-    <test-web-component />
-...
+					{`import React, { useState } from "react";
+import  '@epo/epods-react-components-alpha/lib/CSS/components.min.css';
+import '@epo/epods-react-components-alpha/lib/CSS/typography.min.css';
+import { ContentRoot } from "./assets/ContentRoot";
+
+function App() {
+  return (
+    <div>
+          <ContentRoot />
+          <test-web-component />
+    </div>
+  );
+}
+
+export default App;
 `}
 				</code>
 			</pre>
@@ -496,7 +673,6 @@ module.exports = {
 				</code>
 			</pre>
 		</div>
-
 		<h4>Create a babel config</h4>
 		<hr />
 		<p>
@@ -514,11 +690,10 @@ module.exports = {
 				</code>
 			</pre>
 		</div>
-
 		<p>&nbsp;</p>
-		<h2>Considerations for having several web-component declarations</h2>
+		{/* 		<h2>Considerations for having several web-component declarations</h2>
 		<hr />
-		<p>TODO: Ask for help to @Florinel</p>
+		<p>TODO: Ask for help to @Florinel</p> */}
 	</div>
 );
 

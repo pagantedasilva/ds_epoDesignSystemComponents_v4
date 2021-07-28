@@ -27,6 +27,7 @@ interface ISharedOwnProps {
 	defaultIsCollapsed?: boolean;
 	widthExpanded?: string;
 	collapseButtonPlacement?: 'top' | 'bottom';
+	hideCollapseButton?: boolean;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
