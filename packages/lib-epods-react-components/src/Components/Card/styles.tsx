@@ -18,7 +18,7 @@ export const cardRootStyle = (props: IDummyProps) => {
 		...borderStyle('solid'),
 		...borderColor('var(--epods--border-color)'),
 		boxShadow: '0rem 0.2rem 0.4rem rgba(94, 124, 143, 0.15)',
-		backgroundColor: 'var(--epods--panels-color-bg)',
+		backgroundColor: 'var(--epods--color-bg)',
 		overflow: 'hidden',
 	} as StyleObject;
 };
