@@ -23,6 +23,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 						onClick(e);
 					}
 				};
+				// TODO: move the Hook React.useRef to a real functional component
 				const mountNode = React.useRef<HTMLDivElement | null>(null);
 				return (
 					<div ref={mountNode} className={css({ position: 'relative', ...drawerCloseStyles(props) })}>

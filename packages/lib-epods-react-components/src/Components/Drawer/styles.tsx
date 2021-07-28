@@ -24,9 +24,9 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 		paddingTop: 'var(--epods--drawer-base-spacing-top)',
 		...marginSize(
 			props.offset || '0rem',
-			'var(--epods--drawer-base-spacing-right)',
+			props.noLateralMargins ? '0' : 'var(--epods--drawer-base-spacing-right)',
 			'var(--epods--drawer-base-spacing-bottom)',
-			'var(--epods--drawer-base-spacing-left)',
+			props.noLateralMargins ? '0' : 'var(--epods--drawer-base-spacing-left)',
 		),
 	};
 };

@@ -6,8 +6,10 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
+//import '../src/Themes/CssFramework/base/sass/main.scss';
 import '../src/Themes/CssFramework/components/sass/main.scss';
 import '../src/Themes/CssFramework/baseDark/sass/main.scss';
+import { ThemeSwitcher } from './ThemeSwitcher';
 
 if (process.env.NODE_ENV === 'development') {
 	addHeadWarning('development', 'Under development');
@@ -55,10 +57,11 @@ export const parameters = {
 		///page: () => <DocsPage subtitleSlot={({ kind }) => `Subtitle: ${kind}`} />,
 	},
 	backgrounds: {
+		default: 'gray',
 		values: [
 			{ name: 'white', value: '#fff' },
 			{ name: 'gray', value: '#f2f2f2' },
-			{ name: 'dark', value: '#333' },
+			{ name: 'dark', value: '#333', default: true },
 		],
 	},
 
@@ -92,7 +95,11 @@ export const decorators = [
 	Story => (
 		<StyletronProvider value={engine}>
 			<BaseProvider theme={Theme}>
-				<Story />
+				<div className="wv-100 hv-100">
+					<ThemeSwitcher type="global">
+						<Story />
+					</ThemeSwitcher>
+				</div>
 			</BaseProvider>
 		</StyletronProvider>
 	),
