@@ -15,7 +15,7 @@ import {
 	SHORTCUT_PANEL_SHORTCUT,
 } from '../../../Lib/KeyboardShortcuts';
 import { Tooltip } from '../../Tooltip';
-import { InnerTabComponentA } from './FlexLayoutSamples/InnerTabComponentA';
+import { ListComponent } from './FlexLayoutSamples/ListComponent';
 import { InnerTabComponentB } from './FlexLayoutSamples/InnerTabComponentB';
 
 export default {
@@ -53,7 +53,7 @@ export function ShellV2() {
 
 	return (
 		<Shell
-			componentMap={{ componentA: InnerTabComponentA, componentB: InnerTabComponentB }}
+			componentMap={{ listComponent: ListComponent, form: InnerTabComponentB }}
 			sidebar={
 				<Sidebar>
 					<SidebarGroup aria-label="Actions">

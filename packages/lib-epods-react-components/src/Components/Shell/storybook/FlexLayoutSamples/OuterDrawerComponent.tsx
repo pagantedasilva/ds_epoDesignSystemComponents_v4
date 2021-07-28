@@ -9,12 +9,11 @@ import { useStyletron } from '../../../../Themes';
 
 export const OuterDrawerComponent: React.FC = () => {
 	const options = [
-		{ label: 'Component A', id: 'componentA' },
-		{ label: 'Component B', id: 'componentB' },
-		{ label: 'Component C', id: 'componentC' },
+		{ label: 'List Component', id: 'listComponent' },
+		{ label: 'Form', id: 'form' },
 	];
 
-	const [value, setValue] = useState([{ label: 'Component A', id: 'componentA' }]);
+	const [value, setValue] = useState([{ label: 'List Component', id: 'listComponent' }]);
 	const [tabsList, setTabsList] = React.useState<TabType[]>([]);
 	const { addTab, deleteTab, getTabs, addTabSet } = useFlexLayout();
 	const [css] = useStyletron();
