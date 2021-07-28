@@ -16,7 +16,7 @@ import {
 } from '../../../Lib/KeyboardShortcuts';
 import { Tooltip } from '../../Tooltip';
 import { ListComponent } from './FlexLayoutSamples/ListComponent';
-import { InnerTabComponentB } from './FlexLayoutSamples/InnerTabComponentB';
+import { FormComponent } from './FlexLayoutSamples/FormComponent';
 
 export default {
 	title: 'Experimental/Shell',
@@ -53,7 +53,7 @@ export function ShellV2() {
 
 	return (
 		<Shell
-			componentMap={{ listComponent: ListComponent, form: InnerTabComponentB }}
+			componentMap={{ listComponent: ListComponent, form: FormComponent }}
 			sidebar={
 				<Sidebar>
 					<SidebarGroup aria-label="Actions">

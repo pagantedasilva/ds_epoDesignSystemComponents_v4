@@ -14,8 +14,8 @@ export const OuterDrawerComponent: React.FC = () => {
 	];
 
 	const [value, setValue] = useState([{ label: 'List Component', id: 'listComponent' }]);
-	const [tabsList, setTabsList] = React.useState<TabType[]>([]);
 	const { addTab, deleteTab, getTabs, addTabSet } = useFlexLayout();
+	const [tabsList, setTabsList] = React.useState<TabType[]>(getTabs() || []);
 	const [css] = useStyletron();
 
 	const onGetTabsList = () => {
