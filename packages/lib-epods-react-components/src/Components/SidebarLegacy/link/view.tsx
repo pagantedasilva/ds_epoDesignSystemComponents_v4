@@ -8,7 +8,7 @@ import {
 } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
 import { Provider as StyletronProvider } from 'styletron-react';
-import { Icon } from '../../Icon';
+import { MIcon } from '../../Icon';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../../../Utilities/hoc/withPermissions';
 import { useStyletron } from '../../../Themes';
@@ -46,14 +46,14 @@ export const View = (props: EpoType & IOpenInterface) => {
 						title={props.title || props.label || ''}
 						{...rest}
 					>
-						{iconBefore && <Icon for={htmlFor} icon={iconBefore} color={iconColor} />}
+						{iconBefore && <MIcon for={htmlFor} icon={iconBefore} color={iconColor} />}
 						{props.label ? props.label : props.children}
 						{iconAfter && htmlFor == 'sideBar' ? (
 							<span style={{ marginLeft: 'auto' }}>
-								<Icon icon={iconAfter} color={iconColor} />
+								<MIcon icon={iconAfter} color={iconColor} />
 							</span>
 						) : (
-							<Icon icon={iconAfter as any} color={iconColor} />
+							<MIcon icon={iconAfter as any} color={iconColor} />
 						)}
 					</LinkBW>
 				)}
