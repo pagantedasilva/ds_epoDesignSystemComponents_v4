@@ -1,0 +1,28 @@
+//TODO remove the styling when the issue is fixed: https://github.com/caplin/FlexLayout/issues/191
+
+.flexlayout__tabset_header {
+	background-color: var(--epods--color-bluegrey-200);
+}
+
+.flexlayout__tabset_tabbar_outer {
+	background-color: var(--epods--color-white);
+	padding: 0 1.8rem;
+}
+
+.flexlayout__border_button,
+.flexlayout__tab_button {
+	background-color: var(--epods--color-grey-100);
+	color: var(--epods--color-bluegrey-500);
+	position: relative;
+	border-radius: 4px;
+
+	&:hover {
+		background-color: var(--epods--color-grey-100);
+		color: var(--epods--color-bluegrey-500);
+	}
+}
+
+.flexlayout__tabset_tabbar_inner_tab_container {
+	top: 13px;
+	bottom: 13px;
+}
