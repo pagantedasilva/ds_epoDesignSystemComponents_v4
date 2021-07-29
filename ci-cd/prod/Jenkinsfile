@@ -1,36 +1,46 @@
 pipelineBuildNpmModule {
- build = [
-   dir: ".",
-   buildCmds: "npm run install-all"
- ]
+  build = [
+    dir: ".",
+    buildCmds: "npm run install-all"
+  ]
 
-staticAnalysis = [
+  staticAnalysis = [
     enabled: ["onCommit", "onPullRequest", "onRelease"],
     projectKey : "design-system-library",
     failOnSonarQube : false,
     whitesource : [
-        projectName   : "DS - Design System Library",
-        projectType   : 'internal',
-        projectFolder : '.'
+      projectName   : "DS - Design System Library",
+      projectType   : 'internal',
+      projectFolder : '.'
     ]
-]
+  ]
 
-unitTests = [
-  dir : ".",
-  testCmds: "npm run lib-react-ui:test"
-]
+  unitTests = [
+    dir : ".",
+    testCmds: "npm run lib-react-ui:test && git stash && npm run lerna-publish"
+  ]
 
-//   release = [
-//     dir: "./dist",
-//     production: [
-//         branches: ["master"],
-//     ],
-//     candidate: [
-//         branchdes: ["develop"]
-//     ]
-//   ]
+  // integrationTests = [
+  //   // htmlReport: [
+  //   //   name: "Test_Report",
+  //   //   reportDir: "integration-test-report"
+  //   // ],
+  //   dir : ".",
+  //   testCmds: "npm install cypress && npm run cy:dashboard",
+  //   // testReportCmds: "npm run test:report"
+  // ]
 
-//   contacts = [
-//     email: '${env.LAST_COMMIT_AUTHOR_EMAIL}'
-//   ]
+  //   release = [
+  //     dir: "./dist",
+  //     production: [
+  //         branches: ["master"],
+  //     ],
+  //     candidate: [
+  //         branchdes: ["develop"]
+  //     ]
+  //   ]
+
+  //   contacts = [
+  //     email: '${env.LAST_COMMIT_AUTHOR_EMAIL}'
+  //   ]
 }

@@ -299,3 +299,39 @@ const DataTableFilterDemo2 = (props: any) => {
 };
 
 export const DataTableFilter = () => <DataTableFilterDemo2 value={_data}></DataTableFilterDemo2>;
+
+export const DataTableReponsiveColumnsWidthWithBoundaries = () => {
+	const [cars] = useState([]);
+	return (
+		<div>
+			<DataTable value={cars} paginator rows={10} emptyMessage="No records found" autoLayout>
+				<Column
+					field="vin"
+					header="Vin"
+					filter
+					filterPlaceholder="Vin starts with"
+					style={{ minWidth: '5rem' }}
+				/>
+				<Column
+					field="year"
+					header="Year"
+					filter
+					filterPlaceholder="Year contains"
+					style={{ width: '15rem', minWidth: '10rem', maxWidth: '100%' }}
+				/>
+				<Column
+					field="brand"
+					header="Brand"
+					filter
+					style={{ width: '15rem', minWidth: '10rem', maxWidth: '100%' }}
+				/>
+				<Column
+					field="color"
+					header="Color"
+					filter
+					style={{ width: '15rem', minWidth: '10rem', maxWidth: '100%' }}
+				/>
+			</DataTable>
+		</div>
+	);
+};

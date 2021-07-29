@@ -91,17 +91,11 @@ export const FlexLayoutRenderer: React.FC = () => {
 							model={state.model}
 							factory={factory}
 							icons={{
-								close: <Button theme="secondary" size="compact" iconBefore="clear"></Button>,
-								maximize: (
-									<Button theme="secondary" size="compact">
-										:)
-									</Button>
-								),
-								restore: (
-									<Button theme="secondary" size="compact">
-										:(
-									</Button>
-								),
+								maximize: <Button theme="bluebrand" size="large" iconBefore="zoom_out_map" />,
+								restore: <Button theme="bluebrand" size="large" iconBefore="zoom_in" />,
+								popout: <Button theme="bluebrand" size="large" iconBefore="open_in_new" />,
+								close: <Button theme="bluebrand" size="large" iconBefore="clear" />,
+								more: <Button theme="bluebrand" size="large" iconBefore="more_vert" />,
 							}}
 						></Layout>
 					</LayoutWrapper>
