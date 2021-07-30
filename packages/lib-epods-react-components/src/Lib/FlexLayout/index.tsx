@@ -27,8 +27,6 @@ export function reducer(state: State, action: Action): State {
 		}
 		// eslint-disable-next-line no-lone-blocks
 		case 'DELETE_COMPONENT_INSTANCE': {
-			console.log('state', state);
-
 			return {
 				...state,
 				instanceProps: {

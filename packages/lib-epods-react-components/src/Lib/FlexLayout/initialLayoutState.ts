@@ -17,20 +17,7 @@ const initialLayoutState: State = {
 			type: 'row',
 			weight: 100,
 			id: 'rowMaster',
-			children: [
-				// {
-				// 	type: 'tabset',
-				// 	weight: 50, // Not in pixels, but rather, a relative ratio between the children of the same parent.
-				// 	selected: 0,
-				// 	children: [
-				// 		{
-				// 			type: 'tab',
-				// 			name: 'FX',
-				// 			component: 'grid',
-				// 		},
-				// 	],
-				// },
-			],
+			children: [],
 		},
 	} as IJsonModel),
 	componentMap: {},
