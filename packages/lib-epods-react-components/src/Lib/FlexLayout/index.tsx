@@ -6,6 +6,7 @@ import { State, Action } from './types';
 import { setInitialState } from './initialLayoutState';
 import { FlexLayoutContext } from './utils/context/FlexLayoutContext';
 import { useFlexLayoutState } from './utils/hooks/useFlexLayoutState';
+import { WidgetContainer, WidgetHeader, WidgetBody, WidgetFooter } from './styles';
 
 export function reducer(state: State, action: Action): State {
 	switch (action.type) {
@@ -87,17 +88,23 @@ export const FlexLayoutRenderer: React.FC = () => {
 			<FlexLayoutContainer>
 				<FlexLayoutWrapper>
 					<LayoutWrapper>
-						<Layout
-							model={state.model}
-							factory={factory}
-							icons={{
-								maximize: <Button theme="bluebrand" size="large" iconBefore="zoom_out_map" />,
-								restore: <Button theme="bluebrand" size="large" iconBefore="zoom_in" />,
-								popout: <Button theme="bluebrand" size="large" iconBefore="open_in_new" />,
-								close: <Button theme="bluebrand" size="large" iconBefore="clear" />,
-								more: <Button theme="bluebrand" size="large" iconBefore="more_vert" />,
-							}}
-						></Layout>
+						<WidgetContainer>
+							<WidgetHeader>Widget header placeholder</WidgetHeader>
+							<WidgetBody>
+								<Layout
+									model={state.model}
+									factory={factory}
+									icons={{
+										maximize: <Button theme="bluebrand" size="large" iconBefore="zoom_out_map" />,
+										restore: <Button theme="bluebrand" size="large" iconBefore="zoom_in" />,
+										popout: <Button theme="bluebrand" size="large" iconBefore="open_in_new" />,
+										close: <Button theme="bluebrand" size="large" iconBefore="clear" />,
+										more: <Button theme="bluebrand" size="large" iconBefore="more_vert" />,
+									}}
+								/>
+							</WidgetBody>
+							<WidgetFooter>Widget footer placeholder</WidgetFooter>
+						</WidgetContainer>
 					</LayoutWrapper>
 				</FlexLayoutWrapper>
 			</FlexLayoutContainer>

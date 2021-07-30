@@ -1,5 +1,5 @@
 import { StandardEngine } from 'styletron-react';
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
@@ -10,6 +10,12 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 interface ISharedOwnProps {
 	// Custom props shared between smart and dummy
 	componentMap: Record<string, unknown>;
+	// sidebar component
+	sidebar?: React.ReactNode;
+	// header component
+	header?: React.ReactNode;
+	// any DES component
+	other?: React.ReactNode;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

@@ -2,7 +2,7 @@ import React from 'react';
 import { Shell } from '..';
 import { Button } from '../../Button';
 import { Header } from '../../Header';
-import { DocDrawer as Drawer } from '../../Drawer/storybook/DrawerDoc';
+import { Drawer } from '../../Drawer';
 import { OuterDrawerComponent } from './FlexLayoutSamples/OuterDrawerComponent';
 import { Sidebar, SidebarItem, SidebarGroup } from '../../Sidebar';
 import { Input } from '../../Input';
