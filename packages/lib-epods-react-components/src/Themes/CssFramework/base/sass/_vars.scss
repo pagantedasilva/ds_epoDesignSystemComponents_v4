@@ -79,6 +79,15 @@
 	--epods--color-link-text-visited: var(--epods--color-deeppurple-400);
 	--epods--color-link-text-disabled: var(--epods--color-blue-200);
 
+	/**
+	Elevation levels
+	*/
+	--epods--box-shadow-first-elevation: 0rem 0.05rem 0.1rem #c2c2c2;
+	--epods--box-shadow-second-elevation: 0rem 0.1rem 0.2rem #c2c2c2
+	--epods--box-shadow-third-elevation: 0rem 0.2rem 0.4rem #c2c2c2;
+	--epods--box-shadow-forth-elevation: 0rem 0.4rem 0.8rem #c2c2c2;
+	--epods--box-shadow-fifth-elevation: 0rem 0.8rem 1.6rem #c2c2c2;
+
 	/***/
 	/* Signal colors */
 	/* ------------------------- */
@@ -348,15 +357,18 @@
 	}
 
 	/* z-Index */
-	--epods--zindex-dropdown: 1000;
+	--epods--zindex-dropdown: 1000; 
 	--epods--zindex-sticky: 1020;
 	--epods--zindex-fixed: 1030;
-	--epods--zindex-modal-backdrop: 1040;
-	--epods--zindex-offcanvas: 1050;
-	--epods--zindex-modal: 1060;
-	--epods--zindex-popover: 1070;
-	--epods--zindex-tooltip: 1080;
-
+	--epods--zindex-modal-backdrop: 1040; 
+	--epods--zindex-off-canvas: 1050;
+	--epods--zindex-drawer: 1060; 
+	--epods--zindex-dialog: 1070; 
+	--epods--zindex-notification: 1080; 
+	--epods--zindex-feedback: 1090; 
+	--epods--zindex-context-menu: 1100;
+	--epods--zindex-popover: 1110; 
+	--epods--zindex-tooltip: 1120; 
 
 	/* TODO: MOVE STYLES :: LEGACY COMPONENTS (SIDEBAR - ANSERA) */
 	--epods--toolbar-button-height: 3.6rem;

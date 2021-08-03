@@ -49,6 +49,24 @@
 	--epods--color-text-secondary: var(--epods--color-grey-700);
 	--epods--color-text-mutted: var(--epods--color-grey-500);
 
+	/**
+	Elevation colors
+	*/
+	--epods--background-color-first-elevation: #2c363b;
+	--epods--background-color-second-elevation: #2f3a40;
+	--epods--background-color-third-elevation: #333e44;
+	--epods--background-color-forth-elevation: #3a444a;
+	--epods--background-color-fifth-elevation: #404b50;
+
+	/**
+	Elevation levels
+	*/
+	--epods--color-bg-first-elevation: var(--epods--background-color-first-elevation);
+	--epods--color-bg-second-elevation: var(--epods--background-color-second-elevation);
+	--epods--color-bg-third-elevation: var(--epods--background-color-third-elevation);
+	--epods--color-bg-forth-elevation: var(--epods--background-color-forth-elevation);
+	--epods--color-bg-fifth-elevation: var(--epods--background-color-fifth-elevation);
+
 	/*
 	DROPDOWN PANELS
 	*/
