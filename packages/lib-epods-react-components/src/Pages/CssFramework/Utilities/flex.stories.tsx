@@ -66,25 +66,25 @@ export const Flex = () => {
 				to be modified further with additional flex properties.
 			</p>
 			<hr />
-			<div className="bd-example">
-				<div className="d-flex p-s bg-primary text-light ">I'm a flexbox container!</div>
+			<div className="bd-example border">
+				<div className="d-flex p-s bg-primary text-body-inverted ">I'm a flexbox container!</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<div class="d-flex p-s bg-primary text-light ">I'm a flexbox container!</div>`}
+						{`<div class="d-flex p-s bg-primary text-body-inverted ">I'm a flexbox container!</div>`}
 					</code>
 				</pre>
 			</div>
-			<div className="bd-example">
-				<div className="d-inline-flex p-s bg-primary text-light">I'm an inline flexbox container!</div>
+			<div className="bd-example border">
+				<div className="d-inline-flex p-s bg-primary text-body-inverted">I'm an inline flexbox container!</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<div class="d-inline-flex p-s bg-primary text-light">I'm an inline flexbox container!</div>`}
+						{`<div class="d-inline-flex p-s bg-primary text-body-inverted">I'm an inline flexbox container!</div>`}
 					</code>
 				</pre>
 			</div>
@@ -124,31 +124,31 @@ export const Flex = () => {
 				default), or <code className="highlighter-rouge">.flex-row-reverse</code> to start the horizontal
 				direction from the opposite side.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex flex-row bg-secondary mb-m">
-					<div className="p-s bg-primary text-light">Flex item 1</div>
-					<div className="p-s bg-primary text-light">Flex item 2</div>
-					<div className="p-s bg-primary text-light">Flex item 3</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 1</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 2</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 3</div>
 				</div>
 				<div className="d-flex flex-row-reverse bg-secondary">
-					<div className="p-s bg-primary text-light">Flex item 1</div>
-					<div className="p-s bg-primary text-light">Flex item 2</div>
-					<div className="p-s bg-primary text-light">Flex item 3</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 1</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 2</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 3</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div class="d-flex flex-row bg-secondary mb-m">
-  <div class="p-s bg-primary text-light">Flex item 1</div>
-  <div class="p-s bg-primary text-light">Flex item 2</div>
-  <div class="p-s bg-primary text-light">Flex item 3</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 1</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 2</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 3</div>
 </div>
 <div class="d-flex flex-row-reverse bg-secondary">
-  <div class="p-s bg-primary text-light">Flex item 1</div>
-  <div class="p-s bg-primary text-light">Flex item 2</div>
-  <div class="p-s bg-primary text-light">Flex item 3</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 1</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 2</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 3</div>
 </div>`}
 					</code>
 				</pre>
@@ -158,31 +158,31 @@ export const Flex = () => {
 				<code className="highlighter-rouge">.flex-column-reverse</code> to start the vertical direction from the
 				opposite side.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex flex-column bg-secondary mb-m">
-					<div className="p-s bg-primary text-light">Flex item 1</div>
-					<div className="p-s bg-primary text-light">Flex item 2</div>
-					<div className="p-s bg-primary text-light">Flex item 3</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 1</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 2</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 3</div>
 				</div>
 				<div className="d-flex flex-column-reverse bg-secondary">
-					<div className="p-s bg-primary text-light">Flex item 1</div>
-					<div className="p-s bg-primary text-light">Flex item 2</div>
-					<div className="p-s bg-primary text-light">Flex item 3</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 1</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 2</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item 3</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div class="d-flex flex-column bg-secondary mb-m">
-  <div class="p-s bg-primary text-light">Flex item 1</div>
-  <div class="p-s bg-primary text-light">Flex item 2</div>
-  <div class="p-s bg-primary text-light">Flex item 3</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 1</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 2</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 3</div>
 </div>
 <div class="d-flex flex-column-reverse bg-secondary">
-  <div class="p-s bg-primary text-light">Flex item 1</div>
-  <div class="p-s bg-primary text-light">Flex item 2</div>
-  <div class="p-s bg-primary text-light">Flex item 3</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 1</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 2</div>
+  <div class="p-s bg-primary text-body-inverted">Flex item 3</div>
 </div>`}
 					</code>
 				</pre>
@@ -233,35 +233,35 @@ export const Flex = () => {
 				.
 			</p>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex justify-content-start bg-secondary mb-m">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex justify-content-end bg-secondary mb-m">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex justify-content-center bg-secondary mb-m">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex justify-content-between bg-secondary mb-m">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex justify-content-around bg-secondary">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div class="d-flex justify-content-start">...</div>
@@ -323,35 +323,35 @@ export const Flex = () => {
 				or <code className="highlighter-rouge">stretch</code> (browser default).
 			</p>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex align-items-start bg-secondary mb-m" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex align-items-end bg-secondary mb-m" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex align-items-center bg-secondary mb-m" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex align-items-baseline bg-secondary mb-m" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex align-items-stretch bg-secondary" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div class="d-flex align-items-start">...</div>
@@ -414,35 +414,35 @@ export const Flex = () => {
 				<code className="highlighter-rouge">stretch</code> (browser default).
 			</p>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex bg-secondary mb-m" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="align-self-start p-s bg-primary text-light">Aligned flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="align-self-start p-s bg-primary text-body-inverted">Aligned flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex bg-secondary mb-m" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="align-self-end p-s bg-primary text-light">Aligned flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="align-self-end p-s bg-primary text-body-inverted">Aligned flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex bg-secondary mb-m" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="align-self-center p-s bg-primary text-light">Aligned flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="align-self-center p-s bg-primary text-body-inverted">Aligned flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex bg-secondary mb-m" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="align-self-baseline p-s bg-primary text-light">Aligned flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="align-self-baseline p-s bg-primary text-body-inverted">Aligned flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 				<div className="d-flex bg-secondary" style={{ height: '100px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="align-self-stretch p-s bg-primary text-light">Aligned flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="align-self-stretch p-s bg-primary text-body-inverted">Aligned flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div class="align-self-start">Aligned flex item</div>
@@ -501,15 +501,15 @@ export const Flex = () => {
 				border-boxes) while taking up all available horizontal space.
 			</p>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex bg-secondary">
-					<div className="p-s flex-fill bg-primary text-light">Flex item with a lot of content</div>
-					<div className="p-s flex-fill bg-primary text-light">Flex item</div>
-					<div className="p-s flex-fill bg-primary text-light">Flex item</div>
+					<div className="p-s flex-fill bg-primary text-body-inverted">Flex item with a lot of content</div>
+					<div className="p-s flex-fill bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s flex-fill bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div class="d-flex bd-highlight">
@@ -545,17 +545,23 @@ export const Flex = () => {
 				allowing the remaining two flex items their necessary space.
 			</p>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex bg-secondary">
-					<div className="p-s flex-grow-1 bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Third flex item</div>
+					<div className="p-s flex-grow-1 bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Third flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex bg-secondary">
+	<div className="p-s flex-grow-1 bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Third flex item</div>
+</div>`}
+					</code>
 				</pre>
 			</div>
 			<p>
@@ -565,16 +571,21 @@ export const Flex = () => {
 				“shrinking” to allow more space for the previous flex item with{' '}
 				<code className="highlighter-rouge">.w-100</code>.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex bg-secondary">
-					<div className="p-s w-100 gb-primary text-light">Flex item</div>
-					<div className="p-s flex-shrink-1 gb-primary text-light">Flex item</div>
+					<div className="p-s w-100 gb-primary text-body-inverted">Flex item</div>
+					<div className="p-s flex-shrink-1 gb-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex bg-secondary">
+	<div className="p-s w-100 gb-primary text-body-inverted">Flex item</div>
+	<div className="p-s flex-shrink-1 gb-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
 				</pre>
 			</div>
 			<p>
@@ -589,30 +600,19 @@ export const Flex = () => {
 					<code>.flex-{`{grow | shrink}`}-1</code>
 				</li>
 				<li>
-					<code>.flex-sm-{`{grow | shrink}`}-0</code>
+					<code>
+						.flex-{`{viewport}`}-{`{grow | shrink}`}-0
+					</code>
 				</li>
 				<li>
-					<code>.flex-sm-{`{grow | shrink}`}-1</code>
-				</li>
-				<li>
-					<code>.flex-md-{`{grow | shrink}`}-0</code>
-				</li>
-				<li>
-					<code>.flex-md-{`{grow | shrink}`}-1</code>
-				</li>
-				<li>
-					<code>.flex-lg-{`{grow | shrink}`}-0</code>
-				</li>
-				<li>
-					<code>.flex-lg-{`{grow | shrink}`}-1</code>
-				</li>
-				<li>
-					<code>.flex-xl-{`{grow | shrink}`}-0</code>
-				</li>
-				<li>
-					<code>.flex-xl-{`{grow | shrink}`}-1</code>
+					<code>
+						.flex-{`{viewport}`}-{`{grow | shrink}`}-1
+					</code>
 				</li>
 			</ul>
+			<p>
+				Where viewport is one of: <code>[ xs | sm | md | lg | xl2 | xxl | xxxl | xxxl2 ]</code>
+			</p>
 
 			<h2 id="auto-margins" className="mt-xl">
 				<span className="bd-content-title">Auto margins</span>
@@ -631,29 +631,47 @@ export const Flex = () => {
 				</strong>{' '}
 				<a href="https://stackoverflow.com/a/37535548">See this StackOverflow answer</a> for more details.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex bg-secondary mb-m">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 
 				<div className="d-flex bg-secondary mb-m">
-					<div className="mr-auto p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="mr-auto p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 
 				<div className="d-flex bg-secondary mb-m">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="ml-auto p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="ml-auto p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex bg-secondary mb-m">
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>
+
+<div className="d-flex bg-secondary mb-m">
+	<div className="mr-auto p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>
+
+<div className="d-flex bg-secondary mb-m">
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="ml-auto p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
 				</pre>
 			</div>
 			<h3 id="with-align-items">
@@ -666,23 +684,35 @@ export const Flex = () => {
 				<code className="highlighter-rouge">margin-top: auto</code> or{' '}
 				<code className="highlighter-rouge">margin-bottom: auto</code>.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex align-items-start flex-column bg-secondary mb-m" style={{ height: '200px' }}>
-					<div className="mb-auto p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="mb-auto p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 
 				<div className="d-flex align-items-end flex-column bg-secondary mb-m" style={{ height: '200px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="mt-auto p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="mt-auto p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex align-items-start flex-column bg-secondary mb-m" style={{ height: '200px' }}>
+	<div className="mb-auto p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>
+
+<div className="d-flex align-items-end flex-column bg-secondary mb-m" style={{ height: '200px' }}>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="mt-auto p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
 				</pre>
 			</div>
 			<h2 id="wrap" className="mt-xl">
@@ -695,69 +725,113 @@ export const Flex = () => {
 				<code className="highlighter-rouge">.flex-wrap-reverse</code>.
 			</p>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex flex-nowrap bg-secondary" style={{ width: '8rem' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex flex-nowrap bg-secondary" style={{ width: '8rem' }}>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
 				</pre>
 			</div>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex flex-wrap bg-secondary">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex flex-wrap bg-secondary">
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
 				</pre>
 			</div>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex flex-wrap-reverse bg-secondary">
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex flex-wrap-reverse bg-secondary">
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
 				</pre>
 			</div>
 			<p>
@@ -774,42 +848,18 @@ export const Flex = () => {
 					<code>.flex-wrap-reverse</code>
 				</li>
 				<li>
-					<code>.flex-sm-nowrap</code>
+					<code>.flex-{`{viewport}`}-nowrap</code>
 				</li>
 				<li>
-					<code>.flex-sm-wrap</code>
+					<code>.flex-{`{viewport}`}-wrap</code>
 				</li>
 				<li>
-					<code>.flex-sm-wrap-reverse</code>
-				</li>
-				<li>
-					<code>.flex-md-nowrap</code>
-				</li>
-				<li>
-					<code>.flex-md-wrap</code>
-				</li>
-				<li>
-					<code>.flex-md-wrap-reverse</code>
-				</li>
-				<li>
-					<code>.flex-lg-nowrap</code>
-				</li>
-				<li>
-					<code>.flex-lg-wrap</code>
-				</li>
-				<li>
-					<code>.flex-lg-wrap-reverse</code>
-				</li>
-				<li>
-					<code>.flex-xl-nowrap</code>
-				</li>
-				<li>
-					<code>.flex-xl-wrap</code>
-				</li>
-				<li>
-					<code>.flex-xl-wrap-reverse</code>
+					<code>.flex-{`{viewport}`}-wrap-reverse</code>
 				</li>
 			</ul>
+			<p>
+				Where viewport is one of: <code>[ xs | sm | md | lg | xl2 | xxl | xxxl | xxxl2 ]</code>
+			</p>
 
 			<h2 id="order" className="mt-xl">
 				<span className="bd-content-title">Order</span>
@@ -822,17 +872,23 @@ export const Flex = () => {
 				<code className="highlighter-rouge">5</code>), add custom CSS for any additional values needed.
 			</p>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex flex-nowrap bg-secondary">
-					<div className="order-3 p-s bg-primary text-light">First flex item</div>
-					<div className="order-2 p-s bg-primary text-light">Second flex item</div>
-					<div className="order-1 p-s bg-primary text-light">Third flex item</div>
+					<div className="order-3 p-s bg-primary text-body-inverted">First flex item</div>
+					<div className="order-2 p-s bg-primary text-body-inverted">Second flex item</div>
+					<div className="order-1 p-s bg-primary text-body-inverted">Third flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex flex-nowrap bg-secondary">
+	<div className="order-3 p-s bg-primary text-body-inverted">First flex item</div>
+	<div className="order-2 p-s bg-primary text-body-inverted">Second flex item</div>
+	<div className="order-1 p-s bg-primary text-body-inverted">Third flex item</div>
+</div>`}
+					</code>
 				</pre>
 			</div>
 			<p>
@@ -879,162 +935,48 @@ export const Flex = () => {
 					<code>.order-12</code>
 				</li>
 				<li>
-					<code>.order-sm-0</code>
+					<code>.order-{`{viewport}`}-0</code>
 				</li>
 				<li>
-					<code>.order-sm-1</code>
+					<code>.order-{`{viewport}`}-1</code>
 				</li>
 				<li>
-					<code>.order-sm-2</code>
+					<code>.order-{`{viewport}`}-2</code>
 				</li>
 				<li>
-					<code>.order-sm-3</code>
+					<code>.order-{`{viewport}`}-3</code>
 				</li>
 				<li>
-					<code>.order-sm-4</code>
+					<code>.order-{`{viewport}`}-4</code>
 				</li>
 				<li>
-					<code>.order-sm-5</code>
+					<code>.order-{`{viewport}`}-5</code>
 				</li>
 				<li>
-					<code>.order-sm-6</code>
+					<code>.order-{`{viewport}`}-6</code>
 				</li>
 				<li>
-					<code>.order-sm-7</code>
+					<code>.order-{`{viewport}`}-7</code>
 				</li>
 				<li>
-					<code>.order-sm-8</code>
+					<code>.order-{`{viewport}`}-8</code>
 				</li>
 				<li>
-					<code>.order-sm-9</code>
+					<code>.order-{`{viewport}`}-9</code>
 				</li>
 				<li>
-					<code>.order-sm-10</code>
+					<code>.order-{`{viewport}`}-10</code>
 				</li>
 				<li>
-					<code>.order-sm-11</code>
+					<code>.order-{`{viewport}`}-11</code>
 				</li>
 				<li>
-					<code>.order-sm-12</code>
-				</li>
-				<li>
-					<code>.order-md-0</code>
-				</li>
-				<li>
-					<code>.order-md-1</code>
-				</li>
-				<li>
-					<code>.order-md-2</code>
-				</li>
-				<li>
-					<code>.order-md-3</code>
-				</li>
-				<li>
-					<code>.order-md-4</code>
-				</li>
-				<li>
-					<code>.order-md-5</code>
-				</li>
-				<li>
-					<code>.order-md-6</code>
-				</li>
-				<li>
-					<code>.order-md-7</code>
-				</li>
-				<li>
-					<code>.order-md-8</code>
-				</li>
-				<li>
-					<code>.order-md-9</code>
-				</li>
-				<li>
-					<code>.order-md-10</code>
-				</li>
-				<li>
-					<code>.order-md-11</code>
-				</li>
-				<li>
-					<code>.order-md-12</code>
-				</li>
-				<li>
-					<code>.order-lg-0</code>
-				</li>
-				<li>
-					<code>.order-lg-1</code>
-				</li>
-				<li>
-					<code>.order-lg-2</code>
-				</li>
-				<li>
-					<code>.order-lg-3</code>
-				</li>
-				<li>
-					<code>.order-lg-4</code>
-				</li>
-				<li>
-					<code>.order-lg-5</code>
-				</li>
-				<li>
-					<code>.order-lg-6</code>
-				</li>
-				<li>
-					<code>.order-lg-7</code>
-				</li>
-				<li>
-					<code>.order-lg-8</code>
-				</li>
-				<li>
-					<code>.order-lg-9</code>
-				</li>
-				<li>
-					<code>.order-lg-10</code>
-				</li>
-				<li>
-					<code>.order-lg-11</code>
-				</li>
-				<li>
-					<code>.order-lg-12</code>
-				</li>
-				<li>
-					<code>.order-xl-0</code>
-				</li>
-				<li>
-					<code>.order-xl-1</code>
-				</li>
-				<li>
-					<code>.order-xl-2</code>
-				</li>
-				<li>
-					<code>.order-xl-3</code>
-				</li>
-				<li>
-					<code>.order-xl-4</code>
-				</li>
-				<li>
-					<code>.order-xl-5</code>
-				</li>
-				<li>
-					<code>.order-xl-6</code>
-				</li>
-				<li>
-					<code>.order-xl-7</code>
-				</li>
-				<li>
-					<code>.order-xl-8</code>
-				</li>
-				<li>
-					<code>.order-xl-9</code>
-				</li>
-				<li>
-					<code>.order-xl-10</code>
-				</li>
-				<li>
-					<code>.order-xl-11</code>
-				</li>
-				<li>
-					<code>.order-xl-12</code>
+					<code>.order-{`{viewport}`}-12</code>
 				</li>
 			</ul>
+			<p>
+				Where viewport is one of: <code>[ xs | sm | md | lg | xl2 | xxl | xxxl | xxxl2 ]</code>
+			</p>
 
 			<h2 id="align-content" className="mt-xl">
 				<span className="bd-content-title">Align content</span>
@@ -1052,162 +994,264 @@ export const Flex = () => {
 			<p>
 				<strong>Heads up!</strong> This property has no effect on single rows of flex items.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="d-flex align-content-start flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
-				</pre>
-			</div>
-			<div className="bd-example">
-				<div className="d-flex align-content-end flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-				</div>
-			</div>
-
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
-				</pre>
-			</div>
-			<div className="bd-example">
-				<div className="d-flex align-content-center flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-				</div>
-			</div>
-
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
-				</pre>
-			</div>
-			<div className="bd-example">
-				<div className="d-flex align-content-between flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-				</div>
-			</div>
-
-			<div className="highlight">
-				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
-				</pre>
-			</div>
-			<div className="bd-example">
-				<div className="d-flex align-content-around flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-				</div>
-			</div>
-
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						<span className="p">&lt;</span>
-						<span className="nt">div</span> <span className="na">class</span>
-						<span className="o">=</span>
-						<span className="s">"d-flex align-content-around flex-wrap"</span>
-						<span className="p">&gt;</span>...<span className="p">&lt;/</span>
-						<span className="nt">div</span>
-						<span className="p">&gt;</span>
+						{`<div className="d-flex align-content-start flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
 					</code>
 				</pre>
 			</div>
-			<div className="bd-example">
-				<div className="d-flex align-content-stretch flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
-					<div className="p-s bg-primary text-light">Flex item</div>
+			<div className="bd-example border">
+				<div className="d-flex align-content-end flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
-					<code className="language-html" data-lang="html"></code>
+					<code
+						className="language-html"
+						data-lang="html"
+					>{`<div className="d-flex align-content-end flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}</code>
+				</pre>
+			</div>
+			<div className="bd-example border">
+				<div className="d-flex align-content-center flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+				</div>
+			</div>
+
+			<div className="highlight border-bottom border-left border-right">
+				<pre className="chroma">
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex align-content-center flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
+				</pre>
+			</div>
+			<div className="bd-example border">
+				<div className="d-flex align-content-between flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+				</div>
+			</div>
+
+			<div className="highlight border-bottom border-left border-right">
+				<pre className="chroma">
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex align-content-between flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
+				</pre>
+			</div>
+			<div className="bd-example border">
+				<div className="d-flex align-content-around flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+				</div>
+			</div>
+
+			<div className="highlight border-bottom border-left border-right">
+				<pre className="chroma">
+					<code className="language-html" data-lang="html">
+						{`<div className="d-flex align-content-around flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}
+					</code>
+				</pre>
+			</div>
+			<div className="bd-example border">
+				<div className="d-flex align-content-stretch flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s bg-primary text-body-inverted">Flex item</div>
+				</div>
+			</div>
+
+			<div className="highlight border-bottom border-left border-right">
+				<pre className="chroma">
+					<code
+						className="language-html"
+						data-lang="html"
+					>{`<div className="d-flex align-content-stretch flex-wrap bd-highlight mb-m" style={{ height: '200px' }}>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+	<div className="p-s bg-primary text-body-inverted">Flex item</div>
+</div>`}</code>
 				</pre>
 			</div>
 			<p>
@@ -1230,66 +1274,24 @@ export const Flex = () => {
 					<code>.align-content-stretch</code>
 				</li>
 				<li>
-					<code>.align-content-sm-start</code>
+					<code>.align-content-{`{viewport}`}-start</code>
 				</li>
 				<li>
-					<code>.align-content-sm-end</code>
+					<code>.align-content-{`{viewport}`}-end</code>
 				</li>
 				<li>
-					<code>.align-content-sm-center</code>
+					<code>.align-content-{`{viewport}`}-center</code>
 				</li>
 				<li>
-					<code>.align-content-sm-around</code>
+					<code>.align-content-{`{viewport}`}-around</code>
 				</li>
 				<li>
-					<code>.align-content-sm-stretch</code>
-				</li>
-				<li>
-					<code>.align-content-md-start</code>
-				</li>
-				<li>
-					<code>.align-content-md-end</code>
-				</li>
-				<li>
-					<code>.align-content-md-center</code>
-				</li>
-				<li>
-					<code>.align-content-md-around</code>
-				</li>
-				<li>
-					<code>.align-content-md-stretch</code>
-				</li>
-				<li>
-					<code>.align-content-lg-start</code>
-				</li>
-				<li>
-					<code>.align-content-lg-end</code>
-				</li>
-				<li>
-					<code>.align-content-lg-center</code>
-				</li>
-				<li>
-					<code>.align-content-lg-around</code>
-				</li>
-				<li>
-					<code>.align-content-lg-stretch</code>
-				</li>
-				<li>
-					<code>.align-content-xl-start</code>
-				</li>
-				<li>
-					<code>.align-content-xl-end</code>
-				</li>
-				<li>
-					<code>.align-content-xl-center</code>
-				</li>
-				<li>
-					<code>.align-content-xl-around</code>
-				</li>
-				<li>
-					<code>.align-content-xl-stretch</code>
+					<code>.align-content-{`{viewport}`}-stretch</code>
 				</li>
 			</ul>
+			<p>
+				Where viewport is one of: <code>[ xs | sm | md | lg | xl2 | xxl | xxxl | xxxl2 ]</code>
+			</p>
 		</main>
 	);
 };

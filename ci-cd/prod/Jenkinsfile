@@ -4,7 +4,7 @@ pipelineBuildNpmModule {
    buildCmds: "npm run install-all && git stash && npm run lerna-publish"
  ]
 
- /*  staticAnalysis = [
+  staticAnalysis = [
     enabled: ["onCommit", "onPullRequest", "onRelease"],
     projectKey : "design-system-library",
     failOnSonarQube : false,
@@ -13,7 +13,7 @@ pipelineBuildNpmModule {
       projectType   : 'internal',
       projectFolder : '.'
     ]
-  ] */
+  ]
 
 // unitTests = [
 //   dir : ".",

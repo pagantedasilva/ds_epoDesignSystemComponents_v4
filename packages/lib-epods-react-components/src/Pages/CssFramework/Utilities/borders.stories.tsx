@@ -34,7 +34,7 @@ export const Borders = () => {
                 width: 5rem;
                 height: 5rem;
                 margin: .25rem;
-                background-color: #f9f9f9;
+                background-color: var(--epods--color-bg-light);
             }
             .bd-example-border-utils-0 [class^="border"] {
                 border: 1px solid var(--epods--border-color);
@@ -81,7 +81,7 @@ export const Borders = () => {
 			<h3 id="additive" className="mt-l">
 				<span className="bd-content-title">Additive</span>
 			</h3>
-			<div className="bd-example bd-example-border-utils">
+			<div className="bd-example border bd-example-border-utils">
 				<span className="border"></span>
 				<span className="border-top"></span>
 				<span className="border-right"></span>
@@ -90,7 +90,7 @@ export const Borders = () => {
 				<br />
 				<small className="float-right pb-s">(Theme provider var: --epods--border-color)</small>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						&lt;span class="border"&gt;&lt;/span&gt;
@@ -109,7 +109,7 @@ export const Borders = () => {
 			<h3 id="subtractive" className="mt-l">
 				<span className="bd-content-title">Subtractive</span>
 			</h3>
-			<div className="bd-example bd-example-border-utils bd-example-border-utils-0">
+			<div className="bd-example border bd-example-border-utils bd-example-border-utils-0">
 				<span className="border-0"></span>
 				<span className="border-top-0"></span>
 				<span className="border-right-0"></span>
@@ -118,7 +118,7 @@ export const Borders = () => {
 				<br />
 				<small className="float-right pb-s">(Theme provider var: --epods--border-color)</small>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						&lt;span class="border-0"&gt;&lt;/span&gt;
@@ -139,7 +139,7 @@ export const Borders = () => {
 			</h2>
 			<p>Change the border color using utilities built on our theme colors.</p>
 			<hr />
-			<div className="bd-example bd-example-border-utils">
+			<div className="bd-example border bd-example-border-utils">
 				<span className="border border-primary"></span>
 				<span className="border border-secondary"></span>
 				<span className="border border-success"></span>
@@ -152,7 +152,7 @@ export const Borders = () => {
 				<span className="border border-brand-light"></span>
 				<span className="border border-brand-dark"></span>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						&lt;span class="border border-primary"&gt;&lt;/span&gt;
@@ -185,7 +185,7 @@ export const Borders = () => {
 			</h2>
 			<p>Add classes to an element to easily round its corners.</p>
 			<hr />
-			<div className="bd-example bd-example-border-utils">
+			<div className="bd-example border bd-example-border-utils">
 				<span className="border border-dark rounded"></span>
 				<span className="border border-dark rounded-top"></span>
 				<span className="border border-dark rounded-right"></span>
@@ -194,7 +194,7 @@ export const Borders = () => {
 				<span className="border border-dark rounded-circle"></span>
 				<span className="border border-dark rounded-0"></span>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						&lt;span class="border border-dark rounded"&gt;&lt;/span&gt;
@@ -227,7 +227,7 @@ export const Borders = () => {
 				<span className="border border-dark rounded"></span>
 				<span className="border border-dark rounded-lg"></span>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						&lt;span class="border border-dark rounded-sm"&gt;&lt;/span&gt;

@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Story = () => (
-	<div className="p-m w-lg-16-24 mx-auto">
+	<div className="p-m mx-auto">
 		<style>
 			{`
             .bd-example-border-utils [class^="border"] {
@@ -56,7 +56,7 @@ const Story = () => (
 
 		<p>Create a new project by running:</p>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
 					{`npx create-react-app myApp --template typescript
@@ -72,7 +72,7 @@ cd myApp npm run start`}
 		<hr />
 		<h4>Install the library as a dependency</h4>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
 					npm install @epo/epods-react-components
@@ -334,7 +334,7 @@ cd myApp npm run start`}
 			them as dependencies too.
 		</p>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
 					npm install styletron-engine-atomic styletron-react
@@ -347,7 +347,7 @@ cd myApp npm run start`}
 			too as devDependencies:
 		</p>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
 					{`npm install --save-dev @types/styletron-react @types/styletron-engine-atomic`}
@@ -361,7 +361,7 @@ cd myApp npm run start`}
 			this:
 		</p>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
 					{`import {Client as Styletron} from 'styletron-engine-atomic';
@@ -389,7 +389,7 @@ ReactDOM.render(
 		<hr />
 		<p>Once the components installation is finished, import the built CSS file the the components in this way.</p>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
 					{`import '@epo/epods-react-components-alpha/lib/CSS/components.min.css';
@@ -409,7 +409,7 @@ import '@epo/epods-react-components-alpha/lib/CSS/typography.min.css';`}
 			If you want to use&nbsp;a <a href="#">Checkbox</a>&nbsp;component:
 		</p>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
 					{`import { Checkbox } from '@epo/epods-react-components/lib/Components/Checkbox';`}
@@ -419,7 +419,7 @@ import '@epo/epods-react-components-alpha/lib/CSS/typography.min.css';`}
 
 		<p>Later in your app, use them as any other react component:</p>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-haml hljs xml" style={{ overflowX: 'auto' }}>
 					{`import { Checkbox } from '@epo/epods-react-components-alpha/lib/Components/Checkbox';

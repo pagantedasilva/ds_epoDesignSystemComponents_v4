@@ -51,8 +51,8 @@ export const Spacing = () => {
 			<hr />
 			<p className="py-s mt-s mb-l">
 				<b>
-					Bootstrap includes a wide range of shorthand responsive margin and padding utility classes to modify
-					an element’s appearance.
+					The framework includes a wide range of shorthand responsive margin and padding utility classes to
+					modify an element’s appearance.
 				</b>
 			</p>
 
@@ -359,7 +359,7 @@ export const Spacing = () => {
 			<p>Here are some representative examples of these classes:</p>
 			<hr />
 			<div className="bd-clipboard"></div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-scss" data-lang="scss">
 						{`.mt-0 {
@@ -385,15 +385,15 @@ export const Spacing = () => {
 				<span className="bd-content-title">Horizontal centering</span>
 			</h3>
 			<p>
-				Additionally, Bootstrap also includes an <code>.mx-auto</code> class for horizontally centering
-				fixed-width block level content—that is, content that has <code>display: block</code> and a{' '}
-				<code>width</code> set—by setting the horizontal margins to <code>auto</code>.
+				Additionally, it also includes an <code>.mx-auto</code> class for horizontally centering fixed-width
+				block level content—that is, content that has <code>display: block</code> and a <code>width</code>{' '}
+				set—by setting the horizontal margins to <code>auto</code>.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="mx-auto p-m bg-primary text-white w-50">Centered element</div>
 			</div>
 			<div className="bd-clipboard"></div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="mx-auto p-m bg-primary text-white w-50">
@@ -417,7 +417,7 @@ export const Spacing = () => {
 				<code>.mt-1</code>:
 			</p>
 			<div className="bd-clipboard"></div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-scss" data-lang="scss">
 						{`.mt-n1 {
@@ -427,11 +427,11 @@ export const Spacing = () => {
 				</pre>
 			</div>
 			<p>
-				Here’s an example of customizing the Bootstrap grid at the medium (<code>md</code>) breakpoint and
-				above. We’ve increased the <code>.col</code> padding with <code>.px-md-5</code> and then counteracted
-				that with <code>.mx-md-n5</code> on the parent <code>.row</code>.
+				Here’s an example of customizing the grid at the medium (<code>md</code>) breakpoint and above. We’ve
+				increased the <code>.col</code> padding with <code>.px-md-5</code> and then counteracted that with{' '}
+				<code>.mx-md-n5</code> on the parent <code>.row</code>.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="row mx-md-nxl">
 					<div className="col px-md-xl">
 						<div className="p-m border bg-light">Custom column padding</div>
@@ -442,7 +442,7 @@ export const Spacing = () => {
 				</div>
 			</div>
 			<div className="bd-clipboard"></div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div class="row mx-md-nxl">

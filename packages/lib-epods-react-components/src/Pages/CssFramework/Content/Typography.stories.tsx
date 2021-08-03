@@ -71,8 +71,8 @@ export const Typography = () => {
 			</h1>
 			<hr />
 			<p className="bd-lead">
-				Documentation and examples for Bootstrap typography, including global settings, headings, body text,
-				lists, and more.
+				Documentation and examples for typography, including global settings, headings, body text, lists, and
+				more.
 			</p>
 
 			<h2 id="headings">
@@ -81,23 +81,23 @@ export const Typography = () => {
 			<p>
 				All HTML headings, <code>&lt;h1&gt;</code> through <code>&lt;h6&gt;</code>, are available.
 			</p>
-			<div className="bd-example">
-				<h1>h1. Bootstrap heading</h1>
-				<h2>h2. Bootstrap heading</h2>
-				<h3>h3. Bootstrap heading</h3>
-				<h4>h4. Bootstrap heading</h4>
-				<h5>h5. Bootstrap heading</h5>
-				<h6>h6. Bootstrap heading</h6>
+			<div className="bd-example border">
+				<h1>h1. Heading 1</h1>
+				<h2>h2. Heading 2</h2>
+				<h3>h3. Heading 3</h3>
+				<h4>h4. Heading 4</h4>
+				<h5>h5. Heading 5</h5>
+				<h6>h6. Heading 6</h6>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<h1>h1. Bootstrap heading</h1>
-<h2>h2. Bootstrap heading</h2>
-<h3>h3. Bootstrap heading</h3>
-<h4>h4. Bootstrap heading</h4>
-<h5>h5. Bootstrap heading</h5>
-<h6>h6. Bootstrap heading</h6>`}
+						{`<h1>h1. Heading 1</h1>
+<h2>h2. Heading 2</h2>
+<h3>h3. Heading 3</h3>
+<h4>h4. Heading 4</h4>
+<h5>h5. Heading 5</h5>
+<h6>h6. Heading 6</h6>`}
 					</code>
 				</pre>
 			</div>
@@ -105,36 +105,36 @@ export const Typography = () => {
 				<code>.h1</code> through <code>.h6</code> classes are also available, for when you want to match the
 				font styling of a heading but cannot use the associated HTML element.
 			</p>
-			<div className="bd-example">
-				<p className="h1">h1. Bootstrap heading</p>
-				<p className="h2">h2. Bootstrap heading</p>
-				<p className="h3">h3. Bootstrap heading</p>
-				<p className="h4">h4. Bootstrap heading</p>
-				<p className="h5">h5. Bootstrap heading</p>
-				<p className="h6">h6. Bootstrap heading</p>
+			<div className="bd-example border">
+				<p className="h1">h1. Heading 1</p>
+				<p className="h2">h2. Heading 2</p>
+				<p className="h3">h3. Heading 3</p>
+				<p className="h4">h4. Heading 4</p>
+				<p className="h5">h5. Heading 5</p>
+				<p className="h6">h6. Heading 6</p>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<p className="h1">h1. Bootstrap heading</p>
-<p className="h2">h2. Bootstrap heading</p>
-<p className="h3">h3. Bootstrap heading</p>
-<p className="h4">h4. Bootstrap heading</p>
-<p className="h5">h5. Bootstrap heading</p>
-<p className="h6">h6. Bootstrap heading</p>`}
+						{`<p className="h1">h1. Heading 1</p>
+<p className="h2">h2. Heading 2</p>
+<p className="h3">h3. Heading 3</p>
+<p className="h4">h4. Heading 4</p>
+<p className="h5">h5. Heading 5</p>
+<p className="h6">h6. Heading 6</p>`}
 					</code>
 				</pre>
 			</div>
 			<h3 id="customizing-headings">
 				<span className="bd-content-title">Customizing headings</span>
 			</h3>
-			<p>Use the included utility classes to recreate the small secondary heading text from Bootstrap 3.</p>
-			<div className="bd-example">
+			<p>Use the included utility classes to create a small secondary heading text.</p>
+			<div className="bd-example border">
 				<h3>
 					Fancy display heading <small className="text-muted">With faded secondary text</small>
 				</h3>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<h3>
@@ -178,7 +178,7 @@ export const Typography = () => {
 					</tbody>
 				</table>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
@@ -189,10 +189,10 @@ export const Typography = () => {
 			<p>
 				Make a paragraph stand out by adding <code>.lead</code>.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<p className="lead">This is a lead paragraph. It stands out from regular paragraphs.</p>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{' '}
@@ -203,7 +203,7 @@ export const Typography = () => {
 				<span className="bd-content-title">Inline text elements</span>
 			</h2>
 			<p>Styling for common inline HTML5 elements.</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<p>
 					You can use the mark tag to <mark>highlight</mark> text.
 				</p>
@@ -229,7 +229,7 @@ export const Typography = () => {
 					<em>This line rendered as italicized text.</em>
 				</p>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
@@ -263,7 +263,7 @@ export const Typography = () => {
 			<p>
 				Add <code>.initialism</code> to an abbreviation for a slightly smaller font-size.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<p>
 					<abbr title="attribute">attr</abbr>
 				</p>
@@ -273,7 +273,7 @@ export const Typography = () => {
 					</abbr>
 				</p>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
@@ -286,12 +286,12 @@ export const Typography = () => {
 				<code>&lt;blockquote className="blockquote"&gt;</code> around any{' '}
 				<abbr title="HyperText Markup Language">HTML</abbr> as the quote.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<blockquote className="blockquote">
 					<p className="mb-0">A well-known quote, contained in a blockquote element.</p>
 				</blockquote>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
@@ -303,7 +303,7 @@ export const Typography = () => {
 				Add a <code>&lt;footer className="blockquote-footer"&gt;</code> for identifying the source. Wrap the
 				name of the source work in <code>&lt;cite&gt;</code>.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<blockquote className="blockquote">
 					<p className="mb-0">A well-known quote, contained in a blockquote element.</p>
 					<footer className="blockquote-footer">
@@ -311,7 +311,7 @@ export const Typography = () => {
 					</footer>
 				</blockquote>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
@@ -320,7 +320,7 @@ export const Typography = () => {
 				<span className="bd-content-title">Alignment</span>
 			</h3>
 			<p>Use text utilities as needed to change the alignment of your blockquote.</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<blockquote className="blockquote text-center">
 					<p className="mb-0">&gt;A well-known quote, contained in a blockquote element.</p>
 					<footer className="blockquote-footer">
@@ -328,12 +328,12 @@ export const Typography = () => {
 					</footer>
 				</blockquote>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
 			</div>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<blockquote className="blockquote text-right">
 					<p className="mb-0">A well-known quote, contained in a blockquote element.</p>
 					<footer className="blockquote-footer">
@@ -341,7 +341,7 @@ export const Typography = () => {
 					</footer>
 				</blockquote>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
@@ -357,7 +357,7 @@ export const Typography = () => {
 				<strong>This only applies to immediate children list items</strong>, meaning you will need to add the
 				class for any nested lists as well.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<ul className="list-unstyled">
 					<li>This is a list.</li>
 					<li>It appears completely unstyled.</li>
@@ -374,7 +374,7 @@ export const Typography = () => {
 					<li>This may still come in handy in some situations.</li>
 				</ul>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
@@ -386,14 +386,14 @@ export const Typography = () => {
 				Remove a list’s bullets and apply some light <code>margin</code> with a combination of two classes,{' '}
 				<code>.list-inline</code> and <code>.list-inline-item</code>.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<ul className="list-inline">
 					<li className="list-inline-item">This is a list item.</li>
 					<li className="list-inline-item">And another one.</li>
 					<li className="list-inline-item">But they're displayed inline.</li>
 				</ul>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>
@@ -406,7 +406,7 @@ export const Typography = () => {
 				mixins). For longer terms, you can optionally add a <code>.text-truncate</code> class to truncate the
 				text with an ellipsis.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<dl className="row">
 					<dt className="col-sm-3">Description lists</dt>
 					<dd className="col-sm-9">A description list is perfect for defining terms.</dd>
@@ -435,7 +435,7 @@ export const Typography = () => {
 					</dd>
 				</dl>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html"></code>
 				</pre>

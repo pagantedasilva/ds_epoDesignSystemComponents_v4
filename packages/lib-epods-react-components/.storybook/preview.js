@@ -57,7 +57,7 @@ export const parameters = {
 		///page: () => <DocsPage subtitleSlot={({ kind }) => `Subtitle: ${kind}`} />,
 	},
 	backgrounds: {
-		default: 'gray',
+		default: 'white',
 		values: [
 			{ name: 'white', value: '#fff' },
 			{ name: 'gray', value: '#f2f2f2' },
@@ -68,7 +68,7 @@ export const parameters = {
 	themes: {
 		default: 'corporate',
 		list: [
-			{ name: 'corporate', class: '', color: '#00aced' },
+			{ name: 'corporate', class: '', color: '#ffffff' },
 			{ name: 'dark', class: 'dark', color: '#2f3a40' },
 		],
 	},

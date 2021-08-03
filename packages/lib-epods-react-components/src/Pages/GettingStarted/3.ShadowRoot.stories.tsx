@@ -1,7 +1,7 @@
 import React from 'react';
 //w-lg-16-24 mx-auto
 const Story = () => (
-	<div className="p-m w-lg-16-24 mx-auto">
+	<div className="p-m mx-auto">
 		<style>
 			{`
             .bd-example-border-utils [class^="border"] {
@@ -303,7 +303,7 @@ export const ContentWebComponent = () => {
 				</ul>
 			</li>
 		</ul>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`class TestWebComponent extends HTMLElement {
@@ -329,7 +329,7 @@ export const ContentWebComponent = () => {
 			the element's internal shadow DOM structure, which is then attached to the shadow root, attach some CSS to
 			the shadow root to style it and render the {`<Example />`} component into the 'root' DOM node.
 		</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`import React from "react";
@@ -382,7 +382,7 @@ export class TestWebComponent extends HTMLElement {
 			In the parameters we specify the element name (test-web-component), and then the class name
 			(TestWebComponent) that defines its functionality.
 		</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`// Register the element
@@ -399,7 +399,7 @@ customElements.define("test-web-component", TestWebComponent);`}
 				</ul>
 			</li>
 		</ul>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`...
@@ -436,7 +436,7 @@ customElements.define("test-web-component", TestWebComponent);
 				</ul>
 			</li>
 		</ul>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
 					{`import React, { useState } from "react";
@@ -470,15 +470,22 @@ export default App;
 		<h3>Gulp to get styles locally</h3>
 		<hr />
 		<h4>Install gulp</h4>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>npm install gulp</code>
 			</pre>
 		</div>
 		<p>&nbsp;</p>
 		<h4>Create gulpfile.js</h4>
+		<ul className="mt-m ml-n-l">
+			<li style={{ listStyle: 'none' }}>
+				<ul className="ul-tree">
+					<li>gulpfile.js</li>
+				</ul>
+			</li>
+		</ul>
 		<hr />
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`var gulp = require('gulp');
@@ -507,8 +514,15 @@ gulp.task('default', function (done) {
 		</div>
 		<p>&nbsp;</p>
 		<h4>Add gulp scripts into package.json file</h4>
+		<ul className="mt-m ml-n-l">
+			<li style={{ listStyle: 'none' }}>
+				<ul className="ul-tree">
+					<li>package.json</li>
+				</ul>
+			</li>
+		</ul>
 		<hr />
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`...
@@ -526,12 +540,24 @@ gulp.task('default', function (done) {
 		</div>
 		<p>&nbsp;</p>
 		<h3>Import styles</h3>
+		<ul className="mt-m ml-n-l">
+			<li style={{ listStyle: 'none' }}>
+				<b>src</b>
+				<ul className="ul-tree">
+					<li>
+						webComponents
+						<ul className="ul-tree">
+							<li>WebComponent.tsx</li>
+						</ul>
+					</li>
+				</ul>
+			</li>
+		</ul>
 		<hr />
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`...   
-// Render the React component into the 'root' DOM node
 ReactDOM.render(
 	<StyletronProvider value={styletron}>
 	<BaseProvider theme={Theme}>
@@ -549,9 +575,17 @@ ReactDOM.render(
 			</pre>
 		</div>
 		<p>&nbsp;</p>
-		<h4>Other styles</h4>
+		<p className="strong">Add some css utilities used in the examples</p>
+		<ul>
+			<li>
+				<b>layout.min.css:</b> Contains a grid system based on css-flex
+			</li>
+			<li>
+				<b>utilities.min.css:</b> Contains css utility classes like borders, margins, colors...
+			</li>
+		</ul>
 		<hr />
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`<link rel="stylesheet" href="/dist/assets/layout.min.css" />
@@ -563,20 +597,20 @@ ReactDOM.render(
 		<h2>Use webpack</h2>
 		<hr />
 		<div className="alert alert-warning">
-			For the moment there no alternative via <code className="highlighter-rouge">react-app-rewired</code>.
+			For the moment there is no alternative via <code className="highlighter-rouge">react-app-rewired</code>.
 		</div>
 		<p>
 			For using a custom webpack configuration, remove the{' '}
 			<code className="highlighter-rouge">react-scripts</code> dependency.
 		</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>{`npm un react-scripts`}</code>
 			</pre>
 		</div>
 		<h4>Install webpack.</h4>
 		<hr />
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`npm install --save-dev webpack webpack-cli 
@@ -586,7 +620,7 @@ npm install --save-dev webpack-dev-server`}
 		</div>
 		<h4>Install webpack plugins and loaders</h4>
 		<hr />
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`npm install --save-dev ts-loader babel-loader
@@ -601,7 +635,7 @@ npm install --save-dev copy-webpack-plugin html-webpack-plugin`}
 			Create in the root fonder a file (<code className="highlighter-rouge">webpack.config.js</code>). Add the
 			following configuration
 		</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`var path = require("path");
@@ -649,7 +683,7 @@ module.exports = {
 		</div>
 		<h4>Update package.json scripts</h4>
 		<hr />
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`- "start": "gulp && react-scripts start",
@@ -666,7 +700,7 @@ module.exports = {
 		<p>&nbsp;</p>
 		<h2>Install Babel</h2>
 		<hr />
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`npm install --save-dev @babel/core @babel/cli @babel/plugin-proposal-class-properties @babel/preset-env @babel/preset-typescript @babel/preset-react`}
@@ -679,7 +713,7 @@ module.exports = {
 			Create in the root fonder a file (<code className="highlighter-rouge">.babelrc</code>). Add the following
 			configuration
 		</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`{
