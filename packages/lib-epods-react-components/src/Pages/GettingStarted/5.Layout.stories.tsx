@@ -67,7 +67,7 @@ const Story = () => (
 				</ul>
 			</li>
 		</ul>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-javascript hljs " style={{ overflowX: 'auto' }}>
 					{`...

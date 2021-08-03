@@ -77,7 +77,7 @@ export const Colors = () => {
 				<span className="bd-content-title">Color</span>
 			</h2>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<p className="p-s mb-xs text-primary">
 					.text-primary
 					<small className="text-dark float-right">(Theme provider var: --epods--color-primary)</small>
@@ -131,7 +131,7 @@ export const Colors = () => {
 					<small className="text-light float-right">(Theme provider var: --epods--color-primary)</small>
 				</p>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						&lt;p class="p-s mb-xs text-primary"&gt;.text-primary&lt;/p&gt;
@@ -175,7 +175,7 @@ export const Colors = () => {
 				, so in some cases you’ll want to use <code className="highlighter-rouge">.text-*</code> utilities.
 			</p>
 			<hr />
-			<div className="bd-example">
+			<div className="bd-example border">
 				<p className="p-s mb-xs bg-primary text-white">
 					.bg-primary
 					<small className="text-white float-right">(Theme provider var: --epods--color-primary)</small>
@@ -225,7 +225,7 @@ export const Colors = () => {
 					<small className="float-right">(Theme provider var: --epods--color-primary)</small>
 				</p>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						&lt;p class="p-s mb-xs bg-primary text-white"&gt;.bg-primary&lt;/p&gt;

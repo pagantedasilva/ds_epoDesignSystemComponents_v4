@@ -53,6 +53,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
+		zIndex: 'var(--epods--zindex-feedback)' as any,
 		...marginSize('0', '0', '0', '0'),
 		...paddingSize(
 			$theme.feedback.feedbackBodyPaddingTopBottom,

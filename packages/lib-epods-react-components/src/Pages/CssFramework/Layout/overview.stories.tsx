@@ -61,8 +61,8 @@ export const Overview = () => {
 			<hr />
 			<p className="py-s mt-s mb-l">
 				<b>
-					Components and options for laying out your Bootstrap project, including wrapping containers, a
-					powerful grid system, a flexible media object, and responsive utility classes.
+					Components and options for laying out your project, including wrapping containers, a powerful grid
+					system, a flexible media object, and responsive utility classes.
 				</b>
 			</p>
 			<h2 id="containers">Containers</h2>
@@ -268,7 +268,7 @@ export const Overview = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container-fluid ">
@@ -298,7 +298,7 @@ export const Overview = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container ">
@@ -328,7 +328,7 @@ export const Overview = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container-fluid container-md container-xl-fluid ">

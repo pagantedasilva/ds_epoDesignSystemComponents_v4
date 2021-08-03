@@ -1,7 +1,7 @@
 import React from 'react';
 
 const Story = () => (
-	<div className="p-m w-lg-16-24 mx-auto">
+	<div className="p-m mx-auto">
 		<style>
 			{`
             .bd-example-border-utils [class^="border"] {
@@ -58,7 +58,7 @@ const Story = () => (
 			lines:
 		</p>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
 					{`@epo:registry=https://npms.internal.epo.org/repository/npm-private
@@ -150,7 +150,10 @@ loglevel=notice`}
 			In <code>/.vscode/settings.json</code> file:
 		</p>
 
-		<div className="highlight" style={{ height: '300px', overflowY: 'auto' }}>
+		<div
+			className="highlight border-bottom border-left border-right"
+			style={{ height: '300px', overflowY: 'auto' }}
+		>
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
 					{`{
@@ -209,94 +212,9 @@ loglevel=notice`}
 			</pre>
 		</div>
 
-		<h3 className="mt-l">Lint configuration</h3>
-
-		<div className="highlight" style={{ height: '300px', overflowY: 'auto' }}>
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`module.exports = {
-	parserOptions: {
-		ecmaVersion: 2018, // Allows for the parsing of modern ECMAScript features
-		sourceType: 'module', // Allows for the use of imports
-		ecmaFeatures: {
-			jsx: true, // Allows for the parsing of JSX
-		},
-	},
-	extends: [
-		'plugin:react/recommended', // Uses the recommended rules from @eslint-plugin-react
-		'prettier/react',
-		'plugin:@typescript-eslint/recommended', // Uses the recommended rules from the @typescript-eslint/eslint-plugin
-		'prettier/@typescript-eslint', // Uses eslint-config-prettier to disable ESLint rules from @typescript-eslint/eslint-plugin that would conflict with prettier
-		'plugin:jsx-a11y/recommended',
-		'plugin:jest/recommended',
-		'plugin:jest/style',
-		'plugin:jest-formatting/recommended',
-		'plugin:prettier/recommended', // IMPORTANT: Make sure this is always the last configuration in the extends array. Enables eslint-plugin-prettier and displays prettier errors as ESLint errors.
-	],
-	ignorePatterns: [
-		'**/coverage',
-		'**/lib',
-		'**/node_modules',
-		'**/.storybook',
-		'**/config-files',
-		'**/__tests__',
-		'**/*.log',
-		'**/*.mdx',
-		'**/*.scss',
-	],
-	rules: {
-		'@typescript-eslint/no-empty-interface': 'off',
-		'@typescript-eslint/interface-name-prefix': ['error', 'always'],
-		'react-hooks/rules-of-hooks': 'warn',
-		'react-hooks/exhaustive-deps': 'warn',
-	},
-	plugins: [
-		'react',
-		'react-hooks',
-		'@typescript-eslint',
-		'jsx-a11y',
-		'jest',
-		'jest-formatting',
-		'prettier', // Leave this as the last plugin!
-	],
-};
-`}
-				</code>
-			</pre>
-		</div>
-
-		<h3 className="mt-l">StyleLint configuration</h3>
-
-		<div className="highlight" style={{ height: '300px', overflowY: 'auto' }}>
-			<pre>
-				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
-					{`module.exports = {
-	extends: 'stylelint-config-recommended',
-	ignoreFiles: [
-		'**/coverage/**',
-		'**/lib/**',
-		'**/node_modules/**',
-		'**/*.md',
-		'**/.storybook/**',
-		'**/codepoints/**',
-		'**/docs/**',
-		'**/config-files/**',
-		'**/Components/**/*.scss',
-		'**/__tests__/**',
-	],
-	plugins: ['stylelint-scss'],
-	rules: {
-		'at-rule-no-unknown': null,
-		'scss/at-rule-no-unknown': true,
-	},
-};`}
-				</code>
-			</pre>
-		</div>
-
 		<h3 className="mt-l">Prettier configuration</h3>
 
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
 					{`module.exports = {
@@ -311,46 +229,6 @@ loglevel=notice`}
 				</code>
 			</pre>
 		</div>
-
-		<p>&nbsp;</p>
-
-		<h2>Avoid typical cache errors</h2>
-
-		<hr />
-		<p>
-			Sometimes npm needs to remove the cache, or maybe you want&nbsp;to be sure you are doing a clean
-			installation.
-		</p>
-
-		<p>Here&nbsp;are 3 commands to clean the project:</p>
-
-		<p>
-			<strong>Clear npm cache:</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">npm cache clean --force</code>
-		</p>
-
-		<p>
-			<strong>Remove all node_modules folders (recursively):</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">find . -type d -name 'node_modules' -exec rm -rf {} \;</code>
-		</p>
-
-		<p>
-			<strong>Remove all package-lock.json files&nbsp;(recursively):</strong>
-		</p>
-
-		<p>
-			<code className="highlighter-rouge">find . -type f -name 'package-lock.json' -exec rm -rf {} \;</code>
-		</p>
-
-		<p className="alert alert-warning">
-			These are Linux native commands. Under Windows OS it can be run with a Git Bash application.
-		</p>
 	</div>
 );
 

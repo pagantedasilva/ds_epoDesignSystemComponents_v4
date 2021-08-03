@@ -47,7 +47,7 @@ const Story = () => (
 		<p>
 			Add this in <code>gulpfile.js</code>
 		</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`gulp.src('node_modules/@epo/epods-react-components/lib/CSS/base-dark.min.css').pipe(
@@ -59,7 +59,7 @@ const Story = () => (
 		<h2>Create a theme-switcher</h2>
 		<hr />
 		<p>Create the following component</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`export const ThemeSwitcher = ({ getStatus }: any) => {
@@ -114,7 +114,7 @@ const Story = () => (
 		<p>
 			Remove this from <code>src/WebComponent.tsx</code>
 		</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>
 					{`- <link rel="stylesheet" href="dist/assets/base.min.css" />
@@ -126,7 +126,7 @@ const Story = () => (
 		<p>
 			Then add the <code>ThemeSwitcher</code> component in <code>src/Example.tsx</code>
 		</p>
-		<div className="highlight">
+		<div className="highlight border-bottom border-left border-right">
 			<pre>
 				<code style={{ overflowX: 'auto' }}>{`import React, { useState } from "react";
 import { Radio } from "@epo/epods-react-components-alpha/lib/Components/Radio";

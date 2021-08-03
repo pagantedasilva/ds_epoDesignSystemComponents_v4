@@ -56,8 +56,8 @@ export const Grid = () => {
         .bd-example-row .row>.col, .bd-example-row .row>[class^="col-"] {
             padding-top: .75rem;
             padding-bottom: .75rem;
-            background-color: rgba(86,61,124,0.15);
-            border: 1px solid rgba(86,61,124,0.2);
+			background-color: var(--epods--color-bg-light);
+			border: 1px solid var(--epods--border-color);
         }
         `}
 			</style>
@@ -89,7 +89,7 @@ export const Grid = () => {
 				</a>{' '}
 				for background, terminology, guidelines, and code snippets.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col">One of three columns</div>
@@ -98,7 +98,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">{`
 <div className="row">
@@ -140,7 +140,7 @@ export const Grid = () => {
 					if you want three equal-width columns across, you can use <code>.col-4</code>.
 				</li>
 				<li>
-					Column <code>width</code>s are set in percentages, so they’re always fluid and sized relative to
+					Column <code>widths</code> are set in percentages, so they’re always fluid and sized relative to
 					their parent element.
 				</li>
 				<li>
@@ -177,99 +177,235 @@ export const Grid = () => {
 			</h2>
 			<hr />
 			<p>
-				While Bootstrap uses <code>em</code>s or <code>rem</code>s for defining most sizes, <code>px</code>s are
-				used for grid breakpoints and container widths. This is because the viewport width is in pixels and does
-				not change with the <a href="https://drafts.csswg.org/mediaqueries-3/#units">font size</a>.
+				While the CSS framework uses <code>em</code>s or <code>rem</code>s for defining most sizes,{' '}
+				<code>px</code>s are used for grid breakpoints and container margins. This is because the viewport width
+				is in pixels and does not change with the{' '}
+				<a href="https://drafts.csswg.org/mediaqueries-3/#units">font size</a>.
 			</p>
-			<p>See how aspects of the Bootstrap grid system work across multiple devices with a handy table.</p>
+			<p>See how aspects of the grid system work across multiple devices with a handy table.</p>
 			<table className="table table-bordered table-striped w-100">
 				<thead>
 					<tr>
-						<th></th>
-						<th className="text-center">
-							Extra small
-							<br />
-							<small>&lt;576px</small>
-						</th>
-						<th className="text-center">
-							Small
-							<br />
-							<small>≥576px</small>
-						</th>
-						<th className="text-center">
-							Medium
-							<br />
-							<small>≥768px</small>
-						</th>
-						<th className="text-center">
-							Large
-							<br />
-							<small>≥992px</small>
-						</th>
-						<th className="text-center">
-							Extra large
-							<br />
-							<small>≥1200px</small>
-						</th>
+						<th scope="col">Type</th>
+						<th scope="col">Breakpoint</th>
+						<th scope="col">Viewport range</th>
+						<th scope="col">Columns</th>
+						<th scope="col">Margin-width</th>
+						<th scope="col">Gutter</th>
+						<th scope="col">CSS prefix</th>
 					</tr>
 				</thead>
 				<tbody>
 					<tr>
-						<th className="text-nowrap" scope="row">
-							Max container width
-						</th>
-						<td>None (auto)</td>
-						<td>540px</td>
-						<td>720px</td>
-						<td>960px</td>
-						<td>1140px</td>
-					</tr>
-					<tr>
-						<th className="text-nowrap" scope="row">
-							Class prefix
-						</th>
 						<td>
-							<code>.col-</code>
+							<span>Smartphone</span>
 						</td>
 						<td>
-							<code>.col-sm-</code>
+							<b>Breakpoint</b> <span>XS</span>
 						</td>
 						<td>
-							<code>.col-md-</code>
+							<span>&nbsp;&lt;414 px</span>
 						</td>
 						<td>
-							<code>.col-lg-</code>
+							<span>4</span>
 						</td>
 						<td>
-							<code>.col-xl-</code>
+							<span>0 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-xs</span>
 						</td>
 					</tr>
 					<tr>
-						<th className="text-nowrap" scope="row">
-							# of columns
-						</th>
-						<td colspan="5">12</td>
+						<td>
+							<span>Smartphone plus</span>
+						</td>
+						<td>
+							<b>Breakpoint</b> <span>SM</span>
+						</td>
+						<td>
+							<span>≥414 px &lt;768 px</span>
+						</td>
+						<td>
+							<span>4</span>
+						</td>
+						<td>
+							<span>0 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-sm</span>
+						</td>
 					</tr>
 					<tr>
-						<th className="text-nowrap" scope="row">
-							Gutter width
-						</th>
-						<td colspan="5">30px (15px on each side of a column)</td>
+						<td>
+							<span>Tablet portrait</span>
+						</td>
+						<td>
+							<b>Breakpoint</b> <span>MD</span>
+						</td>
+						<td>
+							<span>≥768 px &lt;960 px</span>
+						</td>
+						<td>
+							<span>12</span>
+						</td>
+						<td>
+							<span>12 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-md</span>
+						</td>
 					</tr>
 					<tr>
-						<th className="text-nowrap" scope="row">
-							Nestable
-						</th>
-						<td colspan="5">Yes</td>
+						<td>
+							<span>Tablet landscape</span>
+						</td>
+						<td>
+							<b>Breakpoint</b> <span>LG</span>
+						</td>
+						<td>
+							<span>≥960 px &lt;1280 px</span>
+						</td>
+						<td>
+							<span>12</span>
+						</td>
+						<td>
+							<span>12 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-lg</span>
+						</td>
 					</tr>
 					<tr>
-						<th className="text-nowrap" scope="row">
-							Column ordering
-						</th>
-						<td colspan="5">Yes</td>
+						<td>
+							<span>EPO small laptop</span>
+						</td>
+						<td>
+							<b>Breakpoint</b> <span>XL</span>
+						</td>
+						<td>
+							<span>≥1280 px &lt;1600 px</span>
+						</td>
+						<td>
+							<span>12</span>
+						</td>
+						<td>
+							<span>12 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-xl</span>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<span>EPO laptop&nbsp;</span>
+						</td>
+						<td>
+							<b>Breakpoint</b> <span>XL2</span>
+						</td>
+						<td>
+							<span>≥1600 px &lt;1921 px</span>
+						</td>
+						<td>
+							<span>24</span>
+						</td>
+						<td>
+							<span>12 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-xl2</span>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<span>EPO desktop 2017</span>
+						</td>
+						<td>
+							<b>Breakpoint</b> <span>XXL</span>
+						</td>
+						<td>
+							<span>&gt;1921 px &lt;2560 px</span>
+						</td>
+						<td>
+							<span>24</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-xxl</span>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<span>4K ultrawide</span>
+						</td>
+						<td>
+							<span>XXXL</span>
+						</td>
+						<td>
+							<span>≥2600 px &lt;5120 px</span>
+						</td>
+						<td>
+							<span>48</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-xxxl</span>
+						</td>
+					</tr>
+					<tr>
+						<td>
+							<span>5K super ultrawide</span>
+						</td>
+						<td>
+							<span>XXXL2</span>
+						</td>
+						<td>
+							<span>≥5120 px</span>
+						</td>
+						<td>
+							<span>48</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>24 px</span>
+						</td>
+						<td>
+							<span>col-xxxl2</span>
+						</td>
 					</tr>
 				</tbody>
 			</table>
+
 			<h2 id="auto-layout-columns">
 				<span className="bd-content-title">Auto-layout columns</span>
 			</h2>
@@ -286,7 +422,7 @@ export const Grid = () => {
 				<code>xl</code>. Add any number of unit-less classes for each breakpoint you need and every column will
 				be the same width.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col">1 of 2</div>
@@ -299,7 +435,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`
@@ -331,7 +467,7 @@ export const Grid = () => {
 				are workarounds for older browser versions, but they shouldn’t be necessary if your target browsers
 				don’t fall into the buggy versions.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col">col</div>
@@ -342,7 +478,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -370,7 +506,7 @@ export const Grid = () => {
 				Since cols-xs-6 is using 6 of 12 columns from the grid, it means this col is going to use the 50% from
 				the full width. This percentage is keeped along bigest viewports.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col">1 of 3</div>
@@ -384,7 +520,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`
@@ -409,7 +545,7 @@ export const Grid = () => {
 			<p>
 				Use <code>col-auto</code> class to size columns based on the natural width of their content.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row justify-content-md-center">
 						<div className="col col-lg-2">1 of 3</div>
@@ -423,7 +559,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -458,7 +594,7 @@ export const Grid = () => {
 				<code>.col-*</code> classes. Specify a numbered class when you need a particularly sized column;
 				otherwise, feel free to stick to <code>.col</code>.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col">col</div>
@@ -472,7 +608,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -497,7 +633,7 @@ export const Grid = () => {
 				Using a single set of <code>.col-sm-*</code> classes, you can create a basic grid system that starts out
 				stacked and becomes horizontal at the small breakpoint (<code>sm</code>).
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-sm-8">col-sm-8</div>
@@ -510,7 +646,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -534,7 +670,7 @@ export const Grid = () => {
 				Don’t want your columns to simply stack in some grid tiers? Use a combination of different classes for
 				each tier as needed. See the example below for a better idea of how it all works.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-md-8">.col-md-8</div>
@@ -553,7 +689,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -587,12 +723,12 @@ export const Grid = () => {
 				matching padding utility.
 			</p>
 			<p>
-				Here’s an example of customizing the Bootstrap grid at the large (<code>lg</code>) breakpoint and above.
-				We’ve increased the <code>.col</code> padding with <code>.px-lg-xl</code>, counteracted that with{' '}
+				Here’s an example of customizing the grid at the large (<code>lg</code>) breakpoint and above. We’ve
+				increased the <code>.col</code> padding with <code>.px-lg-xl</code>, counteracted that with{' '}
 				<code>.mx-lg-nxl</code> on the parent <code>.row</code> and then adjusted the <code>.container</code>{' '}
 				wrapper with <code>.px-lg-xl</code>.
 			</p>
-			<div className="bd-example">
+			<div className="bd-example border">
 				<div className="container px-lg-xl">
 					<div className="row mx-lg-nxl">
 						<div className="col py-m px-lg-xl border bg-light">Custom column padding</div>
@@ -600,7 +736,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container px-lg-xl">
@@ -622,7 +758,7 @@ export const Grid = () => {
 				as a shortcut.
 			</p>
 			<p>Use these row columns classes to quickly create basic grid layouts or to control your card layouts.</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row row-cols-2">
 						<div className="col">Column</div>
@@ -632,7 +768,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -646,7 +782,7 @@ export const Grid = () => {
 					</code>
 				</pre>
 			</div>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row row-cols-3">
 						<div className="col">Column</div>
@@ -656,7 +792,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -670,7 +806,7 @@ export const Grid = () => {
 					</code>
 				</pre>
 			</div>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row row-cols-4">
 						<div className="col">Column</div>
@@ -680,7 +816,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -694,7 +830,7 @@ export const Grid = () => {
 					</code>
 				</pre>
 			</div>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row row-cols-4">
 						<div className="col">Column</div>
@@ -704,7 +840,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -718,7 +854,7 @@ export const Grid = () => {
 					</code>
 				</pre>
 			</div>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row row-cols-1 row-cols-sm-2 row-cols-md-4">
 						<div className="col">Column</div>
@@ -728,7 +864,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -757,7 +893,7 @@ export const Grid = () => {
 			<h3 id="vertical-alignment">
 				<span className="bd-content-title">Vertical alignment</span>
 			</h3>
-			<div className="bd-example bd-example-row bd-example-row-flex-cols">
+			<div className="bd-example border bd-example-row bd-example-row-flex-cols">
 				<div className="container">
 					<div className="row align-items-start bg-light mb-s" style={{ height: '100px' }}>
 						<div className="col">One of three columns</div>
@@ -776,7 +912,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -799,7 +935,7 @@ export const Grid = () => {
 					</code>
 				</pre>
 			</div>
-			<div className="bd-example bd-example-row bd-example-row-flex-cols">
+			<div className="bd-example border bd-example-row bd-example-row-flex-cols">
 				<div className="container">
 					<div className="row bg-light mb-s" style={{ height: '100px' }}>
 						<div className="col align-self-start">One of three columns</div>
@@ -808,7 +944,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -824,7 +960,7 @@ export const Grid = () => {
 			<h3 id="horizontal-alignment">
 				<span className="bd-content-title">Horizontal alignment</span>
 			</h3>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row justify-content-start">
 						<div className="col-4">One of two columns</div>
@@ -848,7 +984,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -895,7 +1031,7 @@ export const Grid = () => {
 				<strong>Need an edge-to-edge design?</strong> Drop the parent <code>.container</code> or{' '}
 				<code>.container-fluid</code>.
 			</p>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-scss" data-lang="scss"></code>
 				</pre>
@@ -904,13 +1040,13 @@ export const Grid = () => {
 				In practice, here’s how it looks. Note you can continue to use this with all other predefined grid
 				classes (including column widths, responsive tiers, reorders, and more).
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="row no-gutter">
 					<div className="col-sm-6 col-md-8">.col-sm-6 .col-md-8</div>
 					<div className="col-6 col-md-4">.col-6 .col-md-4</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="row no-gutter">
@@ -927,7 +1063,7 @@ export const Grid = () => {
 				If more than 12 columns are placed within a single row, each group of extra columns will, as one unit,
 				wrap onto a new line.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-9">.col-9</div>
@@ -945,7 +1081,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -975,7 +1111,7 @@ export const Grid = () => {
 				<code>width: 100%</code> wherever you want to wrap your columns to a new line. Normally this is
 				accomplished with multiple <code>.row</code>s, but not every implementation method can account for this.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-6 col-sm-3">.col-6 .col-sm-3</div>
@@ -988,7 +1124,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -1009,7 +1145,7 @@ export const Grid = () => {
 				You may also apply this break at specific breakpoints with our{' '}
 				<a href="/docs/4.6/utilities/display/">responsive display utilities</a>.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-6 col-sm-4">.col-6 .col-sm-4</div>
@@ -1022,7 +1158,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -1052,7 +1188,7 @@ export const Grid = () => {
 				<code>.order-1.order-md-2</code>). Includes support for <code>1</code> through <code>12</code> across
 				all five grid tiers.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col">First in DOM, no order applied</div>
@@ -1061,7 +1197,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -1080,7 +1216,7 @@ export const Grid = () => {
 				<code>order: $columns + 1</code>), respectively. These classes can also be intermixed with the numbered{' '}
 				<code>.order-*</code> classes as needed.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col order-last">First in DOM, ordered last</div>
@@ -1089,7 +1225,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -1118,7 +1254,7 @@ export const Grid = () => {
 				margin of a column by <code>*</code> columns. For example, <code>.offset-md-4</code> moves{' '}
 				<code>.col-md-4</code> over four columns.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-md-4">.col-md-4</div>
@@ -1133,7 +1269,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -1156,7 +1292,7 @@ export const Grid = () => {
 				In addition to column clearing at responsive breakpoints, you may need to reset offsets. See this in
 				action in <a href="/docs/4.6/examples/grid/">the grid example</a>.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-sm-5 col-md-6">.col-sm-5 .col-md-6</div>
@@ -1172,7 +1308,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -1199,7 +1335,7 @@ export const Grid = () => {
 				With the move to flexbox in v4, you can use margin utilities like <code>.mr-auto</code> to force sibling
 				columns away from one another.
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-md-4">.col-md-4</div>
@@ -1215,7 +1351,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">
@@ -1244,7 +1380,7 @@ export const Grid = () => {
 				include a set of columns that add up to 12 or fewer (it is not required that you use all 12 available
 				columns).
 			</p>
-			<div className="bd-example bd-example-row">
+			<div className="bd-example border bd-example-row">
 				<div className="container">
 					<div className="row">
 						<div className="col-sm-9">
@@ -1257,7 +1393,7 @@ export const Grid = () => {
 					</div>
 				</div>
 			</div>
-			<div className="highlight">
+			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
 						{`<div className="container">

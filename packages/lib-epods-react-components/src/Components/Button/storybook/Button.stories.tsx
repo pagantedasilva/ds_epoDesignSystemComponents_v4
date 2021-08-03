@@ -61,7 +61,7 @@ export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 				<Button {...args} theme="toggle" isSelected>
 					Full screen
 				</Button>{' '}
-				<Button {...args} theme="minimal">
+				<Button {...args} theme="tertiary-phantom">
 					Read more
 				</Button>{' '}
 			</div>
