@@ -25,5 +25,5 @@
 
 // TODO: how can we do this is a nice way? (problem: popover inside drawer)
 [data-baseweb='popover']:not([data-epo='epo-popover']) {
-	z-index: 99;
+	z-index: var(--epods--zindex-popover);
 }

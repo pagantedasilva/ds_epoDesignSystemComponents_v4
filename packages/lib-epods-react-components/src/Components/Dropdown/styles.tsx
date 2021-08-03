@@ -19,6 +19,7 @@ export const rootStyle = () => {
 		fontSize: 'var(--epods--dropdrown-text-size)',
 		fontFamily: 'var(--epods--font-secondary)',
 		color: 'var(--epods--dropdrown-text-color)',
+		zIndex: 'var(--epods--zindex-dropdown)',
 	};
 };
 
