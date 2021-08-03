@@ -18,6 +18,7 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 	return {
 		position: 'relative',
 		boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
+		zIndex: 'var(--epods--zindex-dialog)' as any,
 		...paddingSize('1.8rem', '2.6rem', '1.8rem', '2.6rem'),
 		...dialogDialogColor(props.kind, theme),
 	};
@@ -26,7 +27,7 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 // TODO change background color to var(--epods--color-bluegrey-950) with color opacity (needed alignment with UX team)
 export const dialogBackdropStyles = {
 	backgroundColor: 'rgba(69, 90, 100, 0.15)',
-	//opacity: 0.15,
+	zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
 };
 
 export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) => {

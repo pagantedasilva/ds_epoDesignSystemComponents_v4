@@ -62,11 +62,12 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 			style: () => ({
 				boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143,0.3)',
 				backgroundColor: 'var(--epods--color-bg)',
+				zIndex: 'var(--epods--zindex-drawer)' as any,
 			}),
 		},
 		Root: {
 			style: {
-				zIndex: props.zIndex || 99,
+				zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
 			},
 			props: {
 				'data-epo': `epo-drawer-${meta.version}`,

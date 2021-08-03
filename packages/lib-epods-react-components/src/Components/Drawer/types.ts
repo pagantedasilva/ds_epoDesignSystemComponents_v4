@@ -21,10 +21,6 @@ export interface ISharedOwnProps {
 	 */
 	offset?: string;
 	/**
-	 * Sets the z-index attribute
-	 */
-	zIndex?: number;
-	/**
 	 * Remove paddings for full width content like navigation lists
 	 */
 	noLateralMargins?: boolean;

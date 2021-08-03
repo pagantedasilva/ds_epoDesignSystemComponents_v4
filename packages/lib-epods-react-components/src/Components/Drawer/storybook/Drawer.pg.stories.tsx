@@ -15,7 +15,6 @@ export default {
 		size: { table: { category: 'Control' } },
 		offset: { table: { category: 'Control' } },
 		showBackdrop: { table: { category: 'Control' }, defaultValue: false },
-		zIndex: { table: { disable: true } },
 		children: { table: { category: 'Content' } },
 		maintitle: { table: { category: 'Content' }, defaultValue: 'Title' },
 		subtitle: { table: { category: 'Content' }, defaultValue: 'Subtitle' },
