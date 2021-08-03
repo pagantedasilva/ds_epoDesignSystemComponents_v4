@@ -13,7 +13,6 @@ export function reducer(state: State, action: Action): State {
 		case 'ADD_COMPONENT_INSTANCE': {
 			const { instanceId, props } = action.payload;
 			if (!props) {
-				console.log('no props received');
 				return state;
 			}
 
@@ -45,7 +44,6 @@ export const FlexLayoutProvider: React.FC<{
 }> = ({ componentMap, children }) => {
 	// @ts-ignore
 	const [state, dispatch] = React.useReducer(reducer, setInitialState(componentMap));
-	console.log('components', componentMap);
 
 	return (
 		// @ts-ignore
@@ -54,7 +52,7 @@ export const FlexLayoutProvider: React.FC<{
 };
 
 export const FlexLayoutRenderer: React.FC = () => {
-	const { state, dispatch } = useFlexLayoutState();
+	const { state } = useFlexLayoutState();
 
 	const factory = (node: TabNode) => {
 		const componentType = node.getComponent();
@@ -73,7 +71,6 @@ export const FlexLayoutRenderer: React.FC = () => {
 		const Match = state.componentMap[componentType];
 
 		if (Match) {
-			// const { Component, props } = match;
 			// @ts-ignore
 			return <Match {...props} />;
 		}

@@ -3,7 +3,7 @@ import { ArrowDirection, FocusManager } from '.';
 import { ButtonGroup } from '../../Components/Button-group';
 import { Button } from '../../Components/Button';
 import { Accordion } from '../../Components/Accordion';
-import { StatefulPanel, Panel } from '../../Components/Panel';
+import { StatefulPanel } from '../../Components/Panel';
 
 export default {
 	title: 'Experimental/FocusManager',
