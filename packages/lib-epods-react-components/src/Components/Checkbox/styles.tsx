@@ -60,7 +60,7 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 			verticalAlign: '0',
 			cursor: 'pointer',
 			textShadow: isfocused
-				? '0 0 0.2rem var(--epods--color-focus), 0 0 0.2rem var(--epods--color-focus), 0 0 0.2rem var(--epods--color-focus), 0 0 0.2rem var(--epods--color-focus), 0 0 0.3rem var(--epods--color-focus), 0 0 0.3rem var(--epods--color-focus)'
+				? '0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.3rem var(--epods--color-border-focus), 0 0 0.3rem var(--epods--color-border-focus)'
 				: 'none',
 		};
 	},
@@ -195,7 +195,7 @@ export const CheckboxCheckmark = (
 		backgroundImage: 'none',
 		display: 'flex',
 		outline: 'none !important', //TODO: check to remove the !important
-		boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-focus)' : 'none',
+		boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-border-focus)' : 'none',
 		marginRight: 0,
 		marginTop: 0,
 		marginBottom: 0,

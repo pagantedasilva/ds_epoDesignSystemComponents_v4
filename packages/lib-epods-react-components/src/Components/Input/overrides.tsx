@@ -84,14 +84,6 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		ClearIcon: {
-			style: () => {
-				return {
-					position: 'relative' as any,
-					zIndex: 2,
-					paddingRight: '1.8rem', // Trick to hide the original icon
-					':focus': focusRing,
-				};
-			},
 			component: ({
 				$isFocused,
 				$isFocusVisible,
@@ -115,7 +107,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			style: () => {
 				return {
 					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
-					':before': {
+					/* ':before': {
 						content: "'close' !important",
 						fontFamily: 'Material Icons',
 						display: 'block',
@@ -124,7 +116,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 						//TODO: change hex colors for color palette variables
 						color: 'var(--epods--color-text-primary)',
 						fontSize: '1.8rem',
-					},
+					}, */
 				};
 			},
 		},

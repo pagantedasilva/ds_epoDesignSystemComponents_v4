@@ -9,7 +9,7 @@ export const View = (props: IDummyProps) => {
 		<div
 			data-epo={`epo-data-table-${meta.version}`}
 			{...{ part: `epo-data-table-${meta.version}` }}
-			className={`epo-data-table-${meta.version}`}
+			className={`epo-data-table-${meta.version} ${props.reorderableColumns && 'data-table-reorderable'}`}
 		>
 			<DataTable ref={rootref} value={value || []} {...rest}></DataTable>
 		</div>

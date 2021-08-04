@@ -27,10 +27,10 @@
 	--epods--dropdown-border-focus-color: var(--epods--dropdown-border-color);
 	--epods--dropdown-background-focus-color: var(--epods--color-bg);
 
-	--epods--dropdown-border-error-color: var(--epods--color-signal-error);
+	--epods--dropdown-border-error-color: var(--epods--color-signal-error-bg);
 	--epods--dropdown-background-error-color: var(--epods--color-deeporange-50);
 
-	--epods--dropdown-border-positive-color: var(--epods--color-signal-success);
+	--epods--dropdown-border-positive-color: var(--epods--color-signal-success-bg);
 	--epods--dropdown-background-positive-color: var(--epods--color-lightgreen-50);
 
 	--epods--dropdown-border-readonly-color: var(--epods--color-bluegrey-100);
@@ -67,7 +67,7 @@
 	--epods--dropdrown-text-size: 1.6rem;
 	--epods--dropdrown-text-height: 2.4rem;
 	--epods--dropdrown-text-color: var(--epods--color-text-primary);
-	--epods--placeholder-color: var(--epods--color-text-mutted);
+	--epods--placeholder-color: var(--epods--color-text-disabled);
 
 	@media screen and (min-width: 1600px) {
 		// TODO why cannot use css-vars for min-width?
@@ -110,4 +110,8 @@
 		--epods--dropdown-popover-option-padding-v: 0.4rem;
 		--epods--dropdown-popover-option-padding-h: 0.7rem;
 	}
+}
+
+[data-epo*='epo-dropdown-'] ul[data-baseweb='menu'] {
+	background-color: var(--epods--dropdown-panels-color-bg);
 }

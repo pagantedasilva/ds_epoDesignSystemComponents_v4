@@ -31,7 +31,7 @@ export const dropdownStatusStyle = (
 	const focusCrtl = $isFocused
 		? {
 				backgroundColor: 'var(--epods--dropdown-background-focus-color)',
-				boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+				boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 		  }
 		: {};
 
@@ -235,7 +235,7 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 		color: 'var(--epods--item-text)',
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
-		...borderColor($isHighlighted ? 'var(--epods--color-focus)' : 'transparent'),
+		...borderColor($isHighlighted ? 'var(--epods--color-border-focus)' : 'transparent'),
 		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--item-selected)' : 'transparent',
 		':hover': {
 			...borderColor('var(--epods--item-text)'),
@@ -297,7 +297,7 @@ export const tagOverrideDropdown = (props: any) => {
 									: 'var(--epods--dropdown-multi-tag-margin-v-default)',
 							marginLeft: '0',
 							':focus': {
-								boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+								boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 							},
 							height: 'var(--epods--dropdown-multi-tag-height)',
 						};

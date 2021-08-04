@@ -2,22 +2,22 @@ import { ThemeColors } from '../theme-colors';
 
 // Used in Input, Textarea, (maybe datepicker)
 export const Input = {
-	inputBorder: 'var(--epods--border-color)',
-	inputFill: 'var(--epods--color-input-bg)',
-	inputFillError: 'var(--epods--color-signal-warning)',
-	inputFillDisabled: 'var(--epods--color-input-bg)',
-	inputFillActive: 'var(--epods--color-input-bg)',
-	inputFillPositive: 'var(--epods--color-signal-success)',
-	inputFillWarning: 'var(--epods--color-signal-warning)',
-	inputTextDisabled: 'var(--epods--color-text-mutted)',
-	inputBorderError: 'var(--epods--color-signal-error-stroke)',
-	inputBorderPositive: 'var(--epods--color-signal-success-stroke)',
-	inputBorderWarning: 'var(--epods--color-signal-warning-stroke)',
+	inputBorder: 'var(--epods--color-border)',
+	inputFill: 'var(--epods--color-bg-input)',
+	inputFillError: 'var(--epods--color-signal-warning-bg)',
+	inputFillDisabled: 'var(--epods--color-bg-input)',
+	inputFillActive: 'var(--epods--color-bg-input)',
+	inputFillPositive: 'var(--epods--color-signal-success-bg)',
+	inputFillWarning: 'var(--epods--color-signal-warning-bg)',
+	inputTextDisabled: 'var(--epods--color-text-disabled)',
+	inputBorderError: 'var(--epods--color-signal-error-border)',
+	inputBorderPositive: 'var(--epods--color-signal-success-border)',
+	inputBorderWarning: 'var(--epods--color-signal-warning-border)',
 	inputEnhancerFill: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerFillDisabled: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerTextDisabled: '#AFAFAF', // TODO: dont know what it is
-	inputPlaceholder: 'var(--epods--color-text-mutted)',
-	inputPlaceholderDisabled: 'var(--epods--color-text-mutted)',
+	inputPlaceholder: 'var(--epods--color-text-disabled)',
+	inputPlaceholderDisabled: 'var(--epods--color-text-disabled)',
 };
 
 export const CustomInput = {
@@ -36,7 +36,7 @@ export const CustomInput = {
 
 export const CustomTextareaColors = {
 	textareaTextColor: 'var(--epods--color-text-primary)',
-	textareaPlaceholderColor: 'var(--epods--color-text-mutted)',
+	textareaPlaceholderColor: 'var(--epods--color-text-disabled)',
 };
 
 export const CustomTextarea = {

@@ -7,8 +7,6 @@ import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { MIcon } from '../../Icon';
-import CheckIcon from '@material-ui/icons/Check';
-import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight'
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
@@ -138,10 +136,10 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	return (
 		<div className="p-m">
 			<_ButtonGroup id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected} {...args}>
-				<Button  startEnhancer={<CheckIcon className="icon-small" />}></Button>
+				<Button iconBefore="apps"></Button>
 				<Button shape="first">Option 01</Button>
-				<Button startEnhancer={<CheckIcon className="icon-small" />}>Option 02</Button>
-				<Button endEnhancer={<KeyboardArrowRightIcon className="icon-small" />}>Option 03</Button>
+				<Button iconBefore="edit">Option 02</Button>
+				<Button iconAfter="chevron_right">Option 03</Button>
 			</_ButtonGroup>
 		</div>
 	);

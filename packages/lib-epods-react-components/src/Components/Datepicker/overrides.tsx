@@ -121,7 +121,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					...borderRadius('var(--epods--border-radius)'),
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+						boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 					},
 				};
 			},

@@ -34,10 +34,10 @@ export const Borders = () => {
                 width: 5rem;
                 height: 5rem;
                 margin: .25rem;
-                background-color: var(--epods--color-bg-light);
+                background-color: var(--epods--color-bg-canvas);
             }
             .bd-example-border-utils-0 [class^="border"] {
-                border: 1px solid var(--epods--border-color);
+                border: 1px solid var(--epods--color-border);
             }
             .bd-example {
                 position: relative;

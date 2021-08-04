@@ -10,7 +10,7 @@ export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 				: theme === 'green'
 				? Theme.colors.green700
 				: theme === 'grey'
-				? Theme.colors.blueGrey50
+				? 'var(--epods--color-bg-hover)'
 				: Theme.colors.primary,
 		color:
 			theme === 'red'
@@ -19,7 +19,7 @@ export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
 				? 'white'
 				: theme === 'grey'
 				? Theme.colors.primary
-				: 'var(--epods--color-text-primary-contrast)',
+				: 'var(--epods--color-text-inverted)',
 		display: 'inline-block',
 		textAlign: 'center' as const,
 		paddingLeft: '0.3rem',

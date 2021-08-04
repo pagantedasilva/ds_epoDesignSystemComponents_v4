@@ -2,6 +2,7 @@
 	"name": "epo_ds-ui_libs",
 	"version": "0.1.0",
 	"description": "UI Libs for EPO Design Systems",
+	"author": "Manuel Calvo Catalán <manuel.calvo.catalan@everis.com>",
 	"main": "index.js",
 	"private": true,
 	"scripts": {
@@ -30,9 +31,8 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "https://steps.everis.com/git/epo/EPO_DS_UI_Libs.git"
+		"url": "https://bitbucket-p.internal.epo.org/projects/COMMON/repos/epo-designsystem-components"
 	},
-	"author": "",
 	"license": "ISC",
 	"devDependencies": {
 		"@babel/core": "7.10.3",
@@ -125,6 +125,7 @@
 	"dependencies": {
 		"all": "0.0.0",
 		"react-highlight-words": "^0.17.0",
+		"react-use-uuid": "^1.1.0",
 		"rollup-plugin-modulepreload": "1.2.2",
 		"yarn": "1.22.10"
 	},

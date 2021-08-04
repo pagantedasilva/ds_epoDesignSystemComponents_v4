@@ -56,8 +56,8 @@ export const Grid = () => {
         .bd-example-row .row>.col, .bd-example-row .row>[class^="col-"] {
             padding-top: .75rem;
             padding-bottom: .75rem;
-			background-color: var(--epods--color-bg-light);
-			border: 1px solid var(--epods--border-color);
+			background-color: var(--epods--color-bg-canvas);
+			border: 1px solid var(--epods--color-border);
         }
         `}
 			</style>

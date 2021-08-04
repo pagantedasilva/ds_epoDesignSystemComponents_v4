@@ -7,13 +7,13 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import ChatIcon from '@material-ui/icons/Chat';
+
 export default {
 	title: 'Drupal/Overlays/Dialog',
 	component: Dialog,
 	argTypes: {
 		header: { table: { category: 'Content' }, defaultValue: 'Lorem ipsum dolor sit amet' },
-		icon: { table: { category: 'Content' }, defaultValue: <ChatIcon className="icon-large" /> },
+		icon: { table: { category: 'Content' }, defaultValue: 'chat' },
 		headerEllipsis: { table: { category: 'Content' } },
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },

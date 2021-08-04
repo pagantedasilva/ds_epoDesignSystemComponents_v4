@@ -5,9 +5,9 @@
 	/***/
 	/* Button colors */
 	/* ------------------------- */
-	--epods--color-background-btn-primary-hover: var(--epods--color-primary-hover);
-	--epods--color-background-btn-primary-active: var(--epods--color-primary-active);
-	--epods--color-btn-primary-disabled: var(--epods--color-primary-disabled);
+	--epods--color-background-btn-primary-hover: var(--epods--color-bg-primary-hover);
+	--epods--color-background-btn-primary-active: var(--epods--color-bg-primary-active);
+	--epods--color-btn-primary-disabled: var(--epods--color-bg-primary-disabled);
 	--epods--color-background-btn-primary-disabled: #e7f1fc;
 	--epods--color-background-btn-secondary: #f2f4f6;
 	--epods--color-background-btn-secondary-hover: #e6ecee;
@@ -22,7 +22,7 @@
 	--epods--color-link-text-visited: var(--epods--color-deeppurple-400);
 	--epods--color-link-text-hover: var(--epods--color-blue-800);
 	--epods--color-link-text-active: var(--epods--color-blue-900);
-	--epods--color-link-text: var(--epods--color-primary);
+	--epods--color-link-text: var(--epods--color-text-primary-action);
 	--epods--color-background-btn-outline-hover: #38576e;
 	--epods--color-btn-outline-disabled: #c4cfd7;
 	--epods--color-btn-outline-active: #e1edf5;

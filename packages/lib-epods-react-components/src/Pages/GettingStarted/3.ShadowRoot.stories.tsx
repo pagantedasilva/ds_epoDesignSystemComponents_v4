@@ -12,7 +12,7 @@ const Story = () => (
                 background-color: #f9f9f9;
             }
             .bd-example-border-utils-0 [class^="border"] {
-                border: 1px solid var(--epods--border-color);
+                border: 1px solid var(--epods--color-border);
             }
             .bd-example {
                 position: relative;
@@ -251,7 +251,7 @@ export const ContentWebComponent = () => {
   return (
     <div
       style={{
-        backgroundColor: "var(--epods--color-light)",
+        backgroundColor: "var(--epods--color-bg-canvas)",
       }}
       className={\`border rounded p-m mb-l bg \${darkStatus}\`}
     >

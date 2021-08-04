@@ -74,7 +74,7 @@ export function BasicTreeview() {
 	const [text, setText] = React.useState('');
 	const [css, theme] = useStyletron();
 	return (
-		<div style={{ background: 'var(--epods--color-bg-light)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
 					width: '35rem',
@@ -131,7 +131,7 @@ export function DirectoryTreeView() {
 	const [text, setText] = React.useState('');
 	const [css, theme] = useStyletron();
 	return (
-		<div style={{ background: 'var(--epods--color-bg-light)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
 					width: '35rem',
@@ -211,7 +211,7 @@ export function Multiselect() {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-light)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
 					width: '35rem',
@@ -318,7 +318,7 @@ export function Multiselect2() {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-light)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
 					width: '35rem',
@@ -420,7 +420,7 @@ export function Multiselect3() {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-light)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
 			<div
 				style={{
 					width: '35rem',

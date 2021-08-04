@@ -21,7 +21,7 @@ export const LabelRequiredDot = styled('span', ({ $theme }) => {
 export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean) => {
 	return {
 		...$theme.typography.font200,
-		color: $disabled ? 'var(--epods--color-text-mutted)' : 'var(--epods--color-text-primary)',
+		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
 	};
 };
 
@@ -32,6 +32,6 @@ export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $p
 		fontFamily: $theme.typography.fontBaseP.fontFamily,
 		fontSize: '1.4rem',
 		// TODO: lineHeight: $theme.typography.fontBaseP.lineHeight,
-		color: $disabled ? 'var(--epods--color-text-mutted)' : statusColor,
+		color: $disabled ? 'var(--epods--color-text-disabled)' : statusColor,
 	};
 };

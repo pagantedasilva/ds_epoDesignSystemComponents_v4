@@ -16,7 +16,7 @@ import {
 } from './styles';
 import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { CloseIcon, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
 
@@ -110,7 +110,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			),
 		},
 		/* CLOSE ICON */
-		ClearIcon: {
+		/* ClearIcon: {
 			style: ({ $isFocused }: any) => {
 				return {
 					...(clearIconStyle() as any),
@@ -118,11 +118,25 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				};
 			},
 			props: { tabIndex: 0 },
+		}, */
+
+		ClearIcon: {
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => <CloseIcon {...args} />,
 		},
 		IconsContainer: {
-			style: ({ $isFocused }: any) => {
+			style: () => {
 				return {
-					...(closeIconStyle(props, $isFocused) as any),
+					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
 				};
 			},
 		},

@@ -1,26 +1,15 @@
 0 silly argv {
-0 silly argv   _: [ 'run' ],
-0 silly argv   scope: '@epo/epods-react-components-alpha',
-0 silly argv   stream: true,
+0 silly argv   _: [ 'add' ],
+0 silly argv   globs: [ 'scope=@epo/epods-react-components-alpha' ],
 0 silly argv   lernaVersion: '3.19.0',
-0 silly argv   '$0': 'node_modules\\lerna\\cli.js',
-0 silly argv   script: 'storybook'
+0 silly argv   '$0': 'C:\\Users\\mcalvoca\\AppData\\Roaming\\npm\\node_modules\\lerna\\cli.js',
+0 silly argv   pkg: 'react-use-uuid'
 0 silly argv }
 1 notice cli v3.19.0
 2 verbose rootPath C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components
 3 info versioning independent
-4 notice filter including "@epo/epods-react-components-alpha"
-5 info filter [ '@epo/epods-react-components-alpha' ]
-6 info Executing command in 1 package: "npm run storybook"
-7 silly npmRunScript.stream [ 'storybook', [], '@epo/epods-react-components-alpha' ]
-8 silly getExecOpts C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components\packages\lib-epods-react-components undefined
-9 error MaxBufferError: stderr maxBuffer exceeded
-9 error     at PassThrough.<anonymous> (C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components\node_modules\get-stream\index.js:41:19)
-9 error     at PassThrough.emit (events.js:326:22)
-9 error     at addChunk (_stream_readable.js:303:12)
-9 error     at readableAddChunk (_stream_readable.js:275:11)
-9 error     at PassThrough.Readable.push (_stream_readable.js:218:10)
-9 error     at PassThrough.Transform.push (_stream_transform.js:166:32)
-9 error     at PassThrough.afterTransform (_stream_transform.js:101:10)
-9 error     at PassThrough._transform (_stream_passthrough.js:46:3)
-9 error     at PassThrough.Transform._read (_stream_transform.js:205:10)
+4 error FetchError: request to https://registry.npmjs.org/react-use-uuid failed, reason: getaddrinfo ENOTFOUND thproxylb.internal.epo.org
+4 error     at ClientRequest.<anonymous> (C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components\node_modules\node-fetch-npm\src\index.js:68:14)
+4 error     at ClientRequest.emit (events.js:314:20)
+4 error     at onerror (C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components\node_modules\make-fetch-happen\node_modules\agent-base\index.js:101:9)
+4 error     at callbackError (C:\Dev\00 Design System components\Branch 2.0.x develop\epo-designsystem-components\node_modules\make-fetch-happen\node_modules\agent-base\index.js:123:5)

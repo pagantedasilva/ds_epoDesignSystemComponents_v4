@@ -16,9 +16,9 @@
 	--epods--checkbox-tickFill: var(--epods--input-boxes-bg);
 	--epods--checkbox-tickFillHover: var(--epods--input-boxes-bg-hover);
 	--epods--checkbox-tickFillActive: var(--epods--input-boxes-bg);
-	--epods--checkbox-tickFillSelected: var(--epods--color-primary);
-	--epods--checkbox-tickFillSelectedHover: var(--epods--color-primary-hover);
-	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-primary-active);
+	--epods--checkbox-tickFillSelected: var(--epods--color-bg-primary);
+	--epods--checkbox-tickFillSelectedHover: var(--epods--color-bg-primary-hover);
+	--epods--checkbox-tickFillSelectedHoverActive: var(--epods--color-bg-primary-active);
 	--epods--checkbox-tickFillError: var(--epods--input-boxes-bg);
 	--epods--checkbox-tickFillErrorHover: var(--epods--input-boxes-bg-hover);
 	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
@@ -43,7 +43,7 @@
 
 	--epods--checkbox-caption-size: 1.4rem;
 	--epods--checkbox-caption-height: 1.8rem;
-	--epods--checkbox-caption-color: var(--epods--color-text-mutted);
+	--epods--checkbox-caption-color: var(--epods--color-text-disabled);
 	// Autocalculated, not needd to include in mediaqueries
 	// - +0.2rem bacauseof the margin of te focus
 	--epods--checkbox-caption-extra--margin: 0.9rem;

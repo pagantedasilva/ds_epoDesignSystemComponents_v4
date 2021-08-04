@@ -4,7 +4,7 @@ export const linkBaseStyle = (props: any) => {
 		textDecoration: props.removeUnderline ? 'none' : 'inherit',
 		fontSize: 'var(--epods--font-size-p)',
 		lineSize: 'var(--epods--line-height-h3)',
-		color: 'var(--epods--color-link)',
+		color: 'var(--epods--color-text-primary-action)',
 		':hover': {
 			lineSize: 'var(--epods--line-height-breadcrumbs)',
 			cursor: 'pointer',
@@ -12,14 +12,14 @@ export const linkBaseStyle = (props: any) => {
 			textDecoration: 'underline',
 		},
 		':visited': {
-			color: 'var(--epods--color-link)',
+			color: 'var(--epods--color-text-primary-action)',
 			':hover': {
 				cursor: 'var(--epods--property-pointer)',
 				color: 'var(--epods--color-background-btn-primary-active)',
 				textDecoration: 'underline',
 			},
 		},
-		outlineColor: 'var(--epods--color-focus) !important',
+		outlineColor: 'var(--epods--color-border-focus) !important',
 	};
 };
 
@@ -36,7 +36,7 @@ export const linkBaseStyleDisabled = {
 		textDecoration: 'underline',
 	},
 	':visited': {
-		color: 'var(--epods--color-link)',
+		color: 'var(--epods--color-text-primary-action)',
 		':hover': {
 			cursor: 'default',
 			color: 'var(--epods--color-btn-primary-disabled)',

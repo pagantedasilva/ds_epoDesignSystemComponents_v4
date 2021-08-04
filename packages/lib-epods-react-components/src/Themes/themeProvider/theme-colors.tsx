@@ -2,7 +2,7 @@ import { ColorPalette } from '../base/colorPalette';
 
 export const ThemeColors = {
 	// Primary Palette
-	primary: 'var(--epods--color-primary)',
+	primary: 'var(--epods--color-bg-primary)',
 
 	// Accent Palette
 	accent: ColorPalette.blueGrey,

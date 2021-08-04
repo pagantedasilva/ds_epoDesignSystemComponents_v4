@@ -36,7 +36,7 @@ export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $select
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
 			...borderWidth('0'),
-			boxShadow: $isHighlighted ? '0 0 0 0.2rem var(--epods--color-focus) inset' : 'transparent',
+			boxShadow: $isHighlighted ? '0 0 0 0.2rem var(--epods--color-border-focus) inset' : 'transparent',
 			fontSize: 'var(--epods--font-size-p)',
 			...dayBG,
 		},

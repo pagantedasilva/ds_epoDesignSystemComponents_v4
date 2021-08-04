@@ -247,7 +247,7 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 		),
 		selected: (
 			<span style={{ paddingRight: '0.8rem' }}>
-				<MIcon icon="check" color="var(--epods--color-primary)" />
+				<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 			</span>
 		),
 	};
@@ -626,7 +626,7 @@ export const RefOverrides = () => {
 					overrides={{
 						ControlContainer: {
 							style: {
-								backgroundColor: 'var(--epods--color-primary)',
+								backgroundColor: 'var(--epods--color-bg-primary)',
 								color: 'white',
 							},
 						},
@@ -659,7 +659,7 @@ export const RefOverrides = () => {
 						{
 							ControlContainer: {
 								style: {
-									backgroundColor: 'var(--epods--color-primary)',
+									backgroundColor: 'var(--epods--color-bg-primary)',
 									color: 'white',
 								},
 							},

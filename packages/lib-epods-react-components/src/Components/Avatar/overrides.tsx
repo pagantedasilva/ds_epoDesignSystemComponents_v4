@@ -34,7 +34,7 @@ export const overrides = (props: ISmartProps) => {
 			style: ({ $theme }: any) => {
 				return {
 					fontFamily: $theme.avatar.fontFamily,
-					color: 'var(--epods--color-text-primary-contrast)',
+					color: 'var(--epods--color-text-inverted)',
 				};
 			},
 		},
