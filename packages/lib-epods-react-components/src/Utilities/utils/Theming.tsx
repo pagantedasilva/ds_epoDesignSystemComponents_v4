@@ -1,21 +1,22 @@
-
 import React from 'react';
+import { MIcon } from '../../Components/Icon';
+import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
-import ClearIcon from '@material-ui/icons/Clear';
 
-export const CloseIcon = ({ role="button", tabIndex=0, style={}, ...args }: any) => {
+export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }: any) => {
+	const [css]: any = useStyletron();
 	return (
-		<ClearIcon
+		<MIcon
 			{...args}
+			icon="clear"
+			size="1.8rem"
 			role={role}
 			tabIndex={tabIndex}
-			style={{...{
-				fontSize:"1.6rem",
+			className={css({
 				cursor: 'pointer',
 				':focus': focusRing,
-				width: "2.0rem",
-				height: "2.0rem",
-			}, ...style}}
+				...style,
+			})}
 		/>
 	);
 };
@@ -26,8 +27,8 @@ export const borderWidth = (value: string) => {
 		borderBottomWidth: value,
 		borderRightWidth: value,
 		borderLeftWidth: value,
-	}
-}
+	};
+};
 
 export const borderColor = (value: string) => {
 	return {
@@ -35,8 +36,8 @@ export const borderColor = (value: string) => {
 		borderBottomColor: value,
 		borderRightColor: value,
 		borderLeftColor: value,
-	}
-}
+	};
+};
 
 export const borderStyle = (value: string) => {
 	return {
@@ -44,8 +45,8 @@ export const borderStyle = (value: string) => {
 		borderBottomStyle: value,
 		borderRightStyle: value,
 		borderLeftStyle: value,
-	}
-}
+	};
+};
 
 export const borderRadius = (value: string) => {
 	return {
@@ -53,8 +54,8 @@ export const borderRadius = (value: string) => {
 		borderTopRightRadius: value,
 		borderBottomRightRadius: value,
 		borderBottomLeftRadius: value,
-	}
-}
+	};
+};
 
 export const marginSize = (top: string, right: string, bottom: string, left: string) => {
 	return {
@@ -62,8 +63,8 @@ export const marginSize = (top: string, right: string, bottom: string, left: str
 		marginBottom: bottom,
 		marginRight: right,
 		marginLeft: left,
-	}
-}
+	};
+};
 
 export const paddingSize = (top: string, right: string, bottom: string, left: string) => {
 	return {
@@ -71,5 +72,5 @@ export const paddingSize = (top: string, right: string, bottom: string, left: st
 		paddingBottom: bottom,
 		paddingRight: right,
 		paddingLeft: left,
-	}
-}
+	};
+};

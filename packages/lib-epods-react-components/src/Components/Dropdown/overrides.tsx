@@ -18,12 +18,6 @@ import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import KeyboardArrowUpIcon from '@material-ui/icons/KeyboardArrowUp';
-import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
-import { useStyletron } from '../../Themes';
-import ClearIcon from '@material-ui/icons/Clear';
-import SearchIcon from '@material-ui/icons/Search';
-import { focusRing } from '../../Themes/base/focusRing';
 import * as meta from '../../meta-data.json';
 
 const getOverrideDropdownElement = (props: any) => {
@@ -37,25 +31,6 @@ const getOverrideDropdownElement = (props: any) => {
 			</>
 		);
 	});
-};
-
-const CloseIcon = ({ style, ...args }: any) => {
-	const [css, theme]: any = useStyletron();
-	return (
-		<ClearIcon
-			{...args}
-			onKeyPress={args.onClick}
-			role="button"
-			tabIndex={0}
-			style={{
-				fontSize: '1.6rem',
-				cursor: 'pointer',
-				':focus': focusRing,
-				width: '2.0rem',
-				height: '2.0rem',
-			}}
-		/>
-	);
 };
 
 export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
@@ -143,18 +118,6 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				};
 			},
 			props: { tabIndex: 0 },
-
-			component: ({
-				$isFocused,
-				$isFocusVisible,
-				$disabled,
-				$size,
-				$error,
-				$positive,
-				$required,
-				$adjoined,
-				...args
-			}: any) => <CloseIcon {...args} />,
 		},
 		IconsContainer: {
 			style: ({ $isFocused }: any) => {
@@ -165,11 +128,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		},
 		/* ICON AND SEARCH ICON */
 		SearchIcon: {
-			component: () => (
-				<SearchIcon
-					style={{ fontSize: '2rem', width: '2rem', height: '2rem', color: '#0B0C0C', fill: '#0B0C0C' }}
-				/>
-			),
+			component: () => <MIcon icon={icon} size="1.8rem" color={'#0B0C0C'} />,
 		},
 		/* DROPDOWN */
 

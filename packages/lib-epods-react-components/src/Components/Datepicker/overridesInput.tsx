@@ -15,23 +15,21 @@ import {
 	InputColorStyle,
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
-import ClearIcon from '@material-ui/icons/Clear';
 import * as meta from '../../meta-data.json';
 
 const CloseIcon = ({ style, ...args }: any) => {
 	const [css, theme]: any = useStyletron();
 	return (
-		<ClearIcon
+		<MIcon
 			{...args}
+			icon="clear"
+			size="1.8rem"
 			role="button"
 			tabIndex={0}
-			style={{
-				fontSize: '1.6rem',
+			className={css({
 				cursor: 'pointer',
 				':focus': focusRing,
-				width: '2.0rem',
-				height: '2.0rem',
-			}}
+			})}
 		/>
 	);
 };
