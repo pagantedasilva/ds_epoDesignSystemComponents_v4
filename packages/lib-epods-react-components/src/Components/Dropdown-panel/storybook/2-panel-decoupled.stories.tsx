@@ -109,9 +109,7 @@ export const Demo = () => {
 				deserunt mollit anim id est laborum.
 			</p>
 			<div style={{ width: '400px', marginTop: '25px' }}>
-				<DropdownPanel expanded={expanded} cover>
-					Panel content
-				</DropdownPanel>
+				<DropdownPanel expanded={expanded}>Panel content</DropdownPanel>
 			</div>
 			<p>
 				Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et

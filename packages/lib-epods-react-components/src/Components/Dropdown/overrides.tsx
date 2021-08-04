@@ -125,15 +125,11 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		SelectArrow: {
 			component: () => (
 				<span className={css({ display: 'block', height: '2rem', lineHeight: 'var(--epods--font-size-p)' })}>
-					{isExpanded ? (
-						<KeyboardArrowUpIcon
-							style={{ color: props.disabled ? '#9E9E9E' : '#0B0C0C', fontSize: '2.2rem' }}
-						/>
-					) : (
-						<KeyboardArrowDownIcon
-							style={{ color: props.disabled ? '#9E9E9E' : '#0B0C0C', fontSize: '2.2rem' }}
-						/>
-					)}
+					<MIcon
+						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
+						color={props.disabled ? '#9E9E9E' : '#0B0C0C'}
+						size="2.2rem"
+					/>{' '}
 					{/* grey 950 */}
 				</span>
 			),
