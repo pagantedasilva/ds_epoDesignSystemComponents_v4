@@ -12,6 +12,8 @@ export const focusRing: StyleObject = {
 };
 
 export const focusRingOutline: StyleObject = {
-	outline: '0.2rem solid var(--epods--color-focus) !important',
+	outlineWidth: '0.2rem !important',
+	outlineStyle: 'solid  !important',
+	outlineColor: 'var(--epods--color-focus)  !important',
 	outlineOffset: 0,
 };
