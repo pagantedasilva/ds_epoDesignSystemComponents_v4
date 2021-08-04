@@ -53,7 +53,7 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								backgroundColor: 'var(--epods--color-primary)',
+								backgroundColor: 'var(--epods--color-bg-primary)',
 							},
 						},
 					}}
@@ -79,7 +79,7 @@ export const RefOverrides = () => {
 						{
 							Root: {
 								style: {
-									backgroundColor: 'var(--epods--color-primary)',
+									backgroundColor: 'var(--epods--color-bg-primary)',
 								},
 							},
 						},

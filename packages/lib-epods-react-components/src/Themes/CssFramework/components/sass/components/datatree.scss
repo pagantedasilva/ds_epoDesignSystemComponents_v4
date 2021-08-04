@@ -1,9 +1,9 @@
 .epo-data-tree-#{$version} {
 	.p-treetable {
-		border: 0.1rem solid var(--epods--color-bluegrey-100);
+		border: 0.1rem solid var(--epods--color-border);
 		.p-treetable {
 			&-header {
-				background: var(--epods--table-header-background);
+				background: var(--epods--color-bg-heading);
 				color: var(--epods--color-text-primary);
 				padding: 0;
 				font-weight: normal;
@@ -11,7 +11,7 @@
 				border-bottom-width: 0;
 			}
 			&-divider {
-				border-bottom: 0.1rem solid var(--epods--color-bluegrey-100);
+				border-bottom: 0.1rem solid var(--epods--color-border);
 				border-width: 0.1rem 0 0.1rem 0;
 			}
 			&-title {
@@ -29,12 +29,12 @@
 				padding: 0.9rem 3.6rem 1rem;
 			}
 			&-thead {
-				border-bottom: 0.1rem solid var(--epods--color-bluegrey-100);
+				border-bottom: 0.1rem solid var(--epods--color-border);
 
 				& > tr > th {
 					border: none;
 					padding: 1rem 3.2rem;
-					background: var(--epods--table-header-background);
+					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
 					@media screen and (min-width: 1600px) {
@@ -56,19 +56,32 @@
 							padding: 0 3.6rem 1.8rem 3.6rem;
 						}
 					}
+
+					&.p-sortable-column {
+						.p-column-title {
+							display: inline-block;
+							overflow: hidden;
+							max-width: calc(100% - 3rem);
+						}
+						.p-sortable-column-icon {
+							width: 1.8rem;
+						}
+					}
 				}
 			}
 			&-tbody {
 				& > tr {
 					color: var(--epods--color-text-primary);
-					outline-color: var(--epods--color-focus);
+					outline-color: var(--epods--color-border-focus);
+					background: transparent;
 
 					&:hover {
-						background: var(--epods--table-hover-highlighted);
+						background: var(--epods--color-bg-hover);
 					}
 				}
 				& > tr > td {
 					padding: 1rem 3.2rem;
+					border-color: var(--epods--color-border-light);
 
 					@media screen and (min-width: 1600px) {
 						padding: 1.2rem 3.4rem;
@@ -117,49 +130,58 @@
 			width: 100%;
 			padding: var(--epods--padding-topBottom-input) var(--epods--padding-left-input);
 			height: var(--epods--height-input);
-			border: var(--epods--input-border);
+			background-color: var(--epods--color-bg-input);
+			border-color: var(--epods--color-border);
 
 			&::placeholder {
 				color: var(--epods--color-input-placeholder);
 			}
 
 			&:enabled:focus {
-				box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-focus);
-				border-color: var(--epods--color-bluegrey-100);
+				box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-border-focus);
+				border-color: var(--epods--color-border-active);
 			}
 			&:enabled:hover {
-				border: 0.1rem solid var(--epods--color-grey-700);
+				border: 0.1rem solid var(--epods--color-border-active);
 			}
 		}
 
 		.p-column-title {
 			font-family: var(--epods--font-secondary-bold);
 			font-weight: 100;
+			vertical-align: middle;
 		}
 		.p-sortable-column {
 			&:not(.p-highlight):hover {
-				background: var(--epods--table-header-background);
+				background: var(--epods--color-bg-heading);
 			}
 
 			&.p-highlight {
-				color: var(--epods--color-primary);
-				background: var(--epods--table-header-background);
+				color: var(--epods--color-text-primary-action);
+				background: var(--epods--color-bg-heading);
 			}
+		}
+		.p-sortable-column-icon {
+			vertical-align: middle;
 		}
 		.p-checkbox {
 			.p-checkbox-box {
 				border: none;
-				background: var(--epods--checkbox-tickFill);
+				background: var(--epods--color-bg-inactive-boxes);
 				width: 1.8rem;
 				height: 1.8rem;
 				border-radius: var(--epods--border-radius);
 
 				&.p-highlight {
-					border-color: var(--epods--checkbox-tickFillSelected);
-					background: var(--epods--checkbox-tickFillSelected);
+					border-color: var(--epods--color-bg-primary);
+					background: var(--epods--color-bg-primary);
 				}
 				&.p-indeterminate {
-					background: var(--epods--checkbox-tickFillSelected);
+					background: var(--epods--color-bg-primary);
+				}
+
+				.p-checkbox-icon {
+					color: var(--epods--color-text-button);
 				}
 			}
 		}

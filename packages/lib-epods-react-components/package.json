@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-alpha",
-	"version": "2.0.33",
+	"version": "2.0.36",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -11,8 +11,6 @@
 	},
 	"types": "lib/index.d.ts",
 	"dependencies": {
-		"@material-ui/core": "4.11.4",
-		"@material-ui/icons": "4.11.2",
 		"@react-aria/focus": "3.3.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@types/baseui": "8.0.0",
@@ -32,6 +30,7 @@
 		"react-table": "7.6.3",
 		"react-to-print": "^2.12.6",
 		"react-transition-group": "4.4.1",
+		"react-use-uuid": "^1.1.0",
 		"styled-components": "^5.3.0"
 	},
 	"peerDependencies": {
@@ -60,7 +59,7 @@
 		"build-storybook-docs": "build-storybook --docs",
 		"prepublishOnly": "npm run build-prod",
 		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
-        "lint2": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
+		"lint2": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
 	},
 	"eslintConfig": {
 		"extends": "react-app"

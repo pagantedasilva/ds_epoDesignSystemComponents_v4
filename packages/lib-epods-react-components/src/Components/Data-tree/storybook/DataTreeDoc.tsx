@@ -77,7 +77,7 @@ export interface IPropTypes extends ISmartState {
 	/**
 	 * 	Array of integer values to display inside rows per page dropdown.
 	 */
-	rowsPerPageOptions?: [];
+	rowsPerPageOptions?: number[];
 	/**
 	 * 	Template of the current page report element. Available placeholders are {currentPage}, {totalPages}, {rows}, {first}, {last} and {totalRecords}
 	 */

@@ -494,14 +494,14 @@ const buttonThemeOutline = (props: any, isSelected: boolean) => {
 	return {
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
-		...borderColor('var(--epods--border-color)'),
+		...borderColor('var(--epods--color-border)'),
 		...borderRadius('0'),
 		marginRight: '0rem',
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-btn-outline-active)' : 'white',
 		fontSize: 'var(--epods--font-size-p)',
 		zIndex: props.isSelected || isSelected ? 1 : 0,
 		':hover': {
-			backgroundColor: 'var(--epods--border-color)',
+			backgroundColor: 'var(--epods--color-border)',
 		},
 		':active': {
 			backgroundColor: 'var(--epods--color-btn-outline-active)',
@@ -543,8 +543,10 @@ const buttonThemeTab = (props: any, isSelected: boolean) => {
 const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-header-navigation-focus)' : 'transparent',
-		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
-		fill: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
+		color:
+			props.isSelected || isSelected ? 'var(--epods--color-text-primary-action)' : 'var(--epods--color-outline)',
+		fill:
+			props.isSelected || isSelected ? 'var(--epods--color-text-primary-action)' : 'var(--epods--color-outline)',
 		flexGrow: '0',
 		flexShrink: '0',
 		flexBasis: 'var(--epods-button-theme-navigation-width)',
@@ -877,8 +879,10 @@ const buttonIconThemeTab = (props: any, isSelected: boolean) => {
 
 const buttonIconThemeNavigation = (props: any, isSelected: boolean) => {
 	return {
-		color: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
-		fill: props.isSelected || isSelected ? 'var(--epods--color-primary)' : 'var(--epods--color-outline)',
+		color:
+			props.isSelected || isSelected ? 'var(--epods--color-text-primary-action)' : 'var(--epods--color-outline)',
+		fill:
+			props.isSelected || isSelected ? 'var(--epods--color-text-primary-action)' : 'var(--epods--color-outline)',
 		':hover': {},
 		':active': {
 			color: 'var(--epods--tab-color-active)',

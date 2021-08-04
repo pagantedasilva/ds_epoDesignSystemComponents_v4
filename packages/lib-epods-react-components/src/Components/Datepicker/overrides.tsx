@@ -18,68 +18,41 @@ import { Button } from '../Button';
 import { Popover } from '../Popover';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { mergeOverrides } from 'baseui';
-import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
-import CalendarTodayIcon from '@material-ui/icons/CalendarToday';
-import ChevronLeftIcon from '@material-ui/icons/ChevronLeft';
-import ChevronRightIcon from '@material-ui/icons/ChevronRight';
 import * as meta from '../../meta-data.json';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
-	const [css, theme]: any = useStyletron();
 	return (
 		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
-			<Button theme="minimal" size="compact" style={{ backgroundColor: 'transparent' }} {...rest}>
-				{icon === 'chevron_right' && (
-					<ChevronRightIcon
-						style={{
-							fill: 'var(--epods--color-text-primary)',
-							fontSize: '1.8rem',
-							width: '2.0rem',
-							height: '2.0rem',
-						}}
-					/>
-				)}
-				{icon === 'chevron_left' && (
-					<ChevronLeftIcon
-						style={{
-							fill: 'var(--epods--color-text-primary)',
-							fontSize: '1.8rem',
-							width: '2.0rem',
-							height: '2.0rem',
-						}}
-					/>
-				)}
-			</Button>
+			<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
 		</StatefulPopover>
 	);
 };
 
 const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 	return (
-		<KeyboardArrowDownIcon
-			style={{
-				fill: 'var(--epods--color-text-primary)',
-				fontSize: '1.8rem',
-				marginLeft: 'var(--epods--space-inset-xs)',
-				width: '2.0rem',
-				height: '2.0rem',
-			}}
+		<MIcon
+			icon="keyboard_arrow_down"
+			color="#404955"
+			size="1.8rem"
+			className={css({ marginLeft: 'var(--epods--space-inset-xs)' })}
 		/>
 	);
 };
 
 const InputIcon = () => {
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 	return (
-		<CalendarTodayIcon
-			style={{
-				fontSize: '1.8rem',
-				fill: 'var(--epods--color-text-primary)',
+		<MIcon
+			icon="calendar_today"
+			size="1.8rem"
+			color="var(--epods--color-grey-950)"
+			className={css({
 				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
-				width: '1.6rem',
-				height: '1.6rem',
-			}}
+				display: 'block',
+				width: '1em',
+				direction: 'rtl',
+			})}
 		/>
 	);
 };
@@ -148,7 +121,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					...borderRadius('var(--epods--border-radius)'),
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+						boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 					},
 				};
 			},

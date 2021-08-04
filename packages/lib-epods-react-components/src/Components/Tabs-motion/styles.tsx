@@ -46,7 +46,7 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 			maxWidth: 'calc(100% - 4rem)',
 			width: props?.orientation === 'vertical' ? '0.2rem' : '100%',
 			position: 'absolute',
-			background: props.noUnderline ? 'transparent' : 'var(--epods--color-primary)',
+			background: props.noUnderline ? 'transparent' : 'var(--epods--color-bg-primary)',
 			margin: '0 auto',
 			left: props?.orientation === 'vertical' ? (props.reverse ? '0.1rem' : 'calc(100% - 0.1rem)') : '50%',
 			transform: 'translate(-50%, 50%)',

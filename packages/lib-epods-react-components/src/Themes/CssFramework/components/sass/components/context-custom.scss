@@ -96,7 +96,7 @@
 .react-contextmenu-item.react-contextmenu-item--disabled:hover {
 	background-color: transparent;
 	border-color: transparent;
-	color: var(--epods--color-text-mutted);
+	color: var(--epods--color-text-disabled);
 	cursor: default;
 
 	&:focus {

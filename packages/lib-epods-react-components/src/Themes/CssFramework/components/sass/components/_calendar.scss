@@ -7,13 +7,13 @@
 	// Days out of the month (not working property finxed in newest versions of base web)
 	// Days not allowed because of the minDate/maxDate props
 	// Days included in excludedDays
-	--epods--calendar-foreground-disabled: var(--epods--color-text-mutted);
+	--epods--calendar-foreground-disabled: var(--epods--color-text-disabled);
 
 	// Header background and text colors
-	--epods--calendar-header-background: var(--epods--dropdown-panels-color-bg-2); //
+	--epods--calendar-header-background: var(--epods--color-bg-heading); //
 	--epods--calendar-header-foreground: var(--epods--color-text-primary);
 	--epods--calendar-header-background-active: var(--epods--color-text-primary); // Unknown
-	--epods--calendar-header-foreground-disabled: var(--epods--color-text-mutted);
+	--epods--calendar-header-foreground-disabled: var(--epods--color-text-disabled);
 
 	//
 	--epods--calendar-day-background-pseudo-selected: green; // Unknown

@@ -10,7 +10,7 @@ export const CheckboxOn = styled('span', ({ ishighlighted, $theme }: any) => {
 		height: '1.8rem',
 		width: '1.8rem',
 		borderRadius: 'var(--epods--border-radius)',
-		backgroundColor: ishighlighted ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-primary)',
+		backgroundColor: ishighlighted ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-bg-primary)',
 		marginRight: '0.8rem',
 		paddingLeft: '0rem',
 	};
@@ -76,7 +76,7 @@ export const presets = (option: any) => {
 				),
 				selected: (
 					<CheckboxOn ishighlighted={option?.isHighlighted ? 'true' : undefined}>
-						<MIcon icon="check" color="var(--epods--color-text-primary-contrast)" size="1.8rem" />
+						<MIcon icon="check" color="var(--epods--color-text-inverted)" size="1.8rem" />
 					</CheckboxOn>
 				),
 			},

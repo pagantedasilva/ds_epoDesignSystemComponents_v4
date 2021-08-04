@@ -57,6 +57,8 @@ export const MIcon = React.forwardRef((props: any, ref: any) => {
 				...{
 					fontSize: size,
 					color: color,
+					width: size,
+					height: size,
 				},
 				...props.style,
 			}}

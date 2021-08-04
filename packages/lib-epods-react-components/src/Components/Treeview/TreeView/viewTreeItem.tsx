@@ -169,14 +169,14 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 						height: '1.8rem',
 						width: '1.8rem',
 						borderRadius: 'var(--epods--border-radius)',
-						backgroundColor: 'var(--epods--color-primary)',
+						backgroundColor: 'var(--epods--color-bg-primary)',
 						marginRight: 'var(--epods--space-inset-s)',
 						paddingLeft: '0rem',
 						cursor: 'pointer',
 					})}
 					{...rest}
 				>
-					<MIcon icon="check" color="var(--epods--color-text-primary-contrast)" size="1.8rem" />
+					<MIcon icon="check" color="var(--epods--color-text-inverted)" size="1.8rem" />
 				</span>
 			);
 		case 'none':
@@ -209,14 +209,14 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 						height: '1.8rem',
 						width: '1.8rem',
 						borderRadius: 'var(--epods--border-radius)',
-						backgroundColor: 'var(--epods--color-primary)',
+						backgroundColor: 'var(--epods--color-bg-primary)',
 						marginRight: 'var(--epods--space-inset-s)',
 						paddingLeft: '0rem',
 						cursor: 'pointer',
 					})}
 					{...rest}
 				>
-					<MIcon icon="remove" color="var(--epods--color-text-primary-contrast)" size="1.8rem" />
+					<MIcon icon="remove" color="var(--epods--color-text-inverted)" size="1.8rem" />
 				</span>
 			);
 		default:

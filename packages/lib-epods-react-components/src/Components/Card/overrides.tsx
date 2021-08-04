@@ -61,7 +61,7 @@ export const overrides = (props: any, ref: any) => {
 					style={{
 						...marginSize('0rem', 'var(--epods--space-inset-m)', '0rem', 'var(--epods--space-inset-m)'),
 						height: '0.1rem',
-						backgroundColor: !props.hideSeparator ? 'var(--epods--border-color)' : 'transparent',
+						backgroundColor: !props.hideSeparator ? 'var(--epods--color-border)' : 'transparent',
 					}}
 				/>
 			</>

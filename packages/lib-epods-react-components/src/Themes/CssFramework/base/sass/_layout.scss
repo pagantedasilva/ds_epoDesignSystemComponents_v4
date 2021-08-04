@@ -84,7 +84,7 @@ p {
 	font-weight: 100;
 }
 a {
-	color: var(--epods--color-primary);
+	color: var(--epods--color-text-primary-action);
 	font-weight: 100;
 }
 
@@ -171,7 +171,7 @@ nav {
 	margin: 0 0 0 1em; /* indentation */
 	padding: 0;
 	list-style: none;
-	color: var(--epods--border-color);
+	color: var(--epods--color-border);
 	position: relative;
 }
 
@@ -205,7 +205,7 @@ nav {
 	display: block;
 	width: 10px; /* same with indentation */
 	height: 0;
-	border-top: 1px solid var(--epods--border-color);
+	border-top: 1px solid var(--epods--color-border);
 	margin-top: -1px; /* border top width */
 	position: absolute;
 	top: 1em; /* (line-height/2) */
@@ -234,7 +234,7 @@ table {
 
 a {
 	text-decoration: none;
-	color: var(--epods--color-primary);
+	color: var(--epods--color-text-primary-action);
 	&:hover {
 		text-decoration: underline;
 	}
@@ -269,7 +269,7 @@ a {
 }
 
 * {
-	outline-color: var(--epods--color-focus);
+	outline-color: var(--epods--color-border-focus);
 }
 
 .icon-small {
@@ -302,25 +302,25 @@ a {
 .table th {
 	padding: 0.75rem;
 	vertical-align: top;
-	border-top: 1px solid var(--epods--border-color);
+	border-top: 1px solid var(--epods--color-border);
 }
 .table thead th {
 	vertical-align: bottom;
-	border-bottom: 2px solid var(--epods--border-color);
+	border-bottom: 2px solid var(--epods--color-border);
 }
 .table tbody + tbody {
-	border-top: 2px solid var(--epods--border-color);
+	border-top: 2px solid var(--epods--color-border);
 }
 .table-sm td,
 .table-sm th {
 	padding: 0.3rem;
 }
 .table-bordered {
-	border: 1px solid var(--epods--border-color);
+	border: 1px solid var(--epods--color-border);
 }
 .table-bordered td,
 .table-bordered th {
-	border: 1px solid var(--epods--border-color);
+	border: 1px solid var(--epods--color-border);
 }
 .table-bordered thead td,
 .table-bordered thead th {
@@ -333,11 +333,11 @@ a {
 	border: 0;
 }
 .table-striped tbody tr:nth-of-type(odd) {
-	background-color: var(--epods--color-bg-light);
+	background-color: var(--epods--color-bg-canvas);
 }
 .table-hover tbody tr:hover {
 	color: #212529;
-	background-color: var(--epods--color-bg-light);
+	background-color: var(--epods--color-bg-hover);
 }
 .table-light,
 .table-light > td,

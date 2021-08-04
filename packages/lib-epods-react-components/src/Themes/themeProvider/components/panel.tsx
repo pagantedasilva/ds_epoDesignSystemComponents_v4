@@ -1,7 +1,7 @@
 export const Panel = {};
 
 export const CustomPanel = {
-	panelBorderColor: 'var(--epods--border-color)',
+	panelBorderColor: 'var(--epods--color-border)',
 	panelPadding: 'var(--epods--panel-padding)',
 	panelHeaderIconMarginRight: 'var(--epods--panel-header-padding-margin-icon)',
 	panelHeaderHeight: 'var(--epods--panel-header-height)',

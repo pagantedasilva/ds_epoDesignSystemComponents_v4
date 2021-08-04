@@ -1,13 +1,13 @@
 import { createTheme } from 'baseui';
 import React from 'react';
-import { Icon } from '../../Components/Icon';
+import { MIcon } from '../../Components/Icon';
 import { IIconSVG } from '../../Components/Icon/types';
 import { ColorPalette } from '../base/colorPalette';
 import * as components from './components/index';
 import { ThemeColors } from './theme-colors';
 
 export const CloseIcon = (props: IIconSVG) => {
-	return <Icon icon="close" size="1.8rem" color={props.color}></Icon>;
+	return <MIcon icon="close" size="1.8rem" color={props.color}></MIcon>;
 };
 
 const primitives = {
@@ -45,23 +45,23 @@ const overrides = {
 		...components.Treeview,
 
 		background: 'var(--epods--color-bg)',
-		backgroundAlt: 'var(--epods--color-bg-light)',
+		backgroundAlt: 'var(--epods--color-bg-canvas)',
 		backgroundInv: 'var(--epods--color-bg-contrast)',
 		foreground: 'var(--epods--color-text-primary)',
 		foregroundAlt: 'var(--epods--color-tag-active)',
-		foregroundInv: 'var(--epods--color-text-primary-contrast)',
+		foregroundInv: 'var(--epods--color-text-inverted)',
 
 		accent: ColorPalette.focus,
 
 		// Border
 		borderStateDisabled: 'var(--epods-color-tag-outline-border-disabled)',
-		borderAccent: 'var(--epods--color-signal-info-stroke)',
-		borderAccentLight: 'var(--epods--color-signal-info-stroke)',
-		borderNegative: 'var(--epods--color-signal-error-stroke)',
-		borderWarning: 'var(--epods--color-signal-warning-stroke)',
-		borderPositive: 'var(--epods--color-signal-success-stroke)',
+		borderAccent: 'var(--epods--color-signal-info-border)',
+		borderAccentLight: 'var(--epods--color-signal-info-border)',
+		borderNegative: 'var(--epods--color-signal-error-border)',
+		borderWarning: 'var(--epods--color-signal-warning-border)',
+		borderPositive: 'var(--epods--color-signal-success-border)',
 
-		border: 'var(--epods--border-color)',
+		border: 'var(--epods--color-border)',
 		borderAlt: '#AFAFAF',
 		borderFocus: ColorPalette.focus,
 		borderError: '#D44333',

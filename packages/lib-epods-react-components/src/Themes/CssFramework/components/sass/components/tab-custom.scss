@@ -3,7 +3,7 @@
 */
 [data-epo='epo-tabs'] [role='tablist'] button:focus {
 	outline: none !important;
-	box-shadow: 0 0 0 0.2rem var(--epods--color-focus) inset;
+	box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus) inset;
 	border-radius: var(--epods--border-radius);
 }
 
@@ -30,11 +30,11 @@
 		}
 		&:disabled {
 			background-color: var(--epods--property-transparent);
-			color: var(--epods--color-text-mutted);
+			color: var(--epods--color-text-disabled);
 		}
 		&[aria-selected='true'] {
 			background-color: var(--epods--property-transparent);
-			color: var(--epods--color-primary);
+			color: var(--epods--color-text-primary-action);
 		}
 	}
 }

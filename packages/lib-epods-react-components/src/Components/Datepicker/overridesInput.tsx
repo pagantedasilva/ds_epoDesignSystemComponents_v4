@@ -15,26 +15,8 @@ import {
 	InputColorStyle,
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
-import ClearIcon from '@material-ui/icons/Clear';
+import { CloseIcon } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
-
-const CloseIcon = ({ style, ...args }: any) => {
-	const [css, theme]: any = useStyletron();
-	return (
-		<ClearIcon
-			{...args}
-			role="button"
-			tabIndex={0}
-			style={{
-				fontSize: '1.6rem',
-				cursor: 'pointer',
-				':focus': focusRing,
-				width: '2.0rem',
-				height: '2.0rem',
-			}}
-		/>
-	);
-};
 
 export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
@@ -76,15 +58,6 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			},
 		},
 		ClearIcon: {
-			// style: () => {
-			// 	return {
-			// 		fill: 'var(--epods--color-grey-950)',
-			// 		position: 'relative',
-			// 		zIndex: 2,
-			// 		paddingRight: '1.8rem', // Trick to hide the original icon
-			// 		':focus': focusRing,
-			// 	};
-			// },
 			component: ({
 				$isFocused,
 				$isFocusVisible,

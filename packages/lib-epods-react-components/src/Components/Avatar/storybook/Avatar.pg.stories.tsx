@@ -8,9 +8,9 @@ export default {
 	title: 'Drupal/Information/Avatar',
 	component: Avatar,
 	argTypes: {
-		name: { table: { category: 'content' }, control: { type: 'text' }, defaultValue: 'Florinel Maierean' },
-		size: { table: { category: 'content' }, control: { type: 'text' } },
-		src: { table: { category: 'content' }, control: { type: 'text' } },
+		name: { table: { category: 'Content' }, control: { type: 'text' }, defaultValue: 'Florinel Maierean' },
+		size: { table: { category: 'Content' }, control: { type: 'text' } },
+		src: { table: { category: 'Content' }, control: { type: 'text' } },
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
 		className: { table: { disable: true } },

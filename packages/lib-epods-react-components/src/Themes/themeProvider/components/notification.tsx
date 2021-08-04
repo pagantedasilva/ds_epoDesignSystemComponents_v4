@@ -2,26 +2,26 @@ import { ThemeColors } from '../theme-colors';
 import { ColorPalette } from '../../base/colorPalette';
 
 export const CustomNotification = {
-	notificationInfoBackground: 'var(--epods--color-signal-info)',
+	notificationInfoBackground: 'var(--epods--color-signal-info-bg)',
 	notificationInfoText: 'var(--epods--color-signal-info-text)',
 
-	notificationPositiveBackground: 'var(--epods--color-signal-success)',
+	notificationPositiveBackground: 'var(--epods--color-signal-success-bg)',
 	notificationPositiveText: 'var(--epods--color-signal-success-text)',
 
-	notificationWarningBackground: 'var(--epods--color-signal-warning)',
+	notificationWarningBackground: 'var(--epods--color-signal-warning-bg)',
 	notificationWarningText: 'var(--epods--color-signal-warning-text)',
 
-	notificationNegativeBackground: 'var(--epods--color-signal-error)',
+	notificationNegativeBackground: 'var(--epods--color-signal-error-bg)',
 	notificationNegativeText: 'var(--epods--color-signal-error-text)',
 
-	borderColorInfo: 'var(--epods--color-signal-info-stroke)',
-	borderColorNegative: 'var(--epods--color-signal-error-stroke)',
-	borderColorWarning: 'var(--epods--color-signal-warning-stroke)',
-	borderColorPositive: 'var(--epods--color-signal-success-stroke)',
+	borderColorInfo: 'var(--epods--color-signal-info-border)',
+	borderColorNegative: 'var(--epods--color-signal-error-border)',
+	borderColorWarning: 'var(--epods--color-signal-warning-border)',
+	borderColorPositive: 'var(--epods--color-signal-success-border)',
 
 	notificationNeutralBackground: 'var(--epods--panels-color-bg)',
 	notificationNeutralText: 'var(--epods--color-text-primary)',
-	borderColorNeutral: 'var(--epods--border-color)',
+	borderColorNeutral: 'var(--epods--color-border)',
 
 	notificationBodyPaddingTopBottom: 'var(--epods--notification-body-padding-topBottom)',
 	notificationBodyPaddingRight: 'var(--epods--notification-body-padding-right)',

@@ -115,7 +115,7 @@ export const UtilityComponent = () => {
 						padding: '0.7rem',
 						fontSize: '1.4rem',
 						borderRadius: '50%',
-						color: 'var(--epods--color-text-primary-contrast)',
+						color: 'var(--epods--color-text-inverted)',
 						lineHeight: '1.8rem',
 						backgroundColor: 'var(--epods--color-bluegrey-500)',
 					})}

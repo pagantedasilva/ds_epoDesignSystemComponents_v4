@@ -10,9 +10,6 @@ import {
 import { Badge } from '../Badge';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
-import { useStyletron } from '../../Themes';
-import ClearIcon from '@material-ui/icons/Clear';
-import { focusRing } from '../../Themes/base/focusRing';
 
 export const rootStyle = () => {
 	return {
@@ -34,7 +31,7 @@ export const dropdownStatusStyle = (
 	const focusCrtl = $isFocused
 		? {
 				backgroundColor: 'var(--epods--dropdown-background-focus-color)',
-				boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+				boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 		  }
 		: {};
 
@@ -238,7 +235,7 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 		color: 'var(--epods--item-text)',
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
-		...borderColor($isHighlighted ? 'var(--epods--color-focus)' : 'transparent'),
+		...borderColor($isHighlighted ? 'var(--epods--color-border-focus)' : 'transparent'),
 		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--item-selected)' : 'transparent',
 		':hover': {
 			...borderColor('var(--epods--item-text)'),
@@ -250,26 +247,6 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 /**
  * TAGS OVERRIDES
  */
-const CloseIcon = ({ color, ...args }: any) => {
-	const [css, theme]: any = useStyletron();
-	return (
-		<ClearIcon
-			{...args}
-			onKeyPress={args.onClick}
-			role="button"
-			tabIndex={0}
-			style={{
-				color: color,
-				fill: color,
-				fontSize: '1.6rem',
-				cursor: 'pointer',
-				':focus': focusRing,
-				width: '2.0rem',
-				height: '2.0rem',
-			}}
-		/>
-	);
-};
 
 export const tagOverrideDropdown = (props: any) => {
 	const tagBorderColor = (disabled: boolean) => {
@@ -320,7 +297,7 @@ export const tagOverrideDropdown = (props: any) => {
 									: 'var(--epods--dropdown-multi-tag-margin-v-default)',
 							marginLeft: '0',
 							':focus': {
-								boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+								boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 							},
 							height: 'var(--epods--dropdown-multi-tag-height)',
 						};
@@ -374,7 +351,7 @@ export const tagOverrideDropdown = (props: any) => {
 					},
 				},
 				ActionIcon: {
-					component: () => <CloseIcon color="var(--epods--dropdrown-text-color)" />,
+					component: () => <MIcon icon="clear" size="1.8rem" color="var(--epods--dropdrown-text-color)" />,
 				},
 			},
 		},

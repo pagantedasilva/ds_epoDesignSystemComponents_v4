@@ -9,9 +9,6 @@ import { IDummyProps } from './types';
 import { useUID } from 'react-uid';
 import * as meta from '../../meta-data.json';
 
-import KeyboardArrowRightIcon from '@material-ui/icons/KeyboardArrowRight';
-import KeyboardArrowDownIcon from '@material-ui/icons/KeyboardArrowDown';
-
 export const PanelOverrides = (props: IDummyProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
@@ -55,18 +52,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 			component: ({ $expanded }: any) => {
 				return (
 					<StyledIconOverrides>
-						{$expanded ? (
-							<KeyboardArrowDownIcon
-								aria-hidden="true"
-								style={{ color: '#0B0C0C', fontSize: '2.2rem' }}
-							/>
-						) : (
-							<KeyboardArrowRightIcon
-								aria-hidden="true"
-								style={{ color: '#0B0C0C', fontSize: '2.2rem' }}
-							/>
-						)}
-						{/* <MIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" /> */}
+						<MIcon icon={$expanded ? 'keyboard_arrow_down' : 'keyboard_arrow_right'} aria-hidden="true" />
 					</StyledIconOverrides>
 				);
 			},

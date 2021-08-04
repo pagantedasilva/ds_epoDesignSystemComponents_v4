@@ -6,19 +6,25 @@ import { LayoutContainer } from './styles';
 import useFlexLayout from './utils/hooks/useFlexLayout';
 
 export const OuterComponent: React.FC = () => {
-	const [value, setValue] = React.useState('')
-	const { addTab, deleteTab, } = useFlexLayout();
+	const [value, setValue] = React.useState('');
+	const { addTab, deleteTab } = useFlexLayout();
 
 	return (
 		<LayoutContainer>
-			<Input placeholder="Enter an id tab" aria-label="Real label" value={value} onChange={event => setValue(event.currentTarget.value)} className="mb-m" />
+			<Input
+				placeholder="Enter an id tab"
+				aria-label="Real label"
+				value={value}
+				onChange={event => setValue(event.currentTarget.value)}
+				className="mb-m"
+			/>
 			<Button
 				theme="primary"
 				iconBefore="create"
 				className="h-40 px-m mr-m border-0 rounded"
 				onClick={() => {
 					const id = nanoid();
-					addTab({ component: 'detailView', name: `${id}`, id, props: { name: `${id}` }});
+					addTab({ component: 'widget', name: `${id}`, id, props: { name: `${id}` } });
 				}}
 			>
 				Create tab
