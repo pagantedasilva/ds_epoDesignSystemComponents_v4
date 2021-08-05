@@ -81,7 +81,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/base.js',
+				file: distFolder + '/CSS/base.js',
 				format: 'umd',
 			},
 		],
@@ -121,7 +121,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/baseDark.js',
+				file: distFolder + '/CSS/baseDark.js',
 				format: 'umd',
 			},
 		],
@@ -161,7 +161,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/components.js',
+				file: distFolder + '/CSS/components.js',
 				format: 'umd',
 			},
 		],
@@ -201,7 +201,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/layout.js',
+				file: distFolder + '/CSS/layout.js',
 				format: 'umd',
 			},
 		],
@@ -241,7 +241,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/typography.js',
+				file: distFolder + '/CSS/typography.js',
 				format: 'umd',
 			},
 		],
@@ -281,7 +281,7 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'CSS/utilities.js',
+				file: distFolder + '/CSS/utilities.js',
 				format: 'umd',
 			},
 		],
