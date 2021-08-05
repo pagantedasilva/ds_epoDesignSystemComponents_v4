@@ -27,7 +27,10 @@
 		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components-alpha --stream",
 		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components-alpha --stream",
 		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components-alpha --stream",
-		"build-storybook": "build-storybook --scope=@epo/epods-react-components-alpha --stream"
+		"build-storybook": "build-storybook --scope=@epo/epods-react-components-alpha --stream",
+		"app-demo:start": "lerna  run start --scope=app-ds-demo --stream",
+		"app-demo:gulp": "lerna  run gulp --scope=app-ds-demo --stream",
+		"app-demo:build": "lerna  run build --scope=app-ds-demo --stream"
 	},
 	"repository": {
 		"type": "git",
