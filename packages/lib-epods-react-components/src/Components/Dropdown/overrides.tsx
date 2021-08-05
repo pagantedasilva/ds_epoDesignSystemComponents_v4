@@ -102,7 +102,9 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				<span className={css({ display: 'block', height: '2rem', lineHeight: 'var(--epods--font-size-p)' })}>
 					<MIcon
 						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-						color={props.disabled ? '#9E9E9E' : '#0B0C0C'}
+						color={
+							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+						}
 						size="2.2rem"
 					/>{' '}
 					{/* grey 950 */}
@@ -142,7 +144,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		},
 		/* ICON AND SEARCH ICON */
 		SearchIcon: {
-			component: () => <MIcon icon={icon} size="1.8rem" color={'#0B0C0C'} />,
+			component: () => <MIcon icon={icon} size="1.8rem" color={'var(--epods--color-text-primary)'} />,
 		},
 		/* DROPDOWN */
 
