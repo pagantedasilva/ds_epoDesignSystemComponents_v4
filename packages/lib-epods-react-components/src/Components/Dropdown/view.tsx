@@ -5,6 +5,7 @@ import { presets } from './presets';
 import { overrides as customOverrides } from './overrides';
 import { LocaleProvider, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
+import { Overrides } from "baseui/overrides";
 
 const SelectComponent = require('baseui/select/select-component').default;
 const MultiValue = require('baseui/select/multi-value').default;
@@ -51,6 +52,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	};
 	const innerRef = ref?.current;
 	const combinedRef = useCombinedRefs(ref, innerRef);
+	const spanRef = React.useRef<HTMLSpanElement>(null);
 
 	React.useEffect(() => {
 		const localRef: any = combinedRef.current;
@@ -104,6 +106,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		);
 	};
 
+	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, ref) as any
+
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
 			<SelectComponent
@@ -127,13 +131,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}}
 				overrides={
 					overrides
-						? mergeOverrides(
-								customOverrides(props, isExpanded, positive, icon, css) as any,
-								overrides as any,
-						  )
-						: (customOverrides(props, isExpanded, positive, icon, css) as any)
+						? mergeOverrides(localOverrides, overrides as Overrides<any>)
+						: localOverrides
 				}
 			/>
+			<span ref={spanRef}></span>
 		</LocaleProvider>
 	);
 });
