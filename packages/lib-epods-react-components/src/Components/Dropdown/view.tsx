@@ -106,7 +106,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		);
 	};
 
-	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, ref) as any
+	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, spanRef) as any
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
