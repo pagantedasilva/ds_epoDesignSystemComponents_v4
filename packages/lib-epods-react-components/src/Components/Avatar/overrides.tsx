@@ -16,6 +16,7 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				'data-epo': `epo-avatar-${meta.version}`,
 				part: `epo-avatar-${meta.version}`,
+				...props
 			},
 		},
 
