@@ -36,8 +36,53 @@ export const Default = (args: TooltipProps) => {
 		</p>
 	);
 };
+export const Left = (args: TooltipProps) => {
+	return (
+		<div style={{ marginLeft: '25rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="left">
+				<Link tabIndex={0} href="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
+			</Tooltip>
+		</div>
+	);
+};
 
-export const Buttons = (args: TooltipProps) => {
+export const Right = (args: TooltipProps) => {
+	return (
+		<div style={{ marginRight: '5rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="right">
+				<Link tabIndex={0} href="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
+			</Tooltip>
+		</div>
+	);
+};
+
+export const Top = (args: TooltipProps) => {
+	return (
+		<div style={{ marginTop: '5rem' }}>
+			<Tooltip content="Tooltips display short messages." placement="top">
+				<Link tabIndex={0} href="#" target="_blank">
+					Tooltip stateful example in links
+				</Link>
+			</Tooltip>
+		</div>
+	);
+};
+
+export const TooltipLink = (args: TooltipProps) => {
+	return (
+		<Tooltip content="Tooltips display short messages" placement="bottom">
+			<Link tabIndex={0} href="#" target="_blank">
+				Tooltip stateful example in links
+			</Link>
+		</Tooltip>
+	);
+};
+
+export const TooltipButton = (args: TooltipProps) => {
 	return (
 		<p className="pl-xl">
 			<Tooltip content="Enter full screen (F11)" placement="bottom">

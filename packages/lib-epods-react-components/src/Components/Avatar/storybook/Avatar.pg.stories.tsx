@@ -101,7 +101,7 @@ export default {
 	},
 };
 
-export const Info = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
+export const PlaygroundLite = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
 	return (
 		<div className="p-m d-flex align-items-center">
 			<Avatar {...args} name={name}></Avatar>

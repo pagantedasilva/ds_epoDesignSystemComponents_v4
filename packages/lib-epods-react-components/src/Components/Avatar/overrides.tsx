@@ -3,6 +3,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+	const { overrides, ...rest } = props;
 	return {
 		Root: {
 			style: ({ $theme, $size }: any) => {
@@ -10,10 +11,13 @@ export const overrides = (props: ISmartProps) => {
 					backgroundColor: $theme.avatar.background,
 					width: $size ? $size : $theme.avatar.size,
 					height: $size ? $size : $theme.avatar.size,
+					minWidth: $size ? $size : $theme.avatar.size,
+					minHeight: $size ? $size : $theme.avatar.size,
 				};
 			},
 			props: {
 				'data-epo': 'epo-avatar',
+				...rest
 			},
 		},
 
@@ -24,6 +28,8 @@ export const overrides = (props: ISmartProps) => {
 					...bg,
 					width: $size ? $size : $theme.avatar.size,
 					height: $size ? $size : $theme.avatar.size,
+					minWidth: $size ? $size : $theme.avatar.size,
+					minHeight: $size ? $size : $theme.avatar.size,
 				};
 			},
 		},

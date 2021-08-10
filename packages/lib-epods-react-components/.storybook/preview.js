@@ -68,7 +68,9 @@ export const decorators = [
 	Story => (
 		<StyletronProvider value={engine}>
 			<BaseProvider theme={Theme}>
+				<div style={{overflow: 'hidden'}}>
 				<Story />
+				</div>
 			</BaseProvider>
 		</StyletronProvider>
 	),

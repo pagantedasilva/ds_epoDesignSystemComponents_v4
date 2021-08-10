@@ -115,10 +115,11 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ iconAfter = 'link', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ iconAfter = 'open_in_new', ...args }: IPropTypes) => {
 	const myRef = React.createRef();
 	return (
-		<div className="p-m my-0 ">
+		<p className="p-m my-0 ">
+			Go to {' '}
 			<Link
 				{...args}
 				onMouseOver={() => console.log(myRef)}
@@ -126,12 +127,12 @@ export const PlaygroundLite = ({ iconAfter = 'link', ...args }: IPropTypes) => {
 				className="m-s"
 				data-attr="test-attr"
 				tabIndex={0}
-				aria-label="Link to nowhere"
+				aria-label="Patent Workbench"
 				href={'javascript:void(0)'}
 				iconAfter={iconAfter}
 			>
-				Link to nowhere
+				Patent Workbench (PWB)
 			</Link>
-		</div>
+		</p>
 	);
 };

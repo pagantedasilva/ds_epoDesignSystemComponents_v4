@@ -3,7 +3,7 @@ const path = require('path');
 // Export a function. Accept the base config as the only param.
 module.exports = {
 	stories: [
-		'../src/Components/Avatar/**/*.stories.@(tsx|mdx)',
+		//'../src/Components/Avatar/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Accordion/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Badge/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Breadcrumbs/**/*.stories.@(tsx|mdx)',
@@ -22,7 +22,7 @@ module.exports = {
 		'../src/Components/Icon/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Input/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Link/**/*.stories.@(tsx|mdx)',
-		'../src/Components/List/**/*.stories.@(tsx|mdx)',
+		//'../src/Components/List/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Notification/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Paginator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Panel/**/*.stories.@(tsx|mdx)',
@@ -32,9 +32,9 @@ module.exports = {
 		'../src/Components/Radio-group/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Sidebar/**/*.stories.@(tsx|mdx)',
 		'../src/Components/SidebarLegacy/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Skeleton/**/*.stories.@(tsx|mdx)',
+		//'../src/Components/Skeleton/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Slider/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Spinner/**/*.stories.@(tsx|mdx)',
+		//'../src/Components/Spinner/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tabs-motion/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tag/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Textarea/**/*.stories.@(tsx|mdx)',
@@ -43,13 +43,13 @@ module.exports = {
 		'../src/Components/Treeview/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Data-tree/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Upload/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
+		//'../src/Components/Header/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 		//
-		'../src/Components/DropdownButton/**/*.stories.@(tsx|mdx)',
-		'../src/Lib/FocusManager/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
+		//'../src/Components/DropdownButton/**/*.stories.@(tsx|mdx)',
+		//'../src/Lib/FocusManager/**/*.stories.@(tsx|mdx)',
+		//'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',

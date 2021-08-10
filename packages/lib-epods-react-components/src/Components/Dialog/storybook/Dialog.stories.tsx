@@ -83,7 +83,7 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 					<Link as="button" onClick={() => showDetail(!detail)} className="mr-s">
 						{detail ? 'Hide' : 'More'} info...
 					</Link>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s ml-auto">
 						Cancel
 					</Button>
 					<Button onClick={() => setIsOpen(false)}>Accept</Button>
@@ -120,13 +120,10 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 					Maecenas aliquet mauris ut tempus.
 				</p>
 				<DialogFooter>
-					<div></div>
-					<div>
 						<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
 							Cancel
 						</Button>
-						<Button onClick={() => setIsOpen(false)}>Accept</Button>
-					</div>
+					<Button onClick={() => setIsOpen(false)}>Accept</Button>
 				</DialogFooter>
 			</Dialog>
 		</>

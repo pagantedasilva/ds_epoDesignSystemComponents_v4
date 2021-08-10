@@ -132,7 +132,7 @@ export const PlaygroundLite = ({
 	const [openDrawer4, setOpenDrawer4] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
-		<div className="p-m" style={{height: '350px'}}>
+		<div className="p-m" >
 			<Button
 				className="m-s"
 				onClick={() => {

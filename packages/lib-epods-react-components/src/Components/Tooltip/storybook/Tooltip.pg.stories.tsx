@@ -137,7 +137,7 @@ thead.docblock-argstable-head tr th {
 
 export const PlaygroundLite = ({ placement = 'right', ...args }: TooltipProps) => {
 	return (
-		<div className="py-m my-0 mx-auto">
+		<div className="p-xl">
 			<Tooltip
 				{...args}
 				initialState={{ isOpen: true }}
