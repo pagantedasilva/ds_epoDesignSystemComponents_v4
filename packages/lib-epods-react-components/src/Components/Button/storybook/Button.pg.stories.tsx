@@ -9,8 +9,8 @@ export default {
 	component: _Button,
 	argTypes: {
 		theme: { table: { category: 'Theming and layout' } },
-		size: { table: { category: 'Theming and layout' } },
-		shape: { table: { category: 'Theming and layout' } },
+		size: { table: { disable: true } },
+		shape: { table: { disable: true } },
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
 		type: { table: { disable: true } },
@@ -19,6 +19,7 @@ export default {
 		children: { table: { disable: true } },
 		iconBefore: { table: { category: 'Content' } },
 		iconAfter: { table: { category: 'Content' } },
+		$as: { table: { disable: true } },
 		startEnhancer: { table: { disable: true } },
 		endEnhancer: { table: { disable: true } },
 		id: { table: { disable: true } },
@@ -90,7 +91,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

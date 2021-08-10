@@ -27,16 +27,15 @@ export default {
 
 export const Default = (args: TooltipProps) => {
 	return (
-		<p>
-			<Tooltip content="Tooltips display short messages">
+		<p className="pl-xl">
+			<Tooltip content="Download invoice" placement="right">
 				<Link tabIndex={0} href="#" target="_blank">
-					Tooltip stateful example in links
+					Open
 				</Link>
 			</Tooltip>
 		</p>
 	);
 };
-
 export const Left = (args: TooltipProps) => {
 	return (
 		<div style={{ marginLeft: '25rem' }}>
@@ -73,7 +72,7 @@ export const Top = (args: TooltipProps) => {
 	);
 };
 
-export const Bottom = (args: TooltipProps) => {
+export const TooltipLink = (args: TooltipProps) => {
 	return (
 		<Tooltip content="Tooltips display short messages" placement="bottom">
 			<Link tabIndex={0} href="#" target="_blank">
@@ -85,21 +84,41 @@ export const Bottom = (args: TooltipProps) => {
 
 export const TooltipButton = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages" placement="right">
-			<Button theme="primary">Hover here</Button>
-		</Tooltip>
+		<p className="pl-xl">
+			<Tooltip content="Enter full screen (F11)" placement="bottom">
+				<Button iconBefore="fullscreen" theme="secondary" className="mr-xl" />
+			</Tooltip>
+			<Tooltip content="Exit full screen (F11)" placement="bottom">
+				<Button iconBefore="fullscreen_exit" theme="secondary" className="ml-m" />
+			</Tooltip>
+		</p>
+	);
+};
+export const Links = (args: TooltipProps) => {
+	return (
+		<p className="pl-xl">
+			<Tooltip content="Ctrl+Shift+," placement="bottom">
+				<Link tabIndex={0} href="#" target="_blank">
+					Open settings
+				</Link>
+			</Tooltip>
+		</p>
+	);
+};
+export const StatelessTooltips = (args: TooltipProps) => {
+	const [isOpen, setOpen] = React.useState(false);
+
+	return (
+		<p className="pl-xl">
+			<StatelessTooltip content="Tooltips display short messages" isOpen={isOpen} placement="right" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+				<span role="button" tabIndex={0}>
+					Click here
+				</span>
+			</StatelessTooltip>
+		</p>
 	);
 };
 
-export const TooltipLink = (args: TooltipProps) => {
-	return (
-		<Tooltip content="Tooltips display short messages">
-			<Link tabIndex={0} href="#" target="_blank">
-				Link text
-			</Link>
-		</Tooltip>
-	);
-};
 
 export const TooltipWithAnchor = (args: TooltipProps) => {
 	return (
@@ -120,7 +139,7 @@ export const RefOverrides = () => {
 
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

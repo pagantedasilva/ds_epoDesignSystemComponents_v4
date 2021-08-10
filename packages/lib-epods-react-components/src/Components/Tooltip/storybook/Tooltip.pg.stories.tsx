@@ -15,6 +15,7 @@ export default {
 		children: { table: { disable: true } },
 		content: { table: { disable: true } },
 		triggerType: { table: { category: 'Control' } },
+		anchor: { table: { disable: true } },
 		accessibilityType: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		focusLock: { table: { disable: true } },
@@ -22,7 +23,7 @@ export default {
 		returnFocus: { table: { disable: true } },
 		dismissOnClickOutside: { table: { disable: true } },
 		dismissOnEsc: { table: { disable: true } },
-		ignoreBoundary: { table: { category: 'Control' }, defaultValue: true },
+		ignoreBoundary: { table: { disable: true }, defaultValue: true },
 		popperOptions: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		isOpen: { table: { disable: true } },
@@ -103,7 +104,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -120,7 +121,7 @@ thead.docblock-argstable-head tr th {
 						.sbdocs.sbdocs-preview {
 							margin-top: 0;
 						}
-						.sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }`}
+						.sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {placement: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }`}
 					</style>
 					{/* <Title />
 			<Subtitle />
@@ -136,7 +137,7 @@ thead.docblock-argstable-head tr th {
 
 export const PlaygroundLite = ({ placement = 'right', ...args }: TooltipProps) => {
 	return (
-		<div className="py-m my-0 mx-auto">
+		<div className="p-xl">
 			<Tooltip
 				{...args}
 				initialState={{ isOpen: true }}

@@ -36,27 +36,16 @@ export default {
 };
 
 const MenuSection = (
-	<div style={{ display: 'flex', marginLeft: '6rem' }}>
-		<div
-			className="mr-l"
-			style={{
-				whiteSpace: 'nowrap',
-			}}
-		>
-			<Link href={'#'} iconBefore="home">
-				Go to Home
-			</Link>
-		</div>
-		<div className="mr-l" style={{ whiteSpace: 'nowrap' }}>
-			<Link href={'#'} iconBefore="account_balance">
-				Go to Orders
-			</Link>
-		</div>
-		<div className="mr-l" style={{ whiteSpace: 'nowrap' }}>
-			<Link href={'#'} iconBefore="receipt">
-				Go to Invoices
-			</Link>
-		</div>
+	<div className="d-flex ml-xl">
+		<Link href={'#'} iconBefore="home" className="mr-l text-nowrap">
+			Go to Home
+		</Link>
+		<Link href={'#'} iconBefore="account_balance" className="mr-l text-nowrap">
+			Go to Orders
+		</Link>
+		<Link href={'#'} iconBefore="receipt" className="mr-l text-nowrap">
+			Go to Invoices
+		</Link>
 	</div>
 );
 
@@ -147,8 +136,8 @@ export const LogoDrawerBrandNameHeader = ({ ...args }: IPropTypes) => {
 				id="header-basic"
 				logo={epoLogo}
 				appName="This is a title"
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
+				globalMenu
+				onClickGlobalMenu={() => {
 					setDisplaySidebar(displaySidebar => !displaySidebar);
 				}}
 				leftSide={MenuSection}
@@ -185,8 +174,8 @@ export const BrandNameAndDrawerMenuInHeader = () => {
 		<div style={{ margin: 0 }}>
 			<Header
 				appName="This is a title"
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
+				globalMenu
+				onClickGlobalMenu={() => {
 					setDisplaySidebar(displaySidebar => !displaySidebar);
 				}}
 				leftSide={MenuSection}
@@ -222,8 +211,8 @@ export const OnlyDrawerMenuInHeader = () => {
 	return (
 		<div style={{ margin: 0 }}>
 			<Header
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
+				globalMenu
+				onClickGlobalMenu={() => {
 					setDisplaySidebar(displaySidebar => !displaySidebar);
 				}}
 				leftSide={MenuSection}

@@ -13,8 +13,8 @@ export default {
 	component: _Breadcrumbs,
 	argTypes: {
 		collapse: { table: { category: 'Theming and layout' } },
-		showTrailingSeparator: { table: { category: 'Theming and layout' } },
 		uncollapsedItems: { table: { category: 'Theming and layout' } },
+		showTrailingSeparator: { table: { category: 'Theming and layout' } },
 		items: { table: { disable: true } },
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
@@ -79,7 +79,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

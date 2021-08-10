@@ -33,7 +33,7 @@ const getOverrideDropdownElement = (props: any) => {
 	});
 };
 
-export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any) => {
+export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
@@ -151,6 +151,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		Popover: {
 			props: {
 				...props.PopoverProps,
+				mountNode: ref.current,
 				overrides: {
 					Body: {
 						style: () => {

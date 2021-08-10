@@ -10,7 +10,7 @@ export default {
 	component: _Badge,
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' } },
-		color: { table: { category: 'Theme and layout' } },
+		// color: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
 		className: { table: { disable: true } },
@@ -73,7 +73,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -104,10 +104,10 @@ thead.docblock-argstable-head tr th {
 		},
 	},
 };
-export const PlaygroundLite = ({ children = 50, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ children = 50, theme, ...args }: IPropTypes) => {
 	return (
 		<div className="p-m">
-			<_Badge {...args}>{children}</_Badge>
+			<_Badge theme={theme}>{children}</_Badge>
 		</div>
 	);
 };
