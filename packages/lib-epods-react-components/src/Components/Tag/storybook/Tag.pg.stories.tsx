@@ -10,8 +10,8 @@ export default {
 	title: 'Drupal/Information/Tag',
 	component: Tag,
 	argTypes: {
-		closeable: { table: { category: 'Theme and layout' } },
-		disabled: { table: { category: 'Theme and layout' } },
+		closeable: { table: { category: 'Theme and layout' }, control: {type: 'boolean'} },
+		disabled: { table: { category: 'Theme and layout' }, control: {type: 'boolean'} },
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
 		variant: { table: { category: 'Theme and layout' } },
@@ -100,7 +100,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

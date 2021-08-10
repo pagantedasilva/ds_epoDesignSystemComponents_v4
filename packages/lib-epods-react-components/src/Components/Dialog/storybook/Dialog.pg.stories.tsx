@@ -92,7 +92,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -128,7 +128,7 @@ export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = '
 	const [isOpen, setIsOpen] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
-		<div className="p-m">
+		<div className="p-m" style={{height: '300px'}}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<p>
@@ -147,7 +147,7 @@ export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = '
 							{detail ? 'Hide' : 'Show'} detail
 						</Link>
 					</div>
-					<div>
+					<div className="ml-auto">
 						<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
 							Cancel
 						</Button>

@@ -7,7 +7,7 @@ import { Button } from '../Button';
 
 export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 	const { content, anchor = {}, ...rest } = props;
-	const pos = props.position ? props.position : 'auto';
+	const pos = props.placement ? props.placement : 'auto';
 	const newContent = () => {
 		return props.content ? (
 			<div style={{ display: 'flex' }}>

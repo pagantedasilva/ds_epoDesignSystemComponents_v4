@@ -26,6 +26,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		iconBefore,
 		type,
 		clearable,
+		warning,
 		...rest
 	} = noDataAriaProps;
 	delete rest['root-props'];
@@ -33,13 +34,13 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 
 	return {
 		Root: {
-			style: ({ $theme, $isFocused, $error, $positive, $warning }: any) => {
+			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					...InputBaseFontStyle($theme),
 					...InputBaseStyle($theme, props, $isFocused),
 					// Note: for some reason warning is not passed in this function
 					// (maybe it comes from form control)
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, props.warning || false, props),
+					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning || false, props),
 				};
 			},
 			props: {

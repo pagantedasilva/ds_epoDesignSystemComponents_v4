@@ -16,10 +16,10 @@ export default {
 		isIndeterminate: { table: { category: 'Status' } },
 		checkmarkIcon: { table: { disable: true } },
 		checkmarkIconActive: { table: { disable: true } },
-		labelPlacement: { table: { category: 'Content' } },
-		children: { table: { category: 'Content' }, defaultValue: 'Checkbox label' },
+		labelPlacement: { table: { disable: true } },
+		children: { table: { disable: true }, defaultValue: 'Checkbox label' },
 		description: {
-			table: { category: 'Content' },
+			table: { disable: true },
 			defaultValue: 'Medium description. Medium description. Medium description',
 		},
 		autoFocus: { table: { disable: true } },
@@ -99,7 +99,7 @@ export default {
 						}
 
 						.os-content pre {
-							background: #333;
+							background: #333 !important;
 							margin-left: -0.6rem;
 						}
 						.os-content button {

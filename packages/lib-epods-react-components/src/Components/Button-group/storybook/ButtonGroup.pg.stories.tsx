@@ -8,18 +8,18 @@ import { StatefulMenu } from 'baseui/menu';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { MIcon } from '../../Icon';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs';
 export default {
 	title: 'Drupal/Basics/Button-group',
 	component: _ButtonGroup,
 	argTypes: {
 		theme: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
-		shape: { table: { category: 'Theming and layout' } },
-		size: { table: { category: 'Theming and layout' } },
+		shape: { table: { disable: true } },
+		size: { table: { disable: true } },
 		children: { table: { disable: true } },
-		mode: { table: { category: 'Control' } },
-		selected: { table: { category: 'Control' } },
+		mode: { table: { disable: true } },
+		selected: { table: { disable: true } },
 		onClick: { table: { disable: true } },
 		ariaLabel: { table: { disable: true } },
 		id: { table: { disable: true } },
@@ -84,7 +84,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
