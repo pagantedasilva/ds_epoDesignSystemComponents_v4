@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'EPO Design System - Buttongroup component visual tests',
+	id: 'EPO Design System - ButtonGroup component visual tests',
 	viewports: [
 		{
 			label: 'phone_v',

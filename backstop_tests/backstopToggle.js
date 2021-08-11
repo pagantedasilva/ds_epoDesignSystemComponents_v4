@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'Toggle button with off state and inner label',
-			url: 'http://localhost:50953/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,19 +50,16 @@ module.exports = {
 		},
 		{
 			label: 'Toggle label with on state and inner label after click',
-			// url: 'http://localhost:50953/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
-			url: 'http://localhost:50953/iframe.html?id=form-toggle--inner-labels-activated&args=&viewMode=story',
-			// delay: 5000,
+			url: 'http://localhost:54493/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
-			// keyPressSelectors: ['#toggle-trigger'],
-			// clickSelector: '#toggle-trigger',
+			clickSelector: '#toggle-trigger',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'Toggle label/button with error mode and off/on state',
-			url: 'http://localhost:50953/iframe.html?id=form-toggle--error&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -70,7 +67,7 @@ module.exports = {
 		},
 		{
 			label: 'Toggle label/button with disabled mode and off/on state',
-			url: 'http://localhost:50953/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -80,7 +77,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/toggle_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/toggle_test/bitmaps_test',
-		engine_scripts: 'backstop_data/toggle_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/toggle_test/html_report',
 		ci_report: 'backstop_data/toggle_test/ci_report',
 	},

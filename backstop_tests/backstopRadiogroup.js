@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'EPO Design System - Radiogroup component visual tests',
+	id: 'EPO Design System - RadioGroup component visual tests',
 	viewports: [
 		{
 			label: 'phone_v',

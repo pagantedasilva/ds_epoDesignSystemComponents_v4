@@ -93,15 +93,6 @@ export const InnerLabels = (onChange, checked, args: IPropTypes) => {
 	);
 };
 
-export const InnerLabelsActivated = (onChange, checked, args: IPropTypes) => {
-	const [isChecked, setChecked] = React.useState(true);
-	return (
-		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)} innerLabels={['On', 'Off']}>
-			Toggle label
-		</Toggle>
-	);
-};
-
 export const HiddenLabel = (onChange, checked, args: IPropTypes) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
