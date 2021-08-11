@@ -19,19 +19,20 @@ const EmptyTmpt = () => {
 
 export const View = (props: IDummyProps) => {
 	const { rootref, testId = 'epo-upload', ...rest } = props;
+	const cssVersion = `epo-upload-${meta.version}`;
+	
 	return (
 		<div
 			data-testid={testId}
-			data-epo={`epo-upload-${meta.version}`}
-			{...{ part: `epo-upload-${meta.version}` }}
-			className={`epo-upload-${meta.version}`}
+			data-epo={cssVersion}
+			{...{ part: cssVersion }}
+			className={cssVersion}
 		>
 			<FileUpload
 				ref={rootref}
 				{...rest}
 				chooseLabel={props.chooseLabel || languageProvider.en.chooseLabel}
 				cancelLabel={props.cancelLabel || languageProvider.en.cancelLabel}
-				// emptyTemplate={props.emptyTemplate || (() => <EmptyTmpt />)}
 				emptyTemplate={() => <EmptyTmpt />}
 				multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}

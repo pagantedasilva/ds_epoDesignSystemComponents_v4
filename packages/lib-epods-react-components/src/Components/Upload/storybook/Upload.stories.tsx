@@ -62,7 +62,7 @@ export const UploadWithError = () => {
 			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadError && (
 					<Feedback text="" title="Error:" kind="negative">
-						<div style={{ minWidth: 580 }}>An error has occurred while uploading the files</div>
+						<div style={{ minWidth: 560 }}>An error has occurred while uploading the files</div>
 					</Feedback>
 				)}
 			</div>
