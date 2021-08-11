@@ -20,7 +20,6 @@ import { borderRadius } from '../../Utilities/utils/Theming';
 import { mergeOverrides } from 'baseui';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
-	const [css, theme]: any = useStyletron();
 	return (
 		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
 			<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
@@ -29,7 +28,7 @@ const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 };
 
 const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 	return (
 		<MIcon
 			icon="keyboard_arrow_down"
@@ -41,7 +40,7 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 };
 
 const InputIcon = () => {
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 	return (
 		<MIcon
 			icon="calendar_today"
