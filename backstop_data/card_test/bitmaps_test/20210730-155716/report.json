@@ -1,0 +1,228 @@
+{
+  "testSuite": "BackstopJS",
+  "tests": [
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_simple_card_0_root_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_simple_card_0_root_0_phone_v.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_simple_card_0_root_0_phone_v.png",
+        "label": "simple card",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--simple-card&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_simple_card_0_root_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_simple_card_0_root_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_simple_card_0_root_1_desktop_full_HD.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_simple_card_0_root_1_desktop_full_HD.png",
+        "label": "simple card",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--simple-card&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_simple_card_0_root_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_thumbnail_and_call_to_action_0_root_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_thumbnail_and_call_to_action_0_root_0_phone_v.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_thumbnail_and_call_to_action_0_root_0_phone_v.png",
+        "label": "card with thumbnail and call to action",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--simple-card&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_thumbnail_and_call_to_action_0_root_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_thumbnail_and_call_to_action_0_root_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_thumbnail_and_call_to_action_0_root_1_desktop_full_HD.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_thumbnail_and_call_to_action_0_root_1_desktop_full_HD.png",
+        "label": "card with thumbnail and call to action",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--simple-card&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_thumbnail_and_call_to_action_0_root_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_0_test-id-0_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_0_test-id-0_0_phone_v.png",
+        "selector": "#test-id-0",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_0_test-id-0_0_phone_v.png",
+        "label": "card with scroll and custom icon",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_0_test-id-0_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_0_test-id-0_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_0_test-id-0_1_desktop_full_HD.png",
+        "selector": "#test-id-0",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_0_test-id-0_1_desktop_full_HD.png",
+        "label": "card with scroll and custom icon",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_0_test-id-0_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_0_root_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_0_root_0_phone_v.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_0_root_0_phone_v.png",
+        "label": "card with scroll and custom icon after click",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_0_root_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_0_root_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_0_root_1_desktop_full_HD.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_0_root_1_desktop_full_HD.png",
+        "label": "card with scroll and custom icon after click",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_0_root_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_2_0_root_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_2_0_root_0_phone_v.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_2_0_root_0_phone_v.png",
+        "label": "card with scroll and custom icon after click 2",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_2_0_root_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_2_0_root_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_2_0_root_1_desktop_full_HD.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_2_0_root_1_desktop_full_HD.png",
+        "label": "card with scroll and custom icon after click 2",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_2_0_root_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_3_0_document_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_3_0_document_0_phone_v.png",
+        "selector": "document",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_3_0_document_0_phone_v.png",
+        "label": "card with scroll and custom icon after click 3",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_3_0_document_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_3_0_document_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_3_0_document_1_desktop_full_HD.png",
+        "selector": "document",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_3_0_document_1_desktop_full_HD.png",
+        "label": "card with scroll and custom icon after click 3",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_3_0_document_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_4_0_document_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_4_0_document_0_phone_v.png",
+        "selector": "document",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_4_0_document_0_phone_v.png",
+        "label": "card with scroll and custom icon after click 4",
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_4_0_document_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_4_0_document_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210730-155716\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_4_0_document_1_desktop_full_HD.png",
+        "selector": "document",
+        "fileName": "EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_4_0_document_1_desktop_full_HD.png",
+        "label": "card with scroll and custom icon after click 4",
+        "misMatchThreshold": 0.1,
+        "url": "http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\card_test\\bitmaps_reference\\EPODesignSystem-Cardcomponentvisualtests_card_with_scroll_and_custom_icon_after_click_4_0_document_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    }
+  ],
+  "id": "EPO Design System - Card component visual tests"
+}

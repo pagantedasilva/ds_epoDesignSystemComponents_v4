@@ -1,0 +1,70 @@
+{
+  "testSuite": "BackstopJS",
+  "tests": [
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_base_mode_0_epo-data-table_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210806-144651\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_base_mode_0_epo-data-table_0_phone_v.png",
+        "selector": ".epo-data-table",
+        "fileName": "EPODesignSystem-DataTablecomponentvisualtests_datatable_with_base_mode_0_epo-data-table_0_phone_v.png",
+        "label": "datatable with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=information-datatable--base&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\datatable_test\\bitmaps_reference\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_base_mode_0_epo-data-table_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_base_mode_0_epo-data-table_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210806-144651\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_base_mode_0_epo-data-table_1_desktop_full_HD.png",
+        "selector": ".epo-data-table",
+        "fileName": "EPODesignSystem-DataTablecomponentvisualtests_datatable_with_base_mode_0_epo-data-table_1_desktop_full_HD.png",
+        "label": "datatable with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=information-datatable--base&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\datatable_test\\bitmaps_reference\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_base_mode_0_epo-data-table_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_filter_0_p-datatable-wrapper_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210806-144651\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_filter_0_p-datatable-wrapper_0_phone_v.png",
+        "selector": ".p-datatable-wrapper",
+        "fileName": "EPODesignSystem-DataTablecomponentvisualtests_datatable_with_filter_0_p-datatable-wrapper_0_phone_v.png",
+        "label": "datatable with filter",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\datatable_test\\bitmaps_reference\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_filter_0_p-datatable-wrapper_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_filter_0_p-datatable-wrapper_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210806-144651\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_filter_0_p-datatable-wrapper_1_desktop_full_HD.png",
+        "selector": ".p-datatable-wrapper",
+        "fileName": "EPODesignSystem-DataTablecomponentvisualtests_datatable_with_filter_0_p-datatable-wrapper_1_desktop_full_HD.png",
+        "label": "datatable with filter",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\datatable_test\\bitmaps_reference\\EPODesignSystem-DataTablecomponentvisualtests_datatable_with_filter_0_p-datatable-wrapper_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    }
+  ],
+  "id": "EPO Design System - DataTable component visual tests"
+}

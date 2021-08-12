@@ -68,7 +68,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/link_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/link_test/bitmaps_test',
-		engine_scripts: 'backstop_data/link_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/link_test/html_report',
 		ci_report: 'backstop_data/link_test/ci_report',
 	},

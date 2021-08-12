@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'breadcrumbs with default form',
-			url: 'http://localhost:50953/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'breadcrumbs with icons',
-			url: 'http://localhost:50953/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,19 +58,18 @@ module.exports = {
 		},
 		{
 			label: 'breadcrumbs with colapsed mode',
-			url: 'http://localhost:50953/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			// TODO
 			label: 'breadcrumbs after removing colapsed mode',
-			url: 'http://localhost:50953/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
-			selectorExpansion: true,
 			clickSelector: '#root button',
+			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -78,7 +77,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/breadcrumbs_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/breadcrumbs_test/bitmaps_test',
-		engine_scripts: 'backstop_data/breadcrumbs_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/breadcrumbs_test/html_report',
 		ci_report: 'backstop_data/breadcrumbs_test/ci_report',
 	},

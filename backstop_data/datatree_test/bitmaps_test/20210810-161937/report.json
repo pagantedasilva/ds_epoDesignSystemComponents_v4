@@ -1,0 +1,38 @@
+{
+  "testSuite": "BackstopJS",
+  "tests": [
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-DataTreecomponentvisualtests_datatree_with_base_mode_0_p-treetablep-component_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210810-161937\\EPODesignSystem-DataTreecomponentvisualtests_datatree_with_base_mode_0_p-treetablep-component_0_phone_v.png",
+        "selector": ".p-treetable.p-component",
+        "fileName": "EPODesignSystem-DataTreecomponentvisualtests_datatree_with_base_mode_0_p-treetablep-component_0_phone_v.png",
+        "label": "datatree with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:54493/iframe.html?id=information-datatree--base&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\datatree_test\\bitmaps_reference\\EPODesignSystem-DataTreecomponentvisualtests_datatree_with_base_mode_0_p-treetablep-component_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-DataTreecomponentvisualtests_datatree_with_base_mode_0_p-treetablep-component_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210810-161937\\EPODesignSystem-DataTreecomponentvisualtests_datatree_with_base_mode_0_p-treetablep-component_1_desktop_full_HD.png",
+        "selector": ".p-treetable.p-component",
+        "fileName": "EPODesignSystem-DataTreecomponentvisualtests_datatree_with_base_mode_0_p-treetablep-component_1_desktop_full_HD.png",
+        "label": "datatree with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:54493/iframe.html?id=information-datatree--base&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\datatree_test\\bitmaps_reference\\EPODesignSystem-DataTreecomponentvisualtests_datatree_with_base_mode_0_p-treetablep-component_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    }
+  ],
+  "id": "EPO Design System - DataTree component visual tests"
+}

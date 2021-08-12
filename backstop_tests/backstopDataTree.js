@@ -48,6 +48,16 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'datatree after applying filters',
+			url: 'http://localhost:54493/iframe.html?id=information-datatree--base&args=&viewMode=story',
+			selectors: ['.p-treetable.p-component'],
+			clickSelectors: ['.p-treetable-toggler', '.p-checkbox'],
+			keyPressSelectors: [{ selector: 'th:nth-child(3) input:nth-child(1)', keyPress: 'tag 1' }],
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/datatree_test/bitmaps_reference',

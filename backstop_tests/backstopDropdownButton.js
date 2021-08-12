@@ -42,8 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'dropdownbutton with primary theme',
-			url: 'http://localhost:59899/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
-			selectors: ['#root button'],
+			url: 'http://localhost:54493/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
+			clickSelector: 'i:nth-child(2)',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -51,9 +51,8 @@ module.exports = {
 		{
 			label: 'dropdownbutton with secondary theme and icons',
 			url:
-				'http://localhost:59899/iframe.html?id=basics-dropdownbutton--secondary-theme-with-icons&args=&viewMode=story',
-			selectors: ['#root button'],
-			// clickSelector: 'i:nth-child(2)',
+				'http://localhost:54493/iframe.html?id=basics-dropdownbutton--secondary-theme-with-icons&args=&viewMode=story',
+			clickSelector: 'i:nth-child(2)',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -61,32 +60,32 @@ module.exports = {
 		{
 			label: 'dropdownbutton with tertiary theme and checkboxes',
 			url:
-				'http://localhost:59899/iframe.html?id=basics-dropdownbutton--tertiary-theme-with-checkboxes&args=&viewMode=story',
-			selectors: ['#root button'],
+				'http://localhost:54493/iframe.html?id=basics-dropdownbutton--tertiary-theme-with-checkboxes&args=&viewMode=story',
+			clickSelectors: ['i:nth-child(2)', '#bui-3'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'dropdownbutton with toggle variant',
-			url: 'http://localhost:59899/iframe.html?id=basics-dropdownbutton--toggle-variant&args=&viewMode=story',
-			selectors: ['#root button'],
+			url: 'http://localhost:54493/iframe.html?id=basics-dropdownbutton--toggle-variant&args=&viewMode=story',
+			clickSelector: 'i:nth-child(2)',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'dropdownbutton with disabled variant',
-			url: 'http://localhost:59899/iframe.html?id=basics-dropdownbutton--disabled-variant&args=&viewMode=story',
-			selectors: ['#root button'],
+			url: 'http://localhost:54493/iframe.html?id=basics-dropdownbutton--disabled-variant&args=&viewMode=story',
+			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'dropdownbutton with nested lists',
-			url: 'http://localhost:59899/iframe.html?id=basics-dropdownbutton--nested-lists&args=&viewMode=story',
-			selectors: ['#root'],
+			url: 'http://localhost:54493/iframe.html?id=basics-dropdownbutton--nested-lists&args=&viewMode=story',
+			clickSelectors: ['i:nth-child(2)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -95,7 +94,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/dropdownbutton_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/dropdownbutton_test/bitmaps_test',
-		engine_scripts: 'backstop_data/dropdownbutton_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/dropdownbutton_test/html_report',
 		ci_report: 'backstop_data/dropdownbutton_test/ci_report',
 	},

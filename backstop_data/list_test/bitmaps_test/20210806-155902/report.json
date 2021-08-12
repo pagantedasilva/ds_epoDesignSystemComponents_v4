@@ -1,0 +1,40 @@
+{
+  "testSuite": "BackstopJS",
+  "tests": [
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Listcomponentvisualtests_list_with_base_mode_0_rootulrolelistbox_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210806-155902\\EPODesignSystem-Listcomponentvisualtests_list_with_base_mode_0_rootulrolelistbox_0_phone_v.png",
+        "selector": "#root ul[role='listbox']",
+        "fileName": "EPODesignSystem-Listcomponentvisualtests_list_with_base_mode_0_rootulrolelistbox_0_phone_v.png",
+        "label": "list with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "engineErrorMsg": "Evaluation failed: SyntaxError: Unexpected identifier",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\list_test\\bitmaps_reference\\EPODesignSystem-Listcomponentvisualtests_list_with_base_mode_0_rootulrolelistbox_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Listcomponentvisualtests_list_with_base_mode_0_rootulrolelistbox_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210806-155902\\EPODesignSystem-Listcomponentvisualtests_list_with_base_mode_0_rootulrolelistbox_1_desktop_full_HD.png",
+        "selector": "#root ul[role='listbox']",
+        "fileName": "EPODesignSystem-Listcomponentvisualtests_list_with_base_mode_0_rootulrolelistbox_1_desktop_full_HD.png",
+        "label": "list with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "engineErrorMsg": "Evaluation failed: SyntaxError: Unexpected identifier",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\list_test\\bitmaps_reference\\EPODesignSystem-Listcomponentvisualtests_list_with_base_mode_0_rootulrolelistbox_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    }
+  ],
+  "id": "EPO Design System - List component visual tests"
+}

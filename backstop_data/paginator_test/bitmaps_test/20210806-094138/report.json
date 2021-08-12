@@ -1,0 +1,70 @@
+{
+  "testSuite": "BackstopJS",
+  "tests": [
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_epo-paginator_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210806-094138\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_epo-paginator_0_phone_v.png",
+        "selector": ".epo-paginator",
+        "fileName": "EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_epo-paginator_0_phone_v.png",
+        "label": "paginator with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\paginator_test\\bitmaps_reference\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_epo-paginator_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_epo-paginator_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210806-094138\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_epo-paginator_1_desktop_full_HD.png",
+        "selector": ".epo-paginator",
+        "fileName": "EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_epo-paginator_1_desktop_full_HD.png",
+        "label": "paginator with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\paginator_test\\bitmaps_reference\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_epo-paginator_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_document_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210806-094138\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_document_0_phone_v.png",
+        "selector": "document",
+        "fileName": "EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_document_0_phone_v.png",
+        "label": "paginator with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\paginator_test\\bitmaps_reference\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_document_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_document_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210806-094138\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_document_1_desktop_full_HD.png",
+        "selector": "document",
+        "fileName": "EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_document_1_desktop_full_HD.png",
+        "label": "paginator with base mode",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:51599/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\paginator_test\\bitmaps_reference\\EPODesignSystem-Paginatorcomponentvisualtests_paginator_with_base_mode_0_document_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    }
+  ],
+  "id": "EPO Design System - Paginator component visual tests"
+}

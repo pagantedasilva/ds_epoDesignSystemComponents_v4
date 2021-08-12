@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'list with base mode',
-			url: 'http://localhost:51599/iframe.html?id=information-list--list-base&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=information-list--list-base&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'list with icons',
-			url: 'http://localhost:51599/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,16 +58,17 @@ module.exports = {
 		},
 		{
 			label: 'list with checkboxes',
-			url: 'http://localhost:51599/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
+			clickSelector: 'li[id="bui-2"] span[role="checkbox"]',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'list with nested mode',
-			url: 'http://localhost:51599/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
-			selectors: ['ul[role="listbox"]'],
+			url: 'http://localhost:54493/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
+			clickSelectors: ['li[id="bui-3"] i[title="chevron_right"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -76,7 +77,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/list_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/list_test/bitmaps_test',
-		engine_scripts: 'backstop_data/list_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/list_test/html_report',
 		ci_report: 'backstop_data/list_test/ci_report',
 	},

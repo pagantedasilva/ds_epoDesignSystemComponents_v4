@@ -1,0 +1,40 @@
+{
+  "testSuite": "BackstopJS",
+  "tests": [
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Dropdowncomponentvisualtests_dropdown_with_multi-select_mode_and_after_applying_tags_0_root_0_phone_v.png",
+        "test": "..\\bitmaps_test\\20210812-101329\\EPODesignSystem-Dropdowncomponentvisualtests_dropdown_with_multi-select_mode_and_after_applying_tags_0_root_0_phone_v.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Dropdowncomponentvisualtests_dropdown_with_multi-select_mode_and_after_applying_tags_0_root_0_phone_v.png",
+        "label": "dropdown with multi-select mode and after applying tags",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:56385/iframe.html?id=form-dropdown--preset-multi-tags&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "phone_v",
+        "engineErrorMsg": "net::ERR_CONNECTION_REFUSED at http://localhost:56385/iframe.html?id=form-dropdown--preset-multi-tags&args=&viewMode=story",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\dropdown_test\\bitmaps_reference\\EPODesignSystem-Dropdowncomponentvisualtests_dropdown_with_multi-select_mode_and_after_applying_tags_0_root_0_phone_v.png"
+      },
+      "status": "fail"
+    },
+    {
+      "pair": {
+        "reference": "..\\bitmaps_reference\\EPODesignSystem-Dropdowncomponentvisualtests_dropdown_with_multi-select_mode_and_after_applying_tags_0_root_1_desktop_full_HD.png",
+        "test": "..\\bitmaps_test\\20210812-101329\\EPODesignSystem-Dropdowncomponentvisualtests_dropdown_with_multi-select_mode_and_after_applying_tags_0_root_1_desktop_full_HD.png",
+        "selector": "#root",
+        "fileName": "EPODesignSystem-Dropdowncomponentvisualtests_dropdown_with_multi-select_mode_and_after_applying_tags_0_root_1_desktop_full_HD.png",
+        "label": "dropdown with multi-select mode and after applying tags",
+        "requireSameDimensions": true,
+        "misMatchThreshold": 0,
+        "url": "http://localhost:56385/iframe.html?id=form-dropdown--preset-multi-tags&args=&viewMode=story",
+        "expect": 0,
+        "viewportLabel": "desktop full HD",
+        "engineErrorMsg": "net::ERR_CONNECTION_REFUSED at http://localhost:56385/iframe.html?id=form-dropdown--preset-multi-tags&args=&viewMode=story",
+        "error": "Reference file not found C:\\Dev\\epo-designsystem-components\\backstop_data\\dropdown_test\\bitmaps_reference\\EPODesignSystem-Dropdowncomponentvisualtests_dropdown_with_multi-select_mode_and_after_applying_tags_0_root_1_desktop_full_HD.png"
+      },
+      "status": "fail"
+    }
+  ],
+  "id": "EPO Design System - Dropdown component visual tests"
+}

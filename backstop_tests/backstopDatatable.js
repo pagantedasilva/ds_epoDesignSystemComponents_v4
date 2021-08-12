@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'datatable with base mode',
-			url: 'http://localhost:51599/iframe.html?id=information-datatable--base&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=information-datatable--base&args=&viewMode=story',
 			selectors: ['.epo-data-table'],
 
 			selectorExpansion: true,
@@ -51,8 +51,26 @@ module.exports = {
 		},
 		{
 			label: 'datatable with filter',
-			url: 'http://localhost:51599/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story',
 			selectors: ['.epo-data-table'],
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'datatable after selecting filters',
+			url: 'http://localhost:54493/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story',
+			selectors: ['.epo-data-table'],
+			keyPressSelectors: [
+				{
+					selector: 'input[placeholder="Vin starts with"]',
+					keyPress: 'greg',
+				},
+				{
+					selector: 'input[placeholder="Year contains"]',
+					keyPress: '20',
+				},
+			],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -60,7 +78,7 @@ module.exports = {
 		{
 			label: 'datatable with reponsive columns width and boundaries',
 			url:
-				'http://localhost:51599/iframe.html?id=information-datatable--data-table-reponsive-columns-width-with-boundaries&args=&viewMode=story',
+				'http://localhost:54493/iframe.html?id=information-datatable--data-table-reponsive-columns-width-with-boundaries&args=&viewMode=story',
 			selectors: ['.epo-data-table'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -70,7 +88,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/datatable_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/datatable_test/bitmaps_test',
-		engine_scripts: 'backstop_data/datatable_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/datatable_test/html_report',
 		ci_report: 'backstop_data/datatable_test/ci_report',
 	},
