@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
-import MemoDrawer, { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
-import { DrawerSubtitle, DrawerTitle } from '..';
+import { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
 import { Button } from '../../Button';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { DrawerLeft, DrawerBottom, DrawerRight, DrawerTop } from './Drawer.stories';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/Drawer',
 	component: Drawer,

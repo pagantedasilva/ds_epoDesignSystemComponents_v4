@@ -10,10 +10,10 @@ export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 	const pos = props.placement ? props.placement : 'auto';
 	const newContent = () => {
 		return props.content ? (
-			<div style={{ display: 'flex', color: 'white' }}>
-				<span>{props.iconBefore && <MIcon icon={props.iconBefore} color="white" />}</span>
-				<span>{props.content}</span>
-				<span>{props.iconAfter && <MIcon icon={props.iconAfter} color="white" />}</span>
+			<div style={{ display: 'flex' }}>
+				<span>{props.iconBefore && <MIcon icon={props.iconBefore} color="var(--epods--color-text-inverted)" />}</span>
+				<span style={{ display: 'flex', color: 'var(--epods--color-text-inverted)' }}>{props.content}</span>
+				<span>{props.iconAfter && <MIcon icon={props.iconAfter} color="var(--epods--color-text-inverted)" />}</span>
 			</div>
 		) : null;
 	};

@@ -139,7 +139,7 @@ export const RefOverrides = () => {
 	const myOnChange = ({ date }: any) => {
 		setDValue(Array.isArray(date) ? date : [date]);
 	};
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;

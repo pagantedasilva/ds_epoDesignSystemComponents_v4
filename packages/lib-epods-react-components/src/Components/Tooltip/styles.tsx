@@ -4,6 +4,7 @@ export const tooltipBaseStyle = ($theme: any) => {
 	return {
 		backgroundColor: $theme.tooltip.tooltipBackground,
 		fontFamily: 'var(--epods--font-secondary)',
+		color: 'var(--epods--color-text-inverted)',
 		border: 'none',
 		...paddingSize(
 			$theme.tooltip.tooltipPaddingLeftRight,
