@@ -6,6 +6,7 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
+import { buttonIconKinds } from './styles';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { ...newProps } = { ...props, kind: props.theme };
@@ -32,14 +33,22 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
-					<MIcon icon={props.iconBefore} size="1.8rem" title={props.iconBefore} />
+					<MIcon
+						style={buttonIconKinds(props, props.isSelected || false, false)}
+						icon={props.iconBefore}
+						size="1.8rem"
+					/>
 				) : (
 					props.startEnhancer
 				)
 			}
 			endEnhancer={
 				props.iconAfter ? (
-					<MIcon icon={props.iconAfter} size="1.8rem" title={props.iconBefore} />
+					<MIcon
+						style={buttonIconKinds(props, props.isSelected || false, false)}
+						icon={props.iconAfter}
+						size="1.8rem"
+					/>
 				) : (
 					props.endEnhancer
 				)

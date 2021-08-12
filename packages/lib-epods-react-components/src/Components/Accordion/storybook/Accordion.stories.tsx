@@ -1,5 +1,5 @@
 import React from 'react';
-import '@epo/css-framework/lib/index.min.css';
+
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Accordion } from '..';
 import { Panel, StatefulPanel } from '../../Panel';
@@ -49,7 +49,7 @@ export const Multiple = ({ children = 50, ...args }: any) => {
 				<StatefulPanel accordionList title="Panel 1">
 					Content 1
 				</StatefulPanel>
-				<StatefulPanel accordionList title="Panel 2">
+				<StatefulPanel accordionList title="Panel 2" expanded>
 					Content 2
 				</StatefulPanel>
 				<StatefulPanel accordionList title="Panel 3">

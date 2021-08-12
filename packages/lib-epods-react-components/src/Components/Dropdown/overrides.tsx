@@ -16,8 +16,9 @@ import {
 } from './styles';
 import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { CloseIcon, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
 
 const getOverrideDropdownElement = (props: any) => {
 	return React.forwardRef<any, any>((p, ref) => {
@@ -53,7 +54,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					...props.ControlContainerStyle,
 				};
 			},
-			props: { 'data-epo': 'epo-dropdown' },
+			props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
 		},
 		/* SPACING */
 		SingleValue: {
@@ -101,7 +102,9 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				<span className={css({ display: 'block', height: '2rem', lineHeight: 'var(--epods--font-size-p)' })}>
 					<MIcon
 						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-						color={props.disabled ? '#9E9E9E' : '#0B0C0C'}
+						color={
+							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+						}
 						size="2.2rem"
 					/>{' '}
 					{/* grey 950 */}
@@ -109,25 +112,39 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			),
 		},
 		/* CLOSE ICON */
-		ClearIcon: {
+		/* ClearIcon: {
 			style: ({ $isFocused }: any) => {
 				return {
 					...(clearIconStyle() as any),
-					display: $isFocused ? 'inherit' : 'none',
+					//display: $isFocused ? 'inherit' : 'none',
 				};
 			},
 			props: { tabIndex: 0 },
+		}, */
+
+		ClearIcon: {
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => <CloseIcon {...args} />,
 		},
 		IconsContainer: {
-			style: ({ $isFocused }: any) => {
+			style: () => {
 				return {
-					...(closeIconStyle(props, $isFocused) as any),
+					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
 				};
 			},
 		},
 		/* ICON AND SEARCH ICON */
 		SearchIcon: {
-			component: () => <MIcon icon={icon} size="1.8rem" color={'#0B0C0C'} />,
+			component: () => <MIcon icon={icon} size="1.8rem" color={'var(--epods--color-text-primary)'} />,
 		},
 		/* DROPDOWN */
 
@@ -138,11 +155,12 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				overrides: {
 					Body: {
 						style: () => {
-							return { ...popOverBodyStyle() };
+							return { ...popOverBodyStyle(), backgroundColor: 'var(--epods--dropdown-panels-color-bg)' };
 						},
 						props: {
 							...props.PopoverBodyProps,
-							'data-epo': 'epo-dropdown',
+							'data-epo': `epo-dropdown-${meta.version}`,
+							part: `epo-dropdown-${meta.version}`,
 						},
 					},
 				},
@@ -158,7 +176,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				return {
 					...marginSize('0', '0', '0', '0'),
 					...paddingSize('0', '0', '0', '0'),
-					backgroundColor: 'transparent',
+					backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 				};
 			},
 		},
@@ -179,10 +197,11 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			style: () => {
 				return {
 					boxShadow: 'none',
+					backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 					...props.DropdownContainerStyle,
 				};
 			},
-			props: { 'data-epo': 'epo-dropdown' },
+			props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
 		},
 		/* TAGS OVERRIDES */
 		MultiValue: {

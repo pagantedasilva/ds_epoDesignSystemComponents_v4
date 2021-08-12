@@ -25,7 +25,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
 	const _activeColor = !activeColor && actionActiveColor ? actionActiveColor : activeColor;
 
-	const dataEpoAttr = 'epo-tag';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const defaultColors = {
 		customColor:
@@ -44,40 +43,40 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				: _activeColor || theme.tag.tagActionActiveDefaultColor,
 	};
 	return (
-		<Tag
-			variant={variant}
-			//kind="neutral"
-			ref={ref}
-			title={props.title}
-			overrides={
-				overrides
-					? mergeOverrides(
-							customOverrides(
+		<>
+			<Tag
+				variant={variant}
+				//kind="neutral"
+				ref={ref}
+				title={props.title}
+				overrides={
+					overrides
+						? mergeOverrides(
+								customOverrides(
+									{
+										...props,
+										...defaultColors,
+									},
+									HTMLAttrs.dataProps,
+									HTMLAttrs.ariaProps,
+									theme,
+								) as any,
+								overrides as any,
+						  )
+						: (customOverrides(
 								{
 									...props,
 									...defaultColors,
 								},
 								HTMLAttrs.dataProps,
 								HTMLAttrs.ariaProps,
-								dataEpoAttr,
 								theme,
-							) as any,
-							overrides as any,
-					  )
-					: (customOverrides(
-							{
-								...props,
-								...defaultColors,
-							},
-							HTMLAttrs.dataProps,
-							HTMLAttrs.ariaProps,
-							dataEpoAttr,
-							theme,
-					  ) as any)
-			}
-			{...rest}
-		>
-			{props.children}
-		</Tag>
+						  ) as any)
+				}
+				{...rest}
+			>
+				{props.children}
+			</Tag>
+		</>
 	);
 });

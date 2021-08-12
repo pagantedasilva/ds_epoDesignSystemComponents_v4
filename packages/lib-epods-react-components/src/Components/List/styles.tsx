@@ -12,7 +12,7 @@ export const ListItemStyle = ({ $theme, $isHighlighted }: { $theme: typeof Theme
 		paddingTop: 'var(--epods--space-inset-xs)',
 		paddingBottom: 'var(--epods--space-inset-xs)',
 		lineHeight: 'var(--epods--line-height-p)',
-		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
+		backgroundColor: $isHighlighted ? 'var(--epods--item-selected)' : 'none',
 		// why this one is not applied
 		borderRadius: listItemBorderRadius,
 		border: listItemTransparentBorder,

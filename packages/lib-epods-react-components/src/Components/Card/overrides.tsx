@@ -2,7 +2,8 @@ import React from 'react';
 import { MIcon } from '../Icon';
 import { useStyletron } from '../../Themes';
 import { CardGeneralStyles, cardRootStyle } from './styles';
-import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, ref: any) => {
 	const CardTitle = () => {
@@ -27,7 +28,7 @@ export const overrides = (props: any, ref: any) => {
 						display: 'flex',
 						alignItems: 'center',
 						flex: '0 0 auto',
-						background: props.headerBackground || '#fff',
+						background: props.headerBackground || 'var(--epods--color-bg)',
 					}}
 				>
 					{props.icon && typeof props.icon == 'string' && (
@@ -60,7 +61,7 @@ export const overrides = (props: any, ref: any) => {
 					style={{
 						...marginSize('0rem', 'var(--epods--space-inset-m)', '0rem', 'var(--epods--space-inset-m)'),
 						height: '0.1rem',
-						backgroundColor: !props.hideSeparator ? '#d8d8d8' : 'transparent',
+						backgroundColor: !props.hideSeparator ? 'var(--epods--color-border)' : 'transparent',
 					}}
 				/>
 			</>
@@ -71,7 +72,8 @@ export const overrides = (props: any, ref: any) => {
 		Root: {
 			style: cardRootStyle(props),
 			props: {
-				'data-epo': 'epo-card',
+				'data-epo': `epo-card-${meta.version}`,
+				part: `epo-card-${meta.version}`,
 				ref: ref,
 			},
 		},

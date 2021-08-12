@@ -16,6 +16,7 @@ export const rootStyle = () => {
 		fontSize: 'var(--epods--dropdrown-text-size)',
 		fontFamily: 'var(--epods--font-secondary)',
 		color: 'var(--epods--dropdrown-text-color)',
+		zIndex: 'var(--epods--zindex-dropdown)',
 	};
 };
 
@@ -30,7 +31,7 @@ export const dropdownStatusStyle = (
 	const focusCrtl = $isFocused
 		? {
 				backgroundColor: 'var(--epods--dropdown-background-focus-color)',
-				boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+				boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 		  }
 		: {};
 
@@ -210,7 +211,7 @@ export const popOverBodyStyle = () => {
 		zIndex: 100,
 		boxShadow: '0rem 0rem 1rem rgba(0, 0, 0, 0.25)',
 		...borderRadius('var(--epods--dropdrown-border-radius)'),
-		backgroundColor: 'white',
+		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 		overflow: 'hidden',
 		...paddingSize(
 			'var(--epods--dropdown-popover-padding-v)',
@@ -231,15 +232,15 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			'var(--epods--dropdown-popover-option-padding-h)',
 		),
 		fontWeight: '400',
-		color: 'var(--epods--dropdrown-text-color)',
+		color: 'var(--epods--item-text)',
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
-		...borderColor($isHighlighted ? 'var(--epods--color-focus)' : 'transparent'),
-		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--color-blue-50)' : 'transparent',
+		...borderColor($isHighlighted ? 'var(--epods--color-border-focus)' : 'transparent'),
+		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--item-selected)' : 'transparent',
 		':hover': {
-			...borderColor('var(--epods--dropdown-popover-option-border-color-hover)'),
+			...borderColor('var(--epods--item-text)'),
 		},
-		...borderRadius('var(--epods--dropdrown-border-radius)'),
+		...borderRadius('var(--epods--border-radius)'),
 	};
 };
 
@@ -293,7 +294,7 @@ export const tagOverrideDropdown = (props: any) => {
 									: 'var(--epods--dropdown-multi-tag-margin-v-default)',
 							marginLeft: '0',
 							':focus': {
-								boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+								boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 							},
 							height: 'var(--epods--dropdown-multi-tag-height)',
 						};
@@ -342,7 +343,8 @@ export const tagOverrideDropdown = (props: any) => {
 					style: {
 						fontFamily: 'var(--epods--font-secondary)',
 						fontSize: 'var(--epods--dropdrown-text-size)',
-						lineHeight: 'var(--epods--line-height-25)',
+						lineHeight: '2.5rem',
+						paddingLeft: '0.8rem',
 					},
 				},
 				ActionIcon: {

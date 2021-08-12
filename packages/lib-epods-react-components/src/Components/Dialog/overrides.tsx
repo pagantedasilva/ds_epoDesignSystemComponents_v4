@@ -5,6 +5,8 @@ import { StyleObject } from 'styletron-react';
 import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from './styles';
 import React from 'react';
 import { MIcon } from '../Icon';
+import { CloseIcon } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps, theme: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -18,7 +20,8 @@ export const overrides = (props: ISmartProps, theme: any) => {
 			props: {
 				id: props.id,
 				className: props.className,
-				'data-epo': 'epo-dialog',
+				'data-epo': `epo-dialog-${meta.version}`,
+				part: `epo-dialog-${meta.version}`,
 			},
 		},
 		/* Backdrop: {
@@ -53,16 +56,12 @@ export const overrides = (props: ISmartProps, theme: any) => {
 					}
 				};
 				return (
-					<div
+					<CloseIcon
 						style={dialogCloseIconStyle(theme)}
-						role="button"
-						tabIndex={0}
 						onClick={onClick}
 						onKeyPress={onKeyPress}
 						aria-label="Close icon"
-					>
-						<MIcon icon="clear" />
-					</div>
+					/>
 				);
 			},
 		},

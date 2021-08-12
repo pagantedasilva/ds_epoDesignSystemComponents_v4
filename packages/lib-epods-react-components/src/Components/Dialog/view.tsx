@@ -33,11 +33,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<DialogHeader>
 					{props.icon && (
 						<div className={css(dialogHeaderIconStyles(theme))}>
+							{typeof icon == 'string' ?
 							<MIcon
 								icon={icon}
 								size={theme.dialog.iconSize}
 								color={iconColor[kind] || iconColor.neutral}
-							/>
+							/> :
+							icon }
 						</div>
 					)}
 					<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>

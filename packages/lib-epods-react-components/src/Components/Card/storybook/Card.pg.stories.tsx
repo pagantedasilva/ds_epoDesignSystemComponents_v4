@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { DocCard as _Card, IPropTypes } from './CardDoc';
 
-import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';

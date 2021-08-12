@@ -23,21 +23,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const [css] = useStyletron();
 	let kindIcon = 'info';
-	let colorIcon = 'var(--epods--color-blue-900)';
+	let colorIcon = 'var(--epods--color-signal-info-icon)';
 
 	if (kind === 'positive') {
 		kindIcon = 'check';
-		colorIcon = 'var(--epods--color-lightgreen-900)';
+		colorIcon = 'var(--epods--color-signal-success-icon)';
 	}
 
 	if (kind === 'warning') {
 		kindIcon = kind;
-		colorIcon = 'var(--epods--color-amber-900)';
+		colorIcon = 'var(--epods--color-signal-warning-icon)';
 	}
 
 	if (kind === 'negative') {
 		kindIcon = 'error';
-		colorIcon = 'var(--epods--color-deeporange-900)';
+		colorIcon = 'var(--epods--color-signal-error-icon)';
 	}
 
 	const automaticTitles = {

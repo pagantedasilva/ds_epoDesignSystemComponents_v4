@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DocTabs as Tabs, IPropTypes } from './TabsMotionDoc';
-import '@epo/css-framework/lib/index.min.css';
+
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab-motion';
@@ -209,7 +209,7 @@ export const RefOverrides = () => {
 							style: {
 								':after': {
 									boxShadow: 'var(--epods--color-signal-success-icon) 0rem 0rem 0.6rem -0.1rem',
-									backgroundColor: 'var(--epods--color-signal-success-stroke)',
+									backgroundColor: 'var(--epods--color-signal-success-border)',
 									width: '1rem',
 									minWidth: 'none',
 									maxHeight: 'none',
@@ -220,7 +220,7 @@ export const RefOverrides = () => {
 						},
 						TabList: {
 							style: {
-								backgroundColor: 'var(--epods--color-signal-success)',
+								backgroundColor: 'var(--epods--color-signal-success-bg)',
 							},
 						},
 					}}
@@ -256,7 +256,7 @@ export const RefOverrides = () => {
 								style: {
 									':after': {
 										boxShadow: 'var(--epods--color-signal-success-icon) 0rem 0rem 0.6rem -0.1rem',
-										backgroundColor: 'var(--epods--color-signal-success-stroke)',
+										backgroundColor: 'var(--epods--color-signal-success-border)',
 										width: '1rem',
 										minWidth: 'none',
 										maxHeight: 'none',
@@ -267,7 +267,7 @@ export const RefOverrides = () => {
 							},
 							TabList: {
 								style: {
-									backgroundColor: 'var(--epods--color-signal-success)',
+									backgroundColor: 'var(--epods--color-signal-success-bg)',
 								},
 							},
 						},

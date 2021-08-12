@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 
 import { DocLink as Link } from './LinkDoc';
 import { Link as SLink } from '../';
-import '@epo/css-framework/lib/index.min.css';
+
 import { ISmartProps } from '../types';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';

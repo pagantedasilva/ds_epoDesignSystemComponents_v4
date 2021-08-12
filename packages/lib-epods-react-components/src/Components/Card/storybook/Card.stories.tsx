@@ -3,7 +3,6 @@ import Fuse from 'fuse.js';
 import Highlighter from 'react-highlight-words';
 import { DocCard as Card, IPropTypes } from './CardDoc';
 
-import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';

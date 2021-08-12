@@ -80,7 +80,14 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				/>
 			) : null}
 
-			<span className={css(STYLES.LABEL)} hidden={isCollapsible ? isCollapsed : false}>
+			<span
+				className={css({
+					...STYLES.LABEL,
+					color:
+						isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--color-text-primary)',
+				})}
+				hidden={isCollapsible ? isCollapsed : false}
+			>
 				{children}
 			</span>
 		</Component>
@@ -124,6 +131,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	onIsCollapsedChange,
 	widthExpanded = '38rem',
 	collapseButtonPlacement = 'bottom',
+	hideCollapseButton = false,
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -147,13 +155,14 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		<SidebarContext.Provider value={{ isCollapsed }}>
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
 				<div
+					data-epo="epo-sidebar"
 					className={
 						css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) +
 						` ${className || ''}`
 					}
 					{...restWithoutClassName}
 				>
-					{collapseButtonPlacement === 'top' && (
+					{!hideCollapseButton && collapseButtonPlacement === 'top' && (
 						<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 							<SidebarItem
 								as="button"
@@ -174,7 +183,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 					<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
 					<div className={css(STYLES.LAST_GROUP)}>
 						{bottomGroup}
-						{collapseButtonPlacement === 'bottom' && (
+						{!hideCollapseButton && collapseButtonPlacement === 'bottom' && (
 							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 								<SidebarItem
 									as="button"

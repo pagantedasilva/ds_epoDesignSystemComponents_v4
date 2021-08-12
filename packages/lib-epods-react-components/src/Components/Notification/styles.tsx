@@ -42,6 +42,7 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
+		zIndex: 'var(--epods--zindex-notification)' as any,
 		...borderWidth('0.1rem'),
 		borderStyle: 'solid',
 		...borderRadius('var(--epods--space-inset-xs)'),
@@ -64,7 +65,7 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 };
 
 export const notificationTextStyle = {
-	color: 'var(--epods--color-grey-950)',
+	color: 'var(--epods--color-text-primary)',
 };
 
 export const notificationActionStyle = {
@@ -78,8 +79,8 @@ export const notificationExternalLinkStyle = {
 };
 
 export const notificationCloseStyle = {
-	color: 'var(--epods--color-grey-950)',
-	fill: 'var(--epods--color-grey-950)',
+	color: 'var(--epods--color-text-primary)',
+	fill: 'var(--epods--color-text-primary)',
 	width: '2.4rem',
 	height: '2.4rem',
 	alignSelf: 'flex-start',

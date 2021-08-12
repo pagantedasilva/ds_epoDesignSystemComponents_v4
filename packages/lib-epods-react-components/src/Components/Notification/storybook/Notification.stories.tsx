@@ -6,7 +6,6 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Notification as _Notification } from '../';
 import { useStyletron } from '../../../Themes';
-import '@epo/css-framework/lib/index.min.css';
 
 export default {
 	title: 'Overlays/Notification',
@@ -148,7 +147,6 @@ export const RefOverrides = () => {
 	};
 
 	const text = 'User communication coming from the system or from another user, i.e., inbox message';
-
 	return (
 		<div>
 			<div
@@ -158,6 +156,7 @@ export const RefOverrides = () => {
 			>
 				<_Notification
 					theme="positive"
+					className={css({ position: 'fixed' })}
 					ref={myRef}
 					text={text}
 					overrides={{

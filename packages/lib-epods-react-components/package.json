@@ -1,6 +1,6 @@
 {
-	"name": "@epo/epods-react-components",
-	"version": "2.0.22",
+	"name": "@epo/epods-react-components-alpha",
+	"version": "2.0.38",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -14,6 +14,7 @@
 		"@react-aria/focus": "3.3.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@types/baseui": "8.0.0",
+		"@types/styled-components": "^5.1.10",
 		"baseui": "9.95.1",
 		"classnames": "2.2.6",
 		"element-is-visible": "1.0.0",
@@ -27,9 +28,10 @@
 		"react-hotkeys-hook": "3.3.2",
 		"react-speech-recognition": "3.8.2",
 		"react-table": "7.6.3",
-		"react-to-print": "2.12.6",
+		"react-to-print": "^2.12.6",
 		"react-transition-group": "4.4.1",
-		"react-use-uuid": "1.1.0"
+		"react-use-uuid": "^1.1.0",
+		"styled-components": "^5.3.0"
 	},
 	"peerDependencies": {
 		"classnames": "2.2.6",
@@ -41,7 +43,14 @@
 		"styletron-react": "5.2.6"
 	},
 	"scripts": {
-		"build-prod": "rollup -c ",
+		"build-prod2": "npm run build-lib && npm run build-css-init && npm run build-css-components && npm run build-css-base && npm run build-css-typography && npm run build-css-utilities && npm run build-css-layout",
+		"build-prod": "rollup --config config-files/rollup.config.js",
+		"build-css-init": "rollup --config config-files/css/rollup.config.js",
+		"build-css-components": "rollup --config config-files/css/rollup.components.config.js",
+		"build-css-base": "rollup --config config-files/css/rollup.base.config.js",
+		"build-css-typography": "rollup --config config-files/css/rollup.typography.config.js",
+		"build-css-utilities": "rollup --config config-files/css/rollup.utilities.config.js",
+		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
@@ -49,7 +58,8 @@
 		"build-storybook": "build-storybook  -c .storybook -o .out",
 		"build-storybook-docs": "build-storybook --docs",
 		"prepublishOnly": "npm run build-prod",
-		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
+		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
+		"lint2": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
 	},
 	"eslintConfig": {
 		"extends": "react-app"
@@ -70,8 +80,6 @@
 		"@babel/core": "7.10.3",
 		"@babel/preset-env": "7.13.15",
 		"@babel/preset-react": "^7.13.13",
-		"@epo/css-framework": "*",
-		"@epo/css-framework-fonts": "*",
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@sambego/storybook-state": "2.0.1",
@@ -95,6 +103,7 @@
 		"@types/react-table": "^7.0.29",
 		"@types/react-test-renderer": "17.0.1",
 		"@types/storybook__react": "*",
+		"@types/styled-components": "^5.1.10",
 		"@types/styletron-engine-atomic": "1.1.0",
 		"@types/styletron-react": "5.0.2",
 		"@types/styletron-standard": "*",
@@ -124,6 +133,8 @@
 		"rollup-plugin-scss": "1.0.2",
 		"rollup-plugin-typescript-paths": "1.2.0",
 		"rollup-plugin-typescript2": "0.27.0",
+		"storybook-addon-themes": "^6.1.0",
+		"storybook-dark-mode": "^1.0.8",
 		"styletron-engine-atomic": "1.4.3",
 		"styletron-react": "5.2.6",
 		"true-case-path": "*",

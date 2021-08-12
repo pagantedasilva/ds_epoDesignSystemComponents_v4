@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DocTabs as Tabs, IPropTypes } from './TabsMotionDoc';
-import '@epo/css-framework/lib/index.min.css';
+
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab-motion';
@@ -140,7 +140,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				fitTabs={args.fitTabs}
 				initTab={args.initTab}
 				activateOnFocus={args.activateOnFocus}
-				noUnderline
+				noUnderline={args.noUnderline}
 			>
 				<Tab title="First">Content 1</Tab>
 				<Tab title="Second">Content 2</Tab>

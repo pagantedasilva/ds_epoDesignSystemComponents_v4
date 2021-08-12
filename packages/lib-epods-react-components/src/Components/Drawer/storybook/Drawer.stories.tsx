@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import MemoDrawer, { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
-import '@epo/css-framework/lib/index.min.css';
+
 import { DrawerSubtitle, DrawerTitle } from '..';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -17,8 +17,8 @@ export default {
 		closeable: { table: { category: 'Control' } },
 		size: { table: { category: 'Control' } },
 		offset: { table: { category: 'Control' } },
-		showBackdrop: { table: { category: 'Control' } },
 		zIndex: { table: { category: 'Control' } },
+		showBackdrop: { table: { category: 'Control' } },
 		children: { table: { category: 'Content' } },
 		maintitle: { table: { category: 'Content' } },
 		subtitle: { table: { category: 'Content' } },

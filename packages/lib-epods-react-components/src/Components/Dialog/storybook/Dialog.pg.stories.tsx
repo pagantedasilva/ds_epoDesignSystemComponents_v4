@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { DocDialog as Dialog, IPropTypes } from './DialogDoc';
-import '@epo/css-framework/lib/index.min.css';
+
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
 export default {
 	title: 'Drupal/Overlays/Dialog',
 	component: Dialog,
@@ -124,13 +125,13 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = 'chat', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
 		<div className="p-m">
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<p>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.

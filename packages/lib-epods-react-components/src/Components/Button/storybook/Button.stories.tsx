@@ -3,8 +3,8 @@ import React from 'react';
 import { DocButton as Button, IPropTypes } from './ButtonDoc';
 import { Textarea } from '../../Textarea';
 import { Button as _Button } from '../';
-import '@epo/css-framework/lib/index.min.css';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
 
 export default {
@@ -61,7 +61,7 @@ export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 				<Button {...args} theme="toggle" isSelected>
 					Full screen
 				</Button>{' '}
-				<Button {...args} theme="minimal">
+				<Button {...args} theme="tertiary-phantom">
 					Read more
 				</Button>{' '}
 			</div>
@@ -152,7 +152,7 @@ export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button {...args} className="mr-s" iconBefore="fullscreen" theme="toggle" isSelected>
 				Full screen
 			</Button>
-			<Button {...args} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary"/>
+			<Button {...args} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary" />
 			<Button {...args} className="mr-s" iconBefore="send" aria-label="action_name" />
 		</>
 	);

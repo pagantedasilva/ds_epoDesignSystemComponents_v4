@@ -1,6 +1,4 @@
 import React from 'react';
-import './styles.scss';
-
 import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
 import { MIcon } from '../Icon';
 

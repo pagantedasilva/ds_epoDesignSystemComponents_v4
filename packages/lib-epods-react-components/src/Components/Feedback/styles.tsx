@@ -53,6 +53,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		fontFamily: 'var(--epods--font-secondary)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
+		zIndex: 'var(--epods--zindex-feedback)' as any,
 		...marginSize('0', '0', '0', '0'),
 		...paddingSize(
 			$theme.feedback.feedbackBodyPaddingTopBottom,
@@ -75,10 +76,12 @@ export const snackbarTitleStyle = {
 export const snackbarIconStyle = {
 	flexShrink: 0,
 	paddingRight: 'var(--epods--feedback-icon-padding-right)',
+	color: 'var(--epods--color-signal-text)',
 };
 
 export const staticBodyContentStyle = {
 	flexShrink: 0,
+	color: 'var(--epods--color-signal-text)',
 };
 
 export const fluidBodyContentStyle = {
@@ -93,11 +96,13 @@ export const fluidBodyStyle = {
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',
 	whiteSpace: 'nowrap' as const,
+	color: 'var(--epods--color-signal-text)',
 };
 
 export const snackbarBodyStyle = {
 	display: 'flex',
 	alignItems: 'center',
+	color: 'var(--epods--color-signal-text)',
 };
 
 export const snackbarLinkStyle = {
@@ -114,4 +119,5 @@ export const snackbarCloseStyle = {
 export const feedbackCloseStyle = {
 	marginLeft: 'var(--epods--feedback-icons-margin)',
 	cursor: 'pointer',
+	color: 'var(--epods--color-signal-text)',
 };

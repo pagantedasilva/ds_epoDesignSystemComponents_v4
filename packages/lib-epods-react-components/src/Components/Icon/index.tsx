@@ -26,9 +26,10 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	);
 };
 
-export const MIcon = React.forwardRef((props: any, ref: any) => {
+/* export const MIcon = React.forwardRef((props: any, ref: any) => {
 	const { size, color, icon, className, ...rest } = props;
 	return (
+		<i className="maretial-icons">search</i>
 		<i
 			ref={ref}
 			className={props.className + ' material-icons'}
@@ -44,4 +45,43 @@ export const MIcon = React.forwardRef((props: any, ref: any) => {
 			{props.icon}
 		</i>
 	);
+}); */
+
+export const MIcon = React.forwardRef((props: any, ref: any) => {
+	const { size, color, icon, className, ...rest } = props;
+	return (
+		<i
+			ref={ref}
+			className={`${props.className} epo-icons icon-${props.icon}`}
+			style={{
+				...{
+					fontSize: size,
+					color: color,
+					width: size,
+					height: size,
+				},
+				...props.style,
+			}}
+			{...rest}
+		/>
+	);
 });
+
+/* export const MaterialIcon = React.forwardRef((props: any, ref: any) => {
+	const { size, color, icon, className, ...rest } = props;
+	const toCamel = (s:string) => {
+		return s.replace(/([-_][a-z])/ig, ($1: any) => {
+		  return $1.toUpperCase()
+			.replace('-', '')
+			.replace('_', '');
+		});
+	  };
+	const Comp = React.lazy(() => import(
+		/* webpackChunkName: "my-chunk-name" * /
+		/* webpackMode: "lazy" * /
+		`@material-ui/icons/${toCamel(icon)}`
+	  ).then(comp => comp));
+
+	  return (<Comp />)
+	});
+ */

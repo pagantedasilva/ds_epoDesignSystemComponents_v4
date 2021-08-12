@@ -3,6 +3,7 @@ import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';
 import { headerRootStyles, HeaderTitle } from './styles';
+import * as meta from '../../meta-data.json';
 
 const HeaderLogo = styled('img', ({ $theme }: any) => {
 	return {
@@ -19,7 +20,7 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest
 	}
 
 	return (
-		<header data-epo="epo-header" className={cssClass} {...rest}>
+		<header data-epo={`epo-header-${meta.version}`} className={cssClass} {...rest}>
 			{children}
 		</header>
 	);

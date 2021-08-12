@@ -38,7 +38,7 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 		fontSize: $theme.radio.labelSize,
 		marginRight: $theme.radio.labelHPadding,
 
-		color: $disabled ? 'var(--epods--color-grey-500)' : $theme.radio.labelColor, // TODO: review disabled var is not working properly
+		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor, // TODO: review disabled var is not working properly
 	};
 };
 
@@ -134,7 +134,7 @@ export const RadioCheckmark = (
 			width: $theme.checkbox.tickSize,
 			backgroundImage: 'none',
 			outline: 'none !important',
-			boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-focus)' : 'none',
+			boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-border-focus)' : 'none',
 			marginRight: 0,
 			marginTop: 0,
 			...mb,

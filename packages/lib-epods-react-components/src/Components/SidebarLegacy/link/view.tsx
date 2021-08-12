@@ -18,7 +18,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType & IOpenInterface) => {
 	const {
 		allowed,
-		iconColor = 'var(--epods--color-brand-blue)',
+		iconColor = 'var(--epods--color-brand-dark)',
 		iconBefore,
 		iconAfter,
 		displayMode,
@@ -94,12 +94,12 @@ export const View = (props: EpoType & IOpenInterface) => {
 								<span style={props.label ? { marginLeft: 'auto' } : undefined}>
 									<Icon
 										icon={iconAfter}
-										color="var(--epods--color-brand-blue)"
+										color="var(--epods--color-brand-dark)"
 										style={!props.label ? { paddingLeft: 0 } : undefined}
 									/>
 								</span>
 							) : (
-								<Icon icon={iconAfter || ''} color="var(--epods--color-brand-blue)" />
+								<Icon icon={iconAfter || ''} color="var(--epods--color-brand-dark)" />
 							)}
 						</div>
 					</LinkBW>

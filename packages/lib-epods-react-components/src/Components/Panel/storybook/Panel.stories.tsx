@@ -203,7 +203,11 @@ export const RefOverrides = () => {
 				<_Panel
 					expanded={expanded}
 					onChange={() => setExpanded(!expanded)}
-					title={'Panel header'}
+					title={
+						<div className="d-flex p-xl justify-content-space-between w-100">
+							Panel header<div>1324</div>
+						</div>
+					}
 					ref={myRef}
 					overrides={{
 						PanelContainer: {

@@ -11,6 +11,7 @@ import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 
 import epoLogo from './EPO-logo.gif';
+import * as meta from '../../meta-data.json';
 
 export default {
 	title: 'Navigation/Header',
@@ -114,7 +115,7 @@ export const UtilityComponent = () => {
 						padding: '0.7rem',
 						fontSize: '1.4rem',
 						borderRadius: '50%',
-						color: 'var(--epods--color-white)',
+						color: 'var(--epods--color-text-inverted)',
 						lineHeight: '1.8rem',
 						backgroundColor: 'var(--epods--color-bluegrey-500)',
 					})}
@@ -248,6 +249,65 @@ export const OnlyDrawerMenuInHeader = () => {
 					</SidebarGroup>
 				</Sidebar>
 			)}
+		</div>
+	);
+};
+
+export const SampleHeaderWithoutFlexLayout = () => {
+	const [displaySidebar, setDisplaySidebar] = useState(false);
+	const [css] = useStyletron();
+
+	return (
+		<div className={css({ margin: 0 })}>
+			<Header
+				hasDrawerMenu
+				onClickDrawerMenu={() => {
+					setDisplaySidebar(displaySidebar => !displaySidebar);
+				}}
+				leftSide={MenuSection}
+				rightSide={<UtilityComponent />}
+				backgroundColor="var(--epods--color-bg)"
+				zIndex={101}
+			/>
+			<div
+				className={css({
+					background: 'var(--epods--color-bg)',
+					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					height: '100vh',
+					overflow: 'hidden',
+					display: 'flex',
+				})}
+			>
+				{displaySidebar && (
+					<Sidebar>
+						<SidebarGroup aria-label="Actions" className="border-top-0">
+							<SidebarItem icon="account_balance" href="#">
+								Menu Item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#" isActive>
+								Medium menu item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#">
+								This is a long menu item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#">
+								This is a very very long menu item, This is a very very long menu item
+							</SidebarItem>
+						</SidebarGroup>
+					</Sidebar>
+				)}
+				<div className={'p-m ' + css({ display: 'flex', flex: '1', flexDirection: 'column' })}>
+					<h1>Container application</h1>
+					<p>The current implementation is a sample of using header without Flex Layout libray</p>
+					<p>
+						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+						labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+						laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+						voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+						non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+					</p>
+				</div>
+			</div>
 		</div>
 	);
 };

@@ -2,13 +2,15 @@ import { tooltipBaseStyle, tooltipArrow } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { TooltipProps } from './';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: TooltipProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Inner: {
 			props: {
-				'data-epo': 'epo-tooltip',
+				'data-epo': `epo-tooltip-${meta.version}`,
+				part: `epo-tooltip-${meta.version}`,
 				className: props.className,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,

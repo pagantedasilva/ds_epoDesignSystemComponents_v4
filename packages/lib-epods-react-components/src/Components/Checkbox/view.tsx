@@ -6,6 +6,7 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
+import * as meta from '../../meta-data.json';
 
 type EpoType = IDummyProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
@@ -30,7 +31,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			/>
 			{props.description && (
 				<CheckboxDescription
-					data-epo="epo-checkbox"
+					data-epo={`epo-checkbox-${meta.version}`}
+					part={`epo-checkbox-${meta.version}`}
 					disabled={props.disabled ? 'disabled' : undefined}
 					labelplacement={props.labelPlacement}
 				>

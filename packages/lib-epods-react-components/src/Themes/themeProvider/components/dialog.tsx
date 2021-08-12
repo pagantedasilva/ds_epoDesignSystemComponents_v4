@@ -1,20 +1,24 @@
 export const CustomDialog = {
-	dialogTextColor: 'var(--epods--dialog-text-color)',
-	dialogInfoBackground: 'var(--epods--dialog-info-background)',
-	dialogInfoText: 'var(--epods--dialog-info-text)',
-	dialogPositiveBackground: 'var(--epods--dialog-positive-background)',
-	dialogPositiveText: 'var(--epods--dialog-positive-text)',
-	dialogWarningBackground: 'var(--epods--dialog-warning-background)',
-	dialogWarningText: 'var(--epods--dialog-warning-text)',
-	dialogNegativeBackground: 'var(--epods--dialog-negative-background)',
-	dialogNegativeText: 'var(--epods--dialog-negative-text)',
-	borderColorInfo: 'var(--epods--dialog-border-color-info)',
-	borderColorNegative: 'var(--epods--dialog-border-color-negative)',
-	borderColorWarning: 'var(--epods--dialog-border-color-warning)',
-	borderColorPositive: 'var(--epods--dialog-border-color-positive)',
-	dialogNeutralBackground: 'var(--epods--dialog-neutral-background)',
-	dialogNeutralText: 'var(--epods--dialog-neutral-text)',
-	borderColorNeutral: 'var(--epods--dialog-border-color-neutral)',
+	dialogInfoBackground: 'var(--epods--color-signal-info-bg)',
+	dialogInfoText: 'var(--epods--color-signal-info-text)',
+
+	dialogPositiveBackground: 'var(--epods--color-signal-success-bg)',
+	dialogPositiveText: 'var(--epods--color-signal-success-text)',
+
+	dialogWarningBackground: 'var(--epods--color-signal-warning-bg)',
+	dialogWarningText: 'var(--epods--color-signal-warning-text)',
+
+	dialogNegativeBackground: 'var(--epods--color-signal-error-bg)',
+	dialogNegativeText: 'var(--epods--color-signal-error-text)',
+
+	borderColorInfo: 'var(--epods--color-signal-info-border)',
+	borderColorNegative: 'var(--epods--color-signal-error-border)',
+	borderColorWarning: 'var(--epods--color-signal-warning-border)',
+	borderColorPositive: 'var(--epods--color-signal-success-border)',
+
+	dialogNeutralBackground: 'var(--epods--panels-color-bg)',
+	dialogNeutralText: 'var(--epods--color-text-primary)',
+	borderColorNeutral: 'var(--epods--color-border)',
 
 	dialogBodyPaddingHorizontal: 'var(--epods--dialog-body-padding-horizontal)',
 	dialogBodyPaddingVertical: 'var(--epods--dialog-body-padding-vertical)',

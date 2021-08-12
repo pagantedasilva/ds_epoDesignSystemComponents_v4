@@ -22,7 +22,8 @@ export const panelContentStyles = () => {
 			return {
 				...paddingSize('0', '0', '0', '0'),
 				transitionDuration: '0s',
-				backgroundColor: 'var(--epods--color-white)',
+				backgroundColor: 'var(--epods--panels-color-bg)',
+				color: $theme.panel.panelTextColor,
 			} as StyleObject;
 		},
 	};
@@ -54,6 +55,7 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				flexFlow: 'row-reverse',
 				outline: $isFocused ? '0.2rem solid ' + $theme.colors.focus : undefined,
 				outlineOffset: '0',
+				backgroundColor: 'var(--epods--panels-color-bg)',
 				...paddingSize(
 					$theme.panel.panelPadding,
 					$theme.panel.panelPadding,

@@ -8,6 +8,7 @@ import { StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { itemStyles, StyledLinkAsButton } from './view';
+import * as meta from '../../meta-data.json';
 
 export type LinkProps = ISmartProps & any;
 
@@ -23,7 +24,8 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 
 	return (
 		<Component
-			data-epo="epo-link"
+			data-epo={`epo-link-${meta.version}`}
+			part={`epo-link-${meta.version}`}
 			tabIndex={tabIndex}
 			{...rest}
 			ref={props['root-ref']}
@@ -32,14 +34,20 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{props.iconBefore && (
 				<MIcon
 					icon={props.iconBefore}
-					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
+					className={css({
+						...iconBeforeStyles(props, theme),
+						...iconStyles({ ...props, disabled: props.disabled }, theme),
+					})}
 				/>
 			)}
 			{props.children}
 			{props.iconAfter && (
 				<MIcon
 					icon={props.iconAfter}
-					className={css({ ...iconAfterStyles(props, theme), ...iconStyles(props, theme) })}
+					className={css({
+						...iconAfterStyles(props, theme),
+						...iconStyles({ ...props, disabled: props.disabled }, theme),
+					})}
 				/>
 			)}
 		</Component>

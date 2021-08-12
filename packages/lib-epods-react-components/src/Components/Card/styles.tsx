@@ -13,11 +13,13 @@ export const cardRootStyle = (props: IDummyProps) => {
 	return {
 		...paddingSize('0rem', '0rem', '0rem', '0rem'),
 		height: props.expanded ? '100%' : 'auto',
-		...borderRadius('0.4rem'),
+		...borderRadius('var(--epods--border-radius)'),
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
-		...borderColor('#CFD8DC'),
-		boxShadow: '0rem 0.20.4rem 0.4rem rgba(94, 124, 143, 0.15)',
+		...borderColor('var(--epods--color-border)'),
+		boxShadow: '0rem 0.2rem 0.4rem rgba(94, 124, 143, 0.15)',
+		backgroundColor: 'var(--epods--color-bg)',
+		overflow: 'hidden',
 	} as StyleObject;
 };
 
@@ -25,7 +27,7 @@ export const CardGeneralStyles = {
 	cardTitleContiner: (props: IDummyProps, theme: any) => {
 		return {
 			paddingBottom: 'var(--epods--space-inset-m)',
-			borderBottom: 'solid 0.1rem #d8d8d8',
+			borderBottom: 'solid 0.1rem var(--epods--color-border)',
 			display: 'flex',
 			alignItems: 'flex-end',
 		} as StyleObject;
@@ -46,7 +48,7 @@ export const CardGeneralStyles = {
 			fontFamily: theme.card.headerFontFont,
 			fontSize: theme.card.headerFontSize,
 			lineHeight: theme.card.headerFontHeight,
-			color: 'var(--epods--color-grey-950)',
+			color: 'var(--epods--color-text-primary)',
 			display: 'display',
 			paddingRight: 'var(--epods--space-inset-s)',
 		} as StyleObject;

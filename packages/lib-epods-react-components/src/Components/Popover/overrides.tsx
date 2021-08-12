@@ -1,5 +1,6 @@
 import { popoverBaseStyle, popoverBodyStyle, popoverArrow } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
 	const {
@@ -31,7 +32,8 @@ export const overrides = (props: any) => {
 			props: {
 				...getBaseCustomProps(props),
 				...rest,
-				'data-epo': 'epo-popover',
+				'data-epo': `epo-popover-${meta.version}`,
+				part: `epo-popover-${meta.version}`,
 				$as: 'div',
 			},
 			style: ({ $theme }: any) => {

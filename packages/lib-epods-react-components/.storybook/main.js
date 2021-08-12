@@ -4,6 +4,7 @@ const path = require('path');
 module.exports = {
 	stories: [
 		'../src/Components/Avatar/**/*.stories.@(tsx|mdx)',
+		'../src/Pages/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Accordion/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Badge/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Breadcrumbs/**/*.stories.@(tsx|mdx)',
@@ -45,9 +46,10 @@ module.exports = {
 		'../src/Components/Upload/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
-		//'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 		//
 		'../src/Components/DropdownButton/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Dropdown-panel/**/*.stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
 	],
@@ -57,6 +59,8 @@ module.exports = {
 		'@storybook/addon-a11y',
 		'@storybook/addon-essentials',
 		'@whitespace/storybook-addon-html',
+		'storybook-dark-mode',
+		'storybook-addon-themes',
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'

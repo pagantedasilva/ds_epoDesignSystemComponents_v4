@@ -1,0 +1,29 @@
+/* Notification */
+[data-epo='epo-notification-#{$version}'],
+:root ::part(epo-notification-#{$version}) {
+	--epods--notification-body-padding-topBottom: 1.1rem;
+	--epods--notification-body-padding-right: 1.1rem;
+	--epods--notification-body-padding-left: 1.5rem;
+	--epods--notification-close-margin-left: 0.4rem;
+	--epods--notification-action-margin-top: 1.1rem;
+	--epods--notification-action-margin-between: 0.7rem;
+
+	@media screen and (min-width: 1600px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--notification-body-padding-topBottom: 1.2rem;
+		--epods--notification-body-padding-right: 1.2rem;
+		--epods--notification-body-padding-left: 1.6rem;
+		--epods--notification-action-margin-top: 1.2rem;
+		--epods--notification-action-margin-between: 0.8rem;
+	}
+
+	@media screen and (min-width: 1921px) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--notification-body-padding-topBottom: 1.4rem;
+		--epods--notification-body-padding-right: 1.4rem;
+		--epods--notification-body-padding-left: 1.9rem;
+		--epods--notification-close-margin-left: 0.5rem;
+		--epods--notification-action-margin-top: 1.4rem;
+		--epods--notification-action-margin-between: 0.9rem;
+	}
+}

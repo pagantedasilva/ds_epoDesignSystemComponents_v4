@@ -12,6 +12,7 @@ import {
 	CheckboxLabel,
 	CheckboxRoot,
 } from './styles';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, dataAria: any, dataProps: any, theme: typeof Theme) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -37,7 +38,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				className: props.className,
-				'data-epo': 'epo-checkbox',
+				'data-epo': `epo-checkbox-${meta.version}`,
+				part: `epo-checkbox-${meta.version}`,
 				key: props.key,
 			},
 		},

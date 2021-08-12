@@ -1,7 +1,5 @@
 import { addons } from '@storybook/addons';
 import epoTheme from './epoTheme';
-import '@epo/css-framework/lib/index.min.css';
-import '@epo/css-framework-fonts/lib/index.min.css';
 
 addons.setConfig({
 	isFullscreen: false,
@@ -15,5 +13,5 @@ addons.setConfig({
 	initialActive: 'sidebar',
 	showRoots: true,
 	// theme: themes.dark,
-	theme: epoTheme,
+	// theme: epoTheme,
 });

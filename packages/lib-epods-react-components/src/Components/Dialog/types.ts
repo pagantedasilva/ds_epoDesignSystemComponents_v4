@@ -41,7 +41,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Icon of the header of the dialog
 	 */
-	icon?: string;
+	icon?: ReactNode;
 	/**
 	 * Defines the variant of the component
 	 */

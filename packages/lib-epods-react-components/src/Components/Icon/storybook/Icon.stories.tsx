@@ -1,7 +1,7 @@
 import React from 'react';
-import '@epo/css-framework/lib/index.min.css';
+
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { MIcon } from '..';
+import { EIcon, MIcon } from '..';
 import { IIcon } from '../types';
 import { StatefulTooltip } from 'baseui/tooltip';
 
@@ -25,6 +25,10 @@ export const DecorativeIcon = ({ ...args }: IIcon) => {
 
 export const AlternativeText = ({ ...args }: IIcon) => {
 	return <MIcon {...args} aria-label="Global menu" title="Global menu" icon="apps" />;
+};
+
+export const EpoText = ({ ...args }: IIcon) => {
+	return <EIcon {...args} aria-label="Global menu" title="Global menu" icon="search" />;
 };
 
 //const TooltipIcon = withTooltip(MIcon);

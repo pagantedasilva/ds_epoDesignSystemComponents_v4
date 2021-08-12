@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
 import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
 import { Dropdown as DropdownWC } from '../';
-import '@epo/css-framework/lib/index.min.css';
+
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
@@ -247,7 +247,7 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 		),
 		selected: (
 			<span style={{ paddingRight: '0.8rem' }}>
-				<MIcon icon="check" color="var(--epods--color-primary)" />
+				<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 			</span>
 		),
 	};
@@ -626,7 +626,7 @@ export const RefOverrides = () => {
 					overrides={{
 						ControlContainer: {
 							style: {
-								backgroundColor: 'var(--epods--color-primary)',
+								backgroundColor: 'var(--epods--color-bg-primary)',
 								color: 'white',
 							},
 						},
@@ -659,7 +659,7 @@ export const RefOverrides = () => {
 						{
 							ControlContainer: {
 								style: {
-									backgroundColor: 'var(--epods--color-primary)',
+									backgroundColor: 'var(--epods--color-bg-primary)',
 									color: 'white',
 								},
 							},

@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 
-import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
 import { TreeView } from '../TreeView';
@@ -188,7 +187,7 @@ export const PlaygroundLite = () => {
 					width: '35rem',
 					padding: '0.2rem',
 					margin: '-0.2rem',
-					background: '#ffffff',
+					background: 'var(--epods--color-bg)',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
 					overflowX: 'hidden',

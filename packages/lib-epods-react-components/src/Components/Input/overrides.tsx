@@ -1,3 +1,4 @@
+import React from 'react';
 import { focusRing } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import {
@@ -12,6 +13,8 @@ import {
 	InputColorStyle,
 } from './styles';
 import { IDummyProps } from './types';
+import { CloseIcon } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const {
@@ -46,7 +49,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				...getBaseCustomProps(props),
 				...dataProps,
 				className: props.className,
-				'data-epo': 'epo-input',
+				'data-epo': `epo-input-${meta.version}`,
+				part: `epo-input-${meta.version}`,
 				key: props.key,
 			},
 		},
@@ -66,26 +70,31 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					...InputDisabledStyle($theme, props),
 					...InputColorStyle($theme, props),
 					backgroundColor: 'transparent',
+					color: 'var(--epods--color-text-primary)',
 				};
 			},
 			props: {
 				...getFormCustomProps(props),
 				...dataAria,
 				...rest,
+				autoComplete: 'off',
 				tabIndex: props.tabIndex || 0,
 				name: props.name,
 				readOnly: props.readOnly ? 'readonly' : false,
 			},
 		},
 		ClearIcon: {
-			style: () => {
-				return {
-					position: 'relative' as any,
-					zIndex: 2,
-					paddingRight: '1.8rem', // Trick to hide the original icon
-					':focus': focusRing,
-				};
-			},
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => <CloseIcon {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {
@@ -98,16 +107,16 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			style: () => {
 				return {
 					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
-					':before': {
+					/* ':before': {
 						content: "'close' !important",
 						fontFamily: 'Material Icons',
 						display: 'block',
 						position: 'absolute' as any,
 						zIndex: 1,
 						//TODO: change hex colors for color palette variables
-						color: '#5E7C8F',
+						color: 'var(--epods--color-text-primary)',
 						fontSize: '1.8rem',
-					},
+					}, */
 				};
 			},
 		},

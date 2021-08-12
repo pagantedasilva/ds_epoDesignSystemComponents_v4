@@ -108,7 +108,7 @@ export const View = (props: EpoType) => {
 								iconColor={
 									hoverItem.status && hoverItem.item === item.name
 										? 'var(--epods--color-background-btn-outline-hover)'
-										: 'var(--epods--color-brand-blue)'
+										: 'var(--epods--color-brand-dark)'
 								}
 								title={item.title}
 								tabIndex={-1}
@@ -165,7 +165,7 @@ export const View = (props: EpoType) => {
 									iconColor={
 										hoverCollapsed
 											? 'var(--epods--color-background-btn-outline-hover)'
-											: 'var(--epods--color-brand-blue)'
+											: 'var(--epods--color-brand-dark)'
 									}
 									tabIndex={-1}
 								/>
@@ -199,7 +199,7 @@ export const View = (props: EpoType) => {
 									iconColor={
 										hoverCollapsed
 											? 'var(--epods--color-background-btn-outline-hover)'
-											: 'var(--epods--color-brand-blue)'
+											: 'var(--epods--color-brand-dark)'
 									}
 									tabIndex={-1}
 								/>

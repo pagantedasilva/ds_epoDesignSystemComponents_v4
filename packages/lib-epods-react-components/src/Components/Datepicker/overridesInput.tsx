@@ -1,8 +1,5 @@
 import React from 'react';
-import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import { MIcon } from '../Icon';
 import {
 	InputEpoCustoms,
 	InputBaseFontStyle,
@@ -15,23 +12,8 @@ import {
 	InputColorStyle,
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
-
-const CloseIcon = ({ style, ...args }: any) => {
-	const [css]: any = useStyletron();
-	return (
-		<MIcon
-			{...args}
-			icon="clear"
-			size="1.8rem"
-			role="button"
-			tabIndex={0}
-			className={css({
-				cursor: 'pointer',
-				':focus': focusRing,
-			})}
-		/>
-	);
-};
+import { CloseIcon } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
@@ -48,7 +30,8 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				};
 			},
 			props: {
-				'data-epo': 'epo-input',
+				'data-epo': `epo-input-${meta.version}`,
+				part: `epo-input-${meta.version}`,
 			},
 		},
 		InputContainer: {
@@ -67,19 +50,11 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 					...InputDisabledStyle($theme, props),
 					...InputColorStyle($theme, props),
 					backgroundColor: 'transparent',
+					color: 'var(--epods--color-text-primary)',
 				};
 			},
 		},
 		ClearIcon: {
-			// style: () => {
-			// 	return {
-			// 		fill: 'var(--epods--color-grey-950)',
-			// 		position: 'relative',
-			// 		zIndex: 2,
-			// 		paddingRight: '1.8rem', // Trick to hide the original icon
-			// 		':focus': focusRing,
-			// 	};
-			// },
 			component: ({
 				$isFocused,
 				$isFocusVisible,

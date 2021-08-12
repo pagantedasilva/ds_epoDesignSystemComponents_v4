@@ -18,6 +18,7 @@ import { Button } from '../Button';
 import { Popover } from '../Popover';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { mergeOverrides } from 'baseui';
+import * as meta from '../../meta-data.json';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	return (
@@ -65,10 +66,6 @@ const CustomPopover = (props: any) => (
 );
 
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
-	const calIcon = () => {
-		return <MIcon icon="warning"></MIcon>;
-	};
-
 	const InputOver = IOverrides
 		? mergeOverrides(
 				overridesInput(props as any, dataProps, dataAria, propsRest) as any,
@@ -81,7 +78,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			props: {
 				...{
 					className: props.className,
-					'data-epo': 'epo-datepicker',
+					'data-epo': `epo-datepicker-${meta.version}`,
+					part: `epo-datepicker-${meta.version}`,
 					...getBaseCustomProps(props),
 					...dataProps,
 				},
@@ -120,10 +118,10 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => {
 				return {
 					height: '2.6rem',
-					...borderRadius('0.4rem'),
+					...borderRadius('var(--epods--border-radius)'),
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+						boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 					},
 				};
 			},
@@ -137,7 +135,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: {
 					List: {
 						style: () => ({
-							...borderRadius('0.4rem'),
+							...borderRadius('var(--epods--border-radius)'),
+							backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 						}),
 					},
 					Option: {
