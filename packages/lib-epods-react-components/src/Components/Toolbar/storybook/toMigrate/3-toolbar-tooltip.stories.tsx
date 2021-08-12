@@ -14,7 +14,7 @@ storiesOf('Experimental/Toolbar', module).add('Toolbar Tooltip', () => (
 	<>
 		<Toolbar spacing="mr-xs">
 			<ButtonGroup mode="radio">
-				<StatefulTooltip content="Edit" position="bottom">
+				<StatefulTooltip content="Edit" placement="bottom">
 					<span>
 						<Button iconBefore="edit"></Button>
 					</span>
@@ -23,34 +23,34 @@ storiesOf('Experimental/Toolbar', module).add('Toolbar Tooltip', () => (
 		</Toolbar>
 		<Toolbar>
 			<ButtonGroup mode="radio">
-				<StatefulTooltip content="HDR on" position="bottom">
+				<StatefulTooltip content="HDR on" placement="bottom">
 					<span>
 						<Button iconBefore="hdr_on"></Button>
 					</span>
 				</StatefulTooltip>
-				<StatefulTooltip content="HDR off" position="auto">
+				<StatefulTooltip content="HDR off" placement="auto">
 					<span>
 						<Button iconBefore="hdr_off"></Button>
 					</span>
 				</StatefulTooltip>
-				<StatefulTooltip content="Edit" position="bottom">
+				<StatefulTooltip content="Edit" placement="bottom">
 					<span>
 						<Button iconBefore="edit"></Button>
 					</span>
 				</StatefulTooltip>
 			</ButtonGroup>
 			<ButtonGroup mode="radio">
-				<StatefulTooltip content="HDR on" position="bottom">
+				<StatefulTooltip content="HDR on" placement="bottom">
 					<span>
 						<Button iconBefore="hdr_on"></Button>
 					</span>
 				</StatefulTooltip>
-				<StatefulTooltip content="HDR off" position="auto">
+				<StatefulTooltip content="HDR off" placement="auto">
 					<span>
 						<Button iconBefore="hdr_off"></Button>
 					</span>
 				</StatefulTooltip>
-				<StatefulTooltip content="Edit" position="bottom">
+				<StatefulTooltip content="Edit" placement="bottom">
 					<span>
 						<Button iconBefore="edit"></Button>
 					</span>

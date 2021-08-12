@@ -73,7 +73,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							)}
 						>
 							{props.tooltip ? (
-								<StatefulTooltip position={'bottom'} content={props.title || automaticTitles[kind]}>
+								<StatefulTooltip placement={'bottom'} content={props.title || automaticTitles[kind]}>
 									<span>
 										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
 									</span>
