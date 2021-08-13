@@ -1,14 +1,14 @@
 module.exports = {
-	id: 'EPO Design System - Sidebarlegacy component visual tests',
+	id: 'Sidebarlegacy visual tests',
 	viewports: [
 		{
-			label: 'phone_v',
+			label: 'XS',
 			width: 320,
 			height: 480,
 		},
 		{
-			label: 'iPhone_v',
-			width: 375,
+			label: 'SM',
+			width: 576,
 			height: 667,
 			deviceScaleFactor: 2.0,
 			pageScaleFactor: 1.0,
@@ -17,14 +17,14 @@ module.exports = {
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
 		},
 		{
-			label: 'tablet_h',
-			width: 1024,
-			height: 768,
+			label: 'MD',
+			width: 768,
+			height: 1024,
 		},
 		{
-			label: 'iPad_h',
-			width: 1024,
-			height: 768,
+			label: 'LG',
+			width: 960,
+			height: 1280,
 			deviceScaleFactor: 1.0,
 			pageScaleFactor: 1.0,
 			mobile: true,
@@ -32,7 +32,7 @@ module.exports = {
 				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
 		},
 		{
-			label: 'desktop full HD',
+			label: 'XL2',
 			width: 1920,
 			height: 1080,
 		},
@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'sidebarlegacy with base mode',
+			label: 'with base mode',
 			url: 'http://localhost:53665/iframe.html?id=navigation-sidebarlegacy--sidebar-base&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
@@ -49,7 +49,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'sidebarlegacy with expanded mode',
+			label: 'with expanded mode',
 			url:
 				'http://localhost:53665/iframe.html?id=navigation-sidebarlegacy--side-bar-expanded&args=&viewMode=story',
 			selectors: ['#root'],
@@ -58,7 +58,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'sidebarlegacy with item selected',
+			label: 'with item selected',
 			url:
 				'http://localhost:53665/iframe.html?id=navigation-sidebarlegacy--side-bar-item-selected&args=&viewMode=story',
 			selectors: ['#root'],
@@ -67,7 +67,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'sidebarlegacy with items aligned',
+			label: 'with items aligned',
 			url:
 				'http://localhost:53665/iframe.html?id=navigation-sidebarlegacy--side-bar-align-items&args=&viewMode=story',
 			selectors: ['#root'],
@@ -76,7 +76,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'sidebarlegacy with bottom section',
+			label: 'with bottom section',
 			url:
 				'http://localhost:53665/iframe.html?id=navigation-sidebarlegacy--side-bar-bottom-section&args=&viewMode=story',
 			selectors: ['#root'],
@@ -85,7 +85,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'sidebarlegacy with collapse button at top',
+			label: 'with collapse button at top',
 			url:
 				'http://localhost:53665/iframe.html?id=navigation-sidebarlegacy--side-bar-collapse-button-at-top&args=&viewMode=story',
 			selectors: ['#root'],
@@ -94,7 +94,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'sidebarlegacy with sub items',
+			label: 'with sub items',
 			url:
 				'http://localhost:53665/iframe.html?id=navigation-sidebarlegacy--side-bar-with-sub-items&args=&viewMode=story',
 			selectors: ['#root'],
@@ -106,7 +106,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/sidebarlegacy_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/sidebarlegacy_test/bitmaps_test',
-		engine_scripts: 'backstop_data/sidebarlegacy_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/sidebarlegacy_test/html_report',
 		ci_report: 'backstop_data/sidebarlegacy_test/ci_report',
 	},

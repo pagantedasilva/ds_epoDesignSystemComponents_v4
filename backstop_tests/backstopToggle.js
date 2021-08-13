@@ -58,7 +58,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with error mode and off/on state',
+			label: 'with error mode',
 			url: 'http://localhost:54493/iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,

@@ -1,14 +1,14 @@
 module.exports = {
-	id: 'EPO Design System - Card component visual tests',
+	id: 'Card visual tests',
 	viewports: [
 		{
-			label: 'phone_v',
+			label: 'XS',
 			width: 320,
 			height: 480,
 		},
 		{
-			label: 'iPhone_v',
-			width: 375,
+			label: 'SM',
+			width: 576,
 			height: 667,
 			deviceScaleFactor: 2.0,
 			pageScaleFactor: 1.0,
@@ -17,14 +17,14 @@ module.exports = {
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
 		},
 		{
-			label: 'tablet_h',
-			width: 1024,
-			height: 768,
+			label: 'MD',
+			width: 768,
+			height: 1024,
 		},
 		{
-			label: 'iPad_h',
-			width: 1024,
-			height: 768,
+			label: 'LG',
+			width: 960,
+			height: 1280,
 			deviceScaleFactor: 1.0,
 			pageScaleFactor: 1.0,
 			mobile: true,
@@ -32,7 +32,7 @@ module.exports = {
 				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
 		},
 		{
-			label: 'desktop full HD',
+			label: 'XL2',
 			width: 1920,
 			height: 1080,
 		},
@@ -48,21 +48,21 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with thumbnail and call to action',
+			label: 'with thumbnail and call to action',
 			url: 'http://localhost:54493/iframe.html?id=information-card--simple-card&args=&viewMode=story',
 			selectors: ['#root'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with scroll and custom icon',
+			label: 'with scroll and custom icon',
 			url: 'http://localhost:54493/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
 			selectors: ['#root'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with scroll and custom icon after unchecking checkboxes 2, 4 and 5',
+			label: 'with scroll and custom icon after unchecking checkboxes 2, 4 and 5',
 			url: 'http://localhost:54493/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: ['#test-id-1', '#test-id-3', '#test-id-4'],
@@ -70,7 +70,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with expanded mode',
+			label: 'with expanded mode',
 			url: 'http://localhost:54493/iframe.html?id=information-card--expanded&args=&viewMode=story',
 			selectors: ['#root'],
 			misMatchThreshold: 0,
@@ -84,14 +84,14 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with no separator',
+			label: 'with no separator',
 			url: 'http://localhost:54493/iframe.html?id=information-card--no-separator&args=&viewMode=story',
 			selectors: ['#root'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with predefined filter after highlighting burger',
+			label: 'with predefined filter after highlighting burger',
 			url:
 				'http://localhost:54493/iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
 			selectors: ['#root'],
@@ -100,7 +100,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with highlight filter after searching bmw',
+			label: 'with highlight filter after searching bmw',
 			url:
 				'http://localhost:54493/iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
 			selectors: ['#root'],

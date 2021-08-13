@@ -1,14 +1,14 @@
 module.exports = {
-	id: 'EPO Design System - Slider component visual tests',
+	id: 'Slider visual tests',
 	viewports: [
 		{
-			label: 'phone_v',
+			label: 'XS',
 			width: 320,
 			height: 480,
 		},
 		{
-			label: 'iPhone_v',
-			width: 375,
+			label: 'SM',
+			width: 576,
 			height: 667,
 			deviceScaleFactor: 2.0,
 			pageScaleFactor: 1.0,
@@ -17,14 +17,14 @@ module.exports = {
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
 		},
 		{
-			label: 'tablet_h',
-			width: 1024,
-			height: 768,
+			label: 'MD',
+			width: 768,
+			height: 1024,
 		},
 		{
-			label: 'iPad_h',
-			width: 1024,
-			height: 768,
+			label: 'LG',
+			width: 960,
+			height: 1280,
 			deviceScaleFactor: 1.0,
 			pageScaleFactor: 1.0,
 			mobile: true,
@@ -32,7 +32,7 @@ module.exports = {
 				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
 		},
 		{
-			label: 'desktop full HD',
+			label: 'XL2',
 			width: 1920,
 			height: 1080,
 		},
@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'slider in default mode',
+			label: 'with default mode',
 			url: 'http://localhost:49605/iframe.html?id=form-slider--default&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
@@ -49,7 +49,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'slider in default and disabled mode',
+			label: 'with disabled mode',
 			url: 'http://localhost:49605/iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
@@ -57,7 +57,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'slider in range mode',
+			label: 'with range mode',
 			url: 'http://localhost:49605/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
@@ -65,7 +65,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'slider in circle mode',
+			label: 'with circle mode',
 			url: 'http://localhost:49605/iframe.html?id=form-slider--circle&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
@@ -76,7 +76,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/slider_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/slider_test/bitmaps_test',
-		engine_scripts: 'backstop_data/slider_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/slider_test/html_report',
 		ci_report: 'backstop_data/slider_test/ci_report',
 	},

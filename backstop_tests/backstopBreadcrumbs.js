@@ -1,14 +1,14 @@
 module.exports = {
-	id: 'EPO Design System - Breadcrumbs component visual tests',
+	id: 'Breadcrumbs visual tests',
 	viewports: [
 		{
-			label: 'phone_v',
+			label: 'XS',
 			width: 320,
 			height: 480,
 		},
 		{
-			label: 'iPhone_v',
-			width: 375,
+			label: 'SM',
+			width: 576,
 			height: 667,
 			deviceScaleFactor: 2.0,
 			pageScaleFactor: 1.0,
@@ -17,14 +17,14 @@ module.exports = {
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
 		},
 		{
-			label: 'tablet_h',
-			width: 1024,
-			height: 768,
+			label: 'MD',
+			width: 768,
+			height: 1024,
 		},
 		{
-			label: 'iPad_h',
-			width: 1024,
-			height: 768,
+			label: 'LG',
+			width: 960,
+			height: 1280,
 			deviceScaleFactor: 1.0,
 			pageScaleFactor: 1.0,
 			mobile: true,
@@ -32,7 +32,7 @@ module.exports = {
 				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
 		},
 		{
-			label: 'desktop full HD',
+			label: 'XL2',
 			width: 1920,
 			height: 1080,
 		},
@@ -41,7 +41,7 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'breadcrumbs with default form',
+			label: 'with default form',
 			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
@@ -49,7 +49,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'breadcrumbs with icons',
+			label: 'with icons',
 			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
@@ -57,7 +57,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'breadcrumbs with colapsed mode',
+			label: 'with colapsed mode',
 			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
@@ -65,7 +65,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'breadcrumbs after removing colapsed mode',
+			label: 'after removing colapsed mode',
 			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			clickSelector: '#root button',

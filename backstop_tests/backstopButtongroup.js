@@ -19,12 +19,12 @@ module.exports = {
 		{
 			label: 'MD',
 			width: 768,
-			height: 768,
+			height: 1024,
 		},
 		{
 			label: 'LG',
 			width: 960,
-			height: 768,
+			height: 1280,
 			deviceScaleFactor: 1.0,
 			pageScaleFactor: 1.0,
 			mobile: true,
