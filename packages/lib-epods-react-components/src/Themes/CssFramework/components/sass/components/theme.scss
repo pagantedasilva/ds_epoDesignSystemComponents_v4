@@ -4882,19 +4882,20 @@
 			button.p-button:last-child:not(.p-disabled):active {
 				background: var(--epods--color-bg-secondary-active);
 				color: var(--epods--color-bg-secondary-active);
-				border-color: var(--epods--color-text-button-secondary-disabled);
+				border: none;
 			}
 
 			button.p-button:last-child:not(.p-disabled):hover {
 				background: var(--epods--color-bg-secondary-hover);
 				color: var(--epods--color-text-button-secondary);
-				border-color: var(--epods--color-bg-secondary-hover);
+				border: none;
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled) {
 				transition-duration: 0s !important;
 				background: var(--epods--color-bg-primary);
 				border: none;
+				color: var(--epods--color-text-button);
 
 				.p-button-label, .p-button-icon {
 					color: var(--epods--color-text-button);
@@ -4908,19 +4909,19 @@
 			button.p-button:nth-child(2):not(.p-disabled):hover {
 				background: var(--epods--color-bg-primary-hover);
 				color: var(--epods--color-text-button);
-				border: var(--epods--border-width) solid var(--epods--color-bg-primary-hover);
+				border: none;
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):active {
 				background: var(--epods--color-bg-primary-active);
 				color: var(--epods--color-text-button);
-				border-color: var(--epods--color-link-text-active);
+				border: none;
 			}
 
 			button.p-button:nth-child(2).p-disabled {
-				background: var(--epods--item-selected-mark);
+				background: var(--epods--color-bg-primary-disabled);// var(--epods--item-selected-mark);
 				color: var(--epods--color-text-button);
-				border-color: var(--epods--item-selected-mark);
+				border: none;
 
 				.p-button-label, .p-button-icon {
 					color: var(--epods--color-text-button);
@@ -4971,10 +4972,18 @@
 				background: var(--epods--color-bg-tertiary-hover);
 				color: var(--epods--color-text-button-tertiary-hover);
 				border-color: var(--epods--color-border);
+
+				.p-button-label {
+					color: var(--epods--color-text-button-tertiary-hover);
+				}
+
+				.p-button-icon:before {
+					color: var(--epods--color-text-button-tertiary-hover);
+				}
 			}
 
 			.p-fileupload-choose:not(.p-disabled):active {
-				background: var(--epods--item-selected-mark);
+				background: var(--epods--color-bg-tertiary-active);
 				color: var(--epods--color-text-button-tertiary-active);
 				border-color: var(--epods--color-border);
 			}
