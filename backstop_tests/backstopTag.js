@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with differents variants',
-			url: 'http://localhost:54493/iframe.html?id=information-tag--variants&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=information-tag--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'with differents colors',
-			url: 'http://localhost:54493/iframe.html?id=information-tag--color&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=information-tag--color&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,15 +58,16 @@ module.exports = {
 		},
 		{
 			label: 'with disabled mode',
-			url: 'http://localhost:54493/iframe.html?id=information-tag--disabled&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=information-tag--disabled&args=&viewMode=story',
 			selectors: ['span[data-baseweb="tag"]'],
+			// hoverSelector: 'span[data-baseweb="tag"]',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with closeable mode',
-			url: 'http://localhost:54493/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			selectors: ['span[data-baseweb="tag"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -74,7 +75,7 @@ module.exports = {
 		},
 		{
 			label: 'after clicking close button',
-			url: 'http://localhost:54493/iframe.html?id=information-tag--closeable&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=information-tag--closeable&args=&viewMode=story',
 			clickSelector: "span[role='presentation']",
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -82,7 +83,7 @@ module.exports = {
 		},
 		{
 			label: 'with non-closeable mode',
-			url: 'http://localhost:54493/iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=information-tag--non-closeable&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

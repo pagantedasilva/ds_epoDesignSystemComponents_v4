@@ -52,7 +52,7 @@ module.exports = {
 			label: 'with go to',
 			url: 'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-go-to&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
-			keyPressSelectors: [{ selector: '#root input', keyPress: '5' }],
+			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -62,6 +62,7 @@ module.exports = {
 			url:
 				'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
+			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -71,6 +72,7 @@ module.exports = {
 			url:
 				'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-items-label&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
+			clickSelectors: ['div[role="button"]', 'li[aria-label="20"]', 'button[aria-label="Next"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -80,6 +82,7 @@ module.exports = {
 			url:
 				'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-buttons-items-go-to-with-border&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
+			clickSelector: 'span[class="p-paginator-pages"] button:nth-child(4)',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

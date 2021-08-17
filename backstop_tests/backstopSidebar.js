@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with only top links',
-			url: 'http://localhost:59899/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=navigation-sidebar--only-top-links&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'with only bottom links',
-			url: 'http://localhost:59899/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=navigation-sidebar--only-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -59,24 +59,27 @@ module.exports = {
 		{
 			label: 'with multiple top and bottom links',
 			url:
-				'http://localhost:59899/iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
+				'http://localhost:54493/iframe.html?id=navigation-sidebar--multiple-top-and-bottom-links&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelector: 'button[aria-label="collapse"]',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with links and buttons',
-			url: 'http://localhost:59899/iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=navigation-sidebar--links-and-buttons&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelector: 'button[aria-label="collapse"]',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with menu item',
-			url: 'http://localhost:59899/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
+			url: 'http://localhost:54493/iframe.html?id=navigation-sidebar--with-menu-item&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelector: 'button[aria-label="collapse"]',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

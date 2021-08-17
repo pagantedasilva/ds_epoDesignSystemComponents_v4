@@ -42,7 +42,7 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with hierarchy',
-			url: 'http://localhost:54493/iframe.html?id=basics-button--hierarchy&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=basics-button--hierarchy&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +50,7 @@ module.exports = {
 		},
 		{
 			label: 'with different themes',
-			url: 'http://localhost:54493/iframe.html?id=basics-button--themes&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=basics-button--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +58,7 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url: 'http://localhost:54493/iframe.html?id=basics-button--sizes&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=basics-button--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -66,7 +66,7 @@ module.exports = {
 		},
 		{
 			label: 'with different shapes',
-			url: 'http://localhost:54493/iframe.html?id=basics-button--shapes&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=basics-button--shapes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -74,7 +74,7 @@ module.exports = {
 		},
 		{
 			label: 'with different icons',
-			url: 'http://localhost:54493/iframe.html?id=basics-button--icons&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=basics-button--icons&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -82,7 +82,7 @@ module.exports = {
 		},
 		{
 			label: 'with phantom mode',
-			url: 'http://localhost:54493/iframe.html?id=basics-button--phantom&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=basics-button--phantom&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -90,7 +90,7 @@ module.exports = {
 		},
 		{
 			label: 'with loading mode',
-			url: 'http://localhost:54493/iframe.html?id=basics-button--loading&args=&viewMode=story',
+			url: 'http://localhost:53848/iframe.html?id=basics-button--loading&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

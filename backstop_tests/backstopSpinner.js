@@ -39,6 +39,7 @@ module.exports = {
 	],
 	onBeforeScript: 'puppet/onBefore.js',
 	onReadyScript: 'puppet/onReady.js',
+	//this tests need revision because the snapshots will change in every execution so the tests will always fail
 	scenarios: [
 		{
 			label: 'with default mode',
