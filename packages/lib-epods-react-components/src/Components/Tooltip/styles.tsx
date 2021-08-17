@@ -1,3 +1,4 @@
+import { relative } from 'path';
 import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const tooltipBaseStyle = ($theme: any) => {

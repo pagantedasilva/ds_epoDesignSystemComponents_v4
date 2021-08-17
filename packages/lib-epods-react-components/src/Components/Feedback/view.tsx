@@ -57,8 +57,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	return (
-		<span className={css(snackbarBaseStyles)}>
-			<div className={props.className}>
+		<span className={`${css(snackbarBaseStyles)} ${props.className}`}>
 				<Toast
 					ref={ref}
 					{...rest}
@@ -73,10 +72,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							)}
 						>
 							{props.tooltip ? (
-								<StatefulTooltip placement={'bottom'} content={props.title || automaticTitles[kind]}>
-									<span>
+								<StatefulTooltip placement={'bottom'} ignoreBoundary content={props.title || automaticTitles[kind]}>
+									
 										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
-									</span>
+									
 								</StatefulTooltip>
 							) : (
 								<MIcon icon={kindIcon} color={colorIcon} size={'2.4rem'} aria-hidden="true"></MIcon>
@@ -99,7 +98,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						{props.children}
 					</div>
 				</Toast>
-			</div>
 		</span>
 	);
 });
