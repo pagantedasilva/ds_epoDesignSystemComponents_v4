@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54493/iframe.html?id=information-panel--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-panel--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'with action button',
-			url: 'http://localhost:54493/iframe.html?id=information-panel--action-button&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-panel--action-button&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
@@ -60,7 +62,8 @@ module.exports = {
 		},
 		{
 			label: 'with variants',
-			url: 'http://localhost:54493/iframe.html?id=information-panel--variants&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-panel--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,

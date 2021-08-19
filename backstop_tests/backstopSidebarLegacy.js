@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with base mode',
-			url: 'http://localhost:55515/iframe.html?id=navigation-sidebarlegacy--sidebar-base&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-sidebarlegacy--sidebar-base&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -51,7 +52,7 @@ module.exports = {
 		{
 			label: 'with expanded mode',
 			url:
-				'http://localhost:55515/iframe.html?id=navigation-sidebarlegacy--side-bar-expanded&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-sidebarlegacy--side-bar-expanded&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -60,7 +61,7 @@ module.exports = {
 		{
 			label: 'with item selected',
 			url:
-				'http://localhost:55515/iframe.html?id=navigation-sidebarlegacy--side-bar-item-selected&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-sidebarlegacy--side-bar-item-selected&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -69,7 +70,7 @@ module.exports = {
 		{
 			label: 'with items aligned',
 			url:
-				'http://localhost:55515/iframe.html?id=navigation-sidebarlegacy--side-bar-align-items&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-sidebarlegacy--side-bar-align-items&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -78,7 +79,7 @@ module.exports = {
 		{
 			label: 'with bottom section',
 			url:
-				'http://localhost:55515/iframe.html?id=navigation-sidebarlegacy--side-bar-bottom-section&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-sidebarlegacy--side-bar-bottom-section&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelector: '#bui-5__anchor',
 			selectorExpansion: true,
@@ -88,7 +89,7 @@ module.exports = {
 		{
 			label: 'with collapse button at top',
 			url:
-				'http://localhost:55515/iframe.html?id=navigation-sidebarlegacy--side-bar-collapse-button-at-top&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-sidebarlegacy--side-bar-collapse-button-at-top&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#root svg',
 			selectorExpansion: true,
@@ -98,7 +99,7 @@ module.exports = {
 		{
 			label: 'with sub items',
 			url:
-				'http://localhost:55515/iframe.html?id=navigation-sidebarlegacy--side-bar-with-sub-items&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-sidebarlegacy--side-bar-with-sub-items&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

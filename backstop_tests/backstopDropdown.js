@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54493/iframe.html?id=form-dropdown--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--info&args=&viewMode=story',
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with preset combo mode',
-			url: 'http://localhost:54493/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with multi-select mode after adding option',
-			url: 'http://localhost:54493/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
 			clickSelectors: [
 				"span[class='epo-gsb-ak epo-gsb-di epo-gsb-ek'] i[class='undefined material-icons']",
 				"li[id='bui-4'] span:nth-child(3)",
@@ -69,7 +72,8 @@ module.exports = {
 		},
 		{
 			label: 'with multi-select-search mode after applying tags',
-			url: 'http://localhost:54493/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'aqua' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -78,7 +82,7 @@ module.exports = {
 		{
 			label: 'with items after depending on label',
 			url:
-				'http://localhost:54493/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -86,7 +90,8 @@ module.exports = {
 		},
 		{
 			label: 'with different variants',
-			url: 'http://localhost:54493/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -94,7 +99,8 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url: 'http://localhost:54493/iframe.html?id=form-dropdown--sizes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -102,7 +108,8 @@ module.exports = {
 		},
 		{
 			label: 'in web component',
-			url: 'http://localhost:54493/iframe.html?id=form-dropdown--dropdown-in-web-component&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--dropdown-in-web-component&args=&viewMode=story',
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,

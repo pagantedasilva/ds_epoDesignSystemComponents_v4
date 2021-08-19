@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default label',
-			url: 'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-paginator--paginator-label&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with go to',
-			url: 'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-go-to&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-paginator--paginator-go-to&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			selectorExpansion: true,
@@ -60,7 +62,7 @@ module.exports = {
 		{
 			label: 'with go to label and border',
 			url:
-				'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-paginator--paginator-go-to-label-with-border&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '0' }],
 			selectorExpansion: true,
@@ -70,7 +72,7 @@ module.exports = {
 		{
 			label: 'with items label',
 			url:
-				'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-items-label&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-paginator--paginator-items-label&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
 			clickSelectors: ['div[role="button"]', 'li[aria-label="20"]', 'button[aria-label="Next"]'],
 			selectorExpansion: true,
@@ -80,7 +82,7 @@ module.exports = {
 		{
 			label: 'with buttons items and go to with border',
 			url:
-				'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-buttons-items-go-to-with-border&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-paginator--paginator-buttons-items-go-to-with-border&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
 			clickSelector: 'span[class="p-paginator-pages"] button:nth-child(4)',
 			selectorExpansion: true,
@@ -89,7 +91,8 @@ module.exports = {
 		},
 		{
 			label: 'with toolbar',
-			url: 'http://localhost:54493/iframe.html?id=navigation-paginator--paginator-toolbar&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-paginator--paginator-toolbar&args=&viewMode=story',
 			selectors: ['.epo-paginator'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

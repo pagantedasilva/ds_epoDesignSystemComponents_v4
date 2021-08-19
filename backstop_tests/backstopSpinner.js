@@ -43,7 +43,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54493/iframe.html?id=information-spinner--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-spinner--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'with different themes',
-			url: 'http://localhost:54493/iframe.html?id=information-spinner--themes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-spinner--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -59,7 +61,8 @@ module.exports = {
 		},
 		{
 			label: 'with preset size',
-			url: 'http://localhost:54493/iframe.html?id=information-spinner--preset-size&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-spinner--preset-size&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -67,7 +70,8 @@ module.exports = {
 		},
 		{
 			label: 'with custom size',
-			url: 'http://localhost:54493/iframe.html?id=information-spinner--custom-size&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-spinner--custom-size&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

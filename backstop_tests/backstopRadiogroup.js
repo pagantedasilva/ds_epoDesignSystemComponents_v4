@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54493/iframe.html?id=form-radiogroup--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-radiogroup--info&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="3"]',
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'with custom descriptions',
-			url: 'http://localhost:54493/iframe.html?id=form-radiogroup--custom-descriptions&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-radiogroup--custom-descriptions&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="2"]',
 			selectorExpansion: true,
@@ -60,7 +62,8 @@ module.exports = {
 		},
 		{
 			label: 'with vertical alignment',
-			url: 'http://localhost:54493/iframe.html?id=form-radiogroup--vertical&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-radiogroup--vertical&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: 'input[value="3"][name="option"]',
 			selectorExpansion: true,
@@ -69,7 +72,8 @@ module.exports = {
 		},
 		{
 			label: 'with horizontal alignment',
-			url: 'http://localhost:54493/iframe.html?id=form-radiogroup--horizontal&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-radiogroup--horizontal&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#root label:first-child',
 			selectorExpansion: true,

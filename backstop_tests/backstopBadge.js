@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with theme red',
-			url: 'http://localhost:53848/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with theme green',
-			url: 'http://localhost:53848/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:nth-child(2)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with theme grey',
-			url: 'http://localhost:53848/iframe.html?id=information-badge--themes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-badge--themes&args=&viewMode=story',
 			selectors: ['#root span:nth-child(3)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

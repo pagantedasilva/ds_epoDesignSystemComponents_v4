@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54493/iframe.html?id=form-checkbox--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-checkbox--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with horizontal layout',
-			url: 'http://localhost:54493/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'after clicking custom icon',
-			url: 'http://localhost:54493/iframe.html?id=form-checkbox--custom-with-icons&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-checkbox--custom-with-icons&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['input[aria-checked="false"]'],
 			selectorExpansion: true,
@@ -67,7 +70,8 @@ module.exports = {
 		},
 		{
 			label: 'after selecting nested group layout',
-			url: 'http://localhost:54493/iframe.html?id=form-checkbox--nested-group-layout&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-checkbox--nested-group-layout&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root span:first-child'],
 			selectorExpansion: true,

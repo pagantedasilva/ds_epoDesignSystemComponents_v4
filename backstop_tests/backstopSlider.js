@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:49605/iframe.html?id=form-slider--default&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-slider--default&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with disabled mode',
-			url: 'http://localhost:49605/iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-slider--default-disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with range mode',
-			url: 'http://localhost:49605/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-slider--slider-range&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -66,7 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'with circle mode',
-			url: 'http://localhost:49605/iframe.html?id=form-slider--circle&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-slider--circle&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

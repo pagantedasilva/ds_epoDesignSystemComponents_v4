@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with base mode',
-			url: 'http://localhost:54493/iframe.html?id=information-datatree--base&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-datatree--base&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'after applying filters',
-			url: 'http://localhost:54493/iframe.html?id=information-datatree--base&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-datatree--base&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
 			clickSelectors: ['.p-treetable-toggler', '.p-checkbox'],
 			keyPressSelectors: [{ selector: 'th:nth-child(3) input:nth-child(1)', keyPress: 'tag 1' }],

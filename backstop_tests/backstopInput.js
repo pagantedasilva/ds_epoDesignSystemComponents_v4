@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with different variants and icons',
-			url: 'http://localhost:54493/iframe.html?id=form-input--icons&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-input--icons&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'test 123' }],
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'with type number',
-			url: 'http://localhost:54493/iframe.html?id=form-input--number&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-input--number&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '23' }],
 			selectorExpansion: true,
@@ -60,7 +62,8 @@ module.exports = {
 		},
 		{
 			label: 'with type password',
-			url: 'http://localhost:54493/iframe.html?id=form-input--password&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-input--password&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'password' }],
 			selectorExpansion: true,
@@ -69,7 +72,8 @@ module.exports = {
 		},
 		{
 			label: 'with type color',
-			url: 'http://localhost:54493/iframe.html?id=form-input--color&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-input--color&args=&viewMode=story',
 			clickSelector: '#root input',
 			selectorExpansion: true,
 			misMatchThreshold: 0,

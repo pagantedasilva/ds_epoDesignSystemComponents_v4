@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with different variants',
-			url: 'http://localhost:54493/iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-buttongroup--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'after hovering tooltip',
-			url: 'http://localhost:54493/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
 			selectors: ['#root'],
 			hoverSelector: 'i[title="library_books"]',
 			selectorExpansion: true,
@@ -59,7 +61,8 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url: 'http://localhost:54493/iframe.html?id=basics-buttongroup--size&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-buttongroup--size&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -67,7 +70,8 @@ module.exports = {
 		},
 		{
 			label: 'after clicking checkboxes',
-			url: 'http://localhost:54493/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['div[class="epo-gsb-aj epo-gsb-bc"] i[title="edit"]', 'button:nth-child(5)'],
 			selectorExpansion: true,
@@ -76,7 +80,8 @@ module.exports = {
 		},
 		{
 			label: 'after clicking dropdown',
-			url: 'http://localhost:54493/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
 			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,

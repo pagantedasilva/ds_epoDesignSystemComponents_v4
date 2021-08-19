@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default mode',
-			url: 'http://localhost:54493/iframe.html?id=form-datepicker--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with disabled mode',
-			url: 'http://localhost:54493/iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with error mode',
-			url: 'http://localhost:54493/iframe.html?id=form-datepicker--error&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--error&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -66,7 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'with positive mode',
-			url: 'http://localhost:54493/iframe.html?id=form-datepicker--positive&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--positive&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -74,7 +78,8 @@ module.exports = {
 		},
 		{
 			label: 'after clearing date',
-			url: 'http://localhost:54493/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
 			clickSelectors: ['i[title="Clear value"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -82,7 +87,8 @@ module.exports = {
 		},
 		{
 			label: 'after opening min/max dates',
-			url: 'http://localhost:54493/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -90,7 +96,8 @@ module.exports = {
 		},
 		{
 			label: 'after opening exclude dates',
-			url: 'http://localhost:54493/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -98,7 +105,8 @@ module.exports = {
 		},
 		{
 			label: 'after selecting range',
-			url: 'http://localhost:54493/iframe.html?id=form-datepicker--range&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--range&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

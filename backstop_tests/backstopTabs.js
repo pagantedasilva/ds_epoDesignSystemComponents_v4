@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'wtih default form',
-			url: 'http://localhost:53848/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-tabs--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'wtih icons',
-			url: 'http://localhost:53848/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-tabs--icon&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -59,7 +61,8 @@ module.exports = {
 		},
 		{
 			label: 'with header color',
-			url: 'http://localhost:53848/iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-tabs--header-color&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -68,7 +71,8 @@ module.exports = {
 		},
 		{
 			label: 'wtih vertical layout',
-			url: 'http://localhost:53848/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-tabs--vertical&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -77,7 +81,8 @@ module.exports = {
 		},
 		{
 			label: 'wtih reverse layout',
-			url: 'http://localhost:53848/iframe.html?id=navigation-tabs--reverse&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-tabs--reverse&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -86,7 +91,8 @@ module.exports = {
 		},
 		{
 			label: 'wtih fill space',
-			url: 'http://localhost:53848/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-tabs--fill-space&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,
@@ -95,7 +101,8 @@ module.exports = {
 		},
 		{
 			label: 'to fit tabs',
-			url: 'http://localhost:53848/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-tabs--fit-tabs&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelector: '#tabs-1-tab-2',
 			selectorExpansion: true,

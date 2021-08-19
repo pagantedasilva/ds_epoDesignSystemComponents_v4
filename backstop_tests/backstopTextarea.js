@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'writing without error',
-			url: 'http://localhost:53848/iframe.html?id=form-textarea--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-textarea--info&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#textarea', keyPress: 'test input' }],
 			selectorExpansion: true,
@@ -51,7 +52,8 @@ module.exports = {
 		},
 		{
 			label: 'writing with error',
-			url: 'http://localhost:53848/iframe.html?id=form-textarea--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-textarea--info&args=&viewMode=story',
 			selectors: ['#root'],
 			keyPressSelectors: [{ selector: '#textarea', keyPress: 'test input in textarea field' }],
 			selectorExpansion: true,
@@ -60,7 +62,8 @@ module.exports = {
 		},
 		{
 			label: 'with disabled mode',
-			url: 'http://localhost:53848/iframe.html?id=form-textarea--disabled&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-textarea--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -68,7 +71,8 @@ module.exports = {
 		},
 		{
 			label: 'with error mode',
-			url: 'http://localhost:53848/iframe.html?id=form-textarea--error&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-textarea--error&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -76,7 +80,8 @@ module.exports = {
 		},
 		{
 			label: 'with positive mode',
-			url: 'http://localhost:53848/iframe.html?id=form-textarea--positive&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-textarea--positive&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -84,7 +89,8 @@ module.exports = {
 		},
 		{
 			label: 'with readonly mode',
-			url: 'http://localhost:53848/iframe.html?id=form-textarea--readonly&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-textarea--readonly&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

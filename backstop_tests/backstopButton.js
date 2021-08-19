@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with hierarchy',
-			url: 'http://localhost:53848/iframe.html?id=basics-button--hierarchy&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-button--hierarchy&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with different themes',
-			url: 'http://localhost:53848/iframe.html?id=basics-button--themes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-button--themes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with different sizes',
-			url: 'http://localhost:53848/iframe.html?id=basics-button--sizes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-button--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -66,7 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'with different shapes',
-			url: 'http://localhost:53848/iframe.html?id=basics-button--shapes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-button--shapes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -74,7 +78,8 @@ module.exports = {
 		},
 		{
 			label: 'with different icons',
-			url: 'http://localhost:53848/iframe.html?id=basics-button--icons&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-button--icons&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -82,7 +87,8 @@ module.exports = {
 		},
 		{
 			label: 'with phantom mode',
-			url: 'http://localhost:53848/iframe.html?id=basics-button--phantom&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-button--phantom&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -90,7 +96,8 @@ module.exports = {
 		},
 		{
 			label: 'with loading mode',
-			url: 'http://localhost:53848/iframe.html?id=basics-button--loading&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-button--loading&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -100,7 +107,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/button_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/button_test/bitmaps_test',
-		engine_scripts: 'backstop_data/button_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/button_test/html_report',
 		ci_report: 'backstop_data/button_test/ci_report',
 	},

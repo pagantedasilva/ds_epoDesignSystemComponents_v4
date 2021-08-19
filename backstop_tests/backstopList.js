@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with base mode',
-			url: 'http://localhost:54493/iframe.html?id=information-list--list-base&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-list--list-base&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with icons',
-			url: 'http://localhost:54493/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-list--list-with-icons&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with checkboxes',
-			url: 'http://localhost:54493/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-list--list-with-checkboxes&args=&viewMode=story',
 			selectors: ['ul[role="listbox"]'],
 			clickSelector: 'li[id="bui-2"] span[role="checkbox"]',
 			selectorExpansion: true,
@@ -67,7 +70,8 @@ module.exports = {
 		},
 		{
 			label: 'with nested mode',
-			url: 'http://localhost:54493/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-list--nested-lists&args=&viewMode=story',
 			clickSelectors: ['li[id="bui-3"] i[title="chevron_right"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

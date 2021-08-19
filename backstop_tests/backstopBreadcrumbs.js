@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with default form',
-			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-breadcrumbs--info&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with icons',
-			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-breadcrumbs--icon&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with colapsed mode',
-			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -66,7 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'after removing colapsed mode',
-			url: 'http://localhost:54493/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-breadcrumbs--collapse&args=&viewMode=story',
 			selectors: ['#root ol'],
 			clickSelector: '#root button',
 			selectorExpansion: true,

@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with utility component',
-			url: 'http://localhost:54493/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -51,7 +52,7 @@ module.exports = {
 		{
 			label: 'with logo, drawer and brand name',
 			url:
-				'http://localhost:54493/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-header--logo-drawer-brand-name-header&args=&viewMode=story',
 			selectors: ['#root header'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -60,7 +61,7 @@ module.exports = {
 		{
 			label: 'with brand name and drawer menu',
 			url:
-				'http://localhost:54493/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-header--brand-name-and-drawer-menu-in-header&viewMode=story',
 			selectors: ['#root header'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -69,7 +70,7 @@ module.exports = {
 		{
 			label: 'with only drawer menu',
 			url:
-				'http://localhost:54493/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=navigation-header--only-drawer-menu-in-header&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['button[aria-label="Global menu"]', 'button[aria-label="collapse"]'],
 			selectorExpansion: true,

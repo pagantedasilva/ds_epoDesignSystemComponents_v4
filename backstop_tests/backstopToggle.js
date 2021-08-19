@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with off state and default label',
-			url: 'http://localhost:53848/iframe.html?id=form-toggle--default&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-toggle--default&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with error mode',
-			url: 'http://localhost:53848/iframe.html?id=form-toggle--error&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-toggle--error&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -58,7 +60,8 @@ module.exports = {
 		},
 		{
 			label: 'with label/button disabled',
-			url: 'http://localhost:53848/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-toggle--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -66,7 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'with on state and inner label',
-			url: 'http://localhost:53848/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-toggle--inner-labels&args=&viewMode=story',
 			selectors: ['#root label:first-child'],
 			clickSelector: '#toggle-trigger',
 			selectorExpansion: true,

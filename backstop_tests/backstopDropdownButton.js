@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with primary theme',
-			url: 'http://localhost:54493/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
 			clickSelector: 'i:nth-child(2)',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -51,7 +52,7 @@ module.exports = {
 		{
 			label: 'with secondary theme and icons',
 			url:
-				'http://localhost:54493/iframe.html?id=basics-dropdownbutton--secondary-theme-with-icons&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-dropdownbutton--secondary-theme-with-icons&args=&viewMode=story',
 			clickSelector: 'i:nth-child(2)',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -60,7 +61,7 @@ module.exports = {
 		{
 			label: 'with tertiary theme and checkboxes',
 			url:
-				'http://localhost:54493/iframe.html?id=basics-dropdownbutton--tertiary-theme-with-checkboxes&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-dropdownbutton--tertiary-theme-with-checkboxes&args=&viewMode=story',
 			clickSelectors: ['i:nth-child(2)', '#bui-3'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -68,7 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'with toggle variant',
-			url: 'http://localhost:54493/iframe.html?id=basics-dropdownbutton--toggle-variant&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-dropdownbutton--toggle-variant&args=&viewMode=story',
 			clickSelector: 'i:nth-child(2)',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -76,7 +78,8 @@ module.exports = {
 		},
 		{
 			label: 'with disabled variant',
-			url: 'http://localhost:54493/iframe.html?id=basics-dropdownbutton--disabled-variant&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-dropdownbutton--disabled-variant&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -84,7 +87,8 @@ module.exports = {
 		},
 		{
 			label: 'with nested lists',
-			url: 'http://localhost:54493/iframe.html?id=basics-dropdownbutton--nested-lists&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-dropdownbutton--nested-lists&args=&viewMode=story',
 			clickSelectors: ['i:nth-child(2)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

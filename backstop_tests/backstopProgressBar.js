@@ -42,7 +42,8 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'with basic mode and no loading',
-			url: 'http://localhost:62581/iframe.html?id=information-progressbar--info&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-progressbar--info&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -50,7 +51,8 @@ module.exports = {
 		},
 		{
 			label: 'with label and 20% loading',
-			url: 'http://localhost:62581/iframe.html?id=information-progressbar--with-label&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-progressbar--with-label&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -59,7 +61,7 @@ module.exports = {
 		{
 			label: 'with custom layout label',
 			url:
-				'http://localhost:62581/iframe.html?id=information-progressbar--custom-layout-label&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-progressbar--custom-layout-label&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -67,7 +69,8 @@ module.exports = {
 		},
 		{
 			label: 'with indicator',
-			url: 'http://localhost:62581/iframe.html?id=information-progressbar--with-indicator&args=&viewMode=story',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-progressbar--with-indicator&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
