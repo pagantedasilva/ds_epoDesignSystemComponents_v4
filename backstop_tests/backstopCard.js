@@ -82,7 +82,7 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with custom background',
+			label: 'with custom background',
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--custom-background&args=&viewMode=story',
 			selectors: ['#root'],

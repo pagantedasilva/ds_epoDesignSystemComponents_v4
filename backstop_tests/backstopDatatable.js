@@ -45,7 +45,6 @@ module.exports = {
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-datatable--base&args=&viewMode=story',
 			selectors: ['.epo-data-table'],
-
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
