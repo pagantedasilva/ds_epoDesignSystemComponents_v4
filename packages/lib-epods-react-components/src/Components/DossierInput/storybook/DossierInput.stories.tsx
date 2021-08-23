@@ -16,6 +16,8 @@ export default {
 		firstUser: { table: { category: 'Options' } },
 		hideDossierIcon: { table: { category: 'Options' } },
 		searchValue: { table: { category: 'Options' } },
+		externalLink: { table: { category: 'Options' } },
+		externalLinkLabel: { table: { category: 'Options' } },
 		size: { table: { category: 'Options' } },
 		searchResult: { table: { category: 'Options' } },
 		recentOpenedDossiers: { table: { category: 'Options' } },
@@ -50,15 +52,11 @@ const searchResults: DossierOption[] = [
 	{ label: 'EX1231321', id: 10 },
 ];
 
-const recentOpenedDossiers: DossierOption[] = [{ label: 'EX1231321', id: 'r1' }];
-
 export const Info = (args: IPropTypes) => {
 	return (
 		<>
 			<DossierInput
 				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
 				onSelectDossier={value => console.log('Dossier selected: ', value)}
 				data-testid="epo-dossier-input"
 				{...args}
@@ -72,22 +70,16 @@ export const Sizes = (args: IPropTypes) => {
 		<>
 			<DossierInput
 				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
 				onSelectDossier={value => console.log('Dossier selected: ', value)}
 				size="small"
 			/>
 			<DossierInput
 				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
 				onSelectDossier={value => console.log('Dossier selected: ', value)}
 				size="medium"
 			/>
 			<DossierInput
 				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
 				onSelectDossier={value => console.log('Dossier selected: ', value)}
 				size="large"
 			/>
@@ -98,13 +90,7 @@ export const Sizes = (args: IPropTypes) => {
 export const Disabled = (args: IPropTypes) => {
 	return (
 		<>
-			<DossierInput
-				searchResult={searchResults}
-				disabled
-				searchValue="EX1231321"
-				onSearchTrigger={value => console.log('searching...', value)}
-				{...args}
-			/>
+			<DossierInput searchResult={searchResults} disabled searchValue="EX1231321" {...args} />
 		</>
 	);
 };
@@ -112,13 +98,7 @@ export const Disabled = (args: IPropTypes) => {
 export const Positive = (args: IPropTypes) => {
 	return (
 		<>
-			<DossierInput
-				searchResult={searchResults}
-				positive
-				searchValue="EX1231321"
-				onSearchTrigger={value => console.log('searching...', value)}
-				{...args}
-			/>
+			<DossierInput searchResult={searchResults} positive searchValue="EX1231321" {...args} />
 		</>
 	);
 };
@@ -130,7 +110,7 @@ export const Error = (args: IPropTypes) => {
 				searchResult={searchResults}
 				error
 				searchValue="EX1231321"
-				onSearchTrigger={value => console.log('searching...', value)}
+				onSelectDossier={value => console.log('Dossier selected: ', value)}
 			/>
 		</>
 	);
@@ -143,7 +123,7 @@ export const ReadOnly = (args: IPropTypes) => {
 				searchResult={searchResults}
 				readOnly
 				searchValue="EX1231321"
-				onSearchTrigger={value => console.log('searching...', value)}
+				onSelectDossier={value => console.log('Dossier selected: ', value)}
 			/>
 		</>
 	);
@@ -155,7 +135,7 @@ export const WithoutExternalIcon = (args: IPropTypes) => {
 			<DossierInput
 				searchResult={searchResults}
 				searchValue="EX1231321"
-				onSearchTrigger={value => console.log('searching...', value)}
+				onSelectDossier={value => console.log('Dossier selected: ', value)}
 				hideDossierIcon
 			/>
 		</>
@@ -168,7 +148,7 @@ export const NoResults = (args: IPropTypes) => {
 			<DossierInput
 				searchResult={[]}
 				searchValue="EX1231321"
-				onSearchTrigger={value => console.log('searching...', value)}
+				onSelectDossier={value => console.log('Dossier selected: ', value)}
 			/>
 		</>
 	);
@@ -177,7 +157,11 @@ export const NoResults = (args: IPropTypes) => {
 export const FirstUser = (args: IPropTypes) => {
 	return (
 		<>
-			<DossierInput searchResult={[]} firstUser onSearchTrigger={value => console.log('searching...', value)} />
+			<DossierInput
+				searchResult={[]}
+				firstUser
+				onSelectDossier={value => console.log('Dossier selected: ', value)}
+			/>
 		</>
 	);
 };

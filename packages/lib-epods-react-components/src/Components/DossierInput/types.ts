@@ -55,16 +55,20 @@ export interface ISharedOwnProps {
 	searchResult: DossierOption[];
 	/**
 	 * The list of recently opened dossiers
+	 *
+	 * If this is unspecified, it will be handled internally
 	 */
 	recentOpenedDossiers?: DossierOption[];
 	/**
-	 * The search callback
+	 * The search callback.
+	 *
+	 * If this is empty, the 'searchResult' list will be filtered by the input value
 	 */
-	onSearchTrigger: (...args: any[]) => any;
+	onSearchTrigger?: (...args: any[]) => any;
 	/**
 	 * The select dossier callback
 	 */
-	onSelectDossier?: (...args: any[]) => any;
+	onSelectDossier: (...args: any[]) => any;
 }
 
 // External libraries props shared between smart and dummy

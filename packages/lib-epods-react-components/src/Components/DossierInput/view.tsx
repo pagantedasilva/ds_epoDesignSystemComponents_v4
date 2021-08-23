@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
-import { IDummyProps } from './types';
+import { DossierOption, IDummyProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-// import { Input } from '../Input';
 import { MIcon } from '../Icon';
 import { Input } from 'baseui/input';
 import { overrides as inputOverrides } from '../Input/overrides';
@@ -23,6 +22,10 @@ import { Link } from '../Link';
 import debounce from 'lodash/debounce';
 import { useStyletron } from 'baseui';
 import { FormControl } from '../Form-control';
+import * as meta from '../../meta-data.json';
+
+const NUMBER_OF_RECENT_DOSSIERS_DISPLAYED = 3;
+const DOSSIER_ITEMS_LOCAL_STORAGE_KEY = 'dossierInputRecentItems';
 
 const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hideDossierIcon }: any) => {
 	const [css] = useStyletron();
@@ -56,7 +59,7 @@ const NoResultsModalContent = ({ inputValue, externalLinkLabel = 'Go to Ansera',
 			<div className={css(noResultsMessage())}>Oh! No search results found in your files</div>
 			<div className={css(blueContainer())}>
 				<div className={css(boldSubtitle())}>
-					<MIcon size="4.8rem" icon="search" color={'var(--epods--color-blue-a-700)'} />
+					<MIcon size="4.8rem" icon="search" color={'var(--epods--color-text-primary-action)'} />
 
 					<div
 						style={{ overflow: 'hidden', textOverflow: 'ellipsis', marginLeft: '1rem' }}
@@ -69,15 +72,15 @@ const NoResultsModalContent = ({ inputValue, externalLinkLabel = 'Go to Ansera',
 						data-attr="test-attr"
 						tabIndex={0}
 						aria-label="Link to nowhere"
-						style={{ display: 'flex', alignItems: 'center' }}
+						style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid transparent' }}
 						href={externalLink}
 					>
 						{externalLinkLabel}
 						<MIcon
 							size="1.8rem"
 							icon="open_in_new"
+							style={{ marginLeft: '0.3rem', color: 'var(--epods--color-text-primary-action)' }}
 							className="ml-xs"
-							color={'var(--epods--color-blue-a-700)'}
 						/>
 					</Link>
 				</div>
@@ -110,7 +113,7 @@ const FirstUserModalContent = ({ externalLink }: any) => {
 					data-attr="test-attr"
 					tabIndex={0}
 					aria-label="Link to nowhere"
-					style={{ alignSelf: 'baseline' }}
+					style={{ alignSelf: 'baseline', marginTop: '0.6rem' }}
 					href={externalLink}
 				>
 					Learn more
@@ -155,7 +158,13 @@ const DossierModal = ({
 						></ModalSection>
 					</div>
 					<div className={css(modalFooter())}>
-						<Link className="m-s" data-attr="test-attr" tabIndex={0} aria-label="Link to nowhere">
+						<Link
+							className="m-s"
+							data-attr="test-attr"
+							tabIndex={0}
+							aria-label="Link to nowhere"
+							style={{ display: 'flex', alignItems: 'center', height: '2rem' }}
+						>
 							See all results
 						</Link>
 					</div>
@@ -178,7 +187,7 @@ const DossierModal = ({
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		searchResult = [],
-		recentOpenedDossiers = [],
+		recentOpenedDossiers,
 		disabled,
 		onSearchTrigger,
 		onSelectDossier,
@@ -194,24 +203,57 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	} = props;
 	const [css] = useStyletron();
 	const { dataProps } = getHTMLAttributes(props);
+	const localStorageDossiersString = localStorage.getItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY);
+	const localStorageDossiers =
+		localStorageDossiersString && (JSON.parse(localStorageDossiersString) as DossierOption[]);
 
 	const [inputValue, setInputValue] = useState<any>(searchValue);
 	const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
+	const [recentDossiers, setRecentDossiers] = useState<DossierOption[]>(localStorageDossiers || []);
 
 	const debouncedSearch = React.useCallback(
-		debounce(value => onSearchTrigger(value), 500),
+		debounce(value => onSearchTrigger && onSearchTrigger(value), 500),
 		[],
 	);
 
 	const handleSearchChange = (searchText: string) => {
 		setInputValue(searchText);
-		debouncedSearch(searchText);
+		onSearchTrigger && debouncedSearch(searchText);
 
 		if (!isModalOpen && searchText) setIsModalOpen(true);
 	};
 
+	const filteredSearchResult = onSearchTrigger
+		? searchResult
+		: searchResult.filter(x => x.label?.toLowerCase().includes(inputValue.toLowerCase()));
+
+	const handleSelectDossier = (selectedDossier: DossierOption) => {
+		onSelectDossier(selectedDossier);
+
+		const shouldHandleRecentDossiersInternally = !!!recentOpenedDossiers;
+
+		if (recentDossiers?.find(dossier => dossier.id === selectedDossier.id)) return;
+
+		if (shouldHandleRecentDossiersInternally) {
+			const newDossiers =
+				recentDossiers.length === 3
+					? [...recentDossiers.slice(1, NUMBER_OF_RECENT_DOSSIERS_DISPLAYED), selectedDossier]
+					: [...recentDossiers, selectedDossier];
+
+			setRecentDossiers(newDossiers);
+
+			localStorage.setItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY, JSON.stringify(newDossiers));
+		}
+	};
+
 	return (
-		<div data-epo={`epo-dossier-input`} className={css(dossierContainer({ size }))} ref={ref} {...dataProps}>
+		<div
+			data-epo={`epo-dossier-input-${meta.version}`}
+			part={`epo-datepicker-${meta.version}`}
+			className={css(dossierContainer({ size }))}
+			ref={ref}
+			{...dataProps}
+		>
 			<FormControl
 				positive={positive}
 				overrides={{
@@ -229,7 +271,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						<MIcon
 							size="1.8rem"
 							icon="epo_dossier_outline"
-							color={props.disabled ? 'var(--epods--color-blue-200)' : 'var(--epods--color-blue-a-700)'}
+							color={
+								props.disabled
+									? 'var(--epods--color-blue-200)'
+									: 'var(--epods--color-text-primary-action)'
+							}
 						/>
 					}
 					endEnhancer={
@@ -274,9 +320,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{isModalOpen && (
 				<DossierModal
 					inputValue={inputValue}
-					searchResult={searchResult}
-					recentOpenedDossiers={recentOpenedDossiers}
-					onSelectDossier={onSelectDossier}
+					searchResult={filteredSearchResult}
+					recentOpenedDossiers={recentDossiers}
+					onSelectDossier={handleSelectDossier}
 					firstUser={firstUser}
 					hideDossierIcon={hideDossierIcon}
 					size={size}

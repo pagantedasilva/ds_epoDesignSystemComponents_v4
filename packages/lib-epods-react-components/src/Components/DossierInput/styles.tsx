@@ -22,6 +22,7 @@ export const modalContainer = ({ size = 'medium' }) => {
 	return {
 		width: widthSizes[size],
 		maxHeight: heightSizes[size],
+		background: 'var(--epods--color-bg-input)',
 		marginLeft: '0.2rem',
 		border: '0.1rem solid var(--epods--color-border)',
 		boxShadow: 'var(--epods--box-shadow-forth-elevation)',
@@ -30,7 +31,7 @@ export const modalContainer = ({ size = 'medium' }) => {
 
 export const modalBody = ({ size = 'medium' }) => {
 	return {
-		maxHeight: `calc(${heightSizes[size]} - 4.7rem)`,
+		maxHeight: `calc(${heightSizes[size]} - 4.9rem)`,
 		overflow: 'scroll',
 		padding: '0.6rem 0.8rem 0 0.8rem',
 	} as StyleObject;
@@ -39,10 +40,11 @@ export const modalBody = ({ size = 'medium' }) => {
 export const modalFooter = () => {
 	return {
 		borderTop: '0.1rem solid var(--epods--color-border)',
-		margin: '0rem 0.8rem 0.6rem 0.8rem',
+		margin: '0.3rem 0.8rem 0.3rem 0.8rem',
 		display: 'flex',
 		justifyContent: 'center',
-		height: '3.5rem',
+		alignItems: 'center',
+		height: '3.8rem',
 	} as StyleObject;
 };
 
@@ -87,7 +89,7 @@ export const noResultsModal = () => {
 
 export const blueContainer = () => {
 	return {
-		background: 'var(--epods--color-blue-50)',
+		background: 'var(--epods--color-bg-active)',
 		padding: '1.5rem',
 		marginTop: '1.5rem',
 		display: 'flex',

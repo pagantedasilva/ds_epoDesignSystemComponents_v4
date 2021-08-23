@@ -1,5 +1,6 @@
 /* Dossier input */
-[data-epo='epo-dossier-input'] {
+[data-epo='epo-dossier-input-#{$version}'],
+:root ::part(epo-dossier-input-#{$version}) {
 	--epods--small-height: '28.2rem';
 	--epods--medium-height: '28.8rem';
 	--epods--large-height: '32.4rem';

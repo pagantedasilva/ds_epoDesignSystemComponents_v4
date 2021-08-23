@@ -17,6 +17,8 @@ export default {
 		firstUser: { table: { category: 'Options' } },
 		hideDossierIcon: { table: { category: 'Options' } },
 		searchValue: { table: { category: 'Options' } },
+		externalLink: { table: { category: 'Options' } },
+		externalLinkLabel: { table: { category: 'Options' } },
 		size: { table: { category: 'Options' } },
 		searchResult: { table: { category: 'Options' } },
 		recentOpenedDossiers: { table: { category: 'Options' } },
