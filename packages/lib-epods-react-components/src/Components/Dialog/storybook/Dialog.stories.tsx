@@ -83,7 +83,7 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 					<Link as="button" onClick={() => showDetail(!detail)} className="mr-s">
 						{detail ? 'Hide' : 'More'} info...
 					</Link>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="ml-auto mr-s">
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s ml-auto">
 						Cancel
 					</Button>
 					<Button onClick={() => setIsOpen(false)}>Accept</Button>
@@ -120,13 +120,10 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 					Maecenas aliquet mauris ut tempus.
 				</p>
 				<DialogFooter>
-					<div></div>
-					<div>
 						<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
 							Cancel
 						</Button>
-						<Button onClick={() => setIsOpen(false)}>Accept</Button>
-					</div>
+					<Button onClick={() => setIsOpen(false)}>Accept</Button>
 				</DialogFooter>
 			</Dialog>
 		</>
@@ -142,7 +139,7 @@ export const RefOverrides = () => {
 	const myOnChange = ({ date }: any) => {
 		setDValue(Array.isArray(date) ? date : [date]);
 	};
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;

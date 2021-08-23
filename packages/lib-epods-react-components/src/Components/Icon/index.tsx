@@ -29,7 +29,6 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 /* export const MIcon = React.forwardRef((props: any, ref: any) => {
 	const { size, color, icon, className, ...rest } = props;
 	return (
-		<i className="maretial-icons">search</i>
 		<i
 			ref={ref}
 			className={props.className + ' material-icons'}
@@ -57,8 +56,10 @@ export const MIcon = React.forwardRef((props: any, ref: any) => {
 				...{
 					fontSize: size,
 					color: color,
-					width: size,
-					height: size,
+					maxWidth: size,
+					minWidth: size,
+					maxHeight: size,
+					minHeight: size,
 				},
 				...props.style,
 			}}

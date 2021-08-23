@@ -152,7 +152,7 @@ export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button {...args} className="mr-s" iconBefore="fullscreen" theme="toggle" isSelected>
 				Full screen
 			</Button>
-			<Button {...args} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary" />
+			<Button {...args} className="mr-s" iconBefore="cancel" aria-label="action_name" theme="secondary" />
 			<Button {...args} className="mr-s" iconBefore="send" aria-label="action_name" />
 		</>
 	);
@@ -161,13 +161,13 @@ export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} theme="tertiary-phantom">
+			<Button {...args} theme="tertiary-phantom" className="mr-l">
 				Print
 			</Button>
-			<Button {...args} theme="tertiary-phantom" iconAfter="edit">
+			<Button {...args} theme="tertiary-phantom" iconAfter="edit" className="mr-l">
 				Button
 			</Button>
-			<Button {...args} className="mr-s" iconBefore="print" theme="tertiary-phantom" />
+			<Button {...args} iconBefore="print" theme="tertiary-phantom" />
 		</>
 	);
 };

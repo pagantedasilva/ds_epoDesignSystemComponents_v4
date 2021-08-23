@@ -89,7 +89,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -125,7 +125,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
 		<div className="p-m">
-			<Toggle {...args} checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
+			<Toggle {...args} checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}  innerLabels={['On', 'Off']}>
 				Toggle label
 			</Toggle>
 		</div>

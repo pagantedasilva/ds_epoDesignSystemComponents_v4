@@ -36,7 +36,7 @@ interface ITooltip extends StatefulTooltipProps {
 	 * Controls how to position the popover relative to the target.
 	 * overwrite by props.position
 	 */
-	// placement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	placement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	/**
 	 * If true, an arrow will be shown pointing from the popover to the trigger element.
 	 */

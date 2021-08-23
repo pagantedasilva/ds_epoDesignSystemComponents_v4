@@ -1,7 +1,7 @@
 import { borderColor, borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const snackbarBaseStyles = {
-	display: 'inline-block',
+	display: 'inline-flex',
 	maxWidth: '100%',
 };
 
@@ -43,9 +43,10 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 
 export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	return {
-		width: 'fit-content',
+		//width: 'fit-content',
 		maxWidth: '100%',
 		height: 'auto',
+		flex: '1',
 		...borderRadius('var(--epods--space-inset-xs)'),
 		//TODO: Change rgba color for color palette variables
 		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
@@ -77,6 +78,8 @@ export const snackbarIconStyle = {
 	flexShrink: 0,
 	paddingRight: 'var(--epods--feedback-icon-padding-right)',
 	color: 'var(--epods--color-signal-text)',
+	display: 'flex',
+	alighItems: 'center'
 };
 
 export const staticBodyContentStyle = {
@@ -85,6 +88,7 @@ export const staticBodyContentStyle = {
 };
 
 export const fluidBodyContentStyle = {
+	flex: 1,
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
 	color: 'var(--epods--color-signal-text)',
@@ -120,4 +124,6 @@ export const feedbackCloseStyle = {
 	marginLeft: 'var(--epods--feedback-icons-margin)',
 	cursor: 'pointer',
 	color: 'var(--epods--color-signal-text)',
+	display: 'flex',
+	alighItems: 'center'
 };

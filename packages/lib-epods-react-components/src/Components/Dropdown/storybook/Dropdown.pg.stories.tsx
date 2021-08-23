@@ -16,25 +16,25 @@ export default {
 		readOnly: { table: { category: 'Theming and layout' } },
 		placeholder: { table: { disable: true } },
 		textMultiSummary: { table: { disable: true } },
-		size: { table: { category: 'Theming and layout' } },
+		size: { table: { disable: true } },
 		clearable: { table: { category: 'Theming and layout' } },
 		isLoading: { table: { category: 'Theming and layout' } },
 		maxDropdownHeight: { table: { category: 'Theming and layout' } },
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },
+		type: { table: { category: 'Theming and layout' } },
 		icon: { table: { category: 'Theming and layout' } },
 		autoFocus: { table: { disable: true } },
 		backspaceRemoves: { table: { disable: true } },
-		closeOnSelect: { table: { category: 'Interaction' } },
-		creatable: { table: { category: 'Interaction' } },
+		closeOnSelect: { table: { disable: true } },
+		creatable: { table: { disable: true } },
 		deleteRemoves: { table: { disable: true } },
 		openOnClick: { table: { disable: true } },
 		escapeClearsValue: { table: { disable: true } },
 		startOpen: { table: { disable: true } },
-		multi: { table: { category: 'Interaction' } },
+		multi: { table: { disable: true } },
 		noResultsMsg: { table: { disable: true } },
-		searchable: { table: { category: 'Interaction' } },
-		type: { table: { category: 'Interaction' } },
+		searchable: { table: { disable: true } },
 		badge: { table: { disable: true } },
 		getOptionLabel: { table: { disable: true } },
 		getValueLabel: { table: { disable: true } },
@@ -131,7 +131,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

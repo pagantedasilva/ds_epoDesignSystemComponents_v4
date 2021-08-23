@@ -17,7 +17,6 @@ export const overrides = (props: any) => {
 			props: {
 				'data-epo': `epo-feedback-${meta.version}`,
 				part: `epo-feedback-${meta.version}`,
-				className: props.className,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
 				...getBaseCustomProps(props),

@@ -56,14 +56,14 @@ export default [
 				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
 			}),
 			json(),
-			copy({
-				targets: [
-					{
-						src: 'css-releases/',
-						dest: distFolder,
-					},
-				],
-			}),
+			// copy({
+			// 	targets: [
+			// 		{
+			// 			src: 'css-releases/',
+			// 			dest: distFolder,
+			// 		},
+			// 	],
+			// }),
 		],
 	},
 	{

@@ -26,6 +26,15 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest
 	);
 };
 
+const HeaderSubContainerMain = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		height: '100%',
+		alignItems: 'center',
+		flex: 1
+	};
+});
+
 const HeaderSubContainer = styled('div', ({ $theme }: any) => {
 	return {
 		display: 'flex',
@@ -51,7 +60,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 				border: '0',
 				background: 'transparent',
 				marginLeft: 'var(--epods--header-menu-margin-left)',
-				marginRight: 'var(--epods--header-menu-margin-right)',
+				marginRight: '0',
 				padding: '0',
 			})}
 		>
@@ -61,15 +70,15 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 };
 
 export const View = (props: IDummyProps) => {
-	const { logo, appName, hasDrawerMenu, onClickDrawerMenu, leftSide, rightSide, backgroundColor, ...rest } = props;
+	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor, ...rest } = props;
 	return (
 		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
-			<HeaderSubContainer>
-				{logo && <HeaderLogo src={logo} />}
-				{hasDrawerMenu && <HeaderGlobalMenu onClickDrawer={onClickDrawerMenu} />}
+			<HeaderSubContainerMain>
+				{logo && <HeaderLogo alt="global-logo" src={logo} />}
+				{globalMenu && <HeaderGlobalMenu onClickDrawer={onClickGlobalMenu} />}
 				{appName && <HeaderTitle>{appName}</HeaderTitle>}
 				{leftSide}
-			</HeaderSubContainer>
+			</HeaderSubContainerMain>
 			<HeaderSubContainer>{rightSide}</HeaderSubContainer>
 		</HeaderContainer>
 	);

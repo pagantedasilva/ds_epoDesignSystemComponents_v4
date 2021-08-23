@@ -85,10 +85,6 @@ export interface IPropTypes extends StatefulPopoverProps {
 	 */
 	initialState?: State;
 	/**
-	 * white popocer
-	 */
-	BgColor?: boolean;
-	/**
 	 * Calls an onBlur event
 	 */
 	onBlur?: (event: Event) => any;

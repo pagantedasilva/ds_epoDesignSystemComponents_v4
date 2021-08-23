@@ -31,7 +31,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 							content="Close"
 							// @ts-ignore
 							mountNode={mountNode.current}
-							position="bottomRight"
+							placement="bottomRight"
 						>
 							<span
 								role="button"
