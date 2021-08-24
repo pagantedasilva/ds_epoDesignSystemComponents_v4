@@ -72,7 +72,7 @@ const NoResultsModalContent = ({ inputValue, externalLinkLabel = 'Go to Ansera',
 						data-attr="test-attr"
 						tabIndex={0}
 						aria-label="Link to nowhere"
-						style={{ display: 'flex', alignItems: 'center', borderBottom: '1px solid transparent' }}
+						style={{ display: 'flex', alignItems: 'center', borderBottom: 'none' }}
 						href={externalLink}
 					>
 						{externalLinkLabel}
@@ -113,7 +113,7 @@ const FirstUserModalContent = ({ externalLink }: any) => {
 					data-attr="test-attr"
 					tabIndex={0}
 					aria-label="Link to nowhere"
-					style={{ alignSelf: 'baseline', marginTop: '0.6rem' }}
+					style={{ alignSelf: 'baseline', marginTop: '0.6rem', borderBottom: 'none' }}
 					href={externalLink}
 				>
 					Learn more
@@ -163,7 +163,7 @@ const DossierModal = ({
 							data-attr="test-attr"
 							tabIndex={0}
 							aria-label="Link to nowhere"
-							style={{ display: 'flex', alignItems: 'center', height: '2rem' }}
+							style={{ display: 'flex', alignItems: 'center', height: '2rem', border: 'none' }}
 						>
 							See all results
 						</Link>
