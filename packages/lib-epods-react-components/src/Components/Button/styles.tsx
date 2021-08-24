@@ -139,7 +139,7 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 		color: 'var(--epods--color-white)',
 		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
-			color: 'var(--epods--color-white)',
+			// color: 'var(--epods--color-white)',
 			backgroundColor: props.disabled
 				? 'var(--epods--color-blue-100)'
 				: props.isSelected || isSelected
@@ -152,8 +152,12 @@ const buttonThemePrimary = (props: any, isSelected: boolean) => {
 			backgroundColor: 'var(--epods--color-blue-900)',
 			color: 'var(--epods--color-white)',
 		},
-		':disabled': {
-			backgroundColor: 'var(--epods--color-blue-100)',
+		':disabled, [aria-disabled="true"]': {
+			// Note: we need to use !important here, otherwise when the button
+			// has aria-disabled, it will be overriden by button:hover styles
+			// as it has more specificity
+			// :hover:not([aria-disabled="true"]) doesn't seem to work either
+			backgroundColor: 'var(--epods--color-blue-100) !important',
 			color: 'var(--epods--color-white)',
 			cursor: 'default',
 		},
