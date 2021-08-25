@@ -468,4 +468,7 @@ export const Theme: any = {
 	skeleton: {
 		...components.Skeleton,
 	},
+	applicationNumber: {
+		...components.ApplicationNumber,
+	}
 };
