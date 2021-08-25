@@ -69,6 +69,18 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 		</>
 	);
 };
+Icon.parameters = {
+	a11y: {
+		config: {
+			rules: [
+				{
+					id: 'color-contrast',
+					selector: 'ol li:first-child a',
+				},
+			],
+		},
+	},
+};
 
 const values: IItems[] = [
 	{ home: true, href: 'javascript:void(0)' },
