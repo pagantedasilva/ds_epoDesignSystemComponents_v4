@@ -1,3 +1,17 @@
+const presetSizes: { [key: string]: string } = {
+	small: 'var(--epods--icon-small)',
+	medium: 'var(--epods--icon-medium)',
+	large: 'var(--epods--icon-large)',
+	'x-large': 'var(--epods--icon-x-large)',
+};
+
+const presetColors: { [key: string]: string } = {
+	validated: 'var(--epods--icon-validated)',
+	error: 'var(--epods--icon-error)',
+	warning: 'var(--epods--icon-warning)',
+	information: 'var(--epods--icon-information)',
+};
+
 export const iconBaseStyle = {
 	display: 'flex',
 	alignItem: 'center',
@@ -145,5 +159,14 @@ export const svgStyles = (props: any) => {
 		iconStyles: { ...iconStyles, ...props.style },
 		iconSize,
 		iconColor,
+	};
+};
+
+export const iconStyle = ({ presetSize, presetColor, size, color }: any) => {
+	return {
+		fontSize: size || presetSizes[presetSize],
+		height: size || presetSizes[presetSize],
+		width: size || presetSizes[presetSize],
+		color: color || presetColors[presetColor],
 	};
 };
