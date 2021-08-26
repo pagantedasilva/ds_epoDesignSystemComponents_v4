@@ -254,10 +254,7 @@ export function FormDemo() {
 				margin: '10vh auto auto auto',
 			}}
 		>
-			<FormControl
-				label={'Email'}
-				// error={(showErrors || touched.email) && errors && errors.email}
-			>
+			<FormControl label={'Email'} error={(showErrors || touched.email) && errors && errors.email}>
 				<Input
 					inputRef={emailRef}
 					name="email"
@@ -450,7 +447,7 @@ export function FormDemo() {
 				/>
 			</FormControl>
 
-			<div style={{ height: 300 }} />
+			{/* <div style={{ height: 300 }} /> */}
 			<Tooltip
 				content={
 					errors !== null ? (
