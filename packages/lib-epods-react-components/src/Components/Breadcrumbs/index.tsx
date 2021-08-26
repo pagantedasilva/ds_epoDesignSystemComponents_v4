@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useStyletron } from '../../Themes';
-import { MIcon } from '../Icon';
 import { Link } from '../Link';
 import { Tooltip } from '../Tooltip';
 import { breadcrumbsHomeIconStyle } from './styles';
@@ -11,47 +10,55 @@ export type IItems = _items;
 export type BreadcrumbsProps = ISmartProps;
 
 export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
-	const { items, uncollapsedItems = 2, ...rest } = props;
-	const [newItems, updateItems] = useState<any>([]);
+	const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
+	const [displayedItems, updateDisplayedItems] = useState<any>([]);
 	const [css, theme]: any = useStyletron();
 
-	const onclickCollapse = () => {
+	const onClickExpand = () => {
 		if (items) {
-			updateItems(items);
+			updateDisplayedItems(items);
 		}
 	};
 
-	let arrayFirst: IItems[] = [];
-	if (uncollapsedItems > (items?.length || 0) / 2) {
-		arrayFirst = items?.slice(0, (items?.length - 1) / 2) || [];
-	} else {
-		arrayFirst = items?.slice(0, uncollapsedItems) || [];
-	}
+	const items =
+		initialJsonItems ||
+		React.useMemo(() => {
+			return React.Children.map(children, ({ props = {} }: any) => {
+				return {
+					...props,
+					label: props.children,
+				};
+			});
+		}, [children]);
 
-	let arrayLast: IItems[] = [];
-	if (uncollapsedItems > (items?.length || 0) / 2) {
-		arrayLast = items?.slice((items?.length - 1) / 2) || [];
-	} else {
-		arrayLast = items?.slice(items.length - uncollapsedItems) || [];
-	}
+	const arrayFirst: IItems[] = React.useMemo(() => {
+		return uncollapsedItems > (items?.length || 0) / 2
+			? items?.slice(0, (items?.length - 1) / 2) || []
+			: items?.slice(0, uncollapsedItems) || [];
+	}, [items, uncollapsedItems]);
+
+	const arrayLast: IItems[] = React.useMemo(() => {
+		return uncollapsedItems > (items?.length || 0) / 2
+			? items?.slice((items?.length - 1) / 2) || []
+			: items?.slice(items.length - uncollapsedItems) || [];
+	}, [items, uncollapsedItems]);
 
 	useEffect(() => {
 		if (items && props.collapse) {
-			updateItems([...arrayFirst, { ellipsis: true }, ...arrayLast]);
+			updateDisplayedItems([...arrayFirst, { ellipsis: true }, ...arrayLast]);
 		} else if (items) {
-			updateItems(items);
+			updateDisplayedItems(items);
 		}
 	}, [props.collapse, items, arrayFirst, arrayLast]);
 
 	return (
 		<View {...rest} ref={ref}>
-			{props.children}
-			{newItems &&
-				newItems.map((item: any, index: number) => {
+			{displayedItems &&
+				displayedItems.map((item: any, index: number) => {
 					const { home, ...itemRest } = item;
 					if (item.ellipsis) {
 						return (
-							<Link key={index} as="button" onClick={onclickCollapse}>
+							<Link key={index} as="button" onClick={onClickExpand}>
 								...
 							</Link>
 						);
@@ -69,7 +76,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 							</Tooltip>
 						);
 					}
-					if (newItems && index == newItems.length) {
+					if (displayedItems && index === displayedItems.length) {
 						return <span key={index}>{item.label}</span>;
 					}
 					if (item.href) {

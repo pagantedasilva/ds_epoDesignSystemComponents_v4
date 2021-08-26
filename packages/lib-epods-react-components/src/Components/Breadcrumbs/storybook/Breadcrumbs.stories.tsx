@@ -4,8 +4,7 @@ import { DocBreadcrumbs as Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { Link } from '../../Link';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Theme, useStyletron } from '../../../Themes';
-import { MIcon } from '../../Icon';
+import { useStyletron } from '../../../Themes';
 import { IItems } from '..';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
@@ -16,7 +15,6 @@ import { FormControl } from '../../Form-control';
 export default {
 	title: 'Navigation/Breadcrumbs',
 	component: Breadcrumbs,
-	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {
 		collapse: { table: { category: 'Theming and layout' } },
 		showTrailingSeparator: { table: { category: 'Theming and layout' } },
@@ -44,7 +42,6 @@ export default {
 };
 
 export const Info = ({ ...args }: IPropTypes) => {
-	const myRef = React.createRef();
 	return (
 		<>
 			<Breadcrumbs {...args}>
@@ -105,6 +102,40 @@ export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }:
 	);
 };
 
+export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
+	return (
+		<>
+			<Breadcrumbs collapse={collapse} {...args}>
+				<Link href="javascript:void(0)" iconBefore="home" />
+				<Link href="javascript:void(0)">Link 1</Link>
+				<Link href="javascript:void(0)">Link 2</Link>
+				<Link href="javascript:void(0)" iconBefore="search">
+					Link 3
+				</Link>
+				<Link href="javascript:void(0)">Link 4</Link>
+				<Link href="javascript:void(0)">Link 5</Link>
+				<Link href="javascript:void(0)">Link 6</Link>
+			</Breadcrumbs>
+		</>
+	);
+};
+
+export const CollapseChildrenItems2 = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
+	return (
+		<>
+			<Breadcrumbs collapse>
+				<Link href="#parent">Home</Link>
+				<Link href="#parent">Services</Link>
+				<Link href="#parent">Platforms</Link>
+				<Link href="#parent">Technologies</Link>
+				<Link href="#parent">Prices</Link>
+				<Link href="#parent">Other</Link>
+				<span>Current</span>
+			</Breadcrumbs>
+		</>
+	);
+};
+
 export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
@@ -116,7 +147,7 @@ export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState('');
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
