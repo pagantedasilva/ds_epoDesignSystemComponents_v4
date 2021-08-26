@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { EIcon, MIcon } from '..';
+import { MIcon } from '..';
 import { IIcon } from '../types';
 import { StatefulTooltip } from 'baseui/tooltip';
 
@@ -20,7 +20,7 @@ export default {
 	},
 };
 export const DecorativeIcon = ({ ...args }: IIcon) => {
-	return <MIcon {...args} aria-hidden="true" icon="warning"></MIcon>;
+	return <MIcon {...args} aria-hidden="true" icon="window_expand"></MIcon>;
 };
 
 export const AlternativeText = ({ ...args }: IIcon) => {
@@ -28,7 +28,7 @@ export const AlternativeText = ({ ...args }: IIcon) => {
 };
 
 export const EpoText = ({ ...args }: IIcon) => {
-	return <EIcon {...args} aria-label="Global menu" title="Global menu" icon="search" />;
+	return <MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" />;
 };
 
 //const TooltipIcon = withTooltip(MIcon);
