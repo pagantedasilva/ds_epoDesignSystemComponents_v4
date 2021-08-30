@@ -24,21 +24,17 @@ const presetSizes = {
 	large: 'var(--epods--spinner-large-size)',
 };
 
-export const spinnerActivePath = ({ theme }: IDummyProps) => {
-	if (theme) {
-		return {
-			fill: activePathThemes[theme],
-		};
-	}
+export const spinnerActivePath = ({ theme = 'default' }: IDummyProps) => {
+	return {
+		fill: activePathThemes[theme],
+	};
 };
 
-export const spinnerTrackPath = ({ theme }: IDummyProps) => {
-	if (theme) {
-		return {
-			opacity: 1,
-			fill: trackPathThemes[theme],
-		};
-	}
+export const spinnerTrackPath = ({ theme = 'default' }: IDummyProps) => {
+	return {
+		opacity: 1,
+		fill: trackPathThemes[theme],
+	};
 };
 
 export const spinnerSvgSize = ({ presetSize }: IDummyProps, $theme: any) => {
