@@ -19,6 +19,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		autoComplete,
 		autoFocus,
 		onFocus,
+		onBlur,
 		inputRef,
 		className,
 		error,
