@@ -5,13 +5,14 @@ import { IIcon } from './types';
 import { ICONS } from './svg';
 import { Icon as SvgIcon } from './view';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { iconStyle } from './styles';
 
 export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
 
 	return (
 		<ThemeProvider theme={Theme}>
-			{ICONS.hasOwnProperty(props.icon) && (
+			{props.icon && ICONS.hasOwnProperty(props.icon) && (
 				//TODO: Review paddings icon + text
 				<span style={svgOptions.iconStyles}>
 					<SvgIcon
@@ -46,21 +47,15 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	);
 }); */
 
-export const MIcon = React.forwardRef((props: any, ref: any) => {
-	const { size, color, icon, className, ...rest } = props;
+export const MIcon = React.forwardRef((props: IIcon, ref: any) => {
+	const { size, color, icon, className, presetSize, presetColor, ...rest } = props;
+
 	return (
 		<i
 			ref={ref}
 			className={`${props.className} epo-icons icon-${props.icon}`}
 			style={{
-				...{
-					fontSize: size,
-					color: color,
-					maxWidth: size,
-					minWidth: size,
-					maxHeight: size,
-					minHeight: size,
-				},
+				...iconStyle({ presetColor, presetSize, color, size }),
 				...props.style,
 			}}
 			{...rest}

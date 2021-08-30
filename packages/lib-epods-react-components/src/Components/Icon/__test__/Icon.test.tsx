@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, getByText, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { MIcon } from '../';
@@ -9,15 +9,15 @@ describe('Icon component', () => {
 	test('is rendered ', () => {
 		const IconWithTheme = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" aria-hidden="true" />);
 		const { getByTestId } = render(<IconWithTheme />);
-		expect(getByTestId('epo-icon')).toMatchSnapshot();
+		expect(getByTestId('epo-icon')).toBeInTheDocument();
 	});
 
 	test('is rendered with alternative text', () => {
 		const IconWithTheme = wrappedWithTheme(<AlternativeText data-testid="epo-icon-alternative" icon="apps" />);
-		const { getByTestId, getByText } = render(<IconWithTheme />);
+		const { getByTestId } = render(<IconWithTheme />);
 		const iconTestId = getByTestId('epo-icon-alternative');
 
-		expect(getByText('apps')).toBeInTheDocument();
+		expect(getByTestId('epo-icon-alternative')).toBeInTheDocument();
 		expect(iconTestId).toHaveAttribute('aria-label', 'Global menu');
 		expect(iconTestId).toHaveAttribute('title', 'Global menu');
 	});
@@ -26,8 +26,8 @@ describe('Icon component', () => {
 		const IconTooltipWithTheme = wrappedWithTheme(<Tooltip data-testid="epo-icon-tooltip" icon="warning" />);
 		const { getByTestId } = render(<IconTooltipWithTheme />);
 
-		expect(getByTestId('epo-icon-tooltip')).toMatchSnapshot();
-		fireEvent.focus(getByText(getByTestId('epo-icon-tooltip'), 'warning'));
+		expect(getByTestId('epo-icon-tooltip')).toBeInTheDocument();
+		fireEvent.focus(getByTestId('epo-icon-tooltip'));
 		expect(screen.getByText('Hello :)'));
 	});
 });
