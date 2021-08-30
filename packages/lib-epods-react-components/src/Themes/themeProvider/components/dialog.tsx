@@ -17,7 +17,7 @@ export const CustomDialog = {
 	borderColorPositive: 'var(--epods--color-signal-success-border)',
 
 	dialogNeutralBackground: 'var(--epods--panels-color-bg)',
-	dialogNeutralText: 'var(--epods--color-text-primary)',
+	dialogNeutralText: 'var(--epods--color-text-brand)',
 	borderColorNeutral: 'var(--epods--color-border)',
 
 	dialogBodyPaddingHorizontal: 'var(--epods--dialog-body-padding-horizontal)',
