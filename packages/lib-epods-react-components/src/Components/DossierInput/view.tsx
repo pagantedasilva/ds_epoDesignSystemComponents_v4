@@ -57,29 +57,25 @@ const NoResultsModalContent = ({ inputValue, externalLinkLabel = 'Go to Ansera',
 	return (
 		<div className={css(noResultsModal())}>
 			<div className={css(noResultsMessage())}>Oh! No search results found in your files</div>
-			<div className={css(blueContainer())}>
+			<div className={`${css(blueContainer())} d-flex flex-column`}>
 				<div className={css(boldSubtitle())}>
 					<MIcon size="4.8rem" icon="search" color={'var(--epods--color-text-primary-action)'} />
 
-					<div
-						style={{ overflow: 'hidden', textOverflow: 'ellipsis', marginLeft: '1rem' }}
-					>{`Do you want to do a search for "${inputValue}"?`}</div>
+					<div className="overflow-hidden ml-s text-overflow-ellipsis">{`Do you want to do a search for "${inputValue}"?`}</div>
 				</div>
 
-				<div style={{ alignSelf: 'center' }}>
+				<div className="align-self-center">
 					<Link
-						className="m-s"
-						data-attr="test-attr"
 						tabIndex={0}
 						aria-label="Link to nowhere"
-						style={{ display: 'flex', alignItems: 'center', borderBottom: 'none' }}
+						className={`m-s d-flex align-items-center border-0`}
 						href={externalLink}
 					>
 						{externalLinkLabel}
 						<MIcon
 							size="1.8rem"
 							icon="open_in_new"
-							style={{ marginLeft: '0.3rem', color: 'var(--epods--color-text-primary-action)' }}
+							color={'var(--epods--color-text-primary-action)'}
 							className="ml-xs"
 						/>
 					</Link>
@@ -94,13 +90,7 @@ const FirstUserModalContent = ({ externalLink }: any) => {
 
 	return (
 		<div className={css(noResultsModal())}>
-			<div
-				style={{
-					paddingTop: '0.8rem',
-				}}
-			>
-				Hi there! First time usage? No worries
-			</div>
+			<div className="pt-s">Hi there! First time usage? No worries</div>
 			<div className={css(blueContainer())}>
 				<div className={css(boldSubtitle())}>Examples of dossier formats:</div>
 
@@ -109,11 +99,9 @@ const FirstUserModalContent = ({ externalLink }: any) => {
 					energy”
 				</div>
 				<Link
-					className="mt-s"
-					data-attr="test-attr"
+					className="mt-xl align-self-baseline border-0"
 					tabIndex={0}
 					aria-label="Link to nowhere"
-					style={{ alignSelf: 'baseline', marginTop: '0.6rem', borderBottom: 'none' }}
 					href={externalLink}
 				>
 					Learn more
@@ -130,7 +118,6 @@ const DossierModal = ({
 	recentOpenedDossiers,
 	searchResult,
 	hideDossierIcon,
-	size,
 	externalLink,
 	externalLinkLabel,
 }: any) => {
@@ -138,11 +125,11 @@ const DossierModal = ({
 	const displaySearchResults = searchResult?.length;
 
 	return (
-		<div className={css(modalContainer({ size }))}>
+		<div className={`${css(modalContainer())} border`}>
 			{!!displaySearchResults && !firstUser && (
 				<>
-					<div className={css(modalBody({ size }))}>
-						{!!recentOpenedDossiers.length && (
+					<div className={css(modalBody())}>
+						{!!recentOpenedDossiers?.length && (
 							<ModalSection
 								dossiers={recentOpenedDossiers}
 								subtitle="Recent"
@@ -157,13 +144,11 @@ const DossierModal = ({
 							hideDossierIcon={hideDossierIcon}
 						></ModalSection>
 					</div>
-					<div className={css(modalFooter())}>
+					<div className={`${css(modalFooter())} mx-s`}>
 						<Link
-							className="m-s"
-							data-attr="test-attr"
+							className={`align-self-center d-flex align-items-center border-0`}
 							tabIndex={0}
 							aria-label="Link to nowhere"
-							style={{ display: 'flex', alignItems: 'center', height: '2rem', border: 'none' }}
 						>
 							See all results
 						</Link>
@@ -179,7 +164,7 @@ const DossierModal = ({
 				/>
 			)}
 
-			{firstUser && <FirstUserModalContent externalLink={externalLink}></FirstUserModalContent>}
+			{firstUser && <FirstUserModalContent externalLink={externalLink} />}
 		</div>
 	);
 };
@@ -191,8 +176,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		disabled,
 		onSearchTrigger,
 		onSelectDossier,
-		searchValue = '',
-		size,
+		initialSearchValue = '',
 		firstUser,
 		positive,
 		error,
@@ -207,9 +191,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const localStorageDossiers =
 		localStorageDossiersString && (JSON.parse(localStorageDossiersString) as DossierOption[]);
 
-	const [inputValue, setInputValue] = useState<any>(searchValue);
+	const [inputValue, setInputValue] = useState<any>(initialSearchValue);
 	const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
-	const [recentDossiers, setRecentDossiers] = useState<DossierOption[]>(localStorageDossiers || []);
+	const [recentDossiers, setRecentDossiers] = useState<DossierOption[]>(
+		recentOpenedDossiers || localStorageDossiers || [],
+	);
 
 	const debouncedSearch = React.useCallback(
 		debounce(value => onSearchTrigger && onSearchTrigger(value), 500),
@@ -230,14 +216,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const handleSelectDossier = (selectedDossier: DossierOption) => {
 		onSelectDossier(selectedDossier);
 
-		const shouldHandleRecentDossiersInternally = !!!recentOpenedDossiers;
+		const shouldHandleRecentDossiersExternally = !!recentOpenedDossiers;
 
 		if (recentDossiers?.find(dossier => dossier.id === selectedDossier.id)) return;
 
-		if (shouldHandleRecentDossiersInternally) {
+		if (!shouldHandleRecentDossiersExternally) {
 			const newDossiers =
-				recentDossiers.length === 3
-					? [...recentDossiers.slice(1, NUMBER_OF_RECENT_DOSSIERS_DISPLAYED), selectedDossier]
+				recentDossiers?.length === 3
+					? [...recentDossiers?.slice(1, NUMBER_OF_RECENT_DOSSIERS_DISPLAYED), selectedDossier]
 					: [...recentDossiers, selectedDossier];
 
 			setRecentDossiers(newDossiers);
@@ -250,7 +236,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<div
 			data-epo={`epo-dossier-input-${meta.version}`}
 			part={`epo-datepicker-${meta.version}`}
-			className={css(dossierContainer({ size }))}
+			className={css(dossierContainer())}
 			ref={ref}
 			{...dataProps}
 		>
@@ -325,7 +311,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					onSelectDossier={handleSelectDossier}
 					firstUser={firstUser}
 					hideDossierIcon={hideDossierIcon}
-					size={size}
 					externalLink={externalLink}
 					externalLinkLabel={externalLinkLabel}
 				></DossierModal>

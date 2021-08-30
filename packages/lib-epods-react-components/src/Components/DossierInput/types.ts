@@ -36,7 +36,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Input default value
 	 */
-	searchValue?: string;
+	initialSearchValue?: string;
 	/**
 	 * External link
 	 */
@@ -45,10 +45,6 @@ export interface ISharedOwnProps {
 	 * External link label
 	 */
 	externalLinkLabel?: string;
-	/**
-	 * Dossier input size
-	 */
-	size?: 'small' | 'medium' | 'large';
 	/**
 	 * The list of results
 	 */

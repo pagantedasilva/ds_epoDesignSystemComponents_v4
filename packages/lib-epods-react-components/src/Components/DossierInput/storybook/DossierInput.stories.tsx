@@ -18,7 +18,6 @@ export default {
 		searchValue: { table: { category: 'Options' } },
 		externalLink: { table: { category: 'Options' } },
 		externalLinkLabel: { table: { category: 'Options' } },
-		size: { table: { category: 'Options' } },
 		searchResult: { table: { category: 'Options' } },
 		recentOpenedDossiers: { table: { category: 'Options' } },
 		onSearchTrigger: { table: { category: 'Events' } },
@@ -42,126 +41,76 @@ export default {
 const searchResults: DossierOption[] = [
 	{ label: 'EP123124', id: 1 },
 	{ label: 'EX1231321', id: 2 },
-	{ label: 'EX1231321', id: 3 },
-	{ label: 'EX1231321', id: 4 },
-	{ label: 'EX1231321', id: 5 },
-	{ label: 'EX1231321', id: 6 },
-	{ label: 'EX1231321', id: 7 },
-	{ label: 'EX1231321', id: 8 },
-	{ label: 'EX1231321', id: 9 },
-	{ label: 'EX1231321', id: 10 },
+	{ label: 'EX1231323', id: 3 },
+	{ label: 'EX1231324', id: 4 },
+	{ label: 'EX1231325', id: 5 },
+	{ label: 'EX1231326', id: 6 },
 ];
 
 export const Info = (args: IPropTypes) => {
 	return (
-		<>
-			<DossierInput
-				searchResult={searchResults}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				data-testid="epo-dossier-input"
-				{...args}
-			/>
-		</>
-	);
-};
-
-export const Sizes = (args: IPropTypes) => {
-	return (
-		<>
-			<DossierInput
-				searchResult={searchResults}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				size="small"
-			/>
-			<DossierInput
-				searchResult={searchResults}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				size="medium"
-			/>
-			<DossierInput
-				searchResult={searchResults}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				size="large"
-			/>
-		</>
+		<DossierInput
+			searchResult={searchResults}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+			data-testid="epo-dossier-input"
+			{...args}
+		/>
 	);
 };
 
 export const Disabled = (args: IPropTypes) => {
-	return (
-		<>
-			<DossierInput searchResult={searchResults} disabled searchValue="EX1231321" {...args} />
-		</>
-	);
+	return <DossierInput searchResult={searchResults} disabled initialSearchValue="EX1231321" {...args} />;
 };
 
 export const Positive = (args: IPropTypes) => {
-	return (
-		<>
-			<DossierInput searchResult={searchResults} positive searchValue="EX1231321" {...args} />
-		</>
-	);
+	return <DossierInput searchResult={searchResults} positive initialSearchValue="EX1231321" {...args} />;
 };
 
 export const Error = (args: IPropTypes) => {
 	return (
-		<>
-			<DossierInput
-				searchResult={searchResults}
-				error
-				searchValue="EX1231321"
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-			/>
-		</>
+		<DossierInput
+			searchResult={searchResults}
+			error
+			initialSearchValue="EX1231321"
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
 	);
 };
 
 export const ReadOnly = (args: IPropTypes) => {
 	return (
-		<>
-			<DossierInput
-				searchResult={searchResults}
-				readOnly
-				searchValue="EX1231321"
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-			/>
-		</>
+		<DossierInput
+			searchResult={searchResults}
+			readOnly
+			initialSearchValue="EP123124"
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
 	);
 };
 
 export const WithoutExternalIcon = (args: IPropTypes) => {
 	return (
-		<>
-			<DossierInput
-				searchResult={searchResults}
-				searchValue="EX1231321"
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				hideDossierIcon
-			/>
-		</>
+		<DossierInput
+			searchResult={searchResults}
+			initialSearchValue="EX1231321"
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+			hideDossierIcon
+		/>
 	);
 };
 
 export const NoResults = (args: IPropTypes) => {
 	return (
-		<>
-			<DossierInput
-				searchResult={[]}
-				searchValue="EX1231321"
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-			/>
-		</>
+		<DossierInput
+			searchResult={[]}
+			initialSearchValue="EX1231321"
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
 	);
 };
 
 export const FirstUser = (args: IPropTypes) => {
 	return (
-		<>
-			<DossierInput
-				searchResult={[]}
-				firstUser
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-			/>
-		</>
+		<DossierInput searchResult={[]} firstUser onSelectDossier={value => console.log('Dossier selected: ', value)} />
 	);
 };

@@ -1,65 +1,52 @@
 import { StyleObject } from 'styletron-standard';
 
-const heightSizes: { [key: string]: string } = {
-	small: '28.2rem',
-	medium: '28.8rem',
-	large: '32.4rem',
-};
-
-const widthSizes: { [key: string]: string } = {
-	small: '28.8rem',
-	medium: '28.8rem',
-	large: '32.9rem',
-};
-
-export const dossierContainer = ({ size = 'medium' }) => {
+export const dossierContainer = () => {
 	return {
-		width: widthSizes[size],
+		width: 'var(--epods--dossier-input-width)',
 	} as StyleObject;
 };
 
-export const modalContainer = ({ size = 'medium' }) => {
+export const modalContainer = () => {
 	return {
-		width: widthSizes[size],
-		maxHeight: heightSizes[size],
 		background: 'var(--epods--color-bg-input)',
-		marginLeft: '0.2rem',
-		border: '0.1rem solid var(--epods--color-border)',
 		boxShadow: 'var(--epods--box-shadow-forth-elevation)',
+		marginLeft: '0.2rem',
+		maxHeight: 'var(--epods--dossier-input-height)',
+		width: 'var(--epods--dossier-input-width)',
 	} as StyleObject;
 };
 
-export const modalBody = ({ size = 'medium' }) => {
+export const modalBody = () => {
 	return {
-		maxHeight: `calc(${heightSizes[size]} - 4.9rem)`,
+		maxHeight: `calc(var(--epods--dossier-input-height) - var(--epods--dossier-input-footer-height))`,
 		overflow: 'scroll',
-		padding: '0.6rem 0.8rem 0 0.8rem',
+		padding: '0.8rem 0.8rem 0 0.8rem',
 	} as StyleObject;
 };
 
 export const modalFooter = () => {
 	return {
 		borderTop: '0.1rem solid var(--epods--color-border)',
-		margin: '0.3rem 0.8rem 0.3rem 0.8rem',
 		display: 'flex',
 		justifyContent: 'center',
 		alignItems: 'center',
-		height: '3.8rem',
+		height: 'var(--epods--dossier-input-footer-height)',
 	} as StyleObject;
 };
 
 export const modalSectionSubtitle = () => {
 	return {
-		borderBottom: '1px solid var(--epods--color-border)',
+		borderBottom: '0.1rem solid var(--epods--color-border)',
 		padding: '0.8rem',
+		background: 'var(--epods--dossier-bg-color)',
 		color: 'var(--epods--color-text-secondary)',
 	};
 };
 
 export const selectionRow = () => {
 	return {
-		borderWidth: '0.1rem',
-		borderRadius: '5px',
+		borderWidth: 'var(--epods--border-width)',
+		borderRadius: '0.5rem',
 		borderStyle: 'solid',
 		borderColor: 'var(--epods--item-bg)',
 		padding: '0.4rem',
@@ -92,8 +79,6 @@ export const blueContainer = () => {
 		background: 'var(--epods--color-bg-active)',
 		padding: '1.5rem',
 		marginTop: '1.5rem',
-		display: 'flex',
-		flexDirection: 'column',
 	} as StyleObject;
 };
 
