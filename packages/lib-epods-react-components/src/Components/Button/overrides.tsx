@@ -10,6 +10,7 @@ export const overrides = (
 	ariaChecked: any,
 ) => {
 	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;
+	console.log('buttonoverrides', props);
 	return {
 		BaseButton: {
 			style: ({ isSelected, $theme }: any) => {

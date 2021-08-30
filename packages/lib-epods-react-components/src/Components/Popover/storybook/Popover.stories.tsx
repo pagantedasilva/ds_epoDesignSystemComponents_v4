@@ -9,6 +9,7 @@ import { Textarea } from '../../Textarea';
 import { Popover } from '../';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Overlays/Popover',
@@ -332,30 +333,39 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Inner: {
-								style: {
-									background: 'white',
-									color: '#222',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Inner: {
+									style: {
+										background: 'white',
+										color: '#222',
+									},
+								},
+								Arrow: {
+									style: {
+										background: 'white',
+									},
 								},
 							},
-							Arrow: {
-								style: {
-									background: 'white',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

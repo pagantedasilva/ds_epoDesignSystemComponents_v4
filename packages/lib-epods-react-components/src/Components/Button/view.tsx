@@ -6,18 +6,20 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
+import { ButtonGroupItemShapeContext, ButtonGroupThemeContext } from '../Button-group/view';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { ...newProps } = { ...props, kind: props.theme };
-	const {
-		shape = 'default',
-		size = 'default',
-		iconAfter = undefined,
-		iconBefore = undefined,
-		overrides,
-		...rest
-	} = props;
+	const parentTheme = React.useContext(ButtonGroupThemeContext);
+	const parentItemShape = React.useContext(ButtonGroupItemShapeContext);
+	const { ...newProps } = { ...props, theme: props.theme || parentTheme };
+	const { iconAfter = undefined, iconBefore = undefined, overrides, ...rest } = props;
+	const propsWithDefaults = {
+		shape: parentItemShape || 'default',
+		size: 'default',
+		...props,
+	};
 	const HTMLAttrs = getHTMLAttributes(props);
+	console.log(newProps.kind);
 
 	const ariaChecked = props.isSelected
 		? props.mode === 'radio' || props.mode === 'checkbox'
@@ -32,23 +34,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
-					<MIcon icon={props.iconBefore} size="1.8rem" title={props.iconBefore} />
+					<MIcon icon={props.iconBefore} aria-hidden={true} size="1.8rem" />
 				) : (
 					props.startEnhancer
 				)
 			}
 			endEnhancer={
-				props.iconAfter ? (
-					<MIcon icon={props.iconAfter} size="1.8rem" title={props.iconBefore} />
-				) : (
-					props.endEnhancer
-				)
+				props.iconAfter ? <MIcon icon={props.iconAfter} aria-hidden={true} size="1.8rem" /> : props.endEnhancer
 			}
 			overrides={
 				overrides
 					? mergeOverrides(
 							customOverrides(
-								props,
+								propsWithDefaults,
 								newProps,
 								HTMLAttrs.dataProps,
 								HTMLAttrs.ariaProps,
@@ -58,7 +56,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							overrides as Overrides<any>,
 					  )
 					: (customOverrides(
-							props,
+							propsWithDefaults,
 							newProps,
 							HTMLAttrs.dataProps,
 							HTMLAttrs.ariaProps,

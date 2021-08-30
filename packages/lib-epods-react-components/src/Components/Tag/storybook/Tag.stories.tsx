@@ -7,6 +7,7 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Tag as _Tag } from '../';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Information/Tag',
@@ -182,46 +183,54 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Root: {
-								style: {
-									borderTopLeftRadius: '0.4rem',
-									borderTopRightRadius: '0.4rem',
-									borderBottomLeftRadius: '0.4rem',
-									borderBottomRightRadius: '0.4rem',
-									height: '2rem',
-									paddingRight: '0.2rem',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Root: {
+									style: {
+										borderTopLeftRadius: '0.4rem',
+										borderTopRightRadius: '0.4rem',
+										borderBottomLeftRadius: '0.4rem',
+										borderBottomRightRadius: '0.4rem',
+										height: '2rem',
+										paddingRight: '0.2rem',
+									},
+								},
+								Text: {
+									style: {
+										fontSize: '1.4rem',
+									},
+								},
+								Action: {
+									style: {
+										borderTopLeftRadius: '0rem',
+										borderTopRightRadius: '0.4rem',
+										borderBottomLeftRadius: '0rem',
+										borderBottomRightRadius: '0.4rem',
+										height: '2rem',
+										marginLeft: '0.3rem',
+										marginRight: '0rem',
+										width: 'auto',
+									},
 								},
 							},
-							Text: {
-								style: {
-									fontSize: '1.4rem',
-								},
-							},
-							Action: {
-								style: {
-									borderTopLeftRadius: '0rem',
-									borderTopRightRadius: '0.4rem',
-									borderBottomLeftRadius: '0rem',
-									borderBottomRightRadius: '0.4rem',
-									height: '2rem',
-									marginLeft: '0.3rem',
-									marginRight: '0rem',
-									width: 'auto',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

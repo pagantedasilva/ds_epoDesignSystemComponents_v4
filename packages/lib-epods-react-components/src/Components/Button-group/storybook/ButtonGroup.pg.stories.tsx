@@ -2,13 +2,9 @@ import React from 'react';
 
 import { DocButtonGroup as _ButtonGroup, IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
-import { StatefulTooltip } from '../../Tooltip';
-import { Popover } from '../../Popover';
-import { StatefulMenu } from 'baseui/menu';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { MIcon } from '../../Icon';
+import { Tooltip } from '../../Tooltip';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Basics/Button-group',
 	component: _ButtonGroup,
@@ -135,8 +131,12 @@ export const PlaygroundLite = (args: IPropTypes) => {
 
 	return (
 		<div className="p-m">
-			<_ButtonGroup id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected} {...args}>
-				<Button iconBefore="apps"></Button>
+			<_ButtonGroup id="id-group" onClick={onClickHandle} selected={selected} {...args}>
+				<Tooltip content="Applications" placement="bottomLeft">
+					<span>
+						<Button iconBefore="apps" aria-label="Applications"></Button>
+					</span>
+				</Tooltip>
 				<Button shape="first">Option 01</Button>
 				<Button iconBefore="edit">Option 02</Button>
 				<Button iconAfter="chevron_right">Option 03</Button>

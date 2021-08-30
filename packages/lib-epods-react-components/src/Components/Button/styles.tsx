@@ -92,8 +92,9 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 		  };
 
 export const shapes = (props: any) => {
+	console.log('shapes', props.shape);
 	return props.shape === 'default'
-		? { ...borderRadius('0rem') }
+		? { ...borderRadius('0.4rem') }
 		: props.shape === 'pill'
 		? { ...borderRadius('1.8rem') }
 		: props.shape === 'round'
@@ -104,11 +105,14 @@ export const shapes = (props: any) => {
 		? { ...getshapeComplex('0rem', '0.4rem', '0.4rem', '0rem') }
 		: props.shape === 'first'
 		? { ...getshapeComplex('0.4rem', '0rem', '0rem', '0.4rem') }
+		: props.shape === 'middle'
+		? { ...borderRadius('0rem') }
 		: { ...borderRadius('0.4rem') };
 };
 
-export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) =>
-	navigationStyle
+export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) => {
+	// console.log('buttonkinds', props.theme);
+	return navigationStyle
 		? buttonThemeNavigation(props, isSelected)
 		: props.theme === 'primary'
 		? buttonThemePrimary(props, isSelected)
@@ -131,6 +135,7 @@ export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: bo
 		: props.theme === 'tab'
 		? buttonThemeTab(props, isSelected)
 		: buttonThemePrimary(props, isSelected);
+};
 
 const buttonThemePrimary = (props: any, isSelected: boolean) => {
 	return {
@@ -346,7 +351,7 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 		fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
 		':hover': {
 			color: 'var(--epods--color-progress-steps)',
-			backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
+			backgroundColor: 'transparent',
 		},
 		':active': {
 			color: 'var(--epods--color-progress-steps)',

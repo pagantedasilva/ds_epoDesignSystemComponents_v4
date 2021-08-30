@@ -42,6 +42,10 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				overrides: {
 					Svg: {
+						props: {
+							title: undefined,
+							'aria-hidden': true,
+						},
 						style: ({ $theme }: any) => ({
 							verticalAlign: 'text-top',
 						}),

@@ -7,6 +7,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { useStyletron } from '../../../Themes';
 import { Textarea } from '../../Textarea';
 import { Drawer as _Drawer } from '../';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Overlays/Drawer',
@@ -262,24 +263,33 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Backdrop: {
-								style: {
-									backgroundColor: 'var(--epods--color-lime-600)',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Backdrop: {
+									style: {
+										backgroundColor: 'var(--epods--color-lime-600)',
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

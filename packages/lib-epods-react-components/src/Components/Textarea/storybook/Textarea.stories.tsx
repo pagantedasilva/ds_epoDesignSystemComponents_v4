@@ -75,6 +75,8 @@ export const Info = (args: IPropTypes) => {
 		>
 			<Textarea
 				placeholder="Placeholder"
+				// we need an unique id for texarea for FormControl to
+				// correctly associate the label
 				id="textarea"
 				value={value}
 				onChange={(e: any) => setValue(e.target.value)}
@@ -94,6 +96,8 @@ export const Disabled = (args: IPropTypes) => (
 	>
 		<Textarea
 			placeholder="Placeholder"
+			// we need an unique id for texarea for FormControl to
+			// correctly associate the label
 			id="textarea-d"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 		></Textarea>
@@ -103,6 +107,7 @@ export const Disabled = (args: IPropTypes) => (
 export const Error = (args: IPropTypes) => (
 	<FormControl
 		error
+		caption="Error Message"
 		label={
 			<>
 				Textarea: <span className="regular">(optional)</span>
@@ -111,6 +116,8 @@ export const Error = (args: IPropTypes) => (
 	>
 		<Textarea
 			placeholder="Placeholder"
+			// we need an unique id for texarea for FormControl to
+			// correctly associate the label
 			id="textarea-e"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 		></Textarea>
@@ -128,6 +135,8 @@ export const Positive = (args: IPropTypes) => (
 	>
 		<Textarea
 			placeholder="Placeholder"
+			// we need an unique id for texarea for FormControl to
+			// correctly associate the label
 			id="textarea-p"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 		></Textarea>
@@ -145,6 +154,8 @@ export const Readonly = (args: IPropTypes) => (
 		<Textarea
 			readOnly
 			placeholder="Placeholder"
+			// we need an unique id for texarea for FormControl to
+			// correctly associate the label
 			id="textarea-r"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 		></Textarea>
@@ -162,6 +173,8 @@ export const Resizable = (args: IPropTypes) => (
 		<Textarea
 			resizable
 			placeholder="Placeholder"
+			// we need an unique id for texarea for FormControl to
+			// correctly associate the label
 			id="textarea-r"
 			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
 		></Textarea>
@@ -190,24 +203,26 @@ export const RefOverrides = () => {
 					width: '50rem',
 				}}
 			>
-				<_Textarea
-					ref={myRef}
-					resizable
-					placeholder="Placeholder"
-					id="textarea-r"
-					overrides={{
-						InputContainer: {
-							style: ({ $isFocused }) => {
-								const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
-								return {
-									...bs,
-									background: '#f2f2f2',
-								};
+				<FormControl label="Label:">
+					<_Textarea
+						ref={myRef}
+						resizable
+						placeholder="Placeholder"
+						id="textarea-r"
+						overrides={{
+							InputContainer: {
+								style: ({ $isFocused }) => {
+									const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
+									return {
+										...bs,
+										background: '#f2f2f2',
+									};
+								},
 							},
-						},
-					}}
-					value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
-				></_Textarea>
+						}}
+						value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+					></_Textarea>
+				</FormControl>
 			</div>
 			<div className="m-xl p-l border rounded">
 				<Button
@@ -219,13 +234,21 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={`{
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={`{
 	InputContainer: {
 		style: ({ $isFocused }) => {
 			const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
@@ -236,7 +259,8 @@ export const RefOverrides = () => {
 		},
 	},
 }`}
-				></Textarea>
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);
