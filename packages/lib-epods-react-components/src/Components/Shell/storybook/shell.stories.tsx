@@ -2,8 +2,8 @@ import React from 'react';
 import { Shell } from '..';
 import { Button } from '../../Button';
 import { Header } from '../../Header';
-import { DocDrawer as Drawer } from '../../Drawer/storybook/DrawerDoc';
-import { OuterComponent } from '../../../Lib/FlexLayout/OuterComponent';
+import { Drawer } from '../../Drawer';
+import { OuterDrawerComponent } from './FlexLayoutSamples/OuterDrawerComponent';
 import { Sidebar, SidebarItem, SidebarGroup } from '../../Sidebar';
 import { Input } from '../../Input';
 import { useStyletron } from '../../../Themes';
@@ -15,6 +15,8 @@ import {
 	SHORTCUT_PANEL_SHORTCUT,
 } from '../../../Lib/KeyboardShortcuts';
 import { Tooltip } from '../../Tooltip';
+import { ListComponent } from './FlexLayoutSamples/ListComponent';
+import { FormComponent } from './FlexLayoutSamples/FormComponent';
 
 export default {
 	title: 'Experimental/Shell',
@@ -48,8 +50,10 @@ export function ShellV2() {
 			}
 		},
 	});
+
 	return (
 		<Shell
+			componentMap={{ listComponent: ListComponent, form: FormComponent }}
 			sidebar={
 				<Sidebar>
 					<SidebarGroup aria-label="Actions">
@@ -156,8 +160,8 @@ export function ShellV2() {
 					{activeDrawer === UtilityPanels.Help ? <h1>Help Panel goes here</h1> : null}
 					{activeDrawer === UtilityPanels.Settings ? (
 						<>
-							<h1>Settings Panels Go here</h1>
-							<OuterComponent />
+							<h1 className="m-m">Manage Flex layout tabs from outside</h1>
+							<OuterDrawerComponent />
 						</>
 					) : null}
 				</Drawer>

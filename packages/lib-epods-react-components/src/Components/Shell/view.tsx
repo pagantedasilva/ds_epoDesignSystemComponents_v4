@@ -10,9 +10,10 @@ type IDummyProps = {
 	}) => JSX.Element;
 	sidebar?: JSX.Element;
 	other?: JSX.Element;
+	componentMap: Record<string, unknown>;
 };
 
-export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, children }) => {
+export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, children, componentMap }) => {
 	const [isKeyboardShortcutsDrawerOpened, setIsKeyboardShortcutsDrawerOpened] = React.useState(false);
 	const toggleKeyboardShortcutDrawer = () => setIsKeyboardShortcutsDrawerOpened(cur => !cur);
 
@@ -22,7 +23,7 @@ export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, childr
 
 	return (
 		<Container>
-			<FlexLayoutProvider componentMap={[]}>
+			<FlexLayoutProvider componentMap={componentMap}>
 				{header ? header({ isKeyboardShortcutsDrawerOpened, toggleKeyboardShortcutDrawer }) : null}
 				<div className="d-flex flex-grow-1 overflow-hidden">
 					{sidebar
