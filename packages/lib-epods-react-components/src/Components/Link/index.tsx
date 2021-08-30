@@ -28,6 +28,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{...rest}
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
+			className="d-inline-flex"
 		>
 			{props.iconBefore && (
 				<MIcon
