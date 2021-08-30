@@ -45,6 +45,9 @@ const searchResults: DossierOption[] = [
 	{ label: 'EX1231324', id: 4 },
 	{ label: 'EX1231325', id: 5 },
 	{ label: 'EX1231326', id: 6 },
+	{ label: 'EX1231327', id: 7 },
+	{ label: 'EX1231328', id: 8 },
+	{ label: 'EX1231329', id: 9 },
 ];
 
 export const Info = (args: IPropTypes) => {

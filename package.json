@@ -126,7 +126,7 @@
 		"webpack-bundle-analyzer": "4.1.0"
 	},
 	"dependencies": {
-		"@types/lodash": "^4.14.172",
+		"@types/lodash": "4.14.172",
 		"all": "0.0.0",
 		"react-highlight-words": "^0.17.0",
 		"react-use-uuid": "^1.1.0",

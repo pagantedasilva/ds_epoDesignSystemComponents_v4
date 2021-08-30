@@ -3,15 +3,17 @@
 :root ::part(epo-dossier-input-#{$version}) {
 	--epods--dossier-input-height: 28.2rem;
 	--epods--dossier-input-width: 28.8rem;
-	--epods--dossier-input-footer-height: 4.6rem;
+	--epods--dossier-input-footer-height: 4.2rem;
 
 	@media screen and (min-width: $epo-laptop-small-xl) {
 		--epods--dossier-input-height: 28.8rem;
 		--epods--dossier-input-width: 32.4rem;
+		--epods--dossier-input-footer-height: 4.7rem;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--dossier-input-height: 32.4rem;
 		--epods--dossier-input-width: 32.9rem;
+		--epods--dossier-input-footer-height: 4.7rem;
 	}
 }

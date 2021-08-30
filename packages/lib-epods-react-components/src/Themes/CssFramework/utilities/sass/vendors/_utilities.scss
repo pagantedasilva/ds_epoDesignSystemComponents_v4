@@ -34,10 +34,6 @@
 	float: none !important;
 }
 
-.text-overflow-ellipsis {
-	text-overflow: ellipsis;
-}
-
 .overflow-auto {
 	overflow: auto !important;
 }
@@ -892,6 +888,10 @@
 	margin-left: 0 !important;
 }
 
+.ml-xxs {
+	margin-left: var(--epods--space-inset-xxs) !important;
+}
+
 .ml-xs {
 	margin-left: var(--epods--space-inset-xs) !important;
 }
@@ -1276,6 +1276,10 @@
 
 .text-capitalize {
 	text-transform: capitalize !important;
+}
+
+.text-overflow-ellipsis {
+	text-overflow: ellipsis;
 }
 
 .text-left {
