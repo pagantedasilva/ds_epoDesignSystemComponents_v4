@@ -31,7 +31,7 @@ const HeaderSubContainerMain = styled('div', ({ $theme }: any) => {
 		display: 'flex',
 		height: '100%',
 		alignItems: 'center',
-		flex: 1
+		flex: 1,
 	};
 });
 

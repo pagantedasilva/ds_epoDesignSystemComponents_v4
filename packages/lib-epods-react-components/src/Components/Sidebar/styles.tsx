@@ -83,7 +83,7 @@ export const STYLES: Record<string, StyleObject> = {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
-		color: 'var(--epods--item-selected-icon-headers)',
+		color: 'var(--epods--color-text-brand)',
 	},
 	ICON_WITH_TEXT: {
 		marginRight: Theme.sizing.scale300,
