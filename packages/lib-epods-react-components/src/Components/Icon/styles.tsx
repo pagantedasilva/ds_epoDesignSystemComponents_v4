@@ -6,10 +6,10 @@ const presetSizes: { [key: string]: string } = {
 };
 
 const presetColors: { [key: string]: string } = {
-	validated: 'var(--epods--icon-validated)',
-	error: 'var(--epods--icon-error)',
-	warning: 'var(--epods--icon-warning)',
-	information: 'var(--epods--icon-information)',
+	validated: 'var(--epods--color-signal-success-icon)',
+	error: 'var(--epods--color-signal-error-icon)',
+	warning: 'var(--epods--color-signal-warning-icon)',
+	information: 'var(--epods--color-signal-info-icon)',
 };
 
 export const iconBaseStyle = {
