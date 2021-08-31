@@ -1,8 +1,6 @@
 import * as React from 'react';
 import { useStyletron } from "../../Themes";
 import {
-  applicationNumberStyle,
-  applicationNumberContainerStyle,
   applicationPhaseStyle,
   applicationLanguageStyle,
   applicationProcedureStyle,
@@ -10,30 +8,6 @@ import {
   applicationNumberDossierNumber } from "./styles";
 import { IDummyProps } from "./types";
 import { TooltipDoc as Tooltip } from "../Tooltip/storybook/TooltipDoc";
-
-const ApplicationNumber = (props:IDummyProps) => {
-  const {
-    phase = 'default',
-    language = 'EN',
-    childrenMenu,
-    number,
-  } = props;
-
-  const codePhase = phase.length > 0 ? phase[0].toUpperCase() : 'S';
-  const [css, theme]: any = useStyletron();
-  const onClick = () => {
-    if (number) {
-      navigator.clipboard.writeText(number);
-    }
-  }
-
-  return (<div className={css(applicationNumberContainerStyle)} tabIndex={0} onClick={onClick}>
-    {phase && <div className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</div>}
-    <div className={css(applicationProcedureStyle(number, theme))}>{number}</div>
-    {language && <div className={css(applicationLanguageStyle(number, theme))}>{language}</div>}
-    {childrenMenu}
-  </div>)
-}
 
 const DossierNumber = (props: IDummyProps) => {
   const {
