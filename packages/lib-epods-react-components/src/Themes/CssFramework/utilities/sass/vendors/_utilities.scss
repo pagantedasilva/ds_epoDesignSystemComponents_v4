@@ -730,6 +730,11 @@
 	margin-left: 0 !important;
 }
 
+.mx-xxs {
+	margin-right: var(--epods--space-inset-xxs) !important;
+	margin-left: var(--epods--space-inset-xxs) !important;
+}
+
 .mx-xs {
 	margin-right: var(--epods--space-inset-xs) !important;
 	margin-left: var(--epods--space-inset-xs) !important;
@@ -881,6 +886,10 @@
 
 .ml-0 {
 	margin-left: 0 !important;
+}
+
+.ml-xxs {
+	margin-left: var(--epods--space-inset-xxs) !important;
 }
 
 .ml-xs {
@@ -1267,6 +1276,10 @@
 
 .text-capitalize {
 	text-transform: capitalize !important;
+}
+
+.text-overflow-ellipsis {
+	text-overflow: ellipsis;
 }
 
 .text-left {

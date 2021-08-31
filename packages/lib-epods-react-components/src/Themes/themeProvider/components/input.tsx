@@ -4,7 +4,7 @@ import { ThemeColors } from '../theme-colors';
 export const Input = {
 	inputBorder: 'var(--epods--color-border)',
 	inputFill: 'var(--epods--color-bg-input)',
-	inputFillError: 'var(--epods--color-signal-warning-bg)',
+	inputFillError: 'var(--epods--color-signal-error-bg)',
 	inputFillDisabled: 'var(--epods--color-bg-input)',
 	inputFillActive: 'var(--epods--color-bg-input)',
 	inputFillPositive: 'var(--epods--color-signal-success-bg)',

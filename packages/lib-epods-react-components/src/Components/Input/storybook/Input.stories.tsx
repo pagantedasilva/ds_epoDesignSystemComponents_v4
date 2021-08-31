@@ -92,6 +92,7 @@ export const Info = (args: IPropTypes) => {
 					console.log(myRef);
 				}}
 				className="w-8-24"
+				{...args}
 			/>
 		</FormControl>
 	);
