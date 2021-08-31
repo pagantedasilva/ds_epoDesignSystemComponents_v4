@@ -30,60 +30,57 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 			});
 		}, [children]);
 
-	const arrayFirst: IItems[] = React.useMemo(() => {
+	const itemsBeforeEllipsis: IItems[] = React.useMemo(() => {
 		return uncollapsedItems > (items?.length || 0) / 2
 			? items?.slice(0, (items?.length - 1) / 2) || []
 			: items?.slice(0, uncollapsedItems) || [];
 	}, [items, uncollapsedItems]);
 
-	const arrayLast: IItems[] = React.useMemo(() => {
+	const itemsAfterEllipsis: IItems[] = React.useMemo(() => {
 		return uncollapsedItems > (items?.length || 0) / 2
 			? items?.slice((items?.length - 1) / 2) || []
 			: items?.slice(items.length - uncollapsedItems) || [];
 	}, [items, uncollapsedItems]);
 
 	useEffect(() => {
-		if (items && props.collapse) {
-			updateDisplayedItems([...arrayFirst, { ellipsis: true }, ...arrayLast]);
-		} else if (items) {
-			updateDisplayedItems(items);
-		}
-	}, [props.collapse, items, arrayFirst, arrayLast]);
+		const newItems = props.collapse ? [...itemsBeforeEllipsis, { ellipsis: true }, ...itemsAfterEllipsis] : items;
+
+		updateDisplayedItems(newItems);
+	}, [props.collapse, items, itemsBeforeEllipsis, itemsAfterEllipsis]);
 
 	return (
 		<View {...rest} ref={ref}>
-			{displayedItems &&
-				displayedItems.map((item: any, index: number) => {
-					const { home, ...itemRest } = item;
-					if (item.ellipsis) {
-						return (
-							<Link key={index} as="button" onClick={onClickExpand}>
-								...
-							</Link>
-						);
-					}
-					if (item.home) {
-						return (
-							<Link
-								{...itemRest}
-								key={index}
-								iconBefore={'home'}
-								className={css(breadcrumbsHomeIconStyle(theme))}
-							/>
-						);
-					}
-					if (displayedItems && index === displayedItems.length) {
-						return <span key={index}>{item.label}</span>;
-					}
-					if (item.href) {
-						return (
-							<Link key={index} iconBefore={item.icon} {...item}>
-								{item.label}
-							</Link>
-						);
-					}
-					return <span>{item.label}</span>;
-				})}
+			{displayedItems?.map((item: any, index: number) => {
+				const { home, ...itemRest } = item;
+				if (item.ellipsis) {
+					return (
+						<Link key={index} as="button" onClick={onClickExpand}>
+							...
+						</Link>
+					);
+				}
+				if (item.home) {
+					return (
+						<Link
+							{...itemRest}
+							key={index}
+							iconBefore={'home'}
+							className={css(breadcrumbsHomeIconStyle(theme))}
+						/>
+					);
+				}
+				if (displayedItems && index === displayedItems.length) {
+					return <span key={index}>{item.label}</span>;
+				}
+				if (item.href) {
+					return (
+						<Link key={index} iconBefore={item.icon} {...item}>
+							{item.label}
+						</Link>
+					);
+				}
+				return <span>{item.label}</span>;
+			})}
 		</View>
 	);
 });
