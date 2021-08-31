@@ -14,7 +14,7 @@ export const SHORTCUT_SPOTLIGHT_SHORTCUT: KeyboardShortcutDefinition = {
 	name: 'Spotlight',
 	initialKeys: 'ctrl+/',
 };
-export const SHORTCUT_SPOTLIGHT_VOICE_SHORTCUT: KeyboardShortcutDefinition = {
+export const SHORTCUT_VOICE_SHORTCUT: KeyboardShortcutDefinition = {
 	id: 'START_VOICE_SHORTCUT',
 	name: 'Start voice shortcut',
 	initialKeys: 'ctrl+.',
@@ -23,5 +23,5 @@ export const SHORTCUT_SPOTLIGHT_VOICE_SHORTCUT: KeyboardShortcutDefinition = {
 export const SHORTCUT_MANAGER_SHORTCUTS: KeyboardShortcutDefinition[] = [
 	SHORTCUT_PANEL_SHORTCUT,
 	SHORTCUT_SPOTLIGHT_SHORTCUT,
-	SHORTCUT_SPOTLIGHT_VOICE_SHORTCUT,
+	SHORTCUT_VOICE_SHORTCUT,
 ];
