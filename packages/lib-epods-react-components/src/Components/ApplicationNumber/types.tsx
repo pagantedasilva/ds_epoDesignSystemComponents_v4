@@ -30,13 +30,13 @@ export interface ISharedOwnProps {
    */
   number: string;
   /**
-   * Show menu
-   */
-  menuItems?: React.ReactNode;
-  /**
    * Optinal ossier number
    */
   dossierNumber?: string;
+  /**
+   * React Node of the children menu
+   */
+  childrenMenu?: React.ReactNode;
 }
 
 type ISharedExternalProps = {};

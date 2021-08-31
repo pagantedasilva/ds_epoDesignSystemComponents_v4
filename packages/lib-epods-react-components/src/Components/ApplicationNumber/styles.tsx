@@ -34,8 +34,6 @@ export const getProcedureCode = (appNumber: string) => {
 export const applicationLanguageStyle = (applicationNumber: string, theme: typeof Theme) => {
   const procedureCode = getProcedureCode(applicationNumber);
 
-  console.log(procedureCode);
-
   const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
   return {
@@ -56,9 +54,14 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
   }
 }
 
-export const applicationProcedureStyle = (applicationNumber: string, theme: typeof Theme) => {
+export const applicationProcedureStyle = (applicationNumber: string, theme: typeof Theme, phase?: string) => {
   const procedureCode = getProcedureCode(applicationNumber);
   const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
+
+  const borderLeftRadius = {
+    borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0px',
+    borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0px',
+  }
 
   return {
     paddingTop: theme.applicationNumber.procedureTopPadding,
@@ -66,7 +69,7 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
     paddingLeft: theme.applicationNumber.procedureLeftPadding,
     paddingRight: theme.applicationNumber.procedureRightPadding,
 
-    borderColor: theme.applicationNumber.procedureBorderColor,
+    borderColor: procedureStyle.procedure.borderColor,
     borderStyle: 'solid',
     borderWidth: theme.applicationNumber.procedureBorderWidth,
 
@@ -78,18 +81,23 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 
     color: procedureStyle.procedure.color,
     backgroundColor: procedureStyle.procedure.backgroundColor,
-    borderColor: procedureStyle.procedure.borderColor
+    ...borderLeftRadius
   }
 }
 
-export const applicationNumberDossierLines = (theme: typeof Theme) => ({
-  position: 'relative',
-  width: '0.6rem',
-  height: '1.9rem',
-  borderBottom: `0.25rem solid ${theme.applicationNumber.procedureColor}`,
-  borderLeft: `0.25rem solid ${theme.applicationNumber.procedureColor}`,
-  marginLeft: '3.2rem',
-});
+export const applicationNumberDossierLines = (applicationNumber: string, theme: typeof Theme) => {
+  const procedureCode = getProcedureCode(applicationNumber);
+  const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
+
+  return {
+    position: 'relative',
+    width: '0.6rem',
+    height: '1.9rem',
+    borderBottom: `0.25rem solid ${procedureStyle.procedure.borderColor}`,
+    borderLeft: `0.25rem solid ${procedureStyle.procedure.borderColor}`,
+    marginLeft: '3.2rem',
+  }
+};
 
 export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
   marginTop: '1rem',

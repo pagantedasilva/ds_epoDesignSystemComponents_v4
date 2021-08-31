@@ -9,29 +9,78 @@ import {
   applicationNumberDossierLines,
   applicationNumberDossierNumber } from "./styles";
 import { IDummyProps } from "./types";
+import { TooltipDoc as Tooltip } from "../Tooltip/storybook/TooltipDoc";
 
-export const View = (props: IDummyProps) => {
-  const { phase = 'default',
-    number,
+const ApplicationNumber = (props:IDummyProps) => {
+  const {
+    phase = 'default',
     language = 'EN',
-    dossierNumber,
+    childrenMenu,
+    number,
   } = props;
 
-  console.log('number', number);
+  const codePhase = phase.length > 0 ? phase[0].toUpperCase() : 'S';
+  const [css, theme]: any = useStyletron();
+  const onClick = () => {
+    if (number) {
+      navigator.clipboard.writeText(number);
+    }
+  }
+
+  return (<div className={css(applicationNumberContainerStyle)} tabIndex={0} onClick={onClick}>
+    {phase && <div className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</div>}
+    <div className={css(applicationProcedureStyle(number, theme))}>{number}</div>
+    {language && <div className={css(applicationLanguageStyle(number, theme))}>{language}</div>}
+    {childrenMenu}
+  </div>)
+}
+
+const DossierNumber = (props: IDummyProps) => {
+  const {
+    number,
+    dossierNumber
+  } = props;
 
   const [css, theme]: any = useStyletron();
-  const codePhase = phase.length > 0 ? phase[0].toUpperCase() : 'S';
+
+  return <div className={css({display: 'flex', position: 'relative'})}>
+    <div className={css(applicationNumberDossierLines(number, theme))}></div>
+    <div className={css(applicationNumberDossierNumber(theme))}>{dossierNumber}</div>
+  </div>
+}
+
+
+function ViewLocal(props: IDummyProps) {
+  const {
+    phase,
+    language = 'EN',
+    childrenMenu,
+    number,
+    dossierNumber
+  } = props;
+
+  const codePhase = phase && phase.length > 0 ? phase[0].toUpperCase() : 'S';
+  const [css, theme]: any = useStyletron();
+  const onClick = () => {
+    if (number) {
+      navigator.clipboard.writeText(number);
+    }
+  }
 
   return <div data-epo='epo-application-number'
               className={css(applicationNumberStyle)}>
-    <div className={css(applicationNumberContainerStyle)}>
-      {phase && <div className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</div>}
-      <div className={css(applicationProcedureStyle(number, theme))}>{number}</div>
-      {language && <div className={css(applicationLanguageStyle(number, theme))}>{language}</div>}
-    </div>
-    {dossierNumber && <div className={css({display: 'flex', position: 'relative'})}>
-      <div className={css(applicationNumberDossierLines(theme))}></div>
-      <div className={css(applicationNumberDossierNumber(theme))}>{dossierNumber}</div>
-    </div>}
+      <Tooltip content="Click to copy the number" placement="right">
+        <div className={css(applicationNumberContainerStyle)} tabIndex={0} onClick={onClick}>
+          {phase && <div className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</div>}
+          <div className={css(applicationProcedureStyle(number, theme, phase))}>{number}</div>
+          {language && <div className={css(applicationLanguageStyle(number, theme))}>{language}</div>}
+          {childrenMenu}
+        </div>
+      </Tooltip>
+      {dossierNumber && <DossierNumber {...props}/>}
   </div>
 }
+
+const View = React.memo(ViewLocal);
+
+export default View;
