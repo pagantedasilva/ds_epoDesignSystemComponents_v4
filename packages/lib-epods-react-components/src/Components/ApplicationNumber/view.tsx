@@ -68,12 +68,12 @@ function ViewLocal(props: IDummyProps) {
   }
 
   return <div data-epo='epo-application-number'
-              className={css(applicationNumberStyle)}>
+              className="d-flex flex-column">
       <Tooltip content="Click to copy the number" placement="right">
-        <div className={css(applicationNumberContainerStyle)} tabIndex={0} onClick={onClick}>
-          {phase && <div className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</div>}
-          <div className={css(applicationProcedureStyle(number, theme, phase))}>{number}</div>
-          {language && <div className={css(applicationLanguageStyle(number, theme))}>{language}</div>}
+        <div className="d-flex" tabIndex={0} onClick={onClick}>
+          {phase && <div className={`d-flex align-items-center font-weight-normal ${css(applicationPhaseStyle(phase, theme))}`}>{codePhase}</div>}
+          <div className={`d-flex align-items-center font-weight-normal ${css(applicationProcedureStyle(number, theme, phase))}`}>{number}</div>
+          {language && <div className={`d-flex align-items-center font-weight-normal ${css(applicationLanguageStyle(number, theme))}`}>{language}</div>}
           {childrenMenu}
         </div>
       </Tooltip>

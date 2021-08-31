@@ -1,15 +1,6 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from "./types";
 
-export const applicationNumberStyle = {
-  display: 'flex',
-  flexDirection: 'column'
-}
-
-export const applicationNumberContainerStyle = {
-  display: 'flex',
-}
-
 export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
   borderTopLeftRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
   borderBottomLeftRadius: theme.applicationNumber.phaseBorderBottomLeftRadius,
@@ -18,10 +9,8 @@ export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
   paddingLeft: theme.applicationNumber.phaseLeftPadding,
   paddingRight: theme.applicationNumber.phaseRightPadding,
   height: theme.applicationNumber.height,
-  display: 'flex',
-  alignItems: 'center',
   fontSize: theme.applicationNumber.fontSize,
-  fontWeight: 400,
+  lineHeight: theme.applicationNumber.lineHeight,
   ...getApplicationNumberPhaseColors(phase, theme),
 })
 
@@ -33,7 +22,6 @@ export const getProcedureCode = (appNumber: string) => {
 
 export const applicationLanguageStyle = (applicationNumber: string, theme: typeof Theme) => {
   const procedureCode = getProcedureCode(applicationNumber);
-
   const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
   return {
@@ -44,13 +32,10 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
     paddingLeft: theme.applicationNumber.languageLeftPadding,
     paddingRight: theme.applicationNumber.languageRightPadding,
     height: theme.applicationNumber.height,
-    display: 'flex',
-    alignItems: 'center',
     fontSize: theme.applicationNumber.fontSize,
-    fontWeight: 400,
-
     color: languageStyle.language.color,
     backgroundColor: languageStyle.language.backgroundColor,
+    lineHeight: theme.applicationNumber.lineHeight,
   }
 }
 
@@ -74,13 +59,11 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
     borderWidth: theme.applicationNumber.procedureBorderWidth,
 
     height: theme.applicationNumber.height,
-    display: 'flex',
-    alignItems: 'center',
     fontSize: theme.applicationNumber.fontSize,
-    fontWeight: 400,
 
     color: procedureStyle.procedure.color,
     backgroundColor: procedureStyle.procedure.backgroundColor,
+    lineHeight: theme.applicationNumber.lineHeight,
     ...borderLeftRadius
   }
 }
@@ -103,6 +86,7 @@ export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
   marginTop: '1rem',
   marginLeft: '0.4rem',
   fontSize: theme.applicationNumber.fontSize,
+  lineHeight: theme.applicationNumber.lineHeight,
 });
 
 const getApplicationNumberPhaseColors = (phaseKey: string = 'default', theme: typeof Theme) => {

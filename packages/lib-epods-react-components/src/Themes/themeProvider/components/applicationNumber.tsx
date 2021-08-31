@@ -133,4 +133,5 @@ export const ApplicationNumber = {
 
 	height: 'var(--epods--application-number-height)',
 	fontSize: 'var(--epods--application-number-font-size)',
+	lineHeight: 'var(--epods--application-number-line-height)',
 };
