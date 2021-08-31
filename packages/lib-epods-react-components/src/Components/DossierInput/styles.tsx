@@ -1,3 +1,4 @@
+import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 
 export const dossierContainer = () => {
@@ -10,44 +11,42 @@ export const modalContainer = () => {
 	return {
 		background: 'var(--epods--color-bg-input)',
 		boxShadow: 'var(--epods--box-shadow-forth-elevation)',
-		maxHeight: 'var(--epods--dossier-input-height)',
+		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
 	} as StyleObject;
 };
 
 export const modalBody = () => {
 	return {
-		maxHeight: `calc(var(--epods--dossier-input-height) - var(--epods--dossier-input-footer-height))`,
+		maxHeight: `var(--epods--dossier-input-modal-body-height)`,
 	} as StyleObject;
 };
 
 export const modalFooter = () => {
 	return {
-		borderTop: '0.1rem solid var(--epods--color-border)',
-		height: 'var(--epods--dossier-input-footer-height)',
+		height: 'var(--epods--dossier-input-modal-footer-height)',
 	} as StyleObject;
 };
 
 export const modalSectionSubtitle = () => {
 	return {
 		background: 'var(--epods--dossier-bg-color)',
-		borderBottom: '0.1rem solid var(--epods--color-border)',
 		color: 'var(--epods--color-text-secondary)',
 	};
 };
 
 export const selectionRow = () => {
 	return {
-		borderStyle: 'solid',
-		borderColor: 'var(--epods--item-bg)',
-		borderRadius: 'var(--epods--border-radius)',
-		borderWidth: 'var(--epods--border-width)',
+		...borderRadius('var(--epods--border-radius)'),
+		...borderWidth('var(--epods--border-width)'),
+		...borderColor('var(--epods--item-bg)'),
+		...borderStyle('solid'),
 
 		':hover': {
 			borderColor: 'var(--epods--border-color-dark)',
 		},
 		cursor: 'pointer',
-	};
+	} as StyleObject;
 };
 
 export const blueContainer = () => {

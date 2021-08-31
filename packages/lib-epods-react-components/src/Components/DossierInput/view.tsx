@@ -30,7 +30,7 @@ const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hid
 
 	return (
 		<>
-			<div className={`${css(modalSectionSubtitle())} p-s`}>{subtitle}</div>
+			<div className={`${css(modalSectionSubtitle())} border-bottom p-s`}>{subtitle}</div>
 			{dossiers.map((result: any) => {
 				return (
 					<div
@@ -142,7 +142,11 @@ const DossierModal = ({
 							hideDossierIcon={hideDossierIcon}
 						></ModalSection>
 					</div>
-					<div className={`${css(modalFooter())} mx-s d-flex justify-content-center align-items-center`}>
+					<div
+						className={`${css(
+							modalFooter(),
+						)} border-top mx-s d-flex justify-content-center align-items-center`}
+					>
 						<Link
 							className="align-self-center d-flex align-items-center border-0 mb-xs"
 							tabIndex={0}
