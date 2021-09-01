@@ -1,5 +1,5 @@
 import React from 'react';
-import FlexLayout, { TabNode, TabSetNode } from 'flexlayout-react';
+import FlexLayout, { TabNode } from 'flexlayout-react';
 import { Button } from '../../Components/Button';
 import { Wrapper, FlexLayoutContainer, FlexLayoutWrapper, LayoutWrapper } from './styles';
 import { State, Action } from './types';
@@ -54,7 +54,7 @@ export const FlexLayoutProvider: React.FC<{
 };
 
 export const FlexLayoutRenderer: React.FC = () => {
-	const { state, dispatch } = useFlexLayoutState();
+	const { state } = useFlexLayoutState();
 
 	const factory = (node: TabNode) => {
 		const componentType = node.getComponent();

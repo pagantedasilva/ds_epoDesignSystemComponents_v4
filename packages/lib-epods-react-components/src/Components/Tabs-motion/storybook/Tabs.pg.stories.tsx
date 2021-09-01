@@ -13,11 +13,11 @@ export default {
 	component: Tabs,
 	argTypes: {
 		disabled: { table: { category: 'Theme and layout' } },
-		reverse: { table: { category: 'Theme and layout' } },
+		reverse: { table: { disable: true } },
 		headerColor: { table: { category: 'Theme and layout' } },
 		fill: { table: { category: 'Theme and layout' } },
 		orientation: { table: { category: 'Theme and layout' } },
-		arrows: { table: { category: 'Theme and layout' } },
+		arrows: { table: { disable: true } },
 		fitTabs: { table: { category: 'Theme and layout' } },
 		noUnderline: { table: { category: 'Theme and layout' } },
 		children: { table: { disable: true } },
@@ -94,7 +94,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

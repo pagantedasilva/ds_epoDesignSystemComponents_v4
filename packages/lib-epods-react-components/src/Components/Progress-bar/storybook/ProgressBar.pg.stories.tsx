@@ -9,10 +9,10 @@ export default {
 	argTypes: {
 		value: { table: { disable: true } },
 		successValue: { table: { category: 'Progress control' }, defaultValue: 100 },
-		steps: { table: { category: 'Progress control' } },
-		infinite: { table: { category: 'Theming and layout' } },
+		steps: { table: { disable: true } },
+		infinite: { table: { category: 'Progress control' } },
 		size: { table: { category: 'Theming and layout' }, defaultValue: 'large' },
-		barcolor: { table: { category: 'Theming and layout' }, control: { type: 'color' } },
+		barcolor: { table:  { disable: true } , control: { type: 'color' } },
 		showLabel: { table: { category: 'Content' }, defaultValue: true },
 		getProgressLabel: { table: { disable: true } },
 		// -----------------------------------
@@ -82,7 +82,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

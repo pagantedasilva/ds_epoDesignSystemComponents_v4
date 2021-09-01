@@ -73,7 +73,7 @@ export default {
 						}
 
 						.os-content pre {
-							background: #333;
+							background: #333 !important;
 							margin-left: -0.6rem;
 						}
 						.os-content button {
@@ -101,7 +101,7 @@ export default {
 	},
 };
 
-export const Info = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
+export const PlaygroundLite = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
 	return (
 		<div className="p-m d-flex align-items-center">
 			<Avatar {...args} name={name}></Avatar>

@@ -1,0 +1,22 @@
+/* Dossier input */
+[data-epo='epo-dossier-input-#{$version}'],
+:root ::part(epo-dossier-input-#{$version}) {
+	--epods--dossier-input-width: 28.8rem;
+	--epods--dossier-input-modal-height: 28.2rem;
+	--epods--dossier-input-modal-footer-height: 4.2rem;
+	--epods--dossier-input-modal-body-height: 24rem;
+
+	@media screen and (min-width: $epo-laptop-small-xl) {
+		--epods--dossier-input-modal-height: 28.8rem;
+		--epods--dossier-input-width: 32.4rem;
+		--epods--dossier-input-modal-footer-height: 4.7rem;
+		--epods--dossier-input-modal-body-height: 24.1rem;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--dossier-input-modal-height: 32.4rem;
+		--epods--dossier-input-width: 32.9rem;
+		--epods--dossier-input-modal-footer-height: 4.7rem;
+		--epods--dossier-input-modal-body-height: 27.7rem;
+	}
+}

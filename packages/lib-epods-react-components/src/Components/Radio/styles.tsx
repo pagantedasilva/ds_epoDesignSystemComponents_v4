@@ -107,8 +107,10 @@ export const RadioCheckmark = (
 	const ErrorBorder = $checked
 		? { ...borderWidth('0') }
 		: $isHovered
-		? { ...borderWidth('0.1rem'), ...borderColor('red'), ...borderStyle('solid') }
-		: { ...borderWidth('0.1rem'), ...borderColor('red'), ...borderStyle('solid') };
+		? { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorActive), ...borderStyle('solid') }
+		: $disabled
+		? { ...borderWidth('0') }
+		: { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorActive), ...borderStyle('solid') };
 
 	// Margin control depending on the description prop
 	const mb = props.description ? { marginBottom: 0 } : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable

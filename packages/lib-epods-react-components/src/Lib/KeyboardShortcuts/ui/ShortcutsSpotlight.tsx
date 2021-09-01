@@ -270,7 +270,6 @@ export const ShortcutsSpotlight: React.FC<{
 			}
 		}
 	}, [initialFocusOnMic, controlRef, resetTranscript]);
-	const [isLoading, setIsLoading] = React.useState(false);
 
 	const handleInputChange = function(term: string) {
 		if (!term) {

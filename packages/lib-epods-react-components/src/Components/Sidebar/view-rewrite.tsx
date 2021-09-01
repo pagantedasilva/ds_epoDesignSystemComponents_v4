@@ -101,7 +101,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				autoFocus={false}
 				focusLock={false}
 				returnFocus={false}
-				position="right"
+				placement="right"
 			>
 				<div>
 					<Item />

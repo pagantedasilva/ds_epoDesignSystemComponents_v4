@@ -3,7 +3,7 @@ export const getHTMLAttributes = (props: any) => {
 	const dataAria: any = { ...props };
 	const rest: any = { ...props };
 
-	Object.keys(dataProps).map(function(key, _index) {
+	Object.keys(dataProps).forEach(function(key, _index) {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
 		} else {
@@ -11,7 +11,7 @@ export const getHTMLAttributes = (props: any) => {
 		}
 	});
 
-	Object.keys(dataAria).map(function(key, _index) {
+	Object.keys(dataAria).forEach(function(key, _index) {
 		if (!key.startsWith('aria-')) {
 			delete dataAria[key];
 		} else {

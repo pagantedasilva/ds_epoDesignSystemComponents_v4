@@ -1,5 +1,4 @@
 import { popoverBaseStyle, popoverBodyStyle, popoverArrow } from './styles';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
 
@@ -22,13 +21,11 @@ export const overrides = (props: any) => {
 		children,
 		content,
 		overrides = {},
-		BgColor,
 		isOpen,
 		onClickOutside,
 		...rest
 	} = props;
 
-	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Inner: {
 			props: {

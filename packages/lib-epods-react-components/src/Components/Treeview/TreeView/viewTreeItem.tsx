@@ -1,7 +1,7 @@
 import React from 'react';
 import { TreeView } from './';
-import { flattenTree, propagateSelectChange } from './utils';
-import { ColorPalette, styled, Theme, useStyletron } from '../../../Themes';
+import { flattenTree } from './utils';
+import { styled, Theme, useStyletron } from '../../../Themes';
 import { MIcon } from '../../../Components/Icon';
 import { paddingSize } from '../../../Utilities/utils/Theming';
 export { TreeView };
@@ -41,7 +41,7 @@ export const TreeItemElement = styled<any, 'div', typeof Theme>('div', ({ $theme
 });
 
 export const LabelIcon = ({ icon }: any) => {
-	return <MIcon icon={icon} size="2.4rem" color="rgb(94, 124, 143)" className="mr-s"></MIcon>;
+	return <MIcon icon={icon} size="2.4rem" color="var(--epods--color-text-brand)" className="mr-s"></MIcon>;
 };
 
 export const LabelContainer = (props: any) => {
@@ -83,7 +83,7 @@ export const LabelActions = (props: any) => {
 };
 
 export const Label = ({ ...args }: any) => {
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	return (
 		<span
 			{...args}
@@ -107,7 +107,7 @@ export const Label = ({ ...args }: any) => {
 };
 
 export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	if (!isBranch) {
 		return <div className="mr-s" style={{ width: '1.8rem' }}></div>;
 	}
@@ -129,7 +129,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 		<MIcon
 			icon="keyboard_arrow_down"
 			size="1.8rem"
-			color="#5E7C8F"
+			color="var(--epods--color-text-brand)"
 			className={
 				'mr-s ' + onClick &&
 				css({
@@ -143,7 +143,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 		<MIcon
 			icon="keyboard_arrow_right"
 			size="1.8rem"
-			color="#5E7C8F"
+			color="var(--epods--color-text-brand)"
 			className={
 				'mr-s ' + onClick &&
 				css({
@@ -157,7 +157,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 };
 
 export const LabelCheckBox = ({ variant, ...rest }: any) => {
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	switch (variant) {
 		case 'all':
 			return (
@@ -176,7 +176,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					})}
 					{...rest}
 				>
-					<MIcon icon="check" color="var(--epods--color-text-inverted)" size="1.8rem" />
+					<MIcon icon="check" color="var(--epods--color-text-brand)" size="1.8rem" />
 				</span>
 			);
 		case 'none':
@@ -216,7 +216,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					})}
 					{...rest}
 				>
-					<MIcon icon="remove" color="var(--epods--color-text-inverted)" size="1.8rem" />
+					<MIcon icon="remove" color="var(--epods--color-text-brand)" size="1.8rem" />
 				</span>
 			);
 		default:

@@ -27,6 +27,7 @@ interface ICheckboxIcon {
 export const CheckboxIcon = (theme: any) => {
 	return {
 		fill: theme.colors.tickMarkFill,
+		color: theme.colors.tickMarkFill,
 		fontSize: '1.6rem',
 		width: '1.6rem',
 		height: '1.6rem',
@@ -158,13 +159,7 @@ export const CheckboxCheckmark = (
 	const positiveBorder =
 		$checked || $isIndeterminate || props.disabled
 			? {}
-			: $isHovered
-			? {
-					...borderWidth('0.1rem'),
-					...borderColor($theme.colors.tickFillPositiveSelected),
-					...borderStyle('solid'),
-			  }
-			: {
+			: $isHovered && {
 					...borderWidth('0.1rem'),
 					...borderColor($theme.colors.tickFillPositiveSelected),
 					...borderStyle('solid'),

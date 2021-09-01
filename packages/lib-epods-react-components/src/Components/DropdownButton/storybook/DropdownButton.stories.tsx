@@ -74,6 +74,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 	return (
 		<DropdownButton
 			theme="tertiary"
+			icon="filter_funnel"
 			multiselect
 			styleListContainer={{
 				width: '300px',

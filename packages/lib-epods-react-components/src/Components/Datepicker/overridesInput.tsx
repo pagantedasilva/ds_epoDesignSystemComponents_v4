@@ -1,8 +1,5 @@
 import React from 'react';
-import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import { MIcon } from '../Icon';
 import {
 	InputEpoCustoms,
 	InputBaseFontStyle,

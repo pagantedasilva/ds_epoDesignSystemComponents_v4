@@ -3,6 +3,9 @@
 [data-epo='epo-tooltip-#{$version}'],
 :root ::part(epo-popover-#{$version}),
 :root ::part(epo-tooltip-#{$version}) {
+	--epods--popover-text: var(--epods--color-text-inverted);
+	--epods--popover-background: var(--epods--color-bg-overlays);
+
 	--epods--popover-padding: 0.7rem;
 	--epods--popover-fontSize: var(--epods--font-size-p);
 	--epods--popover-lineHeight: 2.4rem;

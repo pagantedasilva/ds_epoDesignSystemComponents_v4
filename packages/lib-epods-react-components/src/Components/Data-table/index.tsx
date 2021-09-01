@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react';
+import React from 'react';
 import { ISmartProps } from './types';
 import { Dropdown } from '../Dropdown';
 import { View } from './view';
@@ -12,7 +12,7 @@ export type DataTableProps = ISmartProps;
 export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { columns, hideColumns } = props;
 
-	const [selectedColumns, setSelectedColumns] = useState(columns);
+	const [selectedColumns, setSelectedColumns] = React.useState(columns);
 
 	const onColumnToggle = (event: any) => {
 		const selectedColumns = event.value;
@@ -61,7 +61,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	return (
 		<View rootref={ref} {...newProps}>
 			{props.children}
-			{columnComponents && columnComponents}
+			{columnComponents}
 		</View>
 	);
 });

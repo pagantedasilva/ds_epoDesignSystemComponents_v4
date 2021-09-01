@@ -8,7 +8,7 @@ export default {
 	component: _Spinner,
 	argTypes: {
 		presetSize: { table: { category: 'Theming and size' } },
-		size: { table: { category: 'Theming and size' } },
+		size: { table: { disable: true } },
 		theme: { table: { category: 'Theming and size' } },
 		...getStorybookBaseTableConfig,
 		id: { table: { disable: true, category: 'Root item properties' } },
@@ -71,7 +71,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

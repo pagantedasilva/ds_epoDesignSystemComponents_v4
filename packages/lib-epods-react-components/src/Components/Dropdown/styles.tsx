@@ -258,9 +258,6 @@ export const tagOverrideDropdown = (props: any) => {
 		}
 		return borderColor('var(--epods--dropdown-multi-tag-border-color)');
 	};
-	const tagBg = props.readOnly
-		? 'var(--epods--dropdown-multi-tag-readonly-bg-color)'
-		: 'var(--epods--dropdown-multi-tag-bg-color)';
 	return {
 		props: {
 			overrides: {
@@ -376,12 +373,12 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 					>
 						{props.value?.length > 0 && (
 							<span className={css({ color: 'var(--epods--dropdrown-text-color)' })}>
-								{props.textMultiSummary && props.textMultiSummary}
+								{props.textMultiSummary}
 							</span>
 						)}
 						{props.value?.length === 0 && (
 							<span className={css({ color: 'var(--epods--placeholder-color)' })}>
-								{props.placeholder && props.placeholder}
+								{props.placeholder}
 							</span>
 						)}
 						{props.preset === 'multi' && (

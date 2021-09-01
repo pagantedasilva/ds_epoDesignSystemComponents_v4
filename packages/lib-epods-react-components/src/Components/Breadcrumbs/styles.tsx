@@ -14,7 +14,7 @@ export const BreadcrumbsStylesListItems = (theme: typeof Theme) => {
 export const BreadcrumbsStylesList = (theme: typeof Theme) => {
 	return {
 		display: 'flex',
-		alignItems: 'baseline',
+		alignItems: 'center',
 		flex: '0 1 auto',
 		minWidth: '0',
 		flexWrap: 'wrap' as any,
