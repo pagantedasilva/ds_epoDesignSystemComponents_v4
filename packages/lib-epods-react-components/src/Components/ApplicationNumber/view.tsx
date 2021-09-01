@@ -28,7 +28,7 @@ function ViewLocal(props: IDummyProps) {
   const {
     phase,
     language = 'EN',
-    childrenMenu,
+    contextMenu,
     number,
     dossierNumber
   } = props;
@@ -48,7 +48,7 @@ function ViewLocal(props: IDummyProps) {
           {phase && <div className={`d-flex align-items-center font-weight-normal ${css(applicationPhaseStyle(phase, theme))}`}>{codePhase}</div>}
           <div className={`d-flex align-items-center font-weight-normal ${css(applicationProcedureStyle(number, theme, phase))}`}>{number}</div>
           {language && <div className={`d-flex align-items-center font-weight-normal ${css(applicationLanguageStyle(number, theme))}`}>{language}</div>}
-          {childrenMenu}
+          {contextMenu}
         </div>
       </Tooltip>
       {dossierNumber && <DossierNumber {...props}/>}

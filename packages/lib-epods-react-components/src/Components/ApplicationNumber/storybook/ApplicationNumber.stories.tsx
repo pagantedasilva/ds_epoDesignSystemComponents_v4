@@ -1,22 +1,24 @@
 import * as React from 'react';
 import { ApplicationNumber } from "../index";
-import { getStorybookBaseTableConfig } from "../../../Utilities/types/SharedProps";
 import { FormControl } from "../../Form-control";
 import { Dropdown } from "../../Dropdown";
 import { useState } from "react";
 import { useStyletron } from "../../../Themes";
-import { TPhaseTypes } from "../types";
+import { TContextMenuItems, TPhaseTypes } from "../types";
 import { NestedMenus, StatefulMenu } from "baseui/menu";
 import { PLACEMENT, StatefulPopover } from "baseui/popover";
 import { Button } from "../../Button";
 import { MIcon } from "../../Icon";
-import { Theme } from "../../../Themes/themeProvider/ThemeProvider";
 
 export default {
   title: 'Information/ApplicationNumber',
   component: ApplicationNumber,
   argTypes: {
-    ...getStorybookBaseTableConfig,
+    language: { table: { category: 'Layout' } },
+    phase: { table: { category: 'Layout' } },
+    number: { table: { category: 'Layout' } },
+    dossierNumber: { table: { category: 'Layout' } },
+    contextMenu: { table: { category: 'Layout' } },
   },
   parameters: {
     actions: {
@@ -101,7 +103,6 @@ export const Basic = () => {
     <div className="mt-l">
       <ApplicationNumber
         phase={phaseValue[0].id || 'default'}
-        data-epo="epo-application-number"
         number={appNumberValue[0].label || 'default'}
       />
     </div>
@@ -133,10 +134,7 @@ export const ApplicationNumberWithoutPhase = () => {
       </FormControl>
     </div>
     <div className="mt-l">
-      <ApplicationNumber
-        data-epo="epo-application-number"
-        number={appNumberValue[0].label || 'default'}
-      />
+      <ApplicationNumber number={appNumberValue[0].label || 'default'} />
     </div>
   </div>
 }
@@ -184,7 +182,6 @@ export const DisplayDossierNumber = () => {
     <div className="mt-l">
       <ApplicationNumber
         phase={phaseValue[0].id || 'default'}
-        data-epo="epo-application-number"
         number={appNumberValue[0].label || 'default'}
         dossierNumber="SA 154 38987"
       />
@@ -192,7 +189,7 @@ export const DisplayDossierNumber = () => {
   </div>
 }
 
-const ListItemStyle = ({$theme, $isHighlighted, $disabled }:{ $theme: typeof Theme, $isHighlighted: boolean }) => {
+const ListItemStyle = ({$isHighlighted, $disabled }:{ $isHighlighted: boolean, $disabled: boolean }) => {
     return {
       color: $disabled ? 'var(--epods--color-grey-600)' : 'var(--epods--color-grey-950)',
       marginLeft: '0.4rem',
@@ -256,10 +253,8 @@ const SampleMenu = (props) => {
                        }} />
 }
 
-const SamplePopover = (props: { items: [{label: string}], appNumber: string}) => {
+const SamplePopover = (props: { items: TContextMenuItems[], appNumber: string}) => {
   const onItemSelect = (parameter: any) => {
-    console.log(parameter, ' was selected');
-
     if (parameter.item.label.toLowerCase() === 'copy') {
       navigator.clipboard.writeText(props.appNumber);
     }
@@ -288,7 +283,7 @@ export const ApplicationNumberWithMenu = () => {
   const [appNumberValue, setAppNumberValue] = useState<({ label: string, id: string })[]>([{ label: 'PCT 1234 567 89', id: 'pct' },]);
   const [css] = useStyletron();
 
-  const items = [
+  const menuItems = [
       { label: 'Copy', iconBefore: 'create' },
       { label: 'Share with...', iconBefore: 'share' },
       { label: 'Open in:', disabled: true },
@@ -335,10 +330,9 @@ export const ApplicationNumberWithMenu = () => {
     <div className="mt-l">
       <ApplicationNumber
         phase={phaseValue[0].id || 'default'}
-        data-epo="epo-application-number"
         number={appNumberValue[0].label || 'default'}
         dossierNumber="SA 154 38987"
-        childrenMenu={<SamplePopover items={items} appNumber={appNumberValue[0].label}/>}
+        contextMenu={<SamplePopover items={menuItems} appNumber={appNumberValue[0].label}/>}
       />
     </div>
   </div>

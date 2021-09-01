@@ -44,8 +44,8 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
   const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
   const borderLeftRadius = {
-    borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0px',
-    borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0px',
+    borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0rem',
+    borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0rem',
   }
 
   return {

@@ -15,6 +15,13 @@ type TLanguage = {
 export type TPhaseColors = Record<string, {code: string, label: string, color: string, backgroundColor: string}>
 export type TProcedureLanguageColors = Record<string, {id: string, label: string, procedure: TProcedure, language: TLanguage}>
 export type TPhaseTypes = 'search' | 'examination' | 'oposition' | 'appeal' | 'post grand' | 'default';
+export type TContextMenuItems = {
+  label: string,
+  iconBefore?: string,
+  iconAfter?: string,
+  disabled?: boolean,
+  href?: string
+}
 
 export interface ISharedOwnProps {
   /**
@@ -34,9 +41,9 @@ export interface ISharedOwnProps {
    */
   dossierNumber?: string;
   /**
-   * React Node of the children menu
+   * React Node of the context menu
    */
-  childrenMenu?: React.ReactNode;
+  contextMenu?: React.ReactNode;
 }
 
 type ISharedExternalProps = {};
