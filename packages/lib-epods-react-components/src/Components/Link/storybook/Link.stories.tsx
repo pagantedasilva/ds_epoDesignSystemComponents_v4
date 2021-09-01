@@ -45,25 +45,20 @@ export const Info = (args: ISmartProps) => {
 				className="m-s"
 				data-attr="test-attr"
 				tabIndex={0}
-				aria-label="Link to nowhere"
+				aria-label="Open document"
 				href={'javascript:void(0)'}
 			>
-				Link to nowhere
+				Open document
 			</Link>
 		</>
 	);
 };
 export const Icons = (args: ISmartProps) => (
 	<p>
-		Lorem ipsum dolor, <Link href={'javascript:void(0)'}>Link text</Link> elit. Lorem ipsum dolor,{' '}
-		<Link href={'javascript:void(0)'} iconBefore="open_in_new">
-			Link text
-		</Link>{' '}
-		adipisicing. Sit amet,{' '}
+		Go to {' '}
 		<Link href={'javascript:void(0)'} iconAfter="open_in_new">
-			Link text
+			Patent Workbench (PWB)
 		</Link>
-		.
 	</p>
 );
 

@@ -9,7 +9,6 @@ export default {
 	argTypes: {
 		placement: { table: { category: 'Theming and layout' }, defaultValue: 'right' },
 		showArrow: { table: { category: 'Theming and layout' }, defaultValue: true },
-		BgColor: { table: { category: 'Theming and layout' } },
 		children: { table: { disable: true } },
 		content: { table: { disable: true } },
 		triggerType: { table: { category: 'Control' } },
@@ -20,7 +19,7 @@ export default {
 		returnFocus: { table: { disable: true } },
 		dismissOnClickOutside: { table: { disable: true } },
 		dismissOnEsc: { table: { disable: true } },
-		ignoreBoundary: { table: { category: 'Control' }, defaultValue: true },
+		ignoreBoundary: { table: { disable: true }, defaultValue: true },
 		popperOptions: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		isOpen: { table: { disable: true } },
@@ -100,7 +99,7 @@ export default {
 						}
 
 						.os-content pre {
-							background: #333;
+							background: #333 !important;
 							margin-left: -0.6rem;
 						}
 						.os-content button {

@@ -1,6 +1,6 @@
 [data-epo='epo-card-#{$version}'],
 :root ::part(epo-card-#{$version}) {
-	--epods--card-header-icon-color: var(--epods--item-selected-icon-headers);
+	--epods--card-header-icon-color: var(--epods--color-text-brand);
 	--epods--card-header-icon-size: 2.4rem;
 	--epods--card-header-icon-margin: var(--epods--space-inset-s);
 

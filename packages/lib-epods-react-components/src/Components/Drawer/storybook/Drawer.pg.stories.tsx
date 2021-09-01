@@ -1,10 +1,7 @@
 import React, { useState } from 'react';
-import MemoDrawer, { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
-import { DrawerSubtitle, DrawerTitle } from '..';
+import { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
 import { Button } from '../../Button';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { DrawerLeft, DrawerBottom, DrawerRight, DrawerTop } from './Drawer.stories';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/Drawer',
 	component: Drawer,
@@ -14,9 +11,9 @@ export default {
 		closeable: { table: { category: 'Control' } },
 		size: { table: { category: 'Control' } },
 		offset: { table: { category: 'Control' } },
-		zIndex: { table: { category: 'Control' } },
 		showBackdrop: { table: { category: 'Control' }, defaultValue: false },
-		children: { table: { category: 'Content' } },
+		zIndex: { table: { disable: true } },
+		children: { table: { disable: true } },
 		maintitle: { table: { category: 'Content' }, defaultValue: 'Title' },
 		subtitle: { table: { category: 'Content' }, defaultValue: 'Subtitle' },
 		onBackdropClick: { table: { disable: true } },
@@ -88,7 +85,7 @@ export default {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -132,7 +129,7 @@ export const PlaygroundLite = ({
 	const [openDrawer4, setOpenDrawer4] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
-		<div className="p-m">
+		<div className="p-m" >
 			<Button
 				className="m-s"
 				onClick={() => {
