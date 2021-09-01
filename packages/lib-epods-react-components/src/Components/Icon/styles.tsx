@@ -119,10 +119,6 @@ export const svgStyles = (props: any) => {
 			break;
 
 		case 'onlyIconButton':
-			iconStyles = buttonOnlyIconStyle;
-			iconSize = 'var(--epods--icon-small)';
-			break;
-
 		case 'checkboxInset':
 			iconStyles = buttonOnlyIconStyle;
 			iconSize = 'var(--epods--icon-small)';

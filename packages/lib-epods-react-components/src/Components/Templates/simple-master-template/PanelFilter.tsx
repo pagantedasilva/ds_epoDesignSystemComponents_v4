@@ -49,7 +49,7 @@ export const PanelFilter = (_props: any) => {
 	const onRemoveFilters = () => {
 		setFilter(0);
 		// eslint-disable-next-line array-callback-return
-		Object.keys(state).map(key => {
+		Object.keys(state).forEach(key => {
 			dispach({ field: key, value: '' });
 		});
 	};

@@ -108,7 +108,7 @@ export const RadioCheckmark = (
 		? { ...borderWidth('0') }
 		: $isHovered
 		? { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorActive), ...borderStyle('solid') }
-		: $disabled 
+		: $disabled
 		? { ...borderWidth('0') }
 		: { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorActive), ...borderStyle('solid') };
 

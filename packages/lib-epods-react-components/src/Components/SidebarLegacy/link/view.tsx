@@ -7,11 +7,9 @@ import {
 	containerLinkSidebarExpanded,
 } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { Icon } from '../../Icon';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../../../Utilities/hoc/withPermissions';
-import { useStyletron } from '../../../Themes';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -29,7 +27,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 		htmlFor,
 		...rest
 	} = props;
-	const [css] = useStyletron();
+
 	if (allowed === false) {
 		return (
 			<span style={{ display: 'inline-flex', width: htmlFor === 'sideBar' ? '100%' : 'inherit' }}>

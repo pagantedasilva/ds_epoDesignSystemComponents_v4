@@ -10,9 +10,9 @@ import * as meta from '../../meta-data.json';
 
 type EpoType = IDummyProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { overrides, ...rest } = props;
+	const { overrides } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
-	const [css, theme]: any = useStyletron();
+	const [theme]: any = useStyletron();
 
 	return (
 		<div>

@@ -433,14 +433,8 @@ const buttonThemePhantomToggle = (props: any, isSelected: boolean) => {
 const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: 'transparent',
-		color:
-			props.isSelected || isSelected
-				? 'var(--epods--color-progress-steps)'
-				: 'var(--epods--color-progress-steps)',
-		fill:
-			props.isSelected || isSelected
-				? 'var(--epods--color-progress-steps)'
-				: 'var(--epods--color-progress-steps)',
+		color: (props.isSelected || isSelected) && 'var(--epods--color-progress-steps)',
+		fill: (props.isSelected || isSelected) && 'var(--epods--color-progress-steps)',
 		fontSize: 'var(--epods--font-size-p)',
 		':hover': {
 			color: 'var(--epods--color-progress-steps)',

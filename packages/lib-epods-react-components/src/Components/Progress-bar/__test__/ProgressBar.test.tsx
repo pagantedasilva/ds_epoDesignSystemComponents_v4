@@ -5,7 +5,7 @@ import { ProgressBar } from '../';
 
 describe('Progress bar component', () => {
 	test('is rendered', () => {
-		const { getByTestId, debug } = render(<ProgressBar data-testid="epo-progressbar" value={20} />);
+		const { getByTestId } = render(<ProgressBar data-testid="epo-progressbar" value={20} />);
 
 		const progressBar = getByTestId('epo-progressbar');
 		expect(progressBar).toHaveAttribute('value', '20');

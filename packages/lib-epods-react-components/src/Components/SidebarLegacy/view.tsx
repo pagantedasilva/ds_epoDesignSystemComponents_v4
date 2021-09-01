@@ -13,12 +13,10 @@ import {
 	sidbarCollapse,
 	sidebarTitle,
 } from './styles';
-import { ThemeProvider } from 'baseui';
 import { Link } from './link';
 import { StatefulTooltip } from '../Tooltip';
 import { styled } from 'styletron-react';
 import { IDummyProps, IItem } from './types';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 type EpoType = IDummyProps;
 
