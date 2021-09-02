@@ -26,12 +26,15 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	);
 };
 
-export const MIcon = React.forwardRef((props: any, ref: any) => {
+const _MIcon = React.forwardRef((props: any, ref: any) => {
 	const { size, color, icon, className, ...rest } = props;
+	const defaultIcon = 'material-icons';
+	const cssClassName = className ? `${className} ${defaultIcon}` : defaultIcon;
+
 	return (
 		<i
 			ref={ref}
-			className={props.className + ' material-icons'}
+			className={cssClassName}
 			style={{
 				...{
 					fontSize: size,
@@ -45,3 +48,5 @@ export const MIcon = React.forwardRef((props: any, ref: any) => {
 		</i>
 	);
 });
+
+export const MIcon = React.memo(_MIcon);
