@@ -87,35 +87,33 @@ export const FilterOnOverlayDialog = ({ ...args }: CardIPropTypes) => {
 						const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
 						return (
 							<div key={index}>
-								<div key={index}>
-									<Checkbox
-										{...args}
-										aria-label="Checkbox label"
-										data-attr="custom attr"
-										className={`test-class mb-m`}
-										id={`test-id-${index}`}
-										name={`test-name-${index}`}
-										checked={car.value}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											const newArr = [
-												...checkedCars.slice(0, index),
-												target.checked,
-												...checkedCars.slice(index + 1),
-											];
-											setCheckedCars(newArr);
-										}}
-									>
-										<div>
-											<Highlighter
-												highlightClassName="font-weight-bolder bg-transparent pr-0"
-												searchWords={[query]}
-												autoEscape={true}
-												textToHighlight={concatCarString}
-											/>
-										</div>
-									</Checkbox>
-								</div>
+								<Checkbox
+									{...args}
+									aria-label="Checkbox label"
+									data-attr="custom attr"
+									className={`test-class mb-m`}
+									id={`test-id-${index}`}
+									name={`test-name-${index}`}
+									checked={car.value}
+									onChange={(e: any) => {
+										const target = e.target as HTMLInputElement;
+										const newArr = [
+											...checkedCars.slice(0, index),
+											target.checked,
+											...checkedCars.slice(index + 1),
+										];
+										setCheckedCars(newArr);
+									}}
+								>
+									<div>
+										<Highlighter
+											highlightClassName="font-weight-bolder bg-transparent pr-0"
+											searchWords={[query]}
+											autoEscape
+											textToHighlight={concatCarString}
+										/>
+									</div>
+								</Checkbox>
 							</div>
 						);
 					})}
@@ -177,7 +175,7 @@ export const FiltersOnCard = ({ ...args }: CardIPropTypes) => {
 					header={CustomCardTitle}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>}
 				>
-					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
 							{isPizzaHighlighted ? (
