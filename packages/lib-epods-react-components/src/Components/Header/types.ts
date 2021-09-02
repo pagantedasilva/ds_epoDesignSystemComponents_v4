@@ -54,6 +54,10 @@ export interface ISharedOwnProps {
 	 * Children of the component
 	 */
 	//children?: ReactNode;
+	/**
+	 * Defines the additional class namea of the header
+	 */
+	className?: string;
 }
 
 /**
