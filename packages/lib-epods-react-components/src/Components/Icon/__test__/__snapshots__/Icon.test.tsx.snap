@@ -3,7 +3,7 @@
 exports[`Icon component is rendered  1`] = `
 <i
   aria-hidden="true"
-  class="undefined material-icons"
+  class="material-icons"
   data-testid="epo-icon"
 >
   warning
@@ -12,7 +12,7 @@ exports[`Icon component is rendered  1`] = `
 
 exports[`Icon component is rendered with tooltip 1`] = `
 <i
-  class="undefined material-icons"
+  class="material-icons"
   data-testid="epo-icon-tooltip"
   role="button"
   tabindex="0"

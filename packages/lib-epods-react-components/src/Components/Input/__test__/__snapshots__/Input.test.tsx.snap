@@ -41,7 +41,7 @@ exports[`Input component is rendered as number 1`] = `
     class="epo_aj epo_b6 epo_c2 epo_c3 epo_be epo_bf epo_av epo_ay epo_c4 epo_c5 epo_ae epo_bg epo_ag epo_bh epo_c6 epo_c7 epo_bi epo_bj"
   >
     <i
-      class="undefined material-icons"
+      class="material-icons"
       style="font-size: 1.8rem; color: rgb(11, 12, 12);"
     >
       search

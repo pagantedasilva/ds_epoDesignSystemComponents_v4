@@ -120,7 +120,7 @@ exports[`Tabs component is rendered with icons 1`] = `
         data-baseweb="artwork-container"
       >
         <i
-          class="undefined material-icons"
+          class="material-icons"
           style="font-size: 1.8rem;"
         >
           open_in_new
@@ -143,7 +143,7 @@ exports[`Tabs component is rendered with icons 1`] = `
         data-baseweb="artwork-container"
       >
         <i
-          class="undefined material-icons"
+          class="material-icons"
           style="font-size: 1.8rem;"
         >
           open_in_new
@@ -166,7 +166,7 @@ exports[`Tabs component is rendered with icons 1`] = `
         data-baseweb="artwork-container"
       >
         <i
-          class="undefined material-icons"
+          class="material-icons"
           style="font-size: 1.8rem;"
         >
           open_in_new
