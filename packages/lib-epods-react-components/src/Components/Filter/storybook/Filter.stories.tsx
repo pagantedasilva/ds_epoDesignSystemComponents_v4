@@ -76,7 +76,7 @@ export const FilterOnOverlayDialog = ({ ...args }: CardIPropTypes) => {
 					value={query}
 					className="mb-m"
 				/>
-				<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+				<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
 					<div className="h4">Pre-defined filters</div>
 					<Badge className="ml-s" theme="grey">
 						{carResults.length}
@@ -150,7 +150,7 @@ export const FiltersOnCard = ({ ...args }: CardIPropTypes) => {
 	const [isBurgerHighlighted, setIsBurgerHighlighted] = useState(false);
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '8px' }}>
+			<div style={{ display: 'flex', padding: '0.8rem' }}>
 				<div className="h4">Pre-defined filters</div>
 				<Badge className="ml-s" theme="grey">
 					1 0 1
