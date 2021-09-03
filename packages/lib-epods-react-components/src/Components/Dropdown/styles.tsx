@@ -79,31 +79,33 @@ export const dropdownStatusStyle = (
 	};
 };
 
+export const InputDefaultSize = {
+	lineHeight: 'var(--epods--dropdown-input-size-default)',
+	height: 'var(--epods--dropdown-input-size-default)',
+}
+
 /**
  * SPACING
  */
 export const inputSizesStyle = (props: any) => {
-	if (props.size == 'compact') {
+	if (props.size === 'compact') {
 		return {
 			lineHeight: 'var(--epods--dropdown-input-size-small)',
 			height: 'var(--epods--dropdown-input-size-small)',
 		};
 	}
-	if (props.size == 'large') {
+	if (props.size === 'large') {
 		return {
 			lineHeight: 'var(--epods--dropdown-input-size-large)',
 			height: 'var(--epods--dropdown-input-size-large)',
 		};
 	}
-	return {
-		lineHeight: 'var(--epods--dropdown-input-size-default)',
-		height: 'var(--epods--dropdown-input-size-default)',
-	};
+	return InputDefaultSize;
 };
 
 export const inputPresetMultiStyle = (props: any) => {
 	let hideInput = {};
-	if (props.preset == 'multi' || props.preset == 'multi-tags') {
+	if (props.preset === 'multi' || props.preset === 'multi-tags') {
 		hideInput = {
 			height: '0rem',
 			width: '0rem',
@@ -124,22 +126,30 @@ export const valueContainerInputBadge = (_props: IDummyProps) => {
 		return {};
 	}
 };
+
+export const defaultPaddingContainerStyles = {
+	minHeight: 'calc(var(--epods--dropdown-height-default) - 0.2rem)',
+	paddingTop: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 0.2rem) / 2)',
+	paddingBottom: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 0.2rem) / 2)',
+	paddingLeft: 'var(--epods--dropdown-padding-sides)',
+};
+
 // dropdownPaddingComboStyles
 export const valueContainerPaddingStyles = ($theme: any, props: IDummyProps) => {
 	const _simpleSmall = {
-		minHeight: 'calc(var(--epods--dropdown-height-small) - 0.2rem)',
+		minHeight: defaultPaddingContainerStyles.minHeight,
 		paddingTop:
 			props.preset == 'multi-tags'
 				? 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-small)) - 0.2rem) / 2)'
-				: 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-input-size-small) - 0.2rem) / 2)',
+				: defaultPaddingContainerStyles.paddingTop,
 		paddingBottom:
 			props.preset == 'multi-tags'
 				? 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-multi-tag-height) - (2 * var(--epods--dropdown-multi-tag-margin-v-small)) - 0.2rem) / 2)'
-				: 'calc((var(--epods--dropdown-height-small) - var(--epods--dropdown-input-size-small) - 0.2rem) / 2)',
+				: defaultPaddingContainerStyles.paddingBottom,
 		paddingLeft:
 			props.type == 'search'
 				? 'var(--epods--dropdown-padding-left-icon)'
-				: 'var(--epods--dropdown-padding-sides)',
+				: defaultPaddingContainerStyles.paddingLeft,
 	};
 	const _simpleDefault = {
 		minHeight: 'calc(var(--epods--dropdown-height-default) - 0.2rem)',

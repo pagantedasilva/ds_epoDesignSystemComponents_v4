@@ -10,6 +10,8 @@ import { Value } from '../types';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 
+import { Dropdown as BaseDropdown } from '../base';
+
 export default {
 	title: 'Form/Dropdown',
 	component: Dropdown,
@@ -81,6 +83,91 @@ export default {
 			},
 		},
 	},
+};
+
+export const BaseComponent = (args: IPropTypes) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css, theme] = useStyletron();
+	return (
+		<FormControl
+			caption="Optional help text"
+			label={
+				<>
+					<span>Dropdown component only with DS styling (no custom logic)</span>
+				</>
+			}
+		>
+			<BaseDropdown
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+			/>
+		</FormControl>
+	);
+};
+
+export const RefBaseOverrides = () => {
+	const [isOpen, setIsOpen] = useState(false);
+	const myRef = React.createRef();
+	const [dvalue, setDValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<any>('');
+
+	const [css, theme] = useStyletron();
+
+	const f = function(k: any, v: any) {
+		return k && v && typeof v !== 'number' ? '' + v : v;
+	};
+
+	return (
+		<div>
+			<div
+				style={{
+					width: '60rem',
+					padding: '1.6rem',
+				}}
+			>
+				<BaseDropdown
+					ref={myRef}
+					id="epo-dropdown-97586"
+					value={value}
+					onChange={params => setValue(params.value)}
+					options={options}
+				/>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setIsOpen(true);
+						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+						console.log('myRef :: ', myRef);
+					}}
+				>
+					Press to get the REF
+				</Button>
+				<h4>Ref result</h4>
+				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							ControlContainer: {
+								style: {
+									backgroundColor: 'var(--epods--color-primary)',
+									color: 'white',
+								},
+							},
+						},
+						null,
+						4,
+					)}
+				></Textarea>
+			</div>
+		</div>
+	);
 };
 
 export const Info = (args: IPropTypes) => {
