@@ -66,8 +66,6 @@ export const DatepickerSpacingGlobal = (theme: typeof Theme) => {
 };
 
 export const DatepickerSpacingMonthSelector = (theme: typeof Theme) => {
-	console.log(theme.calendar)
-
 	return {
 		paddingLeft: 'var(--epods--space-inset-m)',
 		paddingRight: 'var(--epods--space-inset-m)',

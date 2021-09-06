@@ -41,34 +41,7 @@ export const BaseComponentStyling = (props: any) => ({
     props: {
       overrides: {
         ClearIcon: {
-          component: (props: any) => <Delete color="red" />
-          // style: ({
-          //           $theme,
-          //           $isFocused,
-          //           $disabled,
-          //           $error,
-          //           $positive,
-          //           $adjoined,--epods--calendar-header-background:
-          //           $size,
-          //           $required,
-          //           $position
-          //         }) => ({
-          //   outline: `${$theme.colors.warning600} solid`,
-          //   backgroundColor: $theme.colors.warning600
-          // })
-          // component: (props: any) => <Delete {...props} />
-          // component: (props: any) => <Delete
-          //   role="button"
-          //   tabIndex={0}
-          //   style={{
-          //     fontSize: '1.6rem',
-          //     cursor: 'pointer',
-          //     width: '2.0rem',
-          //     height: '2.0rem',
-          //     ':focus': focusRing,
-          //   }}
-          //   {...props}
-          // />
+          component: (props: any) => <Delete />
         }
       }
     }

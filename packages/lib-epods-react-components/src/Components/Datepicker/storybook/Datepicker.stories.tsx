@@ -83,7 +83,7 @@ export const BaseComponent = (args: IPropTypes) => {
 				onChange={({ date }) =>
 					setValue(Array.isArray(date) ? date : [date])
 				}
-				// clearable
+				clearable
 			/>
 		</FormControl>
 	);
