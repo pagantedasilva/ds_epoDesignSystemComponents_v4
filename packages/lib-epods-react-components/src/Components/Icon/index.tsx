@@ -49,5 +49,4 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 	);
 });
 
-// export const MIcon = _MIcon
 export const MIcon = React.memo(_MIcon);
