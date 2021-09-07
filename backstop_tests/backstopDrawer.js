@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'drawer visual tests',
+	id: 'Drawer visual tests',
 	viewports: [
 		{
 			label: 'XS',
@@ -41,52 +41,47 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with drawer top',
+			label: 'on the top',
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root button'],
-			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with drawer bottom',
+			label: 'on the bottom',
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=overlays-drawer--drawer-bottom&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root button'],
-			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with drawer right',
+			label: 'on the right',
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=overlays-drawer--drawer-right&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root button'],
-			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with drawer left',
+			label: 'on the left',
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=overlays-drawer--drawer-left&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root button'],
-			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with drawer offset',
+			label: 'with offset',
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=overlays-drawer--drawer-offset&args=&viewMode=story',
 			selectors: ['#root'],
 			clickSelectors: ['#root button'],
-			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
