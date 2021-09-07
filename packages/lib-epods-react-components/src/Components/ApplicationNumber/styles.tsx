@@ -2,6 +2,9 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
 
 export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
+	display: 'flex',
+	alignItems: 'center',
+	fontWeight: 'normal',
 	borderTopLeftRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
 	borderBottomLeftRadius: theme.applicationNumber.phaseBorderBottomLeftRadius,
 	paddingTop: theme.applicationNumber.phaseTopPadding,
@@ -25,6 +28,9 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
 	const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
 	return {
+		display: 'flex',
+		alignItems: 'center',
+		fontWeight: 'normal',
 		borderTopRightRadius: theme.applicationNumber.languageBorderTopRightRadius,
 		borderBottomRightRadius: theme.applicationNumber.languageBorderBottomRightRadius,
 		paddingTop: theme.applicationNumber.languageTopPadding,
@@ -49,6 +55,9 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 	};
 
 	return {
+		display: 'flex',
+		alignItems: 'center',
+		fontWeight: 'normal',
 		paddingTop: theme.applicationNumber.procedureTopPadding,
 		paddingBottom: theme.applicationNumber.procedureBottomPadding,
 		paddingLeft: theme.applicationNumber.procedureLeftPadding,
