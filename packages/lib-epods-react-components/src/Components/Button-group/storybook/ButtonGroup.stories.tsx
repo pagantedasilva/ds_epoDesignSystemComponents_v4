@@ -11,6 +11,7 @@ import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { IDummyProps } from 'src/Components/Button/types';
+import { ButtonGroup as BaseComponentButtonGroup } from '../base';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -56,7 +57,7 @@ const clickControl = (args: IDummyProps, selected: number[], index: number, setS
 	}
 };
 
-export const Base = (args: IPropTypes) => {
+export const Info = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 	const myRef = React.createRef<any>();
 
@@ -89,6 +90,7 @@ export const Base = (args: IPropTypes) => {
 			className="mr-xs"
 			onClick={onClickHandle}
 			selected={selected}
+			{...args}
 		>
 			<ToolbarButton shape="first">Primary</ToolbarButton>
 			<ToolbarButton iconBefore="edit">Primary</ToolbarButton>
@@ -444,5 +446,20 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: IPropTypes) => {
+	const [selected, setSelected] = React.useState<any>([]);
+	const onClickHandle = (_event: React.MouseEvent<HTMLButtonElement, MouseEvent>, index: number) => {
+		clickControl(args, selected, index, setSelected);
+	};
+
+	return (
+		<BaseComponentButtonGroup onClick={onClickHandle} selected={selected} ref={myRef} root-ref={myRef} {...args}>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+		</BaseComponentButtonGroup>
 	);
 };
