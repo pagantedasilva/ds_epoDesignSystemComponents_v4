@@ -81,7 +81,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			props: {
 				children: (
 					<MIcon
-						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : null}
+						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
 						color="var(--epods--color-text-button)"
 						size="1.8rem"
 						style={CheckboxIcon(theme)}
