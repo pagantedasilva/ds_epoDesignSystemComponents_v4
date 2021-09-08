@@ -15,7 +15,7 @@ export const View = (props: IDummyProps) => {
 		onItemSelect,
 		styleListContainer = {},
 		overrides: clientOverrides,
-		icon = 'create',
+		icon = 'mode_edit',
 		theme = 'primary',
 		disabled = false,
 		multiselect,

@@ -278,6 +278,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 											: 'var(--epods--color-text-primary)'
 									}
 									aria-hidden="true"
+									// @ts-ignore
 									focusable="false"
 									onClick={() => handleSearchChange('')}
 									className={css(pointerCursor(props))}
@@ -293,6 +294,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								}
 								aria-hidden="true"
 								aria-label="Open modal"
+								// @ts-ignore
 								focusable="false"
 								onClick={() => !disabled && setIsModalOpen(!isModalOpen)}
 								className={css(pointerCursor(props))}

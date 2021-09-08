@@ -10,7 +10,7 @@ describe('Radio component', () => {
 		const RadioWithTheme = wrappedWithTheme(
 			<Radio value="1" description={'Some description for the radio button'} data-testid="epo-radio">
 				{'Some label for the radio button'}
-				<MIcon icon="info" color="lightblue" size="1.6rem" className={{ verticalAlign: 'text-top' }}></MIcon>
+				<MIcon icon="info" color="lightblue" size="1.6rem"></MIcon>
 			</Radio>,
 		);
 		const { getByTestId } = render(<RadioWithTheme />);

@@ -37,15 +37,6 @@ export const BaseComponentStyling = (props: any) => ({
       },
     },
   },
-  Input: {
-    props: {
-      overrides: {
-        ClearIcon: {
-          component: (props: any) => <Delete />
-        }
-      }
-    }
-  },
   CalendarContainer: {
     style: ({ $theme }: any) => DatepickerSpacingGlobal($theme),
   },
