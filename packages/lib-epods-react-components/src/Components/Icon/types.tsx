@@ -1,5 +1,5 @@
 import { ICONS } from './svg';
-export interface IIcon {
+export interface IIcon extends IIconSVG {
 	/**
 	 * Sets the id attribute to the root or the main interactive element (if it exists)
 	 */

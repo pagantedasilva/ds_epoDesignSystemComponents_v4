@@ -14,8 +14,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const colorIconDefault = 'var(--epods--color-brand-dark)';
 	const colorIconActive = 'var(--epods--color-bluegrey-700)';
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
-	const [colorIconLeft, setColorIconLeft] = React.useState<React.Key>(colorIconDefault);
-	const [colorIconRight, setColorIconRight] = React.useState<React.Key>(colorIconDefault);
+	const [colorIconLeft, setColorIconLeft] = React.useState<string>(colorIconDefault);
+	const [colorIconRight, setColorIconRight] = React.useState<string>(colorIconDefault);
 	const {
 		orientation = 'horizontal',
 		fill = 'default',
@@ -90,9 +90,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				}
 			>
 				{props.items &&
-					props.items.map((item: any, index: number) => {
-						// TODO: new interface for Item
-						index == activeKey;
+					props.items.map((item: any) => {
 						return (
 							<Tab key={item.value} title={item.title}>
 								{item.allowed === false ? null : item.content}
