@@ -7,7 +7,7 @@ import { Overrides } from 'baseui/overrides';
 import { Theme } from 'src/Themes/themeProvider/ThemeProvider';
 
 export const View = (props: IDummyProps, ref: any) => {
-	const [theme] = useStyletron();
+	const [, theme] = useStyletron();
 	const tt: typeof Theme = theme;
 	const { overrides, size = tt.avatar.size, ...rest } = props;
 	return (
