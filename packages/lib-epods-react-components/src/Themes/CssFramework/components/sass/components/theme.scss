@@ -4609,38 +4609,32 @@
 	background-color: #2196f3;
 }
 
+@mixin data-table-first-child-padding {
+	&:first-child {
+		padding: 1rem 1rem;
+
+		@media screen and (min-width: 1600px) {
+			padding: 1.2rem 1.2rem;
+		}
+
+		@media screen and (min-width: 2560px) {
+			padding: 1.3rem 1.4rem;
+		}
+	}
+}
+
 .epo-data-table-#{$version} {
 	&.data-table-reorderable {
 		.p-datatable {
 			.p-datatable {
 				&-thead {
 					& > tr > th {
-						&:first-child {
-							padding: 1rem 1rem;
-
-							@media screen and (min-width: 1600px) {
-								padding: 1.2rem 1.2rem;
-							}
-
-							@media screen and (min-width: 2560px) {
-								padding: 1.3rem 1.4rem;
-							}
-						}
+						@include data-table-first-child-padding;
 					}
 				}
 				&-body {
 					& > tr > td {
-						&:first-child {
-							padding: 1rem 1rem;
-
-							@media screen and (min-width: 1600px) {
-								padding: 1.2rem 1.2rem;
-							}
-
-							@media screen and (min-width: 2560px) {
-								padding: 1.3rem 1.4rem;
-							}
-						}
+						@include data-table-first-child-padding;
 					}
 				}
 			}
