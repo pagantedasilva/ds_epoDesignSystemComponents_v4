@@ -92,7 +92,7 @@ export const applicationNumberDossierLines = (applicationNumber: string, theme: 
 };
 
 export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
-	marginTop: '1rem',
+	marginTop: '0.6rem',
 	marginLeft: '0.4rem',
 	fontSize: theme.applicationNumber.fontSize,
 	lineHeight: theme.applicationNumber.lineHeight,
