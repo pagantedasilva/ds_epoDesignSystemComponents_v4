@@ -67,6 +67,26 @@ export default [
 		],
 	},
 	{
+		input: 'src/Themes/CssFramework/root/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/root.min.css`,
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + '/CSS/root.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
 		input: 'src/Themes/CssFramework/base/index.js',
 		external: Object.keys(pkg.peerDependencies || {}),
 		plugins: [
@@ -82,6 +102,26 @@ export default [
 			{
 				name: pkg.name,
 				file: distFolder + '/CSS/base.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
+		input: 'src/Themes/CssFramework/base-mfe/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/base-mfe.min.css`,
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + '/CSS/base-mfe.js',
 				format: 'umd',
 			},
 		],
@@ -242,6 +282,26 @@ export default [
 			{
 				name: pkg.name,
 				file: distFolder + '/CSS/typography.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
+		input: 'src/Themes/CssFramework/fontfaces/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/fontfaces.min.css`,
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + '/CSS/fontfaces.js',
 				format: 'umd',
 			},
 		],

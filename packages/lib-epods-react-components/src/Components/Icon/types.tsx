@@ -1,5 +1,5 @@
 import { ICONS } from './svg';
-export interface IIcon extends IIconSVG {
+export interface IIcon extends React.ComponentPropsWithRef<'i'> {
 	/**
 	 * Sets the id attribute to the root or the main interactive element (if it exists)
 	 */
