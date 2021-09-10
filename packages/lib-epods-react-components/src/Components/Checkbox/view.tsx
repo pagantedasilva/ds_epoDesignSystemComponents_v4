@@ -12,7 +12,11 @@ type EpoType = IDummyProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { overrides } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
+<<<<<<< HEAD
 	const [, theme]: any = useStyletron();
+=======
+	const [, theme] = useStyletron();
+>>>>>>> 85b14020... Fixed the storybook in testing branch
 
 	return (
 		<div>

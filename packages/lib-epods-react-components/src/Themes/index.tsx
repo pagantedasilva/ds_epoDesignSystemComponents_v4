@@ -1,6 +1,8 @@
-/* import './CssFramework/base/sass/main.scss';
+import './CssFramework/root/sass/main.scss';
+// import './CssFramework/base/sass/main.scss';
+import './CssFramework/fontfaces/sass/main.scss';
 import './CssFramework/typography/sass/main.scss';
-import './CssFramework/components/sass/main.scss'; */
+import './CssFramework/components/sass/main.scss';
 import 'primeicons/primeicons.css';
 
 import { ColorPalette as _ColorPalette } from './base/colorPalette';
