@@ -20,8 +20,6 @@ if (process.env.NODE_ENV === 'development') {
 
 const engine = new Styletron({ prefix: 'epo-gsb-' });
 
-console.log('primitives::theme', Theme);
-
 export const parameters = {
 	exportedParameter: 'exportedParameter',
 	a11y: {
