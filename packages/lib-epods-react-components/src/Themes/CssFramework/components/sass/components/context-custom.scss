@@ -16,12 +16,12 @@
 	box-shadow: 0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3); //TODO: check for the corresponding variable
 
 	//TODO: use css-variables for min-width sizes
-	@media screen and (min-width: 1600px) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		max-height: 39.3rem;
 		padding: 0.8rem 0.4rem;
 	}
 
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		max-height: 45.5rem;
 		padding: 0.9rem 0.5rem;
 	}
@@ -52,7 +52,7 @@
 	white-space: nowrap;
 
 	//TODO: use css-variables for min-width sizes
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		height: 3.8rem;
 		line-height: 2.8rem;
 		font-size: 1.8rem;
@@ -66,11 +66,11 @@
 		margin-left: 0.4rem;
 
 		//TODO: use css-variables for min-width sizes
-		@media screen and (min-width: 1600px) {
+		@media screen and (min-width: $epo-laptop-xl2) {
 			margin-left: 0.5rem;
 		}
 
-		@media screen and (min-width: 1921px) {
+		@media screen and (min-width: $epo-desktop-2017-xxl) {
 			margin-left: 0.6rem;
 		}
 	}
@@ -128,11 +128,11 @@
 	content: 'chevron_right';
 
 	//TODO: use css-variables for min-width sizes
-	@media screen and (min-width: 1600px) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		right: 0.8rem;
 	}
 
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		right: 0.9rem;
 	}
 }
