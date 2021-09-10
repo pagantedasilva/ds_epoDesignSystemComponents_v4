@@ -1,21 +1,21 @@
 import { createTheme } from 'baseui';
 import React from 'react';
-import { Icon, MIcon } from "../../Components/Icon";
+import { Icon, MIcon } from '../../Components/Icon';
 import { IIconSVG } from '../../Components/Icon/types';
 import { ColorPalette } from '../base/colorPalette';
 import * as components from './components/index';
 import { ThemeColors } from './theme-colors';
 
 export const CloseIcon = (props: IIconSVG) => {
-	return <Icon icon="close" size="1.8rem" color={props.color}></Icon>;
+	return <MIcon icon="close" size="1.8rem" color={props.color} />;
 };
 
 export const ArrowRightIcon = (props: IIconSVG) => {
-	return <Icon icon="chevron_right" size="1.8rem" color={props.color}></Icon>;
+	return <MIcon icon="keyboard_arrow_right" size="1.8rem" color={props.color} />;
 };
 
 export const ArrowLeftIcon = (props: IIconSVG) => {
-	return <Icon icon="chevron_left" size="1.8rem" color={props.color}></Icon>;
+	return <MIcon icon="keyboard_arrow_left" size="1.8rem" color={props.color} />;
 };
 
 const primitives = {
