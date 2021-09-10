@@ -147,12 +147,12 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 		},
 		NextButton: {
 			component: ({ ...args }) => {
-				return <MonthButtons icon="chevron_right" tooltip={datepickerLiterals.nextMonth} {...args} />;
+				return <MonthButtons icon="keyboard_arrow_right" tooltip={datepickerLiterals.nextMonth} {...args} />;
 			},
 		},
 		PrevButton: {
 			component: ({ ...args }) => {
-				return <MonthButtons icon="chevron_left" tooltip={datepickerLiterals.prevMonth} {...args} />;
+				return <MonthButtons icon="keyboard_arrow_left" tooltip={datepickerLiterals.prevMonth} {...args} />;
 			},
 		},
 		WeekdayHeader: {

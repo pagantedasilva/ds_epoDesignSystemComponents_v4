@@ -5,8 +5,9 @@ exports[`Tag component is rendered 1`] = `
   aria-label="close by backspace"
   class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd"
   data-baseweb="tag"
-  data-epo="epo-tag"
+  data-epo="epo-tag-20x"
   data-testid="epo-tag"
+  part="epo-tag-20x"
 >
   <span
     class="epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
@@ -39,8 +40,9 @@ exports[`Tag component is rendered in disabled mode 1`] = `
   aria-disabled="true"
   class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_ce epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_cf epo_cg epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ch epo_ci  epo_cj"
   data-baseweb="tag"
-  data-epo="epo-tag"
+  data-epo="epo-tag-20x"
   data-testid="epo-tag-disabled"
+  part="epo-tag-20x"
 >
   <span
     class="epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ck"
@@ -76,8 +78,9 @@ exports[`Tag component is rendered with closed button and onClick event 1`] = `
     aria-label="This is a tag, close by backspace"
     class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_bn epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bx epo_bc epo_bd"
     data-baseweb="tag"
-    data-epo="epo-tag"
+    data-epo="epo-tag-20x"
     data-testid="epo-tag-click"
+    part="epo-tag-20x"
   >
     <span
       class="epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
@@ -113,8 +116,9 @@ exports[`Tag component is rendered without closed button 1`] = `
 <span
   class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_co epo_b9 epo_ba epo_bb  epo_bd"
   data-baseweb="tag"
-  data-epo="epo-tag"
+  data-epo="epo-tag-20x"
   data-testid="epo-tag-closeable"
+  part="epo-tag-20x"
 >
   <span
     class="epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"

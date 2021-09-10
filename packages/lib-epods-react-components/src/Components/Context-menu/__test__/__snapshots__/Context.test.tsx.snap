@@ -69,8 +69,9 @@ exports[`Context-menu component when the user adds nested component 1`] = `
 >
   <div
     class="epo_ae epo_af epo_ag epo_ah epo_ai"
-    data-epo="epo-radio-group"
+    data-epo="epo-radio-group-20x"
     name="option"
+    part="epo-radio-group-20x"
   >
     <div
       class="undefined epo_aj"
@@ -78,7 +79,8 @@ exports[`Context-menu component when the user adds nested component 1`] = `
       <label
         class="epo_ak epo_ae epo_al epo_ai epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at"
         data-baseweb="radio"
-        data-epo="epo-radio"
+        data-epo="epo-radio-20x"
+        part="epo-radio-20x"
       >
         <div
           class="epo_al epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_ae epo_b0 epo_b1 epo_am epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf"
@@ -107,7 +109,8 @@ exports[`Context-menu component when the user adds nested component 1`] = `
       <label
         class="epo_ak epo_ae epo_al epo_ai epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at"
         data-baseweb="radio"
-        data-epo="epo-radio"
+        data-epo="epo-radio-20x"
+        part="epo-radio-20x"
       >
         <div
           class="epo_al epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_ae epo_b0 epo_b1 epo_am epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf"
@@ -134,7 +137,8 @@ exports[`Context-menu component when the user adds nested component 1`] = `
   <div
     class="epo_bw epo_bx epo_bp epo_by"
     data-baseweb="slider"
-    data-epo="epo-slider"
+    data-epo="epo-slider-20x"
+    part="epo-slider-20x"
   >
     <div
       class="epo_bz epo_c0 epo_c1 epo_c2 epo_ae epo_ai"
@@ -171,12 +175,12 @@ exports[`Context-menu component when the user adds nested component 1`] = `
       class="epo_ae epo_da epo_al epo_c1 epo_c2 epo_db"
     >
       <div
-        class="epo_cy epo_dc epo_br epo_dd epo_d2"
+        class="epo_cy epo_bq epo_br epo_dc epo_d2"
       >
         0
       </div>
       <div
-        class="epo_cy epo_dc epo_br epo_dd epo_d2"
+        class="epo_cy epo_bq epo_br epo_dc epo_d2"
       >
         100
       </div>
@@ -206,10 +210,8 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="undefined material-icons"
-          >
-            attachment
-          </i>
+            class="undefined epo-icons icon-attachment"
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -231,10 +233,8 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="undefined material-icons"
-          >
-            delete
-          </i>
+            class="undefined epo-icons icon-delete"
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -267,10 +267,8 @@ Array [
             style="flex-shrink: 0;"
           >
             <i
-              class="undefined material-icons"
-            >
-              cloud_queue
-            </i>
+              class="undefined epo-icons icon-cloud_queue"
+            />
           </div>
           <div
             style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -298,10 +296,8 @@ Array [
               style="flex-shrink: 0;"
             >
               <i
-                class="undefined material-icons"
-              >
-                room
-              </i>
+                class="undefined epo-icons icon-room"
+              />
             </div>
             <div
               style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -341,10 +337,8 @@ Array [
                   style="flex-shrink: 0;"
                 >
                   <i
-                    class="undefined material-icons"
-                  >
-                    label
-                  </i>
+                    class="undefined epo-icons icon-label"
+                  />
                 </div>
                 <div
                   style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -366,10 +360,8 @@ Array [
                   style="flex-shrink: 0;"
                 >
                   <i
-                    class="undefined material-icons"
-                  >
-                    label
-                  </i>
+                    class="undefined epo-icons icon-label"
+                  />
                 </div>
                 <div
                   style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -436,10 +428,8 @@ Array [
               style="flex-shrink: 0;"
             >
               <i
-                class="undefined material-icons"
-              >
-                filter_3
-              </i>
+                class="undefined epo-icons icon-filter_3"
+              />
             </div>
             <div
               style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -470,10 +460,8 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="undefined material-icons"
-          >
-            room
-          </i>
+            class="undefined epo-icons icon-room"
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -513,10 +501,8 @@ Array [
               style="flex-shrink: 0;"
             >
               <i
-                class="undefined material-icons"
-              >
-                label
-              </i>
+                class="undefined epo-icons icon-label"
+              />
             </div>
             <div
               style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -538,10 +524,8 @@ Array [
               style="flex-shrink: 0;"
             >
               <i
-                class="undefined material-icons"
-              >
-                label
-              </i>
+                class="undefined epo-icons icon-label"
+              />
             </div>
             <div
               style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -608,10 +592,8 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="undefined material-icons"
-          >
-            filter_3
-          </i>
+            class="undefined epo-icons icon-filter_3"
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -640,10 +622,8 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="undefined material-icons"
-          >
-            label
-          </i>
+            class="undefined epo-icons icon-label"
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -665,10 +645,8 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="undefined material-icons"
-          >
-            label
-          </i>
+            class="undefined epo-icons icon-label"
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
