@@ -67,6 +67,26 @@ export default [
 		],
 	},
 	{
+		input: 'src/Themes/CssFramework/reset/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/reset.min.css`,
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + '/CSS/reset.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
 		input: 'src/Themes/CssFramework/root/index.js',
 		external: Object.keys(pkg.peerDependencies || {}),
 		plugins: [
