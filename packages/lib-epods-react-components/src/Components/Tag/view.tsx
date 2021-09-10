@@ -7,9 +7,7 @@ import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	//need css var to use the theme properly
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [theme]: any = useStyletron();
+	const [, theme] = useStyletron();
 
 	const {
 		variant = 'solid',

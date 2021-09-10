@@ -11,7 +11,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const SfView = (props: EpoType) => {
 	const dataProps: any = { ...props };
 	const dataAria: any = { ...props };
-	const [theme]: any = useStyletron();
+	const [, theme]: any = useStyletron();
 
 	Object.keys(dataProps).forEach(function(key, _index) {
 		if (!key.startsWith('data-')) {
