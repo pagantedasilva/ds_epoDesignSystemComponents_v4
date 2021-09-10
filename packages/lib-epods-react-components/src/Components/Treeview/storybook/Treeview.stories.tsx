@@ -382,7 +382,7 @@ export function Multiselect2() {
 												<Button
 													size="compact"
 													theme="secondary"
-													iconBefore="edit"
+													iconBefore="mode_edit"
 													onClick={() => setText(element.name)}
 												/>
 											</span>

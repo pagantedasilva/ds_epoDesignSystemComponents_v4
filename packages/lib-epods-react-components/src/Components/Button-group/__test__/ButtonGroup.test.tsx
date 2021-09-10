@@ -11,9 +11,9 @@ describe('Button-group component', () => {
 		const IconWithTheme = wrappedWithTheme(
 			<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs">
 				<Button shape="first">Primary</Button>
-				<Button iconBefore="edit">Primary</Button>
-				<Button iconAfter="edit">Primary</Button>
-				<Button iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit">Primary</Button>
+				<Button iconAfter="mode_edit">Primary</Button>
+				<Button iconBefore="mode_edit"></Button>
 				<Button>Primary</Button>
 				<Button>Primary</Button>
 				<Button disabled>Primary</Button>

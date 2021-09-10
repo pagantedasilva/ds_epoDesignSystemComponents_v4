@@ -71,7 +71,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
 								}}
 							>
-								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="chevron_left" />
+								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
 							</button>
 						</IconLeft>
 				  )}
@@ -115,7 +115,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 									setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 								}}
 							>
-								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="chevron_right" />
+								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
 							</button>
 						</IconRight>
 				  )}
