@@ -2,11 +2,12 @@ import React, { useState } from 'react';
 import { DocCheckbox as Checkbox, IPropTypes } from './CheckboxDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
+import { FormControl, FormControlFieldset } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { Checkbox as _Checkbox } from '../';
+import { Tooltip } from '../../Tooltip';
 
 export default {
 	title: 'Form/Checkbox',
@@ -76,7 +77,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 	return (
 		<div style={{ display: 'flex', width: '100%' }}>
 			<div style={{ width: '32%' }}>
-				<FormControl label="Default:">
+				<FormControlFieldset label="Default:">
 					<>
 						<div style={{ width: '100%' }}>
 							<Checkbox aria-label="Checkbox label">
@@ -102,10 +103,10 @@ export const VerticalLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 			<div style={{ width: '32%' }}>
-				<FormControl label="Error:">
+				<FormControlFieldset label="Error:">
 					<>
 						<div style={{ width: '100%' }}>
 							<Checkbox
@@ -142,10 +143,10 @@ export const VerticalLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 			<div style={{ width: '32%' }}>
-				<FormControl label="Disabled:">
+				<FormControlFieldset label="Disabled:">
 					<>
 						<div style={{ width: '100%' }}>
 							<Checkbox
@@ -182,7 +183,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 		</div>
 	);
@@ -309,27 +310,35 @@ export const CustomWithIcons = (args: IPropTypes) => {
 	return (
 		<div style={{ width: '2.5rem' }}>
 			<div>
-				<Checkbox
-					aria-label="Checkbox label"
-					checked={checkA}
-					onChange={(e: any) => {
-						const target = e.target as HTMLInputElement;
-						setCheckA(target.checked);
-					}}
-					checkmarkIcon="star"
-				/>
+				<Tooltip content="Favourite" placement="right">
+					<div>
+						<Checkbox
+							aria-label="Favourite"
+							checked={checkA}
+							onChange={(e: any) => {
+								const target = e.target as HTMLInputElement;
+								setCheckA(target.checked);
+							}}
+							checkmarkIcon="star"
+						/>
+					</div>
+				</Tooltip>
 			</div>
 			<div>
-				<Checkbox
-					aria-label="Checkbox label"
-					checked={checkB}
-					onChange={(e: any) => {
-						const target = e.target as HTMLInputElement;
-						setCheckB(target.checked);
-					}}
-					checkmarkIcon="star"
-					checkmarkIconActive="purple"
-				/>
+				<Tooltip content="Like">
+					<div>
+						<Checkbox
+							aria-label="Like"
+							checked={checkB}
+							onChange={(e: any) => {
+								const target = e.target as HTMLInputElement;
+								setCheckB(target.checked);
+							}}
+							checkmarkIcon="favorite"
+							checkmarkIconActive="purple"
+						/>
+					</div>
+				</Tooltip>
 			</div>
 		</div>
 	);
@@ -351,7 +360,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 	return (
 		<>
 			<div style={{ display: 'inline-block', width: '30rem' }}>
-				<FormControl label="Default:">
+				<FormControlFieldset label="Default:">
 					<div>
 						<Checkbox
 							aria-label="Checkbox label"
@@ -397,10 +406,10 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</div>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 			<div style={{ display: 'inline-block', width: '30rem' }}>
-				<FormControl label="Error:">
+				<FormControlFieldset label="Error:">
 					<div>
 						<Checkbox
 							aria-label="Checkbox label"
@@ -443,10 +452,10 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</div>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 			<div style={{ display: 'inline-block', width: '30rem' }}>
-				<FormControl label="Disabled:">
+				<FormControlFieldset label="Disabled:">
 					<div>
 						<Checkbox
 							aria-label="Checkbox label"
@@ -489,7 +498,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</div>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 		</>
 	);
@@ -537,25 +546,34 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Label: {
-								style: {
-									fontStyle: 'oblique',
-									color: theme.colors.primary,
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Label: {
+									style: {
+										fontStyle: 'oblique',
+										color: theme.colors.primary,
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

@@ -19,7 +19,7 @@ export const getBaseCustomProps = (props: any) => {
 export const getFormCustomProps = (props: any) => {
 	return {
 		//name: props.name,
-		tabIndex: props.tabIndex || 0,
+		// tabIndex: props.tabIndex || 0,
 		...props['input-props'],
 	};
 };

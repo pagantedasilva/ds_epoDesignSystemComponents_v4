@@ -7,6 +7,7 @@ import { RadioGroup } from '../../Radio-group';
 import { Radio as _Radio } from '../';
 import { Textarea } from '../../Textarea';
 import MemoRadio, { DocRadio as Radio, IPropTypes } from './RadioDoc';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Form/Radio',
@@ -183,46 +184,55 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							RadioMarkOuter: {
-								style: {
-									height: '4.2rem',
-									width: '4.2rem',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								RadioMarkOuter: {
+									style: {
+										height: '4.2rem',
+										width: '4.2rem',
+									},
+								},
+								RadioMarkInner: {
+									style: {
+										height: '1.6rem',
+										width: '1.6rem',
+									},
+								},
+								Label: {
+									props: {
+										className: 'bg-brand-light text-white p-xs ml-s rounded',
+									},
+									style: {
+										marginLeft: '0.8rem',
+									},
+								},
+								Description: {
+									style: {
+										marginLeft: '5rem',
+										marginTop: '0.8rem',
+										marginBottom: '2.4rem',
+									},
 								},
 							},
-							RadioMarkInner: {
-								style: {
-									height: '1.6rem',
-									width: '1.6rem',
-								},
-							},
-							Label: {
-								props: {
-									className: 'bg-brand-light text-white p-xs ml-s rounded',
-								},
-								style: {
-									marginLeft: '0.8rem',
-								},
-							},
-							Description: {
-								style: {
-									marginLeft: '5rem',
-									marginTop: '0.8rem',
-									marginBottom: '2.4rem',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

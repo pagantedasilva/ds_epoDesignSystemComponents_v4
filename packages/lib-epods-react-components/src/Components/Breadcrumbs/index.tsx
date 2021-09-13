@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
 import { Link } from '../Link';
+import { Tooltip } from '../Tooltip';
 import { breadcrumbsHomeIconStyle } from './styles';
 import { IItems as _items, ISmartProps } from './types';
 import { View } from './view';
@@ -40,7 +41,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 		} else if (items) {
 			updateItems(items);
 		}
-	}, [props.collapse, items]);
+	}, [props.collapse, items, arrayFirst, arrayLast]);
 
 	return (
 		<View {...rest} ref={ref}>
@@ -57,12 +58,15 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 					}
 					if (item.home) {
 						return (
-							<Link
-								{...itemRest}
-								key={index}
-								iconBefore={'home'}
-								className={css(breadcrumbsHomeIconStyle(theme))}
-							/>
+							<Tooltip content="Homepage" placement="bottomLeft">
+								<Link
+									{...itemRest}
+									key={index}
+									iconBefore={'home'}
+									className={css(breadcrumbsHomeIconStyle(theme))}
+									aria-label="Homepage"
+								/>
+							</Tooltip>
 						);
 					}
 					if (newItems && index == newItems.length) {

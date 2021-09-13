@@ -4,6 +4,8 @@ import { notificationBaseStyle, notificationCloseStyle } from './styles';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { Tooltip } from '../Tooltip';
+import { Button } from '../Button';
 
 const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) => {
 	const onKeyPress = (e: any) => {
@@ -14,19 +16,42 @@ const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) =
 			onClick(e);
 		}
 	};
+
 	return (
-		<div
-			style={notificationCloseStyle}
-			ref={ref}
-			role="button"
-			tabIndex={0}
-			onClick={onClick}
-			onKeyPress={onKeyPress}
-			aria-label="Close icon"
-		>
-			<Delete color="var(--epods--color-grey-950)" />
+		<div style={notificationCloseStyle}>
+			<Tooltip content="Close">
+				<span>
+					<Button
+						onKeyPress={onKeyPress}
+						theme="minimal"
+						aria-label="Close"
+						overrides={{
+							BaseButton: {
+								style: {
+									padding: '0',
+								},
+							},
+						}}
+					>
+						<Delete aria-hidden="true" />
+					</Button>
+				</span>
+			</Tooltip>
 		</div>
 	);
+	// return (
+	// 	<div
+	// 		style={notificationCloseStyle}
+	// 		ref={ref}
+	// 		role="button"
+	// 		tabIndex={0}
+	// 		onClick={onClick}
+	// 		onKeyPress={onKeyPress}
+	// 		aria-label="Close icon"
+	// 	>
+	// 		<Delete color="var(--epods--color-grey-950)" />
+	// 	</div>
+	// );
 });
 
 export const overrides = (props: ISmartProps) => {

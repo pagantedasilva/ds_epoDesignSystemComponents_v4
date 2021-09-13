@@ -19,6 +19,7 @@ module.exports = {
 		'../src/Components/Drawer/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dropdown/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Feedback/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Form-control/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Icon/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Input/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Link/**/*.stories.@(tsx|mdx)',
@@ -45,12 +46,13 @@ module.exports = {
 		'../src/Components/Upload/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Header/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Templates/**/*.stories.@(tsx|mdx)',
-		//'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
-		//
+		'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 		'../src/Components/DropdownButton/**/*.stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.stories.@(tsx|mdx)',
 		'../src/Lib/KeyboardShortcuts/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
+		'../src/Components/ApplicationNumber/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Filter/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',

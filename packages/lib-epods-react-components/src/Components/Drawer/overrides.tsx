@@ -35,9 +35,9 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 								tabIndex={0}
 								onClick={onClick}
 								onKeyPress={onKeyPress}
-								aria-label="Close icon"
+								aria-label="Close"
 							>
-								<MIcon icon="clear" color="var(--epods--color-grey-950)" />
+								<MIcon icon="clear" aria-hidden="true" color="var(--epods--color-grey-950)" />
 							</span>
 						</StatefulTooltip>
 					</div>

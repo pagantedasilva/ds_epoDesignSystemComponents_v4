@@ -8,6 +8,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Navigation/Link',
@@ -97,7 +98,11 @@ export const RefOverrides = () => {
 					padding: '1.6rem',
 				}}
 			>
-				<SLink iconBefore="account_balance" ref={myRef} className={css({ color: '#ff00c8', fontWeight: 800 })}>
+				<SLink
+					iconBefore="account_balance"
+					ref={myRef}
+					className={css({ color: 'darkslateblue', fontWeight: 800 })}
+				>
 					Menu Item
 				</SLink>
 			</div>
@@ -111,17 +116,26 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={
-						'StyledComponent. Overriden via className:\n-----------------------------------\n\n' +
-						'className={css({ color: "#ff00c8", fontWeight: 800 })}'
-					}
-				></Textarea>
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={
+							'StyledComponent. Overriden via className:\n-----------------------------------\n\n' +
+							'className={css({ color: "darkslateblue", fontWeight: 800 })}'
+						}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

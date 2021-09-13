@@ -649,25 +649,33 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							ControlContainer: {
-								style: {
-									backgroundColor: 'var(--epods--color-primary)',
-									color: 'white',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								ControlContainer: {
+									style: {
+										backgroundColor: 'var(--epods--color-primary)',
+										color: 'white',
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

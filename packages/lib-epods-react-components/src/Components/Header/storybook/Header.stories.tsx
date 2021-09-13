@@ -11,6 +11,7 @@ import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 
 import epoLogo from './EPO-logo.gif';
+import { Tooltip } from '../../Tooltip';
 
 export default {
 	title: 'Navigation/Header',

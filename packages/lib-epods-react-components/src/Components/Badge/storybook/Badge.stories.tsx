@@ -7,6 +7,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Information/Badge',
@@ -79,14 +80,23 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={'Customizable via className: \n\n className={css({ backgroundColor: "purple" })}'}
-				></Textarea>
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={'Customizable via className: \n\n className={css({ backgroundColor: "purple" })}'}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

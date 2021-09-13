@@ -32,7 +32,7 @@ export const TextareaEpoCustoms = (
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
 	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
-	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
+	const disabledCtrl = props.disabled || props['aria-disabled'] ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
 
 	return {

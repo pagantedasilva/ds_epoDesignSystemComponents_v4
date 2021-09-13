@@ -1,14 +1,14 @@
 import React from 'react';
 import '@epo/css-framework/lib/index.min.css';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { MIcon } from '..';
 import { IIcon } from '../types';
-import { StatefulTooltip } from 'baseui/tooltip';
+import { Tooltip } from '../../Tooltip';
 
 export default {
 	title: 'Information/MIcon',
 	component: MIcon,
 	parameters: {
+		layout: 'centered',
 		docs: {
 			source: {
 				// type: 'code' // It shows all code of story not only the badge definition
@@ -27,14 +27,12 @@ export const AlternativeText = ({ ...args }: IIcon) => {
 	return <MIcon {...args} aria-label="Global menu" title="Global menu" icon="apps" />;
 };
 
-//const TooltipIcon = withTooltip(MIcon);
-
-export const Tooltip = ({ ...args }: IIcon) => {
+export const WithTooltip = ({ ...args }: IIcon) => {
 	return (
-		<StatefulTooltip content={<span>Hello :)</span>}>
+		<Tooltip content="Hello :)" placement="bottom">
 			<span>
 				<MIcon role="button" tabindex={0} {...args} icon="warning"></MIcon>
 			</span>
-		</StatefulTooltip>
+		</Tooltip>
 	);
 };

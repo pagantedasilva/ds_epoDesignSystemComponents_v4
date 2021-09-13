@@ -38,7 +38,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       class="epo_aj epo_c9"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
         title="edit"
       >
@@ -65,7 +65,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       class="epo_aj epo_ca"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
       >
         edit
@@ -87,7 +87,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       class="epo_aj epo_bc"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
         title="edit"
       >
@@ -196,7 +196,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       class="epo_aj epo_c9"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
         title="edit"
       >
@@ -224,7 +224,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       class="epo_aj epo_ca"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
       >
         edit
@@ -248,7 +248,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       class="epo_aj epo_bc"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
         title="edit"
       >
@@ -357,7 +357,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       class="epo_aj epo_c9"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
         title="edit"
       >
@@ -384,7 +384,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       class="epo_aj epo_ca"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
       >
         edit
@@ -407,7 +407,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       class="epo_aj epo_bc"
     >
       <i
-        class="undefined material-icons"
+        class="material-icons"
         style="font-size: 1.8rem;"
         title="edit"
       >

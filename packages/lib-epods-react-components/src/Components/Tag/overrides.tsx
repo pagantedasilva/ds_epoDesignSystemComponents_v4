@@ -5,6 +5,8 @@ import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } f
 import { IDummyProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tag } from '.';
+import { Tooltip } from '../Tooltip';
+import { Button } from '../Button';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any, theme: any) => {
 	return {
@@ -36,7 +38,28 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 			},
 		},
 		ActionIcon: {
-			component: () => <Delete color={props.disabled ? theme.tag.tagIconDisabledColor : props.actionIconColor} />,
+			component: () => (
+				<Tooltip content="Remove">
+					<span>
+						<Button
+							theme="minimal"
+							aria-label="Remove"
+							overrides={{
+								BaseButton: {
+									style: {
+										padding: '0',
+									},
+								},
+							}}
+						>
+							<Delete
+								aria-hidden="true"
+								color={props.disabled ? theme.tag.tagIconDisabledColor : props.actionIconColor}
+							/>
+						</Button>
+					</span>
+				</Tooltip>
+			),
 		},
 		Text: {
 			style: ({ $theme }: any) => {

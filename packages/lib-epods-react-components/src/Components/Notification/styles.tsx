@@ -78,11 +78,5 @@ export const notificationExternalLinkStyle = {
 };
 
 export const notificationCloseStyle = {
-	color: 'var(--epods--color-grey-950)',
-	fill: 'var(--epods--color-grey-950)',
-	width: '2.4rem',
-	height: '2.4rem',
-	alignSelf: 'flex-start',
 	marginLeft: 'var(--epods--notification-close-margin-left)',
-	cursor: 'pointer',
 };

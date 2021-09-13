@@ -39,6 +39,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						icon={props.iconBefore}
 						size="1.8rem"
 						color={props.disabled ? 'var(--epods--color-grey-500)' : 'rgb(11, 12, 12)'}
+						aria-hidden="true"
+						focusable="false"
 					/>
 				)
 			}

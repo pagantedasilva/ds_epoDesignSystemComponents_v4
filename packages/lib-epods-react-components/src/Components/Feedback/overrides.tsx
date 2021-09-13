@@ -3,6 +3,8 @@ import React from 'react';
 import { feedbackCloseStyle, snackbarBaseStyle, snackbarCloseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { Tooltip } from '../Tooltip';
+import { Button } from '../Button';
 
 export const overrides = (props: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -19,6 +21,7 @@ export const overrides = (props: any) => {
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
 				...getBaseCustomProps(props),
+				role: 'alert',
 				id: props.id,
 			},
 		},
@@ -35,15 +38,28 @@ export const overrides = (props: any) => {
 				};
 				return (
 					<div
-						ref={ref}
-						style={props.noEllipsis ? { ...feedbackCloseStyle, alignSelf: 'baseline' } : feedbackCloseStyle}
-						role="button"
-						tabIndex={0}
-						onClick={onClick}
-						onKeyPress={onKeyPress}
-						aria-label="Close icon"
+						style={{
+							alignSelf: props.noEllipsis ? 'baseline' : 'initial',
+						}}
 					>
-						<Delete color="var(--epods--color-grey-950)" />
+						<Tooltip content="Close">
+							<span>
+								<Button
+									onKeyPress={onKeyPress}
+									theme="minimal"
+									aria-label="Close"
+									overrides={{
+										BaseButton: {
+											style: {
+												padding: '0',
+											},
+										},
+									}}
+								>
+									<Delete aria-hidden="true" />
+								</Button>
+							</span>
+						</Tooltip>
 					</div>
 				);
 			}),

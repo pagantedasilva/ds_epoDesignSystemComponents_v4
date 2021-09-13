@@ -11,6 +11,7 @@ export const overrides = (props: IDummyProps) => {
 			},
 			props: {
 				'data-epo': 'epo-skeleton',
+				'aria-hidden': true,
 			},
 		},
 		Row: {

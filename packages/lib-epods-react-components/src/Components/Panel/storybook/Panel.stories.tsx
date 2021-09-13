@@ -99,20 +99,7 @@ export const Variants = (args: IPropTypes) => {
 					>
 						<div>Panel header</div>
 						<div className="d-flex align-items-center">
-							<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some sumary '}</p>
-							<Button
-								theme="secondary"
-								onClick={(e: any) => {
-									alert('button clicked');
-									e.stopPropagation();
-								}}
-								onKeyPress={(e: any) => {
-									alert('button pressed');
-									e.stopPropagation();
-								}}
-							>
-								action
-							</Button>
+							<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some summary '}</p>
 						</div>
 					</div>
 				}
@@ -237,34 +224,42 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							PanelContainer: {
-								style: {
-									borderTopWidth: 0,
-									borderBottomWidth: 0,
-									borderRightWidth: 0,
-									borderLeftWidth: 0,
-									boxShadow: 'none',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								PanelContainer: {
+									style: {
+										borderTopWidth: 0,
+										borderBottomWidth: 0,
+										borderRightWidth: 0,
+										borderLeftWidth: 0,
+										boxShadow: 'none',
+									},
+								},
+								Content: {
+									style: {
+										//TODO: use a color palette variable instead of hex colors
+										backgroundColor: '#f2f2f2',
+									},
 								},
 							},
-							Content: {
-								style: {
-									//TODO: use a color palette variable instead of hex colors
-									backgroundColor: '#f2f2f2',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

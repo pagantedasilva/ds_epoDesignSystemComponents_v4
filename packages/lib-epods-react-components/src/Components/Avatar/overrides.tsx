@@ -29,6 +29,9 @@ export const overrides = (props: ISmartProps) => {
 		},
 
 		Initials: {
+			props: {
+				'aria-hidden': true,
+			},
 			style: ({ $theme }: any) => {
 				return {
 					fontFamily: $theme.avatar.fontFamily,

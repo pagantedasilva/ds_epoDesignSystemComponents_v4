@@ -1,18 +1,18 @@
 import React from 'react';
-import FlexLayout, { TabNode, TabSetNode } from 'flexlayout-react';
+import { Layout, TabNode } from 'flexlayout-react';
 import { Button } from '../../Components/Button';
 import { Wrapper, FlexLayoutContainer, FlexLayoutWrapper, LayoutWrapper } from './styles';
 import { State, Action } from './types';
-import { initialLayoutState } from './initialLayoutState';
+import { setInitialState } from './initialLayoutState';
 import { FlexLayoutContext } from './utils/context/FlexLayoutContext';
 import { useFlexLayoutState } from './utils/hooks/useFlexLayoutState';
+import { WidgetContainer, WidgetHeader, WidgetBody, WidgetFooter } from './styles';
 
 export function reducer(state: State, action: Action): State {
 	switch (action.type) {
 		case 'ADD_COMPONENT_INSTANCE': {
 			const { instanceId, props } = action.payload;
 			if (!props) {
-				console.log('no props received');
 				return state;
 			}
 
@@ -26,8 +26,6 @@ export function reducer(state: State, action: Action): State {
 		}
 		// eslint-disable-next-line no-lone-blocks
 		case 'DELETE_COMPONENT_INSTANCE': {
-			console.log('state', state);
-
 			return {
 				...state,
 				instanceProps: {
@@ -42,10 +40,10 @@ export function reducer(state: State, action: Action): State {
 }
 
 export const FlexLayoutProvider: React.FC<{
-	componentMap: Record<string, any>;
+	componentMap: Record<string, unknown>;
 }> = ({ componentMap, children }) => {
 	// @ts-ignore
-	const [state, dispatch] = React.useReducer(reducer, initialLayoutState);
+	const [state, dispatch] = React.useReducer(reducer, setInitialState(componentMap));
 
 	return (
 		// @ts-ignore
@@ -54,7 +52,7 @@ export const FlexLayoutProvider: React.FC<{
 };
 
 export const FlexLayoutRenderer: React.FC = () => {
-	const { state, dispatch } = useFlexLayoutState();
+	const { state } = useFlexLayoutState();
 
 	const factory = (node: TabNode) => {
 		const componentType = node.getComponent();
@@ -73,7 +71,6 @@ export const FlexLayoutRenderer: React.FC = () => {
 		const Match = state.componentMap[componentType];
 
 		if (Match) {
-			// const { Component, props } = match;
 			// @ts-ignore
 			return <Match {...props} />;
 		}
@@ -86,17 +83,23 @@ export const FlexLayoutRenderer: React.FC = () => {
 			<FlexLayoutContainer>
 				<FlexLayoutWrapper>
 					<LayoutWrapper>
-						<FlexLayout.Layout
-							model={state.model}
-							factory={factory}
-							icons={{
-								maximize: <Button theme="bluebrand" size="large" iconBefore="zoom_out_map" />,
-								restore: <Button theme="bluebrand" size="large" iconBefore="zoom_in" />,
-								popout: <Button theme="bluebrand" size="large" iconBefore="open_in_new" />,
-								close: <Button theme="bluebrand" size="large" iconBefore="clear" />,
-								more: <Button theme="bluebrand" size="large" iconBefore="more_vert" />,
-							}}
-						></FlexLayout.Layout>
+						<WidgetContainer>
+							<WidgetHeader>Widget header placeholder</WidgetHeader>
+							<WidgetBody>
+								<Layout
+									model={state.model}
+									factory={factory}
+									icons={{
+										maximize: <Button theme="bluebrand" size="large" iconBefore="zoom_out_map" />,
+										restore: <Button theme="bluebrand" size="large" iconBefore="zoom_in" />,
+										popout: <Button theme="bluebrand" size="large" iconBefore="open_in_new" />,
+										close: <Button theme="bluebrand" size="large" iconBefore="clear" />,
+										more: <Button theme="bluebrand" size="large" iconBefore="more_vert" />,
+									}}
+								/>
+							</WidgetBody>
+							<WidgetFooter>Widget footer placeholder</WidgetFooter>
+						</WidgetContainer>
 					</LayoutWrapper>
 				</FlexLayoutWrapper>
 			</FlexLayoutContainer>

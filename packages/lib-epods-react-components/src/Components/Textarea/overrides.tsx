@@ -11,7 +11,7 @@ import {
 
 export const overrides = (props: any, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { autoFocus, onFocus, inputRef, children, resizable, error, positive, ...rest } = HTMLAttrs.rest;
+	const { autoFocus, onFocus, onBlur, inputRef, children, resizable, error, positive, ...rest } = HTMLAttrs.rest;
 	return {
 		Input: {
 			props: {
@@ -19,8 +19,9 @@ export const overrides = (props: any, disabled: any) => {
 				...HTMLAttrs.ariaProps,
 				...rest,
 				name: props.name,
-				tabIndex: props.tabIndex || 0,
 				readOnly: props.readOnly ? 'readonly' : undefined,
+				disabled: false,
+				'aria-disabled': props.disabled || props['aria-disabled'],
 			},
 			style: ({ $theme, $disabled }: any) => {
 				return {
@@ -40,7 +41,6 @@ export const overrides = (props: any, disabled: any) => {
 				className: props.className,
 				'data-epo': 'epo-textarea',
 				key: props.key,
-				tabIndex: props.tabIndex || 0
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
