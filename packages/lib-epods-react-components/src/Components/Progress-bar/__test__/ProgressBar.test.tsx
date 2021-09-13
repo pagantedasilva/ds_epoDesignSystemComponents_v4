@@ -45,8 +45,9 @@ describe('Progress bar component', () => {
 		  aria-valuenow="20"
 		  class=""
 		  data-baseweb="progress-bar"
-		  data-epo="epo-progressbar"
+		  data-epo="epo-progressbar-20x"
 		  data-testid="epo-progressbar"
+		  part="epo-progressbar-20x"
 		  value="20"
 		>
 		  <div
