@@ -1,3 +1,5 @@
+import { StyleObject } from '../../../Themes';
+
 export const linkBaseStyle = (props: any) => {
 	return {
 		fontFamily: props.bold ? 'var(--epods--font-secondary-semibold)' : 'var(--epods--font-secondary)',
@@ -20,7 +22,7 @@ export const linkBaseStyle = (props: any) => {
 			},
 		},
 		outlineColor: 'var(--epods--color-border-focus) !important',
-	};
+	} as StyleObject;
 };
 
 export const linkBaseStyleDisabled = {
@@ -43,7 +45,7 @@ export const linkBaseStyleDisabled = {
 			textDecoration: 'underline',
 		},
 	},
-};
+} as StyleObject;
 
 export const linkSideBarStyle = () => {
 	return {
@@ -52,12 +54,12 @@ export const linkSideBarStyle = () => {
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineSize: 'var(--epods--line-height-h3)',
-		textDecoration: 'none',
 		color: 'var(--epods--color-brand-grey)',
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
 		width: '100%',
+		textDecoration: 'none',
 		':hover': {
 			lineSize: 'var(--epods--line-height-breadcrumbs)',
 			cursor: 'pointer',
@@ -72,10 +74,10 @@ export const linkSideBarStyle = () => {
 				textDecoration: 'none',
 			},
 		},
-	};
+	} as StyleObject;
 };
 export const containerLinkSidebarExpanded = () => {
-	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' };
+	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' } as StyleObject;
 };
 
 export const labelLinkSidebar = (labelEnded: boolean) => {
@@ -83,5 +85,21 @@ export const labelLinkSidebar = (labelEnded: boolean) => {
 		whiteSpace: 'nowrap' as 'nowrap',
 		lineHeight: 'var(--epods--font-size-h4)',
 		paddingRight: labelEnded ? 'var(--epods--space-inset-xs)' : 0,
-	};
+	} as StyleObject;
+};
+
+export const linkWrapper = (htmlFor?: string) => {
+	return { display: 'inline-flex', width: htmlFor === 'sideBar' ? '100%' : 'inherit' } as StyleObject;
+};
+
+export const marginLeftAuto = () => {
+	return { marginLeft: 'auto' } as StyleObject;
+};
+
+export const paddingRightZero = () => {
+	return { paddingRight: 0 } as StyleObject;
+};
+
+export const paddingLeftZero = () => {
+	return { paddingLeft: 0 } as StyleObject;
 };
