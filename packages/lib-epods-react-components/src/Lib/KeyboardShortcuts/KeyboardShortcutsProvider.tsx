@@ -42,19 +42,6 @@ function KeyboardSpotlightController() {
 		handler: toggle,
 	});
 
-	useKeyboardShortcut({
-		id: 'START_VOICE_SHORTCUT',
-		handler: () => {
-			if (isOpened) {
-				setIsOpened(false);
-				setShouldStartOnMic(false);
-			} else {
-				setIsOpened(true);
-				setShouldStartOnMic(true);
-			}
-		},
-	});
-
 	if (isOpened) {
 		return <ShortcutsSpotlight onComplete={() => toggle()} initialFocusOnMic={shouldStartOnMic} />;
 	}

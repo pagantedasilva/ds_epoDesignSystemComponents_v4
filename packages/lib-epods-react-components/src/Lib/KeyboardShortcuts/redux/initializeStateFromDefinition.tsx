@@ -3,7 +3,7 @@ import {
 	SHORTCUT_MANAGER_SHORTCUTS,
 	SHORTCUT_PANEL_SHORTCUT,
 	SHORTCUT_SPOTLIGHT_SHORTCUT,
-	SHORTCUT_SPOTLIGHT_VOICE_SHORTCUT,
+	SHORTCUT_VOICE_SHORTCUT,
 } from '../shortcuts';
 
 type Options = {
@@ -56,7 +56,7 @@ export function initializeStateFromDefinition(
 
 	const allShortcutsState: Record<string, KeyboardShortcutState> = ([] as KeyboardShortcutDefinition[])
 		.concat(options.includePanel ? [SHORTCUT_PANEL_SHORTCUT] : [])
-		.concat(options.includeSpotlight ? [SHORTCUT_SPOTLIGHT_SHORTCUT, SHORTCUT_SPOTLIGHT_VOICE_SHORTCUT] : [])
+		.concat(options.includeSpotlight ? [SHORTCUT_SPOTLIGHT_SHORTCUT, SHORTCUT_VOICE_SHORTCUT] : [])
 		.concat(allShortcuts)
 		.reduce((acc, item) => {
 			const keys = (previousState as State)?.shortcuts[item.id]?.keys ?? item.initialKeys;
