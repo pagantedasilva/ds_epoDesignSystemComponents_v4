@@ -106,7 +106,7 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
 					<div style={{ width: '25rem' }}>
-						<img className="ml-s" src="https://picsum.photos/130" />
+						<img className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 					</div>
 				</div>
 				<CardFooter>
@@ -336,7 +336,7 @@ export const RefOverrides = () => {
 							labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 						</p>
 						<div style={{ width: '25rem' }}>
-							<img className="ml-s" src="https://picsum.photos/130" />
+							<img className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 						</div>
 					</div>
 				</_Card>
@@ -354,24 +354,33 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Body: {
-								style: {
-									borderWidth: 0,
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Body: {
+									style: {
+										borderWidth: 0,
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);
@@ -436,7 +445,7 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-xs`}
-									id={`test-id-${index}`}
+									id={`burguer-test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valuePizza[index]}
 									onChange={(e: any) => {
@@ -459,7 +468,7 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-xs`}
-									id={`test-id-${index}`}
+									id={`pizza-test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valueBurger[index]}
 									onChange={(e: any) => {

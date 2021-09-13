@@ -244,37 +244,46 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							TabHighlight: {
-								style: {
-									':after': {
-										boxShadow: 'var(--epods--color-signal-success-icon) 0rem 0rem 0.6rem -0.1rem',
-										backgroundColor: 'var(--epods--color-signal-success-stroke)',
-										width: '1rem',
-										minWidth: 'none',
-										maxHeight: 'none',
-										height: '1rem',
-										borderRadius: '50%',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								TabHighlight: {
+									style: {
+										':after': {
+											boxShadow:
+												'var(--epods--color-signal-success-icon) 0rem 0rem 0.6rem -0.1rem',
+											backgroundColor: 'var(--epods--color-signal-success-stroke)',
+											width: '1rem',
+											minWidth: 'none',
+											maxHeight: 'none',
+											height: '1rem',
+											borderRadius: '50%',
+										},
+									},
+								},
+								TabList: {
+									style: {
+										backgroundColor: 'var(--epods--color-signal-success)',
 									},
 								},
 							},
-							TabList: {
-								style: {
-									backgroundColor: 'var(--epods--color-signal-success)',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

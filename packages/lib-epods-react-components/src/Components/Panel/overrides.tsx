@@ -60,6 +60,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 				'data-epo': 'epo-panel',
 				id: uniqueIdContent,
 				'aria-labelledby': uniqueIdHeader,
+				$as: 'section',
 			},
 		},
 	};

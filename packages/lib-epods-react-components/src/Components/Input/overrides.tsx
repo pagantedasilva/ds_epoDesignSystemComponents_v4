@@ -1,5 +1,9 @@
+import React from 'react';
 import { focusRing } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { Button } from '../Button';
+import { MIcon } from '../Icon';
+import { Tooltip } from '../Tooltip';
 import {
 	InputEpoCustoms,
 	InputBaseFontStyle,
@@ -89,11 +93,30 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		MaskToggleButton: {
+			component: args => {
+				console.log('...args');
+				return (
+					<Tooltip content="Show password">
+						<span>
+							<Button {...args} theme="minimal" aria-label="Show password" />
+						</span>
+					</Tooltip>
+				);
+			},
 			style: () => {
 				return {
+					// Todo: not working :(
+					paddingLeft: '0.9rem',
+					paddingRight: '0.9rem',
 					':focus': focusRing,
 				};
 			},
+		},
+		MaskToggleShowIcon: {
+			component: (props: any) => <MIcon icon="visibility" size="1.rem" {...props} />,
+		},
+		MaskToggleHideIcon: {
+			component: (props: any) => <MIcon icon="visibility" size="1.rem" {...props} />,
 		},
 		ClearIconContainer: {
 			style: () => {

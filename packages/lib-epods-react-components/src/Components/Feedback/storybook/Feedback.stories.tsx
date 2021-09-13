@@ -7,6 +7,7 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Feedback as _Feedback } from '../';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Overlays/Feedback',
@@ -161,27 +162,35 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Body: {
-								style: {
-									borderTopLeftRadius: '5rem',
-									borderTopRightRadius: '5rem',
-									borderBottomLeftRadius: '5rem',
-									borderBottomRightRadius: '5rem',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="overrides"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Body: {
+									style: {
+										borderTopLeftRadius: '5rem',
+										borderTopRightRadius: '5rem',
+										borderBottomLeftRadius: '5rem',
+										borderBottomRightRadius: '5rem',
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

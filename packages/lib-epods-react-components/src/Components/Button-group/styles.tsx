@@ -8,14 +8,9 @@ export const groupStyles = (props: any): StyleObject => {
 };
 
 //TODO: check to remove !important
-export const firstButtonStyles = {
-	borderTopLeftRadius: '0.4rem!important',
-	borderBottomLeftRadius: '0.4rem!important',
-};
+export const firstButtonStyles = {};
 
 export const lastButtonStyles = {
-	borderTopRightRadius: '0.4rem!important',
-	borderBottomRightRadius: '0.4rem!important',
 	marginLeft: '-0.1rem!important',
 };
 
