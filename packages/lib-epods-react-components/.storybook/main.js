@@ -48,6 +48,7 @@ module.exports = {
 		'../src/Components/Shell/**/*.stories.@(tsx|mdx)',
 		'../src/Components/DropdownButton/**/*.stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.stories.@(tsx|mdx)',
+		'../src/Lib/KeyboardShortcuts/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
 		'../src/Components/ApplicationNumber/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Filter/**/*.stories.@(tsx|mdx)',
