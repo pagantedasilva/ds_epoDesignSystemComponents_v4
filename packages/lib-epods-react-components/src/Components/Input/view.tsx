@@ -31,7 +31,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
 						}
 						aria-hidden="true"
-						//focusable="false" // TODO: Check with Joao
+						// @ts-ignore - // TODO: Check with Joao
+						focusable="false"
 					/>
 				)
 			}
