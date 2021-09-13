@@ -19,6 +19,7 @@ module.exports = {
 		'../src/Components/Drawer/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dropdown/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Feedback/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Form-control/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Icon/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Input/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Link/**/*.stories.@(tsx|mdx)',
