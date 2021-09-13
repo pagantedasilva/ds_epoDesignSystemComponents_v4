@@ -10,31 +10,32 @@ describe('Radio component', () => {
 		const RadioWithTheme = wrappedWithTheme(
 			<Radio value="1" description={'Some description for the radio button'} data-testid="epo-radio">
 				{'Some label for the radio button'}
-				<MIcon icon="info" color="lightblue" size="1.6rem" className={{ verticalAlign: 'text-top' }}></MIcon>
+				<MIcon icon="info" color="lightblue" size="1.6rem"></MIcon>
 			</Radio>,
 		);
 		const { getByTestId } = render(<RadioWithTheme />);
 		expect(getByTestId('epo-radio')).toMatchInlineSnapshot(`
-		<label
-		  class="epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
-		  data-baseweb="radio"
-		  data-epo="epo-radio"
-		  data-testid="epo-radio"
-		>
-		  <div
-		    class="epo_ah epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ag epo_ax epo_ay epo_aj epo_az epo_al epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb"
-		  >
-		    <div
-		      class="epo_ar epo_as epo_at epo_au epo_av epo_bc epo_b5 epo_b6 epo_bd"
-		    />
-		  </div>
-		  <input
-		    class="epo_be epo_b3 epo_bf epo_bg epo_bh epo_bi epo_ai epo_ax"
-		    tabindex="0"
-		    type="radio"
-		    value="1"
-		  />
-		</label>
-	`);
+<label
+  class="epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
+  data-baseweb="radio"
+  data-epo="epo-radio-20x"
+  data-testid="epo-radio"
+  part="epo-radio-20x"
+>
+  <div
+    class="epo_ah epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ag epo_ax epo_ay epo_aj epo_az epo_al epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb"
+  >
+    <div
+      class="epo_ar epo_as epo_at epo_au epo_av epo_bc epo_b5 epo_b6 epo_bd"
+    />
+  </div>
+  <input
+    class="epo_be epo_b3 epo_bf epo_bg epo_bh epo_bi epo_ai epo_ax"
+    tabindex="0"
+    type="radio"
+    value="1"
+  />
+</label>
+`);
 	});
 });
