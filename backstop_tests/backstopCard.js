@@ -1,14 +1,14 @@
 module.exports = {
-	id: 'EPO Design System - Card component visual tests',
+	id: 'Card visual tests',
 	viewports: [
 		{
-			label: 'phone_v',
+			label: 'XS',
 			width: 320,
 			height: 480,
 		},
 		{
-			label: 'iPhone_v',
-			width: 375,
+			label: 'SM',
+			width: 576,
 			height: 667,
 			deviceScaleFactor: 2.0,
 			pageScaleFactor: 1.0,
@@ -17,14 +17,14 @@ module.exports = {
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
 		},
 		{
-			label: 'tablet_h',
-			width: 1024,
-			height: 768,
+			label: 'MD',
+			width: 768,
+			height: 1024,
 		},
 		{
-			label: 'iPad_h',
-			width: 1024,
-			height: 768,
+			label: 'LG',
+			width: 960,
+			height: 1280,
 			deviceScaleFactor: 1.0,
 			pageScaleFactor: 1.0,
 			mobile: true,
@@ -32,7 +32,7 @@ module.exports = {
 				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
 		},
 		{
-			label: 'desktop full HD',
+			label: 'XL2',
 			width: 1920,
 			height: 1080,
 		},
@@ -42,66 +42,76 @@ module.exports = {
 	scenarios: [
 		{
 			label: 'simple card',
-			url: 'http://localhost:59899/iframe.html?id=information-card--simple-card&args=&viewMode=story',
-			selectors: ['#root'],
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'card with thumbnail and call to action',
-			url: 'http://localhost:59899/iframe.html?id=information-card--simple-card&args=&viewMode=story',
-			selectors: ['#root'],
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'card with scroll and custom icon',
-			url: 'http://localhost:59899/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
-			selectors: ['#root'],
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'card with expanded mode',
-			url: 'http://localhost:59899/iframe.html?id=information-card--expanded&args=&viewMode=story',
-			selectors: ['#root'],
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'card with custom background',
-			url: 'http://localhost:59899/iframe.html?id=information-card--custom-background&args=&viewMode=story',
-			selectors: ['#root'],
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'card with no separator',
-			url: 'http://localhost:59899/iframe.html?id=information-card--no-separator&args=&viewMode=story',
-			selectors: ['#root'],
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'card with filter',
-			url: 'http://localhost:59899/iframe.html?id=information-card--card-with-filter&args=&viewMode=story',
-			selectors: ['#root'],
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'card with predefined filter',
 			url:
-				'http://localhost:59899/iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--simple-card&args=&viewMode=story',
 			selectors: ['#root'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'card with highlight filter',
+			label: 'with thumbnail and call to action',
 			url:
-				'http://localhost:59899/iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--simple-card&args=&viewMode=story',
 			selectors: ['#root'],
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with scroll and custom icon',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
+			selectors: ['#root'],
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with scroll and custom icon after unchecking checkboxes 2, 4 and 5',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: ['#test-id-1', '#test-id-3', '#test-id-4'],
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with expanded mode',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--expanded&args=&viewMode=story',
+			selectors: ['#root'],
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with custom background',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--custom-background&args=&viewMode=story',
+			selectors: ['#root'],
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with no separator',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--no-separator&args=&viewMode=story',
+			selectors: ['#root'],
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with predefined filter after highlighting burger',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelector: 'span[title="Highlight burger"]',
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with highlight filter after searching bmw',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
+			selectors: ['#root'],
+			keyPressSelectors: [{ selector: 'input[placeholder="Search"]', keyPress: 'bmw' }],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -109,7 +119,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/card_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/card_test/bitmaps_test',
-		engine_scripts: 'backstop_data/card_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/card_test/html_report',
 		ci_report: 'backstop_data/card_test/ci_report',
 	},
