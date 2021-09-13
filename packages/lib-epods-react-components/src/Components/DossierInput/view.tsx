@@ -14,13 +14,19 @@ import {
 	dossierContainer,
 	pointerCursor,
 	modalBody,
+	noResultsBoldText,
+	modalContent,
+	modalHeaderText,
+	externalLinkCenter,
+	externalLinkLeft,
+	firstUserExamples,
 } from './styles';
 import { Link } from '../Link';
 
 import debounce from 'lodash/debounce';
-import { useStyletron } from 'baseui';
 import { FormControl } from '../Form-control';
 import * as meta from '../../meta-data.json';
+import { useStyletron } from '../../Themes';
 
 const NUMBER_OF_RECENT_DOSSIERS_DISPLAYED = 3;
 const DOSSIER_ITEMS_LOCAL_STORAGE_KEY = 'dossierInputRecentItems';
@@ -30,11 +36,11 @@ const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hid
 
 	return (
 		<>
-			<div className={`${css(modalSectionSubtitle())} border-bottom p-s`}>{subtitle}</div>
+			<div className={css(modalSectionSubtitle())}>{subtitle}</div>
 			{dossiers.map((result: any) => {
 				return (
 					<div
-						className={`${css(selectionRow())}  p-xs my-s d-flex justify-content-between`}
+						className={css(selectionRow())}
 						key={result.id || result.label}
 						onClick={() => onSelectDossier(result)}
 					>
@@ -53,29 +59,18 @@ const NoResultsModalContent = ({ inputValue, externalLinkLabel = 'Go to Ansera',
 	const [css] = useStyletron();
 
 	return (
-		<div className="p-s">
-			<div className="pt-s">Oh! No search results found in your files</div>
-			<div className={`${css(blueContainer())} d-flex flex-column p-m mt-m`}>
-				<div className={`${css(boldSubtitle())} d-flex align-items-center`}>
+		<div className={css(modalContent())}>
+			<div className={css(modalHeaderText())}>Oh! No search results found in your files</div>
+			<div className={css(blueContainer())}>
+				<div className={css(boldSubtitle())}>
 					<MIcon size="4.8rem" icon="search" color={'var(--epods--color-text-primary-action)'} />
 
-					<div className="overflow-hidden ml-s text-overflow-ellipsis">{`Do you want to do a search for "${inputValue}"?`}</div>
+					<div className={css(noResultsBoldText())}>{`Do you want to do a search for "${inputValue}"?`}</div>
 				</div>
 
-				<div className="align-self-center">
-					<Link
-						tabIndex={0}
-						aria-label="Link to nowhere"
-						className="m-s d-flex align-items-center border-0"
-						href={externalLink}
-					>
+				<div className={css(externalLinkCenter())}>
+					<Link tabIndex={0} aria-label="Link to nowhere" href={externalLink} iconAfter={'open_in_new'}>
 						{externalLinkLabel}
-						<MIcon
-							size="1.8rem"
-							icon="open_in_new"
-							color="var(--epods--color-text-primary-action)"
-							className="ml-xs"
-						/>
 					</Link>
 				</div>
 			</div>
@@ -87,23 +82,20 @@ const FirstUserModalContent = ({ externalLink }: any) => {
 	const [css] = useStyletron();
 
 	return (
-		<div className="p-s">
-			<div className="pt-s">Hi there! First time usage? No worries</div>
-			<div className={`${css(blueContainer())} p-m mt-m`}>
+		<div className={css(modalContent())}>
+			<div className={css(modalHeaderText())}>Hi there! First time usage? No worries</div>
+			<div className={css(blueContainer())}>
 				<div className={css(boldSubtitle())}>Examples of dossier formats:</div>
 
-				<div className="mt-s">
+				<div className={css(firstUserExamples())}>
 					EX1612402, CN.201010135852.A, US2006000447A1, JP20090214944, PD=2002 AND IA=FIAT, TI ALL “green,
 					energy”
 				</div>
-				<Link
-					className="mt-xl align-self-baseline border-0"
-					tabIndex={0}
-					aria-label="Link to nowhere"
-					href={externalLink}
-				>
-					Learn more
-				</Link>
+				<div className={css(externalLinkLeft())}>
+					<Link tabIndex={0} aria-label="Link to nowhere" href={externalLink}>
+						Learn more
+					</Link>
+				</div>
 			</div>
 		</div>
 	);
@@ -123,10 +115,10 @@ const DossierModal = ({
 	const displaySearchResults = searchResult?.length;
 
 	return (
-		<div className={`${css(modalContainer())} border ml-xxs`}>
+		<div className={css(modalContainer())}>
 			{!!displaySearchResults && !firstUser && (
 				<>
-					<div className={`${css(modalBody())} overflow-auto pt-s px-s`}>
+					<div className={css(modalBody())}>
 						{!!recentOpenedDossiers?.length && (
 							<ModalSection
 								dossiers={recentOpenedDossiers}
@@ -142,16 +134,8 @@ const DossierModal = ({
 							hideDossierIcon={hideDossierIcon}
 						></ModalSection>
 					</div>
-					<div
-						className={`${css(
-							modalFooter(),
-						)} border-top mx-s d-flex justify-content-center align-items-center`}
-					>
-						<Link
-							className="align-self-center d-flex align-items-center border-0 mb-xs"
-							tabIndex={0}
-							aria-label="Link to nowhere"
-						>
+					<div className={css(modalFooter())}>
+						<Link tabIndex={0} aria-label="Link to nowhere">
 							See all results
 						</Link>
 					</div>
