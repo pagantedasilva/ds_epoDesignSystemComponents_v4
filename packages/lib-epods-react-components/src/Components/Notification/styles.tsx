@@ -57,7 +57,7 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		),
 		...notificationColor(kind, $theme),
 		//TODO: Update media queries and use the corresponding breakpoint css-variable
-		'@media screen and (min-width: 1921px)': {
+		'@media screen and (min-width: $epo-desktop-2017-xxl)': {
 			// TODO: not working $theme.mediaQuery.large
 			maxWidth: '40rem',
 		},

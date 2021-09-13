@@ -15,7 +15,7 @@
 	--epods--textarea-padding-right: 0.8rem;
 	--epods--textarea-padding-left: 0.7rem;
 
-	@media screen and (min-width: 1600px) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		// TODO why cannot use css-vars for min-width?
 
 		--epods--textarea-padding-top: 0.4rem;
@@ -24,7 +24,7 @@
 		--epods--textarea-padding-left: 0.8rem;
 	}
 
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		// TODO why cannot use css-vars for min-width?
 
 		--epods--textarea-padding-top: 0.5rem;

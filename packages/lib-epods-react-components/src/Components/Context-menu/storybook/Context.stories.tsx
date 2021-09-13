@@ -34,8 +34,8 @@ export function Info() {
 			</ContextMenuTrigger>
 
 			<ContextMenu id="same_unique_identifier">
-				<MenuItem icon="create" onClick={handleClick} data={{ item: 'item 1' }}>
-					Menu Item 1
+				<MenuItem onClick={handleClick} data={{ item: 'item 1' }}>
+					<Label icon="mode_edit">Menu Item 1</Label>
 				</MenuItem>
 				<MenuItem onClick={handleClick} data={{ item: 'item 2' }}>
 					Menu Item 2

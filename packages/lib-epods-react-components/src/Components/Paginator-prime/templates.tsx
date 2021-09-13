@@ -36,7 +36,7 @@ const PrevPageLink = (options: any) => {
 	return (
 		<Button
 			aria-label="Prev"
-			iconAfter="chevron_left"
+			iconAfter="navigate_before"
 			theme="minimal"
 			className="prev-page-link"
 			onClick={options.onClick}
@@ -49,7 +49,7 @@ const NextPageLink = (options: any) => {
 	return (
 		<Button
 			aria-label="Next"
-			iconAfter="chevron_right"
+			iconAfter="navigate_next"
 			theme="minimal"
 			className="next-page-link"
 			onClick={options.onClick}
@@ -88,7 +88,7 @@ const PrevPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
 			aria-label="Prev"
-			iconAfter="chevron_left"
+			iconAfter="navigate_before"
 			theme="tertiary"
 			className="prev-page-link-border"
 			onClick={options.onClick}
@@ -101,7 +101,7 @@ const NextPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
 			aria-label="Next"
-			iconAfter="chevron_right"
+			iconAfter="navigate_next"
 			theme="tertiary"
 			className="next-page-link-border"
 			onClick={options.onClick}
@@ -370,7 +370,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 		return (
 			<Button
 				aria-label="Prev"
-				iconAfter="chevron_left"
+				iconAfter="navigate_before"
 				theme="tertiary"
 				style={{ margin: '0.4rem' }}
 				onClick={options.onClick}
@@ -397,7 +397,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 		return (
 			<Button
 				aria-label="Next"
-				iconAfter="chevron_right"
+				iconAfter="navigate_next"
 				theme="tertiary"
 				style={{ marginRight: '0.4rem' }}
 				onClick={options.onClick}
@@ -427,7 +427,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 		return (
 			<Button
 				aria-label="Prev"
-				iconAfter="chevron_left"
+				iconAfter="navigate_before"
 				theme="tertiary"
 				style={{ margin: 0, borderRadius: 0 }}
 				onClick={options.onClick}
@@ -439,7 +439,7 @@ export const Toolbar: PaginatorTemplateOptions = {
 		return (
 			<Button
 				aria-label="Next"
-				iconAfter="chevron_right"
+				iconAfter="navigate_next"
 				theme="tertiary"
 				style={{ margin: 0, borderRadius: 0 }}
 				onClick={options.onClick}

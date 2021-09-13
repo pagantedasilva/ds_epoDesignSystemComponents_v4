@@ -4613,7 +4613,7 @@
 	&:first-child {
 		padding: 1rem 1rem;
 
-		@media screen and (min-width: 1600px) {
+		@media screen and (min-width: $epo-laptop-xl2) {
 			padding: 1.2rem 1.2rem;
 		}
 
@@ -4679,7 +4679,7 @@
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
 
-					@media screen and (min-width: 1600px) {
+					@media screen and (min-width: $epo-laptop-xl2) {
 						padding: 1.2rem 3.4rem;
 					}
 
@@ -4690,7 +4690,7 @@
 					&.p-filter-column {
 						padding: 0 2.8rem 1.8rem 2.8rem;
 
-						@media screen and (min-width: 1600px) {
+						@media screen and (min-width: $epo-laptop-xl2) {
 							padding: 0 3.2rem 1.8rem 3.2rem;
 						}
 
@@ -4725,7 +4725,7 @@
 					padding: 1rem 3.2rem;
 					border-color: var(--epods--color-border-light);
 
-					@media screen and (min-width: 1600px) {
+					@media screen and (min-width: $epo-laptop-xl2) {
 						padding: 1.2rem 3.4rem;
 					}
 
@@ -4854,7 +4854,7 @@
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
-					@media screen and (min-width: 1600px) {
+					@media screen and (min-width: $epo-laptop-xl2) {
 						padding: 1.2rem 3.4rem;
 					}
 
@@ -4865,7 +4865,7 @@
 					&.p-filter-column {
 						padding: 0 2.8rem 1.8rem 2.8rem;
 
-						@media screen and (min-width: 1600px) {
+						@media screen and (min-width: $epo-laptop-xl2) {
 							padding: 0 3.2rem 1.8rem 3.2rem;
 						}
 
@@ -4900,7 +4900,7 @@
 					padding: 1rem 3.2rem;
 					border-color: var(--epods--color-border-light);
 
-					@media screen and (min-width: 1600px) {
+					@media screen and (min-width: $epo-laptop-xl2) {
 						padding: 1.2rem 3.4rem;
 					}
 
@@ -4911,7 +4911,7 @@
 					&:first-child {
 						padding: 1rem 0.6rem;
 
-						@media screen and (min-width: 1600px) {
+						@media screen and (min-width: $epo-laptop-xl2) {
 							padding: 1.2rem 0.6rem;
 						}
 
