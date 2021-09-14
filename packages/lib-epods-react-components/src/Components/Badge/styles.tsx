@@ -1,25 +1,25 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IBadgeColors } from './types';
 
-export const BadgeStyles = (theme: keyof IBadgeColors | undefined) => {
+const backgroundColors: { [key: string]: string } = {
+	red: Theme.colors.red900,
+	green: Theme.colors.green700,
+	grey: 'var(--epods--color-bg-hover)',
+	default: Theme.colors.primary,
+};
+
+const textColors: { [key: string]: string } = {
+	red: 'white',
+	green: 'white',
+	grey: Theme.colors.primary,
+	default: 'var(--epods--color-text-inverted)',
+};
+
+export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default') => {
 	return {
 		borderRadius: 'var(--epods--border-radius)',
-		backgroundColor:
-			theme === 'red'
-				? Theme.colors.red900
-				: theme === 'green'
-				? Theme.colors.green700
-				: theme === 'grey'
-				? 'var(--epods--color-bg-hover)'
-				: Theme.colors.primary,
-		color:
-			theme === 'red'
-				? 'white'
-				: theme === 'green'
-				? 'white'
-				: theme === 'grey'
-				? Theme.colors.primary
-				: 'var(--epods--color-text-inverted)',
+		backgroundColor: backgroundColors[theme],
+		color: textColors[theme],
 		display: 'inline-block',
 		textAlign: 'center' as const,
 		paddingLeft: '0.3rem',

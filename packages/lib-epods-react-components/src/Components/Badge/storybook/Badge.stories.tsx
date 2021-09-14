@@ -11,7 +11,6 @@ import { useStyletron } from '../../../Themes';
 export default {
 	title: 'Information/Badge',
 	component: Badge,
-	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },

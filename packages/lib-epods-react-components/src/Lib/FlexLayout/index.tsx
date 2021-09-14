@@ -93,7 +93,7 @@ export const FlexLayoutRenderer: React.FC = () => {
 								maximize: <Button theme="bluebrand" size="large" iconBefore="zoom_out_map" />,
 								restore: <Button theme="bluebrand" size="large" iconBefore="zoom_in" />,
 								popout: <Button theme="bluebrand" size="large" iconBefore="open_in_new" />,
-								close: <Button theme="bluebrand" size="large" iconBefore="clear" />,
+								close: <Button theme="bluebrand" size="large" iconBefore="close" />,
 								more: <Button theme="bluebrand" size="large" iconBefore="more_vert" />,
 							}}
 						></FlexLayout.Layout>

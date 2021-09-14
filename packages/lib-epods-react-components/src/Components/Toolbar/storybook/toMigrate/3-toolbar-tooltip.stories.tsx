@@ -16,7 +16,7 @@ storiesOf('Experimental/Toolbar', module).add('Toolbar Tooltip', () => (
 			<ButtonGroup mode="radio">
 				<StatefulTooltip content="Edit" placement="bottom">
 					<span>
-						<Button iconBefore="edit"></Button>
+						<Button iconBefore="mode_edit"></Button>
 					</span>
 				</StatefulTooltip>
 			</ButtonGroup>
@@ -35,7 +35,7 @@ storiesOf('Experimental/Toolbar', module).add('Toolbar Tooltip', () => (
 				</StatefulTooltip>
 				<StatefulTooltip content="Edit" placement="bottom">
 					<span>
-						<Button iconBefore="edit"></Button>
+						<Button iconBefore="mode_edit"></Button>
 					</span>
 				</StatefulTooltip>
 			</ButtonGroup>
@@ -52,7 +52,7 @@ storiesOf('Experimental/Toolbar', module).add('Toolbar Tooltip', () => (
 				</StatefulTooltip>
 				<StatefulTooltip content="Edit" placement="bottom">
 					<span>
-						<Button iconBefore="edit"></Button>
+						<Button iconBefore="mode_edit"></Button>
 					</span>
 				</StatefulTooltip>
 			</ButtonGroup>

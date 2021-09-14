@@ -25,7 +25,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				{item.label}
 			</div>
 			{hasSubItems(item) && (
-				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
 			)}
 		</div>
 	);

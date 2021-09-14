@@ -41,7 +41,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       class="epo_aj epo_cd"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>
@@ -66,7 +66,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       class="epo_aj epo_ce"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>
@@ -87,7 +87,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       class="epo_aj epo_bd"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>
@@ -200,7 +200,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       class="epo_aj epo_cd"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>
@@ -226,7 +226,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       class="epo_aj epo_ce"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>
@@ -249,7 +249,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       class="epo_aj epo_bd"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>
@@ -362,7 +362,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       class="epo_aj epo_cd"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>
@@ -387,7 +387,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       class="epo_aj epo_ce"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>
@@ -409,7 +409,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       class="epo_aj epo_bd"
     >
       <i
-        class="undefined epo-icons icon-edit"
+        class="undefined epo-icons icon-mode_edit"
         style="fill: var(--epods--color-text-button);"
       />
     </div>

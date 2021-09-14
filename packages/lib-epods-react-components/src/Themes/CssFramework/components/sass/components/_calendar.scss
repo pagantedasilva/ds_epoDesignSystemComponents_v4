@@ -44,14 +44,14 @@
 
 	--epods--calendar-week-padding-bottom: 1.7rem;
 
-	@media screen and (min-width: 1600px) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--calendar-day-width: 4.4rem;
 		--epods--calendar-day-height: 3rem;
 
 		--epods--calendar-week-padding-bottom: 1.9rem;
 	}
 
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--calendar-day-width: 4.6rem;
 		--epods--calendar-day-height: 3.4rem;
 		--epods--calendar-day-margin-top: 0.2rem;

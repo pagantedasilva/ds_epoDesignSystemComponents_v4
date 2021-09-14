@@ -148,7 +148,7 @@ export const Table = () => {
 				<h2>List of items</h2>
 			</div>
 			<div>
-				<Button iconBefore="edit" size="compact"></Button>
+				<Button iconBefore="mode_edit" size="compact"></Button>
 			</div>
 		</div>
 	);

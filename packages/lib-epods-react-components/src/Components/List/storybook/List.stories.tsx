@@ -40,7 +40,7 @@ export const ListWithIcons = () => {
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
-				{ label: 'Item One', icon: 'create' },
+				{ label: 'Item One', icon: 'mode_edit' },
 				{ label: 'Item Two', icon: 'search' },
 				{ label: 'Item Three' },
 				{ label: 'Item Four' },
@@ -94,7 +94,7 @@ const getItemLabel = (item: TItem) => {
 		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 			<div style={{ display: 'flex', alignItems: 'center' }}>{item.label}</div>
 			{hasSubItems(item) && (
-				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
 			)}
 		</div>
 	);

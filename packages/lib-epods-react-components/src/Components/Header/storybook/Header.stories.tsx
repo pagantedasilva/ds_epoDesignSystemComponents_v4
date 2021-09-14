@@ -72,7 +72,7 @@ export const UtilityComponent = () => {
 			{/*These buttons are used till we implement the toolbar component */}
 			<Button
 				theme="toggle"
-				iconBefore="create"
+				iconBefore="mode_edit"
 				className="h-100 px-l border-0 rounded-0"
 				isSelected={activeKeyDrawer['create']}
 				onClick={() => {

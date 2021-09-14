@@ -20,7 +20,7 @@ export const OuterComponent: React.FC = () => {
 			/>
 			<Button
 				theme="primary"
-				iconBefore="create"
+				iconBefore="mode_edit"
 				className="h-40 px-m mr-m border-0 rounded"
 				onClick={() => {
 					const id = nanoid();
@@ -31,7 +31,7 @@ export const OuterComponent: React.FC = () => {
 			</Button>
 			<Button
 				theme="primary"
-				iconBefore="create"
+				iconBefore="mode_edit"
 				className="h-40 px-m border-0 rounded"
 				onClick={() => {
 					console.log('Clicked from outside');

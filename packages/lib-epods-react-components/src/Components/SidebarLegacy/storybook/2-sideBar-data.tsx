@@ -783,34 +783,32 @@ export const contentSideBarWithSubItems = [
 		},
 		URL: '#',
 		action: () => alert('Dosier Search'),
-		iconAfter: 'chevron_right',
+		iconAfter: 'navigate_next',
 		wrap: Popover,
 		wrapProps: {
 			anchorProps: {
 				style: {
-					display: 'block'
-				}
+					display: 'block',
+				},
 			},
 			overrides: {
 				Inner: {
-					style : {
+					style: {
 						paddingTop: 0,
 						paddingBottom: 0,
 						paddingRight: 0,
 						paddingLeft: 0,
-					}
+					},
 				},
 				Body: {
-					style : {
-						zIndex: 10
-					}
-				}
+					style: {
+						zIndex: 10,
+					},
+				},
 			},
-			content: () =>
-				<List
-					items={[{label: 'Sub Item 1'}, {label: 'Sub Item 2'}]}
-					onItemSelect={(item) => alert()}
-				/>,
+			content: () => (
+				<List items={[{ label: 'Sub Item 1' }, { label: 'Sub Item 2' }]} onItemSelect={item => alert()} />
+			),
 			triggerType: 'hover',
 			ignoreBoundary: true,
 			returnFocus: true,
@@ -845,34 +843,32 @@ export const contentSideBarWithSubItems = [
 		},
 		URL: '#',
 		action: () => alert('Warnings'),
-		iconAfter: 'chevron_right',
+		iconAfter: 'navigate_next',
 		wrap: Popover,
 		wrapProps: {
 			anchorProps: {
 				style: {
-					display: 'block'
-				}
+					display: 'block',
+				},
 			},
 			overrides: {
 				Inner: {
-					style : {
+					style: {
 						paddingTop: 0,
 						paddingBottom: 0,
 						paddingRight: 0,
 						paddingLeft: 0,
-					}
+					},
 				},
 				Body: {
-					style : {
-						zIndex: 10
-					}
-				}
+					style: {
+						zIndex: 10,
+					},
+				},
 			},
-			content: () =>
-					<List
-							items={[{label: 'Sub Item 1'}, {label: 'Sub Item 2'}]}
-							onItemSelect={(item) => alert()}
-					/>,
+			content: () => (
+				<List items={[{ label: 'Sub Item 1' }, { label: 'Sub Item 2' }]} onItemSelect={item => alert()} />
+			),
 			triggerType: 'hover',
 			ignoreBoundary: true,
 			returnFocus: true,
