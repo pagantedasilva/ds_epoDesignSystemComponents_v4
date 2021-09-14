@@ -12,7 +12,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const parentTheme = React.useContext(ButtonGroupThemeContext);
 	const parentItemShape = React.useContext(ButtonGroupItemShapeContext);
 	const { ...newProps } = { ...props, theme: props.theme || parentTheme };
-	const { iconAfter = undefined, iconBefore = undefined, overrides, ...rest } = props;
+	const { iconAfter = undefined, iconBefore = undefined, overrides, shape, ...rest } = props;
 	const propsWithDefaults = {
 		shape: parentItemShape || 'default',
 		size: 'default',

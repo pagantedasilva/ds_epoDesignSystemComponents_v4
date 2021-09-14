@@ -31,7 +31,9 @@ exports[`DataTree component filters the data 1`] = `
               class="epo_aj epo_b6 epo_b8 epo_b9 epo_ba epo_bb epo_av epo_ay epo_bc epo_bd epo_ae epo_be epo_ag epo_bf epo_bg epo_bh epo_bi epo_bj"
             >
               <i
+                aria-hidden="true"
                 class="material-icons"
+                focusable="false"
                 style="font-size: 1.8rem; color: rgb(11, 12, 12);"
               >
                 search
@@ -69,13 +71,14 @@ exports[`DataTree component filters the data 1`] = `
           class="mr-m epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
           data-baseweb="button"
           data-epo="epo-button"
+          shape="default"
           theme="tertiary"
         >
           Button
            
         </button>
         <a
-          class="mr-m epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+          class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
           data-epo="epo-link"
         >
           This is a link
@@ -273,7 +276,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 1
@@ -296,6 +299,7 @@ exports[`DataTree component filters the data 1`] = `
                 class="epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
                 data-baseweb="button"
                 data-epo="epo-button"
+                shape="default"
                 theme="tertiary"
               >
                 Button 1
@@ -341,7 +345,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 2
@@ -364,6 +368,7 @@ exports[`DataTree component filters the data 1`] = `
                 class="epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
                 data-baseweb="button"
                 data-epo="epo-button"
+                shape="default"
                 theme="tertiary"
               >
                 Button 2
@@ -409,7 +414,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 3
@@ -432,6 +437,7 @@ exports[`DataTree component filters the data 1`] = `
                 class="epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
                 data-baseweb="button"
                 data-epo="epo-button"
+                shape="default"
                 theme="tertiary"
               >
                 Button 3
@@ -477,7 +483,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 4
@@ -500,6 +506,7 @@ exports[`DataTree component filters the data 1`] = `
                 class="epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
                 data-baseweb="button"
                 data-epo="epo-button"
+                shape="default"
                 theme="tertiary"
               >
                 Button 4
@@ -545,7 +552,9 @@ exports[`DataTree component is rendered 1`] = `
               class="epo_aj epo_b6 epo_b8 epo_b9 epo_ba epo_bb epo_av epo_ay epo_bc epo_bd epo_ae epo_be epo_ag epo_bf epo_bg epo_bh epo_bi epo_bj"
             >
               <i
+                aria-hidden="true"
                 class="material-icons"
+                focusable="false"
                 style="font-size: 1.8rem; color: rgb(11, 12, 12);"
               >
                 search
@@ -583,13 +592,14 @@ exports[`DataTree component is rendered 1`] = `
           class="mr-m epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
           data-baseweb="button"
           data-epo="epo-button"
+          shape="default"
           theme="tertiary"
         >
           Button
            
         </button>
         <a
-          class="mr-m epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+          class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
           data-epo="epo-link"
         >
           This is a link
@@ -787,7 +797,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 1
@@ -810,6 +820,7 @@ exports[`DataTree component is rendered 1`] = `
                 class="epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
                 data-baseweb="button"
                 data-epo="epo-button"
+                shape="default"
                 theme="tertiary"
               >
                 Button 1
@@ -855,7 +866,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 2
@@ -878,6 +889,7 @@ exports[`DataTree component is rendered 1`] = `
                 class="epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
                 data-baseweb="button"
                 data-epo="epo-button"
+                shape="default"
                 theme="tertiary"
               >
                 Button 2
@@ -923,7 +935,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 3
@@ -946,6 +958,7 @@ exports[`DataTree component is rendered 1`] = `
                 class="epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
                 data-baseweb="button"
                 data-epo="epo-button"
+                shape="default"
                 theme="tertiary"
               >
                 Button 3
@@ -991,7 +1004,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 4
@@ -1014,6 +1027,7 @@ exports[`DataTree component is rendered 1`] = `
                 class="epo_ca epo_cb epo_b6 epo_b8 epo_cc epo_cd epo_ce epo_cf epo_b2 epo_az epo_b1 epo_b0 epo_c1 epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_ag epo_cx epo_aw epo_ax epo_av epo_ay epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_b7 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_ar epo_as epo_at epo_au epo_dc epo_dd epo_de epo_df epo_dg"
                 data-baseweb="button"
                 data-epo="epo-button"
+                shape="default"
                 theme="tertiary"
               >
                 Button 4
