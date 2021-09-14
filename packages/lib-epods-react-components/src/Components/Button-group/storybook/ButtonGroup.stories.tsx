@@ -456,7 +456,7 @@ export const BaseComponent = (args: IPropTypes) => {
 	};
 
 	return (
-		<BaseComponentButtonGroup onClick={onClickHandle} selected={selected} ref={myRef} root-ref={myRef} {...args}>
+		<BaseComponentButtonGroup onClick={onClickHandle} selected={selected} {...args}>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
