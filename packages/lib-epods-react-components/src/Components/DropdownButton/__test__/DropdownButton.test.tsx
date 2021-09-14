@@ -19,17 +19,15 @@ describe('Dropdown button component', () => {
 		);
 
 		const { container } = render(<DropdownComponent />);
-		// expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
-		// expect(container.classList[1]).toHaveClass('undefined');
-		// expect(screen.getByText('icon-keyboard_arrow_down')).toBeInTheDocument();
 		const dropdownButtonParent = container.firstChild;
 		const dropdownButton = dropdownButtonParent?.firstChild;
+		const dropdownButtonIconWrapper = dropdownButton?.lastChild;
+		const dropdownButtonIcon = dropdownButtonIconWrapper?.firstChild;
 
 		expect(container).toBeInTheDocument();
 		expect(dropdownButtonParent).toBeInTheDocument();
 		expect(dropdownButtonParent).not.toHaveClass();
-		expect(dropdownButton).toHaveClass('epo_bq epo_br epo-icons icon-home');
-
+		expect(dropdownButtonIcon).toHaveClass('icon-keyboard_arrow_down');
 		expect(screen.getByRole('button')).toHaveAttribute('theme', 'primary');
 	});
 

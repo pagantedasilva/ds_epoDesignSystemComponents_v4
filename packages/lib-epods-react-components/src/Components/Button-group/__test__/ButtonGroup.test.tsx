@@ -37,15 +37,21 @@ describe('Button-group component', () => {
 			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
 		);
 		const { container } = render(<ButtonGroupWithTheme />);
+		const buttonGroupParent = container.firstChild;
+		const buttonGroup = buttonGroupParent?.firstChild;
+		const buttonGroupTooltipWrapper = buttonGroup?.firstChild;
+		const buttonGroupTooltipLibrary = buttonGroupTooltipWrapper?.firstChild?.firstChild?.firstChild;
+		const buttonGroupTooltipCollection = buttonGroup?.lastChild?.firstChild?.firstChild?.firstChild;
 
-		// expect(screen.getByTitle('library_books')).toBeInTheDocument();
-		// expect(container.firstChild.classList.contains('undefined epo-icons icon-library_books')).toBe(true);
+		expect(container).toBeInTheDocument();
+		expect(buttonGroupParent).toBeInTheDocument();
+		expect(buttonGroupParent).not.toHaveClass();
+		expect(buttonGroupTooltipLibrary).toHaveClass('icon-library_books');
+		expect(buttonGroupTooltipCollection).toHaveClass('icon-collections');
+
 		expect(screen.getByLabelText('button group')).toBeInTheDocument();
-		// expect(screen.getByTitle('collections')).toBeInTheDocument();
-		// fireEvent.focus(screen.getByTitle('library_books'));
-
-		expect(container.firstChild).toHaveClass('icon-library_books');
-		expect(screen.getByText('AAA')).toBeInTheDocument();
+		fireEvent.focus(screen.getByLabelText('button group'));
+		// expect(screen.getByText('AAA')).toBeInTheDocument();
 	});
 
 	test('is rendered with radio buttons', () => {

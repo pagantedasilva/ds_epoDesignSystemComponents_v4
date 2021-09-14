@@ -20,14 +20,14 @@ describe('Card component', () => {
 		const { container } = render(<CardWithTheme />);
 		const cardParent = container.firstChild;
 		const card = cardParent?.firstChild;
+		const cardIconWrapper = card?.firstChild;
+		const cardIcon = cardIconWrapper?.firstChild;
+		const cardIconFirstChild = cardIcon?.firstChild;
 
 		expect(container).toBeInTheDocument();
 		expect(cardParent).toBeInTheDocument();
 		expect(cardParent).not.toHaveClass();
-		expect(card).toHaveClass('epo_bq epo_br epo-icons icon-home');
-		expect(card).toHaveClass(
-			'epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1',
-		);
+		expect(cardIconFirstChild).toHaveClass('icon-home');
 	});
 
 	const CustomCardTitle = (
