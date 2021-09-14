@@ -16,8 +16,18 @@ describe('Card component', () => {
 
 	test('is rendered with icon', () => {
 		const CardWithTheme = wrappedWithTheme(<Card data-testid="epo-card-icon" icon="home" />);
-		const { getByText } = render(<CardWithTheme />);
-		expect(getByText('home')).toBeInTheDocument();
+
+		const { container } = render(<CardWithTheme />);
+		const cardParent = container.firstChild;
+		const card = cardParent?.firstChild;
+
+		expect(container).toBeInTheDocument();
+		expect(cardParent).toBeInTheDocument();
+		expect(cardParent).not.toHaveClass();
+		expect(card).toHaveClass('epo_bq epo_br epo-icons icon-home');
+		expect(card).toHaveClass(
+			'epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1',
+		);
 	});
 
 	const CustomCardTitle = (
@@ -60,7 +70,7 @@ describe('Card component', () => {
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					<img width="250px" className="ml-s" src="https://picsum.photos/130" alt="card-with-thumbnail" />
 				</div>
 				<CardFooter>
 					<Button theme="secondary">

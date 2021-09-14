@@ -36,11 +36,15 @@ describe('Button-group component', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
 		);
-		render(<ButtonGroupWithTheme />);
+		const { container } = render(<ButtonGroupWithTheme />);
 
-		expect(screen.getByTitle('library_books')).toBeInTheDocument();
-		expect(screen.getByTitle('collections')).toBeInTheDocument();
-		fireEvent.focus(screen.getByTitle('library_books'));
+		// expect(screen.getByTitle('library_books')).toBeInTheDocument();
+		// expect(container.firstChild.classList.contains('undefined epo-icons icon-library_books')).toBe(true);
+		expect(screen.getByLabelText('button group')).toBeInTheDocument();
+		// expect(screen.getByTitle('collections')).toBeInTheDocument();
+		// fireEvent.focus(screen.getByTitle('library_books'));
+
+		expect(container.firstChild).toHaveClass('icon-library_books');
 		expect(screen.getByText('AAA')).toBeInTheDocument();
 	});
 

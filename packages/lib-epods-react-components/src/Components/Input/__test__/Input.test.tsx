@@ -36,8 +36,19 @@ describe('Input component', () => {
 				iconBefore="search"
 			/>,
 		);
-		const { getByText } = render(<InputWithTheme />);
-		expect(getByText('search')).toBeInTheDocument();
+		const { container } = render(<InputWithTheme />);
+		const inputParent = container.firstChild;
+		const input = inputParent?.firstChild;
+		const inputIconWrapper = input?.firstChild;
+		const inputIcon = inputIconWrapper?.firstChild;
+
+		expect(container).toBeInTheDocument();
+		expect(inputParent).toBeInTheDocument();
+		expect(inputParent).not.toHaveClass();
+		expect(inputIcon).toHaveClass('icon-search');
+		expect(inputIcon).toContainHTML(
+			'<i class="undefined epo-icons icon-search" style="font-size: 1.8rem; height: 1.8rem; width: 1.8rem; color: var(--epods--color-grey-950);"></i>',
+		);
 	});
 
 	test('is rendered as number', () => {
