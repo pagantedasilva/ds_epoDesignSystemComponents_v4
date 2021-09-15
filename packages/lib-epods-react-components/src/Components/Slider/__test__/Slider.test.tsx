@@ -52,20 +52,26 @@ describe('Slider component', () => {
 		expect(getByText(sliderRange, '100')).toBeInTheDocument();
 	});
 
-	xtest('is rendered and cursor moved', () => {
+	test('is rendered and cursor moved', () => {
 		// TODO
 		const SliderWithTheme = wrappedWithTheme(<DefaultSliderChange data-testid="epo-slider-range" />);
 		const { getByTestId } = render(<SliderWithTheme />);
-		const slider = getByTestId('epo-slider-range');
+		const sliderId = getByTestId('epo-slider-range');
 
-		expect(getByRole(slider, 'slider')).toHaveAttribute('value', '15');
+		expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '15');
+		expect(getByText(sliderId, '15')).toBeInTheDocument();
 
-		fireEvent.keyDown(getByRole(slider, 'slider'), [50]);
-		// fireEvent.keyUp(getByRole(slider, 'slider'), [50]);
-		// await fireEvent.mouseDown(getByRole(slider, 'slider'), { target: { value: [15] } });
-		// await fireEvent.mouseMove(getByRole(slider, 'slider'), { target: { value: [50] } });
-		// await fireEvent.change(getByRole(slider, 'slider', { target: { value: 50 } });
+		// fireEvent.keyDown(getByRole(sliderId, 'slider'), { target: { value: 50 } });
+		// fireEvent.keyUp(getByRole(sliderId, 'slider'), [50]);
+		// fireEvent.mouseDown(getByRole(sliderId, 'slider'), { target: { value: [15] } });
+		// fireEvent.mouseMove(getByRole(sliderId, 'slider'), { target: { value: 50 } });
+		// const sliderField = sliderId.querySelector('aria-valuenow="15"');
+		// // now fire your event
+		// fireEvent.change(sliderField, { target: { value: '50' } });
 
-		expect(getByRole(slider, 'slider')).toHaveAttribute('value', '50');
+		// fireEvent.change(getByRole(sliderId, 'slider'), { target: { value: 50 } });
+		// fireEvent.change(sliderId), { target: { value: 50 } });
+
+		// expect(getByRole(slider, 'slider')).toHaveAttribute('value', '[50]');
 	});
 });

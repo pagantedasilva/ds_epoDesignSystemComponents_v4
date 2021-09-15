@@ -89,18 +89,20 @@ describe('Button-group component', () => {
 		expect(getByText(nodes[nodes.length - 1], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
 	});
 
-	xtest('is rendered with dropdown buttons', () => {
-		//TODO when feature is implemented
+	test('is rendered with dropdown buttons', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Dropdown data-testid="epo-buttongroup-dropdown">Primary</Dropdown>,
 		);
-		const { getByTestId } = render(<ButtonGroupWithTheme />);
-		const buttonGroupTestId = getByTestId('epo-buttongroup-dropdown');
+		render(<ButtonGroupWithTheme />);
+		const nodesText = screen.queryAllByText('Primary');
 
-		expect(getByText(buttonGroupTestId, 'arrow_drop_down')).toHaveAttribute('aria-expanded', 'false');
-		expect(getByText(buttonGroupTestId, 'arrow_drop_down')).toBeInTheDocument();
-		fireEvent.click(screen.getByText('arrow_drop_down'));
-		expect(getByText(buttonGroupTestId, 'deploy')).toBeInTheDocument();
-		expect(getByText(buttonGroupTestId, 'arrow_drop_down')).toHaveAttribute('aria-expanded', 'true');
+		expect(getByText(nodesText[2], 'Primary')).toHaveAttribute('aria-expanded', 'false');
+		expect(getByText(nodesText[2], 'Primary')).toBeInTheDocument();
+		fireEvent.click(getByText(nodesText[2], 'Primary'));
+		expect(screen.getByRole('listbox')).toBeInTheDocument();
+		expect(screen.getByText('deploy')).toBeInTheDocument();
+		expect(screen.getByText('scale')).toBeInTheDocument();
+		expect(screen.getByText('abort')).toBeInTheDocument();
+		expect(getByText(nodesText[2], 'Primary')).toHaveAttribute('aria-expanded', 'true');
 	});
 });

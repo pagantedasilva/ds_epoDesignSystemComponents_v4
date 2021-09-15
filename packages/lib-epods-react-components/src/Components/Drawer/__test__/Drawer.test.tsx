@@ -38,8 +38,8 @@ describe('Drawer component', () => {
 		);
 		render(<DrawerWithTheme />);
 
-		await fireEvent.click(screen.getByText('Got it'));
-		await fireEvent.click(screen.getByRole('none'));
-		// expect(onClose).toBeCalled();
+		fireEvent.click(screen.getByText('Got it'));
+		fireEvent.click(screen.getByRole('none'));
+		expect(onClose).toBeCalled();
 	});
 });
