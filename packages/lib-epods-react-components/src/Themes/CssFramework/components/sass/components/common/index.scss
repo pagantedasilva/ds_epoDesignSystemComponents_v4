@@ -1,3 +1,6 @@
+@import '../../../meta-data';
+@import '../../../../abstracts/breakpoints';
+
 @import 'button';
 @import 'checkbox';
 @import 'input';
@@ -20,8 +23,6 @@
 @import 'datepicker';
 @import 'card';
 @import 'tag';
-@import 'treeview';
-@import 'table';
 @import 'header';
 @import 'avatar';
 @import 'list';

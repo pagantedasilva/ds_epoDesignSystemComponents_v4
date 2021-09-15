@@ -247,6 +247,86 @@ export default [
 		],
 	},
 	{
+		input: 'src/Themes/CssFramework/components/sass/components/common/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/common.min.css`,
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + '/CSS/common.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
+		input: 'src/Themes/CssFramework/components/sass/components/common/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: 'css-releases/' + pkg.version + '/common.min.css',
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: 'css-releases/' + pkg.version + '/common.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
+		input: 'src/Themes/CssFramework/components/sass/components/primereact/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/primereact.min.css`,
+				minimize: true,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + '/CSS/primereact.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
+		input: 'src/Themes/CssFramework/components/sass/components/primereact/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: 'css-releases/' + pkg.version + '/primereact.min.css',
+				minimize: true,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: 'css-releases/' + pkg.version + '/primereact.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
 		input: 'src/Themes/CssFramework/layout/index.js',
 		external: Object.keys(pkg.peerDependencies || {}),
 		plugins: [
