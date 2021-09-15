@@ -1,6 +1,7 @@
 import React from 'react';
 import { Table } from './Table';
 import { SideBar } from '../../Sidebar';
+import { SidebarLegacy } from '../../SidebarLegacy';
 import { Breadcrumbs } from '../../Breadcrumbs';
 import { Link } from '../../Link';
 import { Tabs } from '../../Tabs-motion';
@@ -38,7 +39,7 @@ const Main: React.FC = () => {
 	return (
 		<div className="epo-flex" style={{ height: '100%' }}>
 			<div className="border-right">
-				<SideBar items={content} isExpanded collapseButton scrollable></SideBar>
+				<SidebarLegacy items={content as any} isExpanded collapseButton scrollable></SidebarLegacy>
 			</div>
 			<div className="epo-col" style={{ overflowY: 'auto' }}>
 				<div className="epo-grid-flow">

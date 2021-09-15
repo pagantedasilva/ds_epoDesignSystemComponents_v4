@@ -108,7 +108,7 @@ const ActionTemplate = (props: any) => {
 				onClick={(e: any) => handleClick(e)}
 			></Button>
 			<Container>
-				<StatefulPopover expanded={isExpanded}>
+				<StatefulPopover>
 					<div>
 						<Checkbox checked={checkboxes[0] || false} onChange={(e: any) => handleoptions(e, 0)}>
 							Checkbox
@@ -161,7 +161,7 @@ export const Table = () => {
 				</div>
 			</div>
 			<div className="space-inset-xs ">
-				<StatefulPopover expanded={true} title="Panel 1 and 2">
+				<StatefulPopover>
 					<div className="epo-row">
 						<div className="col-xs-3">
 							<Dropdown placeholder="App Type" />
@@ -200,9 +200,7 @@ export const Table = () => {
 										</>
 									);
 								})} */}
-								<Tag type="outlined" numberGreen>
-									OB-124324
-								</Tag>
+								<Tag>OB-124324</Tag>
 							</div>
 							<Button>Clear</Button>
 						</div>

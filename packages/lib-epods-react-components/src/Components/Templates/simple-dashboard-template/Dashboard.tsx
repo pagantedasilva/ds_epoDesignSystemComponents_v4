@@ -20,79 +20,79 @@ const Dashboard: React.FC = () => {
 			<div>
 				<div className="epo-row">
 					<div className="col-xs-12 col-xl-4 col-xxl-6  mb-l">
-						<EpoCard noMargin fullHeight title="The PATLIB Summit" icon="warning">
+						<EpoCard title="The PATLIB Summit" icon="warning">
 							<ul className="m-0 pl-m">
 								<li className="mb-s">
-									<EpoLink label="Content link 1" url="#"></EpoLink>
+									<EpoLink href="#">Content link 1</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Examination Matters 2019 " url="#"></EpoLink>
+									<EpoLink href="#">Examination Matters 2019</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="View and manage events" url="#"></EpoLink>
+									<EpoLink href="#">View and manage events</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Boards of Appeal and key decisions 2019" url="#"></EpoLink>
+									<EpoLink href="#">Boards of Appeal and key decisions 2019</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="EPO Patent Information Conference 2019" url="#"></EpoLink>
+									<EpoLink href="#">EPO Patent Information Conference 2019</EpoLink>
 								</li>
 								<li>
-									<EpoLink label="Content link 6" url="#"></EpoLink>
+									<EpoLink href="#">Content link 6</EpoLink>
 								</li>
 							</ul>
 						</EpoCard>
 					</div>
 					<div className="col-xs-none col-xl-4  col-xxl-6 mb-l">
-						<EpoCard noMargin fullHeight title="Notificacions" icon="comment">
+						<EpoCard title="Notificacions" icon="comment">
 							<ul className="m-0 pl-m">
 								<li className="mb-s">
-									<EpoLink label="Content link 1" url="#"></EpoLink>
+									<EpoLink href="#">Content link 1</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Notification type 1" url="#"></EpoLink>
+									<EpoLink href="#">Notification type 1</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="show-notifications" url="#"></EpoLink>
+									<EpoLink href="#">show-notifications</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Notification type 4" url="#"></EpoLink>
+									<EpoLink href="#">Notification type 4</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Notification type 5" url="#"></EpoLink>
+									<EpoLink href="#">Notification type 5</EpoLink>
 								</li>
 								<li>
-									<EpoLink label="Content link 6" url="#"></EpoLink>
+									<EpoLink href="#">Content link 6</EpoLink>
 								</li>
 							</ul>
 						</EpoCard>
 					</div>
 					<div className="col-xs-12 col-xl-4  col-xxl-6 mb-l">
-						<EpoCard noMargin fullHeight title="Card" icon="languages">
+						<EpoCard title="Card" icon="languages">
 							<ul className="m-0 pl-m">
 								<li className="mb-s">
-									<EpoLink label="Content link 1  " url="#"></EpoLink>
+									<EpoLink href="#">Content link 1</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="User guides" url="#"></EpoLink>
+									<EpoLink href="#">User guides</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Common tools" url="#"></EpoLink>
+									<EpoLink href="#">Common tools</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Service 1" url="#"></EpoLink>
+									<EpoLink href="#">Service 1</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="FAQ" url="#"></EpoLink>
+									<EpoLink href="#">FAQ</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Content link 6" url="#"></EpoLink>
+									<EpoLink href="#">Content link 6</EpoLink>
 								</li>
 							</ul>
 						</EpoCard>
 					</div>
 					<div className="col-xs-12 col-xl-12  col-xxl-6 mb-l">
-						<EpoCard noMargin fullHeight title="Allocation - EPO staff " icon="business">
+						<EpoCard title="Allocation - EPO staff " icon="business">
 							<h3>Management</h3>
 							<div className="epo-content-color space-inset-m">
 								<div className="epo-flex space-stack-s">
@@ -115,31 +115,31 @@ const Dashboard: React.FC = () => {
 					<div className="col-xs-12 col-xl-8 col-xxl-16 col-xs-no-gutter-right col-xl-no-gutter-right col-xxl-no-gutter-right">
 						<div className="epo-row">
 							<div className="col-xs-none col-xl-5 col-xxl-12  mb-l">
-								<EpoCard noMargin fullHeight title="Manage Team" icon="visibility">
+								<EpoCard title="Manage Team" icon="visibility">
 									<ul className="m-0 pl-m">
 										<li className="mb-s">
-											<EpoLink label="Content link 1  " url="#"></EpoLink>
+											<EpoLink href="#">Content link 1</EpoLink>
 										</li>
 										<li className="mb-s">
-											<EpoLink label="User guides" url="#"></EpoLink>
+											<EpoLink href="#">User guides</EpoLink>
 										</li>
 										<li className="mb-s">
-											<EpoLink label="Common tools" url="#"></EpoLink>
+											<EpoLink href="#">Common tools</EpoLink>
 										</li>
 										<li className="mb-s">
-											<EpoLink label="Service 1" url="#"></EpoLink>
+											<EpoLink href="#">Service 1</EpoLink>
 										</li>
 										<li className="mb-s">
-											<EpoLink label="FAQ" url="#"></EpoLink>
+											<EpoLink href="#">FAQ</EpoLink>
 										</li>
 										<li className="mb-s">
-											<EpoLink label="Content link 6" url="#"></EpoLink>
+											<EpoLink href="#">Content link 6</EpoLink>
 										</li>
 									</ul>
 								</EpoCard>
 							</div>
 							<div className="col-xs-12 col-xl-7 col-xxl-12  mb-l">
-								<EpoCard noMargin fullHeight title="Key dates" icon="date_range">
+								<EpoCard title="Key dates" icon="date_range">
 									<div className="epo-grid epo-flex-column epo-width">
 										<div className="epo-row">
 											<div className="epo-col space-inline-m">
@@ -189,7 +189,7 @@ const Dashboard: React.FC = () => {
 						</div>
 						<div className="epo-row">
 							<div className="col-xs-none col-xl-5 col-xxl-12  mb-l">
-								<EpoCard noMargin fullHeight title="General information" icon="info">
+								<EpoCard title="General information" icon="info">
 									<div className="epo-flex">
 										<div className="col-xxl-10">Procedure</div>
 										<div className="epo-col space-stack-m">
@@ -223,7 +223,7 @@ const Dashboard: React.FC = () => {
 								</EpoCard>
 							</div>
 							<div className="col-xs-12 col-xl-7 col-xxl-12  mb-l">
-								<EpoCard noMargin fullHeight title="Division Dir.(1234)" icon="people">
+								<EpoCard title="Division Dir.(1234)" icon="people">
 									<div className="epo-row space-stack-l  epo-content-color">
 										<div className="epo-flex space-inset-m epo-flex-justify-between epo-flex-grow">
 											<div className="epo-col">
@@ -281,43 +281,43 @@ const Dashboard: React.FC = () => {
 						</div>
 					</div>
 					<div className="col-xs-12 col-xl-4 col-xxl-8 col-xs-no-gutter-left  col-xl-no-gutter-left  col-xxl-no-gutter-left mb-l">
-						<EpoCard noMargin fullHeight title="Procedural / legal changes" icon="security">
+						<EpoCard title="Procedural / legal changes" icon="security">
 							<ul className="m-0 pl-m">
 								<li className="mb-s">
-									<EpoLink label="Alignment with recent case law" url="#"></EpoLink>
+									<EpoLink href="#">Alignment with recent case law</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="EPC rule changes" url="#"></EpoLink>
+									<EpoLink href="#">EPC rule changes</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Third-party observations" url="#"></EpoLink>
+									<EpoLink href="#">Third-party observations</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="New validation states TN and KH" url="#"></EpoLink>
+									<EpoLink href="#">New validation states TN and KH</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Migration to IP-based ViCo" url="#"></EpoLink>
+									<EpoLink href="#">Migration to IP-based ViCo</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Electronic priority documents" url="#"></EpoLink>
+									<EpoLink href="#">Electronic priority documents</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Alignment with recent case law" url="#"></EpoLink>
+									<EpoLink href="#">Alignment with recent case law</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="EPC rule changes" url="#"></EpoLink>
+									<EpoLink href="#">EPC rule changes</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Third-party observations" url="#"></EpoLink>
+									<EpoLink href="#">Third-party observations</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="New validation states TN and KH" url="#"></EpoLink>
+									<EpoLink href="#">New validation states TN and KH</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Migration to IP-based ViCo" url="#"></EpoLink>
+									<EpoLink href="#">Migration to IP-based ViCo</EpoLink>
 								</li>
 								<li className="mb-s">
-									<EpoLink label="Electronic priority documents" url="#"></EpoLink>
+									<EpoLink href="#">Electronic priority documents</EpoLink>
 								</li>
 							</ul>
 						</EpoCard>

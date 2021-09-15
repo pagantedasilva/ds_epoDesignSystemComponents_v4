@@ -53,21 +53,21 @@ const MasterD = (_props: any) => {
 					{tabIndex === 0 && (
 						<>
 							<div className="space-inset-m">
-								<Card noMargin title="Header">
+								<Card title="Header">
 									<p>
 										Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex,
 										non facilisis nisl.
 									</p>
 								</Card>
 								<br />
-								<Card noMargin title="Header">
+								<Card title="Header">
 									<p>
 										Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex,
 										non facilisis nisl.
 									</p>
 								</Card>
 								<br />
-								<Card noMargin title="Header">
+								<Card title="Header">
 									<p>
 										Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex,
 										non facilisis nisl.

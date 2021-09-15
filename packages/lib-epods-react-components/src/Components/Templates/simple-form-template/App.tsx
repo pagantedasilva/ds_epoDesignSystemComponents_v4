@@ -11,7 +11,7 @@ import { actions } from './Data';
 const App: React.FC = () => {
 	return (
 		<div className="epo-flex epo-flex-flow-column" style={{ height: '100%' }}>
-			<Header appName={'EPO Product'} headerActions={actions} isDrawer={true} />
+			<Header appName={'EPO Product'} headerActions={actions} />
 			<div className="epo-flex-grow" style={{ overflow: 'hidden' }}>
 				<Main />
 			</div>

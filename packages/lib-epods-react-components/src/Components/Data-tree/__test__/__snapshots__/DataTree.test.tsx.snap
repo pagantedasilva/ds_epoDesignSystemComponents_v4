@@ -78,7 +78,7 @@ exports[`DataTree component filters the data 1`] = `
            
         </button>
         <a
-          class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+          class="mr-m epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
           data-epo="epo-link"
         >
           This is a link
@@ -276,7 +276,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 1
@@ -345,7 +345,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 2
@@ -414,7 +414,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 3
@@ -483,7 +483,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 4
@@ -599,7 +599,7 @@ exports[`DataTree component is rendered 1`] = `
            
         </button>
         <a
-          class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+          class="mr-m epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
           data-epo="epo-link"
         >
           This is a link
@@ -797,7 +797,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 1
@@ -866,7 +866,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 2
@@ -935,7 +935,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 3
@@ -1004,7 +1004,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="d-inline-flex epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ci epo_ae epo_ag epo_af epo_ah epo_cn epo_dh epo_b0 epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
                 data-epo="epo-link"
               >
                 Link 4
