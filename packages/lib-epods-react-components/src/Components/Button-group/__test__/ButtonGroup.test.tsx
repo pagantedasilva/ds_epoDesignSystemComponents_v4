@@ -66,7 +66,6 @@ describe('Button-group component', () => {
 		render(<ButtonGroupWithTheme />);
 		const nodes = screen.queryAllByText('Checkbox');
 
-		console.log('pizda: ', nodes);
 		expect(getByText(nodes[0], 'Checkbox')).toHaveAttribute('aria-checked', 'true');
 		expect(getByText(nodes[1], 'Checkbox')).toHaveAttribute('aria-checked', 'false');
 		expect(getByText(nodes[2], 'Checkbox')).toHaveAttribute('aria-checked', 'false');

@@ -23,6 +23,7 @@ export const linkStyles = (disabled: boolean, $theme: typeof Theme) => {
 		borderBottomColor: 'transparent',
 		background: 'transparent',
 		color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
+		display: 'inline-flex',
 		':hover': {
 			borderBottomWidth: '0.1rem',
 			color: disabled ? $theme.link.linkDisabled : $theme.colors.linkHover,
