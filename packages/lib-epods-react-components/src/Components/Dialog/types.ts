@@ -11,12 +11,6 @@ export interface KIND {
 	neutral: 'neutral';
 }
 
-export interface SIZE {
-	default: 'default';
-	full: 'full';
-	auto: 'auto';
-}
-
 export interface ROLE {
 	dialog: 'dialog';
 	alertdialog: 'alertdialog';

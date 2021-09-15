@@ -16,6 +16,7 @@ export default {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
+		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },
 		noEllipsis: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
 		text: { table: { category: 'Content' } },
@@ -42,9 +43,10 @@ export default {
 	},
 };
 
-export const Info = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback text={'Feedback message'} kind="info" />
+export const Info = ({ text = 'Feedback message', kind = 'info', ...args }: IPropTypes) => (
+	<Feedback text={text} kind={kind} {...args} />
 );
+
 export const Success = ({ text = 'Feedback message', ...args }: IPropTypes) => (
 	<Feedback {...args} text={'Feedback message'} kind="positive" />
 );
@@ -88,7 +90,7 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 	<Feedback
 		{...args}
 		link={{ text: `Undo`, url: 'javascript:void(0)' }}
-		tooltip
+		displayTitleOnTooltip
 		text={
 			'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 		}
@@ -99,7 +101,7 @@ export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 		<_Feedback
 			{...args}
 			link={{ text: `Undo`, url: 'javascript:void(0)' }}
-			tooltip
+			displayTitleOnTooltip
 			noEllipsis
 			overrides={{
 				Body: {
@@ -116,7 +118,7 @@ export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 );
 
 export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback tooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+	<Feedback displayTitleOnTooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );
 
 export const RefOverrides = () => {

@@ -2,28 +2,20 @@ import React from 'react';
 
 import { DocBreadcrumbs as _Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
 import { Link } from '../../Link';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Theme, useStyletron } from '../../../Themes';
-import { MIcon } from '../../Icon';
-import { IItems } from '..';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 export default {
 	title: 'Drupal/Navigation/Breadcrumbs',
 	component: _Breadcrumbs,
 	argTypes: {
-		collapse: { table: { category: 'Theming and layout' } },
-		showTrailingSeparator: { table: { category: 'Theming and layout' } },
-		uncollapsedItems: { table: { category: 'Theming and layout' } },
-		items: { table: { disable: true } },
-		children: { table: { disable: true } },
+		collapse: { table: { category: 'Options' } },
+		uncollapsedItems: { table: { category: 'Options' } },
+		items: { table: { category: 'Content' } },
+		children: { table: { category: 'Content' } },
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		docs: {

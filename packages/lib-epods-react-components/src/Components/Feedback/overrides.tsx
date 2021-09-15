@@ -1,6 +1,6 @@
 import { Delete } from 'baseui/icon';
 import React from 'react';
-import { feedbackCloseStyle, snackbarBaseStyle, snackbarCloseStyle } from './styles';
+import { snackbarBaseStyle, snackbarCloseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
@@ -25,7 +25,7 @@ export const overrides = (props: any) => {
 				id: props.id,
 			},
 		},
-		CloseIcon: {
+		ToastCloseIcon: {
 			style: snackbarCloseStyle,
 			component: React.forwardRef(({ onClick }: any, ref: any) => {
 				const onKeyPress = (e: any) => {
@@ -46,7 +46,7 @@ export const overrides = (props: any) => {
 							<span>
 								<Button
 									onKeyPress={onKeyPress}
-									theme="minimal"
+									// theme="minimal"
 									aria-label="Close"
 									overrides={{
 										BaseButton: {

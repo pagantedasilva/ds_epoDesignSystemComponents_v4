@@ -7,7 +7,7 @@ export const SIZE = {
 	large: 'large',
 };
 
-// // Dummy and Smart shared props
+// Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component

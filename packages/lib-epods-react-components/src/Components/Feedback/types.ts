@@ -33,7 +33,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Shows the feedback title into a tooltip
 	 */
-	tooltip?: boolean;
+	displayTitleOnTooltip?: boolean;
 	noEllipsis?: boolean;
 	/**
 	 * A ref to access to the close button element.

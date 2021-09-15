@@ -17,7 +17,6 @@ export default {
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },
 		closeable: { table: { category: 'Content' } },
-		size: { table: { category: 'Content' } },
 		isOpen: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		animate: { table: { disable: true } },

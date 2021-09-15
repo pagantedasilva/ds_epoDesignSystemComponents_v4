@@ -21,7 +21,6 @@ export default {
 		kind: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
 		closeable: { table: { category: 'Content' } },
-		size: { table: { category: 'Content' } },
 		isOpen: { table: { category: 'Control' } },
 		mountNode: { table: { category: 'Control' } },
 		animate: { table: { category: 'Control' } },

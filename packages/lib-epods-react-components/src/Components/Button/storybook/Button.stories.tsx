@@ -14,7 +14,10 @@ export default {
 	title: 'Basics/Button',
 	component: Button,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' } },
+		theme: {
+			table: { category: 'Theming and layout' },
+			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
+		},
 		size: { table: { category: 'Theming and layout' } },
 		shape: { table: { category: 'Theming and layout' } },
 		isSelected: { table: { category: 'Theming and layout' } },
@@ -62,9 +65,6 @@ export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 			</Button>
 			<Button {...args} theme="toggle" isSelected>
 				Full screen
-			</Button>
-			<Button {...args} theme="minimal">
-				Read more
 			</Button>
 			<Button {...args} theme="secondary">
 				Cancel
