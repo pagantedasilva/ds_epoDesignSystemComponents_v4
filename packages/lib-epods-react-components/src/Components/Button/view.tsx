@@ -12,14 +12,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const parentTheme = React.useContext(ButtonGroupThemeContext);
 	const parentItemShape = React.useContext(ButtonGroupItemShapeContext);
 	const { ...newProps } = { ...props, theme: props.theme || parentTheme };
-	const { iconAfter = undefined, iconBefore = undefined, overrides, ...rest } = props;
+	const { iconAfter, iconBefore, overrides, shape, ...rest } = props;
 	const propsWithDefaults = {
 		shape: parentItemShape || 'default',
 		size: 'default',
 		...props,
 	};
 	const HTMLAttrs = getHTMLAttributes(props);
-	console.log(newProps.kind);
 
 	const ariaChecked = props.isSelected
 		? props.mode === 'radio' || props.mode === 'checkbox'

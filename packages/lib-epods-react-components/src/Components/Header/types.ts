@@ -23,6 +23,10 @@ export interface ISharedOwnProps {
 	 */
 	appName?: string;
 	/**
+	 * Defines the header actions
+	 */
+	headerActions?: any[];
+	/**
 	 * Defines the menu as ReactNode
 	 */
 	hasDrawerMenu?: ReactNode;

@@ -2,16 +2,7 @@ import React from 'react';
 import 'flexlayout-react/style/light.css';
 import { FlexLayoutProvider, FlexLayoutRenderer } from '../../Lib/FlexLayout';
 import { Container } from './styles';
-
-type IDummyProps = {
-	header?: (props: {
-		isKeyboardShortcutsDrawerOpened: boolean;
-		toggleKeyboardShortcutDrawer: Function;
-	}) => JSX.Element;
-	sidebar?: JSX.Element;
-	other?: JSX.Element;
-	componentMap: Record<string, unknown>;
-};
+import { IDummyProps } from './types';
 
 export const EpoShell: React.FC<IDummyProps> = ({ header, other, sidebar, children, componentMap }) => {
 	const [isKeyboardShortcutsDrawerOpened, setIsKeyboardShortcutsDrawerOpened] = React.useState(false);

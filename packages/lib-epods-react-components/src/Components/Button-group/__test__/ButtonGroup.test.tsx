@@ -38,10 +38,18 @@ describe('Button-group component', () => {
 		);
 		render(<ButtonGroupWithTheme />);
 
-		expect(screen.getByTitle('library_books')).toBeInTheDocument();
-		expect(screen.getByTitle('collections')).toBeInTheDocument();
-		fireEvent.focus(screen.getByTitle('library_books'));
-		expect(screen.getByText('AAA')).toBeInTheDocument();
+		expect(screen.getByText('format_align_left')).toBeInTheDocument();
+		expect(screen.getByText('format_align_center')).toBeInTheDocument();
+		expect(screen.getByText('format_align_right')).toBeInTheDocument();
+
+		fireEvent.focus(screen.getByText('format_align_left'));
+		expect(screen.getByText('Align Left')).toBeInTheDocument();
+
+		fireEvent.focus(screen.getByText('format_align_center'));
+		expect(screen.getByText('Align Center')).toBeInTheDocument();
+
+		fireEvent.focus(screen.getByText('format_align_right'));
+		expect(screen.getByText('Align Right')).toBeInTheDocument();
 	});
 
 	test('is rendered with radio buttons', () => {
@@ -50,7 +58,8 @@ describe('Button-group component', () => {
 		expect(getByTestId('epo-buttongroup-radio')).toMatchSnapshot();
 	});
 
-	test('is rendered with checkbox buttons', () => {
+	xtest('is rendered with checkbox buttons', () => {
+		//TODO We don't have checkboxes inside button groups
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Checkbox data-testid="epo-buttongroup-checkbox">Checkbox</Checkbox>,
 		);
