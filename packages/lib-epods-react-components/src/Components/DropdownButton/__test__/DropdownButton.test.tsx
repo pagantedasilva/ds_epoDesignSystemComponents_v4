@@ -17,18 +17,11 @@ describe('Dropdown button component', () => {
 				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
 			/>,
 		);
-
 		const { container } = render(<DropdownComponent />);
-		const dropdownButtonParent = container.firstChild;
-		const dropdownButton = dropdownButtonParent?.firstChild;
-		const dropdownButtonIconWrapper = dropdownButton?.lastChild;
-		const dropdownButtonIcon = dropdownButtonIconWrapper?.firstChild;
 
-		expect(container).toBeInTheDocument();
-		expect(dropdownButtonParent).toBeInTheDocument();
-		expect(dropdownButtonParent).not.toHaveClass();
-		expect(dropdownButtonIcon).toHaveClass('icon-keyboard_arrow_down');
 		expect(screen.getByRole('button')).toHaveAttribute('theme', 'primary');
+		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
+		expect(container.querySelector('.icon-keyboard_arrow_up')).not.toBeInTheDocument();
 	});
 
 	test('opens the list', async () => {
@@ -63,7 +56,6 @@ describe('Dropdown button component', () => {
 				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
 			/>,
 		);
-
 		render(<DropdownComponent />);
 		await fireEvent.click(screen.getByRole('button'));
 		await fireEvent.click(screen.getByText('Item Two'));

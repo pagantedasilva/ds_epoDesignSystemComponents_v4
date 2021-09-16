@@ -18,16 +18,9 @@ describe('Card component', () => {
 		const CardWithTheme = wrappedWithTheme(<Card data-testid="epo-card-icon" icon="home" />);
 
 		const { container } = render(<CardWithTheme />);
-		const cardParent = container.firstChild;
-		const card = cardParent?.firstChild;
-		const cardIconWrapper = card?.firstChild;
-		const cardIcon = cardIconWrapper?.firstChild;
-		const cardIconFirstChild = cardIcon?.firstChild;
 
-		expect(container).toBeInTheDocument();
-		expect(cardParent).toBeInTheDocument();
-		expect(cardParent).not.toHaveClass();
-		expect(cardIconFirstChild).toHaveClass('icon-home');
+		expect(container.querySelector('.icon-home')).toBeInTheDocument();
+		expect(container.querySelector('.icon-house')).not.toBeInTheDocument();
 	});
 
 	const CustomCardTitle = (

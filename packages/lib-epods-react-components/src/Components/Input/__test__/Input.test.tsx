@@ -37,15 +37,9 @@ describe('Input component', () => {
 			/>,
 		);
 		const { container } = render(<InputWithTheme />);
-		const inputParent = container.firstChild;
-		const input = inputParent?.firstChild;
-		const inputIconWrapper = input?.firstChild;
-		const inputIcon = inputIconWrapper?.firstChild;
 
-		expect(container).toBeInTheDocument();
-		expect(inputParent).toBeInTheDocument();
-		expect(inputParent).not.toHaveClass();
-		expect(inputIcon).toHaveClass('icon-search');
+		expect(container.querySelector('.icon-search')).toBeInTheDocument();
+		expect(container.querySelector('.icon-researching')).not.toBeInTheDocument();
 	});
 
 	test('is rendered as number', () => {
