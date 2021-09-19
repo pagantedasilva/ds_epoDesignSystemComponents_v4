@@ -7,13 +7,13 @@ import { languageProvider } from './i18n';
 import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
-//import './styles.scss';
+import './styles.scss';
 
 const EmptyTmpt = () => {
 	const [useCss] = useStyletron();
 	return (
 		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
-			<Icon icon="publish" color="rgb(159, 164, 170)"></Icon>
+			<Icon icon="file_upload" color="rgb(159, 164, 170)"></Icon>
 			<span>{languageProvider.en.dragdropArea}</span>
 		</div>
 	);
@@ -21,13 +21,20 @@ const EmptyTmpt = () => {
 
 export const View = (props: IDummyProps) => {
 	const { rootref, testId = 'epo-upload', ...rest } = props;
+	const uploadOptions = { label: 'Upload', icon: <Icon icon="file_upload" />, className: 'pi-upload-button' };
+	const cancelOptions = {
+		label: props.cancelLabel || languageProvider.en.cancelLabel,
+		icon: <Icon icon="delete_sweep" />,
+		className: 'pi-delete-button',
+	};
 	return (
 		<div data-testid={testId} data-epo="epo-upload" className="epo-upload">
 			<FileUpload
 				ref={rootref}
 				{...rest}
 				chooseLabel={props.chooseLabel || languageProvider.en.chooseLabel}
-				cancelLabel={props.cancelLabel || languageProvider.en.cancelLabel}
+				uploadOptions={uploadOptions}
+				cancelOptions={cancelOptions}
 				// emptyTemplate={props.emptyTemplate || (() => <EmptyTmpt />)}
 				emptyTemplate={() => <EmptyTmpt />}
 				multiple={props.multiple || true}
