@@ -2,7 +2,7 @@ import { ButtonGroup } from '../index';
 import React, { FC } from 'react';
 import { SIZE, SHAPE } from 'baseui/button';
 import { MODE } from 'baseui/button-group';
-import { CustomKind, ISmartCustomProps } from '../types';
+import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
