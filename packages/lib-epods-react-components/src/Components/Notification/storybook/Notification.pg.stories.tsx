@@ -42,7 +42,7 @@ export default {
 				<div className="docstable">
 					<style>
 						{`
-						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
+						.docblock-argstable-body tr[title="Hide"] td:first-child span {
 							color: #333333;
 							text-transform: none;
 							font-size: var(--epods--font-size-p);

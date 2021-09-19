@@ -18,6 +18,7 @@ export default {
 		autoHideDuration: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
 		text: { table: { category: 'Content' } },
+		layout: { table: { category: 'Content' } },
 		externalLink: { table: { category: 'Content' } },
 		link: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
@@ -47,7 +48,9 @@ export const Info = ({
 	externalLink = { text: 'Take action', action: () => alert('click') },
 	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
-}: IPropTypes) => <Notification {...args} text={text} externalLink={externalLink} link={link} />;
+}: IPropTypes) => (
+	<Notification {...args} text={text} layout={<Button>but</Button>} externalLink={externalLink} link={link} />
+);
 
 export const Success = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',

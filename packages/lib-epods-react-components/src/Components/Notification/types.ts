@@ -17,9 +17,13 @@ export interface KIND {
  */
 export interface ISharedOwnProps {
 	/**
-	 * Notification content
+	 * Notification text content
 	 */
-	text: ReactNode;
+	text?: string;
+	/**
+	 * Notification component content
+	 */
+	layout?: ReactNode;
 	/**
 	 * Notification title (bold text)
 	 */
