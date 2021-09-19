@@ -16,10 +16,8 @@ export default {
 	component: StatefulPopover,
 	argTypes: {
 		placement: { table: { category: 'Theming and layout' } },
-		showArrow: { table: { category: 'Theming and layout' } },
 		children: { table: { category: 'Content' } },
 		content: { table: { category: 'Content' } },
-		triggerType: { table: { category: 'Control' } },
 		accessibilityType: { table: { category: 'Control' } },
 		mountNode: { table: { category: 'Control' } },
 		focusLock: { table: { category: 'Control' } },
