@@ -44,7 +44,7 @@ describe('Textarea component', () => {
 			),
 		).toBeInTheDocument();
 
-		expect(container.querySelector('textarea')).toHaveAttribute('disabled');
+		expect(container.querySelector('textarea')).toHaveAttribute('aria-disabled', 'true');
 	});
 
 	test('is rendered in error mode', () => {

@@ -93,7 +93,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			},
 		},
 		MaskToggleButton: {
-			component: args => {
+			component: (args: any) => {
 				console.log('...args');
 				return (
 					<Tooltip content="Show password">

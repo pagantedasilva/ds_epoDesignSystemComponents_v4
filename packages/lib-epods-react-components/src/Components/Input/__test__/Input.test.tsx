@@ -68,7 +68,8 @@ describe('Input component', () => {
 				type="password"
 			/>,
 		);
-		const { getByText } = render(<InputWithTheme />);
-		expect(getByText('Show password text')).toBeInTheDocument();
+		const { getByTestId } = render(<InputWithTheme />);
+
+		expect(getByTestId('epo-input').children[0].children[0]).toHaveAttribute('type', 'password');
 	});
 });

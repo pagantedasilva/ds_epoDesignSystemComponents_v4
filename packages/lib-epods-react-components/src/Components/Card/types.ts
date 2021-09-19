@@ -38,7 +38,7 @@ export interface ISharedOwnProps {
 	hideSeparator?: boolean;
 }
 
-type ISharedExternalProps = Omit<Omit<CardProps, 'title'>, 'headerImage'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<CardProps, 'headerImage'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

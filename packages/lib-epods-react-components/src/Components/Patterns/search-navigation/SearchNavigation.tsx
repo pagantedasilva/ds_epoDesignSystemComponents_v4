@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Badge, Button, Column, DataTable, Dialog, Dropdown, DropdownPanel, Input, Tag } from 'index';
+import { Badge, Button, Column, DataTable, Dropdown, Tag } from '../../index';
 
 import '@epo/css-framework/lib/index.min.css';
 
@@ -60,111 +60,109 @@ const SearchNavigation = () => {
 						iconBefore="filter_list"
 						onClick={() => setExpanded(!isExpanded)}
 					></Button>
-					<Badge color="green">{filters.length}</Badge>
+					<Badge theme="green">{filters.length}</Badge>
 				</div>
 			</div>
-			<DropdownPanel expanded={isExpanded} title="Panel 1 and 2">
-				<div className="epo-flex epo-flex-wrap epo-flex-justify-start">
-					<div style={{ width: '20rem', padding: '1rem' }}>
-						<Dropdown
-							preset={'select'}
-							placeHolder="App type..."
-							options={[
-								{ label: 'Management', id: 'management' },
-								{ label: 'Insurance', id: 'insurance' },
-							]}
-							value={app}
-							onChange={({ value }: any) => {
-								let exist = false;
-								filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
-								if (!exist) {
-									setApp((app: any) => [...app, value[0]]);
-									setFilters((filters: any) => [...filters, value[0]]);
-									setLastFilter(value[0].label);
-								}
-							}}
-						/>
-					</div>
-					<div style={{ width: '20rem', padding: '1rem' }}>
-						<Dropdown
-							preset={'select'}
-							options={[
-								{ label: 'Cobol', id: 'cobol' },
-								{ label: 'Perl', id: 'perl' },
-								{ label: 'Java', id: 'java' },
-							]}
-							value={language}
-							onChange={({ value }: any) => {
-								let exist = false;
-								filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
-								if (!exist) {
-									setLanguage((language: any) => [...language, value[0]]);
-									setFilters((filters: any) => [...filters, value[0]]);
-									setLastFilter(value[0].label);
-								}
-							}}
-						/>
-					</div>
-					<div style={{ width: '20rem', padding: '1rem' }}>
-						<Dropdown
-							preset={'select'}
-							options={[
-								{ label: 'January', id: 'january' },
-								{ label: 'February', id: 'february' },
-								{ label: 'July', id: 'july' },
-							]}
-							value={month}
-							onChange={({ value }: any) => {
-								let exist = false;
-								filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
-								if (!exist) {
-									setMonth((month: any) => [...month, value[0]]);
-									setFilters((filters: any) => [...filters, value[0]]);
-									setLastFilter(value[0].label);
-								}
-							}}
-						/>
-					</div>
-					<div style={{ width: '20rem', padding: '1rem' }}>
-						<Dropdown
-							preset={'select'}
-							options={[
-								{ label: 'Task 1', id: 't1' },
-								{ label: 'Task 2', id: 't2' },
-								{ label: 'Task 3', id: 't3' },
-							]}
-							value={task}
-							onChange={({ value }: any) => {
-								let exist = false;
-								filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
-								if (!exist) {
-									setTask((task: any) => [...task, value[0]]);
-									setFilters((filters: any) => [...filters, value[0]]);
-									setLastFilter(value[0].label);
-								}
-							}}
-						/>
-					</div>
+			<div className="epo-flex epo-flex-wrap epo-flex-justify-start">
+				<div style={{ width: '20rem', padding: '1rem' }}>
+					<Dropdown
+						preset={'select'}
+						placeholder="App type..."
+						options={[
+							{ label: 'Management', id: 'management' },
+							{ label: 'Insurance', id: 'insurance' },
+						]}
+						value={app}
+						onChange={({ value }: any) => {
+							let exist = false;
+							filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
+							if (!exist) {
+								setApp((app: any) => [...app, value[0]]);
+								setFilters((filters: any) => [...filters, value[0]]);
+								setLastFilter(value[0].label);
+							}
+						}}
+					/>
 				</div>
-				<hr />
-				<div className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center">
-					<div
-						className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center"
-						style={{ padding: '1rem' }}
-					>
-						{filters.map((item: any) => (
-							<Tag key={item.id} variant="solid" kind="positive">
-								{item.label}
-							</Tag>
-						))}
-					</div>
-					<div>
-						<Button theme="secondary" onClick={handleClear}>
-							Clear
-						</Button>
-					</div>
+				<div style={{ width: '20rem', padding: '1rem' }}>
+					<Dropdown
+						preset={'select'}
+						options={[
+							{ label: 'Cobol', id: 'cobol' },
+							{ label: 'Perl', id: 'perl' },
+							{ label: 'Java', id: 'java' },
+						]}
+						value={language}
+						onChange={({ value }: any) => {
+							let exist = false;
+							filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
+							if (!exist) {
+								setLanguage((language: any) => [...language, value[0]]);
+								setFilters((filters: any) => [...filters, value[0]]);
+								setLastFilter(value[0].label);
+							}
+						}}
+					/>
 				</div>
-			</DropdownPanel>
+				<div style={{ width: '20rem', padding: '1rem' }}>
+					<Dropdown
+						preset={'select'}
+						options={[
+							{ label: 'January', id: 'january' },
+							{ label: 'February', id: 'february' },
+							{ label: 'July', id: 'july' },
+						]}
+						value={month}
+						onChange={({ value }: any) => {
+							let exist = false;
+							filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
+							if (!exist) {
+								setMonth((month: any) => [...month, value[0]]);
+								setFilters((filters: any) => [...filters, value[0]]);
+								setLastFilter(value[0].label);
+							}
+						}}
+					/>
+				</div>
+				<div style={{ width: '20rem', padding: '1rem' }}>
+					<Dropdown
+						preset={'select'}
+						options={[
+							{ label: 'Task 1', id: 't1' },
+							{ label: 'Task 2', id: 't2' },
+							{ label: 'Task 3', id: 't3' },
+						]}
+						value={task}
+						onChange={({ value }: any) => {
+							let exist = false;
+							filters.map((item: any) => (item.id == value[0].id ? (exist = true) : null));
+							if (!exist) {
+								setTask((task: any) => [...task, value[0]]);
+								setFilters((filters: any) => [...filters, value[0]]);
+								setLastFilter(value[0].label);
+							}
+						}}
+					/>
+				</div>
+			</div>
+			<hr />
+			<div className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center">
+				<div
+					className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center"
+					style={{ padding: '1rem' }}
+				>
+					{filters.map((item: any) => (
+						<Tag key={item.id} variant="solid" kind="positive">
+							{item.label}
+						</Tag>
+					))}
+				</div>
+				<div>
+					<Button theme="secondary" onClick={handleClear}>
+						Clear
+					</Button>
+				</div>
+			</div>
 			<div>
 				<DataTable
 					value={dataTable}

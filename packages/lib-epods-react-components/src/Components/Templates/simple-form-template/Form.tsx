@@ -11,6 +11,7 @@ import { Textarea } from '../../Textarea';
 import { Dropdown } from '../../Dropdown';
 import { Dialog } from '../../Dialog';
 import { FormControl } from '../../Form-control';
+import { useStyletron } from '../../../Themes';
 
 const initialState = {
 	name: '',
@@ -78,7 +79,7 @@ export const Form = () => {
 		// else dispatch({ field: e.target.name, value: e.target.value });
 	};
 	const [isOpenDialog, setIsOpenDialog] = React.useState(false);
-
+	const [css] = useStyletron();
 	/* const onReset = () => {
 		Object.keys(initialState).map((item: any) => {
 			dispatch({ field: item, value: initialState[item] });
@@ -138,7 +139,7 @@ export const Form = () => {
 									{ label: 'Male', id: 'male' },
 									{ label: 'Female', id: 'female' },
 								]}
-								style={{ width: '192px' }}
+								className={css({ width: '192px' })}
 							/>
 						</FormControl>
 					</div>
@@ -160,14 +161,14 @@ export const Form = () => {
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="City" required>
-							<Input  id="cite" name="city" required value={city} onChange={onChange}></Input>
+							<Input id="cite" name="city" required value={city} onChange={onChange}></Input>
 						</FormControl>
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="Country" required>
-							<Dropdown id="country"
+							<Dropdown
+								id="country"
 								name="country"
-								label="Country"
 								placeholder="Select from the list"
 								options={[
 									{ label: 'Spain', id: 'spain' },
@@ -175,7 +176,7 @@ export const Form = () => {
 									{ label: 'Netherland', id: 'netherland' },
 									{ label: 'Brazil', id: 'brazil' },
 								]}
-								style={{ width: '192px' }}
+								className={css({ width: '192px' })}
 								required
 							/>
 						</FormControl>
@@ -226,12 +227,20 @@ export const Form = () => {
 				</div>
 				<div className="epo-row">
 					<div className="col-xs-12">
-						<Slider aria-label="experience" id='experience' name={experience} min={0} max={100} step={10} value={[30]} /> {/* //TODO: id='experience' */}
+						<Slider
+							aria-label="experience"
+							id="experience"
+							name={experience}
+							min={0}
+							max={100}
+							step={10}
+							value={[30]}
+						/>{' '}
+						{/* //TODO: id='experience' */}
 					</div>
 					<div className="col-xs-8">
 						<FormControl label="How did you know from us?">
 							<RadioGroup
-								
 								id="recommendation"
 								name="recommendation"
 								value={recommendation}
@@ -245,16 +254,11 @@ export const Form = () => {
 					</div>
 					<div className="space-stack-l col-xs-12">
 						<FormControl label="Comments (optional)" required>
-							<Textarea
-								id="comments"
-								name="comments"
-								value={comments}
-								onChange={onChange}
-							></Textarea>
+							<Textarea id="comments" name="comments" value={comments} onChange={onChange}></Textarea>
 						</FormControl>
 					</div>
 					<div className="col-xs-12">
-						<FileUpload ></FileUpload>
+						<FileUpload></FileUpload>
 					</div>
 				</div>
 				<div>
@@ -267,7 +271,11 @@ export const Form = () => {
 				</div>
 				<div>
 					<FormControl>
-						<Checkbox id="feedback" checked={feedback.all} onChange={(_e: any) => onChange(!feedback.all, 'feedback')}>
+						<Checkbox
+							id="feedback"
+							checked={feedback.all}
+							onChange={(_e: any) => onChange(!feedback.all, 'feedback')}
+						>
 							Select all options
 						</Checkbox>
 					</FormControl>
@@ -339,9 +347,6 @@ export const Form = () => {
 						}}
 						isOpen={isOpenDialog}
 						header="Profile information"
-						onPrimaryButton={(_event: any) => {
-							setIsOpenDialog(false);
-						}}
 					>
 						<div className="epo-grid epo-flex-flow-column">
 							<div className="epo-row">
