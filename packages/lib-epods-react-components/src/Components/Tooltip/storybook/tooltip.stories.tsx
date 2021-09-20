@@ -94,9 +94,9 @@ export const TooltipButton = (args: TooltipProps) => {
 
 export const TooltipLink = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages">
+		<Tooltip content="Download invoice">
 			<Link tabIndex={0} href="#" target="_blank">
-				Link text
+				Open
 			</Link>
 		</Tooltip>
 	);
