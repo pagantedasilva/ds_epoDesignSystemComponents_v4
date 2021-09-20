@@ -77,35 +77,35 @@ export const View = (props: EpoType & IOpenInterface) => {
 						title={props.title || props.label || ''}
 						{...rest}
 					>
-						{/*<div style={htmlFor === 'sideBar' && collapsed ? containerLinkSidebarExpanded() : undefined}>*/}
-						{/*	{iconBefore && (*/}
-						{/*		<Icon*/}
-						{/*			for={htmlFor}*/}
-						{/*			size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : undefined}*/}
-						{/*			icon={iconBefore}*/}
-						{/*			color={iconColor}*/}
-						{/*			style={*/}
-						{/*				htmlFor === 'sideBar' && !props.label && iconAfter*/}
-						{/*					? { paddingRight: 0 }*/}
-						{/*					: undefined*/}
-						{/*			}*/}
-						{/*		/>*/}
-						{/*	)}*/}
-						{/*	<div style={htmlFor === 'sideBar' ? labelLinkSidebar(!iconAfter) : undefined}>*/}
-						{/*		{props.label ? props.label : props.children}*/}
-						{/*	</div>*/}
-						{/*	{iconAfter && htmlFor === 'sideBar' ? (*/}
-						{/*		<span style={props.label ? { marginLeft: 'auto' } : undefined}>*/}
-						{/*			<Icon*/}
-						{/*				icon={iconAfter}*/}
-						{/*				color="var(--epods--color-brand-blue)"*/}
-						{/*				style={!props.label ? { paddingLeft: 0 } : undefined}*/}
-						{/*			/>*/}
-						{/*		</span>*/}
-						{/*	) : (*/}
-						{/*		<Icon icon={iconAfter || ''} color="var(--epods--color-brand-blue)" />*/}
-						{/*	)}*/}
-						{/*</div>*/}
+						<div style={htmlFor === 'sideBar' && collapsed ? containerLinkSidebarExpanded() : undefined}>
+							{iconBefore && (
+								<Icon
+									for={htmlFor}
+									size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : undefined}
+									icon={iconBefore}
+									color={iconColor}
+									style={
+										htmlFor === 'sideBar' && !props.label && iconAfter
+											? { paddingRight: 0 }
+											: undefined
+									}
+								/>
+							)}
+							<div style={htmlFor === 'sideBar' ? labelLinkSidebar(!iconAfter) : undefined}>
+								{props.label ? props.label : props.children}
+							</div>
+							{iconAfter && htmlFor === 'sideBar' ? (
+								<span style={props.label ? { marginLeft: 'auto' } : undefined}>
+									<Icon
+										icon={iconAfter}
+										color="var(--epods--color-brand-blue)"
+										style={!props.label ? { paddingLeft: 0 } : undefined}
+									/>
+								</span>
+							) : (
+								<Icon icon={iconAfter || ''} color="var(--epods--color-brand-blue)" />
+							)}
+						</div>
 					</LinkBW>
 				)}
 			</span>
