@@ -115,7 +115,7 @@ export default {
 };
 
 export const PlaygroundSliderRangeLite = ({ ...args }: IPropTypes) => {
-	const [value, setValue] = React.useState([20, 65]);
+	const [value, setValue] = React.useState([2, 6]);
 	return (
 		<div className="p-m">
 			<Slider
@@ -123,6 +123,7 @@ export const PlaygroundSliderRangeLite = ({ ...args }: IPropTypes) => {
 				value={value}
 				onChange={({ value }) => value && setValue(value)}
 				onFinalChange={({ value }) => setValue(value)}
+				max={10}
 			/>
 		</div>
 	);
