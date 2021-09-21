@@ -91,50 +91,55 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
 		  };
 
-export const shapes = (props: any) => {
-	console.log('shapes', props.shape);
-	return props.shape === 'default'
+export const shapes = (props: any, groupPosition: any) => {
+	//console.log('shapes', props.shape);
+	const _shape = groupPosition || props.shape
+	return _shape === 'default'
 		? { ...borderRadius('0.4rem') }
-		: props.shape === 'pill'
+		: _shape === 'pill'
 		? { ...borderRadius('1.8rem') }
-		: props.shape === 'round'
+			: _shape === 'round'
 		? { ...borderRadius('0.4rem') }
-		: props.shape === 'square'
+				: _shape === 'square'
 		? { ...borderRadius('0rem') }
-		: props.shape === 'last'
+					: _shape === 'last'
 		? { ...getshapeComplex('0rem', '0.4rem', '0.4rem', '0rem') }
-		: props.shape === 'first'
+						: _shape === 'first'
 		? { ...getshapeComplex('0.4rem', '0rem', '0rem', '0.4rem') }
-		: props.shape === 'middle'
+							: _shape === 'middle'
 		? { ...borderRadius('0rem') }
 		: { ...borderRadius('0.4rem') };
 };
 
-export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) => {
+export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined, parentTheme?: string) => {
 	// console.log('buttonkinds', props.theme);
+
+	const _theme = parentTheme || props.theme
+
 	return navigationStyle
 		? buttonThemeNavigation(props, isSelected)
-		: props.theme === 'primary'
+		: _theme === 'primary'
 		? buttonThemePrimary(props, isSelected)
-		: props.theme === 'secondary'
+			: _theme === 'secondary'
 		? buttonThemeSecondary(props, isSelected)
-		: props.theme === 'tertiary'
+				: _theme === 'tertiary'
 		? buttonThemeTertiary(props, isSelected)
-		: props.theme === 'tertiary-phantom'
+					: _theme === 'tertiary-phantom'
 		? buttonThemePhantomTertiary(props, isSelected)
-		: props.theme === 'toggle'
+						: _theme === 'toggle'
 		? buttonThemeToggle(props, isSelected)
-		: props.theme === 'toggle-phantom'
+							: _theme === 'toggle-phantom'
 		? buttonThemePhantomToggle(props, isSelected)
-		: props.theme === 'minimal'
+								: _theme === 'minimal'
 		? buttonThemeMinimal(props, isSelected)
-		: props.theme === 'bluebrand'
+									: _theme === 'bluebrand'
 		? buttonThemeBluebrand(props, isSelected)
-		: props.theme === 'outline'
+										: _theme === 'outline'
 		? buttonThemeOutline(props, isSelected)
-		: props.theme === 'tab'
+											: _theme === 'tab'
 		? buttonThemeTab(props, isSelected)
 		: buttonThemePrimary(props, isSelected);
+
 };
 
 const buttonThemePrimary = (props: any, isSelected: boolean) => {

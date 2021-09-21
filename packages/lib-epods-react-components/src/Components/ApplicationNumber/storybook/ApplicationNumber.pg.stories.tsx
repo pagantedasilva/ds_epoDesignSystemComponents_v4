@@ -13,7 +13,7 @@ export default {
 		phase: { table: { category: 'Layout' } },
 		number: { table: { category: 'Layout' } },
 		dossierNumber: { table: { category: 'Layout' } },
-		contextMenu: { table: { category: 'Layout' } },
+		contextMenu: { table: { disable: true } },
 	},
 	parameters: {
 		docs: {

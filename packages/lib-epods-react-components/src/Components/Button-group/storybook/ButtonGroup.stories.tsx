@@ -195,9 +195,7 @@ export const Icon = (args: IPropTypes) => {
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
 			<Tooltip content="Edit your profile">
-				<span>
-					<Button iconBefore="edit" aria-label="Edit"></Button>
-				</span>
+				<Button iconBefore="edit" aria-label="Edit"></Button>
 			</Tooltip>
 		</ButtonGroup>
 	);
@@ -412,7 +410,7 @@ export const Playground = (args: IPropTypes) => {
 			<Button>Primary</Button>
 			<Tooltip content="Tooltip" showArrow>
 				<span>
-					<Button shape="square">Primary</Button>
+					<Button>Primary</Button>
 				</span>
 			</Tooltip>
 		</ButtonGroup>
