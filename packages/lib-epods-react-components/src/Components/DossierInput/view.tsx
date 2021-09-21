@@ -201,7 +201,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const handleSelectDossier = (selectedDossier: DossierOption) => {
 		onSelectDossier(selectedDossier);
+		setIsModalOpen(false);
 		setInputValue(selectedDossier.label);
+
 		const shouldHandleRecentDossiersExternally = !!recentOpenedDossiers;
 
 		if (recentDossiers?.find(dossier => dossier.id === selectedDossier.id)) return;
