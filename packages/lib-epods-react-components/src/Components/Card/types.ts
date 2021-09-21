@@ -21,6 +21,10 @@ export interface ISharedOwnProps {
 	 */
 	headerEllipsis?: boolean;
 	/**
+	 * Hides the header
+	 */
+	hideHeader?: boolean;
+	/**
 	 * Content of the card
 	 */
 	children?: ReactNode;

@@ -23,6 +23,10 @@ export default {
 		children: { table: { category: 'Content' } },
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
+		displayHomeIcon: {
+			control: { type: 'boolean' },
+			table: { category: 'Non-properties' },
+		},
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {
@@ -121,6 +125,27 @@ export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => 
 	return (
 		<>
 			<Breadcrumbs items={values} />
+		</>
+	);
+};
+
+const valuesWithoutHomeIcon: IItems[] = [
+	{ label: 'Link 1', href: 'javascript:void(0)' },
+	{ label: 'Link 2', href: 'javascript:void(0)' },
+	{ label: 'Link 3', href: 'javascript:void(0)' },
+	{ label: 'Link 4', href: 'javascript:void(0)' },
+	{ label: 'Link 5', href: 'javascript:void(0)' },
+	{ label: 'Link 6', href: 'javascript:void(0)' },
+];
+
+export const HomeToggle = ({ children = 'Breadcrumbs', displayHomeIcon, ...args }: IPropTypes) => {
+	const items = displayHomeIcon
+		? [{ home: true, href: 'javascript:void(0)' }, ...valuesWithoutHomeIcon]
+		: valuesWithoutHomeIcon;
+
+	return (
+		<>
+			<Breadcrumbs items={items} />
 		</>
 	);
 };

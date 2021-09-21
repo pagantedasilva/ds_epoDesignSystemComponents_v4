@@ -11,11 +11,23 @@ export default {
 	argTypes: {
 		collapse: { table: { category: 'Options' } },
 		uncollapsedItems: { table: { category: 'Options' } },
-		items: { table: { category: 'Content' } },
-		children: { table: { category: 'Content' } },
+		items: { table: { category: 'Content', disable: true } },
+		children: { table: { category: 'Content', disable: true } },
+		displayHomeIcon: {
+			control: { type: 'boolean' },
+			table: { category: 'Non-properties' },
+		},
 		id: { table: { disable: true } },
+		key: { table: { disable: true } },
 		ref: { table: { disable: true } },
-		...getStorybookBaseTableConfig,
+		className: { table: { disable: true } },
+		'root-ref': { table: { disable: true } },
+		'root-role': { table: { disable: true } },
+		'root-tabindex': { table: { disable: true } },
+		'root-props': { table: { disable: true } },
+		name: { table: { disable: true } },
+		tabIndex: { table: { disable: true } },
+		'input-props': { table: { disable: true } },
 	},
 	parameters: {
 		docs: {
@@ -104,20 +116,21 @@ thead.docblock-argstable-head tr th {
 };
 export const PlaygroundLite = ({
 	items = [
+		{ label: 'Home', href: 'javascript:void(0)' },
 		{ label: 'Services', href: 'javascript:void(0)' },
-		{ label: 'Platforms', href: 'javascript:void(0)' },
-		{ icon: 'search', label: 'Search', href: 'javascript:void(0)' },
 		{ label: 'Technologies', href: 'javascript:void(0)' },
 		{ label: 'Prices', href: 'javascript:void(0)' },
+		{ label: 'Offers', href: 'javascript:void(0)' },
 		{ label: 'Current' },
 	],
+	displayHomeIcon,
 	...args
 }: IPropTypes) => {
+	const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items] : items;
+
 	return (
 		<div className="p-m">
-			<_Breadcrumbs {...args} items={items}>
-				<Link href="javascript:void(0)" iconBefore="home" className="icon-small text-brand-light" />
-			</_Breadcrumbs>
+			<_Breadcrumbs {...args} items={newItems}></_Breadcrumbs>
 		</div>
 	);
 };

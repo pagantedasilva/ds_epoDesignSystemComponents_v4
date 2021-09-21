@@ -26,6 +26,7 @@ export default {
 		icon: { table: { category: 'Theme and layout' } },
 		header: { table: { category: 'Content' } },
 		headerEllipsis: { table: { category: 'Theme and layout' } },
+		hideHeader: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
@@ -57,6 +58,40 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 			}}
 		>
 			<Card header={header} {...args} icon="home" headerEllipsis>
+				{arr.map((_, index) => (
+					<div className="mb-xs" key={index}>
+						<Link
+							style={{
+								lineHeight: 'var(--epods--line-height-link)',
+								fontSize: 'var(--epods--font-size-link)',
+								fontWeight: 400,
+								marginBottom: 'var(--epods--space-inset-s)',
+							}}
+						>
+							This is a link
+						</Link>
+					</div>
+				))}
+			</Card>
+		</div>
+	);
+};
+
+export const NoHeader = ({ header = 'Card title', ...args }: IPropTypes) => {
+	const no = 6;
+	const arr = new Array(no - 1).fill(true, 0, no - 1);
+
+	return (
+		<div
+			style={{
+				height: '30rem',
+				width: '60rem',
+				margin: '0 auto',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
+			}}
+		>
+			<Card header={header} icon="home" headerEllipsis hideHeader {...args}>
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link

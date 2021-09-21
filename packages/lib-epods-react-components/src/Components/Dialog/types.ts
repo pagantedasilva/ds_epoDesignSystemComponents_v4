@@ -31,7 +31,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Header of the dialog
 	 */
-	header: ReactNode;
+	header?: ReactNode;
 	/**
 	 * Icon of the header of the dialog
 	 */
@@ -44,6 +44,10 @@ export interface ISharedOwnProps {
 	 * Cuts the header text and adds "..." at the end
 	 */
 	headerEllipsis?: boolean;
+	/**
+	 * Hides the header
+	 */
+	hideHeader?: boolean;
 }
 
 // External libraries props shared between smart and dummy

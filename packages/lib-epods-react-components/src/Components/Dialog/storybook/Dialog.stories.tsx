@@ -15,9 +15,10 @@ export default {
 	title: 'Overlays/Dialog',
 	component: Dialog,
 	argTypes: {
-		header: { table: { category: 'Content' } },
+		header: { table: { category: 'Content' }, control: { type: 'text' } },
 		icon: { table: { category: 'Content' } },
 		headerEllipsis: { table: { category: 'Content' } },
+		hideHeader: { table: { category: 'Content' } },
 		kind: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
 		closeable: { table: { category: 'Content' } },
@@ -49,7 +50,14 @@ export const Info = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTy
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog icon="chat" kind="neutral" header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog
+				icon="chat"
+				kind="neutral"
+				header={header}
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+				{...args}
+			>
 				<p>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.

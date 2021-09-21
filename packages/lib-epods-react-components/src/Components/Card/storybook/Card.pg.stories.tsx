@@ -12,6 +12,7 @@ export default {
 	argTypes: {
 		icon: { table: { category: 'Theme and layout' }, defaultValue: 'home' },
 		header: { table: { category: 'Content' }, defaultValue: 'Card title' },
+		hideHeader: { table: { category: 'Theme and layout' } },
 		headerEllipsis: { table: { category: 'Theme and layout' } },
 		// -----------------------------------
 		children: { table: { disable: true } },

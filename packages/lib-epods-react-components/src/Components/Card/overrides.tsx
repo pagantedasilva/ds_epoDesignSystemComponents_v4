@@ -8,6 +8,10 @@ export const overrides = (props: any, ref: any) => {
 	const CardTitle = () => {
 		const [css, theme]: any = useStyletron();
 
+		if (props.hideHeader) {
+			return <></>;
+		}
+
 		const withEllipsis = props.headerEllipsis
 			? {
 					textOverflow: 'ellipsis',
@@ -27,7 +31,7 @@ export const overrides = (props: any, ref: any) => {
 						display: 'flex',
 						alignItems: 'center',
 						flex: '0 0 auto',
-						background: '#fff',
+						background: theme.colors.white,
 					}}
 				>
 					{props.icon && typeof props.icon == 'string' && (
@@ -60,7 +64,7 @@ export const overrides = (props: any, ref: any) => {
 					style={{
 						...marginSize('0rem', 'var(--epods--space-inset-m)', '0rem', 'var(--epods--space-inset-m)'),
 						height: '0.1rem',
-						backgroundColor: '#d8d8d8',
+						backgroundColor: 'var(--epods--color-bluegrey-100)',
 					}}
 				/>
 			</>

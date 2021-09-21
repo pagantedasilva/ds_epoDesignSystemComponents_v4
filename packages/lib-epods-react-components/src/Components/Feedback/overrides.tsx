@@ -46,7 +46,7 @@ export const overrides = (props: any) => {
 							<span>
 								<Button
 									onKeyPress={onKeyPress}
-									// theme="minimal"
+									theme="minimal"
 									aria-label="Close"
 									overrides={{
 										BaseButton: {

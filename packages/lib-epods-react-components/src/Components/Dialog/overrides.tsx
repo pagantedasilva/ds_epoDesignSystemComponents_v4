@@ -52,6 +52,8 @@ export const overrides = (props: ISmartProps, theme: any) => {
 						onClick(e);
 					}
 				};
+				if (props.hideHeader) return <></>;
+
 				return (
 					<div
 						style={dialogCloseIconStyle(theme)}

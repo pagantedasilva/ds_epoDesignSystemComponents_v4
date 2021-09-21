@@ -7,6 +7,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Links to be displayed
 	 */
 	children?: ReactNode;
+	/**
+	 * Display home icon on first item
+	 */
+	displayHomeIcon?: boolean;
 }
 
 export const DocBreadcrumbs: FC<IPropTypes> = props => {
