@@ -53,8 +53,8 @@ export interface ISharedOwnProps {
 	 * Rendered HTML element
 	 */
 	$as?: 'a' | 'button';
-	parentTheme: any,
-	groupPosition: any
+	parentTheme?: any;
+	groupPosition?: any;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
