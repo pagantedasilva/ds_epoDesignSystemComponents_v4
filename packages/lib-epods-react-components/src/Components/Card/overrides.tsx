@@ -8,9 +8,7 @@ export const overrides = (props: any, ref: any) => {
 	const CardTitle = () => {
 		const [css, theme]: any = useStyletron();
 
-		if (props.hideHeader) {
-			return <></>;
-		}
+		if (props.hideHeader) return null;
 
 		const withEllipsis = props.headerEllipsis
 			? {

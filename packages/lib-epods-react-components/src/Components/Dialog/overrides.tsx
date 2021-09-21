@@ -52,7 +52,7 @@ export const overrides = (props: ISmartProps, theme: any) => {
 						onClick(e);
 					}
 				};
-				if (props.hideHeader) return <></>;
+				if (props.hideHeader) return null;
 
 				return (
 					<div
