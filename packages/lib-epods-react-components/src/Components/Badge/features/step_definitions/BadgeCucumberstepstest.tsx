@@ -12,7 +12,7 @@ defineFeature(feature, test => {
 
 		given('DS UI Kit v 2.0 is open', (badge: typeof Badge) => {
 			//badge.equal(givenBadgeObj);
-			badge != null;
+			// badge != null;
 		});
 		and('User has access rights', () => {});
 
@@ -47,7 +47,7 @@ defineFeature(feature, test => {
 
 		given('DS UI Kit v 2.0 is open', (badge: typeof Badge) => {
 			//badge.equal(givenBadgeObj);
-			badge != null;
+			// badge != null;
 		});
 		and('User has access rights', () => {});
 
@@ -56,11 +56,11 @@ defineFeature(feature, test => {
 		});
 
 		when('User selects Badge with', table => {
-			table.forEach(row => {
-				badge.add({
-					name: row.TaskName,
-					priority: row.Priority,
-				});
+			table.forEach((row: any) => {
+				// badge.add({
+				// 	name: row.TaskName,
+				// 	priority: row.Priority,
+				// });
 			});
 		});
 

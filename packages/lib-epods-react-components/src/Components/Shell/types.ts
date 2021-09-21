@@ -5,15 +5,19 @@ import React, { ReactNode } from 'react';
  * Dummy and Smart shared props
  * ----------------------------------
  */
+
 interface ISharedOwnProps {
+	// Header component
+	header?: (props: {
+		isKeyboardShortcutsDrawerOpened: boolean;
+		toggleKeyboardShortcutDrawer: Function;
+	}) => JSX.Element;
+	// Sidebar component
+	sidebar?: JSX.Element;
+	// Any DES component
+	other?: JSX.Element;
 	// Custom props shared between smart and dummy
 	componentMap: Record<string, unknown>;
-	// sidebar component
-	sidebar?: React.ReactNode;
-	// header component
-	header?: React.ReactNode;
-	// any DES component
-	other?: React.ReactNode;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

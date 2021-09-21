@@ -104,7 +104,7 @@ const ActionTemplate = (props: any) => {
 				onClick={(e: any) => handleClick(e)}
 			></Button>
 			<Container>
-				<StatefulPopover expanded={isExpanded}>
+				<StatefulPopover>
 					<div>
 						<Checkbox checked={checkboxes[0] || false} onChange={(e: any) => handleoptions(e, 0)}>
 							Checkbox

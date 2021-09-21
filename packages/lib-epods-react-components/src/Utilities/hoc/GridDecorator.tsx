@@ -1,6 +1,6 @@
 import React from 'react';
 
-export const GridDecorator = (rowElementCount: number = 3) => Story => (
+export const GridDecorator = (rowElementCount: number = 3) => (Story: any) => (
 	<div
 		style={{
 			display: 'grid',

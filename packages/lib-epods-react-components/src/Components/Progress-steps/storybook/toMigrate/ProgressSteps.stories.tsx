@@ -3,7 +3,6 @@ import { storiesOf } from '@storybook/react';
 
 import { ProgressSteps } from './StepsExample';
 
-
 export default {
 	title: 'toMigrate/ProgressSteps',
 };

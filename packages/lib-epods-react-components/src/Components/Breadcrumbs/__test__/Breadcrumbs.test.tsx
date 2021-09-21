@@ -30,7 +30,7 @@ describe('Breadcrumbs component', () => {
 	test('is rendered with icons', () => {
 		const BreadcrumbsWithTheme = wrappedWithTheme(
 			<Breadcrumbs data-testid="epo-breadcrumbs">
-				<Link href="#parent" iconBefore="home" className="icon-small text-brand-light" />
+				<Link href="#parent" iconBefore="home" data-testid="epo-link" className="icon-small text-brand-light" />
 				<Link href="#parent">Link 1</Link>
 				<Link href="#parent">Link 2</Link>
 				<span>current</span>
@@ -38,6 +38,7 @@ describe('Breadcrumbs component', () => {
 		);
 
 		render(<BreadcrumbsWithTheme />);
+
 		expect(screen.getByText('home')).toBeInTheDocument();
 		expect(screen.getByText('Link 1')).toBeInTheDocument();
 		expect(screen.getByText('Link 2')).toBeInTheDocument();
@@ -61,5 +62,24 @@ describe('Breadcrumbs component', () => {
 
 		expect(screen.getByText('Link 1')).toBeInTheDocument();
 		expect(screen.getByText('Link 3')).toBeInTheDocument();
+	});
+
+	test('it rendered from children and is collapsed', async () => {
+		const BreadcrumbsWithTheme = wrappedWithTheme(
+			<Breadcrumbs data-testid="epo-breadcrumbs" collapse>
+				<Link href="#parent">Home</Link>
+				<Link href="#parent">Services</Link>
+				<Link href="#parent">Platforms</Link>
+				<Link href="#parent">Technologies</Link>
+				<Link href="#parent">Prices</Link>
+				<Link href="#parent">Other</Link>
+				<span>Current</span>
+			</Breadcrumbs>,
+		);
+		render(<BreadcrumbsWithTheme />);
+		await fireEvent.click(screen.getByRole('button'));
+
+		expect(screen.getByText('Platforms')).toBeInTheDocument();
+		expect(screen.getByText('Technologies')).toBeInTheDocument();
 	});
 });

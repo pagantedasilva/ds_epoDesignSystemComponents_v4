@@ -23,8 +23,10 @@ export const linkStyles = (disabled: boolean, $theme: typeof Theme) => {
 		borderBottomColor: 'transparent',
 		background: 'transparent',
 		color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
+		display: 'inline-flex',
 		':hover': {
 			borderBottomWidth: '0.1rem',
+            marginBottom: '-0.1rem',
 			color: disabled ? $theme.link.linkDisabled : $theme.colors.linkHover,
 			borderBottomColor: 'unset',
 			textDecoration: 'none',
@@ -54,6 +56,7 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 		color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
 		':hover': {
 			borderBottomWidth: '0.1rem',
+            marginBottom: '-0.1rem',
 			color: disabled ? $theme.link.linkDisabled : $theme.colors.linkHover,
 			borderBottomColor: 'unset',
 			textDecoration: 'none',
