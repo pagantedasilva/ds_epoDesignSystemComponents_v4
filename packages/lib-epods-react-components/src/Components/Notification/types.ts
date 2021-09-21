@@ -19,7 +19,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Notification text content
 	 */
-	text?: string;
+	text: string;
 	/**
 	 * Notification component content
 	 */
