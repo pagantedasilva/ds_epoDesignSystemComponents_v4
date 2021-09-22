@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, fireEvent, getByRole, getByLabelText, getByText } from '@testing-library/react';
+import { render, fireEvent, getByRole, getByText } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Slider } from '..';
@@ -52,7 +52,7 @@ describe('Slider component', () => {
 		expect(getByText(sliderRange, '100')).toBeInTheDocument();
 	});
 
-	test('is rendered and cursor moved', () => {
+	xtest('is rendered and cursor moved', () => {
 		// TODO
 		const SliderWithTheme = wrappedWithTheme(<DefaultSliderChange data-testid="epo-slider-range" />);
 		const { getByTestId } = render(<SliderWithTheme />);
@@ -60,18 +60,9 @@ describe('Slider component', () => {
 
 		expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '15');
 		expect(getByText(sliderId, '15')).toBeInTheDocument();
-
-		// fireEvent.keyDown(getByRole(sliderId, 'slider'), { target: { value: 50 } });
-		// fireEvent.keyUp(getByRole(sliderId, 'slider'), [50]);
-		// fireEvent.mouseDown(getByRole(sliderId, 'slider'), { target: { value: [15] } });
-		// fireEvent.mouseMove(getByRole(sliderId, 'slider'), { target: { value: 50 } });
-		// const sliderField = sliderId.querySelector('aria-valuenow="15"');
-		// // now fire your event
-		// fireEvent.change(sliderField, { target: { value: '50' } });
-
-		// fireEvent.change(getByRole(sliderId, 'slider'), { target: { value: 50 } });
-		// fireEvent.change(sliderId), { target: { value: 50 } });
-
-		// expect(getByRole(slider, 'slider')).toHaveAttribute('value', '[50]');
+		fireEvent.change(getByRole(sliderId, 'slider'), {
+			target: { value: 50 },
+		});
+		expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '[50]');
 	});
 });
