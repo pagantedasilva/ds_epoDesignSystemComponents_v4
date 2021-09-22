@@ -29,6 +29,7 @@ export default {
 		'root-role': { table: { disable: true } },
 		'root-tabindex': { table: { disable: true } },
 		'root-props': { table: { disable: true } },
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		docs: {
