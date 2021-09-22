@@ -15,7 +15,7 @@
 			align-items: center;
 			justify-content: center;
 			background: var(--epods--color-grey-0);
-			border: 0.15rem dashed rgba(28, 55, 89, 0.16); //rgb(218, 223, 228)
+			border: 0.1rem dashed var(--epods--color-grey-500); //rgb(218, 223, 228)
 			color: var(--epods--color-grey-600);
 			border-radius: var(--epods--border-radius);
 			padding: var(--epods--space-inset-l) var(--epods--space-inset-l);
@@ -49,6 +49,7 @@
 						&.pi-times-circle:before {
 							font-family: 'Material Icons';
 							content: 'error';
+							color: var(--epods--color-deeporange-900);
 							display: block;
 							font-size: 2.4rem;
 							line-height: 2rem;
@@ -137,10 +138,17 @@
 
 		.p-fileupload-content > .p-m-0 {
 			span {
+				color: var(--epods--color-grey-600);
 				padding-left: 0.7rem;
 				line-height: 2.8rem;
 				font-weight: 400;
 				font-size: var(--epods--font-size-p);
+
+				svg {
+					path {
+						fill: var(--epods--color-grey-600);
+					}
+				}
 			}
 		}
 
@@ -282,7 +290,6 @@
 			/** ICONS **/
 			.pi {
 				&.pi-plus,
-				&.pi-upload,
 				&.pi-times {
 					margin-right: var(--epods--textIcon-space-button);
 					width: 1.8rem;
@@ -301,6 +308,26 @@
 
 				&:focus {
 					box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
+				}
+
+				&.pi-upload-button {
+					svg {
+						margin-right: var(--epods--textIcon-space-button);
+						width: 1.8rem;
+						path {
+							fill: var(--epods--color-white);
+						}
+					}
+				}
+
+				&.pi-delete-button {
+					svg {
+						margin-right: var(--epods--textIcon-space-button);
+						width: 1.8rem;
+						path {
+							fill: var(--epods--color-grey-700);
+						}
+					}
 				}
 			}
 
@@ -325,13 +352,6 @@
 			.pi.pi-plus:before {
 				font-family: 'Material Icons';
 				content: 'add';
-				font-size: var(--epods--font-size-p);
-				display: block;
-			}
-
-			.pi.pi-upload:before {
-				font-family: 'Material Icons';
-				content: 'publish';
 				font-size: var(--epods--font-size-p);
 				display: block;
 			}
