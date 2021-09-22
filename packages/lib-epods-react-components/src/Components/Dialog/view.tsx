@@ -30,18 +30,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}
 				unstable_ModalBackdropScroll={true}
 			>
-				<DialogHeader>
-					{props.icon && (
-						<div className={css(dialogHeaderIconStyles(theme))}>
-							<MIcon
-								icon={icon}
-								size={theme.dialog.iconSize}
-								color={iconColor[kind] || iconColor.neutral}
-							/>
-						</div>
-					)}
-					<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>
-				</DialogHeader>
+				{!props.hideHeader && (
+					<DialogHeader>
+						{props.icon && (
+							<div className={css(dialogHeaderIconStyles(theme))}>
+								<MIcon
+									icon={icon}
+									size={theme.dialog.iconSize}
+									color={iconColor[kind] || iconColor.neutral}
+								/>
+							</div>
+						)}
+						<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>
+					</DialogHeader>
+				)}
 				{props.children}
 			</Modal>
 		);

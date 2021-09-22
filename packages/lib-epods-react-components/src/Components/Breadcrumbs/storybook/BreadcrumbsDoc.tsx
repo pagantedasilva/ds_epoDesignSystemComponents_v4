@@ -8,9 +8,9 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	children?: ReactNode;
 	/**
-	 * Adds a chevron after the last element
+	 * Display home icon on first item
 	 */
-	showTrailingSeparator?: boolean;
+	displayHomeIcon?: boolean;
 }
 
 export const DocBreadcrumbs: FC<IPropTypes> = props => {

@@ -11,6 +11,7 @@ export type BreadcrumbsProps = ISmartProps;
 
 export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
+
 	const [displayedItems, updateDisplayedItems] = useState<any>([]);
 	const [css, theme]: any = useStyletron();
 
@@ -53,9 +54,11 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 		<View {...rest} ref={ref}>
 			{displayedItems?.map((item: any, index: number) => {
 				const { home, ...itemRest } = item;
+				const key = `${item.label}_${index}`;
+
 				if (item.ellipsis) {
 					return (
-						<Link key={index} as="button" onClick={onClickExpand}>
+						<Link key={key} as="button" onClick={onClickExpand}>
 							...
 						</Link>
 					);
@@ -65,7 +68,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 						<Tooltip content="Homepage" placement="bottomLeft">
 							<Link
 								{...itemRest}
-								key={index}
+								key={key}
 								iconBefore={'home'}
 								className={css(breadcrumbsHomeIconStyle(theme))}
 								aria-label="Homepage"
@@ -74,16 +77,16 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 					);
 				}
 				if (displayedItems && index === displayedItems.length) {
-					return <span key={index}>{item.label}</span>;
+					return <span key={key}>{item.label}</span>;
 				}
 				if (item.href) {
 					return (
-						<Link key={index} iconBefore={item.icon} {...item}>
+						<Link key={key} iconBefore={item.icon} {...item}>
 							{item.label}
 						</Link>
 					);
 				}
-				return <span>{item.label}</span>;
+				return <>{item.label}</>;
 			})}
 		</View>
 	);

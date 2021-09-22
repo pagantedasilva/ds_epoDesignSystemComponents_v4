@@ -1,26 +1,19 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { DocCard as _Card, IPropTypes } from './CardDoc';
 
 import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
 import { CardFooter } from '../view';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Checkbox } from '../../Checkbox';
-import { MIcon } from '../../Icon';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Information/Card',
 	component: _Card,
 	argTypes: {
 		icon: { table: { category: 'Theme and layout' }, defaultValue: 'home' },
 		header: { table: { category: 'Content' }, defaultValue: 'Card title' },
+		hideHeader: { table: { category: 'Theme and layout' } },
 		headerEllipsis: { table: { category: 'Theme and layout' } },
-		headerBackground: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
-		expanded: { table: { category: 'Theme and layout' } },
-		hideSeparator: { table: { category: 'Content' } },
 		// -----------------------------------
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },

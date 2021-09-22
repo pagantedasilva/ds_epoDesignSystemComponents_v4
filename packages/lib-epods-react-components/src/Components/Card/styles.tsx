@@ -12,7 +12,6 @@ import { IDummyProps } from './types';
 export const cardRootStyle = (props: IDummyProps) => {
 	return {
 		...paddingSize('0rem', '0rem', '0rem', '0rem'),
-		height: props.expanded ? '100%' : 'auto',
 		...borderRadius('0.4rem'),
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),

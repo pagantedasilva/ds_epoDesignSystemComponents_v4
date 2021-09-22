@@ -111,7 +111,6 @@ export const shapes = (props: any) => {
 };
 
 export const buttonKinds = (props: any, isSelected: boolean, navigationStyle: boolean | undefined) => {
-	// console.log('buttonkinds', props.theme);
 	return navigationStyle
 		? buttonThemeNavigation(props, isSelected)
 		: props.theme === 'primary'
