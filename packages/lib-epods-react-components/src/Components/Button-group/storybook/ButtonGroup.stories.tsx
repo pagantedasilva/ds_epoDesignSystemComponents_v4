@@ -229,7 +229,7 @@ export const Tooltips = (args: IPropTypes) => {
 			</StatefulTooltip>
 			<StatefulTooltip content={'AAA'}>
 				<span>
-					<Button iconBefore="collections" shape="last" />
+					<Button iconBefore="collections_bookmark" shape="last" />
 				</span>
 			</StatefulTooltip>
 		</ButtonGroup>

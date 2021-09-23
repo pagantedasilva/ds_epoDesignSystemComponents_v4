@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, fireEvent, getByRole, getByLabelText, getByText } from '@testing-library/react';
+import { render, fireEvent, getByRole, getByText } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Slider } from '..';
@@ -56,16 +56,13 @@ describe('Slider component', () => {
 		// TODO
 		const SliderWithTheme = wrappedWithTheme(<DefaultSliderChange data-testid="epo-slider-range" />);
 		const { getByTestId } = render(<SliderWithTheme />);
-		const slider = getByTestId('epo-slider-range');
+		const sliderId = getByTestId('epo-slider-range');
 
-		expect(getByRole(slider, 'slider')).toHaveAttribute('value', '15');
-
-		fireEvent.keyDown(getByRole(slider, 'slider'), [50]);
-		// fireEvent.keyUp(getByRole(slider, 'slider'), [50]);
-		// await fireEvent.mouseDown(getByRole(slider, 'slider'), { target: { value: [15] } });
-		// await fireEvent.mouseMove(getByRole(slider, 'slider'), { target: { value: [50] } });
-		// await fireEvent.change(getByRole(slider, 'slider', { target: { value: 50 } });
-
-		expect(getByRole(slider, 'slider')).toHaveAttribute('value', '50');
+		expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '15');
+		expect(getByText(sliderId, '15')).toBeInTheDocument();
+		fireEvent.change(getByRole(sliderId, 'slider'), {
+			target: { value: 50 },
+		});
+		expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '[50]');
 	});
 });

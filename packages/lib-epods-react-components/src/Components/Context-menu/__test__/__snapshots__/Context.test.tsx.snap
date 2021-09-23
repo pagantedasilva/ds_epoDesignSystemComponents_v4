@@ -32,7 +32,22 @@ exports[`Context-menu component is rendered 1`] = `
     role="menuitem"
     tabindex="-1"
   >
-    Menu Item 1
+    <div
+      style="display: flex;"
+    >
+      <div
+        style="flex-shrink: 0;"
+      >
+        <i
+          class="undefined epo-icons icon-mode_edit"
+        />
+      </div>
+      <div
+        style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+      >
+        Menu Item 1
+      </div>
+    </div>
   </div>
   <div
     aria-disabled="false"

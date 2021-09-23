@@ -28,7 +28,7 @@ describe('DropDown component', () => {
 		render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(screen.getByText('Clear value')).toBeInTheDocument();
+		expect(screen.getByTitle('Clear value')).toBeInTheDocument();
 	});
 
 	test('renders the list of items', async () => {
@@ -73,7 +73,6 @@ describe('DropDown component', () => {
 		expect(azureElement).toBeInTheDocument();
 
 		await fireEvent.click(screen.getByText('Aquamarine'));
-
 		expect(onChange).toHaveBeenCalledTimes(1);
 	});
 
@@ -112,11 +111,9 @@ describe('DropDown component', () => {
 		);
 		render(<DPComponent />);
 
-		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(screen.getByText('clear')).toBeInTheDocument();
-
-		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
+		await fireEvent.click(screen.getByLabelText('Selected Azure.'));
 		expect(screen.getByText('Aqua')).toBeInTheDocument();
+		expect(screen.getAllByRole('option')[2]).toBeInTheDocument();
 	});
 
 	test('with status check before', async () => {
@@ -146,13 +143,11 @@ describe('DropDown component', () => {
 				options={options}
 			/>,
 		);
-		const { getAllByText } = render(<DPComponent />);
+		render(<DPComponent />);
 
-		expect(screen.getByText('Azure')).toBeInTheDocument();
-		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
-
+		await fireEvent.click(screen.getByText('Azure'));
 		expect(screen.getByText('AntiqueWhite')).toBeInTheDocument();
-		expect(getAllByText('check')[0]).toBeInTheDocument();
+		expect(screen.getAllByRole('option')[0]).toBeInTheDocument();
 	});
 
 	test('with item after', async () => {
@@ -230,8 +225,7 @@ describe('DropDown component', () => {
 		);
 		render(<DPComponent />);
 
-		expect(screen.getByText('Azure')).toBeInTheDocument();
-		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
+		await fireEvent.click(screen.getByText('Azure'));
 
 		expect(screen.getByText('Beige')).toBeInTheDocument();
 		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();

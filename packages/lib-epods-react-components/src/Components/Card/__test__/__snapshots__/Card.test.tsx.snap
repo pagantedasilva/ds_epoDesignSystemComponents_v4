@@ -93,6 +93,7 @@ exports[`Card component is rendered with thumbnail 1`] = `
           Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
         </p>
         <img
+          alt="card-with-thumbnail"
           class="ml-s"
           src="https://picsum.photos/130"
           width="250px"

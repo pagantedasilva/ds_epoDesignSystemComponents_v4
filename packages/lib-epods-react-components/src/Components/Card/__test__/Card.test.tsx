@@ -16,8 +16,11 @@ describe('Card component', () => {
 
 	test('is rendered with icon', () => {
 		const CardWithTheme = wrappedWithTheme(<Card data-testid="epo-card-icon" icon="home" />);
-		const { getByText } = render(<CardWithTheme />);
-		expect(getByText('home')).toBeInTheDocument();
+
+		const { container } = render(<CardWithTheme />);
+
+		expect(container.querySelector('.icon-home')).toBeInTheDocument();
+		expect(container.querySelector('.icon-house')).not.toBeInTheDocument();
 	});
 
 	const CustomCardTitle = (
@@ -60,7 +63,7 @@ describe('Card component', () => {
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					<img width="250px" className="ml-s" src="https://picsum.photos/130" alt="card-with-thumbnail" />
 				</div>
 				<CardFooter>
 					<Button theme="secondary">
