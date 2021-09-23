@@ -3,6 +3,7 @@
  */
 export { Button } from './Button';
 export { ButtonGroup } from './Button-group';
+export { DropdownButton } from './DropdownButton';
 export { MIcon as Icon } from './Icon';
 export { Icon as IconLegacy } from './Icon';
 

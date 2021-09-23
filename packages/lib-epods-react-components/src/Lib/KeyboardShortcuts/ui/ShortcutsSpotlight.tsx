@@ -139,6 +139,7 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 };
 
 export const ShortcutsSpotlight: React.FC<{
+	initialFocusOnMic: boolean;
 	onComplete: () => void;
 }> = ({ onComplete }) => {
 	const { state } = useKeyboardManagerState();
