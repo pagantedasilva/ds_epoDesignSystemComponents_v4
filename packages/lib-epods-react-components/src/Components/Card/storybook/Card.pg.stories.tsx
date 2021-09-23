@@ -128,10 +128,10 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="25rem" className="ml-s" src="https://picsum.photos/130" />
+					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
 				</div>
 				<CardFooter>
-					<Button theme="secondary">Button</Button>
+					<Button theme="tertiary">Button</Button>
 				</CardFooter>
 			</_Card>
 		</div>

@@ -60,6 +60,7 @@ module.exports = {
 		'@storybook/addon-a11y',
 		'@storybook/addon-essentials',
 		'@whitespace/storybook-addon-html',
+		'@storybook/addon-storysource',
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
