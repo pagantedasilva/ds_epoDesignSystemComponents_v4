@@ -40,11 +40,17 @@ describe('Button-group component', () => {
 
 		expect(container.querySelector('.icon-library_books')).toBeInTheDocument();
 		expect(container.querySelector('.icon-library')).not.toBeInTheDocument();
-		expect(container.querySelector('.icon-collections')).toBeInTheDocument();
+		expect(container.querySelector('.icon-collections_bookmark')).toBeInTheDocument();
 		expect(container.querySelector('.icon-collectible')).not.toBeInTheDocument();
 		expect(screen.getByLabelText('button group')).toBeInTheDocument();
 		expect(screen.getByLabelText('button group')).toHaveAttribute('theme', 'toggle');
+
 		expect(container.querySelector('#bui-1__anchor')).toHaveAttribute('aria-expanded', 'false');
+		expect(container.querySelector('#bui-2__anchor')).toHaveAttribute('aria-expanded', 'false');
+		fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-library_books')[0]);
+		fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-collections_bookmark')[0]);
+		expect(container.querySelector('#bui-1__anchor')).toHaveAttribute('aria-expanded', 'true');
+		expect(container.querySelector('#bui-2__anchor')).toHaveAttribute('aria-expanded', 'true');
 	});
 
 	test('is rendered with radio buttons', () => {
