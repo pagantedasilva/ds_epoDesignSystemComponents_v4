@@ -7,11 +7,15 @@ export const ListItemStyle = ({ $theme, $isHighlighted }: { $theme: typeof Theme
 
 	return {
 		color: listItemColor,
-		marginLeft: '4px',
-		marginRight: '4px',
+		fontSize: 'var(--epods--font-size-p)',
+		fontFamily: 'var(--epods--font-secondary)',
+		height: 'var(--epods--font-height-p)',
+		marginLeft: 'var(--epods--space-inset-xs)',
+		marginRight: 'var(--epods--space-inset-xs)',
 		paddingTop: 'var(--epods--space-inset-xs)',
 		paddingBottom: 'var(--epods--space-inset-xs)',
-		lineHeight: 'var(--epods--line-height-p)',
+		paddingLeft: 'var(--epods--space-inset-s)',
+		paddingRight: 'var(--epods--space-inset-s)',
 		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
 		// why this one is not applied
 		borderRadius: listItemBorderRadius,
@@ -20,5 +24,5 @@ export const ListItemStyle = ({ $theme, $isHighlighted }: { $theme: typeof Theme
 			border: listItemHoverBorder,
 			backgroundColor: 'transparent',
 		},
-	};
+	}
 };

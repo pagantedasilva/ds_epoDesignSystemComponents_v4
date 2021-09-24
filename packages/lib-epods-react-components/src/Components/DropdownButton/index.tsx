@@ -1,3 +1,4 @@
+import { StatefulMenu } from 'baseui/menu';
 import React from 'react';
 import { IDummyProps } from './types';
 import { View } from './view';

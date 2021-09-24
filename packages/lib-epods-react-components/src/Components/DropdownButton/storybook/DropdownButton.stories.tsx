@@ -2,7 +2,8 @@ import * as React from 'react';
 
 import { DropdownButtonDoc as DropdownButton } from './DropdownButtonDoc';
 import { TItem } from '../../DropdownButton/types';
-import { StatefulMenu } from 'baseui/menu';
+//import { StatefulMenu } from 'baseui/menu';
+import { List as StatefulMenu } from '../../List';
 import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 
@@ -35,6 +36,7 @@ export default {
 export const PrimaryBasic = () => {
 	return (
 		<DropdownButton
+			icon="create"
 			styleListContainer={{
 				width: '300px',
 			}}
@@ -47,6 +49,7 @@ export const PrimaryBasic = () => {
 export const SecondaryThemeWithIcons = () => {
 	return (
 		<DropdownButton
+			icon="create"
 			theme="secondary"
 			styleListContainer={{
 				width: '300px',
@@ -73,6 +76,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 
 	return (
 		<DropdownButton
+			icon="create"
 			theme="tertiary"
 			multiselect
 			styleListContainer={{
@@ -102,18 +106,20 @@ export const TertiaryThemeWithCheckboxes = () => {
 };
 
 export const ToggleVariant = () => {
+	const [item, setItem] = React.useState({ label: 'Item One', icon: 'create' });
 	return (
 		<DropdownButton
+			icon={item.icon}
 			theme="toggle"
 			styleListContainer={{
 				width: '300px',
 			}}
-			onItemSelect={(item: any) => console.log('selected item', item)}
+			onItemSelect={(item: any) => setItem(item.item)}
 			items={[
 				{ label: 'Item One', icon: 'create' },
 				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three' },
-				{ label: 'Item Four' },
+				{ label: 'Item Three', icon: 'archive' },
+				{ label: 'Item Four', icon: 'home' },
 			]}
 		/>
 	);
@@ -122,6 +128,7 @@ export const ToggleVariant = () => {
 export const DisabledVariant = () => {
 	return (
 		<DropdownButton
+			icon="create"
 			disabled
 			styleListContainer={{
 				width: '300px',
@@ -139,24 +146,71 @@ export const DisabledVariant = () => {
 	);
 };
 
+
+
+export const NestedLists = () => {
+	const THIRD_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const SECOND_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props', subList: THIRD_CHILD },
+		{ label: 'with a custom component' },
+	];
+
+	const FIRST_CHILD = [
+		{ label: 'You have to update the style', subList: SECOND_CHILD },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const items = [
+		{ label: 'Nested item One', subList: FIRST_CHILD },
+		{ label: 'Nested item Two', subList: SECOND_CHILD },
+		{ label: 'Nested item Three', subList: THIRD_CHILD },
+		{ label: 'Nested item Four' },
+	];
+
+	return (
+		<>
+			<DropdownButton
+				icon="create"
+				onItemSelect={(item: any) => {
+					console.log(`${item.item.label} selected`, item);
+				}}
+				items={items}
+				styleListContainer={{
+					width: '300px',
+				}}
+			/>
+		</>
+	);
+};
+
+
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 	const listItemColor = 'var(--epods--color-grey-950)';
-	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)';
+	const listItemHoverBorder = '1px solid var(--epods--color-grey-600)';
 	const listItemTransparentBorder = '1px solid transparent';
 
 	return {
 		color: listItemColor,
-		marginLeft: '4px',
-		marginRight: '4px',
-		paddingTop: 'var(--epods--space-inset-xs)',
-		paddingBottom: 'var(--epods--space-inset-xs)',
+		fontSize: 'var(--epods--font-size-p)',
+		fontFamily: 'var(--epods--font-secondary)',
+		height: 'var(--epods--font-height-p)',
+		marginLeft: 0,
+		paddingTop: 'var(--epods--space-inset-m)',
+		paddingBottom: 'var(--epods--space-inset-m)',
 		lineHeight: 'var(--epods--line-height-p)',
 		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
-		borderRadius: '4px',
+		borderRadius: '0px',
 		border: listItemTransparentBorder,
 		':hover': {
 			border: listItemHoverBorder,
-			backgroundColor: 'transparent',
+			backgroundColor: 'var(--epods--color-blue-50)',
 		},
 	};
 };
@@ -166,7 +220,14 @@ const getItemLabel = (item: TItem) => {
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-			<div style={{ display: 'flex', alignItems: 'center' }}>{item.label}</div>
+			<div style={{ display: 'flex', alignItems: 'center' }}>
+				<MIcon icon={item.icon} size="32px" className="mr-s" color="var(--epods--color-brand-blue)" />
+				<div>
+					<b>{item.label}</b><br />
+					<small>{item.custom.subLabel}</small>
+				</div>
+
+			</div>
 			{hasSubItems(item) && (
 				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
 			)}
@@ -200,6 +261,9 @@ const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
 	<StatefulMenu
 		size="compact"
 		items={itemsParameter}
+		onItemSelect={(item: any) => {
+			console.log(`${item.item.label} selected`);
+		}}
 		overrides={{
 			List: parentListStyle,
 			Option: {
@@ -219,32 +283,31 @@ const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
 	/>
 );
 
-export const NestedLists = () => {
+export const CustomLists = () => {
 	const THIRD_CHILD = [
-		{ label: 'You have to update the style' },
-		{ label: '..and then the overrides props' },
-		{ label: 'with a custom component' },
+		{ icon: 'description', label: 'You have to update the style', custom: { subLabel: 'You have to update the style' } },
+		{ icon: 'description', label: '..and then the overrides props', custom: { subLabel: '..and then the overrides props' } },
+		{ icon: 'description', label: 'with a custom component', custom: { subLabel: 'with a custom component' } },
 	];
 
 	const SECOND_CHILD = [
-		{ label: 'You have to update the style' },
-		{ label: '..and then the overrides props', subList: THIRD_CHILD },
-		{ label: 'with a custom component' },
+		{ icon: 'description', label: 'You have to update the style', custom: { subLabel: 'You have to update the style' } },
+		{ icon: 'folder', label: '..and then the overrides props', subList: THIRD_CHILD, custom: { subLabel: '..and then the overrides props' } },
+		{ icon: 'description', label: 'with a custom component', custom: { subLabel: 'with a custom component' } },
 	];
 
 	const FIRST_CHILD = [
-		{ label: 'You have to update the style', subList: SECOND_CHILD },
-		{ label: '..and then the overrides props' },
-		{ label: 'with a custom component' },
+		{ icon: 'folder', label: 'You have to update the style', subList: SECOND_CHILD, custom: { subLabel: 'You have to update the style' } },
+		{ icon: 'description', label: '..and then the overrides props', custom: { subLabel: '..and then the overrides props' } },
+		{ icon: 'description', label: 'with a custom component', custom: { subLabel: 'with a custom component' } },
 	];
 
 	const items = [
-		{ label: 'Nested item One', subList: FIRST_CHILD },
-		{ label: 'Nested item Two', subList: SECOND_CHILD },
-		{ label: 'Nested item Three', subList: THIRD_CHILD },
-		{ label: 'Nested item Four' },
+		{ icon: 'folder', label: 'Nested item One', subList: FIRST_CHILD, custom: { subLabel: 'Nested item One' } },
+		{ icon: 'folder', label: 'Nested item Two', subList: SECOND_CHILD, custom: { subLabel: 'Nested item Two' } },
+		{ icon: 'folder', label: 'Nested item Three', subList: THIRD_CHILD, custom: { subLabel: 'Nested item Three' } },
+		{ icon: 'description', label: 'Nested item Four', custom: { subLabel: 'Nested item Four' } },
 	];
-
 	return (
 		<>
 			<p>
@@ -256,8 +319,9 @@ export const NestedLists = () => {
 			</p>
 			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
 			<DropdownButton
+				icon="create"
 				onItemSelect={(item: any) => {
-					console.log(`${item.label} selected`);
+					console.log(`${item.item.label} selected`);
 				}}
 				items={items}
 				styleListContainer={{
