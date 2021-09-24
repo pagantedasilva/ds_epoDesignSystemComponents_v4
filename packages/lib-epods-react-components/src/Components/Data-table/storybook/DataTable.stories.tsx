@@ -119,7 +119,7 @@ export const Base = (args: IPropTypes) => {
 			paginator
 			rows={1}
 		>
-			<Column rowReorder style={{ width: '0em' }} />
+			<Column rowReorder style={{ width: '0em', paddingRight: '0' }} />
 			<Column
 				field="text"
 				header="Subtitle"

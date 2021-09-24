@@ -16,7 +16,7 @@ export default {
 		readOnly: { table: { category: 'Theming and layout' } },
 		placeholder: { table: { disable: true } },
 		textMultiSummary: { table: { disable: true } },
-		size: { table: { category: 'Theming and layout' } },
+		size: { table: { disable: true } },
 		clearable: { table: { category: 'Theming and layout' } },
 		isLoading: { table: { category: 'Theming and layout' } },
 		maxDropdownHeight: { table: { category: 'Theming and layout' } },
@@ -131,7 +131,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

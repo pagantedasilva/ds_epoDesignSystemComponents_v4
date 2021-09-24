@@ -48,7 +48,7 @@ export const StaticButton = (args: IPropTypes) => {
 
 	return (
 		<ButtonGroup id="id-group" aria-label="button-group" root-ref={myRef} className="mr-xs" {...args}>
-			<Button shape="first">Publish</Button>
+			<Button>Publish</Button>
 			<DropdownButton
 				styleListContainer={{
 					width: '110px',

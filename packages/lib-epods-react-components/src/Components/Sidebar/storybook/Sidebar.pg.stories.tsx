@@ -13,6 +13,7 @@ export default {
 		defaultIsCollapsed: { table: { category: 'Control' }, defaultValue: false },
 		collapseButtonPlacement: { table: { category: 'Control' }, defaultValue: 'top' },
 		fit: { table: { disable: true } },
+		items: { table: { disable: true } },
 		bottomGroup: { table: { disable: true } },
 		onIsCollapsedChange: { table: { disable: true } },
 		// -----------------------------------

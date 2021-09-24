@@ -83,7 +83,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -126,7 +126,7 @@ export const PlaygroundLite = ({
 	displayHomeIcon,
 	...args
 }: IPropTypes) => {
-	const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items] : items;
+	const newItems = displayHomeIcon ? [{ home: true, href: 'javascript:void(0)' }, ...items.slice(1)] : items;
 
 	return (
 		<div className="p-m">

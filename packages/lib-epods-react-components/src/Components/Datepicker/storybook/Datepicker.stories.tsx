@@ -107,7 +107,7 @@ export const Info = (args: IPropTypes) => {
 					mountNode={ref.current}
 				/>
 			</FormControl>
-			<span ref={ref}>Hello</span>
+			<span ref={ref}></span>
 		</div>
 	);
 };

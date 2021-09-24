@@ -114,6 +114,7 @@ export const PlaygroundLite = () => {
 			className="p-m my-0"
 			style={{
 				width: '50rem',
+				height: '30rem'
 			}}
 		>
 			<ContextMenuTrigger id="same_unique_identifier">

@@ -13,6 +13,7 @@ export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
 	paddingRight: theme.applicationNumber.phaseRightPadding,
 	height: theme.applicationNumber.height,
 	fontSize: theme.applicationNumber.fontSize,
+	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,
 	...getPhaseDetails(phase, theme),
 });
@@ -39,6 +40,7 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
 		paddingRight: theme.applicationNumber.languageRightPadding,
 		height: theme.applicationNumber.height,
 		fontSize: theme.applicationNumber.fontSize,
+		fontFamily: 'var(--epods--font-secondary)',
 		color: languageStyle.language.color,
 		backgroundColor: languageStyle.language.backgroundColor,
 		lineHeight: theme.applicationNumber.lineHeight,
@@ -69,6 +71,7 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 
 		height: theme.applicationNumber.height,
 		fontSize: theme.applicationNumber.fontSize,
+		fontFamily: 'var(--epods--font-secondary)',
 
 		color: procedureStyle.procedure.color,
 		backgroundColor: procedureStyle.procedure.backgroundColor,
@@ -95,6 +98,7 @@ export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
 	marginTop: '0.6rem',
 	marginLeft: '0.4rem',
 	fontSize: theme.applicationNumber.fontSize,
+	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,
 });
 

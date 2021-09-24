@@ -15,6 +15,7 @@ export default {
 			table: { category: 'Content' },
 			defaultValue: 'User communication coming from the system or from another user, i.e., inbox message',
 		},
+		layout: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
 		link: { table: { disable: true } },
 		children: { table: { disable: true } },
@@ -90,7 +91,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

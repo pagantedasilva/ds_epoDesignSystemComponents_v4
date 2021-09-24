@@ -10,6 +10,7 @@ export default {
 	argTypes: {
 		placement: { table: { category: 'Theming and layout' }, defaultValue: 'right' },
 		children: { table: { disable: true } },
+		initialState: { table: { disable: true } },
 		content: { table: { disable: true } },
 		accessibilityType: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
@@ -97,7 +98,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -128,7 +129,7 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ placement = 'right', ...args }: TooltipProps) => {
+export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
 	return (
 		<div className="py-m my-0 mx-auto" style={{ width: 'fit-content' }}>
 			<Tooltip {...args} content="Tooltips display short messages" placement={placement}>

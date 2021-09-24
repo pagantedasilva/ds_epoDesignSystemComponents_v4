@@ -10,7 +10,7 @@ export default {
 	component: _Badge,
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' } },
-		color: { table: { category: 'Theme and layout' } },
+		color: { table: { disable: true } },
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
 		className: { table: { disable: true } },
@@ -73,7 +73,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
