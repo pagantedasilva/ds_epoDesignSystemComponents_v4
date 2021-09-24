@@ -23,7 +23,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the icon for each item list
 	 */
-	icon?: string,
+	icon?: string;
 	/**
 	 * Content of the Dropdown button
 	 */
@@ -35,19 +35,36 @@ export interface ISharedOwnProps {
 	/**
 	 * Event triggered when an item is selected
 	 */
-	onItemSelect?: (item: any) => void,
+	onItemSelect?: (item: any) => void;
 	/**
 	 * The style object used for list
 	 */
-	styleListContainer?: object,
+	styleListContainer?: object;
+	/**
+	 * Popover placement
+	 */
+	popoverPlacement?:
+		| 'bottomLeft'
+		| 'auto'
+		| 'topLeft'
+		| 'top'
+		| 'topRight'
+		| 'rightTop'
+		| 'right'
+		| 'rightBottom'
+		| 'bottomRight'
+		| 'bottom'
+		| 'leftBottom'
+		| 'left'
+		| 'leftTop';
 	/**
 	 * Renders the list items should be checkboxes
 	 */
-	multiselect?: boolean,
+	multiselect?: boolean;
 	/**
 	 * Renders the dropdown list in disabled mode
 	 */
-	disabled?: boolean,
+	disabled?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -87,7 +104,7 @@ export interface IDummyOwnProps {
  *
  */
 export interface IHandlers {
-	onItemSelect?: ((item: TItem) => void) | undefined
+	onItemSelect?: ((item: TItem) => void) | undefined;
 }
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;

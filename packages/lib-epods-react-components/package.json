@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components",
-	"version": "2.0.26",
+	"version": "2.0.27",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -44,6 +44,7 @@
 	"scripts": {
 		"build-prod": "rollup -c ",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
+		"test:single": "jest --verbose --env=jsdom --passWithNoTests -i src/Components/Button-group/__test__/ButtonGroup.test.tsx",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
@@ -82,6 +83,7 @@
 		"@storybook/addon-links": "^6.2.0",
 		"@storybook/addon-storyshots": "6.2.7",
 		"@storybook/addon-viewport": "^6.2.0",
+		"@storybook/addon-storysource": "6.2.0",
 		"@storybook/addons": "^6.2.0",
 		"@storybook/react": "^6.2.0",
 		"@storybook/theming": "^6.2.0",

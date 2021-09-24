@@ -9,6 +9,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { useStyletron } from '../../../Themes';
 import { GridDecorator } from '../../../Utilities/hoc/GridDecorator';
 import { FormControl } from '../../Form-control';
+import { Link } from '../../Link';
 
 export default {
 	title: 'Basics/Button',
@@ -73,7 +74,7 @@ export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 		</>
 	);
 };
-Hierarchy.decorators = [GridDecorator(3)];
+Hierarchy.decorators = [GridDecorator(4)];
 
 export const Themes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (

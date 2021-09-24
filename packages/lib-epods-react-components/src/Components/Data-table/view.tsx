@@ -7,7 +7,7 @@ import { DataTable } from 'primereact/datatable';
 export const View = (props: IDummyProps) => {
 	const { value, rootref, ...rest } = props;
 	return (
-		<div data-epo="epo-data-table" className="epo-data-table">
+		<div data-epo="epo-data-table" className={`epo-data-table ${props.reorderableColumns && 'data-table-reorderable'}`}>
 			<DataTable ref={rootref} value={value || []} {...rest}></DataTable>
 		</div>
 	);

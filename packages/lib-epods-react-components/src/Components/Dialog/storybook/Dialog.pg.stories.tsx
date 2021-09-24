@@ -144,7 +144,7 @@ export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = '
 					</p>
 				</div>
 				<DialogFooter>
-					<Button onClick={() => showDetail(!detail)} theme="tertiary" className="mr-s">
+					<Button onClick={() => showDetail(!detail)} theme="tertiary" className="mr-auto">
 						{detail ? 'Hide' : 'More'} info...
 					</Button>
 					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
