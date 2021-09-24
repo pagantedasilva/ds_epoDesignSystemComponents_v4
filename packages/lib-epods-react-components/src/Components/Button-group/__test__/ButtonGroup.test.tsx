@@ -10,14 +10,14 @@ describe('Button-group component', () => {
 	test('is rendered with buttons and icons', () => {
 		const IconWithTheme = wrappedWithTheme(
 			<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs">
-				<Button shape="first">Primary</Button>
+				<Button>Primary</Button>
 				<Button iconBefore="edit">Primary</Button>
 				<Button iconAfter="edit">Primary</Button>
 				<Button iconBefore="edit"></Button>
 				<Button>Primary</Button>
 				<Button>Primary</Button>
 				<Button disabled>Primary</Button>
-				<Button shape="last">Primary</Button>
+				<Button>Primary</Button>
 			</ButtonGroup>,
 		);
 		const { getByTestId } = render(<IconWithTheme />);

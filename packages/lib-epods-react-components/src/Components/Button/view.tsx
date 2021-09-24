@@ -14,7 +14,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { ...newProps } = { ...props, theme: props.theme || parentTheme };
 	const { iconAfter, iconBefore, overrides, shape, ...rest } = props;
 	const propsWithDefaults = {
-		shape: parentItemShape || 'default',
+		//shape: parentItemShape || 'default',
+		shape: 'default',
 		size: 'default',
 		...props,
 	};
@@ -51,6 +52,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								HTMLAttrs.ariaProps,
 								!!props.children,
 								ariaChecked,
+								parentTheme,
+								parentItemShape
 							) as Overrides<any>,
 							overrides as Overrides<any>,
 					  )
@@ -61,6 +64,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							HTMLAttrs.ariaProps,
 							!!props.children,
 							ariaChecked,
+						parentTheme,
+						parentItemShape
 					  ) as Overrides<any>)
 			}
 			ref={ref}

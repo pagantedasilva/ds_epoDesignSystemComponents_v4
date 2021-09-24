@@ -2,7 +2,7 @@ import { StyleObject } from 'styletron-react';
 
 export const groupStyles = (props: any): StyleObject => {
 	return {
-		columnGap: props.theme === 'tertiary' || props.theme === 'toggle' ? '0rem' : '0.2rem',
+		columnGap: props.theme === 'tertiary' || props.theme === 'toggle' ? '0rem' : '0.1rem',
 		height: props.labeled ? '8.5rem' : 'auto',
 	};
 };
@@ -15,5 +15,5 @@ export const lastButtonStyles = {
 };
 
 export const buttonBaseStyles = {
-	marginLeft: '-0.1rem!important',
+	//marginLeft: '-0.1rem!important',
 };

@@ -53,6 +53,17 @@ export const Themes = ({ children = 'Badge', ...args }: IPropTypes) => {
 	);
 };
 
+export const Placement = ({ children = 50, ...args }: IPropTypes) => {
+	const [css] = useStyletron();
+	return (
+		<>
+			<Button iconBefore="search">
+				<Badge theme="green" className={`position-absolute ${css({ right: '-25%', top: '-25%' })}`}>1</Badge>
+			</Button>
+		</>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState('');

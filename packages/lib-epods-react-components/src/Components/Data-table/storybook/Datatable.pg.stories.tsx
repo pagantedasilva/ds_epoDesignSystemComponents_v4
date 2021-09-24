@@ -245,7 +245,23 @@ export const PlagroundLite = (args: DataTableProps) => {
 	};
 
 	return (
-		<DataTable {...args} ref={dt} value={items} emptyMessage="No records found." onColReorder={onColReorder}>
+		<>
+
+			<DataTable {...args} ref={dt} value={items} emptyMessage="No records found." onColReorder={onColReorder} >
+				<Column field="text" header="Subtitle" body={textBodyTemplate} sortable sortField="data.text" />
+				<Column
+					field="description"
+					header="Subtitle"
+					body={descriptionBodyTemplate}
+					sortable
+					sortField="data.description"
+				/>
+				<Column field="badge" header="Subtitle" body={badgeBodyTemplate} sortable sortField="data.badge" />
+				<Column field="button" header="Subtitle" body={buttonBodyTemplate} />
+			</DataTable>
+
+
+			{/* <DataTable {...args} ref={dt} value={items} emptyMessage="No records found." onColReorder={onColReorder} size="compact" >
 			<Column field="text" header="Subtitle" body={textBodyTemplate} sortable sortField="data.text" />
 			<Column
 				field="description"
@@ -256,6 +272,7 @@ export const PlagroundLite = (args: DataTableProps) => {
 			/>
 			<Column field="badge" header="Subtitle" body={badgeBodyTemplate} sortable sortField="data.badge" />
 			<Column field="button" header="Subtitle" body={buttonBodyTemplate} />
-		</DataTable>
+		</DataTable> */}
+		</>
 	);
 };

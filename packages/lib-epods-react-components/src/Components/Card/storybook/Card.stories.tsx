@@ -11,6 +11,7 @@ import { Card as _Card } from '../';
 import { CardFooter } from '../view';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
+import { Avatar } from '../../Avatar';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { Textarea } from '../../Textarea';
@@ -176,16 +177,7 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 			<Card
 				header={CustomCardTitle}
 				icon={
-					<div
-						style={{
-							width: '2.4rem',
-							height: '2.4rem',
-							background: '#999',
-							border: '0.1rem solid #222',
-							borderRadius: '50%',
-							marginRight: '1.6rem',
-						}}
-					></div>
+					<Avatar name="Manuel Calvo" className="mr-s" ></Avatar>
 				}
 			>
 				{arr.map((_, index) => (
