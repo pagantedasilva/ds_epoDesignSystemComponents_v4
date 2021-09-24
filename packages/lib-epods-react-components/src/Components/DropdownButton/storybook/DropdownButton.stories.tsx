@@ -1,7 +1,6 @@
 import * as React from 'react';
 
 import { DropdownButtonDoc as DropdownButton } from './DropdownButtonDoc';
-import { useStyletron } from '../../../Themes';
 import { TItem } from '../../DropdownButton/types';
 import { StatefulMenu } from 'baseui/menu';
 import { MIcon } from '../../Icon';
@@ -14,6 +13,7 @@ export default {
 		theme: { table: { category: 'Theme and layout' } },
 		styleListContainer: { table: { category: 'Theme and layout' } },
 		icon: { table: { category: 'Theme and layout' } },
+		popoverPlacement: { table: { category: 'Theme and layout' } },
 		items: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
 		multiselect: { table: { category: 'Content' } },

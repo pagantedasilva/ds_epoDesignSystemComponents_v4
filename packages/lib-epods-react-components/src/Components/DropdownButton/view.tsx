@@ -20,6 +20,7 @@ export const View = (props: IDummyProps) => {
 		disabled = false,
 		multiselect,
 		children,
+		popoverPlacement = PLACEMENT.bottomLeft,
 		...rest
 	} = props;
 
@@ -29,7 +30,7 @@ export const View = (props: IDummyProps) => {
 		<>
 			<StatefulPopover
 				focusLock
-				placement={PLACEMENT.bottomLeft}
+				placement={popoverPlacement}
 				content={({ close }) => (
 					<NestedMenus>
 						<StatefulMenu

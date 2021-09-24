@@ -9,6 +9,7 @@ module.exports = {
 		'../src/Components/Breadcrumbs/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Button/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Button-group/**/*.stories.@(tsx|mdx)',
+		'../src/Components/SplitButton/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Card/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Checkbox/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Context-menu/**/*.stories.@(tsx|mdx)',
