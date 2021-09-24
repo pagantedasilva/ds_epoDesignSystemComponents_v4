@@ -19,6 +19,7 @@ export default {
 		placeholder: { table: { disable: true } },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
+		warning: { table: { category: 'Theme and layout' } },
 		type: { table: { category: 'Theme and layout' } },
 		value: { table: { disable: true } },
 		clearOnEscape: { table: { disable: true } },
@@ -108,7 +109,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

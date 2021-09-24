@@ -5,6 +5,8 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { DossierOption } from '../types';
+import { Input } from '../../Input';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Drupal/Forms/DossierInput',
@@ -91,7 +93,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -121,29 +123,30 @@ thead.docblock-argstable-head tr th {
 
 const searchResults: DossierOption[] = [
 	{ label: 'EP123124', id: 1 },
-	{ label: 'EX1231321', id: 2 },
-	{ label: 'EX1231321', id: 3 },
-	{ label: 'EX1231321', id: 4 },
-	{ label: 'EX1231321', id: 5 },
+	{ label: 'EX1241321', id: 2 },
+	{ label: 'EX1231381', id: 3 },
+	{ label: 'EX1831321', id: 4 },
+	{ label: 'EX2235324', id: 5 },
 	{ label: 'EX1231321', id: 6 },
-	{ label: 'EX1231321', id: 7 },
-	{ label: 'EX1231321', id: 8 },
+	{ label: 'EX1131321', id: 7 },
+	{ label: 'EX4231329', id: 8 },
 	{ label: 'EX1231321', id: 9 },
-	{ label: 'EX1231321', id: 10 },
+	{ label: 'EX1231323', id: 10 },
 ];
 
 const recentOpenedDossiers: DossierOption[] = [{ label: 'EX1231321', id: 'r1' }];
 
 export const PlaygroundLite = (args: IPropTypes) => {
 	return (
-		<>
-			<DossierInput
-				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				{...args}
-			/>
-		</>
+		<div style={{ height: '300px' }}>
+			<FormControl label="Dossier input">
+				<DossierInput
+					searchResult={searchResults}
+					recentOpenedDossiers={recentOpenedDossiers}
+					onSelectDossier={value => console.log('Dossier selected: ', value)}
+					{...args}
+				/>
+			</FormControl>
+		</div>
 	);
 };

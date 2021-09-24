@@ -4,16 +4,16 @@ import { StyleObject } from 'styletron-standard';
 export const dossierContainer = () => {
 	return {
 		width: 'var(--epods--dossier-input-width)',
+		position: 'relative',
+		display: 'inline-flex'
 	} as StyleObject;
 };
 
 export const modalContainer = () => {
 	return {
 		background: 'var(--epods--color-bg-input)',
-		boxShadow: 'var(--epods--box-shadow-forth-elevation)',
 		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
-		border: '0.1rem solid var(--epods--color-border)',
 		marginLeft: 'var(--epods--space-inset-xxs)',
 	} as StyleObject;
 };

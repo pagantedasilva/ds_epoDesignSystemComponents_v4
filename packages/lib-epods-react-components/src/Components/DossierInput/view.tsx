@@ -1,8 +1,8 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { DossierOption, IDummyProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { MIcon } from '../Icon';
-import { Input } from 'baseui/input';
+//import { Input } from 'baseui/input';
 import { overrides as inputOverrides } from '../Input/overrides';
 import {
 	blueContainer,
@@ -25,8 +25,13 @@ import { Link } from '../Link';
 
 import debounce from 'lodash/debounce';
 import { FormControl } from '../Form-control';
-import * as meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
+import { Popover, StatefulPopover } from '../Popover';
+import { Input } from '../Input';
+import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { useFocusManager } from '../../Lib/FocusManager';
+
+// TODO: GENERAL REFACTOR :: MOVE LOGIC TO index.tsx
 
 const NUMBER_OF_RECENT_DOSSIERS_DISPLAYED = 3;
 const DOSSIER_ITEMS_LOCAL_STORAGE_KEY = 'dossierInputRecentItems';
@@ -43,6 +48,8 @@ const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hid
 						className={css(selectionRow())}
 						key={result.id || result.label}
 						onClick={() => onSelectDossier(result)}
+						role="button"
+						tabIndex={0}
 					>
 						{result.label}
 						{!hideDossierIcon && (
@@ -110,12 +117,13 @@ const DossierModal = ({
 	hideDossierIcon,
 	externalLink,
 	externalLinkLabel,
+	keyUpHandler
 }: any) => {
 	const [css] = useStyletron();
 	const displaySearchResults = searchResult?.length;
 
 	return (
-		<div className={css(modalContainer())}>
+		<div className={css(modalContainer())} data-epo="epo-dossier-input" onKeyUp={(event) => keyUpHandler(event)}>
 			{!!displaySearchResults && !firstUser && (
 				<>
 					<div className={css(modalBody())}>
@@ -183,10 +191,26 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		recentOpenedDossiers || localStorageDossiers || [],
 	);
 
+	const positionRef = React.useRef(null);
+
 	const debouncedSearch = React.useCallback(
 		debounce((value: any) => onSearchTrigger && onSearchTrigger(value), 500),
 		[],
 	);
+
+	const keyUpHandler = (event: any) => {
+		if (event.key === 'ArrowUp') {
+			setIsModalOpen(false)
+		}
+		if (event.key === 'ArrowDown') {
+			setIsModalOpen(true)
+		}
+	}
+	const keyUpEscHandler = (event: any) => {
+		if (event.key === 'Escape') {
+			setIsModalOpen(false)
+		}
+	}
 
 	const handleSearchChange = (searchText: string) => {
 		setInputValue(searchText);
@@ -221,26 +245,47 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	};
 
 	return (
-		<div
-			data-epo={`epo-dossier-input`}
-			part={`epo-datepicker`}
-			className={css(dossierContainer())}
-			ref={ref}
-			{...dataProps}
-		>
-			<FormControl
-				positive={positive}
-				overrides={{
-					Label: { style: { display: 'none' } },
-					Caption: { style: { display: 'none' } },
-					ControlContainer: { style: { margin: '0' } },
-				}}
+		<Popover
+			content={() => <DossierModal
+				keyUpHandler={keyUpEscHandler}
+				inputValue={inputValue}
+				searchResult={filteredSearchResult}
+				recentOpenedDossiers={recentDossiers}
+				onSelectDossier={handleSelectDossier}
+				firstUser={firstUser}
+				hideDossierIcon={hideDossierIcon}
+				externalLink={externalLink}
+				externalLinkLabel={externalLinkLabel}
+			></DossierModal>}
+			isOpen={isModalOpen}
+			//placement="bottom"
+			onClickOutside={() => setIsModalOpen(false)}
+			showArrow={false}
+			mountNode={positionRef.current}
+			overrides={{
+				Inner: {
+					style: {
+						backgroundColor: 'white',
+						color: 'var(--epods--color-grey-950)',
+						...marginSize('0', '0', '0', '0'),
+						...paddingSize('0', '0', '0', '0'),
+					},
+				},
+			}} >
+			<div
+				data-epo={`epo-dossier-input`}
+				part={`epo-datepicker`}
+				className={css(dossierContainer())}
+				ref={ref}
+				{...dataProps}
 			>
 				<Input
 					placeholder="Select or type..."
 					aria-label="Search dossier"
 					onChange={(event: any) => handleSearchChange(event.currentTarget.value)}
-					overrides={inputOverrides({ disabled, readOnly }, {}, {}, {})}
+					onFocus={() => !disabled && setIsModalOpen(true)}
+					onKeyUp={event => keyUpHandler(event)}
+					className={css({ width: 'var(--epods--dossier-input-width)', maxWidth: 'var(--epods--dossier-input-width)' })}
 					startEnhancer={
 						<MIcon
 							size="1.8rem"
@@ -291,20 +336,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					disabled={disabled}
 					error={error}
 				/>
-			</FormControl>
-
-			{isModalOpen && (
-				<DossierModal
-					inputValue={inputValue}
-					searchResult={filteredSearchResult}
-					recentOpenedDossiers={recentDossiers}
-					onSelectDossier={handleSelectDossier}
-					firstUser={firstUser}
-					hideDossierIcon={hideDossierIcon}
-					externalLink={externalLink}
-					externalLinkLabel={externalLinkLabel}
-				></DossierModal>
-			)}
-		</div>
+				<span ref={positionRef}></span>
+			</div>
+		</Popover>
 	);
 });
