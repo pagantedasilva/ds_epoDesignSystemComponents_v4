@@ -1,0 +1,29 @@
+/* Panel */
+[data-epo='epo-panel'] {
+	--epods--panel-border-color: var(--epods--color-bluegrey-100);
+	--epods--panel-padding: var(--epods--space-inset-m);
+	--epods--panel-header-padding-margin-icon: var(--epods--space-inset-s);
+	--epods--panel-header-height: 5.2rem;
+	--epods--panel-content_text-size: var(--epods--font-size-p);
+	--epods--panel-content_text-height: 2.4rem;
+	--epods--panel_text-color: var(--epods--color-bluegrey-800);
+	--epods--panel-header_text-weight: 600;
+	--epods--panel-content_text-weight: 400;
+
+	--epods--panel-header_text-size: 1.8rem;
+	--epods--panel-header_text-height: 2.4rem;
+
+	@media screen and (min-width: 1600px) {
+		--epods--panel-header-padding-margin-icon: 0.8rem;
+		--epods--panel-header-height: 5.6rem;
+	}
+
+	@media screen and (min-width: 1921px) {
+		--epods--panel-header-padding-margin-icon: 0.9rem;
+		--epods--panel-header-height: 6.3rem;
+		--epods--panel-content_text-height: 2.8rem;
+
+		--epods--panel-header_text-size: 2rem;
+		--epods--panel-header_text-height: 2.7rem;
+	}
+}

@@ -1,0 +1,22 @@
+[data-epo='epo-application-number'] {
+  --epods--application-number-height: 3.6rem;
+  --epods--application-number-font-size: 1.6rem;
+  --epods--application-number-line-height: 2.3rem;
+
+  --epods--application-number-phase-left-padding: 0.9rem;
+  --epods--application-number-phase-right-padding: 0.9rem;
+
+  @media screen and (min-width: $epo-laptop-small-xl) {
+    --epods--application-number-font-size: 1.6rem;
+    --epods--application-number-phase-left-padding: 0.95rem;
+    --epods--application-number-phase-right-padding: 0.95rem;
+    --epods--application-number-line-height: 2.3rem;
+  }
+
+  @media screen and (min-width: $epo-desktop-2017-xxl) {
+    --epods--application-number-font-size: 1.8rem;
+    --epods--application-number-phase-left-padding: 1rem;
+    --epods--application-number-phase-right-padding: 1rem;
+    --epods--application-number-line-height: 2.7rem;
+  }
+}
