@@ -44,7 +44,6 @@ describe('Badge Component Tests', () => {
 		expect(getByText('5')).toBeInTheDocument();
 		expect(getByText('20')).toBeInTheDocument();
 		expect(getByText('400')).toBeInTheDocument();
-		expect(getByText('5000')).toBeInTheDocument();
 	});
 
 	test('it has correct color', () => {
