@@ -12,6 +12,7 @@ export default {
 		theme: { table: { category: 'Theme and layout' } },
 		color: { table: { disable: true } },
 		children: { table: { disable: true } },
+		textInside: { table: { category: 'Non-properties' }, defaultValue: '50', type: 'string' },
 		id: { table: { disable: true } },
 		className: { table: { disable: true } },
 		'root-ref': { table: { disable: true } },
@@ -104,10 +105,10 @@ thead.docblock-argstable-head tr th {
 		},
 	},
 };
-export const PlaygroundLite = ({ children = 50, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ ...args }: IPropTypes & { textInside: string }) => {
 	return (
 		<div className="p-m">
-			<_Badge {...args}>{children}</_Badge>
+			<_Badge {...args}>{args.textInside}</_Badge>
 		</div>
 	);
 };

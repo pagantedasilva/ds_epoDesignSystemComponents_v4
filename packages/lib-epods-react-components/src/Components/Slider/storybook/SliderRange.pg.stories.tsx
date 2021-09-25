@@ -4,15 +4,15 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
-	title: 'Drupal/Forms/Slider',
+	title: 'Drupal/Forms/SliderRange',
 	component: Slider,
 	argTypes: {
 		kind: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
 		value: { table: { disable: true } },
-		min: { table: { category: 'Control' } },
-		max: { table: { category: 'Control' } },
-		step: { table: { category: 'Control' } },
+		min: { table: { category: 'Control' }, defaultValue: 0 },
+		max: { table: { category: 'Control' }, defaultValue: 10 },
+		step: { table: { category: 'Control' }, defaultValue: 0.5 },
 		onChange: { table: { disable: true } },
 		onFinalChange: { table: { disable: true } },
 		// -----------------------------------
@@ -123,7 +123,6 @@ export const PlaygroundSliderRangeLite = ({ ...args }: IPropTypes) => {
 				value={value}
 				onChange={({ value }) => value && setValue(value)}
 				onFinalChange={({ value }) => setValue(value)}
-				max={10}
 			/>
 		</div>
 	);

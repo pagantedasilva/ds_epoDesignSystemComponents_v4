@@ -131,9 +131,9 @@ thead.docblock-argstable-head tr th {
 
 export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
 	return (
-		<div className="py-m my-0 mx-auto" style={{ width: 'fit-content' }}>
+		<div className="py-m my-0 d-flex" style={{ width: 'fit-content' }}>
 			<Tooltip {...args} content="Tooltips display short messages" placement={placement}>
-				<span>
+				<span className="py-m my-0 mx-auto">
 					<Button theme="primary">Hover here</Button>
 				</span>
 			</Tooltip>

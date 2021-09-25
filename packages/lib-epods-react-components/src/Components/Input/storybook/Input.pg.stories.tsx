@@ -13,7 +13,7 @@ export default {
 		clearable: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
 		readOnly: { table: { category: 'Theme and layout' } },
-		size: { table: { category: 'Theme and layout' } },
+		size: { table: { disable: true } },
 		iconBefore: { table: { category: 'Theme and layout' } },
 		iconAfter: { table: { category: 'Theme and layout' } },
 		placeholder: { table: { disable: true } },

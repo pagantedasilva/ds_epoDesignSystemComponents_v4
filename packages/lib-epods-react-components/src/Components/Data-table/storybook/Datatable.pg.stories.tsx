@@ -202,7 +202,21 @@ thead.docblock-argstable-head tr th {
 						
 						.sbdocs.sbdocs-preview {
 							margin-top: 0;
-						} .sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table .docblock-argstable tr th:not(:first-child):not(:last-child), .docstable table.docblock-argstable tr td:not(:first-child):not(:last-child) { display: none }
+						}
+						.sbdocs.sbdocs-content {
+							max-width: none;width: 99.6%;
+						}
+						.sbdocs.sbdocs-wrapper{
+							padding: 0
+						}
+						/* .docstable table.docblock-argstable tr th:not(:first-child):not(:last-child):not(:nth-child(2)),
+						.docstable table.docblock-argstable tr td:not(:first-child):not(:last-child):not(:nth-child(2)) {
+							display: none
+						} */
+						.docstable table.docblock-argstable tr th:not(:first-child):not(:last-child),
+						.docstable table.docblock-argstable tr td:not(:first-child):not(:last-child) {
+							display: none
+						}
 						`}
 					</style>
 					{/* <Title />
@@ -279,7 +293,7 @@ export const PlagroundLite = (args: any) => {
 	const placeholder = 'Placeholder';
 
 	return (
-		<>
+		<div style={{ height: '350px' }}>
 
 			<DataTable {...args}
 				header={args.header && headerBar}
@@ -349,6 +363,6 @@ export const PlagroundLite = (args: any) => {
 			<Column field="badge" header="Subtitle" body={badgeBodyTemplate} sortable sortField="data.badge" />
 			<Column field="button" header="Subtitle" body={buttonBodyTemplate} />
 		</DataTable> */}
-		</>
+		</div>
 	);
 };

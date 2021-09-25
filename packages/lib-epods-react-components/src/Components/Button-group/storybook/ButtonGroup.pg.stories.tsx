@@ -11,8 +11,8 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
-		shape: { table: { category: 'Theming and layout' } },
-		size: { table: { category: 'Theming and layout' } },
+		shape: { table: { disable: true } },
+		size: { table: { disable: true } },
 		children: { table: { disable: true } },
 		mode: { table: { category: 'Control' } },
 		selected: { table: { category: 'Control' } },
