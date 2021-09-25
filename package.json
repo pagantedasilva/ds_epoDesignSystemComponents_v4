@@ -28,6 +28,10 @@
 		"lib-css-fonts:build-dev": "lerna run build-dev --scope=@epo/css-framework-fonts --stream",
 		"lib-css-fonts:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-fonts --stream",
 		"lib-css-fonts:lint": "lerna run lint --scope=@epo/css-framework-fonts --stream",
+		"lib-css-modules:build-prod": "lerna run build-prod --scope=@epo/css-framework-modules-testing --stream",
+        "lib-css-modules:build-dev": "lerna run build-dev --scope=@epo/css-framework-modules-testing --stream",
+        "lib-css-modules:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-modules-testing --stream",
+        "lib-css-modules:lint": "lerna run lint --scope=@epo/css-framework-modules-testing --stream",
 		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components --stream",
 		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components --stream",
@@ -133,7 +137,9 @@
 		"webpack-bundle-analyzer": "4.1.0"
 	},
 	"dependencies": {
+		"@types/lodash": "^4.14.173",
 		"all": "0.0.0",
+		"lodash": "^4.17.21",
 		"react-highlight-words": "^0.17.0",
 		"rollup-plugin-modulepreload": "1.2.2",
 		"yarn": "1.22.10"

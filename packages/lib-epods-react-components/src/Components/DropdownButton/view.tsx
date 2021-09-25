@@ -75,7 +75,8 @@ export const View = (props: IDummyProps) => {
 								onItemSelect(item);
 							}
 						}}
-						overrides={mergeOverrides(overrides(props, close), clientOverrides)}
+						//overrides={mergeOverrides(overrides(props, close), clientOverrides)}
+						overrides={overrides(props, close)} // TODO: CHeck fail builds
 					/>
 				)}
 			>

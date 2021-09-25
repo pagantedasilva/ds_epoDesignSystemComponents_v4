@@ -261,7 +261,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			//placement="bottom"
 			onClickOutside={() => setIsModalOpen(false)}
 			showArrow={false}
-			mountNode={positionRef.current}
+			mountNode={positionRef.current || undefined}
 			overrides={{
 				Inner: {
 					style: {
