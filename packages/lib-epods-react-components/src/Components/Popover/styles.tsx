@@ -34,7 +34,7 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 	};
 };
 
-export const popoverBodyStyle = ($theme: typeof Theme) => {
+export const popoverBodyStyle = () => {
 	//TODO: Change hex/rgba colors for color palette variables
 	return {
 		...borderRadius('var(--epods--border-radius) !important'),
