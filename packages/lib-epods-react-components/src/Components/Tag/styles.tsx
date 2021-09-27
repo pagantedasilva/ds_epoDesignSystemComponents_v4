@@ -70,8 +70,8 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 
 export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	return {
-		lineHeight: '2.4rem',
-		fontSize: '1.8rem',
+		lineHeight: 'var(--epods--line-height-p)',
+		fontSize: 'var(--epods--font-size-p)',
 		color: props.disabled ? $theme.tag.tagTextColor : props.textColor,
 	};
 };

@@ -1,20 +1,16 @@
 import React from 'react';
 import { TooltipDoc as Tooltip } from './TooltipDoc';
 import { Button } from '../../Button';
-import { Link } from '../../Link';
 import { TooltipProps } from '../';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/Tooltip',
 	component: Tooltip,
 	argTypes: {
 		placement: { table: { category: 'Theming and layout' }, defaultValue: 'right' },
-		showArrow: { table: { category: 'Theming and layout' }, defaultValue: true },
 		children: { table: { disable: true } },
 		content: { table: { disable: true } },
-		triggerType: { table: { category: 'Control' } },
 		accessibilityType: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		focusLock: { table: { disable: true } },
@@ -22,11 +18,9 @@ export default {
 		returnFocus: { table: { disable: true } },
 		dismissOnClickOutside: { table: { disable: true } },
 		dismissOnEsc: { table: { disable: true } },
-		ignoreBoundary: { table: { category: 'Control' }, defaultValue: true },
 		popperOptions: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		isOpen: { table: { disable: true } },
-		initialState: { table: { category: 'Control' }, defaultValue: { isOpen: true } },
 		stateReducer: { table: { disable: true } },
 		onMouseEnterDelay: { table: { disable: true } },
 		onMouseLeaveDelay: { table: { disable: true } },
@@ -136,13 +130,8 @@ thead.docblock-argstable-head tr th {
 
 export const PlaygroundLite = ({ placement = 'right', ...args }: TooltipProps) => {
 	return (
-		<div className="py-m my-0 mx-auto">
-			<Tooltip
-				{...args}
-				initialState={{ isOpen: true }}
-				content="Tooltips display short messages"
-				placement={placement}
-			>
+		<div className="py-m my-0 mx-auto" style={{ width: 'fit-content' }}>
+			<Tooltip {...args} content="Tooltips display short messages" placement={placement}>
 				<span>
 					<Button theme="primary">Hover here</Button>
 				</span>

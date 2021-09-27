@@ -9,6 +9,7 @@ module.exports = {
 		'../src/Components/Breadcrumbs/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Button/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Button-group/**/*.stories.@(tsx|mdx)',
+		'../src/Components/SplitButton/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Card/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Checkbox/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Context-menu/**/*.stories.@(tsx|mdx)',
@@ -60,6 +61,7 @@ module.exports = {
 		'@storybook/addon-a11y',
 		'@storybook/addon-essentials',
 		'@whitespace/storybook-addon-html',
+		'@storybook/addon-storysource',
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'

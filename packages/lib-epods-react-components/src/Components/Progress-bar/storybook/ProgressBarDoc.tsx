@@ -14,7 +14,7 @@ export interface IPropTypes extends ISmartProps {
 	/**
 	 * Renders component in provided size.
 	 */
-	size?: 'medium' | 'small' | 'large';
+	size?: 'small' | 'large';
 	/**
 	 * Shows the progress bar label
 	 */

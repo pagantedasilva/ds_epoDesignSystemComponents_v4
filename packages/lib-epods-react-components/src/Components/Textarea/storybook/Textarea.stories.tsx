@@ -57,7 +57,7 @@ export default {
 
 export const Info = (args: IPropTypes) => {
 	const [value, setValue] = React.useState('');
-	const maxChars = 15;
+	const maxChars = 50;
 
 	return (
 		<FormControl

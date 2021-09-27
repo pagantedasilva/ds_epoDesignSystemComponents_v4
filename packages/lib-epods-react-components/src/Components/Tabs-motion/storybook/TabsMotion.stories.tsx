@@ -208,8 +208,8 @@ export const RefOverrides = () => {
 						TabHighlight: {
 							style: {
 								':after': {
-									boxShadow: 'var(--epods--color-signal-success-icon) 0rem 0rem 0.6rem -0.1rem',
-									backgroundColor: 'var(--epods--color-signal-success-stroke)',
+									boxShadow: 'var(--epods--color-bluegrey-500) 0rem 0rem 0.6rem -0.1rem',
+									backgroundColor: 'var(--epods--color-bluegrey-500)',
 									width: '1rem',
 									minWidth: 'none',
 									maxHeight: 'none',
@@ -262,9 +262,8 @@ export const RefOverrides = () => {
 								TabHighlight: {
 									style: {
 										':after': {
-											boxShadow:
-												'var(--epods--color-signal-success-icon) 0rem 0rem 0.6rem -0.1rem',
-											backgroundColor: 'var(--epods--color-signal-success-stroke)',
+											boxShadow: 'var(--epods--color-bluegrey-500) 0rem 0rem 0.6rem -0.1rem',
+											backgroundColor: 'var(--epods--color-bluegrey-500)',
 											width: '1rem',
 											minWidth: 'none',
 											maxHeight: 'none',

@@ -82,7 +82,7 @@ exports[`Upload component is rendered 1`] = `
           </svg>
         </span>
         <span>
-          Drag and drop files to here to upload.
+          Drag and drop files here to upload
         </span>
       </div>
     </div>
@@ -172,7 +172,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
           </svg>
         </span>
         <span>
-          Drag and drop files to here to upload.
+          Drag and drop files here to upload
         </span>
       </div>
     </div>

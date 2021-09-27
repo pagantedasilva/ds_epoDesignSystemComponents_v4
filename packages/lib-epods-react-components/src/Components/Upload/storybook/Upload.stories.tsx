@@ -62,9 +62,7 @@ export const UploadWithError = () => {
 			<Upload name="uploadErrorMessage" accept="image/*" onError={onError} url="//www.example.com" />
 			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadError && (
-					<Feedback text="" title="Error:" kind="negative">
-						<div style={{ minWidth: 580 }}>An error has occurred while uploading the files</div>
-					</Feedback>
+					<Feedback text="An error has occurred while uploading the files" title="Error:" kind="negative" />
 				)}
 			</div>
 		</div>

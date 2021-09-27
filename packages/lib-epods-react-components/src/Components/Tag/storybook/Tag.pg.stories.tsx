@@ -133,11 +133,14 @@ thead.docblock-argstable-head tr th {
 };
 
 export const PlaygroundLite = (args: TagProps) => {
+	const [showTag, setShowTag] = React.useState(true);
 	return (
 		<div className="p-m">
-			<Tag {...args} onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
-				{'This is a tag'}
-			</Tag>
+			{showTag && (
+				<Tag {...args} onClick={() => alert('onClick event')} onActionClick={() => setShowTag(false)}>
+					{'This is a tag'}
+				</Tag>
+			)}
 		</div>
 	);
 };

@@ -26,9 +26,7 @@ export default {
 		icon: { table: { category: 'Theme and layout' } },
 		header: { table: { category: 'Content' } },
 		headerEllipsis: { table: { category: 'Theme and layout' } },
-		headerBackground: { table: { category: 'Theme and layout' } },
-		expanded: { table: { category: 'Theme and layout' } },
-		hideSeparator: { table: { category: 'Content' } },
+		hideHeader: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
@@ -60,6 +58,40 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 			}}
 		>
 			<Card header={header} {...args} icon="home" headerEllipsis>
+				{arr.map((_, index) => (
+					<div className="mb-xs" key={index}>
+						<Link
+							style={{
+								lineHeight: 'var(--epods--line-height-link)',
+								fontSize: 'var(--epods--font-size-link)',
+								fontWeight: 400,
+								marginBottom: 'var(--epods--space-inset-s)',
+							}}
+						>
+							This is a link
+						</Link>
+					</div>
+				))}
+			</Card>
+		</div>
+	);
+};
+
+export const NoHeader = ({ header = 'Card title', ...args }: IPropTypes) => {
+	const no = 6;
+	const arr = new Array(no - 1).fill(true, 0, no - 1);
+
+	return (
+		<div
+			style={{
+				height: '30rem',
+				width: '60rem',
+				margin: '0 auto',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
+			}}
+		>
+			<Card header={header} icon="home" headerEllipsis hideHeader {...args}>
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link
@@ -142,7 +174,6 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 			}}
 		>
 			<Card
-				expanded
 				header={CustomCardTitle}
 				icon={
 					<div
@@ -195,7 +226,7 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} expanded>
+			<Card header={header}>
 				{arr.map((_, index) => (
 					<div className="mb-xs">
 						<Link
@@ -245,7 +276,7 @@ export const CustomBackground = ({ ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={CustomHeader} expanded headerBackground="var(--epods--color-bluegrey-50)">
+			<Card header={CustomHeader}>
 				{arr.map((_, index) => (
 					<div className="mb-xs">
 						<Link
@@ -280,7 +311,7 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} expanded hideSeparator>
+			<Card header={header}>
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link
@@ -319,7 +350,6 @@ export const RefOverrides = () => {
 				}}
 			>
 				<_Card
-					expanded
 					header={'Header'}
 					ref={myRef}
 					overrides={{
@@ -416,11 +446,7 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 					border: '0.1rem solid #f2f2f2',
 				}}
 			>
-				<Card
-					expanded
-					header={CustomCardTitle}
-					icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>}
-				>
+				<Card header={CustomCardTitle} icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>}>
 					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
@@ -532,7 +558,6 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 				}}
 			>
 				<Card
-					expanded
 					header={
 						<div style={{ display: 'flex' }}>
 							<div>Car guide</div>
@@ -631,7 +656,6 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 				}}
 			>
 				<Card
-					expanded
 					header={
 						<div style={{ display: 'flex' }}>
 							<div>Car guide</div>

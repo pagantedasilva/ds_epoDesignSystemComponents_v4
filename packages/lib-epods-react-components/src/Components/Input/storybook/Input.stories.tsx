@@ -294,37 +294,37 @@ export const Password = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const Color = (args: IPropTypes) => {
+export const Colour = (args: IPropTypes) => {
 	return (
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Default'} caption={() => 'Input color'}>
-					<Input placeholder="Placeholder" aria-label="Real label" type="color" />
+				<FormControl label={'Default'} caption={() => 'Input colour'}>
+					<Input placeholder="Placeholder" aria-label="Real label" type="colour" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Disabled'} caption={() => 'Input color'} disabled>
-					<Input placeholder="Placeholder" aria-label="Real label" type="color" />
+				<FormControl label={'Disabled'} caption={() => 'Input colour'} disabled>
+					<Input placeholder="Placeholder" aria-label="Real label" type="colour" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'ReadOnly'} caption={() => 'Input color'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readOnly type="color" />
+				<FormControl label={'ReadOnly'} caption={() => 'Input colour'}>
+					<Input placeholder="Placeholder" aria-label="Real label" readOnly type="colour" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Error'} caption={() => 'Input color'} error>
-					<Input type="color" placeholder="Placeholder" aria-label="Real label" />
+				<FormControl label={'Error'} caption={() => 'Input colour'} error>
+					<Input type="colour" placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Positive'} caption={() => 'Input color'} positive>
-					<Input type="color" placeholder="Placeholder" aria-label="Real label" />
+				<FormControl label={'Positive'} caption={() => 'Input colour'} positive>
+					<Input type="colour" placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} caption={() => 'Input color'}>
-					<Input type="color" placeholder="Placeholder" aria-label="Real label" warning />
+				<FormControl label={'Warning'} caption={() => 'Input colour'}>
+					<Input type="colour" placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
 		</div>

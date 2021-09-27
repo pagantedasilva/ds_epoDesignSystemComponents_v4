@@ -49,7 +49,6 @@ export const Themes = ({ children = 'Badge', ...args }: IPropTypes) => {
 			<Badge className="mr-l" theme="grey">
 				400
 			</Badge>
-			<Badge>5000</Badge>
 		</>
 	);
 };

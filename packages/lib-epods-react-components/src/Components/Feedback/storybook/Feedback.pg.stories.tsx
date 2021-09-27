@@ -10,7 +10,7 @@ export default {
 	argTypes: {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
-		tooltip: { table: { category: 'Theming and layout' } },
+		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },
 		noEllipsis: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
@@ -125,17 +125,9 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({
-	text = 'Feedback message message message message message message',
-	...args
-}: IPropTypes) => {
+export const PlaygroundLite = ({ text = 'This is an example of a feedback message', ...args }: IPropTypes) => {
 	return (
-		<div
-			className="p-m my-0"
-			style={{
-				width: '50rem',
-			}}
-		>
+		<div className="p-m my-0">
 			<Feedback {...args} text={text} />
 		</div>
 	);

@@ -19,7 +19,7 @@ import { StatefulTooltip, Tooltip } from '../Tooltip';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'info', tooltip, overrides, ...rest } = props;
+	const { kind = 'info', displayTitleOnTooltip, overrides, ...rest } = props;
 
 	const [css] = useStyletron();
 	let kindIcon = 'info';
@@ -47,7 +47,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		negative: 'Error',
 	};
 
-	const title = !props.tooltip ? props.title || automaticTitles[kind] + ':' : '';
+	const title = !props.displayTitleOnTooltip ? props.title || automaticTitles[kind] + ':' : '';
 
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
@@ -72,7 +72,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								props.noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
 							)}
 						>
-							{props.tooltip ? (
+							{props.displayTitleOnTooltip ? (
 								<StatefulTooltip position={'bottom'} content={props.title || automaticTitles[kind]}>
 									<span>
 										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
@@ -84,7 +84,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
 							<div className={css(props.noEllipsis ? {} : fluidBodyStyle)}>
-								{!tooltip && <span className={css(snackbarTitleStyle)}>{title}</span>}
+								{!props.displayTitleOnTooltip && (
+									<span className={css(snackbarTitleStyle)}>{title}</span>
+								)}
 								{textToShow}
 							</div>
 						</div>

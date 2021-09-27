@@ -20,8 +20,8 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
-		shape: { table: { category: 'Theming and layout' } },
-		size: { table: { category: 'Theming and layout' } },
+		shape: { table: { category: 'Theming and layout', disable: true } },
+		size: { table: { category: 'Theming and layout', disable: true } },
 		children: { table: { category: 'Content' } },
 		mode: { table: { category: 'Control' } },
 		selected: { table: { category: 'Control' } },
@@ -59,12 +59,14 @@ const clickControl = (args: IDummyProps, selected: number[], index: number, setS
 };
 
 export const Base = (args: IPropTypes) => {
-	const [selected, setSelected] = React.useState<any>([4]);
+	const [_selected, setSelected] = React.useState<any>([4]);
 	const myRef = React.createRef<any>();
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
-		clickControl(args, selected, index, setSelected);
+		clickControl(args, _selected, index, setSelected);
 	};
+
+	const { selected, onClick, ...rest } = args
 
 	return (
 		<ButtonGroup
@@ -73,7 +75,8 @@ export const Base = (args: IPropTypes) => {
 			root-ref={myRef}
 			className="mr-xs"
 			onClick={onClickHandle}
-			selected={selected}
+			selected={_selected}
+			{...rest}
 		>
 			<Button>Primary</Button>
 			<Button iconBefore="edit">Primary</Button>

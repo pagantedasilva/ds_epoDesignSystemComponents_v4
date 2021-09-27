@@ -140,7 +140,6 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				fitTabs={args.fitTabs}
 				initTab={args.initTab}
 				activateOnFocus={args.activateOnFocus}
-				noUnderline
 			>
 				<Tab title="First">Content 1</Tab>
 				<Tab title="Second">Content 2</Tab>

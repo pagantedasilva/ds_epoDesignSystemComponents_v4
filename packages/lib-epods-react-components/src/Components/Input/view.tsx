@@ -8,7 +8,7 @@ import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { overrides, warning, ...rest } = props;
+	const { overrides, ...rest } = props;
 
 	return (
 		<Input

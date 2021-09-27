@@ -6,10 +6,10 @@ export const tooltipBaseStyle = ($theme: any) => {
 		fontFamily: 'var(--epods--font-secondary)',
 		border: 'none',
 		...paddingSize(
-			$theme.tooltip.tooltipPaddingLeftRight,
 			$theme.tooltip.tooltipPaddingTopBottom,
 			$theme.tooltip.tooltipPaddingLeftRight,
 			$theme.tooltip.tooltipPaddingTopBottom,
+			$theme.tooltip.tooltipPaddingLeftRight,
 		),
 		fontSize: $theme.tooltip.tooltipFontSize,
 		lineHeight: $theme.tooltip.tooltipLineHeight,
@@ -22,5 +22,11 @@ export const tooltipBaseStyle = ($theme: any) => {
 export const tooltipArrow = ($theme: any) => {
 	return {
 		backgroundColor: $theme.tooltip.tooltipBackground,
+	};
+};
+
+export const tooltipBody = ($theme: any) => {
+	return {
+		boxShadow: '0 0.1rem 0.2rem rgba(94, 124, 143, 0.4)',
 	};
 };
