@@ -1,9 +1,7 @@
-import React, { useCallback, useState } from 'react';
+import React, { useState } from 'react';
 import { DossierOption, IDummyProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { MIcon } from '../Icon';
-//import { Input } from 'baseui/input';
-import { overrides as inputOverrides } from '../Input/overrides';
 import {
 	blueContainer,
 	boldSubtitle,

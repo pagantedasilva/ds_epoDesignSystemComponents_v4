@@ -1,7 +1,6 @@
 import React from 'react';
-import { StatefulMenu, NestedMenus } from 'baseui/menu';
 import { StatefulPopover, PLACEMENT } from 'baseui/popover';
-import { mergeOverrides } from 'baseui';
+// import { mergeOverrides } from 'baseui'; // See TODO bellow
 import { IDummyProps } from './types';
 import { MIcon } from '../Icon';
 import { Button } from '../Button';
@@ -27,37 +26,6 @@ export const View = (props: IDummyProps) => {
 
 	const color = COLOR_OPTIONS[theme];
 
-	{/* <NestedMenus>
-						<StatefulMenu
-							items={items}
-							onItemSelect={item => {
-								if (!multiselect) {
-									close();
-								}
-								if (onItemSelect) {
-									onItemSelect(item);
-								}
-							}}
-							// @ts-ignore
-							overrides={mergeOverrides(overrides(props, close), clientOverrides)}
-							{...rest}
-						/>
-					</NestedMenus> */}
-
-	{/*
-				<List
-						items={items}
-						onItemSelect={(item: any) => {
-							if (!multiselect) {
-								close();
-							}
-							if (onItemSelect) {
-								onItemSelect(item);
-							}
-						}}
-							overrides={mergeOverrides(overrides(props, close), clientOverrides)}
-							 />
-				*/}
 	return (
 		<>
 			<StatefulPopover
@@ -76,7 +44,7 @@ export const View = (props: IDummyProps) => {
 							}
 						}}
 						//overrides={mergeOverrides(overrides(props, close), clientOverrides)}
-						overrides={overrides(props, close)} // TODO: CHeck fail builds
+						overrides={overrides(props, close)} // TODO: Check fail builds
 					/>
 				)}
 			>

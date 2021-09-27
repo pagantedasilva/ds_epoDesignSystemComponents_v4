@@ -2,7 +2,6 @@ import generatePackageJson from 'rollup-plugin-generate-package-json';
 import clear from 'rollup-plugin-clear';
 import copy from 'rollup-plugin-copy';
 import del from 'rollup-plugin-delete';
-// import scss from 'rollup-plugin-scss';
 import postcss from 'rollup-plugin-postcss';
 
 import pkg from '../../package.json';
@@ -27,26 +26,19 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
 			copy({
 				targets: [{ src: 'src/sass/', dest: 'lib/' }],
 				hook: 'writeBundle',
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}${pkg.style}`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -73,22 +65,15 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}components.min.css`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -111,22 +96,15 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}root.min.css`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -149,22 +127,15 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}base.min.css`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -187,22 +158,15 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}fontfaces.min.css`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -225,22 +189,15 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}typography.min.css`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -263,22 +220,15 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}layout.min.css`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -301,22 +251,15 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}reset.min.css`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -339,22 +282,15 @@ export default [
 					version: pkg.version,
 					description: pkg.description,
 					license: pkg.license,
-					// main: pkg.main,
-					// module: pkg.module,
-					// peerDependencies: pkg.peerDependencies,
 					private: true,
 					sass: `${sassFolder}${pkg.sass}`,
 					style: `${pkg.style}`,
 				},
-				// outputFolder: 'dist'
 			}),
-			// scss(), // will output compiled styles to [bundle_file_name].css
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
 				extract: `${distFolder}utilities.min.css`,
 				minimize: true,
-				// to: 'index.min.css',
-				// modules: true, // Rollup already detects .module.scss ending files for sass modules
 				use: ['sass'],
 				plugins: [],
 			}),

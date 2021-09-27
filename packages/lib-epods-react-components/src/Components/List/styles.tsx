@@ -17,7 +17,6 @@ export const ListItemStyle = ({ $theme, $isHighlighted }: { $theme: typeof Theme
 		paddingLeft: 'var(--epods--space-inset-s)',
 		paddingRight: 'var(--epods--space-inset-s)',
 		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
-		// why this one is not applied
 		borderRadius: listItemBorderRadius,
 		border: listItemTransparentBorder,
 		':hover': {
