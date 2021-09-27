@@ -18,8 +18,8 @@ export default {
 	argTypes: {
 		id: { table: { disable: true } },
 		value: { table: { disable: true } },
-		header: { table: { disable: true } },
-		footer: { table: { disable: true } },
+		//header: { table: { disable: true } },
+		//footer: { table: { disable: true } },
 		style: { table: { disable: true } },
 		className: { table: { disable: true } },
 		tableStyle: { table: { disable: true } },
@@ -121,6 +121,12 @@ export default {
 		columns: { table: { disable: true } },
 		hideColumns: { table: { disable: true } },
 		justifyCenterHeader: { table: { disable: true } },
+		header: { table: { category: 'Layout properties' }, type: "boolean" },
+		footer: { table: { category: 'Layout properties' }, type: "boolean" },
+		sortable: { table: { category: 'Column properties' }, type: "boolean" },
+		filter: { table: { category: 'Column properties' }, type: "boolean" },
+		reordenable: { table: { category: 'Non properties' }, type: "boolean" },
+		size: { table: { disable: true, category: 'Layout' }, type: "select", options: ['compact', 'default'], }
 	},
 	parameters: {
 		docs: {
@@ -180,7 +186,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -196,14 +202,28 @@ thead.docblock-argstable-head tr th {
 						
 						.sbdocs.sbdocs-preview {
 							margin-top: 0;
-						} .sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table .docblock-argstable tr th:not(:first-child):not(:last-child), .docstable table.docblock-argstable tr td:not(:first-child):not(:last-child) { display: none }
+						}
+						.sbdocs.sbdocs-content {
+							max-width: none;width: 99.6%;
+						}
+						.sbdocs.sbdocs-wrapper{
+							padding: 0
+						}
+						/* .docstable table.docblock-argstable tr th:not(:first-child):not(:last-child):not(:nth-child(2)),
+						.docstable table.docblock-argstable tr td:not(:first-child):not(:last-child):not(:nth-child(2)) {
+							display: none
+						} */
+						.docstable table.docblock-argstable tr th:not(:first-child):not(:last-child),
+						.docstable table.docblock-argstable tr td:not(:first-child):not(:last-child) {
+							display: none
+						}
 						`}
 					</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
 					<Primary />
-					{/* <ArgsTable story={PRIMARY_STORY} /> */}
+					<ArgsTable story={PRIMARY_STORY} />
 					{/* <Stories /> */}
 				</div>
 			),
@@ -211,8 +231,9 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlagroundLite = (args: DataTableProps) => {
+export const PlagroundLite = (args: any) => {
 	const [items, setItems] = useState([]);
+	const [globalFilterValue, setGlobalFilter] = useState<any>(null);
 	const toast = useRef<any>(null);
 	const dt = createRef();
 
@@ -220,8 +241,33 @@ export const PlagroundLite = (args: DataTableProps) => {
 		setItems(data);
 	}, []);
 
+	const headerBar = (
+		<>
+			<div className="p-datatable-title p-datatable-divider">
+				<h3>Table title</h3>
+				<div className="p-datatable-search">
+					<Input
+						type="search"
+						onChange={(e: any) => { setGlobalFilter((e.target as HTMLInputElement).value); console.log((e.target as HTMLInputElement).value) }}
+						placeholder="Global Search"
+						aria-label="Real label"
+						iconBefore="search"
+					/>
+				</div>
+			</div>
+		</>
+	);
+
+	const footerBar = (
+		<h6>Showing 4 items</h6>
+	);
+
 	const onColReorder = () => {
 		toast.current.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
+	};
+
+	const onRowReorder = (e: any) => {
+		setItems(e.value);
 	};
 
 	const textBodyTemplate = value => {
@@ -244,8 +290,68 @@ export const PlagroundLite = (args: DataTableProps) => {
 		);
 	};
 
+	const placeholder = 'Placeholder';
+
 	return (
-		<DataTable {...args} ref={dt} value={items} emptyMessage="No records found." onColReorder={onColReorder}>
+		<div style={{ height: '350px' }}>
+
+			<DataTable {...args}
+				header={args.header && headerBar}
+				footer={args.footer && footerBar}
+				ref={dt}
+				value={items}
+				emptyMessage="No records found."
+				onColReorder={onColReorder}
+				globalFilter={globalFilterValue}
+				onRowReorder={onRowReorder}
+			>
+				{args.reordenable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+
+				<Column
+					field="text"
+					header="Subtitle"
+					body={textBodyTemplate}
+					sortable={args.sortable}
+					sortField="data.text"
+					filterPlaceholder={placeholder}
+					filter={args.filter}
+					filterMatchMode="contains"
+					filterField="data.text" />
+				<Column
+					field="description"
+					header="Subtitle"
+					body={descriptionBodyTemplate}
+					sortable={args.sortable}
+					sortField="data.description"
+					filterPlaceholder={placeholder}
+					filter={args.filter}
+					filterMatchMode="contains"
+					filterField="data.tag"
+				/>
+				<Column
+					field="badge"
+					header="Subtitle"
+					body={badgeBodyTemplate}
+					sortable={args.sortable}
+					sortField="data.badge"
+					filterPlaceholder={placeholder}
+					filter={args.filter}
+					filterMatchMode="contains"
+					filterField="data.badge"
+				/>
+				<Column
+					field="button"
+					header="Subtitle"
+					body={buttonBodyTemplate}
+					filterPlaceholder={placeholder}
+					filter={args.filter}
+					filterMatchMode="contains"
+					filterField="data.button"
+				/>
+			</DataTable>
+
+
+			{/* <DataTable {...args} ref={dt} value={items} emptyMessage="No records found." onColReorder={onColReorder} size="compact" >
 			<Column field="text" header="Subtitle" body={textBodyTemplate} sortable sortField="data.text" />
 			<Column
 				field="description"
@@ -256,6 +362,7 @@ export const PlagroundLite = (args: DataTableProps) => {
 			/>
 			<Column field="badge" header="Subtitle" body={badgeBodyTemplate} sortable sortField="data.badge" />
 			<Column field="button" header="Subtitle" body={buttonBodyTemplate} />
-		</DataTable>
+		</DataTable> */}
+		</div>
 	);
 };

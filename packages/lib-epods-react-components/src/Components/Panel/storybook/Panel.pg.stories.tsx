@@ -15,6 +15,7 @@ export default {
 	component: Notification,
 	argTypes: {
 		title: { table: { category: 'Content' }, defaultValue: 'Panel header ' },
+		headerEllipsis: { table: { category: 'Content', disable: true }, type: 'boolean', defaultValue: 'Panel header ' },
 		children: { table: { disable: true } },
 		//action: { table: { category: 'Content' } },
 		//onAction: { table: { category: 'Content' } },
@@ -31,6 +32,7 @@ export default {
 		theme: { table: { disable: true } },
 		link: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
+		layout: { table: { disable: true } },
 		// -----------------------------------
 		id: { table: { disable: true } },
 		key: { table: { disable: true } },
@@ -98,7 +100,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

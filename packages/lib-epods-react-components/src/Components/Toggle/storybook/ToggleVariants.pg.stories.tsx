@@ -89,7 +89,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -121,13 +121,27 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = (args: IPropTypes) => {
-	const [isChecked, setChecked] = React.useState(false);
+export const TwoToggleButtons = (args: IPropTypes) => {
+	const [isFirstChecked, setFirstChecked] = React.useState(true);
+	const [isSecondChecked, setSecondChecked] = React.useState(false);
 	return (
 		<div className="p-m">
-			<Toggle {...args} checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
-				Toggle label
-			</Toggle>
+			<>
+				<p>
+					<Toggle {...args} checked={isFirstChecked} onChange={(e: any) => setFirstChecked(e.target.checked)}>
+						Toggle label
+					</Toggle>
+				</p>
+				<p>
+					<Toggle
+						{...args}
+						checked={isSecondChecked}
+						onChange={(e: any) => setSecondChecked(e.target.checked)}
+					>
+						Toggle label
+					</Toggle>
+				</p>
+			</>
 		</div>
 	);
 };

@@ -1,3 +1,4 @@
+/* eslint-disable no-script-url */
 import React from 'react';
 
 import { DocBreadcrumbs as Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
@@ -16,14 +17,17 @@ export default {
 	title: 'Navigation/Breadcrumbs',
 	component: Breadcrumbs,
 	argTypes: {
-		collapse: { table: { category: 'Theming and layout' } },
-		showTrailingSeparator: { table: { category: 'Theming and layout' } },
-		uncollapsedItems: { table: { category: 'Theming and layout' } },
+		collapse: { table: { category: 'Options' } },
+		uncollapsedItems: { table: { category: 'Options' } },
 		items: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
-		...getStorybookBaseTableConfig,
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
+		displayHomeIcon: {
+			control: { type: 'boolean' },
+			table: { category: 'Non-properties' },
+		},
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		actions: {
@@ -63,7 +67,6 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 				<Tooltip content="Homepage" placement="bottomLeft">
 					<Link iconBefore="home" aria-label="Homepage" className="icon-small text-brand-light" />
 				</Tooltip>
-
 				<Link href="javascript:void(0)">Link 1</Link>
 				<Link href="javascript:void(0)">Link 2</Link>
 				<span>current</span>
@@ -88,7 +91,7 @@ const values: IItems[] = [
 	{ home: true, href: 'javascript:void(0)' },
 	{ label: 'Link 1', href: 'javascript:void(0)' },
 	{ label: 'Link 2', href: 'javascript:void(0)' },
-	{ icon: 'search', label: 'Link 3', href: 'javascript:void(0)' },
+	{ label: 'Link 3', href: 'javascript:void(0)' },
 	{ label: 'Link 4', href: 'javascript:void(0)' },
 	{ label: 'Link 5', href: 'javascript:void(0)' },
 	{ label: 'Link 6', href: 'javascript:void(0)' },
@@ -97,7 +100,7 @@ const values: IItems[] = [
 export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
 	return (
 		<>
-			<Breadcrumbs items={values} collapse={collapse} />
+			<Breadcrumbs items={values} collapse={collapse} {...args} />
 		</>
 	);
 };
@@ -109,9 +112,7 @@ export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = tru
 				<Link href="javascript:void(0)" iconBefore="home" />
 				<Link href="javascript:void(0)">Link 1</Link>
 				<Link href="javascript:void(0)">Link 2</Link>
-				<Link href="javascript:void(0)" iconBefore="search">
-					Link 3
-				</Link>
+				<Link href="javascript:void(0)">Link 3</Link>
 				<Link href="javascript:void(0)">Link 4</Link>
 				<Link href="javascript:void(0)">Link 5</Link>
 				<Link href="javascript:void(0)">Link 6</Link>
@@ -124,6 +125,27 @@ export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => 
 	return (
 		<>
 			<Breadcrumbs items={values} />
+		</>
+	);
+};
+
+const valuesWithoutHomeIcon: IItems[] = [
+	{ label: 'Link 1', href: 'javascript:void(0)' },
+	{ label: 'Link 2', href: 'javascript:void(0)' },
+	{ label: 'Link 3', href: 'javascript:void(0)' },
+	{ label: 'Link 4', href: 'javascript:void(0)' },
+	{ label: 'Link 5', href: 'javascript:void(0)' },
+	{ label: 'Link 6', href: 'javascript:void(0)' },
+];
+
+export const HomeToggle = ({ children = 'Breadcrumbs', displayHomeIcon, ...args }: IPropTypes) => {
+	const items = displayHomeIcon
+		? [{ home: true, href: 'javascript:void(0)' }, ...valuesWithoutHomeIcon]
+		: valuesWithoutHomeIcon;
+
+	return (
+		<>
+			<Breadcrumbs items={items} />
 		</>
 	);
 };

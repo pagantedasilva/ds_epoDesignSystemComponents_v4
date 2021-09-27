@@ -33,6 +33,12 @@ export default {
 		defaultDisabledIds: { table: { disable: true } },
 		clickAction: { table: { disable: true } },
 		// -----------------------------------
+		// -----------------------------------
+		showChevrons: { table: { category: 'Non-properties' }, type: 'boolean', defaultValue: true },
+		showIcons: { table: { category: 'Non-properties' }, type: 'boolean', defaultValue: true },
+		showCheckboxes: { table: { category: 'Non-properties' }, type: 'boolean', defaultValue: true },
+		showExtraInfo: { table: { category: 'Non-properties' }, type: 'boolean', defaultValue: true },
+		// -----------------------------------
 		id: { table: { disable: true } },
 		inputRef: { table: { disable: true } },
 		key: { table: { disable: true } },
@@ -100,7 +106,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -123,7 +129,7 @@ thead.docblock-argstable-head tr th {
 					{/* <Subtitle /> */}
 					{/* <Description />  */}
 					<Primary />
-					{/* <ArgsTable story={PRIMARY_STORY} /> */}
+					<ArgsTable story={PRIMARY_STORY} />
 					{/* <Stories /> */}
 				</div>
 			),
@@ -131,46 +137,46 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = () => {
+export const PlaygroundLite = (args: any) => {
 	const folder = {
 		name: '',
 		children: [
 			{
-				name: 'Fruits',
+				icon: 'folder', name: 'Fruits',
 				extra: 'extra',
 				children: [
-					{ name: 'Avocados', id: 'Avocados' },
-					{ name: 'Bananas' },
-					{ name: 'Berries' },
-					{ name: 'Oranges' },
-					{ name: 'Pears' },
+					{ icon: 'bookmark', name: 'Avocados', id: 'Avocados' },
+					{ icon: 'bookmark', name: 'Bananas' },
+					{ icon: 'bookmark', name: 'Berries' },
+					{ icon: 'bookmark', name: 'Oranges' },
+					{ icon: 'bookmark', name: 'Pears' },
 				],
 			},
 			{
-				name: 'Drinks',
+				icon: 'folder', name: 'Drinks',
 				children: [
-					{ name: 'Apple Juice' },
-					{ name: 'Chocolate' },
-					{ name: 'Coffee' },
+					{ icon: 'bookmark', name: 'Apple Juice' },
+					{ icon: 'bookmark', name: 'Chocolate' },
+					{ icon: 'bookmark', name: 'Coffee' },
 					{
-						name: 'Tea',
+						icon: 'folder', name: 'Tea',
 						children: [
-							{ name: 'Black Tea' },
-							{ name: 'Green Tea' },
-							{ name: 'Red Tea' },
-							{ name: 'Matcha' },
+							{ icon: 'bookmark', name: 'Black Tea' },
+							{ icon: 'bookmark', name: 'Green Tea' },
+							{ icon: 'bookmark', name: 'Red Tea' },
+							{ icon: 'bookmark', name: 'Matcha' },
 						],
 					},
 				],
 			},
 			{
-				name: 'Vegetables',
+				icon: 'folder', name: 'Vegetables',
 				children: [
-					{ name: 'Beets' },
-					{ name: 'Carrots' },
-					{ name: 'Celery' },
-					{ name: 'Lettuce' },
-					{ name: 'Onions' },
+					{ icon: 'bookmark', name: 'Beets' },
+					{ icon: 'bookmark', name: 'Carrots' },
+					{ icon: 'bookmark', name: 'Celery' },
+					{ icon: 'bookmark', name: 'Lettuce' },
+					{ icon: 'bookmark', name: 'Onions' },
 				],
 			},
 		],
@@ -230,22 +236,22 @@ export const PlaygroundLite = () => {
 								onFocus={() => setText(element.name)}
 							>
 								<LabelContainer>
-									<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
-									<LabelCheckBox
+									{args.showChevrons && <LabelArrow isOpen={isExpanded} isBranch={isBranch} />}
+									{args.showCheckboxes && <LabelCheckBox
 										onClick={e => {
 											handleSelect(e);
 											e.stopPropagation();
 										}}
 										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
-									/>
-									<LabelIcon icon="home" />
+									/>}
+									{args.showIcons && <LabelIcon icon={element.icon} />}
 									<Label>{element.name}</Label>
-									<LabelActions>
+									{args.showExtraInfo && <LabelActions>
 										100{' '}
 										<Badge className="ml-s" theme="green">
 											1
 										</Badge>
-									</LabelActions>
+									</LabelActions>}
 								</LabelContainer>
 							</TreeItem>
 						);

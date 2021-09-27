@@ -21,7 +21,7 @@ export const overrides = (props: any) => {
 		children,
 		content,
 		overrides = {},
-		BgColor,
+		//BgColor,
 		isOpen,
 		onClickOutside,
 		...rest

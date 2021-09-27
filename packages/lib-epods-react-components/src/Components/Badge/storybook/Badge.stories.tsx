@@ -49,7 +49,17 @@ export const Themes = ({ children = 'Badge', ...args }: IPropTypes) => {
 			<Badge className="mr-l" theme="grey">
 				400
 			</Badge>
-			<Badge>5000</Badge>
+		</>
+	);
+};
+
+export const Placement = ({ children = 50, ...args }: IPropTypes) => {
+	const [css] = useStyletron();
+	return (
+		<>
+			<Button iconBefore="search">
+				<Badge theme="green" className={`position-absolute ${css({ right: '-25%', top: '-25%' })}`}>1</Badge>
+			</Button>
 		</>
 	);
 };

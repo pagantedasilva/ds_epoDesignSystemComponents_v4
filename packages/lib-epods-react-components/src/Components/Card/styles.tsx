@@ -12,11 +12,11 @@ import { IDummyProps } from './types';
 export const cardRootStyle = (props: IDummyProps) => {
 	return {
 		...paddingSize('0rem', '0rem', '0rem', '0rem'),
-		height: props.expanded ? '100%' : 'auto',
 		...borderRadius('0.4rem'),
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
 		...borderColor('#CFD8DC'),
+		height: props.expanded ? '100%' : 'auto',
 		boxShadow: '0rem 0.20.4rem 0.4rem rgba(94, 124, 143, 0.15)',
 	} as StyleObject;
 };

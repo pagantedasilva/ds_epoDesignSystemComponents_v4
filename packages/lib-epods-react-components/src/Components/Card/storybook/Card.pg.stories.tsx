@@ -1,26 +1,22 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { DocCard as _Card, IPropTypes } from './CardDoc';
 
 import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
-import { Link } from '../../Link';
-import { Badge } from '../../Badge';
 import { CardFooter } from '../view';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { Checkbox } from '../../Checkbox';
-import { MIcon } from '../../Icon';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Information/Card',
 	component: _Card,
 	argTypes: {
 		icon: { table: { category: 'Theme and layout' }, defaultValue: 'home' },
 		header: { table: { category: 'Content' }, defaultValue: 'Card title' },
+		hideHeader: { table: { category: 'Theme and layout' } },
 		headerEllipsis: { table: { category: 'Theme and layout' } },
-		headerBackground: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
-		expanded: { table: { category: 'Theme and layout' } },
-		hideSeparator: { table: { category: 'Content' } },
+		headerBackground: { table: { disable: true } },
+		expanded: { table: { disable: true } },
+		hideSeparator: { table: { disable: true } },
 		// -----------------------------------
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
@@ -135,10 +131,10 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="25rem" className="ml-s" src="https://picsum.photos/130" />
+					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
 				</div>
 				<CardFooter>
-					<Button theme="secondary">Button</Button>
+					<Button theme="tertiary">Button</Button>
 				</CardFooter>
 			</_Card>
 		</div>

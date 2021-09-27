@@ -7,7 +7,7 @@ export const SIZE = {
 	large: 'large',
 };
 
-// // Dummy and Smart shared props
+// Dummy and Smart shared props
 export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
@@ -37,7 +37,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the component
 	 */
-	shape?: 'default' | 'pill' | 'round' | 'square' | 'last' | 'first';
+	shape?: 'default' | 'pill' | 'round' | 'square';
 	/**
 	 * Defines the mode of the component (used internally in buttongroups)
 	 */
@@ -53,6 +53,8 @@ export interface ISharedOwnProps {
 	 * Rendered HTML element
 	 */
 	$as?: 'a' | 'button';
+	parentTheme?: any;
+	groupPosition?: any;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

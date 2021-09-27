@@ -5,7 +5,6 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
 import { mergeOverrides } from 'baseui';
-import { firstButtonStyles, buttonBaseStyles, lastButtonStyles } from './styles';
 import { useStyletron } from '../../Themes';
 import { ISmartProps as ButtonProps } from '../Button/types';
 
@@ -42,7 +41,6 @@ export const View = (props: IDummyProps) => {
 								<ButtonGroupItemShapeContext.Provider value="first">
 									{React.cloneElement(item, {
 										...children.props,
-										className: css(firstButtonStyles),
 									})}
 								</ButtonGroupItemShapeContext.Provider>
 							);
@@ -52,7 +50,6 @@ export const View = (props: IDummyProps) => {
 								<ButtonGroupItemShapeContext.Provider value="last">
 									{React.cloneElement(item, {
 										...children.props,
-										className: css(lastButtonStyles),
 									})}
 								</ButtonGroupItemShapeContext.Provider>
 							);
@@ -63,7 +60,6 @@ export const View = (props: IDummyProps) => {
 						<ButtonGroupItemShapeContext.Provider value="middle">
 							{React.cloneElement(item, {
 								...children.props,
-								className: css(buttonBaseStyles),
 							})}
 						</ButtonGroupItemShapeContext.Provider>
 					);

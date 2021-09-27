@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import { StatefulTooltip } from '../index';
 import { StatefulTooltipProps } from 'baseui/tooltip';
-import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT, TRIGGER_TYPE } from '../types';
+import { ACCESSIBILITY_TYPE, TETHER_PLACEMENT } from '../types';
 
 interface ITooltip extends StatefulTooltipProps {
 	/**
@@ -21,10 +21,6 @@ interface ITooltip extends StatefulTooltipProps {
 	 */
 	returnFocus?: boolean;
 	/**
-	 * If true, popover element will not avoid element boundaries.
-	 */
-	ignoreBoundary?: boolean;
-	/**
 	 * Number of milliseconds to wait before showing the popover after mouse enters the trigger element.
 	 */
 	onMouseEnterDelay?: number;
@@ -36,15 +32,7 @@ interface ITooltip extends StatefulTooltipProps {
 	 * Controls how to position the popover relative to the target.
 	 * overwrite by props.position
 	 */
-	// placement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-	/**
-	 * If true, an arrow will be shown pointing from the popover to the trigger element.
-	 */
-	showArrow?: boolean;
-	/**
-	 * Controls how to position the popover relative to the target.
-	 */
-	triggerType?: TRIGGER_TYPE[keyof TRIGGER_TYPE];
+	placement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	/**
 	 * Defines where to mount the popover. It accepts an HTMLElement.
 	 */
@@ -80,22 +68,11 @@ interface ITooltip extends StatefulTooltipProps {
 	/**
 	 *
 	 */
-	initialState?: State;
-	/**
-	 *
-	 */
 	onClose?: () => any;
 	/**
 	 *
 	 */
 	onOpen?: () => any;
-	/**
-	 *
-	 */
-	/**
-	 *
-	 */
-	anchor?: any;
 
 	// TODO: Review, this is what the Documentation says, avove, what the real props are (stateful vs stateless ??)
 	// stateReducer?: StateReducer;

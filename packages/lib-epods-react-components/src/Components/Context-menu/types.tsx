@@ -1,11 +1,9 @@
-import { StandardEngine } from 'styletron-react';
-
-// // Dummy and Smart shared props
+// Dummy and Smart shared props
 export interface ISharedOwnProps {}
 
 type ISharedProps = ISharedOwnProps; //& ISharedExternalProps;
 
-// // Smart Component types
+// Smart Component types
 export type ISmartProps = ISmartOwnProps & ISharedProps;
 
 export interface ISmartState {}
@@ -21,7 +19,7 @@ export interface ISmartOwnStateToDummyProps {
 	// Smart state to be passed to dummy through its props
 }
 
-// // Dummy Component types
+// Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps;
 
 export interface IDummyOwnProps {

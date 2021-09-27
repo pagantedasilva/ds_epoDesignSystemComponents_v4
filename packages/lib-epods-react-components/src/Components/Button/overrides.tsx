@@ -8,18 +8,22 @@ export const overrides = (
 	dataAria: any,
 	childrenText: any,
 	ariaChecked: any,
+	parentTheme: any,
+	groupPosition: any
 ) => {
 	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;
-	console.log('buttonoverrides', props);
+	//console.log('buttonoverrides', props);
+	const groupMargin = (groupPosition == "middle" || groupPosition == "last") && (parentTheme == "tertiary" || parentTheme == "toggle") ? { marginLeft: '-0.1rem' } : {}
 	return {
 		BaseButton: {
 			style: ({ isSelected, $theme }: any) => {
 				return {
 					...buttonBaseStyle(props),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds(newProps, isSelected, props.navigationStyle),
-					...shapes(props),
+					...buttonKinds(newProps, isSelected, props.navigationStyle, parentTheme),
+					...shapes(props, groupPosition),
 					position: 'relative',
+					...groupMargin
 				};
 			},
 			props: {

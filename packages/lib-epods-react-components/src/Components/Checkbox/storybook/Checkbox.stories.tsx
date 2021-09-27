@@ -50,8 +50,8 @@ export default {
 	},
 };
 
-export const Info = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
+export const Info = ({ onChange, children, description, ...rest }: IPropTypes) => {
+	const [value, setValue] = useState(false);
 	return (
 		<>
 			<Checkbox
@@ -60,20 +60,20 @@ export const Info = (args: IPropTypes) => {
 				className="test-class"
 				id="test-id"
 				name="test-name"
-				description={args.description || 'Medium description. Medium description. Medium description'}
+				description={description || 'Medium description. Medium description. Medium description'}
 				checked={value}
 				onChange={(e: any) => {
 					setValue(e.target.checked);
-					args.onChange && args.onChange(e);
+					onChange && onChange(e);
 				}}
+				{...rest}
 			>
-				{args.children || 'Checkbox label'}
+				{children || 'Checkbox label'}
 			</Checkbox>
 		</>
 	);
 };
 export const VerticalLayout = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<div style={{ display: 'flex', width: '100%' }}>
 			<div style={{ width: '32%' }}>

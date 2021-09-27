@@ -9,12 +9,16 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { useStyletron } from '../../../Themes';
 import { GridDecorator } from '../../../Utilities/hoc/GridDecorator';
 import { FormControl } from '../../Form-control';
+import { Link } from '../../Link';
 
 export default {
 	title: 'Basics/Button',
 	component: Button,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' } },
+		theme: {
+			table: { category: 'Theming and layout' },
+			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
+		},
 		size: { table: { category: 'Theming and layout' } },
 		shape: { table: { category: 'Theming and layout' } },
 		isSelected: { table: { category: 'Theming and layout' } },
@@ -63,9 +67,6 @@ export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button {...args} theme="toggle" isSelected>
 				Full screen
 			</Button>
-			<Button {...args} theme="minimal">
-				Read more
-			</Button>
 			<Button {...args} theme="secondary">
 				Cancel
 			</Button>
@@ -73,7 +74,7 @@ export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 		</>
 	);
 };
-Hierarchy.decorators = [GridDecorator(3)];
+Hierarchy.decorators = [GridDecorator(4)];
 
 export const Themes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (

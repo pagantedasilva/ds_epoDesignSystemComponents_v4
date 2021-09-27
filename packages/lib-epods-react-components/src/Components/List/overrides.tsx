@@ -32,22 +32,26 @@ export const RenderBasicItemsList = (item: TItem) => {
 
 export const RenderCheckboxItemsList = (item: TItem) => {
 	return (
-		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-			<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked}>
-				{item.label}
-			</Checkbox>
+		<div style={{ display: 'flex', alignItems: 'center' }}>
+			<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked} />
+			{item.label}
 		</div>
 	);
 };
 
-const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
+export const RenderChildComponents = ({ close, onItemSelect, items: itemsParameter }: { close?: any, onItemSelect: any, items: any }) => (
 	<StatefulMenu
 		size="compact"
 		items={itemsParameter}
+		onItemSelect={(item: any) => {
+			close && close();
+			onItemSelect && onItemSelect(item)
+		}}
 		overrides={{
 			List: {
 				style: {
 					width: '300px',
+					boxShadow: '0 0 0 transparent'
 				},
 			},
 			Option: {
@@ -56,7 +60,7 @@ const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
 						return <RenderBasicItemsList {...item} />;
 					},
 					getChildMenu: (item: any) => {
-						return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+						return item.subList ? <RenderChildComponents close={close} onItemSelect={onItemSelect} items={item.subList} /> : null;
 					},
 					overrides: {
 						ListItem: {
@@ -76,6 +80,10 @@ export const overrides = (props: IDummyProps) => {
 		List: {
 			style: {
 				...styleListContainer,
+				boxShadow: '0 0 0 transparent'
+			},
+			props: {
+				'data-epo': 'epo-list',
 			},
 		},
 		Option: {
@@ -88,7 +96,7 @@ export const overrides = (props: IDummyProps) => {
 					);
 				},
 				getChildMenu: (item: any) => {
-					return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+					return item.subList ? <RenderChildComponents onItemSelect={props.onItemSelect} items={item.subList} /> : null;
 				},
 				'data-epo': 'epo-list',
 				overrides: {

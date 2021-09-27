@@ -4,13 +4,14 @@ import { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
 export default {
 	title: 'Drupal/Overlays/Feedback',
 	component: Feedback,
 	argTypes: {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
-		tooltip: { table: { category: 'Theming and layout' } },
+		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },
 		noEllipsis: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
@@ -93,7 +94,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -125,17 +126,9 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({
-	text = 'Feedback message message message message message message',
-	...args
-}: IPropTypes) => {
+export const PlaygroundLite = ({ text = 'This is an example of a feedback message', ...args }: IPropTypes) => {
 	return (
-		<div
-			className="p-m my-0"
-			style={{
-				width: '50rem',
-			}}
-		>
+		<div className="p-m my-0">
 			<Feedback {...args} text={text} />
 		</div>
 	);

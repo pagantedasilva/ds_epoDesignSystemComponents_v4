@@ -85,7 +85,7 @@ export default {
 
 export const Info = (args: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	return (
 		<FormControl
 			caption="Optional help text"
@@ -101,6 +101,7 @@ export const Info = (args: IPropTypes) => {
 				value={value}
 				onChange={params => setValue(params.value)}
 				options={options}
+				{...args}
 			></Dropdown>
 		</FormControl>
 	);

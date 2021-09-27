@@ -44,6 +44,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				</div>
 			)}
 			<span style={notificationTextStyle}>{textToShow}</span>
+			{props.layout && <div>{props.layout}</div>}
 			{props.children}
 			{props.externalLink || props.link ? (
 				<div style={notificationActionStyle}>

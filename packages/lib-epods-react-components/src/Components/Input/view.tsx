@@ -8,7 +8,7 @@ import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { overrides, warning, ...rest } = props;
+	const { overrides, ...rest } = props;
 
 	return (
 		<Input
@@ -23,7 +23,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					: customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
 			}
 			endEnhancer={
-				props.iconAfter && (
+				props.iconAfter ? (
 					<MIcon
 						icon={props.iconAfter}
 						size="1.8rem"
@@ -31,10 +31,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						aria-hidden="true"
 						focusable="false"
 					/>
-				)
+				) : props.endEnhancer
 			}
 			startEnhancer={
-				props.iconBefore && (
+				props.iconBefore ? (
 					<MIcon
 						icon={props.iconBefore}
 						size="1.8rem"
@@ -42,7 +42,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						aria-hidden="true"
 						focusable="false"
 					/>
-				)
+				) : props.startEnhancer
 			}
 		/>
 	);

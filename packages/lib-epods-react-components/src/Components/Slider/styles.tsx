@@ -32,13 +32,19 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 	const percent1 = ((props.value[1] - minP) / (maxP - minP)) * 100;
 
 	const thumbsNumber = props.value.length;
+
+	console.log('slider is disabled: ', props.disabled);
 	return {
 		style: ({ $theme }: any) => {
 			return {
 				background:
 					thumbsNumber > 1
-						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
-						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`,
+						? !props.disabled
+							? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
+							: `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveDisabledBackground} ${percent0}%, ${$theme.slider.trackActiveDisabledBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
+						: !props.disabled
+						? `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`
+						: `linear-gradient(to right, ${$theme.slider.trackActiveDisabledBackground} 0%, ${$theme.slider.trackActiveDisabledBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`,
 				height: $theme.slider.trackHeight,
 			};
 		},
@@ -79,12 +85,16 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 
 export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 	return {
-		style: () => {
+		style: ({ $theme }: any) => {
 			if (kind === 'circle') {
 				return {
 					display: 'none' as any,
 				};
 			}
+			return {
+				innerWidth: $theme.slider.thumbTickWidth,
+				innerHeight: $theme.slider.thumbTickHeight,
+			};
 		},
 	};
 };
@@ -105,6 +115,8 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				fontSize: $theme.slider.fontSize,
 				lineHeight: $theme.slider.lineHeight,
 				top: $theme.slider.thumbValueTop,
+				innerWidth: $theme.slider.thumbTickWidth,
+				innerHeight: '10px',
 			};
 		},
 	};

@@ -136,7 +136,7 @@ export const PlaygroundLite = ({
 	description = 'Medium description. Medium description. Medium description',
 	...args
 }: IPropTypes) => {
-	const [value, setValue] = useState(true);
+	const [value, setValue] = useState(false);
 	return (
 		<div
 			className="p-m my-0"

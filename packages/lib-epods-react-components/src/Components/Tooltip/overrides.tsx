@@ -1,4 +1,4 @@
-import { tooltipBaseStyle, tooltipArrow } from './styles';
+import { tooltipBaseStyle, tooltipArrow, tooltipBody } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { TooltipProps } from './';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
@@ -22,8 +22,8 @@ export const overrides = (props: TooltipProps) => {
 			},
 		},
 		Body: {
-			style: () => {
-				return { ...props.BodyStyle } as any;
+			style: ({ $theme }: any) => {
+				return { ...tooltipBody($theme) };
 			},
 		},
 		Arrow: {

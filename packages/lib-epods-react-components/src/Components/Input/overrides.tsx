@@ -31,6 +31,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		iconBefore,
 		type,
 		clearable,
+		endEnhancer,
+		startEnhancer,
 		...rest
 	} = noDataAriaProps;
 	delete rest['root-props'];
@@ -38,7 +40,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 
 	return {
 		Root: {
-			style: ({ $theme, $isFocused, $error, $positive, $warning }: any) => {
+			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					...InputBaseFontStyle($theme),
 					...InputBaseStyle($theme, props, $isFocused),

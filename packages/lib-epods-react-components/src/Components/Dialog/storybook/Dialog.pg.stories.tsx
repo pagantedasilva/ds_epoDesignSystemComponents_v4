@@ -3,21 +3,23 @@ import { DocDialog as Dialog, IPropTypes } from './DialogDoc';
 import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Link } from '../../Link';
-import { Badge } from '../../Badge';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/Dialog',
 	component: Dialog,
 	argTypes: {
-		header: { table: { category: 'Content' }, defaultValue: 'Lorem ipsum dolor sit amet' },
+		header: {
+			table: { category: 'Content' },
+			defaultValue: 'Lorem ipsum dolor sit amet',
+			control: { type: 'text' },
+		},
 		icon: { table: { category: 'Content' }, defaultValue: 'chat' },
 		headerEllipsis: { table: { category: 'Content' } },
+		hideHeader: { table: { category: 'Content' } },
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },
 		closeable: { table: { category: 'Content' } },
-		size: { table: { category: 'Content' } },
 		isOpen: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		animate: { table: { disable: true } },
@@ -92,7 +94,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -128,7 +130,7 @@ export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = '
 	const [isOpen, setIsOpen] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
-		<div className="p-m">
+		<div className="p-m" style={{ height: '25rem' }}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<p>
@@ -142,17 +144,13 @@ export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = '
 					</p>
 				</div>
 				<DialogFooter>
-					<div>
-						<Link as="button" onClick={() => showDetail(!detail)}>
-							{detail ? 'Hide' : 'Show'} detail
-						</Link>
-					</div>
-					<div>
-						<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
-							Cancel
-						</Button>
-						<Button onClick={() => setIsOpen(false)}>Accept</Button>
-					</div>
+					<Button onClick={() => showDetail(!detail)} theme="tertiary" className="mr-auto">
+						{detail ? 'Hide' : 'More'} info...
+					</Button>
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
+						Cancel
+					</Button>
+					<Button onClick={() => setIsOpen(false)}>Accept</Button>
 				</DialogFooter>
 			</Dialog>
 		</div>

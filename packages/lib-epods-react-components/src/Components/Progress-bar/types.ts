@@ -3,7 +3,6 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface SIZE {
 	small: 'small';
-	medium: 'medium';
 	large: 'large';
 }
 

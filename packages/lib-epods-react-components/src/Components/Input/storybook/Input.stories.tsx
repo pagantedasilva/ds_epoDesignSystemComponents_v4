@@ -294,7 +294,7 @@ export const Password = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const Color = (args: IPropTypes) => {
+export const Colour = (args: IPropTypes) => {
 	return (
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">

@@ -29,7 +29,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Shows the title in a tooltip
 	 */
-	tooltip?: boolean;
+	displayTitleOnTooltip?: boolean;
 	/**
 	 * Triggered with onClose event.
 	 */

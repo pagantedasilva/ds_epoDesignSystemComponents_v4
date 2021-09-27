@@ -77,7 +77,7 @@ const InputDisabledStyles = ($theme: any) => {
 		...borderColor($theme.colors.inputBorder),
 		...borderWidth($theme.input.inputBorderWidth),
 		backgroundColor: $theme.colors.white,
-		color: $theme.colors.grey500,
+		color: $theme.colors.grey600,
 		':hover': {
 			backgroundColor: $theme.colors.white,
 		},
@@ -119,11 +119,6 @@ export const ForceRemoveBorders = {
 };
 
 export const InputDisabledStyle = ($theme: any, props: IDummyProps) => {
-	if (props.disabled && !props.readOnly) {
-		return {
-			opacity: 0.5,
-		};
-	}
 	if (props.disabled) {
 		return {
 			cursor: 'hand',

@@ -147,6 +147,7 @@ export interface ISharedOwnProps {
 	hideColumns?: 'header' | 'footer';
 	children?: any;
 	justifyCenterHeader?: boolean;
+	size?: string;
 }
 
 export interface ISharedExternalProps {

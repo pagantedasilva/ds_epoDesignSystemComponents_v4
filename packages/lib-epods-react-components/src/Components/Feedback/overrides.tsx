@@ -1,6 +1,6 @@
 import { Delete } from 'baseui/icon';
 import React from 'react';
-import { feedbackCloseStyle, snackbarBaseStyle, snackbarCloseStyle } from './styles';
+import { snackbarBaseStyle, snackbarCloseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
@@ -56,7 +56,7 @@ export const overrides = (props: any) => {
 										},
 									}}
 								>
-									<Delete aria-hidden="true" />
+									<Delete aria-hidden="true" size="1.8rem" />
 								</Button>
 							</span>
 						</Tooltip>
