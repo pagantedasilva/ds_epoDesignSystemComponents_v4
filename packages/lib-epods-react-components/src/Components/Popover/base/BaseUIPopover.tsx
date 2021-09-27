@@ -1,10 +1,6 @@
 import React from 'react';
 import { Popover } from 'baseui/popover';
 import { IDummyProps } from '../typesStateless';
-import * as meta from "../../../meta-data.json";
-import { borderRadius, paddingSize } from "../../../Utilities/utils/Theming";
-// import { overrides as customOverrides } from './overrides';
-// import { mergeOverrides } from 'baseui';
 
 type TPopoverInstance = {
   popperRef: any;
@@ -17,8 +13,6 @@ type TPopoverInstance = {
  */
 function useCombinedRefs(...refs: any) {
   const targetRef = React.useRef(null);
-
-  console.log('refs', refs);
 
   React.useEffect(() => {
     refs.forEach((ref:any) => {

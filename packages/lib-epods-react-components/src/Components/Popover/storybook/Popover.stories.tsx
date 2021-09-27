@@ -11,8 +11,6 @@ import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { StatefulPopover as StatefulPopoverBase,
 					StatelessPopover as StatelessPopoverBase } from '../base';
-import * as meta from "../../../meta-data.json";
-import { borderRadius, paddingSize } from "../../../Utilities/utils/Theming";
 
 export default {
 	title: 'Overlays/Popover',
