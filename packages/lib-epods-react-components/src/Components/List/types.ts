@@ -7,7 +7,8 @@ export type TItem = {
 	disabled?: boolean;
 	icon?: string;
 	checked?: boolean;
-}
+	custom?: any; //forced to custom
+};
 
 /**
  *
@@ -67,7 +68,7 @@ export interface IDummyOwnProps {
  *
  */
 export interface IHandlers {
-	onItemSelect: (item: TItem) => void
+	onItemSelect?: (item: TItem) => void;
 }
 
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;

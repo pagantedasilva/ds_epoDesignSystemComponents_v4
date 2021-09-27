@@ -1,33 +1,28 @@
-import React from 'react';
+import React, { FC } from 'react';
 
-import { DocButtonGroup as _ButtonGroup, IPropTypes } from '../../Button-group/storybook/ButtonGroupDoc';
+import { TemplateExamples, IPropTypes, StaticButton, ChangingButton, ChangingButtonFromOption, ChangingButtonToggle } from './SplitButtonDoc';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
 
+
+
+
+
+
 export default {
-	title: 'Drupal/Basics/Button-group',
-	component: _ButtonGroup,
+	title: 'Drupal/Basics/Slit-button',
+	component: TemplateExamples,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' } },
-		disabled: { table: { category: 'Theming and layout' } },
-		overrides: { table: { disable: true } },
-		...getStorybookBaseTableConfig,
-		shape: { table: { disable: true } },
-		size: { table: { disable: true } },
-		children: { table: { disable: true } },
-		mode: { table: { disable: true } },
-		selected: { table: { disable: true } },
-		onClick: { table: { disable: true } },
-		ariaLabel: { table: { disable: true } },
-		id: { table: { disable: true } },
-		ref: { table: { disable: true } },
-		className: { table: { disable: true } },
-		'root-ref': { table: { disable: true } },
-		'root-role': { table: { disable: true } },
-		'root-tabindex': { table: { disable: true } },
-		'root-props': { table: { disable: true } },
+		theme: {
+			table: { category: 'Non-properties' },
+			options: ['primary', 'secondary', 'tertiary', 'toggle'],
+		},
+		template: {
+			table: { category: 'Non-properties' },
+			options: ['StaticButton', 'ChangingButton', 'ChangingButtonFromOption', 'ChangingButtonToggle'],
+		},
 	},
 	parameters: {
 		docs: {
@@ -115,31 +110,13 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = (args: IPropTypes) => {
-	const [selected, setSelected] = React.useState<any>([4]);
-
-	const onClickHandle = (_event, index) => {
-		if (index) {
-			if (args.mode === 'checkbox') {
-				if (!selected.includes(index)) {
-					setSelected([...selected, index]);
-				} else {
-					setSelected(selected.filter(value => value !== index));
-				}
-			} else {
-				setSelected(index);
-			}
-		}
-	};
-
+export const PlaygroundLite = ({ template = 'StaticButton' as any, theme = 'primary' as any }) => {
 	return (
-		<div className="p-m">
-			<_ButtonGroup id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected} {...args}>
-				<Button iconBefore="apps"></Button>
-				<Button shape="first">Option 01</Button>
-				<Button iconBefore="mode_edit">Option 02</Button>
-				<Button iconAfter="navigate_next">Option 03</Button>
-			</_ButtonGroup>
+		<div className="p-m pb-xl mb-xl">
+			{template == 'StaticButton' && <StaticButton theme={theme} />}
+			{template == 'ChangingButton' && <ChangingButton theme={theme} />}
+			{template == 'ChangingButtonFromOption' && <ChangingButtonFromOption theme={theme} />}
+			{template == 'ChangingButtonToggle' && <ChangingButtonToggle theme={theme} />}
 		</div>
 	);
 };

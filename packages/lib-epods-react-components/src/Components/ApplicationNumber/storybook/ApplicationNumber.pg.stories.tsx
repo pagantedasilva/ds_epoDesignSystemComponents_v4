@@ -13,7 +13,7 @@ export default {
 		phase: { table: { category: 'Layout' } },
 		number: { table: { category: 'Layout' } },
 		dossierNumber: { table: { category: 'Layout' } },
-		contextMenu: { table: { category: 'Layout' } },
+		contextMenu: { table: { disable: true } },
 	},
 	parameters: {
 		docs: {
@@ -69,7 +69,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -97,10 +97,8 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IDummyProps) => (
+export const PlaygroundLite = ({ phase = "search", number = "PCT 1234 567 89", ...args }: IDummyProps) => (
 	<div className="p-m">
-		<ApplicationNumber {...args}
-											 phase="search"
-											 number="PCT 1234 567 89" />
+		<ApplicationNumber {...args} number={number} phase={phase} />
 	</div>
 );

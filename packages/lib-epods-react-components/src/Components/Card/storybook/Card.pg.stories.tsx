@@ -14,6 +14,9 @@ export default {
 		header: { table: { category: 'Content' }, defaultValue: 'Card title' },
 		hideHeader: { table: { category: 'Theme and layout' } },
 		headerEllipsis: { table: { category: 'Theme and layout' } },
+		headerBackground: { table: { disable: true } },
+		expanded: { table: { disable: true } },
+		hideSeparator: { table: { disable: true } },
 		// -----------------------------------
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },

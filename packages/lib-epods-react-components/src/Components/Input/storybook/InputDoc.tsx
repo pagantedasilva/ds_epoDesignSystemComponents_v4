@@ -38,7 +38,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Sets the type attribute
 	 */
-	type?: 'text' | 'number' | 'password' | 'colour';
+	type?: 'text' | 'number' | 'password' | 'color';
 	/**
 	 * If true, clears the input when the Escape button is pressed with the input focused
 	 */

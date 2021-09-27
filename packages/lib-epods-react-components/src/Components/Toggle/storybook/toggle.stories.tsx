@@ -67,7 +67,7 @@ export const Disabled = (args: IPropTypes) => {
 	return (
 		<>
 			<p>
-				<Toggle disabled>Toggle label</Toggle>
+				<Toggle disabled>Toggle large label</Toggle>
 			</p>
 			<p>
 				<Toggle checked disabled>

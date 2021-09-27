@@ -32,10 +32,5 @@ exports[`Badge component story tests Snapshot render Themes successfully 1`] = `
   >
     400
   </span>
-  <span
-    class=""
-  >
-    5000
-  </span>
 </div>
 `;

@@ -25,7 +25,7 @@ export const overrides = (props: any) => {
 				id: props.id,
 			},
 		},
-		ToastCloseIcon: {
+		CloseIcon: {
 			style: snackbarCloseStyle,
 			component: React.forwardRef(({ onClick }: any, ref: any) => {
 				const onKeyPress = (e: any) => {
@@ -56,7 +56,7 @@ export const overrides = (props: any) => {
 										},
 									}}
 								>
-									<Delete aria-hidden="true" />
+									<Delete aria-hidden="true" size="1.8rem" />
 								</Button>
 							</span>
 						</Tooltip>

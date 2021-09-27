@@ -18,7 +18,7 @@ export default {
 		disabled: { table: { category: 'Theme and layout' } },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
-		size: { table: { category: 'Theme and layout' } },
+		size: { table: { category: 'Theme and layout', disable: true } },
 		range: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		clearable: { table: { category: 'Theme and layout' } },
 		excludeDates: { table: { disable: true } },
@@ -115,7 +115,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {

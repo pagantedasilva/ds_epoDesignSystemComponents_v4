@@ -88,7 +88,7 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 					<Button onClick={() => setIsOpen(false)} theme="tertiary" className="mr-s">
 						Button
 					</Button>
-					<Link as="button" onClick={() => showDetail(!detail)} className="mr-s">
+					<Link as="button" onClick={() => showDetail(!detail)} className="mr-auto">
 						{detail ? 'Hide' : 'More'} info...
 					</Link>
 					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">

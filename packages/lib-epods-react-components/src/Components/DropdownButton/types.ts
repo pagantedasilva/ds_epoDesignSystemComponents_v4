@@ -7,7 +7,8 @@ export type TItem = {
 	disabled?: boolean;
 	icon?: string;
 	checked?: boolean;
-}
+	custom?: any; // forced to any
+};
 
 /**
  *

@@ -98,8 +98,9 @@ export const Variants = (args: IPropTypes) => {
 						}
 					>
 						<div>Panel header</div>
-						<div className="d-flex align-items-center">
+						<div className="d-flex align-items-center" onClick={(e: any) => { e.stopPropagation() }}>
 							<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some summary '}</p>
+							<Button theme="tertiary">Action</Button>
 						</div>
 					</div>
 				}

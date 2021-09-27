@@ -10,9 +10,9 @@ export default {
 		kind: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
 		value: { table: { disable: true } },
-		min: { table: { category: 'Control' } },
-		max: { table: { category: 'Control' } },
-		step: { table: { category: 'Control' } },
+		min: { table: { category: 'Control' }, defaultValue: 0 },
+		max: { table: { category: 'Control' }, defaultValue: 10 },
+		step: { table: { category: 'Control' }, defaultValue: 0.5 },
 		onChange: { table: { disable: true } },
 		onFinalChange: { table: { disable: true } },
 		// -----------------------------------
@@ -123,7 +123,6 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 				value={value}
 				onChange={({ value }) => value && setValue(value)}
 				onFinalChange={({ value }) => setValue(value)}
-				max={10}
 			/>
 		</div>
 	);

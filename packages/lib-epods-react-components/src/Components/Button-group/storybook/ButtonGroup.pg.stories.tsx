@@ -11,8 +11,8 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
-		shape: { table: { category: 'Theming and layout' } },
-		size: { table: { category: 'Theming and layout' } },
+		shape: { table: { disable: true } },
+		size: { table: { disable: true } },
 		children: { table: { disable: true } },
 		mode: { table: { category: 'Control' } },
 		selected: { table: { category: 'Control' } },
@@ -80,7 +80,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -137,7 +137,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 						<Button iconBefore="apps" aria-label="Applications"></Button>
 					</span>
 				</Tooltip>
-				<Button shape="first">Option 01</Button>
+				<Button>Option 01</Button>
 				<Button iconBefore="edit">Option 02</Button>
 				<Button iconAfter="chevron_right">Option 03</Button>
 			</_ButtonGroup>

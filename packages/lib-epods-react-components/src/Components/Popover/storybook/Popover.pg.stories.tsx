@@ -8,11 +8,11 @@ export default {
 	component: StatefulPopover,
 	argTypes: {
 		placement: { table: { category: 'Theming and layout' }, defaultValue: 'right' },
-		showArrow: { table: { category: 'Theming and layout' }, defaultValue: true },
-		BgColor: { table: { category: 'Theming and layout' } },
+		showArrow: { table: { disable: true }, defaultValue: true },
+		BgColor: { table: { disable: true } },
 		children: { table: { disable: true } },
 		content: { table: { disable: true } },
-		triggerType: { table: { category: 'Control' } },
+		triggerType: { table: { disable: true } },
 		accessibilityType: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		focusLock: { table: { disable: true } },
@@ -20,11 +20,11 @@ export default {
 		returnFocus: { table: { disable: true } },
 		dismissOnClickOutside: { table: { disable: true } },
 		dismissOnEsc: { table: { disable: true } },
-		ignoreBoundary: { table: { category: 'Control' }, defaultValue: true },
+		ignoreBoundary: { table: { disable: true }, defaultValue: true },
 		popperOptions: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		isOpen: { table: { disable: true } },
-		initialState: { table: { category: 'Control' }, defaultValue: { isOpen: true } },
+		initialState: { table: { disable: true }, defaultValue: { isOpen: true } },
 		stateReducer: { table: { disable: true } },
 		onMouseEnterDelay: { table: { disable: true } },
 		onMouseLeaveDelay: { table: { disable: true } },
@@ -141,10 +141,7 @@ export const PlaygroundLite = ({
 	...args
 }: IPropTypes) => (
 	<div
-		className="py-xl my-0"
-		style={{
-			width: '60rem',
-		}}
+		className="py-xl my-0 d-flex"
 	>
 		<StatefulPopover
 			{...args}
@@ -154,7 +151,7 @@ export const PlaygroundLite = ({
 			dismissOnClickOutside={dismissOnClickOutside}
 			ignoreBoundary={ignoreBoundary}
 			content={({ close }) => (
-				<div style={{ maxWidth: '35rem' }}>
+				<div style={{ maxWidth: '35rem' }} >
 					<p>
 						Content render prop is passed a <code>close()</code> callback so it you can manually trigger
 						popover close from within
@@ -165,7 +162,7 @@ export const PlaygroundLite = ({
 				</div>
 			)}
 		>
-			<Button>Open popover</Button>
+			<Button className="my-m mx-auto">Open stateful-popover</Button>
 		</StatefulPopover>
 	</div>
 );

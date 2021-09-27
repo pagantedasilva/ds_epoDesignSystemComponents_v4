@@ -12,6 +12,8 @@ export default {
 		error: { table: { category: 'Status' } },
 		children: { table: { disable: true } },
 		labelPlacement: { table: { category: 'Content' } },
+		innerLabels: { table: { category: 'Content' }, type: "boolean" },
+		justifyContentBetween: { table: { category: 'Non-properties' }, type: "boolean" },
 		autoFocus: { table: { disable: true } },
 		required: { table: { disable: true } },
 		onBlur: { table: { disable: true } },
@@ -89,7 +91,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
@@ -121,11 +123,14 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = (args: IPropTypes) => {
+export const PlaygroundLite = (args: any) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
-		<div className="p-m">
-			<Toggle {...args} checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
+		<div className="p-m" style={{ width: '250px' }}>
+			<Toggle {...args} className={args.justifyContentBetween ? "justify-content-between w100 d-flex" : "d-flex"} checked={isChecked} innerLabels={args.innerLabels && ['On', 'Off']} onChange={(e: any) => setChecked(e.target.checked)}>
+				Toggle with large label
+			</Toggle>
+			<Toggle {...args} className={args.justifyContentBetween ? "justify-content-between w100 d-flex" : "d-flex"} checked={!isChecked} innerLabels={args.innerLabels && ['On', 'Off']} onChange={(e: any) => setChecked(!e.target.checked)}>
 				Toggle label
 			</Toggle>
 		</div>

@@ -25,6 +25,18 @@ export interface ISharedOwnProps {
 	 */
 	hideHeader?: boolean;
 	/**
+	 * Set the header background color
+	 */
+	headerBackground?: string;
+	/**
+	 * Expands the card using all the available height
+	 */
+	expanded?: boolean;
+	/**
+	 * Hide the separator between the header and the body
+	 */
+	hideSeparator?: boolean;
+	/**
 	 * Content of the card
 	 */
 	children?: ReactNode;

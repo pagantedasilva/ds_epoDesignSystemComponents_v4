@@ -1,13 +1,13 @@
 import React from 'react';
-import { StatefulMenu, NestedMenus } from 'baseui/menu';
 import { StatefulPopover, PLACEMENT } from 'baseui/popover';
-import { mergeOverrides } from 'baseui';
+// import { mergeOverrides } from 'baseui'; // See TODO bellow
 import { IDummyProps } from './types';
 import { MIcon } from '../Icon';
 import { Button } from '../Button';
 
 import { overrides } from './overrides';
 import { COLOR_OPTIONS } from './styles';
+import { List } from '../List';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -15,7 +15,7 @@ export const View = (props: IDummyProps) => {
 		onItemSelect,
 		styleListContainer = {},
 		overrides: clientOverrides,
-		icon = 'create',
+		icon,
 		theme = 'primary',
 		disabled = false,
 		multiselect,
@@ -32,22 +32,20 @@ export const View = (props: IDummyProps) => {
 				focusLock
 				placement={popoverPlacement}
 				content={({ close }) => (
-					<NestedMenus>
-						<StatefulMenu
-							items={items}
-							onItemSelect={item => {
-								if (!multiselect) {
-									close();
-								}
-								if (onItemSelect) {
-									onItemSelect(item);
-								}
-							}}
-							// @ts-ignore
-							overrides={mergeOverrides(overrides(props), clientOverrides)}
-							{...rest}
-						/>
-					</NestedMenus>
+					<List
+						multiselect={multiselect}
+						items={items}
+						onItemSelect={(item: any) => {
+							if (!multiselect) {
+								close();
+							}
+							if (onItemSelect) {
+								onItemSelect(item);
+							}
+						}}
+						//overrides={mergeOverrides(overrides(props, close), clientOverrides)}
+						overrides={overrides(props, close)} // TODO: Check fail builds
+					/>
 				)}
 			>
 				<Button

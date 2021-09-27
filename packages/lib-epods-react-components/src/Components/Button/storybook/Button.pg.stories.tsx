@@ -7,9 +7,12 @@ export default {
 	title: 'Drupal/Basics/Button',
 	component: _Button,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' } },
-		size: { table: { category: 'Theming and layout' } },
-		shape: { table: { category: 'Theming and layout' } },
+		theme: {
+			table: { category: 'Theming and layout' },
+			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
+		},
+		size: { table: { category: 'Theming and layout', disable: true } },
+		shape: { table: { category: 'Theming and layout', disable: true } },
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
 		type: { table: { disable: true } },
@@ -20,6 +23,9 @@ export default {
 		iconAfter: { table: { category: 'Content' } },
 		startEnhancer: { table: { disable: true } },
 		endEnhancer: { table: { disable: true } },
+		$as: { table: { disable: true } },
+		parentTheme: { table: { disable: true } },
+		groupPosition: { table: { disable: true } },
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
 		href: { table: { disable: true } },
@@ -89,7 +95,7 @@ thead.docblock-argstable-head tr th {
 }
 
 .os-content pre {
-    background: #333;
+    background: #333 !important;
     margin-left: -0.6rem;
 }
 .os-content button {
