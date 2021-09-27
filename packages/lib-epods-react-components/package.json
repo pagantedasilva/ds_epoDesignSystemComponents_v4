@@ -14,8 +14,8 @@
 		"@react-aria/focus": "3.3.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@types/baseui": "8.0.0",
-		"@types/styled-components": "^5.1.10",
-		"baseui": "9.95.1",
+		"@types/styled-components": "5.1.10",
+		"baseui": "10.3.0",
 		"classnames": "2.2.6",
 		"element-is-visible": "1.0.0",
 		"flexlayout-react": "0.5.6",
@@ -28,10 +28,10 @@
 		"react-hotkeys-hook": "3.3.2",
 		"react-speech-recognition": "3.8.2",
 		"react-table": "7.6.3",
-		"styled-components": "^5.3.0",
 		"react-to-print": "2.12.6",
 		"react-transition-group": "4.4.1",
-		"react-use-uuid": "1.1.0"
+		"react-use-uuid": "1.1.0",
+		"styled-components": "5.3.0",
 	},
 	"peerDependencies": {
 		"classnames": "2.2.6",
@@ -39,8 +39,8 @@
 		"primereact": "6.3.0",
 		"react-contextmenu": "2.11.0",
 		"react-transition-group": "4.4.1",
-		"styletron-engine-atomic": "1.4.3",
-		"styletron-react": "5.2.6"
+		"styletron-engine-atomic": "1.4.8",
+		"styletron-react": "6.0.1"
 	},
 	"scripts": {
 		"build-prod2": "npm run build-lib && npm run build-css-init && npm run build-css-components && npm run build-css-base && npm run build-css-typography && npm run build-css-utilities && npm run build-css-layout",
