@@ -3,7 +3,6 @@ import { StatefulTooltip as BWStatefulTooltip } from 'baseui/tooltip';
 import { MIcon } from '../Icon';
 import { overrides } from './overrides';
 import { IDummyProps } from './types';
-import { Button } from '../Button';
 
 export const StatefulTooltip: React.FC<IDummyProps> = (props: IDummyProps) => {
 	const { content, anchor = {}, ...rest } = props;

@@ -9,6 +9,7 @@ import { Textarea } from '../../Textarea';
 import { Tooltip as _Tooltip } from '../';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
+import { StatefulTooltip as BaseTooltip } from '../base'
 
 export default {
 	title: 'Overlays/Tooltip',
@@ -23,6 +24,20 @@ export default {
 			},
 		},
 	},
+};
+
+export const BaseComponent = (args: TooltipProps) => {
+	return (
+		<p className="pl-xl">
+			<BaseTooltip
+				content="Base component tooltip"
+				placement="bottom">
+				<Link tabIndex={0} href="#" target="_blank">
+					Open
+				</Link>
+			</BaseTooltip>
+		</p>
+	);
 };
 
 export const Default = (args: TooltipProps) => {

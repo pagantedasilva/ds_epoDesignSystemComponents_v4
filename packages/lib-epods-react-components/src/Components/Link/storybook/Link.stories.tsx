@@ -8,7 +8,6 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
-import { externalLinkStyle } from '../../DossierInput/styles';
 
 export default {
 	title: 'Navigation/Link',
@@ -37,18 +36,13 @@ export default {
 
 export const Info = (args: ISmartProps) => {
 	const myRef = React.createRef<any>();
-	const [css] = useStyletron();
 
-	const className = css(externalLinkStyle());
-
-	console.log('className', className);
 	return (
 		<>
 			<Link
 				{...args}
 				onMouseOver={() => console.log(myRef)}
 				root-ref={myRef}
-				className={className}
 				data-attr="test-attr"
 				tabIndex={0}
 				aria-label="Open document"
