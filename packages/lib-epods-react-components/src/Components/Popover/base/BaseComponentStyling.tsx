@@ -53,8 +53,6 @@ export const BaseComponentStyling = (props: any) => ({
       part: `epo-popover-${meta.version}`,
     },
     style: ({ $theme }: any) => {
-      console.log($theme.popover)
-
       return {
         backgroundColor: $theme.popover.popoverBackground,
       };
