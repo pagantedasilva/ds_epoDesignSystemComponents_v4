@@ -26,7 +26,7 @@ module.exports = {
 		'../src/Components/Link/**/*.stories.@(tsx|mdx)',
 		'../src/Components/List/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Notification/**/*.stories.@(tsx|mdx)',
-		//'../src/Components/Paginator/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Paginator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Panel/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Popover/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Progress-bar/**/*.stories.@(tsx|mdx)',
