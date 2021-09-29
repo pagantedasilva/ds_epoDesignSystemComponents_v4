@@ -1,16 +1,30 @@
-type FirstPageLinkType = React.ReactNode;
+export type FirstPageLinkType = React.ReactNode;
 
-type PrevPageLinkType = React.ReactNode;
+export type PrevPageLinkType = React.ReactNode;
 
-type PageLinksType = React.ReactNode;
+export type PageLinksType = React.ReactNode;
 
-type NextPageLinkType = React.ReactNode;
+export type NextPageLinkType = React.ReactNode;
 
-type LastPageLinkType = React.ReactNode;
+export type LastPageLinkType = React.ReactNode;
 
-type RowsPerPageDropdownType = React.ReactNode;
+export type RowsPerPageDropdownType = React.ReactNode;
 
-type CurrentPageReportType = React.ReactNode;
+export type CurrentPageReportType = React.ReactNode;
+
+export type PaginatorTemplateTypes =
+	| 'Label'
+	| 'LabelBorder'
+	| 'GoTo'
+	| 'GoToBorder'
+	| 'GoToLabel'
+	| 'GoToLabelBorder'
+	| 'ButtonsItemsGoTo'
+	| 'ButtonsItemsGoToBorder'
+	| 'ItemsLabel'
+	| 'ItemsLabelBorder'
+	| 'Toolbar'
+	| PaginatorTemplateOptions;
 
 export interface PaginatorTemplateOptions {
 	layout?: string;
@@ -26,7 +40,7 @@ export interface PaginatorTemplateOptions {
 export interface ISmartState {}
 
 // Dummy and Smart shared props
-export interface ISharedOwnProps { }
+export interface ISharedOwnProps {}
 
 export interface ISharedExternalProps {
 	/**
@@ -40,7 +54,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: 'Label' | 'LabelBorder' | 'GoTo' | 'GoToBorder' | 'GoToLabel' | 'GoToLabelBorder' | 'ButtonsItemsGoTo' | 'ButtonsItemsGoToBorder' | 'ItemsLabel' | 'ItemsLabelBorder' | 'Toolbar' | PaginatorTemplateOptions;
+	paginatorTemplate?: PaginatorTemplateTypes;
 	/**
 	 *	Number of total records
 	 */
@@ -94,4 +108,4 @@ export interface IDummyOwnProps {
 }
 
 // Types for event handlings
-export interface IHandlers { }
+export interface IHandlers {}
