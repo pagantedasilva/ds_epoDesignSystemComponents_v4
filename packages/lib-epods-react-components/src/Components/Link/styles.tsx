@@ -1,6 +1,6 @@
 import { styled } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
+import { borderRadius } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
 /**

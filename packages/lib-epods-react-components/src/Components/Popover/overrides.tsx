@@ -51,6 +51,10 @@ export const overrides = (props: any) => {
 			},
 		},
 		Arrow: {
+			props: {
+				'data-epo': `epo-popover-${meta.version}`,
+				part: `epo-popover-${meta.version}`,
+			},
 			style: ({ $theme }: any) => {
 				return {
 					...popoverArrow($theme, props),
