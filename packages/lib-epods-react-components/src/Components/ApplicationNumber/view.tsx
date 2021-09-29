@@ -24,11 +24,21 @@ function ViewLocal(props: IDummyProps) {
 		}
 	};
 
+	const handleOnKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+		if (event.key === ' ') {
+			writeToClipboard(number)
+		}
+	};
+
 	const phaseLabel = getPhaseDetails(phase?.toLowerCase(), theme).label;
 	const phaseTooltip = `${phaseLabel} phase`;
 
 	return (
-		<div data-epo="epo-application-number" className={css({ display: 'flex', flexDirection: 'column' })}>
+		<div
+			data-epo="epo-application-number"
+			className={css({ display: 'flex', flexDirection: 'column' })}
+			onKeyDown={handleOnKeyDown}
+		>
 			<div className={css({ display: 'flex' })} tabIndex={0} onClick={() => writeToClipboard(number)}>
 				<Tooltip content={phaseTooltip} placement="bottom">
 					{phase && <div className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</div>}
