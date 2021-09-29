@@ -38,23 +38,24 @@ export const overrides = (props: any) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverBaseStyle($theme, props),
-					//...(overrides.Inner && overrides.Inner.style),
 				};
 			},
 		},
 		Body: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...popoverBodyStyle($theme),
-					//...(overrides.Body && overrides.Body.style),
+					...popoverBodyStyle(),
 				};
 			},
 		},
 		Arrow: {
+			props: {
+				'data-epo': `epo-popover-${meta.version}`,
+				part: `epo-popover-${meta.version}`,
+			},
 			style: ({ $theme }: any) => {
 				return {
 					...popoverArrow($theme, props),
-					//...(overrides.Arrow && overrides.Arrow.style),
 				};
 			},
 		},
