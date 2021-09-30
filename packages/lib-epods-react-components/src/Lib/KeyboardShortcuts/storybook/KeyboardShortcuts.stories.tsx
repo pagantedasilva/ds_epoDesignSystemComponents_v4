@@ -216,3 +216,30 @@ export const Widget: React.FC<React.ComponentProps<'div'> & {
 		</div>
 	);
 };
+
+export const MFE = () => {
+	const root = useKeyboardShortcut({
+		id: 'root',
+		handler: () => {
+			alert('root shortcut');
+		},
+	});
+	return <button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button>;
+};
+MFE.decorators = [
+	Story => (
+		<KeyboardShortcutsProvider
+			allShortcuts={[
+				{
+					id: 'root',
+					name: `Root`,
+					initialKeys: 'ctrl+a',
+				},
+			]}
+			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']}
+		>
+			<pre>decorator</pre>
+			<Story />
+		</KeyboardShortcutsProvider>
+	),
+];
