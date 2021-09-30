@@ -300,6 +300,7 @@
 				&.p-fileupload-choose {
 					cursor: pointer;
 					margin-right: auto;
+					padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
 
 					&:focus {
 						box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
