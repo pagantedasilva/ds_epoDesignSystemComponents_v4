@@ -5465,3 +5465,202 @@
 }
 
 /* END - Upload component */
+
+/* BEGIN - Stepper component */
+.epo-stepper-#{$version} {
+	width: 100%;
+	font-family: var(--epods--font-secondary);
+
+	.p-steps {
+		position: relative;
+	}
+
+	.p-steps ul {
+		padding: 0;
+		margin: 0;
+		list-style-type: none;
+		display: flex;
+	}
+
+	.p-steps-item {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		flex: 1 1 auto;
+		opacity: 1;
+	}
+
+	.p-steps-item:before {
+		content: ' ';
+		border-top-width: 0.4rem;
+		border-top-style: solid;
+		border-top-color: var(--epods--color-blue-700);
+		width: 50%;
+		top: 50%;
+		left: 0;
+		display: block;
+		position: absolute;
+		margin-top: -1.8rem;
+	}
+
+	.p-steps-item:after {
+		content: ' ';
+		border-top-width: 0.4rem;
+		border-top-style: solid;
+		border-top-color: var(--epods--color-blue-700);
+		width: 50%;
+		top: 50%;
+		right: 0;
+		display: block;
+		position: absolute;
+		margin-top: -1.8rem;
+	}
+
+	.p-steps-item.p-highlight:after,
+	.p-steps-item.p-highlight ~ .p-steps-item:before,
+	.p-steps-item.p-highlight ~ .p-steps-item:after,
+	.p-steps-item.p-highlight ~ .p-steps-item.p-disabled:before,
+	.p-steps-item.p-highlight ~ .p-steps-item.p-disabled:after {
+		border-top-color: var(--epods--color-bluegrey-100);
+	}
+
+	.p-steps-item:first-child::before,
+	.p-steps-item:last-child::after {
+		border-top: none;
+	}
+
+	.p-steps-item .p-menuitem-link {
+		display: inline-flex;
+		flex-direction: column;
+		align-items: center;
+		overflow: hidden;
+		text-decoration: none;
+	}
+
+	.p-steps.p-steps-readonly .p-steps-item {
+		cursor: auto;
+	}
+
+	.p-steps-item.p-steps-current .p-menuitem-link {
+		cursor: default;
+	}
+
+	.p-steps-title {
+		white-space: nowrap;
+	}
+
+	.p-steps-number {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.p-steps-title {
+		display: block;
+	}
+
+	.p-steps .p-steps-item .p-menuitem-link {
+		background: transparent;
+		transition: box-shadow 0.2s;
+		border-radius: 0.3rem;
+		background: #ffffff;
+	}
+
+	.p-steps.p-readonly .p-steps-item .p-menuitem-link .p-steps-number,
+	.p-steps .p-steps-item .p-menuitem-link:not(.p-disabled) .p-steps-number {
+		border-width: 0.1rem;
+		border-style: solid;
+		min-width: 2.6rem;
+		height: 2.6rem;
+		line-height: 2.6rem;
+		font-size: var(--epods--font-size-p);
+		font-weight: 400;
+		border-radius: 0.4rem;
+	}
+
+	.p-steps .p-steps-item.p-highlight .p-menuitem-link .p-steps-number,
+	.p-steps.p-readonly .p-steps-item .p-menuitem-link .p-steps-number {
+		color: var(--epods--color-white);
+		background: var(--epods--color-blue-700);
+		border-color: var(--epods--color-blue-700);
+	}
+
+	.p-steps .p-steps-item .p-menuitem-link .p-steps-number {
+		color: var(--epods--color-grey-950);
+		background: var(--epods--color-white);
+		border-color: var(--epods--color-grey-950);
+	}
+
+	.p-steps.circle .p-steps-item .p-menuitem-link .p-steps-number,
+	.p-steps.circle .p-steps-item .p-menuitem-link:not(.p-disabled) .p-steps-number {
+		border-radius: 50%;
+	}
+
+	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number {
+		min-width: 4.2rem;
+		height: 4.2rem;
+	}
+
+	.p-steps .p-steps-item .p-menuitem-link .p-steps-title {
+		margin-top: 0.5rem;
+		color: var(--epods--color-grey-950);
+		font-weight: 400;
+	}
+
+	.p-steps .p-steps-item .p-menuitem-link:not(.p-disabled):focus {
+		outline: 0 none;
+		outline-offset: 0;
+		box-shadow: 0 0 0 0.2rem #a6d5fa;
+	}
+
+	.p-steps {
+		.p-steps-item.p-highlight ~ .p-steps-item.p-disabled {
+			.p-steps-number {
+				background: var(--epods--color-bluegrey-100);
+				color: var(--epods--color-white);
+				border-color: var(--epods--color-bluegrey-100);
+			}
+			.p-steps-title {
+				color: var(--epods--color-grey-600);
+			}
+		}
+	}
+
+	.p-steps.no-content .p-steps-item .p-menuitem-link .p-steps-number,
+	.p-steps.no-content .p-steps-item.p-disabled .p-menuitem-link .p-steps-number,
+	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number,
+	.p-steps.content-icon .p-steps-item.p-disabled .p-menuitem-link .p-steps-number {
+		color: transparent;
+	}
+
+	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number,
+	.p-steps.content-icon .p-steps-item.p-disabled .p-menuitem-link .p-steps-number {
+		overflow: hidden;
+	}
+
+	.p-steps.content-icon.p-readonly .p-steps-item .p-menuitem-link .p-steps-number:before,
+	.p-steps.content-icon.p-readonly .p-steps-item.p-disabled .p-menuitem-link .p-steps-number:before,
+	.p-steps.content-icon .p-steps-item.p-highlight .p-menuitem-link .p-steps-number:before {
+		font-family: 'Material Icons';
+		content: 'edit';
+		font-size: var(--epods--font-size-p);
+		display: inline-block;
+		position: absolute;
+		color: var(--epods--color-white);
+	}
+
+	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number:before {
+		font-family: 'Material Icons';
+		content: 'edit';
+		font-size: var(--epods--font-size-p);
+		display: inline-block;
+		position: absolute;
+		color: var(--epods--color-bluegrey-500);
+	}
+
+	.p-steps .p-steps-item.p-highlight .p-steps-title {
+		font-weight: 100;
+		color: var(--epods--color-grey-950);
+	}
+}
+/* END - Stepper component */
