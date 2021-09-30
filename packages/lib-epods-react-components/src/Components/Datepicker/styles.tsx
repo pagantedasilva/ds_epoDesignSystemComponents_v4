@@ -22,7 +22,7 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 };
 
 export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $selected: boolean, $isHovered: boolean) => {
-	const dayBG = $selected ? {} : { backgroundColor: 'var(--epods--color-bluegrey-100)' };
+	const dayBG = $selected ? {} : { backgroundColor: 'transparent' };
 	return {
 		width: $theme.calendar.dayWidth,
 		height: $theme.calendar.dayHeight,
