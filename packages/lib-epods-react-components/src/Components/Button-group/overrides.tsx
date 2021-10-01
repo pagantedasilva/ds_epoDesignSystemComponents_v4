@@ -1,7 +1,8 @@
+import { Overrides } from 'baseui/overrides';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { groupStyles } from './styles';
 
-export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr: any) => {
+export const overrides = (props: any): Overrides<any> => {
 	const { ariaLabel, viewref, ...rest } = props;
 	return {
 		Root: {
@@ -15,7 +16,7 @@ export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr
 				...rest,
 				className: `${props.className} buttongroup`,
 				role: props.mode,
-				'data-epo': dataEpoAttr,
+				'data-epo': `epo-buttongroup`,
 				'aria-hidden': !props.children ? true : null,
 			},
 		},

@@ -7,6 +7,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { mergeOverrides } from 'baseui';
 import { useStyletron } from '../../Themes';
 import { ISmartProps as ButtonProps } from '../Button/types';
+import { lastButtonStyles, firstButtonStyles, buttonBaseStyles } from './styles';
 
 type ButtonThemeProp = ButtonProps['theme'];
 type ButtonGroupItemShapeProp = 'first' | 'middle' | 'last';
@@ -16,55 +17,41 @@ export const ButtonGroupItemShapeContext = React.createContext<ButtonGroupItemSh
 
 export const View = (props: IDummyProps) => {
 	const { children, overrides, ...rest } = props;
-	const dataEpoAttr = 'buttongroup';
-	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
 
 	return (
-		<ButtonGroupThemeContext.Provider value={props.theme}>
-			<ButtonGroup
-				{...rest}
-				//ref={ref} //TODO: check with future versions
-				overrides={
-					overrides
-						? mergeOverrides(
-								customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr),
-								overrides as any,
-						  )
-						: customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)
-				}
-			>
-				{React.Children.map(children, (item, index) => {
-					if (!props.shape || props.shape === 'default') {
-						if (index === 0) {
-							return (
-								<ButtonGroupItemShapeContext.Provider value="first">
-									{React.cloneElement(item, {
-										...children.props,
-									})}
-								</ButtonGroupItemShapeContext.Provider>
-							);
-						}
-						if (index === React.Children.toArray(props.children).length - 1) {
-							return (
-								<ButtonGroupItemShapeContext.Provider value="last">
-									{React.cloneElement(item, {
-										...children.props,
-									})}
-								</ButtonGroupItemShapeContext.Provider>
-							);
-						}
+		<ButtonGroup
+			{...rest}
+			//ref={ref} //TODO: check with future versions
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
+		>
+			{React.Children.map(children, (item, index) => {
+				if (!props.shape || props.shape === 'default') {
+					if (index === 0) {
+						return React.cloneElement(item as any, {
+							...children?.props,
+							theme: props.theme,
+							tabIndex: 0,
+							className: css(firstButtonStyles),
+						});
 					}
-
-					return (
-						<ButtonGroupItemShapeContext.Provider value="middle">
-							{React.cloneElement(item, {
-								...children.props,
-							})}
-						</ButtonGroupItemShapeContext.Provider>
-					);
-				})}
-			</ButtonGroup>
-		</ButtonGroupThemeContext.Provider>
+					if (index === React.Children.toArray(props.children).length - 1) {
+						return React.cloneElement(item, {
+							...children.props,
+							theme: props.theme,
+							tabIndex: 0,
+							className: css(lastButtonStyles),
+						});
+					}
+				}
+				return React.cloneElement(item, {
+					...children.props,
+					shape: props.shape,
+					theme: props.theme,
+					tabIndex: 0,
+					className: css(buttonBaseStyles),
+				});
+			})}
+		</ButtonGroup>
 	);
 };
