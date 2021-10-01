@@ -25,8 +25,8 @@ function ViewLocal(props: IDummyProps) {
 	};
 
 	const handleOnKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-		if (event.key === ' ') {
-			writeToClipboard(number)
+		if ([' ', 'Enter'].includes(event.key)) {
+			writeToClipboard(number);
 		}
 	};
 
@@ -36,7 +36,7 @@ function ViewLocal(props: IDummyProps) {
 	return (
 		<div
 			data-epo="epo-application-number"
-			className={css({ display: 'flex', flexDirection: 'column' })}
+			className={css({ display: 'inline-flex', flexDirection: 'column' })}
 			onKeyDown={handleOnKeyDown}
 		>
 			<div className={css({ display: 'flex' })} tabIndex={0} onClick={() => writeToClipboard(number)}>
