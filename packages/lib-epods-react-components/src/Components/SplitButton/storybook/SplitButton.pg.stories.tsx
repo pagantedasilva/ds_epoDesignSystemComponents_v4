@@ -1,18 +1,17 @@
-import React, { FC } from 'react';
+import React from 'react';
 
-import { TemplateExamples, IPropTypes, StaticButton, ChangingButton, ChangingButtonFromOption, ChangingButtonToggle } from './SplitButtonDoc';
-import { Button } from '../../Button';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import {
+	TemplateExamples,
+	StaticButton,
+	ChangingButton,
+	ChangingButtonFromOption,
+	ChangingButtonToggle,
+} from './SplitButtonDoc';
 
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs';
-
-
-
-
-
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Drupal/Basics/Slit-button',
+	title: 'Drupal/Basics/Split-button',
 	component: TemplateExamples,
 	argTypes: {
 		theme: {

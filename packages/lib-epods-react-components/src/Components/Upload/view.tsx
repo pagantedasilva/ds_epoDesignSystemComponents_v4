@@ -9,12 +9,12 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
 import './styles.scss';
 
-const EmptyTmpt = () => {
+const EmptyTemplate = ({ dragDropLabel }: any) => {
 	const [useCss] = useStyletron();
 	return (
 		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
 			<Icon icon="file_upload" color="rgb(159, 164, 170)"></Icon>
-			<span>{languageProvider.en.dragdropArea}</span>
+			<span>{dragDropLabel}</span>
 		</div>
 	);
 };
@@ -35,8 +35,9 @@ export const View = (props: IDummyProps) => {
 				chooseLabel={props.chooseLabel || languageProvider.en.chooseLabel}
 				uploadOptions={uploadOptions}
 				cancelOptions={cancelOptions}
-				// emptyTemplate={props.emptyTemplate || (() => <EmptyTmpt />)}
-				emptyTemplate={() => <EmptyTmpt />}
+				emptyTemplate={() => (
+					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
+				)}
 				multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
