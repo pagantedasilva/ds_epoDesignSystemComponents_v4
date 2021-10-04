@@ -39,21 +39,19 @@ function ViewLocal(props: IDummyProps) {
 			className={css({ display: 'inline-flex', flexDirection: 'column' })}
 			onKeyDown={handleOnKeyDown}
 		>
-			<div className={css({ display: 'flex' })} tabIndex={0} onClick={() => writeToClipboard(number)}>
+			<div className={css({ display: 'flex' })} onClick={() => writeToClipboard(number)}>
 				<Tooltip content={phaseTooltip} placement="bottom">
-					{phase && <div className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</div>}
+					{phase && <button className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</button>}
 				</Tooltip>
 				<Tooltip
 					content="Click to copy the number"
 					placement="right"
 					mountNode={ref.current ? ref.current : undefined}
 				>
-					<div className={css({ display: 'flex' })}>
-						<div className={css(applicationProcedureStyle(number, theme, phase))}>{number}</div>
-					</div>
+					<button className={css(applicationProcedureStyle(number, theme, phase))}>{number}</button>
 				</Tooltip>
 				<Tooltip content="Procedural language" placement="bottom">
-					{language && <div className={css(applicationLanguageStyle(number, theme))}>{language}</div>}
+					{language && <button className={css(applicationLanguageStyle(number, theme))}>{language}</button>}
 				</Tooltip>
 				<span ref={ref}></span>
 				{contextMenu}
@@ -65,7 +63,7 @@ function ViewLocal(props: IDummyProps) {
 						onClick={() => writeToClipboard(dossierNumber)}
 					>
 						<div className={css(applicationNumberDossierLines(number, theme))}></div>
-						<div className={css(applicationNumberDossierNumber(theme))}>{dossierNumber}</div>
+						<button className={css(applicationNumberDossierNumber(theme))}>{dossierNumber}</button>
 					</div>
 				)}
 			</Tooltip>

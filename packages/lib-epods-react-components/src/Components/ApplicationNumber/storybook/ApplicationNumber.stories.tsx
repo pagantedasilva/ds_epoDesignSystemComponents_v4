@@ -249,20 +249,22 @@ const SampleMenu = props => {
 
 const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; dossierNumber: string }) => {
 	const onItemSelect = (parameter: any) => {
-		if (parameter.item.label.toLowerCase().contains('copy')) {
+		if (parameter.item.label.toLowerCase().includes('copy')) {
 			const copyValues = [
 				{
-					isValid: parameter.item.label.toLowerCase().contains('dossier'),
+					isValid: parameter.item.label.toLowerCase().includes('application number'),
 					value: props.appNumber,
 				},
 				{
-					isValid: parameter.item.label.toLowerCase().contains('dossier'),
+					isValid: parameter.item.label.toLowerCase().includes('dossier'),
 					value: props.dossierNumber,
 				},
 			];
 
 			const foundItem = copyValues.find(item => item.isValid);
-			navigator.clipboard.writeText(foundItem.value || '');
+			if (foundItem.value) {
+				navigator.clipboard.writeText(foundItem.value);
+			}
 		}
 	};
 
