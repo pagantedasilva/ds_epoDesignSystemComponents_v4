@@ -105,9 +105,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: { ...InputOver },
 			},
 		},
-		Popover: {
-			component: CustomPopover,
-		},
 		CalendarHeader: {
 			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
 		},

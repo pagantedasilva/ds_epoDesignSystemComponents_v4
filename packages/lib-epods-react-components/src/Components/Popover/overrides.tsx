@@ -58,7 +58,6 @@ export const overrides = (props: any) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverArrow($theme, props),
-					//...(overrides.Arrow && overrides.Arrow.style),
 				};
 			},
 		},
