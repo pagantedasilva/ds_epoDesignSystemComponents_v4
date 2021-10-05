@@ -43,6 +43,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 					// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
 					<></>
 				) : (
+					// @ts-ignore
 					<LinkBW
 						key={props.key || 1} // TODO: is it really neccessary?
 						href={props.url}
@@ -72,6 +73,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 					// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
 					<></>
 				) : (
+					// @ts-ignore
 					<LinkBW
 						key={props.key || 1}
 						href={props.url}
