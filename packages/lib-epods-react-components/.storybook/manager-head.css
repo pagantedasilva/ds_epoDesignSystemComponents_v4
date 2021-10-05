@@ -1,0 +1,269 @@
+
+	html {
+		font-size: 62.5%;
+	}
+	button,
+	input,
+	textarea,
+	select {
+		font-family: 'sourcesanspro-regular', 'Source Sans Pro', 'source sans pro', -apple-system, BlinkMacSystemFont,
+			'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		font-size: '1.6rem';
+	}
+	svg.sidebar-svg-icon {
+		width: 1.6rem;
+		height: 1.6rem;
+		color: #444;
+	}
+	a.sidebar-item {
+		font-size: 1.6rem;
+		font-family: 'sourcesanspro-regular', 'Source Sans Pro', 'source sans pro', -apple-system, BlinkMacSystemFont,
+			'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+		line-height: 2.2rem;
+		padding-top: 0.8rem;
+		padding-bottom: 0.8rem;
+	}
+	a.sidebar-item * {
+		font-size: 1.6rem;
+		font-family: 'sourcesanspro-regular', 'Source Sans Pro', 'source sans pro', -apple-system, BlinkMacSystemFont,
+			'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
+	}
+
+	/* #storybook-explorer-menu a[data-selected="true"]:focus {
+		border: 1px solid gray;
+		border-radius: 4px;
+	} */
+
+	#storybook-explorer-menu a[data-selected="true"] {
+		background: rgb(227, 242, 253);
+		color: #0B0C0C;
+		position: relative;
+	}
+
+	#storybook-explorer-menu a[data-selected="true"]:hover:before,
+	#storybook-explorer-menu a[data-selected="true"]:focus:before {
+		content: '';
+		height: 100%;
+		width: 5px;
+		top: 0;
+		right: 0;
+	}
+
+	button[id^="basics-"],
+	button[id^="form-"],
+	button[id^="navigation-"],
+	button[id^="information-"],
+	button[id^="overlays-"],
+	button[id^="experimental-"],
+	button[id^="drupal-"],
+	button[id^="mastercomponents-"] {
+		position: relative;
+		font-family: var(--epods--font-secondary);
+		font-size: 1.8rem;
+		color: #0B0C0C;
+	}
+
+	button[id^="basics-"] svg,
+	button[id^="form-"] svg,
+	button[id^="navigation-"] svg,
+	button[id^="information-"] svg,
+	button[id^="overlays-"] svg,
+	button[id^="experimental-"] svg,
+	button[id^="drupal-"] svg,
+	button[id^="mastercomponents-"] svg {
+		opacity: 0;
+		width: 18px;
+		margin-left: 0;
+		margin-right: 8px;
+	}
+
+	button[id^="basics-"] span,
+	button[id^="form-"] span,
+	button[id^="navigation-"] span,
+	button[id^="information-"] span,
+	button[id^="overlays-"] span,
+	button[id^="experimental-"] span,
+	button[id^="drupal-"] span,
+	button[id^="mastercomponents-"] span {
+		position: relative;
+		color: transparent;
+		opacity: 1 !important;
+		margin-top: var(--epods--space-inset-s);
+	}
+
+	button[id^="basics-"] span::before,
+	button[id^="form-"] span::before,
+	button[id^="navigation-"] span::before,
+	button[id^="information-"] span::before,
+	button[id^="overlays-"] span::before,
+	button[id^="experimental-"] span::before,
+	button[id^="drupal-"] span::before,
+	button[id^="mastercomponents-"] span::before {
+		content: 'chevron_right';
+		font-family: "Material Icons";
+		position: relative;
+		top: -9px;
+		left: -10px;
+		color: #0B0C0C;
+		width: 18px;
+		height: 18px;
+		display: block;
+		transform: none;
+	}
+
+	button[id^="basics-"]::after,
+	button[id^="form-"]::after,
+	button[id^="navigation-"]::after,
+	button[id^="information-"]::after,
+	button[id^="overlays-"]::after,
+	button[id^="experimental-"]::after,
+	button[id^="drupal-"]::after,
+	button[id^="mastercomponents-"]::after {
+		content: 'view_comfy';
+		font-family: "Material Icons";
+		position: absolute;
+		top: var(--epods--space-inset-m);
+		left: 20px;
+		font-weight: 100;
+	}
+	
+	
+	a[id^="basics-"],
+	a[id^="form-"],
+	a[id^="navigation-"],
+	a[id^="information-"],
+	a[id^="overlays-"],
+	a[id^="experimental-"],
+	a[id^="drupal-"],
+	a[id^="mastercomponents-"] {
+		font-family: var(--epods--font-secondary);
+		font-size: 1.8rem;
+		color: #0B0C0C;
+		font-weight: 100;
+	}
+
+	a[id^="basics-"] svg,
+	a[id^="form-"] svg,
+	a[id^="navigation-"] svg,
+	a[id^="information-"] svg,
+	a[id^="overlays-"] svg,
+	a[id^="experimental-"] svg,
+	a[id^="drupal-"] svg,
+	a[id^="mastercomponents-"] svg {
+		opacity: 0;
+		width: 18px;
+		margin-left: 0;
+		margin-right: 8px;
+	}
+
+	a[id^="basics-"]::after,
+	a[id^="form-"]::after,
+	a[id^="navigation-"]::after,
+	a[id^="information-"]::after,
+	a[id^="overlays-"]::after,
+	a[id^="experimental-"]::after,
+	a[id^="drupal-"]::after,
+	a[id^="mastercomponents-"]::after {
+		content: 'slideshow';
+		font-family: "Material Icons";
+		position: absolute;
+		top: var(--epods--space-inset-m);
+		left: 34px;
+		font-weight: 100;
+	}
+
+	.sidebar-subheading {
+		padding-top: 16px !important;
+		padding-bottom: 4px !important;
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+	}
+
+	.sidebar-subheading button:first-child {
+		text-transform: capitalize;
+		font-family: var(--epods--font-secondary-semibold);
+		font-size: 1.8rem;
+		color: #0B0C0C;
+		letter-spacing: 0;
+		border-bottom: 1px solid lightgray;
+		width: 100%;
+		border-radius: 0;
+	}
+
+	.sidebar-subheading > button span {
+		border-top-width: 6px !important;
+		border-bottom-width: 6px !important;
+		border-left-width: 6px !important;
+		color: #0b0c0c;
+		margin-right: 12px !important;
+		
+	}
+
+	#storybook-explorer-searchfield {
+		border-radius: 4px;
+		border-color: lightgray;
+		background: white;
+	}
+
+	#root > div {
+		background: #eceff1;
+	}
+
+	#storybook-explorer-tree > div > div div, #storybook-explorer-tree > div > div button, #storybook-explorer-tree > div > div a {
+		background: #fafafa;
+		padding-top: var(--epods--space-inset-m);
+		padding-bottom: var(--epods--space-inset-m);
+		position: relative;
+	}
+
+	.sidebar-subheading-action {
+		display: none;
+	}
+
+	img[src="./logo_epo.png"] {
+		max-width: 150px;
+	}
+
+
+
+
+
+	/**/
+
+	.docblock-argstable-body tr[title*="Hide"] td:first-child span {
+		color: #333333;
+		text-transform: none;
+		font-size: var(--epods--font-size-p);
+		font-family: var(--epods--font-secondary-semibold);
+		font-weight: 100;
+		letter-spacing: 0;
+	}
+	
+	.docblock-argstable-body tr[title*="Hide"] td {
+		background: #f7f7f7 !important;
+		border-bottom: 0.1rem solid #d9d9d9;
+	}
+	
+	.docblock-argstable-body tr:not([title*="Hide"]) td:first-child span {
+		font-weight: 100;
+	}
+	
+	tbody.docblock-argstable-body {
+		border-radius: 0 !important;
+		box-shadow: 0 0 0 0.1rem var(--epods--color-bluegrey-100) !important;
+	}
+	thead.docblock-argstable-head tr th {
+		color: #333 !important;
+	}
+
+
+
+	/**/
+
+	.os-content svg {
+		color: #222;
+	}
+
+	.os-content button {
+		color: #222;
+	}
