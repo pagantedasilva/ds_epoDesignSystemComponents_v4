@@ -52,14 +52,10 @@ export const View = (props: IDummyProps) => {
 					theme={theme}
 					disabled={disabled}
 					className="mb-s"
-					startEnhancer={() => (
-						<>
-							<MIcon icon={icon} size="var(--epods--icon-size-small)" color={color} />
-							<MIcon icon="keyboard_arrow_down" size="var(--epods--icon-size-small)" color={color} />
-						</>
-					)}
+					iconBefore={icon}
+					iconAfter="keyboard_arrow_down"
 				>
-					{props.children}
+					{props.children || icon && ' '}
 				</Button>
 			</StatefulPopover>
 		</>

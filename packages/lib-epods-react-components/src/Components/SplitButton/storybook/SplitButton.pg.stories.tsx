@@ -20,11 +20,16 @@ export default {
 		},
 		template: {
 			table: { category: 'Non-properties' },
-			options: ['StaticButton', 'ChangingButton', 'ChangingButtonFromOption', 'ChangingButtonToggle'],
+			options: ['Static button', 'Changing label in button', 'Changing label in Button From Option', 'Toggle button'],
+			defaultValue: 'Static button',
+			description: 'Select a pattern'
 		},
 	},
 	parameters: {
 		docs: {
+			source: {
+				type: 'code', // It shows all code of story not only the button definition
+			},
 			page: () => (
 				<div className="docstable">
 					<style>
@@ -65,22 +70,22 @@ export default {
 						}
 						
 						button[title="Reset controls"] {
-    border-radius: 0.4rem;
-    height: 3rem;
-    margin-top: -0.6rem;
-    background: white;
-    color: var(--epods--color-bluegrey-500);
-}
+							border-radius: 0.4rem;
+							height: 3rem;
+							margin-top: -0.6rem;
+							background: white;
+							color: var(--epods--color-bluegrey-500);
+						}
 
-thead.docblock-argstable-head tr th {
-    color: #333 !important;
-}
+						thead.docblock-argstable-head tr th {
+							color: #333 !important;
+						}
 
-.os-content pre {
-    background: #333 !important;
-    margin-left: -0.6rem;
-}
-.os-content button {
+						.os-content pre {
+							background: #333 !important;
+							margin-left: -0.6rem;
+						}
+						.os-content button {
 
 							height: 3rem;
 							width: 3rem;
@@ -94,7 +99,19 @@ thead.docblock-argstable-head tr th {
 						.sbdocs.sbdocs-preview {
 							margin-top: 0;
 						}
-						 .sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table  tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }
+						.sbdocs.sbdocs-content
+						{
+							max-width: none;width: 99.6%;
+						}
+						.sbdocs.sbdocs-wrapper
+						{
+							padding: 0
+						}
+						.docstable table  tr th:not(:first-child):not(:last-child):not(nth-child(2)),
+						.docstable table tr td:not(:first-child):not(:last-child):not(nth-child(2))
+						{
+							display: none
+						}
 						`}
 					</style>
 					{/* <Title />
@@ -109,13 +126,14 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ template = 'StaticButton' as any, theme = 'primary' as any }) => {
+export const PlaygroundLite = ({ template = 'Static button' as any, theme = 'primary' as any }) => {
+
 	return (
 		<div className="p-m pb-xl mb-xl">
-			{template == 'StaticButton' && <StaticButton theme={theme} />}
-			{template == 'ChangingButton' && <ChangingButton theme={theme} />}
-			{template == 'ChangingButtonFromOption' && <ChangingButtonFromOption theme={theme} />}
-			{template == 'ChangingButtonToggle' && <ChangingButtonToggle theme={theme} />}
+			{template == 'Static button' && <StaticButton theme={theme} />}
+			{template == 'Changing label in button' && <ChangingButton theme={theme} />}
+			{template == 'Changing label in Button From Option' && <ChangingButtonFromOption theme={theme} />}
+			{template == 'Toggle button' && <ChangingButtonToggle theme={theme} />}
 		</div>
 	);
 };

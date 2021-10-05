@@ -10,6 +10,7 @@ import { useStyletron } from '../../../Themes';
 import { GridDecorator } from '../../../Utilities/hoc/GridDecorator';
 import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Basics/Button',
@@ -167,7 +168,7 @@ export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 		</>
 	);
 };
-Icons.decorators = [GridDecorator(4)];
+//Icons.decorators = [GridDecorator(4)];
 
 export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
