@@ -107,8 +107,8 @@ export default {
 						{
 							padding: 0
 						}
-						.docstable table  tr th:not(:first-child):not(:last-child):not(nth-child(2)),
-						.docstable table tr td:not(:first-child):not(:last-child):not(nth-child(2))
+						.docstable table  tr th:not(:first-child):not(:last-child),
+						.docstable table tr td:not(:first-child):not(:last-child)
 						{
 							display: none
 						}
