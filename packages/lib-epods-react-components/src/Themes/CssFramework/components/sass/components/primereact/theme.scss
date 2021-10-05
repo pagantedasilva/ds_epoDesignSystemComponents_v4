@@ -5490,6 +5490,7 @@
 		opacity: 1;
 	}
 
+	/* Stepper line - START*/
 	.p-steps-item:before {
 		content: ' ';
 		border-top-width: 0.4rem;
@@ -5515,7 +5516,9 @@
 		position: absolute;
 		margin-top: -1.8rem;
 	}
+	/* Stepper line - END*/
 
+	/* Stepper line active - START*/
 	.p-steps-item.p-highlight:after,
 	.p-steps-item.p-highlight ~ .p-steps-item:before,
 	.p-steps-item.p-highlight ~ .p-steps-item:after,
@@ -5523,11 +5526,14 @@
 	.p-steps-item.p-highlight ~ .p-steps-item.p-disabled:after {
 		border-top-color: var(--epods--color-bluegrey-100);
 	}
+	/* Stepper line active - END*/
 
+	/* Stepper line overflow that needs to be hidden - START*/
 	.p-steps-item:first-child::before,
 	.p-steps-item:last-child::after {
 		border-top: none;
 	}
+	/* Stepper line overflow that needs to be hidden - END*/
 
 	.p-steps-item .p-menuitem-link {
 		display: inline-flex;
@@ -5559,12 +5565,28 @@
 		display: block;
 	}
 
+	/* Focus state for clickable items - START*/
 	.p-steps .p-steps-item .p-menuitem-link {
 		background: transparent;
 		transition: box-shadow 0.2s;
 		border-radius: 0.3rem;
 		background: #ffffff;
+		padding: var(--epods--space-inset-s);
+
+		&:focus {
+			box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus) !important;
+			outline: 0.2rem solid transparent !important;
+			outline-offset: 0;
+		}
 	}
+
+	.p-steps.p-readonly .p-steps-item .p-menuitem-link {
+		&:focus {
+			box-shadow: none !important;
+			outline: none !important;
+		}
+	}
+	/* Focus state for clickable items - END*/
 
 	.p-steps.p-readonly .p-steps-item .p-menuitem-link .p-steps-number,
 	.p-steps .p-steps-item .p-menuitem-link:not(.p-disabled) .p-steps-number {
@@ -5584,6 +5606,22 @@
 		background: var(--epods--color-blue-700);
 		border-color: var(--epods--color-blue-700);
 	}
+
+	/* Hover state for clickable items - START*/
+	.p-steps .p-steps-item .p-menuitem-link .p-steps-number,
+	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number {
+		&:hover {
+			background: var(--epods--color-bluegrey-50);
+		}
+	}
+
+	.p-steps .p-steps-item.p-highlight .p-menuitem-link .p-steps-number,
+	.p-steps.content-icon .p-steps-item.p-highlight .p-menuitem-link .p-steps-number {
+		&:hover {
+			background: var(--epods--color-blue-700);
+		}
+	}
+	/* Hover state for clickable items - END*/
 
 	.p-steps .p-steps-item .p-menuitem-link .p-steps-number {
 		color: var(--epods--color-grey-950);
@@ -5626,6 +5664,7 @@
 		}
 	}
 
+	/* Step item for dot and icon variant (hidden number) - START*/
 	.p-steps.no-content .p-steps-item .p-menuitem-link .p-steps-number,
 	.p-steps.no-content .p-steps-item.p-disabled .p-menuitem-link .p-steps-number,
 	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number,
@@ -5637,7 +5676,9 @@
 	.p-steps.content-icon .p-steps-item.p-disabled .p-menuitem-link .p-steps-number {
 		overflow: hidden;
 	}
+	/* Step item for dot and icon variant (hidden number) - END*/
 
+	/* Step item for icon variant (icon setup) - START*/
 	.p-steps.content-icon.p-readonly .p-steps-item .p-menuitem-link .p-steps-number:before,
 	.p-steps.content-icon.p-readonly .p-steps-item.p-disabled .p-menuitem-link .p-steps-number:before,
 	.p-steps.content-icon .p-steps-item.p-highlight .p-menuitem-link .p-steps-number:before {
@@ -5662,5 +5703,6 @@
 		font-weight: 100;
 		color: var(--epods--color-grey-950);
 	}
+	/* Step item for icon variant (icon setup) - END*/
 }
 /* END - Stepper component */
