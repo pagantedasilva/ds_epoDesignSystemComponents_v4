@@ -22,19 +22,18 @@ import {
 import { Link } from '../Link';
 
 import debounce from 'lodash/debounce';
-import { FormControl } from '../Form-control';
 import { useStyletron } from '../../Themes';
-import { Popover, StatefulPopover } from '../Popover';
+import { Popover } from '../Popover';
 import { Input } from '../Input';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
-import { useFocusManager } from '../../Lib/FocusManager';
 
 // TODO: GENERAL REFACTOR :: MOVE LOGIC TO index.tsx
 
 const NUMBER_OF_RECENT_DOSSIERS_DISPLAYED = 3;
 const DOSSIER_ITEMS_LOCAL_STORAGE_KEY = 'dossierInputRecentItems';
+const NO_RESULTS_FROUND_MESSAGE = 'No results found';
 
-const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hideDossierIcon }: any) => {
+const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hideExternalLinkIcon }: any) => {
 	const [css] = useStyletron();
 
 	return (
@@ -50,7 +49,7 @@ const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hid
 						tabIndex={0}
 					>
 						{result.label}
-						{!hideDossierIcon && (
+						{!hideExternalLinkIcon && (
 							<MIcon size="1.8rem" icon="open_in_new" color="var(--epods--color-text-primary)" />
 						)}
 					</div>
@@ -65,7 +64,7 @@ const NoResultsModalContent = ({ inputValue, externalLinkLabel = 'Go to Ansera',
 
 	return (
 		<div className={css(modalContent())}>
-			<div className={css(modalHeaderText())}>Oh! No search results found in your files</div>
+			<div className={css(modalHeaderText())}>{NO_RESULTS_FROUND_MESSAGE}</div>
 			<div className={css(blueContainer())}>
 				<div className={css(boldSubtitle())}>
 					<MIcon size="4.8rem" icon="search" color={'var(--epods--color-text-primary-action)'} />
@@ -88,7 +87,6 @@ const FirstUserModalContent = ({ externalLink }: any) => {
 
 	return (
 		<div className={css(modalContent())}>
-			<div className={css(modalHeaderText())}>Hi there! First time usage? No worries</div>
 			<div className={css(blueContainer())}>
 				<div className={css(boldSubtitle())}>Examples of dossier formats:</div>
 
@@ -112,16 +110,16 @@ const DossierModal = ({
 	onSelectDossier,
 	recentOpenedDossiers,
 	searchResult,
-	hideDossierIcon,
+	hideExternalLinkIcon,
 	externalLink,
 	externalLinkLabel,
-	keyUpHandler
+	keyUpHandler,
 }: any) => {
 	const [css] = useStyletron();
 	const displaySearchResults = searchResult?.length;
 
 	return (
-		<div className={css(modalContainer())} data-epo="epo-dossier-input" onKeyUp={(event) => keyUpHandler(event)}>
+		<div className={css(modalContainer())} data-epo="epo-dossier-input" onKeyUp={event => keyUpHandler(event)}>
 			{!!displaySearchResults && !firstUser && (
 				<>
 					<div className={css(modalBody())}>
@@ -130,14 +128,14 @@ const DossierModal = ({
 								dossiers={recentOpenedDossiers}
 								subtitle="Recent"
 								onSelectDossier={onSelectDossier}
-								hideDossierIcon={hideDossierIcon}
+								hideExternalLinkIcon={hideExternalLinkIcon}
 							></ModalSection>
 						)}
 						<ModalSection
 							dossiers={searchResult}
 							subtitle="Search"
 							onSelectDossier={onSelectDossier}
-							hideDossierIcon={hideDossierIcon}
+							hideExternalLinkIcon={hideExternalLinkIcon}
 						></ModalSection>
 					</div>
 					<div className={css(modalFooter())}>
@@ -173,7 +171,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		positive,
 		error,
 		readOnly,
-		hideDossierIcon,
+		hideExternalLinkIcon,
 		externalLink,
 		externalLinkLabel,
 	} = props;
@@ -198,17 +196,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const keyUpHandler = (event: any) => {
 		if (event.key === 'ArrowUp') {
-			setIsModalOpen(false)
+			setIsModalOpen(false);
 		}
 		if (event.key === 'ArrowDown') {
-			setIsModalOpen(true)
+			setIsModalOpen(true);
 		}
-	}
+	};
 	const keyUpEscHandler = (event: any) => {
 		if (event.key === 'Escape') {
-			setIsModalOpen(false)
+			setIsModalOpen(false);
 		}
-	}
+	};
 
 	const handleSearchChange = (searchText: string) => {
 		setInputValue(searchText);
@@ -222,9 +220,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		: searchResult.filter(x => x.label?.toLowerCase().includes(inputValue.toLowerCase()));
 
 	const handleSelectDossier = (selectedDossier: DossierOption) => {
-		onSelectDossier(selectedDossier);
 		setIsModalOpen(false);
-		setInputValue(selectedDossier.label);
+		onSelectDossier(selectedDossier);
+		!readOnly && setInputValue(selectedDossier.label);
 
 		const shouldHandleRecentDossiersExternally = !!recentOpenedDossiers;
 
@@ -244,17 +242,19 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<Popover
-			content={() => <DossierModal
-				keyUpHandler={keyUpEscHandler}
-				inputValue={inputValue}
-				searchResult={filteredSearchResult}
-				recentOpenedDossiers={recentDossiers}
-				onSelectDossier={handleSelectDossier}
-				firstUser={firstUser}
-				hideDossierIcon={hideDossierIcon}
-				externalLink={externalLink}
-				externalLinkLabel={externalLinkLabel}
-			></DossierModal>}
+			content={() => (
+				<DossierModal
+					keyUpHandler={keyUpEscHandler}
+					inputValue={inputValue}
+					searchResult={filteredSearchResult}
+					recentOpenedDossiers={recentDossiers}
+					onSelectDossier={handleSelectDossier}
+					firstUser={firstUser}
+					hideExternalLinkIcon={hideExternalLinkIcon}
+					externalLink={externalLink}
+					externalLinkLabel={externalLinkLabel}
+				></DossierModal>
+			)}
 			isOpen={isModalOpen}
 			//placement="bottom"
 			onClickOutside={() => setIsModalOpen(false)}
@@ -269,7 +269,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						...paddingSize('0', '0', '0', '0'),
 					},
 				},
-			}} >
+			}}
+		>
 			<div
 				data-epo={`epo-dossier-input`}
 				part={`epo-datepicker`}
@@ -283,7 +284,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					onChange={(event: any) => handleSearchChange(event.currentTarget.value)}
 					onFocus={() => !disabled && setIsModalOpen(true)}
 					onKeyUp={event => keyUpHandler(event)}
-					className={css({ width: 'var(--epods--dossier-input-width)', maxWidth: 'var(--epods--dossier-input-width)' })}
+					className={css({
+						width: 'var(--epods--dossier-input-width)',
+						maxWidth: 'var(--epods--dossier-input-width)',
+					})}
 					startEnhancer={
 						<MIcon
 							size="1.8rem"
@@ -333,6 +337,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					value={inputValue}
 					disabled={disabled}
 					error={error}
+					positive={positive}
+					readOnly={readOnly}
 				/>
 				<span ref={positionRef}></span>
 			</div>
