@@ -9,8 +9,8 @@ export default {
 	title: 'Drupal/Navigation/Breadcrumbs',
 	component: _Breadcrumbs,
 	argTypes: {
-		collapse: { table: { category: 'Options' } },
-		uncollapsedItems: { table: { category: 'Options' } },
+		collapse: { table: { category: 'Options' }, defaultValue: true },
+		uncollapsedItems: { table: { category: 'Options' }, defaultValue: 2 },
 		items: { table: { category: 'Content', disable: true } },
 		children: { table: { category: 'Content', disable: true } },
 		displayHomeIcon: {

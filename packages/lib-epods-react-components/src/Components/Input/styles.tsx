@@ -23,7 +23,6 @@ export const InputBaseFontStyle = ($theme: any) => {
 		minWidth: '0',
 		...$theme.typography.fontBaseP,
 		fontSize: 'var(--epods--font-size-p)',
-		color: $theme.colors.grey950,
 	};
 };
 
@@ -99,6 +98,18 @@ export const InputEpoCustoms = (
 	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
 	const readOnlyColorType = props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
+
+	const finalValue = {
+		...focusCtrl,
+		...errorCtrl,
+		...positiveCtrl,
+		...warningCtrl,
+		...readonlyCtrl,
+		...disabledCtrl,
+		...readOnlyColorType,
+	}
+
+	console.log("DISABLED INPUT :: ", JSON.stringify(finalValue))
 
 	return {
 		...focusCtrl,

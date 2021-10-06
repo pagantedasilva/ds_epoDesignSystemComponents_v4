@@ -12,14 +12,12 @@
 	--epods--slider--thumb-height: 2.4rem;
 	--epods--slider--thumb-width: 1.7rem;
 	--epods--slider--inner-thumb-width: 0.1rem;
-	--epods--slider--inner-thumb-height: 0.8rem;
+	--epods--slider--inner-thumb-height: 1rem;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods-slider-trackPaddingBottom: 0.8rem;
 		--epods-slider-thumbCircleWidh: 3.2rem;
 		--epods-slider-thumbCircleHeight: 3.2rem;
-		--epods--slider--inner-thumb-width: 0.1rem;
-		--epods--slider--inner-thumb-height: 0.8rem;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
@@ -30,7 +28,5 @@
 		--epods-slider-trackPaddingBottom: 0.9rem;
 		--epods-slider-thumbCircleWidh: 3.4rem;
 		--epods-slider-thumbCircleHeight: 3.4rem;
-		--epods--slider--inner-thumb-width: 0.1rem;
-		--epods--slider--inner-thumb-height: 1rem;
 	}
 }

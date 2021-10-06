@@ -17,7 +17,7 @@ export default {
 		title: { table: { category: 'Content' } },
 		text: {
 			table: { category: 'Content' },
-			defaultValue: 'Feedback message message message message message message',
+			defaultValue: 'This is an example of a feedback message',
 		},
 		externalLink: { table: { disable: true } },
 		link: { table: { disable: true } },

@@ -13,7 +13,7 @@ export default {
 	argTypes: {
 		disabled: { table: { category: 'Theme and layout' } },
 		iconBefore: { table: { category: 'Theme and layout' } },
-		iconAfter: { table: { category: 'Theme and layout' }, defaultValue: 'link' },
+		iconAfter: { table: { category: 'Theme and layout' }, defaultValue: 'open_in_new' },
 		children: { table: { disable: true } },
 		as: { table: { disable: true } },
 		// -----------------------------------
@@ -115,23 +115,15 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ iconAfter = 'link', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 	const myRef = React.createRef();
 	return (
-		<div className="p-m my-0 ">
-			<Link
-				{...args}
-				onMouseOver={() => console.log(myRef)}
-				root-ref={myRef}
-				className="m-s"
-				data-attr="test-attr"
-				tabIndex={0}
-				aria-label="Link to nowhere"
-				href={'javascript:void(0)'}
-				iconAfter={iconAfter}
-			>
-				Link to nowhere
-			</Link>
-		</div>
+		<p className="p-m my-0 ">
+			Go to{' '}
+			<Link href={'javascript:void(0)'} {...args}>
+				Patent Workbench (PWB)
+				</Link>
+				.
+		</p>
 	);
 };

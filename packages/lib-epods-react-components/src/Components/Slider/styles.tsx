@@ -92,8 +92,8 @@ export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 				};
 			}
 			return {
-				innerWidth: $theme.slider.thumbTickWidth,
-				innerHeight: $theme.slider.thumbTickHeight,
+				width: $theme.slider.thumbTickWidth,
+				height: $theme.slider.thumbTickHeight,
 			};
 		},
 	};
@@ -115,8 +115,8 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				fontSize: $theme.slider.fontSize,
 				lineHeight: $theme.slider.lineHeight,
 				top: $theme.slider.thumbValueTop,
-				innerWidth: $theme.slider.thumbTickWidth,
-				innerHeight: '10px',
+				width: $theme.slider.thumbTickWidth,
+				height: $theme.slider.thumbTickHeight,
 			};
 		},
 	};

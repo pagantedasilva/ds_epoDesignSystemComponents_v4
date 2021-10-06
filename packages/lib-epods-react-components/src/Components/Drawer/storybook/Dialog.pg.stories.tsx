@@ -40,6 +40,10 @@ export default {
 				<div className="docstable">
 					<style>
 						{`
+						table.docblock-argstable {
+							position: relative;
+							z-index: 9999999999999;
+						}
 						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
 							color: #333333;
 							text-transform: none;
