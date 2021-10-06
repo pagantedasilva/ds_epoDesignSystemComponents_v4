@@ -66,7 +66,7 @@ export const Base = (args: IPropTypes) => {
 		clickControl(args, _selected, index, setSelected);
 	};
 
-	const { onClick, ...rest } = args;
+	const { selected, onClick, ...rest } = args
 
 	return (
 		<ButtonGroup
