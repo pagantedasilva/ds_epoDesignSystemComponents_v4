@@ -90,19 +90,13 @@ export const Basic = () => {
 				</FormControl>
 			</div>
 			<div className="mt-l">
-				<ApplicationNumber
-					phase={phaseValue[0].id || 'default'}
-					number={appNumberValue[0].label || 'default'}
-				/>
+				<ApplicationNumber phase={phaseValue[0].id} number={appNumberValue[0].label} />
 			</div>
 		</div>
 	);
 };
 
 export const ApplicationNumberWithoutPhase = () => {
-	const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
-		{ label: 'Search', id: 'search' },
-	]);
 	const [appNumberValue, setAppNumberValue] = useState<{ label: string; id: string }[]>([
 		{ label: 'PCT 1234 567 89', id: 'pct' },
 	]);
@@ -262,6 +256,7 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 			];
 
 			const foundItem = copyValues.find(item => item.isValid);
+
 			if (foundItem.value) {
 				navigator.clipboard.writeText(foundItem.value);
 			}
