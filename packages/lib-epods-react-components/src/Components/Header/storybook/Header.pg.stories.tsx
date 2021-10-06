@@ -27,7 +27,7 @@ export default {
 	parameters: {
 		docs: {
 			source: {
-				type: 'dynamic', // It shows all code of story not only the button definition
+				type: 'dynamic',
 			},
 			page: () => (
 				<div className="docstable">
