@@ -5,7 +5,7 @@ export const dossierContainer = () => {
 	return {
 		width: 'var(--epods--dossier-input-width)',
 		position: 'relative',
-		display: 'inline-flex'
+		display: 'inline-flex',
 	} as StyleObject;
 };
 
@@ -70,7 +70,6 @@ export const blueContainer = () => {
 		background: 'var(--epods--color-bg-active)',
 		display: 'flex',
 		flexDirection: 'column',
-		marginTop: 'var(--epods--space-inset-m)',
 		padding: 'var(--epods--space-inset-m)',
 	} as StyleObject;
 };
@@ -95,6 +94,7 @@ export const noResultsBoldText = () => {
 export const modalHeaderText = () => {
 	return {
 		paddingTop: 'var(--epods--space-inset-s)',
+		paddingBottom: 'var(--epods--space-inset-m)',
 	} as StyleObject;
 };
 

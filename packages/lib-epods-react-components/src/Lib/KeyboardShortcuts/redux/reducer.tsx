@@ -1,4 +1,5 @@
-import { State, Action, ConflictKeys } from './types';
+import { initializeShortcut } from './initializeStateFromDefinition';
+import { State, Action, ConflictKeys, KeyboardShortcutState } from './types';
 
 export function getPotencialConflict(state: State, id: string, newKeys?: string) {
 	const toCompare = state.shortcuts[id];
@@ -234,12 +235,28 @@ export function keyboardShortcutReducer(state: State, action: Action): State {
 			}
 		}
 		case 'ADD_CHILD_SHORTCUTS': {
-			const { state: childState } = action.payload;
+			const { shortcuts } = action.payload;
 
 			return {
 				...state,
 				shortcuts: {
 					...state.shortcuts,
+					...shortcuts.reduce(
+						(acc: Record<string, KeyboardShortcutState>, cur) => ({
+							...acc,
+							[cur.id]: initializeShortcut(cur),
+						}),
+						{},
+					),
+				},
+			};
+		}
+		case 'SYNC_FROM_PARENT': {
+			const { state: childState } = action.payload;
+
+			return {
+				...state,
+				shortcuts: {
 					...childState.shortcuts,
 				},
 			};

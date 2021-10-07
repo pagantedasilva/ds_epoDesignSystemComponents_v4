@@ -39,7 +39,8 @@ export type ActionType =
 	| 'RESET_ALL_SHORTCUT_KEYS'
 	| 'IMPORT_SHORTCUTS'
 	| 'OVERRIDE_CONNFLICT'
-	| 'ADD_CHILD_SHORTCUTS';
+	| 'ADD_CHILD_SHORTCUTS'
+	| 'SYNC_FROM_PARENT';
 
 export type Action =
 	| { type: 'DESACTIVATE_SHORTCUT_BY_ID'; payload: { id: string } }
@@ -51,7 +52,8 @@ export type Action =
 	| { type: 'RESET_ALL_SHORTCUT_KEYS' }
 	| { type: 'IMPORT_SHORTCUTS'; payload: { contents: SerializedState } }
 	| { type: 'OVERRIDE_CONNFLICT'; payload: Conflict }
-	| { type: 'ADD_CHILD_SHORTCUTS'; payload: { state: State } };
+	| { type: 'ADD_CHILD_SHORTCUTS'; payload: { shortcuts: KeyboardShortcutDefinition[] } }
+	| { type: 'SYNC_FROM_PARENT'; payload: { state: State } };
 
 export type Conflict = ConflictKeys | ConflictActive;
 export type ConflictKeys = {

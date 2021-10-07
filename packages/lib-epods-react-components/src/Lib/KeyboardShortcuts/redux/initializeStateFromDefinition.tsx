@@ -16,6 +16,19 @@ function compareSets<T>(a: Set<T>, b: Set<T>) {
 	for (var val of a) if (!b.has(val)) return false;
 	return true;
 }
+
+export function initializeShortcut(definition: KeyboardShortcutDefinition): KeyboardShortcutState {
+	return {
+		...definition,
+		keys: definition.initialKeys,
+		isActive: true,
+		isInPage: false,
+		instances: 0,
+		triggerIfUnfocusedSingleInstance: false,
+		hasConflict: false,
+	};
+}
+
 export function initializeStateFromDefinition(
 	allShortcuts: KeyboardShortcutDefinition[],
 	options: Options = {
