@@ -130,7 +130,7 @@
 	/* Spacing - Inset square */
 	/* ------------------------- */
 	--epods--space-inset-xxs: 0.2rem;
-	--epods--space-inset-xs: 0.4rem;
+	--epods--space-inset-xs: 0.3rem;
 	--epods--space-inset-s: 0.7rem;
 	--epods--space-inset-m: 1.4rem;
 	--epods--space-inset-l: 2.8rem;
@@ -140,7 +140,7 @@
 	/* Spacing - NEGATIVE Inset :: CSS checker have issues with minimized css and calc() operations */
 	/* ------------------------- */
 	--epods--space-inset-negative-xxs: -0.2rem;
-	--epods--space-inset-negative-xs: -0.4rem;
+	--epods--space-inset-negative-xs: -0.3rem;
 	--epods--space-inset-negative-s: -0.7rem;
 	--epods--space-inset-negative-m: -1.4rem;
 	--epods--space-inset-negative-l: -2.8rem;
@@ -182,7 +182,7 @@
 	--epods--card-img-size: 17rem;
 
 	// XL and up variables
-	@media screen and (min-width: $epo-laptop-small-xl) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		/***/
 		/* Spacing - Inset square */
 		/* ------------------------- */

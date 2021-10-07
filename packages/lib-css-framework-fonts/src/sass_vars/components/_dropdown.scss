@@ -68,7 +68,7 @@
 	--epods--dropdrown-text-color: var(--epods--color-grey-950);
 	--epods--placeholder-color: var(--epods--color-grey-500);
 
-	@media screen and (min-width: 1600px) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--dropdrown-text-size: 1.6rem;
 		--epods--dropdrown-text-height: 2.4rem;
@@ -85,7 +85,7 @@
 		--epods--dropdown-popover-option-padding-h: 0.8rem;
 	}
 
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--dropdrown-text-size: 1.8rem;
 		--epods--dropdrown-text-height: 2.8rem;

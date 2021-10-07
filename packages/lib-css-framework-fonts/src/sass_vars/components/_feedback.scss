@@ -11,7 +11,7 @@
 	--epods--feedback-staticText-line-height: 2.2rem;
 	--epods--feedback-text-font-size: 1.6rem;
 
-	@media screen and (min-width: 1600px) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--feedback-height: 4rem;
 		--epods--feedback-body-padding-topBottom: 0.8rem;
@@ -19,7 +19,7 @@
 		--epods--feedback-link-padding: 1.2rem;
 	}
 
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--feedback-height: 4.6rem;
 		--epods--feedback-body-padding-topBottom: 0.9rem;
