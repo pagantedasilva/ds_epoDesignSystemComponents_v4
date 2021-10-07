@@ -11,7 +11,6 @@ import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 
 import epoLogo from './EPO-logo.gif';
-import { Tooltip } from '../../Tooltip';
 
 export default {
 	title: 'Navigation/Header',
@@ -20,16 +19,10 @@ export default {
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {
-		actions: {
-			//argTypesRegex: '^on.*',
-			//handles: ['mouseover', 'click .btn'],
-		},
+		actions: {},
 		docs: {
-			source: {
-				// type: 'code' // It shows all code of story not only the button definition
-			},
 			description: {
-				component: '',
+				component: 'Header appears in the main region on the top of the page',
 			},
 		},
 	},

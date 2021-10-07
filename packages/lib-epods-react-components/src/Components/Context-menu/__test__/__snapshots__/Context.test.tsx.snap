@@ -157,26 +157,26 @@ exports[`Context-menu component when the user adds nested component 1`] = `
           value="30"
         >
           <div
-            class="epo_bm epo_cx epo_cy epo_cz epo_br epo_d0 epo_d1 epo_bt epo_d2 epo_d3 epo_d4"
+            class="epo_bm epo_cx epo_cy epo_cz epo_br epo_d0 epo_d1 epo_bt epo_d2"
           >
             30
           </div>
           <div
-            class="epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_d3 epo_dc"
+            class="epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db"
           />
         </div>
       </div>
     </div>
     <div
-      class="epo_ae epo_dd epo_al epo_c1 epo_c2 epo_de"
+      class="epo_ae epo_dc epo_al epo_c1 epo_c2 epo_dd"
     >
       <div
-        class="epo_cy epo_df epo_br epo_dg epo_d2"
+        class="epo_cy epo_de epo_br epo_df epo_d2"
       >
         0
       </div>
       <div
-        class="epo_cy epo_df epo_br epo_dg epo_d2"
+        class="epo_cy epo_de epo_br epo_df epo_d2"
       >
         100
       </div>

@@ -11,8 +11,10 @@ import {
 import { IDummyProps } from './types';
 import { TooltipDoc as Tooltip } from '../Tooltip/storybook/TooltipDoc';
 
+const validPhases = ['search', 'examination', 'opposition', 'appeal', 'post grand'];
+
 function ViewLocal(props: IDummyProps) {
-	const { phase, language = 'EN', contextMenu, number, dossierNumber } = props;
+	const { phase = '', language = 'EN', contextMenu, number, dossierNumber } = props;
 	const ref = React.useRef<HTMLDivElement | null>(null);
 
 	const codePhase = phase && phase.length > 0 ? phase[0].toUpperCase() : 'S';
@@ -24,36 +26,53 @@ function ViewLocal(props: IDummyProps) {
 		}
 	};
 
-	const handleOnKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-		if (event.key === ' ') {
-			writeToClipboard(number)
+	const handleOnKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, value: string) => {
+		if ([' ', 'Enter'].includes(event.key)) {
+			writeToClipboard(value);
 		}
 	};
 
-	const phaseLabel = getPhaseDetails(phase?.toLowerCase(), theme).label;
+	// phase !== 'undefined' is for batavia documentation
+	const isPhaseDisplayed = phase.length > 0 && phase !== 'undefined' && validPhases.includes(phase);
+	let phaseLabel = '';
+	let phaseCssRules;
+
+	// Phase might be defined with an unexpected phase
+	if (phase.length > 0 && phase !== 'undefined' && !validPhases.includes(phase)) {
+		console.warn(
+			"The phase value has an unexpected value. It accepts any value of 'search', 'examination', 'opposition', 'appeal', 'post grand'",
+		);
+	}
+
+	if (isPhaseDisplayed) {
+		phaseLabel = getPhaseDetails(phase.toLowerCase(), theme).label;
+		phaseCssRules = css(applicationPhaseStyle(phase, theme));
+	}
+
 	const phaseTooltip = `${phaseLabel} phase`;
 
 	return (
-		<div
-			data-epo="epo-application-number"
-			className={css({ display: 'flex', flexDirection: 'column' })}
-			onKeyDown={handleOnKeyDown}
-		>
-			<div className={css({ display: 'flex' })} tabIndex={0} onClick={() => writeToClipboard(number)}>
-				<Tooltip content={phaseTooltip} placement="bottom">
-					{phase && <div className={css(applicationPhaseStyle(phase, theme))}>{codePhase}</div>}
-				</Tooltip>
+		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
+			<div className={css({ display: 'flex' })} onClick={() => writeToClipboard(number)}>
+				{isPhaseDisplayed && (
+					<Tooltip content={phaseTooltip} placement="bottom">
+						<button className={phaseCssRules}>{codePhase}</button>
+					</Tooltip>
+				)}
 				<Tooltip
 					content="Click to copy the number"
 					placement="right"
 					mountNode={ref.current ? ref.current : undefined}
 				>
-					<div className={css({ display: 'flex' })}>
-						<div className={css(applicationProcedureStyle(number, theme, phase))}>{number}</div>
-					</div>
+					<button
+						className={css(applicationProcedureStyle(number, theme, phase))}
+						onKeyDown={event => handleOnKeyDown(event, number)}
+					>
+						{number}
+					</button>
 				</Tooltip>
 				<Tooltip content="Procedural language" placement="bottom">
-					{language && <div className={css(applicationLanguageStyle(number, theme))}>{language}</div>}
+					{language && <button className={css(applicationLanguageStyle(number, theme))}>{language}</button>}
 				</Tooltip>
 				<span ref={ref}></span>
 				{contextMenu}
@@ -65,7 +84,12 @@ function ViewLocal(props: IDummyProps) {
 						onClick={() => writeToClipboard(dossierNumber)}
 					>
 						<div className={css(applicationNumberDossierLines(number, theme))}></div>
-						<div className={css(applicationNumberDossierNumber(theme))}>{dossierNumber}</div>
+						<button
+							className={css(applicationNumberDossierNumber(theme))}
+							onKeyDown={event => handleOnKeyDown(event, dossierNumber)}
+						>
+							{dossierNumber}
+						</button>
 					</div>
 				)}
 			</Tooltip>

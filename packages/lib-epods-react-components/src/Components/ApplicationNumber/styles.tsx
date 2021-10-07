@@ -2,6 +2,7 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
 
 export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
+	border: 'none',
 	display: 'flex',
 	alignItems: 'center',
 	fontWeight: 'normal',
@@ -29,6 +30,7 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
 	const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
 	return {
+		border: 'none',
 		display: 'flex',
 		alignItems: 'center',
 		fontWeight: 'normal',
@@ -100,6 +102,8 @@ export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
 	fontSize: theme.applicationNumber.fontSize,
 	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,
+	border: 'none',
+	background: 'transparent',
 });
 
 export const getPhaseDetails = (phaseKey: string = 'default', theme: typeof Theme) => {

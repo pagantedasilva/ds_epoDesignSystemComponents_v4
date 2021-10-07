@@ -1,9 +1,9 @@
 import React from 'react';
 
-import { ApplicationNumber } from "../index";
+import { ApplicationNumber } from '../index';
 import '@epo/css-framework/lib/index.min.css';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { IDummyProps } from "../types";
+import { IDummyProps } from '../types';
 
 export default {
 	title: 'Drupal/Information/ApplicationNumber',
@@ -97,7 +97,7 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ phase = "search", number = "PCT 1234 567 89", ...args }: IDummyProps) => (
+export const PlaygroundLite = ({ phase = 'search', number = 'PCT 1234 567 89', ...args }: IDummyProps) => (
 	<div className="p-m">
 		<ApplicationNumber {...args} number={number} phase={phase} />
 	</div>
