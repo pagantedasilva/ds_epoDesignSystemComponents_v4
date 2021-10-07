@@ -62,6 +62,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				return {
 					...ForceRemoveBorders,
 					backgroundColor: 'transparent',
+					color: 'inherit'
 				};
 			},
 		},
@@ -72,6 +73,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					...InputSpacing($theme, props),
 					...InputDisabledStyle($theme, props),
 					...InputColorStyle($theme, props),
+					color: 'inherit',
 					backgroundColor: 'transparent',
 				};
 			},

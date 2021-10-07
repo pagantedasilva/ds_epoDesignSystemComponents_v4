@@ -12,6 +12,7 @@ import {
 	fluidBodyContentStyle,
 	fluidBodyStyle,
 	staticBodyContentStyle,
+	snackbarBaseStylesInline,
 } from './styles';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
@@ -57,7 +58,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	return (
-		<span className={css(snackbarBaseStyles)}>
+		<span className={css(props.noShadow ? snackbarBaseStylesInline : snackbarBaseStyles)}>
 			<div className={props.className}>
 				<Toast
 					ref={ref}
@@ -72,13 +73,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								props.noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
 							)}
 						>
-							{props.displayTitleOnTooltip ? (
+							{!props.hideIcon && props.displayTitleOnTooltip && (
 								<StatefulTooltip position={'bottom'} content={props.title || automaticTitles[kind]}>
 									<span>
 										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
 									</span>
 								</StatefulTooltip>
-							) : (
+							)}
+							{!props.hideIcon && !props.displayTitleOnTooltip && (
 								<MIcon icon={kindIcon} color={colorIcon} size={'2.4rem'} aria-hidden="true"></MIcon>
 							)}
 						</div>

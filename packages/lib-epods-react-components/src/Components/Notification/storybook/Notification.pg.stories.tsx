@@ -3,6 +3,8 @@ import React from 'react';
 import { DocNotification as Notification, IPropTypes } from './NotificationDoc';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Avatar } from '../../Avatar';
+import { Feedback } from '../../Feedback';
 export default {
 	title: 'Drupal/Overlays/Notification',
 	component: Notification,
@@ -15,6 +17,7 @@ export default {
 			table: { category: 'Content' },
 			defaultValue: 'User communication coming from the system or from another user, i.e., inbox message',
 		},
+		customContent: { table: { category: 'Non-properties' }, type: 'boolean', defaultValue: false },
 		layout: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
 		link: { table: { disable: true } },
@@ -79,22 +82,22 @@ export default {
 						}
 						
 						button[title="Reset controls"] {
-    border-radius: 0.4rem;
-    height: 3rem;
-    margin-top: -0.6rem;
-    background: white;
-    color: var(--epods--color-bluegrey-500);
-}
+							border-radius: 0.4rem;
+							height: 3rem;
+							margin-top: -0.6rem;
+							background: white;
+							color: var(--epods--color-bluegrey-500);
+						}
 
-thead.docblock-argstable-head tr th {
-    color: #333 !important;
-}
+						thead.docblock-argstable-head tr th {
+							color: #333 !important;
+						}
 
-.os-content pre {
-    background: #333 !important;
-    margin-left: -0.6rem;
-}
-.os-content button {
+						.os-content pre {
+							background: #333 !important;
+							margin-left: -0.6rem;
+						}
+						.os-content button {
 
 							height: 3rem;
 							width: 3rem;
@@ -128,13 +131,19 @@ export const PlaygroundLite = ({
 	externalLink = { text: 'Take action', action: () => alert('click') },
 	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
-}: IPropTypes) => (
+}: IPropTypes & { customContent: boolean; }) => (
 	<div
 		className="p-m my-0"
 		style={{
-			width: '50rem',
+			width: '60rem',
 		}}
 	>
-		<Notification {...args} text={text} externalLink={externalLink} link={link} />
+		<Notification {...args} text={text} externalLink={externalLink} link={link} >
+			{args.customContent &&
+				<div className="w-100 w100">
+					<Feedback className="mt-m" closeable={false} hideIcon noShadow noEllipsis kind="negative" title='This is a placeholder:' text='add your custom content here' />
+				</div>
+			}
+		</Notification>
 	</div>
 );

@@ -7,7 +7,11 @@ export default {
 	title: 'Drupal/Overlays/StatefulPopover',
 	component: StatefulPopover,
 	argTypes: {
-		placement: { table: { category: 'Theming and layout' }, defaultValue: 'right' },
+		placement: {
+			table: { category: 'Theming and layout' },
+			defaultValue: 'auto',
+			options: ["top", "bottom", "left", "right", "auto"]
+		},
 		showArrow: { table: { disable: true }, defaultValue: true },
 		BgColor: { table: { disable: true } },
 		children: { table: { disable: true } },
@@ -141,7 +145,8 @@ export const PlaygroundLite = ({
 	...args
 }: IPropTypes) => (
 	<div
-		className="py-xl my-0 d-flex"
+		className="d-flex"
+		style={{ width: 'fit-content', height: '20rem', alignItems: 'center', justifyContent: 'center' }}
 	>
 		<StatefulPopover
 			{...args}
@@ -153,16 +158,15 @@ export const PlaygroundLite = ({
 			content={({ close }) => (
 				<div style={{ maxWidth: '35rem' }} >
 					<p>
-						Content render prop is passed a <code>close()</code> callback so it you can manually trigger
-						popover close from within
+						Check the following link for more information:
 					</p>
-					<Button theme="tertiary" onClick={close}>
-						Close
+					<Button theme="tertiary" onClick={close} iconBefore="open_in_new">
+						Open all notifications
 					</Button>
 				</div>
 			)}
 		>
-			<Button className="my-m mx-auto">Open stateful-popover</Button>
+			<Button iconBefore="info" theme="tertiary-phantom"></Button>
 		</StatefulPopover>
 	</div>
 );

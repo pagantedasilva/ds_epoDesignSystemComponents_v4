@@ -73,6 +73,13 @@ export const overrides = (props: ISmartProps) => {
 				id: props.id,
 			},
 		},
+		InnerContainer: {
+			style: () => {
+				return {
+					width: 'calc(100% - 22px)'
+				};
+			},
+		},
 		CloseIcon: {
 			component: CloseComponent,
 		},

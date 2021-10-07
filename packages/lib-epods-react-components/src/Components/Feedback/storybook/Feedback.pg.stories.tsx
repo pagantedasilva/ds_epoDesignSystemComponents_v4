@@ -11,6 +11,7 @@ export default {
 	argTypes: {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
+		noShadow: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },
 		noEllipsis: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
@@ -19,8 +20,9 @@ export default {
 			table: { category: 'Content' },
 			defaultValue: 'This is an example of a feedback message',
 		},
+		hideIcon: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
-		link: { table: { disable: true } },
+		link: { table: { category: 'Content' }, defaultValue: { text: `Undo`, url: 'javascript:void(0)' } },
 		children: { table: { disable: true } },
 		onClose: { table: { disable: true } },
 		onBlur: { table: { disable: true } },

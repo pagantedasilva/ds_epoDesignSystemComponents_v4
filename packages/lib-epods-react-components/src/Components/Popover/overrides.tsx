@@ -46,7 +46,7 @@ export const overrides = (props: any) => {
 		Body: {
 			style: ({ $theme }: any) => {
 				return {
-					...popoverBodyStyle($theme),
+					//...popoverBodyStyle($theme),
 					//...(overrides.Body && overrides.Body.style),
 				};
 			},

@@ -22,8 +22,8 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		borderRightStyle: 'solid',
 		borderRightWidth: 2,
 
-		paddingRight: icononly === 'true' ? $theme.sizing.scale1200 : $theme.sizing.scale700,
-		paddingLeft: $theme.sizing.scale1200,
+		paddingRight: icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
+		paddingLeft: 'var(--epods--space-inset-l)',
 
 		cursor: 'pointer',
 		display: 'flex',
@@ -77,6 +77,7 @@ export const STYLES: Record<string, StyleObject> = {
 	ICON: {
 		width: Theme.sizing.scale650,
 		height: Theme.sizing.scale650,
+		fontSize: Theme.sizing.scale650,
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',

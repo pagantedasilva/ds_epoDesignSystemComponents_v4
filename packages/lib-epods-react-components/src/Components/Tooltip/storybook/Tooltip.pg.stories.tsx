@@ -9,7 +9,11 @@ export default {
 	title: 'Drupal/Overlays/Tooltip',
 	component: Tooltip,
 	argTypes: {
-		placement: { table: { category: 'Theming and layout' }, defaultValue: 'bottom' },
+		placement: {
+			table: { category: 'Theming and layout' },
+			defaultValue: 'bottom',
+			options: ["top", "bottom", "left", "right", "auto"]
+		},
 		children: { table: { disable: true } },
 		initialState: { table: { disable: true } },
 		content: { table: { disable: true } },
@@ -132,7 +136,7 @@ thead.docblock-argstable-head tr th {
 
 export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
 	return (
-		<div className="py-m my-0 ml-l pl-l d-flex" style={{ width: 'fit-content' }}>
+		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '13rem', alignItems: 'center', marginLeft: '20rem' }}>
 			<Tooltip {...args} content="Download invoice" placement={placement}>
 				<Link href={'javascript:void(0)'} >Open</Link>
 			</Tooltip>
