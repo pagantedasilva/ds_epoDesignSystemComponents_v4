@@ -307,19 +307,19 @@
 			.p-fileupload-choose:not(.p-disabled) {
 				background: var(--epods--color-grey-0); // EPO Button
 				color: var(--epods--color-bluegrey-500);
-				border-color: var(--epods--border-color); // EPO Button
+				border-color: var(--epods--color-bluegrey-100); // EPO Button
 			}
-
+		
 			.p-fileupload-choose:not(.p-disabled):hover {
-				background: var(--epods--color-grey-200); // EPO Button
-				color: var(--epods--upload-choose-button-disabled-hover-text-color);
-				border-color: var(--epods--border-color); // EPO Button
+				background: var(--epods--color-bluegrey-50); // EPO Button
+				color: var(--epods--color-bluegrey-700);
+				border-color: var(--epods--color-bluegrey-100); // EPO Button
 			}
-
-			.p-fileupload-choose.p-disabled {
-				background: var(--epods--color-blue-100); // EPO Button
-				color: var(--epods--color-grey-0);
-				border-color: var(--epods--color-blue-100); // EPO Button
+		
+			.p-fileupload-choose:not(.p-disabled):active {
+				background: var(--epods--color-bluegrey-100); // EPO button
+				color: var(--epods--color-bluegrey-700);
+				border-color: var(--epods--color-bluegrey-100); // EPO button
 			}
 
 			.pi.pi-plus:before {

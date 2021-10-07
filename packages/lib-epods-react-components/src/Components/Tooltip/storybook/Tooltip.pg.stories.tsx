@@ -4,11 +4,12 @@ import { Button } from '../../Button';
 import { TooltipProps } from '../';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Link } from '../../Link';
 export default {
 	title: 'Drupal/Overlays/Tooltip',
 	component: Tooltip,
 	argTypes: {
-		placement: { table: { category: 'Theming and layout' }, defaultValue: 'right' },
+		placement: { table: { category: 'Theming and layout' }, defaultValue: 'bottom' },
 		children: { table: { disable: true } },
 		initialState: { table: { disable: true } },
 		content: { table: { disable: true } },
@@ -131,11 +132,9 @@ thead.docblock-argstable-head tr th {
 
 export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
 	return (
-		<div className="py-m my-0 d-flex" style={{ width: 'fit-content' }}>
-			<Tooltip {...args} content="Tooltips display short messages" placement={placement}>
-				<span className="py-m my-0 mx-auto">
-					<Button theme="primary">Hover here</Button>
-				</span>
+		<div className="py-m my-0 ml-l pl-l d-flex" style={{ width: 'fit-content' }}>
+			<Tooltip {...args} content="Download invoice" placement={placement}>
+				<Link href={'javascript:void(0)'} >Open</Link>
 			</Tooltip>
 		</div>
 	);

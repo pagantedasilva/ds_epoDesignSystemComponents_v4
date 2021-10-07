@@ -121,7 +121,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			component: (props: any) => <MIcon icon="visibility" size="1.rem" {...props} />,
 		},
 		ClearIconContainer: {
-			style: () => {
+			style: ({ $theme }: any) => {
 				return {
 					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
 					':before': {
@@ -131,7 +131,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 						position: 'absolute' as any,
 						zIndex: 1,
 						//TODO: change hex colors for color palette variables
-						color: '#5E7C8F',
+						color: $theme.colors.grey950,
 						fontSize: '1.8rem',
 					},
 				};

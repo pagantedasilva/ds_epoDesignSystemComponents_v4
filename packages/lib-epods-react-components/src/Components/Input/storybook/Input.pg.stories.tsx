@@ -19,7 +19,7 @@ export default {
 		placeholder: { table: { disable: true } },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
-		warning: { table: { category: 'Theme and layout' } },
+		warning: { table: { disable: true } },
 		type: { table: { category: 'Theme and layout' } },
 		value: { table: { disable: true } },
 		clearOnEscape: { table: { disable: true } },
@@ -141,7 +141,7 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, positive, disabled, ...args }: IPropTypes) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef();
 	return (
@@ -153,6 +153,9 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 		>
 			<FormControl
 				caption="Optional help text	"
+				error={error}
+				positive={positive}
+				disabled={disabled}
 				label={
 					<>
 						Input example <span className="regular">(optional)</span>

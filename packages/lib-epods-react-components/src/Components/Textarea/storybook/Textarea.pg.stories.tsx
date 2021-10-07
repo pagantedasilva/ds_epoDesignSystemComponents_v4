@@ -132,14 +132,15 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ error, disabled, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, disabled, positive, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState('');
-	const maxChars = 15;
+	const maxChars = 50;
 	return (
 		<div className="p-xs my-0">
 			<FormControl
 				error={error || value?.length > maxChars}
 				disabled={disabled}
+				positive={positive}
 				label={
 					<>
 						Textarea: <span className="regular">(optional)</span>

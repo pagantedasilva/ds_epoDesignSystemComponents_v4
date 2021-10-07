@@ -65,7 +65,6 @@ export const View = (props: EpoType & IOpenInterface) => {
 			<span style={{ display: 'inline-flex', width: htmlFor === 'sideBar' ? '100%' : 'inherit' }}>
 				{props.navLink ? (
 					// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
-					// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
 					<></>
 				) : (
 					// @ts-ignore // To investigate later more, it's blocker for build

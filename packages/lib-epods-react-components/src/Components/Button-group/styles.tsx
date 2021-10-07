@@ -11,9 +11,9 @@ export const groupStyles = (props: any): StyleObject => {
 export const firstButtonStyles = {};
 
 export const lastButtonStyles = {
-	marginLeft: '-0.1rem!important',
+	marginLeft: '-0.1rem !important',
 };
 
 export const buttonBaseStyles = {
-	//marginLeft: '-0.1rem!important',
+	marginLeft: '-0.1rem !important',
 };

@@ -5,6 +5,7 @@ import { Button } from '../../Button';
 import { Tooltip } from '../../Tooltip';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ButtonGroup } from '..';
 export default {
 	title: 'Drupal/Basics/Button-group',
 	component: _ButtonGroup,
@@ -116,6 +117,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event, index) => {
+		console.log(_event, index)
 		if (index) {
 			if (args.mode === 'checkbox') {
 				if (!selected.includes(index)) {
@@ -131,16 +133,19 @@ export const PlaygroundLite = (args: IPropTypes) => {
 
 	return (
 		<div className="p-m">
-			<_ButtonGroup id="id-group" onClick={onClickHandle} selected={selected} {...args}>
-				<Tooltip content="Applications" placement="bottomLeft">
-					<span>
-						<Button iconBefore="apps" aria-label="Applications"></Button>
-					</span>
+			<ButtonGroup id="id-group" onClick={(e, i) => console.log(e, i)} selected={selected} {...args}>
+				<Tooltip content="Applications" placement="bottomLeft" popperOptions={{
+					modifiers: {
+						preventOverflow: { enabled: false },
+						hide: { enabled: false }
+					},
+				}}>
+					<Button iconBefore="apps" aria-label="Applications"></Button>
 				</Tooltip>
 				<Button>Option 01</Button>
 				<Button iconBefore="edit">Option 02</Button>
 				<Button iconAfter="chevron_right">Option 03</Button>
-			</_ButtonGroup>
+			</ButtonGroup>
 		</div>
 	);
 };

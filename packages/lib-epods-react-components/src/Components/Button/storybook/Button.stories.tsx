@@ -9,7 +9,6 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { useStyletron } from '../../../Themes';
 import { GridDecorator } from '../../../Utilities/hoc/GridDecorator';
 import { FormControl } from '../../Form-control';
-import { Link } from '../../Link';
 
 export default {
 	title: 'Basics/Button',
