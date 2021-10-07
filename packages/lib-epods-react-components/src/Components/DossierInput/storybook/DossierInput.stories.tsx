@@ -14,7 +14,7 @@ export default {
 		disabled: { table: { category: 'Options' } },
 		positive: { table: { category: 'Options' } },
 		firstUser: { table: { category: 'Options' } },
-		hideDossierIcon: { table: { category: 'Options' } },
+		hideExternalLinkIcon: { table: { category: 'Options' } },
 		searchValue: { table: { category: 'Options' } },
 		externalLink: { table: { category: 'Options' } },
 		externalLinkLabel: { table: { category: 'Options' } },
@@ -55,7 +55,10 @@ export const Info = (args: IPropTypes) => {
 	return (
 		<DossierInput
 			searchResult={searchResults}
-			onSelectDossier={value => { console.log('Dossier selected: ', value); setValue(value) }}
+			onSelectDossier={value => {
+				console.log('Dossier selected: ', value);
+				setValue(value);
+			}}
 			data-testid="epo-dossier-input"
 			//value={value}
 			{...args}
@@ -99,7 +102,7 @@ export const WithoutExternalIcon = (args: IPropTypes) => {
 			searchResult={searchResults}
 			initialSearchValue="EX1231321"
 			onSelectDossier={value => console.log('Dossier selected: ', value)}
-			hideDossierIcon
+			hideExternalLinkIcon
 		/>
 	);
 };

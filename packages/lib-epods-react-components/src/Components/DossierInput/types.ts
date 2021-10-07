@@ -32,7 +32,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Renders component without the external icon for each dossier
 	 */
-	hideDossierIcon?: boolean;
+	hideExternalLinkIcon?: boolean;
 	/**
 	 * Input default value
 	 */
