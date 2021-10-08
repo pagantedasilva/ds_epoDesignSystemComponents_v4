@@ -4,6 +4,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { DossierInput } from '..';
 import { DossierOption } from '../types';
+import { EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE, NO_RESULTS_FROUND_MESSAGE } from '../const';
 
 const searchResults: DossierOption[] = [
 	{ label: 'EP123124', id: 1 },
@@ -79,8 +80,8 @@ describe.only('Dossier input component', () => {
 				recentOpenedDossiers={recentOpenedDossiers}
 				onSearchTrigger={value => console.log('searching...', value)}
 				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				firstUser
 				data-testid="epo-dossier-input"
+				firstUser
 			/>,
 		);
 		render(<DossierInputWithTheme />);
@@ -89,7 +90,7 @@ describe.only('Dossier input component', () => {
 
 		await fireEvent.change(input, { target: { value: 'aa' } });
 
-		expect(screen.getByText('Hi there! First time usage? No worries')).toBeInTheDocument();
+		expect(screen.getByText(EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE)).toBeInTheDocument();
 	});
 
 	test('is opens the modal with no results', async () => {
@@ -107,6 +108,6 @@ describe.only('Dossier input component', () => {
 
 		await fireEvent.change(input, { target: { value: 'aa' } });
 
-		expect(screen.getByText('Oh! No search results found in your files')).toBeInTheDocument();
+		expect(screen.getByText(NO_RESULTS_FROUND_MESSAGE)).toBeInTheDocument();
 	});
 });
