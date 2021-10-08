@@ -1,29 +1,17 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 
-export const overrides = (
-	props: any,
-	newProps: any,
-	dataProps: any,
-	dataAria: any,
-	childrenText: any,
-	ariaChecked: any,
-	parentTheme: any,
-	groupPosition: any
-) => {
+export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
 	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;
-	//console.log('buttonoverrides', props);
-	const groupMargin = (groupPosition == "middle" || groupPosition == "last") && (parentTheme == "tertiary" || parentTheme == "toggle") ? { marginLeft: '-0.1rem' } : {}
 	return {
 		BaseButton: {
 			style: ({ isSelected, $theme }: any) => {
 				return {
 					...buttonBaseStyle(props),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds(newProps, isSelected, props.navigationStyle, parentTheme),
-					...shapes(props, groupPosition),
+					...buttonKinds(newProps, isSelected, props.navigationStyle),
+					...shapes(props),
 					position: 'relative',
-					...groupMargin
 				};
 			},
 			props: {
