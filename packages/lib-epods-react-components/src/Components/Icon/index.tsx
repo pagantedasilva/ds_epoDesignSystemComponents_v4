@@ -27,9 +27,21 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 };
 
 const _MIcon = React.forwardRef((props: any, ref: any) => {
-	const { size, color, icon, className, ...rest } = props;
+	const { size = 'var(--epods--icon-small)', color, icon, className, ...rest } = props;
 	const defaultIcon = 'material-icons';
 	const cssClassName = className ? `${className} ${defaultIcon}` : defaultIcon;
+
+	const SizesMap: { [key: string]: string } = {
+		"x-small": 'var(--epods--icon-x-small)',
+		"small": 'var(--epods--icon-small)',
+		"medium": 'var(--epods--icon-medium)',
+		"large": 'var(--epods--icon-large)',
+		"x-large": 'var(--epods--icon-x-large)'
+	}
+	let sizeDefinition: string = props.size;
+	if (["x-small", "small", "medium", "large", "x-large"].indexOf(props.size) != -1) {
+		sizeDefinition = SizesMap[props.size];
+	}
 
 	return (
 		<i
@@ -37,7 +49,9 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 			className={cssClassName}
 			style={{
 				...{
-					fontSize: size,
+					fontSize: sizeDefinition,
+					width: sizeDefinition,
+					height: sizeDefinition,
 					color: color,
 				},
 				...props.style,

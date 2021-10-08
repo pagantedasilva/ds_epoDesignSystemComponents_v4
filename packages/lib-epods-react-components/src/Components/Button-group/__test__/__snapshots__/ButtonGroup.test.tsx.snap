@@ -30,7 +30,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       <i
         aria-hidden="true"
         class="material-icons"
-        style="font-size: 1.8rem;"
+        style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
       >
         edit
       </i>
@@ -52,7 +52,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       <i
         aria-hidden="true"
         class="material-icons"
-        style="font-size: 1.8rem;"
+        style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
       >
         edit
       </i>
@@ -70,7 +70,7 @@ exports[`Button-group component is rendered with buttons and icons 1`] = `
       <i
         aria-hidden="true"
         class="material-icons"
-        style="font-size: 1.8rem;"
+        style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
       >
         edit
       </i>
@@ -147,7 +147,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       <i
         aria-hidden="true"
         class="material-icons"
-        style="font-size: 1.8rem;"
+        style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
       >
         edit
       </i>
@@ -169,7 +169,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
       <i
         aria-hidden="true"
         class="material-icons"
-        style="font-size: 1.8rem;"
+        style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
       >
         edit
       </i>
@@ -193,7 +193,7 @@ exports[`Button-group component is rendered with disabled state 1`] = `
         <i
           aria-hidden="true"
           class="material-icons"
-          style="font-size: 1.8rem;"
+          style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
         >
           edit
         </i>
@@ -270,7 +270,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       <i
         aria-hidden="true"
         class="material-icons"
-        style="font-size: 1.8rem;"
+        style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
       >
         edit
       </i>
@@ -292,7 +292,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
       <i
         aria-hidden="true"
         class="material-icons"
-        style="font-size: 1.8rem;"
+        style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
       >
         edit
       </i>
@@ -316,7 +316,7 @@ exports[`Button-group component is rendered with radio buttons 1`] = `
         <i
           aria-hidden="true"
           class="material-icons"
-          style="font-size: 1.8rem;"
+          style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem;"
         >
           edit
         </i>

@@ -7,7 +7,7 @@ export default {
 	title: 'Drupal/Forms/SliderRange',
 	component: Slider,
 	argTypes: {
-		kind: { table: { category: 'Theme and layout' } },
+		kind: { table: { category: 'Theme and layout' }, options: ['circle', 'default'] },
 		disabled: { table: { category: 'Theme and layout' } },
 		value: { table: { disable: true } },
 		min: { table: { category: 'Control' }, defaultValue: 0 },

@@ -5,6 +5,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
+import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -52,7 +53,7 @@ export const overrides = (props: any) => {
 									overrides={{
 										BaseButton: {
 											style: {
-												padding: '0',
+												...paddingSize('0', '0', '0', '0'),
 											},
 										},
 									}}

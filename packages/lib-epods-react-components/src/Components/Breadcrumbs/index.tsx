@@ -86,7 +86,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 						</Link>
 					);
 				}
-				return <>{item.label}</>;
+				return <span key={key}>{item.label}</span>;
 			})}
 		</View>
 	);
