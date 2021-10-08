@@ -6,19 +6,17 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
-import { ButtonGroupItemShapeContext, ButtonGroupThemeContext } from '../Button-group/view';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const parentTheme = React.useContext(ButtonGroupThemeContext);
-	const parentItemShape = React.useContext(ButtonGroupItemShapeContext);
-	const { ...newProps } = { ...props, theme: props.theme || parentTheme };
-	const { iconAfter, iconBefore, overrides, shape, ...rest } = props;
-	const propsWithDefaults = {
-		//shape: parentItemShape || 'default',
-		shape: 'default',
-		size: 'default',
-		...props,
-	};
+	const { ...newProps } = { ...props, kind: props.theme };
+	const {
+		shape = 'default',
+		size = 'default',
+		iconAfter = undefined,
+		iconBefore = undefined,
+		overrides,
+		...rest
+	} = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 
 	const ariaChecked = props.isSelected
@@ -34,39 +32,25 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
-					<MIcon icon={props.iconBefore} aria-hidden={true} size="1.8rem" />
+					<MIcon icon={props.iconBefore} size="1.8rem" title={props.iconBefore} />
 				) : (
 					props.startEnhancer
 				)
 			}
 			endEnhancer={
-				props.iconAfter ? <MIcon icon={props.iconAfter} aria-hidden={true} size="1.8rem" /> : props.endEnhancer
+				props.iconAfter ? (
+					<MIcon icon={props.iconAfter} size="1.8rem" title={props.iconBefore} />
+				) : (
+					props.endEnhancer
+				)
 			}
 			overrides={
 				overrides
 					? mergeOverrides(
-							customOverrides(
-								propsWithDefaults,
-								newProps,
-								HTMLAttrs.dataProps,
-								HTMLAttrs.ariaProps,
-								!!props.children,
-								ariaChecked,
-								parentTheme,
-								parentItemShape
-							) as Overrides<any>,
+							customOverrides(props, newProps, !!props.children, ariaChecked) as Overrides<any>,
 							overrides as Overrides<any>,
 					  )
-					: (customOverrides(
-							propsWithDefaults,
-							newProps,
-							HTMLAttrs.dataProps,
-							HTMLAttrs.ariaProps,
-							!!props.children,
-							ariaChecked,
-						parentTheme,
-						parentItemShape
-					  ) as Overrides<any>)
+					: (customOverrides(props, newProps, !!props.children, ariaChecked) as Overrides<any>)
 			}
 			ref={ref}
 		>
