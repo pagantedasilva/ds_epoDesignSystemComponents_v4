@@ -12,7 +12,7 @@ export default {
 		value: { table: { disable: true } },
 		min: { table: { category: 'Control' }, defaultValue: 0 },
 		max: { table: { category: 'Control' }, defaultValue: 10 },
-		step: { table: { category: 'Control' }, defaultValue: 0.5 },
+		step: { table: { category: 'Control' }, defaultValue: 1 },
 		onChange: { table: { disable: true } },
 		onFinalChange: { table: { disable: true } },
 		// -----------------------------------
