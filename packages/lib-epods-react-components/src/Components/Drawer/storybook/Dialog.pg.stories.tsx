@@ -5,7 +5,7 @@ import { Button } from '../../Button';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { DrawerLeft, DrawerBottom, DrawerRight, DrawerTop } from './Drawer.stories';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Overlays/Drawer',
 	component: Drawer,
@@ -160,9 +160,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer4(false);
 				}}
 			>
-				<p className="mt-l">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
-				</p>
+				<PlaceholderComponent />
 			</Drawer>
 		</div>
 	);
