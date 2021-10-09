@@ -1,6 +1,7 @@
 $icomoon-font-family: 'EPO-DS-Custom-Icon-Font-V2' !default;
 $icomoon-font-path: 'fonts' !default;
 
+$icon-settings_input_component: '\ecf0';
 $icon-history_toggle_off: '\ecaa';
 $icon-d_rotation: '\e900';
 $icon-ac_unit: '\e901';
@@ -1004,8 +1005,16 @@ $icon-group_outline: '\ecdf';
 $icon-group_filled: '\ece0';
 $icon-group_work_outline: '\ece1';
 $icon-add_highlighter: '\ece2';
-$icon-hight_quality_outline: '\ece3';
+$icon-high_quality_outline: '\ece3';
 $icon-donut_small_outline: '\ece5';
 $icon-community_practice: '\ece4';
-$icon-edit_notes_outline: '\ece6';
-$icon-edit_notes: '\ece7';
+$icon-notes_edit_outline: '\ece6';
+$icon-notes_edit: '\ece7';
+$icon-claims: '\eced';
+$icon-ecp: '\ece8';
+$icon-original_doc: '\ece9';
+$icon-private_doc: '\ecea';
+$icon-shared_doc: '\eceb';
+$icon-pdf_doc: '\ecec';
+$icon-doc_group: '\ecee';
+$icon-email_info: '\ecef';
