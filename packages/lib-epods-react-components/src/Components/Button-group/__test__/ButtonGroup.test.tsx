@@ -36,20 +36,16 @@ describe('Button-group component', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
 		);
-		render(<ButtonGroupWithTheme />);
+		const { container } = render(<ButtonGroupWithTheme />);
 
-		expect(screen.getByText('format_align_left')).toBeInTheDocument();
-		expect(screen.getByText('format_align_center')).toBeInTheDocument();
-		expect(screen.getByText('format_align_right')).toBeInTheDocument();
+		expect(container.querySelector('[shape="first"]')).toBeInTheDocument();
+		expect(container.querySelector('[shape="last"]')).toBeInTheDocument();
 
-		fireEvent.focus(screen.getByText('format_align_left'));
-		expect(screen.getByText('Align Left')).toBeInTheDocument();
+		fireEvent.focus(screen.getByText('library_books'));
+		expect(screen.getByText('Tooltip for left button')).toBeInTheDocument();
 
-		fireEvent.focus(screen.getByText('format_align_center'));
-		expect(screen.getByText('Align Center')).toBeInTheDocument();
-
-		fireEvent.focus(screen.getByText('format_align_right'));
-		expect(screen.getByText('Align Right')).toBeInTheDocument();
+		fireEvent.focus(screen.getByText('collections'));
+		expect(screen.getByText('Tooltip for right button')).toBeInTheDocument();
 	});
 
 	test('is rendered with radio buttons', () => {
