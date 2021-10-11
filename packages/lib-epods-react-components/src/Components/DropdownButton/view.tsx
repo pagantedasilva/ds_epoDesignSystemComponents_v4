@@ -58,6 +58,7 @@ export const View = (props: IDummyProps) => {
 							<MIcon icon="keyboard_arrow_down" size="var(--epods--icon-size-small)" color={color} />
 						</>
 					)}
+					{...rest}
 				>
 					{props.children}
 				</Button>
