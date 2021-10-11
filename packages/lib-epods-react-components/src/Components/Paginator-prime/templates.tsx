@@ -19,24 +19,24 @@ const dropdownOptions = [
 	{ label: 50, value: 50 },
 ];
 
-const disabledStyle = (dissabled: boolean) => {
-	return dissabled ? { outline: 'transparent' } : {};
+const disabledStyle = (disabled: boolean) => {
+	return disabled ? { outline: 'transparent' } : {};
 };
 
-const disabledStyleForFirstLinkButton = (dissabled: boolean) => {
-	return dissabled
+const disabledStyleForFirstLinkButton = (isDisabled: boolean) => {
+	return isDisabled
 		? { outline: 'transparent', margin: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 }
 		: { margin: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
 };
 
-const disabledStyleForLastLinkButton = (dissabled: boolean) => {
-	return dissabled
+const disabledStyleForLastLinkButton = (isDisabled: boolean) => {
+	return isDisabled
 		? { outline: 'transparent', margin: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }
 		: { margin: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 };
 };
 
-const disabledStyleForNextPrevLinkButton = (dissabled: boolean) => {
-	return dissabled ? { outline: 'transparent', margin: 0, borderRadius: 0 } : { margin: 0, borderRadius: 0 };
+const disabledStyleForNextPrevLinkButton = (isDisabled: boolean) => {
+	return isDisabled ? { outline: 'transparent', margin: 0, borderRadius: 0 } : { margin: 0, borderRadius: 0 };
 };
 
 const FirstPageLink = (options: any) => {
