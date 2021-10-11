@@ -198,6 +198,26 @@ export default [
 		],
 	},
 	{
+		input: 'src/Themes/CssFramework/typography/sass/essentials.scss',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			postcss({
+				load: 'config-files/postcss.config.js',
+				extract: `lib/CSS/icons.essentials.min.css`,
+				minimize: false,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + 'CSS/iconsEssentials.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
 		input: 'src/Themes/CssFramework/utilities/index.js',
 		external: Object.keys(pkg.peerDependencies || {}),
 		plugins: [
