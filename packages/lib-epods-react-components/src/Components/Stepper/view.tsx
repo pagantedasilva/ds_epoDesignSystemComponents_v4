@@ -1,14 +1,12 @@
 import React from 'react';
 
-import { useStyletron } from 'baseui';
-
 import { Steps } from 'primereact/steps';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
 import * as meta from '../../meta-data.json';
 
-export const View = (props: IDummyProps) => {
-	const { rootref, testId = 'epo-step', model, variant, ...rest } = props;
+export const View = React.forwardRef((props: IDummyProps, ref: any) => {
+	const { testId = 'epo-step', model, variant, ...rest } = props;
 	const cssVersion = `epo-stepper-${meta.version}`;
 	let stepShape = '';
 	let stepContent = '';
@@ -28,12 +26,15 @@ export const View = (props: IDummyProps) => {
 			stepContent = 'content-icon';
 			stepAlignment = 'alignment-left';
 			break;
+		default:
+			stepShape = 'circle';
+			stepContent = 'no-content';
 	}
 
 	return (
 		<div data-testid={testId} data-epo={cssVersion} className={cssVersion}>
 			<Steps
-				ref={rootref}
+				ref={ref}
 				{...rest}
 				model={model}
 				className={`${stepShape} ${stepContent} ${stepAlignment}`}
@@ -41,4 +42,4 @@ export const View = (props: IDummyProps) => {
 			/>
 		</div>
 	);
-};
+});

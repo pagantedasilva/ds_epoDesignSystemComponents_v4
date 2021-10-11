@@ -46,6 +46,8 @@ export interface ISharedOwnProps {
 	 * Defines the variant of the component
 	 */
 	variant?: 'dot' | 'circle-number' | 'square-number' | 'square-icon-center' | 'square-icon-left';
+
+	ref?: React.MutableRefObject<HTMLButtonElement>;
 }
 
 export type ISharedProps = ISharedOwnProps;
@@ -67,10 +69,7 @@ export interface ISmartOwnStateToDummyProps {
 // // Dummy Component types
 export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
 
-export interface IDummyOwnProps {
-	// Props needed only by the dummy component
-	rootref?: any;
-}
+export interface IDummyOwnProps {}
 
 // // Types for event handlings
 export interface IHandlers {
