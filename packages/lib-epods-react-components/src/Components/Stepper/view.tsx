@@ -10,9 +10,9 @@ import * as meta from '../../meta-data.json';
 export const View = (props: IDummyProps) => {
 	const { rootref, testId = 'epo-step', model, variant, ...rest } = props;
 	const cssVersion = `epo-stepper-${meta.version}`;
-	let stepShape;
-	let stepContent;
-	let stepAlignment;
+	let stepShape = '';
+	let stepContent = '';
+	let stepAlignment = '';
 	switch (variant) {
 		case 'circle-number':
 			stepShape = 'circle';
