@@ -26,12 +26,14 @@ import { useStyletron } from '../../Themes';
 import { Popover } from '../Popover';
 import { Input } from '../Input';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import {
+	DOSSIER_ITEMS_LOCAL_STORAGE_KEY,
+	EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE,
+	NO_RESULTS_FROUND_MESSAGE,
+	NUMBER_OF_RECENT_DOSSIERS_DISPLAYED,
+} from './const';
 
 // TODO: GENERAL REFACTOR :: MOVE LOGIC TO index.tsx
-
-const NUMBER_OF_RECENT_DOSSIERS_DISPLAYED = 3;
-const DOSSIER_ITEMS_LOCAL_STORAGE_KEY = 'dossierInputRecentItems';
-const NO_RESULTS_FROUND_MESSAGE = 'No results found';
 
 const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hideExternalLinkIcon }: any) => {
 	const [css] = useStyletron();
@@ -88,7 +90,7 @@ const FirstUserModalContent = ({ externalLink }: any) => {
 	return (
 		<div className={css(modalContent())}>
 			<div className={css(blueContainer())}>
-				<div className={css(boldSubtitle())}>Examples of dossier formats:</div>
+				<div className={css(boldSubtitle())}>{EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE}</div>
 
 				<div className={css(firstUserExamples())}>
 					EX1612402, CN.201010135852.A, US2006000447A1, JP20090214944, PD=2002 AND IA=FIAT, TI ALL “green,

@@ -1,18 +1,20 @@
 import React from "react"
+import { useStyletron } from "../../../Themes";
 
-export const PlaceholderComponent = () => {
-    return (
-        <div
-            className="w-100 w100 my-m p-m border rounded text-muted border-dashed"
-            style={{
-                borderColor: 'var(--epods--color-grey-500) !important',
-                background: 'var(--epods--color-bluegrey-50) !important'
-            }}>
-            <span className="text-bold">Placeholder: </span>
-            <span className="text-regular">add your custom content here</span>
-        </div>
-    )
-}
+export const PlaceholderComponent = ({ className, number }: any) => {
+			const [css] = useStyletron();
+			return (
+				<div
+					className={`w-100 w100 my-m p-m border rounded text-muted border-dashed ${className} ${css({
+						borderColor: 'var(--epods--color-grey-500) !important',
+						background: 'var(--epods--color-bluegrey-50) !important',
+					})}`}
+				>
+					<span className="text-bold">Placeholder{number ? ` ${number}:` : ':'} </span>
+					<span className="text-regular">add your custom content here</span>
+				</div>
+			);
+		};
 
 export const playgroundStyles = `
 .docblock-argstable-body tr[title*="Hide"] td:first-child span {
