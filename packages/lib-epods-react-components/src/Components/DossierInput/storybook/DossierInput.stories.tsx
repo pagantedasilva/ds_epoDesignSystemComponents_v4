@@ -14,7 +14,7 @@ export default {
 		disabled: { table: { category: 'Options' } },
 		positive: { table: { category: 'Options' } },
 		firstUser: { table: { category: 'Options' } },
-		hideExternalLinkIcon: { table: { category: 'Options' } },
+		showExternalLinkIcon: { table: { category: 'Options' } },
 		searchValue: { table: { category: 'Options' } },
 		externalLink: { table: { category: 'Options' } },
 		externalLinkLabel: { table: { category: 'Options' } },
@@ -96,13 +96,12 @@ export const ReadOnly = (args: IPropTypes) => {
 	);
 };
 
-export const WithoutExternalIcon = (args: IPropTypes) => {
+export const WithExternalIcon = (args: IPropTypes) => {
 	return (
 		<DossierInput
 			searchResult={searchResults}
-			initialSearchValue="EX1231321"
 			onSelectDossier={value => console.log('Dossier selected: ', value)}
-			hideExternalLinkIcon
+			showExternalLinkIcon
 		/>
 	);
 };

@@ -17,7 +17,7 @@ export default {
 		disabled: { table: { category: 'Options' } },
 		positive: { table: { category: 'Options' } },
 		firstUser: { table: { category: 'Options' } },
-		hideExternalLinkIcon: { table: { category: 'Options' } },
+		showExternalLinkIcon: { table: { category: 'Options' } },
 		searchValue: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
 		externalLinkLabel: { table: { disable: true } },
