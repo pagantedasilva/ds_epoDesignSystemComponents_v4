@@ -6,6 +6,7 @@ import { FormControl } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Checkbox } from '..';
 export default {
 	title: 'Drupal/Forms/Checkbox',
 	component: _Checkbox,
@@ -16,7 +17,7 @@ export default {
 		isIndeterminate: { table: { category: 'Status' } },
 		checkmarkIcon: { table: { disable: true } },
 		checkmarkIconActive: { table: { disable: true } },
-		labelPlacement: { table: { category: 'Content' } },
+		labelPlacement: { table: { category: 'Content' }, options: ['right', 'left'] },
 		children: { table: { category: 'Content' }, defaultValue: 'Checkbox label' },
 		description: {
 			table: { category: 'Content' },
@@ -99,7 +100,7 @@ export default {
 						}
 
 						.os-content pre {
-							background: #333;
+							background: #333 !important;
 							margin-left: -0.6rem;
 						}
 						.os-content button {
@@ -144,7 +145,7 @@ export const PlaygroundLite = ({
 				width: '50rem',
 			}}
 		>
-			<_Checkbox
+			<Checkbox
 				{...args}
 				aria-label="Checkbox label"
 				data-attr="custom attr"
@@ -156,7 +157,7 @@ export const PlaygroundLite = ({
 				}}
 			>
 				{children}
-			</_Checkbox>
+			</Checkbox>
 		</div>
 	);
 };

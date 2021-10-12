@@ -12,13 +12,13 @@ const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD:
 };
 
 const onlyIcon = (childrenText: any, initProps: any) => {
-	return (
-		((!childrenText || childrenText === '') &&
-			!initProps?.text &&
-			!initProps?.iconBefore &&
-			initProps?.iconAfter) ||
-		((!childrenText || childrenText === '') && !initProps?.text && !initProps?.iconAfter && initProps?.iconBefore)
-	);
+	let enhancers = 0;
+	initProps.iconBefore && enhancers++
+	initProps.iconAfter && enhancers++
+	initProps.startEnhancer && enhancers++
+	initProps.endEnhancer && enhancers++
+
+	return (!childrenText || childrenText === '') && enhancers == 1;
 };
 
 export const buttonBaseStyle = (_props: any) => {

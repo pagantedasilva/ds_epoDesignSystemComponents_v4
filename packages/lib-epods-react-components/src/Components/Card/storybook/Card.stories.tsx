@@ -146,16 +146,8 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 					</div>
 				</div>
 				<CardFooter>
-					<Button theme="secondary">
-						<span
-							style={{
-								fontWeight: 600,
-								fontFamily: 'var(--epods--font-secondary)',
-								fontSize: 'var(--epods--font-size-link)',
-							}}
-						>
-							Button
-						</span>
+					<Button theme="tertiary">
+						Button
 					</Button>
 				</CardFooter>
 			</Card>

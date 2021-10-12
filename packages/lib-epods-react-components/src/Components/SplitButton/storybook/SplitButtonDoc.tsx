@@ -5,8 +5,8 @@ import { useFocusManager } from '../../../Lib/FocusManager';
 import { Button } from '../../Button';
 
 export interface IPropTypes {
-	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle' | 'tertiary-phantom' | 'toggle-phantom';
-	template?: 'StaticButton' | 'ChangingButton' | 'ChangingButtonFromOption' | 'ChangingButtonToggle';
+	theme: 'primary' | 'secondary' | 'tertiary' | 'toggle' | 'tertiary-phantom' | 'toggle-phantom';
+	template: 'StaticButton' | 'ChangingButton' | 'ChangingButtonFromOption' | 'ChangingButtonToggle';
 }
 
 
@@ -71,7 +71,7 @@ export const ChangingButtonFromOption = (args: any) => {
 					width: '118px',
 				}}
 				popoverPlacement={'bottomRight'}
-				theme={args.theme} s
+				theme={args.theme}
 				onItemSelect={({ item }: any) => {
 					console.log('selected item', item);
 					setButtonLabel(item.label);

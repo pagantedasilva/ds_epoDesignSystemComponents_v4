@@ -11,9 +11,13 @@ export default {
 	argTypes: {
 		isOpen: { table: { disable: true } },
 		anchor: { table: { disable: true } },
-		closeable: { table: { category: 'Control' } },
+		closeable: { table: { category: 'Control' }, defaultValue: false },
 		size: { table: { category: 'Control' } },
-		offset: { table: { category: 'Control' } },
+		offset: {
+			table: {
+				category: 'Control'
+			}, name: <>{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small></>
+		},
 		showBackdrop: { table: { category: 'Control' }, defaultValue: false },
 		zIndex: { table: { disable: true } },
 		children: { table: { disable: true } },
@@ -40,6 +44,10 @@ export default {
 				<div className="docstable">
 					<style>
 						{`
+						table.docblock-argstable {
+							position: relative;
+							z-index: 9999999999999;
+						}
 						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
 							color: #333333;
 							text-transform: none;

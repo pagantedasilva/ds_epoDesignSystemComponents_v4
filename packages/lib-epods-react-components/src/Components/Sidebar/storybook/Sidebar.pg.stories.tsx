@@ -83,7 +83,7 @@ export default {
 						}
 
 						.os-content pre {
-							background: #333;
+							background: #333 !important;
 							margin-left: -0.6rem;
 						}
 						.os-content button {
@@ -135,32 +135,32 @@ export const PlaygroundLite = ({ widthExpanded = '30rem', defaultIsCollapsed = f
 					defaultIsCollapsed={defaultIsCollapsed}
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
-							<SidebarItem icon="account_balance" href="javascript:void(0)">
+							<SidebarItem icon="home" href="javascript:void(0)">
 								Menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="javascript:void(0)">
+							<SidebarItem icon="home" href="javascript:void(0)">
 								Medium menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="javascript:void(0)">
+							<SidebarItem icon="home" href="javascript:void(0)">
 								This is a long menu item
 							</SidebarItem>
-							<SidebarItem icon="account_balance" href="javascript:void(0)">
+							<SidebarItem icon="home" href="javascript:void(0)">
 								This is a very very long menu item, This is a very very long menu item
 							</SidebarItem>
 						</SidebarGroup>
 					}
 				>
 					<SidebarGroup aria-label="Primary">
-						<SidebarItem icon="account_balance" href="javascript:void(0)">
+						<SidebarItem icon="home" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="javascript:void(0)" isactive="true">
+						<SidebarItem icon="home" href="javascript:void(0)" isactive="true">
 							Medium menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="javascript:void(0)">
+						<SidebarItem icon="home" href="javascript:void(0)">
 							This is a long menu item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" href="javascript:void(0)">
+						<SidebarItem icon="home" href="javascript:void(0)">
 							This is a very very long menu item, This is a very very long menu item
 						</SidebarItem>
 					</SidebarGroup>

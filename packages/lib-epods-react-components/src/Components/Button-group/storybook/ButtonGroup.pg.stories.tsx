@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocButtonGroup as ButtonGroup, IPropTypes } from './ButtonGroupDoc';
+import { DocButtonGroup as _ButtonGroup, IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
 import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';
@@ -8,7 +8,9 @@ import { StatefulMenu } from 'baseui/menu';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { MIcon } from '../../Icon';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ButtonGroup } from '..';
+
 export default {
 	title: 'Drupal/Basics/Button-group',
 	component: ButtonGroup,
@@ -120,6 +122,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event, index) => {
+		console.log(_event, index)
 		if (index) {
 			if (args.mode === 'checkbox') {
 				if (!selected.includes(index)) {

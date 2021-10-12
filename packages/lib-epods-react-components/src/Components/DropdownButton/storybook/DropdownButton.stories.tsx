@@ -99,7 +99,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 			}}
 			items={items}
 		>
-			<Badge theme="green">{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}</Badge>
+			<Badge theme="green" className="ml-xs">{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}</Badge>
 		</DropdownButton>
 	);
 };

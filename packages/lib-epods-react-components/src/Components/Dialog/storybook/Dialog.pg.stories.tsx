@@ -14,7 +14,7 @@ export default {
 			defaultValue: 'Lorem ipsum dolor sit amet',
 			control: { type: 'text' },
 		},
-		icon: { table: { category: 'Content' }, defaultValue: 'chat' },
+		icon: { table: { category: 'Content' }, defaultValue: 'chat_bubble' },
 		headerEllipsis: { table: { category: 'Content' } },
 		hideHeader: { table: { category: 'Content' } },
 		kind: { table: { category: 'Content' } },
@@ -126,14 +126,14 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = 'chat', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = 'chat_bubble', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '25rem' }}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-				<p>
+				<p className="font-weight-normal">
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.
 				</p>
