@@ -21,8 +21,13 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	};
 };
 
-export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $selected: boolean, $isHovered: boolean) => {
-	const dayBG = $selected ? {} : { backgroundColor: 'var(--epods--color-bluegrey-100)' };
+export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered }: any) => {
+	const bkColor = $selected
+		? {}
+		: $isHovered
+		? { backgroundColor: $theme.calendar.calendarHeaderBackground }
+		: { backgroundColor: 'transparent' };
+
 	return {
 		width: $theme.calendar.dayWidth,
 		height: $theme.calendar.dayHeight,
@@ -38,7 +43,7 @@ export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $select
 			...borderWidth('0'),
 			boxShadow: $isHighlighted ? '0 0 0 0.2rem var(--epods--color-border-focus) inset' : 'transparent',
 			fontSize: 'var(--epods--font-size-p)',
-			...dayBG,
+			...bkColor,
 		},
 		':before': {
 			...borderRadius('0rem'),

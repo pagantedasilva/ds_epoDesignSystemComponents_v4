@@ -15,7 +15,6 @@ import { ISmartProps } from './types';
 import { overridesInput } from './overridesInput';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
-import { Popover } from '../Popover';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { mergeOverrides } from 'baseui';
 import * as meta from '../../meta-data.json';
@@ -57,14 +56,6 @@ const InputIcon = () => {
 	);
 };
 
-const CustomPopover = (props: any) => (
-	<Popover
-		overrides={{ Inner: { style: { paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 } } }}
-		showArrow={false}
-		{...props}
-	/>
-);
-
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
 	const InputOver = IOverrides
 		? mergeOverrides(
@@ -104,9 +95,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				// TODO: get the props from the method
 				overrides: { ...InputOver },
 			},
-		},
-		Popover: {
-			component: CustomPopover,
 		},
 		CalendarHeader: {
 			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
@@ -162,8 +150,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 		},
 		Day: {
-			style: ({ $isHighlighted, $selected, $isHovered, $theme }: any) => {
-				return DayStyles($theme, $isHighlighted, $selected, $isHovered);
+			style: ({ $isHighlighted, $selected, $isHovered, $theme, $hasRange }: any) => {
+				return DayStyles({ $theme, $isHighlighted, $selected, $isHovered, $hasRange });
 			},
 		},
 	};

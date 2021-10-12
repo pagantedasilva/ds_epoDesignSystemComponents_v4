@@ -79,12 +79,16 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 
 export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 	return {
-		style: () => {
+		style: ({ $theme }: any) => {
 			if (kind === 'circle') {
 				return {
 					display: 'none' as any,
 				};
 			}
+			return {
+				innerWidth: $theme.slider.thumbTickWidth,
+				innerHeight: $theme.slider.thumbTickHeight,
+			};
 		},
 	};
 };

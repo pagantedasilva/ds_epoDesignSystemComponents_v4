@@ -22,7 +22,6 @@ export const overrides = (props: ISmartProps, ref: any) => {
 				...getBaseCustomProps(props),
 				className: props.className,
 				'data-epo': `epo-slider-${meta.version}`,
-				part: `epo-slider-${meta.version}`,
 				...HTMLAttrs.dataProps,
 				key: props.key,
 				ref: ref,

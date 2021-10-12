@@ -173,11 +173,20 @@ export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
 };
 
 export const Loading = ({ children = 'Button', ...args }: IPropTypes) => {
+	const [started, setStart] = React.useState(false);
+	React.useEffect(() => {
+		if (started) {
+			setTimeout(() => {
+				setStart(false);
+			}, 3000);
+		}
+	}, [started]);
+
 	return (
 		<>
 			<Button {...args} className="mr-s" isLoading />
-			<Button {...args} className="mr-s" isLoading>
-				After
+			<Button {...args} className="mr-s" isLoading={started} onClick={() => setStart(true)}>
+				Start
 			</Button>
 		</>
 	);

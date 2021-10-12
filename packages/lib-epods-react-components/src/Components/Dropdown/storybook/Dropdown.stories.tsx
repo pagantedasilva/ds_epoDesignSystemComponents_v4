@@ -670,24 +670,6 @@ export const Sizes = (args: IPropTypes) => {
 	);
 };
 
-export const DropdownInWebComponent = (args: IPropTypes) => {
-	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const [css, theme] = useStyletron();
-	const ref = React.useRef();
-
-	return (
-		<div style={{ width: '40rem' }}>
-			<DropdownWC
-				className={css({ maxWidth: '40rem' })}
-				id="epo-dropdown-97586"
-				value={value}
-				onChange={params => setValue(params.value)}
-				options={options}
-			></DropdownWC>
-		</div>
-	);
-};
-
 export const RefOverrides = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	const myRef = React.createRef();
