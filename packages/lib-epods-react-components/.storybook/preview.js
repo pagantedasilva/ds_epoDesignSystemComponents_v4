@@ -8,8 +8,13 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
-import '@epo/css-framework/lib/index.min.css';
-import '@epo/css-framework-fonts/lib/index.min.css';
+import '@epo/css-framework-modules-testing/lib/reset.min.css';
+import '@epo/css-framework-modules-testing/lib/root.min.css';
+import '@epo/css-framework-modules-testing/lib/base.min.css';
+import '@epo/css-framework-modules-testing/lib/fontfaces.min.css';
+import '@epo/css-framework-modules-testing/lib/typography.min.css';
+import '@epo/css-framework-modules-testing/lib/layout.min.css';
+import '@epo/css-framework-modules-testing/lib/utilities.min.css';
 if (process.env.NODE_ENV === 'development') {
 	addHeadWarning('development', 'Under development');
 }
