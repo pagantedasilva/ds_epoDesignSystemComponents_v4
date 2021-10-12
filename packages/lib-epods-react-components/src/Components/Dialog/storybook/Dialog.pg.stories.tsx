@@ -5,14 +5,14 @@ import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { Link } from '../../Link';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Overlays/Dialog',
 	component: Dialog,
 	argTypes: {
 		header: {
 			table: { category: 'Content' },
-			defaultValue: 'Lorem ipsum dolor sit amet',
+			defaultValue: 'Dialog title',
 			control: { type: 'text' },
 		},
 		icon: { table: { category: 'Content' }, defaultValue: 'chat_bubble' },
@@ -45,9 +45,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -60,26 +58,16 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Lorem ipsum dolor sit amet', icon = 'chat_bubble', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ header = 'Dialog title', icon = 'chat_bubble', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
-	const [detail, showDetail] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '25rem' }}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-				<p className="font-weight-normal">
-					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
-					Maecenas aliquet mauris ut tempus.
-				</p>
-				<div className={detail ? 'd-block' : 'd-none'}>
-					<p style={{ background: 'var(--epods--color-bluegrey-50)' }} className="p-s bt-1">
-						Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis
-						nisl. Maecenas aliquet mauris ut tempus.
-					</p>
-				</div>
+				<PlaceholderComponent />
 				<DialogFooter>
-					<Button onClick={() => showDetail(!detail)} theme="tertiary" className="mr-auto">
-						{detail ? 'Hide' : 'More'} info...
+					<Button theme="tertiary" className="mr-auto">
+						More info...
 					</Button>
 					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
 						Cancel

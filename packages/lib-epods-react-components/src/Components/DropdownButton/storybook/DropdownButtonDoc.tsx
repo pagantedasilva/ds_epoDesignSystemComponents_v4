@@ -10,7 +10,7 @@ export interface IPropTypes extends ISmartProps {
 	/**
 	 * Defines the icon for each item list
 	 */
-	icon?: string,
+	icon?: string | boolean;
 	/**
 	 * Content of the Dropdown button
 	 */
@@ -19,27 +19,28 @@ export interface IPropTypes extends ISmartProps {
 	 * Defines the shape of the item list
 	 */
 	items?: {
-		id?: number,
-		label: string,
-		disabled?: boolean,
-		icon?: string, checked?: boolean
+		id?: number;
+		label: string;
+		disabled?: boolean;
+		icon?: string;
+		checked?: boolean;
 	}[];
 	/**
 	 * Event triggered when an item is selected
 	 */
-	onItemSelect?: (item: TItem) => void,
+	onItemSelect?: (item: TItem) => void;
 	/**
 	 * The style object used for list
 	 */
-	styleListContainer?: object,
+	styleListContainer?: object;
 	/**
 	 * Renders the list items should be checkboxes
 	 */
-	multiselect?: boolean,
+	multiselect?: boolean;
 	/**
 	 * Renders the dropdown list in disabled mode
 	 */
-	disabled?: boolean,
+	disabled?: boolean;
 }
 
 export const DropdownButtonDoc: FC<IPropTypes> = props => {

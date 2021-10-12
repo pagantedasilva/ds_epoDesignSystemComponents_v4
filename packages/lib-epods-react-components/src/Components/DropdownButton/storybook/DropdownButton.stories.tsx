@@ -117,8 +117,8 @@ export const ToggleVariant = () => {
 			items={[
 				{ label: 'Item One', icon: 'create' },
 				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three', icon: 'archive' },
-				{ label: 'Item Four', icon: 'home' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
 			]}
 		/>
 	);

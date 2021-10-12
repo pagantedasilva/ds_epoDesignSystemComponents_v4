@@ -14,11 +14,18 @@ export const StaticButton = (args: any) => {
 	const myRef = React.createRef<any>();
 
 	return (
-		<ButtonGroup id="id-group" aria-label="button-group" root-ref={myRef} className="mr-xs"
-			theme={args.theme} {...args}>
+		<ButtonGroup
+			id="id-group"
+			aria-label="button-group"
+			root-ref={myRef}
+			className="mr-xs"
+			theme={args.theme}
+			{...args}
+		>
 			<Button>Publish</Button>
 			<DropdownButton
 				icon={undefined}
+				position="last"
 				styleListContainer={{
 					width: '110px',
 				}}
@@ -36,13 +43,15 @@ export const ChangingButton = (args: any) => {
 	const [published, setPublished] = React.useState(false);
 
 	return (
-		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs"
-			theme={args.theme} {...args}>
-			<Button overrides={{ BaseButton: { style: { width: '110px' } } }} onClick={() => setPublished(!published)}>
+		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" theme={args.theme} {...args}>
+			<Button
+				onClick={() => setPublished(!published)}
+			>
 				{published ? 'Publish' : 'Unpublish'}
 			</Button>
 			<DropdownButton
 				icon={undefined}
+				position="last"
 				styleListContainer={{
 					width: '150px',
 				}}
@@ -62,11 +71,13 @@ export const ChangingButtonFromOption = (args: any) => {
 	const myRef = React.createRef<any>();
 
 	return (
-		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}
-			theme={args.theme}>
-			<Button overrides={{ BaseButton: { style: { width: '80px' } } }}>{buttonLabel}</Button>
+		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args} theme={args.theme}>
+			<Button>				
+				{buttonLabel}			
+			</Button>
 			<DropdownButton
 				icon={undefined}
+				position="last"
 				styleListContainer={{
 					width: '118px',
 				}}
@@ -124,7 +135,6 @@ export const ChangingButtonToggle = (args: any) => {
 			{...args}
 		>
 			<ToolbarButton
-				overrides={{ BaseButton: { style: { width: '110px' } } }}
 				onClick={() => setPublished(!published)}
 				isSelected={published}
 			>
@@ -132,6 +142,7 @@ export const ChangingButtonToggle = (args: any) => {
 			</ToolbarButton>
 			<DropdownButton
 				icon={undefined}
+				position="last"
 				styleListContainer={{
 					width: '150px',
 				}}

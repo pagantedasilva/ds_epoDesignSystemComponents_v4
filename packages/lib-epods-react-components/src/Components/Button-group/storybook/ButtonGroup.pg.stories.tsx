@@ -9,6 +9,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { MIcon } from '../../Icon';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Basics/Button-group',
 	component: ButtonGroup,
@@ -53,7 +54,8 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event, index) => {
-		if (index) {
+		if (index >= 0) {
+			console.log(index);
 			if (args.mode === 'checkbox') {
 				if (!selected.includes(index)) {
 					setSelected([...selected, index]);
