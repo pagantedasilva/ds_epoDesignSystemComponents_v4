@@ -19,7 +19,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 					size="var(--epods--icon-size-small)"
 					color="var(--epods--color-grey-900)"
 					title={item.icon}
-					className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
+					className={css({ marginRight: 'var(--epods--space-inset-s)' })}
 				/>
 				{item.label}
 			</div>
