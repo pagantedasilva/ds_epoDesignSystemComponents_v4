@@ -7,6 +7,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tag } from '.';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
+import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any, theme: any) => {
 	return {
@@ -47,7 +48,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 							overrides={{
 								BaseButton: {
 									style: {
-										padding: '0',
+										...paddingSize('0', '0', '0', '0'),
 									},
 								},
 							}}

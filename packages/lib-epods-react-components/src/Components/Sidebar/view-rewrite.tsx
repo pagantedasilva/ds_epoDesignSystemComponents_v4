@@ -73,7 +73,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon ? (
 				<MIcon
 					icon={icon}
-					size={'1.8rem'}
+					size={"medium"}
 					className={css({
 						...STYLES.ICON,
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),

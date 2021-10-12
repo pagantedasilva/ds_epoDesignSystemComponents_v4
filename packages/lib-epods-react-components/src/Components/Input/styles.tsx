@@ -109,8 +109,6 @@ export const InputEpoCustoms = (
 		...readOnlyColorType,
 	}
 
-	console.log("DISABLED INPUT :: ", JSON.stringify(finalValue))
-
 	return {
 		...focusCtrl,
 		...errorCtrl,

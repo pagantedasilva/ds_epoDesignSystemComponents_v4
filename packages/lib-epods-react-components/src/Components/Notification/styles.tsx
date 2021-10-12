@@ -20,17 +20,17 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: an
 			...borderColor($theme.notification.borderColorNegative),
 			color: $theme.notificationNegativeText,
 		};
-	} else if (kind === 'neutral') {
-		return {
-			backgroundColor: $theme.notification.notificationNeutralBackground,
-			...borderColor($theme.notification.borderColorNeutral),
-			color: $theme.notificationNeutralText,
-		};
-	} else {
+	} else if (kind === 'info') {
 		return {
 			backgroundColor: $theme.notification.notificationInfoBackground,
 			...borderColor($theme.notification.borderColorInfo),
 			color: $theme.notificationInfoText,
+		};
+	} else {
+		return {
+			backgroundColor: $theme.notification.notificationNeutralBackground,
+			...borderColor($theme.notification.borderColorNeutral),
+			color: $theme.notificationNeutralText,
 		};
 	}
 };

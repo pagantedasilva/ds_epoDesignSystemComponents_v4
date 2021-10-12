@@ -2,22 +2,22 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
 
 export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
-	border: 'none',
-	display: 'flex',
-	alignItems: 'center',
-	fontWeight: 'normal',
-	borderTopLeftRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
-	borderBottomLeftRadius: theme.applicationNumber.phaseBorderBottomLeftRadius,
-	paddingTop: theme.applicationNumber.phaseTopPadding,
-	paddingBottom: theme.applicationNumber.phaseBottomPadding,
-	paddingLeft: theme.applicationNumber.phaseLeftPadding,
-	paddingRight: theme.applicationNumber.phaseRightPadding,
-	height: theme.applicationNumber.height,
-	fontSize: theme.applicationNumber.fontSize,
-	fontFamily: 'var(--epods--font-secondary)',
-	lineHeight: theme.applicationNumber.lineHeight,
-	...getPhaseDetails(phase, theme),
-});
+			border: 'none',
+			display: 'flex',
+			alignItems: 'center',
+			fontWeight: 'normal',
+			borderTopLeftRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
+			borderBottomLeftRadius: theme.applicationNumber.phaseBorderBottomLeftRadius,
+			paddingTop: theme.applicationNumber.phaseTopPadding,
+			paddingBottom: theme.applicationNumber.phaseBottomPadding,
+			paddingLeft: theme.applicationNumber.phaseLeftPadding,
+			paddingRight: theme.applicationNumber.phaseRightPadding,
+			//height: theme.applicationNumber.height,
+			fontSize: theme.applicationNumber.fontSize,
+			fontFamily: 'var(--epods--font-secondary)',
+			lineHeight: theme.applicationNumber.lineHeight,
+			...getPhaseDetails(phase, theme),
+		});
 
 export const getProcedureCode = (appNumber: string) => {
 	const regexp = /(PCT|EP|FA|FS|BO|GO|RO|CO|IO|MO|SN|LT|NO|TO)/g;
@@ -40,7 +40,7 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
 		paddingBottom: theme.applicationNumber.languageBottomPadding,
 		paddingLeft: theme.applicationNumber.languageLeftPadding,
 		paddingRight: theme.applicationNumber.languageRightPadding,
-		height: theme.applicationNumber.height,
+		//height: theme.applicationNumber.height,
 		fontSize: theme.applicationNumber.fontSize,
 		fontFamily: 'var(--epods--font-secondary)',
 		color: languageStyle.language.color,
@@ -71,7 +71,7 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 		borderStyle: 'solid',
 		borderWidth: theme.applicationNumber.procedureBorderWidth,
 
-		height: theme.applicationNumber.height,
+		// height: theme.applicationNumber.height,
 		fontSize: theme.applicationNumber.fontSize,
 		fontFamily: 'var(--epods--font-secondary)',
 

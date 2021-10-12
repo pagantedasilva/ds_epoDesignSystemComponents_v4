@@ -24,14 +24,6 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 	};
 };
 
-/* export const popoverBodyStyle = ($theme: typeof Theme) => {
-	//TODO: Change hex/rgba colors for color palette variables
-	return {
-		...borderRadius('0.4rem !important'),
-		boxShadow: '0 0.2rem 0.6rem rgba(28, 55, 89, 0.16), 0 0.8rem 2.4rem rgba(28, 51, 79, 0.38)',
-	};
-}; */
-
 export const popoverArrow = ($theme: typeof Theme, props: StatefulPopoverProps & PopoverProps) => {
 	return {
 		backgroundColor: $theme.popover.popoverBackground,
