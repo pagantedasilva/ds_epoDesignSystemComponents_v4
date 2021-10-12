@@ -26,14 +26,16 @@ import { useStyletron } from '../../Themes';
 import { Popover } from '../Popover';
 import { Input } from '../Input';
 import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import {
+	DOSSIER_ITEMS_LOCAL_STORAGE_KEY,
+	EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE,
+	NO_RESULTS_FROUND_MESSAGE,
+	NUMBER_OF_RECENT_DOSSIERS_DISPLAYED,
+} from './const';
 
 // TODO: GENERAL REFACTOR :: MOVE LOGIC TO index.tsx
 
-const NUMBER_OF_RECENT_DOSSIERS_DISPLAYED = 3;
-const DOSSIER_ITEMS_LOCAL_STORAGE_KEY = 'dossierInputRecentItems';
-const NO_RESULTS_FROUND_MESSAGE = 'No results found';
-
-const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hideExternalLinkIcon }: any) => {
+const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, showExternalLinkIcon }: any) => {
 	const [css] = useStyletron();
 
 	return (
@@ -49,7 +51,7 @@ const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hid
 						tabIndex={0}
 					>
 						{result.label}
-						{!hideExternalLinkIcon && (
+						{showExternalLinkIcon && (
 							<MIcon size="1.8rem" icon="open_in_new" color="var(--epods--color-text-primary)" />
 						)}
 					</div>
@@ -88,7 +90,7 @@ const FirstUserModalContent = ({ externalLink }: any) => {
 	return (
 		<div className={css(modalContent())}>
 			<div className={css(blueContainer())}>
-				<div className={css(boldSubtitle())}>Examples of dossier formats:</div>
+				<div className={css(boldSubtitle())}>{EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE}</div>
 
 				<div className={css(firstUserExamples())}>
 					EX1612402, CN.201010135852.A, US2006000447A1, JP20090214944, PD=2002 AND IA=FIAT, TI ALL “green,
@@ -110,7 +112,7 @@ const DossierModal = ({
 	onSelectDossier,
 	recentOpenedDossiers,
 	searchResult,
-	hideExternalLinkIcon,
+	showExternalLinkIcon,
 	externalLink,
 	externalLinkLabel,
 	keyUpHandler,
@@ -118,6 +120,7 @@ const DossierModal = ({
 	const [css] = useStyletron();
 	const displaySearchResults = searchResult?.length;
 
+	//TODO: Implement footer after desired behaviour is clarified
 	return (
 		<div className={css(modalContainer())} data-epo="epo-dossier-input" onKeyUp={event => keyUpHandler(event)}>
 			{!!displaySearchResults && !firstUser && (
@@ -128,21 +131,21 @@ const DossierModal = ({
 								dossiers={recentOpenedDossiers}
 								subtitle="Recent"
 								onSelectDossier={onSelectDossier}
-								hideExternalLinkIcon={hideExternalLinkIcon}
+								showExternalLinkIcon={showExternalLinkIcon}
 							></ModalSection>
 						)}
 						<ModalSection
 							dossiers={searchResult}
 							subtitle="Search"
 							onSelectDossier={onSelectDossier}
-							hideExternalLinkIcon={hideExternalLinkIcon}
+							showExternalLinkIcon={showExternalLinkIcon}
 						></ModalSection>
 					</div>
-					<div className={css(modalFooter())}>
+					{/* <div className={css(modalFooter())}>
 						<Link tabIndex={0} aria-label="Link to nowhere">
 							See all results
 						</Link>
-					</div>
+					</div> */}
 				</>
 			)}
 
@@ -171,9 +174,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		positive,
 		error,
 		readOnly,
-		hideExternalLinkIcon,
 		externalLink,
 		externalLinkLabel,
+		showExternalLinkIcon,
 	} = props;
 	const [css] = useStyletron();
 	const { dataProps } = getHTMLAttributes(props);
@@ -250,7 +253,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					recentOpenedDossiers={recentDossiers}
 					onSelectDossier={handleSelectDossier}
 					firstUser={firstUser}
-					hideExternalLinkIcon={hideExternalLinkIcon}
+					showExternalLinkIcon={showExternalLinkIcon}
 					externalLink={externalLink}
 					externalLinkLabel={externalLinkLabel}
 				></DossierModal>

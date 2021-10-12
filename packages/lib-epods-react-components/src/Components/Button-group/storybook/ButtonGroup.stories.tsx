@@ -2,7 +2,7 @@ import React from 'react';
 
 import { DocButtonGroup as ButtonGroup, IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
-import { Tooltip } from '../../Tooltip';
+import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -10,9 +10,7 @@ import { ButtonGroup as _ButtonGroup } from '../';
 import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
-import { IDummyProps } from '../../Button/types';
-import { GridDecorator } from '../../../Utilities/hoc/GridDecorator';
-import { FormControl } from '../../Form-control';
+import { IDummyProps } from 'src/Components/Button/types';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -66,7 +64,22 @@ export const Base = (args: IPropTypes) => {
 		clickControl(args, _selected, index, setSelected);
 	};
 
-	const { selected, onClick, ...rest } = args
+	//fix any type
+	function ToolbarButton(props: any) {
+		let focusManager = useFocusManager();
+		let onKeyDown = (e: { key: any }) => {
+			switch (e.key) {
+				case 'ArrowRight':
+					focusManager.focusNext({ wrap: true });
+					break;
+				case 'ArrowLeft':
+					focusManager.focusPrevious({ wrap: true });
+					break;
+			}
+		};
+
+		return <Button onKeyDown={onKeyDown} {...props} />;
+	}
 
 	return (
 		<ButtonGroup
@@ -76,20 +89,15 @@ export const Base = (args: IPropTypes) => {
 			className="mr-xs"
 			onClick={onClickHandle}
 			selected={_selected}
-			{...rest}
 		>
-			<Button>Primary</Button>
-			<Button iconBefore="edit">Primary</Button>
-			<Button iconAfter="edit">Primary</Button>
-			<Tooltip content="Edit your profile">
-				<span>
-					<Button iconBefore="edit" aria-label="Edit"></Button>
-				</span>
-			</Tooltip>
-			<Button>Primary</Button>
-			<Button>Primary</Button>
-			<Button disabled>Primary</Button>
-			<Button>Primary</Button>
+			<ToolbarButton shape="first">Primary</ToolbarButton>
+			<ToolbarButton iconBefore="edit">Primary</ToolbarButton>
+			<ToolbarButton iconAfter="edit">Primary</ToolbarButton>
+			<ToolbarButton iconBefore="edit"></ToolbarButton>
+			<ToolbarButton>Primary</ToolbarButton>
+			<ToolbarButton>Primary</ToolbarButton>
+			<ToolbarButton disabled>Primary</ToolbarButton>
+			<ToolbarButton shape="last">Primary</ToolbarButton>
 		</ButtonGroup>
 	);
 };
@@ -106,18 +114,12 @@ export const Variants = (args: IPropTypes) => {
 				<Button>Primary</Button>
 				<Button iconBefore="edit">Primary</Button>
 				<Button iconAfter="edit">Primary</Button>
-				<Tooltip content="Edit your profile">
-					<span>
-						<Button iconBefore="edit" aria-label="Edit"></Button>
-					</span>
-				</Tooltip>
-
+				<Button iconBefore="edit"></Button>
 				<Button>Primary</Button>
 				<Button>Primary</Button>
 				<Button disabled>Primary</Button>
 				<Button>Primary</Button>
 			</ButtonGroup>
-
 			<ButtonGroup
 				{...args}
 				mode={args.mode}
@@ -129,11 +131,7 @@ export const Variants = (args: IPropTypes) => {
 				<Button>Secondary</Button>
 				<Button iconBefore="edit">Secondary</Button>
 				<Button iconAfter="edit">Secondary</Button>
-				<Tooltip content="Edit your profile">
-					<span>
-						<Button iconBefore="edit" aria-label="Edit"></Button>
-					</span>
-				</Tooltip>
+				<Button aria-hidden="true" iconBefore="edit"></Button>
 				<Button>Secondary</Button>
 				<Button>Secondary</Button>
 				<Button disabled>Secondary</Button>
@@ -151,11 +149,7 @@ export const Variants = (args: IPropTypes) => {
 				<Button>Tertiary</Button>
 				<Button iconBefore="edit">Tertiary</Button>
 				<Button iconAfter="edit">Tertiary</Button>
-				<Tooltip content="Edit your profile">
-					<span>
-						<Button iconBefore="edit" aria-label="Edit"></Button>
-					</span>
-				</Tooltip>
+				<Button aria-hidden="true" iconBefore="edit"></Button>
 				<Button>Tertiary</Button>
 				<Button>Tertiary</Button>
 				<Button disabled>Tertiary</Button>
@@ -173,12 +167,7 @@ export const Variants = (args: IPropTypes) => {
 				<Button>Toggle</Button>
 				<Button iconBefore="edit">Toggle</Button>
 				<Button iconAfter="edit">Toggle</Button>
-				<Tooltip content="Edit your profile">
-					<span>
-						<Button iconBefore="edit" aria-label="Edit"></Button>
-					</span>
-				</Tooltip>
-				<Button>Toggle</Button>
+				<Button aria-hidden="true" iconBefore="edit"></Button>
 				<Button>Toggle</Button>
 				<Button disabled>Toggle</Button>
 				<Button>Toggle</Button>
@@ -197,9 +186,7 @@ export const Icon = (args: IPropTypes) => {
 		<ButtonGroup {...args} mode={args.mode} onClick={onClickHandle} selected={selected}>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
-			<Tooltip content="Edit your profile">
-				<Button iconBefore="edit" aria-label="Edit"></Button>
-			</Tooltip>
+			<Button aria-hidden="true" iconBefore="edit"></Button>{' '}
 		</ButtonGroup>
 	);
 };
@@ -215,11 +202,7 @@ export const Disabled = (args: IPropTypes) => {
 			<Button>Disabled</Button>
 			<Button iconBefore="edit">Disabled</Button>
 			<Button iconAfter="edit">Disabled</Button>
-			<Tooltip content="Edit your profile">
-				<span>
-					<Button iconBefore="edit" aria-label="Edit"></Button>
-				</span>
-			</Tooltip>
+			<Button aria-hidden="true" iconBefore="edit"></Button>
 			<Button>Disabled</Button>
 			<Button>Disabled</Button>
 			<Button disabled>Disabled</Button>
@@ -229,23 +212,24 @@ export const Disabled = (args: IPropTypes) => {
 };
 
 export const Tooltips = (args: IPropTypes) => {
+	const [selected, setSelected] = React.useState<any>([4]);
+
+	const onClickHandle = (_event: MouseEvent, index: number) => {
+		clickControl(args, selected, index, setSelected);
+	};
+
 	return (
 		<ButtonGroup theme="toggle">
-			<Tooltip content={'Align Left'} placement="bottomLeft">
+			<StatefulTooltip content={'Tooltip for left button'}>
 				<span>
-					<Button iconBefore="format_align_left" aria-label="Align Left" />
+					<Button iconBefore="library_books" shape="first" />
 				</span>
-			</Tooltip>
-			<Tooltip content={'Align Center'} placement="bottom">
+			</StatefulTooltip>
+			<StatefulTooltip content={'Tooltip for right button'}>
 				<span>
-					<Button iconBefore="format_align_center" aria-label="Align Center" />
+					<Button iconBefore="collections" shape="last" />
 				</span>
-			</Tooltip>
-			<Tooltip content={'Align Right'} placement="bottomRight">
-				<span>
-					<Button iconBefore="format_align_right" aria-label="Align Right" />
-				</span>
-			</Tooltip>
+			</StatefulTooltip>
 		</ButtonGroup>
 	);
 };
@@ -261,41 +245,44 @@ export const Size = (args: IPropTypes) => {
 				<Button>Default</Button>
 				<Button iconBefore="edit">Default</Button>
 				<Button iconAfter="edit">Default</Button>
-				<Tooltip content="Edit your profile">
-					<span>
-						<Button iconBefore="edit" aria-label="Edit"></Button>
-					</span>
-				</Tooltip>
+				<Button aria-hidden="true" iconBefore="edit"></Button>
 				<Button>Default</Button>
 				<Button>Default</Button>
 				<Button disabled>Default</Button>
 				<Button>Default</Button>
 			</ButtonGroup>
 
-			<ButtonGroup {...args} mode={args.mode} size="compact" onClick={onClickHandle} selected={selected}>
+			<ButtonGroup
+				{...args}
+				mode={args.mode}
+				size="compact"
+				className="mt-m"
+				onClick={onClickHandle}
+				selected={selected}
+			>
 				<Button>Compact</Button>
 				<Button iconBefore="edit">Compact</Button>
 				<Button iconAfter="edit">Compact</Button>
-				<Tooltip content="Edit your profile">
-					<span>
-						<Button iconBefore="edit" aria-label="Edit"></Button>
-					</span>
-				</Tooltip>
+				<Button aria-hidden="true" iconBefore="edit"></Button>
 				<Button>Compact</Button>
 				<Button>Compact</Button>
 				<Button disabled>Compact</Button>
 				<Button>Compact</Button>
 			</ButtonGroup>
 
-			<ButtonGroup {...args} mode={args.mode} size="large" onClick={onClickHandle} selected={selected}>
+			<ButtonGroup
+				{...args}
+				aria-label="edit"
+				mode={args.mode}
+				size="large"
+				className="mt-m"
+				onClick={onClickHandle}
+				selected={selected}
+			>
 				<Button>Large</Button>
 				<Button iconBefore="edit">Large</Button>
 				<Button iconAfter="edit">Large</Button>
-				<Tooltip content="Edit your profile">
-					<span>
-						<Button iconBefore="edit" aria-label="Edit"></Button>
-					</span>
-				</Tooltip>
+				<Button aria-hidden="true" iconBefore="edit"></Button>
 				<Button>Large</Button>
 				<Button>Large</Button>
 				<Button disabled>Large</Button>
@@ -304,7 +291,6 @@ export const Size = (args: IPropTypes) => {
 		</>
 	);
 };
-Size.decorators = [GridDecorator(1)];
 
 export const Radio = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
@@ -318,11 +304,7 @@ export const Radio = (args: IPropTypes) => {
 			<Button>Radio</Button>
 			<Button iconBefore="edit">Radio</Button>
 			<Button iconAfter="edit">Radio</Button>
-			<Tooltip content="Edit your profile">
-				<span>
-					<Button iconBefore="edit" aria-label="Edit"></Button>
-				</span>
-			</Tooltip>
+			<Button aria-hidden="true" iconBefore="edit"></Button>
 			<Button>Radio</Button>
 			<Button>Radio</Button>
 			<Button disabled>Radio</Button>
@@ -344,11 +326,7 @@ export const Checkbox = (args: IPropTypes) => {
 			<Button>Checkbox</Button>
 			<Button iconBefore="edit">Checkbox</Button>
 			<Button iconAfter="edit">Checkbox</Button>
-			<Tooltip content="Edit your profile">
-				<span>
-					<Button iconBefore="edit" aria-label="Edit"></Button>
-				</span>
-			</Tooltip>
+			<Button iconBefore="edit"></Button>
 			<Button>Checkbox</Button>
 			<Button>Checkbox</Button>
 			<Button disabled>Checkbox</Button>
@@ -403,19 +381,15 @@ export const Playground = (args: IPropTypes) => {
 			<Button>Primary</Button>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
-			<Tooltip content="Edit your profile">
-				<span>
-					<Button iconBefore="edit" aria-label="Edit"></Button>
-				</span>
-			</Tooltip>
+			<Button iconBefore="edit"></Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
-			<Tooltip content="Tooltip" showArrow>
+			<StatefulTooltip content="Tooltip" showArrow>
 				<span>
 					<Button>Primary</Button>
 				</span>
-			</Tooltip>
+			</StatefulTooltip>
 		</ButtonGroup>
 	);
 };
@@ -450,32 +424,24 @@ export const RefOverrides = () => {
 				<Button className="mb-l" disabled>
 					Press to get the REF
 				</Button>
-				<FormControl label="Ref result">
-					<Textarea
-						id="ref"
-						readOnly
-						value={'NOT AVAILABLE'}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
-					></Textarea>
-				</FormControl>
-				<FormControl label="Override">
-					<Textarea
-						id="override"
-						readOnly
-						className={css({ minHeight: '30rem' })}
-						value={JSON.stringify(
-							{
-								Root: {
-									style: {
-										columnGap: '1rem',
-									},
+				<h4>Ref result</h4>
+				<Textarea readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<h4>Override</h4>
+				<Textarea
+					readOnly
+					className={css({ minHeight: '30rem' })}
+					value={JSON.stringify(
+						{
+							Root: {
+								style: {
+									columnGap: '1rem',
 								},
 							},
-							null,
-							4,
-						)}
-					></Textarea>
-				</FormControl>
+						},
+						null,
+						4,
+					)}
+				></Textarea>
 			</div>
 		</div>
 	);
