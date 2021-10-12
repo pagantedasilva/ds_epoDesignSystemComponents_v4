@@ -74,6 +74,7 @@
 		"@babel/preset-react": "7.13.13",
 		"@epo/css-framework": "*",
 		"@epo/css-framework-fonts": "*",
+		"@epo/css-framework-modules-testing": "*",
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@sambego/storybook-state": "2.0.1",
