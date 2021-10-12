@@ -22,9 +22,17 @@ export interface ISharedOwnProps {
 	 */
 	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle';
 	/**
+	 * Defines the shape of the component
+	 */
+	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	/**
+	 * Defines the shape of the component
+	 */
+	position?: 'square' | 'first' | 'last';
+	/**
 	 * Defines the icon for each item list
 	 */
-	icon?: string;
+	icon?: string | boolean;
 	/**
 	 * Content of the Dropdown button
 	 */
