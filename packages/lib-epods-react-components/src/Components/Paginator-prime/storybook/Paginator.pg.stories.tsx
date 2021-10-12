@@ -138,7 +138,6 @@ export const PlaygroundLite = ({ rows = 10, ...args }: IDummyProps) => {
 				setCurrentPage={setCurrentPage}
 				setCustomFirst={setCustomFirst}
 				onPageChange={onCustomPageChange}
-				{...args}
 			/>
 		</div>
 	);
