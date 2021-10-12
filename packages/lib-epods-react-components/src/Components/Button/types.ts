@@ -37,7 +37,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the component
 	 */
-	shape?: 'default' | 'pill' | 'round' | 'square';
+	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 	/**
 	 * Defines the mode of the component (used internally in buttongroups)
 	 */

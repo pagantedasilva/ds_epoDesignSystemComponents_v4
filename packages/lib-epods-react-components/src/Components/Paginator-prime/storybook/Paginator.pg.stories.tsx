@@ -25,7 +25,6 @@ export default {
 				'ButtonsItemsGoToBorder',
 				'ItemsLabel',
 				'ItemsLabelBorder',
-				'Toolbar',
 			],
 			defaultValue: 'Label',
 		},
@@ -106,7 +105,7 @@ export default {
 						.sbdocs.sbdocs-preview {
 							margin-top: 0;
 						}
-						.sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table  tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }
+						.sbdocs.sbdocs-content {max-width: none;width: 100%;} .sbdocs.sbdocs-wrapper{padding: 0}  .docstable table  tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }
 						`}
 					</style>
 					<Primary />
@@ -117,23 +116,15 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IDummyProps) => {
+export const PlaygroundLite = ({ rows = 10, ...args }: IDummyProps) => {
 	const [customFirst, setCustomFirst] = useState(0);
-	const [, setCustomRows] = useState(10);
+	const [customRows, setCustomRows] = useState(rows | 10);
 	const [currentPage, setCurrentPage] = useState(1);
-	const [currentToolbarPage, setCurrentToolbarPage] = useState([{ label: 1, id: 1 }]);
-
-	const isToolbarTemplate = args.paginatorTemplate === 'Toolbar';
 
 	const onCustomPageChange = event => {
 		setCustomFirst(event.first);
 		setCustomRows(event.rows);
-
-		if (isToolbarTemplate) {
-			setCurrentToolbarPage([{ label: event.page + 1, id: event.page + 1 }]);
-		} else {
-			setCurrentPage(event.page + 1);
-		}
+		setCurrentPage(event.page + 1);
 	};
 
 	return (
@@ -142,12 +133,11 @@ export const PlaygroundLite = ({ ...args }: IDummyProps) => {
 				paginatorTemplate={args.paginatorTemplate}
 				totalRecords={args.totalRecords}
 				first={customFirst}
-				page={isToolbarTemplate ? currentToolbarPage : currentPage}
-				rows={args.rows}
-				setCurrentPage={isToolbarTemplate ? setCurrentToolbarPage : setCurrentPage}
+				page={currentPage}
+				rows={customRows}
+				setCurrentPage={setCurrentPage}
 				setCustomFirst={setCustomFirst}
 				onPageChange={onCustomPageChange}
-				{...args}
 			/>
 		</div>
 	);
