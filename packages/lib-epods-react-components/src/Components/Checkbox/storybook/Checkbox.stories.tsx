@@ -80,9 +80,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 				<FormControlFieldset label="Default:">
 					<>
 						<div style={{ width: '100%' }}>
-							<Checkbox aria-label="Checkbox label">
-								{args.children || 'Checkbox label'}
-							</Checkbox>
+							<Checkbox aria-label="Checkbox label">{args.children || 'Checkbox label'}</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox aria-label="Checkbox label" className="mt-xs" checked>
@@ -93,10 +91,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 							<Checkbox
 								className="mt-xs"
 								aria-label="Checkbox label"
-								description={
-									args.description ||
-									'Checkbox label'
-								}
+								description={args.description || 'Checkbox label'}
 								isIndeterminate
 							>
 								{args.children || 'Short label'}
@@ -120,9 +115,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description || 'Optional text'
-								}
+								description={args.description || 'Optional text'}
 								checked
 								error
 							>
@@ -132,10 +125,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description ||
-									'Checkbox label'
-								}
+								description={args.description || 'Checkbox label'}
 								isIndeterminate
 								error
 							>
@@ -160,9 +150,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description || 'Optional text'
-								}
+								description={args.description || 'Optional text'}
 								checked
 								disabled
 							>
@@ -172,10 +160,7 @@ export const VerticalLayout = (args: IPropTypes) => {
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description ||
-									'Checkbox label'
-								}
+								description={args.description || 'Checkbox label'}
 								isIndeterminate
 								disabled
 							>
@@ -194,29 +179,20 @@ export const HorizontalLayout = (args: IPropTypes) => {
 		<>
 			<FormControl label="Default:">
 				<div style={{ display: 'flex', width: '100%' }}>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox aria-label="Checkbox label" description={args.description || 'Optional text'}>
 							{args.children || 'Checkboxlabel'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
-						<Checkbox
-							aria-label="Checkbox label"
-							description={
-								args.description || 'Optional text'
-							}
-							checked
-						>
+					<div style={{ marginRight: '16px' }}>
+						<Checkbox aria-label="Checkbox label" description={args.description || 'Optional text'} checked>
 							{args.children || 'Checkbox label'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description ||
-								'Checkbox label'
-							}
+							description={args.description || 'Checkbox label'}
 							isIndeterminate
 						>
 							{args.children || 'Short label'}
@@ -226,34 +202,25 @@ export const HorizontalLayout = (args: IPropTypes) => {
 			</FormControl>
 			<FormControl label="Error:">
 				<div style={{ display: 'flex', width: '100%' }}>
-					<div style={{ width: '32%' }}>
-						<Checkbox
-							error
-							aria-label="Checkbox label"
-							description={args.description || 'Optional text'}
-						>
+					<div style={{ marginRight: '16px' }}>
+						<Checkbox error aria-label="Checkbox label" description={args.description || 'Optional text'}>
 							{args.children || 'Checkboxlabel'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description || 'Optional text'
-							}
+							description={args.description || 'Optional text'}
 							checked
 							error
 						>
 							{args.children || 'Checkbox label'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description ||
-								'Checkbox label'
-							}
+							description={args.description || 'Checkbox label'}
 							isIndeterminate
 							error
 						>
@@ -264,7 +231,7 @@ export const HorizontalLayout = (args: IPropTypes) => {
 			</FormControl>
 			<FormControl label="Disabled:">
 				<div style={{ display: 'flex', width: '100%' }}>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							disabled
 							aria-label="Checkbox label"
@@ -273,25 +240,20 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							{args.children || 'Checkboxlabel'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description || 'Optional text'
-							}
+							description={args.description || 'Optional text'}
 							checked
 							disabled
 						>
 							{args.children || 'Checkbox label'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description ||
-								'Checkbox label'
-							}
+							description={args.description || 'Checkbox label'}
 							isIndeterminate
 							disabled
 						>
@@ -364,9 +326,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 					<div>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description || 'Optional text'
-							}
+							description={args.description || 'Optional text'}
 							onChange={(e: any) => {
 								const target = e.target as HTMLInputElement;
 								setCheckA(target.checked);
@@ -380,9 +340,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 						<div style={{ ...placement() }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description || 'Optional text'
-								}
+								description={args.description || 'Optional text'}
 								checked={checkA}
 								onChange={(e: any) => {
 									const target = e.target as HTMLInputElement;
@@ -393,9 +351,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 							</Checkbox>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description || 'Optional text'
-								}
+								description={args.description || 'Optional text'}
 								checked={checkB}
 								onChange={(e: any) => {
 									const target = e.target as HTMLInputElement;

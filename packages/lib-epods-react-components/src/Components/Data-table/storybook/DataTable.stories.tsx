@@ -116,8 +116,6 @@ export const Base = (args: IPropTypes) => {
 			reorderableColumns
 			onRowReorder={onRowReorder}
 			onColReorder={onColReorder}
-			paginator
-			rows={1}
 		>
 			<Column rowReorder style={{ width: '0em', paddingRight: '0' }} />
 			<Column

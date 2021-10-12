@@ -1,15 +1,13 @@
 import React from 'react';
 
-import { DocButtonGroup as ButtonGroup, IPropTypes } from './ButtonGroupDoc';
+import { DocButtonGroup as _ButtonGroup, IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
 import { StatefulTooltip } from '../../Tooltip';
-import { Popover } from '../../Popover';
-import { StatefulMenu } from 'baseui/menu';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { MIcon } from '../../Icon';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { ButtonGroup } from '..';
+
 export default {
 	title: 'Drupal/Basics/Button-group',
 	component: ButtonGroup,

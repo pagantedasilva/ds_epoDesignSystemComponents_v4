@@ -21,7 +21,7 @@ export default {
 		children: { table: { category: 'Content' }, defaultValue: 'Checkbox label' },
 		description: {
 			table: { category: 'Content' },
-			defaultValue: 'Medium description. Medium description. Medium description',
+			defaultValue: 'Optional text',
 		},
 		autoFocus: { table: { disable: true } },
 		onBlur: { table: { disable: true } },
@@ -50,9 +50,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title /> */}
 					{/* <Subtitle /> */}
 					{/* <Description /> */}
