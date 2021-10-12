@@ -62,6 +62,7 @@ module.exports = {
 		'@whitespace/storybook-addon-html',
 		'storybook-dark-mode',
 		'storybook-addon-themes',
+		'@storybook/addon-docs',
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'
