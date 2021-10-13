@@ -9,34 +9,18 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 		fontFamily: 'var(--epods--font-secondary)',
 		border: 'none',
 		...paddingSize(
-			props.accessibilityType === 'tooltip'
-				? $theme.tooltip.tooltipPaddingTopBottom
-				: $theme.popover.popoverPadding,
-			props.accessibilityType === 'tooltip'
-				? $theme.tooltip.tooltipPaddingLeftRight
-				: $theme.popover.popoverPadding,
-			props.accessibilityType === 'tooltip'
-				? $theme.tooltip.tooltipPaddingTopBottom
-				: $theme.popover.popoverPadding,
-			props.accessibilityType === 'tooltip'
-				? $theme.tooltip.tooltipPaddingLeftRight
-				: $theme.popover.popoverPadding,
+			$theme.tooltip.tooltipPaddingLeftRight,
+			$theme.tooltip.tooltipPaddingLeftRight,
+			$theme.tooltip.tooltipPaddingLeftRight,
+			$theme.tooltip.tooltipPaddingLeftRight,
 		),
 		fontSize: $theme.popover.popoverFontSize,
 		lineHeight: $theme.popover.popoverLineHeight,
 		//TODO: remove !important
-		...borderRadius(props.accessibilityType === 'tooltip' ? '0rem !important' : '0.4rem !important'),
+		...borderRadius('0rem !important'),
 		':hover': {
 			cursor: 'pointer',
 		},
-	};
-};
-
-export const popoverBodyStyle = ($theme: typeof Theme) => {
-	//TODO: Change hex/rgba colors for color palette variables
-	return {
-		...borderRadius('0.4rem !important'),
-		boxShadow: '0 0.2rem 0.6rem rgba(28, 55, 89, 0.16), 0 0.8rem 2.4rem rgba(28, 51, 79, 0.38)',
 	};
 };
 

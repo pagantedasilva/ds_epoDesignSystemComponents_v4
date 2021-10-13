@@ -9,12 +9,15 @@ body {
 }
 h1, h2, h3 {
   font-family: var(--epods--font-secondary-bold);
+  font-weight: 100;
 }
 h4, h5, h6 {
   font-family: var(--epods--font-secondary-semibold);
+  font-weight: 100;
 }
 p {
   font-family: var(--epods--font-secondary);
+  font-weight: 100;
 }
 a {
   color: var(--epods--color-link);
@@ -22,10 +25,13 @@ a {
 
 .regular {
   font-family: var(--epods--font-secondary);
+  font-weight: 100;
 }
 .semi-bold {
   font-family: var(--epods--font-secondary-semibold);
+  font-weight: 100;
 }
 .bold {
   font-family: var(--epods--font-secondary-bold);
+  font-weight: 100;
 }

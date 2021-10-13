@@ -1,9 +1,10 @@
 import React from 'react';
 
-import { DocButtonGroup as ButtonGroup, IPropTypes } from '../../Button-group/storybook/ButtonGroupDoc';
+import { IPropTypes } from '../../Button-group/storybook/ButtonGroupDoc';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { FocusScope, useFocusManager } from '@react-aria/focus';
+import { ButtonGroup } from '../../Button-group';
 import { DropdownButton } from '../../DropdownButton';
 import { PLACEMENT } from 'baseui/popover';
 
@@ -85,8 +86,10 @@ export const StaticButton = (args: IPropTypes) => {
 	return (
 		<ButtonGroup id="id-group" aria-label="button-group" root-ref={myRef} className="mr-xs" {...args}>
 			<FocusScope>
-				<ToolbarButton>Publish</ToolbarButton>
+				<ToolbarButton shape="first">Publish</ToolbarButton>
 				<ToolbarDropdownButton
+				 	style={{marginLeft: '0.1rem'}}
+					position="last"
 					styleListContainer={{
 						width: '110px',
 					}}
@@ -108,12 +111,15 @@ export const ChangingButton = (args: IPropTypes) => {
 		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}>
 			<FocusScope>
 				<ToolbarButton
+					shape="first"
 					overrides={{ BaseButton: { style: { width: '110px' } } }}
 					onClick={() => setPublished(!published)}
 				>
 					{published ? 'Publish' : 'Unpublish'}
 				</ToolbarButton>
 				<ToolbarDropdownButton
+					style={{ marginLeft: '0.1rem' }}
+					position="last"
 					styleListContainer={{
 						width: '150px',
 					}}
@@ -136,8 +142,12 @@ export const ChangingButtonFromOption = (args: IPropTypes) => {
 	return (
 		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}>
 			<FocusScope>
-				<ToolbarButton overrides={{ BaseButton: { style: { width: '80px' } } }}>{buttonLabel}</ToolbarButton>
+				<ToolbarButton shape="first" overrides={{ BaseButton: { style: { width: '80px' } } }}>
+					{buttonLabel}
+				</ToolbarButton>
 				<ToolbarDropdownButton
+					style={{ marginLeft: '0.1rem' }}
+					position="last"
 					styleListContainer={{
 						width: '118px',
 					}}
@@ -176,18 +186,21 @@ export const ChangingButtonToggle = (args: IPropTypes) => {
 			className="mr-xs"
 			onClick={onClickHandle}
 			selected={selected}
-			theme="toggle"
 			{...args}
 		>
 			<FocusScope>
 				<ToolbarButton
+					shape="first"
 					overrides={{ BaseButton: { style: { width: '110px' } } }}
 					onClick={() => setPublished(!published)}
 					isSelected={published}
+					theme="toggle"
 				>
 					Published
 				</ToolbarButton>
 				<ToolbarDropdownButton
+					style={{ marginLeft: '-0.1rem' }}
+					position="last"
 					styleListContainer={{
 						width: '150px',
 					}}

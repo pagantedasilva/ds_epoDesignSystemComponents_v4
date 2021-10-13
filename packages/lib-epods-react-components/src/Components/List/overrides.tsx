@@ -4,23 +4,35 @@ import { useStyletron } from '../../Themes';
 import { DocCheckbox as Checkbox } from '../Checkbox/storybook/CheckboxDoc';
 import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
-import { MIcon } from '../Icon';
+import { MIcon, NoIcon } from '../Icon';
 
 const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
 export const RenderBasicItemsList = (item: TItem) => {
 	const [css] = useStyletron();
 
+	console.log('typeof item.icon', typeof item.icon, item.icon);
+
+	let enhancer;
+	if (typeof item.icon == "string") {
+		enhancer = (
+			<MIcon
+				icon={item.icon}
+				size="var(--epods--icon-size-small)"
+				color="var(--epods--color-grey-900)"
+				title={item.icon}
+				className={css({ marginRight: 'var(--epods--space-inset-s)' })}
+			/>
+		);
+	}
+	if (typeof item.icon == 'boolean' && item.icon === false) {
+		enhancer = <NoIcon className={css({ marginRight: 'var(--epods--space-inset-s)' })} />;
+	}
+	
 	return (
 		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 			<div style={{ display: 'flex', alignItems: 'center' }}>
-				<MIcon
-					icon={item.icon}
-					size="var(--epods--icon-size-small)"
-					color="var(--epods--color-grey-900)"
-					title={item.icon}
-					className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
-				/>
+				{enhancer}
 				{item.label}
 			</div>
 			{hasSubItems(item) && (
@@ -39,39 +51,59 @@ export const RenderCheckboxItemsList = (item: TItem) => {
 	);
 };
 
-export const RenderChildComponents = ({ close, onItemSelect, items: itemsParameter }: { close?: any, onItemSelect: any, items: any }) => (
-	<StatefulMenu
-		size="compact"
-		items={itemsParameter}
-		onItemSelect={(item: any) => {
-			close && close();
-			onItemSelect && onItemSelect(item)
-		}}
-		overrides={{
-			List: {
-				style: {
-					width: '300px',
-					boxShadow: '0 0 0 transparent'
-				},
-			},
-			Option: {
-				props: {
-					getItemLabel: (item: any) => {
-						return <RenderBasicItemsList {...item} />;
-					},
-					getChildMenu: (item: any) => {
-						return item.subList ? <RenderChildComponents close={close} onItemSelect={onItemSelect} items={item.subList} /> : null;
-					},
-					overrides: {
-						ListItem: {
-							style: ListItemStyle,
+export const RenderChildComponents = ({
+			close,
+			onItemSelect,
+			items: itemsParameter,
+		}: {
+			close?: any;
+			onItemSelect: any;
+			items: any;
+		}) => (
+			<StatefulMenu
+				size="compact"
+				items={itemsParameter}
+				onItemSelect={(item: any) => {
+					close && close();
+					onItemSelect && onItemSelect(item);
+				}}
+				overrides={{
+					List: {
+						style: {
+							width: '300px',
+							boxShadow: '0 0 0 transparent',
 						},
 					},
-				},
-			},
-		}}
-	/>
-);
+					/* OptgroupHeader: {    // TODO: v3.0
+						style: ({ $theme }) => {
+							return {
+							}
+						}
+					}, */
+					Option: {
+						props: {
+							getItemLabel: (item: any) => {
+								return <RenderBasicItemsList {...item} />;
+							},
+							getChildMenu: (item: any) => {
+								return item.subList ? (
+									<RenderChildComponents
+										close={close}
+										onItemSelect={onItemSelect}
+										items={item.subList}
+									/>
+								) : null;
+							},
+							overrides: {
+								ListItem: {
+									style: ListItemStyle,
+								},
+							},
+						},
+					},
+				}}
+			/>
+		);
 
 export const overrides = (props: IDummyProps) => {
 	const { styleListContainer = {} } = props;

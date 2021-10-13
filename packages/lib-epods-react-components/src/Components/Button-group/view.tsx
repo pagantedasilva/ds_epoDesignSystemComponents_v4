@@ -33,7 +33,8 @@ export const View = (props: IDummyProps) => {
 							...children?.props,
 							theme: props.theme,
 							tabIndex: 0,
-							className: css(firstButtonStyles),
+							className:
+								(props.theme === 'tertiary' || props.theme === 'toggle') && css(firstButtonStyles),
 						});
 					}
 					if (index === React.Children.toArray(props.children).length - 1) {
@@ -41,7 +42,8 @@ export const View = (props: IDummyProps) => {
 							...children.props,
 							theme: props.theme,
 							tabIndex: 0,
-							className: css(lastButtonStyles),
+							className:
+								(props.theme === 'tertiary' || props.theme === 'toggle') && css(lastButtonStyles),
 						});
 					}
 				}
@@ -50,7 +52,7 @@ export const View = (props: IDummyProps) => {
 					shape: props.shape,
 					theme: props.theme,
 					tabIndex: 0,
-					className: css(buttonBaseStyles),
+					className: (props.theme === 'tertiary' || props.theme === 'toggle') && css(buttonBaseStyles),
 				});
 			})}
 		</ButtonGroup>

@@ -6,6 +6,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
+import { paddingSize } from '../../Utilities/utils/Theming';
 
 const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) => {
 	const onKeyPress = (e: any) => {
@@ -28,7 +29,7 @@ const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) =
 						overrides={{
 							BaseButton: {
 								style: {
-									padding: '0',
+									...paddingSize('0', '0', '0', '0'),
 								},
 							},
 						}}
@@ -71,6 +72,13 @@ export const overrides = (props: ISmartProps) => {
 				...HTMLAttrs.ariaProps,
 				...getBaseCustomProps(props),
 				id: props.id,
+			},
+		},
+		InnerContainer: {
+			style: () => {
+				return {
+					width: 'calc(100% - 22px)'
+				};
 			},
 		},
 		CloseIcon: {

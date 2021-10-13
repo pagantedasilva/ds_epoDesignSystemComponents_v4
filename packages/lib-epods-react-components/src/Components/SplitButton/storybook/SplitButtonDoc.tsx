@@ -2,31 +2,75 @@ import React, { FC } from 'react';
 import { ButtonGroup } from '../../Button-group';
 import { DropdownButton } from '../../DropdownButton';
 import { useFocusManager } from '../../../Lib/FocusManager';
+import { FocusScope } from '@react-aria/focus';
 import { Button } from '../../Button';
 
 export interface IPropTypes {
-	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle' | 'tertiary-phantom' | 'toggle-phantom';
-	template?: 'StaticButton' | 'ChangingButton' | 'ChangingButtonFromOption' | 'ChangingButtonToggle';
+	theme: 'primary' | 'secondary' | 'tertiary' | 'toggle' | 'tertiary-phantom' | 'toggle-phantom';
+	template: 'StaticButton' | 'ChangingButton' | 'ChangingButtonFromOption' | 'ChangingButtonToggle';
 }
 
 
+const ToolbarButton = (props: any) => {
+	const focusManager = useFocusManager();
+	const onKeyDown = (e: { key: any }) => {
+		switch (e.key) {
+			case 'ArrowRight':
+				focusManager.focusNext({ wrap: false });
+				break;
+			case 'ArrowLeft':
+				focusManager.focusPrevious({ wrap: false });
+				break;
+		}
+	};
+
+	return <Button {...props} tabIndex={0} onKeyDown={onKeyDown} />;
+};
+
+const ToolbarDropdownButton = (props: any) => {
+	const focusManager = useFocusManager();
+	const onKeyDown = (e: { key: any }) => {
+		switch (e.key) {
+			case 'ArrowRight':
+				focusManager.focusNext({ wrap: false });
+				break;
+			case 'ArrowLeft':
+				focusManager.focusPrevious({ wrap: false });
+				break;
+			case 'ArrowDown':
+				const button = document.getElementById('dropdownButton');
+				button?.click();
+				break;
+		}
+	};
+
+	return <DropdownButton {...props} tabIndex={0} id="dropdownButton" onKeyDown={onKeyDown} />;
+};
+
 export const StaticButton = (args: any) => {
 	const myRef = React.createRef<any>();
+	const buttonsGap =
+		args.theme === 'tertiary' || args.theme === 'toggle' ? { marginLeft: '-0.1rem' } : { marginLeft: '0.1rem' }; 
 
 	return (
-		<ButtonGroup id="id-group" aria-label="button-group" root-ref={myRef} className="mr-xs"
-			theme={args.theme} {...args}>
-			<Button>Publish</Button>
-			<DropdownButton
-				icon={undefined}
-				styleListContainer={{
-					width: '110px',
-				}}
-				theme={args.theme}
-				popoverPlacement={'bottomRight'}
-				onItemSelect={(item: any) => console.log('selected item', item)}
-				items={[{ label: 'Send' }, { label: 'Preview' }, { label: 'Save' }]}
-			/>
+		<ButtonGroup id="id-group" aria-label="button-group" root-ref={myRef} className="mr-xs" {...args}>
+			<FocusScope>
+				<ToolbarButton shape="first" theme={args.theme}>
+					Publish
+				</ToolbarButton>
+				<ToolbarDropdownButton
+					style={{ ...buttonsGap }}
+					position="last"
+					theme={args.theme}
+					styleListContainer={{
+						width: '110px',
+					}}
+					popoverPlacement={'bottomRight'}
+					icon={null}
+					onItemSelect={(item: any) => console.log('selected item', item)}
+					items={[{ label: 'Send' }, { label: 'Preview' }, { label: 'Save' }]}
+				/>
+			</FocusScope>
 		</ButtonGroup>
 	);
 };
@@ -34,25 +78,35 @@ export const StaticButton = (args: any) => {
 export const ChangingButton = (args: any) => {
 	const myRef = React.createRef<any>();
 	const [published, setPublished] = React.useState(false);
+	const buttonsGap =
+		args.theme === 'tertiary' || args.theme === 'toggle' ? { marginLeft: '-0.1rem' } : { marginLeft: '0.1rem' }; 
 
 	return (
-		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs"
-			theme={args.theme} {...args}>
-			<Button overrides={{ BaseButton: { style: { width: '110px' } } }} onClick={() => setPublished(!published)}>
-				{published ? 'Publish' : 'Unpublish'}
-			</Button>
-			<DropdownButton
-				icon={undefined}
-				styleListContainer={{
-					width: '150px',
-				}}
-				theme={args.theme}
-				popoverPlacement={'bottomRight'}
-				onItemSelect={({ item }: any) => {
-					console.log('selected item', item);
-				}}
-				items={[{ label: 'Send' }, { label: 'Preview' }, { label: 'Save' }]}
-			/>
+		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}>
+			<FocusScope>
+				<ToolbarButton
+					shape="first"
+					theme={args.theme}
+					overrides={{ BaseButton: { style: { width: '110px' } } }}
+					onClick={() => setPublished(!published)}
+				>
+					{published ? 'Publish' : 'Unpublish'}
+				</ToolbarButton>
+				<ToolbarDropdownButton
+					style={{ ...buttonsGap }}
+					position="last"
+					theme={args.theme}
+					styleListContainer={{
+						width: '150px',
+					}}
+					popoverPlacement={'bottomRight'}
+					icon={null}
+					onItemSelect={({ item }: any) => {
+						console.log('selected item', item);
+					}}
+					items={[{ label: 'Send' }, { label: 'Preview' }, { label: 'Save' }]}
+				/>
+			</FocusScope>
 		</ButtonGroup>
 	);
 };
@@ -60,24 +114,35 @@ export const ChangingButton = (args: any) => {
 export const ChangingButtonFromOption = (args: any) => {
 	const [buttonLabel, setButtonLabel] = React.useState<string>('Publish');
 	const myRef = React.createRef<any>();
+	const buttonsGap =
+		args.theme === 'tertiary' || args.theme === 'toggle' ? { marginLeft: '-0.1rem' } : { marginLeft: '0.1rem' }; 
 
 	return (
-		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}
-			theme={args.theme}>
-			<Button overrides={{ BaseButton: { style: { width: '80px' } } }}>{buttonLabel}</Button>
-			<DropdownButton
-				icon={undefined}
-				styleListContainer={{
-					width: '118px',
-				}}
-				popoverPlacement={'bottomRight'}
-				theme={args.theme} s
-				onItemSelect={({ item }: any) => {
-					console.log('selected item', item);
-					setButtonLabel(item.label);
-				}}
-				items={[{ label: 'Send' }, { label: 'Preview' }, { label: 'Save' }]}
-			/>
+		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}>
+			<FocusScope>
+				<ToolbarButton
+					shape="first"
+					theme={args.theme}
+					overrides={{ BaseButton: { style: { width: '80px' } } }}
+				>
+					{buttonLabel}
+				</ToolbarButton>
+				<ToolbarDropdownButton
+					style={{ ...buttonsGap }}
+					position="last"
+					theme={args.theme}
+					styleListContainer={{
+						width: '118px',
+					}}
+					popoverPlacement={'bottomRight'}
+					icon={null}
+					onItemSelect={({ item }: any) => {
+						console.log('selected item', item);
+						setButtonLabel(item.label);
+					}}
+					items={[{ label: 'Send' }, { label: 'Preview' }, { label: 'Save' }]}
+				/>
+			</FocusScope>
 		</ButtonGroup>
 	);
 };
@@ -96,52 +161,48 @@ export const ChangingButtonToggle = (args: any) => {
 		setSelected([index]);
 	};
 
-	function ToolbarButton(props: any) {
-		let focusManager = useFocusManager();
-		let onKeyDown = (e: { key: any }) => {
-			switch (e.key) {
-				case 'ArrowRight':
-					focusManager.focusNext({ wrap: true });
-					break;
-				case 'ArrowLeft':
-					focusManager.focusPrevious({ wrap: true });
-					break;
-			}
-		};
-
-		return <Button onKeyDown={onKeyDown} {...props} />;
-	}
+	const buttonsGap =
+		args.theme === 'tertiary' || args.theme === 'toggle' ? { marginLeft: '-0.1rem' } : { marginLeft: '0.1rem' }; 
 
 	return (
 		<ButtonGroup
 			id="id-group"
-			aria-label="asdf"
+			aria-label="Split button"
 			root-ref={myRef}
 			className="mr-xs"
 			onClick={onClickHandle}
 			selected={selected}
-			theme={args.theme}
 			{...args}
 		>
-			<ToolbarButton
-				overrides={{ BaseButton: { style: { width: '110px' } } }}
-				onClick={() => setPublished(!published)}
-				isSelected={published}
-			>
-				Published
-			</ToolbarButton>
-			<DropdownButton
-				icon={undefined}
-				styleListContainer={{
-					width: '150px',
-				}}
-				theme={args.theme}
-				popoverPlacement={'bottomRight'}
-				onItemSelect={({ item }: any) => {
-					console.log('selected item', item);
-				}}
-				items={[{ label: 'Send' }, { label: 'Preview' }, { label: 'Save' }]}
-			/>
+			<FocusScope>
+				<ToolbarButton
+					shape="first"
+					theme={args.theme}
+					overrides={{
+						BaseButton: {
+							style: { width: '110px' },
+						},
+					}}
+					onClick={() => setPublished(!published)}
+					isSelected={published}
+				>
+					Published
+				</ToolbarButton>
+				<ToolbarDropdownButton
+					style={{ ...buttonsGap }}
+					theme={args.theme}
+					position="last"
+					styleListContainer={{
+						width: '150px',
+					}}
+					popoverPlacement={'bottomRight'}
+					icon={null}
+					onItemSelect={({ item }: any) => {
+						console.log('selected item', item);
+					}}
+					items={[{ label: 'Send' }, { label: 'Preview' }, { label: 'Save' }]}
+				/>
+			</FocusScope>
 		</ButtonGroup>
 	);
 };

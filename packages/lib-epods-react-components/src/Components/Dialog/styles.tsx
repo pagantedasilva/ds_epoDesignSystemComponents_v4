@@ -6,7 +6,7 @@ import { IDummyProps } from './types';
 
 export const dialogRootStyles = (theme: typeof Theme) => {
 	return {
-		color: theme.dialog.dialogTextColor,
+		color: 'var(--epods--color-grey-950)',
 		fontSize: 'var(--epods--font-size-p)',
 		fontHeight: 'var(--epods--line-height-p)',
 		fontFamily: 'var(--epods--font-secondary)',
@@ -44,6 +44,7 @@ export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) 
 		fontFamily: theme.dialog.headerTextFont,
 		paddingRight: '4.5rem',
 		flexGrow: 1,
+		color: 'var(--epods--color-grey-950)',
 		...withEllipsis,
 	};
 };
@@ -58,6 +59,7 @@ export const dialogCloseIconStyle = (theme: typeof Theme) => {
 		position: 'absolute',
 		top: theme.dialog.closeIconTop,
 		right: theme.dialog.closeIconRight,
+		color: 'var(--epods--color-grey-950)'
 	} as StyleObject;
 };
 
@@ -67,40 +69,44 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 		...borderStyle('solid'),
 		...borderWidth('0.1rem'),
 	};
+	const commonSetup = {
+		color: 'var(--epods--color-grey-950)',
+		fontFamily: 'var(--epods-font-secondary-semibold)'
+	}
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.dialog.dialogPositiveBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorPositive),
-			color: $theme.dialog.dialogPositiveText,
+			...commonSetup
 		};
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: $theme.dialog.dialogWarningBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorWarning),
-			color: $theme.dialog.dialogWarningText,
+			...commonSetup
 		};
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: $theme.dialog.dialogNegativeBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorNegative),
-			color: $theme.dialog.dialogNegativeText,
+			...commonSetup
 		};
 	} else if (kind === 'info') {
 		return {
 			backgroundColor: $theme.dialog.dialogInfoBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorInfo),
-			color: $theme.dialog.dialogInfoText,
+			...commonSetup
 		};
 	} else {
 		return {
 			backgroundColor: $theme.dialog.dialogNeutralBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorNeutral),
-			color: $theme.dialog.dialogNeutralText,
+			...commonSetup
 		};
 	}
 };

@@ -2,7 +2,7 @@ import React from 'react';
 import { StatefulPopover, PLACEMENT } from 'baseui/popover';
 // import { mergeOverrides } from 'baseui'; // See TODO bellow
 import { IDummyProps } from './types';
-import { MIcon } from '../Icon';
+import { MIcon, NoIcon } from '../Icon';
 import { Button } from '../Button';
 
 import { overrides } from './overrides';
@@ -16,15 +16,17 @@ export const View = (props: IDummyProps) => {
 		styleListContainer = {},
 		overrides: clientOverrides,
 		icon,
-		theme = 'primary',
 		disabled = false,
 		multiselect,
 		children,
+		position,
 		popoverPlacement = PLACEMENT.bottomLeft,
 		...rest
 	} = props;
 
-	const color = COLOR_OPTIONS[theme];
+	const color = COLOR_OPTIONS[rest.theme || 'primary'];
+
+	const forceShape = position ? { shape: position } : {};
 
 	return (
 		<>
@@ -49,18 +51,14 @@ export const View = (props: IDummyProps) => {
 				)}
 			>
 				<Button
-					theme={theme}
 					disabled={disabled}
 					className="mb-s"
-					startEnhancer={() => (
-						<>
-							<MIcon icon={icon} size="var(--epods--icon-size-small)" color={color} />
-							<MIcon icon="keyboard_arrow_down" size="var(--epods--icon-size-small)" color={color} />
-						</>
-					)}
+					iconBefore={icon}
+					iconAfter="keyboard_arrow_down"
 					{...rest}
+					{...forceShape}
 				>
-					{props.children}
+					{props.children || (icon && ' ')}
 				</Button>
 			</StatefulPopover>
 		</>

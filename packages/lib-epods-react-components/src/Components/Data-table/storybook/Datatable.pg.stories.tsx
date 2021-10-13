@@ -12,6 +12,7 @@ import { Dropdown } from 'primereact/dropdown';
 import { MultiSelect } from 'primereact/multiselect';
 import { DataTable, DataTableProps } from '..';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Information/Datatable',
 	component: DataTable,
@@ -121,12 +122,12 @@ export default {
 		columns: { table: { disable: true } },
 		hideColumns: { table: { disable: true } },
 		justifyCenterHeader: { table: { disable: true } },
-		header: { table: { category: 'Layout properties' }, type: "boolean" },
-		footer: { table: { category: 'Layout properties' }, type: "boolean" },
-		sortable: { table: { category: 'Column properties' }, type: "boolean" },
-		filter: { table: { category: 'Column properties' }, type: "boolean" },
-		reordenable: { table: { category: 'Non properties' }, type: "boolean" },
-		size: { table: { disable: true, category: 'Layout' }, type: "select", options: ['compact', 'default'], }
+		header: { table: { category: 'Layout properties' }, type: 'boolean' },
+		footer: { table: { category: 'Layout properties' }, type: 'boolean' },
+		sortable: { table: { category: 'Column properties' }, type: 'boolean' },
+		filter: { table: { category: 'Column properties' }, type: 'boolean' },
+		reordenable: { table: { disable: true }, type: 'boolean' },
+		size: { table: { disable: true, category: 'Layout' }, type: 'select', options: ['compact', 'default'] },
 	},
 	parameters: {
 		docs: {
@@ -136,89 +137,7 @@ export default {
 			},
 			page: () => (
 				<div className="docstable">
-					<style>
-						{`
-						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
-							color: #333333;
-							text-transform: none;
-							font-size: var(--epods--font-size-p);
-							font-family: var(--epods--font-secondary-semibold);
-							font-weight: 100;
-							letter-spacing: 0;
-						}
-						
-						.docblock-argstable-body tr[title*="Hide"] td {
-							background: #f7f7f7 !important;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						.docblock-argstable-body tr:not([title*="Hide"]) td:first-child span {
-							font-weight: 100;
-						}
-						
-						tbody.docblock-argstable-body {
-							border-radius: 0 !important;
-							box-shadow: 0 0 0 0.1rem var(--epods--color-bluegrey-100) !important;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							border: 0.1rem solid var(--epods--color-bluegrey-100) !important;
-							box-shadow: none;
-							border-radius: 0;
-						}
-						
-						.os-content {
-							padding-left: 0.6rem !important;
-							background: #f7f7f7;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						button[title="Reset controls"] {
-    border-radius: 0.4rem;
-    height: 3rem;
-    margin-top: -0.6rem;
-    background: white;
-    color: var(--epods--color-bluegrey-500);
-}
-
-thead.docblock-argstable-head tr th {
-    color: #333 !important;
-}
-
-.os-content pre {
-    background: #333 !important;
-    margin-left: -0.6rem;
-}
-.os-content button {
-
-							height: 3rem;
-							width: 3rem;
-							border-radius: 0;
-							margin-top: 0.5rem;
-							margin-left: 0;
-
-							color: #333;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							margin-top: 0;
-						}
-						.sbdocs.sbdocs-content {
-							max-width: none;width: 99.6%;
-						}
-						.sbdocs.sbdocs-wrapper{
-							padding: 0
-						}
-						/* .docstable table.docblock-argstable tr th:not(:first-child):not(:last-child):not(:nth-child(2)),
-						.docstable table.docblock-argstable tr td:not(:first-child):not(:last-child):not(:nth-child(2)) {
-							display: none
-						} */
-						.docstable table.docblock-argstable tr th:not(:first-child):not(:last-child),
-						.docstable table.docblock-argstable tr td:not(:first-child):not(:last-child) {
-							display: none
-						}
-						`}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -248,7 +167,9 @@ export const PlagroundLite = (args: any) => {
 				<div className="p-datatable-search">
 					<Input
 						type="search"
-						onChange={(e: any) => { setGlobalFilter((e.target as HTMLInputElement).value); console.log((e.target as HTMLInputElement).value) }}
+						onChange={(e: any) => {
+							setGlobalFilter((e.target as HTMLInputElement).value);
+						}}
 						placeholder="Global Search"
 						aria-label="Real label"
 						iconBefore="search"

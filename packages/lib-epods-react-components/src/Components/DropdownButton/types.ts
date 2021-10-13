@@ -5,7 +5,7 @@ export type TItem = {
 	id?: number;
 	label: string;
 	disabled?: boolean;
-	icon?: string;
+	icon?: string | boolean;
 	checked?: boolean;
 	custom?: any; // forced to any
 };
@@ -21,6 +21,14 @@ export interface ISharedOwnProps {
 	 * Defines the variant of the component
 	 */
 	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle';
+	/**
+	 * Defines the shape of the component
+	 */
+	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	/**
+	 * Defines the shape of the component
+	 */
+	position?: 'square' | 'first' | 'last';
 	/**
 	 * Defines the icon for each item list
 	 */

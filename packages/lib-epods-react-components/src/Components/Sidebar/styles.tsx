@@ -20,10 +20,10 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		paddingTop: $theme.sizing.scale600,
 		paddingBottom: $theme.sizing.scale600,
 		borderRightStyle: 'solid',
-		borderRightWidth: 2,
+		borderRightWidth: '0.5rem',
 
-		paddingRight: icononly === 'true' ? $theme.sizing.scale1200 : $theme.sizing.scale700,
-		paddingLeft: $theme.sizing.scale1200,
+		paddingRight: icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
+		paddingLeft: 'var(--epods--space-inset-l)',
 
 		cursor: 'pointer',
 		display: 'flex',
@@ -47,54 +47,52 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 }
 
 export const STYLES: Record<string, StyleObject> = {
-	CONTAINER: {
-		display: 'inline-flex',
-		height: '100%',
-		overflowY: 'hidden',
-		flexDirection: 'column',
-		maxWidth: '100%',
-	},
-	SCROLLABLE_CONTAINER: {
-		display: 'flex',
-		flexDirection: 'column',
-		overflowY: 'auto',
-	},
-	GROUP_LIST: {
-		// unstyled list
-		margin: 0,
-		padding: 0,
-		listStyle: 'none',
-	},
-	GROUP: {
-		background: ColorPalette.white,
-		// trick to make "fake" borders collapse
-		marginTop: '0.1rem',
-		outline: `0.1rem solid ${ColorPalette.grey300}`,
-	},
-	LAST_GROUP: {
-		marginTop: 'auto',
-	},
-	ICON: {
-		width: Theme.sizing.scale650,
-		height: Theme.sizing.scale650,
-		display: 'flex',
-		alignItems: 'center',
-		justifyContent: 'center',
-		color: ColorPalette.blueGrey500,
-	},
-	ICON_WITH_TEXT: {
-		marginRight: Theme.sizing.scale300,
-	},
-	LABEL: {
-		// text overflow ellipsis
-		whiteSpace: 'nowrap',
-		textOverflow: 'ellipsis',
-		overflowX: 'hidden',
-		fontFamily: 'inherit',
-	},
-	COLLAPSE_BUTTON_CONTAINER: {
-		// trick to make "fake" borders collapse
-		marginTop: '0.1rem',
-		outline: `0.1rem solid ${ColorPalette.grey300}`,
-	},
-};
+			CONTAINER: {
+				display: 'inline-flex',
+				height: '100%',
+				overflowY: 'hidden',
+				flexDirection: 'column',
+				maxWidth: '100%',
+			},
+			SCROLLABLE_CONTAINER: {
+				display: 'flex',
+				flexDirection: 'column',
+				overflowY: 'auto',
+			},
+			GROUP_LIST: {
+				// unstyled list
+				margin: 0,
+				padding: 0,
+				listStyle: 'none',
+			},
+			GROUP: {
+				background: ColorPalette.white,
+				// trick to make "fake" borders collapse
+				marginTop: '0.1rem',
+				outline: `0.1rem solid ${ColorPalette.grey300}`,
+			},
+			LAST_GROUP: {
+				marginTop: 'auto',
+			},
+			ICON: {
+				display: 'flex',
+				alignItems: 'center',
+				justifyContent: 'center',
+				color: ColorPalette.blueGrey500,
+			},
+			ICON_WITH_TEXT: {
+				marginRight: Theme.sizing.scale300,
+			},
+			LABEL: {
+				// text overflow ellipsis
+				whiteSpace: 'nowrap',
+				textOverflow: 'ellipsis',
+				overflowX: 'hidden',
+				fontFamily: 'inherit',
+			},
+			COLLAPSE_BUTTON_CONTAINER: {
+				// trick to make "fake" borders collapse
+				marginTop: '0.1rem',
+				outline: `0.1rem solid ${ColorPalette.grey300}`,
+			},
+		};
