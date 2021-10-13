@@ -51,7 +51,7 @@ describe.only('Dossier input component', () => {
 
 		await fireEvent.click(screen.getByLabelText('Open modal'));
 
-		expect(screen.getByText('See all results')).toBeInTheDocument();
+		expect(screen.getByText('Search')).toBeInTheDocument();
 	});
 
 	test('is opens the modal when typing in the input', async () => {
@@ -70,7 +70,7 @@ describe.only('Dossier input component', () => {
 
 		await fireEvent.change(input, { target: { value: 'aa' } });
 
-		expect(screen.getByText('See all results')).toBeInTheDocument();
+		expect(screen.getByText('No results found')).toBeInTheDocument();
 	});
 
 	test('is opens the modal with the first user text', async () => {

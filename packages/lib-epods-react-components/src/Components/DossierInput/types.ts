@@ -1,3 +1,5 @@
+import { Overrides } from 'baseui/overrides';
+import { SelectProps } from 'baseui/select';
 import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface DossierOption {
@@ -30,13 +32,9 @@ export interface ISharedOwnProps {
 	 */
 	firstUser?: boolean;
 	/**
-	 * Renders component without the external icon for each dossier
-	 */
-	showExternalLinkIcon?: boolean;
-	/**
 	 * Input default value
 	 */
-	initialSearchValue?: string;
+	initialValue?: DossierOption;
 	/**
 	 * External link
 	 */
@@ -55,6 +53,10 @@ export interface ISharedOwnProps {
 	 * If this is unspecified, it will be handled internally
 	 */
 	recentOpenedDossiers?: DossierOption[];
+	/**
+	 * Overrides prop for the dropdown component
+	 */
+	overrides?: Overrides<any>;
 	/**
 	 * The search callback.
 	 *

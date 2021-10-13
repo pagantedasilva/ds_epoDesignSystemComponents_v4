@@ -1,13 +1,13 @@
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 
-export const dossierContainer = () => {
-	return {
-		width: 'var(--epods--dossier-input-width)',
-		position: 'relative',
-		display: 'inline-flex',
-	} as StyleObject;
-};
+// export const dossierContainer = () => {
+// 	return {
+// 		width: 'var(--epods--dossier-input-width)',
+// 		position: 'relative',
+// 		display: 'inline-flex',
+// 	} as StyleObject;
+// };
 
 export const modalContainer = () => {
 	return {
@@ -18,56 +18,44 @@ export const modalContainer = () => {
 	} as StyleObject;
 };
 
-export const modalBody = () => {
+// export const modalBody = () => {
+// 	return {
+// 		maxHeight: `var(--epods--dossier-input-modal-body-height)`,
+// 		overflow: 'auto',
+// 		padding: 'var(--epods--space-inset-s)',
+// 	} as StyleObject;
+// };
+
+export const dropdownStyle = () => {
 	return {
 		maxHeight: `var(--epods--dossier-input-modal-body-height)`,
-		overflow: 'auto',
-		padding: 'var(--epods--space-inset-s)',
 	} as StyleObject;
 };
 
-export const modalFooter = () => {
-	return {
-		alignItems: 'center',
-		borderTop: '0.1rem solid var(--epods--color-border)',
-		display: 'flex',
-		height: 'var(--epods--dossier-input-modal-footer-height)',
-		justifyContent: 'center',
-		margin: '0 var(--epods--space-inset-s)',
-	} as StyleObject;
-};
+// export const modalFooter = () => {
+// 	return {
+// 		alignItems: 'center',
+// 		borderTop: '0.1rem solid var(--epods--color-border)',
+// 		display: 'flex',
+// 		height: 'var(--epods--dossier-input-modal-footer-height)',
+// 		justifyContent: 'center',
+// 		margin: '0 var(--epods--space-inset-s)',
+// 	} as StyleObject;
+// };
 
-export const modalSectionSubtitle = () => {
-	return {
-		background: 'var(--epods--dossier-bg-color)',
-		borderBottom: '0.1rem solid var(--epods--color-border)',
-		color: 'var(--epods--color-text-secondary)',
-		padding: 'var(--epods--space-inset-s)',
-	};
-};
-
-export const selectionRow = () => {
-	return {
-		...borderRadius('var(--epods--border-radius)'),
-		...borderWidth('var(--epods--border-width)'),
-		...borderColor('var(--epods--item-bg)'),
-		...borderStyle('solid'),
-		display: 'flex',
-		justifyContent: 'space-between',
-		padding: 'var(--epods--space-inset-xs)',
-		marginTop: 'var(--epods--space-inset-s)',
-		marginBottom: 'var(--epods--space-inset-s)',
-
-		':hover': {
-			borderColor: 'var(--epods--border-color-dark)',
-		},
-		cursor: 'pointer',
-	} as StyleObject;
-};
+// export const modalSectionSubtitle = () => {
+// 	return {
+// 		background: 'var(--epods--dossier-bg-color)',
+// 		borderBottom: '0.1rem solid var(--epods--color-border)',
+// 		color: 'var(--epods--color-text-secondary)',
+// 		padding: 'var(--epods--space-inset-s)',
+// 	};
+// };
 
 export const blueContainer = () => {
 	return {
 		background: 'var(--epods--color-bg-active)',
+		color: 'var(--epods--color-text-primary)',
 		display: 'flex',
 		flexDirection: 'column',
 		padding: 'var(--epods--space-inset-m)',
@@ -93,14 +81,10 @@ export const noResultsBoldText = () => {
 
 export const modalHeaderText = () => {
 	return {
-		paddingTop: 'var(--epods--space-inset-s)',
-		paddingBottom: 'var(--epods--space-inset-m)',
-	} as StyleObject;
-};
-
-export const modalContent = () => {
-	return {
-		padding: 'var(--epods--space-inset-s)',
+		color: 'var(--epods--color-text-primary)',
+		paddingLeft: 'var(--epods--space-inset-m)',
+		paddingBottom: 'var(--epods--space-inset-s)',
+		textAlign: 'left',
 	} as StyleObject;
 };
 
@@ -120,9 +104,11 @@ export const externalLinkLeft = () => {
 export const firstUserExamples = () => {
 	return {
 		marginTop: 'var(--epods--space-inset-s)',
+		textAlign: 'left',
 	} as StyleObject;
 };
 
-export const pointerCursor = ({ disabled }: any) => {
-	return { cursor: disabled ? 'not-allowed' : 'pointer' } as StyleObject;
+export const pointerCursor = (props: any) => {
+	const { disabled, readOnly } = props;
+	return { cursor: disabled || readOnly ? 'not-allowed' : 'pointer' } as StyleObject;
 };

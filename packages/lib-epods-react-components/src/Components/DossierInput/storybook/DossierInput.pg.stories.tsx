@@ -3,8 +3,6 @@ import React from 'react';
 import { DocDossierInput as DossierInput, IPropTypes } from './DossierInputDoc';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { DossierOption } from '../types';
-import { Input } from '../../Input';
 import { FormControl } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
@@ -17,7 +15,6 @@ export default {
 		disabled: { table: { category: 'Options' } },
 		positive: { table: { category: 'Options' } },
 		firstUser: { table: { category: 'Options' } },
-		showExternalLinkIcon: { table: { category: 'Options' } },
 		searchValue: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
 		externalLinkLabel: { table: { disable: true } },
@@ -26,7 +23,7 @@ export default {
 		recentOpenedDossiers: { table: { disable: true } },
 		onSearchTrigger: { table: { disable: true } },
 		onSelectDossier: { table: { disable: true } },
-		initialSearchValue: { table: { disable: true } },
+		initialValue: { table: { disable: true } },
 		// -----------------------------------
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
@@ -43,9 +40,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
 				</div>
