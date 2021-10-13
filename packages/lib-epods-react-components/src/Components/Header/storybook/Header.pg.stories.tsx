@@ -33,7 +33,6 @@ export default {
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
 					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
 				</div>
 			),
 		},

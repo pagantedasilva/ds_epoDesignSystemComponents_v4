@@ -4,7 +4,7 @@ import { Paginator } from '../index';
 import '@epo/css-framework/lib/index.min.css';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { IDummyProps } from '../types';
-// import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Drupal/Navigation/Paginator',

@@ -1,20 +1,28 @@
 import React from 'react';
 
-import { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
+import { DocFeedback as _Feedback, IPropTypes } from './FeedbackDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Feedback } from '..';
 
 export default {
 	title: 'Drupal/Overlays/Feedback',
 	component: Feedback,
 	argTypes: {
-		kind: { table: { category: 'Theming and layout' } },
-		closeable: { table: { category: 'Theming and layout' } },
+		kind: { table: { category: 'Theming and layout' }, type: 'radio', options: ['undefined', 'positive', 'info', 'warning', 'negative'] },
+		closeable: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		noShadow: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },
 		noEllipsis: { table: { category: 'Theming and layout' } },
-		autoHideDuration: { table: { category: 'Theming and layout' } },
+		autoHideDuration: {
+			table: { category: 'Theming and layout' },
+			type: 'number',
+			name: (
+				<>
+					{'autoHideDuration'} <small style={{ color: '#666' }}>{'(ms)'}</small>
+				</>
+			),
+		},
 		title: { table: { category: 'Content' } },
 		text: {
 			table: { category: 'Content' },
@@ -46,9 +54,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}

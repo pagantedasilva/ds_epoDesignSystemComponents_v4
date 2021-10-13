@@ -5,7 +5,7 @@ export type TItem = {
 	id?: number;
 	label: string;
 	disabled?: boolean;
-	icon?: string;
+	icon?: string | boolean;
 	checked?: boolean;
 	custom?: any; //forced to custom
 };

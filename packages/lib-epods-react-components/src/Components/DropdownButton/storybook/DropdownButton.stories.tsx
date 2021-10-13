@@ -136,8 +136,8 @@ export const DisabledVariant = () => {
 			items={[
 				{ label: 'Item One', icon: 'create' },
 				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three' },
-				{ label: 'Item Four' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
 			]}
 		>
 			<Badge theme="green">2</Badge>

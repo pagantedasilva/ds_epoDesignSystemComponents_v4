@@ -7,7 +7,7 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { overrides, ...rest } = props;
+	const { overrides, presetSize, ...rest } = props;
 
 	return (
 		<Spinner

@@ -5,7 +5,7 @@ export type TItem = {
 	id?: number;
 	label: string;
 	disabled?: boolean;
-	icon?: string;
+	icon?: string | boolean;
 	checked?: boolean;
 	custom?: any; // forced to any
 };
@@ -32,7 +32,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the icon for each item list
 	 */
-	icon?: string | boolean;
+	icon?: string;
 	/**
 	 * Content of the Dropdown button
 	 */

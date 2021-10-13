@@ -28,11 +28,6 @@ export const View = (props: IDummyProps) => {
 
 	const forceShape = position ? { shape: position } : {};
 
-	let enhancer: { [key: string]: string | React.ReactNode } = { iconBefore: icon };
-	if (icon === false) {
-		enhancer = { startEnhancer: <NoIcon /> };
-	}
-
 	return (
 		<>
 			<StatefulPopover
@@ -58,8 +53,7 @@ export const View = (props: IDummyProps) => {
 				<Button
 					disabled={disabled}
 					className="mb-s"
-					//iconBefore={icon}
-					{...enhancer}
+					iconBefore={icon}
 					iconAfter="keyboard_arrow_down"
 					{...rest}
 					{...forceShape}

@@ -1,18 +1,25 @@
 import React from 'react';
 
-import { DocNotification as Notification, IPropTypes } from './NotificationDoc';
+import { DocNotification as _Notification, IPropTypes } from './NotificationDoc';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Avatar } from '../../Avatar';
-import { Feedback } from '../../Feedback';
+import { Notification } from '..';
 import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Overlays/Notification',
 	component: Notification,
 	argTypes: {
 		theme: { table: { category: 'Theming and layout' } },
-		closeable: { table: { category: 'Theming and layout' } },
-		autoHideDuration: { table: { category: 'Theming and layout' } },
+		closeable: { table: { category: 'Theming and layout' }, type: 'boolean' },
+		autoHideDuration: {
+			table: { category: 'Theming and layout' },
+			type: 'number',
+			name: (
+				<>
+					{'autoHideDuration'} <small style={{ color: '#666' }}>{'(ms)'}</small>
+				</>
+			),
+		},
 		title: { table: { disable: true } },
 		text: {
 			table: { category: 'Content' },
@@ -45,9 +52,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}

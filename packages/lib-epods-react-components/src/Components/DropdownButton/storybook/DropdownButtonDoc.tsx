@@ -10,7 +10,7 @@ export interface IPropTypes extends ISmartProps {
 	/**
 	 * Defines the icon for each item list
 	 */
-	icon?: string | boolean;
+	icon?: string;
 	/**
 	 * Content of the Dropdown button
 	 */
@@ -22,7 +22,7 @@ export interface IPropTypes extends ISmartProps {
 		id?: number;
 		label: string;
 		disabled?: boolean;
-		icon?: string;
+		icon?: string | boolean;
 		checked?: boolean;
 	}[];
 	/**

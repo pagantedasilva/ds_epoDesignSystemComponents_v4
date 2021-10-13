@@ -163,13 +163,21 @@ export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} theme="tertiary-phantom">
-				Print
-			</Button>
-			<Button {...args} theme="tertiary-phantom" iconAfter="edit">
-				Button
-			</Button>
-			<Button {...args} className="mr-s" iconBefore="print" theme="tertiary-phantom" />
+			<div className="mb-m">
+				<Button {...args} theme="tertiary-phantom" iconBefore="star">
+					Favourites
+				</Button>
+			</div>
+			<div className="mb-m">
+				<Button {...args} theme="tertiary-phantom" iconBefore="search">
+					Search
+				</Button>
+			</div>
+			<div className="mb-m">
+				<Button {...args} className="mr-s" iconBefore="person" theme="tertiary-phantom">
+					User
+				</Button>
+			</div>
 		</>
 	);
 };
