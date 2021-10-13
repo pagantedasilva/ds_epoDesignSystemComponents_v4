@@ -13,16 +13,16 @@ export default {
 	title: 'Drupal/Navigation/Header',
 	component: Header,
 	argTypes: {
-		logo: { table: { category: 'Layout' } },
-		appName: { table: { category: 'Layout' } },
-		headerActions: { table: { category: 'Layout' } },
-		hasDrawerMenu: { table: { category: 'Layout' } },
-		onClickDrawerMenu: { table: { category: 'Layout' } },
-		leftSide: { table: { category: 'Layout' } },
-		rightSide: { table: { category: 'Layout' } },
-		zIndex: { table: { category: 'Layout' } },
-		backgroundColor: { table: { category: 'Layout' } },
-		className: { table: { category: 'Layout' } },
+		logo: { table: { disable: true } },
+		appName: { table: { disable: true } },
+		headerActions: { table: { disable: true } },
+		hasDrawerMenu: { table: { disable: true } },
+		onClickDrawerMenu: { table: { disable: true } },
+		leftSide: { table: { disable: true } },
+		rightSide: { table: { disable: true } },
+		zIndex: { table: { disable: true } },
+		backgroundColor: { table: { disable: true } },
+		className: { table: { disable: true } },
 	},
 	parameters: {
 		docs: {
@@ -31,11 +31,8 @@ export default {
 			},
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
 				</div>
 			),
 		},

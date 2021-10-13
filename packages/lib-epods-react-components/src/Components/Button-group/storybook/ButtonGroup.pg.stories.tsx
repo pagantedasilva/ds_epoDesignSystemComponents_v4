@@ -2,6 +2,8 @@ import React from 'react';
 
 import { DocButtonGroup as _ButtonGroup, IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
+import { StatefulTooltip } from '../../Tooltip';
+
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { ButtonGroup } from '..';
@@ -50,7 +52,8 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event, index) => {
-		if (index) {
+		if (index >= 0) {
+			console.log(index);
 			if (args.mode === 'checkbox') {
 				if (!selected.includes(index)) {
 					setSelected([...selected, index]);

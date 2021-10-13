@@ -2,7 +2,17 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 
 export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
-	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;
+	const {
+		iconBefore,
+		iconAfter,
+		isLoading,
+		isSelected,
+		startEnhancer,
+		endEnhancer,
+		groupPosition,
+		parentTheme,
+		...rest
+	} = props;
 	return {
 		BaseButton: {
 			style: ({ isSelected, $theme }: any) => {

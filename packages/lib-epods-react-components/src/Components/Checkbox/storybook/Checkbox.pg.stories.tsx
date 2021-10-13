@@ -21,7 +21,7 @@ export default {
 		children: { table: { category: 'Content' }, defaultValue: 'Checkbox label' },
 		description: {
 			table: { category: 'Content' },
-			defaultValue: 'Medium description. Medium description. Medium description',
+			defaultValue: 'Optional text',
 		},
 		autoFocus: { table: { disable: true } },
 		onBlur: { table: { disable: true } },
@@ -50,9 +50,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title /> */}
 					{/* <Subtitle /> */}
 					{/* <Description /> */}
@@ -66,31 +64,31 @@ export default {
 };
 
 export const PlaygroundLite = ({
-	children = 'Checkbox label',
-	description = 'Medium description. Medium description. Medium description',
-	...args
-}: IPropTypes) => {
-	const [value, setValue] = useState(false);
-	return (
-		<div
-			className="p-m my-0"
-			style={{
-				width: '50rem',
-			}}
-		>
-			<Checkbox
-				{...args}
-				aria-label="Checkbox label"
-				data-attr="custom attr"
-				description={description}
-				checked={value}
-				onChange={(e: any) => {
-					setValue(e.target.checked);
-					args.onChange && args.onChange(e);
-				}}
-			>
-				{children}
-			</Checkbox>
-		</div>
-	);
-};
+			children = 'Checkbox label',
+			description = 'Optional text',
+			...args
+		}: IPropTypes) => {
+			const [value, setValue] = useState(false);
+			return (
+				<div
+					className="p-m my-0"
+					style={{
+						width: '50rem',
+					}}
+				>
+					<Checkbox
+						{...args}
+						aria-label="Checkbox label"
+						data-attr="custom attr"
+						description={description}
+						checked={value}
+						onChange={(e: any) => {
+							setValue(e.target.checked);
+							args.onChange && args.onChange(e);
+						}}
+					>
+						{children}
+					</Checkbox>
+				</div>
+			);
+		};

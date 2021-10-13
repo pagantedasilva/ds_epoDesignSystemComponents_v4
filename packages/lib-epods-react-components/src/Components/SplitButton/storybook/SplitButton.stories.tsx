@@ -53,6 +53,7 @@ export const StaticButton = (args: IPropTypes) => {
 				styleListContainer={{
 					width: '110px',
 				}}
+				position="last"
 				popoverPlacement={PLACEMENT.bottomRight}
 				icon={null}
 				onItemSelect={(item: any) => console.log('selected item', item)}
@@ -68,7 +69,9 @@ export const ChangingButton = (args: IPropTypes) => {
 
 	return (
 		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}>
-			<Button overrides={{ BaseButton: { style: { width: '110px' } } }} onClick={() => setPublished(!published)}>
+			<Button
+				onClick={() => setPublished(!published)}
+			>
 				{published ? 'Publish' : 'Unpublish'}
 			</Button>
 			<DropdownButton
@@ -77,6 +80,7 @@ export const ChangingButton = (args: IPropTypes) => {
 				}}
 				popoverPlacement={PLACEMENT.bottomRight}
 				icon={null}
+				position="last"
 				onItemSelect={({ item }: any) => {
 					console.log('selected item', item);
 				}}
@@ -92,13 +96,16 @@ export const ChangingButtonFromOption = (args: IPropTypes) => {
 
 	return (
 		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}>
-			<Button overrides={{ BaseButton: { style: { width: '80px' } } }}>{buttonLabel}</Button>
+			<Button>
+				{buttonLabel}
+			</Button>
 			<DropdownButton
 				styleListContainer={{
 					width: '118px',
 				}}
 				popoverPlacement={PLACEMENT.bottomRight}
 				icon={null}
+				position="last"
 				onItemSelect={({ item }: any) => {
 					console.log('selected item', item);
 					setButtonLabel(item.label);
@@ -151,7 +158,6 @@ export const ChangingButtonToggle = (args: IPropTypes) => {
 			{...args}
 		>
 			<ToolbarButton
-				overrides={{ BaseButton: { style: { width: '110px' } } }}
 				onClick={() => setPublished(!published)}
 				isSelected={published}
 			>
@@ -161,7 +167,7 @@ export const ChangingButtonToggle = (args: IPropTypes) => {
 				styleListContainer={{
 					width: '150px',
 				}}
-				theme="toggle"
+				position="last"
 				popoverPlacement={PLACEMENT.bottomRight}
 				icon={null}
 				onItemSelect={({ item }: any) => {

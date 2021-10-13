@@ -10,7 +10,8 @@ import { ButtonGroup as _ButtonGroup } from '../';
 import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
-import { IDummyProps } from 'src/Components/Button/types';
+import { IDummyProps } from '../../Button/types';
+import { DropdownButton } from '../../DropdownButton';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -186,7 +187,7 @@ export const Icon = (args: IPropTypes) => {
 		<ButtonGroup {...args} mode={args.mode} onClick={onClickHandle} selected={selected}>
 			<Button iconBefore="edit">Primary</Button>
 			<Button iconAfter="edit">Primary</Button>
-			<Button aria-hidden="true" iconBefore="edit"></Button>{' '}
+			<Button aria-hidden="true" iconBefore="edit"></Button>
 		</ButtonGroup>
 	);
 };
@@ -340,33 +341,28 @@ export const Dropdown = (args: IPropTypes) => {
 	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
-	const items = [
-		{ label: 'deploy' },
-		{ label: 'restart' },
-		{ label: 'scale' },
-		{ label: 'rollback' },
-		{ label: 'abort' },
-	];
-	const Dropdown = (props: { children: React.ReactNode }) => {
-		const [isOpen, setIsOpen] = React.useState(false);
-		return (
-			<Popover
-				isOpen={isOpen}
-				onClick={() => setIsOpen(s => !s)}
-				content={<StatefulMenu items={items} onItemSelect={() => setIsOpen(false)} />}
-			>
-				<Button {...props} iconAfter="arrow_drop_down">
-					{props.children}
-				</Button>
-			</Popover>
-		);
-	};
 	return (
-		<ButtonGroup {...args} onClick={onClickHandle} selected={selected}>
-			<Button>Primary</Button>
-			<Button>Primary</Button>
-			<Dropdown>Primary</Dropdown>
-		</ButtonGroup>
+		<>
+			<ButtonGroup {...args} onClick={onClickHandle} selected={selected} theme="primary">
+				<Button>Button</Button>
+				<Button>Button</Button>
+				<DropdownButton
+					styleListContainer={{
+						width: '300px',
+					}}
+					position="last"
+					onItemSelect={(item: any) => console.log('selected item', item)}
+					items={[
+						{ label: 'Item One', icon: 'create' },
+						{ label: 'Item Two', icon: 'search' },
+						{ label: 'Item Three', icon: 'home' },
+						{ label: 'Item Four', icon: 'create' },
+					]}
+				>
+					Select
+				</DropdownButton>
+			</ButtonGroup>
+		</>
 	);
 };
 

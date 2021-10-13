@@ -126,7 +126,7 @@ export default {
 		footer: { table: { category: 'Layout properties' }, type: 'boolean' },
 		sortable: { table: { category: 'Column properties' }, type: 'boolean' },
 		filter: { table: { category: 'Column properties' }, type: 'boolean' },
-		reordenable: { table: { category: 'Non properties' }, type: 'boolean' },
+		reordenable: { table: { disable: true }, type: 'boolean' },
 		size: { table: { disable: true, category: 'Layout' }, type: 'select', options: ['compact', 'default'] },
 	},
 	parameters: {

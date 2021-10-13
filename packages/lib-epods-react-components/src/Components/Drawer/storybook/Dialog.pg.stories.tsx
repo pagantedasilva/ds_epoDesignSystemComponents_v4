@@ -94,9 +94,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer1(false);
 				}}
 			>
-				<p className="mt-l">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
-				</p>
+				<PlaceholderComponent />
 			</Drawer>
 			<Button
 				className="m-s"
@@ -116,9 +114,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer2(false);
 				}}
 			>
-				<p className="mt-l">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
-				</p>
+				<PlaceholderComponent />
 			</Drawer>
 			<Button
 				className="m-s"
@@ -138,9 +134,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer3(false);
 				}}
 			>
-				<p className="mt-l">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
-				</p>
+				<PlaceholderComponent />
 			</Drawer>
 			<Button
 				className="m-s"

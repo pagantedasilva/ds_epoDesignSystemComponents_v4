@@ -21,9 +21,14 @@ export default {
 		},
 		template: {
 			table: { category: 'Non-properties' },
-			options: ['Static button', 'Changing label in button', 'Changing label in Button From Option', 'Toggle button'],
+			options: [
+				'Static button',
+				'Changing label in button',
+				'Changing label in button from option',
+				'Toggle button',
+			],
 			defaultValue: 'Static button',
-			description: 'Select a pattern'
+			description: 'Select a pattern',
 		},
 	},
 	parameters: {
@@ -33,9 +38,7 @@ export default {
 			},
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -54,7 +57,7 @@ export const PlaygroundLite = ({ template = 'Static button' as any, theme = 'pri
 		<div className="p-m pb-xl mb-xl">
 			{template == 'Static button' && <StaticButton theme={theme} />}
 			{template == 'Changing label in button' && <ChangingButton theme={theme} />}
-			{template == 'Changing label in Button From Option' && <ChangingButtonFromOption theme={theme} />}
+			{template == 'Changing label in button from option' && <ChangingButtonFromOption theme={theme} />}
 			{template == 'Toggle button' && <ChangingButtonToggle theme={theme} />}
 		</div>
 	);

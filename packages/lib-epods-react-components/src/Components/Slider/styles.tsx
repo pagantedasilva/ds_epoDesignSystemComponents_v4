@@ -109,7 +109,7 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				fontSize: $theme.slider.fontSize,
 				lineHeight: $theme.slider.lineHeight,
 				top: $theme.slider.thumbValueTop,
-				width: $theme.slider.thumbTickWidth,
+				width: 'auto',
 				height: $theme.slider.thumbTickHeight,
 			};
 		},

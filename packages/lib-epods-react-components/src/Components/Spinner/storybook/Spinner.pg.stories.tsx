@@ -9,9 +9,17 @@ export default {
 	title: 'Drupal/Information/Spinner',
 	component: _Spinner,
 	argTypes: {
-		presetSize: { table: { category: 'Theming and size' } },
-		size: { table: { category: 'Theming and size' } },
-		theme: { table: { category: 'Theming and size' } },
+		presetSize: { table: { category: 'Theming and size' }, options: ['small', 'medium', 'large'] },
+		size: {
+			table: { category: 'Theming and size' },
+			type: 'number',
+			name: (
+				<>
+					{'size'} <small style={{ color: '#666' }}>{'(e.g.: 32px)'}</small>
+				</>
+			),
+		},
+		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'positive', 'warning'] },
 		...getStorybookBaseTableConfig,
 		id: { table: { disable: true, category: 'Root item properties' } },
 		'root-ref': { table: { disable: true, category: 'Root item properties' } },
@@ -23,9 +31,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
 				</div>

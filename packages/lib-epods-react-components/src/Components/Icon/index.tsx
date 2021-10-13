@@ -5,6 +5,7 @@ import { IIcon } from './types';
 import { ICONS } from './svg';
 import { Icon as SvgIcon } from './view';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { useStyletron } from '../../Themes';
 
 export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
@@ -39,7 +40,7 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 		"x-large": 'var(--epods--icon-x-large)'
 	}
 	let sizeDefinition: string = props.size;
-	if (["x-small", "small", "medium", "large", "x-large"].indexOf(props.size) != -1) {
+	if (['x-small', 'small', 'medium', 'large', 'x-large'].includes(props.size)) {
 		sizeDefinition = SizesMap[props.size];
 	}
 
@@ -64,3 +65,36 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 });
 
 export const MIcon = React.memo(_MIcon);
+
+
+export const NoIcon = React.forwardRef((props: any, ref: any) => {
+	const { size = '1.8rem', color, style, className, ...rest } = props;
+	const [css] = useStyletron();
+
+	const SizesMap: { [key: string]: string } = {
+		'x-small': 'var(--epods--icon-x-small)',
+		small: 'var(--epods--icon-small)',
+		medium: 'var(--epods--icon-medium)',
+		large: 'var(--epods--icon-large)',
+		'x-large': 'var(--epods--icon-x-large)',
+	};
+	let sizeDefinition: string = size;
+	if (['x-small', 'small', 'medium', 'large', 'x-large'].indexOf(props.size) >= 0) {
+		sizeDefinition = SizesMap[props.size];
+	}
+
+	return (
+		<span
+			ref={ref}
+			className={`${className} ${css({
+				...{
+					width: sizeDefinition,
+					height: sizeDefinition,
+				},
+				...style,
+			})}`}
+			{...rest}
+		>
+		</span>
+	);
+});
