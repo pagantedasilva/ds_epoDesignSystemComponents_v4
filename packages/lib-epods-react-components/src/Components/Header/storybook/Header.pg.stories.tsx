@@ -38,7 +38,7 @@ export default {
 		},
 	},
 };
-
+ 
 const MenuSection = (
 	<div style={{ display: 'flex', marginLeft: '6rem' }}>
 		<div
