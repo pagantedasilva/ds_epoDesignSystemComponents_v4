@@ -66,19 +66,19 @@ export default {
 };
 
 export const PlaygroundLite = ({
-			text = 'User communication coming from the system or from another user, i.e., inbox message',
-			externalLink = { text: 'Take action', action: () => alert('click') },
-			link = { text: 'Open page', url: 'javascript:void(0)' },
-			...args
-		}: IPropTypes & { customContent: boolean }) => (
-			<div
-				className="px-m my-0"
-				style={{
-					height: '15rem',
-				}}
-			>
-				<Notification {...args} text={text} externalLink={externalLink} link={link}>
-					{args.customContent && <PlaceholderComponent />}
-				</Notification>
-			</div>
-		);
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: 'javascript:void(0)' },
+	...args
+}: IPropTypes & { customContent: boolean }) => (
+	<div
+		className="px-m my-0"
+		style={{
+			height: '15rem',
+		}}
+	>
+		<Notification {...args} text={text} externalLink={externalLink} link={link}>
+			{args.customContent && <PlaceholderComponent />}
+		</Notification>
+	</div>
+);

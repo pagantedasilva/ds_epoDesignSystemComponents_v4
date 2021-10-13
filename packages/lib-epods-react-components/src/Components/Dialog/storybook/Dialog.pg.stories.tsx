@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
 import { DocDialog as Dialog, IPropTypes } from './DialogDoc';
-import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
-import { Link } from '../../Link';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {

@@ -65,16 +65,16 @@ const MenuSection = (
 );
 
 export const PlaygroundLite = ({ ...args }: IDummyProps) => (
-			<div style={{ margin: '-1rem' }}>
-				<Header
-					{...args}
-					logo={epoLogo}
-					appName="This is a title"
-					leftSide={MenuSection}
-					hasDrawerMenu
-					rightSide={<UtilityComponent />}
-					backgroundColor="white"
-					zIndex={9999}
-				/>
-			</div>
-		);
+	<div style={{ margin: '-1rem' }}>
+		<Header
+			{...args}
+			logo={epoLogo}
+			appName="This is a title"
+			leftSide={MenuSection}
+			hasDrawerMenu
+			rightSide={<UtilityComponent />}
+			backgroundColor="white"
+			zIndex={9999}
+		/>
+	</div>
+);
