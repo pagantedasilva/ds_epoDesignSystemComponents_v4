@@ -1,0 +1,60 @@
+/* eslint-disable react/react-in-jsx-scope */
+import { Overrides } from 'baseui/overrides';
+import { dropdownStyle, pointerCursor } from './styles';
+import { MIcon } from '../Icon';
+import React from 'react';
+
+export const overrides = (props: any, isExpanded: boolean, css: any) => {
+	return {
+		Dropdown: {
+			style: {
+				...dropdownStyle(),
+			},
+			props: {
+				'data-epo': 'epo-dossier-input',
+			},
+		},
+		OptionContent: {
+			style: {
+				paddingLeft: 'var(--epods--space-inset-xs)',
+			},
+			props: {
+				'data-epo': 'epo-dossier-input',
+			},
+		},
+		IconsContainer: {
+			style: {
+				...pointerCursor(props),
+			},
+		},
+		ValueContainer: {
+			style: {
+				':before': {
+					color: props.disabled ? 'var(--epods--color-blue-200)' : 'var(--epods--color-text-primary-action)',
+					content: "'folder' !important",
+					display: 'inline-block',
+					fontFamily: 'Material Icons',
+					fontSize: '1.8rem',
+					paddingRight: '3px',
+				},
+			},
+		},
+		SelectArrow: {
+			component: () => (
+				<span
+					className={css({
+						pointerEvents: 'none',
+					})}
+				>
+					<MIcon
+						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
+						color={props.disabled ? 'var(--epods--color-grey-500)' : 'var(--epods--color-grey-950)'}
+						aria-hidden="true"
+						aria-label="Open modal"
+						size="1.8rem"
+					/>{' '}
+				</span>
+			),
+		},
+	} as Overrides<any>;
+};

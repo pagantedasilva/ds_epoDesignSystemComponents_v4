@@ -1,6 +1,5 @@
 /* Dossier input */
 [data-epo='epo-dossier-input'] {
-
 	--epods--color-text-primary: var(--epods--color-grey-950);
 	--epods--color-text-disabled: var(--epods--color-grey-600);
 	--epods--color-text-primary-action: var(--epods--color-blue-a-700);
@@ -14,7 +13,6 @@
 	--epods--border-radius: 0.4rem;
 	--epods--border-width: 0.1rem;
 	--epods--item-bg: transparent;
-
 
 	--epods--dossier-input-width: 28.8rem;
 	--epods--dossier-input-modal-height: 28.2rem;
@@ -33,5 +31,31 @@
 		--epods--dossier-input-width: 32.9rem;
 		--epods--dossier-input-modal-footer-height: 4.7rem;
 		--epods--dossier-input-modal-body-height: 27.7rem;
+	}
+
+	// ul[data-baseweb='menu'] li:not([role='option']):not([aria-live='polite']) {
+	// 	background: var(--epods--dossier-bg-color);
+	// 	border-bottom: 0.1rem solid var(--epods--color-border);
+	// 	color: var(--epods--color-text-secondary);
+	// 	padding: var(--epods--space-inset-s);
+	// }
+
+	// ul[data-baseweb='menu'] li[aria-live='polite'] {
+	// 	cursor: default;
+	// 	padding: 0;
+	// }
+
+	ul[data-baseweb='menu'] {
+		li:not([role='option']):not([aria-live='polite']) {
+			background: var(--epods--dossier-bg-color);
+			border-bottom: 0.1rem solid var(--epods--color-border);
+			color: var(--epods--color-text-secondary);
+			padding: var(--epods--space-inset-s);
+		}
+
+		li[aria-live='polite'] {
+			cursor: default;
+			padding: 0;
+		}
 	}
 }
