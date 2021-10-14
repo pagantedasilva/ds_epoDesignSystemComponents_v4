@@ -6,6 +6,7 @@ import { Button as _Button } from '../';
 import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
+import { Link } from '../../Link';
 
 export default {
 	title: 'Basics/Button',
