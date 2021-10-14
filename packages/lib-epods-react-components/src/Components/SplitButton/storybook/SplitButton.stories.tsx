@@ -88,8 +88,8 @@ export const StaticButton = (args: IPropTypes) => {
 			<FocusScope>
 				<ToolbarButton shape="first">Publish</ToolbarButton>
 				<ToolbarDropdownButton
-				 	style={{marginLeft: '0.1rem'}}
-					position="last"
+					style={{ marginLeft: '0.1rem' }}
+					shape="last"
 					styleListContainer={{
 						width: '110px',
 					}}
@@ -119,7 +119,7 @@ export const ChangingButton = (args: IPropTypes) => {
 				</ToolbarButton>
 				<ToolbarDropdownButton
 					style={{ marginLeft: '0.1rem' }}
-					position="last"
+					forceShape="last"
 					styleListContainer={{
 						width: '150px',
 					}}
@@ -147,7 +147,7 @@ export const ChangingButtonFromOption = (args: IPropTypes) => {
 				</ToolbarButton>
 				<ToolbarDropdownButton
 					style={{ marginLeft: '0.1rem' }}
-					position="last"
+					forceShape="last"
 					styleListContainer={{
 						width: '118px',
 					}}
@@ -200,7 +200,7 @@ export const ChangingButtonToggle = (args: IPropTypes) => {
 				</ToolbarButton>
 				<ToolbarDropdownButton
 					style={{ marginLeft: '-0.1rem' }}
-					position="last"
+					forceShape="last"
 					styleListContainer={{
 						width: '150px',
 					}}

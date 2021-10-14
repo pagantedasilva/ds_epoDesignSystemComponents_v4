@@ -101,22 +101,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	);
 
 	const updateRecentDossiers = (selectedDossier: DossierOption) => {
-		if (recentDossiers?.find(dossier => dossier?.id === selectedDossier?.id)) return;
+		// selectedDossier is null onClear
+		if (selectedDossier) {
+			if (recentDossiers?.find(dossier => dossier?.id === selectedDossier?.id)) return;
 
-		const newDossiers =
-			recentDossiers?.length === 3
-				? [...recentDossiers?.slice(1, NUMBER_OF_RECENT_DOSSIERS_DISPLAYED), selectedDossier]
-				: [...recentDossiers, selectedDossier];
+			const newDossiers =
+				recentDossiers?.length === 3
+					? [...recentDossiers?.slice(1, NUMBER_OF_RECENT_DOSSIERS_DISPLAYED), selectedDossier]
+					: [...recentDossiers, selectedDossier];
 
-		setRecentDossiers(newDossiers);
+			setRecentDossiers(newDossiers);
 
-		localStorage.setItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY, JSON.stringify(newDossiers));
+			localStorage.setItem(DOSSIER_ITEMS_LOCAL_STORAGE_KEY, JSON.stringify(newDossiers));
+		}
 	};
 
 	const handleSelectDossier = (selectedDossier: DossierOption) => {
-		onSelectDossier(selectedDossier);
-
 		!!!recentOpenedDossiers && updateRecentDossiers(selectedDossier);
+		onSelectDossier && onSelectDossier(selectedDossier);
 	};
 
 	const getLabel = ({ option }: DossierOption) => option.label;

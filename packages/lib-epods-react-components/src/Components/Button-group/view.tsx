@@ -31,28 +31,39 @@ export const View = (props: IDummyProps) => {
 					if (index === 0) {
 						return React.cloneElement(item as any, {
 							...children?.props,
+							...item?.props,
 							theme: props.theme,
 							tabIndex: 0,
 							className:
-								(props.theme === 'tertiary' || props.theme === 'toggle') && css(firstButtonStyles),
+								props.theme === 'tertiary' || props.theme === 'toggle'
+									? `${item?.props?.className} ${css(firstButtonStyles)}`
+									: item?.props?.className,
 						});
 					}
 					if (index === React.Children.toArray(props.children).length - 1) {
 						return React.cloneElement(item, {
 							...children.props,
+							...item?.props,
 							theme: props.theme,
 							tabIndex: 0,
 							className:
-								(props.theme === 'tertiary' || props.theme === 'toggle') && css(lastButtonStyles),
+								props.theme === 'tertiary' || props.theme === 'toggle'
+									? `${item?.props?.className} ${css(lastButtonStyles)}`
+									: item?.props?.className,
 						});
 					}
 				}
+				console.log('children', children);
 				return React.cloneElement(item, {
 					...children.props,
+					...item?.props,
 					shape: props.shape,
 					theme: props.theme,
 					tabIndex: 0,
-					className: (props.theme === 'tertiary' || props.theme === 'toggle') && css(buttonBaseStyles),
+					className:
+						props.theme === 'tertiary' || props.theme === 'toggle'
+							? `${item?.props?.className} ${css(buttonBaseStyles)}`
+							: item?.props?.className,
 				});
 			})}
 		</ButtonGroup>

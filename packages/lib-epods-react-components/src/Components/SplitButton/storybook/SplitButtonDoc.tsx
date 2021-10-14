@@ -60,7 +60,7 @@ export const StaticButton = (args: any) => {
 				</ToolbarButton>
 				<ToolbarDropdownButton
 					style={{ ...buttonsGap }}
-					position="last"
+					shape="last"
 					theme={args.theme}
 					styleListContainer={{
 						width: '110px',
@@ -94,7 +94,7 @@ export const ChangingButton = (args: any) => {
 				</ToolbarButton>
 				<ToolbarDropdownButton
 					style={{ ...buttonsGap }}
-					position="last"
+					forceShape="last"
 					theme={args.theme}
 					styleListContainer={{
 						width: '150px',
@@ -129,7 +129,7 @@ export const ChangingButtonFromOption = (args: any) => {
 				</ToolbarButton>
 				<ToolbarDropdownButton
 					style={{ ...buttonsGap }}
-					position="last"
+					forceShape="last"
 					theme={args.theme}
 					styleListContainer={{
 						width: '118px',
@@ -191,7 +191,7 @@ export const ChangingButtonToggle = (args: any) => {
 				<ToolbarDropdownButton
 					style={{ ...buttonsGap }}
 					theme={args.theme}
-					position="last"
+					forceShape="last"
 					styleListContainer={{
 						width: '150px',
 					}}

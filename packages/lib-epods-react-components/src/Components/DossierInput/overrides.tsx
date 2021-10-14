@@ -16,7 +16,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		},
 		OptionContent: {
 			style: {
-				paddingLeft: 'var(--epods--space-inset-xs)',
+				//paddingLeft: 'var(--epods--space-inset-xs)',
 			},
 			props: {
 				'data-epo': 'epo-dossier-input',

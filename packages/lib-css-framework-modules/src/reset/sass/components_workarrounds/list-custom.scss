@@ -5,10 +5,8 @@ ul[data-baseweb="menu"] li:not([role="option"]) {
     color: var(--epods--color-text-secondary);
     padding-left: var(--epods--space-inset-s);
     padding-right: var(--epods--space-inset-s);
-    margin-left: var(--epods--space-inset-s);
     list-style: none;
-    margin-right: var(--epods--space-inset-s);
-    margin-bottom: var(--epods--space-inset-s);
     font-size: var(--epods--font-size-p);
-    margin-top: var(--epods--space-inset-s);
+    margin: var(--epods--space-inset-s) var(--epods--space-inset-xs) var(--epods--space-inset-s) var(--epods--space-inset-xs);
+    padding-bottom: var(--epods--space-inset-m);
 }

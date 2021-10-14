@@ -28,7 +28,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the component
 	 */
-	position?: 'square' | 'first' | 'last';
+	forceShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 	/**
 	 * Defines the icon for each item list
 	 */
@@ -74,10 +74,14 @@ export interface ISharedOwnProps {
 	 * Renders the dropdown list in disabled mode
 	 */
 	disabled?: boolean;
+	/**
+	 * HTML class attribute
+	 */
+	//className?: string;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = MenuProps;
+type ISharedExternalProps = MenuProps & React.ComponentPropsWithRef<'button'>;
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 /**
