@@ -5,22 +5,19 @@ import { BaseComponentStyling } from './BaseComponentStyling';
 import {
 	StatefulPopover as BWStatefulPopover,
 	StatefulPopoverProps as BaseUIStatefulPopoverProps,
-	Popover,
+	Popover as BWPopover,
 	PopoverProps as BaseUIPopoverProps,
 } from 'baseui/popover';
 
 const BaseComponentStatelessPopover = React.forwardRef((props: BaseUIPopoverProps, ref: any) => {
 	return (
-		<Popover ref={ref} {...props}>
+		<BWPopover ref={ref} {...props}>
 			{props.children}
-		</Popover>
+		</BWPopover>
 	);
 });
 
-export const StatelessPopover = withOverrides<BaseUIPopoverProps>(
-	BaseComponentStatelessPopover,
-	BaseComponentStyling as any,
-);
+export const Popover = withOverrides<BaseUIPopoverProps>(BaseComponentStatelessPopover, BaseComponentStyling as any);
 
 export type PopoverProps = BaseUIPopoverProps;
 
