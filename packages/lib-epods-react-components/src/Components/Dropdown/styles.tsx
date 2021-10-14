@@ -196,10 +196,11 @@ export const closeIconStyle = (props: any, $isFocused: boolean) => {
 				color: 'black',
 				fontSize: '1.8rem',
 			},
+			cursor: 'pointer',
 			...props.IconsContainerStyle,
 		};
 	}
-	return { ...props.IconsContainerStyle };
+	return { cursor: 'pointer', ...props.IconsContainerStyle };
 };
 
 /**
