@@ -79,7 +79,7 @@ export const BaseComponentStyling = (props: any) => ({
 	},
 	Day: {
 		style: ({ $isHighlighted, $selected, $isHovered, $theme }: any) => {
-			return DayStyles($theme, $isHighlighted, $selected, $isHovered);
+			return DayStyles({ $theme, $isHighlighted, $selected, $isHovered });
 		},
 	},
 	NextButton: {
