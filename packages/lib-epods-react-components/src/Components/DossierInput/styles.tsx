@@ -1,13 +1,4 @@
-import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
-
-// export const dossierContainer = () => {
-// 	return {
-// 		width: 'var(--epods--dossier-input-width)',
-// 		position: 'relative',
-// 		display: 'inline-flex',
-// 	} as StyleObject;
-// };
 
 export const modalContainer = () => {
 	return {
@@ -18,39 +9,11 @@ export const modalContainer = () => {
 	} as StyleObject;
 };
 
-// export const modalBody = () => {
-// 	return {
-// 		maxHeight: `var(--epods--dossier-input-modal-body-height)`,
-// 		overflow: 'auto',
-// 		padding: 'var(--epods--space-inset-s)',
-// 	} as StyleObject;
-// };
-
 export const dropdownStyle = () => {
 	return {
 		maxHeight: `var(--epods--dossier-input-modal-body-height)`,
 	} as StyleObject;
 };
-
-// export const modalFooter = () => {
-// 	return {
-// 		alignItems: 'center',
-// 		borderTop: '0.1rem solid var(--epods--color-border)',
-// 		display: 'flex',
-// 		height: 'var(--epods--dossier-input-modal-footer-height)',
-// 		justifyContent: 'center',
-// 		margin: '0 var(--epods--space-inset-s)',
-// 	} as StyleObject;
-// };
-
-// export const modalSectionSubtitle = () => {
-// 	return {
-// 		background: 'var(--epods--dossier-bg-color)',
-// 		borderBottom: '0.1rem solid var(--epods--color-border)',
-// 		color: 'var(--epods--color-text-secondary)',
-// 		padding: 'var(--epods--space-inset-s)',
-// 	};
-// };
 
 export const blueContainer = () => {
 	return {

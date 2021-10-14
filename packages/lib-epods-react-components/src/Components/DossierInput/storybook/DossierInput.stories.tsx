@@ -100,7 +100,13 @@ export const ReadOnly = (args: IPropTypes) => {
 };
 
 export const NoResults = (args: IPropTypes) => {
-	return <DossierInput searchResult={[]} onSelectDossier={value => console.log('Dossier selected: ', value)} />;
+	return (
+		<DossierInput
+			searchResult={[]}
+			recentOpenedDossiers={[]}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+		/>
+	);
 };
 
 export const FirstUser = (args: IPropTypes) => {
