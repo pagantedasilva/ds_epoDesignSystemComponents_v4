@@ -13,6 +13,9 @@ const LocalStatefulTooltip = (props: BaseUIStatefulTooltipProps) => {
 	return <BWStatefulTooltip {...props} showArrow={showArrow} />;
 };
 
-export const StatefulTooltip = withOverrides(LocalStatefulTooltip, BaseComponentStyling as any);
+export const StatefulTooltip = withOverrides<BaseUIStatefulTooltipProps>(
+	LocalStatefulTooltip,
+	BaseComponentStyling as any,
+);
 
 export type StatefulTooltipProps = BaseUIStatefulTooltipProps;

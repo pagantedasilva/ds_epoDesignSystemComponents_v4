@@ -17,7 +17,10 @@ const BaseComponentStatelessPopover = React.forwardRef((props: BaseUIPopoverProp
 	);
 });
 
-export const StatelessPopover = withOverrides(BaseComponentStatelessPopover, BaseComponentStyling as any);
+export const StatelessPopover = withOverrides<BaseUIPopoverProps>(
+	BaseComponentStatelessPopover,
+	BaseComponentStyling as any,
+);
 
 export type PopoverProps = BaseUIPopoverProps;
 
@@ -25,6 +28,9 @@ const BaseComponentStatefulPopover = (props: BaseUIStatefulPopoverProps) => {
 	return <BWStatefulPopover {...props} />;
 };
 
-export const StatefulPopover = withOverrides(BaseComponentStatefulPopover, BaseComponentStyling as any);
+export const StatefulPopover = withOverrides<BaseUIStatefulPopoverProps>(
+	BaseComponentStatefulPopover,
+	BaseComponentStyling as any,
+);
 
 export type StatefulPopoverProps = BaseUIStatefulPopoverProps;

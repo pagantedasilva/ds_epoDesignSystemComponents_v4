@@ -7,6 +7,6 @@ const BaseComponentDatepicker = React.forwardRef((props: BaseUIDatepickerProps, 
 	return <BaseUIDatepicker ref={ref} {...props} />;
 });
 
-export const Datepicker = withOverrides(BaseComponentDatepicker, BaseComponentStyling as any);
+export const Datepicker = withOverrides<BaseUIDatepickerProps>(BaseComponentDatepicker, BaseComponentStyling as any);
 
 export type DatepickerProps = BaseUIDatepickerProps;

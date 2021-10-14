@@ -9,6 +9,6 @@ const LocaleDropdown = React.forwardRef((props: BaseUISelectProps, ref: any) => 
 	return <BaseUISelect {...props} ref={ref} />;
 });
 
-export const Dropdown = withOverrides(LocaleDropdown, BaseComponentStyling as any);
+export const Dropdown = withOverrides<BaseUISelectProps>(LocaleDropdown, BaseComponentStyling as any);
 
 export type SelectProps = BaseUISelectProps;

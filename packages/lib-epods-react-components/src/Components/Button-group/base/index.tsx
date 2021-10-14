@@ -9,6 +9,6 @@ const BaseComponentButtonGroup = React.forwardRef((props: BaseUIButtonGroupProps
 	return <BaseUiButtonGroup {...rest}>{children}</BaseUiButtonGroup>;
 });
 
-export const ButtonGroup = withOverrides(BaseComponentButtonGroup, BaseComponentStyling as any);
+export const ButtonGroup = withOverrides<BaseUIButtonGroupProps>(BaseComponentButtonGroup, BaseComponentStyling as any);
 
 export type ButtonGroupProps = BaseUIButtonGroupProps;

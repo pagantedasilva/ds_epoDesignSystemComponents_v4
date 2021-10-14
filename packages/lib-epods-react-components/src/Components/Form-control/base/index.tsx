@@ -13,6 +13,6 @@ export const BaseComponentFormControl = React.forwardRef((props: BaseUIFormContr
 	);
 });
 
-export const FormControl = withOverrides(BaseComponentFormControl, BaseComponentStyling as any);
+export const FormControl = withOverrides<BaseUIFormControlProps>(BaseComponentFormControl, BaseComponentStyling as any);
 
 export type FormControlProps = BaseUIFormControlProps;
