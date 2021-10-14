@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-components-testing",
+	"name": "@epo/epods-react-components-testing-abc",
 	"version": "2.0.46",
 	"private": false,
 	"main": "lib/index.js",
@@ -32,7 +32,7 @@
 		"react-transition-group": "4.4.1",
 		"react-use-uuid": "1.1.0",
 		"styled-components": "5.3.0"
-    },
+	},
 	"peerDependencies": {
 		"classnames": "2.2.6",
 		"primeicons": "4.0.0",
