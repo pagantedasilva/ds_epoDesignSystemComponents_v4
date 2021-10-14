@@ -2,23 +2,23 @@
 
 exports[`Slider component is rendered and disabled 1`] = `
 <div
-  class="epo_ae epo_af epo_ag epo_c8"
+  class="epo_ae epo_af epo_ag epo_c9"
   data-baseweb="slider"
   data-epo="epo-slider"
   data-testid="epo-slider-disabled"
 >
   <div
-    class="epo_ai epo_aj epo_ak epo_al epo_am epo_c9"
+    class="epo_ai epo_aj epo_ak epo_al epo_am epo_ca"
   >
     <div
-      class="epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_af epo_au epo_c9"
+      class="epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_af epo_au epo_ca"
     >
       <div
         aria-label="slider-thumb"
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="15"
-        class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_am epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_c9"
+        class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_am epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ca"
         disabled=""
         draggable="false"
         role="slider"
@@ -32,21 +32,21 @@ exports[`Slider component is rendered and disabled 1`] = `
           15
         </div>
         <div
-          class="epo_by epo_bx epo_bz epo_c0 epo_c1 epo_c2 epo_c3"
+          class="epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
         />
       </div>
     </div>
   </div>
   <div
-    class="epo_am epo_c4 epo_b6 epo_ak epo_al epo_c5"
+    class="epo_am epo_c5 epo_b6 epo_ak epo_al epo_c6"
   >
     <div
-      class="epo_bq epo_c6 epo_bs epo_c7 epo_bw"
+      class="epo_bq epo_c7 epo_bs epo_c8 epo_bw"
     >
       0
     </div>
     <div
-      class="epo_bq epo_c6 epo_bs epo_c7 epo_bw"
+      class="epo_bq epo_c7 epo_bs epo_c8 epo_bw"
     >
       100
     </div>
