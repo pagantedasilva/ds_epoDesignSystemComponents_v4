@@ -53,7 +53,6 @@ export const View = (props: IDummyProps) => {
 						});
 					}
 				}
-				console.log('children', children);
 				return React.cloneElement(item, {
 					...children.props,
 					...item?.props,
