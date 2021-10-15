@@ -63,32 +63,28 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({
-			children = 'Checkbox label',
-			description = 'Optional text',
-			...args
-		}: IPropTypes) => {
-			const [value, setValue] = useState(false);
-			return (
-				<div
-					className="p-m my-0"
-					style={{
-						width: '50rem',
-					}}
-				>
-					<Checkbox
-						{...args}
-						aria-label="Checkbox label"
-						data-attr="custom attr"
-						description={description}
-						checked={value}
-						onChange={(e: any) => {
-							setValue(e.target.checked);
-							args.onChange && args.onChange(e);
-						}}
-					>
-						{children}
-					</Checkbox>
-				</div>
-			);
-		};
+export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Optional text', ...args }: IPropTypes) => {
+	const [value, setValue] = useState(false);
+	return (
+		<div
+			className="p-m my-0"
+			style={{
+				width: 'fit-content',
+			}}
+		>
+			<Checkbox
+				{...args}
+				aria-label="Checkbox label"
+				data-attr="custom attr"
+				description={description}
+				checked={value}
+				onChange={(e: any) => {
+					setValue(e.target.checked);
+					args.onChange && args.onChange(e);
+				}}
+			>
+				{children}
+			</Checkbox>
+		</div>
+	);
+};
