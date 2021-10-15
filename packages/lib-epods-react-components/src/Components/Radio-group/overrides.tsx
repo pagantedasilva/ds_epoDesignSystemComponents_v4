@@ -20,7 +20,6 @@ export const radiogroupOverrides = (props: RadioGroupProps) => {
 		onBlur,
 		...rest
 	} = props;
-	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		RadioGroupRoot: {
 			style: RadioGroupRoot(props),

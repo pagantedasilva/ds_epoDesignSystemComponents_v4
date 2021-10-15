@@ -25,8 +25,6 @@ export const View = (props: IDummyProps) => {
 		...rest
 	} = props;
 
-	const color = COLOR_OPTIONS[rest.theme || 'primary'];
-
 	const _forceShape = forceShape ? { shape: forceShape } : {};
 
 	return (

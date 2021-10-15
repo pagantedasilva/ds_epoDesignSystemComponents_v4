@@ -73,7 +73,7 @@ export { TreeView } from './Treeview';
 export { Sidebar } from './Sidebar';
 export { SidebarLegacy } from './SidebarLegacy';
 export { Header } from './Header';
-export { Paginator } from './Paginator-prime';
+export { Paginator } from './Paginator';
 
 /**
  * PoC

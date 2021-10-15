@@ -17,7 +17,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		<div>
 			<Checkbox
 				ref={ref}
-				{...props}
+				{...rest}
 				checkmarkType="default"
 				overrides={
 					overrides

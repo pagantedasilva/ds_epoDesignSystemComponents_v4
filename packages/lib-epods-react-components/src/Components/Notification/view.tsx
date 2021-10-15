@@ -12,7 +12,7 @@ import { mergeOverrides } from 'baseui';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const { overrides, ...rest } = props;
 	const limit = 200;
 	let textToShow = props.text;

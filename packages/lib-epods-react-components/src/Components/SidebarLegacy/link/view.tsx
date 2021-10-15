@@ -29,7 +29,6 @@ export const View = (props: EpoType & IOpenInterface) => {
 		htmlFor,
 		...rest
 	} = props;
-	const [css] = useStyletron();
 	if (allowed === false) {
 		return (
 			<span style={{ display: 'inline-flex', width: htmlFor === 'sideBar' ? '100%' : 'inherit' }}>
