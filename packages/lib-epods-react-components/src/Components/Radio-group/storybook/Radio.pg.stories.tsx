@@ -15,7 +15,7 @@ export default {
 		disabled: { table: { category: 'Theming and layout' } },
 		error: { table: { category: 'Theming and layout' } },
 		required: { table: { disable: true } },
-		align: { table: { category: 'Theming and layout' } },
+		align: { table: { category: 'Theming and layout' }, options: ['horizontal', 'vertical']  },
 		children: { table: { disable: true } },
 		items: { table: { disable: true } },
 		value: { table: { disable: true } },
@@ -43,9 +43,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}

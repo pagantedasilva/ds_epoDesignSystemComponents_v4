@@ -11,9 +11,9 @@ export default {
 		disabled: { table: { category: 'Status' } },
 		error: { table: { category: 'Status' } },
 		children: { table: { disable: true } },
-		labelPlacement: { table: { category: 'Content' } },
-		innerLabels: { table: { category: 'Content' }, type: "boolean" },
-		justifyContentBetween: { table: { category: 'Non-properties' }, type: "boolean" },
+		labelPlacement: { table: { category: 'Content' }, options: ['right', 'left'] },
+		innerLabels: { table: { category: 'Content' }, type: 'boolean' },
+		justifyContentBetween: { table: { category: 'Non-properties' }, type: 'boolean' },
 		autoFocus: { table: { disable: true } },
 		required: { table: { disable: true } },
 		onBlur: { table: { disable: true } },
@@ -39,11 +39,39 @@ export default {
 	},
 	parameters: {
 		docs: {
+			source: {
+				type: 'code', // It shows all code of story not only the button definition
+				code: `export const Example = (args: IExampleProps) => {
+	const [isChecked, setChecked] = React.useState(false);
+	return (
+		<div className="p-m" style={{ width: '250px' }}>
+			<Toggle {...args} 
+				className={args.justifyContentBetween 
+					? "justify-content-between w100 d-flex" 
+					: "d-flex"} 
+				checked={isChecked} 
+				innerLabels={args.innerLabels && ['On', 'Off']} 
+				onChange={(e: any) => setChecked(e.target.checked)}
+			>
+				Toggle with large label
+			</Toggle>
+			<Toggle {...args} 
+				className={args.justifyContentBetween 
+					? "justify-content-between w100 d-flex" 
+					: "d-flex"} 
+				checked={!isChecked} 
+				innerLabels={args.innerLabels && ['On', 'Off']} 
+				onChange={(e: any) => setChecked(!e.target.checked)}
+			>
+				Toggle label
+			</Toggle>
+		</div>
+	);
+};`,
+			},
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -60,10 +88,22 @@ export const PlaygroundLite = (args: any) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
 		<div className="p-m" style={{ width: '250px' }}>
-			<Toggle {...args} className={args.justifyContentBetween ? "justify-content-between w100 d-flex" : "d-flex"} checked={isChecked} innerLabels={args.innerLabels && ['On', 'Off']} onChange={(e: any) => setChecked(e.target.checked)}>
+			<Toggle {...args} 
+			className={args.justifyContentBetween 
+				? "justify-content-between w100 d-flex" 
+				: "d-flex"} 
+			checked={isChecked} 
+			innerLabels={args.innerLabels && ['On', 'Off']} 
+			onChange={(e: any) => setChecked(e.target.checked)}>
 				Toggle with large label
 			</Toggle>
-			<Toggle {...args} className={args.justifyContentBetween ? "justify-content-between w100 d-flex" : "d-flex"} checked={!isChecked} innerLabels={args.innerLabels && ['On', 'Off']} onChange={(e: any) => setChecked(!e.target.checked)}>
+			<Toggle {...args} 
+			className={args.justifyContentBetween 
+				? "justify-content-between w100 d-flex" 
+				: "d-flex"} 
+			checked={!isChecked} 
+			innerLabels={args.innerLabels && ['On', 'Off']} 
+			onChange={(e: any) => setChecked(!e.target.checked)}>
 				Toggle label
 			</Toggle>
 		</div>

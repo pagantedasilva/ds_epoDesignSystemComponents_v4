@@ -7,7 +7,7 @@ import {
 	TextareaDisabledInputStyles,
 	TextareaInputResizable,
 	TextareaSpacing,
-} from './styles';
+} from './styles'; 
 
 export const overrides = (props: any, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -19,7 +19,7 @@ export const overrides = (props: any, disabled: any) => {
 				...HTMLAttrs.ariaProps,
 				...rest,
 				name: props.name,
-				readOnly: props.readOnly ? 'readonly' : undefined,
+				readOnly: props.readOnly || disabled ? 'readonly' : undefined,
 				disabled: false,
 				'aria-disabled': props.disabled || props['aria-disabled'],
 			},
