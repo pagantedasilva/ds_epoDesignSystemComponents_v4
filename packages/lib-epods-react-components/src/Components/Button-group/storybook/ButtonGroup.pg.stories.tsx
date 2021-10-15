@@ -6,18 +6,23 @@ import { Button } from '../../Button';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { ButtonGroup } from '..';
+import { Tooltip } from '../../Tooltip';
 
 export default {
 	title: 'Drupal/Basics/Button-group',
 	component: ButtonGroup,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' } },
-		disabled: { table: { category: 'Theming and layout' } },
+		theme: {
+			table: { category: 'Theming and layout' },
+			options: ['primary', 'secondary', 'tertiary', 'toggle'],
+		},
+		disabled: { table: { category: 'Theming and layout' }, control: { type: 'boolean' } },
 		shape: { table: { disable: true } },
 		size: { table: { disable: true } },
 		children: { table: { disable: true } },
-		mode: { table: { category: 'Control' } },
-		selected: { table: { category: 'Control' } },
+		mode: { table: { category: 'Managed properties' }, control: { type: 'radio' }, options: ['radio', 'checkbox'] },
+		selected: { table: { disable: true } },
+		columnGap: { table: { disable: true } },
 		onClick: { table: { disable: true } },
 		ariaLabel: { table: { disable: true } },
 		id: { table: { disable: true } },
@@ -30,25 +35,10 @@ export default {
 	},
 	parameters: {
 		docs: {
-			page: () => (
-				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
-					<Primary />
-					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
-				</div>
-			),
-		},
-	},
-};
-
-export const PlaygroundLite = (args: IPropTypes) => {
-	const [selected, setSelected] = React.useState<any>([4]);
+			source: {
+				type: 'code', // It shows all code of story not only the button definition
+				code: `export const Example = (args: IExampleProps) => {
+	const [selected, setSelected] = React.useState<any>([2]);
 
 	const onClickHandle = (_event, index) => {
 		if (index >= 0) {
@@ -65,10 +55,71 @@ export const PlaygroundLite = (args: IPropTypes) => {
 		}
 	};
 
+	const WithTooltip = ({ ...args }: any) => {
+		return (
+			<Tooltip content="Go to applications" placement="bottomLeft">
+				<Button {...args}></Button>
+			</Tooltip>
+		);
+	};
+
 	return (
 		<div className="p-m">
 			<ButtonGroup id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected} {...args}>
-				<Button iconBefore="apps"></Button>
+				<WithTooltip iconBefore="apps" aria-label="Apps"></WithTooltip>
+				<Button>Option 01</Button>
+				<Button iconBefore="edit">Option 02</Button>
+				<Button iconAfter="chevron_right">Option 03</Button>
+			</ButtonGroup>
+		</div>
+	);
+};`,
+			},
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					{/* <Title />
+			<Subtitle />
+			<Description /> */}
+					<Primary />
+					<ArgsTable story={PRIMARY_STORY} />
+					{/* <Stories /> */}
+				</div>
+			),
+		},
+	},
+};
+
+export const PlaygroundLite = (args: IPropTypes) => {
+	const [selected, setSelected] = React.useState<any>([2]);
+
+	const onClickHandle = (_event, index) => {
+		if (index >= 0) {
+			console.log(index);
+			if (args.mode === 'checkbox') {
+				if (!selected.includes(index)) {
+					setSelected([...selected, index]);
+				} else {
+					setSelected(selected.filter(value => value !== index));
+				}
+			} else {
+				setSelected(index);
+			}
+		}
+	};
+
+	const WithTooltip = ({ ...args }: any) => {
+		return (
+			<Tooltip content="Go to applications" placement="bottomLeft">
+				<Button {...args}></Button>
+			</Tooltip>
+		);
+	};
+
+	return (
+		<div className="p-m">
+			<ButtonGroup id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected} {...args}>
+				<WithTooltip iconBefore="apps" aria-label="Apps"></WithTooltip>
 				<Button>Option 01</Button>
 				<Button iconBefore="edit">Option 02</Button>
 				<Button iconAfter="chevron_right">Option 03</Button>

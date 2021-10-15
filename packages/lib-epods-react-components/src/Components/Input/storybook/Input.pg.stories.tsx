@@ -16,11 +16,11 @@ export default {
 		size: { table: { disable: true } },
 		iconBefore: { table: { category: 'Theme and layout' } },
 		iconAfter: { table: { category: 'Theme and layout' } },
-		placeholder: { table: { disable: true } },
+		placeholder: { table: { category: 'Theme and layout' }, defaultValue: 'Placeholder' },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
 		warning: { table: { disable: true } },
-		type: { table: { category: 'Theme and layout' } },
+		type: { table: { category: 'Theme and layout' }, options: ['text', 'number', 'password', 'color'] },
 		value: { table: { disable: true } },
 		clearOnEscape: { table: { disable: true } },
 		inputMode: { table: { disable: true } },
@@ -57,11 +57,51 @@ export default {
 	},
 	parameters: {
 		docs: {
+			source: {
+				type: 'code',
+				code: `export const Example = ({ error, positive, disabled, ...args }: IExampleTypes) => {
+	const [value, setValue] = useState('Default');
+	const myRef = React.createRef();
+	return (
+		<div
+			className="p-xs my-0"
+			style={{
+				width: '40rem',
+			}}
+		>
+			<FormControl
+				caption="Optional help text	"
+				error={error}
+				positive={positive}
+				disabled={disabled}
+				label={
+					<>
+						Input example <span className="regular">(optional)</span>
+					</>
+				}
+			>
+				<Input
+					{...args}
+					inputRef={myRef}
+					tabIndex={0}
+					name="name"
+					id="id-input"
+					data-test="test"
+					value={value}
+					aria-label="Real label"
+					onChange={(e: any) => {
+						setValue(e.target.value);
+						console.log(myRef);
+					}}
+				/>
+			</FormControl>
+		</div>
+	);
+};`,
+			},
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}

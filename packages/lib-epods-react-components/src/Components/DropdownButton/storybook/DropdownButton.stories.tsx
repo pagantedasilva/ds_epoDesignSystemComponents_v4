@@ -40,7 +40,7 @@ export const PrimaryBasic = () => {
 				width: '300px',
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
-			items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
+			items={[{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }]}
 		/>
 	);
 };
@@ -55,10 +55,10 @@ export const SecondaryThemeWithIcons = () => {
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
-				{ label: 'Item One', icon: 'create' },
-				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three', icon: 'home' },
-				{ label: 'Item Four', icon: 'create' },
+				{ label: 'Item one', icon: 'create' },
+				{ label: 'Item two', icon: 'search' },
+				{ label: 'Item three', icon: 'home' },
+				{ label: 'Item four', icon: 'create' },
 			]}
 		/>
 	);
@@ -66,10 +66,10 @@ export const SecondaryThemeWithIcons = () => {
 
 export const TertiaryThemeWithCheckboxes = () => {
 	const initialState = [
-		{ id: 1, label: 'Item One', checked: true },
-		{ id: 2, label: 'Item Two', checked: true },
-		{ id: 3, label: 'Item Three', checked: false },
-		{ id: 4, label: 'Item Four', checked: true },
+		{ id: 1, label: 'Item one', checked: true },
+		{ id: 2, label: 'Item two', checked: true },
+		{ id: 3, label: 'Item three', checked: false },
+		{ id: 4, label: 'Item four', checked: true },
 	];
 	const [items, setItems] = React.useState(initialState);
 
@@ -105,20 +105,20 @@ export const TertiaryThemeWithCheckboxes = () => {
 };
 
 export const ToggleVariant = () => {
-	const [item, setItem] = React.useState({ label: 'Item One', icon: 'create' });
+	const [item, setItem] = React.useState({ label: 'Item one', icon: 'create' });
 	return (
 		<DropdownButton
 			icon={item.icon}
 			theme="toggle"
 			styleListContainer={{
-				width: '300px',
+				width: '220px',
 			}}
 			onItemSelect={(item: any) => setItem(item.item)}
 			items={[
-				{ label: 'Item One', icon: 'create' },
-				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three', icon: false },
-				{ label: 'Item Four', icon: false },
+				{ label: 'Item one', icon: 'create' },
+				{ label: 'Item two', icon: 'search' },
+				{ label: 'Item three', icon: false },
+				{ label: 'Item four', icon: false },
 			]}
 		/>
 	);
@@ -134,10 +134,10 @@ export const DisabledVariant = () => {
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
-				{ label: 'Item One', icon: 'create' },
-				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three', icon: false },
-				{ label: 'Item Four', icon: false },
+				{ label: 'Item one', icon: 'create' },
+				{ label: 'Item two', icon: 'search' },
+				{ label: 'Item three', icon: false },
+				{ label: 'Item four', icon: false },
 			]}
 		>
 			<Badge theme="green">2</Badge>
@@ -181,12 +181,12 @@ export const NestedLists = () => {
 	const items = {
 		__ungrouped: [{ label: 'Un-grouped' }],
 		'Group 001': [
-			{ label: 'Nested item One', subList: FIRST_CHILD },
-			{ label: 'Nested item Two', subList: SECOND_CHILD },
+			{ label: 'Nested item one', subList: FIRST_CHILD },
+			{ label: 'Nested item two', subList: SECOND_CHILD },
 		],
 		'   ': [
-			{ label: 'Nested item Three', subList: THIRD_CHILD },
-			{ label: 'Nested item Four' },
+			{ label: 'Nested item three', subList: THIRD_CHILD },
+			{ label: 'Nested item four' },
 		],
 	};
 
@@ -319,10 +319,10 @@ export const CustomLists = () => {
 	];
 
 	const items = [
-		{ icon: 'folder', label: 'Nested item One', subList: FIRST_CHILD, custom: { subLabel: 'Nested item One' } },
-		{ icon: 'folder', label: 'Nested item Two', subList: SECOND_CHILD, custom: { subLabel: 'Nested item Two' } },
-		{ icon: 'folder', label: 'Nested item Three', subList: THIRD_CHILD, custom: { subLabel: 'Nested item Three' } },
-		{ icon: 'description', label: 'Nested item Four', custom: { subLabel: 'Nested item Four' } },
+		{ icon: 'folder', label: 'Nested item one', subList: FIRST_CHILD, custom: { subLabel: 'Nested item one' } },
+		{ icon: 'folder', label: 'Nested item two', subList: SECOND_CHILD, custom: { subLabel: 'Nested item two' } },
+		{ icon: 'folder', label: 'Nested item three', subList: THIRD_CHILD, custom: { subLabel: 'Nested item three' } },
+		{ icon: 'description', label: 'Nested item four', custom: { subLabel: 'Nested item four' } },
 	];
 	return (
 		<>
