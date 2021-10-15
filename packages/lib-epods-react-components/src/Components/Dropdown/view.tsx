@@ -44,7 +44,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		overrides,
 		getOptionLabel,
 	} = props;
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const [isExpanded, setIsExpanded] = useState<boolean>(!!props.startOpen);
 
 	const containsNode = (parent: HTMLElement, child: HTMLElement) => {

@@ -29,7 +29,6 @@ export const overrides = (props: any) => {
 		...rest
 	} = props;
 
-	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Inner: {
 			props: {

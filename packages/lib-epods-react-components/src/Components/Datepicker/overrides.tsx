@@ -20,7 +20,6 @@ import { borderRadius } from '../../Utilities/utils/Theming';
 import { mergeOverrides } from 'baseui';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
-	const [css, theme]: any = useStyletron();
 	return (
 		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
 			<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
@@ -29,7 +28,7 @@ const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 };
 
 const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 	return (
 		<MIcon
 			icon="keyboard_arrow_down"
@@ -41,7 +40,7 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 };
 
 const InputIcon = () => {
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 	return (
 		<MIcon
 			icon="calendar_today"
@@ -66,10 +65,6 @@ const CustomPopover = (props: any) => (
 );
 
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
-	const calIcon = () => {
-		return <MIcon icon="warning"></MIcon>;
-	};
-
 	const InputOver = IOverrides
 		? mergeOverrides(
 				overridesInput(props as any, dataProps, dataAria, propsRest) as any,

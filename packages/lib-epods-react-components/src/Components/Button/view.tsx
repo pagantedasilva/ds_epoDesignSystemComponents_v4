@@ -17,7 +17,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		overrides,
 		...rest
 	} = props;
-	const HTMLAttrs = getHTMLAttributes(props);
 
 	const ariaChecked = props.isSelected
 		? props.mode === 'radio' || props.mode === 'checkbox'

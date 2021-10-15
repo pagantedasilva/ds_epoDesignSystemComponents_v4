@@ -91,34 +91,25 @@ export const InputEpoCustoms = (
 	$warning: boolean,
 	props: IDummyProps,
 ) => {
-	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
-	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
-	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
-	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
-	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
-	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
-	const readOnlyColorType = props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
+			const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
+			const errorCtrl = $error ? InputContainerError($theme, $error) : {};
+			const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
+			const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
+			const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
+			const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
+			const readOnlyColorType =
+				props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
 
-	const finalValue = {
-		...focusCtrl,
-		...errorCtrl,
-		...positiveCtrl,
-		...warningCtrl,
-		...readonlyCtrl,
-		...disabledCtrl,
-		...readOnlyColorType,
-	}
-
-	return {
-		...focusCtrl,
-		...errorCtrl,
-		...positiveCtrl,
-		...warningCtrl,
-		...readonlyCtrl,
-		...disabledCtrl,
-		...readOnlyColorType,
-	};
-};
+			return {
+				...focusCtrl,
+				...errorCtrl,
+				...positiveCtrl,
+				...warningCtrl,
+				...readonlyCtrl,
+				...disabledCtrl,
+				...readOnlyColorType,
+			};
+		};
 
 export const ForceRemoveBorders = {
 	//TODO: remove !important

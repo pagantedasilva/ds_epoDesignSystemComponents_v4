@@ -17,7 +17,7 @@ import {
 import { IDummyProps } from '../Input/types';
 
 const CloseIcon = ({ style, ...args }: any) => {
-	const [css, theme]: any = useStyletron();
+	const [css]: any = useStyletron();
 	return (
 		<MIcon
 			{...args}

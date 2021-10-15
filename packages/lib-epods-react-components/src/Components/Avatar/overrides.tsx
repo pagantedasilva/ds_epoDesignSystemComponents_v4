@@ -2,7 +2,6 @@ import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 
 export const overrides = (props: ISmartProps) => {
-	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
 			style: ({ $theme, $size }: any) => {
@@ -18,7 +17,7 @@ export const overrides = (props: ISmartProps) => {
 			},
 			props: {
 				'data-epo': 'epo-avatar',
-				className: props.className
+				className: props.className,
 			},
 		},
 

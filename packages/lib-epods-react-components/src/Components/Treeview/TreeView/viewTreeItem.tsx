@@ -81,7 +81,7 @@ export const LabelActions = (props: any) => {
 };
 
 export const Label = ({ ...args }: any) => {
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	return (
 		<span
 			{...args}
@@ -104,7 +104,7 @@ export const Label = ({ ...args }: any) => {
 };
 
 export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	if (!isBranch) {
 		return <div className="mr-s" style={{ width: '1.8rem' }}></div>;
 	}
@@ -154,7 +154,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 };
 
 export const LabelCheckBox = ({ variant, ...rest }: any) => {
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	switch (variant) {
 		case 'all':
 			return (
