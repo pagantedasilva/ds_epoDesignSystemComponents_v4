@@ -1,23 +1,23 @@
 import React from 'react';
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from '@testing-library/react';
 
 import { DropdownButton } from '../';
-import { wrappedWithTheme } from "../../../Utilities/test/test-utils";
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Dropdown button component', () => {
 	test('is rendered', () => {
 		const onItemSelect = jest.fn();
 		render(
-			<DropdownButton data-testid="epo-dropdown-button"
-				 styleListContainer={{
-					width: '300px'
-				 }}
-				 onItemSelect={onItemSelect}
-				 items={[{ label: 'Item One' },
-					 { label: 'Item Two' },
-					 { label: 'Item Three' },
-					 { label: 'Item Four' },
-				 ]} />);
+			<DropdownButton
+				data-testid="epo-dropdown-button"
+				styleListContainer={{
+					width: '300px',
+				}}
+				theme="primary"
+				onItemSelect={onItemSelect}
+				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
+			/>,
+		);
 
 		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
 		expect(screen.getByRole('button')).toHaveAttribute('theme', 'primary');
@@ -28,15 +28,13 @@ describe('Dropdown button component', () => {
 		const DropdownComponent = wrappedWithTheme(
 			<DropdownButton
 				data-testid="epo-dropdown-button"
-				 styleListContainer={{
-					 width: '300px'
-				 }}
+				styleListContainer={{
+					width: '300px',
+				}}
 				onItemSelect={onItemSelect}
-				 items={[{ label: 'Item One' },
-					 { label: 'Item Two' },
-					 { label: 'Item Three' },
-					 { label: 'Item Four' },
-				 ]} />);
+				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
+			/>,
+		);
 
 		render(<DropdownComponent />);
 		await fireEvent.click(screen.getByRole('button'));
@@ -52,14 +50,12 @@ describe('Dropdown button component', () => {
 			<DropdownButton
 				data-testid="epo-dropdown-button"
 				styleListContainer={{
-					width: '300px'
+					width: '300px',
 				}}
 				onItemSelect={onItemSelect}
-				items={[{ label: 'Item One' },
-					{ label: 'Item Two' },
-					{ label: 'Item Three' },
-					{ label: 'Item Four' },
-				]} />);
+				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
+			/>,
+		);
 
 		render(<DropdownComponent />);
 		await fireEvent.click(screen.getByRole('button'));
@@ -67,4 +63,4 @@ describe('Dropdown button component', () => {
 
 		expect(onItemSelect).toHaveBeenCalledTimes(1);
 	});
-})
+});
