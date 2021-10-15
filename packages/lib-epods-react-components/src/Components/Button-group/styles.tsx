@@ -2,7 +2,7 @@ import { StyleObject } from 'styletron-react';
 
 export const groupStyles = (props: any): StyleObject => {
 	return {
-		columnGap: '0rem',
+		columnGap: props.columnGap || '0rem',
 		height: props.labeled ? '8.5rem' : 'auto',
 	};
 };

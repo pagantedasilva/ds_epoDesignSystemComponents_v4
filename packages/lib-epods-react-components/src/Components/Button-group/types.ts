@@ -6,6 +6,8 @@ export interface CustomKind {
 	secondary: 'secondary';
 	tertiary: 'tertiary';
 	toggle: 'toggle';
+	'tertiary-phantom': 'tertiary-phantom';
+	'toggle-phantom': 'toggle-phantom';
 }
 
 /**
@@ -22,6 +24,10 @@ export interface ISharedOwnProps {
 	 * Defines the variant of the component
 	 */
 	theme?: Exclude<keyof CustomKind, 'minimal'>;
+	/**
+	 * Defines a gap between buttons
+	 */
+	columnGap?: string;
 }
 
 type ISharedExternalProps = Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; // External libraries props shared between smart and dummy
