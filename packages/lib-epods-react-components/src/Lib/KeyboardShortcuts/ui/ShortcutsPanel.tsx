@@ -32,7 +32,7 @@ const Aside = styled('aside', {
 	overflowY: 'hidden',
 	display: 'flex',
 	flexDirection: 'column',
-	color: 'var(--epods--color-bluegrey-950)',
+	color: 'var(--epods--color-grey-950)',
 
 	// TODO: this needs to be integrated with the header panels
 	height: '100%',
