@@ -125,6 +125,8 @@ export const Node = (props: NodeProps) => {
     if (tabbableId === element.id) {
       _return = _return + ` ${className}--last`;
     }
+
+    return _return;
   };
 
   const getLeafProps = ({ onClick }: any = {}) => {

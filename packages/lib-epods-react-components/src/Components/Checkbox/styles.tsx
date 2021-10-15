@@ -156,12 +156,6 @@ export const CheckboxCheckmark = (
 	const positiveBorder =
 		$checked || $isIndeterminate || props.disabled
 			? {}
-			: $isHovered
-			? {
-					...borderWidth('0.1rem'),
-					...borderColor($theme.colors.tickFillPositiveSelected),
-					...borderStyle('solid'),
-			  }
 			: {
 					...borderWidth('0.1rem'),
 					...borderColor($theme.colors.tickFillPositiveSelected),

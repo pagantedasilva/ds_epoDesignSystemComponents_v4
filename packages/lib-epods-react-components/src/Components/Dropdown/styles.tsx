@@ -372,12 +372,12 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 					>
 						{props.value?.length > 0 && (
 							<span className={css({ color: 'var(--epods--dropdrown-text-color)' })}>
-								{props.textMultiSummary && props.textMultiSummary}
+								{props.textMultiSummary}
 							</span>
 						)}
 						{props.value?.length === 0 && (
 							<span className={css({ color: 'var(--epods--placeholder-color)' })}>
-								{props.placeholder && props.placeholder}
+								{props.placeholder}
 							</span>
 						)}
 						{props.preset === 'multi' && (

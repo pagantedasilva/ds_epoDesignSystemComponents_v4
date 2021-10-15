@@ -28,7 +28,6 @@ export const barrel = {
 				'src/Components/Header/index.tsx',
 				'src/Components/Icon/index.tsx',
 				'src/Components/Input/index.tsx',
-				'src/Components/Item/index.tsx',
 				'src/Components/Link/index.tsx',
 				'src/Components/List/index.tsx',
 				'src/Components/List-nested/index.tsx',
