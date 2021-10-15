@@ -35,8 +35,8 @@ export const overrides = (props: any) => {
 						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
 					if (enterOrSpace) {
 						e.preventDefault();
-						onClick(e);
 					}
+					onClick(e);
 				};
 				return (
 					<div
@@ -47,7 +47,7 @@ export const overrides = (props: any) => {
 						<Tooltip content="Close">
 							<span>
 								<Button
-									onKeyPress={onKeyPress}
+									onClick={onKeyPress}
 									theme="minimal"
 									aria-label="Close"
 									overrides={{
