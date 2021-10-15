@@ -74,16 +74,30 @@ export const Info = ({ onChange, children, description, ...rest }: IPropTypes) =
 	);
 };
 export const VerticalLayout = (args: IPropTypes) => {
+	const [valueFirst, setValueFirst] = useState(false);
+	const [valueSecond, setValueSecond] = useState(true);
+	const [valueThird, setValueThird] = useState(false);
 	return (
 		<div style={{ display: 'flex', width: '100%' }}>
 			<div style={{ width: '32%' }}>
 				<FormControlFieldset label="Default:">
 					<>
 						<div style={{ width: '100%' }}>
-							<Checkbox aria-label="Checkbox label">{args.children || 'Checkbox label'}</Checkbox>
+							<Checkbox
+								aria-label="Checkbox label"
+								checked={valueFirst}
+								onChange={(e: any) => setValueFirst(e.target.checked)}
+							>
+								{args.children || 'Checkbox label'}
+							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
-							<Checkbox aria-label="Checkbox label" className="mt-xs" checked>
+							<Checkbox
+								aria-label="Checkbox label"
+								className="mt-xs"
+								checked={valueSecond}
+								onChange={(e: any) => setValueSecond(e.target.checked)}
+							>
 								{args.children || 'Checkbox label'}
 							</Checkbox>
 						</div>
@@ -93,6 +107,8 @@ export const VerticalLayout = (args: IPropTypes) => {
 								aria-label="Checkbox label"
 								description={args.description || 'Checkbox label'}
 								isIndeterminate
+								checked={valueThird}
+								onChange={(e: any) => setValueThird(e.target.checked)}
 							>
 								{args.children || 'Short label'}
 							</Checkbox>
@@ -107,6 +123,8 @@ export const VerticalLayout = (args: IPropTypes) => {
 							<Checkbox
 								error
 								aria-label="Checkbox label"
+								checked={valueFirst}
+								onChange={(e: any) => setValueFirst(e.target.checked)}
 								description={args.description || 'Optional text'}
 							>
 								{args.children || 'Checkboxlabel'}
@@ -116,7 +134,8 @@ export const VerticalLayout = (args: IPropTypes) => {
 							<Checkbox
 								aria-label="Checkbox label"
 								description={args.description || 'Optional text'}
-								checked
+								checked={valueSecond}
+								onChange={(e: any) => setValueSecond(e.target.checked)}
 								error
 							>
 								{args.children || 'Checkbox label'}
@@ -128,6 +147,8 @@ export const VerticalLayout = (args: IPropTypes) => {
 								description={args.description || 'Checkbox label'}
 								isIndeterminate
 								error
+								checked={valueThird}
+								onChange={(e: any) => setValueThird(e.target.checked)}
 							>
 								{args.children || 'Short label'}
 							</Checkbox>
@@ -143,6 +164,8 @@ export const VerticalLayout = (args: IPropTypes) => {
 								disabled
 								aria-label="Checkbox label"
 								description={args.description || 'Optional text'}
+								checked={valueFirst}
+								onChange={(e: any) => setValueFirst(e.target.checked)}
 							>
 								{args.children || 'Checkboxlabel'}
 							</Checkbox>
@@ -151,8 +174,9 @@ export const VerticalLayout = (args: IPropTypes) => {
 							<Checkbox
 								aria-label="Checkbox label"
 								description={args.description || 'Optional text'}
-								checked
 								disabled
+								checked={valueSecond}
+								onChange={(e: any) => setValueSecond(e.target.checked)}
 							>
 								{args.children || 'Checkbox label'}
 							</Checkbox>
@@ -163,6 +187,8 @@ export const VerticalLayout = (args: IPropTypes) => {
 								description={args.description || 'Checkbox label'}
 								isIndeterminate
 								disabled
+								checked={valueThird}
+								onChange={(e: any) => setValueThird(e.target.checked)}
 							>
 								{args.children || 'Short label'}
 							</Checkbox>
@@ -175,17 +201,30 @@ export const VerticalLayout = (args: IPropTypes) => {
 };
 
 export const HorizontalLayout = (args: IPropTypes) => {
+	const [valueFirst, setValueFirst] = useState(false);
+	const [valueSecond, setValueSecond] = useState(true);
+	const [valueThird, setValueThird] = useState(false);
 	return (
 		<>
 			<FormControl label="Default:">
 				<div style={{ display: 'flex', width: '100%' }}>
 					<div style={{ marginRight: '16px' }}>
-						<Checkbox aria-label="Checkbox label" description={args.description || 'Optional text'}>
+						<Checkbox
+							aria-label="Checkbox label"
+							description={args.description || 'Optional text'}
+							checked={valueFirst}
+							onChange={(e: any) => setValueFirst(e.target.checked)}
+						>
 							{args.children || 'Checkboxlabel'}
 						</Checkbox>
 					</div>
 					<div style={{ marginRight: '16px' }}>
-						<Checkbox aria-label="Checkbox label" description={args.description || 'Optional text'} checked>
+						<Checkbox
+							aria-label="Checkbox label"
+							description={args.description || 'Optional text'}
+							checked={valueSecond}
+							onChange={(e: any) => setValueSecond(e.target.checked)}
+						>
 							{args.children || 'Checkbox label'}
 						</Checkbox>
 					</div>
@@ -194,6 +233,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							aria-label="Checkbox label"
 							description={args.description || 'Checkbox label'}
 							isIndeterminate
+							checked={valueThird}
+							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
@@ -203,7 +244,13 @@ export const HorizontalLayout = (args: IPropTypes) => {
 			<FormControl label="Error:">
 				<div style={{ display: 'flex', width: '100%' }}>
 					<div style={{ marginRight: '16px' }}>
-						<Checkbox error aria-label="Checkbox label" description={args.description || 'Optional text'}>
+						<Checkbox
+							error
+							aria-label="Checkbox label"
+							description={args.description || 'Optional text'}
+							checked={valueFirst}
+							onChange={(e: any) => setValueFirst(e.target.checked)}
+						>
 							{args.children || 'Checkboxlabel'}
 						</Checkbox>
 					</div>
@@ -211,7 +258,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 						<Checkbox
 							aria-label="Checkbox label"
 							description={args.description || 'Optional text'}
-							checked
+							checked={valueSecond}
+							onChange={(e: any) => setValueSecond(e.target.checked)}
 							error
 						>
 							{args.children || 'Checkbox label'}
@@ -223,6 +271,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							description={args.description || 'Checkbox label'}
 							isIndeterminate
 							error
+							checked={valueThird}
+							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
@@ -236,6 +286,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							disabled
 							aria-label="Checkbox label"
 							description={args.description || 'Optional text'}
+							checked={valueFirst}
+							onChange={(e: any) => setValueFirst(e.target.checked)}
 						>
 							{args.children || 'Checkboxlabel'}
 						</Checkbox>
@@ -244,7 +296,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 						<Checkbox
 							aria-label="Checkbox label"
 							description={args.description || 'Optional text'}
-							checked
+							checked={valueSecond}
+							onChange={(e: any) => setValueSecond(e.target.checked)}
 							disabled
 						>
 							{args.children || 'Checkbox label'}
@@ -256,6 +309,8 @@ export const HorizontalLayout = (args: IPropTypes) => {
 							description={args.description || 'Checkbox label'}
 							isIndeterminate
 							disabled
+							checked={valueThird}
+							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
