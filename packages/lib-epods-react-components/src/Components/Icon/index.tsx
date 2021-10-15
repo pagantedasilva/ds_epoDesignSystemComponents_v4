@@ -86,6 +86,7 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 	return (
 		<span
 			ref={ref}
+			aria-hidden="true"
 			className={`${className} ${css({
 				...{
 					width: sizeDefinition,
@@ -94,7 +95,6 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 				...style,
 			})}`}
 			{...rest}
-		>
-		</span>
+		></span>
 	);
 });

@@ -12,6 +12,8 @@ export const ListItemStyle = ({ $theme, $isHighlighted }: { $theme: typeof Theme
 		height: 'var(--epods--font-height-p)',
 		marginLeft: 'var(--epods--space-inset-xs)',
 		marginRight: 'var(--epods--space-inset-xs)',
+		marginTop: 'var(--epods--space-inset-xs)',
+		marginBottom: 'var(--epods--space-inset-xs)',
 		paddingTop: 'var(--epods--space-inset-xs)',
 		paddingBottom: 'var(--epods--space-inset-xs)',
 		paddingLeft: 'var(--epods--space-inset-s)',
@@ -23,5 +25,5 @@ export const ListItemStyle = ({ $theme, $isHighlighted }: { $theme: typeof Theme
 			border: listItemHoverBorder,
 			backgroundColor: 'transparent',
 		},
-	}
+	};
 };

@@ -51,39 +51,59 @@ export const RenderCheckboxItemsList = (item: TItem) => {
 	);
 };
 
-export const RenderChildComponents = ({ close, onItemSelect, items: itemsParameter }: { close?: any, onItemSelect: any, items: any }) => (
-	<StatefulMenu
-		size="compact"
-		items={itemsParameter}
-		onItemSelect={(item: any) => {
-			close && close();
-			onItemSelect && onItemSelect(item)
-		}}
-		overrides={{
-			List: {
-				style: {
-					width: '300px',
-					boxShadow: '0 0 0 transparent'
-				},
-			},
-			Option: {
-				props: {
-					getItemLabel: (item: any) => {
-						return <RenderBasicItemsList {...item} />;
-					},
-					getChildMenu: (item: any) => {
-						return item.subList ? <RenderChildComponents close={close} onItemSelect={onItemSelect} items={item.subList} /> : null;
-					},
-					overrides: {
-						ListItem: {
-							style: ListItemStyle,
+export const RenderChildComponents = ({
+			close,
+			onItemSelect,
+			items: itemsParameter,
+		}: {
+			close?: any;
+			onItemSelect: any;
+			items: any;
+		}) => (
+			<StatefulMenu
+				size="compact"
+				items={itemsParameter}
+				onItemSelect={(item: any) => {
+					close && close();
+					onItemSelect && onItemSelect(item);
+				}}
+				overrides={{
+					List: {
+						style: {
+							width: '300px',
+							boxShadow: '0 0 0 transparent',
 						},
 					},
-				},
-			},
-		}}
-	/>
-);
+					/* OptgroupHeader: {    // TODO: v3.0
+						style: ({ $theme }) => {
+							return {
+							}
+						}
+					}, */
+					Option: {
+						props: {
+							getItemLabel: (item: any) => {
+								return <RenderBasicItemsList {...item} />;
+							},
+							getChildMenu: (item: any) => {
+								return item.subList ? (
+									<RenderChildComponents
+										close={close}
+										onItemSelect={onItemSelect}
+										items={item.subList}
+									/>
+								) : null;
+							},
+							overrides: {
+								ListItem: {
+									style: ListItemStyle,
+								},
+							},
+						},
+					},
+				}}
+			/>
+		);
 
 export const overrides = (props: IDummyProps) => {
 	const { styleListContainer = {} } = props;

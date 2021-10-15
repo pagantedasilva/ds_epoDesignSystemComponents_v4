@@ -62,7 +62,7 @@ export const PlaygroundLite = ({ rows = 10, ...args }: IDummyProps) => {
 	};
 
 	return (
-		<div className="p-m" style={{ height: '300px' }}>
+		<div className="p-m" style={{ height: '220px' }}>
 			<Paginator
 				paginatorTemplate={args.paginatorTemplate}
 				totalRecords={args.totalRecords}

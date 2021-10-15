@@ -166,6 +166,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					...marginSize('0', '0', '0', '0'),
 					...paddingSize('0', '0', '0', '0'),
 					backgroundColor: 'transparent',
+					fontSize: 'var(--epods--font-size-p)',
 				};
 			},
 		},

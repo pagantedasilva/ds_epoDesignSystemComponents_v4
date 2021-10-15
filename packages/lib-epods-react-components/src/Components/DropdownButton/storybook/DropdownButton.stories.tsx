@@ -145,7 +145,19 @@ export const DisabledVariant = () => {
 	);
 };
 
-
+const ITEMS = {
+	__ungrouped: [{ id: 'Black', color: '#000000' }],
+	Blueish: [
+		{ id: 'AliceBlue', color: '#F0F8FF' },
+		{ id: 'Aqua', color: '#00FFFF' },
+		{ id: 'Aquamarine', color: '#7FFFD4' },
+	],
+	Whiteish: [
+		{ id: 'AntiqueWhite', color: '#FAEBD7' },
+		{ id: 'Azure', color: '#F0FFFF' },
+		{ id: 'Beige', color: '#F5F5DC' },
+	],
+};
 
 export const NestedLists = () => {
 	const THIRD_CHILD = [
@@ -166,12 +178,17 @@ export const NestedLists = () => {
 		{ label: 'with a custom component' },
 	];
 
-	const items = [
-		{ label: 'Nested item One', subList: FIRST_CHILD },
-		{ label: 'Nested item Two', subList: SECOND_CHILD },
-		{ label: 'Nested item Three', subList: THIRD_CHILD },
-		{ label: 'Nested item Four' },
-	];
+	const items = {
+		__ungrouped: [{ label: 'Un-grouped' }],
+		'Group 001': [
+			{ label: 'Nested item One', subList: FIRST_CHILD },
+			{ label: 'Nested item Two', subList: SECOND_CHILD },
+		],
+		'   ': [
+			{ label: 'Nested item Three', subList: THIRD_CHILD },
+			{ label: 'Nested item Four' },
+		],
+	};
 
 	return (
 		<>

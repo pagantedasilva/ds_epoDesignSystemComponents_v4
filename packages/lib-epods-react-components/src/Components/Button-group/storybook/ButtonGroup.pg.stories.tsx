@@ -2,7 +2,6 @@ import React from 'react';
 
 import { DocButtonGroup as _ButtonGroup, IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
-import { StatefulTooltip } from '../../Tooltip';
 
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';

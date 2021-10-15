@@ -19,14 +19,15 @@ export const View = (props: IDummyProps) => {
 		disabled = false,
 		multiselect,
 		children,
-		position,
+		forceShape,
+		className,
 		popoverPlacement = PLACEMENT.bottomLeft,
 		...rest
 	} = props;
 
 	const color = COLOR_OPTIONS[rest.theme || 'primary'];
 
-	const forceShape = position ? { shape: position } : {};
+	const _forceShape = forceShape ? { shape: forceShape } : {};
 
 	return (
 		<>
@@ -52,11 +53,11 @@ export const View = (props: IDummyProps) => {
 			>
 				<Button
 					disabled={disabled}
-					className="mb-s"
+					className={'mb-s ' + className}
 					iconBefore={icon}
 					iconAfter="keyboard_arrow_down"
 					{...rest}
-					{...forceShape}
+					{..._forceShape}
 				>
 					{props.children || (icon && ' ')}
 				</Button>

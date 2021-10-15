@@ -341,16 +341,15 @@ export const Dropdown = (args: IPropTypes) => {
 	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
+	const [css]: any = useStyletron();
 	return (
 		<>
 			<ButtonGroup {...args} onClick={onClickHandle} selected={selected} theme="primary">
 				<Button>Button</Button>
 				<Button>Button</Button>
 				<DropdownButton
-					styleListContainer={{
-						width: '300px',
-					}}
-					position="last"
+					className={css({ marginLeft: '0.1rem' })}
+					forceShape="last"
 					onItemSelect={(item: any) => console.log('selected item', item)}
 					items={[
 						{ label: 'Item One', icon: 'create' },

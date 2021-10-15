@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-use-before-define */
-import React from "react";
+import React from 'react';
 import { ISmartProps } from './types';
 import { View } from './view';
 import { presets } from './presets';
 
 export type DropdownProps = ISmartProps;
 
-export const Dropdown = React.forwardRef((props: ISmartProps, ref:any ) => {
+export const Dropdown = React.forwardRef((props: ISmartProps, ref: any) => {
 	const getPresets = presets(null);
 	const setPreset = props.preset ? getPresets[props.preset] : {};
 

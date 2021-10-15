@@ -54,7 +54,7 @@ describe('Button-group component', () => {
 		expect(getByTestId('epo-buttongroup-radio')).toMatchSnapshot();
 	});
 
-	xtest('is rendered with checkbox buttons', () => {
+	test('is rendered with checkbox buttons', () => {
 		//TODO We don't have checkboxes inside button groups
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Checkbox data-testid="epo-buttongroup-checkbox">Checkbox</Checkbox>,
@@ -86,18 +86,19 @@ describe('Button-group component', () => {
 
 	test('is rendered with dropdown buttons', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
-			<Dropdown data-testid="epo-buttongroup-dropdown">Primary</Dropdown>,
+			<Dropdown data-testid="epo-buttongroup-dropdown">Select</Dropdown>,
 		);
 		render(<ButtonGroupWithTheme />);
-		const nodesText = screen.queryAllByText('Primary');
+		const nodesText = screen.queryAllByText('Select');
 
-		expect(getByText(nodesText[2], 'Primary')).toHaveAttribute('aria-expanded', 'false');
-		expect(getByText(nodesText[2], 'Primary')).toBeInTheDocument();
-		fireEvent.click(getByText(nodesText[2], 'Primary'));
+		expect(getByText(nodesText[0], 'Select')).toHaveAttribute('aria-expanded', 'false');
+		expect(getByText(nodesText[0], 'Select')).toBeInTheDocument();
+		fireEvent.click(getByText(nodesText[0], 'Select'));
 		expect(screen.getByRole('listbox')).toBeInTheDocument();
-		expect(screen.getByText('deploy')).toBeInTheDocument();
-		expect(screen.getByText('scale')).toBeInTheDocument();
-		expect(screen.getByText('abort')).toBeInTheDocument();
-		expect(getByText(nodesText[2], 'Primary')).toHaveAttribute('aria-expanded', 'true');
+		expect(screen.getByText('Item One')).toBeInTheDocument();
+		expect(screen.getByText('Item Two')).toBeInTheDocument();
+		expect(screen.getByText('Item Three')).toBeInTheDocument();
+		expect(screen.getByText('Item Four')).toBeInTheDocument();
+		expect(getByText(nodesText[0], 'Select')).toHaveAttribute('aria-expanded', 'true');
 	});
 });

@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 
 import { DocDossierInput as DossierInput, IPropTypes } from './DossierInputDoc';
 
 import { DossierOption } from '../types';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { FormControl } from '../../Form-control';
+import { useStyletron } from '../../../Themes';
+import { Value } from '../../Dropdown/types';
 
 export default {
 	title: 'Form/DossierInput',
@@ -14,7 +17,6 @@ export default {
 		disabled: { table: { category: 'Options' } },
 		positive: { table: { category: 'Options' } },
 		firstUser: { table: { category: 'Options' } },
-		showExternalLinkIcon: { table: { category: 'Options' } },
 		searchValue: { table: { category: 'Options' } },
 		externalLink: { table: { category: 'Options' } },
 		externalLinkLabel: { table: { category: 'Options' } },
@@ -60,18 +62,19 @@ export const Info = (args: IPropTypes) => {
 				setValue(value);
 			}}
 			data-testid="epo-dossier-input"
-			//value={value}
 			{...args}
 		/>
 	);
 };
 
 export const Disabled = (args: IPropTypes) => {
-	return <DossierInput searchResult={searchResults} disabled initialSearchValue="EX1231321" {...args} />;
+	return <DossierInput searchResult={searchResults} disabled {...args} />;
 };
 
 export const Positive = (args: IPropTypes) => {
-	return <DossierInput searchResult={searchResults} positive initialSearchValue="EX1231321" {...args} />;
+	return (
+		<DossierInput searchResult={searchResults} positive initialValue={{ label: 'EX1231321', id: 2 }} {...args} />
+	);
 };
 
 export const Error = (args: IPropTypes) => {
@@ -79,7 +82,7 @@ export const Error = (args: IPropTypes) => {
 		<DossierInput
 			searchResult={searchResults}
 			error
-			initialSearchValue="EX1231321"
+			initialValue={{ label: 'EX1231321', id: 2 }}
 			onSelectDossier={value => console.log('Dossier selected: ', value)}
 		/>
 	);
@@ -90,18 +93,8 @@ export const ReadOnly = (args: IPropTypes) => {
 		<DossierInput
 			searchResult={searchResults}
 			readOnly
-			initialSearchValue="EP123124"
+			initialValue={{ label: 'EX1231321', id: 2 }}
 			onSelectDossier={value => console.log('Dossier selected: ', value)}
-		/>
-	);
-};
-
-export const WithExternalIcon = (args: IPropTypes) => {
-	return (
-		<DossierInput
-			searchResult={searchResults}
-			onSelectDossier={value => console.log('Dossier selected: ', value)}
-			showExternalLinkIcon
 		/>
 	);
 };
@@ -110,7 +103,7 @@ export const NoResults = (args: IPropTypes) => {
 	return (
 		<DossierInput
 			searchResult={[]}
-			initialSearchValue="EX1231321"
+			recentOpenedDossiers={[]}
 			onSelectDossier={value => console.log('Dossier selected: ', value)}
 		/>
 	);

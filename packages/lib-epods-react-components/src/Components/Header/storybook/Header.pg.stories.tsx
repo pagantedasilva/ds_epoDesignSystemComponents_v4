@@ -5,9 +5,11 @@ import '@epo/css-framework/lib/index.min.css';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { IDummyProps } from '../types';
 import { DocLink as Link } from '../../Link/storybook/LinkDoc';
-import { UtilityComponent } from './Header.stories';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import epoLogo from './EPO-logo.gif';
+import { Button } from '../../Button';
+import { Input } from '../../Input';
+import { Avatar } from '../../Avatar';
 
 export default {
 	title: 'Drupal/Navigation/Header',
@@ -27,7 +29,7 @@ export default {
 	parameters: {
 		docs: {
 			source: {
-				type: 'dynamic',
+				type: 'code',
 			},
 			page: () => (
 				<div className="docstable">
@@ -38,7 +40,7 @@ export default {
 		},
 	},
 };
-
+ 
 const MenuSection = (
 	<div style={{ display: 'flex', marginLeft: '6rem' }}>
 		<div
@@ -64,8 +66,53 @@ const MenuSection = (
 	</div>
 );
 
+const UtilityComponent = () => {
+	const defaultConfig = {
+		create: false,
+		notifications: false,
+		userProfile: false,
+	};
+	const [activeKeyDrawer, setActiveKeyDrawer] = React.useState(defaultConfig);
+
+	return (
+		<div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
+			<Input
+				placeholder="Search"
+				clearable
+				value=""
+				aria-label="Real label"
+				iconBefore="search"
+				className="w-22-24 mr-m"
+			/>
+			<Button
+				theme="toggle"
+				iconBefore="create"
+				className="h-100 px-l border-0 rounded-0"
+				isSelected={activeKeyDrawer['create']}
+				onClick={() => setActiveKeyDrawer({ ...defaultConfig, create: true })}
+			/>
+			<Button
+				theme="toggle"
+				iconBefore="notifications"
+				className="h-100 px-l border-0 rounded-0"
+				isSelected={activeKeyDrawer['notifications']}
+				onClick={() => setActiveKeyDrawer({ ...defaultConfig, notifications: true })}
+			/>
+			<Button
+				theme="toggle"
+				style={{ width: '60px' }}
+				className="h-100 px-l border-0 rounded-0"
+				isSelected={activeKeyDrawer['userProfile']}
+				onClick={() => setActiveKeyDrawer({ ...defaultConfig, userProfile: true })}
+			>
+				<Avatar name="Agustin Bernal" />
+			</Button>
+		</div>
+	);
+};
+
 export const PlaygroundLite = ({ ...args }: IDummyProps) => (
-	<div className="p-m">
+	<div style={{ margin: '-1rem' }}>
 		<Header
 			{...args}
 			logo={epoLogo}
@@ -74,6 +121,7 @@ export const PlaygroundLite = ({ ...args }: IDummyProps) => (
 			hasDrawerMenu
 			rightSide={<UtilityComponent />}
 			backgroundColor="white"
+			zIndex={9999}
 		/>
 	</div>
 );

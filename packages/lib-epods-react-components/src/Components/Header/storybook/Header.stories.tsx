@@ -8,6 +8,7 @@ import { DocDrawer as Drawer } from '../../Drawer/storybook/DrawerDoc';
 import { DrawerTitle } from '../../Drawer';
 import { Sidebar, SidebarGroup, SidebarItem } from '../../Sidebar';
 import { Button } from '../../Button';
+import { Avatar } from '../../Avatar';
 import { useStyletron } from '../../../Themes';
 
 import epoLogo from './EPO-logo.gif';
@@ -96,25 +97,16 @@ export const UtilityComponent = () => {
 			/>
 			<Button
 				theme="toggle"
-				className="h-100 border-0 rounded-0"
+
+				style={{width: '60px'}}
+				className="h-100 px-l border-0 rounded-0"
 				isSelected={activeKeyDrawer['userProfile']}
 				onClick={() => {
 					setActiveKey('userProfile');
 					setActiveKeyDrawer({ ...defaultConfig, userProfile: true });
 				}}
 			>
-				<span
-					className={css({
-						padding: '0.7rem',
-						fontSize: '1.4rem',
-						borderRadius: '50%',
-						color: 'var(--epods--color-white)',
-						lineHeight: '1.8rem',
-						backgroundColor: 'var(--epods--color-bluegrey-500)',
-					})}
-				>
-					AB
-				</span>
+					<Avatar name="Agustin Bernal" />
 			</Button>
 			<Drawer
 				showBackdrop={false}
