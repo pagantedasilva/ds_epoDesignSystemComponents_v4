@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import MemoProgressBar, { DocProgressBar as ProgressBar, IPropTypes } from './ProgressBarDoc';
+import MemoProgressBar, { ProgressBar, IPropTypes } from './ProgressBarDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
@@ -11,7 +11,7 @@ export default {
 		successValue: { table: { category: 'Progress control' }, defaultValue: 100 },
 		steps: { table: { category: 'Progress control' } },
 		infinite: { table: { category: 'Theming and layout' } },
-		size: { table: { category: 'Theming and layout' }, defaultValue: 'large' },
+		size: { table: { category: 'Theming and layout' }, options: ['small', 'large'], defaultValue: 'large' },
 		barcolor: { table: { category: 'Theming and layout' }, control: { type: 'color' } },
 		showLabel: { table: { category: 'Content' }, defaultValue: true },
 		getProgressLabel: { table: { disable: true } },
@@ -32,9 +32,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}

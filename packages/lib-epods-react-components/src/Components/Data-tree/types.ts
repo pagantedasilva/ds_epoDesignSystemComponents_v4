@@ -1,11 +1,11 @@
 import TreeNode from 'primereact/components/treenode/TreeNode';
 import { Column } from '../Column';
 
-type PaginatorPositionType = 'top' | 'bottom' | 'both';
+export type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
 type SortModeType = 'single' | 'multiple';
 
-type SortOrderType = 1 | 0 | -1 | undefined | null;
+export type SortOrderType = 1 | 0 | -1 | undefined | null;
 
 type MultiSortMetaType = SortMeta[] | undefined | null;
 
@@ -36,7 +36,7 @@ interface SelectionKeysType {
 	[key: string]: boolean;
 }
 
-type ExpandedKeysType = {
+export type ExpandedKeysType = {
 	[key: string]: boolean;
 };
 

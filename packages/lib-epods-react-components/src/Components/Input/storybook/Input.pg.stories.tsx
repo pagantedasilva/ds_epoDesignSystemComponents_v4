@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocInput as Input, IPropTypes } from './InputDoc';
+import { Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';

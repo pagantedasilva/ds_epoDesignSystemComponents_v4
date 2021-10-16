@@ -1,6 +1,6 @@
 import React from 'react';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import MemoProgressBar, { DocProgressBar as ProgressBar, IPropTypes } from './ProgressBarDoc';
+import MemoProgressBar, { ProgressBar, IPropTypes } from './ProgressBarDoc';
 
 export default {
 	title: 'Information/ProgressBar',

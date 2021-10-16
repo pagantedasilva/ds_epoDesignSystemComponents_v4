@@ -16,12 +16,13 @@ export const headerRootStyles = (props: any) => {
 };
 
 export const HeaderTitle: StyletronComponent<any> = styled('h4', {
-	marginBottom: '0',
-	marginTop: '0',
-	fontWeight: 100,
-	paddingRight: 'var(--epods--header-menu-margin)',
-	fontFamily: 'var(--epods--font-secondary-semibold)',
-	overflow: 'hidden',
-	textOverflow: 'ellipsis',
-	whiteSpace: 'nowrap',
-});
+			marginBottom: '0',
+			marginTop: '0',
+			fontWeight: 100,
+			paddingRight: '0',
+			fontFamily: 'var(--epods--font-secondary-semibold)',
+			overflow: 'hidden',
+			textOverflow: 'ellipsis',
+			whiteSpace: 'nowrap',
+			marginLeft: 'var(--epods--header-menu-margin-right)',
+		});

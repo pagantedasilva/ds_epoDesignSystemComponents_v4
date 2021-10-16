@@ -1,7 +1,7 @@
 import React from 'react';
 import { FormControl } from '../../Form-control';
 import { Datepicker } from '../..';
-import { DocDatepicker as _Datepicker, IPropTypes } from './DatepickerDoc';
+import { Datepicker as _Datepicker, IPropTypes } from './DatepickerDoc';
 import nl from 'date-fns/locale/nl';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

@@ -1,6 +1,6 @@
 import React, { FC, ReactNode } from 'react';
-import { ISmartProps, TItem } from "../types";
-import { DropdownButton } from '../index';
+import { ISmartProps, ItemsT, TItem } from '../types';
+import { DropdownButton as BaseDropdownButton } from '../index';
 
 export interface IPropTypes extends ISmartProps {
 	/**
@@ -18,13 +18,7 @@ export interface IPropTypes extends ISmartProps {
 	/**
 	 * Defines the shape of the item list
 	 */
-	items?: {
-		id?: number;
-		label: string;
-		disabled?: boolean;
-		icon?: string | boolean;
-		checked?: boolean;
-	}[];
+	items?: ItemsT;
 	/**
 	 * Event triggered when an item is selected
 	 */
@@ -43,8 +37,8 @@ export interface IPropTypes extends ISmartProps {
 	disabled?: boolean;
 }
 
-export const DropdownButtonDoc: FC<IPropTypes> = props => {
-	return <DropdownButton {...props} />;
+export const DropdownButton: FC<IPropTypes> = props => {
+	return <BaseDropdownButton {...props} />;
 };
 
 export default React.memo(DropdownButton);

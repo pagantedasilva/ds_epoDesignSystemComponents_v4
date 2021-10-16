@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 
-import '@epo/css-framework/lib/index.min.css';
 import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu, Label } from '../';
 import { RadioGroup } from '../../Radio-group';
 import { Slider } from '../../Slider';

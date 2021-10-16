@@ -9,7 +9,7 @@ import {
 	getPhaseDetails,
 } from './styles';
 import { IDummyProps } from './types';
-import { TooltipDoc as Tooltip } from '../Tooltip/storybook/TooltipDoc';
+import { StatefulTooltip as Tooltip } from '../Tooltip';
 
 const validPhases = ['search', 'examination', 'opposition', 'appeal', 'post grand'];
 

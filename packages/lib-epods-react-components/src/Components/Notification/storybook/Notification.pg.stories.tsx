@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocNotification as _Notification, IPropTypes } from './NotificationDoc';
+import { Notification as _Notification, IPropTypes } from './NotificationDoc';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Notification, NotificationFooter } from '..';

@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
 
-import { DocHeader as Header, IPropTypes } from './HeaderDoc';
+import { Header, HeaderProps } from '..';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { DocInput as Input } from '../../Input/storybook/InputDoc';
-import { DocLink as Link } from '../../Link/storybook/LinkDoc';
-import { DocDrawer as Drawer } from '../../Drawer/storybook/DrawerDoc';
+import { Input } from '../../Input';
+import { Link } from '../../Link';
+import { Drawer } from '../../Drawer';
 import { DrawerTitle } from '../../Drawer';
 import { Sidebar, SidebarGroup, SidebarItem } from '../../Sidebar';
 import { Button } from '../../Button';
 import { Avatar } from '../../Avatar';
 import { useStyletron } from '../../../Themes';
-
-import epoLogo from './EPO-logo.gif';
 
 export default {
 	title: 'Navigation/Header',
@@ -123,45 +121,45 @@ export const UtilityComponent = () => {
 	);
 };
 
-export const LogoDrawerBrandNameHeader = ({ ...args }: IPropTypes) => {
-	const [displaySidebar, setDisplaySidebar] = useState(false);
+export const LogoDrawerBrandNameHeader = ({ ...args }: HeaderProps) => {
+			const [displaySidebar, setDisplaySidebar] = useState(false);
 
-	return (
-		<div style={{ margin: 0 }}>
-			<Header
-				id="header-basic"
-				logo={epoLogo}
-				appName="This is a title"
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
-					setDisplaySidebar(displaySidebar => !displaySidebar);
-				}}
-				leftSide={MenuSection}
-				rightSide={<UtilityComponent />}
-				backgroundColor="white"
-				zIndex={100}
-			/>
-			{displaySidebar && (
-				<Sidebar>
-					<SidebarGroup aria-label="Actions">
-						<SidebarItem icon="account_balance" href="#">
-							Menu Item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#" isActive>
-							Medium menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
-							This is a long menu item
-						</SidebarItem>
-						<SidebarItem icon="account_balance" href="#">
-							This is a very very long menu item, This is a very very long menu item
-						</SidebarItem>
-					</SidebarGroup>
-				</Sidebar>
-			)}
-		</div>
-	);
-};
+			return (
+				<div style={{ margin: 0 }}>
+					<Header
+						id="header-basic"
+						logo={'./EPO-logo.gif'}
+						appName="This is a title"
+						globalMenu
+						onClickGlobalMenu={() => {
+							setDisplaySidebar(displaySidebar => !displaySidebar);
+						}}
+						leftSide={MenuSection}
+						rightSide={<UtilityComponent />}
+						backgroundColor="white"
+						zIndex={100}
+					/>
+					{displaySidebar && (
+						<Sidebar>
+							<SidebarGroup aria-label="Actions">
+								<SidebarItem icon="account_balance" href="#">
+									Menu Item
+								</SidebarItem>
+								<SidebarItem icon="account_balance" href="#" isActive>
+									Medium menu item
+								</SidebarItem>
+								<SidebarItem icon="account_balance" href="#">
+									This is a long menu item
+								</SidebarItem>
+								<SidebarItem icon="account_balance" href="#">
+									This is a very very long menu item, This is a very very long menu item
+								</SidebarItem>
+							</SidebarGroup>
+						</Sidebar>
+					)}
+				</div>
+			);
+		};
 
 export const BrandNameAndDrawerMenuInHeader = () => {
 	const [displaySidebar, setDisplaySidebar] = useState(false);
@@ -170,8 +168,8 @@ export const BrandNameAndDrawerMenuInHeader = () => {
 		<div style={{ margin: 0 }}>
 			<Header
 				appName="This is a title"
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
+				globalMenu
+				onClickGlobalMenu={() => {
 					setDisplaySidebar(displaySidebar => !displaySidebar);
 				}}
 				leftSide={MenuSection}
@@ -207,8 +205,8 @@ export const OnlyDrawerMenuInHeader = () => {
 	return (
 		<div style={{ margin: 0 }}>
 			<Header
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
+				globalMenu
+				onClickGlobalMenu={() => {
 					setDisplaySidebar(displaySidebar => !displaySidebar);
 				}}
 				leftSide={MenuSection}

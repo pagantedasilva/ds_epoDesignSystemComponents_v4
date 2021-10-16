@@ -1,5 +1,5 @@
 import React from 'react';
-import { DocSlider as Slider, IPropTypes } from './SliderDoc';
+import { Slider, IPropTypes } from './SliderDoc';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';

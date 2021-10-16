@@ -1,5 +1,5 @@
 import React from 'react';
-import { DocSlider as Slider } from './SliderDoc';
+import { Slider } from './SliderDoc';
 import { Slider as _Slider } from '../';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';

@@ -1,6 +1,5 @@
 import React, { useRef } from 'react';
 
-import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
 import { TreeView } from '../TreeView';
@@ -54,11 +53,152 @@ export default {
 	},
 	parameters: {
 		docs: {
+			source: {
+				type: 'code',
+				code: `export const Example = (args: IExampleProps) => {
+	const folder = {
+		name: '',
+		children: [
+			{
+				icon: 'folder', name: 'Fruits',
+				extra: 'extra',
+				children: [
+					{ icon: 'bookmark', name: 'Avocados', id: 'Avocados' },
+					{ icon: 'bookmark', name: 'Bananas' },
+					{ icon: 'bookmark', name: 'Berries' },
+					{ icon: 'bookmark', name: 'Oranges' },
+					{ icon: 'bookmark', name: 'Pears' },
+				],
+			},
+			{
+				icon: 'folder', name: 'Drinks',
+				children: [
+					{ icon: 'bookmark', name: 'Apple Juice' },
+					{ icon: 'bookmark', name: 'Chocolate' },
+					{ icon: 'bookmark', name: 'Coffee' },
+					{
+						icon: 'folder', name: 'Tea',
+						children: [
+							{ icon: 'bookmark', name: 'Black Tea' },
+							{ icon: 'bookmark', name: 'Green Tea' },
+							{ icon: 'bookmark', name: 'Red Tea' },
+							{ icon: 'bookmark', name: 'Matcha' },
+						],
+					},
+				],
+			},
+			{
+				icon: 'folder', name: 'Vegetables',
+				children: [
+					{ icon: 'bookmark', name: 'Beets' },
+					{ icon: 'bookmark', name: 'Carrots' },
+					{ icon: 'bookmark', name: 'Celery' },
+					{ icon: 'bookmark', name: 'Lettuce' },
+					{ icon: 'bookmark', name: 'Onions' },
+				],
+			},
+		],
+	};
+	const data = flattenTree(folder);
+
+	const [text, setText] = React.useState('');
+	const [selected, setSelected] = React.useState<any>(null);
+	const [css, theme] = useStyletron();
+	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
+	return (
+		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
+			<div
+				style={{
+					width: '35rem',
+					padding: '0.2rem',
+					margin: '-0.2rem',
+					background: '#ffffff',
+					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					height: '100%',
+					overflowX: 'hidden',
+					overflowY: 'auto',
+				}}
+			>
+				<TreeView
+					data={data}
+					aria-label="Checkbox tree"
+					multiSelect
+					propagateSelect
+					propagateSelectUpwards
+					defaultSelectedIds={[2, 3]}
+					defaultDisabledIds={[4, 5]}
+					onClick={({ ...rest }) => console.log('::- onClick :: ', rest)}
+					onFocus={({ ...rest }) => console.log('::- onFocus :: ', rest)}
+					onSelect={({ treeState, element, isSelected, ...rest }) => {
+						console.log(treeState.selectedIds);
+						setSelected(treeState.selectedIds);
+					}}
+					onExpand={({ isExpanded, element, ...rest }) => isExpanded && setText(element.name)}
+					togglableSelect
+					nodeRenderer={({
+						element,
+						isBranch,
+						isExpanded,
+						isSelected,
+						isDisabled,
+						isHalfSelected,
+						getNodeProps,
+						level,
+						handleSelect,
+						handleExpand,
+						dispatch,
+					}) => {
+						return (
+							<TreeItem
+								{...getNodeProps({ onClick: handleExpand })}
+								onFocus={() => setText(element.name)}
+							>
+								<LabelContainer>
+									{args.showChevrons && <LabelArrow isOpen={isExpanded} isBranch={isBranch} />}
+									{args.showCheckboxes && <LabelCheckBox
+										onClick={e => {
+											handleSelect(e);
+											e.stopPropagation();
+										}}
+										variant={isHalfSelected ? 'some' : isSelected ? 'all' : 'none'}
+									/>}
+									{args.showIcons && <LabelIcon icon={element.icon} />}
+									<Label>{element.name}</Label>
+									{args.showExtraInfo && <LabelActions>
+										100{' '}
+										<Badge className="ml-s" theme="green">
+											1
+										</Badge>
+									</LabelActions>}
+								</LabelContainer>
+							</TreeItem>
+						);
+					}}
+				/>
+			</div>
+			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
+				{text && (
+					<Card icon="attachment" header={text} className={'mr-m ' + css({ flex: '1' })}>
+						<p>
+							Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+							labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+							laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+							voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat
+							cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+						</p>
+					</Card>
+				)}
+				<Card icon="attachment" header="Seleted items" className={css({ flex: '1' })}>
+					{tifOptions}
+				</Card>
+			</div>
+		</div>
+	);
+};`,
+			},
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />*/}
 					{/* <Subtitle /> */}
 					{/* <Description />  */}

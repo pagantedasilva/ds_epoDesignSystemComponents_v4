@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StatefulPopoverDoc as StatefulPopover, IPropTypes } from './PopoverDoc';
+import { StatefulPopover, IPropTypes } from './PopoverDoc';
 import { Link } from '../../Link';
 import { Input } from '../../Input';
 import { ISmartProps } from '../typesStateless';

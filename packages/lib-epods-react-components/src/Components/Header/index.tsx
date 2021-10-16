@@ -1,8 +1,8 @@
 import React from 'react';
-import { ISmartCustomProps } from './types';
+import { ISmartProps } from './types';
 import { View } from './view';
 
-export type HeaderProps = ISmartCustomProps;
+export type HeaderProps = ISmartProps;
 
 export const Header = (props: HeaderProps) => {
 	return <View {...props} />;

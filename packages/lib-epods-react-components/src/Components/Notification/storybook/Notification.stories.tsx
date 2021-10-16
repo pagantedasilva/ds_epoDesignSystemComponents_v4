@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 
-import { DocNotification as Notification, IPropTypes } from './NotificationDoc';
+import { Notification, IPropTypes } from './NotificationDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Notification as _Notification } from '../';
 import { useStyletron } from '../../../Themes';
-import '@epo/css-framework/lib/index.min.css';
 import { FormControl } from '../../Form-control';
 
 export default {

@@ -34,7 +34,6 @@ export const barrel = {
 				'src/Components/Notification/index.tsx',
 				'src/Components/Numbered-steps/index.tsx',
 				'src/Components/Paginator/index.tsx',
-				'src/Components/Paginator-prime/index.tsx',
 				'src/Components/Panel/index.tsx',
 				'src/Components/Popover/index.tsx',
 				'src/Components/Progress-bar/index.tsx',

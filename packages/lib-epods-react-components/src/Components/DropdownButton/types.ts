@@ -10,6 +10,14 @@ export type TItem = {
 	custom?: any; // forced to any
 };
 
+export type ItemT = TItem;
+export type ArrayItemsT = ItemT[];
+export type GroupedItemsT = {
+	__ungrouped: ArrayItemsT;
+	[key: string]: ArrayItemsT;
+};
+export type ItemsT = ArrayItemsT | GroupedItemsT;
+
 /**
  *
  *  Dummy and Smart shared props
@@ -40,7 +48,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the item list
 	 */
-	items?: TItem[];
+	items?: ItemsT;
 	/**
 	 * Event triggered when an item is selected
 	 */

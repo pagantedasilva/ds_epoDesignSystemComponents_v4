@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocInput as Input, IPropTypes } from './InputDoc';
-import '@epo/css-framework/lib/index.min.css';
+import { Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { Input as _Input } from '../';

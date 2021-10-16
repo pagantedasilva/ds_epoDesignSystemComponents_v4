@@ -82,5 +82,9 @@ thead.docblock-argstable-head tr th {
 .sbdocs.sbdocs-preview {
     margin-top: 0;
 }
-.sbdocs.sbdocs-content {max-width: none;width: 100%; overflow-x: hidden;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }
+.sbdocs.sbdocs-content {max-width: none;width: 100%; overflow-x: hidden;} 
+.sbdocs.sbdocs-wrapper{padding: 0}  
+#anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} 
+.docstable table.docblock-argstable tr th:not(:first-child):not(:last-child), 
+.docstable table.docblock-argstable tr td:not(:first-child):not(:last-child) { display: none }
 `;

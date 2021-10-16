@@ -1,4 +1,4 @@
-import { Notification } from '../index';
+import { Notification as BaseNotification } from '../index';
 import React, { FC } from 'react';
 import { ISmartCustomProps } from '../types';
 
@@ -41,8 +41,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	key?: React.Key;
 }
 
-export const DocNotification: FC<IPropTypes> = props => {
-	return <Notification {...props} />;
+export const Notification: FC<IPropTypes> = props => {
+	return <BaseNotification {...props} />;
 };
 
 export default React.memo(Notification);

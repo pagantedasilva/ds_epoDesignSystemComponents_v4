@@ -1,8 +1,7 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 
-import { DocBreadcrumbs as Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
-import '@epo/css-framework/lib/index.min.css';
+import { Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
 import { Link } from '../../Link';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';

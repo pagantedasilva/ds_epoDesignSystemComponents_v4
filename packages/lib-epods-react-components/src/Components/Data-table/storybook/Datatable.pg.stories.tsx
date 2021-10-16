@@ -1,5 +1,4 @@
 import React, { useRef, useEffect, useState, createRef } from 'react';
-import { DocDataTable as _DataTable, IPropTypes } from './DataTableDoc';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
@@ -126,7 +125,7 @@ export default {
 		footer: { table: { category: 'Layout properties' }, type: 'boolean' },
 		sortable: { table: { category: 'Column properties' }, type: 'boolean' },
 		filter: { table: { category: 'Column properties' }, type: 'boolean' },
-		reordenable: { table: { disable: true }, type: 'boolean' },
+		reordenable: { table: { disable: 'Column properties' }, type: 'boolean' },
 		size: { table: { disable: true, category: 'Layout' }, type: 'select', options: ['compact', 'default'] },
 	},
 	parameters: {
@@ -134,6 +133,128 @@ export default {
 			source: {
 				// TODO: need to make a decission abou this
 				type: 'code', // It shows all code of story not only the button definition
+				code: `export const Example = (args: IExamplePros) => {
+	const [items, setItems] = useState([]);
+	const [globalFilterValue, setGlobalFilter] = useState<any>(null);
+	const toast = useRef<any>(null);
+	const dt = createRef();
+
+	useEffect(() => {
+		setItems(data);
+	}, []);
+
+	const headerBar = (
+		<>
+			<div className="p-datatable-title p-datatable-divider">
+				<h3>Table title</h3>
+				<div className="p-datatable-search">
+					<Input
+						type="search"
+						onChange={(e: any) => {
+							setGlobalFilter((e.target as HTMLInputElement).value);
+						}}
+						placeholder="Global Search"
+						aria-label="Real label"
+						iconBefore="search"
+					/>
+				</div>
+			</div>
+		</>
+	);
+
+	const footerBar = <h6>Showing 4 items</h6>;
+
+	const onColReorder = () => {
+		toast.current.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
+	};
+
+	const onRowReorder = (e: any) => {
+		setItems(e.value);
+	};
+
+	const textBodyTemplate = value => {
+		return <p>{value.data.text}</p>;
+	};
+
+	const descriptionBodyTemplate = value => {
+		return <p>{value.data.description}</p>;
+	};
+
+	const badgeBodyTemplate = value => {
+		return <Badge theme="grey">{value.data.badge}</Badge>;
+	};
+
+	const buttonBodyTemplate = value => {
+		return (
+			<Button onClick={() => console.log(dt)} theme="tertiary">
+				{value.data.button}
+			</Button>
+		);
+	};
+
+	const placeholder = 'Placeholder';
+
+	return (
+		<div style={{ height: '350px' }}>
+			<DataTable
+				{...args}
+				header={args.header && headerBar}
+				footer={args.footer && footerBar}
+				ref={dt}
+				value={items}
+				emptyMessage="No records found."
+				onColReorder={onColReorder}
+				globalFilter={globalFilterValue}
+				onRowReorder={onRowReorder}
+			>
+				{args.reordenable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+
+				<Column
+					field="text"
+					header="Subtitle"
+					body={textBodyTemplate}
+					sortable={args.sortable}
+					sortField="data.text"
+					filterPlaceholder={placeholder}
+					filter={args.filter}
+					filterMatchMode="contains"
+					filterField="data.text"
+				/>
+				<Column
+					field="description"
+					header="Subtitle"
+					body={descriptionBodyTemplate}
+					sortable={args.sortable}
+					sortField="data.description"
+					filterPlaceholder={placeholder}
+					filter={args.filter}
+					filterMatchMode="contains"
+					filterField="data.tag"
+				/>
+				<Column
+					field="badge"
+					header="Subtitle"
+					body={badgeBodyTemplate}
+					sortable={args.sortable}
+					sortField="data.badge"
+					filterPlaceholder={placeholder}
+					filter={args.filter}
+					filterMatchMode="contains"
+					filterField="data.badge"
+				/>
+				<Column
+					field="button"
+					header="Subtitle"
+					body={buttonBodyTemplate}
+					filterPlaceholder={placeholder}
+					filter={args.filter}
+					filterMatchMode="contains"
+					filterField="data.button"
+				/>
+			</DataTable>
+		</div>
+	);
+};`,
 			},
 			page: () => (
 				<div className="docstable">
@@ -179,9 +300,7 @@ export const PlagroundLite = (args: any) => {
 		</>
 	);
 
-	const footerBar = (
-		<h6>Showing 4 items</h6>
-	);
+	const footerBar = <h6>Showing 4 items</h6>;
 
 	const onColReorder = () => {
 		toast.current.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
@@ -215,8 +334,8 @@ export const PlagroundLite = (args: any) => {
 
 	return (
 		<div style={{ height: '350px' }}>
-
-			<DataTable {...args}
+			<DataTable
+				{...args}
 				header={args.header && headerBar}
 				footer={args.footer && footerBar}
 				ref={dt}
@@ -237,7 +356,8 @@ export const PlagroundLite = (args: any) => {
 					filterPlaceholder={placeholder}
 					filter={args.filter}
 					filterMatchMode="contains"
-					filterField="data.text" />
+					filterField="data.text"
+				/>
 				<Column
 					field="description"
 					header="Subtitle"
@@ -270,20 +390,6 @@ export const PlagroundLite = (args: any) => {
 					filterField="data.button"
 				/>
 			</DataTable>
-
-
-			{/* <DataTable {...args} ref={dt} value={items} emptyMessage="No records found." onColReorder={onColReorder} size="compact" >
-			<Column field="text" header="Subtitle" body={textBodyTemplate} sortable sortField="data.text" />
-			<Column
-				field="description"
-				header="Subtitle"
-				body={descriptionBodyTemplate}
-				sortable
-				sortField="data.description"
-			/>
-			<Column field="badge" header="Subtitle" body={badgeBodyTemplate} sortable sortField="data.badge" />
-			<Column field="button" header="Subtitle" body={buttonBodyTemplate} />
-		</DataTable> */}
 		</div>
 	);
 };

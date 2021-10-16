@@ -1,9 +1,9 @@
 import React, { FC } from 'react';
-import { StatefulTooltip } from '../index';
+import { StatefulTooltip as BaseStatefulTooltip, TooltipProps } from '../index';
 import { StatefulTooltipProps } from 'baseui/tooltip';
 import { ACCESSIBILITY_TYPE, TETHER_PLACEMENT } from '../types';
 
-interface ITooltip extends StatefulTooltipProps {
+interface ITooltip extends TooltipProps {
 	/**
 	 * Controls how this popover behaves for screen readers and other assistive devices
 	 */
@@ -98,8 +98,8 @@ interface ITooltip extends StatefulTooltipProps {
 	// onMouseLeave: (e: any) => any;
 }
 
-export const TooltipDoc: FC<ITooltip> = props => {
-	return <StatefulTooltip {...props} />;
+export const StatefulTooltip: FC<ITooltip> = props => {
+	return <BaseStatefulTooltip {...props} />;
 };
 
 export default React.memo(StatefulTooltip);

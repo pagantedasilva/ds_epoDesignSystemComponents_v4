@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocDossierInput as DossierInput, IPropTypes } from './DossierInputDoc';
+import { DossierInput, DossierInputProps } from '..';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { FormControl } from '../../Form-control';
@@ -64,18 +64,18 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, ...args }: DossierInputProps) => {
 	const [value, setValue] = React.useState();
-			return (
-				<div style={{ height: '360px' }}>
-					<FormControl label="Dossier input">
-						<DossierInput
-							{...args}
-							searchResult={searchResult}
-							//recentOpenedDossiers={recentOpenedDossiers}
-							onSelectDossier={value => console.log('Dossier selected: ', value)}
-						/>
-					</FormControl>
-				</div>
-			);
-		};
+	return (
+		<div style={{ height: '360px' }}>
+			<FormControl label="Dossier input">
+				<DossierInput
+					{...args}
+					searchResult={searchResult}
+					//recentOpenedDossiers={recentOpenedDossiers}
+					onSelectDossier={value => console.log('Dossier selected: ', value)}
+				/>
+			</FormControl>
+		</div>
+	);
+};

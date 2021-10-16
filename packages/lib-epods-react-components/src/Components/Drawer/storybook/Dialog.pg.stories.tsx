@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import MemoDrawer, { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
+import MemoDrawer, { Drawer, IPropTypes } from './DrawerDoc';
 import { DrawerSubtitle, DrawerTitle } from '..';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -13,11 +13,16 @@ export default {
 		isOpen: { table: { disable: true } },
 		anchor: { table: { disable: true } },
 		closeable: { table: { category: 'Control' }, defaultValue: false },
-		size: { table: { category: 'Control' } },
+		size: { table: { category: 'Control' }, control: {   type: 'select'   }, options: ['default', 'full', 'auto'] },
 		offset: {
 			table: {
-				category: 'Control'
-			}, name: <>{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small></>
+				category: 'Control',
+			},
+			name: (
+				<>
+					{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
+				</>
+			),
 		},
 		showBackdrop: { table: { category: 'Control' }, defaultValue: false },
 		zIndex: { table: { disable: true } },
@@ -48,6 +53,10 @@ export default {
 						table.docblock-argstable {
 							position: relative;
 							z-index: 9999999999999;
+							box-shadow: 0 100px 0px 130px white;
+						}
+						.docblock-argstable-head {
+							background: white;
 						}
 						${playgroundStyles}`}
 					</style>

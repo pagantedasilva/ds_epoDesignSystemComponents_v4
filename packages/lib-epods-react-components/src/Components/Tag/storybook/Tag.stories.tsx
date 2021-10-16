@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocTag as Tag, IPropTypes } from './TagDoc';
+import { Tag, IPropTypes } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';

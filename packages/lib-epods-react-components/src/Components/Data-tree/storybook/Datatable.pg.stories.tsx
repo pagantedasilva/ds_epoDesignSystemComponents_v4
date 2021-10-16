@@ -164,29 +164,14 @@ export const PlagroundLite = (args: DataTreeProps) => {
 						/>
 					</div>
 				</div>
-				<div className="p-treetable-buttons p-treetable-divider flex">
-					<h5 className="mr-m">3 Selected</h5>
-					<Button theme="tertiary" className="mr-m">
-						Button
-					</Button>
-					<Button theme="tertiary" className="mr-m">
-						Button
-					</Button>
-					<Button theme="tertiary" className="mr-m">
-						Button
-					</Button>
-					<Button theme="tertiary" className="mr-m">
-						Button
-					</Button>
-					<Link className="mr-m">This is a link</Link>
-					<Link className="mr-m">This is a link</Link>
-					<Link className="mr-m">This is a link</Link>
-				</div>
 			</>
 		);
 	};
 
 	let header1 = getHeader('globalFilter1');
+
+	const footerBar = <h6>Showing 4 items</h6>;
+
 	const placeholder = 'Placeholder';
 
 	const textBodyTemplate = value => {
@@ -215,17 +200,18 @@ export const PlagroundLite = (args: DataTreeProps) => {
 	return (
 		<DataTree
 			value={data}
+			header={header1}
+			footer={footerBar}
 			data-epo="epo-table"
 			selectionKeys={selectedNodeKeys1}
-			//globalFilter={globalFilter1}
-			//header={header1}
+			globalFilter={globalFilter1}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
 		>
 			<Column field="title" header="title" expander filterMatchMode="contains" sortable></Column>
 			<Column field="text" header="Subtitle" body={textBodyTemplate} sortable></Column>
-			<Column field="link" header="Subtitle" body={linkBodyTemplate} sortable></Column>
-			<Column filterMatchMode="contains" field="button" header="Subtitle" body={buttonBodyTemplate}></Column>
+			<Column field="link" header="Link" body={linkBodyTemplate} sortable></Column>
+			<Column filterMatchMode="contains" field="button" header="Action" body={buttonBodyTemplate}></Column>
 		</DataTree>
 	);
 };

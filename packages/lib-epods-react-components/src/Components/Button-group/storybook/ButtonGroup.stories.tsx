@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocButtonGroup as ButtonGroup, IPropTypes } from './ButtonGroupDoc';
+import { ButtonGroup, IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
 import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';

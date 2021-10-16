@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { DocDataTable as _DataTable, IPropTypes } from './DataTableDoc';
+import { DataTableProps as IPropTypes } from '..';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';

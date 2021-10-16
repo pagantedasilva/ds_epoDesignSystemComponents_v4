@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { Dialog, CLOSE_SOURCE, ROLE } from '../index';
+import { Dialog as BaseDialog, CLOSE_SOURCE, ROLE } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -45,8 +45,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	unstable_ModalBackdropScroll?: boolean;
 }
 
-export const DocDialog: FC<IPropTypes> = props => {
-	return <Dialog {...props} />;
+export const Dialog: FC<IPropTypes> = props => {
+	return <BaseDialog {...props} />;
 };
 
 export default React.memo(Dialog);

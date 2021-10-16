@@ -53,6 +53,11 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 					fontSize: sizeDefinition,
 					width: sizeDefinition,
 					height: sizeDefinition,
+					MinWidth: sizeDefinition,
+					MinHeight: sizeDefinition,
+					MaxWidth: sizeDefinition,
+					MaxHeight: sizeDefinition,
+					boxSizing: 'content-box',
 					color: color,
 				},
 				...props.style,
@@ -91,6 +96,11 @@ export const NoIcon = React.forwardRef((props: any, ref: any) => {
 				...{
 					width: sizeDefinition,
 					height: sizeDefinition,
+					MinWidth: sizeDefinition,
+					MinHeight: sizeDefinition,
+					MaxWidth: sizeDefinition,
+					MaxHeight: sizeDefinition,
+					boxSizing: 'content-box',
 				},
 				...style,
 			})}`}

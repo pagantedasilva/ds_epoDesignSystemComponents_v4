@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { Input } from '../index';
+import { Input as BaseInput } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -137,8 +137,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	'aria-labelledby'?: string;
 }
 
-export const DocInput: FC<IPropTypes> = props => {
-	return <Input {...props} />;
+export const Input: FC<IPropTypes> = props => {
+	return <BaseInput {...props} />;
 };
 
 export default React.memo(Input);

@@ -1,4 +1,4 @@
-import { Breadcrumbs } from '../index';
+import { Breadcrumbs as BaseBreadcrumbs } from '../index';
 import React, { FC, ReactNode } from 'react';
 import { ISmartCustomProps } from '../types';
 
@@ -13,8 +13,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	displayHomeIcon?: boolean;
 }
 
-export const DocBreadcrumbs: FC<IPropTypes> = props => {
-	return <Breadcrumbs {...props} />;
+export const Breadcrumbs: FC<IPropTypes> = props => {
+	return <BaseBreadcrumbs {...props} />;
 };
 
-export default React.memo(Breadcrumbs);
+export default React.memo(BaseBreadcrumbs);

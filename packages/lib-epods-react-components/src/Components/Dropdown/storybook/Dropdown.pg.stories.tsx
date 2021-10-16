@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown, IPropTypes } from './DropdownDoc';
 import { useStyletron } from '../../../Themes';
 import { Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

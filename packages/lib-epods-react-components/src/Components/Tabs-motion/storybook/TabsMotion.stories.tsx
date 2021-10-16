@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { DocTabs as Tabs, IPropTypes } from './TabsMotionDoc';
-import '@epo/css-framework/lib/index.min.css';
+import { Tabs, IPropTypes } from './TabsMotionDoc';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab-motion';

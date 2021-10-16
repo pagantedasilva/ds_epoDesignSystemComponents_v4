@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import Fuse from 'fuse.js';
 import Highlighter from 'react-highlight-words';
-import { DocCard as Card, IPropTypes as CardIPropTypes } from '../../Card/storybook/CardDoc';
+import { Card, IPropTypes as CardIPropTypes } from '../../Card/storybook/CardDoc';
 
-import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';

@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { Datepicker } from '../index';
+import { Datepicker as BaseDatepicker } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -175,8 +175,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	onClose?: () => any;
 }
 
-export const DocDatepicker: FC<IPropTypes> = props => {
-	return <Datepicker {...props} />;
+export const Datepicker: FC<IPropTypes> = props => {
+	return <BaseDatepicker {...props} />;
 };
 
 export default React.memo(Datepicker);

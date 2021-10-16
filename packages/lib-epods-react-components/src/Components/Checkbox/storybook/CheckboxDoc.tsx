@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { Checkbox } from '../index';
+import { Checkbox as BaseCheckbox } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -69,8 +69,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	required?: boolean;
 }
 
-export const DocCheckbox: FC<IPropTypes> = props => {
-	return <Checkbox {...props} />;
+export const Checkbox: FC<IPropTypes> = props => {
+	return <BaseCheckbox {...props} />;
 };
 
 export default React.memo(Checkbox);

@@ -1,11 +1,11 @@
 import React, { FC, ReactNode } from 'react';
-import { Card } from '../index';
+import { Card as BaseCard } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {}
 
-export const DocCard: FC<IPropTypes> = props => {
-	return <Card {...props} />;
+export const Card: FC<IPropTypes> = props => {
+	return <BaseCard {...props} />;
 };
 
-export default React.memo(Card);
+export default React.memo(BaseCard);

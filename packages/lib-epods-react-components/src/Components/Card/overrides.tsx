@@ -36,7 +36,7 @@ export const overrides = (props: any, ref: any) => {
 						<MIcon
 							icon={props.icon || 'home'}
 							color={props.color || theme.card.iconColor}
-							size={theme.card.iconSize}
+							size="medium"
 							className={css({ paddingRight: theme.card.iconMargin, alignSelf: 'center' })}
 						/>
 					)}

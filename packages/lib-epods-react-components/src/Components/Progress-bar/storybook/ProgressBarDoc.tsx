@@ -1,4 +1,4 @@
-import { ProgressBar } from '../index';
+import { ProgressBar as BaseProgressBar } from '../index';
 import React, { FC } from 'react';
 import { ISmartProps } from '../types';
 
@@ -33,8 +33,8 @@ export interface IPropTypes extends ISmartProps {
 	value?: number;
 }
 
-export const DocProgressBar: FC<IPropTypes> = props => {
-	return <ProgressBar {...props} />;
+export const ProgressBar: FC<IPropTypes> = props => {
+	return <BaseProgressBar {...props} />;
 };
 
 export default React.memo(ProgressBar);

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StatefulPopoverDoc as StatefulPopover, IPropTypes } from './PopoverDoc';
+import { StatefulPopover, IPropTypes } from './PopoverDoc';
 import { Button } from '../../Button';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
