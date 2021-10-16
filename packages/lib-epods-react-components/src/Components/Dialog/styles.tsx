@@ -23,7 +23,7 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 	};
 };
 
-// TODO change background color to var(--epods--color-bluegrey-950) with color opacity (needed alignment with UX team)
+// TODO change background color to var(--epods--color-grey-950) with color opacity (needed alignment with UX team)
 export const dialogBackdropStyles = {
 	backgroundColor: 'rgba(11, 12, 12, 0.15)',
 };
@@ -59,7 +59,7 @@ export const dialogCloseIconStyle = (theme: typeof Theme) => {
 		position: 'absolute',
 		top: theme.dialog.closeIconTop,
 		right: theme.dialog.closeIconRight,
-		color: 'var(--epods--color-grey-950)'
+		color: 'var(--epods--color-grey-950)',
 	} as StyleObject;
 };
 
@@ -71,42 +71,42 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 	};
 	const commonSetup = {
 		color: 'var(--epods--color-grey-950)',
-		fontFamily: 'var(--epods-font-secondary-semibold)'
-	}
+		fontFamily: 'var(--epods-font-secondary-semibold)',
+	};
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.dialog.dialogPositiveBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorPositive),
-			...commonSetup
+			...commonSetup,
 		};
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: $theme.dialog.dialogWarningBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorWarning),
-			...commonSetup
+			...commonSetup,
 		};
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: $theme.dialog.dialogNegativeBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorNegative),
-			...commonSetup
+			...commonSetup,
 		};
 	} else if (kind === 'info') {
 		return {
 			backgroundColor: $theme.dialog.dialogInfoBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorInfo),
-			...commonSetup
+			...commonSetup,
 		};
 	} else {
 		return {
 			backgroundColor: $theme.dialog.dialogNeutralBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorNeutral),
-			...commonSetup
+			...commonSetup,
 		};
 	}
 };
