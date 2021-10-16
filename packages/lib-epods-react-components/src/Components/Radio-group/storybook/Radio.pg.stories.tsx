@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocRadioGroup as RadioGroup, IPropTypes } from './RadioDoc';
-import '@epo/css-framework/lib/index.min.css';
+import { RadioGroup, IPropTypes } from './RadioDoc';
 import { FormControlFieldset } from '../../Form-control';
 import { Radio } from '../../Radio';
 import { useStyletron } from '../../../Themes';

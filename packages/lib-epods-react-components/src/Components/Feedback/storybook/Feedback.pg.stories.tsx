@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocFeedback as _Feedback, IPropTypes } from './FeedbackDoc';
+import { Feedback as _Feedback, IPropTypes } from './FeedbackDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Feedback } from '..';

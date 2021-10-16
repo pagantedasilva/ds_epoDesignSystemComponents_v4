@@ -1,5 +1,4 @@
 import React from 'react';
-import '@epo/css-framework/lib/index.min.css';
 import { MIcon } from '..';
 import { IIcon } from '../types';
 import { Tooltip } from '../../Tooltip';

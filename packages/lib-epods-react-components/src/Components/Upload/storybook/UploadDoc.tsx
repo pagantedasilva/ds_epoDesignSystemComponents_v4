@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { FileUpload } from '../index';
+import { FileUpload as BaseFileUpload } from '../index';
 
 export interface IPropTypes {
 	/**
@@ -144,8 +144,8 @@ export interface IPropTypes {
 	clear?: () => void;
 }
 
-export const UploadDoc: FC<IPropTypes> = props => {
-	return <FileUpload {...props} />;
+export const FileUpload: FC<IPropTypes> = props => {
+	return <BaseFileUpload {...props} />;
 };
 
 export default React.memo(FileUpload);

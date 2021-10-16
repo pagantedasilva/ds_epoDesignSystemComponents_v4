@@ -8,7 +8,7 @@ import { Panel as _Panel } from '../';
 import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
 import { Textarea } from '../../Textarea';
-import { DocPanel as Panel, IPropTypes } from './PanelDoc';
+import { Panel, IPropTypes } from './PanelDoc';
 
 export default {
 	title: 'Information/Panel',

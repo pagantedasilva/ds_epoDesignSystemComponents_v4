@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown, IPropTypes } from './DropdownDoc';
 import { Dropdown as DropdownWC } from '../';
-import '@epo/css-framework/lib/index.min.css';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
@@ -533,7 +532,7 @@ export const Variants = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const Sizes = (args: IPropTypes) => {
+const Sizes = (args: IPropTypes) => {
 	return (
 		<div style={{ width: '40rem' }}>
 			<Dropdown

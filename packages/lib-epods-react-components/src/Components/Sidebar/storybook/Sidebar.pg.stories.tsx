@@ -11,7 +11,7 @@ export default {
 	argTypes: {
 		widthExpanded: { table: { category: 'Control' }, defaultValue: '30rem' },
 		defaultIsCollapsed: { table: { category: 'Control' }, defaultValue: false },
-		collapseButtonPlacement: { table: { category: 'Control' }, defaultValue: 'top' },
+		collapseButtonPlacement: { table: { category: 'Control' }, options: ['top', 'bottom'], defaultValue: 'top' },
 		fit: { table: { disable: true } },
 		items: { table: { disable: true } },
 		bottomGroup: { table: { disable: true } },
@@ -31,11 +31,13 @@ export default {
 	},
 	parameters: {
 		docs: {
+			/* source: {
+				type: 'code',
+				code: ``,
+			}, */
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}

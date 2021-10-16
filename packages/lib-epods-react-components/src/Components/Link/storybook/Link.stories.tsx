@@ -1,9 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocLink as Link } from './LinkDoc';
-import { Link as SLink } from '../';
-import '@epo/css-framework/lib/index.min.css';
-import { ISmartProps } from '../types';
+import { Link, LinkProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
@@ -35,7 +32,7 @@ export default {
 	},
 };
 
-export const Info = (args: ISmartProps) => {
+export const Info = (args: LinkProps) => {
 	const myRef = React.createRef<any>();
 	return (
 		<>
@@ -54,7 +51,7 @@ export const Info = (args: ISmartProps) => {
 		</>
 	);
 };
-export const Icons = (args: ISmartProps) => (
+export const Icons = (args: LinkProps) => (
 	<p>
 		Go to{' '}
 		<Link href={'javascript:void(0)'} iconAfter="open_in_new">
@@ -64,16 +61,16 @@ export const Icons = (args: ISmartProps) => (
 	</p>
 );
 
-export const WithReactRouter = (args: ISmartProps) => {
+export const WithReactRouter = (args: LinkProps) => {
 	// This component simulates the React Router's <Link />
 	function FakeLink({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) {
 		return <span data-to={to} {...rest} />;
 	}
 
 	return (
-		<SLink iconBefore="account_balance" as={FakeLink} to="/foo">
+		<Link iconBefore="account_balance" as={FakeLink} to="/foo">
 			Menu Item
-		</SLink>
+		</Link>
 	);
 };
 
@@ -94,13 +91,13 @@ export const RefOverrides = () => {
 					padding: '1.6rem',
 				}}
 			>
-				<SLink
+				<Link
 					iconBefore="account_balance"
 					ref={myRef}
 					className={css({ color: 'darkslateblue', fontWeight: 800 })}
 				>
 					Menu Item
-				</SLink>
+				</Link>
 			</div>
 			<div className="m-xl p-l border rounded">
 				<Button

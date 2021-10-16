@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocDossierInput as DossierInput, IPropTypes } from './DossierInputDoc';
+import { DossierInput, DossierInputProps } from '..';
 
 import { DossierOption } from '../types';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
@@ -52,7 +52,7 @@ const searchResults: DossierOption[] = [
 	{ label: 'EX1231329', id: 9 },
 ];
 
-export const Info = (args: IPropTypes) => {
+export const Info = (args: DossierInputProps) => {
 	const [value, setValue] = React.useState();
 	return (
 		<DossierInput
@@ -67,17 +67,17 @@ export const Info = (args: IPropTypes) => {
 	);
 };
 
-export const Disabled = (args: IPropTypes) => {
+export const Disabled = (args: DossierInputProps) => {
 	return <DossierInput searchResult={searchResults} disabled {...args} />;
 };
 
-export const Positive = (args: IPropTypes) => {
+export const Positive = (args: DossierInputProps) => {
 	return (
 		<DossierInput searchResult={searchResults} positive initialValue={{ label: 'EX1231321', id: 2 }} {...args} />
 	);
 };
 
-export const Error = (args: IPropTypes) => {
+export const Error = (args: DossierInputProps) => {
 	return (
 		<DossierInput
 			searchResult={searchResults}
@@ -88,7 +88,7 @@ export const Error = (args: IPropTypes) => {
 	);
 };
 
-export const ReadOnly = (args: IPropTypes) => {
+export const ReadOnly = (args: DossierInputProps) => {
 	return (
 		<DossierInput
 			searchResult={searchResults}
@@ -99,7 +99,7 @@ export const ReadOnly = (args: IPropTypes) => {
 	);
 };
 
-export const NoResults = (args: IPropTypes) => {
+export const NoResults = (args: DossierInputProps) => {
 	return (
 		<DossierInput
 			searchResult={[]}
@@ -109,7 +109,7 @@ export const NoResults = (args: IPropTypes) => {
 	);
 };
 
-export const FirstUser = (args: IPropTypes) => {
+export const FirstUser = (args: DossierInputProps) => {
 	return (
 		<DossierInput searchResult={[]} firstUser onSelectDossier={value => console.log('Dossier selected: ', value)} />
 	);

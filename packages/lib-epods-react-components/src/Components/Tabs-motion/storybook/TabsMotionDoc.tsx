@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { Tabs } from '../index';
+import { Tabs as BaseTabs } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -61,8 +61,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	activateOnFocus?: boolean;
 }
 
-export const DocTabs: FC<IPropTypes> = props => {
-	return <Tabs {...props} />;
+export const Tabs: FC<IPropTypes> = props => {
+	return <BaseTabs {...props} />;
 };
 
 export default React.memo(Tabs);

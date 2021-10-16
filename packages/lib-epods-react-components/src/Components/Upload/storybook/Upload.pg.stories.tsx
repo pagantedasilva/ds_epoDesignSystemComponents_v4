@@ -1,7 +1,6 @@
 import React from 'react';
-import { UploadDoc as Upload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { DocFeedback as Feedback } from '../../Feedback/storybook/FeedbackDoc';
+import { Feedback } from '../../Feedback';
 import { FileUpload, FileUploadProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -42,9 +41,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />*/}
 					{/* <Subtitle /> */}
 					{/* <Description />  */}
@@ -67,7 +64,7 @@ export const PlaygroundLite = (args: FileUploadProps) => {
 	return (
 		<div className="p-m">
 			<div className="flex-grow-1">
-				<Upload {...args} name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
+				<FileUpload {...args} name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
 				<div style={{ paddingTop: '1.8rem' }}>
 					{isUploadSuccessFull && (
 						<Feedback text="" title="Success:" kind="positive">

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
 import { Paginator } from '../index';
-import '@epo/css-framework/lib/index.min.css';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { IDummyProps } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

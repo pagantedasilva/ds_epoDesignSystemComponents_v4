@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { DocTabs as Tabs, IPropTypes } from './TabsMotionDoc';
-import '@epo/css-framework/lib/index.min.css';
+import { Tabs, IPropTypes } from './TabsMotionDoc';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab-motion';
@@ -16,8 +15,8 @@ export default {
 		disabled: { table: { category: 'Theme and layout' } },
 		reverse: { table: { category: 'Theme and layout' } },
 		headerColor: { table: { category: 'Theme and layout' } },
-		fill: { table: { category: 'Theme and layout' } },
-		orientation: { table: { category: 'Theme and layout' } },
+		fill: { table: { category: 'Theme and layout' }, options: ['fixed', 'intrinsic'] },
+		orientation: { table: { category: 'Theme and layout' }, options: ['horizontal', 'vertical'] },
 		arrows: { table: { category: 'Theme and layout' } },
 		fitTabs: { table: { category: 'Theme and layout' } },
 		noUnderline: { table: { category: 'Theme and layout' } },
@@ -45,9 +44,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}

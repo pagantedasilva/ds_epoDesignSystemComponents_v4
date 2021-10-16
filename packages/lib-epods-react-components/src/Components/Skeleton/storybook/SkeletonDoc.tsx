@@ -1,4 +1,4 @@
-import { Skeleton } from '../index';
+import { Skeleton as BaseSkeleton } from '../index';
 import React, { FC } from 'react';
 
 import { ISmartCustomProps } from '../types';
@@ -35,8 +35,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	rowHeight?: string;
 }
 
-export const DocSkeleton: FC<IPropTypes> = ({ height = '100px', width = '100px', ...rest }: IPropTypes) => {
-	return <Skeleton {...rest} height={height} width={width} />;
+export const Skeleton: FC<IPropTypes> = ({ height = '100px', width = '100px', ...rest }: IPropTypes) => {
+	return <BaseSkeleton {...rest} height={height} width={width} />;
 };
 
 export default React.memo(Skeleton);

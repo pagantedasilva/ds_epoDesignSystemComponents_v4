@@ -1,12 +1,11 @@
 import React from 'react';
 
-import { DocButton as _Button, IPropTypes } from './ButtonDoc';
-import '@epo/css-framework/lib/index.min.css';
+import { Button, IPropTypes } from './ButtonDoc';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Basics/Button',
-	component: _Button,
+	component: Button,
 	argTypes: {
 		theme: {
 			table: { category: 'Theming and layout' },
@@ -46,9 +45,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -62,7 +59,7 @@ export default {
 };
 
 export const PlaygroundLite = ({ children = 'Button', ...args }: IPropTypes) => (
-	<div className="p-m">
-		<_Button {...args}>{children}</_Button>
-	</div>
-);
+			<div className="p-m">
+				<Button {...args}>{children}</Button>
+			</div>
+		);

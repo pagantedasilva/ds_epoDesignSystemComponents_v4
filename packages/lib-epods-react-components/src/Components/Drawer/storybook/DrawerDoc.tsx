@@ -1,4 +1,4 @@
-import { Drawer } from '../index';
+import { Drawer as BaseDrawer } from '../index';
 import React, { FC, ReactNode } from 'react';
 import { ISmartCustomProps } from '../types';
 
@@ -47,8 +47,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	size?: 'default' | 'full' | 'auto';
 }
 
-export const DocDrawer: FC<IPropTypes> = props => {
-	return <Drawer {...props} />;
+export const Drawer: FC<IPropTypes> = props => {
+	return <BaseDrawer {...props} />;
 };
 
 export default React.memo(Drawer);

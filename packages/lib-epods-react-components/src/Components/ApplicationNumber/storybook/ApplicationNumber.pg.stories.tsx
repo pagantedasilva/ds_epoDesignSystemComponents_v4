@@ -1,7 +1,6 @@
 import React from 'react';
 
 import { ApplicationNumber } from '../index';
-import '@epo/css-framework/lib/index.min.css';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { IDummyProps } from '../types';

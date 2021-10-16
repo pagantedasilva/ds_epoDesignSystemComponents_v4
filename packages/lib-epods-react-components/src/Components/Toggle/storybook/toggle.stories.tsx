@@ -4,7 +4,7 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { Toggle as _Toggle } from '../';
-import { ToggleDoc as Toggle, IPropTypes } from './ToggleDoc';
+import { Toggle, IPropTypes } from './ToggleDoc';
 import { FormControl } from '../../Form-control';
 
 export default {

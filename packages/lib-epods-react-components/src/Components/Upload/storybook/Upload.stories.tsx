@@ -1,13 +1,13 @@
 import React from 'react';
-import { UploadDoc as Upload } from './UploadDoc';
+import { FileUpload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { DocFeedback as Feedback } from '../../Feedback/storybook/FeedbackDoc';
-import { FileUpload } from '..';
+import { Feedback } from '../../Feedback';
+import { FileUpload as _FileUpload } from '..';
 import '@epo/css-framework-fonts/lib/index.min.css';
 
 export default {
 	title: 'Form/Upload',
-	component: Upload,
+	component: FileUpload,
 	argTypes: {
 		...getStorybookBaseTableConfig,
 	},
@@ -30,7 +30,7 @@ export const Default = () => {
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<Upload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
+			<FileUpload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
 			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
@@ -45,7 +45,7 @@ export const Default = () => {
 export const UploadMaxSizeExceeded = () => {
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<Upload name="uploadErrorMessage" accept="image/*" maxFileSize={60000} url="./upload.php" />
+			<FileUpload name="uploadErrorMessage" accept="image/*" maxFileSize={60000} url="./upload.php" />
 		</div>
 	);
 };
@@ -59,7 +59,7 @@ export const UploadWithError = () => {
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', flexDirection: 'column', width: '70rem' }}>
-			<Upload name="uploadErrorMessage" accept="image/*" onError={onError} url="//www.example.com" />
+			<FileUpload name="uploadErrorMessage" accept="image/*" onError={onError} url="//www.example.com" />
 			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadError && (
 					<Feedback text="An error has occurred while uploading the files" title="Error:" kind="negative" />
@@ -74,7 +74,7 @@ export const CustomClear = () => {
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
 			<div data-epo="epo-upload" className="epo-upload">
-				<FileUpload
+				<_FileUpload
 					ref={myRef}
 					name="uploadErrorMessage"
 					accept="image/*"

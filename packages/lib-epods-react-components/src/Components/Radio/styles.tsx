@@ -106,8 +106,6 @@ export const RadioCheckmark = (
 	// Error variant border outter setup
 	const ErrorBorder = $checked
 		? { ...borderWidth('0') }
-		: $isHovered
-		? { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') }
 		: { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') };
 
 	// Margin control depending on the description prop

@@ -92,7 +92,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				{props.items &&
 					props.items.map((item: any, index: number) => {
 						// TODO: new interface for Item
-						index == activeKey;
+						//index == activeKey; // TODO: what is this?
 						return (
 							<Tab key={item.value} title={item.title}>
 								{item.allowed === false ? null : item.content}

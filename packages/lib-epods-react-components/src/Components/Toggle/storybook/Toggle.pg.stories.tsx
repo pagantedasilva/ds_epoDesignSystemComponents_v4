@@ -1,6 +1,6 @@
 import React from 'react';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { ToggleDoc as Toggle, IPropTypes } from './ToggleDoc';
+import { Toggle, IPropTypes } from './ToggleDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {

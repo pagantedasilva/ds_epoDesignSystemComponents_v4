@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { DocDialog as Dialog, IPropTypes } from './DialogDoc';
+import { Dialog, IPropTypes } from './DialogDoc';
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';

@@ -34,7 +34,7 @@ exports[`DataTree component filters the data 1`] = `
                 aria-hidden="true"
                 class="material-icons"
                 focusable="false"
-                style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem; color: rgb(11, 12, 12);"
+                style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem; box-sizing: content-box; color: rgb(11, 12, 12);"
               >
                 search
               </i>
@@ -550,7 +550,7 @@ exports[`DataTree component is rendered 1`] = `
                 aria-hidden="true"
                 class="material-icons"
                 focusable="false"
-                style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem; color: rgb(11, 12, 12);"
+                style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem; box-sizing: content-box; color: rgb(11, 12, 12);"
               >
                 search
               </i>

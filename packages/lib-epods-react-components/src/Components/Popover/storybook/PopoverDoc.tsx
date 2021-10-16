@@ -1,5 +1,5 @@
 import React, { FC } from 'react';
-import { StatefulPopover } from '../index';
+import { StatefulPopover as BaseStatefulPopover } from '../index';
 import { StatefulPopoverProps } from 'baseui/popover';
 import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT } from '../typesStateful';
 
@@ -94,8 +94,8 @@ export interface IPropTypes extends StatefulPopoverProps {
 	onClose?: () => any;
 }
 
-export const StatefulPopoverDoc: FC<IPropTypes> = props => {
-	return <StatefulPopover {...props} />;
+export const StatefulPopover: FC<IPropTypes> = props => {
+	return <BaseStatefulPopover {...props} />;
 };
 
 export default React.memo(StatefulPopover);

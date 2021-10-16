@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import { DropdownButtonDoc as DropdownButton } from './DropdownButtonDoc';
+import { DropdownButton } from './DropdownButtonDoc';
 import { TItem } from '../../DropdownButton/types';
 import { List as StatefulMenu } from '../../List';
 import { MIcon } from '../../Icon';

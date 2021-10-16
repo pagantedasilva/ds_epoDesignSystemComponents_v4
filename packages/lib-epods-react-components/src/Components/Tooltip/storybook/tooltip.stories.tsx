@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { TooltipDoc as Tooltip } from './TooltipDoc';
+import { StatefulTooltip } from './TooltipDoc';
 import { Link } from '../../Link';
 import { TooltipProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -13,7 +13,7 @@ import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Overlays/Tooltip',
-	component: Tooltip,
+	component: StatefulTooltip,
 	argsType: {
 		...getStorybookBaseTableConfig,
 	},
@@ -29,11 +29,11 @@ export default {
 export const Default = (args: TooltipProps) => {
 	return (
 		<p>
-			<Tooltip content="Tooltips display short messages">
+			<StatefulTooltip content="Tooltips display short messages">
 				<Link tabIndex={0} href="#" target="_blank">
 					Tooltip stateful example in links
 				</Link>
-			</Tooltip>
+			</StatefulTooltip>
 		</p>
 	);
 };
@@ -41,11 +41,11 @@ export const Default = (args: TooltipProps) => {
 export const Left = (args: TooltipProps) => {
 	return (
 		<div style={{ marginLeft: '25rem' }}>
-			<Tooltip content="Tooltips display short messages." placement="left">
+			<StatefulTooltip content="Tooltips display short messages." placement="left">
 				<Link tabIndex={0} href="#" target="_blank">
 					Tooltip stateful example in links
 				</Link>
-			</Tooltip>
+			</StatefulTooltip>
 		</div>
 	);
 };
@@ -53,11 +53,11 @@ export const Left = (args: TooltipProps) => {
 export const Right = (args: TooltipProps) => {
 	return (
 		<div style={{ marginRight: '5rem' }}>
-			<Tooltip content="Tooltips display short messages." placement="right">
+			<StatefulTooltip content="Tooltips display short messages." placement="right">
 				<Link tabIndex={0} href="#" target="_blank">
 					Tooltip stateful example in links
 				</Link>
-			</Tooltip>
+			</StatefulTooltip>
 		</div>
 	);
 };
@@ -65,52 +65,52 @@ export const Right = (args: TooltipProps) => {
 export const Top = (args: TooltipProps) => {
 	return (
 		<div style={{ marginTop: '5rem' }}>
-			<Tooltip content="Tooltips display short messages." placement="top">
+			<StatefulTooltip content="Tooltips display short messages." placement="top">
 				<Link tabIndex={0} href="#" target="_blank">
 					Tooltip stateful example in links
 				</Link>
-			</Tooltip>
+			</StatefulTooltip>
 		</div>
 	);
 };
 
 export const Bottom = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages" placement="bottom">
+		<StatefulTooltip content="Tooltips display short messages" placement="bottom">
 			<Link tabIndex={0} href="#" target="_blank">
 				Tooltip stateful example in links
 			</Link>
-		</Tooltip>
+		</StatefulTooltip>
 	);
 };
 
 export const TooltipButton = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Tooltips display short messages" placement="right">
+		<StatefulTooltip content="Tooltips display short messages" placement="right">
 			<Button theme="primary">Hover here</Button>
-		</Tooltip>
+		</StatefulTooltip>
 	);
 };
 
 export const TooltipLink = (args: TooltipProps) => {
 	return (
-		<Tooltip content="Download invoice">
+		<StatefulTooltip content="Download invoice">
 			<Link tabIndex={0} href="#" target="_blank">
 				Open
 			</Link>
-		</Tooltip>
+		</StatefulTooltip>
 	);
 };
 
 export const TooltipWithAnchor = (args: TooltipProps) => {
 	return (
-		<Tooltip
+		<StatefulTooltip
 			content="Tooltip "
 			placement="right"
 			anchor={{ Anchor: 'span', anchorProps: { style: { display: 'inline-block' } } }}
 		>
 			<div style={{ display: 'inline-block' }}>Some text in DIV</div>
-		</Tooltip>
+		</StatefulTooltip>
 	);
 };
 

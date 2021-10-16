@@ -1,14 +1,13 @@
 import React from 'react';
-import { DocCard as _Card, IPropTypes } from './CardDoc';
+import { Card, IPropTypes } from './CardDoc';
 
-import '@epo/css-framework/lib/index.min.css';
 import { Button } from '../../Button';
 import { CardFooter } from '../view';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Information/Card',
-	component: _Card,
+	component: Card,
 	argTypes: {
 		icon: { table: { category: 'Theme and layout' }, defaultValue: 'home' },
 		header: { table: { category: 'Content' }, defaultValue: 'Card title' },
@@ -31,9 +30,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -58,7 +55,7 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 				width: '50rem',
 			}}
 		>
-			<_Card header={header} {...args} icon={icon}>
+			<Card header={header} {...args} icon={icon}>
 				<div className="d-flex justify-content-between">
 					<p>
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
@@ -69,7 +66,7 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 				<CardFooter>
 					<Button theme="tertiary">Button</Button>
 				</CardFooter>
-			</_Card>
+			</Card>
 		</div>
 	);
 };

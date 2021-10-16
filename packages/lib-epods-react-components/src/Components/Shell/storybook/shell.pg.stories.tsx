@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 
-import '@epo/css-framework/lib/index.min.css';
 import { FormControlFieldset } from '../../Form-control';
 import { Radio } from '../../Radio';
 import { useStyletron } from '../../../Themes';
@@ -71,8 +70,8 @@ export const PlaygroundLite = ({ ...args }: any) => {
 			<Header
 				logo={'./assets/logo.gif'}
 				appName={'APP name'}
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
+				globalMenu
+				onClickGlobalMenu={() => {
 					handleSidebar(!displaySidebar);
 				}}
 				leftSide={
@@ -116,6 +115,7 @@ export const PlaygroundLite = ({ ...args }: any) => {
 								onClick={() => setIsOpen(true)}
 								onEsc={() => setIsOpen(false)}
 								mountNode={myRef.current as any}
+								autoFocus
 								content={
 									<div className="m-s">
 										<p>

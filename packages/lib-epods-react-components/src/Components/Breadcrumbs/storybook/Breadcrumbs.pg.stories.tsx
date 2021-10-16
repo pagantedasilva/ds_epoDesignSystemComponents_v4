@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocBreadcrumbs as _Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
+import { Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
 import { Link } from '../../Link';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -8,7 +8,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Navigation/Breadcrumbs',
-	component: _Breadcrumbs,
+	component: Breadcrumbs,
 	argTypes: {
 		collapse: { table: { category: 'Options' }, defaultValue: true },
 		uncollapsedItems: { table: { category: 'Options' }, defaultValue: 2 },
@@ -34,9 +34,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -64,7 +62,7 @@ export const PlaygroundLite = ({
 
 	return (
 		<div className="p-m">
-			<_Breadcrumbs {...args} items={newItems}></_Breadcrumbs>
+			<Breadcrumbs {...args} items={newItems}></Breadcrumbs>
 		</div>
 	);
 };

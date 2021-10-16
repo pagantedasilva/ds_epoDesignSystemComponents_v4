@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocButtonGroup as ButtonGroup, IPropTypes } from './ButtonGroupDoc';
+import { ButtonGroup, IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
 import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';
@@ -234,7 +234,7 @@ export const Tooltips = (args: IPropTypes) => {
 		</ButtonGroup>
 	);
 };
-export const Size = (args: IPropTypes) => {
+const Size = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {

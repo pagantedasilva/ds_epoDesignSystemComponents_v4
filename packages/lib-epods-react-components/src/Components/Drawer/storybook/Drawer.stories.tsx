@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import MemoDrawer, { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
-import '@epo/css-framework/lib/index.min.css';
+import MemoDrawer, { Drawer, IPropTypes } from './DrawerDoc';
 import { DrawerSubtitle, DrawerTitle } from '..';
 import { Button } from '../../Button';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';

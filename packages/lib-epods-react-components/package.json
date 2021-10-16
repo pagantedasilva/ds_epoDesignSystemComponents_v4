@@ -44,6 +44,7 @@
 	"scripts": {
 		"build-prod": "rollup -c ",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
+		"test-u": "npm test -- -u",
 		"test:single": "jest --verbose --env=jsdom --passWithNoTests -i src/Components/Button-group/__test__/ButtonGroup.test.tsx",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",

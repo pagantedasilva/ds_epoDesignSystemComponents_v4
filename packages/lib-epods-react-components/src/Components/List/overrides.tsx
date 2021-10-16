@@ -1,7 +1,7 @@
 import React from 'react';
 import { ListItemStyle } from './styles';
 import { useStyletron } from '../../Themes';
-import { DocCheckbox as Checkbox } from '../Checkbox/storybook/CheckboxDoc';
+import { Checkbox } from '../Checkbox';
 import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';

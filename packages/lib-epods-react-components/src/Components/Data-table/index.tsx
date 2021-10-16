@@ -61,7 +61,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	return (
 		<View rootref={ref} {...newProps}>
 			{props.children}
-			{columnComponents && columnComponents}
+			{columnComponents}
 		</View>
 	);
 });

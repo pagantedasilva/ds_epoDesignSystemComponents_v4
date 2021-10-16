@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { Toggle } from '../index';
+import { Toggle as BaseToggle } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -65,8 +65,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	required?: boolean;
 }
 
-export const ToggleDoc: FC<IPropTypes> = props => {
-	return <Toggle {...props} />;
+export const Toggle: FC<IPropTypes> = props => {
+	return <BaseToggle {...props} />;
 };
 
 export default React.memo(Toggle);

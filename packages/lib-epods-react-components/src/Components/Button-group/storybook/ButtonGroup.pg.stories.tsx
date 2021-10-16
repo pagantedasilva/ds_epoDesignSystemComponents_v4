@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocButtonGroup as _ButtonGroup, IPropTypes } from './ButtonGroupDoc';
+import { IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
 
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

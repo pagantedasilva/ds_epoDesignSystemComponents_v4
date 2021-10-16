@@ -1,7 +1,4 @@
 import React from 'react';
-
-import { DocTag as _Tag, IPropTypes } from './TagDoc';
-import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -14,7 +11,7 @@ export default {
 		disabled: { table: { category: 'Theme and layout' }, type: 'boolean' },
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
-		variant: { table: { category: 'Theme and layout' } },
+		variant: { table: { category: 'Theme and layout' }, options: ['solid', 'outlined'] },
 		/*kind: {
 			table: { category: 'Theme and layout' },
 			options: ['neutral', 'positive', 'warning', 'negative'],
@@ -50,9 +47,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}

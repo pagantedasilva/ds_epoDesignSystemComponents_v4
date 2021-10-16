@@ -1,8 +1,6 @@
 import React from 'react';
 
-import { DocLink as Link, IPropTypes } from './LinkDoc';
-import { Link as SLink } from '../';
-import '@epo/css-framework/lib/index.min.css';
+import { Link, LinkProps } from '../';
 import { ISmartProps } from '../types';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -48,14 +46,14 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ ...args }: LinkProps) => {
 	const myRef = React.createRef();
 	return (
 		<p className="p-m my-0 ">
 			Go to{' '}
 			<Link href={'javascript:void(0)'} {...args}>
 				Patent Workbench (PWB)
-				</Link>
+			</Link>
 		</p>
 	);
 };

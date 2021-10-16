@@ -207,6 +207,7 @@ Array [
         >
           <i
             class="material-icons"
+            style="box-sizing: content-box;"
           >
             attachment
           </i>
@@ -232,6 +233,7 @@ Array [
         >
           <i
             class="material-icons"
+            style="box-sizing: content-box;"
           >
             delete
           </i>
@@ -268,6 +270,7 @@ Array [
           >
             <i
               class="material-icons"
+              style="box-sizing: content-box;"
             >
               cloud_queue
             </i>
@@ -299,6 +302,7 @@ Array [
             >
               <i
                 class="material-icons"
+                style="box-sizing: content-box;"
               >
                 room
               </i>
@@ -342,6 +346,7 @@ Array [
                 >
                   <i
                     class="material-icons"
+                    style="box-sizing: content-box;"
                   >
                     label
                   </i>
@@ -367,6 +372,7 @@ Array [
                 >
                   <i
                     class="material-icons"
+                    style="box-sizing: content-box;"
                   >
                     label
                   </i>
@@ -437,6 +443,7 @@ Array [
             >
               <i
                 class="material-icons"
+                style="box-sizing: content-box;"
               >
                 filter_3
               </i>
@@ -471,6 +478,7 @@ Array [
         >
           <i
             class="material-icons"
+            style="box-sizing: content-box;"
           >
             room
           </i>
@@ -514,6 +522,7 @@ Array [
             >
               <i
                 class="material-icons"
+                style="box-sizing: content-box;"
               >
                 label
               </i>
@@ -539,6 +548,7 @@ Array [
             >
               <i
                 class="material-icons"
+                style="box-sizing: content-box;"
               >
                 label
               </i>
@@ -609,6 +619,7 @@ Array [
         >
           <i
             class="material-icons"
+            style="box-sizing: content-box;"
           >
             filter_3
           </i>
@@ -641,6 +652,7 @@ Array [
         >
           <i
             class="material-icons"
+            style="box-sizing: content-box;"
           >
             label
           </i>
@@ -666,6 +678,7 @@ Array [
         >
           <i
             class="material-icons"
+            style="box-sizing: content-box;"
           >
             label
           </i>

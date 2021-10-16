@@ -1,4 +1,4 @@
-import { Tag } from '../index';
+import { Tag as BaseTag } from '../index';
 import React, { FC, ReactNode } from 'react';
 import { VARIANT } from 'baseui/tag';
 import { ISmartCustomProps } from '../types';
@@ -83,8 +83,8 @@ export interface IPropTypes extends Omit<ISmartCustomProps, 'kind'> {
 	kind?: 'neutral' | 'positive' | 'warning' | 'negative';
 }
 
-export const DocTag: FC<IPropTypes> = props => {
-	return <Tag {...props} />;
-};
+export const Tag: FC<IPropTypes> = props => {
+			return <BaseTag {...props} />;
+		};
 
 export default React.memo(Tag);

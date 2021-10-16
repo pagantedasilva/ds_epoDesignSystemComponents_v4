@@ -7,8 +7,16 @@ export type TItem = {
 	disabled?: boolean;
 	icon?: string | boolean;
 	checked?: boolean;
-	custom?: any; //forced to custom
+	custom?: any; // forced to any
 };
+
+export type ItemT = TItem;
+export type ArrayItemsT = ItemT[];
+export type GroupedItemsT = {
+	__ungrouped: ArrayItemsT;
+	[key: string]: ArrayItemsT;
+};
+export type ItemsT = ArrayItemsT | GroupedItemsT;
 
 /**
  *
@@ -21,11 +29,11 @@ export interface ISharedOwnProps {
 	 * Defines the variant of the component
 	 */
 	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle';
-	items?: TItem[];
-	onItemSelect?: (item: any) => void,
-	styleListContainer?: object,
-	multiselect?: boolean,
-	disabled?: boolean,
+	items?: ItemsT;
+	onItemSelect?: (item: any) => void;
+	styleListContainer?: object;
+	multiselect?: boolean;
+	disabled?: boolean;
 }
 
 // External libraries props shared between smart and dummy

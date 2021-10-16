@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { RadioGroup } from '../index';
+import { RadioGroup as BaseRadioGroup } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -53,8 +53,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	value?: string;
 }
 
-export const DocRadioGroup: FC<IPropTypes> = props => {
-	return <RadioGroup {...props} />;
+export const RadioGroup: FC<IPropTypes> = props => {
+	return <BaseRadioGroup {...props} />;
 };
 
 export default React.memo(RadioGroup);

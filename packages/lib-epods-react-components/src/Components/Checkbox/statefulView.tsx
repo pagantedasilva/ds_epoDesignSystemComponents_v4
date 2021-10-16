@@ -21,13 +21,13 @@ export const SfView = (props: EpoType) => {
 	const dataAria: any = { ...props };
 	const [css, theme]: any = useStyletron();
 
-	Object.keys(dataProps).map(function(key, _index) {
+	Object.keys(dataProps).forEach((key, _index) => {
 		if (!key.startsWith('data-')) {
 			delete dataProps[key];
 		}
 	});
 
-	Object.keys(dataAria).map(function(key, _index) {
+	Object.keys(dataAria).forEach((key, _index) => {
 		if (!key.startsWith('aria-')) {
 			delete dataAria[key];
 		}

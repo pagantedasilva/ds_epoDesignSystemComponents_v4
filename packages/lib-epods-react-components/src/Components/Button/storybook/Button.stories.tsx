@@ -1,9 +1,8 @@
 import React from 'react';
 
-import { DocButton as Button, IPropTypes } from './ButtonDoc';
+import { Button, IPropTypes } from './ButtonDoc';
 import { Textarea } from '../../Textarea';
 import { Button as _Button } from '../';
-import '@epo/css-framework/lib/index.min.css';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
 import { Link } from '../../Link';
@@ -108,7 +107,7 @@ export const Toggle = ({ children = 'Button', ...args }: IPropTypes) => {
 	);
 };
 
-export const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
+const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button {...args} className="mr-s">
@@ -124,7 +123,7 @@ export const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
 	);
 };
 
-export const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
+const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button {...args}>default</Button>

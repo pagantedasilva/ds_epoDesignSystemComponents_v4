@@ -1,5 +1,5 @@
 import React from 'react';
-import { TooltipDoc as Tooltip } from './TooltipDoc';
+import { StatefulTooltip } from './TooltipDoc';
 import { Button } from '../../Button';
 import { TooltipProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -7,13 +7,22 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { Link } from '../../Link';
 export default {
 	title: 'Drupal/Overlays/Tooltip',
-	component: Tooltip,
+	component: StatefulTooltip,
 	argTypes: {
 		placement: {
 			table: { category: 'Theming and layout' },
 			defaultValue: 'bottom',
-			options: ["top", "bottom", "left", "right", "auto"]
+			options: ['top', 'bottom', 'left', 'right', 'auto'],
 		},
+
+		iconBefore: { table: { disable: true } },
+		apps: { table: { disable: true } },
+		iconAfter: { table: { disable: true } },
+		link: { table: { disable: true } },
+		position: { table: { disable: true } },
+		anchor: { table: { disable: true } },
+		BodyStyle: { table: { disable: true } },
+
 		children: { table: { disable: true } },
 		initialState: { table: { disable: true } },
 		content: { table: { disable: true } },
@@ -53,9 +62,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -71,9 +78,9 @@ export default {
 export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
 	return (
 		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '13rem', alignItems: 'center', marginLeft: '20rem' }}>
-			<Tooltip {...args} content="Download invoice" placement={placement}>
+			<StatefulTooltip {...args} content="Download invoice" placement={placement}>
 				<Link href={'javascript:void(0)'}>Open</Link>
-			</Tooltip>
+			</StatefulTooltip>
 		</div>
 	);
 };
