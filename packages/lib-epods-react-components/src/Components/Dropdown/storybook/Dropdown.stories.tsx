@@ -532,7 +532,7 @@ export const Variants = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const Sizes = (args: IPropTypes) => {
+const Sizes = (args: IPropTypes) => {
 	return (
 		<div style={{ width: '40rem' }}>
 			<Dropdown

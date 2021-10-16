@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DocBadge as Badge, IPropTypes } from './BadgeDoc';
+import { Badge, IPropTypes } from './BadgeDoc';
 import { Badge as _Badge } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
