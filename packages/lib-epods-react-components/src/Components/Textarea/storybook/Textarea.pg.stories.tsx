@@ -1,6 +1,5 @@
 import React, { useEffect } from 'react';
 
-//import { DocTextarea as Textarea, IPropTypes } from './TextareaDoc';
 import { FormControl } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea, TextareaProps } from '..';
