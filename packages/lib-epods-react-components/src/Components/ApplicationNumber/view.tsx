@@ -11,7 +11,15 @@ import {
 import { IDummyProps } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
 
-const validPhases = ['search', 'examination', 'opposition', 'appeal', 'post grand'];
+const validPhases = [
+	'search',
+	'examination',
+	'opposition',
+	'appeal',
+	'post grand',
+	'intake',
+	'receiving section office',
+];
 
 function ViewLocal(props: IDummyProps) {
 	const { phase = '', language = 'EN', contextMenu, number, dossierNumber } = props;
