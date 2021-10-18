@@ -14,8 +14,8 @@ export const ApplicationNumber = {
 	phasePostGrandBackgroundColor: 'var(--epods--color-brown-600)',
 	phaseIntakeColor: 'var(--epods--color-grey-950)',
 	phaseIntakeBackgroundColor: 'var(--epods--color-yellow-800)',
-	phaseReceivingSectionOfficeColor: 'var(--epods--color-grey-0)',
-	phaseReceivingSectionOfficeBackgroundColor: 'var(--epods--color-amber-900)',
+	phaseReceivingSectionOfficeColor: 'var(--epods--color-grey-950)',
+	phaseReceivingSectionOfficeBackgroundColor: 'var(--epods--color-yellow-800)',
 
 	phaseBorderTopLeftRadius: 'var(--epods--border-radius)',
 	phaseBorderBottomLeftRadius: 'var(--epods--border-radius)',
