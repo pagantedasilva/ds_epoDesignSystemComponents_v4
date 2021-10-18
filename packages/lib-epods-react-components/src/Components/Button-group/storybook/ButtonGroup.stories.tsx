@@ -11,7 +11,7 @@ import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { IDummyProps } from '../../Button/types';
-import { DropdownButton } from '../../DropdownButton';
+import { DropdownButton } from '../../Dropdown-button';
 
 export default {
 	title: 'Basics/ButtonGroup',

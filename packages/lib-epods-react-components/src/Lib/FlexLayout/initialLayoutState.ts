@@ -1,4 +1,4 @@
-import { IJsonModel } from 'flexlayout-react';
+//import { IJsonModel } from 'flexlayout-react';
 import FlexLayout from 'flexlayout-react';
 import { State } from './types';
 import './styles.scss';
@@ -19,7 +19,8 @@ const initialLayoutState: State = {
 			id: 'rowMaster',
 			children: [],
 		},
-	} as IJsonModel),
+				//	} as IJsonModel), TODO: CHECK
+	} as any),
 	componentMap: {},
 	instanceProps: {},
 };

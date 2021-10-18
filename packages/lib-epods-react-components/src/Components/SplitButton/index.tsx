@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { ButtonGroup } from '../Button-group';
-import { DropdownButton } from '../DropdownButton';
+import { DropdownButton } from '../Dropdown-button';
 import { useFocusManager } from '../../Lib/FocusManager';
 import { FocusScope } from '@react-aria/focus';
 import { Button } from '../Button';
