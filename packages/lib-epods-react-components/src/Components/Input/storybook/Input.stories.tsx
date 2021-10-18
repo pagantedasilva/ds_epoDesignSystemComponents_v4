@@ -5,9 +5,11 @@ import { DocInput as Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { Input as _Input } from '../';
+import { Input as BaseInput } from '../base';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
+import { InputProps } from 'baseui/input';
 
 export default {
 	title: 'Form/Input',
@@ -428,5 +430,20 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: InputProps) => {
+	const [value, setValue] = React.useState('Default text');
+
+	return (
+		<FormControl label={'Baseweb input with DS styling on it'} caption="Optional help text" className="w-16-24">
+			<BaseInput
+				value={value}
+				onChange={event => setValue(event.currentTarget.value)}
+				aria-label="Base input"
+				{...args}
+			/>
+		</FormControl>
 	);
 };
