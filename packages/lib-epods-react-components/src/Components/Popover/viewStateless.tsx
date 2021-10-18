@@ -17,16 +17,16 @@ function useCombinedRefs(...refs: any) {
 	const targetRef = React.useRef(null);
 
 	React.useEffect(() => {
-		refs.forEach((ref:any) => {
-			if (!ref) return
+		refs.forEach((ref: any) => {
+			if (!ref) return;
 
 			if (typeof ref === 'function') {
-				ref(targetRef.current)
+				ref(targetRef.current);
 			} else {
-				ref.current = targetRef.current
+				ref.current = targetRef.current;
 			}
-		})
-	}, [refs])
+		});
+	}, [refs]);
 
 	return targetRef;
 }
@@ -38,7 +38,7 @@ export const StatelessPopover = (props: IDummyProps, ref: any) => {
 
 	const onClickOutsideHandler = (event: MouseEvent) => {
 		// Dirty fix - to be removed when we update baseui library
-		const popoverInstance: TPopoverInstance = combinedRef.current || {popperRef: null, anchorRef: null};
+		const popoverInstance: TPopoverInstance = combinedRef.current || { popperRef: null, anchorRef: null };
 
 		if (!props.isOpen) return;
 
