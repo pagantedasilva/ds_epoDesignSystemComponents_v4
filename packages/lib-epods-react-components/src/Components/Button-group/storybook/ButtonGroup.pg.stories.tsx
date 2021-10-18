@@ -118,7 +118,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 
 	return (
 		<div className="p-m">
-			<ButtonGroup id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected} {...args}>
+			<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
 				<WithTooltip iconBefore="apps" aria-label="Apps"></WithTooltip>
 				<Button>Option 01</Button>
 				<Button iconBefore="edit">Option 02</Button>
