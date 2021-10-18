@@ -3,7 +3,7 @@
  */
 export { Button } from './Button';
 export { ButtonGroup } from './Button-group';
-export { DropdownButton } from './DropdownButton';
+export { DropdownButton } from './Dropdown-button';
 export { MIcon as Icon } from './Icon';
 export { Icon as IconLegacy } from './Icon';
 
@@ -30,6 +30,8 @@ export { FileUpload } from './Upload';
  * INFORMATION
  */
 export { Accordion } from './Accordion';
+export { ApplicationNumber } from './Application-number';
+export { DossierInput } from './Dossier-input';
 export { Avatar } from './Avatar';
 export { Badge } from './Badge';
 export { Card } from './Card';

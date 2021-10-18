@@ -5,7 +5,7 @@ import { Button } from '../../Button';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { FocusScope, useFocusManager } from '@react-aria/focus';
 import { ButtonGroup } from '../../Button-group';
-import { DropdownButton } from '../../DropdownButton';
+import { DropdownButton } from '../../Dropdown-button';
 import { PLACEMENT } from 'baseui/popover';
 
 export default {
