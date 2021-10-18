@@ -77,7 +77,7 @@ export const iconStyles = ({ iconBefore, iconAfter }: IDummyProps, theme: typeof
 	return {
 		fontSize: theme.link.iconSize,
 		lineHeight: theme.link.linkTextHeight,
-		verticalAlign: 'top',
+		verticalAlign: 'sub',
 	};
 };
 
