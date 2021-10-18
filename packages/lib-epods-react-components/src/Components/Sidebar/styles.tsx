@@ -34,6 +34,8 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontWeight: 'normal',
 		lineHeight: 24 / 18,
+		textDecoration: 'none',
+		color: 'var(--epods--color-grey-950)',
 
 		':hover': {
 			textDecoration: 'none',
