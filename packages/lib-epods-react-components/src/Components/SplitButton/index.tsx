@@ -1,8 +1,8 @@
 import React, { useEffect } from 'react';
 import { ButtonGroup } from '../Button-group';
 import { DropdownButton } from '../Dropdown-button';
-import { useFocusManager } from '../../Lib/FocusManager';
-import { FocusScope } from '@react-aria/focus';
+//import { useFocusManager } from '../../Lib/FocusManager'; TODO: NOT WORKING
+import { FocusScope, useFocusManager } from '@react-aria/focus';  // TODO: MAKE INTERNAL
 import { Button } from '../Button';
 import { useStyletron } from '../../Themes';
 
@@ -85,7 +85,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 	}, []);
 
 	return (
-		<ButtonGroup id="id-group" aria-label="button-group" ref={ref} className="mr-xs" {...rest}>
+		<ButtonGroup {...rest} aria-label="button-group" ref={ref} className="mr-xs">
 			<FocusScope>
 				<ToolbarButton
 					onClick={() => {
