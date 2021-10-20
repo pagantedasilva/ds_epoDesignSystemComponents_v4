@@ -10,3 +10,5 @@ const BaseComponentDialog = React.forwardRef((props: BaseUIDialogProps, ref: any
 export const Dialog = withOverrides(BaseComponentDialog, BaseComponentStyling as any);
 
 export type DialogProps = BaseUIDialogProps;
+
+export { ModalHeader, ModalBody, ModalFooter, ModalButton } from 'baseui/modal';

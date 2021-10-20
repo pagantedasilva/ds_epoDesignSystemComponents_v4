@@ -7,7 +7,7 @@ import React from 'react';
 import { CloseIcon } from '../../../Utilities/utils/Theming';
 import * as meta from '../../../meta-data.json';
 
-export const BaseComponentStyling = (props: ISmartProps, theme: any) => {
+export const BaseComponentStyling = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
@@ -51,12 +51,7 @@ export const BaseComponentStyling = (props: ISmartProps, theme: any) => {
 
 				return (
 					<CloseIcon
-						style={{
-							cursor: 'pointer',
-							position: 'absolute',
-							top: 'var(--epods--dialog-header-closeicon-top)',
-							right: 'var(--epods--dialog-header-closeicon-right)',
-						}}
+						style={dialogCloseIconStyle()}
 						onClick={onClick}
 						onKeyPress={onKeyPress}
 						aria-label="Close icon"
