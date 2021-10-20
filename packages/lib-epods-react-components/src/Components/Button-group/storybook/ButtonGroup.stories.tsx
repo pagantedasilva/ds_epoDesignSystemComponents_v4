@@ -90,15 +90,18 @@ export const Base = (args: IPropTypes) => {
 			className="mr-xs"
 			onClick={onClickHandle}
 			selected={_selected}
+			// shape="pill"
 		>
-			<ToolbarButton shape="first">Primary</ToolbarButton>
-			<ToolbarButton iconBefore="edit">Primary</ToolbarButton>
-			<ToolbarButton iconAfter="edit">Primary</ToolbarButton>
-			<ToolbarButton iconBefore="edit"></ToolbarButton>
-			<ToolbarButton>Primary</ToolbarButton>
-			<ToolbarButton>Primary</ToolbarButton>
-			<ToolbarButton disabled>Primary</ToolbarButton>
-			<ToolbarButton shape="last">Primary</ToolbarButton>
+			<Button tooltip={{ content: '1st' }}>Primary</Button>
+			<Button iconBefore="edit" tooltip={{ content: '2nd' }}>
+				Primary
+			</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button iconBefore="edit"></Button>
+			<Button shape="pill">Primary</Button>
+			<Button>Primary</Button>
+			<Button disabled>Primary</Button>
+			<Button>Primary</Button>
 		</ButtonGroup>
 	);
 };
