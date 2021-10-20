@@ -7,7 +7,9 @@ html {
 	body {
 		margin: 0 auto;
 		font-size: var(--epods--font-size-p);
-		font-family: 'opensans-regular', Arial, Helvetica, sans-serif;
+		font-family: var(--epods--font-secondary);
+		color: var(--epods--color-text-primary);
+		font-weight: 100;
 	}
 }
 

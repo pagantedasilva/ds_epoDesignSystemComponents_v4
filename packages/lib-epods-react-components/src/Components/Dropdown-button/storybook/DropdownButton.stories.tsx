@@ -3,7 +3,6 @@ import * as React from 'react';
 import { DropdownButton } from './DropdownButtonDoc';
 import { TItem } from '../../Dropdown-button/types';
 import { List as StatefulMenu } from '../../List';
-s;
 import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 
@@ -100,9 +99,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 			}}
 			items={items}
 		>
-			<Badge theme="green" className="ml-xs">
-				{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
-			</Badge>
+			<Badge theme="green" className="ml-xs">{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}</Badge>
 		</DropdownButton>
 	);
 };
@@ -187,7 +184,10 @@ export const NestedLists = () => {
 			{ label: 'Nested item one', subList: FIRST_CHILD },
 			{ label: 'Nested item two', subList: SECOND_CHILD },
 		],
-		'   ': [{ label: 'Nested item three', subList: THIRD_CHILD }, { label: 'Nested item four' }],
+		'   ': [
+			{ label: 'Nested item three', subList: THIRD_CHILD },
+			{ label: 'Nested item four' },
+		],
 	};
 
 	return (
@@ -205,6 +205,7 @@ export const NestedLists = () => {
 		</>
 	);
 };
+
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 	const listItemColor = 'var(--epods--color-grey-950)';
@@ -238,10 +239,10 @@ const getItemLabel = (item: TItem) => {
 			<div style={{ display: 'flex', alignItems: 'center' }}>
 				<MIcon icon={item.icon} size="32px" className="mr-s" color="var(--epods--color-brand-blue)" />
 				<div>
-					<b>{item.label}</b>
-					<br />
+					<b>{item.label}</b><br />
 					<small>{item.custom.subLabel}</small>
 				</div>
+
 			</div>
 			{hasSubItems(item) && (
 				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
@@ -300,46 +301,20 @@ const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
 
 export const CustomLists = () => {
 	const THIRD_CHILD = [
-		{
-			icon: 'description',
-			label: 'You have to update the style',
-			custom: { subLabel: 'You have to update the style' },
-		},
-		{
-			icon: 'description',
-			label: '..and then the overrides props',
-			custom: { subLabel: '..and then the overrides props' },
-		},
+		{ icon: 'description', label: 'You have to update the style', custom: { subLabel: 'You have to update the style' } },
+		{ icon: 'description', label: '..and then the overrides props', custom: { subLabel: '..and then the overrides props' } },
 		{ icon: 'description', label: 'with a custom component', custom: { subLabel: 'with a custom component' } },
 	];
 
 	const SECOND_CHILD = [
-		{
-			icon: 'description',
-			label: 'You have to update the style',
-			custom: { subLabel: 'You have to update the style' },
-		},
-		{
-			icon: 'folder',
-			label: '..and then the overrides props',
-			subList: THIRD_CHILD,
-			custom: { subLabel: '..and then the overrides props' },
-		},
+		{ icon: 'description', label: 'You have to update the style', custom: { subLabel: 'You have to update the style' } },
+		{ icon: 'folder', label: '..and then the overrides props', subList: THIRD_CHILD, custom: { subLabel: '..and then the overrides props' } },
 		{ icon: 'description', label: 'with a custom component', custom: { subLabel: 'with a custom component' } },
 	];
 
 	const FIRST_CHILD = [
-		{
-			icon: 'folder',
-			label: 'You have to update the style',
-			subList: SECOND_CHILD,
-			custom: { subLabel: 'You have to update the style' },
-		},
-		{
-			icon: 'description',
-			label: '..and then the overrides props',
-			custom: { subLabel: '..and then the overrides props' },
-		},
+		{ icon: 'folder', label: 'You have to update the style', subList: SECOND_CHILD, custom: { subLabel: 'You have to update the style' } },
+		{ icon: 'description', label: '..and then the overrides props', custom: { subLabel: '..and then the overrides props' } },
 		{ icon: 'description', label: 'with a custom component', custom: { subLabel: 'with a custom component' } },
 	];
 
