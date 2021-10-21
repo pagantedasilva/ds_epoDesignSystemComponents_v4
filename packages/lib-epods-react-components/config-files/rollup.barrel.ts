@@ -7,6 +7,7 @@ export const barrel = {
 		'src/Base/form-control/index.tsx',
 		'src/Base/popover/index.tsx',
 		'src/Base/tooltip/index.tsx',
+		'src/Base/input/index.tsx',
 		'src/index.tsx',
 		'src/Themes/index.tsx',
 		'src/Components/Accordion/index.tsx',

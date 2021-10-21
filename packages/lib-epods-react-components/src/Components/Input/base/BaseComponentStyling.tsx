@@ -1,5 +1,4 @@
 import React from 'react';
-import { IDummyProps } from '../types';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../../Utilities/types/SharedProps';
 import {
@@ -15,25 +14,22 @@ import {
 } from '../styles';
 import { CloseIcon } from '../../../Utilities/utils/Theming';
 import * as meta from '../../../meta-data.json';
+import { InputProps as BaseUIInputProps } from 'baseui/input';
 
-export const BaseComponentStyling = (props: IDummyProps = {}) => {
+export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 	const {
 		clearOnEscape,
 		autoComplete,
 		autoFocus,
 		onFocus,
 		inputRef,
-		className,
 		error,
 		positive,
-		iconBefore,
 		type,
 		clearable,
-		warning = false,
 		...rest
 	} = props;
-	delete rest['root-props'];
-	delete rest['input-props'];
+	const warning = false;
 
 	return {
 		Root: {
@@ -46,10 +42,8 @@ export const BaseComponentStyling = (props: IDummyProps = {}) => {
 			},
 			props: {
 				...getBaseCustomProps(props),
-				className: props.className,
 				'data-epo': `epo-input-${meta.version}`,
 				part: `epo-input-${meta.version}`,
-				key: props.key,
 			},
 		},
 		InputContainer: {
@@ -75,9 +69,8 @@ export const BaseComponentStyling = (props: IDummyProps = {}) => {
 				...getFormCustomProps(props),
 				...rest,
 				autoComplete: 'off',
-				tabIndex: props.tabIndex || 0,
+				tabIndex: 0,
 				name: props.name,
-				readOnly: props.readOnly ? 'readonly' : false,
 			},
 		},
 		ClearIcon: {
@@ -103,7 +96,7 @@ export const BaseComponentStyling = (props: IDummyProps = {}) => {
 		ClearIconContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
+					paddingRight: '1.2rem',
 				};
 			},
 		},
