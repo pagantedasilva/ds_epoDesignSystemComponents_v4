@@ -18,7 +18,11 @@ export default {
 		},
 		disabled: { table: { category: 'Theming and layout' }, control: { type: 'boolean' } },
 		shape: { table: { disable: true } },
-		size: { table: { disable: true } },
+		size: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		children: { table: { disable: true } },
 		mode: { table: { category: 'Managed properties' }, control: { type: 'radio' }, options: ['radio', 'checkbox'] },
 		selected: { table: { disable: true } },
