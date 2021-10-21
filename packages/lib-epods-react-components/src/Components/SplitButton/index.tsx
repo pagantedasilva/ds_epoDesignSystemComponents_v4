@@ -9,6 +9,7 @@ import { useStyletron } from '../../Themes';
 export interface IPropTypes {
 	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle' | 'tertiary-phantom' | 'toggle-phantom';
 	labeledBy?: 'icon' | 'label' | 'icon-label';
+	size?: 'default' | 'large' | 'compact' | 'mini';
 	labelFromOptions?: boolean;
 	toogleActionButton?: boolean;
 	label?: string;
@@ -63,6 +64,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		labeledBy = 'label',
 		label,
 		icon,
+		size,
 		theme = 'primary',
 		labelFromOptions = false,
 		toogleActionButton = false,
@@ -84,6 +86,12 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		}
 	}, []);
 
+	const _iconB =
+		labeledBy === 'icon' || labeledBy === 'icon-label' ? { iconBefore: (!icon && buttonLabel.icon) || icon } : {};
+
+	const _label =
+		labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel.label) || label : undefined;
+
 	return (
 		<ButtonGroup {...rest} aria-label="button-group" ref={ref} className="mr-xs">
 			<FocusScope>
@@ -95,17 +103,15 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 					isSelected={selected}
 					shape="first"
 					theme={theme}
-					iconBefore={
-						((labeledBy === 'icon' || labeledBy === 'icon-label') && !icon && buttonLabel.icon) || icon
-					}
-				>
-					{(labeledBy === 'label' || labeledBy === 'icon-label') && !label && buttonLabel.label}
-					{label && label}
-				</ToolbarButton>
+					size={size}
+					{..._iconB}
+					text={_label}
+				/>
 				<ToolbarDropdownButton
 					style={{ ...buttonsGap }}
 					shape="last"
 					theme={theme}
+					size={size}
 					styleListContainer={{
 						width: '110px',
 					}}

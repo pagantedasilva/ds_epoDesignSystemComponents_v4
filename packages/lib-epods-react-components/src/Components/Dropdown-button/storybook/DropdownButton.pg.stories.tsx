@@ -24,6 +24,11 @@ export default {
 				'nestedItems',
 			],
 		},
+		size: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		theme: { table: { category: 'Layout and content' }, options: ['primary', 'secondary', 'tertiary', 'toggle'] },
 		icon: { table: { category: 'Layout and content' }, defaultValue: 'create' },
 		disabled: { table: { category: 'Control' }, defaultValue: false },

@@ -28,6 +28,7 @@ export const View = (props: IDummyProps) => {
 	} = props;
 
 	const _forceShape = forceShape ? { shape: forceShape } : {};
+	const _icon = icon ? { iconBefore: icon } : {};
 
 	return (
 		<>
@@ -55,8 +56,8 @@ export const View = (props: IDummyProps) => {
 				<Button
 					disabled={disabled}
 					className={'mb-s ' + className}
-					iconBefore={icon}
 					iconAfter="keyboard_arrow_down"
+					{..._icon}
 					{...rest}
 					{..._forceShape}
 				>
