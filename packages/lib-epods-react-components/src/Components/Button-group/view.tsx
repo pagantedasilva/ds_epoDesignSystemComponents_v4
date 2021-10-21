@@ -77,63 +77,9 @@ export const View = (props: IDummyProps) => {
 						if (index === 0) {
 							shape = item.props.shape || props.shape || 'first';
 							buttonClassName = firstButtonStyles;
-
-							// return React.cloneElement(item as any, {
-							// 	...children?.props,
-							// 	...item?.props,
-							// 	theme: props.theme,
-							// 	tabIndex: 0,
-							// 	shape: 'first',
-							// 	onKeyDown,
-							// 	className:
-							// 		props.theme === 'tertiary' || props.theme === 'toggle'
-							// 			? `${item?.props?.className} ${css(firstButtonStyles)}`
-							// 			: item?.props?.className,
-							// });
-
-							// return (
-							// 	<ToolbarButton
-							// 		item={item}
-							// 		childrenProps={children.props}
-							// 		shape={item.props.shape || props.shape || 'first'}
-							// 		theme={props.theme}
-							// 		tabIndex="0"
-							// 		className={
-							// 			props.theme === 'tertiary' || props.theme === 'toggle'
-							// 				? `${item?.props?.className} ${css(firstButtonStyles)}`
-							// 				: item?.props?.className
-							// 		}
-							// 	/>
-							// );
 						}
 						if (index === React.Children.toArray(props.children).length - 1) {
 							shape = item.props.shape || props.shape || 'last';
-							// return (
-							// 	<ToolbarButton
-							// 		item={item}
-							// 		childrenProps={children.props}
-							// 		shape={item.props.shape || props.shape || 'first'}
-							// 		theme={props.theme}
-							// 		tabIndex="0"
-							// 		className={
-							// 			props.theme === 'tertiary' || props.theme === 'toggle'
-							// 				? `${item?.props?.className} ${css(lastButtonStyles)}`
-							// 				: item?.props?.className
-							// 		}
-							// 	/>
-							// );
-							// return React.cloneElement(item, {
-							// 	...children.props,
-							// 	...item?.props,
-							// 	shape={item.props.shape || props.shape || 'last'},
-							// 	theme: props.theme,
-							// 	tabIndex: 0,
-							// 	onKeyDown,
-							// 	className:
-							// 		props.theme === 'tertiary' || props.theme === 'toggle'
-							// 			? `${item?.props?.className} ${css(lastButtonStyles)}`
-							// 			: item?.props?.className,
-							// });
 						}
 					}
 					return (
@@ -142,7 +88,7 @@ export const View = (props: IDummyProps) => {
 							childrenProps={children.props}
 							shape={shape}
 							theme={props.theme}
-							tabIndex="0"
+							// tabIndex="0" // TODO - ask Joao
 							className={
 								props.theme === 'tertiary' || props.theme === 'toggle'
 									? `${item?.props?.className} ${css(buttonClassName)}`
@@ -150,18 +96,6 @@ export const View = (props: IDummyProps) => {
 							}
 						/>
 					);
-					// return React.cloneElement(item, {
-					// 	...children.props,
-					// 	...item?.props,
-					// 	shape: props.shape,
-					// 	theme: props.theme,
-					// 	tabIndex: 0,
-					// 	onKeyDown,
-					// 	className:
-					// 		props.theme === 'tertiary' || props.theme === 'toggle'
-					// 			? `${item?.props?.className} ${css(buttonBaseStyles)}`
-					// 			: item?.props?.className,
-					// });
 				})}
 			</FocusScope>
 		</ButtonGroup>
