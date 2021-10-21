@@ -3,7 +3,7 @@ import { ButtonGroup as BaseUiButtonGroup, ButtonGroupProps as BaseUIButtonGroup
 import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
-const BaseComponentButtonGroup = React.forwardRef((props: BaseUIButtonGroupProps, ref: any) => {
+const BaseComponentButtonGroup = (props: BaseUIButtonGroupProps) => {
 	const { children, ...rest } = props;
 
 	return <BaseUiButtonGroup {...rest}>{children}</BaseUiButtonGroup>;

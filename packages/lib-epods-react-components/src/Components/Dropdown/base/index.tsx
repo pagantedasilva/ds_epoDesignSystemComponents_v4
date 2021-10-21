@@ -5,9 +5,7 @@ import { BaseComponentStyling } from './BaseComponentStyling';
 
 import { SelectProps as BaseUIDropdownProps } from 'baseui/select';
 
-const LocaleDropdown = React.forwardRef((props: BaseUIDropdownProps, ref: any) => {
-	return <BaseUISelect {...props} ref={ref} />;
-});
+const LocaleDropdown = (props: BaseUIDropdownProps) => <BaseUISelect {...props} />;
 
 export const Dropdown = withOverrides<BaseUIDropdownProps>(LocaleDropdown, BaseComponentStyling as any);
 

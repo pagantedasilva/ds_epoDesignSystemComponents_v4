@@ -9,13 +9,9 @@ import {
 	PopoverProps as BaseUIPopoverProps,
 } from 'baseui/popover';
 
-const BaseComponentStatelessPopover = React.forwardRef((props: BaseUIPopoverProps, ref: any) => {
-	return (
-		<BWPopover ref={ref} {...props}>
-			{props.children}
-		</BWPopover>
-	);
-});
+const BaseComponentStatelessPopover = (props: BaseUIPopoverProps) => {
+	return <BWPopover {...props}>{props.children}</BWPopover>;
+};
 
 export const Popover = withOverrides<BaseUIPopoverProps>(BaseComponentStatelessPopover, BaseComponentStyling as any);
 

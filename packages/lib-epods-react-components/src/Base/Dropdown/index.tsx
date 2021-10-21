@@ -1,5 +1,5 @@
-import { Dropdown, DropdownProps as BaseUIDropdownProps } from '../../Components/Dropdown/base';
+import { Dropdown as Select, DropdownProps as BaseUISelectProps } from '../../Components/Dropdown/base';
 
-export type DropdownProps = BaseUIDropdownProps;
+export type SelectProps = BaseUISelectProps;
 
-export { Dropdown };
+export { Select };
