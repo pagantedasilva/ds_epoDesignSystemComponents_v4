@@ -3,10 +3,14 @@ import React from 'react';
 import { IPropTypes } from './ButtonGroupDoc';
 import { Button } from '../../Button';
 
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { ButtonGroup } from '..';
 import { Tooltip } from '../../Tooltip';
+import { DropdownButton } from '../../Dropdown-button';
+import { Badge } from '../../Badge';
+import { TItem } from '../../Dropdown-button/types';
+import { Popover, StatefulPopover } from '../../Popover';
 
 export default {
 	title: 'Drupal/Basics/Button-group',
@@ -96,6 +100,13 @@ export default {
 
 export const PlaygroundLite = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([2]);
+	const initialState = [
+		{ id: 1, label: 'Item one', checked: true },
+		{ id: 2, label: 'Item two', checked: true },
+		{ id: 3, label: 'Item three', checked: false },
+		{ id: 4, label: 'Item four', checked: true },
+	];
+	const [items, setItems] = React.useState(initialState);
 
 	const onClickHandle = (_event, index) => {
 		if (index >= 0) {
@@ -120,13 +131,50 @@ export const PlaygroundLite = (args: IPropTypes) => {
 		);
 	};
 
+	const WithPopover = ({ ...args }: any) => {
+		return (
+			<StatefulPopover content={<PlaceholderComponent />} placement="top">
+				<Button {...args}></Button>
+			</StatefulPopover>
+		);
+	};
+
 	return (
 		<div className="p-m">
 			<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
 				<WithTooltip iconBefore="apps" aria-label="Apps"></WithTooltip>
-				<Button>Option 01</Button>
-				<Button iconBefore="edit">Option 02</Button>
-				<Button iconAfter="chevron_right">Option 03</Button>
+				<Button>Manager</Button>
+				<Button iconBefore="star">Favorites</Button>
+				<DropdownButton
+					icon="create"
+					forceShape="square"
+					multiselect
+					styleListContainer={{
+						width: '300px',
+					}}
+					onItemSelect={(data: any) => {
+						const { item } = data;
+
+						const newArrayState = items.map(localItem => {
+							if (localItem.id !== item.id) {
+								return localItem;
+							}
+
+							return {
+								...localItem,
+								checked: !item.checked,
+							};
+						});
+
+						setItems(newArrayState);
+					}}
+					items={items}
+				>
+					<Badge theme="green" className="ml-xs">
+						{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
+					</Badge>
+				</DropdownButton>
+				<WithPopover iconAfter="keyboard_arrow_down">Options</WithPopover>
 			</ButtonGroup>
 		</div>
 	);

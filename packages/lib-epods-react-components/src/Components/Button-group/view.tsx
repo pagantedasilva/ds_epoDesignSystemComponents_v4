@@ -4,7 +4,7 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
-import { lastButtonStyles, firstButtonStyles, buttonBaseStyles } from './styles';
+import { lastButtonStyles, firstButtonStyles, buttonBaseStyles, sizeMiniWidth } from './styles';
 import { mergeOverrides } from 'baseui';
 
 export const View = (props: IDummyProps) => {
@@ -61,10 +61,19 @@ export const View = (props: IDummyProps) => {
 					tabIndex: 0,
 					className:
 						props.theme === 'tertiary' || props.theme === 'toggle'
-							? `${item?.props?.className} ${css(buttonBaseStyles)}`
-							: item?.props?.className,
+							? `${item?.props?.className} ${css({
+									...buttonBaseStyles,
+									...sizeMiniWidth(props, item?.props),
+							  })}`
+							: `${item?.props?.className} ${css({
+									...sizeMiniWidth(props, item?.props),
+							  })}`,
 				});
 			})}
 		</ButtonGroup>
 	);
 };
+function _sizeMiniWidth(props: IDummyProps) {
+	throw new Error('Function not implemented.');
+}
+

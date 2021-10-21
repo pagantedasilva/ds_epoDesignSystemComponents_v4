@@ -8,6 +8,7 @@ import { Button } from '../Button';
 import { overrides } from './overrides';
 import { COLOR_OPTIONS } from './styles';
 import { List } from '../List';
+import { useStyletron } from 'baseui';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -23,12 +24,14 @@ export const View = (props: IDummyProps) => {
 		children,
 		forceShape,
 		className,
+		shape,
 		popoverPlacement = PLACEMENT.bottomLeft,
 		...rest
 	} = props;
 
 	const _forceShape = forceShape ? { shape: forceShape } : {};
 	const _icon = icon ? { iconBefore: icon } : {};
+	const [css] = useStyletron();
 
 	return (
 		<>
@@ -55,7 +58,7 @@ export const View = (props: IDummyProps) => {
 			>
 				<Button
 					disabled={disabled}
-					className={'mb-s ' + className}
+					className={'mb-s ' + className + ' ' + css({ marginLeft: '0.1rem' })}
 					iconAfter="keyboard_arrow_down"
 					{..._icon}
 					{...rest}
