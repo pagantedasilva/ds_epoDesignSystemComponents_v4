@@ -107,18 +107,43 @@ export const Toggle = ({ children = 'Button', ...args }: IPropTypes) => {
 	);
 };
 
-const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
+export const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} className="mr-s">
-				Primary
-			</Button>
-			<Button {...args} className="mr-s" size="compact">
-				Secondary
-			</Button>
-			<Button {...args} size="large">
-				Tertiary
-			</Button>
+			<div className="mb-s">
+				<Button {...args} size="large" className="mr-s">
+					Large
+				</Button>
+				<Button {...args} className="mr-s">
+					Default
+				</Button>
+				<Button {...args} className="mr-s" size="compact">
+					Compact
+				</Button>
+				<Button {...args} className="mr-s" size="mini">
+					Mini
+				</Button>
+			</div>
+			<div className="mb-s">
+				<Button {...args} iconBefore="create" size="large" className="mr-s">
+					Large
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s">
+					Default
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s" size="compact">
+					Compact
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s" size="mini">
+					Mini
+				</Button>
+			</div>
+			<div className="mb-s">
+				<Button {...args} iconBefore="create" size="large" className="mr-s" />
+				<Button {...args} iconBefore="create" className="mr-s" />
+				<Button {...args} iconBefore="create" className="mr-s" size="compact" />
+				<Button {...args} iconBefore="create" className="mr-s" size="mini" />
+			</div>
 		</>
 	);
 };

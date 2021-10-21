@@ -11,7 +11,7 @@ export default {
 			table: { category: 'Theming and layout' },
 			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
 		},
-		size: { table: { category: 'Theming and layout', disable: true } },
+		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default', 'large'] },
 		shape: { table: { category: 'Theming and layout', disable: true } },
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },

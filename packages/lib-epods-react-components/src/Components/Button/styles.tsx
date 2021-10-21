@@ -13,10 +13,10 @@ const getshapeComplex = (scaleA: string, scaleB: string, scaleC: string, scaleD:
 
 const onlyIcon = (childrenText: any, initProps: any) => {
 	let enhancers = 0;
-	initProps.iconBefore && enhancers++
-	initProps.iconAfter && enhancers++
-	initProps.startEnhancer && enhancers++
-	initProps.endEnhancer && enhancers++
+	initProps.iconBefore && enhancers++;
+	initProps.iconAfter && enhancers++;
+	initProps.startEnhancer && enhancers++;
+	initProps.endEnhancer && enhancers++;
 
 	return (!childrenText || childrenText === '') && enhancers == 1;
 };
@@ -37,59 +37,49 @@ export const buttonBaseStyle = (_props: any) => {
 	};
 };
 
-export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) =>
-	props.size === 'compact'
+export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: any) => {
+
+	return props.size === 'compact'
 		? {
-				paddingTop: 'var(--epods--topBottom-space-button)',
-				paddingBottom: 'var(--epods--topBottom-space-button)',
-				paddingLeft: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				paddingRight: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				height: 'var(--epods--height-button-compact)', // button height
-				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-compact)' : 'unset',
+				paddingTop: 'var(--epods--button-compact-vertical-padding)', //'var(--epods--topBottom-space-button)',
+				paddingBottom: 'var(--epods--button-compact-vertical-padding)',
+				paddingLeft: 'var(--epods--button-compact-horizontal-padding)', //'var(--epods--side-space-button)',
+				paddingRight: 'var(--epods--button-compact-horizontal-padding)', //'var(--epods--side-space-button)',
+				height: 'var(--epods--button-compact-height)', //'var(--epods--height-button-compact)', // button height
+				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-compact-width)' : 'unset',
+				minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-compact-width)' : 'unset',
 		  }
-		: props.size === 'default'
+		: props.size === 'mini'
 		? {
-				paddingTop: 'var(--epods--topBottom-space-button)',
-				paddingBottom: 'var(--epods--topBottom-space-button)',
-				paddingLeft: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				paddingRight: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				height: 'var(--epods--height-button)',
-				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
+				paddingTop: 'var(--epods--button-mini-vertical-padding)', //'var(--epods--topBottom-space-button)',
+				paddingBottom: 'var(--epods--button-mini-vertical-padding)',
+				paddingLeft: 'var(--epods--button-mini-horizontal-padding)', //'var(--epods--side-space-button)',
+				paddingRight: 'var(--epods--button-mini-horizontal-padding)', //'var(--epods--side-space-button)',
+				height: 'var(--epods--button-mini-height)', //'var(--epods--height-button)',
+				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-mini-width)' : 'unset',
+				minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-mini-width)' : 'unset',
 		  }
 		: props.size === 'large'
 		? {
-				paddingTop: 'var(--epods--topBottom-space-button)',
-				paddingBottom: 'var(--epods--topBottom-space-button)',
-				paddingLeft: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				paddingRight: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				height: 'var(--epods--height-button-large)',
-				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button-large)' : 'unset',
+				paddingTop: 'var(--epods--button-large-vertical-padding)', //'var(--epods--topBottom-space-button)',
+				paddingBottom: 'var(--epods--button-large-vertical-padding)',
+				paddingLeft: 'var(--epods--button-large-horizontal-padding)', //'var(--epods--side-space-button)',
+				paddingRight: 'var(--epods--button-large-horizontal-padding)', //'var(--epods--side-space-button)',
+				height: 'var(--epods--button-large-height)', //'var(--epods--height-button-large)',
+				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-large-width)' : 'unset',
+				minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-large-width)' : 'unset',
 		  }
 		: {
-				paddingTop: 'var(--epods--topBottom-space-button)',
-				paddingBottom: 'var(--epods--topBottom-space-button)',
-				paddingLeft: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				paddingRight: onlyIcon(childrenText, initProps)
-					? 'var(--epods--space-button-onlyIcon)'
-					: 'var(--epods--side-space-button)',
-				height: 'var(--epods--height-button)',
+				paddingTop: 'var(--epods--button-default-vertical-padding)', //'var(--epods--topBottom-space-button)',
+				paddingBottom: 'var(--epods--button-default-vertical-padding)',
+				paddingLeft: 'var(--epods--button-default-horizontal-padding)', //'var(--epods--side-space-button)',
+				paddingRight: 'var(--epods--button-default-horizontal-padding)', //'var(--epods--side-space-button)',
+				height: 'var(--epods--button-default-height)', //'var(--epods--height-button)',
 
-				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--height-button)' : 'unset',
+				maxWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-default-width)' : 'unset',
+				minWidth: onlyIcon(childrenText, initProps) ? 'var(--epods--button-onlyicon-default-width)' : 'unset',
 		  };
+};
 
 export const shapes = (props: any) => {
 	const _shape = props.shape;
