@@ -9,8 +9,10 @@ import {
 	TextareaSpacing,
 } from '../styles';
 import * as meta from '../../../meta-data.json';
+import { TextareaProps as BaseUITextareaProps } from 'baseui/textarea';
+import { IDummyProps } from '../types';
 
-export const BaseComponentStyling = (props: any) => {
+export const BaseComponentStyling = (props: BaseUITextareaProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const { autoFocus, onFocus, inputRef, children, resizable, error, positive, disabled, ...rest } = HTMLAttrs.rest;
 	return {
@@ -20,12 +22,11 @@ export const BaseComponentStyling = (props: any) => {
 				...HTMLAttrs.ariaProps,
 				...rest,
 				name: props.name,
-				tabIndex: props.tabIndex || 0,
-				readOnly: props.readOnly ? 'readonly' : undefined,
+				tabIndex: 0,
 			},
 			style: ({ $theme, $disabled }: any) => {
 				return {
-					...TextareaInputResizable(props),
+					...TextareaInputResizable(props as IDummyProps),
 					...(TextareaBaseFontStyle($theme) as any),
 					...TextareaDisabledInputStyles($theme, $disabled || disabled),
 					...TextareaSpacing($theme),
@@ -36,17 +37,15 @@ export const BaseComponentStyling = (props: any) => {
 			props: {
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
-				className: props.className,
 				'data-epo': `epo-textarea-${meta.version}`,
 				part: `epo-textarea-${meta.version}`,
-				key: props.key,
-				tabIndex: props.tabIndex || 0,
+				tabIndex: 0,
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					...TextareaBaseFontStyle($theme),
-					...TextareaBaseStyle($theme, props, $isFocused),
-					...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props),
+					...TextareaBaseStyle($theme, props as IDummyProps, $isFocused),
+					...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props as IDummyProps),
 				};
 			},
 		},
