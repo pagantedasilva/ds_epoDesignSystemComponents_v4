@@ -26,19 +26,22 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		? { 'aria-checked': 'false' }
 		: {};
 
+	const _iconSize =
+		props.size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+
 	return (
 		<Button
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
-					<MIcon icon={props.iconBefore} size="1.8rem" title={props.iconBefore} />
+					<MIcon icon={props.iconBefore} size={_iconSize} title={props.iconBefore} />
 				) : (
 					props.startEnhancer
 				)
 			}
 			endEnhancer={
 				props.iconAfter ? (
-					<MIcon icon={props.iconAfter} size="1.8rem" title={props.iconBefore} />
+					<MIcon icon={props.iconAfter} size={_iconSize} title={props.iconBefore} />
 				) : (
 					props.endEnhancer
 				)

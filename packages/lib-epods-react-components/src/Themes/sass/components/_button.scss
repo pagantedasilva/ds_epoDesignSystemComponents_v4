@@ -54,6 +54,14 @@
 	--epods--button-compact-icon-margin: var(--epods--space-inset-xxxs);
 	--epods--button-mini-icon-margin: var(--epods--space-inset-xs2);
 
+	--epods--button-large-font-size: var(--epods--font-size-h4);
+	--epods--button-default-font-size: var(--epods--font-size-h5);
+	--epods--button-compact-font-size: var(--epods--font-size-h6);
+	--epods--button-mini-font-size: var(--epods--font-size-h6);
+
+	--epods--button-large-icon-size: var(--epods--icon-small);
+	--epods--button-default-icon-size: var(--epods--icon-small);
+
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--button-large-vertical-padding: var(--epods--space-inset-s);
@@ -75,6 +83,11 @@
 		--epods--button-onlyicon-default-width: var(--epods--button-default-height);
 		--epods--button-onlyicon-compact-width: var(--epods--button-compact-height);
 		--epods--button-onlyicon-mini-width: var(--epods--button-mini-height);
+		
+		--epods--button-large-font-size: var(--epods--font-size-h4);
+		--epods--button-default-font-size: var(--epods--font-size-h5);
+		--epods--button-compact-font-size: var(--epods--font-size-h6);
+		--epods--button-mini-font-size: var(--epods--font-size-h6);
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
@@ -92,5 +105,12 @@
 		--epods--button-default-height: 3.6rem;
 		--epods--button-compact-height: 3rem;
 		--epods--button-mini-height: 2.4rem;
+
+		--epods--button-large-font-size: var(--epods--font-size-h4);
+		--epods--button-default-font-size: var(--epods--font-size-h5);
+		--epods--button-compact-font-size: var(--epods--font-size-h5);
+		--epods--button-mini-font-size: var(--epods--font-size-h6);
+		
+		--epods--button-large-icon-size: var(--epods--icon-medium);
 	}
 }

@@ -13,7 +13,7 @@ export default {
 	argTypes: {
 		theme: {
 			table: { category: 'Theming and layout' },
-			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
+			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom', 'outline'],
 		},
 		size: { table: { category: 'Theming and layout' } },
 		shape: { table: { category: 'Theming and layout' } },

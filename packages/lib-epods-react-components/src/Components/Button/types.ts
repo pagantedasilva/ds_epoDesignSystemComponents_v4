@@ -21,6 +21,7 @@ export interface ISharedOwnProps {
 		| 'bluebrand'
 		| 'tab'
 		| 'toggle'
+		| 'outline'
 		| 'tertiary-phantom'
 		| 'toggle-phantom';
 	/**
