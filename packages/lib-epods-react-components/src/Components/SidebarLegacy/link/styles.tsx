@@ -59,7 +59,7 @@ export const linkSideBarStyle = () => {
 		alignItems: 'center',
 		justifyContent: 'center',
 		width: '100%',
-		textDecoration: 'none',
+		textDecoration: 'none !important',
 		':hover': {
 			lineSize: 'var(--epods--line-height-breadcrumbs)',
 			cursor: 'pointer',
@@ -89,7 +89,7 @@ export const labelLinkSidebar = (labelEnded: boolean) => {
 };
 
 export const linkWrapper = (htmlFor?: string) => {
-	return { display: 'inline-flex', width: htmlFor === 'sideBar' ? '100%' : 'inherit' } as StyleObject;
+	return { display: 'inline-flex', width: htmlFor === 'sideBar' ? '100%' : 'inherit', height: '100%' } as StyleObject;
 };
 
 export const marginLeftAuto = () => {

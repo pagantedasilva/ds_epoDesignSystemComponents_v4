@@ -57,18 +57,28 @@ export const sidebarItem = (collapsed: boolean | undefined) => {
 		justifyContent: collapsed ? '' : 'center',
 		alignItems: 'center',
 		position: 'relative',
+
+		':hover': {
+			backgroundColor: 'var(--epods--item-hover)',
+			borderRight: 'var(--epods--item-hover)',
+		},
 	} as StyleObject;
 };
 
 export const sidebarItemSelected = (collapsed: boolean | undefined) => {
 	return {
-		background: 'var(--epods--color-sidebar-selected-border-left)',
+		backgroundColor: 'var(--epods--color-sidebar-selected-border-left) !important',
 		borderRight: '0.4rem solid var(--epods--color-sidebar-selected-border-right)',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
 		justifyContent: collapsed ? '' : 'center',
 		alignItems: 'center',
 		position: 'relative',
+
+		':hover': {
+			backgroundColor: 'var(--epods--color-sidebar-selected-border-left) !important',
+			borderRight: '0.4rem solid var(--epods--color-sidebar-selected-border-right) !important',
+		},
 	} as StyleObject;
 };
 
