@@ -1,4 +1,4 @@
-import { ISmartProps } from '../types';
+import { IDummyProps, ISmartProps } from '../types';
 import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
 import { StyleObject } from 'styletron-react';
@@ -6,8 +6,9 @@ import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogR
 import React from 'react';
 import { CloseIcon } from '../../../Utilities/utils/Theming';
 import * as meta from '../../../meta-data.json';
+import { ModalProps as BaseUIDialogProps } from 'baseui/modal';
 
-export const BaseComponentStyling = (props: ISmartProps) => {
+export const BaseComponentStyling = (props: BaseUIDialogProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
@@ -17,15 +18,13 @@ export const BaseComponentStyling = (props: ISmartProps) => {
 				};
 			},
 			props: {
-				id: props.id,
-				className: props.className,
 				'data-epo': `epo-dialog-${meta.version}`,
 				part: `epo-dialog-${meta.version}`,
 			},
 		},
 		Dialog: {
 			style: ({ $theme }: any) => {
-				return dialogDialogStyles(props, $theme) as StyleObject;
+				return dialogDialogStyles(props as IDummyProps, $theme) as StyleObject;
 			},
 			props: {
 				...getBaseCustomProps(props),
