@@ -9,4 +9,4 @@ const BaseComponentDatepicker = React.forwardRef((props: BaseUITextareaProps, re
 
 export const Textarea = withOverrides(BaseComponentDatepicker, BaseComponentStyling as any);
 
-export type TextAreaProps = BaseUITextareaProps;
+export type TextareaProps = BaseUITextareaProps;
