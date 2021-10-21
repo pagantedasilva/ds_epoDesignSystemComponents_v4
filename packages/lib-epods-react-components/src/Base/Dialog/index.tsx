@@ -1,5 +1,12 @@
-import { Dialog, DialogProps as BaseUIDialogProps } from '../../Components/Dialog/base';
+import {
+	Dialog,
+	DialogProps as BaseUIDialogProps,
+	ModalHeader,
+	ModalBody,
+	ModalFooter,
+	ModalButton,
+} from '../../Components/Dialog/base';
 
 export type DialogProps = BaseUIDialogProps;
 
-export { Dialog };
+export { Dialog, ModalHeader, ModalBody, ModalFooter, ModalButton };
