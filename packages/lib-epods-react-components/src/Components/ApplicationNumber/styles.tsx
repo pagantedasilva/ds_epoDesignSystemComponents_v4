@@ -71,7 +71,6 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 		borderStyle: 'solid',
 		borderWidth: theme.applicationNumber.procedureBorderWidth,
 
-		// height: theme.applicationNumber.height,
 		fontSize: theme.applicationNumber.fontSize,
 		fontFamily: 'var(--epods--font-secondary)',
 
