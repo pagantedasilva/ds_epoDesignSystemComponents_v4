@@ -57,6 +57,11 @@ export const sidebarItem = (collapsed: boolean | undefined) => {
 		justifyContent: collapsed ? '' : 'center',
 		alignItems: 'center',
 		position: 'relative',
+
+		':hover': {
+			backgroundColor: 'var(--epods--item-hover)',
+			borderRight: 'var(--epods--item-hover)',
+		},
 	} as StyleObject;
 };
 
