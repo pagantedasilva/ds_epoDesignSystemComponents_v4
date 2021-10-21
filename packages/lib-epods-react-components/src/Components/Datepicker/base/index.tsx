@@ -3,10 +3,6 @@ import { Datepicker as BaseUIDatepicker, DatepickerProps as BaseUIDatepickerProp
 import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
-const BaseComponentDatepicker = (props: BaseUIDatepickerProps) => {
-	return <BaseUIDatepicker {...props} />;
-};
-
-export const Datepicker = withOverrides<BaseUIDatepickerProps>(BaseComponentDatepicker, BaseComponentStyling as any);
+export const Datepicker = withOverrides<BaseUIDatepickerProps>(BaseUIDatepicker, BaseComponentStyling as any);
 
 export type DatepickerProps = BaseUIDatepickerProps;

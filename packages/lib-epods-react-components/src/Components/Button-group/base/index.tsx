@@ -7,7 +7,7 @@ const BaseComponentButtonGroup = (props: BaseUIButtonGroupProps) => {
 	const { children, ...rest } = props;
 
 	return <BaseUiButtonGroup {...rest}>{children}</BaseUiButtonGroup>;
-});
+};
 
 export const ButtonGroup = withOverrides<BaseUIButtonGroupProps>(BaseComponentButtonGroup, BaseComponentStyling as any);
 

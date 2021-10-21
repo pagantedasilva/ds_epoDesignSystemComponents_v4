@@ -10,7 +10,7 @@ import {
 const LocalStatefulTooltip = (props: BaseUIStatefulTooltipProps) => {
 	const { showArrow = true } = props;
 
-	return <BWStatefulTooltip {...props} overrides={} />;
+	return <BWStatefulTooltip {...props} showArrow={showArrow} />;
 };
 
 export const StatefulTooltip = withOverrides<BaseUIStatefulTooltipProps>(
