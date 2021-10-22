@@ -18,7 +18,11 @@ export default {
 		disabled: { table: { category: 'Theme and layout' } },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
-		size: { table: { category: 'Theme and layout', disable: true } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		range: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		clearable: { table: { category: 'Theme and layout' } },
 		excludeDates: { table: { disable: true } },

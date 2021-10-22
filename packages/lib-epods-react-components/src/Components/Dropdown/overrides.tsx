@@ -102,14 +102,14 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					className={css({
 						pointerEvents: 'none',
 						display: 'block',
-						height: '2rem',
+						height: '1.8rem',
 						lineHeight: 'var(--epods--font-size-p)',
 					})}
 				>
 					<MIcon
 						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
 						color={props.disabled ? '#9E9E9E' : '#0B0C0C'}
-						size="2.2rem"
+						size="small"
 					/>{' '}
 					{/* grey 950 */}
 				</span>
@@ -120,7 +120,6 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			style: ({ $isFocused }: any) => {
 				return {
 					...(clearIconStyle() as any),
-					display: $isFocused ? 'inherit' : 'none',
 				};
 			},
 			props: { tabIndex: 0 },
@@ -134,7 +133,13 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 		},
 		/* ICON AND SEARCH ICON */
 		SearchIcon: {
-			component: () => <MIcon icon={icon} size="1.8rem" color={'#0B0C0C'} />,
+			component: () => {
+				const _iconSize =
+					props.size == 'large'
+						? 'var(--epods--dropdown-large-icon-size)'
+						: 'var(--epods--dropdown-default-icon-size)';
+				return <MIcon icon={icon} size={_iconSize} color={'#0B0C0C'} />;
+			},
 		},
 		/* DROPDOWN */
 

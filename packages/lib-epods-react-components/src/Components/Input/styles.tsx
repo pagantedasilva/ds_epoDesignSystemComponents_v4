@@ -11,20 +11,35 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 		':hover': {
 			borderColor: $theme.input.inputHoverBorder,
 		},
-		height: _props.size === 'large' ? '4.2rem' : _props.size === 'compact' ? '2.6rem' : $theme.input.inputHeight,
+		height:
+			_props.size === 'large'
+				? 'var(--epods--input-large-height)'
+				: _props.size === 'compact'
+				? 'var(--epods--input-compact-height)'
+				: _props.size === 'mini'
+				? 'var(--epods--input-mini-height)'
+				: 'var(--epods--input-default-height)',
 		alignItems: 'center',
 		backgroundColor: $theme.colors.white,
 	};
 };
 
-export const InputBaseFontStyle = ($theme: any) => {
-	return {
-		maxWidth: '100%',
-		minWidth: '0',
-		...$theme.typography.fontBaseP,
-		fontSize: 'var(--epods--font-size-p)',
-	};
-};
+export const InputBaseFontStyle = ($theme: any, _props: IDummyProps) => {
+			return {
+				maxWidth: '100%',
+				minWidth: '0',
+				...$theme.typography.fontBaseP,
+				//fontSize: 'var(--epods--font-size-p)',
+				fontSize:
+					_props.size === 'large'
+						? 'var(--epods--input-large-font-size)'
+						: _props.size === 'compact'
+						? 'var(--epods--input-compact-font-size)'
+						: _props.size === 'mini'
+						? 'var(--epods--input-mini-font-size)'
+						: 'var(--epods--input-default-font-size)',
+			};
+		};
 
 export const InputSpacing = ($theme: any, props: IDummyProps) => {
 	return {
