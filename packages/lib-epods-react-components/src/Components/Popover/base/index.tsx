@@ -1,25 +1,29 @@
 import React from 'react';
-import { withOverrides } from "../../../Utilities/hoc/withOverrides";
-import { BaseComponentStyling } from "./BaseComponentStyling";
+import { withOverrides } from '../../../Utilities/hoc/withOverrides';
+import { BaseComponentStyling } from './BaseComponentStyling';
 
-import { StatefulPopover as BWStatefulPopover } from "baseui/popover";
-import { IDummyProps as IDummyPropsStateful } from '../typesStateful';
+import {
+	StatefulPopover as BWStatefulPopover,
+	StatefulPopoverProps as BaseUIStatefulPopoverProps,
+	Popover as BWPopover,
+	PopoverProps as BaseUIPopoverProps,
+} from 'baseui/popover';
 
-import { BaseUIPopover } from './BaseUIPopover';
-import { IDummyProps as IDummyPropsStateless } from '../typesStateless';
-
-const BaseComponentStatelessPopover = React.forwardRef((props: IDummyPropsStateless, ref: any) => {
-  return (
-    <BaseUIPopover {...props} ref={ref} />
-  );
-});
-
-export const StatelessPopover = withOverrides(BaseComponentStatelessPopover, BaseComponentStyling as any);
-
-const BaseComponentStatefulPopover = (props: IDummyPropsStateful) => {
-  return (
-    <BWStatefulPopover {...props} />
-  );
+const BaseComponentStatelessPopover = (props: BaseUIPopoverProps) => {
+	return <BWPopover {...props}>{props.children}</BWPopover>;
 };
 
-export const StatefulPopover = withOverrides(BaseComponentStatefulPopover, BaseComponentStyling as any);
+export const Popover = withOverrides<BaseUIPopoverProps>(BaseComponentStatelessPopover, BaseComponentStyling as any);
+
+export type PopoverProps = BaseUIPopoverProps;
+
+const BaseComponentStatefulPopover = (props: BaseUIStatefulPopoverProps) => {
+	return <BWStatefulPopover {...props} />;
+};
+
+export const StatefulPopover = withOverrides<BaseUIStatefulPopoverProps>(
+	BaseComponentStatefulPopover,
+	BaseComponentStyling as any,
+);
+
+export type StatefulPopoverProps = BaseUIStatefulPopoverProps;

@@ -1,17 +1,14 @@
 import React from 'react';
-import { FormControl as BaseUiFormControl } from 'baseui/form-control';
-import { IDummyProps } from '../types';
+import { FormControl as BaseUIFormControl, FormControlProps as BaseUIFormControlProps } from 'baseui/form-control';
 import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
-export const BaseComponentFormControl = React.forwardRef((props: IDummyProps, ref: any) => {
+export const BaseComponentFormControl = (props: BaseUIFormControlProps) => {
 	const { children, ...rest } = props;
 
-	return (
-		<BaseUiFormControl {...rest} ref={ref}>
-			{children}
-		</BaseUiFormControl>
-	);
-});
+	return <BaseUIFormControl {...rest}>{children}</BaseUIFormControl>;
+};
 
-export const FormControl = withOverrides(BaseComponentFormControl, BaseComponentStyling as any);
+export const FormControl = withOverrides<BaseUIFormControlProps>(BaseComponentFormControl, BaseComponentStyling as any);
+
+export type FormControlProps = BaseUIFormControlProps;

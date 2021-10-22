@@ -1,14 +1,21 @@
 import React from 'react';
-import { IDummyProps } from '../types';
-import { withOverrides } from "../../../Utilities/hoc/withOverrides";
-import { BaseComponentStyling } from "./BaseComponentStyling";
+import { withOverrides } from '../../../Utilities/hoc/withOverrides';
+import { BaseComponentStyling } from './BaseComponentStyling';
 
-import { StatefulTooltip as BWStatefulTooltip } from 'baseui/tooltip';
+import {
+	StatefulTooltip as BWStatefulTooltip,
+	StatefulTooltipProps as BaseUIStatefulTooltipProps,
+} from 'baseui/tooltip';
 
-const LocalStatefulTooltip = (props: IDummyProps) => {
-  const { showArrow = true } = props;
+const LocalStatefulTooltip = (props: BaseUIStatefulTooltipProps) => {
+	const { showArrow = true } = props;
 
-  return <BWStatefulTooltip {...props} showArrow={showArrow}/>
+	return <BWStatefulTooltip {...props} showArrow={showArrow} />;
 };
 
-export const StatefulTooltip = withOverrides(LocalStatefulTooltip, BaseComponentStyling as any);
+export const StatefulTooltip = withOverrides<BaseUIStatefulTooltipProps>(
+	LocalStatefulTooltip,
+	BaseComponentStyling as any,
+);
+
+export type StatefulTooltipProps = BaseUIStatefulTooltipProps;

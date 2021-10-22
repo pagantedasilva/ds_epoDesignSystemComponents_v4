@@ -9,8 +9,7 @@ import { Textarea } from '../../Textarea';
 import { Popover } from '../';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
-import { StatefulPopover as StatefulPopoverBase,
-					StatelessPopover as StatelessPopoverBase } from '../base';
+import { BaseStatefulPopover, BaseStatelessPopover } from '../base';
 
 export default {
 	title: 'Overlays/Popover',
@@ -57,15 +56,16 @@ export const StatelessBaseComponent = (args: IPropTypes) => {
 
 	return (
 		<p style={{ textAlign: 'center' }}>
-			<StatelessPopoverBase
+			<BaseStatefulPopover
 				ref={myRef}
 				showArrow
 				isOpen={isOpen}
 				onClick={() => setIsOpen(true)}
 				onEsc={() => setIsOpen(false)}
-				content="Popovers display short messages.">
+				content="Popovers display short messages."
+			>
 				<Button theme="tertiary">Click here to open</Button>
-			</StatelessPopoverBase>
+			</BaseStatefulPopover>
 		</p>
 	);
 };
@@ -73,9 +73,9 @@ export const StatelessBaseComponent = (args: IPropTypes) => {
 export const StatefulBaseComponent = (args: IPropTypes) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
-			<StatefulPopoverBase content="Popovers display short messages." showArrow>
+			<BaseStatelessPopover content="Popovers display short messages." showArrow>
 				<Button theme="tertiary">Popover stateful example</Button>
-			</StatefulPopoverBase>
+			</BaseStatelessPopover>
 		</p>
 	);
 };
