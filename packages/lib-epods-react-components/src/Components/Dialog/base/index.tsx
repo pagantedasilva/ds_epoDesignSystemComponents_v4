@@ -11,4 +11,4 @@ export const Dialog = withOverrides<BaseUIDialogProps>(BaseComponentDialog, Base
 
 export type DialogProps = BaseUIDialogProps;
 
-export { ModalHeader, ModalBody, ModalFooter, ModalButton } from 'baseui/modal';
+export { ModalHeader, ModalBody, ModalFooter } from 'baseui/modal';
