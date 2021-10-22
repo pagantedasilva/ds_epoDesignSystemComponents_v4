@@ -18,19 +18,30 @@ export const LabelRequiredDot = styled('span', ({ $theme }) => {
 	};
 });
 
-export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean) => {
+export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean, size: string) => {
+	const _size = size || 'default';
+	const fontDef = {
+		fontSize: 'var(--epods--fcontrol-' + _size + '-label-font-size)',
+		lineHeight: 'var(--epods--fcontrol-' + _size + '-label-line-height-size)',
+	};
 	return {
-		...$theme.typography.font200,
+		//...$theme.typography.font200,
+		...fontDef,
 		color: $disabled ? $theme.colors.grey500 : $theme.colors.grey950,
 	};
 };
 
 //TODO: Change hex colors for color palette variables
-export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean) => {
+export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean, size: string) => {
 	const statusColor = $error ? '#BF360C' : $positive ? '#33691E' : $theme.colors.grey950;
+	const _size = size || 'default';
+	const fontDef = {
+		fontSize: 'var(--epods--fcontrol-' + _size + '-caption-font-size)',
+		lineHeight: 'var(--epods--fcontrol-' + _size + '-caption-line-height-size)',
+	};
 	return {
 		fontFamily: $theme.typography.fontBaseP.fontFamily,
-		fontSize: '1.4rem',
+		...fontDef,
 		// TODO: lineHeight: $theme.typography.fontBaseP.lineHeight,
 		color: $disabled ? $theme.colors.grey500 : statusColor,
 	};

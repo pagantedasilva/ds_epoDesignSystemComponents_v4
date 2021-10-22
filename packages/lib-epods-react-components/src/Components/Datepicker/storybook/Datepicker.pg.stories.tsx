@@ -82,7 +82,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = (args: IPropTypes) => {
+export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDay());
@@ -101,10 +101,12 @@ export const PlaygroundLite = (args: IPropTypes) => {
 					</>
 				}
 				caption={() => 'caption'}
+				size={size}
 			>
 				<Datepicker
 					id="dtp-001"
 					{...args}
+					size={size}
 					//autoFocusCalendar
 					trapTabbing
 					//minDate={minDate}

@@ -99,7 +99,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ positive, error, disabled, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	const options = [
@@ -121,6 +121,7 @@ export const PlaygroundLite = ({ positive, error, disabled, ...args }: IPropType
 				disabled={disabled}
 				error={error}
 				positive={positive}
+				size={size}
 				caption="Optional help text"
 				label={
 					<>
@@ -130,6 +131,7 @@ export const PlaygroundLite = ({ positive, error, disabled, ...args }: IPropType
 			>
 				<Dropdown
 					{...args}
+					size={size}
 					className={css({ maxWidth: '40rem' })}
 					id="epo-dropdown-97586"
 					value={value}

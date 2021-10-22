@@ -24,22 +24,22 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 	};
 };
 
-export const InputBaseFontStyle = ($theme: any, _props: IDummyProps) => {
-			return {
-				maxWidth: '100%',
-				minWidth: '0',
-				...$theme.typography.fontBaseP,
-				//fontSize: 'var(--epods--font-size-p)',
-				fontSize:
-					_props.size === 'large'
-						? 'var(--epods--input-large-font-size)'
-						: _props.size === 'compact'
-						? 'var(--epods--input-compact-font-size)'
-						: _props.size === 'mini'
-						? 'var(--epods--input-mini-font-size)'
-						: 'var(--epods--input-default-font-size)',
-			};
-		};
+export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
+	return {
+		maxWidth: '100%',
+		minWidth: '0',
+		...$theme.typography.fontBaseP,
+		//fontSize: 'var(--epods--font-size-p)',
+		fontSize:
+			props.size === 'large'
+				? 'var(--epods--input-large-font-size)'
+				: props.size === 'compact'
+				? 'var(--epods--input-compact-font-size)'
+				: props.size === 'mini'
+				? 'var(--epods--input-mini-font-size)'
+				: 'var(--epods--input-default-font-size)',
+	};
+};
 
 export const InputSpacing = ($theme: any, props: IDummyProps) => {
 	return {
@@ -106,25 +106,24 @@ export const InputEpoCustoms = (
 	$warning: boolean,
 	props: IDummyProps,
 ) => {
-			const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
-			const errorCtrl = $error ? InputContainerError($theme, $error) : {};
-			const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
-			const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
-			const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
-			const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
-			const readOnlyColorType =
-				props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
+	const focusCtrl = $isFocused ? InputContainerFocused($theme, $isFocused) : {};
+	const errorCtrl = $error ? InputContainerError($theme, $error) : {};
+	const positiveCtrl = $positive ? InputContainerPositive($theme, $positive) : {};
+	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
+	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
+	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
+	const readOnlyColorType = props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
 
-			return {
-				...focusCtrl,
-				...errorCtrl,
-				...positiveCtrl,
-				...warningCtrl,
-				...readonlyCtrl,
-				...disabledCtrl,
-				...readOnlyColorType,
-			};
-		};
+	return {
+		...focusCtrl,
+		...errorCtrl,
+		...positiveCtrl,
+		...warningCtrl,
+		...readonlyCtrl,
+		...disabledCtrl,
+		...readOnlyColorType,
+	};
+};
 
 export const ForceRemoveBorders = {
 	//TODO: remove !important
