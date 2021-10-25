@@ -1,20 +1,18 @@
 import { document } from 'global';
 import React, { Fragment, useEffect } from 'react';
 import { Global, ThemeProvider, themes, createReset, convert, styled, useTheme } from '@storybook/theming';
-// import { withCssResources } from '@storybook/addon-cssresources';
-//import { DocsPage } from '@storybook/addon-docs/blocks';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
-import '@epo/css-framework-modules-testing/lib/reset.min.css';
-import '@epo/css-framework-modules-testing/lib/root.min.css';
-import '@epo/css-framework-modules-testing/lib/base.min.css';
-import '@epo/css-framework-modules-testing/lib/fontfaces.min.css';
-import '@epo/css-framework-modules-testing/lib/typography.min.css';
-import '@epo/css-framework-modules-testing/lib/layout.min.css';
-import '@epo/css-framework-modules-testing/lib/utilities.min.css';
+import '@epo/css-framework-modules/lib/reset.min.css';
+import '@epo/css-framework-modules/lib/root.min.css';
+import '@epo/css-framework-modules/lib/base.min.css';
+import '@epo/css-framework-modules/lib/fontfaces.min.css';
+import '@epo/css-framework-modules/lib/typography.min.css';
+import '@epo/css-framework-modules/lib/layout.min.css';
+import '@epo/css-framework-modules/lib/utilities.min.css';
 if (process.env.NODE_ENV === 'development') {
 	addHeadWarning('development', 'Under development');
 }
