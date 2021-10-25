@@ -107,7 +107,6 @@ export const Base = (args: IPropTypes) => {
 
 	return (
 		<DataTable
-			paginator
 			ref={dt}
 			value={items}
 			header={header}
