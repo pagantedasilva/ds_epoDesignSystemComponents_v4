@@ -15,7 +15,14 @@ export const overrides = (props: IDummyProps, close: () => void | undefined) => 
 		Option: {
 			props: {
 				getChildMenu: (item: any) => {
-					return item.subList ? <RenderChildComponents close={close} onItemSelect={props.onItemSelect} items={item.subList} /> : null;
+					return item.subList ? (
+						<RenderChildComponents
+							styleListContainer={styleListContainer}
+							close={close}
+							onItemSelect={props.onItemSelect}
+							items={item.subList}
+						/>
+					) : null;
 				},
 			},
 		},

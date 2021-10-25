@@ -1,0 +1,274 @@
+import React from 'react';
+
+import { DropdownButton } from '..';
+
+import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs/blocks';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Panel, StatefulPanel } from '../../Panel';
+
+export default {
+	title: 'Drupal/Basics/DropdownButton',
+	component: DropdownButton,
+	argTypes: {
+		exampleItems: {
+			table: { category: 'Non-properties' },
+			control: {
+				type: 'select',
+			},
+			options: [
+				'basicItems',
+				'iconItems',
+				'someIconItems',
+				'checkboxItems (works with multiselect property)',
+				'groupedItems',
+				'nestedItems',
+			],
+		},
+		theme: { table: { category: 'Layout and content' }, options: ['primary', 'secondary', 'tertiary', 'toggle'] },
+		icon: { table: { category: 'Layout and content' }, defaultValue: 'create' },
+		disabled: { table: { category: 'Control' }, defaultValue: false },
+		popoverPlacement: { table: { category: 'Control' } },
+		shape: { table: { category: 'Layout and content' } },
+		forceShape: { table: { category: 'Layout and content' } },
+		items: { table: { category: 'Content', disable: true } },
+		children: { table: { category: 'Content', disable: true } },
+		ref: { table: { category: 'Control', disable: true } },
+		renderAll: { table: { category: 'Control', disable: true } },
+		multiselect: { table: { category: 'Control' }, defaultValue: false },
+		onItemSelect: { table: { category: 'Events', disable: true }, action: 'onItemSelect' },
+		styleListContainer: {
+			table: { category: 'Styling' },
+			defaultValue: {
+				width: '28rem',
+			},
+		},
+	},
+	parameters: {
+		docs: {
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					<Primary />
+					<ArgsTable story={PRIMARY_STORY} />
+					{/* <CodeOfTheExample /> */}
+				</div>
+			),
+		},
+	},
+};
+
+export const PlaygroundLite = ({
+	exampleItems = 'basicItems',
+	icon,
+	disabled,
+	theme,
+	multiselect,
+	styleListContainer,
+	...args
+}) => {
+	const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
+	const iconItems = [
+		{ label: 'Item one', icon: 'create' },
+		{ label: 'Item two', icon: 'search' },
+		{ label: 'Item three', icon: 'home' },
+		{ label: 'Item four', icon: 'create' },
+	];
+	const someIconItems = [
+		{ label: 'Item one', icon: 'create' },
+		{ label: 'Item two', icon: 'search' },
+		{ label: 'Item three', icon: false },
+		{ label: 'Item four', icon: false },
+	];
+	const checkboxItems = [
+		{ id: 1, label: 'Item one', checked: true },
+		{ id: 2, label: 'Item two', checked: true },
+		{ id: 3, label: 'Item three', checked: false },
+		{ id: 4, label: 'Item four', checked: true },
+	];
+
+	const groupedItems = {
+		__ungrouped: [{ label: 'Un-grouped' }],
+		'Group 001': [{ label: 'Nested item one' }, { label: 'Nested item two' }],
+		'   ': [{ label: 'Nested item three' }],
+	};
+
+	const THIRD_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const SECOND_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props', subList: THIRD_CHILD },
+		{ label: 'with a custom component' },
+	];
+
+	const FIRST_CHILD = [
+		{ label: 'You have to update the style', subList: SECOND_CHILD },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const nestedItems = [
+		{ label: 'Nested item one', subList: FIRST_CHILD },
+		{ label: 'Nested item two', subList: SECOND_CHILD },
+		{ label: 'Nested item three', subList: THIRD_CHILD },
+		{ label: 'Nested item four' },
+	];
+
+	let _items: any = basicItems;
+	_items = exampleItems == 'iconItems' ? iconItems : _items;
+	_items = exampleItems == 'someIconItems' ? someIconItems : _items;
+	_items = exampleItems == 'checkboxItems (works with multiselect property)' ? checkboxItems : _items;
+	_items = exampleItems == 'groupedItems' ? groupedItems : _items;
+	_items = exampleItems == 'nestedItems' ? nestedItems : _items;
+
+	const [items, setItems] = React.useState(_items);
+
+	const handleSelect = (data: any) => {
+		const { item } = data;
+
+		const newArrayState = items.map(localItem => {
+			if (localItem.id !== item.id) {
+				return localItem;
+			}
+
+			return {
+				...localItem,
+				checked: !item.checked,
+			};
+		});
+
+		setItems(newArrayState);
+	};
+
+	return (
+		<div style={{ height: '22rem' }}>
+			<DropdownButton
+				{...args}
+				icon={icon}
+				disabled={disabled}
+				theme={theme}
+				multiselect={multiselect}
+				styleListContainer={styleListContainer}
+				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
+				items={items}
+			/>
+		</div>
+	);
+};
+
+const CodeOfTheExample = () => {
+	return (
+		<div style={{ height: '22rem' }}>
+			<StatefulPanel title="Complete code" expanded>
+				<pre>
+					<code>
+						{`export const PlaygroundLite = ({
+	exampleItems = 'basicItems',
+	icon,
+	disabled,
+	theme,
+	multiselect,
+	styleListContainer,
+	...args
+}) => {
+	const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
+	const iconItems = [
+		{ label: 'Item one', icon: 'create' },
+		{ label: 'Item two', icon: 'search' },
+		{ label: 'Item three', icon: 'home' },
+		{ label: 'Item four', icon: 'create' },
+	];
+	const someIconItems = [
+		{ label: 'Item one', icon: 'create' },
+		{ label: 'Item two', icon: 'search' },
+		{ label: 'Item three', icon: false },
+		{ label: 'Item four', icon: false },
+	];
+	const checkboxItems = [
+		{ id: 1, label: 'Item one', checked: true },
+		{ id: 2, label: 'Item two', checked: true },
+		{ id: 3, label: 'Item three', checked: false },
+		{ id: 4, label: 'Item four', checked: true },
+	];
+
+	const groupedItems = {
+		__ungrouped: [{ label: 'Un-grouped' }],
+		'Group 001': [{ label: 'Nested item one' }, { label: 'Nested item two' }],
+		'   ': [{ label: 'Nested item three' }],
+	};
+
+	const THIRD_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const SECOND_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props', subList: THIRD_CHILD },
+		{ label: 'with a custom component' },
+	];
+
+	const FIRST_CHILD = [
+		{ label: 'You have to update the style', subList: SECOND_CHILD },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const nestedItems = [
+		{ label: 'Nested item one', subList: FIRST_CHILD },
+		{ label: 'Nested item two', subList: SECOND_CHILD },
+		{ label: 'Nested item three', subList: THIRD_CHILD },
+		{ label: 'Nested item four' },
+	];
+
+	let _items: any = basicItems;
+	_items = exampleItems == 'iconItems' ? iconItems : _items;
+	_items = exampleItems == 'someIconItems' ? someIconItems : _items;
+	_items = exampleItems == 'checkboxItems (works with multiselect property)' ? checkboxItems : _items;
+	_items = exampleItems == 'groupedItems' ? groupedItems : _items;
+	_items = exampleItems == 'nestedItems' ? nestedItems : _items;
+
+	const [items, setItems] = React.useState(_items);
+
+	const handleSelect = (data: any) => {
+		const { item } = data;
+
+		const newArrayState = items.map(localItem => {
+			if (localItem.id !== item.id) {
+				return localItem;
+			}
+
+			return {
+				...localItem,
+				checked: !item.checked,
+			};
+		});
+
+		setItems(newArrayState);
+	};
+
+	return (
+		<div style={{ height: '22rem' }}>
+			<DropdownButton
+				{...args}
+				icon={icon}
+				disabled={disabled}
+				theme={theme}
+				multiselect={multiselect}
+				styleListContainer={styleListContainer}
+				onItemSelect={(item: any) => (multiselect ? handleSelect(item) : console.log('selected item', item))}
+				items={items}
+			/>
+		</div>
+	);
+};`}
+					</code>
+				</pre>
+			</StatefulPanel>
+		</div>
+	);
+};

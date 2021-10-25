@@ -13,7 +13,9 @@ export const View = (props: IDummyProps) => {
 	const {
 		items = [],
 		onItemSelect,
-		styleListContainer = {},
+		styleListContainer = {
+			width: '300px',
+		},
 		overrides: clientOverrides,
 		icon,
 		disabled = false,
@@ -36,6 +38,7 @@ export const View = (props: IDummyProps) => {
 					<List
 						multiselect={multiselect}
 						items={items}
+						styleListContainer={styleListContainer}
 						onItemSelect={(item: any) => {
 							if (!multiselect) {
 								close();
