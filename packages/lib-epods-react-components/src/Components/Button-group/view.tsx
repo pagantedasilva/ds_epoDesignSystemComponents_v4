@@ -4,15 +4,14 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
-import { lastButtonStyles, firstButtonStyles, buttonBaseStyles } from './styles';
+import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
 import { FocusScope, useFocusManager } from '@react-aria/focus';
 // import { useFocusManager } from '../../Lib/FocusManager';
-import { Tooltip } from '../Tooltip';
 
 export const ToolbarButton = (props: any) => {
 	let focusManager = useFocusManager();
-	const { item, childrenProps, ...rest } = props;
+	const { item, childrenProps, disableKeyboardSupport = false, ...rest } = props;
 
 	const onKeyDown = (e: any) => {
 		switch (e.key) {
@@ -25,33 +24,27 @@ export const ToolbarButton = (props: any) => {
 		}
 	};
 
-	// return <Button {...props} tabIndex={0} onKeyDown={onKeyDown} />;
-	return React.cloneElement(item, {
-		...childrenProps,
-		...item?.props,
-		onKeyDown,
-		...rest,
-	});
+	const propsElement = disableKeyboardSupport
+		? {
+				...childrenProps,
+				...item?.props,
+				...rest,
+		  }
+		: {
+				...childrenProps,
+				...item?.props,
+				onKeyDown,
+				...rest,
+		  };
+
+	return React.cloneElement(item, propsElement);
 };
 
 export const View = (props: IDummyProps) => {
-	const { children, overrides, ...rest } = props;
+	const { children, overrides, disableKeyboardSupport, ...rest } = props;
 	const dataEpoAttr = 'buttongroup';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
-	let focusManager = useFocusManager();
-
-	const onKeyDown = (e: { key: any }) => {
-		switch (e.key) {
-			case 'ArrowRight':
-				focusManager && focusManager.focusNext({ wrap: false });
-				break;
-			case 'ArrowLeft':
-				focusManager && focusManager.focusPrevious({ wrap: false });
-				break;
-		}
-	};
-
 	let shape;
 	let buttonClassName;
 
@@ -88,12 +81,13 @@ export const View = (props: IDummyProps) => {
 							childrenProps={children.props}
 							shape={shape}
 							theme={props.theme}
-							// tabIndex="0" // TODO - ask Joao
+							tabIndex="0" // TODO - ask Joao
 							className={
 								props.theme === 'tertiary' || props.theme === 'toggle'
 									? `${item?.props?.className} ${css(buttonClassName)}`
 									: item?.props?.className
 							}
+							disableKeyboardSupport={disableKeyboardSupport}
 						/>
 					);
 				})}
