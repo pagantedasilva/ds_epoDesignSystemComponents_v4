@@ -32,6 +32,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{props.iconBefore && (
 				<MIcon
 					icon={props.iconBefore}
+					size="small"
 					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
 					aria-hidden="true"
 					focusable={false}
@@ -41,6 +42,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{props.iconAfter && (
 				<MIcon
 					icon={props.iconAfter}
+					size="small"
 					className={css({ ...iconAfterStyles(props, theme), ...iconStyles(props, theme) })}
 					aria-hidden="true"
 					focusable={false}

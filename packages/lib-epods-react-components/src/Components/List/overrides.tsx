@@ -14,24 +14,43 @@ export const RenderBasicItemsList = (item: TItem) => {
 	console.log('typeof item.icon', typeof item.icon, item.icon);
 
 	let enhancer;
-	if (typeof item.icon == "string") {
+	if (typeof item.icon == 'string') {
 		enhancer = (
 			<MIcon
 				icon={item.icon}
 				size="var(--epods--icon-size-small)"
 				color="var(--epods--color-grey-900)"
 				title={item.icon}
-				className={css({ marginRight: 'var(--epods--space-inset-s)' })}
+				className={css({
+					marginRight: 'var(--epods--space-inset-s)',
+				})}
 			/>
 		);
 	}
 	if (typeof item.icon == 'boolean' && item.icon === false) {
-		enhancer = <NoIcon className={css({ marginRight: 'var(--epods--space-inset-s)' })} />;
+		enhancer = (
+			<NoIcon
+				className={css({
+					marginRight: 'var(--epods--space-inset-s)',
+				})}
+			/>
+		);
 	}
-	
+
 	return (
-		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-			<div style={{ display: 'flex', alignItems: 'center' }}>
+		<div
+			style={{
+				display: 'flex',
+				justifyContent: 'space-between',
+				alignItems: 'center',
+			}}
+		>
+			<div
+				style={{
+					display: 'flex',
+					alignItems: 'center',
+				}}
+			>
 				{enhancer}
 				{item.label}
 			</div>
@@ -52,67 +71,81 @@ export const RenderCheckboxItemsList = (item: TItem) => {
 };
 
 export const RenderChildComponents = ({
-			close,
-			onItemSelect,
-			items: itemsParameter,
-		}: {
-			close?: any;
-			onItemSelect: any;
-			items: any;
-		}) => (
-			<StatefulMenu
-				size="compact"
-				items={itemsParameter}
-				onItemSelect={(item: any) => {
-					close && close();
-					onItemSelect && onItemSelect(item);
-				}}
-				overrides={{
-					List: {
-						style: {
-							width: '300px',
-							boxShadow: '0 0 0 transparent',
-						},
+	close,
+	onItemSelect,
+	items: itemsParameter,
+	styleListContainer = {
+		width: '300px',
+	},
+}: {
+	close?: any;
+	onItemSelect: any;
+	items: any;
+	styleListContainer?: any;
+}) => 
+{
+	console.log('styleListContainer', styleListContainer);
+	return (
+		<StatefulMenu
+			size="compact"
+			items={itemsParameter}
+			onItemSelect={(item: any) => {
+				close && close();
+				onItemSelect && onItemSelect(item);
+			}}
+			overrides={{
+				List: {
+					style: {
+						boxShadow: '0 0 0 transparent',
+						...styleListContainer,
 					},
-					/* OptgroupHeader: {    // TODO: v3.0
+				},
+				/* OptgroupHeader: {    // TODO: v3.0
 						style: ({ $theme }) => {
 							return {
 							}
 						}
 					}, */
-					Option: {
-						props: {
-							getItemLabel: (item: any) => {
-								return <RenderBasicItemsList {...item} />;
-							},
-							getChildMenu: (item: any) => {
-								return item.subList ? (
-									<RenderChildComponents
-										close={close}
-										onItemSelect={onItemSelect}
-										items={item.subList}
-									/>
-								) : null;
-							},
-							overrides: {
-								ListItem: {
-									style: ListItemStyle,
-								},
+				Option: {
+					props: {
+						getItemLabel: (item: any) => {
+							return <RenderBasicItemsList {...item} />;
+						},
+						getChildMenu: (item: any) => {
+							return item.subList ? (
+								<RenderChildComponents
+									styleListContainer={styleListContainer}
+									close={close}
+									onItemSelect={onItemSelect}
+									items={item.subList}
+								/>
+							) : null;
+						},
+						overrides: {
+							ListItem: {
+								style: ListItemStyle,
 							},
 						},
 					},
-				}}
-			/>
-		);
+				},
+			}}
+		/>
+	);
+};
 
 export const overrides = (props: IDummyProps) => {
-	const { styleListContainer = {} } = props;
+	const {
+		styleListContainer = {
+			width: '300px',
+		},
+	} = props;
 
 	return {
 		List: {
 			style: {
 				...styleListContainer,
-				boxShadow: '0 0 0 transparent'
+				//width: '50rem',
+				boxShadow: '0 0 0 transparent',
 			},
 			props: {
 				'data-epo': 'epo-list',
@@ -128,7 +161,13 @@ export const overrides = (props: IDummyProps) => {
 					);
 				},
 				getChildMenu: (item: any) => {
-					return item.subList ? <RenderChildComponents onItemSelect={props.onItemSelect} items={item.subList} /> : null;
+					return item.subList ? (
+						<RenderChildComponents
+							styleListContainer={styleListContainer}
+							onItemSelect={props.onItemSelect}
+							items={item.subList}
+						/>
+					) : null;
 				},
 				'data-epo': 'epo-list',
 				overrides: {

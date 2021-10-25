@@ -1,8 +1,8 @@
 import React, { FC } from 'react';
 import { ButtonGroup } from '../../Button-group';
-import { DropdownButton } from '../../DropdownButton';
-import { useFocusManager } from '../../../Lib/FocusManager';
-import { FocusScope } from '@react-aria/focus';
+import { DropdownButton } from '../../Dropdown-button';
+//import { useFocusManager } from '../../Lib/FocusManager'; TODO: NOT WORKING
+import { FocusScope, useFocusManager } from '@react-aria/focus';  // TODO: MAKE INTERNAL
 import { Button } from '../../Button';
 
 export interface IPropTypes {
@@ -53,7 +53,7 @@ export const StaticButton = (args: any) => {
 		args.theme === 'tertiary' || args.theme === 'toggle' ? { marginLeft: '-0.1rem' } : { marginLeft: '0.1rem' }; 
 
 	return (
-		<ButtonGroup id="id-group" aria-label="button-group" root-ref={myRef} className="mr-xs" {...args}>
+		<ButtonGroup {...args} id="id-group" aria-label="button-group" root-ref={myRef} className="mr-xs">
 			<FocusScope>
 				<ToolbarButton shape="first" theme={args.theme}>
 					Publish
@@ -82,7 +82,7 @@ export const ChangingButton = (args: any) => {
 		args.theme === 'tertiary' || args.theme === 'toggle' ? { marginLeft: '-0.1rem' } : { marginLeft: '0.1rem' }; 
 
 	return (
-		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}>
+		<ButtonGroup {...args} id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs">
 			<FocusScope>
 				<ToolbarButton
 					shape="first"
@@ -118,7 +118,7 @@ export const ChangingButtonFromOption = (args: any) => {
 		args.theme === 'tertiary' || args.theme === 'toggle' ? { marginLeft: '-0.1rem' } : { marginLeft: '0.1rem' }; 
 
 	return (
-		<ButtonGroup id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs" {...args}>
+		<ButtonGroup {...args} id="id-group" aria-label="asdf" root-ref={myRef} className="mr-xs">
 			<FocusScope>
 				<ToolbarButton
 					shape="first"
@@ -166,13 +166,13 @@ export const ChangingButtonToggle = (args: any) => {
 
 	return (
 		<ButtonGroup
+			{...args}
 			id="id-group"
 			aria-label="Split button"
 			root-ref={myRef}
 			className="mr-xs"
 			onClick={onClickHandle}
 			selected={selected}
-			{...args}
 		>
 			<FocusScope>
 				<ToolbarButton

@@ -11,7 +11,7 @@ import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { IDummyProps } from '../../Button/types';
-import { DropdownButton } from '../../DropdownButton';
+import { DropdownButton } from '../../Dropdown-button';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -91,14 +91,16 @@ export const Base = (args: IPropTypes) => {
 			onClick={onClickHandle}
 			selected={_selected}
 		>
-			<ToolbarButton shape="first">Primary</ToolbarButton>
-			<ToolbarButton iconBefore="edit">Primary</ToolbarButton>
-			<ToolbarButton iconAfter="edit">Primary</ToolbarButton>
-			<ToolbarButton iconBefore="edit"></ToolbarButton>
-			<ToolbarButton>Primary</ToolbarButton>
-			<ToolbarButton>Primary</ToolbarButton>
-			<ToolbarButton disabled>Primary</ToolbarButton>
-			<ToolbarButton shape="last">Primary</ToolbarButton>
+			<Button tooltip={{ content: '1st tooltip button', position: 'bottom' }}>Primary</Button>
+			<Button iconBefore="edit" tooltip={{ content: '2nd tooltip' }}>
+				Primary
+			</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button iconBefore="edit"></Button>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+			<Button disabled>Primary</Button>
+			<Button>Primary</Button>
 		</ButtonGroup>
 	);
 };

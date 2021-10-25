@@ -1,7 +1,7 @@
 import * as React from 'react';
 
 import { DropdownButton } from './DropdownButtonDoc';
-import { TItem } from '../../DropdownButton/types';
+import { TItem } from '../../Dropdown-button/types';
 import { List as StatefulMenu } from '../../List';
 import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';

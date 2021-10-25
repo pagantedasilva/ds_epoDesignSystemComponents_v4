@@ -199,21 +199,26 @@ export const FocusControl = (args: ISmartProps) => {
 				isOpen={isOpen}
 				placement="right"
 				onClickOutside={() => setIsOpen(false)}
-				onClick={() => setIsOpen(true)}
+				onClick={() => setIsOpen(!isOpen)}
 				onEsc={() => setIsOpen(false)}
 				mountNode={myRef.current}
-				content={
+				content={() => (
 					<div className="m-s">
 						<p>
 							Press <kbd>tab</kbd> key
 						</p>
 						<Input aria-label="first input"></Input>
 						<br />
-						<Button theme="tertiary" onClick={() => setIsOpen(false)}>
+						<Button
+							theme="tertiary"
+							onClick={() => {
+								setIsOpen(false);
+							}}
+						>
 							Close
 						</Button>
 					</div>
-				}
+				)}
 			>
 				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)}>
 					Popover stateful example
