@@ -28,6 +28,10 @@ export interface ISharedOwnProps {
 	 * Defines a gap between buttons
 	 */
 	columnGap?: string;
+	/**
+	 * Defines a gap between buttons
+	 */
+	disableKeyboardSupport?: boolean;
 }
 
 type ISharedExternalProps = Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; // External libraries props shared between smart and dummy
