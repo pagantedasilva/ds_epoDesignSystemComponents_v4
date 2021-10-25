@@ -11,8 +11,6 @@ const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.l
 export const RenderBasicItemsList = (item: TItem) => {
 	const [css] = useStyletron();
 
-	console.log('typeof item.icon', typeof item.icon, item.icon);
-
 	let enhancer;
 	if (typeof item.icon == 'string') {
 		enhancer = (
@@ -82,8 +80,7 @@ export const RenderChildComponents = ({
 	onItemSelect: any;
 	items: any;
 	styleListContainer?: any;
-}) => 
-{
+}) => {
 	console.log('styleListContainer', styleListContainer);
 	return (
 		<StatefulMenu

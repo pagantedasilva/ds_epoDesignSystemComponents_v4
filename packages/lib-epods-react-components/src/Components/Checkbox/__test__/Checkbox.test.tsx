@@ -86,4 +86,40 @@ describe('Checkbox component', () => {
 		render(<CheckboxWithTheme />);
 		expect(screen.getByTestId('epo-checkbox')).toContainHTML('aria-checked="true"');
 	});
+	test('is rendered with base checked icon', async () => {
+		const CheckboxWithTheme = wrappedWithTheme(
+			<Checkbox
+				data-testid="epo-checkbox"
+				aria-label="Checkbox label"
+				data-attr="custom attr"
+				id="test-id"
+				name="test-name"
+				description="Medium description"
+				checked
+			>
+				Checkbox label
+			</Checkbox>,
+		);
+
+		render(<CheckboxWithTheme />);
+		expect(screen.getByText('checked')).toBeInTheDocument();
+	});
+	test('is rendered with base remove icon', async () => {
+		const CheckboxWithTheme = wrappedWithTheme(
+			<Checkbox
+				data-testid="epo-checkbox"
+				aria-label="Checkbox label"
+				data-attr="custom attr"
+				id="test-id"
+				name="test-name"
+				description="Medium description"
+				isIndeterminate
+			>
+				Checkbox label
+			</Checkbox>,
+		);
+
+		render(<CheckboxWithTheme />);
+		expect(screen.getByText('remove')).toBeInTheDocument();
+	});
 });

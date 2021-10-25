@@ -110,4 +110,25 @@ describe.only('Dossier input component', () => {
 
 		expect(screen.getByText(NO_RESULTS_FROUND_MESSAGE)).toBeInTheDocument();
 	});
+
+	test('is rendered with base icons', async () => {
+		const DossierInputWithTheme = wrappedWithTheme(
+			<DossierInput
+				searchResult={searchResults}
+				recentOpenedDossiers={recentOpenedDossiers}
+				onSearchTrigger={value => console.log('searching...', value)}
+				onSelectDossier={value => console.log('Dossier selected: ', value)}
+				data-testid="epo-dossier-input"
+			/>,
+		);
+		render(<DossierInputWithTheme />);
+		const input = screen.getByLabelText('Search dossier');
+
+		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+		await fireEvent.click(screen.getByLabelText('Open modal'));
+		await fireEvent.change(input, { target: { value: 'aa' } });
+		expect(screen.getByText('keyboard_arrow_up')).toBeInTheDocument();
+		expect(screen.getByText('search')).toBeInTheDocument();
+		expect(screen.getByText('open_in_new')).toBeInTheDocument();
+	});
 });
