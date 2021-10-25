@@ -1,12 +1,8 @@
 import React from 'react';
 import { StatefulPopover, PLACEMENT } from 'baseui/popover';
-// import { mergeOverrides } from 'baseui'; // See TODO bellow
 import { IDummyProps } from './types';
-import { MIcon, NoIcon } from '../Icon';
 import { Button } from '../Button';
-
 import { overrides } from './overrides';
-import { COLOR_OPTIONS } from './styles';
 import { List } from '../List';
 
 export const View = (props: IDummyProps) => {
@@ -47,7 +43,6 @@ export const View = (props: IDummyProps) => {
 								onItemSelect(item);
 							}
 						}}
-						//overrides={mergeOverrides(overrides(props, close), clientOverrides)}
 						overrides={overrides(props, close)} // TODO: Check fail builds
 					/>
 				)}
