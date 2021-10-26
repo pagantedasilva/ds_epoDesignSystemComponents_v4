@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { DocDialog as Dialog, IPropTypes } from './DialogDoc';
-import { Dialog as BaseDialog } from '../base';
+import { Dialog as BaseDialog, ModalBody, ModalHeader } from '../base';
 
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
@@ -73,10 +73,11 @@ export const BaseComponent = ({ header = 'Lorem ipsum dolor sit amet', ...args }
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<BaseDialog icon="chat" kind="neutral" isOpen={isOpen} onClose={() => setIsOpen(false)} {...args}>
-				<p>
+				<ModalHeader>Title</ModalHeader>
+				<ModalBody>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.
-				</p>
+				</ModalBody>
 			</BaseDialog>
 		</>
 	);

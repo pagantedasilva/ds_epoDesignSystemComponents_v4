@@ -3,9 +3,7 @@ import { Modal as BaseUIDialog, ModalProps as BaseUIDialogProps } from 'baseui/m
 import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
-const BaseComponentDialog = React.forwardRef((props: BaseUIDialogProps, ref: any) => {
-	return <BaseUIDialog ref={ref} {...props} />;
-});
+const BaseComponentDialog = (props: BaseUIDialogProps) => <BaseUIDialog {...props} />;
 
 export const Dialog = withOverrides<BaseUIDialogProps>(BaseComponentDialog, BaseComponentStyling as any);
 
