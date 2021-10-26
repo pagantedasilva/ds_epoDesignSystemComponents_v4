@@ -12,18 +12,16 @@ export const View = (props: IDummyProps) => {
 		styleListContainer = {
 			width: '300px',
 		},
-		overrides: clientOverrides,
 		icon,
 		disabled = false,
 		multiselect,
 		children,
-		forceShape,
+		forceShape = 'default',
 		className,
 		popoverPlacement = PLACEMENT.bottomLeft,
+		shape,
 		...rest
 	} = props;
-
-	const _forceShape = forceShape ? { shape: forceShape } : {};
 
 	return (
 		<>
@@ -48,12 +46,12 @@ export const View = (props: IDummyProps) => {
 				)}
 			>
 				<Button
+					{...rest}
 					disabled={disabled}
 					className={'mb-s ' + className}
 					iconBefore={icon}
 					iconAfter="keyboard_arrow_down"
-					{...rest}
-					{..._forceShape}
+					shape={shape || forceShape}
 				>
 					{props.children || (icon && ' ')}
 				</Button>
