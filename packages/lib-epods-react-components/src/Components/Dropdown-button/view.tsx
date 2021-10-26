@@ -58,7 +58,7 @@ export const View = (props: IDummyProps) => {
 					iconAfter="keyboard_arrow_down"
 					{..._icon}
 					/* {...rest}
-					{..._forceShape} */
+					{..._forceShape}   */
 					shape={shape || forceShape}
 				>
 					{props.children || (icon && ' ')}
