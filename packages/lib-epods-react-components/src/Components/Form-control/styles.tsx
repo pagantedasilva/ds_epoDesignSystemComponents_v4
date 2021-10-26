@@ -23,6 +23,7 @@ export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $pos
 	const fontDef = {
 		fontSize: 'var(--epods--fcontrol-' + _size + '-label-font-size)',
 		lineHeight: 'var(--epods--fcontrol-' + _size + '-label-line-height-size)',
+		fontFamily: 'var(--epods--font-secondary-semibold)',
 	};
 	return {
 		//...$theme.typography.font200,
@@ -38,9 +39,10 @@ export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $p
 	const fontDef = {
 		fontSize: 'var(--epods--fcontrol-' + _size + '-caption-font-size)',
 		lineHeight: 'var(--epods--fcontrol-' + _size + '-caption-line-height-size)',
+		fontFamily: 'var(--epods--font-secondary)',
 	};
 	return {
-		fontFamily: $theme.typography.fontBaseP.fontFamily,
+		//fontFamily: $theme.typography.fontBaseP.fontFamily,
 		...fontDef,
 		// TODO: lineHeight: $theme.typography.fontBaseP.lineHeight,
 		color: $disabled ? $theme.colors.grey500 : statusColor,
