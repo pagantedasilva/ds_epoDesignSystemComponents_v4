@@ -54,12 +54,12 @@ export const dialogHeaderIconStyles = (theme: typeof Theme) => {
 	return { marginRight: theme.dialog.iconMargin };
 };
 
-export const dialogCloseIconStyle = (theme: typeof Theme) => {
+export const dialogCloseIconStyle = (theme: typeof Theme = {}) => {
 	return {
 		cursor: 'pointer',
 		position: 'absolute',
-		top: theme.dialog.closeIconTop,
-		right: theme.dialog.closeIconRight,
+		top: theme?.dialog?.closeIconTop || 'var(--epods--dialog-header-closeicon-top)',
+		right: theme?.dialog?.closeIconRight || 'var(--epods--dialog-header-closeicon-right)',
 	} as StyleObject;
 };
 
