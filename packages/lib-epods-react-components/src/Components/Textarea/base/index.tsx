@@ -3,10 +3,8 @@ import { Textarea as BaseUITextarea, TextareaProps as BaseUITextareaProps } from
 import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
-const BaseComponentDatepicker = React.forwardRef((props: BaseUITextareaProps, ref: any) => {
-	return <BaseUITextarea ref={ref} {...props} />;
-});
+const BaseComponentTextarea = (props: BaseUITextareaProps) => <BaseUITextarea {...props} />;
 
-export const Textarea = withOverrides<BaseUITextareaProps>(BaseComponentDatepicker, BaseComponentStyling as any);
+export const Textarea = withOverrides<BaseUITextareaProps>(BaseComponentTextarea, BaseComponentStyling as any);
 
 export type TextareaProps = BaseUITextareaProps;
