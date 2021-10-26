@@ -227,6 +227,10 @@ export interface ISharedExternalProps {
 	 */
 	rows?: number;
 	/**
+	 * Number of rows to display per page.
+	 */
+	rowsPerPage?: number;
+	/**
 	 * Number of total records, defaults to length of value when not defined.
 	 */
 	totalRecords?: number;

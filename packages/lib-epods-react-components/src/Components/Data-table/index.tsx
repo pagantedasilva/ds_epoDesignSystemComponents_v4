@@ -10,7 +10,6 @@ import { Paginator } from '../Paginator-prime';
 export { Column, Row, ColumnGroup };
 
 export const PAGINATOR_TYPE = 'GoToLabel';
-export const ROWS_PER_PAGE = 3;
 
 const getPageNumber = (inputNumber: any, totalPages: any) => {
 	if (isNaN(parseInt(inputNumber))) return;
@@ -25,12 +24,12 @@ const getPageNumber = (inputNumber: any, totalPages: any) => {
 export type DataTableProps = ISmartProps;
 
 export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
-	const { columns, value, hideColumns } = props;
+	const { columns, value, hideColumns, rowsPerPage = 3 } = props;
 
 	const [selectedColumns, setSelectedColumns] = React.useState(columns);
 	const [firstPage, setFirstPage] = useState<number>(0);
 	const [currentPage, setCurrentPage] = useState<number | undefined>(1);
-	const [customRows, setCustomRows] = useState(ROWS_PER_PAGE);
+	const [customRows, setCustomRows] = useState(rowsPerPage);
 	const [data, setData] = useState<any[]>([]);
 	const [totalFilteredRecords, setFilteredTotalRecords] = useState<number>();
 
