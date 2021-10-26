@@ -76,7 +76,7 @@ export const BaseComponent = ({ header = 'Lorem ipsum dolor sit amet', ...args }
 				<ModalHeader>Title</ModalHeader>
 				<ModalBody>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
-					Maecenas aliquet mauris ut tempus.
+					Maecenas aliquet mauris ut tempuss.
 				</ModalBody>
 			</BaseDialog>
 		</>
