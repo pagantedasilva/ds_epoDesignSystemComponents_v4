@@ -1,5 +1,7 @@
 import TreeNode from 'primereact/components/treenode/TreeNode';
+import { Paginator } from 'primereact/paginator';
 import { Column } from '../Column';
+import { PaginatorTemplateOptions } from '../Paginator-prime/types';
 
 type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
@@ -148,7 +150,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Template of the paginator.
 	 */
-	// paginatorTemplate?: Paginator.PaginatorTemplate;
+	paginatorTemplate?: any;
 	/**
 	 * Content for the left side of the paginator.
 	 */
@@ -181,6 +183,10 @@ export interface ISharedExternalProps {
 	 * Number of rows to display per page.
 	 */
 	rows?: number;
+	/**
+	 * Number of rows to display per page.
+	 */
+	rowsPerPage?: number;
 	/**
 	 * Number of total records, defaults to length of value when not defined.
 	 */

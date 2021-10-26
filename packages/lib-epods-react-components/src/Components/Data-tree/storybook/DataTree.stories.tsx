@@ -23,7 +23,7 @@ export const Base = () => {
 	};
 
 	const getHeader = globalFilterKey => {
-		console.log('selection', setSelectedNodeKeys1);
+		// console.log('selection', setSelectedNodeKeys1);
 
 		return (
 			<>

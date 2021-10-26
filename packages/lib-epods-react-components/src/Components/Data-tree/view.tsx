@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 
 import { TreeTable } from 'primereact/treetable';
 import { IDummyProps } from './types';
