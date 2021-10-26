@@ -54,7 +54,8 @@ describe('Button-group component', () => {
 		expect(getByTestId('epo-buttongroup-radio')).toMatchSnapshot();
 	});
 
-	test('is rendered with checkbox buttons', () => {
+	// TODO: Enable the test after Manu's changes
+	xtest('is rendered with checkbox buttons', () => {
 		//TODO We don't have checkboxes inside button groups
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Checkbox data-testid="epo-buttongroup-checkbox">Checkbox</Checkbox>,

@@ -109,29 +109,29 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, spanRef) as any;
 
 	return (
-		<LocaleProvider locale={localeDropdown(props)}>
-			<SelectComponent
-				{...props}
-				ref={combinedRef}
-				valueComponent={props.multi ? MultiValue : SingleValue}
-				error={error}
-				onBlurResetsInput={false}
-				backspaceRemoves={backspaceRemoves}
-				getOptionLabel={getOptionLabel || getLabel}
-				labelKey={labelKey}
-				valueKey={valueKey}
-				disabled={props.disabled || props.readOnly}
-				onOpen={() => {
-					setIsExpanded(true);
-					props.onOpen && props.onOpen();
-				}}
-				onClose={() => {
-					setIsExpanded(false);
-					props.onClose && props.onClose();
-				}}
-				overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
-			/>
-			<span ref={spanRef}></span>
-		</LocaleProvider>
+			<LocaleProvider locale={localeDropdown(props)}>
+				<SelectComponent
+					{...props}
+					ref={combinedRef}
+					valueComponent={props.multi ? MultiValue : SingleValue}
+					error={error}
+					onBlurResetsInput={false}
+					backspaceRemoves={backspaceRemoves}
+					getOptionLabel={getOptionLabel || getLabel}
+					labelKey={labelKey}
+					valueKey={valueKey}
+					disabled={props.disabled || props.readOnly}
+					onOpen={() => {
+						setIsExpanded(true);
+						props.onOpen && props.onOpen();
+					}}
+					onClose={() => {
+						setIsExpanded(false);
+						props.onClose && props.onClose();
+					}}
+					overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
+				/>
+				<span ref={spanRef}></span>
+			</LocaleProvider>
 	);
 });
