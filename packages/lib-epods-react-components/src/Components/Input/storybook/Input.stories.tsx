@@ -5,11 +5,10 @@ import { DocInput as Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { Input as _Input } from '../';
-import { Input as BaseInput } from '../base';
+import { Input as BaseInput, InputProps } from '../base';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
-import { InputProps } from 'baseui/input';
 
 export default {
 	title: 'Form/Input',
