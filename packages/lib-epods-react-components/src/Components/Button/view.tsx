@@ -49,10 +49,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			overrides={
 				overrides
 					? mergeOverrides(
-							customOverrides(props, newProps, !!props.children, ariaChecked) as Overrides<any>,
+							customOverrides(
+								props,
+								newProps,
+								!!props.children || !!props.text,
+								ariaChecked,
+							) as Overrides<any>,
 							overrides as Overrides<any>,
 					  )
-					: (customOverrides(props, newProps, !!props.children, ariaChecked) as Overrides<any>)
+					: (customOverrides(props, newProps, !!props.children || !!props.text, ariaChecked) as Overrides<
+							any
+					  >)
 			}
 			ref={ref}
 		>

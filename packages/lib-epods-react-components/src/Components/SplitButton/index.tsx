@@ -20,7 +20,7 @@ export interface IPropTypes {
 }
 
 export const ToolbarButton = (props: any) => {
-	let focusManager = useFocusManager();
+/* 	let focusManager = useFocusManager();
 
 	const onKeyDown = (e: { key: any }) => {
 		switch (e.key) {
@@ -31,13 +31,13 @@ export const ToolbarButton = (props: any) => {
 				focusManager && focusManager.focusPrevious({ wrap: false });
 				break;
 		}
-	};
+	}; */
 
-	return <Button {...props} tabIndex={0} onKeyDown={onKeyDown} />;
+	return <Button {...props} tabIndex={0}/*  onKeyDown={onKeyDown} */ />;
 };
 
 export const ToolbarDropdownButton = (props: any) => {
-	let focusManager = useFocusManager();
+/* 	let focusManager = useFocusManager();
 
 	const onKeyDown = (e: { key: any }) => {
 		switch (e.key) {
@@ -53,8 +53,8 @@ export const ToolbarDropdownButton = (props: any) => {
 				break;
 		}
 	};
-
-	return <DropdownButton {...props} tabIndex={0} id="dropdownButton" onKeyDown={onKeyDown} />;
+ */
+	return <DropdownButton {...props} tabIndex={0} id="dropdownButton" /* onKeyDown={onKeyDown} */ />;
 };
 
 export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
@@ -76,7 +76,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 	const [selected, setSelected] = React.useState(false);
 
 	const buttonsGap =
-		theme === 'tertiary' || theme === 'toggle' ? { marginLeft: '-0.1rem' } : { marginLeft: '0.1rem' };
+		theme === 'tertiary' || theme === 'toggle' ? { marginLeft: '-0.3rem' } : { marginLeft: '0.2rem' };
 
 	useEffect(() => {
 		if (labeledBy) {
@@ -84,44 +84,40 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		}
 	}, []);
 
-	const _iconB =
+	const _iconB:{ iconBefore?: string | boolean } =
 		labeledBy === 'icon' || labeledBy === 'icon-label' ? { iconBefore: (!icon && buttonLabel.icon) || icon } : {};
 
 	const _label =
 		labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel.label) || label : undefined;
 
 	return (
-		<ButtonGroup {...rest} aria-label="button-group" ref={ref} className="mr-xs">
-			<FocusScope>
-				<ToolbarButton
-					onClick={() => {
-						toogleActionButton && setSelected(!selected);
-						onClickActionButton && onClickActionButton(selected);
-					}}
-					isSelected={selected}
-					shape="first"
-					theme={theme}
-					size={size}
-					{..._iconB}
-					text={_label}
-				/>
-				<ToolbarDropdownButton
-					style={{ ...buttonsGap }}
-					shape="last"
-					theme={theme}
-					size={size}
-					styleListContainer={{
-						width: '110px',
-					}}
-					popoverPlacement={'bottomRight'}
-					icon={null}
-					onItemSelect={({ item }: any) => {
-						labelFromOptions && setButtonLabel(item);
-						onItemSelect && onItemSelect(item);
-					}}
-					items={items}
-				/>
-			</FocusScope>
+		<ButtonGroup {...rest} aria-label="button-group" ref={ref} className="mr-xs" theme={theme} size={size}>
+			{/* <FocusScope> */}
+			<Button
+				onClick={() => {
+					toogleActionButton && setSelected(!selected);
+					onClickActionButton && onClickActionButton(selected);
+				}}
+				isSelected={selected}
+				shape="first"
+				{..._iconB}
+				text={_label}
+			/>
+			<DropdownButton
+				//style={{ ...buttonsGap }}
+				shape="last"
+				styleListContainer={{
+					width: '110px',
+				}}
+				popoverPlacement={'bottomRight'}
+				icon={null as any}
+				onItemSelect={({ item }: any) => {
+					labelFromOptions && setButtonLabel(item);
+					onItemSelect && onItemSelect(item);
+				}}
+				items={items as any}
+			/>
+			{/* </FocusScope> */}
 		</ButtonGroup>
 	);
 });

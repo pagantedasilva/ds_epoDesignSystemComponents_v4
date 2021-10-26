@@ -17,16 +17,17 @@ export const View = (props: IDummyProps) => {
 		disabled = false,
 		multiselect,
 		children,
-		forceShape = 'default',
+		forceShape,
 		className,
 		overrides,
 		popoverPlacement = PLACEMENT.bottomLeft,
 		shape,
+		size,
 		...rest
 	} = props;
 
-	const _forceShape = forceShape ? { shape: forceShape } : {};
-	const _icon = icon ? { iconBefore: icon } : {};
+	const _forceShape: { shape?: string } = forceShape ? { shape: forceShape } : {};
+	const _icon: { iconBefore?: string } = icon ? { iconBefore: icon } : {};
 	const [css] = useStyletron();
 
 	return (
@@ -52,17 +53,15 @@ export const View = (props: IDummyProps) => {
 				)}
 			>
 				<Button
-					{...rest}
 					disabled={disabled}
-					className={'mb-s ' + className + ' ' + css({ marginLeft: '0.1rem' })}
+					className={'mb-s ' + className}
 					iconAfter="keyboard_arrow_down"
 					{..._icon}
-					/* {...rest}
-					{..._forceShape}   */
-					shape={shape || forceShape}
-				>
-					{props.children || (icon && ' ')}
-				</Button>
+					{...rest}
+					size={size}
+					shape={forceShape || shape}
+					text={props.children || (icon && ' ')}
+				/>
 			</StatefulPopover>
 		</>
 	);

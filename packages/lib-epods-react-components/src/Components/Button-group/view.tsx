@@ -81,16 +81,17 @@ export const View = (props: IDummyProps) => {
 							childrenProps={children.props}
 							shape={shape}
 							theme={props.theme}
+							size={props.size}
 							tabIndex="0" // TODO - ask Joao
 							className={
 								props.theme === 'tertiary' || props.theme === 'toggle'
-							? `${item?.props?.className} ${css({
-									...buttonClassName,
-									...sizeMiniWidth(props, item?.props),
-							  })}`
-							: `${item?.props?.className} ${css({
-									...sizeMiniWidth(props, item?.props),
-							  })}`
+									? `${item?.props?.className} ${css({
+											...buttonClassName,
+											//...sizeMiniWidth(props, item?.props),
+									  })}`
+									: `${item?.props?.className} ${css({
+											//...sizeMiniWidth(props, item?.props),
+									  })}`
 							}
 							disableKeyboardSupport={disableKeyboardSupport}
 						/>
