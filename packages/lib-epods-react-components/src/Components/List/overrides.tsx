@@ -82,56 +82,52 @@ export const RenderChildComponents = ({
 	onItemSelect: any;
 	items: any;
 	styleListContainer?: any;
-}) => 
-{
-	console.log('styleListContainer', styleListContainer);
-	return (
-		<StatefulMenu
-			size="compact"
-			items={itemsParameter}
-			onItemSelect={(item: any) => {
-				close && close();
-				onItemSelect && onItemSelect(item);
-			}}
-			overrides={{
-				List: {
-					style: {
-						boxShadow: '0 0 0 transparent',
-						...styleListContainer,
-					},
+}) => (
+	<StatefulMenu
+		size="compact"
+		items={itemsParameter}
+		onItemSelect={(item: any) => {
+			close && close();
+			onItemSelect && onItemSelect(item);
+		}}
+		overrides={{
+			List: {
+				style: {
+					boxShadow: '0 0 0 transparent',
+					...styleListContainer,
 				},
-				/* OptgroupHeader: {    // TODO: v3.0
+			},
+			/* OptgroupHeader: {    // TODO: v3.0
 						style: ({ $theme }) => {
 							return {
 							}
 						}
 					}, */
-				Option: {
-					props: {
-						getItemLabel: (item: any) => {
-							return <RenderBasicItemsList {...item} />;
-						},
-						getChildMenu: (item: any) => {
-							return item.subList ? (
-								<RenderChildComponents
-									styleListContainer={styleListContainer}
-									close={close}
-									onItemSelect={onItemSelect}
-									items={item.subList}
-								/>
-							) : null;
-						},
-						overrides: {
-							ListItem: {
-								style: ListItemStyle,
-							},
+			Option: {
+				props: {
+					getItemLabel: (item: any) => {
+						return <RenderBasicItemsList {...item} />;
+					},
+					getChildMenu: (item: any) => {
+						return item.subList ? (
+							<RenderChildComponents
+								styleListContainer={styleListContainer}
+								close={close}
+								onItemSelect={onItemSelect}
+								items={item.subList}
+							/>
+						) : null;
+					},
+					overrides: {
+						ListItem: {
+							style: ListItemStyle,
 						},
 					},
 				},
-			}}
-		/>
-	);
-};
+			},
+		}}
+	/>
+);
 
 export const overrides = (props: IDummyProps) => {
 	const {

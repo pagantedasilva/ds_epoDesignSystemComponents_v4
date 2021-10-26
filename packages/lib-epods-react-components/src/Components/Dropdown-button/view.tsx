@@ -2,7 +2,7 @@ import React from 'react';
 import { StatefulPopover, PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
-import { overrides } from './overrides';
+import { overrides as customOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
 
@@ -13,15 +13,15 @@ export const View = (props: IDummyProps) => {
 		styleListContainer = {
 			width: '300px',
 		},
-		overrides: clientOverrides,
 		icon,
 		disabled = false,
 		multiselect,
 		children,
-		forceShape,
+		forceShape = 'default',
 		className,
-		shape,
+		overrides,
 		popoverPlacement = PLACEMENT.bottomLeft,
+		shape,
 		...rest
 	} = props;
 
@@ -47,17 +47,19 @@ export const View = (props: IDummyProps) => {
 								onItemSelect(item);
 							}
 						}}
-						overrides={overrides(props, close)} // TODO: Check fail builds
+						overrides={customOverrides(props, close)} // TODO: Check fail builds
 					/>
 				)}
 			>
 				<Button
+					{...rest}
 					disabled={disabled}
 					className={'mb-s ' + className + ' ' + css({ marginLeft: '0.1rem' })}
 					iconAfter="keyboard_arrow_down"
 					{..._icon}
-					{...rest}
-					{..._forceShape}
+					/* {...rest}
+					{..._forceShape} */
+					shape={shape || forceShape}
 				>
 					{props.children || (icon && ' ')}
 				</Button>
