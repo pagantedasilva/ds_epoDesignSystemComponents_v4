@@ -37,6 +37,8 @@ const phaseOptions = [
 	{ label: 'Opposition', id: 'opposition' },
 	{ label: 'Appeal', id: 'appeal' },
 	{ label: 'Post grand', id: 'post grand' },
+	{ label: 'Intake', id: 'intake' },
+	{ label: 'Receiving Section/Office', id: 'receiving section office' },
 	{ label: 'Default', id: 'default' },
 ];
 
@@ -72,7 +74,7 @@ export const Basic = () => {
 			<div className="d-flex">
 				<FormControl caption="Select the phase" label={<>Phase</>}>
 					<Dropdown
-						className={css({ width: '30rem', marginRight: '2rem' })}
+						className={css({ width: '35rem', marginRight: '2rem' })}
 						id="epo-dropdown-82728"
 						value={phaseValue}
 						onChange={params => setPhaseValue(params.value)}

@@ -2,9 +2,8 @@ import React, { useEffect } from 'react';
 import { ButtonGroup } from '../Button-group';
 import { DropdownButton } from '../Dropdown-button';
 //import { useFocusManager } from '../../Lib/FocusManager'; TODO: NOT WORKING
-import { FocusScope, useFocusManager } from '@react-aria/focus';  // TODO: MAKE INTERNAL
+import { FocusScope, useFocusManager } from '@react-aria/focus'; // TODO: MAKE INTERNAL
 import { Button } from '../Button';
-import { useStyletron } from '../../Themes';
 
 export interface IPropTypes {
 	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle' | 'tertiary-phantom' | 'toggle-phantom';
@@ -24,7 +23,6 @@ export const ToolbarButton = (props: any) => {
 	let focusManager = useFocusManager();
 
 	const onKeyDown = (e: { key: any }) => {
-		console.log(focusManager);
 		switch (e.key) {
 			case 'ArrowRight':
 				focusManager && focusManager.focusNext({ wrap: false });

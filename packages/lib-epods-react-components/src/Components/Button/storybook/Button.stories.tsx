@@ -52,7 +52,11 @@ export default {
 	},
 };
 
-export const Info = ({ children = 'Button', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
+export const Info = ({ children = 'Button', ...args }: IPropTypes) => (
+	<Button {...args} className="m-l" theme="secondary">
+		{children}
+	</Button>
+);
 
 export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (

@@ -6,12 +6,47 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { useStyletron } from '../../Themes';
 import { lastButtonStyles, firstButtonStyles, buttonBaseStyles, sizeMiniWidth } from './styles';
 import { mergeOverrides } from 'baseui';
+import { FocusScope, useFocusManager } from '@react-aria/focus';
+// import { useFocusManager } from '../../Lib/FocusManager';
+
+export const ToolbarButton = (props: any) => {
+	let focusManager = useFocusManager();
+	const { item, childrenProps, disableKeyboardSupport = false, ...rest } = props;
+
+	const onKeyDown = (e: any) => {
+		switch (e.key) {
+			case 'ArrowRight':
+				focusManager && focusManager.focusNext({ wrap: false });
+				break;
+			case 'ArrowLeft':
+				focusManager && focusManager.focusPrevious({ wrap: false });
+				break;
+		}
+	};
+
+	const propsElement = disableKeyboardSupport
+		? {
+				...childrenProps,
+				...item?.props,
+				...rest,
+		  }
+		: {
+				...childrenProps,
+				...item?.props,
+				onKeyDown,
+				...rest,
+		  };
+
+	return React.cloneElement(item, propsElement);
+};
 
 export const View = (props: IDummyProps) => {
-	const { children, overrides, ...rest } = props;
+	const { children, overrides, disableKeyboardSupport, ...rest } = props;
 	const dataEpoAttr = 'buttongroup';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
+	let shape;
+	let buttonClassName;
 
 	return (
 		<ButtonGroup
@@ -26,50 +61,42 @@ export const View = (props: IDummyProps) => {
 					: customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)
 			}
 		>
-			{React.Children.map(children, (item, index) => {
-				if (!props.shape || props.shape === 'default') {
-					if (index === 0) {
-						return React.cloneElement(item as any, {
-							...children?.props,
-							...item?.props,
-							theme: props.theme,
-							tabIndex: 0,
-							className:
-								props.theme === 'tertiary' || props.theme === 'toggle'
-									? `${item?.props?.className} ${css(firstButtonStyles)}`
-									: item?.props?.className,
-						});
+			<FocusScope>
+				{React.Children.map(children, (item, index) => {
+					shape = item.props.shape || props.shape || 'square';
+					buttonClassName = buttonBaseStyles;
+
+					if (!props.shape || props.shape === 'default') {
+						if (index === 0) {
+							shape = item.props.shape || props.shape || 'first';
+							buttonClassName = firstButtonStyles;
+						}
+						if (index === React.Children.toArray(props.children).length - 1) {
+							shape = item.props.shape || props.shape || 'last';
+						}
 					}
-					if (index === React.Children.toArray(props.children).length - 1) {
-						return React.cloneElement(item, {
-							...children.props,
-							...item?.props,
-							theme: props.theme,
-							tabIndex: 0,
-							className:
+					return (
+						<ToolbarButton
+							item={item}
+							childrenProps={children.props}
+							shape={shape}
+							theme={props.theme}
+							tabIndex="0" // TODO - ask Joao
+							className={
 								props.theme === 'tertiary' || props.theme === 'toggle'
-									? `${item?.props?.className} ${css(lastButtonStyles)}`
-									: item?.props?.className,
-						});
-					}
-				}
-				return React.cloneElement(item, {
-					...children.props,
-					...item?.props,
-					shape: props.shape,
-					theme: props.theme,
-					tabIndex: 0,
-					className:
-						props.theme === 'tertiary' || props.theme === 'toggle'
 							? `${item?.props?.className} ${css({
-									...buttonBaseStyles,
+									...buttonClassName,
 									...sizeMiniWidth(props, item?.props),
 							  })}`
 							: `${item?.props?.className} ${css({
 									...sizeMiniWidth(props, item?.props),
-							  })}`,
-				});
-			})}
+							  })}`
+							}
+							disableKeyboardSupport={disableKeyboardSupport}
+						/>
+					);
+				})}
+			</FocusScope>
 		</ButtonGroup>
 	);
 };

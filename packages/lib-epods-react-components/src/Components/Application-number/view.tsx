@@ -11,7 +11,15 @@ import {
 import { IDummyProps } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
 
-const validPhases = ['search', 'examination', 'opposition', 'appeal', 'post grand'];
+const validPhases = [
+	'search',
+	'examination',
+	'opposition',
+	'appeal',
+	'post grand',
+	'intake',
+	'receiving section office',
+];
 
 function ViewLocal(props: IDummyProps) {
 	const { phase = '', language = 'EN', contextMenu, number, dossierNumber } = props;
@@ -55,13 +63,13 @@ function ViewLocal(props: IDummyProps) {
 		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
 			<div className={css({ display: 'flex' })} onClick={() => writeToClipboard(number)}>
 				{isPhaseDisplayed && (
-					<Tooltip content={phaseTooltip} placement="bottom">
+					<Tooltip content={phaseTooltip} placement="top">
 						<button className={phaseCssRules}>{codePhase}</button>
 					</Tooltip>
 				)}
 				<Tooltip
 					content="Click to copy the number"
-					placement="right"
+					placement="top"
 					mountNode={ref.current ? ref.current : undefined}
 				>
 					<button
@@ -71,7 +79,7 @@ function ViewLocal(props: IDummyProps) {
 						{number}
 					</button>
 				</Tooltip>
-				<Tooltip content="Procedural language" placement="bottom">
+				<Tooltip content="Procedural language" placement="top">
 					{language && <button className={css(applicationLanguageStyle(number, theme))}>{language}</button>}
 				</Tooltip>
 				<span ref={ref}></span>

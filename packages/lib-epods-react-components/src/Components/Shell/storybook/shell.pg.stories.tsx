@@ -15,6 +15,9 @@ import { Avatar } from '../../Avatar';
 import { Drawer, DrawerTitle } from '../../Drawer';
 import { Popover } from '../../Popover';
 import { Sidebar, SidebarGroup, SidebarItem } from '../../Sidebar';
+import { ButtonGroup } from '../../Button-group';
+import { FocusManager } from '../../../Lib/FocusManager';
+
 export default {
 	title: 'Drupal/Templates/Shell',
 	//component: RadioGroup,
@@ -37,6 +40,16 @@ export default {
 		},
 	},
 };
+
+const ButtonGroupInstance = () => (
+	<ButtonGroup theme="tertiary" className="mr-s">
+		<Button iconBefore="edit">Fixed toolbar</Button>
+		<Button iconBefore="edit" />
+		<Button iconBefore="edit" />
+		<Button iconBefore="edit" />
+		<Button iconBefore="edit" />
+	</ButtonGroup>
+);
 
 export const PlaygroundLite = ({ ...args }: any) => {
 	const [value, setValue] = useState('1');
@@ -228,8 +241,34 @@ export const PlaygroundLite = ({ ...args }: any) => {
 						</SidebarGroup>
 					</Sidebar>
 				</div>
-				<div className="flex-grow-1 p-m overflow-hidden scrollable-y position-relative main-content-container">
-					<PlaceholderComponent />
+				<div className="flex-grow-1 overflow-hidden scrollable-y position-relative main-content-container mt-s">
+					<div
+						className="p-s pl-m pb-m d-flex"
+						style={{
+							borderBottom: '1px solid var(--epods--color-bluegrey-100)',
+						}}
+					>
+						<FocusManager whitelistSelector="*:first-of-type">
+							<ButtonGroup theme="tertiary" className="mr-s" disableKeyboardSupport>
+								<Button iconBefore="edit">Fixed toolbar</Button>
+								<Button iconBefore="edit" />
+								<Button iconBefore="edit" />
+								<Button iconBefore="edit" />
+								<Button iconBefore="edit" />
+							</ButtonGroup>
+							<ButtonGroup theme="tertiary" className="mr-s" disableKeyboardSupport>
+								<Button iconBefore="edit">Fixed toolbar</Button>
+								<Button iconBefore="edit" />
+								<Button iconBefore="edit" />
+								<Button iconBefore="edit" />
+								<Button iconBefore="edit" />
+							</ButtonGroup>
+							<Button iconBefore="more_horiz" theme="tertiary" />
+						</FocusManager>
+					</div>
+					<div className="p-m">
+						<PlaceholderComponent />
+					</div>
 				</div>
 			</div>
 		</div>

@@ -1,13 +1,11 @@
 import { addons } from '@storybook/addons';
 import epoTheme from './epoTheme';
-//import '@epo/css-framework/lib/index.min.css';
-//import '@epo/css-framework-fonts/lib/index.min.css';
-import '@epo/css-framework-modules-testing/lib/reset.min.css';
-import '@epo/css-framework-modules-testing/lib/root.min.css';
-import '@epo/css-framework-modules-testing/lib/base.min.css';
-import '@epo/css-framework-modules-testing/lib/fontfaces.min.css';
-import '@epo/css-framework-modules-testing/lib/typography.min.css';
-import '@epo/css-framework-modules-testing/lib/layout.min.css';
+import '@epo/css-framework-modules/lib/reset.min.css';
+import '@epo/css-framework-modules/lib/root.min.css';
+import '@epo/css-framework-modules/lib/base.min.css';
+import '@epo/css-framework-modules/lib/fontfaces.min.css';
+import '@epo/css-framework-modules/lib/typography.min.css';
+import '@epo/css-framework-modules/lib/layout.min.css';
 import './manager-head.css';
 
 addons.setConfig({

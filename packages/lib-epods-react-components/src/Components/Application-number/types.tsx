@@ -17,7 +17,15 @@ export type TProcedureLanguageColors = Record<
 	string,
 	{ id: string; label: string; procedure: TProcedure; language: TLanguage }
 >;
-export type TPhaseTypes = 'search' | 'examination' | 'opposition' | 'appeal' | 'post grand' | 'undefined';
+export type TPhaseTypes =
+	| 'search'
+	| 'examination'
+	| 'opposition'
+	| 'appeal'
+	| 'post grand'
+	| 'intake'
+	| 'receiving section office'
+	| 'undefined';
 export type TContextMenuItems = {
 	label: string;
 	iconBefore?: string;
