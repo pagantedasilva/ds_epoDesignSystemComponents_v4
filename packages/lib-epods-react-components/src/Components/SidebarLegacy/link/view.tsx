@@ -35,8 +35,6 @@ export const View = (props: EpoType & IOpenInterface) => {
 
 	const [css] = useStyletron();
 
-	console.log('htmlFor', htmlFor);
-
 	if (allowed === false) {
 		return (
 			<span className={css(linkWrapper(htmlFor))}>
