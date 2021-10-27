@@ -112,6 +112,16 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'check if calendar icon exists',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--info&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
+			selectors: ['#root i:first-child'],
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/datepicker_test/bitmaps_reference',
