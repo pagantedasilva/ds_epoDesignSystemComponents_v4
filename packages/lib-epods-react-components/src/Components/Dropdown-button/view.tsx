@@ -61,8 +61,9 @@ export const View = (props: IDummyProps) => {
 					{...rest}
 					size={size}
 					shape={forceShape || shape}
-					text={props.children || (icon && ' ')}
-				/>
+				>
+					{props.children || (icon && ' ')}
+				</Button>
 			</StatefulPopover>
 		</>
 	);
