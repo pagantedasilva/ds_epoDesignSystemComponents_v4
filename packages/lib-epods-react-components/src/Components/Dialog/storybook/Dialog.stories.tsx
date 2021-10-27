@@ -67,22 +67,6 @@ export const Info = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTy
 	);
 };
 
-export const BaseComponent = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
-	const [isOpen, setIsOpen] = useState(false);
-	return (
-		<>
-			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<BaseDialog icon="chat" kind="neutral" isOpen={isOpen} onClose={() => setIsOpen(false)} {...args}>
-				<ModalHeader>Title</ModalHeader>
-				<ModalBody>
-					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
-					Maecenas aliquet mauris ut tempuss.
-				</ModalBody>
-			</BaseDialog>
-		</>
-	);
-};
-
 export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
 	const [detail, showDetail] = useState(false);
@@ -225,5 +209,21 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
+	const [isOpen, setIsOpen] = useState(false);
+	return (
+		<>
+			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
+			<BaseDialog icon="chat" kind="neutral" isOpen={isOpen} onClose={() => setIsOpen(false)} {...args}>
+				<ModalHeader>Title</ModalHeader>
+				<ModalBody>
+					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
+					Maecenas aliquet mauris ut tempuss.
+				</ModalBody>
+			</BaseDialog>
+		</>
 	);
 };
