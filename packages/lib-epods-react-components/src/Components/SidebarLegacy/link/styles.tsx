@@ -54,7 +54,7 @@ export const linkSideBarStyle = () => {
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineSize: 'var(--epods--line-height-h3)',
-		color: 'var(--epods--color-brand-grey)',
+		color: 'var(--epods--color-black)',
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
@@ -63,14 +63,14 @@ export const linkSideBarStyle = () => {
 		':hover': {
 			lineSize: 'var(--epods--line-height-breadcrumbs)',
 			cursor: 'pointer',
-			color: 'var(--epods--color-brand-grey)',
+			color: 'var(--epods--color-black)',
 			textDecoration: 'none',
 		},
 		':visited': {
-			color: 'var(--epods--color-brand-grey)',
+			color: 'var(--epods--color-black)',
 			':hover': {
 				cursor: 'var(--epods--property-pointer)',
-				color: 'var(--epods--color-brand-grey)',
+				color: 'var(--epods--color-black)',
 				textDecoration: 'none',
 			},
 		},

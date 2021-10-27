@@ -5,6 +5,9 @@ import { SelectProps as BaseUISelectProps } from './select';
 import { DatepickerProps as BaseUIDatepickerProps } from './datepicker';
 import { ButtonGroupProps as BaseUIButtonGroupProps } from './button-group';
 import { ButtonProps as BaseUIButtonProps } from './button';
+import { InputProps as BaseUIInputProps } from './input';
+import { TextareaProps as BaseUITextareaProps } from './textarea';
+import { DialogProps as BaseUIDialogProps } from './dialog';
 
 export type ButtonProps = BaseUIButtonProps;
 export type ButtonGroupProps = BaseUIButtonGroupProps;
@@ -14,6 +17,9 @@ export type FormControlProps = BaseUIFormControlProps;
 export type StatefulTooltipProps = BaseUIStatefulTooltipProps;
 export type StatefulPopoverProps = BaseUIStatefulPopoverProps;
 export type PopoverProps = BaseUIPopoverProps;
+export type InputProps = BaseUIInputProps;
+export type TextareaProps = BaseUITextareaProps;
+export type DialogProps = BaseUIDialogProps;
 
 export { Button } from './button';
 export { ButtonGroup } from './button-group';
@@ -22,3 +28,6 @@ export { Datepicker } from './datepicker';
 export { Select } from './select';
 export { StatefulTooltip } from './tooltip';
 export { StatefulPopover, Popover } from './popover';
+export { Input } from './input';
+export { Textarea } from './textarea';
+export { Dialog as Modal, ModalHeader, ModalBody, ModalFooter } from './dialog';
