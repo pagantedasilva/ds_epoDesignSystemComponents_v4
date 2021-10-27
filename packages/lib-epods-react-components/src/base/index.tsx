@@ -4,11 +4,15 @@ import { FormControlProps as BaseUIFormControlProps } from './form-control';
 import { SelectProps as BaseUISelectProps } from './select';
 import { DatepickerProps as BaseUIDatepickerProps } from './datepicker';
 import { ButtonGroupProps as BaseUIButtonGroupProps } from './button-group';
+import { CheckboxProps as BaseUICheckboxProps } from './checkbox';
+import { ButtonProps as BaseUIButtonProps } from './button';
 import { InputProps as BaseUIInputProps } from './input';
 import { TextareaProps as BaseUITextareaProps } from './textarea';
 import { DialogProps as BaseUIDialogProps } from './dialog';
 
+export type ButtonProps = BaseUIButtonProps;
 export type ButtonGroupProps = BaseUIButtonGroupProps;
+export type CheckboxProps = BaseUICheckboxProps;
 export type DatepickerProps = BaseUIDatepickerProps;
 export type SelectProps = BaseUISelectProps;
 export type FormControlProps = BaseUIFormControlProps;
@@ -19,7 +23,9 @@ export type InputProps = BaseUIInputProps;
 export type TextareaProps = BaseUITextareaProps;
 export type DialogProps = BaseUIDialogProps;
 
+export { Button } from './button';
 export { ButtonGroup } from './button-group';
+export { Checkbox } from './checkbox';
 export { FormControl } from './form-control';
 export { Datepicker } from './datepicker';
 export { Select } from './select';
