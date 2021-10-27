@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { IPropTypes } from './ButtonGroupDoc';
-import { Button } from '../../Button';
+import { Button, TButton } from '../../Button';
 
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -122,15 +122,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 			}
 		}
 	};
-
-	const WithTooltip = ({ ...args }: any) => {
-		return (
-			<Tooltip content="Go to applications" placement="bottomLeft">
-				<Button {...args}></Button>
-			</Tooltip>
-		);
-	};
-
+	
 	const WithPopover = ({ ...args }: any) => {
 		return (
 			<StatefulPopover content={<PlaceholderComponent />} placement="top">
@@ -142,7 +134,14 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	return (
 		<div className="p-m">
 			<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
-				<WithTooltip iconBefore="apps" aria-label="Apps"></WithTooltip>
+				<TButton
+					tooltip={{
+						content: 'Go to applications',
+						placement: 'bottomLeft',
+					}}
+					iconBefore="apps"
+					aria-label="Apps"
+				></TButton>
 				<Button>Manager</Button>
 				<Button iconBefore="star">Favorites</Button>
 				<DropdownButton
