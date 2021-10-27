@@ -1,6 +1,7 @@
 export const barrel = {
 	input: [
 		'src/index.base.tsx',
+		'src/Base/button/index.tsx',
 		'src/Base/button-group/index.tsx',
 		'src/Base/checkbox/index.tsx',
 		'src/Base/datepicker/index.tsx',
@@ -8,6 +9,9 @@ export const barrel = {
 		'src/Base/form-control/index.tsx',
 		'src/Base/popover/index.tsx',
 		'src/Base/tooltip/index.tsx',
+		'src/Base/input/index.tsx',
+		'src/Base/textarea/index.tsx',
+		'src/Base/dialog/index.tsx',
 		'src/index.tsx',
 		'src/Themes/index.tsx',
 		'src/Components/Accordion/index.tsx',
