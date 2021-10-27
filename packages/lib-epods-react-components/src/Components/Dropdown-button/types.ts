@@ -86,6 +86,10 @@ export interface ISharedOwnProps {
 	 * Renders the dropdown list in disabled mode
 	 */
 	disabled?: boolean;
+	/**
+	 * rootProps
+	 */
+	rootProps?: any;
 }
 
 // External libraries props shared between smart and dummy

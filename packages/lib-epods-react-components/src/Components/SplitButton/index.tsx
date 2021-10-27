@@ -16,46 +16,7 @@ export interface IPropTypes {
 	onItemSelect?: (item: any) => void;
 	onClickActionButton?: (selected: boolean) => void;
 	items: { label?: string; icon?: string | boolean }[];
-	//template: 'StaticButton' | 'ChangingButton' | 'ChangingButtonFromOption' | 'ChangingButtonToggle';
 }
-
-export const ToolbarButton = (props: any) => {
-/* 	let focusManager = useFocusManager();
-
-	const onKeyDown = (e: { key: any }) => {
-		switch (e.key) {
-			case 'ArrowRight':
-				focusManager && focusManager.focusNext({ wrap: false });
-				break;
-			case 'ArrowLeft':
-				focusManager && focusManager.focusPrevious({ wrap: false });
-				break;
-		}
-	}; */
-
-	return <Button {...props} tabIndex={0}/*  onKeyDown={onKeyDown} */ />;
-};
-
-export const ToolbarDropdownButton = (props: any) => {
-/* 	let focusManager = useFocusManager();
-
-	const onKeyDown = (e: { key: any }) => {
-		switch (e.key) {
-			case 'ArrowRight':
-				focusManager && focusManager.focusNext({ wrap: false });
-				break;
-			case 'ArrowLeft':
-				focusManager && focusManager.focusPrevious({ wrap: false });
-				break;
-			case 'ArrowDown':
-				const button = document.getElementById('dropdownButton');
-				button?.click();
-				break;
-		}
-	};
- */
-	return <DropdownButton {...props} tabIndex={0} id="dropdownButton" /* onKeyDown={onKeyDown} */ />;
-};
 
 export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 	const {
@@ -72,11 +33,11 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		...rest
 	} = props;
 
-	const [buttonLabel, setButtonLabel] = React.useState<{ label?: string; icon?: string | boolean }>({});
+	const [buttonLabel, setButtonLabel] = React.useState<{
+		label?: string;
+		icon?: string | boolean;
+	}>({});
 	const [selected, setSelected] = React.useState(false);
-
-	const buttonsGap =
-		theme === 'tertiary' || theme === 'toggle' ? { marginLeft: '-0.3rem' } : { marginLeft: '0.2rem' };
 
 	useEffect(() => {
 		if (labeledBy) {
@@ -84,15 +45,18 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		}
 	}, []);
 
-	const _iconB:{ iconBefore?: string | boolean } =
-		labeledBy === 'icon' || labeledBy === 'icon-label' ? { iconBefore: (!icon && buttonLabel.icon) || icon } : {};
+	const _iconB: any =
+		labeledBy === 'icon' || labeledBy === 'icon-label'
+			? {
+					iconBefore: (!icon && buttonLabel.icon) || icon,
+			  }
+			: {};
 
 	const _label =
 		labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel.label) || label : undefined;
 
 	return (
 		<ButtonGroup {...rest} aria-label="button-group" ref={ref} className="mr-xs" theme={theme} size={size}>
-			{/* <FocusScope> */}
 			<Button
 				onClick={() => {
 					toogleActionButton && setSelected(!selected);
@@ -104,8 +68,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 				text={_label}
 			/>
 			<DropdownButton
-				//style={{ ...buttonsGap }}
-				shape="last"
+				forceShape="last"
 				styleListContainer={{
 					width: '110px',
 				}}
@@ -117,7 +80,6 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 				}}
 				items={items as any}
 			/>
-			{/* </FocusScope> */}
 		</ButtonGroup>
 	);
 });

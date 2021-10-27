@@ -173,7 +173,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 						{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
 					</Badge>
 				</DropdownButton>
-				<WithPopover iconAfter="keyboard_arrow_down">Options</WithPopover>
+				<WithPopover iconAfter="tune">Options</WithPopover>
 			</ButtonGroup>
 		</div>
 	);

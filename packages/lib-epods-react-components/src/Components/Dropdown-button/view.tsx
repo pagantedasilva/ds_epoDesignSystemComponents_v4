@@ -5,6 +5,7 @@ import { Button } from '../Button';
 import { overrides as customOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
+import { css } from 'cypress/types/jquery';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -23,15 +24,27 @@ export const View = (props: IDummyProps) => {
 		popoverPlacement = PLACEMENT.bottomLeft,
 		shape,
 		size,
+		onKeyDown,
 		...rest
 	} = props;
 
-	const _forceShape: { shape?: string } = forceShape ? { shape: forceShape } : {};
 	const _icon: { iconBefore?: string } = icon ? { iconBefore: icon } : {};
+	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
 
+	const onKeyDownHandler = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+		switch (e.key) {
+			case 'ArrowDown':
+				e.preventDefault();
+				let element: HTMLElement = buttonRef?.current?.lastChild as HTMLElement;
+				element.click();
+				break;
+		}
+		onKeyDown && onKeyDown(e);
+	};
+
 	return (
-		<>
+		<div ref={buttonRef} className={css({ marginLeft: '0.1rem' })} {...props.rootProps}>
 			<StatefulPopover
 				focusLock
 				placement={popoverPlacement}
@@ -49,7 +62,7 @@ export const View = (props: IDummyProps) => {
 								onItemSelect(item);
 							}
 						}}
-						overrides={customOverrides(props, close)} // TODO: Check fail builds
+						overrides={customOverrides(props, close)}
 					/>
 				)}
 			>
@@ -61,10 +74,11 @@ export const View = (props: IDummyProps) => {
 					{...rest}
 					size={size}
 					shape={forceShape || shape}
+					onKeyDown={onKeyDownHandler}
 				>
 					{props.children || (icon && ' ')}
 				</Button>
 			</StatefulPopover>
-		</>
+		</div>
 	);
 };
