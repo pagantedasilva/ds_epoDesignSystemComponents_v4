@@ -47,35 +47,34 @@ export const linkBaseStyleDisabled = {
 	},
 } as StyleObject;
 
-export const linkSideBarStyle = () => {
-	return {
-		paddingTop: 'var(--epods--space-inset-s)',
-		paddingBottom: 'var(--epods--space-inset-s)',
-		fontFamily: 'var(--epods--font-secondary-semibold)',
-		fontSize: 'var(--epods--font-size-p)',
-		lineSize: 'var(--epods--line-height-h3)',
+export const linkSideBarStyle = {
+	paddingTop: 'var(--epods--space-inset-s)',
+	paddingBottom: 'var(--epods--space-inset-s)',
+	fontFamily: 'var(--epods--font-secondary-semibold)',
+	fontSize: 'var(--epods--font-size-p)',
+	lineSize: 'var(--epods--line-height-h3)',
+	color: 'var(--epods--color-black)',
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'center',
+	width: '100%',
+	textDecoration: 'none',
+	':hover': {
+		lineSize: 'var(--epods--line-height-breadcrumbs)',
+		cursor: 'pointer',
 		color: 'var(--epods--color-black)',
-		display: 'flex',
-		alignItems: 'center',
-		justifyContent: 'center',
-		width: '100%',
-		textDecoration: 'none !important',
+		textDecoration: 'none',
+	},
+	':visited': {
+		color: 'var(--epods--color-black)',
 		':hover': {
-			lineSize: 'var(--epods--line-height-breadcrumbs)',
-			cursor: 'pointer',
+			cursor: 'var(--epods--property-pointer)',
 			color: 'var(--epods--color-black)',
 			textDecoration: 'none',
 		},
-		':visited': {
-			color: 'var(--epods--color-black)',
-			':hover': {
-				cursor: 'var(--epods--property-pointer)',
-				color: 'var(--epods--color-black)',
-				textDecoration: 'none',
-			},
-		},
-	} as StyleObject;
+	},
 };
+
 export const containerLinkSidebarExpanded = () => {
 	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' } as StyleObject;
 };
