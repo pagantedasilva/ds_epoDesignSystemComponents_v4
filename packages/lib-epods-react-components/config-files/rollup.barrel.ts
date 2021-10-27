@@ -1,7 +1,9 @@
 export const barrel = {
 	input: [
 		'src/index.base.tsx',
+		'src/Base/button/index.tsx',
 		'src/Base/button-group/index.tsx',
+		'src/Base/checkbox/index.tsx',
 		'src/Base/datepicker/index.tsx',
 		'src/Base/select/index.tsx',
 		'src/Base/form-control/index.tsx',
