@@ -37,6 +37,7 @@ export const View = (props: IDummyProps) => {
 				placement={popoverPlacement}
 				content={({ close }) => (
 					<List
+						size={props.size}
 						multiselect={multiselect}
 						items={items}
 						styleListContainer={styleListContainer}

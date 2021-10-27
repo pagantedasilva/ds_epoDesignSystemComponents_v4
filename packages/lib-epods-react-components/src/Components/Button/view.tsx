@@ -34,14 +34,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
-					<MIcon icon={props.iconBefore} size={_iconSize} title={props.iconBefore} />
+					<MIcon icon={props.iconBefore} size={_iconSize} />
 				) : (
 					props.startEnhancer
 				)
 			}
 			endEnhancer={
 				props.iconAfter ? (
-					<MIcon icon={props.iconAfter} size={_iconSize} title={props.iconBefore} />
+					<MIcon icon={props.iconAfter} size={_iconSize} />
 				) : (
 					props.endEnhancer
 				)

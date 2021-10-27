@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DropdownButton } from '..';
+import { DropdownButton } from './..';
 
 import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
