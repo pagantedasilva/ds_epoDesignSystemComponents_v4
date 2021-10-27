@@ -1,7 +1,5 @@
 import React from 'react';
-import { StepperDoc as Stepper } from './StepperDoc';
-import { DocFeedback as Feedback } from '../../Feedback/storybook/FeedbackDoc';
-import { DocNotification as Notification } from '../../Notification/storybook/NotificationDoc';
+import { Stepper } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
@@ -21,7 +19,7 @@ export default {
 };
 
 export const Dot = () => {
-	const [activeIndex, setActiveIndex] = React.useState(1);
+	const [activeIndex] = React.useState(1);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
@@ -32,7 +30,7 @@ export const Dot = () => {
 };
 
 export const CircleWithNumber = () => {
-	const [activeIndex, setActiveIndex] = React.useState(2);
+	const [activeIndex] = React.useState(2);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
@@ -43,7 +41,7 @@ export const CircleWithNumber = () => {
 };
 
 export const SquareWithNumber = () => {
-	const [activeIndex, setActiveIndex] = React.useState(0);
+	const [activeIndex] = React.useState(0);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
@@ -54,7 +52,7 @@ export const SquareWithNumber = () => {
 };
 
 export const SquareWithIcon = () => {
-	const [activeIndex, setActiveIndex] = React.useState(0);
+	const [activeIndex] = React.useState(0);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
