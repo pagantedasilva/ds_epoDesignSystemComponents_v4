@@ -43,7 +43,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				display: 'flex',
 				justifyContent: 'space-between',
 				alignItems: 'center',
-				width: '100%'
+				width: '100%',
 			}}
 		>
 			<div
@@ -85,8 +85,7 @@ export const RenderChildComponents = ({
 	items: any;
 	size?: string;
 	styleListContainer?: any;
-}) => 
-{
+}) => {
 	return (
 		<StatefulMenu
 			size="compact"
@@ -106,11 +105,11 @@ export const RenderChildComponents = ({
 					},
 				},
 				/* OptgroupHeader: {    // TODO: v3.0
-						style: ({ $theme }) => {
-							return {
-							}
+					style: ({ $theme }) => {
+						return {
 						}
-					}, */
+					}
+				}, */
 				Option: {
 					props: {
 						'data-size': size,
@@ -146,7 +145,7 @@ export const overrides = (props: IDummyProps) => {
 		styleListContainer = {
 			width: '300px',
 		},
-		size='default'
+		size = 'default',
 	} = props;
 
 	return {

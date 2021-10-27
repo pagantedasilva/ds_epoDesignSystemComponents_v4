@@ -1,5 +1,5 @@
 import { MenuProps } from 'baseui/menu';
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 
 export type TItem = {
 	id?: number;
@@ -82,14 +82,10 @@ export interface ISharedOwnProps {
 	 * Renders the dropdown list in disabled mode
 	 */
 	disabled?: boolean;
-	/**
-	 * HTML class attribute
-	 */
-	//className?: string;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = MenuProps & React.ComponentPropsWithRef<'button'>;
+type ISharedExternalProps = Omit<MenuProps, 'ref'> & React.ComponentPropsWithoutRef<'button'>;
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 /**
@@ -116,8 +112,7 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
  *
  */
 // Props needed only by the dummy component
-export interface IDummyOwnProps {
-}
+export interface IDummyOwnProps {}
 
 /**
  *

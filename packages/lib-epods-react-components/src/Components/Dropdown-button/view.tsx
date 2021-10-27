@@ -1,12 +1,8 @@
 import React from 'react';
 import { StatefulPopover, PLACEMENT } from 'baseui/popover';
-// import { mergeOverrides } from 'baseui'; // See TODO bellow
 import { IDummyProps } from './types';
-import { MIcon, NoIcon } from '../Icon';
 import { Button } from '../Button';
-
 import { overrides } from './overrides';
-import { COLOR_OPTIONS } from './styles';
 import { List } from '../List';
 
 export const View = (props: IDummyProps) => {
@@ -16,18 +12,16 @@ export const View = (props: IDummyProps) => {
 		styleListContainer = {
 			width: '300px',
 		},
-		overrides: clientOverrides,
 		icon,
 		disabled = false,
 		multiselect,
 		children,
-		forceShape,
+		forceShape = 'default',
 		className,
 		popoverPlacement = PLACEMENT.bottomLeft,
+		shape,
 		...rest
 	} = props;
-
-	const _forceShape = forceShape ? { shape: forceShape } : {};
 
 	return (
 		<>
@@ -48,18 +42,17 @@ export const View = (props: IDummyProps) => {
 								onItemSelect(item);
 							}
 						}}
-						//overrides={mergeOverrides(overrides(props, close), clientOverrides)}
 						overrides={overrides(props, close)} // TODO: Check fail builds
 					/>
 				)}
 			>
 				<Button
+					{...rest}
 					disabled={disabled}
 					className={'mb-s ' + className}
 					iconBefore={icon}
 					iconAfter="keyboard_arrow_down"
-					{...rest}
-					{..._forceShape}
+					shape={shape || forceShape}
 				>
 					{props.children || (icon && ' ')}
 				</Button>
