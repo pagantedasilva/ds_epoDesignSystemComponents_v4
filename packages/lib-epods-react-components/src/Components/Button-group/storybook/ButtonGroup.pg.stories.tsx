@@ -108,19 +108,14 @@ export const PlaygroundLite = (args: IPropTypes) => {
 		}
 	};
 
-	const WithTooltip = ({ ...args }: any) => {
-		return (
-			<Tooltip content="Go to applications" placement="bottomLeft">
-				<Button {...args}></Button>
-			</Tooltip>
-		);
-	};
-
 	return (
 		<div className="p-m">
 			<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
 				<TButton
-					tooltip={{ content: 'Go to applications', placement: 'bottomLeft' }}
+					tooltip={{
+						content: 'Go to applications',
+						placement: 'bottomLeft',
+					}}
 					iconBefore="apps"
 					aria-label="Apps"
 				></TButton>
