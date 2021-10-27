@@ -9,7 +9,7 @@ import { Textarea } from '../../Textarea';
 import { Tooltip as _Tooltip } from '../';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
-import { StatefulTooltip as BaseTooltip } from '../base'
+import { StatefulTooltip as BaseTooltip } from '../base';
 
 export default {
 	title: 'Overlays/Tooltip',
@@ -24,20 +24,6 @@ export default {
 			},
 		},
 	},
-};
-
-export const BaseComponent = (args: TooltipProps) => {
-	return (
-		<p className="pl-xl">
-			<BaseTooltip
-				content="Base component tooltip"
-				placement="bottom">
-				<Link tabIndex={0} href="#" target="_blank">
-					Open
-				</Link>
-			</BaseTooltip>
-		</p>
-	);
 };
 
 export const Default = (args: TooltipProps) => {
@@ -137,7 +123,13 @@ export const StatelessTooltips = (args: TooltipProps) => {
 
 	return (
 		<p className="pl-xl">
-			<StatelessTooltip content="Tooltips display short messages" isOpen={isOpen} placement="right" onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+			<StatelessTooltip
+				content="Tooltips display short messages"
+				isOpen={isOpen}
+				placement="right"
+				onMouseEnter={() => setOpen(true)}
+				onMouseLeave={() => setOpen(false)}
+			>
 				<span role="button" tabIndex={0}>
 					Click here
 				</span>
@@ -145,7 +137,6 @@ export const StatelessTooltips = (args: TooltipProps) => {
 		</p>
 	);
 };
-
 
 export const TooltipWithAnchor = (args: TooltipProps) => {
 	return (
@@ -166,7 +157,7 @@ export const RefOverrides = () => {
 
 	const [css, theme] = useStyletron();
 
-	const f = function (k: any, v: any) {
+	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -247,5 +238,17 @@ export const TooltipDisabledButton = (args: TooltipProps) => {
 				</Button>
 			</StatelessTooltip>
 		</span>
+	);
+};
+
+export const BaseComponent = (args: TooltipProps) => {
+	return (
+		<p className="pl-xl">
+			<BaseTooltip content="Base component tooltip" placement="bottom">
+				<Link tabIndex={0} href="#" target="_blank">
+					Open
+				</Link>
+			</BaseTooltip>
+		</p>
 	);
 };

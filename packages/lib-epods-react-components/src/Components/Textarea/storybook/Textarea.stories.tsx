@@ -170,31 +170,6 @@ export const Resizable = (args: IPropTypes) => (
 	</FormControl>
 );
 
-export const BaseComponent = (args: IPropTypes) => {
-	const [value, setValue] = React.useState('');
-	const maxChars = 15;
-
-	return (
-		<FormControl
-			error={value?.length > maxChars}
-			label={<>Base component textarea:</>}
-			caption={() => (
-				<>
-					Counter: {value?.length} / {maxChars}
-				</>
-			)}
-		>
-			<BaseTextarea
-				placeholder="Placeholder"
-				id="textarea"
-				value={value}
-				onChange={(e: any) => setValue(e.target.value)}
-				{...args}
-			></BaseTextarea>
-		</FormControl>
-	);
-};
-
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const myIRef = React.createRef<HTMLInputElement>();
@@ -266,5 +241,30 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: IPropTypes) => {
+	const [value, setValue] = React.useState('');
+	const maxChars = 15;
+
+	return (
+		<FormControl
+			error={value?.length > maxChars}
+			label={<>Base component textarea:</>}
+			caption={() => (
+				<>
+					Counter: {value?.length} / {maxChars}
+				</>
+			)}
+		>
+			<BaseTextarea
+				placeholder="Placeholder"
+				id="textarea"
+				value={value}
+				onChange={(e: any) => setValue(e.target.value)}
+				{...args}
+			></BaseTextarea>
+		</FormControl>
 	);
 };

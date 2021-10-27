@@ -72,23 +72,6 @@ export default {
 	},
 };
 
-export const BaseComponent = (args: IPropTypes) => {
-	const [value, setValue] = React.useState([new Date()]);
-
-	return (
-		<FormControl label={'Baseweb datepicker with DS styling on it (no custom logic)'} caption={() => 'Select a date'}>
-			<BaseDatepicker
-				{...args}
-				value={value}
-				onChange={({ date }) =>
-					setValue(Array.isArray(date) ? date : [date])
-				}
-				clearable
-			/>
-		</FormControl>
-	);
-};
-
 export const Info = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
@@ -317,5 +300,23 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: IPropTypes) => {
+	const [value, setValue] = React.useState([new Date()]);
+
+	return (
+		<FormControl
+			label={'Baseweb datepicker with DS styling on it (no custom logic)'}
+			caption={() => 'Select a date'}
+		>
+			<BaseDatepicker
+				{...args}
+				value={value}
+				onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+				clearable
+			/>
+		</FormControl>
 	);
 };

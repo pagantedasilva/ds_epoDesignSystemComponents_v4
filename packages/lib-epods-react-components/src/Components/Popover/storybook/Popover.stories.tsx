@@ -50,36 +50,6 @@ export default {
 	},
 };
 
-export const StatelessBaseComponent = (args: IPropTypes) => {
-	const [isOpen, setIsOpen] = React.useState<boolean>(false);
-	const myRef = React.useRef(null);
-
-	return (
-		<p style={{ textAlign: 'center' }}>
-			<BaseStatelessPopover
-				ref={myRef}
-				showArrow
-				isOpen={isOpen}
-				onClick={() => setIsOpen(true)}
-				onEsc={() => setIsOpen(false)}
-				content="Popovers display short messages."
-			>
-				<Button theme="tertiary">Click here to open</Button>
-			</BaseStatelessPopover>
-		</p>
-	);
-};
-
-export const StatefulBaseComponent = (args: IPropTypes) => {
-	return (
-		<p style={{ textAlign: 'center' }}>
-			<BaseStatefulPopover content="Popovers display short messages." showArrow>
-				<Button theme="tertiary">Popover stateful example</Button>
-			</BaseStatefulPopover>
-		</p>
-	);
-};
-
 export const Default = (args: IPropTypes) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
@@ -389,5 +359,35 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const StatelessBaseComponent = (args: IPropTypes) => {
+	const [isOpen, setIsOpen] = React.useState<boolean>(false);
+	const myRef = React.useRef(null);
+
+	return (
+		<p style={{ textAlign: 'center' }}>
+			<BaseStatelessPopover
+				ref={myRef}
+				showArrow
+				isOpen={isOpen}
+				onClick={() => setIsOpen(true)}
+				onEsc={() => setIsOpen(false)}
+				content="Popovers display short messages."
+			>
+				<Button theme="tertiary">Click here to open</Button>
+			</BaseStatelessPopover>
+		</p>
+	);
+};
+
+export const StatefulBaseComponent = (args: IPropTypes) => {
+	return (
+		<p style={{ textAlign: 'center' }}>
+			<BaseStatefulPopover content="Popovers display short messages." showArrow>
+				<Button theme="tertiary">Popover stateful example</Button>
+			</BaseStatefulPopover>
+		</p>
 	);
 };

@@ -11,7 +11,7 @@ import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { IDummyProps } from 'src/Components/Button/types';
-import { ButtonGroup as BaseComponentButtonGroup } from '../base';
+import { ButtonGroup as BaseComponentButtonGroup, ButtonGroupProps } from '../base';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -42,7 +42,7 @@ export default {
 	},
 };
 
-const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected: any) => {
+const clickControl = (args: IDummyProps | ButtonGroupProps, selected: number[], index: number, setSelected: any) => {
 	// TODO: check for setSelected type, should not be any
 	if (index >= -1) {
 		if (args.mode === 'checkbox') {
@@ -449,7 +449,7 @@ export const RefOverrides = () => {
 	);
 };
 
-export const BaseComponent = (args: IPropTypes) => {
+export const BaseComponent = (args: ButtonGroupProps) => {
 	const [selected, setSelected] = React.useState<any>([]);
 	const onClickHandle = (_event: React.MouseEvent<HTMLButtonElement, MouseEvent>, index: number) => {
 		clickControl(args, selected, index, setSelected);
