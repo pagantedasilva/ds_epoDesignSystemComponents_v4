@@ -169,9 +169,9 @@ export const popOverBodyStyle = () => {
 		overflow: 'hidden',
 		...paddingSize(
 			'var(--epods--dropdown-popover-padding-v)',
-			'var(--epods--dropdown-popover-padding-h)',
+			'0',
 			'calc(var(--epods--dropdown-popover-padding-v) - 0.5rem)',
-			'var(--epods--dropdown-popover-padding-h)',
+			'0',
 		),
 	};
 };
@@ -185,7 +185,28 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			'var(--epods--dropdown-popover-option-padding-v)',
 			'var(--epods--dropdown-popover-option-padding-h)',
 		),
-		fontWeight: '400',
+		height:
+			props.size === 'large'
+				? 'var(--epods--list-item-large-height)'
+				: props.size === 'compact'
+				? 'var(--epods--list-item-compact-height)'
+				: props.size === 'mini'
+				? 'var(--epods--list-item-mini-height)'
+				: 'var(--epods--list-item-default-height)',
+		display: 'flex',
+		alignContent: 'center',
+		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontWeight: '100',
+		marginLeft: 'var(--epods--dropdown-popover-padding-h)',
+		marginRight: 'var(--epods--dropdown-popover-padding-h)',
+		fontSize:
+			props.size === 'compact'
+				? 'var(--epods--dropdown-compact-font-size)'
+				: props.size === 'large'
+				? 'var(--epods--dropdown-large-font-size)'
+				: props.size === 'mini'
+				? 'var(--epods--dropdown-mini-font-size)'
+				: 'var(--epods--dropdown-default-font-size)',
 		color: 'var(--epods--dropdrown-text-color)',
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),

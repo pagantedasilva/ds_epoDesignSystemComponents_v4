@@ -43,6 +43,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				display: 'flex',
 				justifyContent: 'space-between',
 				alignItems: 'center',
+				width: '100%'
 			}}
 		>
 			<div
@@ -74,6 +75,7 @@ export const RenderChildComponents = ({
 	close,
 	onItemSelect,
 	items: itemsParameter,
+	size,
 	styleListContainer = {
 		width: '300px',
 	},
@@ -81,10 +83,10 @@ export const RenderChildComponents = ({
 	close?: any;
 	onItemSelect: any;
 	items: any;
+	size?: string;
 	styleListContainer?: any;
 }) => 
 {
-	console.log('styleListContainer', styleListContainer);
 	return (
 		<StatefulMenu
 			size="compact"
@@ -99,6 +101,9 @@ export const RenderChildComponents = ({
 						boxShadow: '0 0 0 transparent',
 						...styleListContainer,
 					},
+					props: {
+						'data-epo': 'epo-list',
+					},
 				},
 				/* OptgroupHeader: {    // TODO: v3.0
 						style: ({ $theme }) => {
@@ -108,6 +113,7 @@ export const RenderChildComponents = ({
 					}, */
 				Option: {
 					props: {
+						'data-size': size,
 						getItemLabel: (item: any) => {
 							return <RenderBasicItemsList {...item} />;
 						},
@@ -116,6 +122,7 @@ export const RenderChildComponents = ({
 								<RenderChildComponents
 									styleListContainer={styleListContainer}
 									close={close}
+									size={size}
 									onItemSelect={onItemSelect}
 									items={item.subList}
 								/>
@@ -123,7 +130,8 @@ export const RenderChildComponents = ({
 						},
 						overrides: {
 							ListItem: {
-								style: ListItemStyle,
+								style: ({ $theme, $selected, $isHighlighted }: any) =>
+									ListItemStyle({ $theme, $selected, $isHighlighted, size }),
 							},
 						},
 					},
@@ -138,6 +146,7 @@ export const overrides = (props: IDummyProps) => {
 		styleListContainer = {
 			width: '300px',
 		},
+		size='default'
 	} = props;
 
 	return {
@@ -153,6 +162,7 @@ export const overrides = (props: IDummyProps) => {
 		},
 		Option: {
 			props: {
+				'data-size': size,
 				getItemLabel: (item: any) => {
 					return props.multiselect ? (
 						<RenderCheckboxItemsList {...item} />
@@ -166,13 +176,16 @@ export const overrides = (props: IDummyProps) => {
 							styleListContainer={styleListContainer}
 							onItemSelect={props.onItemSelect}
 							items={item.subList}
+							size={size}
 						/>
 					) : null;
 				},
 				'data-epo': 'epo-list',
 				overrides: {
 					ListItem: {
-						style: ListItemStyle,
+						style: ({ $theme, $selected, $isHighlighted }: any) => {
+							return ListItemStyle({ $theme, $selected, $isHighlighted, size });
+						},
 					},
 				},
 			},
