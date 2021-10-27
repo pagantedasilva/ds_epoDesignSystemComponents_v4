@@ -1,14 +1,14 @@
 import React from 'react';
-import { Button as BaseUiButton, ButtonProps as BaseUiButtonProps } from 'baseui/button';
+import { Button as BaseUIButton, ButtonProps as BaseUIButtonProps } from 'baseui/button';
 import { withOverrides } from '../../../Utilities/hoc/withOverrides';
 import { BaseComponentStyling } from './BaseComponentStyling';
 
-const BaseComponentButton = (props: BaseUiButtonProps) => {
+const BaseComponentButton = (props: BaseUIButtonProps) => {
 	const { children, ...rest } = props;
 
-	return <BaseUiButton {...rest}>{children}</BaseUiButton>;
+	return <BaseUIButton {...rest}>{children}</BaseUIButton>;
 };
 
-export const Button = withOverrides<BaseUiButtonProps>(BaseComponentButton, BaseComponentStyling as any);
+export const Button = withOverrides<BaseUIButtonProps>(BaseComponentButton, BaseComponentStyling as any);
 
-export type ButtonProps = BaseUiButtonProps;
+export type ButtonProps = BaseUIButtonProps;
