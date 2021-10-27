@@ -35,6 +35,8 @@ export const View = (props: EpoType & IOpenInterface) => {
 
 	const [css] = useStyletron();
 
+	console.log('htmlFor', htmlFor);
+
 	if (allowed === false) {
 		return (
 			<span className={css(linkWrapper(htmlFor))}>
@@ -77,7 +79,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 					<LinkBW
 						key={props.key || 1}
 						href={props.url}
-						className={htmlFor === 'sideBar' ? css(linkSideBarStyle()) : css(linkBaseStyle(props))}
+						style={htmlFor === 'sideBar' ? linkSideBarStyle : linkBaseStyle(props)}
 						tabIndex={props.tabIndex || 0}
 						title={props.title || props.label || ''}
 						{...rest}
