@@ -99,7 +99,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div style={{ display: 'flex', alignItems: 'center' }}>
 					{itemBefore}
 					<span>{option.before}</span>
-					<span style={{ flex: '1 1 auto' }}>{option.label}</span>
+					{/* Note: we need font-family inherit as the selected one
+					is bold and the global styles for the span override this :( */}
+					<span style={{ fontFamily: 'inherit', flex: '1 1 auto' }}>{option.label}</span>
 					<span>{option.after}</span>
 				</div>
 			</React.Fragment>
