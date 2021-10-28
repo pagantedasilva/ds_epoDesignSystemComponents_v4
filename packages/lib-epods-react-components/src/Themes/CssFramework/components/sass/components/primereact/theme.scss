@@ -49,18 +49,6 @@
 	font-style: normal;
 }
 
-.p-link {
-	font-size: 1rem;
-	font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,
-		'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
-	border-radius: 0.3rem;
-}
-.p-link:focus {
-	outline: 0 none;
-	outline-offset: 0;
-	box-shadow: 0 0 0 0.2rem #a6d5fa;
-}
-
 .p-autocomplete .p-autocomplete-loader {
 	right: 0.5rem;
 }
@@ -1407,14 +1395,7 @@
 	border-width: 0 0 0.1rem 0;
 	border-radius: 0;
 }
-.p-treetable .p-treetable-header {
-	background: #f8f9fa;
-	color: #495057;
-	border: 0.1rem solid #e9ecef;
-	border-width: 0.1rem 0 0.1rem 0;
-	padding: 1rem 1rem;
-	font-weight: 600;
-}
+
 .p-treetable .p-treetable-footer {
 	background: #f8f9fa;
 	color: #495057;
@@ -1922,6 +1903,8 @@
 					}
 
 					&.p-sortable-column {
+						font-family: var(--epods--font-secondary-bold);
+						font-weight: 100;
 						.p-column-title {
 							display: inline-block;
 							overflow: hidden;

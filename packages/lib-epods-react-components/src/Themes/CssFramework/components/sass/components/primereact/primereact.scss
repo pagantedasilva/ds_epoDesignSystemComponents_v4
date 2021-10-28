@@ -88,16 +88,6 @@ button {
 	border-radius: 0;
 }
 
-.p-link {
-	text-align: left;
-	background-color: transparent;
-	margin: 0;
-	padding: 0;
-	border: none;
-	cursor: pointer;
-	user-select: none;
-}
-
 /* Non react overlay animations */
 .p-connected-overlay {
 	opacity: 0;
@@ -542,7 +532,6 @@ button {
 	z-index: 1;
 }
 
-//TODO
 .p-dropdown {
 	display: inline-flex;
 	cursor: pointer;
@@ -631,15 +620,6 @@ input.p-dropdown-label {
 	width: 1%;
 }
 
-.p-fileupload-content {
-	position: relative;
-}
-
-.p-fileupload-row {
-	display: flex;
-	align-items: center;
-}
-
 .p-fileupload-row > div {
 	flex: 1 1 auto;
 	width: 25%;
@@ -654,19 +634,6 @@ input.p-dropdown-label {
 	position: absolute;
 	top: 0;
 	left: 0;
-}
-
-.p-button.p-fileupload-choose {
-	position: relative;
-	overflow: hidden;
-}
-
-.p-button.p-fileupload-choose input[type='file'] {
-	display: none;
-}
-
-.p-fileupload-choose.p-fileupload-choose-selected input[type='file'] {
-	display: none;
 }
 
 .p-fluid .p-fileupload .p-button {
