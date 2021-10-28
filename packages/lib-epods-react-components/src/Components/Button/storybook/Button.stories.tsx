@@ -53,7 +53,7 @@ export default {
 };
 
 export const Info = ({ children = 'Button', ...args }: IPropTypes) => (
-	<Button {...args} className="m-l" theme="secondary">
+	<Button {...args} className="m-l">
 		{children}
 	</Button>
 );
