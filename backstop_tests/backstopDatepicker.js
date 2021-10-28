@@ -113,11 +113,11 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'check if calendar icon exists',
+			label: 'check if icons exist',
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--info&args=&viewMode=story',
 			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
-			selectors: ['#root i:first-child'],
+			selectors: ['#root i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
