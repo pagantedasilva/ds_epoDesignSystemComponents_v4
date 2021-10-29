@@ -9,6 +9,7 @@ export enum ArrowDirection {
 export type FocusManagerProps = {
 	whitelistSelector?: string;
 	direction?: ArrowDirection;
+	includeHidden?: boolean;
 };
 
 interface FocusManagerOptions {}
@@ -29,6 +30,7 @@ interface FocusScopeProps {
 	/** The contents of the focus scope. */
 	children: React.ReactNode;
 	whitelistSelector?: string;
+	includeHidden?: boolean;
 }
 function FocusScope(props: FocusScopeProps) {
 	let { children } = props;
@@ -185,7 +187,12 @@ export function getFocusableTreeWalker(root: HTMLElement, props: FocusManagerPro
 				return NodeFilter.FILTER_SKIP;
 			}
 
-			if (!isVisible(node as HTMLElement)) {
+			if (props.includeHidden) {
+				return NodeFilter.FILTER_ACCEPT;
+			}
+
+			const isNodeVisible = isVisible(node as HTMLElement);
+			if (!isNodeVisible) {
 				return NodeFilter.FILTER_SKIP;
 			}
 
@@ -208,6 +215,7 @@ export const FocusManager: React.FC<FocusManagerProps> = ({
 	children,
 	whitelistSelector,
 	direction = ArrowDirection.LeftRight,
+	includeHidden,
 }) => {
 	if (!children) {
 		if (process.env.NODE_ENV === 'development') {
@@ -218,7 +226,7 @@ export const FocusManager: React.FC<FocusManagerProps> = ({
 	}
 
 	return (
-		<FocusScope whitelistSelector={whitelistSelector}>
+		<FocusScope whitelistSelector={whitelistSelector} includeHidden={includeHidden}>
 			{React.Children.map(children, child => {
 				const WrappedChildren: React.FC = () => {
 					const focusManager = useFocusManager();
