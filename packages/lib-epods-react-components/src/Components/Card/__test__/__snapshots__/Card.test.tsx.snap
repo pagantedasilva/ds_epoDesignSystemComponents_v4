@@ -28,7 +28,7 @@ exports[`Card component is rendered with react node body 1`] = `
             Card title
           </div>
           <span
-            class="epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 ml-s"
+            class="epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 ml-s"
             theme="grey"
           >
             1
@@ -70,7 +70,7 @@ exports[`Card component is rendered with thumbnail 1`] = `
             Card title
           </div>
           <span
-            class="epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 ml-s"
+            class="epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 ml-s"
             theme="grey"
           >
             1
@@ -97,10 +97,10 @@ exports[`Card component is rendered with thumbnail 1`] = `
         />
       </div>
       <div
-        class="epo_b5 epo_c5 epo_c6 epo_c7 epo_c8"
+        class="epo_b5 epo_c8 epo_c9 epo_ca epo_cb"
       >
         <button
-          class="epo_c9 epo_ca epo_c6 epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_bm epo_bk epo_bl epo_ba epo_cw epo_cx epo_be epo_cy epo_ar epo_at epo_aq epo_as epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_bp epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg"
+          class="epo_cc epo_cd epo_c9 epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_bm epo_bk epo_bl epo_ba epo_cz epo_d0 epo_be epo_d1 epo_ar epo_at epo_aq epo_as epo_d2 epo_d3 epo_d4 epo_d5 epo_bu epo_bt epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_bp epo_db epo_dc epo_dd epo_bv epo_bx epo_de epo_df epo_dg epo_dh epo_di"
           data-baseweb="button"
           data-epo="epo-button"
           theme="secondary"

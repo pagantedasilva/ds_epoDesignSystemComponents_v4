@@ -9,9 +9,12 @@ import { Theme, BaseProvider } from '../../Themes';
 
 export type ButtonProps = ISmartProps;
 
-export const Button = React.forwardRef((props: ButtonProps, ref: any) => {
+export const LocalButton = React.forwardRef((props: ButtonProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
+
+export const Button = withTooltip(LocalButton);
+// export const TButton = withTooltip(Button);
 
 export const TestButton = (props: any) => {
 	const engine = new Styletron({ prefix: 'root-' });
@@ -19,9 +22,8 @@ export const TestButton = (props: any) => {
 	return (
 		<StyletronProvider value={engine}>
 			<BaseProvider theme={Theme}>
-				<Button {...props} />
+				<View {...props} />
 			</BaseProvider>
 		</StyletronProvider>
 	);
 };
-export const TButton = withTooltip(Button);
