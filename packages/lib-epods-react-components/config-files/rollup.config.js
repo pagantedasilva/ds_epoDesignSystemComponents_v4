@@ -73,7 +73,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/reset.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -93,7 +93,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/root.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -113,7 +113,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/base.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -133,7 +133,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/base-mfe.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -153,7 +153,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: 'css-releases/' + pkg.version + '/base.min.css',
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -173,7 +173,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/base-dark.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -193,7 +193,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: 'css-releases/' + pkg.version + '/base-dark.min.css',
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -213,7 +213,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/components.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -233,7 +233,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: 'css-releases/' + pkg.version + '/components.min.css',
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -253,7 +253,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/common.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -273,7 +273,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: 'css-releases/' + pkg.version + '/common.min.css',
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -333,7 +333,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/layout.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -353,7 +353,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: 'css-releases/' + pkg.version + '/layout.min.css',
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -373,7 +373,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/typography.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -393,7 +393,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/icons.essentials.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -413,7 +413,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/fontfaces.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -433,7 +433,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: 'css-releases/' + pkg.version + '/typography.min.css',
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -453,7 +453,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: 'css-releases/' + pkg.version + '/icons.essentials.min.css',
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -473,7 +473,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: `lib/CSS/utilities.min.css`,
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
@@ -493,7 +493,7 @@ export default [
 			postcss({
 				load: 'config-files/postcss.config.js',
 				extract: 'css-releases/' + pkg.version + '/utilities.min.css',
-				minimize: false,
+				minimize: true,
 				use: ['sass'],
 				plugins: [],
 			}),
