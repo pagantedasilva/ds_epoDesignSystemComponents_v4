@@ -232,15 +232,16 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 			'var(--epods--dropdown-popover-option-padding-h)',
 		),
 		fontWeight: '400',
+		fontFamily: $selected ? 'var(--epods--font-secondary-semibold)' : 'var(--epods--font-secondary)',
 		color: 'var(--epods--dropdrown-text-color)',
 		...borderWidth('0.1rem'),
 		...borderStyle('solid'),
-		...borderColor($isHighlighted ? 'var(--epods--color-focus)' : 'transparent'),
+		...borderColor($isHighlighted ? 'var(--epods--dropdown-popover-option-border-color-hover)' : 'transparent'),
 		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--color-blue-50)' : 'transparent',
-		':hover': {
-			...borderColor('var(--epods--dropdown-popover-option-border-color-hover)'),
-		},
 		...borderRadius('var(--epods--dropdrown-border-radius)'),
+		span: {
+			fontFamily: 'inherit',
+		},
 	};
 };
 

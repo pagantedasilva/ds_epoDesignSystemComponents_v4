@@ -13,6 +13,7 @@ export const CustomSlider = {
 	thumbCircleWidh: 'var(--epods-slider-thumbCircleWidh)',
 	thumbCircleHeight: 'var(--epods-slider-thumbCircleHeight)',
 	thumbBackground: ColorPalette.white,
+	thumbBorder: ColorPalette.blueGrey500,
 	fontFamily: 'var(--epods--slider--font-family)',
 	fontColor: 'var(--epods--slider--font-color)',
 	thumbHeight: 'var(--epods--slider--thumb-height)',
