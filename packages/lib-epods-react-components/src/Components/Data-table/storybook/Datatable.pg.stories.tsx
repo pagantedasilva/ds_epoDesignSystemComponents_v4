@@ -1,17 +1,11 @@
 import React, { useRef, useEffect, useState, createRef } from 'react';
-import { DocDataTable as _DataTable, IPropTypes } from './DataTableDoc';
+import { DocDataTable as _DataTable } from './DataTableDoc';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
-import { Tag } from '../../Tag';
-import { Input } from '../../Input';
-import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { data } from '../../Data-tree/exampleData';
-import { InputText } from 'primereact/inputtext';
-import { Dropdown } from 'primereact/dropdown';
-import { MultiSelect } from 'primereact/multiselect';
 import { DataTable, DataTableProps } from '..';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Information/Datatable',
 	component: DataTable,
