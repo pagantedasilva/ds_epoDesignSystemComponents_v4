@@ -60,7 +60,7 @@ export const Info = ({ onChange, children, description, ...rest }: IPropTypes) =
 				id="test-id"
 				name="test-name"
 				description={description || 'Optional text'}
-				checked={value}
+				checked={true || value}
 				onChange={(e: any) => {
 					setValue(e.target.checked);
 					onChange && onChange(e);
