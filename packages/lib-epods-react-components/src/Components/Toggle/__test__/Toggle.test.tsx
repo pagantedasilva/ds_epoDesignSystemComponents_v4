@@ -1,8 +1,9 @@
 import React from 'react';
-import { render, fireEvent, getByLabelText } from '@testing-library/react';
+import { render, fireEvent, getByLabelText, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Toggle } from '../';
+import { Toggle, TestToggle } from '../';
 
 const DefaultToggle = (props: any) => {
 	const [isChecked, setChecked] = React.useState(false);
@@ -18,6 +19,15 @@ const DefaultToggle = (props: any) => {
 };
 
 describe('Toggle component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestToggle />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const ToggleWithTheme = wrappedWithTheme(<Toggle data-testid="epo-toggle">Toggle label</Toggle>);
 		const { getByTestId } = render(<ToggleWithTheme />);

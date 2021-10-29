@@ -1,11 +1,21 @@
 import React from 'react';
-import { getByText, render, screen, fireEvent } from '@testing-library/react';
+import { getByText, render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { RadioGroup } from '../';
+import { RadioGroup, TestRadioGroup } from '../';
 import { Radio } from '../../Radio';
 
 describe('Radio-group component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestRadioGroup />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const RadioGroupWithTheme = wrappedWithTheme(
 			<RadioGroup

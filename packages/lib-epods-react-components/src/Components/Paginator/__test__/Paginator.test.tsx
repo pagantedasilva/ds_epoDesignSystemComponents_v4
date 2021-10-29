@@ -1,10 +1,20 @@
 import React from 'react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { render } from '@testing-library/react';
+import { render, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Paginator } from '..';
+import { Paginator, TestPaginator } from '..';
 
 describe('Paginator component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestPaginator />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('should display the Paginator with the Label template', () => {
 		const onCustomPageChange = jest.fn();
 		const setCurrentPage = jest.fn();

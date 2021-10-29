@@ -1,10 +1,20 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { DropdownButton } from '../';
+import { DropdownButton, TestDropdownButton } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Dropdown button component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestDropdownButton />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const onItemSelect = jest.fn();
 		render(

@@ -1,11 +1,21 @@
 import React from 'react';
-import { render, fireEvent, screen } from '@testing-library/react';
+import { render, fireEvent, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Breadcrumbs, IItems } from '../';
+import { Breadcrumbs, IItems, TestBreadcrumbs } from '../';
 import { Link } from '../../Link';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Breadcrumbs component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestBreadcrumbs />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const BreadcrumbsWithTheme = wrappedWithTheme(
 			<Breadcrumbs data-testid="epo-breadcrumbs">

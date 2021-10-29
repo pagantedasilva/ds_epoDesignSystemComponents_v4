@@ -1,11 +1,21 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Radio } from '../';
+import { Radio, TestRadio } from '../';
 import { MIcon } from '../../Icon';
 
 describe('Radio component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestRadio />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const RadioWithTheme = wrappedWithTheme(
 			<Radio value="1" description={'Some description for the radio button'} data-testid="epo-radio">

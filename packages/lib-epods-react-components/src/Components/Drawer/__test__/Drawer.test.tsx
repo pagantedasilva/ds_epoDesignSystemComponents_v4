@@ -1,53 +1,56 @@
 import React from 'react';
-import { render, fireEvent, screen } from "@testing-library/react";
+import { render, fireEvent, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Drawer, DrawerSubtitle, DrawerTitle } from "../";
-import { wrappedWithTheme } from "../../../Utilities/test/test-utils";
-import { Button } from "../../Button";
+import { Drawer, DrawerSubtitle, DrawerTitle, TestDrawer } from '../';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { Button } from '../../Button';
 
 describe('Drawer component', () => {
-  test('is rendered', () => {
-    const DrawerWithTheme = wrappedWithTheme(
-      <Drawer
-        showBackdrop={false}
-        anchor="top"
-        isOpen
-        data-testid="epo-drawer"
-      >
-        <DrawerTitle>Title</DrawerTitle>
-        <DrawerSubtitle>Subtitle</DrawerSubtitle>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-        <Button>Got it</Button>
-      </Drawer>);
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
 
-    render(<DrawerWithTheme />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestDrawer />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
 
-    expect(screen.getByText('Title')).toBeInTheDocument();
-    expect(screen.getByText('Subtitle')).toBeInTheDocument();
-    expect(screen.getByText('Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet')).toBeInTheDocument();
-    expect(screen.getByText('Got it')).toBeInTheDocument();
-  });
+	test('is rendered', () => {
+		const DrawerWithTheme = wrappedWithTheme(
+			<Drawer showBackdrop={false} anchor="top" isOpen data-testid="epo-drawer">
+				<DrawerTitle>Title</DrawerTitle>
+				<DrawerSubtitle>Subtitle</DrawerSubtitle>
+				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
+				<Button>Got it</Button>
+			</Drawer>,
+		);
 
-  test('is closed when user clicks on close button ', async () => {
-    const onClose = jest.fn();
+		render(<DrawerWithTheme />);
 
-    const DrawerWithTheme = wrappedWithTheme(
-      <Drawer
-        showBackdrop={false}
-        anchor="top"
-        isOpen
-        onClose={onClose}
-        data-testid="epo-drawer"
-      >
-        <DrawerTitle>Title</DrawerTitle>
-        <DrawerSubtitle>Subtitle</DrawerSubtitle>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-        <Button>Got it</Button>
-      </Drawer>);
+		expect(screen.getByText('Title')).toBeInTheDocument();
+		expect(screen.getByText('Subtitle')).toBeInTheDocument();
+		expect(
+			screen.getByText('Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet'),
+		).toBeInTheDocument();
+		expect(screen.getByText('Got it')).toBeInTheDocument();
+	});
 
-    render(<DrawerWithTheme />);
+	test('is closed when user clicks on close button ', async () => {
+		const onClose = jest.fn();
 
-    await fireEvent.click(screen.getByText('clear'));
-    expect(onClose).toBeCalled();
-  });
-})
+		const DrawerWithTheme = wrappedWithTheme(
+			<Drawer showBackdrop={false} anchor="top" isOpen onClose={onClose} data-testid="epo-drawer">
+				<DrawerTitle>Title</DrawerTitle>
+				<DrawerSubtitle>Subtitle</DrawerSubtitle>
+				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
+				<Button>Got it</Button>
+			</Drawer>,
+		);
+
+		render(<DrawerWithTheme />);
+
+		await fireEvent.click(screen.getByText('clear'));
+		expect(onClose).toBeCalled();
+	});
+});

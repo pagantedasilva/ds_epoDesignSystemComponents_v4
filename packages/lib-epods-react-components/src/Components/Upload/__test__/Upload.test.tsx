@@ -1,8 +1,9 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { FileUpload } from '../../Upload';
+import { FileUpload, TestFileUpload } from '../../Upload';
 import { Feedback } from '../../Feedback';
 
 const UploadComponent = (props: any) => {
@@ -37,6 +38,15 @@ const UploadComponent = (props: any) => {
 
 describe('Upload component', () => {
 	const testId = 'epo-upload';
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestFileUpload />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
 
 	test('is rendered', () => {
 		const UploadWithTheme = wrappedWithTheme(<UploadComponent testId={testId} />);

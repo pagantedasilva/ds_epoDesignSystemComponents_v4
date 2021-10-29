@@ -1,8 +1,9 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { DossierInput } from '..';
+import { DossierInput, TestDossierInput } from '..';
 import { DossierOption } from '../types';
 import { EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE, NO_RESULTS_FROUND_MESSAGE } from '../const';
 
@@ -22,6 +23,15 @@ const searchResults: DossierOption[] = [
 const recentOpenedDossiers: DossierOption[] = [{ label: 'EX1231321', id: 'r1' }];
 
 describe.only('Dossier input component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestDossierInput />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const DossierInputWithTheme = wrappedWithTheme(
 			<DossierInput

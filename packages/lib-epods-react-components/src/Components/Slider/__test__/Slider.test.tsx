@@ -1,8 +1,9 @@
 import React from 'react';
-import { render, fireEvent, getByRole, getByLabelText, getByText } from '@testing-library/react';
+import { render, fireEvent, getByRole, getByText, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Slider } from '..';
+import { Slider, TestSlider } from '..';
 import { DefaultDisabled, SliderRange } from '../storybook/Slider.stories';
 
 const DefaultSliderChange = (props: any) => {
@@ -20,6 +21,15 @@ const DefaultSliderChange = (props: any) => {
 };
 
 describe('Slider component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestSlider />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const SliderWithTheme = wrappedWithTheme(<Slider data-testid="epo-slider" value={[15]} />);
 		const { getByTestId } = render(<SliderWithTheme />);
