@@ -23,10 +23,23 @@ export interface PaginatorTemplateOptions {
 	CurrentPageReport?: CurrentPageReportType;
 }
 
+export type PaginatorTemplate =
+	| 'Label'
+	| 'LabelBorder'
+	| 'GoTo'
+	| 'GoToBorder'
+	| 'GoToLabel'
+	| 'GoToLabelBorder'
+	| 'ButtonsItemsGoTo'
+	| 'ButtonsItemsGoToBorder'
+	| 'ItemsLabel'
+	| 'ItemsLabelBorder'
+	| 'Toolbar';
+
 export interface ISmartState {}
 
 // Dummy and Smart shared props
-export interface ISharedOwnProps { }
+export interface ISharedOwnProps {}
 
 export interface ISharedExternalProps {
 	/**
@@ -40,7 +53,7 @@ export interface ISharedExternalProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: 'Label' | 'LabelBorder' | 'GoTo' | 'GoToBorder' | 'GoToLabel' | 'GoToLabelBorder' | 'ButtonsItemsGoTo' | 'ButtonsItemsGoToBorder' | 'ItemsLabel' | 'ItemsLabelBorder' | 'Toolbar' | PaginatorTemplateOptions;
+	paginatorTemplate?: PaginatorTemplate;
 	/**
 	 *	Number of total records
 	 */
@@ -94,4 +107,4 @@ export interface IDummyOwnProps {
 }
 
 // Types for event handlings
-export interface IHandlers { }
+export interface IHandlers {}

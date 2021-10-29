@@ -5,20 +5,25 @@ import { Column } from '../Column';
 import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
 import { Paginator } from '../Paginator-prime';
-import { PaginatorTemplateOptions } from '../Paginator-prime/types';
+import { Paginator as PrimeReactPaginator } from 'primereact/paginator';
 
 export { Column, Row, ColumnGroup };
-
-export const PAGINATOR_TYPE = 'GoToLabel';
 
 export type DataTreeProps = ISmartProps;
 
 export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
-	const { forwardedRef, value, rowsPerPage = 2, ...rest } = props;
+	const {
+		forwardedRef,
+		value,
+		rowsPerPage = 2,
+		alwaysShowPaginator,
+		paginator,
+		paginatorTemplate = 'GoToLabel',
+		...rest
+	} = props;
 
 	const [firstPage, setFirstPage] = useState<number>(0);
 	const [currentPage, setCurrentPage] = useState<number | undefined>(1);
-	const [customRows, setCustomRows] = useState(rowsPerPage);
 	const [data, setData] = useState<any[]>([]);
 	const [totalFilteredRecords, setFilteredTotalRecords] = useState<number>(0);
 
@@ -32,15 +37,15 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 		return inputNumber;
 	};
 
-	const handleChangeCurrentPage = (newPage: any) => {
-		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / customRows));
+	const handleChangeCurrentPage = (page: any) => {
+		const newPage = paginatorTemplate === 'Toolbar' ? page?.[0]?.id : page;
+		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / rowsPerPage));
 
 		setCurrentPage(pageNumber);
 	};
 
 	const onCustomPageChange = (event: any) => {
 		setFirstPage(event.first);
-		setCustomRows(event.rows);
 		setCurrentPage(event.page + 1);
 	};
 
@@ -58,7 +63,7 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 	}, [value]);
 
 	// This is needed in order to get the total number of records in the DataTree
-	const ItemsLabel: PaginatorTemplateOptions = {
+	const ItemsLabel: PrimeReactPaginator.PaginatorTemplate = {
 		layout: 'CurrentPageReport',
 		CurrentPageReport: (options: any) => {
 			const { totalRecords } = options;
@@ -70,27 +75,36 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 
 			return <></>;
 		},
+		FirstPageLink: () => <></>,
+		PrevPageLink: () => <></>,
+		PageLinks: () => <></>,
+		NextPageLink: () => <></>,
+		LastPageLink: () => <></>,
+		RowsPerPageDropdown: () => <></>,
 	};
+
+	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;
+	const showPaginator = alwaysShowPaginator || rowsPerPage < totalFilteredRecords;
 
 	return (
 		<>
 			<View
 				rootref={ref}
-				paginatorTemplate={ItemsLabel}
-				rows={customRows}
+				paginatorTemplate={paginator ? ItemsLabel : undefined}
+				rows={rowsPerPage}
 				onPage={() => {}}
 				first={firstPage}
-				paginator
+				paginator={paginator}
 				value={value}
 				{...rest}
 			/>
 
-			{value && value.length && (
+			{paginator && value?.length && showPaginator && (
 				<Paginator
-					paginatorTemplate={PAGINATOR_TYPE}
+					paginatorTemplate={paginatorTemplate}
 					first={firstPage}
-					page={currentPage}
-					rows={customRows}
+					page={page}
+					rows={rowsPerPage}
 					totalRecords={totalFilteredRecords}
 					setCurrentPage={handleChangeCurrentPage}
 					setCustomFirst={setFirstPage}

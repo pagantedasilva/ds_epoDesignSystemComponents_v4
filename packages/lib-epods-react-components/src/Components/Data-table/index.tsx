@@ -6,10 +6,9 @@ import { Column } from '../Column';
 import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
 import { Paginator } from '../Paginator-prime';
+import { PaginatorTemplate } from '../Paginator-prime/types';
 
 export { Column, Row, ColumnGroup };
-
-export const PAGINATOR_TYPE = 'GoToLabel';
 
 const getPageNumber = (inputNumber: any, totalPages: any) => {
 	if (isNaN(parseInt(inputNumber))) return;
@@ -24,12 +23,20 @@ const getPageNumber = (inputNumber: any, totalPages: any) => {
 export type DataTableProps = ISmartProps;
 
 export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
-	const { columns, value, hideColumns, rowsPerPage = 3 } = props;
+	const {
+		columns,
+		value,
+		hideColumns,
+		rowsPerPage = 2,
+		paginator,
+		paginatorTemplate = 'GoToLabel',
+		alwaysShowPaginator,
+		...rest
+	} = props;
 
 	const [selectedColumns, setSelectedColumns] = React.useState(columns);
 	const [firstPage, setFirstPage] = useState<number>(0);
 	const [currentPage, setCurrentPage] = useState<number | undefined>(1);
-	const [customRows, setCustomRows] = useState(rowsPerPage);
 	const [data, setData] = useState<any[]>([]);
 	const [totalFilteredRecords, setFilteredTotalRecords] = useState<number>();
 
@@ -46,15 +53,15 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 		setSelectedColumns(orderedSelectedColumns);
 	};
 
-	const handleChangeCurrentPage = (newPage: any) => {
-		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / customRows));
+	const handleChangeCurrentPage = (page: any) => {
+		const newPage = paginatorTemplate === 'Toolbar' ? page?.[0]?.id : page;
+		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / rowsPerPage));
 
 		setCurrentPage(pageNumber);
 	};
 
 	const onCustomPageChange = (event: any) => {
 		setFirstPage(event.first);
-		setCustomRows(event.rows);
 		setCurrentPage(event.page + 1);
 	};
 
@@ -77,14 +84,14 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 		</div>
 	);
 
-	let newProps = { ...props };
+	let newProps = { ...rest };
 
 	if (hideColumns === 'header') {
-		newProps = { ...props, header: headerContent };
+		newProps = { ...rest, header: headerContent };
 	}
 
 	if (hideColumns === 'footer') {
-		newProps = { ...props, footer: headerContent };
+		newProps = { ...rest, footer: headerContent };
 	}
 
 	const columnComponents =
@@ -103,28 +110,32 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 		);
 	}, [value]);
 
+	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;
+	const showPaginator = alwaysShowPaginator || rowsPerPage < totalRecords;
+
 	return (
 		<>
 			<View
 				rootref={ref}
-				rows={customRows}
+				value={value}
+				rows={paginator ? rowsPerPage : undefined}
 				onPage={() => {}}
 				first={firstPage}
-				paginator={false}
 				onValueChange={(tableItems: any[]) => {
 					setFilteredTotalRecords(tableItems?.length);
 				}}
+				paginator={false}
 				{...newProps}
 			>
 				{props.children}
 				{columnComponents}
-			</View>
-			{value && value.length && (
+			</View>{' '}
+			{paginator && value?.length && showPaginator && (
 				<Paginator
-					paginatorTemplate={PAGINATOR_TYPE}
+					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
 					first={firstPage}
-					page={currentPage}
-					rows={customRows}
+					page={page}
+					rows={rowsPerPage}
 					totalRecords={totalRecords}
 					setCurrentPage={handleChangeCurrentPage}
 					setCustomFirst={setFirstPage}

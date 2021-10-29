@@ -1,19 +1,16 @@
 import React, { useState } from 'react';
-//import { DocDataTree as DataTree, IPropTypes } from './DataTreeDoc';
 import { Column } from '../../Column';
 import { Input } from '../../Input';
-import { Button } from '../../Button';
 import { Link } from '../../Link';
-import { Tag } from '../../Tag';
-import { Badge } from '../../Badge';
 import { data } from '../exampleData';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs/blocks';
 import { DataTree, DataTreeProps } from '..';
 export default {
 	title: 'Drupal/Information/Datatree',
 	component: DataTree,
 	argTypes: {
 		id: { table: { disable: true } },
+		testId: { table: { disable: true } },
 		value: { table: { disable: true } },
 		header: { table: { disable: true } },
 		footer: { table: { disable: true } },
@@ -21,10 +18,10 @@ export default {
 		className: { table: { disable: true } },
 		tableStyle: { table: { disable: true } },
 		tableClassName: { table: { disable: true } },
-		paginator: { table: { disable: true } },
+		paginator: { table: { disable: false } },
 		paginatorPosition: { table: { disable: true } },
-		alwaysShowPaginator: { table: { disable: true } },
-		paginatorTemplate: { table: { disable: true } },
+		alwaysShowPaginator: { table: { disable: false } },
+		paginatorTemplate: { table: { disable: false } },
 		paginatorLeft: { table: { disable: true } },
 		paginatorRight: { table: { disable: true } },
 		pageLinkSize: { table: { disable: true } },
@@ -46,6 +43,7 @@ export default {
 		contextMenuSelection: { table: { disable: true } },
 		compareSelectionBy: { table: { disable: true } },
 		dataKey: { table: { disable: true } },
+		contextMenuSelectionKey: { table: { disable: true } },
 		metaKeySelection: { table: { disable: true } },
 		headerColumnGroup: { table: { disable: true } },
 		footerColumnGroup: { table: { disable: true } },
@@ -53,10 +51,13 @@ export default {
 		frozenFooterColumnGroup: { table: { disable: true } },
 		rowExpansionTemplate: { table: { disable: true } },
 		expandedRows: { table: { disable: true } },
+		expandedKeys: { table: { disable: true } },
 		responsive: { table: { disable: true } },
 		resizableColumns: { table: { disable: true } },
 		columnResizeMode: { table: { disable: true } },
 		reorderableColumns: { table: { disable: true } },
+		propagateSelectionUp: { table: { disable: true } },
+		propagateSelectionDown: { table: { disable: true } },
 		filters: { table: { disable: true } },
 		globalFilter: { table: { disable: true } },
 		filterLocale: { table: { disable: true } },
@@ -95,6 +96,11 @@ export default {
 		onFilter: { table: { disable: true } },
 		onVirtualScroll: { table: { disable: true } },
 		onRowClick: { table: { disable: true } },
+		onExpand: { table: { disable: true } },
+		onCollapse: { table: { disable: true } },
+		onToggle: { table: { disable: true } },
+		onSelect: { table: { disable: true } },
+		onUnselect: { table: { disable: true } },
 		onRowDoubleClick: { table: { disable: true } },
 		onRowSelect: { table: { disable: true } },
 		onRowUnselect: { table: { disable: true } },
@@ -209,7 +215,7 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlagroundLite = (args: DataTreeProps) => {
+export const PlaygroundLite = (args: DataTreeProps) => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
 
@@ -218,12 +224,10 @@ export const PlagroundLite = (args: DataTreeProps) => {
 	};
 
 	const getHeader = globalFilterKey => {
-		console.log('selection', setSelectedNodeKeys1);
-
 		return (
 			<>
 				<div className="p-treetable-title p-treetable-divider">
-					<h3>Table title</h3>
+					<h3>Data tree title</h3>
 					<div className="p-treetable-search">
 						<Input
 							type="search"
@@ -234,68 +238,34 @@ export const PlagroundLite = (args: DataTreeProps) => {
 						/>
 					</div>
 				</div>
-				<div className="p-treetable-buttons p-treetable-divider flex">
-					<h5 className="mr-m">3 Selected</h5>
-					<Button theme="tertiary" className="mr-m">
-						Button
-					</Button>
-					<Button theme="tertiary" className="mr-m">
-						Button
-					</Button>
-					<Button theme="tertiary" className="mr-m">
-						Button
-					</Button>
-					<Button theme="tertiary" className="mr-m">
-						Button
-					</Button>
-					<Link className="mr-m">This is a link</Link>
-					<Link className="mr-m">This is a link</Link>
-					<Link className="mr-m">This is a link</Link>
-				</div>
 			</>
 		);
 	};
 
 	let header1 = getHeader('globalFilter1');
-	const placeholder = 'Placeholder';
 
 	const textBodyTemplate = value => {
 		return <p>{value.data.text}</p>;
 	};
 
-	const tagBodyTemplate = value => {
-		return <Tag closeable={false}>{value.data.tag}</Tag>;
-	};
-
 	const linkBodyTemplate = value => {
 		return <Link>{value.data.link}</Link>;
-	};
-	const descriptionBodyTemplate = value => {
-		return <p>{value.data.description}</p>;
-	};
-
-	const badgeBodyTemplate = value => {
-		return <Badge theme="grey">{value.data.badge}</Badge>;
-	};
-
-	const buttonBodyTemplate = value => {
-		return <Button theme="tertiary">{value.data.button}</Button>;
 	};
 
 	return (
 		<DataTree
 			value={data}
-			data-epo="epo-table"
+			data-epo="epo-data-tree"
 			selectionKeys={selectedNodeKeys1}
-			//globalFilter={globalFilter1}
-			//header={header1}
+			globalFilter={globalFilter1}
+			header={header1}
 			selectionMode="checkbox"
 			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
+			{...args}
 		>
 			<Column field="title" header="title" expander filterMatchMode="contains" sortable></Column>
 			<Column field="text" header="Subtitle" body={textBodyTemplate} sortable></Column>
 			<Column field="link" header="Subtitle" body={linkBodyTemplate} sortable></Column>
-			<Column filterMatchMode="contains" field="button" header="Subtitle" body={buttonBodyTemplate}></Column>
 		</DataTree>
 	);
 };

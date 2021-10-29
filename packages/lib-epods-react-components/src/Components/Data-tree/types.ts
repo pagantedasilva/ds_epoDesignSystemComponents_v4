@@ -1,7 +1,7 @@
 import TreeNode from 'primereact/components/treenode/TreeNode';
 import { Paginator } from 'primereact/paginator';
 import { Column } from '../Column';
-import { PaginatorTemplateOptions } from '../Paginator-prime/types';
+import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator-prime/types';
 
 type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
@@ -140,57 +140,9 @@ export interface ISharedExternalProps {
 	 */
 	paginator?: boolean;
 	/**
-	 * Position of the paginator, options are "top","bottom" or "both".
-	 */
-	paginatorPosition?: PaginatorPositionType;
-	/**
 	 * Whether to show it even there is only one page.
 	 */
 	alwaysShowPaginator?: boolean;
-	/**
-	 * Template of the paginator.
-	 */
-	paginatorTemplate?: any;
-	/**
-	 * Content for the left side of the paginator.
-	 */
-	paginatorLeft?: React.ReactNode;
-	/**
-	 * Content for the right side of the paginator.
-	 */
-	paginatorRight?: React.ReactNode;
-	/**
-	 * Number of page links to display.
-	 */
-	pageLinkSize?: number;
-	/**
-	 * TODO
-	 */
-	paginatorDropdownAppendTo?: HTMLElement | string;
-	/**
-	 * Array of integer values to display inside rows per page dropdown.
-	 */
-	rowsPerPageOptions?: number[];
-	/**
-	 * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}
-	 */
-	currentPageReportTemplate?: string;
-	/**
-	 * Index of the first row to be displayed.
-	 */
-	first?: number;
-	/**
-	 * Number of rows to display per page.
-	 */
-	rows?: number;
-	/**
-	 * Number of rows to display per page.
-	 */
-	rowsPerPage?: number;
-	/**
-	 * Number of total records, defaults to length of value when not defined.
-	 */
-	totalRecords?: number;
 	/**
 	 * Defines if data is loaded and interacted with in lazy manner.
 	 */
@@ -340,10 +292,6 @@ export interface ISharedExternalProps {
 	 */
 	onToggle?(e: ToggleParams): void;
 	/**
-	 * Callback to invoke on pagination.
-	 */
-	onPage?(e: PageParams): void;
-	/**
 	 * Callback to invoke on sort.
 	 */
 	onSort?(e: SortParams): void;
@@ -398,6 +346,14 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
+	/**
+	 * Template of the paginator.
+	 */
+	paginatorTemplate?: PaginatorTemplate;
+	/**
+	 * Number of rows to display per page.
+	 */
+	rowsPerPage?: number;
 }
 
 export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
@@ -412,6 +368,42 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	rootref?: any;
+	/**
+	 * Template of the paginator.
+	 */
+	paginatorTemplate?: Paginator.PaginatorTemplate;
+	/**
+	 * Index of the first row to be displayed.
+	 */
+	first?: number;
+	/**
+	 * Number of rows to display per page.
+	 */
+	rows?: number;
+	/**
+	 * Number of total records, defaults to length of value when not defined.
+	 */
+	totalRecords?: number;
+	/**
+	 * Callback to invoke on pagination.
+	 */
+	onPage?(e: PageParams): void;
+	/**
+	 * Position of the paginator, options are "top","bottom" or "both".
+	 */
+	paginatorPosition?: PaginatorPositionType;
+	/**
+	 * TODO
+	 */
+	paginatorDropdownAppendTo?: HTMLElement | string;
+	/**
+	 * Array of integer values to display inside rows per page dropdown.
+	 */
+	rowsPerPageOptions?: number[];
+	/**
+	 * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}
+	 */
+	currentPageReportTemplate?: string;
 }
 
 // // Types for event handlings
