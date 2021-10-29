@@ -367,6 +367,16 @@ export const Dropdown = (args: IPropTypes) => {
 	);
 };
 
+export const DisableKeyboardSupport = (args: IPropTypes) => {
+	return (
+		<ButtonGroup {...args} disableKeyboardSupport>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button aria-hidden="true" iconBefore="edit"></Button>
+		</ButtonGroup>
+	);
+};
+
 export const Playground = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
