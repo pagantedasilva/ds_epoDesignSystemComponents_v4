@@ -82,6 +82,10 @@ export interface ISharedOwnProps {
 	 * Renders the dropdown list in disabled mode
 	 */
 	disabled?: boolean;
+	/**
+	 * Renders any component that is passed on via prop
+	 */
+	nestedComponent?: ReactNode;
 }
 
 // External libraries props shared between smart and dummy

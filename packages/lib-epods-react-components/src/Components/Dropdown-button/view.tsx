@@ -20,7 +20,7 @@ export const View = (props: IDummyProps) => {
 		className,
 		popoverPlacement = PLACEMENT.bottomLeft,
 		shape,
-		...rest
+		nestedComponent,
 	} = props;
 
 	return (
@@ -28,32 +28,35 @@ export const View = (props: IDummyProps) => {
 			<StatefulPopover
 				focusLock
 				placement={popoverPlacement}
-				content={({ close }) => (
-					<List
-						multiselect={multiselect}
-						items={items}
-						styleListContainer={styleListContainer}
-						onItemSelect={(item: any) => {
-							if (!multiselect) {
-								close();
-							}
-							if (onItemSelect) {
-								onItemSelect(item);
-							}
-						}}
-						overrides={overrides(props, close)} // TODO: Check fail builds
-					/>
-				)}
+				content={({ close }) =>
+					!props.nestedComponent ? (
+						<List
+							multiselect={multiselect}
+							items={items}
+							styleListContainer={styleListContainer}
+							onItemSelect={(item: any) => {
+								if (!multiselect) {
+									close();
+								}
+								if (onItemSelect) {
+									onItemSelect(item);
+								}
+							}}
+							overrides={overrides(props, close)} // TODO: Check fail builds
+						/>
+					) : (
+						nestedComponent
+					)
+				}
 			>
 				<Button
-					{...rest}
 					disabled={disabled}
 					className={'mb-s ' + className}
 					iconBefore={icon}
 					iconAfter="keyboard_arrow_down"
 					shape={shape || forceShape}
 				>
-					{props.children || (icon && ' ')}
+					{children || (icon && ' ')}
 				</Button>
 			</StatefulPopover>
 		</>
