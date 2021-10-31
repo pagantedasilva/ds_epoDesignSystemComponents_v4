@@ -13,6 +13,9 @@ import { MIcon } from '../../Icon';
 import { Input } from '../../Input';
 import { Tag } from '../../Tag';
 import cars from './testData.json';
+import { Checkbox as CheckboxDoc, IPropTypes } from '../../Checkbox/storybook/CheckboxDoc';
+import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
+import { DropdownButton } from '../../Dropdown-button';
 
 export default {
 	title: 'MasterComponents/Filter',
@@ -243,5 +246,159 @@ export const FiltersOnCard = ({ ...args }: CardIPropTypes) => {
 				</Card>
 			</div>
 		</div>
+	);
+};
+
+const CheckboxGroupHorizontal = (args: IPropTypes) => {
+	const [checkA1, setCheckA1] = useState(false);
+	const [checkA2, setCheckA2] = useState(false);
+	const [checkB1, setCheckB1] = useState(false);
+	const [checkB2, setCheckB2] = useState(false);
+
+	const placement = () => {
+		return args.labelPlacement == 'left'
+			? { paddingRight: 'var(--epods--space-inset-l)' }
+			: { paddingLeft: 'var(--epods--space-inset-l)' };
+	};
+	return (
+		<>
+			<div style={{ display: 'inline-block', width: '30rem' }}>
+				<FocusManager whitelistSelector="div">
+					<div tabIndex={0}>
+						<CheckboxDoc
+							aria-label="Checkbox label"
+							description={args.description || 'Optional text'}
+							onChange={(e: any) => {
+								const target = e.target as HTMLInputElement;
+								setCheckA1(target.checked);
+								setCheckA2(target.checked);
+							}}
+							isIndeterminate={checkA1 || checkA2}
+							checked={checkA1 && checkA2}
+						>
+							Set A
+						</CheckboxDoc>
+						<div style={{ ...placement() }}>
+							<FocusManager whitelistSelector="div" direction={ArrowDirection.UpDown}>
+								<div tabIndex={0}>
+									<CheckboxDoc
+										aria-label="Checkbox label"
+										description={args.description || 'Optional text'}
+										checked={checkA1}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											setCheckA1(target.checked);
+										}}
+									>
+										Subset A1
+									</CheckboxDoc>
+								</div>
+								<div tabIndex={0}>
+									<CheckboxDoc
+										aria-label="Checkbox label"
+										description={args.description || 'Optional text'}
+										checked={checkA2}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											setCheckA2(target.checked);
+										}}
+									>
+										Subset A2
+									</CheckboxDoc>
+								</div>
+							</FocusManager>
+						</div>
+					</div>
+					<div tabIndex={0}>
+						<CheckboxDoc
+							aria-label="Checkbox label"
+							description={args.description || 'Optional text'}
+							onChange={(e: any) => {
+								const target = e.target as HTMLInputElement;
+								setCheckB1(target.checked);
+								setCheckB2(target.checked);
+							}}
+							isIndeterminate={checkB1 || checkB2}
+							checked={checkB1 && checkB2}
+						>
+							Set B
+						</CheckboxDoc>
+						<div style={{ ...placement() }}>
+							<FocusManager direction={ArrowDirection.UpDown}>
+								<div tabIndex={0}>
+									<CheckboxDoc
+										aria-label="Checkbox label"
+										description={args.description || 'Optional text'}
+										checked={checkB1}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											setCheckB1(target.checked);
+										}}
+									>
+										Subset B1
+									</CheckboxDoc>
+								</div>
+								<div tabIndex={0}>
+									<CheckboxDoc
+										aria-label="Checkbox label"
+										description={args.description || 'Optional text'}
+										checked={checkB2}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											setCheckB2(target.checked);
+										}}
+									>
+										Subset B2
+									</CheckboxDoc>
+								</div>
+							</FocusManager>
+						</div>
+					</div>
+				</FocusManager>
+			</div>
+			<div className="d-flex flex-column">
+				<div>
+					{checkA1 && <Tag onActionClick={() => setCheckA1(false)}>Subset A1</Tag>}
+					{checkA2 && <Tag onActionClick={() => setCheckA2(false)}>Subset A2</Tag>}
+					{checkA1 && checkA2 && (
+						<Tag
+							onActionClick={() => {
+								setCheckA1(false);
+								setCheckA2(false);
+							}}
+						>
+							Set A
+						</Tag>
+					)}
+				</div>
+				<div>
+					{checkB1 && <Tag onActionClick={() => setCheckB1(false)}>Subset B1</Tag>}
+					{checkB2 && <Tag onActionClick={() => setCheckB2(false)}>Subset B2</Tag>}
+					{checkB1 && checkB2 && (
+						<Tag
+							onActionClick={() => {
+								setCheckB1(false);
+								setCheckB2(false);
+							}}
+						>
+							Set B
+						</Tag>
+					)}
+				</div>
+			</div>
+		</>
+	);
+};
+
+export const FilterOnDropdownButton = () => {
+	return (
+		<DropdownButton
+			icon="create"
+			styleListContainer={{
+				width: '300px',
+			}}
+			onItemSelect={(item: any) => console.log('selected item', item)}
+			nestedComponent={CheckboxGroupHorizontal({})}
+		/>
 	);
 };
