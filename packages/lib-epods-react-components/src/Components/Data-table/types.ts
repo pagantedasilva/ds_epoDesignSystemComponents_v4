@@ -1,4 +1,5 @@
 import { Column } from '../Column';
+import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator-prime/types';
 
 type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
@@ -187,26 +188,6 @@ export interface ISharedExternalProps {
 	 */
 	paginator?: boolean;
 	/**
-	 * Position of the paginator, options are "top","bottom" or "both".
-	 */
-	paginatorPosition?: 'bottom' | 'top' | 'both' | undefined;
-	/**
-	 * Whether to show it even there is only one page.
-	 */
-	alwaysShowPaginator?: boolean;
-	/**
-	 * Template of the paginator.
-	 */
-	paginatorTemplate?: string;
-	/**
-	 * Content for the left side of the paginator.
-	 */
-	paginatorLeft?: any;
-	/**
-	 * Content for the right side of the paginator.
-	 */
-	paginatorRight?: any;
-	/**
 	 * Number of page links to display.
 	 */
 	pageLinkSize?: number;
@@ -214,22 +195,6 @@ export interface ISharedExternalProps {
 	 * Array of integer values to display inside rows per page dropdown.
 	 */
 	rowsPerPageOptions?: number[];
-	/**
-	 * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}
-	 */
-	currentPageReportTemplate?: string;
-	/**
-	 * Index of the first row to be displayed.
-	 */
-	first?: number;
-	/**
-	 * Number of rows to display per page.
-	 */
-	rows?: number;
-	/**
-	 * Number of total records, defaults to length of value when not defined.
-	 */
-	totalRecords?: number;
 	/**
 	 * Defines if data is loaded and interacted with in lazy manner.
 	 */
@@ -467,10 +432,6 @@ export interface ISharedExternalProps {
 	 */
 	onSort?(e: SortParams): void;
 	/**
-	 * Callback to invoke on pagination.
-	 */
-	onPage?(e: { first: number; rows: number }): void;
-	/**
 	 * Callback to invoke on filtering.
 	 */
 	onFilter?(e: { filters: any }): void;
@@ -565,6 +526,19 @@ export type ISmartProps = ISmartOwnProps & ISharedProps;
 
 export interface ISmartOwnProps {
 	// Props to pass and be only used by smart component
+
+	/**
+	 * 	Template of the paginator.
+	 */
+	paginatorTemplate?: PaginatorTemplate;
+	/**
+	 * Number of rows to display per page.
+	 */
+	rowsPerPage?: number;
+	/**
+	 * Whether to show it even there is only one page.
+	 */
+	alwaysShowPaginator?: boolean;
 }
 
 // interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
@@ -579,6 +553,26 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 export interface IDummyOwnProps {
 	// Props needed only by the dummy component
 	rootref?: any;
+	/**
+	 * Template of the paginator.
+	 */
+	paginatorTemplate?: PaginatorTemplateOptions;
+	/**
+	 * Number of rows to display per page.
+	 */
+	rows?: number;
+	/**
+	 * Index of the first row to be displayed.
+	 */
+	first?: number;
+	/**
+	 * Template of the current page report element. Available placeholders are {currentPage},{totalPages},{rows},{first},{last} and {totalRecords}
+	 */
+	currentPageReportTemplate?: string;
+	/**
+	 * Callback to invoke on pagination.
+	 */
+	onPage?(e: { first: number; rows: number }): void;
 }
 
 // // Types for event handlings

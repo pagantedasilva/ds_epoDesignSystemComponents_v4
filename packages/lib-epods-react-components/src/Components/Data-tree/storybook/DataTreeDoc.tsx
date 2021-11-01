@@ -1,6 +1,6 @@
 import { DataTree, ColumnGroup } from '../../index';
 import React, { FC } from 'react';
-import { ISmartState } from '../types';
+import { ISmartProps, ISmartState } from '../types';
 import TreeNode from 'primereact/components/treenode/TreeNode';
 
 export interface IPropTypes extends ISmartState {
@@ -300,7 +300,7 @@ export interface IPropTypes extends ISmartState {
 	onContextMenu?: (event: any) => any;
 }
 
-export const DocDataTree: FC<IPropTypes> = props => {
+export const DocDataTree: FC<ISmartProps> = props => {
 	return <DataTree {...props} />;
 };
 

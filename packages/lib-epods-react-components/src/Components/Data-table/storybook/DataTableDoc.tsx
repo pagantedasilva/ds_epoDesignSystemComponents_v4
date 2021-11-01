@@ -1,6 +1,6 @@
 import { DataTable } from '../../index';
 import React, { FC } from 'react';
-import { ISmartState } from '../types';
+import { ISmartProps, ISmartState } from '../types';
 
 export interface IPropTypes extends ISmartState {
 	/**
@@ -410,7 +410,7 @@ export interface IPropTypes extends ISmartState {
 	forwardedRef?: any;
 }
 
-export const DocDataTable: FC<IPropTypes> = props => {
+export const DocDataTable: FC<ISmartProps> = props => {
 	return <DataTable {...props} />;
 };
 
