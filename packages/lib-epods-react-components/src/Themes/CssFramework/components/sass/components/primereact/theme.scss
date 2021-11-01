@@ -2685,7 +2685,7 @@
 		.p-steps-item.p-highlight ~ .p-steps-item.p-disabled {
 			.p-steps-number {
 				background: var(--epods--color-bluegrey-100);
-				color: var(--epods--color-white);
+				color: var(--epods--color-bluegrey-800);
 				border-color: var(--epods--color-bluegrey-100);
 			}
 			.p-steps-title {
@@ -2710,7 +2710,6 @@
 
 	/* Step item for icon variant (icon setup) - START*/
 	.p-steps.content-icon.p-readonly .p-steps-item .p-menuitem-link .p-steps-number:before,
-	.p-steps.content-icon.p-readonly .p-steps-item.p-disabled .p-menuitem-link .p-steps-number:before,
 	.p-steps.content-icon .p-steps-item.p-highlight .p-menuitem-link .p-steps-number:before {
 		font-family: 'Material Icons';
 		content: 'edit';
@@ -2718,6 +2717,10 @@
 		display: inline-block;
 		position: absolute;
 		color: var(--epods--color-white);
+	}
+
+	.p-steps.content-icon.p-readonly .p-steps-item.p-disabled .p-menuitem-link .p-steps-number:before {
+		color: var(--epods--color-bluegrey-800);
 	}
 
 	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number:before {
