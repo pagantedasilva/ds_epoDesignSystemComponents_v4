@@ -22,6 +22,11 @@ export default {
 		readOnly: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		resizable: { table: { category: 'Theme and layout' } },
 		//size: {table: {category: 'Events'}},
+		size: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		autoFocus: { table: { disable: true } },
 		pattern: { table: { disable: true } },
 		required: { table: { disable: true } },
@@ -96,7 +101,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, disabled, positive, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, disabled, positive, size, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState('');
 	const maxChars = 50;
 	return (
@@ -105,6 +110,7 @@ export const PlaygroundLite = ({ error, disabled, positive, ...args }: IPropType
 				error={error || value?.length > maxChars}
 				disabled={disabled}
 				positive={positive}
+				size={size}
 				label={
 					<>
 						Textarea: <span className="regular">(optional)</span>
@@ -118,6 +124,7 @@ export const PlaygroundLite = ({ error, disabled, positive, ...args }: IPropType
 			>
 				<Textarea
 					{...args}
+					size={size}
 					disabled={disabled}
 					placeholder="Placeholder"
 					id="textarea"

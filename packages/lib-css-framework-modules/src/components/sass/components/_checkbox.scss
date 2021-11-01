@@ -18,7 +18,7 @@
 	--epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
 	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
 	--epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900);
-	--epods--checkbox-tickFillDisabled: var(--epods--color-bluegrey-50);
+	--epods--checkbox-tickFillDisabled: var(--epods--color-blue-100);
 	--epods--checkbox-tickBorder: var(--epods--color-bluegrey-50);
 	--epods--checkbox-tickBorderError: var(--epods--color-deeporange-50);
 	--epods--checkbox-tickMarkFill: var(--epods--color-white);
@@ -65,7 +65,7 @@
 		--epods--checkbox-inner-size: 0.6rem;
 	}
 
-	@media screen and (min-width: 1600px) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--checkbox-label-size: 1.6rem;
 		--epods--checkbox-label-height: 2.4rem;
@@ -81,7 +81,7 @@
 		--epods--checkbox-inner-size: 0.6rem;
 	}
 
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		// TODO why cannot use css-vars for min-width?
 		--epods--checkbox-label-size: 1.8rem;
 		--epods--checkbox-label-height: 2.8rem;

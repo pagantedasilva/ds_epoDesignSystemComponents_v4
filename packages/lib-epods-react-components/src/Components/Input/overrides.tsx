@@ -42,7 +42,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		Root: {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
-					...InputBaseFontStyle($theme),
+					...InputBaseFontStyle($theme, rest),
 					...InputBaseStyle($theme, props, $isFocused),
 					// Note: for some reason warning is not passed in this function
 					// (maybe it comes from form control)
@@ -69,7 +69,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		Input: {
 			style: ({ $theme }: any) => {
 				return {
-					...InputBaseFontStyle($theme),
+					...InputBaseFontStyle($theme, rest),
 					...InputSpacing($theme, props),
 					...InputDisabledStyle($theme, props),
 					...InputColorStyle($theme, props),

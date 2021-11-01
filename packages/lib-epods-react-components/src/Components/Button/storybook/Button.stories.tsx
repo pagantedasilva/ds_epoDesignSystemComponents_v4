@@ -13,7 +13,7 @@ export default {
 	argTypes: {
 		theme: {
 			table: { category: 'Theming and layout' },
-			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
+			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom', 'outline'],
 		},
 		size: { table: { category: 'Theming and layout' } },
 		shape: { table: { category: 'Theming and layout' } },
@@ -52,7 +52,11 @@ export default {
 	},
 };
 
-export const Info = ({ children = 'Button', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
+export const Info = ({ children = 'Button', ...args }: IPropTypes) => (
+	<Button {...args} className="m-l">
+		{children}
+	</Button>
+);
 
 export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
@@ -107,18 +111,43 @@ export const Toggle = ({ children = 'Button', ...args }: IPropTypes) => {
 	);
 };
 
-const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
+export const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} className="mr-s">
-				Primary
-			</Button>
-			<Button {...args} className="mr-s" size="compact">
-				Secondary
-			</Button>
-			<Button {...args} size="large">
-				Tertiary
-			</Button>
+			<div className="mb-s">
+				<Button {...args} size="large" className="mr-s">
+					Large
+				</Button>
+				<Button {...args} className="mr-s">
+					Default
+				</Button>
+				<Button {...args} className="mr-s" size="compact">
+					Compact
+				</Button>
+				<Button {...args} className="mr-s" size="mini">
+					Mini
+				</Button>
+			</div>
+			<div className="mb-s">
+				<Button {...args} iconBefore="create" size="large" className="mr-s">
+					Large
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s">
+					Default
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s" size="compact">
+					Compact
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s" size="mini">
+					Mini
+				</Button>
+			</div>
+			<div className="mb-s">
+				<Button {...args} iconBefore="create" size="large" className="mr-s" />
+				<Button {...args} iconBefore="create" className="mr-s" />
+				<Button {...args} iconBefore="create" className="mr-s" size="compact" />
+				<Button {...args} iconBefore="create" className="mr-s" size="mini" />
+			</div>
 		</>
 	);
 };

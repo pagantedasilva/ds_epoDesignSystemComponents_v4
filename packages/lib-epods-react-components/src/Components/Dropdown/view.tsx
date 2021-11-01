@@ -99,7 +99,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div style={{ display: 'flex', alignItems: 'center' }}>
 					{itemBefore}
 					<span>{option.before}</span>
-					<span style={{ flex: '1 1 auto' }}>{option.label}</span>
+					{/* Note: we need font-family inherit as the selected one
+					is bold and the global styles for the span override this :( */}
+					<span style={{ fontFamily: 'inherit', flex: '1 1 auto' }}>{option.label}</span>
 					<span>{option.after}</span>
 				</div>
 			</React.Fragment>
@@ -109,29 +111,29 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, spanRef) as any;
 
 	return (
-		<LocaleProvider locale={localeDropdown(props)}>
-			<SelectComponent
-				{...props}
-				ref={combinedRef}
-				valueComponent={props.multi ? MultiValue : SingleValue}
-				error={error}
-				onBlurResetsInput={false}
-				backspaceRemoves={backspaceRemoves}
-				getOptionLabel={getOptionLabel || getLabel}
-				labelKey={labelKey}
-				valueKey={valueKey}
-				disabled={props.disabled || props.readOnly}
-				onOpen={() => {
-					setIsExpanded(true);
-					props.onOpen && props.onOpen();
-				}}
-				onClose={() => {
-					setIsExpanded(false);
-					props.onClose && props.onClose();
-				}}
-				overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
-			/>
-			<span ref={spanRef}></span>
-		</LocaleProvider>
+			<LocaleProvider locale={localeDropdown(props)}>
+				<SelectComponent
+					{...props}
+					ref={combinedRef}
+					valueComponent={props.multi ? MultiValue : SingleValue}
+					error={error}
+					onBlurResetsInput={false}
+					backspaceRemoves={backspaceRemoves}
+					getOptionLabel={getOptionLabel || getLabel}
+					labelKey={labelKey}
+					valueKey={valueKey}
+					disabled={props.disabled || props.readOnly}
+					onOpen={() => {
+						setIsExpanded(true);
+						props.onOpen && props.onOpen();
+					}}
+					onClose={() => {
+						setIsExpanded(false);
+						props.onClose && props.onClose();
+					}}
+					overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
+				/>
+				<span ref={spanRef}></span>
+			</LocaleProvider>
 	);
 });

@@ -92,6 +92,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	value?: string | number;
 	//clearOnEscape?: boolean;
+	/**
+	 * Defines the size of the component
+	 */
+	size?: 'default' | 'large' | 'compact' | 'mini';
 }
 
 export const Textarea: FC<IPropTypes> = props => {

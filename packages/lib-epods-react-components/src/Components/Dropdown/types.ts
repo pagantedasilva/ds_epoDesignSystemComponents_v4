@@ -1,4 +1,5 @@
 import { SelectProps } from 'baseui/select';
+import { ButtonProps } from 'baseui/button';
 import { ReactNode } from 'react';
 import { StandardEngine } from 'styletron-react';
 import { BaseCustomFormProps, SpacingProp } from '../../Utilities/types/SharedProps';

@@ -1,5 +1,5 @@
 import { MenuProps } from 'baseui/menu';
-import { ReactNode } from "react";
+import { ReactNode } from 'react';
 
 export type TItem = {
 	id?: number;
@@ -33,6 +33,10 @@ export interface ISharedOwnProps {
 	 * Defines the shape of the component
 	 */
 	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	/**
+	 * Defines the size of the component
+	 */
+	size?: 'default' | 'large' | 'compact' | 'mini';
 	/**
 	 * Defines the shape of the component
 	 */
@@ -83,13 +87,13 @@ export interface ISharedOwnProps {
 	 */
 	disabled?: boolean;
 	/**
-	 * HTML class attribute
+	 * rootProps
 	 */
-	//className?: string;
+	rootProps?: any;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = MenuProps & React.ComponentPropsWithRef<'button'>;
+type ISharedExternalProps = Omit<MenuProps, 'ref'> & React.ComponentPropsWithoutRef<'button'>;
 type ISharedProps = ISharedOwnProps & ISharedExternalProps;
 
 /**
@@ -116,8 +120,7 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
  *
  */
 // Props needed only by the dummy component
-export interface IDummyOwnProps {
-}
+export interface IDummyOwnProps {}
 
 /**
  *

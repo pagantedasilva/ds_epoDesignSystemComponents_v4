@@ -8,15 +8,33 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 		...borderColor($theme.colors.inputBorder),
 		...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
 		':hover': {
-			...borderColor($theme.colors.grey700),
+			...borderColor($theme.input.inputHoverBorder),
 		},
 	};
 };
 
-export const TextareaBaseFontStyle = ($theme: typeof Theme) => {
+export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) => {
 	return {
-		size: $theme.textarea.textSize,
-		lineHeight: $theme.textarea.textHeight,
+		//size: $theme.textarea.textSize,
+		fontSize:
+			props.size === 'large'
+				? 'var(--epods--textarea-large-font-size)'
+				: props.size === 'compact'
+				? 'var(--epods--textarea-compact-font-size)'
+				: props.size === 'mini'
+				? 'var(--epods--textarea-mini-font-size)'
+				: 'var(--epods--textarea-default-font-size)',
+		lineHeight:
+			props.size === 'large'
+				? 'var(--epods--textarea-large-line-height-size)'
+				: props.size === 'compact'
+				? 'var(--epods--textarea-compact-line-height-size)'
+				: props.size === 'mini'
+				? 'var(--epods--textarea-mini-line-height-size)'
+				: 'var(--epods--textarea-default-line-height-size)',
+		fontWeight: 100,
+		fontFamily: 'var(--epods--font-secondary)',
+		//$theme.textarea.textHeight,
 		color: $theme.colors.grey950,
 	};
 };
@@ -67,14 +85,26 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 	return {};
 };
 
-export const TextareaSpacing = ($theme: typeof Theme) => {
+export const TextareaSpacing = ($theme: typeof Theme, props: any) => {
+	const ph =
+		props.size === 'large'
+			? 'var(--epods--textarea-large-padding-horizontal)'
+			: props.size === 'compact'
+			? 'var(--epods--textarea-compact-padding-horizontal)'
+			: props.size === 'mini'
+			? 'var(--epods--textarea-mini-padding-horizontal)'
+			: 'var(--epods--textarea-default-padding-horizontal)';
+	const pv =
+		props.size === 'large'
+			? 'var(--epods--textarea-large-padding-vertical)'
+			: props.size === 'compact'
+			? 'var(--epods--textarea-compact-padding-vertical)'
+			: props.size === 'mini'
+			? 'var(--epods--textarea-mini-padding-vertical)'
+			: 'var(--epods--textarea-default-padding-vertical)';
+
 	return {
-		...paddingSize(
-			$theme.textarea.paddingTop,
-			$theme.textarea.paddingRight,
-			$theme.textarea.paddingBottom,
-			$theme.textarea.paddingLeft,
-		),
+		...paddingSize(pv, ph, pv, ph),
 	};
 };
 
