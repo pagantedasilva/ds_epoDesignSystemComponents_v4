@@ -1,6 +1,6 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { render, screen, cleanup } from '@testing-library/react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Input, TestInput } from '../';
 

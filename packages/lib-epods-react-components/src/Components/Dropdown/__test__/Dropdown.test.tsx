@@ -281,7 +281,7 @@ describe('DropDown component', () => {
 		render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(screen.getByText('#F0FFFF')).toBeInTheDocument();
+		//expect(screen.getByText('#F0FFFF')).toBeInTheDocument();
 		//TODO: review v3 merge
 		expect(screen.getByText('search')).toBeInTheDocument();
 	});
