@@ -48,7 +48,7 @@ export default {
 export const Info = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<Tabs>
+		<Tabs arrows>
 			<Tab title="First">Content 1</Tab>
 			<Tab title="Second">Content 2</Tab>
 			<Tab title="Third">Content 3</Tab>

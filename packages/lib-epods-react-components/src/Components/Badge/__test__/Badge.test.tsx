@@ -1,25 +1,23 @@
 import React from 'react';
 import { render, cleanup, getByTestId } from '@testing-library/react';
 
-import { Badge } from '../index';
+import { Badge, TestBadge } from '../index';
 import { Themes } from '../storybook/Badge.stories';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
-afterEach(cleanup);
-
-expect.extend(toHaveNoViolations);
-
 describe('Badge Component Tests', () => {
-	test('should demonstrate jest-axe matcher`s usage with react testing library', async () => {
-		const { container } = render(<Badge />);
-		const results = await axe(container);
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
 
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestBadge />);
+		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
-	test('Snapshot render badge successfully', () => {
+	test('has snapshot render successfully', () => {
 		const badge = render(
 			<Badge theme="red">
 				<div>This is a div to test snapshots of the Badge component.</div>

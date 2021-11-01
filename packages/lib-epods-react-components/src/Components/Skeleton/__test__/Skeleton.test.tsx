@@ -1,10 +1,20 @@
 import React from 'react';
-import { render } from '@testing-library/react';
-import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { render, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Skeleton } from '../';
 
 describe('skeleton component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<Skeleton />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const SkeletonWithTheme = wrappedWithTheme(<Skeleton data-testid="epo-skeleton"></Skeleton>);
 

@@ -2,10 +2,11 @@ import { ButtonProps } from 'baseui/button';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const SIZE = {
-	default: 'default',
-	compact: 'compact',
-	large: 'large',
-};
+			default: 'default',
+			mini: 'mini',
+			compact: 'compact',
+			large: 'large',
+		};
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
@@ -20,6 +21,7 @@ export interface ISharedOwnProps {
 		| 'bluebrand'
 		| 'tab'
 		| 'toggle'
+		| 'outline'
 		| 'tertiary-phantom'
 		| 'toggle-phantom';
 	/**

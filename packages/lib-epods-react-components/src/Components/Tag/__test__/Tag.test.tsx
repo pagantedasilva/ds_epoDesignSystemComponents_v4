@@ -1,8 +1,9 @@
 import React from 'react';
-import { render, fireEvent } from '@testing-library/react';
+import { render, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Tag } from '../';
+import { Tag, TestTag } from '../';
 
 const TagCloseable = (props: any) => {
 	const [showTag, setShowTag] = React.useState(true);
@@ -22,6 +23,15 @@ const TagCloseable = (props: any) => {
 };
 
 describe('Tag component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestTag />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const TagWithTheme = wrappedWithTheme(<Tag data-testid="epo-tag" />);
 		const { getByTestId } = render(<TagWithTheme />);

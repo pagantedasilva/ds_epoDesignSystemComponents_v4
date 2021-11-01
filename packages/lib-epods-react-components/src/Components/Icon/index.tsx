@@ -7,6 +7,22 @@ import { Icon as SvgIcon } from './view';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { useStyletron } from '../../Themes';
 
+import { Client as Styletron } from 'styletron-engine-atomic';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { BaseProvider } from '../../Themes';
+
+export const TestMIcon = (props: any) => {
+	const engine = new Styletron({ prefix: 'root-' });
+
+	return (
+		<StyletronProvider value={engine}>
+			<BaseProvider theme={Theme}>
+				<MIcon {...props} />
+			</BaseProvider>
+		</StyletronProvider>
+	);
+};
+
 export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
 
@@ -33,12 +49,12 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 	const cssClassName = className ? `${className} ${defaultIcon}` : defaultIcon;
 
 	const SizesMap: { [key: string]: string } = {
-		"x-small": 'var(--epods--icon-x-small)',
-		"small": 'var(--epods--icon-small)',
-		"medium": 'var(--epods--icon-medium)',
-		"large": 'var(--epods--icon-large)',
-		"x-large": 'var(--epods--icon-x-large)'
-	}
+		'x-small': 'var(--epods--icon-x-small)',
+		small: 'var(--epods--icon-small)',
+		medium: 'var(--epods--icon-medium)',
+		large: 'var(--epods--icon-large)',
+		'x-large': 'var(--epods--icon-x-large)',
+	};
 	let sizeDefinition: string = props.size;
 	if (['x-small', 'small', 'medium', 'large', 'x-large'].includes(props.size)) {
 		sizeDefinition = SizesMap[props.size];
@@ -70,7 +86,6 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 });
 
 export const MIcon = React.memo(_MIcon);
-
 
 export const NoIcon = React.forwardRef((props: any, ref: any) => {
 	const { size = '1.8rem', color, style, className, ...rest } = props;

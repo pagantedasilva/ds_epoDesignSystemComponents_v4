@@ -55,6 +55,7 @@ export const STYLES: Record<string, StyleObject> = {
 				overflowY: 'hidden',
 				flexDirection: 'column',
 				maxWidth: '100%',
+				backgroundColor: 'var(--epods--color-grey-0)',
 			},
 			SCROLLABLE_CONTAINER: {
 				display: 'flex',

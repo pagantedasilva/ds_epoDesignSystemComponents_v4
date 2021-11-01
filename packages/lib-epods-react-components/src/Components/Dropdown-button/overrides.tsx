@@ -19,6 +19,7 @@ export const overrides = (props: IDummyProps, close: () => void | undefined) => 
 						<RenderChildComponents
 							styleListContainer={styleListContainer}
 							close={close}
+							size={props.size}
 							onItemSelect={props.onItemSelect}
 							items={item.subList}
 						/>

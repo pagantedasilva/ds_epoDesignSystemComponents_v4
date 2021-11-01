@@ -8,7 +8,7 @@
 	--epods--card-header-font-font: var(--epods--font-secondary-semibold);
 	--epods--card-header-margin: 1.8rem;
 
-	@media screen and (min-width: 1921px) {
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--card-header-font-size: 2rem;
 		--epods--card-header-font-height: 2.7rem;
 	}

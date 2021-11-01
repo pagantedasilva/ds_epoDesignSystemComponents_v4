@@ -18,7 +18,11 @@ export default {
 		disabled: { table: { category: 'Theme and layout' } },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
-		size: { table: { category: 'Theme and layout', disable: true } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		range: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		clearable: { table: { category: 'Theme and layout' } },
 		excludeDates: { table: { disable: true } },
@@ -78,7 +82,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = (args: IPropTypes) => {
+export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDay());
@@ -97,10 +101,12 @@ export const PlaygroundLite = (args: IPropTypes) => {
 					</>
 				}
 				caption={() => 'caption'}
+				size={size}
 			>
 				<Datepicker
 					id="dtp-001"
 					{...args}
+					size={size}
 					//autoFocusCalendar
 					trapTabbing
 					//minDate={minDate}

@@ -1,17 +1,28 @@
 import React from 'react';
-import { render, screen, fireEvent } from "@testing-library/react";
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { StatefulPopover, Popover } from '../';
-import { wrappedWithTheme } from "../../../Utilities/test/test-utils";
-import { Button } from "../../Button";
-import { Input } from "../../Input";
+import { StatefulPopover, Popover, TestPopover } from '../';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { Button } from '../../Button';
+import { Input } from '../../Input';
 
 describe('Popover component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestPopover />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const DPComponent = wrappedWithTheme(
 			<StatefulPopover content="Popovers display short messages.">
 				<Button theme="tertiary">Popover stateful example</Button>
-			</StatefulPopover>);
+			</StatefulPopover>,
+		);
 		render(<DPComponent />);
 
 		expect(screen.getByText('Popover stateful example')).toBeInTheDocument();
@@ -21,7 +32,8 @@ describe('Popover component', () => {
 		const DPComponent = wrappedWithTheme(
 			<StatefulPopover content="Popovers display short messages.">
 				<Button theme="tertiary">Popover stateful example</Button>
-			</StatefulPopover>);
+			</StatefulPopover>,
+		);
 		render(<DPComponent />);
 
 		await fireEvent.click(screen.getByText('Popover stateful example'));
@@ -37,9 +49,7 @@ describe('Popover component', () => {
 				dismissOnClickOutside={true}
 				content={({ close }) => (
 					<div>
-						<p>
-							Popover message
-						</p>
+						<p>Popover message</p>
 						<Button theme="tertiary" onClick={close}>
 							Close
 						</Button>
@@ -47,7 +57,8 @@ describe('Popover component', () => {
 				)}
 			>
 				<Button theme="tertiary">Stateful popover example</Button>
-			</StatefulPopover>);
+			</StatefulPopover>,
+		);
 
 		const { queryByText } = render(<DPComponent />);
 
@@ -81,10 +92,9 @@ describe('Stateless component', () => {
 					</div>
 				}
 			>
-				<span role="button">
-					Stateless popover stateful example
-				</span>
-			</Popover>);
+				<span role="button">Stateless popover stateful example</span>
+			</Popover>,
+		);
 		render(<DPComponent />);
 
 		expect(screen.getByText('Stateless popover stateful example')).toBeInTheDocument();

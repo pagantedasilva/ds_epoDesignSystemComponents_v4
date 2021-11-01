@@ -1,10 +1,20 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Link } from '../';
+import { Link, TestLink } from '../';
 
 describe('Link component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestLink />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered without icon', () => {
 		const LinkWithTheme = wrappedWithTheme(<Link data-testid="epo-link" />);
 		const { getByTestId } = render(<LinkWithTheme />);

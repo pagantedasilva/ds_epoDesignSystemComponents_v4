@@ -2,14 +2,14 @@
 
 exports[`Input component is rendered 1`] = `
 <div
-  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba"
   data-baseweb="input"
   data-epo="epo-input"
   data-test="test"
   data-testid="epo-input"
 >
   <div
-    class="epo_b8 epo_aj epo_ak epo_b9 epo_ba epo_bb epo_bc epo_b2 epo_b1 epo_az epo_b0 epo_bd epo_be epo_bf epo_av epo_ay epo_aw epo_ax epo_ae epo_bg epo_ag epo_bh epo_bi epo_au epo_at epo_ar epo_as epo_bj epo_al epo_bk"
+    class="epo_bb epo_aj epo_ak epo_bc epo_bd epo_be epo_bf epo_b2 epo_b1 epo_az epo_b0 epo_bg epo_bh epo_bi epo_av epo_ay epo_aw epo_ax epo_ae epo_bj epo_ag epo_bk epo_bl epo_au epo_at epo_ar epo_as epo_bm epo_al epo_bn"
     data-baseweb="base-input"
   >
     <input
@@ -17,7 +17,7 @@ exports[`Input component is rendered 1`] = `
       aria-label="Real label"
       aria-required="false"
       autocomplete="on"
-      class="epo_b8 epo_bj epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_ak epo_al epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_ae epo_af epo_ag epo_ah epo_bi epo_c0 epo_c1 epo_am"
+      class="epo_bb epo_bm epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_ak epo_al epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_ae epo_af epo_ag epo_ah epo_bl epo_c3 epo_c4 epo_am"
       id="id-input"
       inputmode="text"
       name="name"
@@ -32,25 +32,25 @@ exports[`Input component is rendered 1`] = `
 
 exports[`Input component is rendered as number 1`] = `
 <div
-  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7"
+  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba"
   data-baseweb="input"
   data-epo="epo-input"
   data-testid="epo-input"
 >
   <div
-    class="epo_aj epo_b6 epo_c2 epo_c3 epo_be epo_bf epo_av epo_ay epo_c4 epo_c5 epo_ae epo_bg epo_ag epo_bh epo_c6 epo_c7 epo_ai epo_bj"
+    class="epo_aj epo_b9 epo_c5 epo_c6 epo_bh epo_bi epo_av epo_ay epo_c7 epo_c8 epo_ae epo_bj epo_ag epo_bk epo_c9 epo_ca epo_ai epo_bm"
   >
     <i
       aria-hidden="true"
       class="material-icons"
       focusable="false"
-      style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem; box-sizing: content-box; color: rgb(11, 12, 12);"
+      style="box-sizing: content-box; color: rgb(11, 12, 12);"
     >
       search
     </i>
   </div>
   <div
-    class="epo_b8 epo_aj epo_ak epo_b9 epo_ba epo_bb epo_bc epo_b2 epo_b1 epo_az epo_b0 epo_bd epo_be epo_bf epo_c8 epo_c9 epo_aw epo_ax epo_ae epo_bg epo_ag epo_bh epo_bi epo_au epo_at epo_ar epo_as epo_bj epo_al epo_bk"
+    class="epo_bb epo_aj epo_ak epo_bc epo_bd epo_be epo_bf epo_b2 epo_b1 epo_az epo_b0 epo_bg epo_bh epo_bi epo_cb epo_cc epo_aw epo_ax epo_ae epo_bj epo_ag epo_bk epo_bl epo_au epo_at epo_ar epo_as epo_bm epo_al epo_bn"
     data-baseweb="base-input"
   >
     <input
@@ -58,7 +58,7 @@ exports[`Input component is rendered as number 1`] = `
       aria-label="Real label"
       aria-required="false"
       autocomplete="on"
-      class="epo_b8 epo_bj epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_ak epo_al epo_bu epo_bv epo_bw epo_bx epo_ca epo_bz epo_ae epo_af epo_ag epo_ah epo_bi epo_c0 epo_c1 epo_am"
+      class="epo_bb epo_bm epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_ak epo_al epo_bx epo_by epo_bz epo_c0 epo_cd epo_c2 epo_ae epo_af epo_ag epo_ah epo_bl epo_c3 epo_c4 epo_am"
       inputmode="numeric"
       placeholder="Placeholder"
       tabindex="0"

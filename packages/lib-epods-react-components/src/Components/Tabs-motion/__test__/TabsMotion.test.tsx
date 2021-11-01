@@ -1,5 +1,6 @@
 import React from 'react';
-import { fireEvent, getByText, render } from '@testing-library/react';
+import { fireEvent, getByText, render, screen , cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Tabs } from '../';
@@ -7,6 +8,15 @@ import { Tab } from '../../Tab-motion';
 import { MIcon } from '../../Icon';
 
 describe('Tabs component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<Tabs />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs">
@@ -59,5 +69,19 @@ describe('Tabs component', () => {
 		);
 		const { getByTestId } = render(<TabsWithTheme />);
 		expect(getByTestId('epo-tabs-icon')).toMatchSnapshot();
+	});
+
+	test('is rendered with base icons', () => {
+		const TabsWithTheme = wrappedWithTheme(
+			<Tabs data-testid="epo-tabs" arrows>
+				<Tab title="First">Content 1</Tab>
+				<Tab title="Second">Content 2</Tab>
+				<Tab title="Third">Content 3</Tab>
+			</Tabs>,
+		);
+		render(<TabsWithTheme />);
+
+		expect(screen.getByText('chevron_left')).toBeInTheDocument();
+		expect(screen.getByText('chevron_right')).toBeInTheDocument();
 	});
 });

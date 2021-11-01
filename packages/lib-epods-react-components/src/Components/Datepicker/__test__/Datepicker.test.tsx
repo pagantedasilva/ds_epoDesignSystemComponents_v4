@@ -1,11 +1,20 @@
 import React from 'react';
-import { render, screen, fireEvent } from "@testing-library/react";
-
-import { Datepicker } from '../';
-import { wrappedWithTheme } from "../../../Utilities/test/test-utils";
-import { FormControl } from "../../Form-control";
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import { Datepicker, TestDatepicker } from '../';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { FormControl } from '../../Form-control';
 
 describe('Datepicker component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestDatepicker />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const onChange = jest.fn();
 
@@ -17,10 +26,15 @@ describe('Datepicker component', () => {
 				value={[new Date()]}
 				onChange={onChange}
 				data-testid="epo-datepicker"
-			/>);
+			/>,
+		);
 		render(<DPComponent />);
 
-		expect(screen.getByText('Press the down arrow key to interact with the calendar and select a date. Press the escape button to close the calendar.')).toBeInTheDocument();
+		expect(
+			screen.getByText(
+				'Press the down arrow key to interact with the calendar and select a date. Press the escape button to close the calendar.',
+			),
+		).toBeInTheDocument();
 	});
 
 	test('is rendered in disabled mode', () => {
@@ -28,12 +42,9 @@ describe('Datepicker component', () => {
 
 		const DPComponent = wrappedWithTheme(
 			<FormControl disabled label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					value={[]}
-					onChange={onChange}
-					data-testid="epo-datepicker"
-				/>
-			</FormControl>);
+				<Datepicker value={[]} onChange={onChange} data-testid="epo-datepicker" />
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 
@@ -45,12 +56,9 @@ describe('Datepicker component', () => {
 
 		const DPComponent = wrappedWithTheme(
 			<FormControl error label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					value={[]}
-					onChange={onChange}
-					data-testid="epo-datepicker"
-				/>
-			</FormControl>);
+				<Datepicker value={[]} onChange={onChange} data-testid="epo-datepicker" />
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 
@@ -62,12 +70,9 @@ describe('Datepicker component', () => {
 
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					value={[]}
-					onChange={onChange}
-					data-testid="epo-datepicker"
-				/>
-			</FormControl>);
+				<Datepicker value={[]} onChange={onChange} data-testid="epo-datepicker" />
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 
@@ -83,13 +88,9 @@ describe('Datepicker component', () => {
 
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					minDate={minDate}
-					maxDate={maxDate}
-					value={[date]}
-					onChange={onChange}
-				/>
-			</FormControl>);
+				<Datepicker minDate={minDate} maxDate={maxDate} value={[date]} onChange={onChange} />
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 		const element = container.querySelector('input');
@@ -98,8 +99,11 @@ describe('Datepicker component', () => {
 			element.focus();
 			await fireEvent.click(element);
 
-			expect(screen.getByText("2")).toHaveAttribute('aria-label', 'Not available. Wednesday, June 2nd 2021. ');
-			expect(screen.getByText("9")).toHaveAttribute('aria-label', 'Choose Wednesday, June 9th 2021. It\'s available.');
+			expect(screen.getByText('2')).toHaveAttribute('aria-label', 'Not available. Wednesday, June 2nd 2021. ');
+			expect(screen.getByText('9')).toHaveAttribute(
+				'aria-label',
+				"Choose Wednesday, June 9th 2021. It's available.",
+			);
 		}
 	});
 
@@ -112,12 +116,9 @@ describe('Datepicker component', () => {
 
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
-				<Datepicker
-					excludeDates={excludeDates}
-					value={[date]}
-					onChange={onChange}
-				/>
-			</FormControl>);
+				<Datepicker excludeDates={excludeDates} value={[date]} onChange={onChange} />
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 		const element = container.querySelector('input');
@@ -126,10 +127,16 @@ describe('Datepicker component', () => {
 			element.focus();
 			await fireEvent.click(element);
 
-			expect(screen.getByText("3")).toHaveAttribute('aria-label', 'Not available. Thursday, June 3rd 2021. ');
-			expect(screen.getByText("5")).toHaveAttribute('aria-label', 'Not available. Saturday, June 5th 2021. ');
-			expect(screen.getByText("2")).toHaveAttribute('aria-label', 'Choose Wednesday, June 2nd 2021. It\'s available.');
-			expect(screen.getByText("6")).toHaveAttribute('aria-label', 'Choose Sunday, June 6th 2021. It\'s available.');
+			expect(screen.getByText('3')).toHaveAttribute('aria-label', 'Not available. Thursday, June 3rd 2021. ');
+			expect(screen.getByText('5')).toHaveAttribute('aria-label', 'Not available. Saturday, June 5th 2021. ');
+			expect(screen.getByText('2')).toHaveAttribute(
+				'aria-label',
+				"Choose Wednesday, June 2nd 2021. It's available.",
+			);
+			expect(screen.getByText('6')).toHaveAttribute(
+				'aria-label',
+				"Choose Sunday, June 6th 2021. It's available.",
+			);
 		}
 	});
 
@@ -140,7 +147,8 @@ describe('Datepicker component', () => {
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
 				<Datepicker range monthsShown={2} onChange={onChange} value={date} />
-			</FormControl>);
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 		const element = container.querySelector('input');
@@ -149,8 +157,8 @@ describe('Datepicker component', () => {
 			element.focus();
 			await fireEvent.click(element);
 
-			expect(screen.getByText("June 2021")).toBeInTheDocument();
-			expect(screen.getByText("July 2021")).toBeInTheDocument();
+			expect(screen.getByText('June 2021')).toBeInTheDocument();
+			expect(screen.getByText('July 2021')).toBeInTheDocument();
 		}
 	});
 
@@ -161,7 +169,8 @@ describe('Datepicker component', () => {
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
 				<Datepicker onChange={onChange} value={date} />
-			</FormControl>);
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 		const element = container.querySelector('input');
@@ -170,11 +179,11 @@ describe('Datepicker component', () => {
 			element.focus();
 			await fireEvent.click(element);
 
-			expect(screen.getByText("Selected date is 04.06.2021.")).toBeInTheDocument();
+			expect(screen.getByText('Selected date is 04.06.2021.')).toBeInTheDocument();
 
-			await fireEvent.click(screen.getByText("16"));
+			await fireEvent.click(screen.getByText('16'));
 
-			expect(screen.getByText("Selected date is 16.06.2021.")).toBeInTheDocument();
+			expect(screen.getByText('Selected date is 16.06.2021.')).toBeInTheDocument();
 			expect(onChange).toHaveBeenCalledTimes(1);
 		}
 	});
@@ -186,7 +195,8 @@ describe('Datepicker component', () => {
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
 				<Datepicker onChange={onChange} value={date} />
-			</FormControl>);
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 		const element = container.querySelector('input');
@@ -194,10 +204,10 @@ describe('Datepicker component', () => {
 		if (element) {
 			element.focus();
 			await fireEvent.click(element);
-			expect(screen.getByText("June 2021")).toBeInTheDocument();
+			expect(screen.getByText('June 2021')).toBeInTheDocument();
 
-			await fireEvent.click(screen.getByText("chevron_right"));
-			expect(screen.getByText("July 2021")).toBeInTheDocument();
+			await fireEvent.click(screen.getByText('chevron_right'));
+			expect(screen.getByText('July 2021')).toBeInTheDocument();
 		}
 	});
 
@@ -208,7 +218,8 @@ describe('Datepicker component', () => {
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
 				<Datepicker onChange={onChange} value={date} />
-			</FormControl>);
+			</FormControl>,
+		);
 
 		const { container } = render(<DPComponent />);
 		const element = container.querySelector('input');
@@ -216,10 +227,32 @@ describe('Datepicker component', () => {
 		if (element) {
 			element.focus();
 			await fireEvent.click(element);
-			await fireEvent.click(screen.getByText("June 2021"));
-			await fireEvent.click(screen.getByText("April 2021"));
+			await fireEvent.click(screen.getByText('June 2021'));
+			await fireEvent.click(screen.getByText('April 2021'));
 
-			expect(screen.getByText("April 2021")).toBeInTheDocument();
+			expect(screen.getByText('April 2021')).toBeInTheDocument();
 		}
 	});
-})
+
+	test('is rendered with base icons', async () => {
+		const onChange = jest.fn();
+
+		const DPComponent = wrappedWithTheme(
+			<FormControl positive label={'label'} caption={() => 'caption'}>
+				<Datepicker onChange={onChange} value={new Date()} />
+			</FormControl>,
+		);
+
+		const { container } = render(<DPComponent />);
+		const element = container.querySelector('input');
+
+		if (element) {
+			element.focus();
+			await fireEvent.click(element);
+			expect(screen.getByText('calendar_today')).toBeInTheDocument();
+			expect(screen.getByText('chevron_left')).toBeInTheDocument();
+			expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+			expect(screen.getByText('chevron_right')).toBeInTheDocument();
+		}
+	});
+});
