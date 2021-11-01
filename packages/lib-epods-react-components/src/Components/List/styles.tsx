@@ -1,5 +1,5 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { marginSize } from 'src/Utilities/utils/Theming';
+import { marginSize } from '../../Utilities/utils/Theming';
 
 export const ListItemStyle = ({
 	$theme,

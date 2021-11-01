@@ -4,7 +4,7 @@ import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { Overrides } from 'baseui/overrides';
-import { Theme } from 'src/Themes/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const View = (props: IDummyProps, ref: any) => {
 	const [css, theme] = useStyletron();

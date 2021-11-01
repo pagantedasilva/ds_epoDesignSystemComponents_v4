@@ -9,12 +9,11 @@ import { Theme, BaseProvider } from '../../Themes';
 
 export type ButtonProps = ISmartProps;
 
-export const LocalButton = React.forwardRef((props: ButtonProps, ref: any) => {
+export const Button = React.forwardRef((props: ButtonProps, ref: any) => {
 	return <View {...props} ref={ref} />;
 });
 
-export const Button = withTooltip(LocalButton);
-// export const TButton = withTooltip(Button);
+export const TButton = withTooltip(Button);
 
 export const TestButton = (props: any) => {
 	const engine = new Styletron({ prefix: 'root-' });
