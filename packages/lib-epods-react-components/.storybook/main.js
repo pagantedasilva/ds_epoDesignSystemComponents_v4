@@ -53,6 +53,7 @@ module.exports = {
 		'../src/Components/Dropdown-panel/**/*.stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Stepper/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
@@ -62,6 +63,7 @@ module.exports = {
 		'@whitespace/storybook-addon-html',
 		'storybook-dark-mode',
 		'storybook-addon-themes',
+		'@storybook/addon-docs',
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'

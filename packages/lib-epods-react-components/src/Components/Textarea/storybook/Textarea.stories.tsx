@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import { DocTextarea as Textarea, IPropTypes } from './TextareaDoc';
 
 import { FormControl } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea as _Textarea } from '..';
+import { Textarea as BaseTextarea } from '../base';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 
@@ -78,6 +79,7 @@ export const Info = (args: IPropTypes) => {
 				id="textarea"
 				value={value}
 				onChange={(e: any) => setValue(e.target.value)}
+				{...args}
 			></Textarea>
 		</FormControl>
 	);
@@ -239,5 +241,30 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: IPropTypes) => {
+	const [value, setValue] = React.useState('');
+	const maxChars = 15;
+
+	return (
+		<FormControl
+			error={value?.length > maxChars}
+			label={<>Base component textarea:</>}
+			caption={() => (
+				<>
+					Counter: {value?.length} / {maxChars}
+				</>
+			)}
+		>
+			<BaseTextarea
+				placeholder="Placeholder"
+				id="textarea"
+				value={value}
+				onChange={(e: any) => setValue(e.target.value)}
+				{...args}
+			></BaseTextarea>
+		</FormControl>
 	);
 };
