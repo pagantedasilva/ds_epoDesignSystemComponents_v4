@@ -27,7 +27,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 		columns,
 		value,
 		hideColumns,
-		rowsPerPage = 2,
+		rowsPerPage = 5,
 		paginator,
 		paginatorTemplate = 'GoToLabel',
 		alwaysShowPaginator,
@@ -36,6 +36,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 
 	const [selectedColumns, setSelectedColumns] = React.useState(columns);
 	const [firstPage, setFirstPage] = useState<number>(0);
+	const [customRows, setCustomRows] = useState(rowsPerPage);
 	const [currentPage, setCurrentPage] = useState<number | undefined>(1);
 	const [data, setData] = useState<any[]>([]);
 	const [totalFilteredRecords, setFilteredTotalRecords] = useState<number>();
@@ -55,13 +56,14 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 
 	const handleChangeCurrentPage = (page: any) => {
 		const newPage = paginatorTemplate === 'Toolbar' ? page?.[0]?.id : page;
-		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / rowsPerPage));
+		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / customRows));
 
 		setCurrentPage(pageNumber);
 	};
 
 	const onCustomPageChange = (event: any) => {
 		setFirstPage(event.first);
+		setCustomRows(event.rows);
 		setCurrentPage(event.page + 1);
 	};
 
@@ -111,14 +113,14 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	}, [value]);
 
 	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;
-	const showPaginator = alwaysShowPaginator || rowsPerPage < totalRecords;
+	const showPaginator = alwaysShowPaginator || customRows < totalRecords;
 
 	return (
 		<>
 			<View
 				rootref={ref}
 				value={value}
-				rows={paginator ? rowsPerPage : undefined}
+				rows={paginator ? customRows : undefined}
 				onPage={() => {}}
 				first={firstPage}
 				onValueChange={(tableItems: any[]) => {
@@ -135,7 +137,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
 					first={firstPage}
 					page={page}
-					rows={rowsPerPage}
+					rows={customRows}
 					totalRecords={totalRecords}
 					setCurrentPage={handleChangeCurrentPage}
 					setCustomFirst={setFirstPage}

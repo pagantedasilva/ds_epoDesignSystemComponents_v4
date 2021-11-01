@@ -15,7 +15,7 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 	const {
 		forwardedRef,
 		value,
-		rowsPerPage = 2,
+		rowsPerPage = 5,
 		alwaysShowPaginator,
 		paginator,
 		paginatorTemplate = 'GoToLabel',
@@ -23,6 +23,7 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 	} = props;
 
 	const [firstPage, setFirstPage] = useState<number>(0);
+	const [customRows, setCustomRows] = useState(rowsPerPage);
 	const [currentPage, setCurrentPage] = useState<number | undefined>(1);
 	const [data, setData] = useState<any[]>([]);
 	const [totalFilteredRecords, setFilteredTotalRecords] = useState<number>(0);
@@ -39,13 +40,14 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 
 	const handleChangeCurrentPage = (page: any) => {
 		const newPage = paginatorTemplate === 'Toolbar' ? page?.[0]?.id : page;
-		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / rowsPerPage));
+		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / customRows));
 
 		setCurrentPage(pageNumber);
 	};
 
 	const onCustomPageChange = (event: any) => {
 		setFirstPage(event.first);
+		setCustomRows(event.rows);
 		setCurrentPage(event.page + 1);
 	};
 
@@ -84,14 +86,14 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 	};
 
 	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;
-	const showPaginator = alwaysShowPaginator || rowsPerPage < totalFilteredRecords;
+	const showPaginator = alwaysShowPaginator || customRows < totalFilteredRecords;
 
 	return (
 		<>
 			<View
 				rootref={ref}
 				paginatorTemplate={paginator ? ItemsLabel : undefined}
-				rows={rowsPerPage}
+				rows={customRows}
 				onPage={() => {}}
 				first={firstPage}
 				paginator={paginator}
@@ -104,7 +106,7 @@ export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 					paginatorTemplate={paginatorTemplate}
 					first={firstPage}
 					page={page}
-					rows={rowsPerPage}
+					rows={customRows}
 					totalRecords={totalFilteredRecords}
 					setCurrentPage={handleChangeCurrentPage}
 					setCustomFirst={setFirstPage}

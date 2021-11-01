@@ -14,7 +14,7 @@ export default {
 	component: DataTree,
 };
 
-export const Base = () => {
+export const Info = () => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
 

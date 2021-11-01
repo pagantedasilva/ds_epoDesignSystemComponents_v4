@@ -8,6 +8,7 @@ import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { data } from '../exampleData';
 import { DataTable } from '..';
+import { ISmartProps } from '../types';
 
 export default {
 	title: 'Information/DataTable',
@@ -128,7 +129,7 @@ export default {
 	},
 };
 
-export const Info = (args: IPropTypes) => {
+export const Info = (args: ISmartProps) => {
 	const [items, setItems] = useState([]);
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
@@ -215,10 +216,11 @@ export const Info = (args: IPropTypes) => {
 			header={header}
 			globalFilter={globalFilter}
 			emptyMessage="No records found."
-			onSelectionChange={(e: any) => setSelectedRows(e.value)}
 			reorderableColumns
+			onSelectionChange={(e: any) => setSelectedRows(e.value)}
 			onRowReorder={onRowReorder}
 			onColReorder={onColReorder}
+			{...args}
 		>
 			<Column rowReorder style={{ width: '0em' }} />
 			<Column
