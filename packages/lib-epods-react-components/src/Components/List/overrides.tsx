@@ -150,7 +150,6 @@ export const overrides = (props: IDummyProps) => {
 		List: {
 			style: {
 				...styleListContainer,
-				//width: '50rem',
 				boxShadow: '0 0 0 transparent',
 			},
 			props: {
