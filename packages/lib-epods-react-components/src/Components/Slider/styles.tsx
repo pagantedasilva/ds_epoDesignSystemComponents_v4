@@ -1,6 +1,6 @@
 import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
-import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
+import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { focusRing } from '../../Themes/base/focusRing';
 import { IDummyProps } from './types';
 
@@ -56,9 +56,12 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 					alignItems: 'center',
 					justifyContent: 'center',
 					...borderRadius('50%'),
-					...borderWidth('0'),
+					...borderWidth('0.1rem'),
+					...borderColor($theme.slider.thumbBorder),
+					borderStyle: 'solid',
 					textAlign: 'center' as 'center',
 					backgroundColor: $theme.slider.thumbBackground,
+
 					fontSize: 'var(--epods--font-size-p)',
 					boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
 					':focus': props.disabled ? null : focusRing,
@@ -67,8 +70,9 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 			return {
 				height: $theme.slider.thumbHeight,
 				width: $theme.slider.thumbWidth,
-				...borderWidth('0'),
 				...borderRadius('0.5rem'),
+				...borderWidth('0.1rem'),
+				...borderColor($theme.slider.thumbBorder),
 				backgroundColor: $theme.slider.thumbBackground,
 				boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
 				':focus': props.disabled ? null : focusRing,

@@ -9,7 +9,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 		...borderStyle('solid'),
 		margin: '0.2rem',
 		':hover': {
-			borderColor: $theme.input.inputHoverBorder,
+			...borderColor($theme.input.inputHoverBorder),
 		},
 		height:
 			_props.size === 'large'
@@ -80,6 +80,7 @@ const InputContainerPositive = ($theme: any, $positive: boolean) => {
 const InputReadonlyStyles = ($theme: any) => {
 	return {
 		backgroundColor: $theme.colors.blueGrey50,
+		...borderColor($theme.colors.inputBorderReadonly),
 		':hover': {
 			backgroundColor: $theme.colors.blueGrey50,
 		},
@@ -88,7 +89,7 @@ const InputReadonlyStyles = ($theme: any) => {
 
 const InputDisabledStyles = ($theme: any) => {
 	return {
-		...borderColor($theme.colors.inputBorder),
+		...borderColor($theme.colors.inputBorderDisabled),
 		...borderWidth($theme.input.inputBorderWidth),
 		backgroundColor: $theme.colors.white,
 		color: $theme.colors.grey600,

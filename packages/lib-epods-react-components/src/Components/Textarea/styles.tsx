@@ -8,7 +8,7 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 		...borderColor($theme.colors.inputBorder),
 		...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
 		':hover': {
-			...borderColor($theme.colors.grey700),
+			...borderColor($theme.input.inputHoverBorder),
 		},
 	};
 };

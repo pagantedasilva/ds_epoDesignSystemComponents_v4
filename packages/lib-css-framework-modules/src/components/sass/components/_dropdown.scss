@@ -24,7 +24,8 @@
 	--epods--dropdrown-text-color: var(--epods--color-grey-950);
 
 	/* States*/
-	--epods--dropdown-border-color: #cbd0d6;
+	--epods--dropdown-border-color: var(--epods--color-bluegrey-500);
+	--epods--dropdown-border-color-hover: var(--epods--color-grey-950);
 	--epods--dropdown-background-color: var(--epods--color-white);
 	--epods--dropdown-background-color-hover: var(--epods--color-bluegrey-800);
 
@@ -37,7 +38,7 @@
 	--epods--dropdown-border-positive-color: var(--epods--color-signal-success);
 	--epods--dropdown-background-positive-color: var(--epods--color-lightgreen-50);
 
-	--epods--dropdown-border-readonly-color: var(--epods--color-bluegrey-100);
+	--epods--dropdown-border-readonly-color: var(--epods--color-bluegrey-500);
 	--epods--dropdown-background-readonly-color: var(--epods--color-bluegrey-50);
 
 	/* Tags */

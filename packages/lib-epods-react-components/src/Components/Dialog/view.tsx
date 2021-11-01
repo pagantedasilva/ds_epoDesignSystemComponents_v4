@@ -11,11 +11,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { kind = 'neutral', icon = 'chat_bubble', unstable_ModalBackdropScroll, overrides, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const iconColor = {
-		info: theme.dialog.dialogInfoText,
-		positive: theme.dialog.dialogPositiveText,
-		warning: theme.dialog.dialogWarningText,
-		negative: theme.dialog.dialogNegativeText,
-		neutral: theme.dialog.dialogNeutralText,
+		info: theme.dialog.borderColorInfo,
+		positive: theme.dialog.borderColorPositive,
+		warning: theme.dialog.borderColorWarning,
+		negative: theme.dialog.borderColorNegative,
+		neutral: theme.dialog.borderColorNeutral,
 	};
 
 	const DialogComponent = () => {
