@@ -9,5 +9,6 @@ export { Column, Row, ColumnGroup };
 export type DataTreeProps = ISmartProps;
 export const DataTree = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { forwardedRef, ...rest } = props;
+
 	return <View rootref={ref} {...rest} />;
 });
