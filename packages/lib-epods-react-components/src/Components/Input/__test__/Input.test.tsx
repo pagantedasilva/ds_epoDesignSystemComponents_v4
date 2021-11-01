@@ -1,10 +1,5 @@
 import React from 'react';
-<<<<<<< HEAD
-import { render, cleanup } from '@testing-library/react';
-import { axe, toHaveNoViolations } from 'jest-axe';
-=======
 import { render, screen } from '@testing-library/react';
->>>>>>> 5a984ebea234b9054f1401a439078e3b734b30c3
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Input, TestInput } from '../';
