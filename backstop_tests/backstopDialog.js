@@ -64,6 +64,15 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
+		{
+			label: 'check if icons exist',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
+			selectors: ['#root i'],
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dialog_test/bitmaps_reference',

@@ -11,8 +11,6 @@ const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.l
 export const RenderBasicItemsList = (item: TItem) => {
 	const [css] = useStyletron();
 
-	console.log('typeof item.icon', typeof item.icon, item.icon);
-
 	let enhancer;
 	if (typeof item.icon == 'string') {
 		enhancer = (
@@ -152,7 +150,6 @@ export const overrides = (props: IDummyProps) => {
 		List: {
 			style: {
 				...styleListContainer,
-				//width: '50rem',
 				boxShadow: '0 0 0 transparent',
 			},
 			props: {

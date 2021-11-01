@@ -19,7 +19,6 @@ describe('Dropdown button component', () => {
 			/>,
 		);
 
-		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
 		expect(screen.getByRole('button')).toHaveAttribute('theme', 'primary');
 	});
 
@@ -62,5 +61,22 @@ describe('Dropdown button component', () => {
 		await fireEvent.click(screen.getByText('Item Two'));
 
 		expect(onItemSelect).toHaveBeenCalledTimes(1);
+	});
+
+	test('is rendered with base icons', () => {
+		const onItemSelect = jest.fn();
+		render(
+			<DropdownButton
+				data-testid="epo-dropdown-button"
+				styleListContainer={{
+					width: '300px',
+				}}
+				theme="primary"
+				onItemSelect={onItemSelect}
+				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
+			/>,
+		);
+
+		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
 	});
 });

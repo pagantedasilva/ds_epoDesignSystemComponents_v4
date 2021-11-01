@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Input } from '../';
@@ -71,5 +71,6 @@ describe('Input component', () => {
 		const { getByTestId } = render(<InputWithTheme />);
 
 		expect(getByTestId('epo-input').children[0].children[0]).toHaveAttribute('type', 'password');
+		expect(screen.getByText('visibility')).toBeInTheDocument();
 	});
 });

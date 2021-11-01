@@ -35,7 +35,20 @@ describe('Panel component', () => {
 			</Panel>,
 		);
 		render(<PanelWithTheme />);
+		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Panel header'));
 		expect(onClose).toBeCalled();
+	});
+
+	test('is rendered with base icons', async () => {
+		const PanelWithTheme = wrappedWithTheme(
+			<Panel data-testid="epo-panel" title="Panel header">
+				Panel body text
+			</Panel>,
+		);
+
+		render(<PanelWithTheme />);
+
+		expect(screen.getByText('keyboard_arrow_right')).toBeInTheDocument();
 	});
 });
