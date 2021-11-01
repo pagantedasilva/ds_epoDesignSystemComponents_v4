@@ -1,7 +1,9 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Dropdown } from '../';
+import { Dropdown, TestDropdown } from '../';
+
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { MIcon } from '../../Icon';
 
@@ -13,6 +15,15 @@ describe('DropDown component', () => {
 		{ label: 'Azure', id: '#F0FFFF' },
 		{ label: 'Beige', id: '#F5F5DC' },
 	];
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestDropdown />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
 
 	test('is rendered', () => {
 		const onChange = jest.fn();
@@ -269,6 +280,9 @@ describe('DropDown component', () => {
 		);
 		render(<DPComponent />);
 
+		expect(screen.getByText('Beige')).toBeInTheDocument();
+		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();
+		//TODO: review v3 merge
 		expect(screen.getByText('search')).toBeInTheDocument();
 	});
 });

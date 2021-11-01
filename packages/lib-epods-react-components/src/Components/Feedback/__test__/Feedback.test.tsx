@@ -1,7 +1,8 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Feedback } from '..';
+import { Feedback, TestFeedback } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const text = 'Feedback component body text prop text';
@@ -9,6 +10,15 @@ const title = 'Feedback component body title prop text';
 const link = { text: 'Open page', url: 'http://www.test.com' };
 
 describe('Feedback component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestFeedback />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text={text} title={title} link={link} kind="info" data-testid="epo-feedback" />,

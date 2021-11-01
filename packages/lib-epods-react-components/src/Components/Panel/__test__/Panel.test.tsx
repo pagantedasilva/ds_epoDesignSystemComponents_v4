@@ -1,10 +1,20 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Panel } from '..';
+import { Panel, TestPanel } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Panel component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestPanel />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const PanelWithTheme = wrappedWithTheme(
 			<Panel data-testid="epo-panel" title="Panel header">

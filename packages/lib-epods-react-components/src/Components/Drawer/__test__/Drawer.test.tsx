@@ -1,11 +1,22 @@
 import React from 'react';
-import { render, fireEvent, screen } from '@testing-library/react';
+import { render, fireEvent, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Drawer, DrawerSubtitle, DrawerTitle } from '../';
+import { Drawer, DrawerSubtitle, DrawerTitle, TestDrawer } from '../';
+
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Button } from '../../Button';
 
 describe('Drawer component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestDrawer />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const DrawerWithTheme = wrappedWithTheme(
 			<Drawer showBackdrop={false} anchor="top" isOpen data-testid="epo-drawer">

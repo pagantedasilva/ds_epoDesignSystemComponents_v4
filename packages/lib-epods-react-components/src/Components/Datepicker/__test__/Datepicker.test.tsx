@@ -1,11 +1,20 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
-
-import { Datepicker } from '../';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import { Datepicker, TestDatepicker } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { FormControl } from '../../Form-control';
 
 describe('Datepicker component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestDatepicker />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const onChange = jest.fn();
 

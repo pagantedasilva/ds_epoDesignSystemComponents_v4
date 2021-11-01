@@ -1,11 +1,20 @@
 /* eslint-disable no-script-url */
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, cleanup, fireEvent } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Sidebar, SidebarItem, SidebarGroup } from '../';
+import { Sidebar, SidebarItem, SidebarGroup, TestSidebar } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Sidebar component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestSidebar />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const SidebarWithTheme = wrappedWithTheme(
 			<div>
@@ -84,6 +93,13 @@ describe('Sidebar component', () => {
 
 		render(<SidebarWithTheme />);
 
+		expect(screen.getByText('Menu item')).toBeInTheDocument();
+		expect(screen.getByText('Medium menu item')).toBeInTheDocument();
+		expect(screen.getByText('This is a long menu item')).toBeInTheDocument();
+		expect(
+			screen.getByText('This is a very very long menu item, This is a very very long menu item'),
+		).toBeInTheDocument();
+		// TODO review v3 merge
 		expect(screen.getByText('navigate_next')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Expand'));
 		expect(screen.getByText('navigate_before')).toBeInTheDocument();

@@ -81,21 +81,21 @@ exports[`Context-menu component when the user adds nested component 1`] = `
         data-epo="epo-radio"
       >
         <div
-          class="epo_al epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_ae epo_b0 epo_b1 epo_am epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf"
+          class="epo_al epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_ae epo_b0 epo_b1 epo_am epo_b2 epo_ao epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
         >
           <div
-            class="epo_au epo_av epo_aw epo_ax epo_ay epo_bg epo_b9 epo_ba epo_bh"
+            class="epo_bl epo_av epo_aw epo_ax epo_ay epo_bm epo_b8 epo_b9 epo_bn"
           />
         </div>
         <input
-          class="epo_bi epo_b7 epo_bj epo_bk epo_bl epo_bm epo_ai epo_b0"
+          class="epo_bo epo_b6 epo_bp epo_bq epo_br epo_bs epo_ai epo_b0"
           name="option"
           tabindex="0"
           type="radio"
           value="1"
         />
         <div
-          class="epo_b6 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_b3 epo_al epo_bj epo_bt epo_bu epo_bv"
+          class="epo_b5 epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_al epo_bp epo_c0 epo_c1 epo_c2"
         >
           label 001
         </div>
@@ -110,21 +110,21 @@ exports[`Context-menu component when the user adds nested component 1`] = `
         data-epo="epo-radio"
       >
         <div
-          class="epo_al epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_ae epo_b0 epo_b1 epo_am epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf"
+          class="epo_al epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_ae epo_b0 epo_b1 epo_am epo_b2 epo_ao epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
         >
           <div
-            class="epo_au epo_av epo_aw epo_ax epo_ay epo_bg epo_b9 epo_ba epo_bh"
+            class="epo_bl epo_av epo_aw epo_ax epo_ay epo_bm epo_b8 epo_b9 epo_bn"
           />
         </div>
         <input
-          class="epo_bi epo_b7 epo_bj epo_bk epo_bl epo_bm epo_ai epo_b0"
+          class="epo_bo epo_b6 epo_bp epo_bq epo_br epo_bs epo_ai epo_b0"
           name="option"
           tabindex="-1"
           type="radio"
           value="2"
         />
         <div
-          class="epo_b6 epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_b3 epo_al epo_bj epo_bt epo_bu epo_bv"
+          class="epo_b5 epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_al epo_bp epo_c0 epo_c1 epo_c2"
         >
           label 002
         </div>
@@ -132,22 +132,22 @@ exports[`Context-menu component when the user adds nested component 1`] = `
     </div>
   </div>
   <div
-    class="epo_bw epo_bx epo_bp epo_by"
+    class="epo_c3 epo_c4 epo_bv epo_c5"
     data-baseweb="slider"
     data-epo="epo-slider"
   >
     <div
-      class="epo_bz epo_c0 epo_c1 epo_c2 epo_ae epo_ai"
+      class="epo_c6 epo_c7 epo_c8 epo_c9 epo_ae epo_ai"
     >
       <div
-        class="epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_bx epo_c9 epo_ca"
+        class="epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_c4 epo_cg epo_ch"
       >
         <div
           aria-label="slider-thumb"
           aria-valuemax="100"
           aria-valuemin="0"
           aria-valuenow="30"
-          class="epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_ae epo_cj epo_b1 epo_al epo_be epo_bd epo_bb epo_bc epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ca epo_ct epo_cu epo_cv epo_cw"
+          class="epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_ae epo_b4 epo_b1 epo_al epo_be epo_bd epo_bb epo_bc epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_ch epo_cz epo_d0 epo_d1 epo_d2"
           draggable="false"
           max="100"
           min="0"
@@ -157,26 +157,26 @@ exports[`Context-menu component when the user adds nested component 1`] = `
           value="30"
         >
           <div
-            class="epo_bm epo_cx epo_cy epo_cz epo_br epo_d0 epo_d1 epo_bt epo_d2 epo_d3 epo_d4"
+            class="epo_bs epo_d3 epo_d4 epo_d5 epo_bx epo_d6 epo_d7 epo_c0 epo_d8 epo_d9 epo_da"
           >
             30
           </div>
           <div
-            class="epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da"
+            class="epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg"
           />
         </div>
       </div>
     </div>
     <div
-      class="epo_ae epo_db epo_al epo_c1 epo_c2 epo_dc"
+      class="epo_ae epo_dh epo_al epo_c8 epo_c9 epo_di"
     >
       <div
-        class="epo_cy epo_dd epo_br epo_de epo_d2"
+        class="epo_d4 epo_dj epo_bx epo_dk epo_d8"
       >
         0
       </div>
       <div
-        class="epo_cy epo_dd epo_br epo_de epo_d2"
+        class="epo_d4 epo_dj epo_bx epo_dk epo_d8"
       >
         100
       </div>

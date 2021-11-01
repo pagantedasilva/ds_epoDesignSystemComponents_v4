@@ -1,7 +1,8 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem, TreeView } from '../';
+import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem, TreeView, TestTreeview } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Badge } from '../../Badge';
 import { BasicTreeview, DirectoryTreeView } from '../storybook/Treeview.stories';
@@ -70,6 +71,15 @@ describe('Treeview component', () => {
 	const data = flattenTree(folder);
 	const dataFlat = flattenTree(singleFolder);
 
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestTreeview />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered in basic mode', () => {
 		const onSelect = jest.fn();
 
@@ -114,7 +124,7 @@ describe('Treeview component', () => {
 
 	test('has the functionality of disabling the item tree', async () => {
 		const TreeViewComponent = wrappedWithTheme(<DirectoryTreeView />);
-		const { debug } = render(<TreeViewComponent />);
+		render(<TreeViewComponent />);
 
 		await fireEvent.click(screen.getByText('Fruits'));
 		await fireEvent.click(screen.getByText('Bananas'));
