@@ -8,6 +8,11 @@ export default {
 	title: 'Drupal/Basics/Split-button-component-experimental',
 	component: SplitButton,
 	argTypes: {
+		size: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		theme: {
 			table: { category: 'Non-properties' },
 			options: ['primary', 'secondary', 'tertiary', 'toggle'],

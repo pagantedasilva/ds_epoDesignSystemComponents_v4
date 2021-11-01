@@ -42,7 +42,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Defines the size of the component
 	 */
-	size?: 'compact' | 'default' | 'large';
+	size?: 'compact' | 'default' | 'large' | 'mini';
 	/**
 	 * Defines the type of the component
 	 */

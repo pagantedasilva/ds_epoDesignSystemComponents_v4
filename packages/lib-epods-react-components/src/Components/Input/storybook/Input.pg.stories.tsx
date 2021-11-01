@@ -13,13 +13,17 @@ export default {
 		clearable: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
 		readOnly: { table: { category: 'Theme and layout' } },
-		size: { table: { disable: true } },
 		iconBefore: { table: { category: 'Theme and layout' } },
 		iconAfter: { table: { category: 'Theme and layout' } },
 		placeholder: { table: { category: 'Theme and layout' }, defaultValue: 'Placeholder' },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
 		warning: { table: { disable: true } },
+		size: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		type: { table: { category: 'Theme and layout' }, options: ['text', 'number', 'password', 'color'] },
 		value: { table: { disable: true } },
 		clearOnEscape: { table: { disable: true } },
@@ -114,7 +118,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, positive, disabled, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, positive, disabled, size, ...args }: IPropTypes) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef();
 	return (
@@ -129,6 +133,7 @@ export const PlaygroundLite = ({ error, positive, disabled, ...args }: IPropType
 				error={error}
 				positive={positive}
 				disabled={disabled}
+				size={size}
 				label={
 					<>
 						Input example <span className="regular">(optional)</span>
@@ -143,6 +148,7 @@ export const PlaygroundLite = ({ error, positive, disabled, ...args }: IPropType
 					id="id-input"
 					data-test="test"
 					value={value}
+					size={size}
 					aria-label="Real label"
 					onChange={(e: any) => {
 						setValue(e.target.value);

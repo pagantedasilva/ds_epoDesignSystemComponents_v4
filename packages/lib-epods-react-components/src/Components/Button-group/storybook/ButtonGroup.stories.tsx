@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { ButtonGroup, IPropTypes } from './ButtonGroupDoc';
-import { Button } from '../../Button';
+import { Button, TButton } from '../../Button';
 import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';
@@ -91,10 +91,10 @@ export const Base = (args: IPropTypes) => {
 			onClick={onClickHandle}
 			selected={_selected}
 		>
-			<Button tooltip={{ content: '1st tooltip button', position: 'bottom' }}>Primary</Button>
-			<Button iconBefore="edit" tooltip={{ content: '2nd tooltip' }}>
+			<TButton tooltip={{ content: '1st tooltip button', position: 'bottom' }}>Primary</TButton>
+			<TButton iconBefore="edit" tooltip={{ content: '2nd tooltip' }}>
 				Primary
-			</Button>
+			</TButton>
 			<Button iconAfter="edit">Primary</Button>
 			<Button iconBefore="edit"></Button>
 			<Button>Primary</Button>

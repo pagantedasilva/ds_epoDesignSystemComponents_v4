@@ -24,7 +24,7 @@ exports[`Tag component is rendered 1`] = `
     >
       <button
         aria-label="Remove"
-        class="epo_az epo_c5 epo_ai epo_c0 epo_ao epo_aq epo_ap epo_ar epo_c6 epo_c7 epo_c8 epo_c9 epo_b9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_bn epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_bq epo_br epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db"
+        class="epo_az epo_c5 epo_ai epo_c0 epo_ao epo_aq epo_ap epo_ar epo_c6 epo_c7 epo_c8 epo_c9 epo_b9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_bn epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_bq epo_br epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc"
         data-baseweb="button"
         data-epo="epo-button"
         overrides="[object Object]"
@@ -34,11 +34,11 @@ exports[`Tag component is rendered 1`] = `
           style="display: flex;"
         >
           <svg
-            class="epo_dc epo_d4 epo_dd epo_de epo_df epo_dg epo_dh epo_di"
+            class="epo_dd epo_d4 epo_de epo_df epo_dg epo_dh epo_di epo_dj"
             viewBox="0 0 500 500"
           >
             <path
-              class="epo_dj"
+              class="epo_dk"
               d="M405 375l-119 -119l119 -119l-30 -30l-119 119l-119 -119l-30 30l119 119l-119 119l30 30l119 -119l119 119z"
             />
           </svg>
@@ -53,17 +53,17 @@ exports[`Tag component is rendered 1`] = `
 exports[`Tag component is rendered in disabled mode 1`] = `
 <span
   aria-disabled="true"
-  class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_dk epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_dl epo_dm epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_dn epo_do  epo_dp"
+  class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_dl epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_dm epo_dn epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_do epo_dp  epo_dq"
   data-baseweb="tag"
   data-epo="epo-tag"
   data-testid="epo-tag-disabled"
 >
   <span
-    class="epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_dq"
+    class="epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_dr"
   />
   <span
     aria-hidden="true"
-    class="epo_ai epo_bl epo_bm epo_dm epo_bo epo_bp epo_b9 epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_dn epo_dr epo_do epo_by epo_bz epo_b0 epo_c0 epo_c1 epo_c2 epo_ds epo_dk epo_dp epo_c4"
+    class="epo_ai epo_bl epo_bm epo_dn epo_bo epo_bp epo_b9 epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_do epo_ds epo_dp epo_by epo_bz epo_b0 epo_c0 epo_c1 epo_c2 epo_dt epo_dl epo_dq epo_c4"
     data-testid="tag-close-button"
     role="presentation"
   >
@@ -74,7 +74,7 @@ exports[`Tag component is rendered in disabled mode 1`] = `
     >
       <button
         aria-label="Remove"
-        class="epo_az epo_c5 epo_ai epo_c0 epo_ao epo_aq epo_ap epo_ar epo_c6 epo_c7 epo_c8 epo_c9 epo_b9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_bn epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_bq epo_br epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db"
+        class="epo_az epo_c5 epo_ai epo_c0 epo_ao epo_aq epo_ap epo_ar epo_c6 epo_c7 epo_c8 epo_c9 epo_b9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_bn epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_bq epo_br epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc"
         data-baseweb="button"
         data-epo="epo-button"
         overrides="[object Object]"
@@ -84,11 +84,11 @@ exports[`Tag component is rendered in disabled mode 1`] = `
           style="display: flex;"
         >
           <svg
-            class="epo_dc epo_d4 epo_dd epo_de epo_df epo_dg epo_dh epo_di"
+            class="epo_dd epo_d4 epo_de epo_df epo_dg epo_dh epo_di epo_dj"
             viewBox="0 0 500 500"
           >
             <path
-              class="epo_dt"
+              class="epo_du"
               d="M405 375l-119 -119l119 -119l-30 -30l-119 119l-119 -119l-30 30l119 119l-119 119l30 30l119 -119l119 119z"
             />
           </svg>
@@ -130,7 +130,7 @@ exports[`Tag component is rendered with closed button and onClick event 1`] = `
       >
         <button
           aria-label="Remove"
-          class="epo_az epo_c5 epo_ai epo_c0 epo_ao epo_aq epo_ap epo_ar epo_c6 epo_c7 epo_c8 epo_c9 epo_b9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_bn epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_bq epo_br epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db"
+          class="epo_az epo_c5 epo_ai epo_c0 epo_ao epo_aq epo_ap epo_ar epo_c6 epo_c7 epo_c8 epo_c9 epo_b9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_bn epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_bq epo_br epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc"
           data-baseweb="button"
           data-epo="epo-button"
           overrides="[object Object]"
@@ -140,11 +140,11 @@ exports[`Tag component is rendered with closed button and onClick event 1`] = `
             style="display: flex;"
           >
             <svg
-              class="epo_dc epo_d4 epo_dd epo_de epo_df epo_dg epo_dh epo_di"
+              class="epo_dd epo_d4 epo_de epo_df epo_dg epo_dh epo_di epo_dj"
               viewBox="0 0 500 500"
             >
               <path
-                class="epo_dj"
+                class="epo_dk"
                 d="M405 375l-119 -119l119 -119l-30 -30l-119 119l-119 -119l-30 30l119 119l-119 119l30 30l119 -119l119 119z"
               />
             </svg>
@@ -159,7 +159,7 @@ exports[`Tag component is rendered with closed button and onClick event 1`] = `
 
 exports[`Tag component is rendered without closed button 1`] = `
 <span
-  class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_du epo_b9 epo_ba epo_bb  epo_bd"
+  class="tag undefined epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_dv epo_b9 epo_ba epo_bb  epo_bd"
   data-baseweb="tag"
   data-epo="epo-tag"
   data-testid="epo-tag-closeable"

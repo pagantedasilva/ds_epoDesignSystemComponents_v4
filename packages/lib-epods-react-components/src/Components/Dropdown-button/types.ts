@@ -34,6 +34,10 @@ export interface ISharedOwnProps {
 	 */
 	shape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 	/**
+	 * Defines the size of the component
+	 */
+	size?: 'default' | 'large' | 'compact' | 'mini';
+	/**
 	 * Defines the shape of the component
 	 */
 	forceShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
@@ -82,6 +86,10 @@ export interface ISharedOwnProps {
 	 * Renders the dropdown list in disabled mode
 	 */
 	disabled?: boolean;
+	/**
+	 * rootProps
+	 */
+	rootProps?: any;
 }
 
 // External libraries props shared between smart and dummy
