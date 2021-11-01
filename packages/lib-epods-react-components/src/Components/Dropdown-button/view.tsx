@@ -5,7 +5,6 @@ import { Button } from '../Button';
 import { overrides as customOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
-import { css } from 'cypress/types/jquery';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -23,6 +22,7 @@ export const View = (props: IDummyProps) => {
 		overrides,
 		popoverPlacement = PLACEMENT.bottomLeft,
 		shape,
+		nestedComponent,
 		size,
 		onKeyDown,
 		...rest
@@ -48,23 +48,27 @@ export const View = (props: IDummyProps) => {
 			<StatefulPopover
 				focusLock
 				placement={popoverPlacement}
-				content={({ close }) => (
-					<List
-						size={props.size}
-						multiselect={multiselect}
-						items={items}
-						styleListContainer={styleListContainer}
-						onItemSelect={(item: any) => {
-							if (!multiselect) {
-								close();
-							}
-							if (onItemSelect) {
-								onItemSelect(item);
-							}
-						}}
-						overrides={customOverrides(props, close)}
-					/>
-				)}
+				content={({ close }: {close: any}) =>
+					!props.nestedComponent ? (
+						<List
+							size={props.size}
+							multiselect={multiselect}
+							items={items}
+							styleListContainer={styleListContainer}
+							onItemSelect={(item: any) => {
+								if (!multiselect) {
+									close();
+								}
+								if (onItemSelect) {
+									onItemSelect(item);
+								}
+							}}
+							overrides={customOverrides(props, close)} // TODO: Check fail builds
+						/>
+					) : (
+						nestedComponent
+					)
+				}
 			>
 				<Button
 					disabled={disabled}
@@ -76,7 +80,7 @@ export const View = (props: IDummyProps) => {
 					shape={forceShape || shape}
 					onKeyDown={onKeyDownHandler}
 				>
-					{props.children || (icon && ' ')}
+					{children || (icon && ' ')}
 				</Button>
 			</StatefulPopover>
 		</div>

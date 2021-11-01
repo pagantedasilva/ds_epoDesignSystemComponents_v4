@@ -87,6 +87,10 @@ export interface ISharedOwnProps {
 	 */
 	disabled?: boolean;
 	/**
+	 * Renders any component that is passed on via prop
+	 */
+	nestedComponent?: ReactNode;
+	/*
 	 * rootProps
 	 */
 	rootProps?: any;
