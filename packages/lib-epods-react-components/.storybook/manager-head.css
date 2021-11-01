@@ -117,13 +117,31 @@
 	button[id^="information-"]::after,
 	button[id^="overlays-"]::after,
 	button[id^="experimental-"]::after,
-	button[id^="drupal-"]::after,
+	/* button[id^="drupal-"]::after, */
 	button[id^="mastercomponents-"]::after {
-		content: 'view_comfy';
+		content: 'library_books';
 		font-family: "Material Icons";
 		position: absolute;
 		top: var(--epods--space-inset-m);
 		left: 20px;
+		font-weight: 100;
+	}
+
+	button[id^="drupal-"][data-nodetype="group"]::after {
+		content: 'library_books';
+		font-family: "Material Icons";
+		position: absolute;
+		top: var(--epods--space-inset-m);
+		left: 20px;
+		font-weight: 100;
+	}
+
+	button[id^="drupal-"][data-nodetype="component"]::after {
+		content: 'library_books';
+		font-family: "Material Icons";
+		position: absolute;
+		top: var(--epods--space-inset-m);
+		left: 37px;
 		font-weight: 100;
 	}
 	
@@ -162,14 +180,27 @@
 	a[id^="information-"]::after,
 	a[id^="overlays-"]::after,
 	a[id^="experimental-"]::after,
-	a[id^="drupal-"]::after,
 	a[id^="mastercomponents-"]::after {
-		content: 'slideshow';
+		content: 'bookmark_border';
 		font-family: "Material Icons";
 		position: absolute;
 		top: var(--epods--space-inset-m);
 		left: 34px;
 		font-weight: 100;
+	}
+
+	a[id^="drupal-"]::after {
+		content: 'bookmark_border';
+		font-family: "Material Icons";
+		position: absolute;
+		top: var(--epods--space-inset-m);
+		left: 50px;
+		font-weight: 100;
+	}
+
+	#storybook-explorer-menu a[data-selected="true"]:hover::before, 
+	#storybook-explorer-menu a[data-selected="true"]:focus::before {
+		width: 0;
 	}
 
 	.sidebar-subheading {

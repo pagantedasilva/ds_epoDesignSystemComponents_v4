@@ -17,10 +17,14 @@ export default {
 		readOnly: { table: { category: 'Theming and layout' } },
 		placeholder: { table: { disable: true } },
 		textMultiSummary: { table: { disable: true } },
-		size: { table: { disable: true } },
 		clearable: { table: { category: 'Theming and layout' } },
 		isLoading: { table: { category: 'Theming and layout' } },
 		maxDropdownHeight: { table: { category: 'Theming and layout' } },
+		size: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },
 		icon: { table: { category: 'Theming and layout' } },
@@ -82,9 +86,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -97,7 +99,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ positive, error, disabled, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	const options = [
@@ -119,6 +121,7 @@ export const PlaygroundLite = ({ positive, error, disabled, ...args }: IPropType
 				disabled={disabled}
 				error={error}
 				positive={positive}
+				size={size}
 				caption="Optional help text"
 				label={
 					<>
@@ -128,6 +131,7 @@ export const PlaygroundLite = ({ positive, error, disabled, ...args }: IPropType
 			>
 				<Dropdown
 					{...args}
+					size={size}
 					className={css({ maxWidth: '40rem' })}
 					id="epo-dropdown-97586"
 					value={value}

@@ -1,6 +1,6 @@
 import React from 'react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Paginator, TestPaginator } from '..';
@@ -293,5 +293,31 @@ describe('Paginator component', () => {
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
 		expect(paginator).toHaveClass('epo-paginator');
+	});
+
+	test('is rendered with base icons', () => {
+		const onCustomPageChange = jest.fn();
+		const setCurrentPage = jest.fn();
+		const setCustomFirst = jest.fn();
+
+		const EPOPaginator = wrappedWithTheme(
+			<Paginator
+				paginatorTemplate="Label"
+				first={0}
+				page={1}
+				rows={0}
+				totalRecords={120}
+				setCurrentPage={setCurrentPage}
+				setCustomFirst={setCustomFirst}
+				onPageChange={onCustomPageChange}
+			/>,
+		);
+
+		render(<EPOPaginator />);
+
+		expect(screen.getByText('first_page')).toBeInTheDocument();
+		expect(screen.getByText('chevron_left')).toBeInTheDocument();
+		expect(screen.getByText('chevron_right')).toBeInTheDocument();
+		expect(screen.getByText('last_page')).toBeInTheDocument();
 	});
 });

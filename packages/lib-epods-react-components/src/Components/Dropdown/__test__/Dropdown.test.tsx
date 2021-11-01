@@ -3,6 +3,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Dropdown, TestDropdown } from '../';
+
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { MIcon } from '../../Icon';
 
@@ -245,5 +246,43 @@ describe('DropDown component', () => {
 
 		expect(screen.getByText('Beige')).toBeInTheDocument();
 		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();
+	});
+
+	test('is rendered with base icons', async () => {
+		const onChange = jest.fn();
+
+		const DPComponent = wrappedWithTheme(
+			<Dropdown
+				id="epo-dropdown-97586"
+				value={[{ label: 'Azure', id: '#F0FFFF' }]}
+				onChange={onChange}
+				options={options}
+			/>,
+		);
+		render(<DPComponent />);
+
+		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
+		expect(screen.getByText('keyboard_arrow_up')).toBeInTheDocument();
+	});
+
+	test('is rendered with search base icon', async () => {
+		const onChange = jest.fn();
+
+		const DPComponent = wrappedWithTheme(
+			<Dropdown
+				id="epo-dropdown-97586"
+				value={[{ label: 'Azure', id: '#F0FFFF' }]}
+				onChange={onChange}
+				options={options}
+				type="search"
+			/>,
+		);
+		render(<DPComponent />);
+
+		expect(screen.getByText('Beige')).toBeInTheDocument();
+		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();
+		//TODO: review v3 merge
+		expect(screen.getByText('search')).toBeInTheDocument();
 	});
 });

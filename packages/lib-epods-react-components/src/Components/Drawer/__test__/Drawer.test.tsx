@@ -3,6 +3,7 @@ import { render, fireEvent, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { Drawer, DrawerSubtitle, DrawerTitle, TestDrawer } from '../';
+
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Button } from '../../Button';
 
@@ -52,5 +53,20 @@ describe('Drawer component', () => {
 
 		await fireEvent.click(screen.getByText('clear'));
 		expect(onClose).toBeCalled();
+	});
+
+	test('is rendered with clear base icons', () => {
+		const DrawerWithTheme = wrappedWithTheme(
+			<Drawer showBackdrop={false} anchor="top" isOpen data-testid="epo-drawer">
+				<DrawerTitle>Title</DrawerTitle>
+				<DrawerSubtitle>Subtitle</DrawerSubtitle>
+				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
+				<Button>Got it</Button>
+			</Drawer>,
+		);
+
+		render(<DrawerWithTheme />);
+
+		expect(screen.getByText('clear')).toBeInTheDocument();
 	});
 });

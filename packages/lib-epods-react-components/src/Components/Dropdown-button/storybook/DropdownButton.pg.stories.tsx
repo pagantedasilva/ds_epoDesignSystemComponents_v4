@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { DropdownButton } from '..';
+import { DropdownButton } from './..';
 
 import { Primary, ArgsTable, PRIMARY_STORY, Stories } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -23,6 +23,11 @@ export default {
 				'groupedItems',
 				'nestedItems',
 			],
+		},
+		size: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
 		},
 		theme: { table: { category: 'Layout and content' }, options: ['primary', 'secondary', 'tertiary', 'toggle'] },
 		icon: { table: { category: 'Layout and content' }, defaultValue: 'create' },

@@ -180,10 +180,46 @@ export const Resizable = (args: IPropTypes) => (
 	</FormControl>
 );
 
+export const FocusAndRef = () => {
+	//import { Textarea as _Textarea } from '..';
+	const myIRef = React.createRef<HTMLTextAreaElement>();
+
+	return (
+		<div>
+			<div
+				style={{
+					padding: '1.6rem',
+					width: '50rem',
+				}}
+			>
+				<FormControl label="Label:">
+					<_Textarea
+						inputRef={myIRef}
+						resizable
+						placeholder="Placeholder"
+						id="textarea-r"
+						value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+					></_Textarea>
+				</FormControl>
+			</div>
+			<div className="m-xl p-l border rounded">
+				<Button
+					onClick={() => {
+						myIRef.current && myIRef?.current?.focus();
+					}}
+				>
+					Focus Textaread
+				</Button>
+			</div>
+		</div>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
+	const myIRef = React.createRef<HTMLTextAreaElement>();
 	const [value, setValue] = React.useState<any>('');
+	const [value2, setValue2] = React.useState<any>('');
 	const [svalue, setSValue] = React.useState([20]);
 
 	const [css, theme] = useStyletron();
@@ -205,6 +241,7 @@ export const RefOverrides = () => {
 				<FormControl label="Label:">
 					<_Textarea
 						ref={myRef}
+						inputRef={myIRef}
 						resizable
 						placeholder="Placeholder"
 						id="textarea-r"
@@ -225,6 +262,13 @@ export const RefOverrides = () => {
 			</div>
 			<div className="m-xl p-l border rounded">
 				<Button
+					onClick={() => {
+						myIRef.current && myIRef?.current?.focus();
+					}}
+				>
+					Focus Textaread
+				</Button>
+				<Button
 					className="mb-l"
 					onClick={() => {
 						setValue('Check console log \n -------------------------\n ' + JSON.stringify(myRef, f, 4));
@@ -233,11 +277,28 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
+				<Button
+					className="mb-l"
+					onClick={() => {
+						setValue2('Check console log \n -------------------------\n ' + JSON.stringify(myIRef, f, 4));
+						console.log('myRef :: ', myIRef);
+					}}
+				>
+					Press to get the INPUT REF
+				</Button>
 				<FormControl label="Ref result">
 					<Textarea
 						id="ref"
 						readOnly
 						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value2}
 						className={`mb-l ${css({ minHeight: '20rem' })}`}
 					></Textarea>
 				</FormControl>

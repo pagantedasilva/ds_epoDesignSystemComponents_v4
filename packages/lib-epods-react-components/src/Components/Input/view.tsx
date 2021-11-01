@@ -10,6 +10,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const { overrides, ...rest } = props;
 
+	const _iconSize =
+		props.size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+
 	return (
 		<Input
 			ref={ref}
@@ -26,23 +29,27 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				props.iconAfter ? (
 					<MIcon
 						icon={props.iconAfter}
-						size="1.8rem"
+						size={_iconSize}
 						color={props.disabled ? 'var(--epods--color-grey-500)' : 'rgb(11, 12, 12)'}
 						aria-hidden="true"
 						focusable="false"
 					/>
-				) : props.endEnhancer
+				) : (
+					props.endEnhancer
+				)
 			}
 			startEnhancer={
 				props.iconBefore ? (
 					<MIcon
 						icon={props.iconBefore}
-						size="1.8rem"
+						size={_iconSize}
 						color={props.disabled ? 'var(--epods--color-grey-500)' : 'rgb(11, 12, 12)'}
 						aria-hidden="true"
 						focusable="false"
 					/>
-				) : props.startEnhancer
+				) : (
+					props.startEnhancer
+				)
 			}
 		/>
 	);

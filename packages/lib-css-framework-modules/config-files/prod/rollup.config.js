@@ -72,7 +72,7 @@ export default [
 			}),
 			postcss({
 				load: 'config-files/prod/postcss.config.js',
-				extract: `${distFolder}components.min.css`,
+				extract: `${distFolder}componentsBase.min.css`,
 				minimize: true,
 				use: ['sass'],
 				plugins: [],
@@ -81,7 +81,38 @@ export default [
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + 'components.js',
+				file: distFolder + 'componentsBase.js',
+				format: 'umd',
+			},
+		],
+	},
+	{
+		input: 'src/components/sass/componentsPrime/index.js',
+		external: Object.keys(pkg.peerDependencies || {}),
+		plugins: [
+			generatePackageJson({
+				baseContents: {
+					name: pkg.name,
+					version: pkg.version,
+					description: pkg.description,
+					license: pkg.license,
+					private: true,
+					sass: `${sassFolder}${pkg.sass}`,
+					style: `${pkg.style}`,
+				},
+			}),
+			postcss({
+				load: 'config-files/prod/postcss.config.js',
+				extract: `${distFolder}componentsPrime.min.css`,
+				minimize: true,
+				use: ['sass'],
+				plugins: [],
+			}),
+		],
+		output: [
+			{
+				name: pkg.name,
+				file: distFolder + 'componentsPrime.js',
 				format: 'umd',
 			},
 		],
