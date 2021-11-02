@@ -1,7 +1,7 @@
 import TreeNode from 'primereact/components/treenode/TreeNode';
 import { Paginator } from 'primereact/paginator';
 import { Column } from '../Column';
-import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator-prime/types';
+import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator/types';
 
 export type PaginatorPositionType = 'top' | 'bottom' | 'both';
 

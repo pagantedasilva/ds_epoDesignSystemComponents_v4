@@ -1,5 +1,5 @@
 import { Column } from '../Column';
-import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator-prime/types';
+import { PaginatorTemplate } from '../Paginator/types';
 
 type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
@@ -557,7 +557,7 @@ export interface IDummyOwnProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: PaginatorTemplateOptions;
+	paginatorTemplate?: PaginatorTemplate;
 	/**
 	 * Number of rows to display per page.
 	 */

@@ -2,12 +2,9 @@ import React from 'react';
 import { ButtonGroup } from 'baseui/button-group';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
-import { lastButtonStyles, firstButtonStyles, buttonBaseStyles, sizeMiniWidth } from './styles';
+import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import { FocusScope, useFocusManager } from '@react-aria/focus';
-// import { useFocusManager } from '../../Lib/FocusManager';
 
 export const ToolbarButton = (props: any) => {
 	const { item, childrenProps, disableKeyboardSupport = false, dataKey, ...rest } = props;

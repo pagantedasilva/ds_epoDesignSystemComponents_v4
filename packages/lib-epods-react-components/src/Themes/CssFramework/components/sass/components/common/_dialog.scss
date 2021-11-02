@@ -6,6 +6,25 @@
 	--epods--dialog-body-padding-horizontal: 2.6rem;
 	--epods--dialog-body-padding-vertical: 1.8rem;
 	--epods--dialog-text-color: var(--epods--color-text-primary);
+	
+	/**
+    STATUS
+    */
+	--epods--dialog-info-background: var(--epods--color-blue-50);
+	--epods--dialog-info-text: var(--epods--color-blue-900);
+	--epods--dialog-positive-background: var(--epods--color-lightgreen-50);
+	--epods--dialog-positive-text: var(--epods--color-green-900);
+	--epods--dialog-warning-background: var(--epods--color-orange-50);
+	--epods--dialog-warning-text: var(--epods--color-orange-900);
+	--epods--dialog-negative-background: var(--epods--color-deeporange-50);
+	--epods--dialog-negative-text: var(--epods--color-deeporange-900);
+	--epods--dialog-border-color-info: var(--epods--color-blue-800);
+	--epods--dialog-border-color-negative: var(--epods--color-deeporange-800);
+	--epods--dialog-border-color-warning: var(--epods--color-orange-800);
+	--epods--dialog-border-color-positive: var(--epods--color-lightgreen-800);
+	--epods--dialog-neutral-background: var(--epods--color-white);
+	--epods--dialog-neutral-text: var(--epods--color-bluegrey-950);
+	--epods--dialog-border-color-neutral: var(--epods--color-bluegrey-500);
 
 	/**
     FOOTER

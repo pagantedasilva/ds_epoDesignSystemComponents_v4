@@ -27,9 +27,9 @@ export const BaseComponentStyling = (props: BaseUITextareaProps) => {
 			style: ({ $theme, $disabled }: any) => {
 				return {
 					...TextareaInputResizable(props as IDummyProps),
-					...(TextareaBaseFontStyle($theme) as any),
+					...(TextareaBaseFontStyle($theme, props) as any),
 					...TextareaDisabledInputStyles($theme, $disabled || disabled),
-					...TextareaSpacing($theme),
+					...TextareaSpacing($theme, props),
 				};
 			},
 		},
@@ -43,7 +43,7 @@ export const BaseComponentStyling = (props: BaseUITextareaProps) => {
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
-					...TextareaBaseFontStyle($theme),
+					...TextareaBaseFontStyle($theme, props),
 					...TextareaBaseStyle($theme, props as IDummyProps, $isFocused),
 					...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props as IDummyProps),
 				};

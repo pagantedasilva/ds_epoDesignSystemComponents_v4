@@ -5,8 +5,8 @@ import { View } from './view';
 import { Column } from '../Column';
 import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
-import { Paginator } from '../Paginator-prime';
-import { PaginatorTemplate } from '../Paginator-prime/types';
+import { Paginator } from '../Paginator';
+import { PaginatorTemplate } from '../Paginator/types';
 
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';

@@ -13,13 +13,9 @@ export const sizeMiniWidth = (props: any, itemProps: any) => {
 				width: 'var(--epods--button-mini-height)',
 		  }
 		: {};
-
+};
 
 export const firstButtonStyles = {};
-
-/* export const lastButtonStyles = {
-			marginLeft: '-0.1rem !important',
-		}; */
 
 export const buttonBaseStyles = {
 			marginLeft: '-0.1rem !important',

@@ -75,7 +75,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						>
 							{!props.hideIcon && props.displayTitleOnTooltip && (
 								<StatefulTooltip
-									position={'bottom'}
+									placement={'bottom'}
 									ignoreBoundary
 									content={props.title || automaticTitles[kind]} // TODO: review v.3 confirm the tooltip is above of the feedback box
 								>

@@ -6,16 +6,17 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
-import '@epo/css-framework-modules/lib/reset.min.css';
-import '@epo/css-framework-modules/lib/root.min.css';
-import '@epo/css-framework-modules/lib/base.min.css';
-import '@epo/css-framework-modules/lib/fontfaces.min.css';
-import '@epo/css-framework-modules/lib/typography.min.css';
-import '@epo/css-framework-modules/lib/components.min.css';
-import '@epo/css-framework-modules/lib/layout.min.css';
-import '@epo/css-framework-modules/lib/utilities.min.css';
-import '@epo/css-framework-modules/lib/baseDark.min.css';
-import './preview-head.css';
+import '../src/Themes/CssFramework/reset/sass/main.scss';
+import '../src/Themes/CssFramework/root/sass/main.scss';
+import '../src/Themes/CssFramework/base/sass/main.scss';
+import '../src/Themes/CssFramework/fontfaces/sass/main.scss';
+import '../src/Themes/CssFramework/typography/sass/main.scss';
+import '../src/Themes/CssFramework/components/sass/components/common';
+import '../src/Themes/CssFramework/components/sass/components/primereact';
+import '../src/Themes/CssFramework/layout/sass/main.scss';
+import '../src/Themes/CssFramework/utilities/sass/main.scss';
+import '../src/Themes/CssFramework/baseDark/sass/main.scss';
+//import './manager-head.css';
 
 import { ThemeSwitcher } from './ThemeSwitcher';
 
