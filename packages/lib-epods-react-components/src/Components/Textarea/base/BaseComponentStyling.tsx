@@ -5,7 +5,6 @@ import {
 	TextareaBaseFontStyle,
 	TextareaEpoCustoms,
 	TextareaDisabledInputStyles,
-	TextareaInputResizable,
 	TextareaSpacing,
 } from '../styles';
 import * as meta from '../../../meta-data.json';
@@ -26,7 +25,6 @@ export const BaseComponentStyling = (props: BaseUITextareaProps) => {
 			},
 			style: ({ $theme, $disabled }: any) => {
 				return {
-					...TextareaInputResizable(props as IDummyProps),
 					...(TextareaBaseFontStyle($theme, props) as any),
 					...TextareaDisabledInputStyles($theme, $disabled || disabled),
 					...TextareaSpacing($theme, props),

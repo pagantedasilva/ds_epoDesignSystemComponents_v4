@@ -1,6 +1,7 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
+import { TextareaProps as BaseUITextareaProps } from 'baseui/textarea';
 
 export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _isFocused: boolean) => {
 	return {

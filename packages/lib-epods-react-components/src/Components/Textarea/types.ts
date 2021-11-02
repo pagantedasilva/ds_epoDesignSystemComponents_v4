@@ -28,7 +28,7 @@ type ISharedExternalProps = TextareaProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<Omit<React.ComponentProps<'textarea'>, 'ref'>, 'mode'>;
+	Omit<Omit<Omit<React.ComponentProps<'textarea'>, 'ref'>, 'mode'>, 'inputMode'>;
 
 /**
  * ---------------------------------

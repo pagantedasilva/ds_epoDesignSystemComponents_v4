@@ -36,7 +36,7 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		fontWeight: 'normal',
 		lineHeight: 24 / 18,
 		textDecoration: 'none',
-		color: 'var(--epods--color-grey-950)',
+		//color: 'var(--epods--color-grey-950)', // TODO: review 3.0
 
 		':hover': {
 			textDecoration: 'none',
