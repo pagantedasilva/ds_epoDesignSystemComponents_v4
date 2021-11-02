@@ -1,3 +1,3 @@
-export * from './_base';
+export * from './base';
 export * from './Themes';
 export * from './Utilities/hoc';
