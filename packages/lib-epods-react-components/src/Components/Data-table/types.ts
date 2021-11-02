@@ -556,7 +556,7 @@ export interface IDummyOwnProps {
 	/**
 	 * Template of the paginator.
 	 */
-	paginatorTemplate?: PaginatorTemplateOptions;
+	paginatorTemplate?: PaginatorTemplate;
 	/**
 	 * Number of rows to display per page.
 	 */
