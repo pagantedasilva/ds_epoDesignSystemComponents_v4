@@ -37,6 +37,19 @@ export interface PaginatorTemplateOptions {
 	CurrentPageReport?: CurrentPageReportType;
 }
 
+export type PaginatorTemplate =
+	| 'Label'
+	| 'LabelBorder'
+	| 'GoTo'
+	| 'GoToBorder'
+	| 'GoToLabel'
+	| 'GoToLabelBorder'
+	| 'ButtonsItemsGoTo'
+	| 'ButtonsItemsGoToBorder'
+	| 'ItemsLabel'
+	| 'ItemsLabelBorder'
+	| 'Toolbar';
+
 export interface ISmartState {}
 
 // Dummy and Smart shared props

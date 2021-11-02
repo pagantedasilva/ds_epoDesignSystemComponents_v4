@@ -1,12 +1,11 @@
 import React, { forwardRef } from 'react';
-
 import { Icon } from '../Icon';
 import { useStyletron } from 'baseui';
 import { languageProvider } from './i18n';
-
 import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
+import * as meta from '../../meta-data.json';
 
 const EmptyTemplate = ({ dragDropLabel }: any) => {
 	const [useCss] = useStyletron();
@@ -26,8 +25,15 @@ export const View = (props: IDummyProps) => {
 		icon: <Icon icon="delete_sweep" />,
 		className: 'pi-delete-button',
 	};
+	const cssVersion = `epo-upload-${meta.version}`;
+	
 	return (
-		<div data-testid={testId} data-epo="epo-upload" className="epo-upload">
+		<div
+			data-testid={testId}
+			data-epo={cssVersion}
+			{...{ part: cssVersion }}
+			className={cssVersion}
+		>
 			<FileUpload
 				ref={rootref}
 				{...rest}
@@ -37,6 +43,7 @@ export const View = (props: IDummyProps) => {
 				emptyTemplate={() => (
 					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
 				)}
+				// cancelLabel={props.cancelLabel || languageProvider.en.cancelLabel} // TODO: review v3.0
 				multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}

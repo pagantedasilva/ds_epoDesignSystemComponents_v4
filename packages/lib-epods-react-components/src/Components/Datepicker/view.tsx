@@ -3,7 +3,6 @@ import React from 'react';
 import { Datepicker } from 'baseui/datepicker';
 import { withPermissionsProps } from '../../Utilities/hoc';
 import { IDummyProps } from './types';
-//import './styles.scss';
 import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';

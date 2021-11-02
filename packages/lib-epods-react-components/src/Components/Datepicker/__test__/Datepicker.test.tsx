@@ -206,7 +206,7 @@ describe('Datepicker component', () => {
 			await fireEvent.click(element);
 			expect(screen.getByText('June 2021')).toBeInTheDocument();
 
-			await fireEvent.click(screen.getByText('chevron_right'));
+			await fireEvent.click(screen.getByLabelText('Next month.'));
 			expect(screen.getByText('July 2021')).toBeInTheDocument();
 		}
 	});

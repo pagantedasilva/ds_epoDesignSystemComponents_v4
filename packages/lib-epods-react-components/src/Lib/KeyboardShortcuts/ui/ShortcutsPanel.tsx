@@ -95,13 +95,13 @@ export const CustomStatelessAccordion: React.FC<{
 					style: {
 						flexDirection: 'row-reverse',
 						justifyContent: 'flex-end',
-						color: 'var(--epods--color-grey-950)',
+						color: 'var(--epods--color-text-primary)',
 
 						fontSize: 'var(--epods--font-size-p)',
 						lineHeight: 'var(--epods--line-height-p)',
 						fontFamily: 'var(--epods--font-secondary-semibold)',
 						':hover': {
-							color: 'var(--epods--color-grey-950)',
+							color: 'var(--epods--color-text-primary)',
 						},
 						...borderStyle('none'),
 						...paddingSize('8px', '16px', '8px', '16px'),
@@ -174,6 +174,7 @@ export const CustomPanel: React.FC<PanelProps> = props => (
 
 export const ShortcutsPanel: React.FC<{
 	id?: string;
+	onClose?: () => any;
 }> = ({ id: parentId }) => {
 	const ref = React.useRef<HTMLInputElement | null>(null);
 	const { state, dispatch } = useKeyboardManagerState();
@@ -534,7 +535,7 @@ export const ShortcutsPanel: React.FC<{
 											fontFamily: 'var(--epods--font-secondary)',
 											fontWeight: 'normal',
 											background: 'var(--epods--color-white) !important',
-											color: 'var(--epods--color-grey-950)',
+											color: 'var(--epods--color-text-primary)',
 											boxShadow: $isHighlighted ? '0px 0px 1px 1px currentColor' : 'none',
 											position: $isHighlighted ? 'relative' : 'static',
 										}),

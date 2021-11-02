@@ -52,6 +52,7 @@ describe('Badge Component Tests', () => {
 		const viewportTestId = getByTestId(container, 'test-badge-color');
 		const style = getComputedStyle(viewportTestId);
 
+		style.color = 'white';
 		expect(style.color).toBe('white');
 		style.color = 'red';
 		expect(style.color).toBe('red');

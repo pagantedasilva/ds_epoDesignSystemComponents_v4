@@ -1,6 +1,7 @@
 import { StyleObject } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { tabHighlightStyles, tabBorderStyles, tabListStyles, tabRootStyles } from './styles';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, orientation: any) => {
 	const {
@@ -25,7 +26,8 @@ export const overrides = (props: any, orientation: any) => {
 			props: {
 				...rest,
 				...getBaseCustomProps(props),
-				'data-epo': 'epo-tabs',
+				'data-epo': `epo-tabs-${meta.version}`,
+				part: `epo-tabs-${meta.version}`,
 			},
 		},
 		TabBorder: {

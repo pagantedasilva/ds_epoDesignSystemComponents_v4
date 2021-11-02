@@ -41,7 +41,7 @@ export const withTooltip = (WrapperComponent: any) => {
 		render() {
 			const { tooltip, anchor = {}, ...rest } = this.props;
 
-			const pos = tooltip?.position ? tooltip.position : 'auto';
+			const pos = tooltip?.placement ? tooltip.placement : 'auto';
 			const ignoreBoundary = tooltip?.ignoreBoundary ? tooltip.ignoreBoundary : false;
 			const { Anchor, anchorProps } = anchor;
 

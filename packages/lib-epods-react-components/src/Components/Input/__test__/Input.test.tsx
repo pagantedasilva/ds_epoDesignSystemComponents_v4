@@ -45,8 +45,10 @@ describe('Input component', () => {
 				iconBefore="search"
 			/>,
 		);
-		const { getByText } = render(<InputWithTheme />);
-		expect(getByText('search')).toBeInTheDocument();
+		const { container } = render(<InputWithTheme />);
+
+		expect(container.querySelector('.icon-search')).toBeInTheDocument();
+		expect(container.querySelector('.icon-researching')).not.toBeInTheDocument();
 	});
 
 	test('is rendered as number', () => {

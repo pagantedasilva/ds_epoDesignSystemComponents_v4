@@ -16,6 +16,8 @@ import {
 	InputColorStyle,
 } from './styles';
 import { IDummyProps } from './types';
+import { CloseIcon } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const {
@@ -33,6 +35,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		clearable,
 		endEnhancer,
 		startEnhancer,
+		warning,
 		...rest
 	} = noDataAriaProps;
 	delete rest['root-props'];
@@ -46,14 +49,15 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					...InputBaseStyle($theme, props, $isFocused),
 					// Note: for some reason warning is not passed in this function
 					// (maybe it comes from form control)
-					...InputEpoCustoms($theme, $isFocused, $error, $positive, props.warning || false, props),
+					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning || false, props),
 				};
 			},
 			props: {
 				...getBaseCustomProps(props),
 				...dataProps,
 				className: props.className,
-				'data-epo': 'epo-input',
+				'data-epo': `epo-input-${meta.version}`,
+				part: `epo-input-${meta.version}`,
 				key: props.key,
 			},
 		},
@@ -75,26 +79,31 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 					...InputColorStyle($theme, props),
 					color: 'inherit',
 					backgroundColor: 'transparent',
+					//color: 'var(--epods--color-text-primary)', //TODO: review v3.0
 				};
 			},
 			props: {
 				...getFormCustomProps(props),
 				...dataAria,
 				...rest,
+				autoComplete: 'off',
 				tabIndex: props.tabIndex || 0,
 				name: props.name,
 				readOnly: props.readOnly ? 'readonly' : false,
 			},
 		},
 		ClearIcon: {
-			style: () => {
-				return {
-					position: 'relative' as any,
-					zIndex: 2,
-					paddingRight: '1.8rem', // Trick to hide the original icon
-					':focus': focusRing,
-				};
-			},
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => <CloseIcon {...args} />,
 		},
 		MaskToggleButton: {
 			component: (args: any) => {
@@ -126,16 +135,16 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			style: ({ $theme }: any) => {
 				return {
 					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
-					':before': {
+					/* ':before': {   // TODO: review v3.0 // TODO: use the same clear icon as other components
 						content: "'close' !important",
 						fontFamily: 'Material Icons',
 						display: 'block',
 						position: 'absolute' as any,
 						zIndex: 1,
 						//TODO: change hex colors for color palette variables
-						color: $theme.colors.grey950,
+						color: 'var(--epods--color-text-primary)',
 						fontSize: '1.8rem',
-					},
+					}, */
 				};
 			},
 		},

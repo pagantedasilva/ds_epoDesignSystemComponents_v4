@@ -10,7 +10,7 @@ export default function addHeadWarning(id, text) {
 		warning.style.padding = '0.6rem';
 		warning.style.borderRadius = '0.4rem';
 		warning.style.color = 'var(--epods--color-signal-warning-text)';
-		warning.style.border = '0.1rem solid var(--epods--color-signal-warning-stroke)';
+		warning.style.border = '0.1rem solid var(--epods--color-signal-warning-border)';
 		warning.style.position = 'absolute';
 		warning.style.bottom = '0';
 		warning.style.right = '2rem';

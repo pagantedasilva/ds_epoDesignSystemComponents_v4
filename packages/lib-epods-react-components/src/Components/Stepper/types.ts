@@ -1,0 +1,77 @@
+import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import { MenuItem } from 'primereact/components/menuitem/MenuItem';
+
+interface VariantsProps {}
+
+interface StepsSelectParams {
+	originalEvent: React.SyntheticEvent;
+	item: MenuItem;
+	index: number;
+}
+
+export interface ISharedOwnProps {
+	/**
+	 * Unique identifier of the element.
+	 */
+	id?: string;
+	/**
+	 * An array of menuitems.
+	 */
+	model: MenuItem[];
+	/**
+	 * Index of the active item.
+	 */
+	activeIndex?: number;
+	/**
+	 * Whether the items are clickable or not.
+	 */
+	readOnly?: boolean;
+	/**
+	 * Inline style of the component.
+	 */
+	style?: string;
+	/**
+	 * Style class of the component.
+	 */
+	className?: string;
+	/**
+	 * Callback to invoke when the new step is selected.
+	 */
+	onSelect?: (e: StepsSelectParams) => void;
+	/**
+	 * Unique identifier for test purposes.
+	 */
+	testId?: string;
+	/**
+	 * Defines the variant of the component
+	 */
+	variant?: 'dot' | 'circle-number' | 'square-number' | 'square-icon-center' | 'square-icon-left';
+
+	ref?: React.MutableRefObject<HTMLButtonElement>;
+}
+
+export type ISharedProps = ISharedOwnProps;
+
+// // Smart Component types
+export type ISmartProps = ISmartOwnProps & ISharedProps;
+export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps & BaseCustomProps;
+
+export interface ISmartOwnProps {
+	// Props to pass and be only used by smart component
+}
+
+export interface ISmartOwnState {} // State to be defined and used only inside smart component (i.e., to calculate other internal states and/or dummy props)
+
+export interface ISmartOwnStateToDummyProps {
+	// Smart state to be passed to dummy through its props
+}
+
+// // Dummy Component types
+export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & IHandlers;
+
+export interface IDummyOwnProps {}
+
+// // Types for event handlings
+export interface IHandlers {
+	// onChangeHandler: SelectProps['onChange'];
+}

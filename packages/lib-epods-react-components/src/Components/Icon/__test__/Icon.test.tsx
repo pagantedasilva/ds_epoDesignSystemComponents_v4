@@ -25,10 +25,10 @@ describe('Icon component', () => {
 
 	test('is rendered with alternative text', () => {
 		const IconWithTheme = wrappedWithTheme(<AlternativeText data-testid="epo-icon-alternative" icon="apps" />);
-		const { getByTestId, getByText } = render(<IconWithTheme />);
+		const { getByTestId } = render(<IconWithTheme />);
 		const iconTestId = getByTestId('epo-icon-alternative');
 
-		expect(getByText('apps')).toBeInTheDocument();
+		expect(getByTestId('epo-icon-alternative')).toBeInTheDocument();
 		expect(iconTestId).toHaveAttribute('aria-label', 'Global menu');
 		expect(iconTestId).toHaveAttribute('title', 'Global menu');
 	});
@@ -41,7 +41,8 @@ describe('Icon component', () => {
 		);
 		const { getByTestId } = render(<IconTooltipWithTheme />);
 
-		fireEvent.focus(getByTestId('epo-icon'));
+		expect(getByTestId('epo-icon-tooltip')).toBeInTheDocument();
+		fireEvent.focus(getByTestId('epo-icon-tooltip'));
 		expect(screen.getByText('Hello :)'));
 	});
 });

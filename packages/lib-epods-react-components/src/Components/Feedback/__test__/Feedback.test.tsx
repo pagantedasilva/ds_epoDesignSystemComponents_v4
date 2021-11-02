@@ -23,7 +23,6 @@ describe('Feedback component', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text={text} title={title} link={link} kind="info" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
 		expect(screen.getByText(text)).toBeInTheDocument();
 		expect(screen.getByText(title)).toBeInTheDocument();
@@ -34,36 +33,32 @@ describe('Feedback component', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="info" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('info')).toBeInTheDocument();
+		expect(screen.getByText('Information:')).toBeInTheDocument();
 	});
 
 	test('is kind of positive', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="positive" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('check')).toBeInTheDocument();
+		expect(screen.getByText('Success:')).toBeInTheDocument();
 	});
 
 	test('is kind of warning', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="warning" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('warning')).toBeInTheDocument();
+		expect(screen.getByText('Warning:')).toBeInTheDocument();
 	});
 
 	test('is kind of negative', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="negative" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('error')).toBeInTheDocument();
+		expect(screen.getByText('Error:')).toBeInTheDocument();
 	});
 
 	test('is autohide', async () => {
@@ -76,7 +71,6 @@ describe('Feedback component', () => {
 				data-testid="epo-feedback"
 			/>,
 		);
-
 		render(<FeedbackWithTheme />);
 		expect(
 			screen.getByText('Here is a clear explanation of the message props: autohide duration = 100'),

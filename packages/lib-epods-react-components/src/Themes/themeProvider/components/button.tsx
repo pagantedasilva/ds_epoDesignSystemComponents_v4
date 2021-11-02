@@ -23,10 +23,10 @@ export const Buttons = {
 	buttonOutlineFill: 'var(--epods--color-background-btn-outline)',
 	buttonOutlineHover: 'var(--epods--color-background-btn-outline-hover)',
 	buttonOutlineActive: 'var(--epods--color-btn-outline-active)',
-	buttonOutlineDisabledFill: 'var(--epods--color-btn-outline-disabledd)',
+	buttonOutlineDisabledFill: 'var(--epods--color-btn-outline-disabled)',
 
 	buttonTertiaryFill: 'transparent',
-	buttonTertiaryText: '#1C2E45',
+	buttonTertiaryText: 'var(--epods--color-text-brand)',
 	buttonTertiaryHover: 'transparent',
 	buttonTertiaryActive: '#EEEEEE',
 	buttonTertiarySelectedFill: 'transparent',

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StatefulTooltip } from './TooltipDoc';
+import { Tooltip } from '../';
 import { Button } from '../../Button';
 import { TooltipProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
@@ -7,7 +7,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { Link } from '../../Link';
 export default {
 	title: 'Drupal/Overlays/Tooltip',
-	component: StatefulTooltip,
+	component: Tooltip,
 	argTypes: {
 		placement: {
 			table: { category: 'Theming and layout' },
@@ -26,6 +26,7 @@ export default {
 		children: { table: { disable: true } },
 		initialState: { table: { disable: true } },
 		content: { table: { disable: true } },
+		triggerType: { table: { category: 'Control' } },
 		accessibilityType: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		focusLock: { table: { disable: true } },
@@ -33,6 +34,7 @@ export default {
 		returnFocus: { table: { disable: true } },
 		dismissOnClickOutside: { table: { disable: true } },
 		dismissOnEsc: { table: { disable: true } },
+		ignoreBoundary: { table: { disable: true }, defaultValue: true },
 		popperOptions: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		isOpen: { table: { disable: true } },
@@ -78,9 +80,16 @@ export default {
 export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
 	return (
 		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '13rem', alignItems: 'center', marginLeft: '20rem' }}>
-			<StatefulTooltip {...args} content="Download invoice" placement={placement}>
-				<Link href={'javascript:void(0)'}>Open</Link>
-			</StatefulTooltip>
+			<Tooltip
+				{...args}
+				initialState={{ isOpen: true }}
+				content="Download invoice"
+				placement={placement}
+			>
+				<span>
+					<Button theme="primary">Hover here</Button>
+				</span>
+			</Tooltip>
 		</div>
 	);
 };

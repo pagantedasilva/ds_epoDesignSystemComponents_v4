@@ -13,7 +13,7 @@ export const sidebarWrapperCollapsed = (hasSubItems: any) => {
 
 export const sidebarTitle = {
 	flexGrow: 0,
-};
+} as StyleObject;
 
 export const sidebarTopItems = {
 	flexGrow: 1,
@@ -26,17 +26,17 @@ export const sidebarTopList = () => {
 	return {
 		minHeight: '100%',
 		maxHeight: '100%',
-	};
+	} as StyleObject;
 };
 
 export const sidebarBottomItems = {
 	flexGrow: 0,
 	borderTop: '0.1rem solid #f2f2f2',
-};
+} as StyleObject;
 
 export const sidbarCollapse = {
 	borderTop: '0.1rem solid #f2f2f2',
-};
+} as StyleObject;
 
 export const sidebarWrapperExpanded = (alignItems: any) => {
 	return {
@@ -57,29 +57,40 @@ export const sidebarItem = (collapsed: boolean | undefined) => {
 		justifyContent: collapsed ? '' : 'center',
 		alignItems: 'center',
 		position: 'relative',
-	};
+
+		':hover': {
+			backgroundColor: 'var(--epods--item-hover)',
+			borderRight: 'var(--epods--item-hover)',
+		},
+	} as StyleObject;
 };
 
 export const sidebarItemSelected = (collapsed: boolean | undefined) => {
 	return {
-		background: 'var(--epods--color-sidebar-selected-border-left)',
+		backgroundColor: 'var(--epods--color-sidebar-selected-border-left) !important',
 		borderRight: '0.4rem solid var(--epods--color-sidebar-selected-border-right)',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
 		justifyContent: collapsed ? '' : 'center',
 		alignItems: 'center',
 		position: 'relative',
-	};
+
+		':hover': {
+			backgroundColor: 'var(--epods--color-sidebar-selected-border-left) !important',
+			borderRight: '0.4rem solid var(--epods--color-sidebar-selected-border-right) !important',
+		},
+	} as StyleObject;
 };
 
 export const title = {
-	color: 'var(--epods--color-brand-grey)',
+	color: 'var(--epods--color-text-brand-dark)',
 	margin: 'var(--epods--space-inset-m) var(--epods--space-inset-m)',
-};
+} as StyleObject;
 
-export const separator = (collapsed: boolean | undefined) => ({
-	width: collapsed ? '100%' : 'calc(100% - 2 * var(--epods--space-inset-s))',
-	border: 'solid 0.1rem #9daab1',
-	margin: collapsed ? '0rem 0rem' : '0rem 0rem 0rem calc(var(--epods--space-inset-s))',
-	borderWidth: '0.1rem 0 0 0',
-});
+export const separator = (collapsed: boolean | undefined) =>
+	({
+		width: collapsed ? '100%' : 'calc(100% - 2 * var(--epods--space-inset-s))',
+		border: 'solid 0.1rem #9daab1',
+		margin: collapsed ? '0rem 0rem' : '0rem 0rem 0rem calc(var(--epods--space-inset-s))',
+		borderWidth: '0.1rem 0 0 0',
+	} as StyleObject);

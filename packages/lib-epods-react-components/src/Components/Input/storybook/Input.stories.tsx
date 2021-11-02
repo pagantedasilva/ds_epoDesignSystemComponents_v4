@@ -4,6 +4,7 @@ import { Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { Input as _Input } from '../';
+import { Input as BaseInput, InputProps } from '../base';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
@@ -91,6 +92,7 @@ export const Info = (args: IPropTypes) => {
 					console.log(myRef);
 				}}
 				className="w-8-24"
+				{...args}
 			/>
 		</FormControl>
 	);
@@ -468,5 +470,20 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: InputProps) => {
+	const [value, setValue] = React.useState('Default text');
+
+	return (
+		<FormControl label={'Baseweb input with DS styling on it'} caption="Optional help text" className="w-16-24">
+			<BaseInput
+				value={value}
+				onChange={event => setValue(event.currentTarget.value)}
+				aria-label="Base input"
+				{...args}
+			/>
+		</FormControl>
 	);
 };

@@ -8,8 +8,9 @@ import { Tag } from '.';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
-export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dataEpoAttr: any, theme: any) => {
+export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any) => {
 	return {
 		Root: {
 			style: ({ $disabled, $theme, $isHovered }: any) => {
@@ -24,7 +25,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, dat
 				...getBaseCustomProps(props),
 				...dataProps,
 				...dataAria,
-				'data-epo': dataEpoAttr,
+				'data-epo': `epo-tag-${meta.version}`,
+				part: `epo-tag-${meta.version}`,
 				className: `tag ${props.className}`,
 			},
 		},

@@ -30,7 +30,7 @@ describe('Progress bar component', () => {
 	});
 
 	test('is rendered with custom label', () => {
-		const { getByTestId } = render(
+		const { getByTestId, getByText } = render(
 			<ProgressBar
 				value={20}
 				showLabel
@@ -48,50 +48,6 @@ describe('Progress bar component', () => {
 				}}
 			/>,
 		);
-		expect(getByTestId('epo-progressbar')).toMatchInlineSnapshot(`
-		<div
-		  aria-valuemax="100"
-		  aria-valuemin="0"
-		  aria-valuenow="20"
-		  class=""
-		  data-baseweb="progress-bar"
-		  data-epo="epo-progressbar"
-		  data-testid="epo-progressbar"
-		  value="20"
-		>
-		  <div
-		    class=""
-		  >
-		    <div
-		      class=""
-		    >
-		      <div
-		        class=""
-		      />
-		    </div>
-		  </div>
-		  <div
-		    class=""
-		  >
-		    <div
-		      style="display: flex; justify-content: space-between;"
-		    >
-		      <div>
-		         
-		        20
-		         Mb out of 
-		        100
-		         Mb downloaded
-		         
-		      </div>
-		      <div>
-		         
-		        20
-		        % 
-		      </div>
-		    </div>
-		  </div>
-		</div>
-	`);
+		expect(getByText('20 Mb out of 100 Mb downloaded')).toBeInTheDocument();
 	});
 });

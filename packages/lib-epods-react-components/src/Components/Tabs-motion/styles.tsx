@@ -19,15 +19,15 @@ export const tabRootStyles = (reverse: boolean, orientation: string) => {
 };
 
 export const tabHighlightStyles = (props: IDummyProps) => {
-	let bRadius = '0.4rem 0 0 0.4rem';
+	let bRadius = 'var(--epods--border-radius) 0 0 var(--epods--border-radius)';
 	if (props?.orientation === 'vertical' && props.reverse) {
-		bRadius = '0 0.4rem 0.4rem 0';
+		bRadius = '0 var(--epods--border-radius) var(--epods--border-radius) 0';
 	}
 	if (props?.orientation !== 'vertical' && !props.reverse) {
-		bRadius = '0.4rem 0.4rem 0 0';
+		bRadius = 'var(--epods--border-radius) var(--epods--border-radius) 0 0';
 	}
 	if (props?.orientation !== 'vertical' && props.reverse) {
-		bRadius = '0 0 0.4rem 0.4rem';
+		bRadius = '0 0 var(--epods--border-radius) var(--epods--border-radius)';
 	}
 
 	return {
@@ -46,7 +46,7 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 			maxWidth: 'calc(100% - 4rem)',
 			width: props?.orientation === 'vertical' ? '0.2rem' : '100%',
 			position: 'absolute',
-			background: props.noUnderline ? 'transparent' : 'var(--epods--color-primary)',
+			background: props.noUnderline ? 'transparent' : 'var(--epods--color-bg-primary)',
 			margin: '0 auto',
 			left: props?.orientation === 'vertical' ? (props.reverse ? '0.1rem' : 'calc(100% - 0.1rem)') : '50%',
 			transform: 'translate(-50%, 50%)',

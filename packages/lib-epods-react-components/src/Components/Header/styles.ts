@@ -6,7 +6,7 @@ export const headerRootStyles = (props: any) => {
 		justifyContent: 'space-between',
 		borderBottomWidth: '0.1rem',
 		borderBottomStyle: 'solid',
-		borderBottomColor: 'var(--epods--color-bluegrey-100)',
+		borderBottomColor: 'var(--epods--color-border)',
 		height: 'var(--epods--header-container-height)',
 		alignItems: 'center',
 		position: 'relative',
@@ -16,13 +16,13 @@ export const headerRootStyles = (props: any) => {
 };
 
 export const HeaderTitle: StyletronComponent<any> = styled('h4', {
-			marginBottom: '0',
-			marginTop: '0',
-			fontWeight: 100,
-			paddingRight: '0',
-			fontFamily: 'var(--epods--font-secondary-semibold)',
-			overflow: 'hidden',
-			textOverflow: 'ellipsis',
-			whiteSpace: 'nowrap',
-			marginLeft: 'var(--epods--header-menu-margin-right)',
-		});
+	marginBottom: '0',
+	marginTop: '0',
+	fontWeight: 100,
+	paddingRight: '0',
+	fontFamily: 'var(--epods--font-secondary-semibold)',
+	overflow: 'hidden',
+	textOverflow: 'ellipsis',
+	whiteSpace: 'nowrap',
+	marginLeft: 'var(--epods--header-menu-margin-right)',
+});

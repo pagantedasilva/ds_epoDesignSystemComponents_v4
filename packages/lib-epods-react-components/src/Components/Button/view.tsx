@@ -6,6 +6,7 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
+import { buttonIconKinds } from './styles';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { ...newProps } = { ...props, kind: props.theme };
@@ -34,6 +35,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
+					// TODO: review v3.0 (style={buttonIconKinds(props, props.isSelected || false, false)} add colors to icons, is it still neccesary)
 					<MIcon icon={props.iconBefore} size={_iconSize} />
 				) : (
 					props.startEnhancer

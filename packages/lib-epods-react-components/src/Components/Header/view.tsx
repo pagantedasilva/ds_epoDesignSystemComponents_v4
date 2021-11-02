@@ -3,6 +3,7 @@ import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';
 import { headerRootStyles, HeaderTitle } from './styles';
+import * as meta from '../../meta-data.json';
 
 const HeaderLogo = styled('img', ({ $theme }: any) => {
 	return {
@@ -19,11 +20,20 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest
 	}
 
 	return (
-		<header data-epo="epo-header" className={cssClass} {...rest}>
+		<header data-epo={`epo-header-${meta.version}`} className={cssClass} {...rest}>
 			{children}
 		</header>
 	);
 };
+
+const HeaderSubContainerMain = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		height: '100%',
+		alignItems: 'center',
+		flex: 1,
+	};
+});
 
 const HeaderSubContainer = styled('div', ({ $theme }: any) => {
 	return {
@@ -62,12 +72,12 @@ export const View = (props: IDummyProps) => {
 	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor, ...rest } = props;
 	return (
 		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
-			<HeaderSubContainer>
-				{logo && <HeaderLogo src={logo} />}
+			<HeaderSubContainerMain>
+				{logo && <HeaderLogo alt="global-logo" src={logo} />}
 				{globalMenu && <HeaderGlobalMenu onClickDrawer={onClickGlobalMenu} />}
 				{appName && <HeaderTitle>{appName}</HeaderTitle>}
 				{leftSide}
-			</HeaderSubContainer>
+			</HeaderSubContainerMain>
 			<HeaderSubContainer>{rightSide}</HeaderSubContainer>
 		</HeaderContainer>
 	);

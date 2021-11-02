@@ -16,6 +16,7 @@ export const rootStyle = () => {
 		fontSize: 'var(--epods--dropdrown-text-size)',
 		fontFamily: 'var(--epods--font-secondary)',
 		color: 'var(--epods--dropdrown-text-color)',
+		zIndex: 'var(--epods--zindex-dropdown)',
 	};
 };
 
@@ -78,6 +79,11 @@ export const dropdownStatusStyle = (
 	};
 };
 
+export const InputDefaultSize = {
+	lineHeight: 'var(--epods--dropdown-input-size-default)',
+	height: 'var(--epods--dropdown-input-size-default)',
+}
+
 /**
  * SPACING
  */
@@ -92,7 +98,7 @@ export const inputSizesStyle = (props: any) => {
 
 export const inputPresetMultiStyle = (props: any) => {
 	let hideInput = {};
-	if (props.preset == 'multi' || props.preset == 'multi-tags') {
+	if (props.preset === 'multi' || props.preset === 'multi-tags') {
 		hideInput = {
 			height: '0rem',
 			width: '0rem',
@@ -113,6 +119,14 @@ export const valueContainerInputBadge = (_props: IDummyProps) => {
 		return {};
 	}
 };
+
+export const defaultPaddingContainerStyles = {
+	minHeight: 'calc(var(--epods--dropdown-height-default) - 0.2rem)',
+	paddingTop: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 0.2rem) / 2)',
+	paddingBottom: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 0.2rem) / 2)',
+	paddingLeft: 'var(--epods--dropdown-padding-sides)',
+};
+
 // dropdownPaddingComboStyles
 export const valueContainerPaddingStyles = ($theme: any, props: IDummyProps) => {
 	const _size = props.size || 'default';
@@ -122,7 +136,7 @@ export const valueContainerPaddingStyles = ($theme: any, props: IDummyProps) => 
 		paddingTop: '0',
 		paddingBottom: '0',
 		paddingLeft:
-			props.type == 'search'
+			props.type === 'search'
 				? 'var(--epods--dropdown-padding-left-icon)'
 				: 'var(--epods--dropdown-padding-sides)',
 	};
@@ -165,7 +179,7 @@ export const popOverBodyStyle = () => {
 		zIndex: 100,
 		boxShadow: '0rem 0rem 1rem rgba(0, 0, 0, 0.25)',
 		...borderRadius('var(--epods--dropdrown-border-radius)'),
-		backgroundColor: 'white',
+		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 		overflow: 'hidden',
 		...paddingSize(
 			'var(--epods--dropdown-popover-padding-v)',
@@ -271,7 +285,7 @@ export const tagOverrideDropdown = (props: any) => {
 							marginBottom: '0',
 							marginLeft: '0',
 							':focus': {
-								boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+								boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 							},
 							height: props.size === 'mini' || props.size === 'compact' ? '2rem' : '2.2rem', //'var(--epods--dropdown-multi-tag-height)',
 						};

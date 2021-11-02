@@ -54,12 +54,8 @@ export default {
 					<style>
 						{playgroundStyles}
 					</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},

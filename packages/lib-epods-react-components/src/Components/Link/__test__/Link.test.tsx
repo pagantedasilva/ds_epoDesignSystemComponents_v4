@@ -23,7 +23,9 @@ describe('Link component', () => {
 
 	test('is rendered with icon', () => {
 		const LinkWithTheme = wrappedWithTheme(<Link data-testid="epo-link-icon" iconBefore="open_in_new" />);
-		const { getByText } = render(<LinkWithTheme />);
-		expect(getByText('open_in_new')).toBeInTheDocument();
+		const { container } = render(<LinkWithTheme />);
+
+		expect(container.querySelector('.icon-open_in_new')).toBeInTheDocument();
+		expect(container.querySelector('.icon-open_in_old')).not.toBeInTheDocument();
 	});
 });

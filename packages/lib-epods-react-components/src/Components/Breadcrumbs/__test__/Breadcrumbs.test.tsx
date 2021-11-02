@@ -48,8 +48,7 @@ describe('Breadcrumbs component', () => {
 		);
 
 		render(<BreadcrumbsWithTheme />);
-
-		expect(screen.getByText('home')).toBeInTheDocument();
+		expect(screen.getByTestId('epo-link').children[0].classList.contains('icon-home')).toBeTruthy();
 		expect(screen.getByText('Link 1')).toBeInTheDocument();
 		expect(screen.getByText('Link 2')).toBeInTheDocument();
 		expect(screen.getByText('current')).toBeInTheDocument();

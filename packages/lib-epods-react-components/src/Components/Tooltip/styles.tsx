@@ -1,9 +1,11 @@
+import { relative } from 'path';
 import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const tooltipBaseStyle = ($theme: any) => {
 	return {
 		backgroundColor: $theme.tooltip.tooltipBackground,
 		fontFamily: 'var(--epods--font-secondary)',
+		color: 'var(--epods--color-text-inverted)',
 		border: 'none',
 		...paddingSize(
 			$theme.tooltip.tooltipPaddingTopBottom,
@@ -13,6 +15,7 @@ export const tooltipBaseStyle = ($theme: any) => {
 		),
 		fontSize: $theme.tooltip.tooltipFontSize,
 		lineHeight: $theme.tooltip.tooltipLineHeight,
+		zIndex: 'var(--epods--zindex-tooltip)' as any,
 		':hover': {
 			cursor: 'pointer',
 		},

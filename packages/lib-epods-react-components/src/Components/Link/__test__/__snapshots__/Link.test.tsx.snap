@@ -2,8 +2,9 @@
 
 exports[`Link component is rendered without icon 1`] = `
 <a
-  class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw"
-  data-epo="epo-link"
+  class="d-inline-flex epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av"
+  data-epo="epo-link-20x"
   data-testid="epo-link"
+  part="epo-link-20x"
 />
 `;

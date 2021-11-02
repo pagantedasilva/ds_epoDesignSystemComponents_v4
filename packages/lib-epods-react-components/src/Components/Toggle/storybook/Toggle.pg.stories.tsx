@@ -72,12 +72,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -106,6 +102,6 @@ export const PlaygroundLite = (args: any) => {
 			onChange={(e: any) => setChecked(!e.target.checked)}>
 				Toggle label
 			</Toggle>
-		</div>
-	);
+			</div>
+	)
 };

@@ -63,7 +63,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Controls how to position the popover relative to the target. (Alias of placement)
 	 */
-	position?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	placement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	/**
 	 * Sets a custom set of attributes or replacement for the tooltip wrapper
 	 */
@@ -95,7 +95,7 @@ export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------

@@ -34,13 +34,13 @@ export default {
 
 export const Info = (args: LinkProps) => {
 	const myRef = React.createRef<any>();
+
 	return (
 		<>
 			<Link
 				{...args}
 				onMouseOver={() => console.log(myRef)}
 				root-ref={myRef}
-				className="m-s"
 				data-attr="test-attr"
 				tabIndex={0}
 				aria-label="Open document"
@@ -57,7 +57,6 @@ export const Icons = (args: LinkProps) => (
 		<Link href={'javascript:void(0)'} iconAfter="open_in_new">
 			Patent Workbench (PWB)
 		</Link>
-		.
 	</p>
 );
 

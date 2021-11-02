@@ -11,6 +11,8 @@ import { Textarea } from '../../Textarea';
 import { Breadcrumbs as _Breadcrumbs } from '../';
 import { Tooltip } from '../../Tooltip';
 import { FormControl } from '../../Form-control';
+import { Breadcrumbs as DSBreadcrumbs } from '../';
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Navigation/Breadcrumbs',
@@ -120,6 +122,24 @@ export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = tru
 	);
 };
 
+export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
+	return (
+		<>
+			<Breadcrumbs collapse={collapse} {...args}>
+				<Link href="javascript:void(0)" iconBefore="home" />
+				<Link href="javascript:void(0)">Link 1</Link>
+				<Link href="javascript:void(0)">Link 2</Link>
+				<Link href="javascript:void(0)" iconBefore="search">
+					Link 3
+				</Link>
+				<Link href="javascript:void(0)">Link 4</Link>
+				<Link href="javascript:void(0)">Link 5</Link>
+				<Link href="javascript:void(0)">Link 6</Link>
+			</Breadcrumbs>
+		</>
+	);
+};
+
 export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
@@ -161,7 +181,7 @@ export const RefOverrides = () => {
 	return (
 		<div>
 			<>
-				<_Breadcrumbs
+				<DSBreadcrumbs
 					items={values}
 					ref={myRef}
 					overrides={{
@@ -209,5 +229,71 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const ELIS = () => {
+	interface IBreadcrumb {
+		id: string;
+		label: string;
+	}
+
+	const breadcrumbs: IBreadcrumb[] = [
+		{
+			id: 'home',
+			label: 'Home',
+		},
+		{
+			id: 'people',
+			label: 'People & Communities',
+		},
+	];
+
+	const [value, setValue] = React.useState<IBreadcrumb>({ id: 'people', label: 'People & Communities' });
+
+	const isCurrentPath = (currentPath: string, path: string): boolean => {
+		return currentPath === path;
+	};
+
+	return (
+		<>
+			<DSBreadcrumbs
+				overrides={{
+					Separator: {
+						component: () => {
+							return (
+								<MIcon
+									icon="trending_flat"
+									style={{
+										marginLeft: '1rem',
+										marginRight: '1rem',
+										fontWeight: '400',
+										fontSize: '2rem',
+										color: '#cccccc',
+									}}
+								></MIcon>
+							);
+						},
+					},
+				}}
+			>
+				{breadcrumbs.map(({ id, label }: IBreadcrumb) => (
+					<Link
+						href="javascript:void(0)"
+						as="button"
+						aria-label={label}
+						onClick={() => setValue({ id, label })}
+						style={
+							isCurrentPath(value.id, id)
+								? { borderBottom: '0.3rem solid #066AE3', fontWeight: 600 }
+								: { borderBottomColor: 'transparent', color: '#546E7A', fontWeight: 600 }
+						}
+						key={id}
+					>
+						{label}
+					</Link>
+				))}
+			</DSBreadcrumbs>
+		</>
 	);
 };

@@ -1,7 +1,14 @@
 import { CaptionBase, LabelBase } from './styles';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
 	return {
+		Root: {
+			props: {
+				part: `epo-formcontrol-${meta.version}`,
+				'data-epo': `epo-formcontrol-${meta.version}`,
+			},
+		},
 		Label: {
 			style: ({ $theme, $disabled, $error, $positive }: any) => {
 				return {

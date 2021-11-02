@@ -3,7 +3,7 @@ import { ColorPalette } from '../../base/colorPalette';
 
 export const Tab = {
 	tabBarFill: ThemeColors.white,
-	tabColor: 'var(--epods--color-brand-blue)',
+	tabColor: 'var(--epods--color-brand-dark)',
 };
 
 export const CustomTab = {

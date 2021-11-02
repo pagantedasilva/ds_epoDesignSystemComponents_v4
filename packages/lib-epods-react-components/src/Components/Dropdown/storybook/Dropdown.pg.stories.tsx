@@ -27,19 +27,19 @@ export default {
 		},
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },
+		type: { table: { category: 'Theming and layout' } },
 		icon: { table: { category: 'Theming and layout' } },
 		autoFocus: { table: { disable: true } },
 		backspaceRemoves: { table: { disable: true } },
-		closeOnSelect: { table: { category: 'Interaction' } },
-		creatable: { table: { category: 'Interaction' } },
+		closeOnSelect: { table: { disable: true } },
+		creatable: { table: { disable: true } },
 		deleteRemoves: { table: { disable: true } },
 		openOnClick: { table: { disable: true } },
 		escapeClearsValue: { table: { disable: true } },
 		startOpen: { table: { disable: true } },
-		multi: { table: { category: 'Interaction' } },
+		multi: { table: { disable: true } },
 		noResultsMsg: { table: { disable: true } },
-		searchable: { table: { category: 'Interaction' } },
-		type: { table: { category: 'Interaction' } },
+		searchable: { table: { disable: true } },
 		badge: { table: { disable: true } },
 		getOptionLabel: { table: { disable: true } },
 		getValueLabel: { table: { disable: true } },
@@ -87,12 +87,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},

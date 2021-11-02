@@ -4,6 +4,7 @@ const path = require('path');
 module.exports = {
 	stories: [
 		'../src/Components/Avatar/**/*.stories.@(tsx|mdx)',
+		'../src/Pages/**/*.stories.@(tsx|mdx)',
 		//'../src/Components/Accordion/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Badge/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Breadcrumbs/**/*.stories.@(tsx|mdx)',
@@ -23,6 +24,7 @@ module.exports = {
 		'../src/Components/Form-control/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Icon/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Input/**/*.stories.@(tsx|mdx)',
+		'../src/Components/DossierInput/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Link/**/*.stories.@(tsx|mdx)',
 		'../src/Components/List/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Notification/**/*.stories.@(tsx|mdx)',
@@ -54,6 +56,10 @@ module.exports = {
 		'../src/Components/Application-number/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Filter/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dossier-input/**/*.stories.@(tsx|mdx)',
+		'../src/Components/DropdownButton/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Dropdown-panel/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Paginator-prime/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Stepper/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
@@ -62,6 +68,9 @@ module.exports = {
 		'@storybook/addon-essentials',
 		'@whitespace/storybook-addon-html',
 		'@storybook/addon-storysource',
+		'storybook-dark-mode',
+		'storybook-addon-themes',
+		'@storybook/addon-docs',
 	],
 	webpackFinal: async (config, { configType }) => {
 		// `configType` has a value of 'DEVELOPMENT' or 'PRODUCTION'

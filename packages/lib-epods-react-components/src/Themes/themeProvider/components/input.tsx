@@ -2,30 +2,29 @@ import { ThemeColors } from '../theme-colors';
 
 // Used in Input, Textarea, (maybe datepicker)
 export const Input = {
-	inputBorder: 'var(--epods--color-bluegrey-500)',
-	inputBorderReadonly: 'var(--epods--color-bluegrey-500)',
-	inputFill: ThemeColors.white,
-	inputFillError: 'var(--epods--color-deeporange-50)',
-	inputFillDisabled: ThemeColors.white,
-	inputFillActive: ThemeColors.white,
-	inputFillPositive: 'var(--epods--color-lightgreen-50)',
-	inputFillWarning: 'var(--epods--color-amber-50)',
-	inputTextDisabled: 'var(--epods--color-grey-500 )',
-	inputBorderError: 'var(--epods--color-deeporange-700)',
-	inputBorderPositive: 'var(--epods--color-lightgreen-700)',
-	inputBorderWarning: 'var(--epods--color-amber-700)',
+	inputBorder: 'var(--epods--color-border)',
+	inputFill: 'var(--epods--color-bg-input)',
+	inputFillError: 'var(--epods--color-signal-error-bg)',
+	inputFillDisabled: 'var(--epods--color-bg-input)',
+	inputFillActive: 'var(--epods--color-bg-input)',
+	inputFillPositive: 'var(--epods--color-signal-success-bg)',
+	inputFillWarning: 'var(--epods--color-signal-warning-bg)',
+	inputTextDisabled: 'var(--epods--color-text-disabled)',
+	inputBorderError: 'var(--epods--color-signal-error-border)',
+	inputBorderPositive: 'var(--epods--color-signal-success-border)',
+	inputBorderWarning: 'var(--epods--color-signal-warning-border)',
 	inputEnhancerFill: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerFillDisabled: '#EEEEEE', // TODO: dont know what it is
 	inputEnhancerTextDisabled: '#AFAFAF', // TODO: dont know what it is
-	inputPlaceholder: 'var(--epods--color-grey-500)',
-	inputPlaceholderDisabled: 'var(--epods--color-grey-500)',
+	inputPlaceholder: 'var(--epods--color-text-disabled)',
+	inputPlaceholderDisabled: 'var(--epods--color-text-disabled)',
 };
 
 export const CustomInput = {
 	inputHeight: 'var(--epods--height-input)',
 	inputColorHeight: 'var(--epods--height-color-input)',
 	inputBorderWidth: 'var(--epods--border-width-input)',
-	inputHoverBorder: 'var(--epods--color-grey-950)',
+	inputHoverBorder: 'var(--epods--border-color-dark)',
 	inputFocusWidth: 'var(--epods--focus-width-input)',
 	inputPaddingLeftIconBefore: 'var(--epods--padding-left-iconBefore-input)',
 	inputPaddingRightIconBefore: 'var(--epods--padding-right-iconBefore-input)',
@@ -36,8 +35,8 @@ export const CustomInput = {
 };
 
 export const CustomTextareaColors = {
-	textareaTextColor: 'var(--epods--textarea-text-color)',
-	textareaPlaceholderColor: 'var(--epods--textarea-placeholder-color)',
+	textareaTextColor: 'var(--epods--color-text-primary)',
+	textareaPlaceholderColor: 'var(--epods--color-text-disabled)',
 };
 
 export const CustomTextarea = {

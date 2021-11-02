@@ -5,9 +5,12 @@ import {
 	linkBaseStyleDisabled,
 	labelLinkSidebar,
 	containerLinkSidebarExpanded,
+	linkWrapper,
+	marginLeftAuto,
+	paddingRightZero,
+	paddingLeftZero,
 } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
-import { Provider as StyletronProvider } from 'styletron-react';
 import { Icon } from '../../Icon';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../../../Utilities/hoc/withPermissions';
@@ -20,7 +23,7 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const View = (props: EpoType & IOpenInterface) => {
 	const {
 		allowed,
-		iconColor = 'var(--epods--color-brand-blue)',
+		iconColor = 'var(--epods--color-brand-dark)',
 		iconBefore,
 		iconAfter,
 		displayMode,
@@ -29,19 +32,22 @@ export const View = (props: EpoType & IOpenInterface) => {
 		htmlFor,
 		...rest
 	} = props;
+
+	const [css] = useStyletron();
+
 	if (allowed === false) {
 		return (
-			<span style={{ display: 'inline-flex', width: htmlFor === 'sideBar' ? '100%' : 'inherit' }}>
+			<span className={css(linkWrapper(htmlFor))}>
 				{props.navLink ? (
 					// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
 					// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
 					<></>
 				) : (
+					// @ts-ignore
 					<LinkBW
 						key={props.key || 1} // TODO: is it really neccessary?
 						href={props.url}
-						// @ts-ignore // To investigate later more, it's blocker for build
-						$style={linkBaseStyleDisabled}
+						className={css(linkBaseStyleDisabled)}
 						tabIndex={props.tabIndex || 0}
 						title={props.title || props.label || ''}
 						{...rest}
@@ -49,7 +55,7 @@ export const View = (props: EpoType & IOpenInterface) => {
 						{iconBefore && <Icon for={htmlFor} icon={iconBefore} color={iconColor} />}
 						{props.label ? props.label : props.children}
 						{iconAfter && htmlFor == 'sideBar' ? (
-							<span style={{ marginLeft: 'auto' }}>
+							<span className={css(marginLeftAuto())}>
 								<Icon icon={iconAfter} color={iconColor} />
 							</span>
 						) : (
@@ -61,47 +67,51 @@ export const View = (props: EpoType & IOpenInterface) => {
 		);
 	} else {
 		return (
-			<span style={{ display: 'inline-flex', width: htmlFor === 'sideBar' ? '100%' : 'inherit' }}>
+			<span className={css(linkWrapper(htmlFor))}>
 				{props.navLink ? (
 					// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
 					<></>
 				) : (
-					// @ts-ignore // To investigate later more, it's blocker for build
+					// @ts-ignore
 					<LinkBW
 						key={props.key || 1}
 						href={props.url}
-						$style={htmlFor === 'sideBar' ? linkSideBarStyle() : linkBaseStyle}
+						style={htmlFor === 'sideBar' ? linkSideBarStyle : linkBaseStyle(props)}
 						tabIndex={props.tabIndex || 0}
 						title={props.title || props.label || ''}
 						{...rest}
 					>
-						<div style={htmlFor === 'sideBar' && collapsed ? containerLinkSidebarExpanded() : undefined}>
+						<div
+							className={
+								htmlFor === 'sideBar' && collapsed ? css(containerLinkSidebarExpanded()) : undefined
+							}
+						>
 							{iconBefore && (
 								<Icon
 									for={htmlFor}
 									size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : undefined}
 									icon={iconBefore}
 									color={iconColor}
-									style={
+									className={
 										htmlFor === 'sideBar' && !props.label && iconAfter
-											? { paddingRight: 0 }
+											? css(paddingRightZero())
 											: undefined
 									}
 								/>
 							)}
-							<div style={htmlFor === 'sideBar' ? labelLinkSidebar(!iconAfter) : undefined}>
+							<div className={htmlFor === 'sideBar' ? css(labelLinkSidebar(!iconAfter)) : undefined}>
 								{props.label ? props.label : props.children}
 							</div>
-							{iconAfter && htmlFor === 'sideBar' ? (
-								<span style={props.label ? { marginLeft: 'auto' } : undefined}>
+							{iconAfter && htmlFor == 'sideBar' ? (
+								<span className={props.label ? css(marginLeftAuto()) : undefined}>
 									<Icon
 										icon={iconAfter}
-										color="var(--epods--color-brand-blue)"
-										style={!props.label ? { paddingLeft: 0 } : undefined}
+										color="var(--epods--color-brand-dark)"
+										className={!props.label ? css(paddingLeftZero()) : undefined}
 									/>
 								</span>
 							) : (
-								<Icon icon={iconAfter || ''} color="var(--epods--color-brand-blue)" />
+								<Icon icon={iconAfter || ''} color="var(--epods--color-brand-dark)" />
 							)}
 						</div>
 					</LinkBW>

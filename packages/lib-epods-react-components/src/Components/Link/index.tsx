@@ -8,6 +8,7 @@ import { StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { itemStyles, StyledLinkAsButton } from './view';
+import * as meta from '../../meta-data.json';
 
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
@@ -27,11 +28,13 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 
 	return (
 		<Component
-			data-epo="epo-link"
+			data-epo={`epo-link-${meta.version}`}
+			part={`epo-link-${meta.version}`}
 			tabIndex={tabIndex}
 			{...rest}
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
+			className="d-inline-flex"
 		>
 			{props.iconBefore && (
 				<MIcon
@@ -45,9 +48,9 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{props.children}
 			{props.iconAfter && (
 				<MIcon
-					icon={props.iconAfter}
+					icon={props.iconAfter} //TODO: review v3.0 :: check disabled icons (before and after)
 					size="small"
-					className={css({ ...iconAfterStyles(props, theme), ...iconStyles(props, theme) })}
+					className={css({ ...iconAfterStyles(props, theme), ...iconStyles({ ...props, disabled: props.disabled }, theme) })}
 					aria-hidden="true"
 					focusable={false}
 				/>

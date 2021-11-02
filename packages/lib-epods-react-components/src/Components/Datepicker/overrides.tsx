@@ -15,9 +15,9 @@ import { ISmartProps } from './types';
 import { overridesInput } from './overridesInput';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
-import { Popover } from '../Popover';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { mergeOverrides } from 'baseui';
+import * as meta from '../../meta-data.json';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	return (
@@ -33,13 +33,13 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 		<MIcon
 			icon="keyboard_arrow_down"
 			color="#404955"
-			size="1.8rem"
+			size="small"
 			className={css({ marginLeft: 'var(--epods--space-inset-xs)' })}
 		/>
 	);
 };
 
-const InputIcon = ({size = "1.8rem"}: {size?: string}) => {
+const InputIcon = ({size = "small"}: {size?: string}) => {
 	const [css]: any = useStyletron();
 
 	const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
@@ -58,14 +58,6 @@ const InputIcon = ({size = "1.8rem"}: {size?: string}) => {
 	);
 };
 
-const CustomPopover = (props: any) => (
-	<Popover
-		overrides={{ Inner: { style: { paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 } } }}
-		showArrow={false}
-		{...props}
-	/>
-);
-
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
 	const InputOver = IOverrides
 		? mergeOverrides(
@@ -79,7 +71,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			props: {
 				...{
 					className: props.className,
-					'data-epo': 'epo-datepicker',
+					'data-epo': `epo-datepicker-${meta.version}`,
+					part: `epo-datepicker-${meta.version}`,
 					...getBaseCustomProps(props),
 					...dataProps,
 				},
@@ -105,9 +98,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: { ...InputOver },
 			},
 		},
-		Popover: {
-			component: CustomPopover,
-		},
 		CalendarHeader: {
 			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
 		},
@@ -118,10 +108,10 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => {
 				return {
 					height: '2.6rem',
-					...borderRadius('0.4rem'),
+					...borderRadius('var(--epods--border-radius)'),
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+						boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
 					},
 				};
 			},
@@ -135,7 +125,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: {
 					List: {
 						style: () => ({
-							...borderRadius('0.4rem'),
+							...borderRadius('var(--epods--border-radius)'),
+							backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 						}),
 					},
 					Option: {
@@ -146,12 +137,12 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 		},
 		NextButton: {
 			component: ({ ...args }) => {
-				return <MonthButtons icon="chevron_right" tooltip={datepickerLiterals.nextMonth} {...args} />;
+				return <MonthButtons icon="navigate_next" tooltip={datepickerLiterals.nextMonth} {...args} />;
 			},
 		},
 		PrevButton: {
 			component: ({ ...args }) => {
-				return <MonthButtons icon="chevron_left" tooltip={datepickerLiterals.prevMonth} {...args} />;
+				return <MonthButtons icon="navigate_before" tooltip={datepickerLiterals.prevMonth} {...args} />;
 			},
 		},
 		WeekdayHeader: {
@@ -161,8 +152,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 		},
 		Day: {
-			style: ({ $isHighlighted, $selected, $isHovered, $theme }: any) => {
-				return DayStyles($theme, $isHighlighted, $selected, $isHovered);
+			style: ({ $isHighlighted, $selected, $isHovered, $theme, $hasRange }: any) => {
+				return DayStyles({ $theme, $isHighlighted, $selected, $isHovered, $hasRange });
 			},
 		},
 	};

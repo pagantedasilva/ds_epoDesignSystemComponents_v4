@@ -100,6 +100,17 @@ export const FlexLayoutRenderer: React.FC = () => {
 							</WidgetBody>
 							<WidgetFooter>Widget footer placeholder</WidgetFooter>
 						</WidgetContainer>
+						{/* <FlexLayout.Layout  // TODO: review v3.0 @Joao
+							model={state.model}
+							factory={factory}
+							icons={{
+								maximize: <Button theme="bluebrand" size="large" iconBefore="zoom_out_map" />,
+								restore: <Button theme="bluebrand" size="large" iconBefore="zoom_in" />,
+								popout: <Button theme="bluebrand" size="large" iconBefore="open_in_new" />,
+								close: <Button theme="bluebrand" size="large" iconBefore="close" />,
+								more: <Button theme="bluebrand" size="large" iconBefore="more_vert" />,
+							}}
+						></FlexLayout.Layout> */}
 					</LayoutWrapper>
 				</FlexLayoutWrapper>
 			</FlexLayoutContainer>

@@ -1,8 +1,5 @@
 import React from 'react';
-import './styles.scss';
-
 import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
 
 export const ContextMenuView = (props: any) => {
