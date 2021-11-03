@@ -7,6 +7,12 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 		...borderWidth($theme.textarea.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
 		...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
+		/**
+		 * Baseui v10.3.0 added the Root on the textarea and
+		 * borderStyle and borderRadius where not there - see DES-1228
+		 */
+		borderStyle: 'solid',
+		borderRadius: 'var(--epods--border-radius)',
 		':hover': {
 			...borderColor($theme.colors.grey700),
 		},
