@@ -1,42 +1,29 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
-import { TextareaProps as BaseUITextareaProps } from 'baseui/textarea';
 
 export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
 		...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
+		/**
+		 * Baseui v10.3.0 added the Root on the textarea and
+		 * borderStyle and borderRadius where not there - see DES-1228
+		 */
+		borderStyle: 'solid',
+		borderRadius: 'var(--epods--border-radius)',
 		':hover': {
-			...borderColor($theme.input.inputHoverBorder),
+			...borderColor($theme.colors.grey700),
 		},
 	};
 };
 
-export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) => {
+export const TextareaBaseFontStyle = ($theme: typeof Theme) => {
 	return {
-		//size: $theme.textarea.textSize,
-		fontSize:
-			props.size === 'large'
-				? 'var(--epods--textarea-large-font-size)'
-				: props.size === 'compact'
-				? 'var(--epods--textarea-compact-font-size)'
-				: props.size === 'mini'
-				? 'var(--epods--textarea-mini-font-size)'
-				: 'var(--epods--textarea-default-font-size)',
-		lineHeight:
-			props.size === 'large'
-				? 'var(--epods--textarea-large-line-height-size)'
-				: props.size === 'compact'
-				? 'var(--epods--textarea-compact-line-height-size)'
-				: props.size === 'mini'
-				? 'var(--epods--textarea-mini-line-height-size)'
-				: 'var(--epods--textarea-default-line-height-size)',
-		fontWeight: 100,
-		fontFamily: 'var(--epods--font-secondary)',
-		//$theme.textarea.textHeight,
-		color: $theme.colors.grey950,
+		fontSize: $theme.textarea.textSize,
+		lineHeight: $theme.textarea.textHeight,
+		color: $theme.textarea.textareaTextColor,
 	};
 };
 
@@ -51,7 +38,7 @@ export const TextareaEpoCustoms = (
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
 	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
-	const disabledCtrl = props.disabled || props['aria-disabled'] ? TextareaDisabledStyles($theme) : {};
+	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
 
 	return {
@@ -86,26 +73,14 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 	return {};
 };
 
-export const TextareaSpacing = ($theme: typeof Theme, props: any) => {
-	const ph =
-		props.size === 'large'
-			? 'var(--epods--textarea-large-padding-horizontal)'
-			: props.size === 'compact'
-			? 'var(--epods--textarea-compact-padding-horizontal)'
-			: props.size === 'mini'
-			? 'var(--epods--textarea-mini-padding-horizontal)'
-			: 'var(--epods--textarea-default-padding-horizontal)';
-	const pv =
-		props.size === 'large'
-			? 'var(--epods--textarea-large-padding-vertical)'
-			: props.size === 'compact'
-			? 'var(--epods--textarea-compact-padding-vertical)'
-			: props.size === 'mini'
-			? 'var(--epods--textarea-mini-padding-vertical)'
-			: 'var(--epods--textarea-default-padding-vertical)';
-
+export const TextareaSpacing = ($theme: typeof Theme) => {
 	return {
-		...paddingSize(pv, ph, pv, ph),
+		...paddingSize(
+			$theme.textarea.paddingTop,
+			$theme.textarea.paddingRight,
+			$theme.textarea.paddingBottom,
+			$theme.textarea.paddingLeft,
+		),
 	};
 };
 
