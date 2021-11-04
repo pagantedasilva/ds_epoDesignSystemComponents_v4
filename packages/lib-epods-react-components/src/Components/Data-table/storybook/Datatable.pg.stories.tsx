@@ -6,6 +6,7 @@ import { data } from '../../Data-tree/exampleData';
 import { DataTable, DataTableProps } from '..';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Input } from '../../Input';
 export default {
 	title: 'Drupal/Information/Datatable',
 	component: DataTable,
