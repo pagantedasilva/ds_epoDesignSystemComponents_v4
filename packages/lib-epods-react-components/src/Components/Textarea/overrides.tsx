@@ -13,7 +13,18 @@ import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { autoFocus, onFocus, onBlur, inputRef, children, resizable, error, positive, ...rest } = HTMLAttrs.rest;
+	const {
+		autoFocus,
+		onFocus,
+		onBlur,
+		inputRef,
+		children,
+		resizable,
+		error,
+		positive,
+		overrides,
+		...rest
+	} = HTMLAttrs.rest;
 	return {
 		/**
 		 * Baseui v10.3.0 added the Root on the textarea and
@@ -24,8 +35,9 @@ export const overrides = (props: any, disabled: any) => {
 			style: {
 				borderWidth: '0 !important',
 				backgroundColor: 'transparent',
-				...marginSize('0', '0', '0', '0'),
+				...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
 				...paddingSize('0', '0', '0', '0'),
+				overflow: 'visible',
 			},
 		},
 		Input: {
