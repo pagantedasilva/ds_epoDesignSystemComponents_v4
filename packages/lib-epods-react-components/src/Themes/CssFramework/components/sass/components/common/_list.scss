@@ -1,7 +1,8 @@
-/* Textarea */
-[data-epo='epo-list'],
-[data-epo='epo-dropdown'] {
-
+/* Notification */
+[data-epo='epo-list-#{$version}'],
+:root ::part(epo-list-#{$version}),
+[data-epo='epo-dropdown-#{$version}'],
+:root ::part(epo-dropdown-#{$version}) {
 
 	--epods--list-item-large-height: 3.6rem;
 	--epods--list-item-default-height: 3rem;
@@ -24,4 +25,17 @@
 		--epods--list-item-compact-height: 3rem;
 		--epods--list-item-mini-height: 2.4rem;
 	}
+}
+
+ul[data-epo="epo-list"] li:not([role="option"]),
+ul[data-baseweb="menu"] li:not([role="option"]) {
+    border-bottom: 0.1rem solid var(--epods--color-bluegrey-100);
+    font-family: var(--epods--font-secondary);
+    color: var(--epods--color-text-secondary);
+    padding-left: var(--epods--space-inset-s);
+    padding-right: var(--epods--space-inset-s);
+    list-style: none;
+    font-size: var(--epods--font-size-p);
+    margin: var(--epods--space-inset-s) var(--epods--space-inset-xs) var(--epods--space-inset-s) var(--epods--space-inset-xs);
+    padding-bottom: var(--epods--space-inset-m);
 }

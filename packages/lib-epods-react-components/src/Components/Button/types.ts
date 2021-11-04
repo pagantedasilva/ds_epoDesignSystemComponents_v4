@@ -57,6 +57,9 @@ export interface ISharedOwnProps {
 	$as?: 'a' | 'button';
 	parentTheme?: any;
 	groupPosition?: any;
+	
+	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	buttongroupKeyPress?: any;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy
