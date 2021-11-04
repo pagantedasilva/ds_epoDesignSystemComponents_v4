@@ -50,11 +50,11 @@ module.exports = {
 			requireSameDimensions: true,
 		},
 		{
-			label: 'after hovering tooltip',
+			label: 'after hovering tooltip center',
 			url:
 				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
-			selectors: ['#root'],
-			hoverSelector: 'i[title="library_books"]',
+			hoverSelector: 'span#bui-2__anchor i',
+			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

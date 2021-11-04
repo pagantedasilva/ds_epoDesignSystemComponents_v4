@@ -8,6 +8,7 @@
 # testing
 **/coverage
 **/backstop_data/**/bitmaps_test
+**/backstop_data/**/html_report
 
 # production
 **/build
