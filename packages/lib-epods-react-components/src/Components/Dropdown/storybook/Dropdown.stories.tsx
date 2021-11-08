@@ -86,89 +86,6 @@ export default {
 	},
 };
 
-export const BaseComponent = (args: BaseUIDropdownProps) => {
-	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	return (
-		<FormControl
-			caption="Optional help text"
-			label={
-				<>
-					<span>Dropdown component only with DS styling (no custom logic)</span>
-				</>
-			}
-		>
-			<BaseDropdown
-				id="epo-dropdown-97586"
-				value={value}
-				onChange={params => setValue(params.value)}
-				options={options}
-			/>
-		</FormControl>
-	);
-};
-
-// export const RefBaseOverrides = () => {
-// 	const [, setIsOpen] = useState(false);
-// 	const myRef = React.createRef();
-// 	const [value, setValue] = useState<any>('');
-
-// 	const [css, theme] = useStyletron();
-
-// 	const f = function(k: any, v: any) {
-// 		return k && v && typeof v !== 'number' ? '' + v : v;
-// 	};
-
-// 	return (
-// 		<div>
-// 			<div
-// 				style={{
-// 					width: '60rem',
-// 					padding: '1.6rem',
-// 				}}
-// 			>
-// 				<BaseDropdown
-// 					ref={myRef}
-// 					id="epo-dropdown-97586"
-// 					value={value}
-// 					onChange={params => setValue(params.value)}
-// 					options={options}
-// 				/>
-// 			</div>
-// 			<div className="m-xl p-l border rounded">
-// 				<Button
-// 					className="mb-l"
-// 					onClick={() => {
-// 						setIsOpen(true);
-// 						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
-// 						console.log('myRef :: ', myRef);
-// 					}}
-// 				>
-// 					Press to get the REF
-// 				</Button>
-// 				<h4>Ref result</h4>
-// 				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-// 				<h4>Override</h4>
-// 				<Textarea
-// 					readOnly
-// 					className={css({ minHeight: '30rem' })}
-// 					value={JSON.stringify(
-// 						{
-// 							ControlContainer: {
-// 								style: {
-// 									backgroundColor: 'var(--epods--color-primary)',
-// 									color: 'white',
-// 								},
-// 							},
-// 						},
-// 						null,
-// 						4,
-// 					)}
-// 				></Textarea>
-// 			</div>
-// 		</div>
-// 	);
-// };
-
 export const Info = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css] = useStyletron();
@@ -755,5 +672,26 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: BaseUIDropdownProps) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	return (
+		<FormControl
+			caption="Optional help text"
+			label={
+				<>
+					<span>Dropdown component only with DS styling (no custom logic)</span>
+				</>
+			}
+		>
+			<BaseDropdown
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+			/>
+		</FormControl>
 	);
 };
