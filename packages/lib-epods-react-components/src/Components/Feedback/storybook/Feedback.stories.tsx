@@ -47,17 +47,21 @@ export const Info = ({ text = 'Feedback message', kind = 'info', ...args }: IPro
 );
 
 export const Success = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="positive" className="w-50" />
+	<Feedback {...args} text={'Feedback message'} kind="positive" />
 );
+
 export const Warning = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="warning" className="w-50" />
+	<Feedback {...args} text={'Feedback message'} kind="warning" />
 );
+
 export const Error = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="negative" className="w-50" />
+	<Feedback {...args} text={'Feedback message'} kind="negative" />
 );
+
 export const Link = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback text={'Feedback message'} kind="negative" className="w-50" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+	<Feedback text={'Feedback message'} kind="negative" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );
+
 export const Autohide = ({ text = 'Feedback message', ...args }: IPropTypes) => (
 	<>
 		<Feedback
@@ -102,7 +106,6 @@ export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 			link={{ text: `Undo`, url: 'javascript:void(0)' }}
 			displayTitleOnTooltip
 			noEllipsis
-			 className="w-50"
 			overrides={{
 				Body: {
 					style: {
@@ -125,7 +128,7 @@ export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = useState<any>('');
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;

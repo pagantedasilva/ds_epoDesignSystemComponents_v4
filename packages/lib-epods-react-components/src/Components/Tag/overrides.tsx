@@ -1,19 +1,18 @@
 import React from 'react';
 import { VARIANT } from 'baseui/tag';
-import { Delete } from 'baseui/icon';
 import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
 import { IDummyProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { Tag } from '.';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
+import { MIcon } from '../Icon';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any) => {
 	return {
 		Root: {
-			style: ({ $disabled, $theme, $isHovered }: any) => {
+			style: ({ $disabled, $theme }: any) => {
 				if (props.variant === VARIANT.outlined) {
 					return {
 						...tagDefaultStyles(props, $disabled, $theme),
@@ -31,7 +30,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			},
 		},
 		Action: {
-			style: ({ $variant, $theme, $isHovered }: any) => {
+			style: ({ $variant, $theme }: any) => {
 				return {
 					...tagActionStyles(props, $variant, $theme),
 				};
@@ -42,7 +41,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 		},
 		ActionIcon: {
 			component: () => (
-				<Tooltip content="Remove">
+				<Tooltip content={props.disabled ? '' : 'Remove'}>
 					<span>
 						<Button
 							theme="minimal"
@@ -51,12 +50,18 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 								BaseButton: {
 									style: {
 										...paddingSize('0', '0', '0', '0'),
+										':hover': {
+											backgroundColor: 'transparent',
+											color: 'var(--epods--color-text-primary)',
+										},
 									},
 								},
 							}}
 						>
-							<Delete
+							<MIcon
+								icon="close"
 								aria-hidden="true"
+								size="var(--epods--icon-small)"
 								color={props.disabled ? theme.tag.tagIconDisabledColor : props.actionIconColor}
 							/>
 						</Button>

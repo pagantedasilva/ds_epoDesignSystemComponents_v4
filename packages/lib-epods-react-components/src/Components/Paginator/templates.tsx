@@ -19,30 +19,9 @@ const dropdownOptions = [
 	{ label: 50, value: 50 },
 ];
 
-const disabledStyle = (disabled: boolean) => {
-	return disabled ? { outline: 'transparent' } : {};
-};
-
-const disabledStyleForFirstLinkButton = (isDisabled: boolean) => {
-	return isDisabled
-		? { outline: 'transparent', margin: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 }
-		: { margin: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
-};
-
-const disabledStyleForLastLinkButton = (isDisabled: boolean) => {
-	return isDisabled
-		? { outline: 'transparent', margin: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }
-		: { margin: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 };
-};
-
-const disabledStyleForNextPrevLinkButton = (isDisabled: boolean) => {
-	return isDisabled ? { outline: 'transparent', margin: 0, borderRadius: 0 } : { margin: 0, borderRadius: 0 };
-};
-
 const FirstPageLink = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="First Page"
 			iconAfter="first_page"
 			className="first-page-link"
@@ -56,7 +35,6 @@ const FirstPageLink = (options: any) => {
 const PrevPageLink = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Prev"
 			iconAfter="navigate_before"
 			theme="minimal"
@@ -70,7 +48,6 @@ const PrevPageLink = (options: any) => {
 const NextPageLink = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Next"
 			iconAfter="navigate_next"
 			theme="minimal"
@@ -84,7 +61,6 @@ const NextPageLink = (options: any) => {
 const LastPageLink = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Last Page"
 			iconAfter="last_page"
 			theme="minimal"
@@ -98,7 +74,6 @@ const LastPageLink = (options: any) => {
 const FirstPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="First Page"
 			iconAfter="first_page"
 			theme="tertiary"
@@ -112,7 +87,6 @@ const FirstPageLinkWithBorder = (options: any) => {
 const PrevPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Prev"
 			iconAfter="navigate_before"
 			theme="tertiary"
@@ -126,7 +100,6 @@ const PrevPageLinkWithBorder = (options: any) => {
 const NextPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Next"
 			iconAfter="navigate_next"
 			theme="tertiary"
@@ -140,7 +113,6 @@ const NextPageLinkWithBorder = (options: any) => {
 const LastPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Last Page"
 			iconAfter="last_page"
 			theme="tertiary"
@@ -257,7 +229,7 @@ const CurrentPageReportWithSearch = (props: any) => {
 			<DSDropdown
 				id="epo-dropdown-97586"
 				name="epo-dropdown-97586"
-				ControlContainerStyle={{ minWidth: '5.6rem', maxWidth: '7rem' }}
+				ControlContainerStyle={{ minWidth: '5.6rem', maxWidth: '7rem', borderRadius: 0 }}
 				clearable={false}
 				preset="combo"
 				placeholder=" "
@@ -456,9 +428,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="First page"
 				iconAfter="first_page"
 				theme="tertiary"
-				style={disabledStyleForFirstLinkButton(options.disabled)}
 				onClick={options.onClick}
 				disabled={options.disabled}
+				className="first-page-toolbar"
 			></Button>
 		);
 	},
@@ -468,9 +440,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="Prev"
 				iconAfter="navigate_before"
 				theme="tertiary"
-				style={disabledStyleForNextPrevLinkButton(options.disabled)}
 				onClick={options.onClick}
 				disabled={options.disabled}
+				className="prev-page-toolbar"
 			></Button>
 		);
 	},
@@ -480,9 +452,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="Next"
 				iconAfter="navigate_next"
 				theme="tertiary"
-				style={disabledStyleForNextPrevLinkButton(options.disabled)}
 				onClick={options.onClick}
 				disabled={options.disabled}
+				className="next-page-toolbar"
 			></Button>
 		);
 	},
@@ -492,9 +464,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="Last page"
 				iconAfter="last_page"
 				theme="tertiary"
-				style={disabledStyleForLastLinkButton(options.disabled)}
 				onClick={options.onClick}
 				disabled={options.disabled}
+				className="last-page-toolbar"
 			></Button>
 		);
 	},

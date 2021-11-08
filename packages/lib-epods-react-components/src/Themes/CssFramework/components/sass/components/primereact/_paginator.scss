@@ -1,4 +1,5 @@
-[data-epo='epo-paginator'] {
+[data-epo='epo-paginator-#{$version}'],
+:root ::part(epo-paginator-#{$version}) {
 	--epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
 	--epods--paginator--page-link-width: 3rem;
 	--epods--paginator--page-link-max-width: 3rem;

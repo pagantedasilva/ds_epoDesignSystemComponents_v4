@@ -1,4 +1,4 @@
-import React, { FC, ReactNode } from 'react';
+import React, { FC } from 'react';
 import { Card as BaseCard } from '../index';
 import { ISmartCustomProps } from '../types';
 

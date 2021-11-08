@@ -107,5 +107,40 @@
 			height: var(--epods--paginator--page-link-height);
 			width: var(--epods--paginator--page-link-width);
 		}
+
+		.first-page-toolbar {
+			margin: 0;
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		.last-page-toolbar {
+			margin: 0;
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
+
+		.next-page-toolbar,
+		.prev-page-toolbar {
+			margin: 0;
+			border-radius: 0;
+		}
+
+		.first-page-link,
+		.prev-page-link,
+		.next-page-link,
+		.last-page-link,
+		.first-page-link-border,
+		.prev-page-link-border,
+		.next-page-link-border,
+		.last-page-link-border,
+		.first-page-toolbar,
+		.prev-page-toolbar,
+		.next-page-toolbar,
+		.last-page-toolbar {
+			&:not(:focus) {
+				box-shadow: none;
+			}
+		}
 	}
 }

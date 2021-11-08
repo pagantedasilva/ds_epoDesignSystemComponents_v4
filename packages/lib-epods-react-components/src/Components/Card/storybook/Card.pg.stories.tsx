@@ -16,7 +16,6 @@ export default {
 		headerBackground: { table: { disable: true } },
 		expanded: { table: { disable: true } },
 		hideSeparator: { table: { disable: true } },
-		// -----------------------------------
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
@@ -31,12 +30,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -44,9 +39,6 @@ export default {
 };
 
 export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }: IPropTypes) => {
-	const no = 6;
-	const arr = new Array(no - 1).fill(true, 0, no - 1);
-
 	return (
 		<div
 			className="p-m my-0"
@@ -61,7 +53,7 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					<img width="25rem" className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 				</div>
 				<CardFooter>
 					<Button theme="tertiary">Button</Button>

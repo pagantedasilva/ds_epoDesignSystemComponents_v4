@@ -145,9 +145,7 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 					</div>
 				</div>
 				<CardFooter>
-					<Button theme="tertiary">
-						Button
-					</Button>
+					<Button theme="tertiary">Button</Button>
 				</CardFooter>
 			</Card>
 		</div>
@@ -168,13 +166,7 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card
-				header={CustomCardTitle}
-				icon={
-					<Avatar name="Manuel Calvo" className="mr-s" ></Avatar>
-				}
-				expanded
-			>
+			<Card header={CustomCardTitle} icon={<Avatar name="Manuel Calvo" className="mr-s"></Avatar>} expanded>
 				{arr.map((_, index) => (
 					<div key={index}>
 						<Checkbox
@@ -236,7 +228,7 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 
 const CustomHeader = (
 	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size="48px" />
+		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size="4.8rem" />
 		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
 			<h2 style={{ fontWeight: 600, fontSize: '2.4rem', lineHeight: '3rem' }}>Training & Development</h2>
 			<p style={{ margin: 0, fontWeight: 600, fontSize: '1.4rem', lineHeight: '1.8rem' }}>
@@ -412,7 +404,7 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 	const [isBurgerHighlighted, setIsBurgerHighlighted] = useState(false);
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '8px' }}>
+			<div style={{ display: 'flex', padding: '0.8rem' }}>
 				<div className="h4">Pre-defined filters</div>
 				<Badge className="ml-s" theme="grey">
 					1 0 1
@@ -438,7 +430,7 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 					header={CustomCardTitle}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
 				>
-					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
 							{isPizzaHighlighted ? (
@@ -532,7 +524,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 	console.log('results ', results);
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '8px' }}>
+			<div style={{ display: 'flex', padding: '0.8rem' }}>
 				<div className="h4">Use the</div>
 				<Badge className="ml-s mr-s" theme="grey">
 					Search
@@ -569,7 +561,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 						value={query}
 						className="mb-m"
 					/>
-					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
 							{carResults.length}
@@ -631,7 +623,7 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '8px' }}>
+			<div style={{ display: 'flex', padding: '0.8rem' }}>
 				<div className="h4">Use the</div>
 				<Badge className="ml-s mr-s" theme="grey">
 					Search
