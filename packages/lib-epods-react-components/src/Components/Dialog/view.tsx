@@ -8,14 +8,14 @@ import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'neutral', icon = 'chat_bubble', unstable_ModalBackdropScroll, overrides, ...rest } = props;
+	const { kind = 'neutral', icon = 'chat', unstable_ModalBackdropScroll, overrides, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const iconColor: any = {
-		info: theme.dialog.borderColorInfo,
-		positive: theme.dialog.borderColorPositive,
-		warning: theme.dialog.borderColorWarning,
-		negative: theme.dialog.borderColorNegative,
-		neutral: theme.dialog.borderColorNeutral,
+		info: theme.dialog.dialogInfoText,
+		positive: theme.dialog.dialogPositiveText,
+		warning: theme.dialog.dialogWarningText,
+		negative: theme.dialog.dialogNegativeText,
+		neutral: theme.dialog.dialogNeutralText,
 	};
 
 	const DialogComponent = () => {
@@ -32,19 +32,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			>
 				{!props.hideHeader && (
 					<DialogHeader>
-					{props.icon && (
-						<div className={css(dialogHeaderIconStyles(theme))}>
-							{typeof icon == 'string' ?
-							<MIcon
-								icon={icon}
-								size={theme.dialog.iconSize}
-								color={iconColor[kind] || iconColor.neutral}
-							/> :
-							icon }
-						</div>
-					)}
-					<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>
-				</DialogHeader>
+						{props.icon && (
+							<div className={css(dialogHeaderIconStyles(theme))}>
+								{typeof icon == 'string' ? (
+									<MIcon
+										icon={icon}
+										size={theme.dialog.iconSize}
+										color={iconColor[kind] || iconColor.neutral}
+									/>
+								) : (
+									icon
+								)}
+							</div>
+						)}
+						<div className={css(dialogHeaderTextStyles(theme, props))}>{props.header}</div>
+					</DialogHeader>
 				)}
 				{props.children}
 			</Modal>

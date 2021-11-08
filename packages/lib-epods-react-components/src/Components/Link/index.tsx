@@ -34,7 +34,6 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{...rest}
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
-			className="d-inline-flex"
 		>
 			{props.iconBefore && (
 				<MIcon
@@ -50,7 +49,10 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 				<MIcon
 					icon={props.iconAfter} //TODO: review v3.0 :: check disabled icons (before and after)
 					size="small"
-					className={css({ ...iconAfterStyles(props, theme), ...iconStyles({ ...props, disabled: props.disabled }, theme) })}
+					className={css({
+						...iconAfterStyles(props, theme),
+						...iconStyles({ ...props, disabled: props.disabled }, theme),
+					})}
 					aria-hidden="true"
 					focusable={false}
 				/>

@@ -65,12 +65,10 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Breadcrumbs {...args}>
-				<Tooltip content="Homepage" placement="bottomLeft">
-					<Link iconBefore="home" aria-label="Homepage" className="icon-small text-brand-light" />
-				</Tooltip>
+				<Link iconBefore="home" href="javascript:void(0)" aria-label="Homepage" />
 				<Link href="javascript:void(0)">Link 1</Link>
 				<Link href="javascript:void(0)">Link 2</Link>
-				<span>current</span>
+				<span>Current</span>
 			</Breadcrumbs>
 		</>
 	);
@@ -114,24 +112,6 @@ export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = tru
 				<Link href="javascript:void(0)">Link 1</Link>
 				<Link href="javascript:void(0)">Link 2</Link>
 				<Link href="javascript:void(0)">Link 3</Link>
-				<Link href="javascript:void(0)">Link 4</Link>
-				<Link href="javascript:void(0)">Link 5</Link>
-				<Link href="javascript:void(0)">Link 6</Link>
-			</Breadcrumbs>
-		</>
-	);
-};
-
-export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
-	return (
-		<>
-			<Breadcrumbs collapse={collapse} {...args}>
-				<Link href="javascript:void(0)" iconBefore="home" />
-				<Link href="javascript:void(0)">Link 1</Link>
-				<Link href="javascript:void(0)">Link 2</Link>
-				<Link href="javascript:void(0)" iconBefore="search">
-					Link 3
-				</Link>
 				<Link href="javascript:void(0)">Link 4</Link>
 				<Link href="javascript:void(0)">Link 5</Link>
 				<Link href="javascript:void(0)">Link 6</Link>
