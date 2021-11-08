@@ -56,19 +56,22 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel.label) || label : undefined;
 
 	return (
-		<ButtonGroup {...rest} aria-label="button-group" ref={ref} className="mr-xs" theme={theme} size={size}>
-			<Button
-				onClick={() => {
+		<ButtonGroup {...rest} aria-label="button-group" ref={ref} theme={theme} size={size} 
+			selected={selected ? [0] : []}
+			onClick={(item, index) => {
+				if (index == 0) {
 					toogleActionButton && setSelected(!selected);
 					onClickActionButton && onClickActionButton(selected);
-				}}
+				}
+			}}>
+			<Button
 				isSelected={selected}
 				shape="first"
 				{..._iconB}
 				text={_label}
 			/>
 			<DropdownButton
-				forceShape="last"
+				buttongroupShape="last"
 				styleListContainer={{
 					width: '110px',
 				}}

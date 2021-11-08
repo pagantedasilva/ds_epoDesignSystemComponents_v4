@@ -151,7 +151,7 @@ export const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
 	);
 };
 
-const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
+export const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button {...args}>default</Button>

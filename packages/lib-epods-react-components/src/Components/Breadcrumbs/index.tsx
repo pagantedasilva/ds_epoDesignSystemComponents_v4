@@ -78,7 +78,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 						</Link>
 					);
 				}
-				if (item.home) {
+				if (item.home || item.iconBefore === 'home') {
 					return (
 						<Tooltip content="Homepage" placement="bottomLeft">
 							<Link
