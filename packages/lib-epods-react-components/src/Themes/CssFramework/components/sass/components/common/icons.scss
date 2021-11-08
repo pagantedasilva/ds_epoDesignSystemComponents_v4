@@ -1,8 +1,57 @@
+@import '../../../../typography/sass//abstracts/variables';
+
 .pi {
-	// font-family: 'Material Icons';
-	font-style: normal;
-	color: var(--epods--color-brand-dark);
+	color: var(--epods--color-brand-blue);
+	font-family: '#{$icomoon-font-family}';
 	font-size: 1.8rem;
+	height: 1.8rem;
+	width: 1.8rem;
+}
+
+.pi:before {
+	font-size: 1.8rem;
+}
+
+.pi-bars:before {
+	content: $icon-drag_handle;
+}
+
+.pi-check:before {
+	content: $icon-check;
+}
+
+.p-treetable-toggler-icon.pi.pi-chevron-down:before {
+	content: $icon-expand_more;
+}
+
+.p-checkbox-icon.p-c.pi.pi-minus:before {
+	content: $icon-remove;
+}
+.p-treetable-loading-icon.pi-spin.pi.pi-spinner:before {
+	content: $icon-rotate_right;
+}
+.pi.pi-search:before {
+	content: $icon-search;
+}
+
+.p-row-toggler-icon.pi.pi-chevron-down:before {
+	content: $icon-expand_more;
+}
+
+.pi-sort-amount-up-alt:before {
+	content: $icon-arrow_drop_up;
+}
+
+.pi-sort-amount-down:before {
+	content: $icon-arrow_drop_down;
+}
+
+.pi-sort-alt:before {
+	content: $icon-unfold_more;
+}
+
+.pi-chevron-down:before {
+	content: $icon-keyboard_arrow_down;
 }
 
 :not(.pi-paginator-icon) {
