@@ -10,9 +10,7 @@ import * as meta from '../../../meta-data.json';
 import React from 'react';
 import { borderRadius } from '../../../Utilities/utils/Theming';
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
-import { focusRing } from '../../../Themes/base/focusRing';
-import { Delete } from 'baseui/icon';
-import { Icon } from '../../Icon';
+import { CloseIcon } from '../../../Utilities/utils/Theming';
 
 const monthButtonsStyling = {
 	backgroundColor: 'transparent',
@@ -87,5 +85,24 @@ export const BaseComponentStyling = (props: any) => ({
 	},
 	PrevButton: {
 		style: () => monthButtonsStyling,
+	},
+	Input: {
+		props: {
+			overrides: {
+				ClearIcon: {
+					component: ({
+						$isFocused,
+						$isFocusVisible,
+						$disabled,
+						$size,
+						$error,
+						$positive,
+						$required,
+						$adjoined,
+						...args
+					}: any) => <CloseIcon {...args} />,
+				},
+			},
+		},
 	},
 });

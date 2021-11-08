@@ -11,6 +11,8 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { BaseProvider } from '../../Themes';
 
+import { iconStyle } from './styles';
+
 export const TestMIcon = (props: any) => {
 	const engine = new Styletron({ prefix: 'root-' });
 
@@ -22,7 +24,6 @@ export const TestMIcon = (props: any) => {
 		</StyletronProvider>
 	);
 };
-import { iconStyle } from './styles';
 
 export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
@@ -84,7 +85,7 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 			{props.icon}
 		</i>
 	);
-}); 
+});
 
 /* export const MIcon = React.forwardRef((props: IIcon, ref: any) => {
 	const { size, color, icon, className, presetSize, presetColor, ...rest } = props;
