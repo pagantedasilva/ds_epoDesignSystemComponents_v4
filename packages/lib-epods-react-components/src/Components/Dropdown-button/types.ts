@@ -40,7 +40,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the shape of the component
 	 */
-	forceShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 	/**
 	 * Defines the icon for each item list
 	 */

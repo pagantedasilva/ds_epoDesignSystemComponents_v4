@@ -21,7 +21,11 @@ export default {
 			options: ['primary', 'secondary', 'tertiary', 'toggle'],
 		},
 		disabled: { table: { category: 'Theming and layout' }, control: { type: 'boolean' } },
-		shape: { table: { disable: true } },
+		shape: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'select' },
+			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
+		},
 		size: {
 			table: { category: 'Theming and layout' },
 			control: { type: 'radio' },
@@ -93,7 +97,7 @@ export default {
 				<Button iconBefore="star">Favorites</Button>
 				<DropdownButton
 					icon="create"
-					forceShape="square"
+					buttongroupShape="square"
 					multiselect
 					styleListContainer={{
 						width: '300px',
@@ -175,49 +179,57 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	};
 
 	return (
-		<div className="p-m">
-			<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
-				<TButton
-					tooltip={{
-						content: 'Go to applications',
-						placement: 'bottomLeft',
-					}}
-					iconBefore="apps"
-					aria-label="Apps"
-				></TButton>
-				<Button>Manager</Button>
-				<Button iconBefore="star">Favorites</Button>
-				<DropdownButton
-					icon="create"
-					forceShape="square"
-					multiselect
-					styleListContainer={{
-						width: '300px',
-					}}
-					onItemSelect={(data: any) => {
-						const { item } = data;
+		<div className="p-m d-flex">
+			<div className="mr-s">
+				<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
+					<TButton
+						tooltip={{
+							content: 'Go to applications',
+							placement: 'bottomLeft',
+						}}
+						iconBefore="apps"
+						aria-label="Apps"
+					></TButton>
+					<Button>Manager</Button>
+					<Button iconBefore="star">Favorites</Button>
+					<DropdownButton
+						icon="create"
+						multiselect
+						styleListContainer={{
+							width: '30rem',
+						}}
+						onItemSelect={(data: any) => {
+							const { item } = data;
 
-						const newArrayState = items.map(localItem => {
-							if (localItem.id !== item.id) {
-								return localItem;
-							}
+							const newArrayState = items.map(localItem => {
+								if (localItem.id !== item.id) {
+									return localItem;
+								}
 
-							return {
-								...localItem,
-								checked: !item.checked,
-							};
-						});
+								return {
+									...localItem,
+									checked: !item.checked,
+								};
+							});
 
-						setItems(newArrayState);
-					}}
-					items={items}
-				>
-					<Badge theme="green" className="ml-xs">
-						{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
-					</Badge>
-				</DropdownButton>
-				<WithPopover iconAfter="tune">Options</WithPopover>
-			</ButtonGroup>
+							setItems(newArrayState);
+						}}
+						items={items}
+					>
+						<Badge theme="green" className="ml-xs">
+							{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
+						</Badge>
+					</DropdownButton>
+					<WithPopover iconAfter="tune">Options</WithPopover>
+				</ButtonGroup>				
+			</div>
+			<div>
+				<ButtonGroup {...args}>
+					<Button>Test 001</Button>
+					<Button>Test 002</Button>
+					<Button>Test 003</Button>
+				</ButtonGroup>
+			</div>
 		</div>
 	);
 };

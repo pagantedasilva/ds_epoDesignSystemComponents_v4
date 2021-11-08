@@ -34,7 +34,7 @@ export default {
 		disabled: { table: { category: 'Control' }, defaultValue: false },
 		popoverPlacement: { table: { category: 'Control' } },
 		shape: { table: { category: 'Layout and content' } },
-		forceShape: { table: { category: 'Layout and content' } },
+		buttongroupShape: { table: { category: 'Layout and content' } },
 		items: { table: { category: 'Content', disable: true } },
 		children: { table: { category: 'Content', disable: true } },
 		ref: { table: { category: 'Control', disable: true } },

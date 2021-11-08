@@ -15,6 +15,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		iconAfter = undefined,
 		iconBefore = undefined,
 		overrides,
+		buttongroupShape,
 		...rest
 	} = props;
 
@@ -34,19 +35,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...rest}
 			startEnhancer={
 				props.iconBefore ? (
-					// TODO: review v3.0 (style={buttonIconKinds(props, props.isSelected || false, false)} add colors to icons, is it still neccesary)
 					<MIcon icon={props.iconBefore} size={_iconSize} />
 				) : (
 					props.startEnhancer
 				)
 			}
-			endEnhancer={
-				props.iconAfter ? (
-					<MIcon icon={props.iconAfter} size={_iconSize} />
-				) : (
-					props.endEnhancer
-				)
-			}
+			endEnhancer={props.iconAfter ? <MIcon icon={props.iconAfter} size={_iconSize} /> : props.endEnhancer}
 			overrides={
 				overrides
 					? mergeOverrides(

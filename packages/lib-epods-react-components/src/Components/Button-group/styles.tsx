@@ -15,8 +15,19 @@ export const sizeMiniWidth = (props: any, itemProps: any) => {
 		: {};
 };
 
-export const firstButtonStyles = {};
+export const firstButtonStyles = (theme: string = '') => ({
+	marginRight: '0rem !important',
+	marginLeft: '0rem !important',
+});
 
-export const buttonBaseStyles = {
-			marginLeft: '-0.1rem !important',
-		};
+export const buttonBaseStyles = (theme: string = '') => (
+	theme === 'secondary' || theme === 'tertiary'  || theme === 'toggle' 
+	? {
+		marginLeft: '-0.1rem !important',
+		marginRight: '0rem !important',	
+	}
+	: {
+		marginLeft: '0.1rem !important',
+		marginRight: '0rem !important',	
+	}
+);
