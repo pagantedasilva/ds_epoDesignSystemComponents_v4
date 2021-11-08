@@ -22,7 +22,7 @@ export default {
 		children: { table: { category: 'Content' } },
 		description: { table: { category: 'Content' } },
 		autoFocus: { table: { category: 'Content' } },
-		onBlur: { table: { category: 'Events' }, }, // action: 'onBlur' },
+		onBlur: { table: { category: 'Events' }, }, // action: 'onBlur' }, // TODO: add actions in a separate stories file
 		onChange: { table: { category: 'Events' }, }, // action: 'onChange' },
 		onFocus: { table: { category: 'Events' }, }, // action: 'onFocus' },
 		onMouseDown: { table: { category: 'Events' } },
