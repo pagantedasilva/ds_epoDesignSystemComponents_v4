@@ -104,7 +104,6 @@ export const Info = (args: ISmartProps) => {
 				value={value}
 				onChange={params => setValue(params.value)}
 				options={options}
-				clearable={false}
 				{...args}
 			></Dropdown>
 		</FormControl>

@@ -42,8 +42,6 @@ export const overrides = (
 ) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 
-	console.log('props', props);
-
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
@@ -128,20 +126,7 @@ export const overrides = (
 				</span>
 			),
 		},
-		/* CLOSE ICON */
-		// ClearIcon: {
-		// 	// style: ({ $isFocused }: any) => {
-		// 	// 	return {
-		// 	// 		...(clearIconStyle() as any),
-		// 	// 		//display: $isFocused ? 'inherit' : 'none',
-		// 	// 	};
-		// 	// },
-		// 	props: { tabIndex: 0 },
-		// },
-
-		/**
-		 * Do not delete this part - Close icon doesn't work when you press on enter
-		 */
+		// Clear icon
 		ClearIcon: {
 			component: ({
 				$isFocused,
@@ -154,26 +139,23 @@ export const overrides = (
 				$adjoined,
 				...args
 			}: any) => {
-				// const onKeyPress = (event: any) => {
-				// 	if (props.clearable) {
-				// 		selectRef.current.popValue();
-				// 	}
-				// };
+				const onKeyPress = () => {
+					selectRef.current.popValue();
+					selectRef.current.focus();
+				};
 
-				// return (
-				// 	<span
-				// 		className={css({
-				// 			pointerEvents: 'none',
-				// 			display: 'block',
-				// 			height: '1.8rem',
-				// 			lineHeight: 'var(--epods--font-size-p)',
-				// 		})}
-				// 		onKeyDown={onKeyPress}
-				// 	>
-				// 		<CloseIcon {...args} />
-				// 	</span>
-				// );
-				return <CloseIcon {...args} />;
+				return (
+					<span
+						className={css({
+							display: 'block',
+							height: '1.8rem',
+							lineHeight: 'var(--epods--font-size-p)',
+						})}
+						onKeyPress={onKeyPress}
+					>
+						<CloseIcon {...args} />
+					</span>
+				);
 			},
 		},
 		IconsContainer: {
