@@ -90,6 +90,9 @@ export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 			return {
 				width: $theme.slider.thumbTickWidth,
 				height: $theme.slider.thumbTickHeight,
+				position: 'absolute',
+				top: '0.7rem',
+				backgroundColor: 'var(--epods--color-bluegrey-600)',
 			};
 		},
 	};
@@ -103,6 +106,8 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 					top: 'unset',
 					fontFamily: $theme.slider.fontFamily,
 					color: $theme.slider.fontColor,
+					outline: 'none',
+					backgroundColor: 'none',
 				};
 			}
 			return {
@@ -113,6 +118,9 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				top: $theme.slider.thumbValueTop,
 				width: 'auto',
 				height: $theme.slider.thumbTickHeight,
+				outline: 'none',
+				backgroundColor: 'none',
+				padding: 0,
 			};
 		},
 	};
