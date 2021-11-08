@@ -5,11 +5,9 @@ import {
 	valueContainerPaddingStyles,
 	valueContainerInputBadge,
 	optionContentStyle,
-	closeIconStyle,
 	inputSizesStyle,
 	inputPresetMultiStyle,
 	rootStyle,
-	clearIconStyle,
 	popOverBodyStyle,
 	multiSumaryDropdown,
 	tagOverrideDropdown,
@@ -33,8 +31,19 @@ const getOverrideDropdownElement = (props: any) => {
 	});
 };
 
-export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any, ref: any) => {
+export const overrides = (
+	props: any,
+	isExpanded: boolean,
+	positive: boolean,
+	icon: string,
+	css: any,
+	ref: any,
+	selectRef: any,
+) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+
+	console.log('props', props);
+
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
@@ -93,6 +102,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					cursor: props.preset === 'multi' ? 'pointer' : undefined,
 					...(valueContainerInputBadge(props) as any),
 					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+					color: 'var(--epods--dropdrown-text-color)',
 				};
 			},
 		},
@@ -109,7 +119,9 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				>
 					<MIcon
 						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-						color={props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'}
+						color={
+							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+						}
 						size="small"
 					/>{' '}
 					{/* grey 950 */}
@@ -117,16 +129,19 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			),
 		},
 		/* CLOSE ICON */
-		/* ClearIcon: {
-			style: ({ $isFocused }: any) => {
-				return {
-					...(clearIconStyle() as any),
-					//display: $isFocused ? 'inherit' : 'none',
-				};
-			},
-			props: { tabIndex: 0 },
-		}, */
+		// ClearIcon: {
+		// 	// style: ({ $isFocused }: any) => {
+		// 	// 	return {
+		// 	// 		...(clearIconStyle() as any),
+		// 	// 		//display: $isFocused ? 'inherit' : 'none',
+		// 	// 	};
+		// 	// },
+		// 	props: { tabIndex: 0 },
+		// },
 
+		/**
+		 * Do not delete this part - Close icon doesn't work when you press on enter
+		 */
 		ClearIcon: {
 			component: ({
 				$isFocused,
@@ -138,7 +153,28 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIcon {...args} />,
+			}: any) => {
+				// const onKeyPress = (event: any) => {
+				// 	if (props.clearable) {
+				// 		selectRef.current.popValue();
+				// 	}
+				// };
+
+				// return (
+				// 	<span
+				// 		className={css({
+				// 			pointerEvents: 'none',
+				// 			display: 'block',
+				// 			height: '1.8rem',
+				// 			lineHeight: 'var(--epods--font-size-p)',
+				// 		})}
+				// 		onKeyDown={onKeyPress}
+				// 	>
+				// 		<CloseIcon {...args} />
+				// 	</span>
+				// );
+				return <CloseIcon {...args} />;
+			},
 		},
 		IconsContainer: {
 			style: () => {
@@ -166,7 +202,10 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				overrides: {
 					Body: {
 						style: () => {
-							return { ...popOverBodyStyle(), backgroundColor: 'var(--epods--dropdown-panels-color-bg)' };
+							return {
+								...popOverBodyStyle(),
+								backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+							};
 						},
 						props: {
 							...props.PopoverBodyProps,

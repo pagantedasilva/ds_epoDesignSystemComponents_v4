@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown } from '../index';
+import { ISmartProps } from '../types';
 import { Dropdown as DropdownWC } from '../';
 
 import { MIcon } from '../../Icon';
@@ -10,7 +11,7 @@ import { Value } from '../types';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 
-import { Dropdown as BaseDropdown } from '../base';
+import { Dropdown as BaseDropdown, BaseUIDropdownProps } from '../base';
 
 export default {
 	title: 'Form/Dropdown',
@@ -85,9 +86,8 @@ export default {
 	},
 };
 
-export const BaseComponent = (args: IPropTypes) => {
+export const BaseComponent = (args: BaseUIDropdownProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const [css, theme] = useStyletron();
 	return (
 		<FormControl
 			caption="Optional help text"
@@ -107,70 +107,69 @@ export const BaseComponent = (args: IPropTypes) => {
 	);
 };
 
-export const RefBaseOverrides = () => {
-	const [isOpen, setIsOpen] = useState(false);
-	const myRef = React.createRef();
-	const [dvalue, setDValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const [value, setValue] = useState<any>('');
+// export const RefBaseOverrides = () => {
+// 	const [, setIsOpen] = useState(false);
+// 	const myRef = React.createRef();
+// 	const [value, setValue] = useState<any>('');
 
-	const [css, theme] = useStyletron();
+// 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
-		return k && v && typeof v !== 'number' ? '' + v : v;
-	};
+// 	const f = function(k: any, v: any) {
+// 		return k && v && typeof v !== 'number' ? '' + v : v;
+// 	};
 
-	return (
-		<div>
-			<div
-				style={{
-					width: '60rem',
-					padding: '1.6rem',
-				}}
-			>
-				<BaseDropdown
-					ref={myRef}
-					id="epo-dropdown-97586"
-					value={value}
-					onChange={params => setValue(params.value)}
-					options={options}
-				/>
-			</div>
-			<div className="m-xl p-l border rounded">
-				<Button
-					className="mb-l"
-					onClick={() => {
-						setIsOpen(true);
-						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
-						console.log('myRef :: ', myRef);
-					}}
-				>
-					Press to get the REF
-				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							ControlContainer: {
-								style: {
-									backgroundColor: 'var(--epods--color-primary)',
-									color: 'white',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
-			</div>
-		</div>
-	);
-};
+// 	return (
+// 		<div>
+// 			<div
+// 				style={{
+// 					width: '60rem',
+// 					padding: '1.6rem',
+// 				}}
+// 			>
+// 				<BaseDropdown
+// 					ref={myRef}
+// 					id="epo-dropdown-97586"
+// 					value={value}
+// 					onChange={params => setValue(params.value)}
+// 					options={options}
+// 				/>
+// 			</div>
+// 			<div className="m-xl p-l border rounded">
+// 				<Button
+// 					className="mb-l"
+// 					onClick={() => {
+// 						setIsOpen(true);
+// 						setValue('Check console log \n -------------------------\n\n ' + JSON.stringify(myRef, f, 4));
+// 						console.log('myRef :: ', myRef);
+// 					}}
+// 				>
+// 					Press to get the REF
+// 				</Button>
+// 				<h4>Ref result</h4>
+// 				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+// 				<h4>Override</h4>
+// 				<Textarea
+// 					readOnly
+// 					className={css({ minHeight: '30rem' })}
+// 					value={JSON.stringify(
+// 						{
+// 							ControlContainer: {
+// 								style: {
+// 									backgroundColor: 'var(--epods--color-primary)',
+// 									color: 'white',
+// 								},
+// 							},
+// 						},
+// 						null,
+// 						4,
+// 					)}
+// 				></Textarea>
+// 			</div>
+// 		</div>
+// 	);
+// };
 
-export const Info = (args: IPropTypes) => {
+export const Info = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css] = useStyletron();
 	return (
@@ -188,6 +187,7 @@ export const Info = (args: IPropTypes) => {
 				value={value}
 				onChange={params => setValue(params.value)}
 				options={options}
+				clearable={false}
 				{...args}
 			></Dropdown>
 		</FormControl>
@@ -201,7 +201,7 @@ const options = [
 	{ label: 'Beige', id: '#F5F5DC' },
 ];
 
-export const PresetSelect = (args: IPropTypes) => {
+export const PresetSelect = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '40rem' }}>
@@ -219,12 +219,14 @@ export const PresetSelect = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
+					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
-export const PresetCombo = (args: IPropTypes) => {
+
+export const PresetCombo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const ref = React.useRef(null);
 
@@ -246,12 +248,14 @@ export const PresetCombo = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
+					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
-export const PresetMulti = (args: IPropTypes) => {
+
+export const PresetMulti = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '40rem' }}>
@@ -269,12 +273,14 @@ export const PresetMulti = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
+					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
-export const PresetMultiTags = (args: IPropTypes) => {
+
+export const PresetMultiTags = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '40rem' }}>
@@ -293,12 +299,13 @@ export const PresetMultiTags = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
+					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
-export const MultiSearch = (args: IPropTypes) => {
+export const MultiSearch = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<div style={{ width: '40rem' }}>
@@ -325,7 +332,7 @@ export const MultiSearch = (args: IPropTypes) => {
 	);
 };
 
-export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
+export const ItemBeforeDependingOnStatus = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
 		default: (
@@ -370,7 +377,7 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 	);
 };
 
-export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
+export const ItemBeforeDependingOnLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const beforeOptions = (color: string) => {
@@ -422,7 +429,7 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
+export const ItemAfterDependingOnLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
@@ -514,7 +521,7 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const CustomValueLabel = (args: IPropTypes) => {
+export const CustomValueLabel = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const customValueLabel = ({ option }: any) => {
@@ -568,7 +575,7 @@ export const CustomValueLabel = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const Variants = (args: IPropTypes) => {
+export const Variants = (args: ISmartProps) => {
 	return (
 		<div style={{ width: '40rem' }}>
 			<Dropdown
@@ -620,7 +627,7 @@ export const Variants = (args: IPropTypes) => {
 		</div>
 	);
 };
-const Sizes = (args: IPropTypes) => {
+const Sizes = (args: ISmartProps) => {
 	return (
 		<div style={{ width: '40rem' }}>
 			<Dropdown
@@ -672,12 +679,12 @@ const Sizes = (args: IPropTypes) => {
 };
 
 export const RefOverrides = () => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [, setIsOpen] = useState(false);
 	const myRef = React.createRef();
 	const [dvalue, setDValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [value, setValue] = useState<any>('');
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
@@ -696,7 +703,7 @@ export const RefOverrides = () => {
 					overrides={{
 						ControlContainer: {
 							style: {
-								backgroundColor: 'var(--epods--color-bg-primary)',
+								backgroundColor: 'transparent',
 								color: 'white',
 							},
 						},

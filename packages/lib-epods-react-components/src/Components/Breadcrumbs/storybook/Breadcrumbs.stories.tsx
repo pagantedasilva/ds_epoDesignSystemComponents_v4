@@ -122,24 +122,6 @@ export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = tru
 	);
 };
 
-export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
-	return (
-		<>
-			<Breadcrumbs collapse={collapse} {...args}>
-				<Link href="javascript:void(0)" iconBefore="home" />
-				<Link href="javascript:void(0)">Link 1</Link>
-				<Link href="javascript:void(0)">Link 2</Link>
-				<Link href="javascript:void(0)" iconBefore="search">
-					Link 3
-				</Link>
-				<Link href="javascript:void(0)">Link 4</Link>
-				<Link href="javascript:void(0)">Link 5</Link>
-				<Link href="javascript:void(0)">Link 6</Link>
-			</Breadcrumbs>
-		</>
-	);
-};
-
 export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>

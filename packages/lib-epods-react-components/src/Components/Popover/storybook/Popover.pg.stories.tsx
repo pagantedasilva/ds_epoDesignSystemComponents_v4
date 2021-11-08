@@ -10,7 +10,7 @@ export default {
 		placement: {
 			table: { category: 'Theming and layout' },
 			defaultValue: 'auto',
-			options: ["top", "bottom", "left", "right", "auto"]
+			options: ['top', 'bottom', 'left', 'right', 'auto'],
 		},
 		showArrow: { table: { disable: true }, defaultValue: true },
 		BgColor: { table: { disable: true } },
@@ -54,15 +54,9 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-<<<<<<< HEAD
-						{playgroundStyles}
-=======
-						{`
-						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
-							text-transform: none;
+					<style>{playgroundStyles}</style>
+					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -77,10 +71,7 @@ export const PlaygroundLite = ({
 	ignoreBoundary = true,
 	...args
 }: IPropTypes) => (
-	<div
-		className="d-flex"
-		style={{ height: '20rem', width: '100%', alignItems: 'center', justifyContent: 'center' }}
-	>
+	<div className="d-flex" style={{ height: '20rem', width: '100%', alignItems: 'center', justifyContent: 'center' }}>
 		<StatefulPopover
 			{...args}
 			placement={placement}
@@ -89,10 +80,8 @@ export const PlaygroundLite = ({
 			dismissOnClickOutside={dismissOnClickOutside}
 			ignoreBoundary={ignoreBoundary}
 			content={({ close }) => (
-				<div style={{ maxWidth: '35rem' }} >
-					<p>
-						Check the following link for more information:
-					</p>
+				<div style={{ maxWidth: '35rem' }}>
+					<p>Check the following link for more information:</p>
 					<Button theme="tertiary" onClick={close} iconBefore="open_in_new">
 						Open all notifications
 					</Button>

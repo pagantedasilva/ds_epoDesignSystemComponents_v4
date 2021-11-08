@@ -1,3 +1,4 @@
+import React from 'react';
 import {
 	closeIconStyle,
 	dropdownStatusStyle,
@@ -11,7 +12,6 @@ import {
 	valueContainerPaddingStyles,
 } from '../styles';
 import * as meta from '../../../meta-data.json';
-import React from 'react';
 import { marginSize, paddingSize } from '../../../Utilities/utils/Theming';
 import { Delete } from 'baseui/icon';
 
@@ -77,7 +77,10 @@ export const BaseComponentStyling = (props: any) => ({
 			overrides: {
 				Body: {
 					style: () => {
-						return { ...popOverBodyStyle(), backgroundColor: 'var(--epods--dropdown-panels-color-bg)' };
+						return {
+							...popOverBodyStyle(),
+							backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+						};
 					},
 					props: {
 						'data-epo': `epo-dropdown-${meta.version}`,
