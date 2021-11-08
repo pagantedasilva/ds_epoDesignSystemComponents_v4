@@ -83,7 +83,6 @@ export const View = (props: IDummyProps) => {
 			//ref={ref} //TODO: check with future versions
 			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
 		>
-			{/* <FocusScope> */}
 			{React.Children.map(children, (item, index) => {
 				shape = item.props.shape || props.shape || 'square';
 				buttonClassName = buttonBaseStyles(props.theme);
@@ -113,10 +112,6 @@ export const View = (props: IDummyProps) => {
 					/>
 				);
 			})}
-			{/* </FocusScope> */}
 		</ButtonGroup>
 	);
 };
-function _sizeMiniWidth(props: IDummyProps) {
-	throw new Error('Function not implemented.');
-}

@@ -196,7 +196,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 						icon="create"
 						multiselect
 						styleListContainer={{
-							width: '300px',
+							width: '30rem',
 						}}
 						onItemSelect={(data: any) => {
 							const { item } = data;

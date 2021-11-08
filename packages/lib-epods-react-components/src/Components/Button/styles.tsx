@@ -23,9 +23,7 @@ const onlyIcon = (childrenText: any, initProps: any) => {
 
 export const buttonBaseStyle = (_props: any) => {
 	return {
-		//fontSize: '1.6rem',
 		...marginSize('0', '0', '0', '0'),
-		//fontFamily: 'var(--epods--font-secondary-semibold)',
 		width: 'auto',
 		verticalAlign: 'middle',
 		...borderWidth('0'),

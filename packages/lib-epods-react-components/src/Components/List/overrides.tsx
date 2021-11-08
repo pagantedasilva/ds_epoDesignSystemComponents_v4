@@ -87,7 +87,6 @@ export const RenderChildComponents = ({
 }) => {
 	return (
 		<StatefulMenu
-			//size="compact"
 			items={itemsParameter}
 			onItemSelect={(item: any) => {
 				close && close();
