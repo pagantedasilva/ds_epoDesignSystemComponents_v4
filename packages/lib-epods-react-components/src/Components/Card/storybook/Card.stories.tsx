@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import Fuse from 'fuse.js';
 import Highlighter from 'react-highlight-words';
-import { Card, IPropTypes } from './CardDoc';
 
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
-import { Card as _Card } from '../';
+import { Card, CardProps } from '../';
 import { CardFooter } from '../view';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
@@ -37,7 +36,7 @@ export default {
 	parameters: {
 		docs: {
 			source: {
-				// type: 'code' // It shows all code of story not only the button definition
+				type: '',
 			},
 			description: {
 				component: '',
@@ -46,7 +45,7 @@ export default {
 	},
 };
 
-export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
+export const SimpleCard = ({ header = 'Card title', ...args }: CardProps) => {
 	const no = 6;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -60,7 +59,7 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} {...args} icon="home" headerEllipsis>
+			<Card header={header} icon="home" headerEllipsis {...args}>
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link
@@ -80,7 +79,7 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 	);
 };
 
-export const NoHeader = ({ header = 'Card title', ...args }: IPropTypes) => {
+export const NoHeader = ({ header = 'Card title', ...args }: CardProps) => {
 	const no = 6;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -123,7 +122,7 @@ const CustomCardTitle = (
 	</div>
 );
 
-export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
+export const CardWithThumbnailAndCallToAction = ({ ...args }: CardProps) => {
 	return (
 		<div
 			style={{
@@ -134,7 +133,7 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={CustomCardTitle}>
+			<Card header={CustomCardTitle} {...args}>
 				<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 					<p>
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
@@ -152,10 +151,11 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
+export const ScrollAndCustomIcon = ({ ...args }: CardProps) => {
 	const no = 12;
 	const arr = new Array(no).fill(true, 0, no);
 	const [value, setValue] = useState(arr);
+
 	return (
 		<div
 			style={{
@@ -166,11 +166,15 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={CustomCardTitle} icon={<Avatar name="Manuel Calvo" className="mr-s"></Avatar>} expanded>
+			<Card
+				header={CustomCardTitle}
+				icon={<Avatar name="Manuel Calvo" className="mr-s"></Avatar>}
+				expanded
+				{...args}
+			>
 				{arr.map((_, index) => (
 					<div key={index}>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							data-attr="custom attr"
 							className="test-class mb-xs"
@@ -191,7 +195,7 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
+export const Expanded = ({ header = 'Card title', ...args }: CardProps) => {
 	const no = 3;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -205,9 +209,9 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} expanded>
+			<Card header={header} expanded {...args}>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
 							key={index}
 							style={{
@@ -241,7 +245,7 @@ const CustomHeader = (
 	</div>
 );
 
-export const CustomBackground = ({ ...args }: IPropTypes) => {
+export const CustomBackground = ({ ...args }: CardProps) => {
 	const no = 3;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -255,11 +259,10 @@ export const CustomBackground = ({ ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={CustomHeader} headerBackground="var(--epods--color-bluegrey-50)">
+			<Card {...args} header={CustomHeader} headerBackground="var(--epods--color-bluegrey-50)" {...args}>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
-							key={index}
 							style={{
 								lineHeight: 'var(--epods--line-height-link)',
 								fontSize: 'var(--epods--font-size-link)',
@@ -276,7 +279,7 @@ export const CustomBackground = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
+export const NoSeparator = ({ header = 'Card title', ...args }: CardProps) => {
 	const no = 3;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -290,7 +293,7 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} hideSeparator>
+			<Card header={header} hideSeparator {...args}>
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link
@@ -313,7 +316,7 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState('');
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
@@ -328,7 +331,7 @@ export const RefOverrides = () => {
 					padding: '1.6rem',
 				}}
 			>
-				<_Card
+				<Card
 					header={'Header'}
 					ref={myRef}
 					overrides={{
@@ -348,7 +351,7 @@ export const RefOverrides = () => {
 							<img className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 						</div>
 					</div>
-				</_Card>
+				</Card>
 			</div>
 			<div className="m-xl p-l border rounded">
 				<Button
@@ -395,13 +398,14 @@ export const RefOverrides = () => {
 	);
 };
 
-export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
+export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 	const no = 6;
 	const arr = new Array(no).fill(true, 0, no);
 	const [valuePizza, setValuePizza] = useState(arr);
 	const [valueBurger, setValueBurger] = useState(arr);
 	const [isPizzaHighlighted, setIsPizzaHighlighted] = useState(false);
 	const [isBurgerHighlighted, setIsBurgerHighlighted] = useState(false);
+
 	return (
 		<div>
 			<div style={{ display: 'flex', padding: '0.8rem' }}>
@@ -429,6 +433,7 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 					expanded
 					header={CustomCardTitle}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
+					{...args}
 				>
 					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
@@ -450,7 +455,6 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 						<div key={index}>
 							<div key={index}>
 								<Checkbox
-									{...args}
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-xs`}
@@ -473,7 +477,6 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 							</div>
 							<div key={index}>
 								<Checkbox
-									{...args}
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-xs`}
@@ -502,8 +505,8 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const CardWithFilter = ({ ...args }: IPropTypes) => {
-	const [checkedCars, setCheckedCars] = useState(cars);
+export const CardWithFilter = ({ ...args }: CardProps) => {
+	const [checkedCars, setCheckedCars] = useState<any>(cars);
 	const [query, setQuery] = useState('');
 
 	const options = {
@@ -521,7 +524,6 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 		setQuery(value);
 	}
 
-	console.log('results ', results);
 	return (
 		<div>
 			<div style={{ display: 'flex', padding: '0.8rem' }}>
@@ -551,6 +553,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 						</div>
 					}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
+					{...args}
 				>
 					<Input
 						placeholder="Search"
@@ -570,33 +573,30 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '1.6rem' }}>
 						{carResults.map((car, index) => (
 							<div key={index}>
-								<div key={index}>
-									<Checkbox
-										{...args}
-										aria-label="Checkbox label"
-										data-attr="custom attr"
-										className={`test-class mb-m`}
-										id={`test-id-${index}`}
-										name={`test-name-${index}`}
-										checked={car.value}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											const newArr = [
-												...checkedCars.slice(0, index),
-												target.checked,
-												...checkedCars.slice(index + 1),
-											];
-											setCheckedCars(newArr);
-										}}
-									>
-										<div>
-											<span>{car.brand}, </span>
-											<span>{car.model}, </span>
-											<span>{car.type}, </span>
-											<span>{car.year}</span>
-										</div>
-									</Checkbox>
-								</div>
+								<Checkbox
+									aria-label="Checkbox label"
+									data-attr="custom attr"
+									className={`test-class mb-m`}
+									id={`test-id-${index}`}
+									name={`test-name-${index}`}
+									checked={car.value}
+									onChange={(e: any) => {
+										const target = e.target as HTMLInputElement;
+										const newArr = [
+											...checkedCars.slice(0, index),
+											target.checked,
+											...checkedCars.slice(index + 1),
+										];
+										setCheckedCars(newArr);
+									}}
+								>
+									<div>
+										<span>{car.brand}, </span>
+										<span>{car.model}, </span>
+										<span>{car.type}, </span>
+										<span>{car.year}</span>
+									</div>
+								</Checkbox>
 							</div>
 						))}
 					</div>
@@ -612,8 +612,8 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
-	const [checkedCars, setCheckedCars] = useState(cars);
+export const CardWithHighlightFilter = ({ ...args }: CardProps) => {
+	const [checkedCars, setCheckedCars] = useState<any>(cars);
 	const [query, setQuery] = useState('');
 
 	function handleOnSearch({ currentTarget = {} }: any) {
@@ -650,6 +650,7 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 						</div>
 					}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
+					{...args}
 				>
 					<Input
 						placeholder="Search"
@@ -665,35 +666,32 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 							const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
 							return (
 								<div key={index}>
-									<div key={index}>
-										<Checkbox
-											{...args}
-											aria-label="Checkbox label"
-											data-attr="custom attr"
-											className={`test-class mb-m`}
-											id={`test-id-${index}`}
-											name={`test-name-${index}`}
-											checked={car.value}
-											onChange={(e: any) => {
-												const target = e.target as HTMLInputElement;
-												const newArr = [
-													...checkedCars.slice(0, index),
-													target.checked,
-													...checkedCars.slice(index + 1),
-												];
-												setCheckedCars(newArr);
-											}}
-										>
-											<div>
-												<Highlighter
-													highlightClassName="font-weight-bolder"
-													searchWords={[query]}
-													autoEscape={true}
-													textToHighlight={concatCarString}
-												/>
-											</div>
-										</Checkbox>
-									</div>
+									<Checkbox
+										aria-label="Checkbox label"
+										data-attr="custom attr"
+										className={`test-class mb-m`}
+										id={`test-id-${index}`}
+										name={`test-name-${index}`}
+										checked={car.value}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											const newArr = [
+												...checkedCars.slice(0, index),
+												target.checked,
+												...checkedCars.slice(index + 1),
+											];
+											setCheckedCars(newArr);
+										}}
+									>
+										<div>
+											<Highlighter
+												highlightClassName="font-weight-bolder"
+												searchWords={[query]}
+												autoEscape={true}
+												textToHighlight={concatCarString}
+											/>
+										</div>
+									</Checkbox>
 								</div>
 							);
 						})}

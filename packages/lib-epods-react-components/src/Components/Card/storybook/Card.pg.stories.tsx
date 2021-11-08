@@ -1,10 +1,11 @@
 import React from 'react';
-import { Card, IPropTypes } from './CardDoc';
 
 import { Button } from '../../Button';
 import { CardFooter } from '../view';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Card, CardProps } from '..';
+
 export default {
 	title: 'Drupal/Information/Card',
 	component: Card,
@@ -38,7 +39,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }: CardProps) => {
 	return (
 		<div
 			className="p-m my-0"
