@@ -1,6 +1,4 @@
-//import { DocAvatar as Avatar } from './AvatarDoc';
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Avatar, AvatarProps } from '../';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
@@ -14,8 +12,6 @@ export default {
 		name: { table: { category: 'content' }, control: { type: 'text' }, defaultValue: 'Florinel Maierean' },
 		size: { table: { category: 'content' }, control: { type: 'text' } },
 		src: { table: { category: 'content' }, control: { type: 'text' } },
-		//id: { table: { category: 'Root item properties' } },
-		//...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		docs: {
@@ -36,10 +32,19 @@ export const Info = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
 	);
 };
 
+export const MultipleNames = ({ name = 'Ivan Plemeniti Zajc', ...args }: AvatarProps) => {
+	return (
+		<>
+			<Avatar {...args} name={'Ivan Plemeniti Zajc'}></Avatar>
+			<span className="ml-s">{'Ivan Plemeniti Zajc'}</span>
+		</>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState('');
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
