@@ -10,14 +10,16 @@ import * as meta from '../../meta-data.json';
 
 type EpoType = IDummyProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const { overrides } = props;
+	const { overrides, checkmarkType, children, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
 	const [, theme] = useStyletron();
 
 	return (
 		<div>
 			<Checkbox
+				{...rest}
 				ref={ref}
+				children={children}
 				checkmarkType="default"
 				overrides={
 					overrides
