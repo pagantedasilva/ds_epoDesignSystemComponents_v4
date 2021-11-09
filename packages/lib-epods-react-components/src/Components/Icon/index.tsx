@@ -46,7 +46,7 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 };
 // TODO: review v3.0
 const _MIcon = React.forwardRef((props: any, ref: any) => {
-	const { size = 'var(--epods--icon-small)', color, icon, className, ...rest } = props;
+	const { size = 'small', color, icon, className, ...rest } = props;
 	const defaultIcon = 'material-icons';
 	const cssClassName = className ? `${className} ${defaultIcon}` : defaultIcon;
 
@@ -57,10 +57,12 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 		large: 'var(--epods--icon-large)',
 		'x-large': 'var(--epods--icon-x-large)',
 	};
-	let sizeDefinition: string = props.size;
-	if (['x-small', 'small', 'medium', 'large', 'x-large'].includes(props.size)) {
-		sizeDefinition = SizesMap[props.size];
+	let sizeDefinition: string = size;
+	if (['x-small', 'small', 'medium', 'large', 'x-large'].includes(size)) {
+		sizeDefinition = SizesMap[size];
 	}
+
+	console.log('sizeDefinition', sizeDefinition, size);
 
 	return (
 		<i
@@ -87,21 +89,21 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 	);
 });
 
-/* export const MIcon = React.forwardRef((props: IIcon, ref: any) => {
-	const { size, color, icon, className, presetSize, presetColor, ...rest } = props;
+// export const MIcon = React.forwardRef((props: IIcon, ref: any) => {
+// 	const { size, color, icon, className, presetSize, presetColor, ...rest } = props;
 
-	return (
-		<i
-			ref={ref}
-			className={`${props.className} epo-icons icon-${props.icon}`}
-			style={{
-				...iconStyle({ presetColor, presetSize, color, size }),
-				...props.style,
-			}}
-			{...rest}
-		/>
-	);
-}); */
+// 	return (
+// 		<i
+// 			ref={ref}
+// 			className={`${props.className} epo-icons icon-${props.icon}`}
+// 			style={{
+// 				...iconStyle({ presetColor, presetSize, color, size }),
+// 				...props.style,
+// 			}}
+// 			{...rest}
+// 		/>
+// 	);
+// });
 
 export const MIcon = React.memo(_MIcon);
 

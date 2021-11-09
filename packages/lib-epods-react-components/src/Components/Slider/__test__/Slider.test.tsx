@@ -1,7 +1,6 @@
 import React from 'react';
 import { render, fireEvent, getByRole, getByText, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Slider, TestSlider } from '..';
 import { DefaultDisabled, SliderRange } from '../storybook/Slider.stories';

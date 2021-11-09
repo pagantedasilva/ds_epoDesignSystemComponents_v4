@@ -11,19 +11,19 @@ const backgroundColors: { [key: string]: string } = {
 const textColors: { [key: string]: string } = {
 	red: 'white',
 	green: 'white',
-	grey: Theme.colors.blueGrey600,
+	grey: Theme.colors.primary,
 	default: 'var(--epods--color-text-inverted)',
 };
 
-
 export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default') => {
-const _greyBorder = theme === 'grey'
+	const _greyBorder =
+		theme === 'grey'
 			? {
 					borderStyle: 'solid',
 					borderWidth: '1px',
 					borderColor: Theme.colors.blueGrey500,
 			  }
-			: {}
+			: {};
 	return {
 		// TODO review v3.0
 		/* borderRadius: '0.4rem', */

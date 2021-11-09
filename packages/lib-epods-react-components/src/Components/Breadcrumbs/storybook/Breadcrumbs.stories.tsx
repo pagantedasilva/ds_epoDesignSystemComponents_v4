@@ -65,12 +65,10 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Breadcrumbs {...args}>
-				<Tooltip content="Homepage" placement="bottomLeft">
-					<Link iconBefore="home" aria-label="Homepage" className="icon-small text-brand-light" />
-				</Tooltip>
+				<Link iconBefore="home" href="javascript:void(0)" aria-label="Homepage" />
 				<Link href="javascript:void(0)">Link 1</Link>
 				<Link href="javascript:void(0)">Link 2</Link>
-				<span>current</span>
+				<span>Current</span>
 			</Breadcrumbs>
 		</>
 	);

@@ -36,7 +36,7 @@ export const Info = ({ ...args }: IIcon) => {
 };
 
 export const DecorativeIcon = ({ ...args }: IIcon) => {
-	return <MIcon {...args} aria-hidden="true" icon="window_expand"></MIcon>;
+	return <MIcon {...args} aria-hidden="true" icon="warning" />;
 };
 
 export const AlternativeText = ({ ...args }: IIcon) => {

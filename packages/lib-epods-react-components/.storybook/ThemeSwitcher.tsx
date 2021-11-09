@@ -9,7 +9,7 @@ export const ThemeSwitcher = ({ children }: any) => {
 	};
 
 	return (
-		<div className={`p-m bg-body text-primary ${value ? 'dark' : 'light'}`}>
+		<div className={`p-m bg-body text-body ${value ? 'dark' : 'light'}`}>
 			<div className="float-right">
 				<Button
 					theme="minimal"
