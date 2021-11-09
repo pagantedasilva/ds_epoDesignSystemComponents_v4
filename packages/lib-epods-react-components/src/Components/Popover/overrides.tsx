@@ -1,4 +1,4 @@
-import { popoverBaseStyle, popoverBodyStyle, popoverArrow } from './styles';
+import { popoverBaseStyle, popoverArrow } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
 
@@ -41,7 +41,7 @@ export const overrides = (props: any) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverBaseStyle($theme, props),
- 				};
+				};
 			},
 		},
 		/*Body: {
