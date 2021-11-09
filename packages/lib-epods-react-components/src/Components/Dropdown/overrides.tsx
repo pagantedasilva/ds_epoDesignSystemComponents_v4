@@ -183,12 +183,9 @@ export const overrides = (
 				mountNode: ref.current,
 				overrides: {
 					Body: {
-						style: () => {
-							return {
-								...popOverBodyStyle(),
-								backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
-							};
-						},
+						style: () => ({
+							...popOverBodyStyle(),
+						}),
 						props: {
 							...props.PopoverBodyProps,
 							'data-epo': `epo-dropdown-${meta.version}`,
