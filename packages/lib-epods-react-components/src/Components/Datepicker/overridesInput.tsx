@@ -13,7 +13,6 @@ import {
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
 
-// import { CloseIcon } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
@@ -24,7 +23,7 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 		<MIcon
 			{...args}
 			icon="close"
-			size="1.8rem"
+			size="small"
 			role={role}
 			tabIndex={tabIndex}
 			className={css({

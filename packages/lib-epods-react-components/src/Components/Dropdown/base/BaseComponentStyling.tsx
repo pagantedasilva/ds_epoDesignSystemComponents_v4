@@ -76,12 +76,9 @@ export const BaseComponentStyling = (props: any) => ({
 		props: {
 			overrides: {
 				Body: {
-					style: () => {
-						return {
-							...popOverBodyStyle(),
-							backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
-						};
-					},
+					style: () => ({
+						...popOverBodyStyle(),
+					}),
 					props: {
 						'data-epo': `epo-dropdown-${meta.version}`,
 						part: `epo-dropdown-${meta.version}`,
