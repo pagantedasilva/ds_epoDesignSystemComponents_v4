@@ -41,28 +41,11 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with theme red',
+			label: 'with themes',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-badge--themes&args=&viewMode=story',
-			selectors: ['#root span:first-child'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with theme green',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-badge--themes&args=&viewMode=story',
-			selectors: ['#root span:nth-child(2)'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with theme grey',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-badge--themes&args=&viewMode=story',
-			selectors: ['#root span:nth-child(3)'],
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

@@ -45,6 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-avatar--info&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
