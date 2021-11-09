@@ -1,7 +1,7 @@
 import React from 'react';
-import { VARIANT } from 'baseui/tag';
 import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
 import { IDummyProps } from './types';
+import { getDisabledTextColor, getTextColor } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
@@ -10,15 +10,17 @@ import * as meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any) => {
+	const { theme: propTheme = 'indigo' } = props;
+
 	return {
 		Root: {
-			style: ({ $disabled, $theme }: any) => {
-				if (props.variant === VARIANT.outlined) {
+			style: ({ $theme }: any) => {
+				if (props.theme === 'outline') {
 					return {
-						...tagDefaultStyles(props, $disabled, $theme),
+						...tagDefaultStyles(props),
 						...tagOutlinedStyles(props, $theme),
 					};
-				} else return tagDefaultStyles(props, $disabled, $theme);
+				} else return tagDefaultStyles(props);
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -32,9 +34,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			},
 		},
 		Action: {
-			style: ({ $variant, $theme }: any) => {
+			style: () => {
 				return {
-					...tagActionStyles(props, $variant, $theme),
+					...tagActionStyles(props),
 				};
 			},
 			props: {
@@ -48,13 +50,16 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 						<Button
 							theme="minimal"
 							aria-label="Remove"
+							disabled={props.disabled}
 							overrides={{
 								BaseButton: {
 									style: {
 										...paddingSize('0', '0', '0', '0'),
+										background: 'transparent',
+										height: '1.8rem',
+										cursor: props.disabled ? 'not-allowed' : 'pointer',
 										':hover': {
-											backgroundColor: 'transparent',
-											color: 'var(--epods--color-text-primary)',
+											background: 'transparent',
 										},
 									},
 								},
@@ -63,8 +68,19 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 							<MIcon
 								icon="close"
 								aria-hidden="true"
+								overrides={{
+									Svg: {
+										style: {
+											cursor: props.disabled ? 'not-allowed' : 'pointer',
+										},
+									},
+								}}
 								size="var(--epods--icon-small)"
-								color={props.disabled ? theme.tag.tagIconDisabledColor : props.actionIconColor}
+								color={
+									props.disabled
+										? getDisabledTextColor(propTheme)
+										: props.actionIconColor || getTextColor(propTheme)
+								}
 							/>
 						</Button>
 					</span>

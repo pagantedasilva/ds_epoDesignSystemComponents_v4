@@ -11,6 +11,12 @@ export default {
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
 		variant: { table: { category: 'Theme and layout' }, options: ['solid', 'outlined'] },
+		theme: { table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline'] },
+		kind: {
+			table: { category: 'Theme and layout' },
+			options: ['neutral', 'positive', 'warning', 'negative'],
+			control: { type: 'select' },
+		},
 		customColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		textColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		actionHoverColor: { table: { disable: true } },

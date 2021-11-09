@@ -10,41 +10,23 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [, theme]: [any, typeof Theme] = useStyletron();
 
-	const {
-		variant = 'solid',
-		hoverColor,
-		activeColor,
-		actionHoverColor,
-		actionActiveColor,
-		actionIconColor,
-		overrides,
-		...rest
-	} = props;
+	const { hoverColor, activeColor, actionHoverColor, actionActiveColor, actionIconColor, overrides, ...rest } = props;
 
+	const HTMLAttrs = getHTMLAttributes(props);
 	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
 	const _activeColor = !activeColor && actionActiveColor ? actionActiveColor : activeColor;
 
-	const HTMLAttrs = getHTMLAttributes(props);
 	const defaultColors = {
-		customColor:
-			props.variant === 'outlined'
-				? props.customColor || theme.tag.tagOutlinedBaseColor
-				: props.customColor || theme.tag.tagBaseColor,
-		textColor: props.textColor || theme.tag.tagTextDefaultColor,
-		actionIconColor: props.actionIconColor || props.textColor || theme.tag.tagIconDefaultColor,
-		hoverColor:
-			props.variant === 'outlined'
-				? _hoverColor || theme.tag.tagOutlinedHoverDefaultColor
-				: _hoverColor || theme.tag.tagActionHoverDefaultColor,
-		activeColor:
-			props.variant === 'outlined'
-				? _activeColor || theme.tag.tagOutlinedActionActiveDefaultColor
-				: _activeColor || theme.tag.tagActionActiveDefaultColor,
+		customColor: props.customColor,
+		textColor: props.textColor,
+		actionIconColor: props.actionIconColor || props.textColor,
+		hoverColor: _hoverColor,
+		activeColor: _activeColor,
 	};
+
 	return (
 		<>
 			<Tag
-				variant={variant}
 				ref={ref}
 				title={props.title}
 				overrides={

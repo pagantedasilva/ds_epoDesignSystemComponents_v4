@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Tag } from './TagDoc';
+import { IPropTypes, Tag } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
@@ -18,13 +18,14 @@ export default {
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
 		customColor: { table: { category: 'Theme and layout' } },
+		theme: { table: { category: 'Theme and layout' } },
 		textColor: { table: { category: 'Theme and layout' } },
 		actionHoverColor: { table: { category: 'Theme and layout' } },
 		actionActiveColor: { table: { category: 'Theme and layout' } },
 		hoverColor: { table: { category: 'Theme and layout' } },
 		activeColor: { table: { category: 'Theme and layout' } },
 		actionIconColor: { table: { category: 'Theme and layout' } },
-		variant: { table: { category: 'Theme and layout' } },
+		// variant: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
 		title: { table: { disable: true } },
 		onActionClick: { table: { category: 'Events' } },
@@ -48,24 +49,108 @@ export default {
 
 const label = 'This is a tag';
 
-export const Base = () => {
+export const Base = (args: IPropTypes) => {
 	return (
-		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
+		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')} {...args}>
 			{label}
 		</Tag>
 	);
 };
 
-export const Variants = () => {
+export const Themes = (args: IPropTypes) => {
 	return (
 		<>
-			<Tag>{label}</Tag>
-			<Tag variant="outlined">{label}</Tag>
+			<Tag
+				onClick={() => alert('onClick event')}
+				onActionClick={() => alert('onActionClick event')}
+				{...args}
+				theme="indigo"
+			>
+				{'indigo'}
+			</Tag>
+			<Tag
+				onClick={() => alert('onClick event')}
+				onActionClick={() => alert('onActionClick event')}
+				{...args}
+				theme="cyan"
+			>
+				{'cyan'}
+			</Tag>
+			<Tag
+				onClick={() => alert('onClick event')}
+				onActionClick={() => alert('onActionClick event')}
+				{...args}
+				theme="blue-grey"
+			>
+				{'blue-grey'}
+			</Tag>
+			<Tag
+				onClick={() => alert('onClick event')}
+				onActionClick={() => alert('onActionClick event')}
+				{...args}
+				theme="outline"
+			>
+				{'outline'}
+			</Tag>
+			<Tag
+				onClick={() => alert('onClick event')}
+				onActionClick={() => alert('onActionClick event')}
+				{...args}
+				disabled
+				theme="indigo"
+			>
+				{'indigo'}
+			</Tag>
+			<Tag
+				onClick={() => alert('onClick event')}
+				onActionClick={() => alert('onActionClick event')}
+				{...args}
+				disabled
+				theme="cyan"
+			>
+				{'cyan'}
+			</Tag>
+			<Tag
+				onClick={() => alert('onClick event')}
+				onActionClick={() => alert('onActionClick event')}
+				{...args}
+				disabled
+				theme="blue-grey"
+			>
+				{'blue-grey'}
+			</Tag>
+			<Tag
+				onClick={() => alert('onClick event')}
+				onActionClick={() => alert('onActionClick event')}
+				{...args}
+				disabled
+				theme="outline"
+			>
+				{'outline'}
+			</Tag>
 		</>
 	);
 };
 
-export const Color = () => {
+// export const Variants = (args: IPropTypes) => {
+// 	return (
+// 		<>
+// 			<Tag>{label}</Tag>
+// 			{/* <Tag variant="outlined">{label}</Tag> */}
+// 			<Tag theme="outline">{label}</Tag>
+// 		</>
+// 	);
+// };
+
+const tagColours = {
+	negative: {
+		customColor: ColorPalette.red50,
+		hoverColor: ColorPalette.red100,
+		activeColor: ColorPalette.red200,
+	},
+};
+
+export const Color = (args: IPropTypes) => {
 	return (
 		<>
 			<Tag>{label}</Tag>
