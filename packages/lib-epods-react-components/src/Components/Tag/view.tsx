@@ -10,7 +10,16 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [, theme]: [any, typeof Theme] = useStyletron();
 
-	const { hoverColor, activeColor, actionHoverColor, actionActiveColor, actionIconColor, overrides, ...rest } = props;
+	const {
+		hoverColor,
+		activeColor,
+		actionHoverColor,
+		actionActiveColor,
+		actionIconColor,
+		overrides,
+		theme: themeProp = 'indigo',
+		...rest
+	} = props;
 
 	const HTMLAttrs = getHTMLAttributes(props);
 	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
@@ -34,7 +43,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						? mergeOverrides(
 								customOverrides(
 									{
-										...props,
+										...{ ...props, theme: themeProp },
 										...defaultColors,
 									},
 									HTMLAttrs.dataProps,
@@ -45,7 +54,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						  )
 						: (customOverrides(
 								{
-									...props,
+									...{ ...props, theme: themeProp },
 									...defaultColors,
 								},
 								HTMLAttrs.dataProps,

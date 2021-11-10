@@ -51,6 +51,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 							theme="minimal"
 							aria-label="Remove"
 							disabled={props.disabled}
+							tabIndex={1}
 							overrides={{
 								BaseButton: {
 									style: {
