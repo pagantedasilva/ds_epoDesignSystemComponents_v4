@@ -12,8 +12,14 @@ export const View = (props: IDummyProps, ref: any) => {
 	const { overrides, size = tt.avatar.size, ...rest } = props;
 
 	const getFirstAndLastName = (name: String) => {
-		var text_arr = name.split(' ');
-		return text_arr[0] + ' ' + text_arr[text_arr.length - 1];
+		const nameArr = name.split(' ');
+		if (!name) {
+			return 'John Doe';
+		}
+		if (nameArr.length > 1) {
+			return nameArr[0] + ' ' + nameArr[nameArr.length - 1];
+		}
+		return nameArr[0];
 	};
 
 	return (
