@@ -366,11 +366,15 @@ export const CaptionOptions = (args: IPropTypes) => {
 			<div className="w-12-24 pr-m">
 				<FormControl
 					label={'Disabled'}
-					disabled
 					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
 					caption-props={{ className: 'd-inline ml-m' }}
 				>
-					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24 d-inline-block" />
+					<Input
+						placeholder="Placeholder"
+						aria-label="Real label"
+						className="w-3-24 d-inline-block"
+						disabled
+					/>
 				</FormControl>
 			</div>
 		</div>
