@@ -13,7 +13,10 @@ export default {
 			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
 		},
 		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default', 'large'] },
-		shape: { table: { category: 'Theming and layout', disable: true } },
+		shape: {
+			table: { category: 'Theming and layout' },
+			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
+		},
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
 		type: { table: { disable: true } },

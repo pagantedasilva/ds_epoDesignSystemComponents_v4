@@ -87,7 +87,6 @@ export const RenderChildComponents = ({
 }) => {
 	return (
 		<StatefulMenu
-			size="compact"
 			items={itemsParameter}
 			onItemSelect={(item: any) => {
 				close && close();
@@ -100,7 +99,8 @@ export const RenderChildComponents = ({
 						...styleListContainer,
 					},
 					props: {
-						'data-epo': 'epo-list',
+						'data-epo': `epo-list-${meta.version}`,
+						part: `epo-list-${meta.version}`,
 					},
 				},
 				/* OptgroupHeader: {    // TODO: v3.0
@@ -154,7 +154,8 @@ export const overrides = (props: IDummyProps) => {
 				boxShadow: '0 0 0 transparent',
 			},
 			props: {
-				'data-epo': 'epo-list',
+				'data-epo': `epo-list-${meta.version}`,
+				part: `epo-list-${meta.version}`,
 			},
 		},
 		Option: {

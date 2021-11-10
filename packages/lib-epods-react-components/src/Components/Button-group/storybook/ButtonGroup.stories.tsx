@@ -350,7 +350,7 @@ export const Dropdown = (args: IPropTypes) => {
 				<Button>Button</Button>
 				<DropdownButton
 					className={css({ marginLeft: '0.1rem' })}
-					forceShape="last"
+					buttongroupShape="last"
 					onItemSelect={(item: any) => console.log('selected item', item)}
 					items={[
 						{ label: 'Item One', icon: 'create' },

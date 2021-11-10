@@ -27,7 +27,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			stepAlignment = 'alignment-left';
 			break;
 		default:
-			stepShape = 'circle';
+			stepShape = '';
 			stepContent = 'no-content';
 	}
 

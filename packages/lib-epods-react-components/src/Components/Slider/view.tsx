@@ -9,6 +9,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	return (
 		<Slider
 			{...rest}
+			persistentThumb
 			// ref={ref}  // TODO : not accepted review on the next version
 			overrides={
 				overrides
