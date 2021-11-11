@@ -10,10 +10,10 @@ export default {
 		disabled: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
-		variant: { table: { category: 'Theme and layout' }, options: ['solid', 'outlined'] },
+		variant: { table: { category: 'Theme and layout', disable: true } },
 		theme: { table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline'] },
 		kind: {
-			table: { category: 'Theme and layout' },
+			table: { category: 'Theme and layout', disable: false },
 			options: ['neutral', 'positive', 'warning', 'negative'],
 			control: { type: 'select' },
 		},

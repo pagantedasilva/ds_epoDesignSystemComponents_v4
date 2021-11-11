@@ -40,9 +40,9 @@ export const getDisabledTextColor = (theme: string) => {
 };
 
 export const tagDefaultStyles = (props: IDummyProps) => {
-	const { theme = 'indigo ' } = props;
+	const { theme } = props;
 
-	const BG = props.kind
+	const BG = props?.kind
 		? { backgroundColor: props.customColor }
 		: {
 				...borderWidth('0rem'),
@@ -75,9 +75,9 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 };
 
 export const tagActionStyles = (props: IDummyProps) => {
-	const { theme = 'indigo ' } = props;
+	const { theme } = props;
 
-	const BG = props.kind
+	const BG = props?.kind
 		? {}
 		: {
 				backgroundColor: props.disabled
@@ -108,7 +108,7 @@ export const tagActionStyles = (props: IDummyProps) => {
 };
 
 export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme) => {
-	const { theme = 'indigo ' } = props;
+	const { theme } = props;
 
 	return {
 		lineHeight: 'var(--epods--line-height-p)',

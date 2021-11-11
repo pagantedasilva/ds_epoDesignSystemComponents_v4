@@ -18,14 +18,19 @@ export default {
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
 		customColor: { table: { category: 'Theme and layout' } },
+		variant: { table: { category: 'Theme and layout', disable: true } },
 		theme: { table: { category: 'Theme and layout' } },
+		kind: {
+			table: { category: 'Theme and layout', disable: false },
+			options: ['neutral', 'positive', 'warning', 'negative'],
+			control: { type: 'select' },
+		},
 		textColor: { table: { category: 'Theme and layout' } },
 		actionHoverColor: { table: { category: 'Theme and layout' } },
 		actionActiveColor: { table: { category: 'Theme and layout' } },
 		hoverColor: { table: { category: 'Theme and layout' } },
 		activeColor: { table: { category: 'Theme and layout' } },
 		actionIconColor: { table: { category: 'Theme and layout' } },
-		// variant: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
 		title: { table: { disable: true } },
 		onActionClick: { table: { category: 'Events' } },
@@ -130,24 +135,6 @@ export const Themes = (args: IPropTypes) => {
 			</Tag>
 		</>
 	);
-};
-
-// export const Variants = (args: IPropTypes) => {
-// 	return (
-// 		<>
-// 			<Tag>{label}</Tag>
-// 			{/* <Tag variant="outlined">{label}</Tag> */}
-// 			<Tag theme="outline">{label}</Tag>
-// 		</>
-// 	);
-// };
-
-const tagColours = {
-	negative: {
-		customColor: ColorPalette.red50,
-		hoverColor: ColorPalette.red100,
-		activeColor: ColorPalette.red200,
-	},
 };
 
 export const Color = (args: IPropTypes) => {

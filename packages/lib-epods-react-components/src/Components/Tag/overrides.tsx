@@ -10,8 +10,6 @@ import * as meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any) => {
-	const { theme: propTheme = 'indigo' } = props;
-
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
@@ -79,8 +77,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 								size="var(--epods--icon-small)"
 								color={
 									props.disabled
-										? getDisabledTextColor(propTheme)
-										: props.actionIconColor || getTextColor(propTheme)
+										? getDisabledTextColor(props.theme)
+										: props.actionIconColor || getTextColor(props.theme)
 								}
 							/>
 						</Button>

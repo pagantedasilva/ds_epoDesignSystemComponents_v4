@@ -67,7 +67,7 @@ export interface IDummyOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	theme?: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
+	theme: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
 }
 
 /**
