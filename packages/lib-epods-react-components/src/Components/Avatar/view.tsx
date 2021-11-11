@@ -11,15 +11,12 @@ export const View = (props: IDummyProps, ref: any) => {
 	const tt: typeof Theme = theme;
 	const { overrides, size = tt.avatar.size, ...rest } = props;
 
-	const getFirstAndLastName = (name: String) => {
+	const getFirstAndLastName = (name: string) => {
 		const nameArr = name.split(' ');
-		if (!name) {
-			return 'John Doe';
-		}
 		if (nameArr.length > 1) {
 			return nameArr[0] + ' ' + nameArr[nameArr.length - 1];
 		}
-		return nameArr[0];
+		return name;
 	};
 
 	return (

@@ -32,11 +32,12 @@ export const Info = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
 	);
 };
 
-export const MultipleNames = ({ name = 'Ivan Plemeniti Zajc', ...args }: AvatarProps) => {
+const multipleNames = 'Ivan Plemeniti Zajc';
+export const MultipleNames = ({ name = multipleNames, ...args }: AvatarProps) => {
 	return (
 		<>
-			<Avatar {...args} name={'Ivan Plemeniti Zajc'}></Avatar>
-			<span className="ml-s">{'Ivan Plemeniti Zajc'}</span>
+			<Avatar {...args} name={multipleNames}></Avatar>
+			<span className="ml-s">{multipleNames}</span>
 		</>
 	);
 };
