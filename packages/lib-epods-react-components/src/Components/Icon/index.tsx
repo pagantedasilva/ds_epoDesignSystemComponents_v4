@@ -1,5 +1,5 @@
 import React from 'react';
-import { svgStyles } from './styles';
+import { svgStyles, sizes, colors } from './styles';
 import { ThemeProvider } from 'baseui';
 import { IIcon } from './types';
 import { ICONS } from './svg';
@@ -10,8 +10,6 @@ import { useStyletron } from '../../Themes';
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { BaseProvider } from '../../Themes';
-
-import { iconStyle } from './styles';
 
 export const TestMIcon = (props: any) => {
 	const engine = new Styletron({ prefix: 'root-' });
@@ -50,19 +48,11 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 	const defaultIcon = 'material-icons';
 	const cssClassName = className ? `${className} ${defaultIcon}` : defaultIcon;
 
-	const SizesMap: { [key: string]: string } = {
-		'x-small': 'var(--epods--icon-x-small)',
-		small: 'var(--epods--icon-small)',
-		medium: 'var(--epods--icon-medium)',
-		large: 'var(--epods--icon-large)',
-		'x-large': 'var(--epods--icon-x-large)',
-	};
-	let sizeDefinition: string = size;
-	if (['x-small', 'small', 'medium', 'large', 'x-large'].includes(size)) {
-		sizeDefinition = SizesMap[size];
-	}
+	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
+	const sizeDefinition = isPresetSize ? sizes[size] : size;
 
-	console.log('sizeDefinition', sizeDefinition, size);
+	const isPresetColor = ['validated', 'error', 'warning', 'large', 'x-large'].includes(color);
+	const colorDefinition = isPresetColor ? colors[color] : color;
 
 	return (
 		<i
@@ -78,7 +68,7 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 					MaxWidth: sizeDefinition,
 					MaxHeight: sizeDefinition,
 					boxSizing: 'content-box',
-					color: color,
+					color: colorDefinition,
 				},
 				...props.style,
 			}}
