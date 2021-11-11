@@ -82,8 +82,8 @@ module.exports = {
 			label: 'check if icons exist',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
-			selectors: ['#root i'],
-			selectorExpansion: true,
+			selectors: ['#root div:nth-child(2) div:nth-child(2) input'],
+			selectorExpansion: false,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},

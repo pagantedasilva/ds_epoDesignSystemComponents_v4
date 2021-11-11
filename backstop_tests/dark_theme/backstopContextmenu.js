@@ -6,31 +6,31 @@ module.exports = {
 			width: 320,
 			height: 480,
 		},
-		{
-			label: 'SM',
-			width: 576,
-			height: 667,
-			deviceScaleFactor: 2.0,
-			pageScaleFactor: 1.0,
-			mobile: true,
-			userAgent:
-				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
-		},
-		{
-			label: 'MD',
-			width: 768,
-			height: 1024,
-		},
-		{
-			label: 'LG',
-			width: 960,
-			height: 1280,
-			deviceScaleFactor: 1.0,
-			pageScaleFactor: 1.0,
-			mobile: true,
-			userAgent:
-				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
-		},
+		// {
+		// 	label: 'SM',
+		// 	width: 576,
+		// 	height: 667,
+		// 	deviceScaleFactor: 2.0,
+		// 	pageScaleFactor: 1.0,
+		// 	mobile: true,
+		// 	userAgent:
+		// 		'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
+		// },
+		// {
+		// 	label: 'MD',
+		// 	width: 768,
+		// 	height: 1024,
+		// },
+		// {
+		// 	label: 'LG',
+		// 	width: 960,
+		// 	height: 1280,
+		// 	deviceScaleFactor: 1.0,
+		// 	pageScaleFactor: 1.0,
+		// 	mobile: true,
+		// 	userAgent:
+		// 		'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
+		// },
 		{
 			label: 'XL2',
 			width: 1920,
@@ -44,6 +44,8 @@ module.exports = {
 			label: 'with default mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--info&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 3000,
 			rightClickSelector: '.react-contextmenu-wrapper',
 			postInteractionWait: 3000,
 			misMatchThreshold: 0,
@@ -53,6 +55,8 @@ module.exports = {
 			label: 'with nested mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 3000,
 			rightClickSelector: '.react-contextmenu-wrapper',
 			postInteractionWait: 3000,
 			// clickSelector: '.react-contextmenu-item.react-contextmenu-item--selected',
@@ -63,6 +67,8 @@ module.exports = {
 			label: 'with nested components',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested-components&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 3000,
 			rightClickSelector: '.react-contextmenu-wrapper',
 			postInteractionWait: 3000,
 			misMatchThreshold: 0,
@@ -72,6 +78,8 @@ module.exports = {
 			label: 'with nested disabled',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-contextmenu--nested-disabled&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny'],
+			postInteractionWait: 3000,
 			rightClickSelector: '.react-contextmenu-wrapper',
 			postInteractionWait: 3000,
 			misMatchThreshold: 0,

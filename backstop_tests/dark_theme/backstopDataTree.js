@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'DataTree dark visual tests',
+	id: 'Datatree dark visual tests',
 	viewports: [
 		{
 			label: 'XS',
@@ -45,6 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--base&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -54,7 +55,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatree--base&args=&viewMode=story',
 			selectors: ['.p-treetable.p-component'],
-			clickSelectors: ['.p-treetable-toggler', '.p-checkbox'],
+			clickSelectors: ['.icon-wb_sunny', '.p-treetable-toggler', '.p-checkbox'],
 			keyPressSelectors: [{ selector: 'th:nth-child(3) input:nth-child(1)', keyPress: 'tag 1' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

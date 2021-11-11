@@ -6,31 +6,31 @@ module.exports = {
 			width: 320,
 			height: 480,
 		},
-		// {
-		// 	label: 'SM',
-		// 	width: 576,
-		// 	height: 667,
-		// 	deviceScaleFactor: 2.0,
-		// 	pageScaleFactor: 1.0,
-		// 	mobile: true,
-		// 	userAgent:
-		// 		'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
-		// },
-		// {
-		// 	label: 'MD',
-		// 	width: 768,
-		// 	height: 1024,
-		// },
-		// {
-		// 	label: 'LG',
-		// 	width: 960,
-		// 	height: 1280,
-		// 	deviceScaleFactor: 1.0,
-		// 	pageScaleFactor: 1.0,
-		// 	mobile: true,
-		// 	userAgent:
-		// 		'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
-		// },
+		{
+			label: 'SM',
+			width: 576,
+			height: 667,
+			deviceScaleFactor: 2.0,
+			pageScaleFactor: 1.0,
+			mobile: true,
+			userAgent:
+				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
+		},
+		{
+			label: 'MD',
+			width: 768,
+			height: 1024,
+		},
+		{
+			label: 'LG',
+			width: 960,
+			height: 1280,
+			deviceScaleFactor: 1.0,
+			pageScaleFactor: 1.0,
+			mobile: true,
+			userAgent:
+				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
+		},
 		{
 			label: 'XL2',
 			width: 1920,
@@ -55,7 +55,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--tooltips&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: ['.icon-wb_sunny', '.icon-library_books'],
+			clickSelectors: ['.icon-wb_sunny', '.icon-library_books'], //review hover second element
 			postInteractionWait: 1000,
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -76,11 +76,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--checkbox&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelectors: [
-				'.icon-wb_sunny',
-				'div[class="epo-gsb-aj epo-gsb-bc"] i[title="edit"]',
-				'button:nth-child(5)',
-			],
+			clickSelectors: ['.icon-wb_sunny', 'button:nth-child(4)', 'button:nth-child(5)'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -89,7 +85,7 @@ module.exports = {
 			label: 'after clicking dropdown',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-buttongroup--dropdown&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '.undefined.material-icons'],
+			clickSelectors: ['.icon-wb_sunny', '.icon-arrow_drop_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

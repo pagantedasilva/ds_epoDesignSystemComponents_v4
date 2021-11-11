@@ -44,7 +44,8 @@ module.exports = {
 			label: 'with base mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--base&args=&viewMode=story',
-			selectors: ['.epo-data-table'],
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -53,7 +54,8 @@ module.exports = {
 			label: 'with filter',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story',
-			selectors: ['.epo-data-table'],
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -62,7 +64,8 @@ module.exports = {
 			label: 'after selecting filters',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--data-table-filter&args=&viewMode=story',
-			selectors: ['.epo-data-table'],
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			keyPressSelectors: [
 				{
 					selector: 'input[placeholder="Vin starts with"]',
@@ -81,7 +84,8 @@ module.exports = {
 			label: 'with responsive columns width and boundaries',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-datatable--data-table-reponsive-columns-width-with-boundaries&args=&viewMode=story',
-			selectors: ['.epo-data-table'],
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

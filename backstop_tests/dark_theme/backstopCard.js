@@ -45,22 +45,25 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--simple-card&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
 			label: 'with thumbnail and call to action',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--simple-card&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--card-with-thumbnail-and-call-to-action&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with scroll and custom icon',
+			label: 'with scroll and custom icon', //review, for some reason scroll bar isn't showing in the screenshots
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -69,7 +72,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--scroll-and-custom-icon&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: ['#test-id-1', '#test-id-3', '#test-id-4'],
+			clickSelector: ['.icon-wb_sunny', '#test-id-1', '#test-id-3', '#test-id-4'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -78,6 +81,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--expanded&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -86,6 +90,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--custom-background&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -94,6 +99,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--no-separator&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -102,7 +108,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--card-with-predefined-filter&args=&viewMode=story',
 			selectors: ['#root'],
-			clickSelector: 'span[title="Highlight burger"]',
+			clickSelectors: ['.icon-wb_sunny', 'span[title="Highlight burger"]'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -111,6 +117,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-card--card-with-highlight-filter&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			keyPressSelectors: [{ selector: 'input[placeholder="Search"]', keyPress: 'bmw' }],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
