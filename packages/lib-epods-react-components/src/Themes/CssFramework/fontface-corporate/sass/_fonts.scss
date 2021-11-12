@@ -1,0 +1,21 @@
+@import "~@fontsource/source-sans-pro/scss/mixins";
+
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/source-sans-pro/files",
+	$weight: 400,
+	$fontName: "opensans-regular"
+);
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/source-sans-pro/files",
+  $weight: 600,
+  $fontName: "opensans-semibold"
+);
+
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/source-sans-pro/files",
+  $weight: 800,
+  $fontName: "opensans-bold"
+);

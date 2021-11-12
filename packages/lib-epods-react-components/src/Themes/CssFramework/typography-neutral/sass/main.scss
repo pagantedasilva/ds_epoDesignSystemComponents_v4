@@ -1,0 +1,124 @@
+body {
+	font-size: var(--epods--font-size-p);
+	font-family: var(--epods--font-secondary);
+	color: var(--epods--color-text-primary);
+	font-weight: 100;
+}
+
+* {
+	outline-color: var(--epods--color-border-focus);
+}
+
+h1,
+.h1,
+h3,
+.h3 {
+	font-family: var(--epods--font-secondary-bold);
+	font-weight: 100;
+}
+h2,
+.h2,
+h4,
+.h4,
+h5,
+.h5,
+h6,
+.h6 {
+	font-family: var(--epods--font-secondary-semibold);
+	font-weight: 100;
+}
+h1,
+.h1 {
+	border: 0;
+	font-size: var(--epods--font-size-h1);
+	line-height: var(--epods--line-height-h1);
+	margin-bottom: 0rem;
+	margin-top: 0rem;
+}
+h2,
+.h2 {
+	border: 0;
+	font-size: var(--epods--font-size-h2);
+	line-height: var(--epods--line-height-h2);
+	margin-bottom: 0rem;
+	margin-top: 0rem;
+}
+h3,
+.h3 {
+	border: 0;
+	font-size: var(--epods--font-size-h3);
+	line-height: var(--epods--line-height-h3);
+	margin-bottom: 0rem;
+	margin-top: 0rem;
+}
+h4,
+.h4 {
+	border: 0;
+	font-size: var(--epods--font-size-h4);
+	line-height: var(--epods--line-height-h4);
+	margin-bottom: 0rem;
+	margin-top: 0rem;
+}
+h5,
+.h5 {
+	border: 0;
+	font-size: var(--epods--font-size-h5);
+	line-height: var(--epods--line-height-h5);
+	margin-bottom: 0rem;
+	margin-top: 0rem;
+}
+h6,
+.h6 {
+	border: 0;
+	font-size: var(--epods--font-size-h6);
+	line-height: var(--epods--line-height-h6);
+	margin-bottom: 0rem;
+	margin-top: 0rem;
+}
+
+p {
+	line-height: var(--epods--line-height-p);
+	font-size: var(--epods--font-size-p);
+	font-family: var(--epods--font-secondary);
+	font-weight: 100;
+}
+
+a {
+	color: var(--epods--color-text-primary-action);
+	text-decoration: none;
+	font-weight: 100;
+	&:hover {
+		text-decoration: underline;
+	}
+	&:active {
+		color: var(--epods--color-btn-link-active);
+		text-decoration: underline;
+	}
+	&:disabled {
+		color: var(--epods--color-link-text-disabled);
+		text-decoration: underline;
+	}
+	&:visited {
+		color: var(--epods--color-link-text-visited);
+		text-decoration: underline;
+	}
+}
+
+b, strong {
+	font-family: var(--epods--font-secondary-bold);
+	font-weight: 100;
+}
+
+i:not(.material-icons):not(.pi):not([class*='icon-']) {
+	font-style: oblique;
+}
+
+pre,
+pre * {
+	font-family: var(--epods--font-code) !important;
+	font-weight: 700 !important;
+	font-size: var(--epods--font-size-pre);
+	line-height: var(--epods--line-height-pre);
+	tab-size: 4;
+	-moz-tab-size: 4;
+}
