@@ -77,14 +77,12 @@ export const TertiaryThemeWithCheckboxes = () => {
 		<DropdownButton
 			icon="create"
 			theme="tertiary"
-			icon="filter_funnel"
 			multiselect
 			styleListContainer={{
 				width: '300px',
 			}}
 			onItemSelect={(data: any) => {
 				const { item } = data;
-
 				const newArrayState = items.map(localItem => {
 					if (localItem.id !== item.id) {
 						return localItem;

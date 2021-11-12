@@ -15,7 +15,8 @@ import { Tag } from '../../Tag';
 import cars from './testData.json';
 import { Checkbox as CheckboxDoc, IPropTypes } from '../../Checkbox/storybook/CheckboxDoc';
 import { FocusManager, ArrowDirection } from '../../../Lib/FocusManager';
-import { DropdownButton } from '../../Dropdown-button';
+import { TItem } from '../../Dropdown-button/types';
+import { DropdownPanel } from '../../Dropdown-panel';
 
 export default {
 	title: 'MasterComponents/Filter',
@@ -249,14 +250,11 @@ export const FiltersOnCard = ({ ...args }: CardIPropTypes) => {
 	);
 };
 
-const CheckboxGroupHorizontal = (args: IPropTypes) => {
-	const [checkA1, setCheckA1] = useState(false);
-	const [checkA2, setCheckA2] = useState(false);
-	const [checkB1, setCheckB1] = useState(false);
-	const [checkB2, setCheckB2] = useState(false);
+const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
+	const { checkedItems, checkItem } = props;
 
 	const placement = () => {
-		return args.labelPlacement == 'left'
+		return args.labelPlacement === 'left'
 			? { paddingRight: 'var(--epods--space-inset-l)' }
 			: { paddingLeft: 'var(--epods--space-inset-l)' };
 	};
@@ -268,13 +266,12 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 						<CheckboxDoc
 							aria-label="Checkbox label"
 							description={args.description || 'Optional text'}
-							onChange={(e: any) => {
-								const target = e.target as HTMLInputElement;
-								setCheckA1(target.checked);
-								setCheckA2(target.checked);
+							onChange={() => {
+								checkItem(1, '');
+								checkItem(2, '');
 							}}
-							isIndeterminate={checkA1 || checkA2}
-							checked={checkA1 && checkA2}
+							isIndeterminate={checkedItems[0].checked || checkedItems[1].checked}
+							checked={checkedItems[0].checked && checkedItems[1].checked}
 						>
 							Set A
 						</CheckboxDoc>
@@ -284,10 +281,9 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 									<CheckboxDoc
 										aria-label="Checkbox label"
 										description={args.description || 'Optional text'}
-										checked={checkA1}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											setCheckA1(target.checked);
+										checked={checkedItems[0].checked}
+										onChange={() => {
+											checkItem(1, '');
 										}}
 									>
 										Subset A1
@@ -297,10 +293,9 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 									<CheckboxDoc
 										aria-label="Checkbox label"
 										description={args.description || 'Optional text'}
-										checked={checkA2}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											setCheckA2(target.checked);
+										checked={checkedItems[1].checked}
+										onChange={() => {
+											checkItem(2, '');
 										}}
 									>
 										Subset A2
@@ -313,13 +308,12 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 						<CheckboxDoc
 							aria-label="Checkbox label"
 							description={args.description || 'Optional text'}
-							onChange={(e: any) => {
-								const target = e.target as HTMLInputElement;
-								setCheckB1(target.checked);
-								setCheckB2(target.checked);
+							onChange={() => {
+								checkItem(3, '');
+								checkItem(4, '');
 							}}
-							isIndeterminate={checkB1 || checkB2}
-							checked={checkB1 && checkB2}
+							isIndeterminate={checkedItems[2].checked || checkedItems[3].checked}
+							checked={checkedItems[2].checked && checkedItems[3].checked}
 						>
 							Set B
 						</CheckboxDoc>
@@ -329,10 +323,9 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 									<CheckboxDoc
 										aria-label="Checkbox label"
 										description={args.description || 'Optional text'}
-										checked={checkB1}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											setCheckB1(target.checked);
+										checked={checkedItems[2].checked}
+										onChange={() => {
+											checkItem(3, '');
 										}}
 									>
 										Subset B1
@@ -342,10 +335,9 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 									<CheckboxDoc
 										aria-label="Checkbox label"
 										description={args.description || 'Optional text'}
-										checked={checkB2}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											setCheckB2(target.checked);
+										checked={checkedItems[3].checked}
+										onChange={() => {
+											checkItem(4, '');
 										}}
 									>
 										Subset B2
@@ -356,15 +348,68 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 					</div>
 				</FocusManager>
 			</div>
+		</>
+	);
+};
+
+export const DropdownPanelFilter = () => {
+	const initialState = [
+		{ id: 1, label: 'Item A1', checked: false },
+		{ id: 2, label: 'Item A2', checked: true },
+		{ id: 3, label: 'Item B1', checked: false },
+		{ id: 4, label: 'Item B2', checked: true },
+	];
+	const [items, setItems] = React.useState(initialState);
+	const [expanded, setExpanded] = React.useState(false);
+
+	const handleClick = (_e: any) => {
+		setExpanded(!expanded);
+	};
+
+	const handleUpdate = (id, deselect) => {
+		setItems(
+			items.map(item =>
+				item.id === id
+					? deselect === 'deselect'
+						? { ...item, checked: false }
+						: { ...item, checked: !item.checked }
+					: item,
+			),
+		);
+	};
+
+	return (
+		<>
+			<Button
+				theme="tertiary"
+				iconBefore="filter_funnel_outline"
+				iconAfter="keyboard_arrow_down"
+				onClick={(e: any) => handleClick(e)}
+			>
+				<Badge theme="green" className="ml-xs">
+					{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
+				</Badge>
+			</Button>
+			<div style={{ width: '400px', marginTop: '25px' }}>
+				<DropdownPanel expanded={expanded}>
+					{CheckboxGroupHorizontal(
+						{
+							checkedItems: items,
+							checkItem: handleUpdate,
+						},
+						{},
+					)}
+				</DropdownPanel>
+			</div>
 			<div className="d-flex flex-column">
 				<div>
-					{checkA1 && <Tag onActionClick={() => setCheckA1(false)}>Subset A1</Tag>}
-					{checkA2 && <Tag onActionClick={() => setCheckA2(false)}>Subset A2</Tag>}
-					{checkA1 && checkA2 && (
+					{items[0].checked && <Tag onActionClick={() => handleUpdate(1, 'deselect')}>Subset A1</Tag>}
+					{items[1].checked && <Tag onActionClick={() => handleUpdate(2, 'deselect')}>Subset A2</Tag>}
+					{items[0].checked && items[1].checked && (
 						<Tag
 							onActionClick={() => {
-								setCheckA1(false);
-								setCheckA2(false);
+								handleUpdate(1, 'deselect');
+								handleUpdate(2, 'deselect');
 							}}
 						>
 							Set A
@@ -372,13 +417,13 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 					)}
 				</div>
 				<div>
-					{checkB1 && <Tag onActionClick={() => setCheckB1(false)}>Subset B1</Tag>}
-					{checkB2 && <Tag onActionClick={() => setCheckB2(false)}>Subset B2</Tag>}
-					{checkB1 && checkB2 && (
+					{items[2].checked && <Tag onActionClick={() => handleUpdate(3, 'deselect')}>Subset B1</Tag>}
+					{items[3].checked && <Tag onActionClick={() => handleUpdate(4, 'deselect')}>Subset B2</Tag>}
+					{items[2].checked && items[3].checked && (
 						<Tag
 							onActionClick={() => {
-								setCheckB1(false);
-								setCheckB2(false);
+								handleUpdate(3, 'deselect');
+								handleUpdate(4, 'deselect');
 							}}
 						>
 							Set B
@@ -387,18 +432,5 @@ const CheckboxGroupHorizontal = (args: IPropTypes) => {
 				</div>
 			</div>
 		</>
-	);
-};
-
-export const FilterOnDropdownButton = () => {
-	return (
-		<DropdownButton
-			icon="create"
-			styleListContainer={{
-				width: '300px',
-			}}
-			onItemSelect={(item: any) => console.log('selected item', item)}
-			nestedComponent={CheckboxGroupHorizontal({})}
-		/>
 	);
 };
