@@ -41,7 +41,7 @@ function createCSS(path, item) {
 
 export default [
 	{
-		...barrel,
+		input: [...barrel.input, ...iconsBarrel.input],
 		output: [
 			{
 				dir: distFolder,

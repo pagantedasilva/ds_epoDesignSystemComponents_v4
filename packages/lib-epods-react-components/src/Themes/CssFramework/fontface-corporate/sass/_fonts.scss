@@ -4,18 +4,18 @@
 	$display: fallback,
 	$fontDir: "~@fontsource/source-sans-pro/files",
 	$weight: 400,
-	$fontName: "opensans-regular"
+	$fontName: "sourcesanspro-regular"
 );
 @include fontFace(
 	$display: fallback,
 	$fontDir: "~@fontsource/source-sans-pro/files",
   $weight: 600,
-  $fontName: "opensans-semibold"
+  $fontName: "sourcesanspro-semibold"
 );
 
 @include fontFace(
 	$display: fallback,
 	$fontDir: "~@fontsource/source-sans-pro/files",
   $weight: 900,
-  $fontName: "opensans-bold"
+  $fontName: "sourcesanspro-bold"
 );
