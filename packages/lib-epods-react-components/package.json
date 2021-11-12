@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-testing-css",
-	"version": "2.0.55",
+	"version": "2.0.56",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
