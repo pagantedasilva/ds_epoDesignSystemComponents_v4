@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'ProgressBar dark visual tests',
+	id: 'Progressbar dark visual tests',
 	viewports: [
 		{
 			label: 'XS',

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'DropdownButton light visual tests',
+	id: 'Dropdownbutton light visual tests',
 	viewports: [
 		{
 			label: 'XS',

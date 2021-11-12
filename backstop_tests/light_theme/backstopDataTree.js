@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'DataTree light visual tests',
+	id: 'Datatree light visual tests',
 	viewports: [
 		{
 			label: 'XS',
