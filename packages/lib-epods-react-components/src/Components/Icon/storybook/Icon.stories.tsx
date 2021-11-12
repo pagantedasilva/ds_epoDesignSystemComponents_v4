@@ -60,6 +60,7 @@ export const Colors = ({ ...args }: IIcon) => {
 			<MIcon {...args} icon="search" color="error" size="large" />
 			<MIcon {...args} icon="search" color="warning" size="large" />
 			<MIcon {...args} icon="search" color="information" size="large" />
+			<MIcon {...args} icon="search" color="magenta" size="large" />
 		</>
 	);
 };

@@ -56,7 +56,7 @@ export interface IIcon extends React.ComponentPropsWithRef<'i'> {
 	/**
 	 * Sets the icon type
 	 */
-	size?: 'small' | 'medium' | 'large' | 'x-large' | string;
+	size?: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | string;
 	/**
 	 * Sets the custom color
 	 */
