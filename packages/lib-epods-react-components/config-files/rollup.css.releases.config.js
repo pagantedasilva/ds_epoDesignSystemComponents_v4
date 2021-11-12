@@ -27,8 +27,7 @@ function createCSS(path, item) {
 export default [
 	{...createCSS('reset/index.js', 'reset')},
 	{...createCSS('reboot/index.js', 'reboot')},
-	{...createCSS('typography-corporate/index.js', 'typography-corporate')},
-	{...createCSS('typography-neutral/index.js', 'typography-neutral')},
+	{...createCSS('typography/index.js', 'typography')},
 	{...createCSS('color-palette/index.js', 'color-palette')},
 	{...createCSS('sizing/index.js', 'sizing')},
 	{...createCSS('theme-light/index.js', 'theme-light')},

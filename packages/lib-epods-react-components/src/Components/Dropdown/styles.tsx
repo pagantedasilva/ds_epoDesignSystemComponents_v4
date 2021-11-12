@@ -14,7 +14,7 @@ import { IDummyProps } from './types';
 export const rootStyle = () => {
 	return {
 		fontSize: 'var(--epods--dropdrown-text-size)',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		color: 'var(--epods--dropdrown-text-color)',
 		zIndex: 'var(--epods--zindex-dropdown)',
 	};
@@ -351,7 +351,7 @@ export const tagOverrideDropdown = (props: any) => {
 				},
 				Text: {
 					style: {
-						fontFamily: 'var(--epods--font-secondary)',
+						fontFamily: 'var(--epods--font-base)',
 						fontSize: 'var(--epods--dropdrown-text-size)',
 						lineHeight: '2.5rem',
 						paddingLeft: '0.8rem',

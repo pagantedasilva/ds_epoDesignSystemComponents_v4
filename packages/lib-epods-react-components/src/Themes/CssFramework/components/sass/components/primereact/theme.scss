@@ -19,7 +19,7 @@
 }
 
 .p-component {
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 	font-size: var(--epods--font-size-p);
 	line-height: var(--epods--card-header-font-height);
 	font-weight: 100;
@@ -1783,7 +1783,7 @@
 			text-overflow: ellipsis;
 		}
 		.p-inputtext {
-			font-family: var(--epods--font-secondary);
+			font-family: var(--epods--font-base);
 			font-size: var(--epods--font-size-p);
 			color: var(--epods--color-input-text);
 			width: 100%;
@@ -1816,7 +1816,7 @@
 			}
 		}
 		.p-column-title {
-			font-family: var(--epods--font-secondary-bold);
+			font-family: var(--epods--font-base-bold);
 			font-weight: 100;
 			vertical-align: middle;
 		}
@@ -1903,7 +1903,7 @@
 					}
 
 					&.p-sortable-column {
-						font-family: var(--epods--font-secondary-bold);
+						font-family: var(--epods--font-base-bold);
 						font-weight: 100;
 						.p-column-title {
 							display: inline-block;
@@ -1974,7 +1974,7 @@
 			text-overflow: ellipsis;
 		}
 		.p-inputtext {
-			font-family: var(--epods--font-secondary);
+			font-family: var(--epods--font-base);
 			font-size: var(--epods--font-size-p);
 			color: var(--epods--color-input-text);
 			width: 100%;
@@ -1997,7 +1997,7 @@
 		}
 
 		.p-column-title {
-			font-family: var(--epods--font-secondary-bold);
+			font-family: var(--epods--font-base-bold);
 			font-weight: 100;
 			vertical-align: middle;
 		}
@@ -2044,7 +2044,7 @@
 
 	font-size: var(--epods--font-size-p);
 	line-height: var(--epods--line-height-p);
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 	color: var(--epods--color-text-primary);
 
 	.p-button {
@@ -2060,13 +2060,13 @@
 			font-weight: 100;
 			font-size: var(--epods--font-size-p);
 			line-height: var(--epods--line-height-p);
-			font-family: var(--epods--font-secondary-semibold);
+			font-family: var(--epods--font-base-semibold);
 		}
 	}
 
 	.p-fileupload {
 		.p-fileupload-content {
-			font-family: var(--epods--font-secondary);
+			font-family: var(--epods--font-base);
 			position: relative;
 			display: flex;
 			flex-direction: column;
@@ -2083,7 +2083,7 @@
 
 				font-size: var(--epods--font-size-p);
 				line-height: var(--epods--line-height-p);
-				font-family: var(--epods--font-secondary);
+				font-family: var(--epods--font-base);
 				color: var(--epods--color-text-primary);
 			}
 
@@ -2120,7 +2120,7 @@
 					font-weight: 100;
 					font-size: var(--epods--font-size-p);
 					line-height: var(--epods--line-height-p);
-					font-family: var(--epods--font-secondary-semibold);
+					font-family: var(--epods--font-base-semibold);
 					color: var(--epods--color-text-primary);
 				}
 
@@ -2469,7 +2469,7 @@
 
 	/* THEME */
 	.p-fileupload {
-		font-family: var(--epods--font-secondary-semibold);
+		font-family: var(--epods--font-base-semibold);
 		&.p-progressbar {
 			height: 0.5rem;
 			background-color: rgb(218, 223, 228);
@@ -2502,7 +2502,7 @@
 /* BEGIN - Stepper component */
 .epo-stepper-#{$version} {
 	width: 100%;
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 
 	.p-steps {
 		position: relative;

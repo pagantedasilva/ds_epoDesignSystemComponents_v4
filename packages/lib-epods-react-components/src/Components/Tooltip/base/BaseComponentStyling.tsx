@@ -23,7 +23,7 @@ export const BaseComponentStyling = (props: TooltipProps) => ({
     style: ({ $theme }: any) => {
       return {
         backgroundColor: $theme.tooltip.tooltipBackground,
-        fontFamily: 'var(--epods--font-secondary)',
+        fontFamily: 'var(--epods--font-base)',
         color: 'var(--epods--color-text-inverted)',
         border: 'none',
         ...paddingSize(

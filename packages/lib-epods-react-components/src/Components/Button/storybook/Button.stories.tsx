@@ -240,7 +240,7 @@ export const RefOverrides = () => {
 				}}
 				overrides={{
 					BaseButton: {
-						style: { backgroundColor: 'red', height: '2.4rem', fontFamily: 'var(--epods--font-secondary)' },
+						style: { backgroundColor: 'red', height: '2.4rem', fontFamily: 'var(--epods--font-base)' },
 					},
 				}}
 			>
@@ -257,7 +257,7 @@ export const RefOverrides = () => {
 							style: {
 								backgroundColor: 'red',
 								height: '2.4rem',
-								fontFamily: 'var(--epods--font-secondary)',
+								fontFamily: 'var(--epods--font-base)',
 							},
 						},
 					},

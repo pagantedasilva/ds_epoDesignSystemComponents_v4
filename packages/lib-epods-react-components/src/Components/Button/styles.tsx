@@ -30,7 +30,7 @@ export const buttonBaseStyle = (_props: any) => {
 	return {
 		fontSize: '1.6rem',
 		...marginSize('0', '0', '0', '0'),
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
 		position: 'relative',

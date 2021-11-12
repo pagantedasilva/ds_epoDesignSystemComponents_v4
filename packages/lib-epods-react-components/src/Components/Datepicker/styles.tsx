@@ -11,7 +11,7 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 		//TODO: Change hex/rgba colors for color palette variables
 		color: 'var(--epods--color-text-primary)',
 		fontSize: 'var(--epods--font-size-p)',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		width: $theme.calendar.dayWidth,
 		height: 'var(--epods--font-height-p)',
 		marginBottom: $theme.calendar.weekPaddingBottom,
@@ -37,7 +37,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered }: any
 		paddingTop: '0',
 		marginTop: $theme.calendar.marginTop,
 		marginBottom: $theme.calendar.marginBottom,
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
 			...borderWidth('0'),
@@ -97,7 +97,7 @@ export const DatepickerMothSelectorOption = {
 	marginLeft: '0.4rem',
 	marginRight: '0.4rem',
 	color: 'var(--epods--color-text-primary)',
-	fontFamily: 'var(--epods--font-secondary)',
+	fontFamily: 'var(--epods--font-base)',
 	fontSize: '1.6rem',
 	lineHeight: '2.4rem',
 	paddingTop: '0.5rem',

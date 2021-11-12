@@ -9,7 +9,7 @@ export const panelContentStyles = (status: any) => {
 			paddingLeft: status ? 'var(--epods--space-inset-m)' : '0',
 			transitionDuration: '0s',
 			backgroundColor: '#f6f6f6',
-			fontFamily: 'var(--epods--font-secondary)',
+			fontFamily: 'var(--epods--font-base)',
 			fontSize: 'var(--epods--font-size-p)',
 		},
 	};
@@ -57,7 +57,7 @@ export const decoupledPanelContentStyles = (props: any) => {
 	return {
 		style: {
 			backgroundColor: 'var(--epods--color-white)',
-			fontFamily: 'var(--epods--font-secondary)',
+			fontFamily: 'var(--epods--font-base)',
 			fontSize: 'var(--epods--font-size-p)',
 			paddingTop: props.expanded ? 'var(--epods--space-inset-m)' : '0',
 			paddingright: props.expanded ? 'var(--epods--space-inset-m)' : '0',

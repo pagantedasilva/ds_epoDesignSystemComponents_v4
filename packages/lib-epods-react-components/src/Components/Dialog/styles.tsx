@@ -9,7 +9,7 @@ export const dialogRootStyles = (theme: typeof Theme) => {
 		color: theme.dialog.dialogTextColor,
 		fontSize: 'var(--epods--font-size-p)',
 		fontHeight: 'var(--epods--line-height-p)',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		zIndex: 'var(--epods--zindex-modal)' as any,
 	};
 };

@@ -2,7 +2,7 @@ import { StyleObject } from '../../../Themes';
 
 export const linkBaseStyle = (props: any) => {
 	return {
-		fontFamily: props.bold ? 'var(--epods--font-secondary-semibold)' : 'var(--epods--font-secondary)',
+		fontFamily: props.bold ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
 		textDecoration: props.removeUnderline ? 'none' : 'inherit',
 		fontSize: 'var(--epods--font-size-p)',
 		lineSize: 'var(--epods--line-height-h3)',
@@ -26,7 +26,7 @@ export const linkBaseStyle = (props: any) => {
 };
 
 export const linkBaseStyleDisabled = {
-	fontFamily: 'var(--epods--font-secondary)',
+	fontFamily: 'var(--epods--font-base)',
 	fontSize: 'var(--epods--font-size-p)',
 	lineSize: 'var(--epods--line-height-h3)',
 	color: 'var(--epods--color-btn-primary-disabled)',
@@ -50,7 +50,7 @@ export const linkBaseStyleDisabled = {
 export const linkSideBarStyle = {
 	paddingTop: 'var(--epods--space-inset-s)',
 	paddingBottom: 'var(--epods--space-inset-s)',
-	fontFamily: 'var(--epods--font-secondary-semibold)',
+	fontFamily: 'var(--epods--font-base-semibold)',
 	fontSize: 'var(--epods--font-size-p)',
 	lineSize: 'var(--epods--line-height-h3)',
 	color: 'var(--epods--color-black)',

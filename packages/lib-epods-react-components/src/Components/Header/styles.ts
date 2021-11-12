@@ -20,7 +20,7 @@ export const HeaderTitle: StyletronComponent<any> = styled('h4', {
 	marginTop: '0',
 	fontWeight: 100,
 	paddingRight: 'var(--epods--header-menu-margin)',
-	fontFamily: 'var(--epods--font-secondary-semibold)',
+	fontFamily: 'var(--epods--font-base-semibold)',
 	marginLeft: 'var(--epods--header-menu-margin-right)',
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',

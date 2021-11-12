@@ -51,7 +51,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		//TODO: Change rgba color for color palette variables
 		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
 		alignItems: 'center',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
 		zIndex: 'var(--epods--zindex-feedback)' as any,
@@ -67,7 +67,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 };
 
 export const snackbarTitleStyle = {
-	fontFamily: 'var(--epods--font-secondary-semibold)',
+	fontFamily: 'var(--epods--font-base-semibold)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
 	color: 'var(--epods--color-signal-text)',
 	marginRight: 'var(--epods--feedback-title-margin)',
@@ -89,7 +89,7 @@ export const staticBodyContentStyle = {
 
 export const fluidBodyContentStyle = {
 	flex: 1,
-	fontFamily: 'var(--epods--font-secondary)',
+	fontFamily: 'var(--epods--font-base)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
 	color: 'var(--epods--color-signal-text)',
 	lineHeight: 'var(--epods--feedback-text-line-height)',

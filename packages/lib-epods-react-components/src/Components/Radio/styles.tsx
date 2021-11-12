@@ -34,7 +34,7 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 		textOverflow: 'ellipsis',
 
 		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.labelSize,
 		marginRight: $theme.radio.labelHPadding,
 
@@ -49,7 +49,7 @@ export const RadioDescription = ($theme: any) => {
 		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
 		alignItems: 'center',
 		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.descriptionSize,
 		color: $theme.radio.descriptionColor,
 	};

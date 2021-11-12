@@ -12,7 +12,7 @@ export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, 
 		textAlign: labelplacement === 'left' ? 'right' : 'left',
 
 		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.checkbox.descriptionSize,
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.descriptionColor,
@@ -86,7 +86,7 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 		textOverflow: 'ellipsis',
 
 		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.labelSize,
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,

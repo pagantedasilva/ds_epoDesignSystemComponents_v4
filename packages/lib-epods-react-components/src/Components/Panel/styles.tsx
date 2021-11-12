@@ -37,7 +37,7 @@ export const contentStyles = (props: IDummyProps, $theme: any) => {
 		borderTopStyle: 'solid',
 		borderTopWidth: '0.1rem',
 		color: $theme.panel.panelTextColor,
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--panel-content_text-size)',
 		fontWeight: 'normal', // reset
 		lineHeight: $theme.panel.panelContentTextHeight,

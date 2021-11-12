@@ -21,7 +21,7 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 			$theme.treeview.treeviewItemPaddingV,
 			$theme.treeview.treeviewItemPaddingH,
 		),
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)',
 		cursor: 'pointer',
 		color: isSelected ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)',
 		backgroundColor: isSelected ? 'var(--epods--item-selected)' : 'var(--epods--item-bg)',
@@ -95,7 +95,7 @@ export const Label = ({ ...args }: any) => {
 					whiteSpace: 'nowrap',
 					overflow: 'hidden',
 					textOverflow: 'ellipsis',
-					fontFamily: 'var(--epods--font-secondary-semibold)',
+					fontFamily: 'var(--epods--font-base-semibold)',
 					fontSize: 'var(--epods--font-size-p)',
 					lineHeight: 'var(--epods--line-heiht-p)',
 				}) +

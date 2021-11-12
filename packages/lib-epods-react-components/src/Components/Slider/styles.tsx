@@ -8,7 +8,7 @@ export const sliderRootStyles = (props: IDummyProps) => {
 	return {
 		style: () => {
 			return {
-				fontFamily: 'var(--epods--font-secondary)',
+				fontFamily: 'var(--epods--font-base)',
 				opacity: props.disabled ? 0.6 : 1,
 			};
 		},
