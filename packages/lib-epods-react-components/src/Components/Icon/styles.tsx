@@ -158,12 +158,3 @@ export const svgStyles = (props: any) => {
 		iconColor,
 	};
 };
-
-export const iconStyle = ({ presetSize, presetColor, size, color }: any) => {
-	return {
-		fontSize: size || presetSizes[presetSize],
-		height: size || presetSizes[presetSize],
-		width: size || presetSizes[presetSize],
-		color: color || presetColors[presetColor],
-	};
-};

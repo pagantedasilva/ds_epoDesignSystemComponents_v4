@@ -41,13 +41,10 @@ export const AlternativeText = ({ ...args }: IIcon) => {
 	return <MIcon {...args} aria-label="Global menu" title="Global menu" icon="apps" />;
 };
 
-export const EpoText = ({ ...args }: IIcon) => {
-	return <MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" />;
-};
-
 export const Sizes = ({ ...args }: IIcon) => {
 	return (
 		<>
+			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="x-small" />
 			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="small" />
 			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="medium" />
 			<MIcon {...args} aria-label="Global menu" title="Global menu" icon="search" size="large" />

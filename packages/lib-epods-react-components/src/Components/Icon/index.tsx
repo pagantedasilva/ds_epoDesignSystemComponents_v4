@@ -23,6 +23,7 @@ export const TestMIcon = (props: any) => {
 	);
 };
 
+// to be removed ? - not yet. Sidebar legacy uses it
 export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
 
@@ -42,16 +43,53 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 		</ThemeProvider>
 	);
 };
-// TODO: review v3.0
-const _MIcon = React.forwardRef((props: any, ref: any) => {
-	const { size = 'small', color, icon, className, ...rest } = props;
-	const defaultIcon = 'material-icons';
-	const cssClassName = className ? `${className} ${defaultIcon}` : defaultIcon;
+
+// const _MIcon = React.forwardRef((props: any, ref: any) => {
+// 	const { size = 'small', color, icon, className, ...rest } = props;
+// 	const defaultIcon = 'material-icons';
+// 	const cssClassName = className ? `${className} ${defaultIcon}` : defaultIcon;
+
+// 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
+// 	const sizeDefinition = isPresetSize ? sizes[size] : size;
+
+// 	const isPresetColor = ['validated', 'error', 'warning', 'large'].includes(color);
+// 	const colorDefinition = isPresetColor ? colors[color] : color;
+
+// 	return (
+// 		<i
+// 			ref={ref}
+// 			className={cssClassName}
+// 			style={{
+// 				...{
+// 					fontSize: sizeDefinition,
+// 					width: sizeDefinition,
+// 					height: sizeDefinition,
+// 					MinWidth: sizeDefinition,
+// 					MinHeight: sizeDefinition,
+// 					MaxWidth: sizeDefinition,
+// 					MaxHeight: sizeDefinition,
+// 					boxSizing: 'content-box',
+// 					color: colorDefinition,
+// 				},
+// 				...props.style,
+// 			}}
+// 			{...rest}
+// 		>
+// 			{props.icon}
+// 		</i>
+// 	);
+// });
+
+export const _MIcon = React.forwardRef((props: IIcon, ref: any) => {
+	const { size = 'small', color = 'inherit', icon, className, ...rest } = props;
+
+	const defaultIcon = `epo-icons icon-${icon}`;
+	const cssClassName = className ? `${className} epo-icons icon-${icon}` : defaultIcon;
 
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
 	const sizeDefinition = isPresetSize ? sizes[size] : size;
 
-	const isPresetColor = ['validated', 'error', 'warning', 'large', 'x-large'].includes(color);
+	const isPresetColor = ['validated', 'error', 'warning', 'information'].includes(color);
 	const colorDefinition = isPresetColor ? colors[color] : color;
 
 	return (
@@ -73,27 +111,9 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 				...props.style,
 			}}
 			{...rest}
-		>
-			{props.icon}
-		</i>
+		/>
 	);
 });
-
-// export const MIcon = React.forwardRef((props: IIcon, ref: any) => {
-// 	const { size, color, icon, className, presetSize, presetColor, ...rest } = props;
-
-// 	return (
-// 		<i
-// 			ref={ref}
-// 			className={`${props.className} epo-icons icon-${props.icon}`}
-// 			style={{
-// 				...iconStyle({ presetColor, presetSize, color, size }),
-// 				...props.style,
-// 			}}
-// 			{...rest}
-// 		/>
-// 	);
-// });
 
 export const MIcon = React.memo(_MIcon);
 
