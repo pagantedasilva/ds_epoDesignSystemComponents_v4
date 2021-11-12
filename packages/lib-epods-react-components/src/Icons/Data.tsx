@@ -929,7 +929,7 @@ import { Cached } from './Cached'
 import { BusinessCenter } from './BusinessCenter'
 import { Business } from './Business'
 import { BurstMode } from './BurstMode'
-import { Build } from './Build'
+//import { Build } from './Build'
 import { BugReport } from './BugReport'
 import { BubbleChart } from './BubbleChart'
 import { Brush } from './Brush'
@@ -2001,7 +2001,7 @@ export const data = [
     { data: { title: 'BusinessCenter', text: 'BusinessCenter', tag: <BusinessCenter />, description: 'import { BusinessCenter } from ./BusinessCenter', }, },
     { data: { title: 'Business', text: 'Business', tag: <Business />, description: 'import { Business } from ./Business', }, },
     { data: { title: 'BurstMode', text: 'BurstMode', tag: <BurstMode />, description: 'import { BurstMode } from ./BurstMode', }, },
-    { data: { title: 'Build', text: 'Build', tag: <Build />, description: 'import { Build } from ./Build', }, },
+    //{ data: { title: 'Build', text: 'Build', tag: <Build />, description: 'import { Build } from ./Build', }, },
     { data: { title: 'BugReport', text: 'BugReport', tag: <BugReport />, description: 'import { BugReport } from ./BugReport', }, },
     { data: { title: 'BubbleChart', text: 'BubbleChart', tag: <BubbleChart />, description: 'import { BubbleChart } from ./BubbleChart', }, },
     { data: { title: 'Brush', text: 'Brush', tag: <Brush />, description: 'import { Brush } from ./Brush', }, },
