@@ -8,6 +8,7 @@ import { barrel } from './rollup.barrel.ts';
 import json from '@rollup/plugin-json';
 import pkg from '../package.json';
 import copy from 'rollup-plugin-copy';
+import { iconsBarrel } from './rollup.barrel.icons.ts';
 import cssReleases from './rollup.css.releases.config'
 
 var external = require('@yelo/rollup-node-external');
