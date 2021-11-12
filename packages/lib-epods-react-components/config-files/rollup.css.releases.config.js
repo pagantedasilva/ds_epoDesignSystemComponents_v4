@@ -47,4 +47,5 @@ export default [
 	{...createCSS('iconography/index.js', 'iconography')},
 	{...createCSS('base-host.scss', 'base-host')},
 	{...createCSS('base-guest.scss', 'base-guest')},
+	{...createCSS('drupal-doc/index.js', 'drupal-doc')},
 ];

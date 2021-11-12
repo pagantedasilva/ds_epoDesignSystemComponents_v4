@@ -15,9 +15,11 @@ var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
-
-
-function createCSS(path, item) {
+function createCSS(path, item, cls = false) {
+	const _clear = cls ? clear({
+				targets: [distFolder], // required, point out which directories should be cleared.
+				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
+			}) : null
 	return {
 		input: 'src/Themes/CssFramework/'+path,
 		external: Object.keys(pkg.peerDependencies || {}),
@@ -37,12 +39,17 @@ function createCSS(path, item) {
 				format: 'umd',
 			},
 		],
+		_clear
 	}
 }
 
 export default [
+	//*
 	{
-		input: [...barrel.input, ...iconsBarrel.input],
+		input: [
+			...barrel.input, 
+			...iconsBarrel.input
+		],
 		output: [
 			{
 				dir: distFolder,
@@ -93,6 +100,7 @@ export default [
 			// }),
 		],
 	},
+	// */
 	{...createCSS('reset/index.js', 'reset')},
 	{...createCSS('reboot/index.js', 'reboot')},
 	{...createCSS('typography-corporate/index.js', 'typography-corporate')},
@@ -115,6 +123,7 @@ export default [
 	{...createCSS('iconography/index.js', 'iconography')},
 	{...createCSS('base-host.scss', 'base-host')},
 	{...createCSS('base-guest.scss', 'base-guest')},
+	{...createCSS('drupal-doc/index.js', 'drupal-doc')},
 	...cssReleases
 ];
 

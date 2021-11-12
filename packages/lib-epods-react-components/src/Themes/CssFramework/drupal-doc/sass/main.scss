@@ -1,0 +1,12 @@
+@charset 'UTF-8';
+
+@import '../../color-palette/sass/main.scss';
+@import '../../fontface-neutral/sass/main.scss';
+@import '../../sizing/sass/main.scss';
+@import '../../theme-light/sass/main.scss';
+@import '../../theme-dark/sass/main.scss';
+.epods-drupal-doc {
+    @import '../../layout/sass/main.scss';
+    @import '../../typography-neutral/sass/main.scss';
+    @import '../../utilities/sass/main.scss';
+}

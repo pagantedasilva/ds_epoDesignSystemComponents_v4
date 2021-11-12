@@ -931,7 +931,7 @@ export const iconsBarrel = {input: [
 'src/Icons/BusinessCenter/index.tsx',
 'src/Icons/Business/index.tsx',
 'src/Icons/BurstMode/index.tsx',
-'src/Icons/Build/index.tsx',
+//'src/Icons/Build/index.tsx',
 'src/Icons/BugReport/index.tsx',
 'src/Icons/BubbleChart/index.tsx',
 'src/Icons/Brush/index.tsx',
