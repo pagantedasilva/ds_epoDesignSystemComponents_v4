@@ -115,7 +115,8 @@ export enum PseudoState {
 	DISABLED = 'DISABLED',
 }
 
-export const ALL_STYLES: any = { //Record<State, Record<FormState, Record<PseudoState, StyleObject>>> = { // TODO: check
+export const ALL_STYLES: any = {
+	//Record<State, Record<FormState, Record<PseudoState, StyleObject>>> = { // TODO: check
 	[State.CHECKED]: {
 		[FormState.DEFAULT]: {
 			[PseudoState.DEFAULT]: {
@@ -210,9 +211,9 @@ export const CheckboxCheckmark = (
 ) => {
 	const state = $checked || $isIndeterminate ? State.CHECKED : State.UNCHECKED;
 	const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
-	const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT; 
+	const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT;
 	const styles = ALL_STYLES[state][formState][pseudoState];
-	
+
 	return {
 		// override base web defaults
 		...marginSize('0', '0', '0', '0'),

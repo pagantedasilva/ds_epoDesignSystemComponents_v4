@@ -62,8 +62,6 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 		sizeDefinition = SizesMap[size];
 	}
 
-	console.log('sizeDefinition', sizeDefinition, size);
-
 	return (
 		<i
 			ref={ref}
