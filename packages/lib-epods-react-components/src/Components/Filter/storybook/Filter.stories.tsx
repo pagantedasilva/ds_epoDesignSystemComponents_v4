@@ -267,8 +267,8 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 							aria-label="Checkbox label"
 							description={args.description || 'Optional text'}
 							onChange={() => {
-								checkItem(1, '');
-								checkItem(2, '');
+								checkItem(1);
+								checkItem(2);
 							}}
 							isIndeterminate={checkedItems[0].checked || checkedItems[1].checked}
 							checked={checkedItems[0].checked && checkedItems[1].checked}
@@ -283,7 +283,7 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 										description={args.description || 'Optional text'}
 										checked={checkedItems[0].checked}
 										onChange={() => {
-											checkItem(1, '');
+											checkItem(1);
 										}}
 									>
 										Subset A1
@@ -295,7 +295,7 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 										description={args.description || 'Optional text'}
 										checked={checkedItems[1].checked}
 										onChange={() => {
-											checkItem(2, '');
+											checkItem(2);
 										}}
 									>
 										Subset A2
@@ -309,8 +309,8 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 							aria-label="Checkbox label"
 							description={args.description || 'Optional text'}
 							onChange={() => {
-								checkItem(3, '');
-								checkItem(4, '');
+								checkItem(3);
+								checkItem(4);
 							}}
 							isIndeterminate={checkedItems[2].checked || checkedItems[3].checked}
 							checked={checkedItems[2].checked && checkedItems[3].checked}
@@ -325,7 +325,7 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 										description={args.description || 'Optional text'}
 										checked={checkedItems[2].checked}
 										onChange={() => {
-											checkItem(3, '');
+											checkItem(3);
 										}}
 									>
 										Subset B1
@@ -337,7 +337,7 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 										description={args.description || 'Optional text'}
 										checked={checkedItems[3].checked}
 										onChange={() => {
-											checkItem(4, '');
+											checkItem(4);
 										}}
 									>
 										Subset B2
@@ -355,9 +355,9 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 export const DropdownPanelFilter = () => {
 	const initialState = [
 		{ id: 1, label: 'Item A1', checked: false },
-		{ id: 2, label: 'Item A2', checked: true },
+		{ id: 2, label: 'Item A2', checked: false },
 		{ id: 3, label: 'Item B1', checked: false },
-		{ id: 4, label: 'Item B2', checked: true },
+		{ id: 4, label: 'Item B2', checked: false },
 	];
 	const [items, setItems] = React.useState(initialState);
 	const [expanded, setExpanded] = React.useState(false);
@@ -366,16 +366,14 @@ export const DropdownPanelFilter = () => {
 		setExpanded(!expanded);
 	};
 
-	const handleUpdate = (id, deselect) => {
+	const handleUpdate = (id: number, deselect: boolean) => {
+		console.log('id ', id);
 		setItems(
 			items.map(item =>
-				item.id === id
-					? deselect === 'deselect'
-						? { ...item, checked: false }
-						: { ...item, checked: !item.checked }
-					: item,
+				item.id === id ? (deselect ? { ...item, checked: false } : { ...item, checked: !item.checked }) : item,
 			),
 		);
+		console.log('end');
 	};
 
 	return (
@@ -403,13 +401,13 @@ export const DropdownPanelFilter = () => {
 			</div>
 			<div className="d-flex flex-column">
 				<div>
-					{items[0].checked && <Tag onActionClick={() => handleUpdate(1, 'deselect')}>Subset A1</Tag>}
-					{items[1].checked && <Tag onActionClick={() => handleUpdate(2, 'deselect')}>Subset A2</Tag>}
+					{items[0].checked && <Tag onActionClick={() => handleUpdate(1, true)}>Subset A1</Tag>}
+					{items[1].checked && <Tag onActionClick={() => handleUpdate(2, true)}>Subset A2</Tag>}
 					{items[0].checked && items[1].checked && (
 						<Tag
 							onActionClick={() => {
-								handleUpdate(1, 'deselect');
-								handleUpdate(2, 'deselect');
+								handleUpdate(1, true);
+								handleUpdate(2, true);
 							}}
 						>
 							Set A
@@ -417,13 +415,13 @@ export const DropdownPanelFilter = () => {
 					)}
 				</div>
 				<div>
-					{items[2].checked && <Tag onActionClick={() => handleUpdate(3, 'deselect')}>Subset B1</Tag>}
-					{items[3].checked && <Tag onActionClick={() => handleUpdate(4, 'deselect')}>Subset B2</Tag>}
+					{items[2].checked && <Tag onActionClick={() => handleUpdate(3, true)}>Subset B1</Tag>}
+					{items[3].checked && <Tag onActionClick={() => handleUpdate(4, true)}>Subset B2</Tag>}
 					{items[2].checked && items[3].checked && (
 						<Tag
 							onActionClick={() => {
-								handleUpdate(3, 'deselect');
-								handleUpdate(4, 'deselect');
+								handleUpdate(3, true);
+								handleUpdate(4, true);
 							}}
 						>
 							Set B
