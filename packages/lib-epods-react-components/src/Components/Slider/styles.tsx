@@ -1,6 +1,6 @@
 import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
-import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
+import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { focusRing } from '../../Themes/base/focusRing';
 import { IDummyProps } from './types';
 
@@ -56,8 +56,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 					alignItems: 'center',
 					justifyContent: 'center',
 					...borderRadius('50%'),
-					...borderWidth('0.1rem'),
-					...borderColor($theme.slider.thumbBorder),
+					...borderWidth('0'),
 					borderStyle: 'solid',
 					textAlign: 'center' as 'center',
 					backgroundColor: $theme.slider.thumbBackground,
@@ -71,8 +70,7 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 				height: $theme.slider.thumbHeight,
 				width: $theme.slider.thumbWidth,
 				...borderRadius('0.5rem'),
-				...borderWidth('0.1rem'),
-				...borderColor($theme.slider.thumbBorder),
+				...borderWidth('0'),
 				backgroundColor: $theme.slider.thumbBackground,
 				boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
 				':focus': props.disabled ? null : focusRing,
@@ -92,6 +90,9 @@ export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 			return {
 				width: $theme.slider.thumbTickWidth,
 				height: $theme.slider.thumbTickHeight,
+				position: 'absolute',
+				top: '0.7rem',
+				backgroundColor: 'var(--epods--color-bluegrey-600)',
 			};
 		},
 	};
@@ -105,6 +106,8 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 					top: 'unset',
 					fontFamily: $theme.slider.fontFamily,
 					color: $theme.slider.fontColor,
+					outline: 'none',
+					backgroundColor: 'none',
 				};
 			}
 			return {
@@ -115,6 +118,9 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				top: $theme.slider.thumbValueTop,
 				width: 'auto',
 				height: $theme.slider.thumbTickHeight,
+				outline: 'none',
+				backgroundColor: 'none',
+				padding: 0,
 			};
 		},
 	};

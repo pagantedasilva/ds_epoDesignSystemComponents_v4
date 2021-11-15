@@ -11,7 +11,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { overrides, ...rest } = props;
 
 	const _iconSize =
-		props.size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 
 	return (
 		<Input

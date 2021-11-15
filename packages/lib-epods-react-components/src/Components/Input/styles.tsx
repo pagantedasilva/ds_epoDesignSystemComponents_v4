@@ -29,7 +29,6 @@ export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
 		maxWidth: '100%',
 		minWidth: '0',
 		...$theme.typography.fontBaseP,
-		//fontSize: 'var(--epods--font-size-p)',
 		fontSize:
 			props.size === 'large'
 				? 'var(--epods--input-large-font-size)'
@@ -38,7 +37,7 @@ export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
 				: props.size === 'mini'
 				? 'var(--epods--input-mini-font-size)'
 				: 'var(--epods--input-default-font-size)',
-		//color: 'var(--epods--color-text-primary)', //TODO: review v3.0
+		color: 'var(--epods--color-text-primary)',
 	};
 };
 
@@ -93,7 +92,7 @@ const InputDisabledStyles = ($theme: any) => {
 		...borderColor($theme.colors.inputBorderDisabled),
 		...borderWidth($theme.input.inputBorderWidth),
 		backgroundColor: $theme.colors.inputFill,
-		color: $theme.colors.grey500, //TODO: Theming
+		color: 'var(--epods--color-text-disabled)',
 		':hover': {
 			backgroundColor: $theme.colors.inputFill,
 		},

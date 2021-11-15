@@ -1,5 +1,4 @@
 import React from 'react';
-import { withPermissions } from '../../Utilities/hoc/withPermissions';
 import { ContextMenuTriggerView, ContextMenuView, MenuItemView, LabelView, SubMenuView } from './view';
 
 import { Client as Styletron } from 'styletron-engine-atomic';

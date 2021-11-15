@@ -13,24 +13,28 @@ import {
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
 
-/* const CloseIcon = ({ style, ...args }: any) => { //TODO: revision v3.0 confirm it can be deleted
+import * as meta from '../../meta-data.json';
+import { useStyletron } from '../../Themes';
+import { MIcon } from '../Icon';
+
+export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }: any) => {
 	const [css]: any = useStyletron();
 	return (
 		<MIcon
 			{...args}
-			icon="clear"
-			size="1.8rem"
-			role="button"
-			tabIndex={0}
+			icon="close"
+			size="small"
+			role={role}
+			tabIndex={tabIndex}
 			className={css({
 				cursor: 'pointer',
 				':focus': focusRing,
+				color: 'var(--epods--color-text-primary)',
+				...style,
 			})}
 		/>
 	);
-}; */
-import { CloseIcon } from '../../Utilities/utils/Theming';
-import * as meta from '../../meta-data.json';
+};
 
 export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
@@ -95,22 +99,12 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 			style: () => {
 				return {
 					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
-					// ':before': {
-					// 	content: "'close' !important",
-					// 	fontFamily: 'Material Icons',
-					// 	display: 'block',
-					// 	position: 'absolute',
-					// 	zIndex: 1,
-					// 	color: '#5E7C8F',
-					// 	fontSize: '1.8rem',
-					// },
 				};
 			},
 		},
 		EndEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					//...inputBackStyle,
 					...IconAfterInputStyles($theme),
 					backgroundColor: 'transparent',
 				};
