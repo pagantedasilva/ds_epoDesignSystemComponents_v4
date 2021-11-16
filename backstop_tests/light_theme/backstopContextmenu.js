@@ -44,7 +44,7 @@ module.exports = {
 			label: 'with default mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-contextmenu--info&args=&viewMode=story',
-			rightClickSelector: '.react-contextmenu-wrapper',
+			onReadyScript: 'puppet/custom/contextRightClick.js',
 			postInteractionWait: 3000,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -53,9 +53,8 @@ module.exports = {
 			label: 'with nested mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-contextmenu--nested&args=&viewMode=story',
-			rightClickSelector: '.react-contextmenu-wrapper',
+			onReadyScript: 'puppet/custom/contextRightClick.js',
 			postInteractionWait: 3000,
-			// clickSelector: '.react-contextmenu-item.react-contextmenu-item--selected',
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -63,7 +62,7 @@ module.exports = {
 			label: 'with nested components',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-contextmenu--nested-components&args=&viewMode=story',
-			rightClickSelector: '.react-contextmenu-wrapper',
+			onReadyScript: 'puppet/custom/contextRightClick.js',
 			postInteractionWait: 3000,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -72,7 +71,7 @@ module.exports = {
 			label: 'with nested disabled',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-contextmenu--nested-disabled&args=&viewMode=story',
-			rightClickSelector: '.react-contextmenu-wrapper',
+			onReadyScript: 'puppet/custom/contextRightClick.js',
 			postInteractionWait: 3000,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

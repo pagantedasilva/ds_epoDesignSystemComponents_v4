@@ -114,17 +114,15 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
-		// {
-		// 	label: 'in web component trigger popover',
-		// 	url:
-		// 		'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--popover-in-web-component&args=&viewMode=story',
-		// 	clickSelectors: ['#root button:first-child'],
-		// 	postInteractionWait: 5000,
-		// 	hoverSelectors: ['#root button:nth-child(3)'],
-		// 	selectorExpansion: true,
-		// 	misMatchThreshold: 0,
-		// 	requireSameDimensions: true,
-		// },
+		{
+			label: 'in web component trigger popover',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-popover--popover-in-web-component&args=&viewMode=story',
+			onReadyScript: 'puppet/custom/popoverWebClick.js',
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/light_theme/popover_test/bitmaps_reference',
