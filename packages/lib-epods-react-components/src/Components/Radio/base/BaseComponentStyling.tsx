@@ -25,13 +25,13 @@ export const BaseComponentStyling = (props: any) => ({
 	},
 	Label: {
 		style: ({ $theme, $disabled }: any) => {
-			const marginButton = props.description ? {} : { marginBottom: $theme.radio.labelPadding };
+			const marginBottom = props.description ? {} : { marginBottom: $theme.radio.labelPadding };
 			return {
-				...marginButton,
+				...marginBottom,
 				paddingLeft: $theme.radio.labelPadding,
 				alignItems: 'center',
 				overflow: 'hidden',
-				whiteSpace: 'nowrap' as 'nowrap',
+				whiteSpace: 'nowrap',
 				textOverflow: 'ellipsis',
 
 				lineHeight: $theme.radio.labelHeight,
@@ -39,18 +39,18 @@ export const BaseComponentStyling = (props: any) => ({
 				fontSize: $theme.radio.labelSize,
 				marginRight: $theme.radio.labelHPadding,
 
-				color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor, // TODO: review disabled var is not working properly
+				color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
 			};
 		},
 	},
 	Input: {
 		style: ({ $theme }: any) => {
-			const marginButton = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding };
+			const marginBottom = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding };
 			return {
 				cursor: !props.disabled ? 'pointer' : 'not-allowed',
 				height: $theme.checkbox.tickSize,
 				width: $theme.checkbox.tickSize,
-				...marginButton,
+				...marginBottom,
 			};
 		},
 		props: {

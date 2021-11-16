@@ -116,7 +116,6 @@ export enum PseudoState {
 }
 
 export const ALL_STYLES: any = {
-	//Record<State, Record<FormState, Record<PseudoState, StyleObject>>> = { // TODO: check
 	[State.CHECKED]: {
 		[FormState.DEFAULT]: {
 			[PseudoState.DEFAULT]: {
