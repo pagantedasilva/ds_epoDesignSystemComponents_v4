@@ -97,7 +97,7 @@ export const FilterOnOverlayDialog = ({ ...args }: CardIPropTypes) => {
 									className={`test-class mb-m`}
 									id={`test-id-${index}`}
 									name={`test-name-${index}`}
-									checked={car.value}
+									checked={car.checked}
 									onChange={(e: any) => {
 										const target = e.target as HTMLInputElement;
 										const newArr = [
@@ -258,9 +258,16 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 			? { paddingRight: 'var(--epods--space-inset-l)' }
 			: { paddingLeft: 'var(--epods--space-inset-l)' };
 	};
+
 	return (
 		<>
 			<div style={{ display: 'inline-block', width: '30rem' }}>
+				<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
+					<div className="h4">Pre-defined filters</div>
+					<Badge className="ml-s" theme="grey">
+						{checkedItems.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
+					</Badge>
+				</div>
 				<FocusManager whitelistSelector="div">
 					<div tabIndex={0}>
 						<CheckboxDoc
@@ -286,7 +293,7 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 											checkItem(1);
 										}}
 									>
-										Subset A1
+										Item A1
 									</CheckboxDoc>
 								</div>
 								<div tabIndex={0}>
@@ -298,7 +305,7 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 											checkItem(2);
 										}}
 									>
-										Subset A2
+										Item A2
 									</CheckboxDoc>
 								</div>
 							</FocusManager>
@@ -328,7 +335,7 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 											checkItem(3);
 										}}
 									>
-										Subset B1
+										Item B1
 									</CheckboxDoc>
 								</div>
 								<div tabIndex={0}>
@@ -340,7 +347,7 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 											checkItem(4);
 										}}
 									>
-										Subset B2
+										Item B2
 									</CheckboxDoc>
 								</div>
 							</FocusManager>
