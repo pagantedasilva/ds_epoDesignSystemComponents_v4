@@ -6,6 +6,7 @@ import { Ripple } from 'primereact/ripple';
 import { PaginatorTemplateOptions } from './types';
 import { Dropdown as DSDropdown } from '../Dropdown';
 import { OnChangeParams } from '../Dropdown/types';
+import { borderColor } from '../../Utilities/utils/Theming';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks =
@@ -230,14 +231,19 @@ const CurrentPageReportWithSearch = (props: any) => {
 			<DSDropdown
 				id="epo-dropdown-97586"
 				name="epo-dropdown-97586"
-				ControlContainerStyle={{ minWidth: '5.6rem', maxWidth: '7rem', borderRadius: 0 }}
+				ControlContainerStyle={{
+					minWidth: '5.6rem',
+					maxWidth: '7rem',
+					borderRadius: 0,
+					...borderColor('var(--epods--color-border)'),
+				}}
 				clearable={false}
 				preset="combo"
 				placeholder=" "
 				value={props.page}
 				onChange={(e: OnChangeParams) => onDropdownPageChange(e, props)}
 				options={items}
-				className="combo-select"
+				className="paginator-combo-select"
 				maxDropdownHeight="20rem"
 				IconsContainerStyle={{ paddingRight: '0' }}
 				noResultsMsg=" "
@@ -272,7 +278,7 @@ const onPageInputChange = (event: any, props: any) => {
 };
 
 const onDropdownPageChange = (event: any, props: any) => {
-	const page = event.value[0].id;
+	const page = event.value[0]?.id;
 	const first = page ? props.rows * (page - 1) : 0;
 
 	props.setCustomFirst(first);
@@ -365,7 +371,7 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
 		return (
 			<Button
 				style={{ marginRight: '0.4rem' }}
-				className={highlightClass}
+				className={`${highlightClass} p-page-btn`}
 				theme="minimal"
 				onClick={options.onClick}
 			>
@@ -400,7 +406,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 		return (
 			<Button
 				style={{ marginRight: '0.4rem' }}
-				className={highlightClass}
+				className={`${highlightClass} p-page-btn`}
 				theme="tertiary"
 				onClick={options.onClick}
 			>

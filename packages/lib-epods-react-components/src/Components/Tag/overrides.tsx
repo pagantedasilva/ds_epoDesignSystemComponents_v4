@@ -27,6 +27,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 				'data-epo': `epo-tag-${meta.version}`,
 				part: `epo-tag-${meta.version}`,
 				className: `tag ${props.className}`,
+				role: 'button',
+				tabIndex: 1,
 			},
 		},
 		Action: {

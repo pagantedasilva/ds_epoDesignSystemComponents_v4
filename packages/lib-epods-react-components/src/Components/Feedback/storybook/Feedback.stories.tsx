@@ -42,53 +42,47 @@ export default {
 	},
 };
 
-export const Info = ({ text = 'Feedback message', kind = 'info', ...args }: IPropTypes) => (
-	<Feedback text={text} kind={kind} {...args} />
+const feedbackSimpleText = 'Feedback message';
+
+export const Info = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="info" className="w-100" />
 );
 
-export const Success = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="positive" />
+export const Success = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="positive" className="w-100" />
 );
 
-export const Warning = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="warning" />
+export const Warning = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="warning" className="w-100" />
 );
 
-export const Error = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="negative" />
+export const Error = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="negative" className="w-100" />
 );
 
-export const Link = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback text={'Feedback message'} kind="negative" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+export const Link = ({ ...args }: IPropTypes) => (
+	<Feedback
+		{...args}
+		text={feedbackSimpleText}
+		kind="negative"
+		link={{ text: 'Undo', url: 'javascript:void(0)' }}
+		className="w-100"
+	/>
 );
 
-export const Autohide = ({ text = 'Feedback message', ...args }: IPropTypes) => (
+const feedbackLongText = 'Here is a clear explanation of the message props: autohide duration= 10000';
+export const Autohide = ({ ...args }: IPropTypes) => (
 	<>
-		<Feedback
-			text={'Here is a clear explanation of the message props: autohide duration= 10000'}
-			autoHideDuration={10000}
-			kind="info"
-		/>
+		<Feedback text={feedbackLongText} autoHideDuration={10000} kind="info" className="w-100" />
 		<br />
-		<Feedback
-			text={'Here is a clear explanation of the message props: autohide duration= 10000'}
-			autoHideDuration={10000}
-			kind="negative"
-		/>
+		<Feedback text={feedbackLongText} autoHideDuration={10000} kind="negative" className="w-100" />
 		<br />
-		<Feedback
-			text={'Here is a clear explanation of the message props: autohide duration= 10000'}
-			kind="warning"
-			autoHideDuration={10000}
-		/>
+		<Feedback text={feedbackLongText} kind="warning" autoHideDuration={10000} className="w-100" />
 		<br />
-		<Feedback
-			text={'Here is a clear explanation of the message props: autohide duration= 20000'}
-			kind="positive"
-			autoHideDuration={20000}
-		/>
+		<Feedback text={feedbackLongText} kind="positive" autoHideDuration={20000} className="w-100" />
 	</>
 );
+
 export const LongText = ({ text, ...args }: IPropTypes) => (
 	<Feedback
 		{...args}
@@ -97,8 +91,10 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 		text={
 			'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 		}
+		className="w-100"
 	/>
 );
+
 export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 	<div>
 		<_Feedback
@@ -116,12 +112,18 @@ export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 			text={
 				'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 			}
+			className="w-100"
 		/>
 	</div>
 );
 
-export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback displayTitleOnTooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+export const Tooltip = ({ link, ...args }: IPropTypes) => (
+	<Feedback
+		displayTitleOnTooltip
+		text={feedbackSimpleText}
+		link={{ text: `Undo`, url: 'javascript:void(0)' }}
+		className="w-100"
+	/>
 );
 
 export const RefOverrides = () => {

@@ -29,13 +29,6 @@ export default {
 		tabIndex: { table: { category: 'Header item properties' } },
 		'header-props': { table: { category: 'Header item properties' } },
 	},
-	decorators: [
-		/* Story => (
-			<div style={{ width: '50rem' }}>
-				<Story />
-			</div>
-		), */
-	],
 	parameters: {
 		docs: {
 			source: {
@@ -84,7 +77,7 @@ export const ActionButton = ({ ...args }: IPropTypes) => {
 
 export const Variants = (args: IPropTypes) => {
 	const [value, setValue] = useState(false);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	return (
 		<div style={{ width: '50rem' }}>
@@ -98,7 +91,12 @@ export const Variants = (args: IPropTypes) => {
 						}
 					>
 						<div>Panel header</div>
-						<div className="d-flex align-items-center" onClick={(e: any) => { e.stopPropagation() }}>
+						<div
+							className="d-flex align-items-center"
+							onClick={(e: any) => {
+								e.stopPropagation();
+							}}
+						>
 							<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some summary '}</p>
 							<Button theme="tertiary">Action</Button>
 						</div>
@@ -172,13 +170,11 @@ export const RefOverrides = () => {
 	const [value, setValue] = useState<any>('');
 	const [expanded, setExpanded] = useState(false);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
-
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
 
 	return (
 		<div>
@@ -192,7 +188,7 @@ export const RefOverrides = () => {
 					expanded={expanded}
 					onChange={() => setExpanded(!expanded)}
 					title={
-						<div className="d-flex p-xl justify-content-space-between w-100">
+						<div className="d-flex justify-content-space-between w-100">
 							Panel header<div>1324</div>
 						</div>
 					}
