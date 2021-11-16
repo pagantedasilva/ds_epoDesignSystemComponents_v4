@@ -259,7 +259,7 @@ export const CustomBackground = ({ ...args }: CardProps) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card {...args} header={CustomHeader} headerBackground="var(--epods--color-bluegrey-50)" {...args}>
+			<Card header={CustomHeader} hideSeparator headerBackground="var(--epods--color-bluegrey-50)">
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link

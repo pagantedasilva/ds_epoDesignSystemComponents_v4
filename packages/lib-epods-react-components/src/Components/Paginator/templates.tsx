@@ -5,6 +5,7 @@ import { Input } from '../Input';
 import { Ripple } from 'primereact/ripple';
 import { PaginatorTemplateOptions } from './types';
 import { Dropdown as DSDropdown } from '../Dropdown';
+import { OnChangeParams } from '../Dropdown/types';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks =
@@ -156,7 +157,7 @@ const CurrentPageReportWithSimpleInput = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 		</span>
@@ -171,7 +172,7 @@ const CurrentPageReportWithInputAndLabel = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 			<span
@@ -206,7 +207,7 @@ const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 		</div>
@@ -234,7 +235,7 @@ const CurrentPageReportWithSearch = (props: any) => {
 				preset="combo"
 				placeholder=" "
 				value={props.page}
-				onChange={e => onDropdownPageChange(e, props)}
+				onChange={(e: OnChangeParams) => onDropdownPageChange(e, props)}
 				options={items}
 				className="combo-select"
 				maxDropdownHeight="20rem"
@@ -245,7 +246,7 @@ const CurrentPageReportWithSearch = (props: any) => {
 				overrides={{
 					Root: {
 						style: ({ $isFocused }: any) => {
-							const isFocused = $isFocused ? { zIndex: 1 } : {};
+							const isFocused = $isFocused ? { zIndex: 1 } : { zIndex: 0 };
 							return {
 								...isFocused,
 								position: 'relative',
@@ -271,6 +272,10 @@ const onPageInputChange = (event: any, props: any) => {
 };
 
 const onDropdownPageChange = (event: any, props: any) => {
+	const page = event.value[0].id;
+	const first = page ? props.rows * (page - 1) : 0;
+
+	props.setCustomFirst(first);
 	props.setCurrentPage(event.value);
 };
 
