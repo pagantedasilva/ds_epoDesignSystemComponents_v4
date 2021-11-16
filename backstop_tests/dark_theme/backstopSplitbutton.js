@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Splitbutton light visual tests',
+	id: 'Splitbutton dark visual tests',
 	viewports: [
 		{
 			label: 'XS',
@@ -81,11 +81,11 @@ module.exports = {
 		},
 	],
 	paths: {
-		bitmaps_reference: 'backstop_data/light_theme/splitbutton_test/bitmaps_reference',
-		bitmaps_test: 'backstop_data/light_theme/splitbutton_test/bitmaps_test',
+		bitmaps_reference: 'backstop_data/dark_theme/splitbutton_test/bitmaps_reference',
+		bitmaps_test: 'backstop_data/dark_theme/splitbutton_test/bitmaps_test',
 		engine_scripts: 'backstop_data/engine_scripts',
-		html_report: 'backstop_data/light_theme/splitbutton_test/html_report',
-		ci_report: 'backstop_data/light_theme/splitbutton_test/ci_report',
+		html_report: 'backstop_data/dark_theme/splitbutton_test/html_report',
+		ci_report: 'backstop_data/dark_theme/splitbutton_test/ci_report',
 	},
 	report: ['browser'],
 	engine: 'puppeteer',

@@ -1,5 +1,5 @@
 module.exports = {
-	id: 'Dossierinput light visual tests',
+	id: 'Dossierinput dark visual tests',
 	viewports: [
 		{
 			label: 'XS',
@@ -112,11 +112,11 @@ module.exports = {
 		},
 	],
 	paths: {
-		bitmaps_reference: 'backstop_data/light_theme/dossierinput_test/bitmaps_reference',
-		bitmaps_test: 'backstop_data/light_theme/dossierinput_test/bitmaps_test',
+		bitmaps_reference: 'backstop_data/dark_theme/dossierinput_test/bitmaps_reference',
+		bitmaps_test: 'backstop_data/dark_theme/dossierinput_test/bitmaps_test',
 		engine_scripts: 'backstop_data/engine_scripts',
-		html_report: 'backstop_data/light_theme/dossierinput_test/html_report',
-		ci_report: 'backstop_data/light_theme/dossierinput_test/ci_report',
+		html_report: 'backstop_data/dark_theme/dossierinput_test/html_report',
+		ci_report: 'backstop_data/dark_theme/dossierinput_test/ci_report',
 	},
 	report: ['browser'],
 	engine: 'puppeteer',
