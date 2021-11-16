@@ -21,6 +21,7 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 		zIndex: 'var(--epods--zindex-dialog)' as any,
 		...paddingSize('1.8rem', '2.6rem', '1.8rem', '2.6rem'),
 		...dialogDialogColor(props.kind, theme),
+		width: '400px',
 	};
 };
 
