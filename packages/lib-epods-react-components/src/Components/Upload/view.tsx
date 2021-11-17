@@ -1,5 +1,5 @@
-import React, { forwardRef } from 'react';
-import { Icon } from '../Icon';
+import React from 'react';
+import { MIcon } from '../Icon';
 import { useStyletron } from 'baseui';
 import { languageProvider } from './i18n';
 import { FileUpload } from 'primereact/fileupload';
@@ -11,7 +11,7 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
 	const [useCss] = useStyletron();
 	return (
 		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
-			<Icon icon="file_upload" color="rgb(159, 164, 170)"></Icon>
+			<MIcon icon="file_upload" color="rgb(159, 164, 170)" size="var(--epods--icon-small)" />
 			<span>{dragDropLabel}</span>
 		</div>
 	);
@@ -19,21 +19,22 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
 
 export const View = (props: IDummyProps) => {
 	const { rootref, testId = 'epo-upload', ...rest } = props;
-	const uploadOptions = { label: 'Upload', icon: <Icon icon="file_upload" />, className: 'pi-upload-button' };
+	const cssVersion = `epo-upload-${meta.version}`;
+
+	const uploadOptions = {
+		label: props.uploadLabel || languageProvider.en.uploadLabel,
+		icon: <MIcon icon="file_upload" size="var(--epods--icon-small)" />,
+		className: 'pi-upload-button',
+	};
+
 	const cancelOptions = {
 		label: props.cancelLabel || languageProvider.en.cancelLabel,
-		icon: <Icon icon="delete_sweep" />,
+		icon: <MIcon icon="delete_sweep" color="var(--epods--color-grey-700)" size="var(--epods--icon-small)" />,
 		className: 'pi-delete-button',
 	};
-	const cssVersion = `epo-upload-${meta.version}`;
-	
+
 	return (
-		<div
-			data-testid={testId}
-			data-epo={cssVersion}
-			{...{ part: cssVersion }}
-			className={cssVersion}
-		>
+		<div data-testid={testId} data-epo={cssVersion} {...{ part: cssVersion }} className={cssVersion}>
 			<FileUpload
 				ref={rootref}
 				{...rest}
@@ -43,7 +44,6 @@ export const View = (props: IDummyProps) => {
 				emptyTemplate={() => (
 					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
 				)}
-				// cancelLabel={props.cancelLabel || languageProvider.en.cancelLabel} // TODO: review v3.0
 				multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
