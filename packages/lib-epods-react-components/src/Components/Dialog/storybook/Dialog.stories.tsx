@@ -150,7 +150,7 @@ export const Sizes = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropT
 				isOpen={isOpen}
 				onClose={() => setIsOpen(false)}
 				header="Lorem ipsum dolor sit amet"
-				size="mini"
+				size="compact"
 				{...args}
 			>
 				{/* <ModalHeader>Lorem ipsum dolor sit amet</ModalHeader> */}
@@ -160,10 +160,12 @@ export const Sizes = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropT
 					Accumsan, cursus in maecenas sit convallis.
 				</p>
 				<DialogFooter>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s" size="mini">
 						Cancel
 					</Button>
-					<Button onClick={() => setIsOpen(false)}>Accept</Button>
+					<Button onClick={() => setIsOpen(false)} size="mini">
+						Accept
+					</Button>
 				</DialogFooter>
 			</Dialog>
 		</>

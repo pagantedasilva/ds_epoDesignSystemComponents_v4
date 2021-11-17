@@ -11,6 +11,33 @@ const ModalSizes: { [key: string]: string } = {
 	mini: 'var(--epods--dialog-mini-size)',
 };
 
+const PaddingSizes: { [key: string]: string } = {
+	large: {
+		top: 'var(--epods--dialog-large-top-padding)',
+		right: 'var(--epods--dialog-large-right-padding)',
+		bottom: 'var(--epods--dialog-large-bottom-padding)',
+		left: 'var(--epods--dialog-large-left-padding)',
+	},
+	default: {
+		top: 'var(--epods--dialog-default-top-padding)',
+		right: 'var(--epods--dialog-default-right-padding)',
+		bottom: 'var(--epods--dialog-default-bottom-padding)',
+		left: 'var(--epods--dialog-default-left-padding)',
+	},
+	compact: {
+		top: 'var(--epods--dialog-compact-top-padding)',
+		right: 'var(--epods--dialog-compact-right-padding)',
+		bottom: 'var(--epods--dialog-compact-bottom-padding)',
+		left: 'var(--epods--dialog-compact-left-padding)',
+	},
+	mini: {
+		top: 'var(--epods--dialog-mini-top-padding)',
+		right: 'var(--epods--dialog-mini-right-padding)',
+		bottom: 'var(--epods--dialog-mini-bottom-padding)',
+		left: 'var(--epods--dialog-mini-left-padding)',
+	},
+};
+
 export const dialogRootStyles = (theme: typeof Theme) => {
 	return {
 		color: 'var(--epods--color-grey-950)',
@@ -23,14 +50,19 @@ export const dialogRootStyles = (theme: typeof Theme) => {
 
 export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 	const { size = 'default' } = props;
-	const isPresetDialogWidth = ['large', 'default', 'compact', 'mini'].includes(size);
-	const width = isPresetDialogWidth ? ModalSizes[size] : size;
+	const isPresetDialogSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	const width = isPresetDialogSize ? ModalSizes[size] : size;
+
+	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
+	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
+	const bottomPadding = isPresetDialogSize ? PaddingSizes[size].bottom : size;
+	const leftPadding = isPresetDialogSize ? PaddingSizes[size].left : size;
 
 	return {
 		position: 'relative',
 		boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
 		zIndex: 'var(--epods--zindex-dialog)' as any,
-		...paddingSize('1.8rem', '2.6rem', '1.8rem', '2.6rem'),
+		...paddingSize(topPadding, rightPadding, bottomPadding, leftPadding),
 		...dialogDialogColor(props.kind, theme),
 		width,
 	};
