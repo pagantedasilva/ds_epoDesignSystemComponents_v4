@@ -4,6 +4,13 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
+const ModalSizes: { [key: string]: string } = {
+	large: 'var(--epods--dialog-large-size)',
+	default: 'var(--epods--dialog-default-size)',
+	compact: 'var(--epods--dialog-compact-size)',
+	mini: 'var(--epods--dialog-mini-size)',
+};
+
 export const dialogRootStyles = (theme: typeof Theme) => {
 	return {
 		color: 'var(--epods--color-grey-950)',
@@ -15,13 +22,17 @@ export const dialogRootStyles = (theme: typeof Theme) => {
 };
 
 export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
+	const { size = 'default' } = props;
+	const isPresetDialogWidth = ['large', 'default', 'compact', 'mini'].includes(size);
+	const width = isPresetDialogWidth ? ModalSizes[size] : size;
+
 	return {
 		position: 'relative',
 		boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
 		zIndex: 'var(--epods--zindex-dialog)' as any,
 		...paddingSize('1.8rem', '2.6rem', '1.8rem', '2.6rem'),
 		...dialogDialogColor(props.kind, theme),
-		width: '400px',
+		width,
 	};
 };
 

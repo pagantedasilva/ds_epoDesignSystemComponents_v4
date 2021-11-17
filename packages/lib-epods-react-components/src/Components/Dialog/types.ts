@@ -48,10 +48,14 @@ export interface ISharedOwnProps {
 	 * Hides the header
 	 */
 	hideHeader?: boolean;
+	/**
+	 * Size dialog
+	 */
+	size?: 'large' | 'default' | 'compact' | 'mini' | string;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ModalProps & Omit<React.ComponentProps<'div'>, 'ref'>;
+type ISharedExternalProps = Omit<ModalProps, 'size'> & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

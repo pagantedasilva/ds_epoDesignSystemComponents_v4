@@ -6,7 +6,7 @@
 	--epods--dialog-body-padding-horizontal: 2.6rem;
 	--epods--dialog-body-padding-vertical: 1.8rem;
 	--epods--dialog-text-color: var(--epods--color-text-primary);
-	
+
 	/**
     STATUS
     */
@@ -42,4 +42,26 @@
 	--epods--dialog-header-font-height: var(--epods--line-height-h4);
 	--epods--dialog-header-font-font: var(--epods--font-secondary-semibold);
 	--epods--dialog-header-margin: 1.8rem;
+
+	/**
+	MODAL SIZING
+	*/
+	--epods--dialog-large-size: 60rem;
+	--epods--dialog-default-size: 50rem;
+	--epods--dialog-compact-size: 50rem;
+	--epods--dialog-mini-size: 42rem;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--dialog-large-size: 65rem;
+		--epods--dialog-default-size: 55rem;
+		--epods--dialog-compact-size: 55rem;
+		--epods--dialog-mini-size: 47rem;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--dialog-large-size: 70rem;
+		--epods--dialog-default-size: 60rem;
+		--epods--dialog-compact-size: 60rem;
+		--epods--dialog-mini-size: 52rem;
+	}
 }

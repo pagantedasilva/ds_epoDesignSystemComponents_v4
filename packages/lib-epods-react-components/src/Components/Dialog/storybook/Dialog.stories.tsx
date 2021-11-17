@@ -140,7 +140,7 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 };
 
 export const Sizes = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [isOpen, setIsOpen] = useState(true);
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
@@ -150,6 +150,7 @@ export const Sizes = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropT
 				isOpen={isOpen}
 				onClose={() => setIsOpen(false)}
 				header="Lorem ipsum dolor sit amet"
+				size="mini"
 				{...args}
 			>
 				{/* <ModalHeader>Lorem ipsum dolor sit amet</ModalHeader> */}
