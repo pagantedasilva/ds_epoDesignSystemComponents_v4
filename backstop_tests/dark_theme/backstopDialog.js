@@ -41,26 +41,26 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'with default mode',
+			label: 'opens in default mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
-			clickSelectors: ['#root button'],
+			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with footer',
+			label: 'opens with footer',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--footer&args=&viewMode=story',
-			clickSelectors: ['#root button:first-child', '#root button:nth-child(2)'],
+			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child', '#root button:nth-child(2)'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'with custom header',
+			label: 'opens with custom header',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--custom-header&args=&viewMode=story',
-			clickSelectors: ['#root button'],
+			clickSelectors: ['.icon-wb_sunny', '.p-m > button:last-child'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -68,6 +68,7 @@ module.exports = {
 			label: 'check if icons exist',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-dialog--info&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny'],
 			selectors: ['#root i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,

@@ -116,9 +116,8 @@ module.exports = {
 			label: 'check if icons exist',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-datepicker--info&args=&viewMode=story',
-			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
-			selectors: ['#root i'],
-			selectorExpansion: true,
+			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
+			selectors: ['#root div:nth-child(2) div:nth-child(2) input', '.material-icons'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},

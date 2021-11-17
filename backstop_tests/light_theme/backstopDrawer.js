@@ -90,6 +90,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=overlays-drawer--drawer-top&args=&viewMode=story',
 			selectors: ['#root i'],
+			clickSelectors: ['#root button'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

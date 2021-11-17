@@ -44,7 +44,7 @@ module.exports = {
 			label: 'with default mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--info&args=&viewMode=story',
-			clickSelector: '.undefined.material-icons',
+			clickSelector: '.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -53,7 +53,7 @@ module.exports = {
 			label: 'with preset combo mode',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
-			clickSelector: '.undefined.material-icons',
+			clickSelector: '.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -62,10 +62,7 @@ module.exports = {
 			label: 'with multi-select mode after adding option',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
-			clickSelectors: [
-				"span[class='epo-gsb-ak epo-gsb-di epo-gsb-ek'] i[class='undefined material-icons']",
-				"li[id='bui-4'] span:nth-child(3)",
-			],
+			clickSelectors: ['div#root div:last-child', "li[id='bui-4'] span:nth-child(3)"],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -83,7 +80,7 @@ module.exports = {
 			label: 'with items after depending on label',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
-			clickSelector: '.undefined.material-icons',
+			clickSelector: '.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -93,24 +90,6 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
 			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'with different sizes',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--sizes&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'in web component',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-dropdown--dropdown-in-web-component&args=&viewMode=story',
-			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
