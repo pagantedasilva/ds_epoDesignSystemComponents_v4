@@ -2,7 +2,7 @@ import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonKinds, buttonSizes, shapes } from '../styles';
 import * as meta from '../../../meta-data.json';
 
-export const BaseComponentStyling = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
+export const BaseComponentStyling = (props: any, childrenText: any, ariaChecked: any) => {
 	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;
 	return {
 		BaseButton: {
@@ -10,7 +10,7 @@ export const BaseComponentStyling = (props: any, newProps: any, childrenText: an
 				return {
 					...buttonBaseStyle(props),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds(newProps, isSelected, props.navigationStyle),
+					...buttonKinds({ ...props, kind: props.theme }, isSelected, props.navigationStyle),
 					...shapes(props),
 					position: 'relative',
 				};
