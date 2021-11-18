@@ -9,6 +9,7 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 describe('Sidebar component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
+
 	xtest('has no a11y errors', async () => {
 		const { container } = render(<TestSidebar />);
 		const results = await axe(container);

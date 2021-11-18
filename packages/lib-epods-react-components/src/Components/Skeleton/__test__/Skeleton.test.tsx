@@ -5,7 +5,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Skeleton } from '../';
 
-describe('skeleton component', () => {
+describe('Skeleton component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
@@ -19,7 +19,6 @@ describe('skeleton component', () => {
 		const SkeletonWithTheme = wrappedWithTheme(<Skeleton data-testid="epo-skeleton"></Skeleton>);
 
 		const { container } = render(<SkeletonWithTheme />);
-
 		expect(container.querySelector('[testid="loader"]')).toBeInTheDocument();
 	});
 
@@ -27,7 +26,6 @@ describe('skeleton component', () => {
 		const SkeletonWithTheme = wrappedWithTheme(<Skeleton rows={3}></Skeleton>);
 
 		const { container } = render(<SkeletonWithTheme />);
-
 		expect(container.querySelector('[testid="loader"]')?.children.length).toBe(3);
 	});
 });

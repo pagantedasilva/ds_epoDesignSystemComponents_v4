@@ -1,7 +1,8 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { List } from '../';
+import { List, TestList } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const FIRST_CHILD = [
@@ -18,6 +19,15 @@ const items = [
 ];
 
 describe('List component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestList />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered with base icons', () => {
 		const DPComponent = wrappedWithTheme(
 			<List
