@@ -1,22 +1,26 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
-import { TextareaProps as BaseUITextareaProps } from 'baseui/textarea';
 
 export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
 		...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
+		/**
+		 * Baseui v10.3.0 added the Root on the textarea and
+		 * borderStyle and borderRadius where not there - see DES-1228
+		 */
+		borderStyle: 'solid',
+		borderRadius: 'var(--epods--border-radius)',
 		':hover': {
-			...borderColor($theme.input.inputHoverBorder),
+			...borderColor($theme.colors.grey700),
 		},
 	};
 };
 
 export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) => {
 	return {
-		//size: $theme.textarea.textSize,
 		fontSize:
 			props.size === 'large'
 				? 'var(--epods--textarea-large-font-size)'
@@ -35,8 +39,7 @@ export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) 
 				: 'var(--epods--textarea-default-line-height-size)',
 		fontWeight: 100,
 		fontFamily: 'var(--epods--font-secondary)',
-		//$theme.textarea.textHeight,
-		color: $theme.colors.grey950,
+		color: $theme.textarea.textareaTextColor,
 	};
 };
 
@@ -51,7 +54,7 @@ export const TextareaEpoCustoms = (
 	const errorCtrl = $error ? TextareaContainerError($theme, $error) : {};
 	const positiveCtrl = $positive ? TextareaContainerPositive($theme, $positive) : {};
 	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
-	const disabledCtrl = props.disabled || props['aria-disabled'] ? TextareaDisabledStyles($theme) : {};
+	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
 
 	return {
@@ -145,7 +148,7 @@ const TextareaDisabledStyles = ($theme: typeof Theme) => {
 		...borderColor($theme.colors.inputBorder),
 		...borderWidth($theme.textarea.inputBorderWidth),
 		backgroundColor: $theme.colors.inputFill,
-		color: $theme.colors.grey500,
+		color: 'var(--epods--color-text-disabled)',
 		':hover': {
 			backgroundColor: $theme.colors.inputFill,
 		},

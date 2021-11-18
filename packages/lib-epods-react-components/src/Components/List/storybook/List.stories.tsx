@@ -36,14 +36,14 @@ export const ListWithIcons = () => {
 		<List
 			styleListContainer={{
 				width: '300px',
-				boxShadow: '0 0 0 transparent'
+				boxShadow: '0 0 0 transparent',
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
 				{ label: 'Item One', icon: 'mode_edit' },
 				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three' },
-				{ label: 'Item Four' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
 			]}
 		/>
 	);

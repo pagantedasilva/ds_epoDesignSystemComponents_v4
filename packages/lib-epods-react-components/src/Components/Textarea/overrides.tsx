@@ -7,22 +7,35 @@ import {
 	TextareaDisabledInputStyles,
 	TextareaInputResizable,
 	TextareaSpacing,
-} from './styles'; 
+} from './styles';
 import * as meta from '../../meta-data.json';
+import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const { autoFocus, onFocus, onBlur, inputRef, children, resizable, error, positive, ...rest } = HTMLAttrs.rest;
 	return {
+		/**
+		 * Baseui v10.3.0 added the Root on the textarea and
+		 * the content is pushed on the right and it breaks
+		 * the normal behaviour - see DES-1228
+		 */
+		Root: {
+			style: {
+				borderWidth: '0 !important',
+				backgroundColor: 'transparent',
+				...marginSize('0', '0', '0', '0'),
+				...paddingSize('0', '0', '0', '0'),
+			},
+		},
 		Input: {
 			props: {
 				...getFormCustomProps(props),
 				...HTMLAttrs.ariaProps,
 				...rest,
 				name: props.name,
-				readOnly: props.readOnly || disabled ? 'readonly' : undefined,
-				disabled: false,
-				'aria-disabled': props.disabled || props['aria-disabled'],
+				tabIndex: props.tabIndex || 0,
+				readOnly: props.readOnly ? 'readonly' : undefined,
 			},
 			style: ({ $theme, $disabled }: any) => {
 				return {
@@ -43,7 +56,7 @@ export const overrides = (props: any, disabled: any) => {
 				'data-epo': `epo-textarea-${meta.version}`,
 				part: `epo-textarea-${meta.version}`,
 				key: props.key,
-				tabIndex: props.tabIndex || 0,  // TODO: review if needed
+				tabIndex: props.tabIndex || 0,
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {

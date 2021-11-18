@@ -65,7 +65,7 @@ export const data = [
 		},
 		children: [
 			{
-				key: '0-0',
+				key: '1-0',
 				data: {
 					title: 'Application',
 					text: 'Text',
@@ -78,7 +78,7 @@ export const data = [
 				children: [],
 			},
 			{
-				key: '0-1',
+				key: '1-1',
 				data: {
 					title: 'Application',
 					text: 'Text',
@@ -91,7 +91,7 @@ export const data = [
 				children: [],
 			},
 			{
-				key: '0-2',
+				key: '1-2',
 				data: {
 					title: 'Application',
 					text: 'Text',
