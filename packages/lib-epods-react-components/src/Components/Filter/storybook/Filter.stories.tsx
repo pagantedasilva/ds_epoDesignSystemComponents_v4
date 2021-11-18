@@ -369,14 +369,11 @@ export const DropdownPanelFilter = () => {
 		setExpanded(!expanded);
 	};
 
-	const handleUpdate = (id: number, deselect: boolean) => {
-		console.log('id ', id);
-		setItems(
-			items.map(item =>
-				item.id === id ? (deselect ? { ...item, checked: false } : { ...item, checked: !item.checked }) : item,
-			),
-		);
-		console.log('end');
+	const handleUpdate = (id: number) => {
+		const item = items.find(item => item.id === id);
+		item.checked = !item.checked;
+
+		setItems([...items]);
 	};
 
 	return (
@@ -404,13 +401,13 @@ export const DropdownPanelFilter = () => {
 			</div>
 			<div className="d-flex flex-column">
 				<div>
-					{items[0].checked && <Tag onActionClick={() => handleUpdate(1, true)}>Subset A1</Tag>}
-					{items[1].checked && <Tag onActionClick={() => handleUpdate(2, true)}>Subset A2</Tag>}
+					{items[0].checked && <Tag onActionClick={() => handleUpdate(1)}>Subset A1</Tag>}
+					{items[1].checked && <Tag onActionClick={() => handleUpdate(2)}>Subset A2</Tag>}
 					{items[0].checked && items[1].checked && (
 						<Tag
 							onActionClick={() => {
-								handleUpdate(1, true);
-								handleUpdate(2, true);
+								handleUpdate(1);
+								handleUpdate(2);
 							}}
 						>
 							Set A
@@ -418,13 +415,13 @@ export const DropdownPanelFilter = () => {
 					)}
 				</div>
 				<div>
-					{items[2].checked && <Tag onActionClick={() => handleUpdate(3, true)}>Subset B1</Tag>}
-					{items[3].checked && <Tag onActionClick={() => handleUpdate(4, true)}>Subset B2</Tag>}
+					{items[2].checked && <Tag onActionClick={() => handleUpdate(3)}>Subset B1</Tag>}
+					{items[3].checked && <Tag onActionClick={() => handleUpdate(4)}>Subset B2</Tag>}
 					{items[2].checked && items[3].checked && (
 						<Tag
 							onActionClick={() => {
-								handleUpdate(3, true);
-								handleUpdate(4, true);
+								handleUpdate(3);
+								handleUpdate(4);
 							}}
 						>
 							Set B
