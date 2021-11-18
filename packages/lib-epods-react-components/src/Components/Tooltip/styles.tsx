@@ -1,3 +1,4 @@
+import { StyleObject } from 'styletron-react';
 import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const tooltipBaseStyle = ($theme: any) => {
@@ -31,5 +32,5 @@ export const tooltipBody = ($theme: any) => {
 		'@media print': {
 			visibility: 'hidden',
 		},
-	};
+	} as StyleObject;
 };
