@@ -22,6 +22,8 @@ export interface CLOSE_SOURCE {
 	escape: 'escape';
 }
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini';
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -51,7 +53,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Size dialog
 	 */
-	size?: 'large' | 'default' | 'compact' | 'mini' | string;
+	size?: TSize | string;
 }
 
 // External libraries props shared between smart and dummy

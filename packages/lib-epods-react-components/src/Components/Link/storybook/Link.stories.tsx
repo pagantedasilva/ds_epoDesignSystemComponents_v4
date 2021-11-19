@@ -39,12 +39,13 @@ export const Info = (args: LinkProps) => {
 		<>
 			<Link
 				{...args}
-				onMouseOver={() => console.log(myRef)}
+				onMouseOver={() => console.log('Info story ref', myRef)}
 				root-ref={myRef}
 				data-attr="test-attr"
 				tabIndex={0}
 				aria-label="Open document"
 				href={'javascript:void(0)'}
+				size="large"
 			>
 				Open document
 			</Link>
@@ -54,7 +55,7 @@ export const Info = (args: LinkProps) => {
 export const Icons = (args: LinkProps) => (
 	<p>
 		Go to{' '}
-		<Link href={'javascript:void(0)'} iconAfter="open_in_new">
+		<Link href={'javascript:void(0)'} iconAfter="open_in_new" size="mini">
 			Patent Workbench (PWB)
 		</Link>
 	</p>
@@ -77,7 +78,7 @@ export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = useState<any>('');
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;

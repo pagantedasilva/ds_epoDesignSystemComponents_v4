@@ -2,7 +2,7 @@ import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
-import { IDummyProps } from './types';
+import { IDummyProps, TSize } from './types';
 
 const ModalSizes: { [key: string]: string } = {
 	large: 'var(--epods--dialog-large-size)',
@@ -11,7 +11,7 @@ const ModalSizes: { [key: string]: string } = {
 	mini: 'var(--epods--dialog-mini-size)',
 };
 
-const PaddingSizes: { [key: string]: string } = {
+const PaddingSizes: { [key: string]: { top: string; right: string; bottom: string; left: string } } = {
 	large: {
 		top: 'var(--epods--dialog-large-top-padding)',
 		right: 'var(--epods--dialog-large-right-padding)',
