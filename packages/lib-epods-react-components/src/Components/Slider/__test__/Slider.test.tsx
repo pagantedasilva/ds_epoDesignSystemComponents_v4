@@ -3,7 +3,7 @@ import { render, fireEvent, getByRole, getByText, cleanup } from '@testing-libra
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Slider, TestSlider } from '..';
+import { Slider } from '..';
 import { DefaultDisabled, SliderRange } from '../storybook/Slider.stories';
 
 const DefaultSliderChange = (props: any) => {
@@ -24,8 +24,9 @@ describe('Slider component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestSlider />);
+	test('has no a11y errors', async () => {
+		const SliderWithTheme = wrappedWithTheme(<Slider data-testid="epo-slider" value={[15]} />);
+		const { container } = render(<SliderWithTheme />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});

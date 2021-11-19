@@ -3,36 +3,37 @@ import { fireEvent, getByText, render, screen, cleanup } from '@testing-library/
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { ButtonGroup, TestButtonGroup } from '..';
+import { ButtonGroup } from '..';
 import { Dropdown, Disabled, Tooltips, Radio, Checkbox } from '../storybook/ButtonGroup.stories';
 import { Button } from '../../Button';
 
 // TODO review v3, check after the merges, the arrow tooltip, dropdown-bbutton, button...
 
 describe('Button-group component', () => {
+	const ButtonGroupThemeDefault = wrappedWithTheme(
+		<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs">
+			<Button>Primary</Button>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button iconBefore="edit"></Button>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+			<Button disabled>Primary</Button>
+			<Button>Primary</Button>
+		</ButtonGroup>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestButtonGroup />);
+		const { container } = render(<ButtonGroupThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	xtest('is rendered with buttons and icons', () => {
-		const IconWithTheme = wrappedWithTheme(
-			<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs">
-				<Button>Primary</Button>
-				<Button iconBefore="edit">Primary</Button>
-				<Button iconAfter="edit">Primary</Button>
-				<Button iconBefore="edit"></Button>
-				<Button>Primary</Button>
-				<Button>Primary</Button>
-				<Button disabled>Primary</Button>
-				<Button>Primary</Button>
-			</ButtonGroup>,
-		);
-		const { getByTestId } = render(<IconWithTheme />);
+		const { getByTestId } = render(<ButtonGroupThemeDefault />);
 		expect(getByTestId('epo-buttongroup')).toMatchSnapshot();
 	});
 

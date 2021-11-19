@@ -2,14 +2,16 @@ import React from 'react';
 import { render, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Button, TestButton } from '../';
+import { Button } from '../';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Button component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestButton />);
+		const ButtonWithTheme = wrappedWithTheme(<Button data-testid="epo-button" />);
+		const { container } = render(<ButtonWithTheme />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
