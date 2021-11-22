@@ -2,13 +2,13 @@
 
 exports[`Toggle component is rendered 1`] = `
 <label
-  class="epo_ae epo_af epo_ag epo_ah epo_ai"
+  class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj"
   data-baseweb="checkbox"
   data-epo="epo-toggle"
   data-testid="epo-toggle"
 >
   <div
-    class="epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw"
+    class="epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_aj epo_as epo_at epo_au epo_av epo_aw"
   >
     Toggle label
   </div>
@@ -37,13 +37,13 @@ exports[`Toggle component is rendered 1`] = `
 
 exports[`Toggle component is rendered in disabled mode 1`] = `
 <label
-  class="epo_ae epo_af epo_ag epo_c9 epo_ai"
+  class="epo_ae epo_af epo_ag epo_c9 epo_ai epo_aj"
   data-baseweb="checkbox"
   data-epo="epo-toggle"
   data-testid="epo-toggle-disabled"
 >
   <div
-    class="epo_aj epo_ak epo_ca epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw"
+    class="epo_ak epo_al epo_ca epo_an epo_ao epo_ap epo_aq epo_ar epo_aj epo_as epo_at epo_au epo_av epo_aw"
   >
     Toggle label
   </div>
