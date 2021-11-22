@@ -52,6 +52,7 @@ export const Info = (args: LinkProps) => {
 		</>
 	);
 };
+
 export const Icons = (args: LinkProps) => (
 	<p>
 		Go to{' '}
@@ -60,6 +61,85 @@ export const Icons = (args: LinkProps) => (
 		</Link>
 	</p>
 );
+
+export const Sizes = (args: LinkProps) => {
+	const myRef = React.createRef<any>();
+
+	return (
+		<div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="compact"
+				>
+					Large link
+				</Link>
+			</div>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="compact"
+				>
+					Default link
+				</Link>
+			</div>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="compact"
+				>
+					Compact link
+				</Link>
+			</div>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="mini"
+				>
+					Mini link
+				</Link>
+			</div>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="25px"
+				>
+					25px font-size link
+				</Link>
+			</div>
+		</div>
+	);
+};
 
 export const WithReactRouter = (args: LinkProps) => {
 	// This component simulates the React Router's <Link />

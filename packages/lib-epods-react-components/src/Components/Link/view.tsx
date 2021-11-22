@@ -10,14 +10,13 @@ export const StyledElementWithCustomStyle = ({
 	theme,
 	size,
 }: {
-	element: string;
+	element: React.ComponentType<any>;
 	theme: IDummyProps & { $theme: typeof Theme };
 	size: TSize;
 }) =>
-	styled<IDummyProps, element, typeof Theme>(
+	styled<IDummyProps, React.ComponentType<any>, typeof Theme>(
 		element,
 		({ $theme, size = 'default' }): StyleObject => {
-			// TODO: first "false" arg should be isDisabled
 			return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
 		},
 	);
@@ -25,7 +24,6 @@ export const StyledElementWithCustomStyle = ({
 export const StyledLinkAsButton = styled<IDummyProps, 'button', typeof Theme>(
 	'button',
 	({ $theme, size = 'default' }): StyleObject => {
-		// TODO: first "false" arg should be isDisabled
 		return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
 	},
 );

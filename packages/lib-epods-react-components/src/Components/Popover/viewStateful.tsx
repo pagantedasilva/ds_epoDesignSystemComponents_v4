@@ -1,5 +1,5 @@
 import React from 'react';
-import { mergeOverrides, useStyletron } from 'baseui';
+import { mergeOverrides } from 'baseui';
 import { StatefulPopover as BWStatefulPopover } from 'baseui/popover';
 import { IDummyProps } from './typesStateful';
 import { overrides as customOverrides } from './overrides';

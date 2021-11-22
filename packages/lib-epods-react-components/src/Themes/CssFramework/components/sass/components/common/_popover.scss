@@ -29,4 +29,56 @@
 // TODO: how can we do this is a nice way? (problem: popover inside drawer)
 [data-baseweb='popover']:not([data-epo='epo-popover']) {
 	z-index: var(--epods--zindex-popover);
+
+	/**
+	POPOVER SIZING
+	*/
+	--epods--popover-large-size: 42.6rem;
+	--epods--popover-default-size: 38rem;
+	--epods--popover-compact-size: 38rem;
+	--epods--popover-mini-size: 33.5rem;
+
+	/**
+	TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
+	*/
+	--epods--popover-large-padding: 0.7rem;
+	--epods--popover-default-padding: 0.7rem;
+	--epods--popover-compact-padding: 0.7rem;
+	--epods--popover-mini-padding: 0.7rem;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		/**
+		POPOVER SIZING
+		*/
+		--epods--popover-large-size: 42.8rem;
+		--epods--popover-default-size: 38.2rem;
+		--epods--popover-compact-size: 38.2rem;
+		--epods--popover-mini-size: 33.7rem;
+
+		/**
+		TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
+		*/
+		--epods--popover-large-padding: 0.8rem;
+		--epods--popover-default-padding: 0.8rem;
+		--epods--popover-compact-padding: 0.8rem;
+		--epods--popover-mini-padding: 0.8rem;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		/**
+		POPOVER SIZING
+		*/
+		--epods--popover-large-size: 47.6rem;
+		--epods--popover-default-size: 43rem;
+		--epods--popover-compact-size: 43rem;
+		--epods--popover-mini-size: 36.1rem;
+
+		/**
+		TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
+		*/
+		--epods--popover-large-padding: 0.9rem;
+		--epods--popover-default-padding: 0.9rem;
+		--epods--popover-compact-padding: 0.9rem;
+		--epods--popover-mini-padding: 0.9rem;
+	}
 }

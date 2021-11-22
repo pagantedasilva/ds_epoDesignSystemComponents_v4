@@ -7,20 +7,15 @@ import { ComponentWithAs } from '../../Utilities/types/As';
 import { StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { StyledLinkAsButton } from './view';
+import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
 import * as meta from '../../meta-data.json';
 
 import { Client as Styletron } from 'styletron-engine-atomic';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { BaseProvider } from '../../Themes';
 
-import { linkStyles } from './styles';
-import { StyleObject } from 'styletron-react';
-
-export type LinkProps = ISmartProps & any;
-
 const _Link: ComponentWithAs<any, ISmartProps> = props => {
-	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size, ...rest } = props;
+	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const Component: StyletronComponent<any> =
 		as === 'a'
