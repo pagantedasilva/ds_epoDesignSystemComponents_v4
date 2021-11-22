@@ -2,6 +2,7 @@ import React from 'react';
 import {
 	ContextMenuTriggerView,
 	ContextMenuView,
+	ContextMenuListView,
 	MenuItemView,
 	LabelView,
 	SubMenuView,
@@ -15,6 +16,11 @@ import { Theme, BaseProvider } from '../../Themes';
 export const ContextMenu = (props: any) => {
 	const { ...rest } = props;
 	return <ContextMenuView {...rest} />;
+};
+
+export const ContextMenuList = (props: any) => {
+	const { ...rest } = props;
+	return <ContextMenuListView {...rest} />;
 };
 
 export const ContextMenuTrigger = (props: any) => {

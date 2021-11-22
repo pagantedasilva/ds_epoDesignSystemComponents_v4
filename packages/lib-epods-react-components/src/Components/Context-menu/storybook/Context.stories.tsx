@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { ContextMenu, ContextMenuTrigger, MenuItem, SubMenu, Label, SplitSubMenu } from '../';
+import { ContextMenu, ContextMenuList, ContextMenuTrigger, MenuItem, SubMenu, Label, SplitSubMenu } from '../';
 import { RadioGroup } from '../../Radio-group';
 import { Slider } from '../../Slider';
 
@@ -38,13 +38,43 @@ export function Info() {
 					<Label icon="mode_edit">Menu Item 1</Label>
 				</MenuItem>
 				<MenuItem onClick={handleClick} data={{ item: 'item 2' }}>
-					Menu Item 2
+					<Label icon={false}>Menu Item 2</Label>
 				</MenuItem>
 				<MenuItem divider />
 				<MenuItem onClick={handleClick} data={{ item: 'item 3' }}>
-					Menu Item 3
+					<Label icon={false}>Menu Item 3</Label>
 				</MenuItem>
 			</ContextMenu>
+		</>
+	);
+}
+
+export function InfoList() {
+	const handleClick = (e: any, data: any) => {
+		console.log(e, data);
+	};
+	return (
+		<>
+			<ContextMenuTrigger id="same_unique_identifier">
+				<div className="well">
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+					et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+					aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+					cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+					culpa qui officia deserunt mollit anim id est laborum.
+				</div>
+			</ContextMenuTrigger>
+
+			<ContextMenuList
+				id="same_unique_identifier"
+				onItemSelect={handleClick}
+				items={[
+					{ label: 'Item One', icon: 'mode_edit' },
+					{ label: 'Item Two', icon: 'search' },
+					{ label: 'Item Three', icon: false },
+					{ label: 'Item Four', icon: false },
+				]}
+			/>
 		</>
 	);
 }
@@ -53,6 +83,7 @@ export function Nested() {
 	const handleClick = (e: any, data: any) => {
 		console.log(e, data);
 	};
+
 	return (
 		<>
 			<ContextMenuTrigger id="same_unique_identifier">
@@ -77,7 +108,7 @@ export function Nested() {
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
 						<Label icon="room">Room</Label>
 					</MenuItem>
-					<SubMenu title="Another SubMenu">
+					<SubMenu title={<Label icon={false}>Another SubMenu</Label>}>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
 							<Label icon="label">Move file</Label>
 						</MenuItem>
@@ -85,7 +116,7 @@ export function Nested() {
 							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
-					<SubMenu title="Yet Another SubMenu">
+					<SubMenu title={<Label icon={false}>Yet Another SubMenu</Label>}>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 3' }}>
 							SubSubItem 3
 						</MenuItem>
@@ -99,6 +130,59 @@ export function Nested() {
 					</MenuItem>
 				</SubMenu>
 			</ContextMenu>
+		</>
+	);
+}
+
+export function NestedList() {
+	const handleClick = (e: any, data: any) => {
+		console.log(e, data);
+	};
+
+	const THIRD_CHILD = [
+		{ label: 'You have to update the style' },
+		{ label: '..and then the overrides props' },
+		{ label: 'with a custom component' },
+	];
+
+	const SECOND_CHILD = [
+		{ label: 'You have to update the style', icon: false },
+		{ label: '..and then the overrides props', icon: 'mode_edit', subList: THIRD_CHILD },
+		{ label: 'with a custom component', icon: false },
+	];
+
+	const FIRST_CHILD = [
+		{ label: 'You have to update the style', icon: false, subList: SECOND_CHILD },
+		{ label: '..and then the overrides props', icon: 'mode_edit' },
+		{ label: 'with a custom component', icon: 'mode_edit' },
+	];
+
+	const items = [
+		{ label: 'Nested item One', icon: 'mode_edit', subList: FIRST_CHILD },
+		{ label: 'Nested item Two', icon: false, subList: SECOND_CHILD },
+		{ label: 'Nested item Three', icon: false, subList: THIRD_CHILD },
+		{ label: 'Nested item Four', icon: 'mode_edit' },
+	];
+	return (
+		<>
+			<ContextMenuTrigger id="same_unique_identifier">
+				<div className="well">
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+					et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+					aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+					cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+					culpa qui officia deserunt mollit anim id est laborum.
+				</div>
+			</ContextMenuTrigger>
+
+			<ContextMenuList
+				id="same_unique_identifier"
+				onItemSelect={handleClick}
+				items={items}
+				styleListContainer={{
+					width: '300px',
+				}}
+			/>
 		</>
 	);
 }
@@ -161,7 +245,7 @@ export function NestedDisabled() {
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
 						<Label icon="room">Room</Label>
 					</MenuItem>
-					<SubMenu title="Another SubMenu">
+					<SubMenu title={<Label icon={false}>Another SubMenu</Label>}>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
 							<Label icon="label">Move file</Label>
 						</MenuItem>
@@ -169,7 +253,7 @@ export function NestedDisabled() {
 							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
-					<SubMenu title="Yet Another SubMenu" disabled>
+					<SubMenu title={<Label icon={false}>Yet Another SubMenu</Label>} disabled>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 3' }}>
 							SubSubItem 3
 						</MenuItem>
@@ -219,7 +303,7 @@ export function Split() {
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
 						<Label icon="room">Room</Label>
 					</MenuItem>
-					<SubMenu title="Another SubMenu">
+					<SubMenu title={<Label icon={false}>Another SubMenu</Label>}>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
 							<Label icon="label">Move file</Label>
 						</MenuItem>
@@ -227,7 +311,7 @@ export function Split() {
 							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
-					<SubMenu title="Yet Another SubMenu">
+					<SubMenu title={<Label icon={false}>Yet Another SubMenu</Label>}>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 3' }}>
 							SubSubItem 3
 						</MenuItem>
@@ -244,7 +328,7 @@ export function Split() {
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
 						<Label icon="room">Room</Label>
 					</MenuItem>
-					<SubMenu title="Another SubMenu">
+					<SubMenu title={<Label icon={false}>Another SubMenu</Label>}>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
 							<Label icon="label">Move file</Label>
 						</MenuItem>
@@ -252,7 +336,7 @@ export function Split() {
 							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
-					<SubMenu title="Yet Another SubMenu" disabled>
+					<SubMenu title={<Label icon={false}>Yet Another SubMenu</Label>} disabled>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 3' }}>
 							SubSubItem 3
 						</MenuItem>

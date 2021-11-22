@@ -1,9 +1,18 @@
 import React from 'react';
 import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
+import { List } from '../List';
 import { MIcon } from '../Icon';
 
 export const ContextMenuView = (props: any) => {
 	return <ContextMenu {...props} />;
+};
+
+export const ContextMenuListView = (props: any) => {
+	return (
+		<ContextMenu {...props}>
+			<List {...props} />
+		</ContextMenu>
+	);
 };
 
 export const ContextMenuTriggerView = (props: any) => {
