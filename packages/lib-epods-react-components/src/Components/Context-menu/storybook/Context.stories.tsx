@@ -74,6 +74,9 @@ export function InfoList() {
 					{ label: 'Item Three', icon: false },
 					{ label: 'Item Four', icon: false },
 				]}
+				styleListContainer={{
+					width: '100%',
+				}}
 			/>
 		</>
 	);
@@ -134,7 +137,9 @@ export function Nested() {
 	);
 }
 
-export function NestedList() {
+export function NestedListWithComponents() {
+	const [value, setValue] = useState<any>(null);
+	const [valueSlider, setValueSlider] = useState([30]);
 	const handleClick = (e: any, data: any) => {
 		console.log(e, data);
 	};
@@ -174,15 +179,30 @@ export function NestedList() {
 					culpa qui officia deserunt mollit anim id est laborum.
 				</div>
 			</ContextMenuTrigger>
-
 			<ContextMenuList
 				id="same_unique_identifier"
 				onItemSelect={handleClick}
 				items={items}
 				styleListContainer={{
-					width: '300px',
+					width: '100%',
 				}}
-			/>
+			>
+				<RadioGroup
+					name="option"
+					items={[
+						{ label: 'label 001', value: '1' },
+						{ label: 'label 002', value: '2' },
+					]}
+					value={value}
+					onChange={(e: any) => setValue(e.target.value)}
+				></RadioGroup>
+				<Slider
+					min={0}
+					max={100}
+					value={valueSlider}
+					onChange={({ value }) => value && setValueSlider(value)}
+				/>
+			</ContextMenuList>
 		</>
 	);
 }

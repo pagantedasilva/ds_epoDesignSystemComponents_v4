@@ -8,9 +8,11 @@ export const ContextMenuView = (props: any) => {
 };
 
 export const ContextMenuListView = (props: any) => {
+	const { children, items } = props;
 	return (
 		<ContextMenu {...props}>
-			<List {...props} />
+			{items && <List {...props} />}
+			{children}
 		</ContextMenu>
 	);
 };
