@@ -35,7 +35,7 @@ export default {
 export const PrimaryBasic = () => {
 	return (
 		<DropdownButton
-			icon="create"
+			icon="mode_edit"
 			styleListContainer={{
 				width: '300px',
 			}}
@@ -48,7 +48,7 @@ export const PrimaryBasic = () => {
 export const SecondaryThemeWithIcons = () => {
 	return (
 		<DropdownButton
-			icon="create"
+			icon="mode_edit"
 			theme="secondary"
 			styleListContainer={{
 				width: '300px',
@@ -75,9 +75,8 @@ export const TertiaryThemeWithCheckboxes = () => {
 
 	return (
 		<DropdownButton
-			icon="create"
+			icon="mode_edit"
 			theme="tertiary"
-			icon="filter_funnel"
 			multiselect
 			styleListContainer={{
 				width: '300px',
@@ -108,7 +107,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 };
 
 export const ToggleVariant = () => {
-	const [item, setItem] = React.useState({ label: 'Item one', icon: 'create' });
+	const [item, setItem] = React.useState({ label: 'Item one', icon: 'mode_edit' });
 	return (
 		<DropdownButton
 			icon={item.icon}
@@ -130,7 +129,7 @@ export const ToggleVariant = () => {
 export const DisabledVariant = () => {
 	return (
 		<DropdownButton
-			icon="create"
+			icon="mode_edit"
 			disabled
 			styleListContainer={{
 				width: '300px',
@@ -193,7 +192,7 @@ export const NestedLists = () => {
 	return (
 		<>
 			<DropdownButton
-				icon="create"
+				icon="mode_edit"
 				onItemSelect={(item: any) => {
 					console.log(`${item.item.label} selected`, item);
 				}}
@@ -360,7 +359,7 @@ export const CustomLists = () => {
 			</p>
 			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
 			<DropdownButton
-				icon="create"
+				icon="mode_edit"
 				onItemSelect={(item: any) => {
 					console.log(`${item.item.label} selected`);
 				}}

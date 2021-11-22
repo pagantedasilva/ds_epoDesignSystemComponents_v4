@@ -7,11 +7,9 @@ export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typ
 		? {}
 		: {
 				backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
+				borderColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
 				':hover': {
 					backgroundColor: props.disabled ? '' : props.hoverColor,
-					borderLeftColor: props.disabled
-						? $theme.tag.tagDisabledInnerBorderColor
-						: props.customColor || $theme.tag.tagInnerBorderColor,
 				},
 				':active': {
 					backgroundColor: props.disabled ? '' : props.activeColor,
@@ -20,6 +18,7 @@ export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typ
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
 		height: '2.4rem',
+		paddingRight: props.closeable || props.closeable === undefined ? 0 : 'var(--epods--space-inset-s)',
 		...BG,
 	};
 };

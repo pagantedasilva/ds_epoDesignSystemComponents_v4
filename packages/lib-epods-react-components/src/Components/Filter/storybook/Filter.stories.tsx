@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import Fuse from 'fuse.js';
 import Highlighter from 'react-highlight-words';
-import { Card, IPropTypes as CardIPropTypes } from '../../Card/storybook/CardDoc';
 
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
-import { CardFooter } from '../../Card';
+import { Card, CardFooter, CardProps } from '../../Card';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
 import { MIcon } from '../../Icon';
@@ -41,7 +40,7 @@ export default {
 	},
 };
 
-export const FilterOnOverlayDialog = ({ ...args }: CardIPropTypes) => {
+export const FilterOnOverlayDialog = ({ ...args }: CardProps) => {
 	const [checkedCars, setCheckedCars] = useState(cars);
 	const [query, setQuery] = useState('');
 
@@ -90,7 +89,6 @@ export const FilterOnOverlayDialog = ({ ...args }: CardIPropTypes) => {
 						return (
 							<div key={index}>
 								<Checkbox
-									{...args}
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-m`}
@@ -143,7 +141,7 @@ const CustomCardTitle = (
 	</div>
 );
 
-export const FiltersOnCard = ({ ...args }: CardIPropTypes) => {
+export const FiltersOnCard = ({ ...args }: CardProps) => {
 	const no = 6;
 	const arr = new Array(no).fill(true, 0, no);
 	const [valueCheckbox, setValueCheckbox] = useState(arr);
@@ -197,7 +195,6 @@ export const FiltersOnCard = ({ ...args }: CardIPropTypes) => {
 						<div key={index}>
 							<div key={index}>
 								<Checkbox
-									{...args}
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-xs`}
@@ -220,7 +217,6 @@ export const FiltersOnCard = ({ ...args }: CardIPropTypes) => {
 							</div>
 							<div key={index}>
 								<Checkbox
-									{...args}
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-xs`}
