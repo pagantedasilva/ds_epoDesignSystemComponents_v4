@@ -18,11 +18,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const Component: StyletronComponent<any> =
-		as === 'a'
-			? StyledLink
-			: as === 'button'
-			? StyledLinkAsButton
-			: StyledElementWithCustomStyle({ element: as, size, theme });
+		as === 'a' ? StyledLink : as === 'button' ? StyledLinkAsButton : StyledElementWithCustomStyle({ size, theme });
 
 	return (
 		<Component

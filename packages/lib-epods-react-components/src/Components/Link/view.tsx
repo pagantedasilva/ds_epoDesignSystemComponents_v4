@@ -6,16 +6,14 @@ import { StyleObject } from 'styletron-react';
 import { TSize } from '../Link/types';
 
 export const StyledElementWithCustomStyle = ({
-	element,
 	theme,
 	size,
 }: {
-	element: React.ComponentType<any>;
 	theme: IDummyProps & { $theme: typeof Theme };
 	size: TSize;
 }) =>
-	styled<IDummyProps, React.ComponentType<any>, typeof Theme>(
-		element,
+	styled<IDummyProps, 'a', typeof Theme>(
+		'a',
 		({ $theme, size = 'default' }): StyleObject => {
 			return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
 		},
