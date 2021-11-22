@@ -6,19 +6,19 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Skeleton } from '../';
 
 describe('Skeleton component', () => {
+	const SkeletonWithThemeDefault = wrappedWithTheme(<Skeleton data-testid="epo-skeleton"></Skeleton>);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<Skeleton />);
+		const { container } = render(<SkeletonWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const SkeletonWithTheme = wrappedWithTheme(<Skeleton data-testid="epo-skeleton"></Skeleton>);
-
-		const { container } = render(<SkeletonWithTheme />);
+		const { container } = render(<SkeletonWithThemeDefault />);
 		expect(container.querySelector('[testid="loader"]')).toBeInTheDocument();
 	});
 

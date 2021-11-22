@@ -21,19 +21,19 @@ const DefaultSliderChange = (props: any) => {
 };
 
 describe('Slider component', () => {
+	const SliderWithThemeDefault = wrappedWithTheme(<Slider data-testid="epo-slider" value={[15]} />);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const SliderWithTheme = wrappedWithTheme(<Slider data-testid="epo-slider" value={[15]} />);
-		const { container } = render(<SliderWithTheme />);
+		const { container } = render(<SliderWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const SliderWithTheme = wrappedWithTheme(<Slider data-testid="epo-slider" value={[15]} />);
-		const { getByTestId } = render(<SliderWithTheme />);
+		const { getByTestId } = render(<SliderWithThemeDefault />);
 		const slider = getByTestId('epo-slider');
 
 		expect(getByText(slider, '15')).toBeInTheDocument();

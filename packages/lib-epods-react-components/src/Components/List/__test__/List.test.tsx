@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { List, TestList } from '../';
+import { List } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const FIRST_CHILD = [
@@ -19,28 +19,29 @@ const items = [
 ];
 
 describe('List component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<List
+			onItemSelect={(item: any) => {
+				console.log(`${item.item.label} selected`);
+			}}
+			items={items}
+			styleListContainer={{
+				width: '300px',
+			}}
+		/>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestList />);
+		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered with base icons', () => {
-		const DPComponent = wrappedWithTheme(
-			<List
-				onItemSelect={(item: any) => {
-					console.log(`${item.item.label} selected`);
-				}}
-				items={items}
-				styleListContainer={{
-					width: '300px',
-				}}
-			/>,
-		);
-		render(<DPComponent />);
+		render(<DPComponentDefault />);
 
 		expect(screen.getByText('chevron_right')).toBeInTheDocument();
 	});

@@ -7,22 +7,6 @@ import { Icon as SvgIcon } from './view';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { useStyletron } from '../../Themes';
 
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { BaseProvider } from '../../Themes';
-
-export const TestMIcon = (props: any) => {
-	const engine = new Styletron({ prefix: 'root-' });
-
-	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<MIcon {...props} />
-			</BaseProvider>
-		</StyletronProvider>
-	);
-};
-
 export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
 

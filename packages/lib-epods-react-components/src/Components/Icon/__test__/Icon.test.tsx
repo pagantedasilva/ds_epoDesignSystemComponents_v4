@@ -3,23 +3,24 @@ import { fireEvent, render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { MIcon, TestMIcon } from '../';
+import { MIcon } from '../';
 import { AlternativeText } from '../storybook/Icon.stories';
 import { Tooltip } from '../../../Components/Tooltip';
 
 describe('Icon component', () => {
+	const IconWithThemeDefault = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" aria-hidden="true" />);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestMIcon />);
+		const { container } = render(<IconWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered ', () => {
-		const IconWithTheme = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" aria-hidden="true" />);
-		const { getByTestId } = render(<IconWithTheme />);
+		const { getByTestId } = render(<IconWithThemeDefault />);
 		expect(getByTestId('epo-icon')).toBeInTheDocument();
 	});
 
