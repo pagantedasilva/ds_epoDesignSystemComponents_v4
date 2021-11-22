@@ -32,7 +32,11 @@ exports[`Context-menu component is rendered 1`] = `
     role="menuitem"
     tabindex="-1"
   >
-    Menu Item 1
+    <div
+      class="menu-item-text"
+    >
+      Menu Item 1
+    </div>
   </div>
   <div
     aria-disabled="false"
@@ -40,7 +44,11 @@ exports[`Context-menu component is rendered 1`] = `
     role="menuitem"
     tabindex="-1"
   >
-    Menu Item 2
+    <div
+      class="menu-item-text"
+    >
+      Menu Item 2
+    </div>
   </div>
   <div
     aria-disabled="false"
@@ -55,7 +63,11 @@ exports[`Context-menu component is rendered 1`] = `
     role="menuitem"
     tabindex="-1"
   >
-    Menu Item 3
+    <div
+      class="menu-item-text"
+    >
+      Menu Item 3
+    </div>
   </div>
 </nav>
 `;
@@ -200,22 +212,26 @@ Array [
       tabindex="-1"
     >
       <div
-        style="display: flex;"
+        class="menu-item-text"
       >
         <div
-          style="flex-shrink: 0;"
+          style="display: flex;"
         >
-          <i
-            class="material-icons"
-            style="box-sizing: content-box;"
+          <div
+            style="flex-shrink: 0;"
           >
-            attachment
-          </i>
-        </div>
-        <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-        >
-          Attachment
+            <i
+              class="material-icons"
+              style="box-sizing: content-box;"
+            >
+              attachment
+            </i>
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+          >
+            Attachment
+          </div>
         </div>
       </div>
     </div>
@@ -226,22 +242,26 @@ Array [
       tabindex="-1"
     >
       <div
-        style="display: flex;"
+        class="menu-item-text"
       >
         <div
-          style="flex-shrink: 0;"
+          style="display: flex;"
         >
-          <i
-            class="material-icons"
-            style="box-sizing: content-box;"
+          <div
+            style="flex-shrink: 0;"
           >
-            delete
-          </i>
-        </div>
-        <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-        >
-          Delete (delete delete delete delete delete delete delete)
+            <i
+              class="material-icons"
+              style="box-sizing: content-box;"
+            >
+              delete
+            </i>
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+          >
+            Delete (delete delete delete delete delete delete delete)
+          </div>
         </div>
       </div>
     </div>
@@ -295,22 +315,26 @@ Array [
           tabindex="-1"
         >
           <div
-            style="display: flex;"
+            class="menu-item-text"
           >
             <div
-              style="flex-shrink: 0;"
+              style="display: flex;"
             >
-              <i
-                class="material-icons"
-                style="box-sizing: content-box;"
+              <div
+                style="flex-shrink: 0;"
               >
-                room
-              </i>
-            </div>
-            <div
-              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-            >
-              Room
+                <i
+                  class="material-icons"
+                  style="box-sizing: content-box;"
+                >
+                  room
+                </i>
+              </div>
+              <div
+                style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+              >
+                Room
+              </div>
             </div>
           </div>
         </div>
@@ -339,22 +363,26 @@ Array [
               tabindex="-1"
             >
               <div
-                style="display: flex;"
+                class="menu-item-text"
               >
                 <div
-                  style="flex-shrink: 0;"
+                  style="display: flex;"
                 >
-                  <i
-                    class="material-icons"
-                    style="box-sizing: content-box;"
+                  <div
+                    style="flex-shrink: 0;"
                   >
-                    label
-                  </i>
-                </div>
-                <div
-                  style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-                >
-                  Move file
+                    <i
+                      class="material-icons"
+                      style="box-sizing: content-box;"
+                    >
+                      label
+                    </i>
+                  </div>
+                  <div
+                    style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+                  >
+                    Move file
+                  </div>
                 </div>
               </div>
             </div>
@@ -365,22 +393,26 @@ Array [
               tabindex="-1"
             >
               <div
-                style="display: flex;"
+                class="menu-item-text"
               >
                 <div
-                  style="flex-shrink: 0;"
+                  style="display: flex;"
                 >
-                  <i
-                    class="material-icons"
-                    style="box-sizing: content-box;"
+                  <div
+                    style="flex-shrink: 0;"
                   >
-                    label
-                  </i>
-                </div>
-                <div
-                  style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-                >
-                  Upload folder
+                    <i
+                      class="material-icons"
+                      style="box-sizing: content-box;"
+                    >
+                      label
+                    </i>
+                  </div>
+                  <div
+                    style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+                  >
+                    Upload folder
+                  </div>
                 </div>
               </div>
             </div>
@@ -410,7 +442,11 @@ Array [
               role="menuitem"
               tabindex="-1"
             >
-              SubSubItem 3
+              <div
+                class="menu-item-text"
+              >
+                SubSubItem 3
+              </div>
             </div>
             <div
               aria-disabled="false"
@@ -418,7 +454,11 @@ Array [
               role="menuitem"
               tabindex="-1"
             >
-              SubSubItem 4
+              <div
+                class="menu-item-text"
+              >
+                SubSubItem 4
+              </div>
             </div>
           </nav>
         </nav>
@@ -436,22 +476,26 @@ Array [
           tabindex="-1"
         >
           <div
-            style="display: flex;"
+            class="menu-item-text"
           >
             <div
-              style="flex-shrink: 0;"
+              style="display: flex;"
             >
-              <i
-                class="material-icons"
-                style="box-sizing: content-box;"
+              <div
+                style="flex-shrink: 0;"
               >
-                filter_3
-              </i>
-            </div>
-            <div
-              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-            >
-              SubItem 2
+                <i
+                  class="material-icons"
+                  style="box-sizing: content-box;"
+                >
+                  filter_3
+                </i>
+              </div>
+              <div
+                style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+              >
+                SubItem 2
+              </div>
             </div>
           </div>
         </div>
@@ -471,22 +515,26 @@ Array [
       tabindex="-1"
     >
       <div
-        style="display: flex;"
+        class="menu-item-text"
       >
         <div
-          style="flex-shrink: 0;"
+          style="display: flex;"
         >
-          <i
-            class="material-icons"
-            style="box-sizing: content-box;"
+          <div
+            style="flex-shrink: 0;"
           >
-            room
-          </i>
-        </div>
-        <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-        >
-          Room
+            <i
+              class="material-icons"
+              style="box-sizing: content-box;"
+            >
+              room
+            </i>
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+          >
+            Room
+          </div>
         </div>
       </div>
     </div>
@@ -515,22 +563,26 @@ Array [
           tabindex="-1"
         >
           <div
-            style="display: flex;"
+            class="menu-item-text"
           >
             <div
-              style="flex-shrink: 0;"
+              style="display: flex;"
             >
-              <i
-                class="material-icons"
-                style="box-sizing: content-box;"
+              <div
+                style="flex-shrink: 0;"
               >
-                label
-              </i>
-            </div>
-            <div
-              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-            >
-              Move file
+                <i
+                  class="material-icons"
+                  style="box-sizing: content-box;"
+                >
+                  label
+                </i>
+              </div>
+              <div
+                style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+              >
+                Move file
+              </div>
             </div>
           </div>
         </div>
@@ -541,22 +593,26 @@ Array [
           tabindex="-1"
         >
           <div
-            style="display: flex;"
+            class="menu-item-text"
           >
             <div
-              style="flex-shrink: 0;"
+              style="display: flex;"
             >
-              <i
-                class="material-icons"
-                style="box-sizing: content-box;"
+              <div
+                style="flex-shrink: 0;"
               >
-                label
-              </i>
-            </div>
-            <div
-              style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-            >
-              Upload folder
+                <i
+                  class="material-icons"
+                  style="box-sizing: content-box;"
+                >
+                  label
+                </i>
+              </div>
+              <div
+                style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+              >
+                Upload folder
+              </div>
             </div>
           </div>
         </div>
@@ -586,7 +642,11 @@ Array [
           role="menuitem"
           tabindex="-1"
         >
-          SubSubItem 3
+          <div
+            class="menu-item-text"
+          >
+            SubSubItem 3
+          </div>
         </div>
         <div
           aria-disabled="false"
@@ -594,7 +654,11 @@ Array [
           role="menuitem"
           tabindex="-1"
         >
-          SubSubItem 4
+          <div
+            class="menu-item-text"
+          >
+            SubSubItem 4
+          </div>
         </div>
       </nav>
     </nav>
@@ -612,22 +676,26 @@ Array [
       tabindex="-1"
     >
       <div
-        style="display: flex;"
+        class="menu-item-text"
       >
         <div
-          style="flex-shrink: 0;"
+          style="display: flex;"
         >
-          <i
-            class="material-icons"
-            style="box-sizing: content-box;"
+          <div
+            style="flex-shrink: 0;"
           >
-            filter_3
-          </i>
-        </div>
-        <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-        >
-          SubItem 2
+            <i
+              class="material-icons"
+              style="box-sizing: content-box;"
+            >
+              filter_3
+            </i>
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+          >
+            SubItem 2
+          </div>
         </div>
       </div>
     </div>
@@ -645,22 +713,26 @@ Array [
       tabindex="-1"
     >
       <div
-        style="display: flex;"
+        class="menu-item-text"
       >
         <div
-          style="flex-shrink: 0;"
+          style="display: flex;"
         >
-          <i
-            class="material-icons"
-            style="box-sizing: content-box;"
+          <div
+            style="flex-shrink: 0;"
           >
-            label
-          </i>
-        </div>
-        <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-        >
-          Move file
+            <i
+              class="material-icons"
+              style="box-sizing: content-box;"
+            >
+              label
+            </i>
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+          >
+            Move file
+          </div>
         </div>
       </div>
     </div>
@@ -671,22 +743,26 @@ Array [
       tabindex="-1"
     >
       <div
-        style="display: flex;"
+        class="menu-item-text"
       >
         <div
-          style="flex-shrink: 0;"
+          style="display: flex;"
         >
-          <i
-            class="material-icons"
-            style="box-sizing: content-box;"
+          <div
+            style="flex-shrink: 0;"
           >
-            label
-          </i>
-        </div>
-        <div
-          style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
-        >
-          Upload folder
+            <i
+              class="material-icons"
+              style="box-sizing: content-box;"
+            >
+              label
+            </i>
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+          >
+            Upload folder
+          </div>
         </div>
       </div>
     </div>
@@ -703,7 +779,11 @@ Array [
       role="menuitem"
       tabindex="-1"
     >
-      SubSubItem 3
+      <div
+        class="menu-item-text"
+      >
+        SubSubItem 3
+      </div>
     </div>
     <div
       aria-disabled="false"
@@ -711,7 +791,11 @@ Array [
       role="menuitem"
       tabindex="-1"
     >
-      SubSubItem 4
+      <div
+        class="menu-item-text"
+      >
+        SubSubItem 4
+      </div>
     </div>
   </nav>,
 ]
