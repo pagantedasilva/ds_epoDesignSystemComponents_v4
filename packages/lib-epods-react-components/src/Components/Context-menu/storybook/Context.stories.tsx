@@ -157,7 +157,7 @@ export function NestedListWithComponents() {
 	];
 
 	const FIRST_CHILD = [
-		{ label: 'You have to update the style', icon: false, subList: SECOND_CHILD },
+		{ label: 'You have to update the style that is vey loooooooong', icon: false, subList: SECOND_CHILD },
 		{ label: '..and then the overrides props', icon: 'mode_edit' },
 		{ label: 'with a custom component', icon: 'mode_edit' },
 	];
@@ -184,7 +184,7 @@ export function NestedListWithComponents() {
 				onItemSelect={handleClick}
 				items={items}
 				styleListContainer={{
-					width: '100%',
+					width: '22.8rem',
 				}}
 			>
 				<RadioGroup
