@@ -256,10 +256,13 @@
 	--epods--color-sidebar-selected-border-right: var(--epods--color-blue-100);
 	--epods--color-sidebar-hover: var(--epods--color-bluegrey-50);
 
-	@media only screen and (min-width: breakpoints.$epo-laptop-xl2) {
+	/**
+	Post CSS doesn't accept breakpoints.$epo-desktop-2017-xxl
+	*/
+	@media only screen and (min-width: 1600px) {
 		--epods--sidebar-item-height: 5rem;
 	}
-	@media only screen and (min-width: breakpoints.$epo-desktop-2017-xxl) {
+	@media only screen and (min-width: 1921px) {
 		--epods--sidebar-item-height: 4rem;
 	}
 }
