@@ -54,6 +54,7 @@ export const View = (props: EpoType) => {
 
 	const Item = styled('div', ({ open }: any) => ({
 		background: open ? 'var(--epods--color-sidebar-hover)' : 'inherit',
+    color: 'var(--epods--color-grey-950)',
 		':hover': {
 			background: 'var(--epods--color-sidebar-hover)',
 			borderRight: '0.4rem solid var(--epods--color-sidebar-hover)',
@@ -89,8 +90,8 @@ export const View = (props: EpoType) => {
 						<Item
 							className={
 								selected === item.name
-									? css(sidebarItemSelected(collapsed || hasSubItems))
-									: css(sidebarItem(collapsed || hasSubItems))
+									? css(sidebarItemSelected(collapsed))
+									: css(sidebarItem(collapsed))
 							}
 							open={item.subItemsOpen === true}
 							key={item.name}
@@ -158,7 +159,7 @@ export const View = (props: EpoType) => {
 					{props.collapseButton !== false && (
 						<div>
 							<Item
-								className={css(sidebarItem(collapsed || hasSubItems))}
+								className={css(sidebarItem(collapsed))}
 								onClick={() => collapseHandler(!collapsed)}
 								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
 								tabIndex={tabIndex++}
@@ -192,7 +193,7 @@ export const View = (props: EpoType) => {
 					{props.collapseButton !== false && (
 						<div className={css(sidbarCollapse)}>
 							<Item
-								className={css(sidebarItem(collapsed || hasSubItems))}
+								style={sidebarItem(collapsed)}
 								onClick={() => collapseHandler(!collapsed)}
 								onKeyDown={(e: any) => e.key === 'Enter' && collapseHandler(!collapsed)}
 								tabIndex={tabIndex++}
