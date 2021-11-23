@@ -41,10 +41,20 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
+			label: 'with info  message',
+			url:
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--info&args=&viewMode=story',
+			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
 			label: 'with success message',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--success&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -53,6 +63,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--warning&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -61,6 +72,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--error&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -69,6 +81,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--link&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -76,6 +89,7 @@ module.exports = {
 			label: 'with autohide message after 12 seconds',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--autohide&args=&viewMode=story',
+			clickSelectors: ['.icon-wb_sunny'],
 			delay: 12000,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -85,6 +99,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--long-text&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -93,6 +108,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--long-text-no-ellipsis&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
@@ -100,8 +116,8 @@ module.exports = {
 			label: 'with tooltip',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=overlays-feedback--tooltip&args=&viewMode=story',
-			hoverSelector: '.undefined.material-icons',
-			postInteractionWait: 1000,
+			onReadyScript: 'puppet/custom/feedbackTooltipHover.js',
+			postInteractionWait: 3000,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},

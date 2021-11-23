@@ -98,7 +98,7 @@ module.exports = {
 			label: 'check if icons exist',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
-			selectors: ['#root i'],
+			selectors: ['.material-icons'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

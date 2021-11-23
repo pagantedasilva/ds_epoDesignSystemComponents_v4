@@ -44,7 +44,7 @@ module.exports = {
 			label: 'with primary theme',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
-			clickSelector: 'i:nth-child(2)',
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -53,7 +53,7 @@ module.exports = {
 			label: 'with secondary theme and icons',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--secondary-theme-with-icons&args=&viewMode=story',
-			clickSelector: 'i:nth-child(2)',
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -62,7 +62,7 @@ module.exports = {
 			label: 'with tertiary theme and checkboxes',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--tertiary-theme-with-checkboxes&args=&viewMode=story',
-			clickSelectors: ['i:nth-child(2)', '#bui-3'],
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down', '#bui-3'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -71,7 +71,7 @@ module.exports = {
 			label: 'with toggle variant',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--toggle-variant&args=&viewMode=story',
-			clickSelector: 'i:nth-child(2)',
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -81,6 +81,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--disabled-variant&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -89,7 +90,7 @@ module.exports = {
 			label: 'with nested lists',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--nested-lists&args=&viewMode=story',
-			clickSelectors: ['i:nth-child(2)'],
+			clickSelectors: ['.icon-wb_sunny', '.icon-keyboard_arrow_down'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -98,7 +99,8 @@ module.exports = {
 			label: 'check if icons exist',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
-			selectors: ['#root i'],
+			selectors: ['.icon-keyboard_arrow_down'],
+			clickSelectors: ['.icon-wb_sunny'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

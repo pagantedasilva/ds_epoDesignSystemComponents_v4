@@ -45,7 +45,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-micon--alternative-text&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			hoverSelectors: ['i[title="Global menu"]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -55,7 +57,9 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=information-micon--tooltip&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			hoverSelectors: ['span#bui-1__anchor > i[role="button"]'],
+			postInteractionWait: 3000,
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
