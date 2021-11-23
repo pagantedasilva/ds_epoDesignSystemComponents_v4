@@ -160,10 +160,10 @@ export const Sizes = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropT
 					Accumsan, cursus in maecenas sit convallis.
 				</p>
 				<DialogFooter>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s" size="mini">
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s" size="compact">
 						Cancel
 					</Button>
-					<Button onClick={() => setIsOpen(false)} size="mini">
+					<Button onClick={() => setIsOpen(false)} size="compact">
 						Accept
 					</Button>
 				</DialogFooter>

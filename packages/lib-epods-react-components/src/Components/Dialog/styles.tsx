@@ -99,12 +99,16 @@ export const dialogHeaderIconStyles = (theme: typeof Theme) => {
 	return { marginRight: theme.dialog.iconMargin };
 };
 
-export const dialogCloseIconStyle = (theme: typeof Theme = {}) => {
+export const dialogCloseIconStyle = (theme: typeof Theme = {}, size = 'default') => {
+	const isPresetDialogSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
+	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
+
 	return {
 		cursor: 'pointer',
 		position: 'absolute',
-		top: theme?.dialog?.closeIconTop || 'var(--epods--dialog-header-closeicon-top)',
-		right: theme?.dialog?.closeIconRight || 'var(--epods--dialog-header-closeicon-right)',
+		top: theme?.dialog?.closeIconTop || topPadding,
+		right: rightPadding,
 	} as StyleObject;
 };
 
