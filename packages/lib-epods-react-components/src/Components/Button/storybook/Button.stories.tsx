@@ -3,6 +3,7 @@ import React from 'react';
 import { DocButton as Button, IPropTypes } from './ButtonDoc';
 import { Textarea } from '../../Textarea';
 import { Button as _Button } from '../';
+import { Button as BaseButton, ButtonProps } from '../base';
 
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
@@ -266,5 +267,19 @@ export const RefOverrides = () => {
 				)}
 			></Textarea>
 		</div>
+	);
+};
+
+export const BaseComponent = ({ children = 'Button', ...args }: ButtonProps) => {
+	return (
+		<>
+			<BaseButton {...args}>Primary</BaseButton>{' '}
+			<BaseButton kind="secondary" {...args}>
+				Secondary
+			</BaseButton>{' '}
+			<BaseButton kind="tertiary" {...args}>
+				Tertiary
+			</BaseButton>{' '}
+		</>
 	);
 };
