@@ -63,7 +63,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: 1rem 3.2rem;
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
 					background: var(--epods--table-header-background);
 					color: var(--epods--color-grey-950);
 					border-bottom-width: 0;
@@ -99,7 +99,7 @@
 					}
 				}
 				& > tr > td {
-					padding: 1rem 3.2rem;
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
 
 					@media screen and (min-width: 1600px) {
 						padding: 1.2rem 3.4rem;
