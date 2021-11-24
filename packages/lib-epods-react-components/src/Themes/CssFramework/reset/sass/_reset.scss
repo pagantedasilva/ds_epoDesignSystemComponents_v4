@@ -17,8 +17,9 @@ html {
 	display: table;
 }
 
-body {
+html body {
 	background-color: var(--epods--color-bg);
+	color: var(--epods--color-text-primary);
 }
 
 [tabindex='-1']:focus:not(:focus-visible) {

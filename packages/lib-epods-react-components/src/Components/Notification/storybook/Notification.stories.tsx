@@ -6,6 +6,7 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Notification as _Notification } from '../';
 import { useStyletron } from '../../../Themes';
+import { MIcon } from '../../Icon';
 
 export default {
 	title: 'Overlays/Notification',
@@ -165,6 +166,9 @@ export const RefOverrides = () => {
 								backgroundColor: 'var(--epods--color-lime-200)',
 							},
 						},
+							CloseIcon : {
+								component: ({...rest}) => <MIcon icon="warning" />
+							}
 					}}
 				/>
 			</div>
@@ -191,6 +195,9 @@ export const RefOverrides = () => {
 									backgroundColor: 'var(--epods--color-lime-200)',
 								},
 							},
+							CloseIcon : {
+								component: ({...rest}) => <b>:)</b>
+							}
 						},
 						null,
 						4,

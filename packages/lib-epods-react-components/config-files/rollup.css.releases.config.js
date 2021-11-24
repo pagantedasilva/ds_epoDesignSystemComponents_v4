@@ -34,7 +34,7 @@ export default [
 	{...createCSS('theme-light-mfe/index.js', 'theme-light-mfe')},
 	{...createCSS('theme-dark/index.js', 'theme-dark')},
 	{...createCSS('components/index.js', 'components')},
-	{...createCSS('layout/index.js', 'layout')},
+	{...createCSS('grid/index.js', 'grid')},
 	{...createCSS('iconography/index.js', 'iconography')},
 	{...createCSS('fontface-neutral/index.js', 'fontface-neutral')},
 	{...createCSS('fontface-corporate/index.js', 'fontface-corporate')},

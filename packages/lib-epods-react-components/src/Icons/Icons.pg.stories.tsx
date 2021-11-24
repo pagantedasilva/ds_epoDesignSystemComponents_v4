@@ -70,7 +70,7 @@ export const BaseWithToolbarPaginator = () => {
 	};
 
 	const textBodyTemplate = value => {
-		return <h5>{value.data.text}</h5>;
+		return <b>{value.data.text}</b>;
 	};
 
 	const tagBodyTemplate = value => {
@@ -78,7 +78,7 @@ export const BaseWithToolbarPaginator = () => {
 	};
 
 	const descriptionBodyTemplate = value => {
-		return <p>{value.data.description}</p>;
+		return <b>{value.data.description}</b>;
 	};
 
 	const placeholder = 'Placeholder';

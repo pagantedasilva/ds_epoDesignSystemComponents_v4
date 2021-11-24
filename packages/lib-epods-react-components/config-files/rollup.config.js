@@ -44,7 +44,7 @@ function createCSS(path, item, cls = false) {
 }
 
 export default [
-	//*
+	/*
 	{
 		input: [
 			...barrel.input, 
@@ -106,24 +106,25 @@ export default [
 	{...createCSS('typography/index.js', 'typography')},
 	{...createCSS('color-palette/index.js', 'color-palette')},
 	{...createCSS('sizing/index.js', 'sizing')},
+	{...createCSS('sizing-px/index.js', 'sizing-px')},
 	{...createCSS('theme-light/index.js', 'theme-light')},
 	{...createCSS('theme-light-mfe/index.js', 'theme-light-mfe')},
 	{...createCSS('theme-dark/index.js', 'theme-dark')},
 	{...createCSS('components/index.js', 'components')},
-	{...createCSS('layout/index.js', 'layout')},
+	{...createCSS('grid/index.js', 'grid')},
 	{...createCSS('iconography/index.js', 'iconography')},
 	{...createCSS('fontface-neutral/index.js', 'fontface-neutral')},
 	{...createCSS('fontface-corporate/index.js', 'fontface-corporate')},
 	{...createCSS('fontface-epoicons/index.js', 'fontface-epoicons')},
 	{...createCSS('utilities/index.js', 'utilities')},
-	{...createCSS('components/sass/components/common/index.js', 'common')},
-	{...createCSS('components/sass/components/primereact/index.js', 'primereact')},
+	{...createCSS('components/sass/components/common/index.js', 'components-baseui')},
+	{...createCSS('components/sass/components/primereact/index.js', 'components-primereact')},
 	{...createCSS('iconography/sass/essentials.scss', 'iconography-essentials')},
 	{...createCSS('iconography/index.js', 'iconography')},
 	{...createCSS('base-host.scss', 'base-host')},
 	{...createCSS('base-guest.scss', 'base-guest')},
 	{...createCSS('drupal-doc/index.js', 'drupal-doc')},
-	...cssReleases
+	//...cssReleases
 ];
 
 
