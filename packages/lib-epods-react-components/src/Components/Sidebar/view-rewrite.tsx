@@ -73,7 +73,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon ? (
 				<MIcon
 					icon={icon}
-					size={"medium"}
+					size={'medium'}
 					className={css({
 						...STYLES.ICON,
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
@@ -114,7 +114,9 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	return <Item />;
 };
 
-const SidebarContext = React.createContext({ isCollapsed: false });
+const SidebarContext = React.createContext({
+	isCollapsed: false,
+});
 
 function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
 	const didMountRef = React.useRef(false);
@@ -138,7 +140,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const [css] = useStyletron();
 	const { className, ...restWithoutClassName } = rest;
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
+	const [isHoverActive, setIsHoverActive] = React.useState(false);
 	const collapseButton = React.useRef<any>();
+
+	let abc = { position: 'absolute' };
+	// if (position) {
+	// 	position = { position: 'absolute' };
+	// }
 
 	if (!children && !bottomGroup) {
 		throw new Error('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
@@ -152,15 +160,36 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);
 
+	/**
+	 * cacl
+	 */
+
 	return (
-		<SidebarContext.Provider value={{ isCollapsed }}>
+		<SidebarContext.Provider
+			value={{
+				isCollapsed,
+			}}
+		>
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
 				<div
 					data-epo="epo-sidebar"
 					className={
-						css({ ...STYLES.CONTAINER, width: isCollapsed ? 'auto' : widthExpanded }) +
-						` ${className || ''}`
+						css({
+							...STYLES.CONTAINER,
+							width: isCollapsed ? 'auto' : widthExpanded,
+							zIndex: 9999,
+							position: 'relative',
+							// position: isHoverActive ? 'absolute' : 'static',
+						}) + ` ${className || ''}	`
 					}
+					onMouseEnter={() => {
+						setIsCollapsed(false);
+						setIsHoverActive(true);
+					}}
+					onMouseLeave={() => {
+						setIsCollapsed(true);
+						setIsHoverActive(false);
+					}}
 					{...restWithoutClassName}
 				>
 					{!hideCollapseButton && collapseButtonPlacement === 'top' && (
@@ -171,7 +200,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								icononly={isCollapsed?.toString()}
 								onClick={() => {
 									setIsCollapsed(!isCollapsed);
-									// debugger;
+									setIsHoverActive(false);
 								}}
 								aria-pressed={isCollapsed}
 								aria-label="collapse"
