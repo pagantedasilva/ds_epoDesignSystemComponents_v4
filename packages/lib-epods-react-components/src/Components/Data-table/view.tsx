@@ -9,9 +9,14 @@ export const View = (props: IDummyProps) => {
 		<div
 			data-epo={`epo-data-table-${meta.version}`}
 			{...{ part: `epo-data-table-${meta.version}` }}
-			className={`epo-data-table-${meta.version}` }
+			className={`epo-data-table-${meta.version}`}
 		>
-			<DataTable ref={rootref} value={value || []} {...rest}  className={props.size == "compact" ? "p-datatable-sm" : ""}></DataTable>
+			<DataTable
+				ref={rootref}
+				value={value || []}
+				{...rest}
+				className={props.size == 'compact' ? 'p-datatable-sm' : ''}
+			></DataTable>
 		</div>
 	);
 };
