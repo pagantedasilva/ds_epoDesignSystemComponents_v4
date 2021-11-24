@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-components-testing-baseButtonFixTest",
+	"name": "@epo/epods-react-components-testing",
 	"version": "2.0.54",
 	"private": false,
 	"main": "lib/index.js",
