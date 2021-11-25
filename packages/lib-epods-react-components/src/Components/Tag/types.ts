@@ -14,7 +14,6 @@ export interface Theme {
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	// variant?: Exclude<keyof VARIANT, 'light'>;
 	customColor?: string;
 	textColor?: string;
 	actionHoverColor?: string;
