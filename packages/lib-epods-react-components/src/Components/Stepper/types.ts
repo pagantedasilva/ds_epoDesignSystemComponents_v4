@@ -45,7 +45,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the variant of the component
 	 */
-	variant?: 'dot' | 'circle-number' | 'square-number' | 'square-icon-center' | 'square-icon-left';
+	variant?: 'dot' | 'circle-number' | 'square-number' | 'square-icon' | 'square-icon-center';
 
 	ref?: React.MutableRefObject<HTMLButtonElement>;
 }
