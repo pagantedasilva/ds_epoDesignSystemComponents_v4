@@ -1,4 +1,4 @@
-import { TagProps, VARIANT } from 'baseui/tag';
+import { TagProps } from 'baseui/tag';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface Theme {
