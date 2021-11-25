@@ -57,6 +57,17 @@ export const SquareWithIcon = () => {
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+			<Stepper model={items} activeIndex={activeIndex} variant="square-icon" />
+		</div>
+	);
+};
+
+export const SquareWithCenteredIcon = () => {
+	const [activeIndex] = React.useState(0);
+	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
+
+	return (
+		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
 			<Stepper model={items} activeIndex={activeIndex} variant="square-icon-center" />
 		</div>
 	);
@@ -183,6 +194,46 @@ export const InteractiveSquareWithNumber = () => {
 };
 
 export const InteractiveSquareWithIcon = () => {
+	const [activeIndex, setActiveIndex] = React.useState(2);
+	const interactiveItems = [
+		{
+			label: 'Personal',
+			command: event => {
+				alert(`The current step is ${event.item.label}`);
+			},
+		},
+		{
+			label: 'Seat',
+			command: event => {
+				alert(`The current step is ${event.item.label}`);
+			},
+		},
+		{
+			label: 'Payment',
+			command: event => {
+				alert(`The current step is ${event.item.label}`);
+			},
+		},
+		{
+			label: 'Confirmation',
+			command: event => {
+				alert(`The current step is ${event.item.label}`);
+			},
+		},
+	];
+
+	return (
+		<Stepper
+			model={interactiveItems}
+			activeIndex={activeIndex}
+			onSelect={e => setActiveIndex(e.index)}
+			readOnly={false}
+			variant="square-icon"
+		/>
+	);
+};
+
+export const InteractiveSquareWithCenteredIcon = () => {
 	const [activeIndex, setActiveIndex] = React.useState(2);
 	const interactiveItems = [
 		{
