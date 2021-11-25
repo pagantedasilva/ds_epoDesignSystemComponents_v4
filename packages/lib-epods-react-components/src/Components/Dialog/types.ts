@@ -22,6 +22,8 @@ export interface CLOSE_SOURCE {
 	escape: 'escape';
 }
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -48,10 +50,14 @@ export interface ISharedOwnProps {
 	 * Hides the header
 	 */
 	hideHeader?: boolean;
+	/**
+	 * Size dialog
+	 */
+	size?: TSize;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ModalProps & Omit<React.ComponentProps<'div'>, 'ref'>;
+type ISharedExternalProps = Omit<ModalProps, 'size'> & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

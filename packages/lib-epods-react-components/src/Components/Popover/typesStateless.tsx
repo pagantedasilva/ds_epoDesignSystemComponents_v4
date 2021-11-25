@@ -43,6 +43,8 @@ export interface TETHER_PLACEMENT {
 	leftTop: 'leftTop';
 }
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -51,6 +53,7 @@ export interface TETHER_PLACEMENT {
 export interface ISharedOwnProps {
 	anchorProps?: any;
 	overrides?: any;
+	size?: TSize;
 }
 
 // External libraries props shared between smart and dummy
