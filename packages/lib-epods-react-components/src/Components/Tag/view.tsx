@@ -5,7 +5,7 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
-import { Theme } from 'src/Themes/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [, theme]: [any, typeof Theme] = useStyletron();

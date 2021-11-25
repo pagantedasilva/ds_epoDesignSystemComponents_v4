@@ -13,7 +13,7 @@ export const tabRootStyles = (reverse: boolean, orientation: string) => {
 	return {
 		flexDirection: reverse ? (orientation === 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
 		display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--font-size-p)',
 	};
 };

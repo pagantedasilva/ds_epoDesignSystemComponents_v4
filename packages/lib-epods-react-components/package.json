@@ -1,6 +1,6 @@
 {
-	"name": "@epo/epods-react-components-testing",
-	"version": "2.0.51",
+	"name": "@epo/epods-react-components-testing-css",
+	"version": "2.0.56",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -11,6 +11,8 @@
 	},
 	"types": "lib/index.d.ts",
 	"dependencies": {
+		"@fontsource/source-sans-pro": "4.5.0",
+		"@fontsource/open-sans": "4.5.0",
 		"@react-aria/focus": "3.3.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@types/baseui": "8.0.0",

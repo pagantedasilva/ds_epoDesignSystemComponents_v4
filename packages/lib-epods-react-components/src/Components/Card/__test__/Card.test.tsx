@@ -81,7 +81,7 @@ describe('Card component', () => {
 						<span
 							style={{
 								fontWeight: 600,
-								fontFamily: 'var(--epods--font-secondary)',
+								fontFamily: 'var(--epods--font-base)',
 								fontSize: 'var(--epods--font-size-link)',
 							}}
 						>

@@ -41,7 +41,7 @@ export const barContainerStyle = ($theme: any) => {
 
 export const barLabelStyle = ($theme: any) => {
 	return {
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--progressbar-label-size)',
 		lineHeight: 'var(--epods--progressbar-label-height)',
 		fontWeight: 400,
@@ -54,7 +54,7 @@ export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined
 		color: 'var(--epods--progressbar-large-label-color)',
 		position: 'relative',
 		':after': {
-			fontFamily: 'var(--epods--font-secondary)',
+			fontFamily: 'var(--epods--font-base)',
 			fontSize: 'var(--epods--progressbar-label-size)',
 			position: 'absolute',
 			content: showLabel && value > 5 ? `"${value}%"` : '',

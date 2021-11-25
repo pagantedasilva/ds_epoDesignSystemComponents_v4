@@ -1,7 +1,7 @@
 import { defineFeature, loadFeature } from 'jest-cucumber';
 import { Badge } from '../../index';
 
-const feature = loadFeature('src/Components/Badge/features/Badge.feature');
+const feature = loadFeature('../../Components/Badge/features/Badge.feature');
 let badge: typeof Badge;
 
 defineFeature(feature, test => {
