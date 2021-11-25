@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dialog, IPropTypes } from './DialogDoc';
+import { Dialog as DialogDoc, IPropTypes } from './DialogDoc';
 import { Dialog as BaseDialog, ModalBody, ModalHeader } from '../base';
 
 import { Button } from '../../Button';
@@ -8,13 +8,13 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { Textarea } from '../../Textarea';
-import { Dialog as _Dialog } from '../';
+import { Dialog } from '../';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Overlays/Dialog',
-	component: Dialog,
+	component: DialogDoc,
 	argTypes: {
 		header: { table: { category: 'Content' }, control: { type: 'text' } },
 		icon: { table: { category: 'Content' } },
@@ -51,7 +51,7 @@ export const Info = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTy
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog
+			<DialogDoc
 				icon="chat"
 				kind="neutral"
 				header={header}
@@ -63,7 +63,7 @@ export const Info = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTy
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.
 				</p>
-			</Dialog>
+			</DialogDoc>
 		</>
 	);
 };
@@ -74,7 +74,7 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog icon="home" kind="positive" header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<DialogDoc icon="home" kind="positive" header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<p>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
 					Maecenas aliquet mauris ut tempus.
@@ -97,7 +97,7 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 					</Button>
 					<Button onClick={() => setIsOpen(false)}>Accept</Button>
 				</DialogFooter>
-			</Dialog>
+			</DialogDoc>
 		</>
 	);
 };
@@ -117,7 +117,7 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog
+			<DialogDoc
 				icon="warning"
 				kind="warning"
 				header={customHeader()}
@@ -133,6 +133,39 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 						Cancel
 					</Button>
 					<Button onClick={() => setIsOpen(false)}>Accept</Button>
+				</DialogFooter>
+			</DialogDoc>
+		</>
+	);
+};
+
+export const Sizes = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
+	const [isOpen, setIsOpen] = useState(true);
+	return (
+		<>
+			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
+			<Dialog
+				icon="chat"
+				kind="neutral"
+				isOpen={isOpen}
+				onClose={() => setIsOpen(false)}
+				header="Lorem ipsum dolor sit amet"
+				size="compact"
+				{...args}
+			>
+				{/* <ModalHeader>Lorem ipsum dolor sit amet</ModalHeader> */}
+				<p>
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit. Consequat nisi nunc turpis dictumst
+					aliquet. Dignissim tortor nam duis cursus. Mauris vitae, enim aliquam arcu tempor diam enim sit.
+					Accumsan, cursus in maecenas sit convallis.
+				</p>
+				<DialogFooter>
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s" size="compact">
+						Cancel
+					</Button>
+					<Button onClick={() => setIsOpen(false)} size="compact">
+						Accept
+					</Button>
 				</DialogFooter>
 			</Dialog>
 		</>
@@ -162,7 +195,7 @@ export const RefOverrides = () => {
 					padding: '1.6rem',
 				}}
 			>
-				<_Dialog
+				<Dialog
 					icon="warning"
 					kind="warning"
 					header={'Header'}

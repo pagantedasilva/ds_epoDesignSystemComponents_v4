@@ -399,7 +399,13 @@
 	--epods--sidebar-item-height: 5.7rem;
 	--epods--sidebar-width: 29.2rem;
 	--epods--sidebar-width-collapsed: 9.6rem;
-	--epods--color-sidebar-selected-border-left: #e8f2fd;
-	--epods--color-sidebar-selected-border-right: #94bdf9;
-	--epods--color-sidebar-hover: #cbd0d6;
+  --epods--color-sidebar-selected-border-left: var(--epods--color-blue-50);
+  --epods--color-sidebar-selected-border-right: var(--epods--color-blue-100);
+  --epods--color-sidebar-hover: var(--epods--color-bluegrey-50);
+  @media only screen and (min-width: $epo-laptop-xl2) {
+    --epods--sidebar-item-height: 5rem;
+  }
+  @media only screen and (min-width: $epo-desktop-2017-xxl) {
+    --epods--sidebar-item-height: 4rem;
+  }
 }

@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Tag, IPropTypes } from './TagDoc';
+import { Tag } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
@@ -48,7 +48,7 @@ export default {
 
 const label = 'This is a tag';
 
-export const Base = (args: IPropTypes) => {
+export const Base = () => {
 	return (
 		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
 			{label}
@@ -56,7 +56,7 @@ export const Base = (args: IPropTypes) => {
 	);
 };
 
-export const Variants = (args: IPropTypes) => {
+export const Variants = () => {
 	return (
 		<>
 			<Tag>{label}</Tag>
@@ -65,15 +65,7 @@ export const Variants = (args: IPropTypes) => {
 	);
 };
 
-const tagColours = {
-	negative: {
-		customColor: ColorPalette.red50,
-		hoverColor: ColorPalette.red100,
-		activeColor: ColorPalette.red200,
-	},
-};
-
-export const Color = (args: IPropTypes) => {
+export const Color = () => {
 	return (
 		<>
 			<Tag>{label}</Tag>
@@ -91,11 +83,11 @@ export const Color = (args: IPropTypes) => {
 	);
 };
 
-export const Disabled = (args: IPropTypes) => {
+export const Disabled = () => {
 	return <Tag disabled>{label}</Tag>;
 };
 
-export const Closeable = (args: IPropTypes) => {
+export const Closeable = () => {
 	const [showTag, setShowTag] = React.useState(true);
 	return (
 		<div>
@@ -108,7 +100,7 @@ export const Closeable = (args: IPropTypes) => {
 	);
 };
 
-export const NonCloseable = (args: IPropTypes) => {
+export const NonCloseable = () => {
 	return (
 		<Tag closeable={false} onClick={() => alert('onClick event')}>
 			{label}
@@ -118,17 +110,14 @@ export const NonCloseable = (args: IPropTypes) => {
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = React.useState<any>('');
 	const [svalue, setSValue] = React.useState([20]);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
-
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
 
 	return (
 		<div>
@@ -148,7 +137,6 @@ export const RefOverrides = () => {
 								borderBottomLeftRadius: '0.4rem',
 								borderBottomRightRadius: '0.4rem',
 								height: '2rem',
-								paddingRight: '0.2rem',
 							},
 						},
 						Text: {

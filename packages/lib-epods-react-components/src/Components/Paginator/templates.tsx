@@ -5,6 +5,8 @@ import { Input } from '../Input';
 import { Ripple } from 'primereact/ripple';
 import { PaginatorTemplateOptions } from './types';
 import { Dropdown as DSDropdown } from '../Dropdown';
+import { OnChangeParams } from '../Dropdown/types';
+import { borderColor } from '../../Utilities/utils/Theming';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks =
@@ -19,30 +21,9 @@ const dropdownOptions = [
 	{ label: 50, value: 50 },
 ];
 
-const disabledStyle = (disabled: boolean) => {
-	return disabled ? { outline: 'transparent' } : {};
-};
-
-const disabledStyleForFirstLinkButton = (isDisabled: boolean) => {
-	return isDisabled
-		? { outline: 'transparent', margin: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 }
-		: { margin: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 };
-};
-
-const disabledStyleForLastLinkButton = (isDisabled: boolean) => {
-	return isDisabled
-		? { outline: 'transparent', margin: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 }
-		: { margin: 0, borderTopLeftRadius: 0, borderBottomLeftRadius: 0 };
-};
-
-const disabledStyleForNextPrevLinkButton = (isDisabled: boolean) => {
-	return isDisabled ? { outline: 'transparent', margin: 0, borderRadius: 0 } : { margin: 0, borderRadius: 0 };
-};
-
 const FirstPageLink = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="First Page"
 			iconAfter="first_page"
 			className="first-page-link"
@@ -56,7 +37,6 @@ const FirstPageLink = (options: any) => {
 const PrevPageLink = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Prev"
 			iconAfter="navigate_before"
 			theme="minimal"
@@ -70,7 +50,6 @@ const PrevPageLink = (options: any) => {
 const NextPageLink = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Next"
 			iconAfter="navigate_next"
 			theme="minimal"
@@ -84,7 +63,6 @@ const NextPageLink = (options: any) => {
 const LastPageLink = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Last Page"
 			iconAfter="last_page"
 			theme="minimal"
@@ -98,7 +76,6 @@ const LastPageLink = (options: any) => {
 const FirstPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="First Page"
 			iconAfter="first_page"
 			theme="tertiary"
@@ -112,7 +89,6 @@ const FirstPageLinkWithBorder = (options: any) => {
 const PrevPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Prev"
 			iconAfter="navigate_before"
 			theme="tertiary"
@@ -126,7 +102,6 @@ const PrevPageLinkWithBorder = (options: any) => {
 const NextPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Next"
 			iconAfter="navigate_next"
 			theme="tertiary"
@@ -140,7 +115,6 @@ const NextPageLinkWithBorder = (options: any) => {
 const LastPageLinkWithBorder = (options: any) => {
 	return (
 		<Button
-			style={disabledStyle(options.disabled)}
 			aria-label="Last Page"
 			iconAfter="last_page"
 			theme="tertiary"
@@ -184,7 +158,7 @@ const CurrentPageReportWithSimpleInput = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 		</span>
@@ -199,7 +173,7 @@ const CurrentPageReportWithInputAndLabel = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 			<span
@@ -234,7 +208,7 @@ const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
 			<Input
 				style={{ width: '6rem', height: '3rem' }}
 				value={props.page}
-				onKeyDown={event => onPageInputKeyDown(event, props)}
+				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
 			/>
 		</div>
@@ -257,14 +231,19 @@ const CurrentPageReportWithSearch = (props: any) => {
 			<DSDropdown
 				id="epo-dropdown-97586"
 				name="epo-dropdown-97586"
-				ControlContainerStyle={{ minWidth: '5.6rem', maxWidth: '7rem' }}
+				ControlContainerStyle={{
+					minWidth: '5.6rem',
+					maxWidth: '7rem',
+					borderRadius: 0,
+					...borderColor('var(--epods--color-border)'),
+				}}
 				clearable={false}
 				preset="combo"
 				placeholder=" "
 				value={props.page}
-				onChange={e => onDropdownPageChange(e, props)}
+				onChange={(e: OnChangeParams) => onDropdownPageChange(e, props)}
 				options={items}
-				className="combo-select"
+				className="paginator-combo-select"
 				maxDropdownHeight="20rem"
 				IconsContainerStyle={{ paddingRight: '0' }}
 				noResultsMsg=" "
@@ -273,7 +252,7 @@ const CurrentPageReportWithSearch = (props: any) => {
 				overrides={{
 					Root: {
 						style: ({ $isFocused }: any) => {
-							const isFocused = $isFocused ? { zIndex: 1 } : {};
+							const isFocused = $isFocused ? { zIndex: 1 } : { zIndex: 0 };
 							return {
 								...isFocused,
 								position: 'relative',
@@ -299,6 +278,10 @@ const onPageInputChange = (event: any, props: any) => {
 };
 
 const onDropdownPageChange = (event: any, props: any) => {
+	const page = event.value[0]?.id;
+	const first = page ? props.rows * (page - 1) : 0;
+
+	props.setCustomFirst(first);
 	props.setCurrentPage(event.value);
 };
 
@@ -388,7 +371,7 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
 		return (
 			<Button
 				style={{ marginRight: '0.4rem' }}
-				className={highlightClass}
+				className={`${highlightClass} p-page-btn`}
 				theme="minimal"
 				onClick={options.onClick}
 			>
@@ -423,7 +406,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 		return (
 			<Button
 				style={{ marginRight: '0.4rem' }}
-				className={highlightClass}
+				className={`${highlightClass} p-page-btn`}
 				theme="tertiary"
 				onClick={options.onClick}
 			>
@@ -456,9 +439,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="First page"
 				iconAfter="first_page"
 				theme="tertiary"
-				style={disabledStyleForFirstLinkButton(options.disabled)}
 				onClick={options.onClick}
 				disabled={options.disabled}
+				className="first-page-toolbar"
 			></Button>
 		);
 	},
@@ -468,9 +451,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="Prev"
 				iconAfter="navigate_before"
 				theme="tertiary"
-				style={disabledStyleForNextPrevLinkButton(options.disabled)}
 				onClick={options.onClick}
 				disabled={options.disabled}
+				className="prev-page-toolbar"
 			></Button>
 		);
 	},
@@ -480,9 +463,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="Next"
 				iconAfter="navigate_next"
 				theme="tertiary"
-				style={disabledStyleForNextPrevLinkButton(options.disabled)}
 				onClick={options.onClick}
 				disabled={options.disabled}
+				className="next-page-toolbar"
 			></Button>
 		);
 	},
@@ -492,9 +475,9 @@ export const Toolbar: PaginatorTemplateOptions = {
 				aria-label="Last page"
 				iconAfter="last_page"
 				theme="tertiary"
-				style={disabledStyleForLastLinkButton(options.disabled)}
 				onClick={options.onClick}
 				disabled={options.disabled}
+				className="last-page-toolbar"
 			></Button>
 		);
 	},

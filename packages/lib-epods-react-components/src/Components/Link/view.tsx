@@ -3,10 +3,25 @@ import { IDummyProps } from './types';
 import { styled } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { StyleObject } from 'styletron-react';
+import { TSize } from '../Link/types';
 
-export function itemStyles({ $theme }: IDummyProps & { $theme: typeof Theme }): StyleObject {
-	// TODO: first "false" arg should be isDisabled
-	return linkStyles(false, $theme) as StyleObject;
-}
+export const StyledElementWithCustomStyle = ({
+	theme,
+	size,
+}: {
+	theme: IDummyProps & { $theme: typeof Theme };
+	size: TSize;
+}) =>
+	styled<IDummyProps, 'a', typeof Theme>(
+		'a',
+		({ $theme, size = 'default' }): StyleObject => {
+			return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
+		},
+	);
 
-export const StyledLinkAsButton = styled<IDummyProps, 'button', typeof Theme>('button', itemStyles);
+export const StyledLinkAsButton = styled<IDummyProps, 'button', typeof Theme>(
+	'button',
+	({ $theme, size = 'default' }): StyleObject => {
+		return linkStyles({ disabled: false, theme: $theme, size }) as StyleObject;
+	},
+);
