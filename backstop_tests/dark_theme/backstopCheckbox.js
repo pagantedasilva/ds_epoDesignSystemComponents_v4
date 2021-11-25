@@ -80,19 +80,6 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-checkbox--horizontal-layout&args=&viewMode=story',
-			selectors: [
-				'#root div:nth-child(3) div:nth-child(2) input',
-				'#root div:nth-child(4) div:nth-child(3) input',
-			],
-			clickSelectors: ['.icon-wb_sunny'],
-			selectorExpansion: false,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/checkbox_test/bitmaps_reference',

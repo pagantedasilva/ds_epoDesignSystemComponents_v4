@@ -115,16 +115,6 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
-			selectors: ['#root i'],
-			clickSelectors: ['.icon-wb_sunny'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/dropdown_test/bitmaps_reference',

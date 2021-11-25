@@ -45,6 +45,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--icons&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'test 123' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -55,6 +56,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--number&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: '23' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -65,6 +67,7 @@ module.exports = {
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--password&args=&viewMode=story',
 			selectors: ['#root'],
+			clickSelectors: ['.icon-wb_sunny'],
 			keyPressSelectors: [{ selector: '#root input', keyPress: 'password' }],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
@@ -74,16 +77,7 @@ module.exports = {
 			label: 'with type color',
 			url:
 				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--color&args=&viewMode=story',
-			clickSelector: '#root input',
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-input--password&args=&viewMode=story',
-			selectors: ['#root i'],
+			clickSelectors: ['.icon-wb_sunny', '#root input'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,

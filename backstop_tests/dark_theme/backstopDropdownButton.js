@@ -95,16 +95,6 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=basics-dropdownbutton--primary-basic&args=&viewMode=story',
-			selectors: ['.icon-keyboard_arrow_down'],
-			clickSelectors: ['.icon-wb_sunny'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/dropdownbutton_test/bitmaps_reference',

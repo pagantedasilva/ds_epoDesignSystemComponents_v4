@@ -80,16 +80,6 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=navigation-header--utility-component&args=&viewMode=story',
-			selectors: ['.icon-search', '.icon-notifications', '#root span'],
-			clickSelectors: ['.icon-wb_sunny'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/header_test/bitmaps_reference',

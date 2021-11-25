@@ -116,15 +116,6 @@ module.exports = {
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook-testing/iframe.html?id=form-datepicker--info&args=&viewMode=story',
-			clickSelectors: ['.icon-wb_sunny', '#dtp-001'],
-			selectors: ['#root div:nth-child(2) div:nth-child(2) input', '.icon-keyboard_arrow_down'],
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
 	],
 	paths: {
 		bitmaps_reference: 'backstop_data/dark_theme/datepicker_test/bitmaps_reference',

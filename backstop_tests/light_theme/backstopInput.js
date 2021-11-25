@@ -73,17 +73,8 @@ module.exports = {
 		{
 			label: 'with type color',
 			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-input--color&args=&viewMode=story',
+				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-input--colour&args=&viewMode=story',
 			clickSelector: '#root input',
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'check if icons exist',
-			url:
-				'https://batavia.internal.epo.org/designsystemmaster/sites/storybook/iframe.html?id=form-input--password&args=&viewMode=story',
-			selectors: ['#root i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
