@@ -293,3 +293,27 @@ template {
 main {
 	display: block;
 }
+
+[hidden] {
+	display: none !important;
+}
+
+* {
+	scrollbar-color: #BDBDBD transparent;
+	scrollbar-width: thin;
+}
+  
+*::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+	border-radius: 3px;
+}
+
+*::-webkit-scrollbar-track-piece {
+	background-color: transparent;
+}
+
+*::-webkit-scrollbar-thumb:vertical {
+	height: 30px;
+	background-color: #BDBDBD;
+}

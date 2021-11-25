@@ -45,6 +45,11 @@ export const contentStyles = (props: IDummyProps, $theme: any) => {
 };
 
 export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
+	const ellipsis = props.headerEllipsis ? {
+		whiteSpace: 'nowrap',
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
+	} : {}
 	return {
 		style: ({ $theme, $isFocused }: any) => {
 			return {
@@ -55,6 +60,7 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				flexFlow: 'row-reverse',
 				outline: $isFocused ? '0.2rem solid ' + $theme.colors.focus : undefined,
 				outlineOffset: '0',
+				//...ellipsis, //TODO: to implement like card, need layout
 				backgroundColor: 'var(--epods--panels-color-bg)',
 				...paddingSize(
 					$theme.panel.panelPadding,

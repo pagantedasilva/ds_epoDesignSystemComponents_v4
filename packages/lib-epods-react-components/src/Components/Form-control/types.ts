@@ -10,6 +10,10 @@ export interface ISharedOwnProps {
 	required?: boolean;
 	'label-props'?: any;
 	'caption-props'?: any;
+	/**
+	 * Defines the size of the component
+	 */
+	size?: 'default' | 'large' | 'compact' | 'mini';
 }
 
 // External libraries props shared between smart and dummy

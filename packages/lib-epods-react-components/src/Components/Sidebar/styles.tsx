@@ -20,10 +20,10 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		paddingTop: $theme.sizing.scale600,
 		paddingBottom: $theme.sizing.scale600,
 		borderRightStyle: 'solid',
-		borderRightWidth: 2,
+		borderRightWidth: '0.5rem',
 
-		paddingRight: icononly === 'true' ? $theme.sizing.scale1200 : $theme.sizing.scale700,
-		paddingLeft: $theme.sizing.scale1200,
+		paddingRight: icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
+		paddingLeft: 'var(--epods--space-inset-l)',
 
 		cursor: 'pointer',
 		display: 'flex',
@@ -35,6 +35,8 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		fontFamily: 'var(--epods--font-base-semibold)',
 		fontWeight: 'normal',
 		lineHeight: 24 / 18,
+		textDecoration: 'none',
+		//color: 'var(--epods--color-grey-950)', // TODO: review 3.0
 
 		':hover': {
 			textDecoration: 'none',

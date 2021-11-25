@@ -35,7 +35,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 		Root: {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
-					...InputBaseFontStyle($theme),
+					...InputBaseFontStyle($theme, props),
 					...InputBaseStyle($theme, props, $isFocused),
 					...InputEpoCustoms($theme, $isFocused, $error, $positive, warning, props),
 				};
@@ -57,7 +57,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 		Input: {
 			style: ({ $theme }: any) => {
 				return {
-					...InputBaseFontStyle($theme),
+					...InputBaseFontStyle($theme, props),
 					...InputSpacing($theme, props),
 					...InputDisabledStyle($theme, props),
 					...InputColorStyle($theme, props),

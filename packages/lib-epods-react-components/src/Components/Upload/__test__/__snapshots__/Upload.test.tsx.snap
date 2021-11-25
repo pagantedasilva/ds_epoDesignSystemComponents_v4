@@ -32,13 +32,23 @@ exports[`Upload component is rendered 1`] = `
         </span>
       </span>
       <button
-        class="p-button p-component p-disabled"
+        class="p-button p-component pi-upload-button p-disabled"
         disabled=""
         type="button"
       >
         <span
-          class="p-button-icon p-c pi pi-upload p-button-icon-left"
-        />
+          style="display: flex;"
+        >
+          <svg
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al"
+            viewBox="0 0 500 500"
+          >
+            <path
+              class="epo_am"
+              d="M107 128h298v-43h-298v43zM192 171v128h-85l149 149l149 -149h-85v-128h-128z"
+            />
+          </svg>
+        </span>
         <span
           class="p-button-label p-c"
         >
@@ -46,13 +56,23 @@ exports[`Upload component is rendered 1`] = `
         </span>
       </button>
       <button
-        class="p-button p-component p-disabled"
+        class="p-button p-component pi-delete-button p-disabled"
         disabled=""
         type="button"
       >
         <span
-          class="p-button-icon p-c pi pi-times p-button-icon-left"
-        />
+          style="display: flex;"
+        >
+          <svg
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al"
+            viewBox="0 0 500 500"
+          >
+            <path
+              class="epo_am"
+              d="M299 405v-42h-256v42h64l21 22h85l22 -22h64zM64 128v213h213v-213c0 -23 -19 -43 -42 -43h-128c-23 0 -43 20 -43 43zM320 256h128v-43h-128v43zM320 341h149v-42h-149v42zM320 171h85v-43h-85v43z"
+            />
+          </svg>
+        </span>
         <span
           class="p-button-label p-c"
         >
@@ -67,23 +87,23 @@ exports[`Upload component is rendered 1`] = `
         <div />
       </div>
       <div
-        class="p-m-0 epo_ae epo_af"
+        class="p-m-0 epo_an epo_ao"
       >
         <span
           style="display: flex;"
         >
           <svg
-            class="epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an"
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al"
             viewBox="0 0 500 500"
           >
             <path
-              class="epo_ao"
-              d="M107 213l149 150l149 -150h-85v-128h-128v128h-85zM107 427h298v-43h-298v43z"
+              class="epo_ap"
+              d="M107 128h298v-43h-298v43zM192 171v128h-85l149 149l149 -149h-85v-128h-128z"
             />
           </svg>
         </span>
         <span>
-          Drag and drop files to here to upload.
+          Drag and drop files here to upload
         </span>
       </div>
     </div>
@@ -123,13 +143,23 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         </span>
       </span>
       <button
-        class="p-button p-component p-disabled"
+        class="p-button p-component pi-upload-button p-disabled"
         disabled=""
         type="button"
       >
         <span
-          class="p-button-icon p-c pi pi-upload p-button-icon-left"
-        />
+          style="display: flex;"
+        >
+          <svg
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al"
+            viewBox="0 0 500 500"
+          >
+            <path
+              class="epo_am"
+              d="M107 128h298v-43h-298v43zM192 171v128h-85l149 149l149 -149h-85v-128h-128z"
+            />
+          </svg>
+        </span>
         <span
           class="p-button-label p-c"
         >
@@ -137,13 +167,23 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         </span>
       </button>
       <button
-        class="p-button p-component p-disabled"
+        class="p-button p-component pi-delete-button p-disabled"
         disabled=""
         type="button"
       >
         <span
-          class="p-button-icon p-c pi pi-times p-button-icon-left"
-        />
+          style="display: flex;"
+        >
+          <svg
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al"
+            viewBox="0 0 500 500"
+          >
+            <path
+              class="epo_am"
+              d="M299 405v-42h-256v42h64l21 22h85l22 -22h64zM64 128v213h213v-213c0 -23 -19 -43 -42 -43h-128c-23 0 -43 20 -43 43zM320 256h128v-43h-128v43zM320 341h149v-42h-149v42zM320 171h85v-43h-85v43z"
+            />
+          </svg>
+        </span>
         <span
           class="p-button-label p-c"
         >
@@ -158,23 +198,23 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         <div />
       </div>
       <div
-        class="p-m-0 epo_ae epo_af"
+        class="p-m-0 epo_an epo_ao"
       >
         <span
           style="display: flex;"
         >
           <svg
-            class="epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an"
+            class="epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al"
             viewBox="0 0 500 500"
           >
             <path
-              class="epo_ao"
-              d="M107 213l149 150l149 -150h-85v-128h-128v128h-85zM107 427h298v-43h-298v43z"
+              class="epo_ap"
+              d="M107 128h298v-43h-298v43zM192 171v128h-85l149 149l149 -149h-85v-128h-128z"
             />
           </svg>
         </span>
         <span>
-          Drag and drop files to here to upload.
+          Drag and drop files here to upload
         </span>
       </div>
     </div>

@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Badge Component Tests Snapshot render badge successfully 1`] = `
+exports[`Badge Component Tests has snapshot render successfully 1`] = `
 <div>
   <span
     class=""

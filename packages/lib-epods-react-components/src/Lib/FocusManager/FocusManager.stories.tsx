@@ -3,7 +3,9 @@ import { ArrowDirection, FocusManager } from '.';
 import { ButtonGroup } from '../../Components/Button-group';
 import { Button } from '../../Components/Button';
 import { Accordion } from '../../Components/Accordion';
-import { StatefulPanel, Panel } from '../../Components/Panel';
+import { StatefulPanel } from '../../Components/Panel';
+import { FormControlFieldset } from '../../Components/Form-control';
+import { Checkbox } from '../../Components/Checkbox';
 
 export default {
 	title: 'Experimental/FocusManager',
@@ -19,15 +21,59 @@ export default {
 	},
 };
 
-export function OneButtonGroup() {
+export function ListOfCheckboxes() {
 	return (
-		<FocusManager>
-			<ButtonGroup>
-				<Button>First</Button>
-				<Button>Second</Button>
-				<Button>Last</Button>
-			</ButtonGroup>
-		</FocusManager>
+		<>
+			<h2>Native Checkbox</h2>
+			<FocusManager>
+				<div className="d-flex">
+					<label>
+						<input type="checkbox" />
+						Checkbox 1
+					</label>
+					<label>
+						<input type="checkbox" />
+						Checkbox 2
+					</label>
+					<label>
+						<input type="checkbox" />
+						Checkbox 3
+					</label>
+				</div>
+			</FocusManager>
+
+			<FormControlFieldset label="Horizontal">
+				<div className="d-flex">
+					<FocusManager includeHidden>
+						<Checkbox>Checkbox 1</Checkbox>
+						<Checkbox>Checkbox 2</Checkbox>
+						<Checkbox>Checkbox 3</Checkbox>
+					</FocusManager>
+				</div>
+			</FormControlFieldset>
+
+			<FormControlFieldset label="Horizontal (2nd technique)">
+				<FocusManager includeHidden>
+					<div>
+						<Checkbox>Checkbox 1</Checkbox>
+					</div>
+					<div>
+						<Checkbox>Checkbox 2</Checkbox>
+					</div>
+					<div>
+						<Checkbox>Checkbox 3</Checkbox>
+					</div>
+				</FocusManager>
+			</FormControlFieldset>
+
+			<FormControlFieldset label="Vertical">
+				<FocusManager direction={ArrowDirection.UpDown} includeHidden>
+					<Checkbox>Checkbox 1</Checkbox>
+					<Checkbox>Checkbox 2</Checkbox>
+					<Checkbox>Checkbox 3</Checkbox>
+				</FocusManager>
+			</FormControlFieldset>
+		</>
 	);
 }
 
@@ -38,19 +84,19 @@ export function SeveralButtonGroups() {
 				<h2>Left Right</h2>
 				<FocusManager>
 					<div className="d-flex">
-						<ButtonGroup className="mr-l">
+						<ButtonGroup className="mr-l" disableKeyboardSupport>
 							<Button>First</Button>
 							<Button>Second</Button>
 							<Button>Last</Button>
 						</ButtonGroup>
 
-						<ButtonGroup className="mr-l">
+						<ButtonGroup className="mr-l" disableKeyboardSupport>
 							<Button>First</Button>
 							<Button>Second</Button>
 							<Button>Last</Button>
 						</ButtonGroup>
 						<div>
-							<ButtonGroup>
+							<ButtonGroup disableKeyboardSupport>
 								<Button>First</Button>
 								<Button>Second</Button>
 								<Button>Last</Button>
@@ -64,19 +110,19 @@ export function SeveralButtonGroups() {
 				<h2>Up Down</h2>
 				<FocusManager direction={ArrowDirection.UpDown}>
 					<div>
-						<ButtonGroup className="mb-l">
+						<ButtonGroup className="mb-l" disableKeyboardSupport>
 							<Button>First</Button>
 							<Button>Second</Button>
 							<Button>Last</Button>
 						</ButtonGroup>
 
-						<ButtonGroup className="mb-l">
+						<ButtonGroup className="mb-l" disableKeyboardSupport>
 							<Button>First</Button>
 							<Button>Second</Button>
 							<Button>Last</Button>
 						</ButtonGroup>
 						<div>
-							<ButtonGroup>
+							<ButtonGroup disableKeyboardSupport>
 								<Button>First</Button>
 								<Button>Second</Button>
 								<Button>Last</Button>
@@ -198,3 +244,82 @@ export function ListOfFocusableCards() {
 		</div>
 	);
 }
+
+export const BypassToButtonGroupFirstElement = () => {
+	return (
+		<FocusManager whitelistSelector="*:first-of-type">
+			<div className="d-flex">
+				<ButtonGroup theme="tertiary" className="mr-s" disableKeyboardSupport>
+					<Button iconBefore="edit">Fixed toolbar</Button>
+					<Button iconBefore="edit" />
+					<Button iconBefore="edit" />
+					<Button iconBefore="edit" />
+					<Button iconBefore="edit" />
+				</ButtonGroup>
+				<ButtonGroup theme="tertiary" className="mr-s" disableKeyboardSupport>
+					<Button iconBefore="edit">Fixed toolbar</Button>
+					<Button iconBefore="edit" />
+					<Button iconBefore="edit" />
+					<Button iconBefore="edit" />
+					<Button iconBefore="edit" />
+				</ButtonGroup>
+				<Button iconBefore="more_horiz" theme="tertiary" />
+			</div>
+		</FocusManager>
+	);
+};
+
+function CustomComponent(props) {
+	return (
+		<div className="d-flex" {...props}>
+			<ButtonGroup theme="tertiary" className="mr-s" disableKeyboardSupport>
+				<Button iconBefore="edit">Fixed toolbar</Button>
+				<Button iconBefore="edit" />
+				<Button iconBefore="edit" />
+				<Button iconBefore="edit" />
+				<Button iconBefore="edit" />
+			</ButtonGroup>
+			<ButtonGroup theme="tertiary" className="mr-s" disableKeyboardSupport>
+				<Button iconBefore="edit">Fixed toolbar</Button>
+				<Button iconBefore="edit" />
+				<Button iconBefore="edit" />
+				<Button iconBefore="edit" />
+				<Button iconBefore="edit" />
+			</ButtonGroup>
+			<Button iconBefore="more_horiz" theme="tertiary" />
+		</div>
+	);
+}
+export const WithCustomComponent = () => {
+	return (
+		<>
+			<h2>Without custom component</h2>
+			<FocusManager whitelistSelector="*:first-of-type">
+				<div className="d-flex">
+					<ButtonGroup theme="tertiary" className="mr-s" disableKeyboardSupport>
+						<Button iconBefore="edit">Fixed toolbar</Button>
+						<Button iconBefore="edit" />
+						<Button iconBefore="edit" />
+						<Button iconBefore="edit" />
+						<Button iconBefore="edit" />
+					</ButtonGroup>
+					<ButtonGroup theme="tertiary" className="mr-s" disableKeyboardSupport>
+						<Button iconBefore="edit">Fixed toolbar</Button>
+						<Button iconBefore="edit" />
+						<Button iconBefore="edit" />
+						<Button iconBefore="edit" />
+						<Button iconBefore="edit" />
+					</ButtonGroup>
+					<Button iconBefore="more_horiz" theme="tertiary" />
+				</div>
+			</FocusManager>
+			<div className="mt-xl" />
+			<h2>With custom component</h2>
+			<p>Note: the custom component needs to foward the props</p>
+
+			<FocusManager whitelistSelector="*:first-of-type">
+				<CustomComponent />
+			</FocusManager>
+		</>
+	);
+};

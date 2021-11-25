@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { DocDropdown as Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown, IPropTypes } from './DropdownDoc';
 import { useStyletron } from '../../../Themes';
 import { Value } from '../types';
-
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
 export default {
 	title: 'Drupal/Forms/Dropdown',
 	component: Dropdown,
@@ -16,10 +17,14 @@ export default {
 		readOnly: { table: { category: 'Theming and layout' } },
 		placeholder: { table: { disable: true } },
 		textMultiSummary: { table: { disable: true } },
-		size: { table: { disable: true } },
 		clearable: { table: { category: 'Theming and layout' } },
 		isLoading: { table: { category: 'Theming and layout' } },
 		maxDropdownHeight: { table: { category: 'Theming and layout' } },
+		size: {
+			table: { category: 'Theming and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },
 		type: { table: { category: 'Theming and layout' } },
@@ -81,89 +86,16 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{`
-						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
-							color: #333333;
-							text-transform: none;
-							font-size: var(--epods--font-size-p);
-							font-family: var(--epods--font-base-semibold);
-							font-weight: 100;
-							letter-spacing: 0;
-						}
-						
-						.docblock-argstable-body tr[title*="Hide"] td {
-							background: #f7f7f7 !important;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						.docblock-argstable-body tr:not([title*="Hide"]) td:first-child span {
-							font-weight: 100;
-						}
-						
-						tbody.docblock-argstable-body {
-							border-radius: 0 !important;
-							box-shadow: 0 0 0 0.1rem var(--epods--color-bluegrey-100) !important;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							border: 0.1rem solid var(--epods--color-bluegrey-100) !important;
-							box-shadow: none;
-							border-radius: 0;
-						}
-						
-						.os-content {
-							padding-left: 0.6rem !important;
-							background: #f7f7f7;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						button[title="Reset controls"] {
-    border-radius: 0.4rem;
-    height: 3rem;
-    margin-top: -0.6rem;
-    background: white;
-    color: var(--epods--color-bluegrey-500);
-}
-
-thead.docblock-argstable-head tr th {
-    color: #333 !important;
-}
-
-.os-content pre {
-    background: #333 !important;
-    margin-left: -0.6rem;
-}
-.os-content button {
-
-							height: 3rem;
-							width: 3rem;
-							border-radius: 0;
-							margin-top: 0.5rem;
-							margin-left: 0;
-
-							color: #333;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							margin-top: 0;
-						}
-						.sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }
-						`}
-					</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
+					<style>{playgroundStyles}</style>
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPropTypes) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css, theme] = useStyletron();
 	const options = [
@@ -182,6 +114,10 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 			}}
 		>
 			<FormControl
+				disabled={disabled}
+				error={error}
+				positive={positive}
+				size={size}
 				caption="Optional help text"
 				label={
 					<>
@@ -191,7 +127,7 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 			>
 				<Dropdown
 					{...args}
-					startOpen
+					size={size}
 					className={css({ maxWidth: '40rem' })}
 					id="epo-dropdown-97586"
 					value={value}

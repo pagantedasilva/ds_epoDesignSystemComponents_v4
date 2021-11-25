@@ -1,13 +1,11 @@
 import React, { useState } from 'react';
 
-import { DocLink as Link } from './LinkDoc';
-import { Link as SLink } from '../';
-
-import { ISmartProps } from '../types';
+import { Link, LinkProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Navigation/Link',
@@ -34,44 +32,125 @@ export default {
 	},
 };
 
-export const Info = (args: ISmartProps) => {
+export const Info = (args: LinkProps) => {
 	const myRef = React.createRef<any>();
 
 	return (
 		<>
 			<Link
 				{...args}
-				onMouseOver={() => console.log(myRef)}
+				onMouseOver={() => console.log('Info story ref', myRef)}
 				root-ref={myRef}
 				data-attr="test-attr"
 				tabIndex={0}
 				aria-label="Open document"
 				href={'javascript:void(0)'}
+				size="large"
 			>
 				Open document
 			</Link>
 		</>
 	);
 };
-export const Icons = (args: ISmartProps) => (
+
+export const Icons = (args: LinkProps) => (
 	<p>
 		Go to{' '}
-		<Link href={'javascript:void(0)'} iconAfter="open_in_new">
+		<Link href={'javascript:void(0)'} iconAfter="open_in_new" size="mini">
 			Patent Workbench (PWB)
 		</Link>
 	</p>
 );
 
-export const WithReactRouter = (args: ISmartProps) => {
+export const Sizes = (args: LinkProps) => {
+	const myRef = React.createRef<any>();
+
+	return (
+		<div style={{ display: 'flex', alignItems: 'center', flexDirection: 'column' }}>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="compact"
+				>
+					Large link
+				</Link>
+			</div>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="compact"
+				>
+					Default link
+				</Link>
+			</div>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="compact"
+				>
+					Compact link
+				</Link>
+			</div>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="mini"
+				>
+					Mini link
+				</Link>
+			</div>
+			<div>
+				<Link
+					{...args}
+					onMouseOver={() => console.log('Info story ref', myRef)}
+					root-ref={myRef}
+					data-attr="test-attr"
+					tabIndex={0}
+					aria-label="Open document"
+					href={'javascript:void(0)'}
+					size="25px"
+				>
+					25px font-size link
+				</Link>
+			</div>
+		</div>
+	);
+};
+
+export const WithReactRouter = (args: LinkProps) => {
 	// This component simulates the React Router's <Link />
 	function FakeLink({ to, ...rest }: { to: string } & React.ComponentProps<'span'>) {
 		return <span data-to={to} {...rest} />;
 	}
 
 	return (
-		<SLink iconBefore="account_balance" as={FakeLink} to="/foo">
+		<Link iconBefore="account_balance" as={FakeLink} to="/foo">
 			Menu Item
-		</SLink>
+		</Link>
 	);
 };
 
@@ -79,7 +158,7 @@ export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = useState<any>('');
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
@@ -92,9 +171,13 @@ export const RefOverrides = () => {
 					padding: '1.6rem',
 				}}
 			>
-				<SLink iconBefore="account_balance" ref={myRef} className={css({ color: '#ff00c8', fontWeight: 800 })}>
+				<Link
+					iconBefore="account_balance"
+					ref={myRef}
+					className={css({ color: 'darkslateblue', fontWeight: 800 })}
+				>
 					Menu Item
-				</SLink>
+				</Link>
 			</div>
 			<div className="m-xl p-l border rounded">
 				<Button
@@ -106,17 +189,26 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={
-						'StyledComponent. Overriden via className:\n-----------------------------------\n\n' +
-						'className={css({ color: "#ff00c8", fontWeight: 800 })}'
-					}
-				></Textarea>
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={
+							'StyledComponent. Overriden via className:\n-----------------------------------\n\n' +
+							'className={css({ color: "darkslateblue", fontWeight: 800 })}'
+						}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

@@ -15,13 +15,13 @@ export const SfView = (props: EpoType) => {
 
 	Object.keys(dataProps).forEach(function(key, _index) {
 		if (!key.startsWith('data-')) {
-			delete dataProps[key];
+			delete dataProps[key]; // TODO: refactor delete()
 		}
 	});
 
 	Object.keys(dataAria).forEach(function(key, _index) {
 		if (!key.startsWith('aria-')) {
-			delete dataAria[key];
+			delete dataAria[key]; // TODO: refactor delete()
 		}
 	});
 

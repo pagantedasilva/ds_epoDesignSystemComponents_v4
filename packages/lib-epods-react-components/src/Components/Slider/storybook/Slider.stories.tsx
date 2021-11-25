@@ -1,10 +1,11 @@
 import React from 'react';
-import { DocSlider as Slider } from './SliderDoc';
+import { Slider } from './SliderDoc';
 import { Slider as _Slider } from '../';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Form/Slider',
@@ -167,32 +168,41 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Root: {
-								style: {
-									background: 'linear-gradient(to right, transparent calc(100% - 0.2rem), #aaaaaa 0)',
-									backgroundSize: 'calc((100% - 4 * 0.2rem)/5 + 0.2rem) 100%',
-									padding: 0,
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Root: {
+									style: {
+										background:
+											'linear-gradient(to right, transparent calc(100% - 0.2rem), #aaaaaa 0)',
+										backgroundSize: 'calc((100% - 4 * 0.2rem)/5 + 0.2rem) 100%',
+										padding: 0,
+									},
+								},
+								Track: {
+									style: {
+										paddingLeft: 0,
+										paddingRight: 0,
+									},
 								},
 							},
-							Track: {
-								style: {
-									paddingLeft: 0,
-									paddingRight: 0,
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

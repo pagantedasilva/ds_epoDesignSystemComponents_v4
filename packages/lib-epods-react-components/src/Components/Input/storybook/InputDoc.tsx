@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { Input } from '../index';
+import { Input as BaseInput } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -22,7 +22,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Defines the size of the component
 	 */
-	size?: 'default' | 'large' | 'compact';
+	size?: 'default' | 'large' | 'compact' | 'mini';
 	/**
 	 * Placeholder for the input
 	 */
@@ -38,7 +38,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Sets the type attribute
 	 */
-	type?: string;
+	type?: 'text' | 'number' | 'password' | 'color';
 	/**
 	 * If true, clears the input when the Escape button is pressed with the input focused
 	 */
@@ -137,8 +137,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	'aria-labelledby'?: string;
 }
 
-export const DocInput: FC<IPropTypes> = props => {
-	return <Input {...props} />;
+export const Input: FC<IPropTypes> = props => {
+	return <BaseInput {...props} />;
 };
 
 export default React.memo(Input);

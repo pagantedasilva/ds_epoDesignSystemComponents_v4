@@ -82,8 +82,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				children: (
 					<MIcon
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
-						color="var(--epods--color-text-button)"
-						size="1.8rem"
+						//color="var(--epods--color-text-button)" TODO: review v3.0 theorically not longer needed
+						size="small"
 						style={CheckboxIcon(theme)}
 					/>
 				),
@@ -96,7 +96,6 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			props: {
 				...getFormCustomProps(props),
 				...HTMLAttrs.ariaProps,
-				...rest,
 				tabIndex: props.tabIndex || 0,
 				name: props.name,
 			},

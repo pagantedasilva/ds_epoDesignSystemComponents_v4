@@ -1,14 +1,23 @@
-import { StandardEngine } from 'styletron-react';
-import { ReactNode } from 'react';
-import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+import React, { ReactNode } from 'react';
 
 /**
  * ---------------------------------
  * Dummy and Smart shared props
  * ----------------------------------
  */
+
 interface ISharedOwnProps {
+	// Header component
+	header?: (props: {
+		isKeyboardShortcutsDrawerOpened: boolean;
+		toggleKeyboardShortcutDrawer: Function;
+	}) => JSX.Element;
+	// Sidebar component
+	sidebar?: JSX.Element;
+	// Any DES component
+	other?: JSX.Element;
 	// Custom props shared between smart and dummy
+	componentMap: Record<string, unknown>;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

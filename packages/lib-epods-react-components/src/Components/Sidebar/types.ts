@@ -63,6 +63,7 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 interface IDummyOwnProps {
 	fit?: 'full-height' | 'full-width';
+	items?: any[];
 }
 
 /**

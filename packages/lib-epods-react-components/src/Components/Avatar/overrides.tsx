@@ -9,9 +9,11 @@ export const overrides = (props: ISmartProps) => {
 				return {
 					backgroundColor: $theme.avatar.background,
 					width: $size ? $size : $theme.avatar.size,
-					height: $size ? $size : $theme.avatar.size,
 					minWidth: $size ? $size : $theme.avatar.size,
+					maxWidth: $size ? $size : $theme.avatar.size,
+					height: $size ? $size : $theme.avatar.size,
 					minHeight: $size ? $size : $theme.avatar.size,
+					maxHeight: $size ? $size : $theme.avatar.size,
 				};
 			},
 			props: {
@@ -27,14 +29,19 @@ export const overrides = (props: ISmartProps) => {
 				return {
 					...bg,
 					width: $size ? $size : $theme.avatar.size,
-					height: $size ? $size : $theme.avatar.size,
 					minWidth: $size ? $size : $theme.avatar.size,
+					maxWidth: $size ? $size : $theme.avatar.size,
+					height: $size ? $size : $theme.avatar.size,
 					minHeight: $size ? $size : $theme.avatar.size,
+					maxHeight: $size ? $size : $theme.avatar.size,
 				};
 			},
 		},
 
 		Initials: {
+			props: {
+				'aria-hidden': true,
+			},
 			style: ({ $theme }: any) => {
 				return {
 					fontFamily: $theme.avatar.fontFamily,

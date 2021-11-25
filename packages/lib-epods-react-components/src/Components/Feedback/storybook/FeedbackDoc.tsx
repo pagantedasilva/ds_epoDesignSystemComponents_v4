@@ -1,4 +1,4 @@
-import { Feedback } from '../index';
+import { Feedback as BaseFeedback } from '../index';
 import React, { FC } from 'react';
 
 import { ISmartCustomProps } from '../types';
@@ -29,7 +29,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Shows the title in a tooltip
 	 */
-	tooltip?: boolean;
+	displayTitleOnTooltip?: boolean;
 	/**
 	 * Triggered with onClose event.
 	 */
@@ -56,8 +56,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	key?: React.Key;
 }
 
-export const DocFeedback: FC<IPropTypes> = props => {
-	return <Feedback {...props} />;
+export const Feedback: FC<IPropTypes> = props => {
+	return <BaseFeedback {...props} />;
 };
 
 export default React.memo(Feedback);

@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { FormControl } from '../../Form-control';
-import { DocDatepicker as Datepicker, IPropTypes } from './DatepickerDoc';
+//import { Datepicker } from '../..';
+import { Datepicker, IPropTypes } from './DatepickerDoc';
+import nl from 'date-fns/locale/nl';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
@@ -90,7 +92,6 @@ export const Info = (args: IPropTypes) => {
 				caption={() => 'caption'}
 			>
 				<Datepicker
-					id="dtp-001"
 					{...args}
 					//autoFocusCalendar
 					clearable
@@ -107,7 +108,7 @@ export const Info = (args: IPropTypes) => {
 					mountNode={ref.current}
 				/>
 			</FormControl>
-			<span ref={ref}>Hello</span>
+			<span ref={ref}></span>
 		</div>
 	);
 };
@@ -274,30 +275,39 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Input: {
-								props: {
-									overrides: {
-										Root: {
-											style: {
-												height: '6.4rem',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Input: {
+									props: {
+										overrides: {
+											Root: {
+												style: {
+													height: '6.4rem',
+												},
 											},
 										},
 									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

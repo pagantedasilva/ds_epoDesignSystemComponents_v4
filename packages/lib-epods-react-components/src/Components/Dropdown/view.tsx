@@ -36,7 +36,7 @@ function useCombinedRefs(...refs: any) {
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const {
 		error,
-		backspaceRemoves = false,
+		backspaceRemoves = true,
 		icon = 'search',
 		labelKey = 'label',
 		valueKey = 'id',
@@ -52,7 +52,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	};
 	const innerRef = ref?.current;
 	const combinedRef = useCombinedRefs(ref, innerRef);
-	const spanRef = React.useRef<HTMLSpanElement>(null);
+	const mountNodeRef = React.useRef<HTMLSpanElement>(null);
 
 	React.useEffect(() => {
 		const localRef: any = combinedRef.current;
@@ -99,14 +99,16 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				<div style={{ display: 'flex', alignItems: 'center' }}>
 					{itemBefore}
 					<span>{option.before}</span>
-					<span style={{ flex: '1 1 auto' }}>{option.label}</span>
+					{/* Note: we need font-family inherit as the selected one
+					is bold and the global styles for the span override this :( */}
+					<span style={{ fontFamily: 'inherit', flex: '1 1 auto' }}>{option.label}</span>
 					<span>{option.after}</span>
 				</div>
 			</React.Fragment>
 		);
 	};
 
-	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, spanRef) as any;
+	const localOverrides = customOverrides(props, isExpanded, positive, icon, css, mountNodeRef, combinedRef) as any;
 
 	return (
 		<LocaleProvider locale={localeDropdown(props)}>
@@ -131,7 +133,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				}}
 				overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
 			/>
-			<span ref={spanRef}></span>
+			<span ref={mountNodeRef}></span>
 		</LocaleProvider>
 	);
 });

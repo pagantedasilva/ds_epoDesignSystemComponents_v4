@@ -1,8 +1,11 @@
 import { Delete } from 'baseui/icon';
 import React from 'react';
-import { feedbackCloseStyle, snackbarBaseStyle, snackbarCloseStyle } from './styles';
+import { snackbarBaseStyle, snackbarCloseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import { Tooltip } from '../Tooltip';
+import { Button } from '../Button';
+import { paddingSize } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
@@ -11,7 +14,8 @@ export const overrides = (props: any) => {
 		Body: {
 			style: ({ $theme }: any) => {
 				return {
-					...snackbarBaseStyle(props.kind, $theme),
+					...snackbarBaseStyle(props.kind, $theme, props.noShadow),
+					width: '100%',
 				};
 			},
 			props: {
@@ -20,6 +24,7 @@ export const overrides = (props: any) => {
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
 				...getBaseCustomProps(props),
+				role: 'alert',
 				id: props.id,
 			},
 		},
@@ -31,19 +36,33 @@ export const overrides = (props: any) => {
 						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
 					if (enterOrSpace) {
 						e.preventDefault();
-						onClick(e);
 					}
+					onClick(e);
 				};
 				return (
 					<div
-						ref={ref}
-						style={props.noEllipsis ? { ...feedbackCloseStyle, alignSelf: 'baseline' } : feedbackCloseStyle}
-						role="button"
-						tabIndex={0}
-						onClick={onClick}
-						onKeyPress={onKeyPress}
-						aria-label="Close icon"
+						style={{
+							alignSelf: props.noEllipsis ? 'baseline' : 'initial',
+						}}
 					>
+						{/* <Tooltip content="Close">  // TODO: review v3.0
+							<span>
+								<Button
+									onClick={onKeyPress}
+									theme="minimal"
+									aria-label="Close"
+									overrides={{
+										BaseButton: {
+											style: {
+												...paddingSize('0', '0', '0', '0'),
+											},
+										},
+									}}
+								>
+									<Delete aria-hidden="true" size="small" />
+								</Button>
+							</span>
+						</Tooltip> */}
 						<Delete color="var(--epods--color-text-primary)" />
 					</div>
 				);

@@ -38,7 +38,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 								tabIndex={0}
 								onClick={onClick}
 								onKeyPress={onKeyPress}
-								aria-label="Close icon"
+								aria-label="Close"
 							>
 								<CloseIcon role="none" style={{ color: 'var(--epods--color-text-primary)' }} />
 							</span>

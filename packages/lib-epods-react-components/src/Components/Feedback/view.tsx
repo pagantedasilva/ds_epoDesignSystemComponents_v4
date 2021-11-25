@@ -12,6 +12,7 @@ import {
 	fluidBodyContentStyle,
 	fluidBodyStyle,
 	staticBodyContentStyle,
+	snackbarBaseStylesInline,
 } from './styles';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
@@ -19,7 +20,7 @@ import { StatefulTooltip, Tooltip } from '../Tooltip';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'info', tooltip, overrides, ...rest } = props;
+	const { kind = 'info', displayTitleOnTooltip, overrides, ...rest } = props;
 
 	const [css] = useStyletron();
 	let kindIcon = 'info';
@@ -40,14 +41,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		colorIcon = 'var(--epods--color-signal-error-icon)';
 	}
 
-	const automaticTitles = {
+	const automaticTitles: any = {
 		info: 'Information',
 		positive: 'Success',
 		warning: 'Warning',
 		negative: 'Error',
 	};
 
-	const title = !props.tooltip ? props.title || automaticTitles[kind] + ':' : '';
+	const title = !props.displayTitleOnTooltip ? props.title || automaticTitles[kind] + ':' : '';
 
 	const contentLength = (title ? title.length : 0) + props.text.length + (props.link ? props.link?.text?.length : 0);
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
@@ -57,7 +58,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	}
 
 	return (
-		<span className={`${css(snackbarBaseStyles)} ${props.className}`}>
+		<span className={css(props.noShadow ? snackbarBaseStylesInline : snackbarBaseStyles)}>
+			<div className={props.className}>
 				<Toast
 					ref={ref}
 					{...rest}
@@ -71,19 +73,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								props.noEllipsis ? { ...snackbarIconStyle, alignSelf: 'baseline' } : snackbarIconStyle,
 							)}
 						>
-							{props.tooltip ? (
-								<StatefulTooltip placement={'bottom'} ignoreBoundary content={props.title || automaticTitles[kind]}>
-									
-										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
-									
+							{!props.hideIcon && props.displayTitleOnTooltip && (
+								<StatefulTooltip
+									placement={'bottom'}
+									ignoreBoundary
+									content={props.title || automaticTitles[kind]} // TODO: review v.3 confirm the tooltip is above of the feedback box
+								>
+									<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
 								</StatefulTooltip>
-							) : (
+							)}
+							{!props.hideIcon && !props.displayTitleOnTooltip && (
 								<MIcon icon={kindIcon} color={colorIcon} size={'2.4rem'} aria-hidden="true"></MIcon>
 							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>
 							<div className={css(props.noEllipsis ? {} : fluidBodyStyle)}>
-								{!tooltip && <span className={css(snackbarTitleStyle)}>{title}</span>}
+								{!props.displayTitleOnTooltip && (
+									<span className={css(snackbarTitleStyle)}>{title}</span>
+								)}
 								{textToShow}
 							</div>
 						</div>
@@ -98,6 +105,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						{props.children}
 					</div>
 				</Toast>
+			</div>
 		</span>
 	);
 });

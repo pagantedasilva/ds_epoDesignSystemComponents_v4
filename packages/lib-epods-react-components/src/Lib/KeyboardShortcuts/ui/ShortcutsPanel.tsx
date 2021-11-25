@@ -32,7 +32,7 @@ const Aside = styled('aside', {
 	overflowY: 'hidden',
 	display: 'flex',
 	flexDirection: 'column',
-	color: 'var(--epods--color-bluegrey-950)',
+	color: 'var(--epods--color-grey-950)',
 
 	// TODO: this needs to be integrated with the header panels
 	height: '100%',
@@ -283,7 +283,7 @@ export const ShortcutsPanel: React.FC<{
 										<UnstyledList role="list" className="px-m pb-m">
 											{(groupedResults[group] ?? []).map(({ item, matches }) => {
 												const itemState = state.shortcuts[item.id];
-												const { id, name, isDesactivatable, isOverridable } = item;
+												const { id, name, isDesactivatable, isOverridable, hasConflict } = item;
 												return (
 													<li key={id} className="pl-s d-block">
 														<div className="d-flex align-items-center">
@@ -414,6 +414,13 @@ export const ShortcutsPanel: React.FC<{
 																<span className="sr-only">Disable shortcut</span>
 															</Toggle>
 														</div>
+														{hasConflict ? (
+															<p className="h6 px-m">
+																<strong>Warning:</strong>&nbsp; This is a new shortcut
+																and it was desactivated, as it conflicts with another
+																shortcut.
+															</p>
+														) : null}
 														{savedNotificationId === id ? (
 															// TODO: change to dialoog which already has a backdrop
 															<Notification

@@ -1,7 +1,7 @@
 import React from 'react';
 
-import { DocButtonGroup as ButtonGroup, IPropTypes } from './ButtonGroupDoc';
-import { Button } from '../../Button';
+import { ButtonGroup, IPropTypes } from './ButtonGroupDoc';
+import { Button, TButton } from '../../Button';
 import { StatefulTooltip } from '../../Tooltip';
 import { Popover } from '../../Popover';
 import { StatefulMenu } from 'baseui/menu';
@@ -12,6 +12,7 @@ import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
 import { IDummyProps } from '../types';
 import { ButtonGroup as BaseComponentButtonGroup, ButtonGroupProps } from '../base';
+import { DropdownButton } from '../../Dropdown-button';
 
 export default {
 	title: 'Basics/ButtonGroup',
@@ -19,8 +20,8 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
-		shape: { table: { category: 'Theming and layout' } },
-		size: { table: { category: 'Theming and layout' } },
+		shape: { table: { category: 'Theming and layout', disable: true } },
+		size: { table: { category: 'Theming and layout', disable: true } },
 		children: { table: { category: 'Content' } },
 		mode: { table: { category: 'Control' } },
 		selected: { table: { category: 'Control' } },
@@ -171,7 +172,6 @@ export const Variants = (args: IPropTypes) => {
 				<Button iconAfter="mode_edit">Toggle</Button>
 				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				<Button>Toggle</Button>
-				<Button>Toggle</Button>
 				<Button disabled>Toggle</Button>
 				<Button>Toggle</Button>
 			</ButtonGroup>
@@ -220,14 +220,15 @@ export const Tooltips = (args: IPropTypes) => {
 	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
+
 	return (
 		<ButtonGroup theme="toggle">
-			<StatefulTooltip content={'AAA'}>
+			<StatefulTooltip content={'Tooltip for left button'}>
 				<span>
 					<Button iconBefore="library_books" shape="first" />
 				</span>
 			</StatefulTooltip>
-			<StatefulTooltip content={'AAA'}>
+			<StatefulTooltip content={'Tooltip for right button'}>
 				<span>
 					<Button iconBefore="collections_bookmark" shape="last" />
 				</span>
@@ -235,7 +236,7 @@ export const Tooltips = (args: IPropTypes) => {
 		</ButtonGroup>
 	);
 };
-export const Size = (args: IPropTypes) => {
+const Size = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
@@ -342,32 +343,36 @@ export const Dropdown = (args: IPropTypes) => {
 	const onClickHandle = (_event: MouseEvent, index: number) => {
 		clickControl(args, selected, index, setSelected);
 	};
-	const items = [
-		{ label: 'deploy' },
-		{ label: 'restart' },
-		{ label: 'scale' },
-		{ label: 'rollback' },
-		{ label: 'abort' },
-	];
-	const Dropdown = (props: { children: React.ReactNode }) => {
-		const [isOpen, setIsOpen] = React.useState(false);
-		return (
-			<Popover
-				isOpen={isOpen}
-				onClick={() => setIsOpen(s => !s)}
-				content={<StatefulMenu items={items} onItemSelect={() => setIsOpen(false)} />}
-			>
-				<Button {...props} iconAfter="arrow_drop_down">
-					{props.children}
-				</Button>
-			</Popover>
-		);
-	};
+	const [css]: any = useStyletron();
 	return (
-		<ButtonGroup {...args} onClick={onClickHandle} selected={selected}>
-			<Button>Primary</Button>
-			<Button>Primary</Button>
-			<Dropdown>Primary</Dropdown>
+		<>
+			<ButtonGroup {...args} onClick={onClickHandle} selected={selected} theme="primary">
+				<Button>Button</Button>
+				<Button>Button</Button>
+				<DropdownButton
+					className={css({ marginLeft: '0.1rem' })}
+					buttongroupShape="last"
+					onItemSelect={(item: any) => console.log('selected item', item)}
+					items={[
+						{ label: 'Item One', icon: 'create' },
+						{ label: 'Item Two', icon: 'search' },
+						{ label: 'Item Three', icon: 'home' },
+						{ label: 'Item Four', icon: 'create' },
+					]}
+				>
+					Select
+				</DropdownButton>
+			</ButtonGroup>
+		</>
+	);
+};
+
+export const DisableKeyboardSupport = (args: IPropTypes) => {
+	return (
+		<ButtonGroup {...args} disableKeyboardSupport>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button aria-hidden="true" iconBefore="edit"></Button>
 		</ButtonGroup>
 	);
 };
@@ -389,7 +394,7 @@ export const Playground = (args: IPropTypes) => {
 			<Button>Primary</Button>
 			<StatefulTooltip content="Tooltip" showArrow>
 				<span>
-					<Button shape="square">Primary</Button>
+					<Button>Primary</Button>
 				</span>
 			</StatefulTooltip>
 		</ButtonGroup>

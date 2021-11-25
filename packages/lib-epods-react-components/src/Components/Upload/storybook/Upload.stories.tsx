@@ -1,12 +1,11 @@
 import React from 'react';
-import { UploadDoc as Upload } from './UploadDoc';
+import { FileUpload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { DocFeedback as Feedback } from '../../Feedback/storybook/FeedbackDoc';
-import { FileUpload } from '..';
+import { Feedback } from '../../Feedback';
 
 export default {
 	title: 'Form/Upload',
-	component: Upload,
+	component: FileUpload,
 	argTypes: {
 		...getStorybookBaseTableConfig,
 	},
@@ -29,7 +28,7 @@ export const Default = () => {
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<Upload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
+			<FileUpload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
 			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
@@ -44,7 +43,7 @@ export const Default = () => {
 export const UploadMaxSizeExceeded = () => {
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<Upload name="uploadErrorMessage" accept="image/*" maxFileSize={60000} url="./upload.php" />
+			<FileUpload name="uploadErrorMessage" accept="image/*" maxFileSize={60000} url="./upload.php" />
 		</div>
 	);
 };
@@ -58,12 +57,10 @@ export const UploadWithError = () => {
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', flexDirection: 'column', width: '70rem' }}>
-			<Upload name="uploadErrorMessage" accept="image/*" onError={onError} url="//www.example.com" />
+			<FileUpload name="uploadErrorMessage" accept="image/*" onError={onError} url="//www.example.com" />
 			<div style={{ paddingTop: '1.8rem' }}>
 				{isUploadError && (
-					<Feedback text="" title="Error:" kind="negative">
-						<div style={{ minWidth: 560 }}>An error has occurred while uploading the files</div>
-					</Feedback>
+					<Feedback text="An error has occurred while uploading the files" title="Error:" kind="negative" />
 				)}
 			</div>
 		</div>
@@ -74,7 +71,7 @@ export const CustomClear = () => {
 	const myRef: any = React.createRef();
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<div data-epo="epo-upload" {...{ part: 'epo-upload' }} className="epo-upload">
+			{/* <div data-epo="epo-upload" {...{ part: 'epo-upload' }} className="epo-upload"> // TODO: review v3.0 */}
 				<FileUpload
 					ref={myRef}
 					name="uploadErrorMessage"
@@ -82,7 +79,7 @@ export const CustomClear = () => {
 					maxFileSize={60000}
 					url="./upload.php"
 				/>
-			</div>
+			{/* </div> */}
 			<button onClick={() => myRef.current.clear()}></button>
 		</div>
 	);

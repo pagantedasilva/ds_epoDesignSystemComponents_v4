@@ -7,11 +7,9 @@ export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typ
 		? {}
 		: {
 				backgroundColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
+				borderColor: $disabled ? $theme.tag.tagDisabledColor : props.customColor,
 				':hover': {
 					backgroundColor: props.disabled ? '' : props.hoverColor,
-					borderLeftColor: props.disabled
-						? $theme.tag.tagDisabledInnerBorderColor
-						: props.customColor || $theme.tag.tagInnerBorderColor,
 				},
 				':active': {
 					backgroundColor: props.disabled ? '' : props.activeColor,
@@ -20,6 +18,7 @@ export const tagDefaultStyles = (props: IDummyProps, $disabled: any, $theme: typ
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
 		height: '2.4rem',
+		paddingRight: props.closeable || props.closeable === undefined ? 0 : 'var(--epods--space-inset-s)',
 		...BG,
 	};
 };
@@ -70,8 +69,8 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 
 export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	return {
-		lineHeight: '2.4rem',
-		fontSize: '1.8rem',
+		lineHeight: 'var(--epods--line-height-p)',
+		fontSize: 'var(--epods--font-size-p)',
 		color: props.disabled ? $theme.tag.tagTextColor : props.textColor,
 	};
 };

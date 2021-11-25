@@ -1,11 +1,22 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { MIcon } from '../';
-import { AlternativeText, Tooltip } from '../storybook/Icon.stories';
+import { MIcon, TestMIcon } from '../';
+import { AlternativeText } from '../storybook/Icon.stories';
+import { Tooltip } from '../../../Components/Tooltip';
 
 describe('Icon component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestMIcon />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered ', () => {
 		const IconWithTheme = wrappedWithTheme(<MIcon data-testid="epo-icon" icon="warning" aria-hidden="true" />);
 		const { getByTestId } = render(<IconWithTheme />);
@@ -23,7 +34,11 @@ describe('Icon component', () => {
 	});
 
 	test('is rendered with tooltip', () => {
-		const IconTooltipWithTheme = wrappedWithTheme(<Tooltip data-testid="epo-icon-tooltip" icon="warning" />);
+		const IconTooltipWithTheme = wrappedWithTheme(
+			<Tooltip content="Hello :)" data-testid="epo-icon-tooltip" placement="bottom">
+				<MIcon role="button" tabindex={0} icon="warning" data-testid="epo-icon"></MIcon>
+			</Tooltip>,
+		);
 		const { getByTestId } = render(<IconTooltipWithTheme />);
 
 		expect(getByTestId('epo-icon-tooltip')).toBeInTheDocument();

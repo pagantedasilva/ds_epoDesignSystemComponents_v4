@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Dialog, Input } from 'index';
+import { Button, Dialog, Input } from '../../index';
 
 const SearchInput = () => {
 	const [input, setInput] = useState();
@@ -12,17 +12,12 @@ const SearchInput = () => {
 					value={input}
 					onChange={(e: any) => setInput(e.target.value)}
 					placeholder="Search place holder"
-					spacing="mr-xs"
+					className="mr-xs"
 					clearable
 				/>
-				<Button noMargin iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
+				<Button iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
 			</div>
-			<Dialog
-				onCancelButton={() => setIsOpenDialog(false)}
-				isOpen={isOpenDialog}
-				header="Searching..."
-				onPrimaryButton={() => setIsOpenDialog(false)}
-			>
+			<Dialog onClose={() => setIsOpenDialog(false)} isOpen={isOpenDialog} header="Searching...">
 				<div className="epo-grid epo-flex-flow-column">
 					<div className="epo-flex epo-col">Serch data </div>
 					<div className="epo-flex epo-col">{input}</div>

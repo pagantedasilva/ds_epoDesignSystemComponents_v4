@@ -45,7 +45,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<>
 			<Tag
 				variant={variant}
-				//kind="neutral"
 				ref={ref}
 				title={props.title}
 				overrides={

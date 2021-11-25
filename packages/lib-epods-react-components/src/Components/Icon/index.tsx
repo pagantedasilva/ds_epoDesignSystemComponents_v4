@@ -1,12 +1,28 @@
 import React from 'react';
-import { svgStyles } from './styles';
+import { svgStyles, sizes, colors } from './styles';
 import { ThemeProvider } from 'baseui';
 import { IIcon } from './types';
 import { ICONS } from './svg';
 import { Icon as SvgIcon } from './view';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { iconStyle } from './styles';
+import { useStyletron } from '../../Themes';
+import { Client as Styletron } from 'styletron-engine-atomic';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { BaseProvider } from '../../Themes';
 
+export const TestMIcon = (props: any) => {
+	const engine = new Styletron({ prefix: 'root-' });
+
+	return (
+		<StyletronProvider value={engine}>
+			<BaseProvider theme={Theme}>
+				<MIcon {...props} />
+			</BaseProvider>
+		</StyletronProvider>
+	);
+};
+
+// to be removed ? - not yet. Sidebar legacy uses it
 export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	const svgOptions = svgStyles(props);
 
@@ -27,35 +43,34 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 	);
 };
 
-/* export const MIcon = React.forwardRef((props: any, ref: any) => {
-	const { size, color, icon, className, ...rest } = props;
+export const _MIcon = React.forwardRef((props: IIcon, ref: any) => {
+	const { size = 'small', color = 'inherit', icon, className, ...rest } = props;
+
+	const defaultIcon = `epo-icons icon-${icon}`;
+	const cssClassName = className ? `${className} epo-icons icon-${icon}` : defaultIcon;
+
+	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
+	const sizeDefinition = isPresetSize ? sizes[size] : size;
+
+	const isPresetColor = ['validated', 'error', 'warning', 'information'].includes(color);
+	const colorDefinition = isPresetColor ? colors[color] : color;
+
 	return (
 		<i
 			ref={ref}
-			className={props.className + ' material-icons'}
+			className={cssClassName}
 			style={{
 				...{
-					fontSize: size,
-					color: color,
+					fontSize: sizeDefinition,
+					width: sizeDefinition,
+					height: sizeDefinition,
+					MinWidth: sizeDefinition,
+					MinHeight: sizeDefinition,
+					MaxWidth: sizeDefinition,
+					MaxHeight: sizeDefinition,
+					boxSizing: 'content-box',
+					color: colorDefinition,
 				},
-				...props.style,
-			}}
-			{...rest}
-		>
-			{props.icon}
-		</i>
-	);
-}); */
-
-export const MIcon = React.forwardRef((props: IIcon, ref: any) => {
-	const { size, color, icon, className, presetSize, presetColor, ...rest } = props;
-
-	return (
-		<i
-			ref={ref}
-			className={`${props.className} epo-icons icon-${props.icon}`}
-			style={{
-				...iconStyle({ presetColor, presetSize, color, size }),
 				...props.style,
 			}}
 			{...rest}
@@ -63,21 +78,32 @@ export const MIcon = React.forwardRef((props: IIcon, ref: any) => {
 	);
 });
 
-/* export const MaterialIcon = React.forwardRef((props: any, ref: any) => {
-	const { size, color, icon, className, ...rest } = props;
-	const toCamel = (s:string) => {
-		return s.replace(/([-_][a-z])/ig, ($1: any) => {
-		  return $1.toUpperCase()
-			.replace('-', '')
-			.replace('_', '');
-		});
-	  };
-	const Comp = React.lazy(() => import(
-		/* webpackChunkName: "my-chunk-name" * /
-		/* webpackMode: "lazy" * /
-		`@material-ui/icons/${toCamel(icon)}`
-	  ).then(comp => comp));
+export const MIcon = React.memo(_MIcon);
 
-	  return (<Comp />)
-	});
- */
+export const NoIcon = React.forwardRef((props: any, ref: any) => {
+	const { size = '1.8rem', color, style, className, ...rest } = props;
+	const [css] = useStyletron();
+
+	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);
+	const sizeDefinition = isPresetSize ? sizes[size] : size;
+
+	return (
+		<span
+			ref={ref}
+			aria-hidden="true"
+			className={`${className} ${css({
+				...{
+					width: sizeDefinition,
+					height: sizeDefinition,
+					MinWidth: sizeDefinition,
+					MinHeight: sizeDefinition,
+					MaxWidth: sizeDefinition,
+					MaxHeight: sizeDefinition,
+					boxSizing: 'content-box',
+				},
+				...style,
+			})}`}
+			{...rest}
+		></span>
+	);
+});

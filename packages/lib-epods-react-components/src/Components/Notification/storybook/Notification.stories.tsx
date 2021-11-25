@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 
-import { DocNotification as Notification, IPropTypes } from './NotificationDoc';
+import { Notification, IPropTypes } from './NotificationDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Notification as _Notification } from '../';
 import { useStyletron } from '../../../Themes';
 import { MIcon } from '../../Icon';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Overlays/Notification',
@@ -17,6 +18,7 @@ export default {
 		autoHideDuration: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
 		text: { table: { category: 'Content' } },
+		layout: { table: { category: 'Content' } },
 		externalLink: { table: { category: 'Content' } },
 		link: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
@@ -46,7 +48,15 @@ export const Info = ({
 	externalLink = { text: 'Take action', action: () => alert('click') },
 	link = { text: 'Open page', url: 'javascript:void(0)' },
 	...args
-}: IPropTypes) => <Notification {...args} text={text} externalLink={externalLink} link={link} />;
+}: IPropTypes) => (
+	<Notification
+		{...args}
+		text={text}
+		layout={<Button>Button in a layout</Button>}
+		externalLink={externalLink}
+		link={link}
+	/>
+);
 
 export const Success = ({
 	text = 'User communication coming from the system or from another user, i.e., inbox message',
@@ -182,27 +192,32 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Body: {
-								style: {
-									backgroundColor: 'var(--epods--color-lime-200)',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Body: {
+									style: {
+										backgroundColor: 'var(--epods--color-lime-200)',
+									},
 								},
 							},
-							CloseIcon : {
-								component: ({...rest}) => <b>:)</b>
-							}
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

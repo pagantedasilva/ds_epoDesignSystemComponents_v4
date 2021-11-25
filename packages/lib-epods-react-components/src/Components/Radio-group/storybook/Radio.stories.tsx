@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocRadioGroup as RadioGroup, IPropTypes } from './RadioDoc';
-
+import { RadioGroup, IPropTypes } from './RadioDoc';
 import { FormControlFieldset } from '../../Form-control';
 import { Radio } from '../../Radio';
 import { useStyletron } from '../../../Themes';
@@ -53,21 +52,23 @@ export const Info = (args: IPropTypes) => {
 		setValue(e.target.value);
 	};
 	return (
-		<RadioGroup
-			name="option"
-			items={[
-				{ label: 'label 001', value: '1' },
-				{ label: 'label 002', value: '2', disabled: true },
-				{
-					label: 'label 003',
-					value: '3',
-					description:
-						'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
-				},
-			]}
-			value={args.value || value}
-			onChange={radioHandler}
-		></RadioGroup>
+		<FormControlFieldset label="Radio Group Label">
+			<RadioGroup
+				name="option"
+				items={[
+					{ label: 'label 001', value: '1' },
+					{ label: 'label 002', value: '2', disabled: true },
+					{
+						label: 'label 003',
+						value: '3',
+						description:
+							'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
+					},
+				]}
+				value={args.value || value}
+				onChange={radioHandler}
+			></RadioGroup>
+		</FormControlFieldset>
 	);
 };
 

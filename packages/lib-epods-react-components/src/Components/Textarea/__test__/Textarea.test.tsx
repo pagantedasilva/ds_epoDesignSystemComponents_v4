@@ -1,10 +1,20 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Textarea } from '../';
+import { Textarea, TestTextarea } from '../';
 
 describe('Textarea component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestTextarea />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered in read mode', () => {
 		const TextareaWithTheme = wrappedWithTheme(
 			<Textarea
@@ -44,7 +54,7 @@ describe('Textarea component', () => {
 			),
 		).toBeInTheDocument();
 
-		expect(container.querySelector('textarea')).toHaveAttribute('disabled');
+		expect(container.querySelector('textarea')).toHaveAttribute('aria-disabled', 'true');
 	});
 
 	test('is rendered in error mode', () => {

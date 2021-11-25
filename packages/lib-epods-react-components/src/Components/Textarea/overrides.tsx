@@ -53,10 +53,10 @@ export const overrides = (props: any, disabled: any) => {
 				return {
 					// Colors and status
 					...TextareaInputResizable(props),
-					...(TextareaBaseFontStyle($theme) as any),
+					...(TextareaBaseFontStyle($theme, props) as any),
 					...TextareaDisabledInputStyles($theme, $disabled || disabled),
 					// Spacing and sizes
-					...TextareaSpacing($theme),
+					...TextareaSpacing($theme, props),
 				};
 			},
 		},
@@ -73,7 +73,7 @@ export const overrides = (props: any, disabled: any) => {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					// Colors and status
-					...TextareaBaseFontStyle($theme),
+					...TextareaBaseFontStyle($theme, props),
 					...TextareaBaseStyle($theme, props, $isFocused),
 					...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props),
 				};

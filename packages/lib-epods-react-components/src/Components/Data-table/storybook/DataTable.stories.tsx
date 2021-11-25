@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { DocDataTable as _DataTable, IPropTypes } from './DataTableDoc';
+import { DataTableProps as IPropTypes } from '..';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
 import { Tag } from '../../Tag';
@@ -386,7 +386,7 @@ export const BaseWithPaginator = (args: IPropTypes) => {
 			onRowReorder={onRowReorder}
 			onColReorder={onColReorder}
 		>
-			<Column rowReorder style={{ width: '0em' }} />
+			<Column rowReorder style={{ width: '0em', paddingRight: '0' }} />
 			<Column
 				field="text"
 				header="Subtitle"

@@ -11,7 +11,7 @@
 :root ::part(epo-toggle-#{$version}),
 :root ::part(epo-table-#{$version}),
 :root ::part(p-datatable-#{$version}),
-:root ::part(p-treetable-#{$version}) {
+:root ::part(p-treetable-#{$version}) {   /* TODO: review v3.0 :: Check the data-epo attribute fot the tables*/
 	/* Colors */
 	--epods--checkbox-tickFill: var(--epods--input-boxes-bg);
 	--epods--checkbox-tickFillHover: var(--epods--input-boxes-bg-hover);
@@ -22,17 +22,15 @@
 	--epods--checkbox-tickFillError: var(--epods--input-boxes-bg);
 	--epods--checkbox-tickFillErrorHover: var(--epods--input-boxes-bg-hover);
 	--epods--checkbox-tickFillErrorHoverActive: var(--epods--color-deeporange-200);
-	--epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-a-700);
+	--epods--checkbox-tickFillErrorSelected: var(--epods--color-deeporange-700);
 	--epods--checkbox-tickFillErrorSelectedHover: var(--epods--color-deeporange-600);
 	--epods--checkbox-tickFillErrorSelectedHoverActive: var(--epods--color-deeporange-900);
-	--epods--checkbox-tickFillDisabled: var(--epods--color-bluegrey-50);
+	--epods--checkbox-tickFillDisabled: var(--epods--color-blue-100);
 	--epods--checkbox-tickBorder: var(--epods--color-bluegrey-50);
 	--epods--checkbox-tickBorderError: var(--epods--color-deeporange-50);
 	--epods--checkbox-tickMarkFill: var(--epods--color-white);
 	--epods--checkbox-tickMarkFillError: var(--epods--color-white);
 	--epods--checkbox-tickMarkFillDisabled: var(--epods--color-white);
-
-	--epods--checkbox-tickFillDisabled: var(--epods--color-blue-50);
 
 	/* Shapes */
 	--epods--checkbox-label-size: 1.6rem;

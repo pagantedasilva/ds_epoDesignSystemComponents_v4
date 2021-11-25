@@ -1,5 +1,5 @@
 import { Column } from '../Column';
-import { PaginatorTemplate, PaginatorTemplateOptions } from '../Paginator-prime/types';
+import { PaginatorTemplate } from '../Paginator/types';
 
 type PaginatorPositionType = 'top' | 'bottom' | 'both';
 
@@ -148,6 +148,7 @@ export interface ISharedOwnProps {
 	hideColumns?: 'header' | 'footer';
 	children?: any;
 	justifyCenterHeader?: boolean;
+	size?: string;
 }
 
 export interface ISharedExternalProps {

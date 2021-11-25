@@ -5,6 +5,11 @@ export const snackbarBaseStyles = {
 	maxWidth: '100%',
 };
 
+export const snackbarBaseStylesInline = {
+	display: 'block',
+	width: '100%',
+};
+
 export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
@@ -41,7 +46,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 	}
 };
 
-export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
+export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any, noShadow: boolean) => {
 	return {
 		//width: 'fit-content',
 		maxWidth: '100%',
@@ -49,7 +54,7 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		flex: '1',
 		...borderRadius('var(--epods--space-inset-xs)'),
 		//TODO: Change rgba color for color palette variables
-		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
+		boxShadow: noShadow ? 'none' : '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--feedback-text-font-size)',

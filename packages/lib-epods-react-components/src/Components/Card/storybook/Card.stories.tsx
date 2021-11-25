@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import Fuse from 'fuse.js';
 import Highlighter from 'react-highlight-words';
-import { DocCard as Card, IPropTypes } from './CardDoc';
 
 import { Button } from '../../Button';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
-import { Card as _Card } from '../';
+import { Card, CardProps } from '../';
 import { CardFooter } from '../view';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Checkbox } from '../../Checkbox';
+import { Avatar } from '../../Avatar';
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { Textarea } from '../../Textarea';
@@ -25,9 +25,10 @@ export default {
 		icon: { table: { category: 'Theme and layout' } },
 		header: { table: { category: 'Content' } },
 		headerEllipsis: { table: { category: 'Theme and layout' } },
-		headerBackground: { table: { category: 'Theme and layout' } },
-		expanded: { table: { category: 'Theme and layout' } },
-		hideSeparator: { table: { category: 'Content' } },
+		hideHeader: { table: { category: 'Theme and layout' } },
+		headerBackground: { table: { disable: true } },
+		expanded: { table: { disable: true } },
+		hideSeparator: { table: { disable: true } },
 		children: { table: { category: 'Content' } },
 		id: { table: { category: 'Root item properties' } },
 		...getStorybookBaseTableConfig,
@@ -35,7 +36,7 @@ export default {
 	parameters: {
 		docs: {
 			source: {
-				// type: 'code' // It shows all code of story not only the button definition
+				type: '',
 			},
 			description: {
 				component: '',
@@ -44,7 +45,7 @@ export default {
 	},
 };
 
-export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
+export const SimpleCard = ({ header = 'Card title', ...args }: CardProps) => {
 	const no = 6;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -58,7 +59,41 @@ export const SimpleCard = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} {...args} icon="home" headerEllipsis>
+			<Card header={header} icon="home" headerEllipsis {...args}>
+				{arr.map((_, index) => (
+					<div className="mb-xs" key={index}>
+						<Link
+							style={{
+								lineHeight: 'var(--epods--line-height-link)',
+								fontSize: 'var(--epods--font-size-link)',
+								fontWeight: 400,
+								marginBottom: 'var(--epods--space-inset-s)',
+							}}
+						>
+							This is a link
+						</Link>
+					</div>
+				))}
+			</Card>
+		</div>
+	);
+};
+
+export const NoHeader = ({ header = 'Card title', ...args }: CardProps) => {
+	const no = 6;
+	const arr = new Array(no - 1).fill(true, 0, no - 1);
+
+	return (
+		<div
+			style={{
+				height: '30rem',
+				width: '60rem',
+				margin: '0 auto',
+				padding: '1.6rem',
+				border: '0.1rem solid #f2f2f2',
+			}}
+		>
+			<Card header={header} icon="home" headerEllipsis hideHeader {...args}>
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link
@@ -87,7 +122,7 @@ const CustomCardTitle = (
 	</div>
 );
 
-export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
+export const CardWithThumbnailAndCallToAction = ({ ...args }: CardProps) => {
 	return (
 		<div
 			style={{
@@ -98,38 +133,29 @@ export const CardWithThumbnailAndCallToAction = ({ ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={CustomCardTitle}>
+			<Card header={CustomCardTitle} {...args}>
 				<div style={{ display: 'flex', justifyContent: 'space-between' }}>
 					<p>
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
 					<div style={{ width: '25rem' }}>
-						<img className="ml-s" src="https://picsum.photos/130" />
+						<img className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 					</div>
 				</div>
 				<CardFooter>
-					<Button theme="secondary">
-						<span
-							style={{
-								fontWeight: 600,
-								fontFamily: 'var(--epods--font-base)',
-								fontSize: 'var(--epods--font-size-link)',
-							}}
-						>
-							Button
-						</span>
-					</Button>
+					<Button theme="tertiary">Button</Button>
 				</CardFooter>
 			</Card>
 		</div>
 	);
 };
 
-export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
+export const ScrollAndCustomIcon = ({ ...args }: CardProps) => {
 	const no = 12;
 	const arr = new Array(no).fill(true, 0, no);
 	const [value, setValue] = useState(arr);
+
 	return (
 		<div
 			style={{
@@ -141,25 +167,14 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 			}}
 		>
 			<Card
-				expanded
 				header={CustomCardTitle}
-				icon={
-					<div
-						style={{
-							width: '2.4rem',
-							height: '2.4rem',
-							background: '#999',
-							border: '0.1rem solid #222',
-							borderRadius: '50%',
-							marginRight: '1.6rem',
-						}}
-					></div>
-				}
+				icon={<Avatar name="Manuel Calvo" className="mr-s"></Avatar>}
+				expanded
+				{...args}
 			>
 				{arr.map((_, index) => (
 					<div key={index}>
 						<Checkbox
-							{...args}
 							aria-label="Checkbox label"
 							data-attr="custom attr"
 							className="test-class mb-xs"
@@ -180,7 +195,7 @@ export const ScrollAndCustomIcon = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
+export const Expanded = ({ header = 'Card title', ...args }: CardProps) => {
 	const no = 3;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -194,9 +209,9 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} expanded>
+			<Card header={header} expanded {...args}>
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
 							key={index}
 							style={{
@@ -217,7 +232,7 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 
 const CustomHeader = (
 	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size="48px" />
+		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size="4.8rem" />
 		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
 			<h2 style={{ fontWeight: 600, fontSize: '2.4rem', lineHeight: '3rem' }}>Training & Development</h2>
 			<p style={{ margin: 0, fontWeight: 600, fontSize: '1.4rem', lineHeight: '1.8rem' }}>
@@ -230,7 +245,7 @@ const CustomHeader = (
 	</div>
 );
 
-export const CustomBackground = ({ ...args }: IPropTypes) => {
+export const CustomBackground = ({ ...args }: CardProps) => {
 	const no = 3;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -244,11 +259,10 @@ export const CustomBackground = ({ ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={CustomHeader} expanded headerBackground="var(--epods--color-bluegrey-50)">
+			<Card header={CustomHeader} hideSeparator headerBackground="var(--epods--color-bluegrey-50)">
 				{arr.map((_, index) => (
-					<div className="mb-xs">
+					<div className="mb-xs" key={index}>
 						<Link
-							key={index}
 							style={{
 								lineHeight: 'var(--epods--line-height-link)',
 								fontSize: 'var(--epods--font-size-link)',
@@ -265,7 +279,7 @@ export const CustomBackground = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
+export const NoSeparator = ({ header = 'Card title', ...args }: CardProps) => {
 	const no = 3;
 	const arr = new Array(no - 1).fill(true, 0, no - 1);
 
@@ -279,7 +293,7 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 				border: '0.1rem solid #f2f2f2',
 			}}
 		>
-			<Card header={header} expanded hideSeparator>
+			<Card header={header} hideSeparator {...args}>
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link
@@ -302,7 +316,7 @@ export const NoSeparator = ({ header = 'Card title', ...args }: IPropTypes) => {
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState('');
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
@@ -317,8 +331,7 @@ export const RefOverrides = () => {
 					padding: '1.6rem',
 				}}
 			>
-				<_Card
-					expanded
+				<Card
 					header={'Header'}
 					ref={myRef}
 					overrides={{
@@ -335,10 +348,10 @@ export const RefOverrides = () => {
 							labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 						</p>
 						<div style={{ width: '25rem' }}>
-							<img className="ml-s" src="https://picsum.photos/130" />
+							<img className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 						</div>
 					</div>
-				</_Card>
+				</Card>
 			</div>
 			<div className="m-xl p-l border rounded">
 				<Button
@@ -353,39 +366,49 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Body: {
-								style: {
-									borderWidth: 0,
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Body: {
+									style: {
+										borderWidth: 0,
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);
 };
 
-export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
+export const CardWithPredefinedFilter = ({ ...args }: CardProps) => {
 	const no = 6;
 	const arr = new Array(no).fill(true, 0, no);
 	const [valuePizza, setValuePizza] = useState(arr);
 	const [valueBurger, setValueBurger] = useState(arr);
 	const [isPizzaHighlighted, setIsPizzaHighlighted] = useState(false);
 	const [isBurgerHighlighted, setIsBurgerHighlighted] = useState(false);
+
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '8px' }}>
+			<div style={{ display: 'flex', padding: '0.8rem' }}>
 				<div className="h4">Pre-defined filters</div>
 				<Badge className="ml-s" theme="grey">
 					1 0 1
@@ -410,8 +433,9 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 					expanded
 					header={CustomCardTitle}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
+					{...args}
 				>
-					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
 							{isPizzaHighlighted ? (
@@ -431,11 +455,10 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 						<div key={index}>
 							<div key={index}>
 								<Checkbox
-									{...args}
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-xs`}
-									id={`test-id-${index}`}
+									id={`burguer-test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valuePizza[index]}
 									onChange={(e: any) => {
@@ -454,11 +477,10 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 							</div>
 							<div key={index}>
 								<Checkbox
-									{...args}
 									aria-label="Checkbox label"
 									data-attr="custom attr"
 									className={`test-class mb-xs`}
-									id={`test-id-${index}`}
+									id={`pizza-test-id-${index}`}
 									name={`test-name-${index}`}
 									checked={valueBurger[index]}
 									onChange={(e: any) => {
@@ -483,8 +505,8 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const CardWithFilter = ({ ...args }: IPropTypes) => {
-	const [checkedCars, setCheckedCars] = useState(cars);
+export const CardWithFilter = ({ ...args }: CardProps) => {
+	const [checkedCars, setCheckedCars] = useState<any>(cars);
 	const [query, setQuery] = useState('');
 
 	const options = {
@@ -502,10 +524,9 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 		setQuery(value);
 	}
 
-	console.log('results ', results);
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '8px' }}>
+			<div style={{ display: 'flex', padding: '0.8rem' }}>
 				<div className="h4">Use the</div>
 				<Badge className="ml-s mr-s" theme="grey">
 					Search
@@ -532,6 +553,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 						</div>
 					}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
+					{...args}
 				>
 					<Input
 						placeholder="Search"
@@ -542,7 +564,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 						value={query}
 						className="mb-m"
 					/>
-					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
 							{carResults.length}
@@ -551,33 +573,30 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '1.6rem' }}>
 						{carResults.map((car, index) => (
 							<div key={index}>
-								<div key={index}>
-									<Checkbox
-										{...args}
-										aria-label="Checkbox label"
-										data-attr="custom attr"
-										className={`test-class mb-m`}
-										id={`test-id-${index}`}
-										name={`test-name-${index}`}
-										checked={car.value}
-										onChange={(e: any) => {
-											const target = e.target as HTMLInputElement;
-											const newArr = [
-												...checkedCars.slice(0, index),
-												target.checked,
-												...checkedCars.slice(index + 1),
-											];
-											setCheckedCars(newArr);
-										}}
-									>
-										<div>
-											<span>{car.brand}, </span>
-											<span>{car.model}, </span>
-											<span>{car.type}, </span>
-											<span>{car.year}</span>
-										</div>
-									</Checkbox>
-								</div>
+								<Checkbox
+									aria-label="Checkbox label"
+									data-attr="custom attr"
+									className={`test-class mb-m`}
+									id={`test-id-${index}`}
+									name={`test-name-${index}`}
+									checked={car.value}
+									onChange={(e: any) => {
+										const target = e.target as HTMLInputElement;
+										const newArr = [
+											...checkedCars.slice(0, index),
+											target.checked,
+											...checkedCars.slice(index + 1),
+										];
+										setCheckedCars(newArr);
+									}}
+								>
+									<div>
+										<span>{car.brand}, </span>
+										<span>{car.model}, </span>
+										<span>{car.type}, </span>
+										<span>{car.year}</span>
+									</div>
+								</Checkbox>
 							</div>
 						))}
 					</div>
@@ -593,8 +612,8 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 	);
 };
 
-export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
-	const [checkedCars, setCheckedCars] = useState(cars);
+export const CardWithHighlightFilter = ({ ...args }: CardProps) => {
+	const [checkedCars, setCheckedCars] = useState<any>(cars);
 	const [query, setQuery] = useState('');
 
 	function handleOnSearch({ currentTarget = {} }: any) {
@@ -604,7 +623,7 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '8px' }}>
+			<div style={{ display: 'flex', padding: '0.8rem' }}>
 				<div className="h4">Use the</div>
 				<Badge className="ml-s mr-s" theme="grey">
 					Search
@@ -631,6 +650,7 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 						</div>
 					}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
+					{...args}
 				>
 					<Input
 						placeholder="Search"
@@ -646,35 +666,32 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 							const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
 							return (
 								<div key={index}>
-									<div key={index}>
-										<Checkbox
-											{...args}
-											aria-label="Checkbox label"
-											data-attr="custom attr"
-											className={`test-class mb-m`}
-											id={`test-id-${index}`}
-											name={`test-name-${index}`}
-											checked={car.value}
-											onChange={(e: any) => {
-												const target = e.target as HTMLInputElement;
-												const newArr = [
-													...checkedCars.slice(0, index),
-													target.checked,
-													...checkedCars.slice(index + 1),
-												];
-												setCheckedCars(newArr);
-											}}
-										>
-											<div>
-												<Highlighter
-													highlightClassName="font-weight-bolder"
-													searchWords={[query]}
-													autoEscape={true}
-													textToHighlight={concatCarString}
-												/>
-											</div>
-										</Checkbox>
-									</div>
+									<Checkbox
+										aria-label="Checkbox label"
+										data-attr="custom attr"
+										className={`test-class mb-m`}
+										id={`test-id-${index}`}
+										name={`test-name-${index}`}
+										checked={car.value}
+										onChange={(e: any) => {
+											const target = e.target as HTMLInputElement;
+											const newArr = [
+												...checkedCars.slice(0, index),
+												target.checked,
+												...checkedCars.slice(index + 1),
+											];
+											setCheckedCars(newArr);
+										}}
+									>
+										<div>
+											<Highlighter
+												highlightClassName="font-weight-bolder"
+												searchWords={[query]}
+												autoEscape={true}
+												textToHighlight={concatCarString}
+											/>
+										</div>
+									</Checkbox>
 								</div>
 							);
 						})}

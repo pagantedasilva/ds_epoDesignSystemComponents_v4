@@ -1,4 +1,4 @@
-import { ButtonGroup } from '../index';
+import { ButtonGroup as BaseButtonGroup } from '../index';
 import React, { FC } from 'react';
 import { SIZE, SHAPE } from 'baseui/button';
 import { MODE } from 'baseui/button-group';
@@ -31,8 +31,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	size?: SIZE[keyof SIZE];
 }
 
-export const DocButtonGroup: FC<IPropTypes> = props => {
-	return <ButtonGroup {...props} />;
-};
+export const ButtonGroup: FC<IPropTypes> = props => {
+			return <BaseButtonGroup {...props} />;
+		};
 
-export default React.memo(ButtonGroup);
+export default React.memo(BaseButtonGroup);

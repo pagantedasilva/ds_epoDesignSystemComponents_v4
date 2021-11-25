@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 
-import { DocFeedback as Feedback, IPropTypes } from './FeedbackDoc';
-
+import { Feedback, IPropTypes } from './FeedbackDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Feedback as _Feedback } from '../';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Overlays/Feedback',
@@ -15,6 +15,7 @@ export default {
 		kind: { table: { category: 'Theming and layout' } },
 		closeable: { table: { category: 'Theming and layout' } },
 		autoHideDuration: { table: { category: 'Theming and layout' } },
+		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },
 		noEllipsis: { table: { category: 'Theming and layout' } },
 		title: { table: { category: 'Content' } },
 		text: { table: { category: 'Content' } },
@@ -41,67 +42,66 @@ export default {
 	},
 };
 
-export const Info = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<><Feedback text={'Feedback message'} kind="info" className="w-50" /></>
+const feedbackSimpleText = 'Feedback message';
+
+export const Info = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="info" className="w-100" />
 );
-export const Success = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="positive" className="w-50" />
+
+export const Success = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="positive" className="w-100" />
 );
-export const Warning = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="warning" className="w-50" />
+
+export const Warning = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="warning" className="w-100" />
 );
-export const Error = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="negative" className="w-50" />
+
+export const Error = ({ ...args }: IPropTypes) => (
+	<Feedback {...args} text={feedbackSimpleText} kind="negative" className="w-100" />
 );
-export const Link = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback text={'Feedback message'} kind="negative" className="w-50" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+
+export const Link = ({ ...args }: IPropTypes) => (
+	<Feedback
+		{...args}
+		text={feedbackSimpleText}
+		kind="negative"
+		link={{ text: 'Undo', url: 'javascript:void(0)' }}
+		className="w-100"
+	/>
 );
-export const Autohide = ({ text = 'Feedback message', ...args }: IPropTypes) => (
+
+const feedbackLongText = 'Here is a clear explanation of the message props: autohide duration= 10000';
+export const Autohide = ({ ...args }: IPropTypes) => (
 	<>
-		<Feedback
-			text={'Here is a clear explanation of the message props: autohide duration= 10000'}
-			autoHideDuration={10000}
-			kind="info"
-		/>
+		<Feedback text={feedbackLongText} autoHideDuration={10000} kind="info" className="w-100" />
 		<br />
-		<Feedback
-			text={'Here is a clear explanation of the message props: autohide duration= 10000'}
-			autoHideDuration={10000}
-			kind="negative"
-		/>
+		<Feedback text={feedbackLongText} autoHideDuration={10000} kind="negative" className="w-100" />
 		<br />
-		<Feedback
-			text={'Here is a clear explanation of the message props: autohide duration= 10000'}
-			kind="warning"
-			autoHideDuration={10000}
-		/>
+		<Feedback text={feedbackLongText} kind="warning" autoHideDuration={10000} className="w-100" />
 		<br />
-		<Feedback
-			text={'Here is a clear explanation of the message props: autohide duration= 20000'}
-			kind="positive"
-			autoHideDuration={20000}
-		/>
+		<Feedback text={feedbackLongText} kind="positive" autoHideDuration={20000} className="w-100" />
 	</>
 );
+
 export const LongText = ({ text, ...args }: IPropTypes) => (
 	<Feedback
 		{...args}
 		link={{ text: `Undo`, url: 'javascript:void(0)' }}
-		tooltip
-		 className="w-50"
+		displayTitleOnTooltip
 		text={
 			'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 		}
+		className="w-100"
 	/>
 );
+
 export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 	<div>
 		<_Feedback
 			{...args}
 			link={{ text: `Undo`, url: 'javascript:void(0)' }}
-			tooltip
+			displayTitleOnTooltip
 			noEllipsis
-			 className="w-50"
 			overrides={{
 				Body: {
 					style: {
@@ -112,19 +112,25 @@ export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 			text={
 				'Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry. Max text length: 150 characters (includes title, message and link text). If text length is more than 150 characters, we will show it with ellipsis. Lorem Ipsum is simply dummy text of the printing and typesetting industry.'
 			}
+			className="w-100"
 		/>
 	</div>
 );
 
-export const Tooltip = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback tooltip text={text} link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+export const Tooltip = ({ link, ...args }: IPropTypes) => (
+	<Feedback
+		displayTitleOnTooltip
+		text={feedbackSimpleText}
+		link={{ text: `Undo`, url: 'javascript:void(0)' }}
+		className="w-100"
+	/>
 );
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = useState<any>('');
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
@@ -163,27 +169,35 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Body: {
-								style: {
-									borderTopLeftRadius: '5rem',
-									borderTopRightRadius: '5rem',
-									borderBottomLeftRadius: '5rem',
-									borderBottomRightRadius: '5rem',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="overrides"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Body: {
+									style: {
+										borderTopLeftRadius: '5rem',
+										borderTopRightRadius: '5rem',
+										borderBottomLeftRadius: '5rem',
+										borderBottomRightRadius: '5rem',
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

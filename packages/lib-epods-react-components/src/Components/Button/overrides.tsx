@@ -2,15 +2,28 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 import * as meta from '../../meta-data.json';
 
-export const overrides = (
-	props: any,
-	newProps: any,
-	dataProps: any,
-	dataAria: any,
-	childrenText: any,
-	ariaChecked: any,
-) => {
-	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;
+export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
+	const {
+		iconBefore,
+		iconAfter,
+		isLoading,
+		isSelected,
+		startEnhancer,
+		endEnhancer,
+		groupPosition,
+		parentTheme,
+		...rest
+	} = props;
+	
+	const _iconMargin =
+		props.size == 'large'
+			? 'var(--epods--button-large-icon-margin)'
+			: props.size == 'compact'
+			? 'var(--epods--button-compact-icon-margin)'
+			: props.size == 'mini'
+			? 'var(--epods--button-mini-icon-margin)'
+			: 'var(--epods--button-default-icon-margin)';
+
 	return {
 		BaseButton: {
 			style: ({ isSelected, $theme }: any) => {
@@ -34,14 +47,14 @@ export const overrides = (
 			style: () => {
 				return !props.iconAfter && !props.children && !props.text
 					? { marginRight: '0' }
-					: { marginRight: 'var(--epods--textIcon-space-button)' };
+					: { marginRight: _iconMargin };
 			},
 		},
 		EndEnhancer: {
 			style: () => {
 				return !props.iconBefore && !props.children && !props.text
 					? { marginLeft: '0' }
-					: { marginLeft: 'var(--epods--textIcon-space-button)' };
+					: { marginLeft: _iconMargin };
 			},
 		},
 		LoadingSpinner: {

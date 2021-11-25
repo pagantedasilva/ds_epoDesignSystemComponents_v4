@@ -1,24 +1,24 @@
 import React from 'react';
-import { Pagination as PaginationUI } from 'baseui/pagination';
-import { IPaginationProps } from './doc';
-import { overrides } from './overrides';
+import { ISmartProps } from './types';
+import { View } from './view';
 
-/*
-export { Skeleton } from "baseui/skeleton";
-/*/
-export const Pagination = (props: IPaginationProps) => {
-	const [currentPage, setCurrentPage] = React.useState(1);
-	const { ...rest } = props;
+import { Client as Styletron } from 'styletron-engine-atomic';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Theme, BaseProvider } from '../../Themes';
+
+export type PaginatorProps = ISmartProps;
+export const Paginator = React.forwardRef((props: PaginatorProps, ref: any) => {
+	return <View {...props} rootref={ref} />;
+});
+
+export const TestPaginator = (props: any) => {
+	const engine = new Styletron({ prefix: 'root-' });
+
 	return (
-		<PaginationUI
-			numPages={20}
-			currentPage={currentPage}
-			onPageChange={({ nextPage }) => {
-				setCurrentPage(Math.min(Math.max(nextPage, 1), 20));
-			}}
-			overrides={overrides}
-			/* {...rest} TODO: review */
-		/>
+		<StyletronProvider value={engine}>
+			<BaseProvider theme={Theme}>
+				<Paginator {...props} />
+			</BaseProvider>
+		</StyletronProvider>
 	);
 };
-//*/

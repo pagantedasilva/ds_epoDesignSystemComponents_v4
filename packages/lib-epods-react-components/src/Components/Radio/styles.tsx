@@ -1,6 +1,8 @@
 import { styled } from 'baseui';
-import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { ISmartProps } from './types';
+import { ALL_STYLES, State, FormState, PseudoState } from '../Checkbox/styles';
+import { focusRing } from '../../Themes/base/focusRing';
 
 interface ICheckboxIcon {
 	children: any;
@@ -24,9 +26,9 @@ export const RadioRoot = ($theme: any) => {
 };
 
 export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) => {
-	const mb = props.description ? {} : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
+	const marginBottom = props.description ? {} : { marginBottom: $theme.radio.labelPadding };
 	return {
-		...mb,
+		...marginBottom,
 		paddingLeft: $theme.radio.labelPadding,
 		alignItems: 'center',
 		overflow: 'hidden',
@@ -38,7 +40,7 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 		fontSize: $theme.radio.labelSize,
 		marginRight: $theme.radio.labelHPadding,
 
-		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor, // TODO: review disabled var is not working properly
+		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
 	};
 };
 
@@ -56,12 +58,12 @@ export const RadioDescription = ($theme: any) => {
 };
 
 export const RadioInput = ($theme: any, props: ISmartProps) => {
-	const mb = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
+	const marginBottom = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
 	return {
-		cursor: 'pointer',
+		cursor: !props.disabled ? 'pointer' : 'not-allowed',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
-		...mb,
+		...marginBottom,
 	};
 };
 
@@ -78,75 +80,28 @@ export const RadioCheckmark = (
 	$isIndeterminate: boolean,
 	props: ISmartProps,
 ) => {
-	// Default variant filling outter setup
-	let defaultBG =
-		$isHovered && !$checked
-			? { backgroundColor: $theme.colors.tickFillHover }
-			: { backgroundColor: $theme.colors.tickFill };
+	const state = $checked ? State.CHECKED : State.UNCHECKED;
+	const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
+	const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT;
 
-	defaultBG = $isActive && !$checked ? { backgroundColor: $theme.colors.tickFillActive } : defaultBG;
-
-	defaultBG = $checked ? { backgroundColor: $theme.colors.tickFillSelected } : defaultBG;
-
-	defaultBG = $checked && $isHovered ? { backgroundColor: $theme.colors.tickFillSelectedHover } : defaultBG;
-
-	// Error variant filling outter setup
-	let ErrorBG = $checked
-		? { backgroundColor: $theme.colors.tickFillErrorSelected }
-		: { backgroundColor: $theme.colors.tickFillError };
-
-	ErrorBG = $isActive ? { backgroundColor: $theme.colors.tickFillErrorActive } : ErrorBG;
-
-	ErrorBG = $isHovered
-		? $checked
-			? { backgroundColor: $theme.colors.tickFillErrorSelectedHover }
-			: { backgroundColor: $theme.colors.tickFillErrorHover }
-		: ErrorBG;
-
-	// Error variant border outter setup
-	const ErrorBorder = $checked
-		? { ...borderWidth('0') }
-		: $isHovered
-		? { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorActive), ...borderStyle('solid') }
-		: $disabled
-		? { ...borderWidth('0') }
-		: { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorActive), ...borderStyle('solid') };
-
-	// Margin control depending on the description prop
-	const mb = props.description ? { marginBottom: 0 } : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
-
-	// Disabled variant
-	const disabledBG = $disabled
-		? $checked
-			? { backgroundColor: $theme.radio.tickFillDisabled }
-			: { backgroundColor: $theme.colors.tickFillHover }
-		: {};
-
-	// Grouping all error setups (background and border)
-	const errorControl = props.error
-		? {
-				...ErrorBorder,
-				...ErrorBG,
-				color: $disabled ? $theme.colors.tickMarkFillDisabled : $theme.colors.tickMarkFill,
-		  }
-		: {};
+	const styles = ALL_STYLES[state][formState][pseudoState];
 
 	return {
-		...{
-			...borderWidth('0'),
-			height: $theme.checkbox.tickSize,
-			width: $theme.checkbox.tickSize,
-			backgroundImage: 'none',
-			outline: 'none !important',
-			boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-border-focus)' : 'none',
-			marginRight: 0,
-			marginTop: 0,
-			...mb,
-			marginLeft: 0,
-		},
-		...defaultBG,
-		...errorControl,
-		...disabledBG,
+		...marginSize('0', '0', '0', '0'),
+		height: $theme.checkbox.tickSize,
+		width: $theme.checkbox.tickSize,
+		borderStyle: 'solid',
+		...borderWidth('0.1rem'),
+		...borderColor('transparent'),
+		...styles,
+		...($isFocused
+			? styles.boxShadow
+				? // merge box shadow with focus ring
+				  {
+						boxShadow: `${styles.boxShadow}, 0 0 0 0.2rem var(--epods--color-focus)`,
+				  }
+				: focusRing
+			: {}),
 	};
 };
 
@@ -154,6 +109,6 @@ export const RadioCheckmarkInner = ($theme: any, $disabled: boolean, $checked: b
 	return $disabled
 		? $checked
 			? { backgroundColor: $theme.colors.white }
-			: { backgroundColor: $theme.colors.tickFillHover }
+			: { backgroundColor: $theme.colors.tickFillDisabled }
 		: {};
 };

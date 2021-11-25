@@ -1,3 +1,4 @@
+import { SIZE } from 'baseui/input';
 import { StatefulPopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
@@ -27,6 +28,8 @@ export interface TRIGGER_TYPE {
 	hover: 'hover';
 }
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 export interface TETHER_PLACEMENT {
 	auto: 'auto';
 	topLeft: 'topLeft';
@@ -51,6 +54,7 @@ export interface TETHER_PLACEMENT {
 export interface ISharedOwnProps {
 	anchorProps?: any;
 	overrides?: any;
+	size?: TSize;
 }
 
 // External libraries props shared between smart and dummy

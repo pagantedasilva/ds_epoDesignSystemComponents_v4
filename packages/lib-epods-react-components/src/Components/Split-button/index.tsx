@@ -1,0 +1,88 @@
+import React, { useEffect } from 'react';
+import { ButtonGroup } from '../Button-group';
+import { DropdownButton } from '../Dropdown-button';
+//import { useFocusManager } from '../../Lib/FocusManager'; TODO: NOT WORKING
+import { FocusScope, useFocusManager } from '@react-aria/focus'; // TODO: MAKE INTERNAL
+import { Button } from '../Button';
+
+export interface IPropTypes {
+	theme?: 'primary' | 'secondary' | 'tertiary' | 'toggle' | 'tertiary-phantom' | 'toggle-phantom';
+	labeledBy?: 'icon' | 'label' | 'icon-label';
+	size?: 'default' | 'large' | 'compact' | 'mini';
+	labelFromOptions?: boolean;
+	toogleActionButton?: boolean;
+	label?: string;
+	icon?: string;
+	onItemSelect?: (item: any) => void;
+	onClickActionButton?: (selected: boolean) => void;
+	items: { label?: string; icon?: string | boolean }[];
+}
+
+export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
+	const {
+		labeledBy = 'label',
+		label,
+		icon,
+		size,
+		theme = 'primary',
+		labelFromOptions = false,
+		toogleActionButton = false,
+		onItemSelect,
+		onClickActionButton,
+		items,
+		...rest
+	} = props;
+
+	const [buttonLabel, setButtonLabel] = React.useState<{
+		label?: string;
+		icon?: string | boolean;
+	}>({});
+	const [selected, setSelected] = React.useState(false);
+
+	useEffect(() => {
+		if (labeledBy) {
+			setButtonLabel(props?.items[0] || {});
+		}
+	}, []);
+
+	const _iconB: any =
+		labeledBy === 'icon' || labeledBy === 'icon-label'
+			? {
+					iconBefore: (!icon && buttonLabel.icon) || icon,
+			  }
+			: {};
+
+	const _label =
+		labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel.label) || label : undefined;
+
+	return (
+		<ButtonGroup {...rest} aria-label="button-group" ref={ref} theme={theme} size={size} 
+			selected={selected ? [0] : []}
+			onClick={(item, index) => {
+				if (index == 0) {
+					toogleActionButton && setSelected(!selected);
+					onClickActionButton && onClickActionButton(selected);
+				}
+			}}>
+			<Button
+				isSelected={selected}
+				shape="first"
+				{..._iconB}
+				text={_label}
+			/>
+			<DropdownButton
+				buttongroupShape="last"
+				styleListContainer={{
+					width: '110px',
+				}}
+				popoverPlacement={'bottomRight'}
+				icon={null as any}
+				onItemSelect={({ item }: any) => {
+					labelFromOptions && setButtonLabel(item);
+					onItemSelect && onItemSelect(item);
+				}}
+				items={items as any}
+			/>
+		</ButtonGroup>
+	);
+});

@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocInput as Input, IPropTypes } from './InputDoc';
-
+import { Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { Input as _Input } from '../';
@@ -118,7 +117,7 @@ export const Base = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Error'} error>
+				<FormControl label={'Error'} error caption="Error Message">
 					<Input placeholder="Placeholder" aria-label="Real label" />
 				</FormControl>
 			</div>
@@ -226,8 +225,10 @@ export const Password = (args: IPropTypes) => {
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Default'} caption={() => 'Input password'}>
 					<Input
+						// we need an unique id for password input for FormControl to
+						// correctly associate the label
+						id="input-1"
 						placeholder="Placeholder"
-						aria-label="Real label"
 						onChange={event => setValue(event.currentTarget.value)}
 						type="password"
 						value={value}
@@ -236,33 +237,65 @@ export const Password = (args: IPropTypes) => {
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Disabled'} caption={() => 'Input password'} disabled>
-					<Input placeholder="Placeholder" aria-label="Real label" type="password" />
+					<Input
+						// we need an unique id for password input for FormControl to
+						// correctly associate the label
+						id="input-2"
+						placeholder="Placeholder"
+						type="password"
+					/>
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'ReadOnly'} caption={() => 'Input password'}>
-					<Input placeholder="Placeholder" aria-label="Real label" readOnly type="password" />
+					<Input
+						// we need an unique id for password input for FormControl to
+						// correctly associate the label
+						id="input-3"
+						placeholder="Placeholder"
+						readOnly
+						type="password"
+					/>
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Error'} caption={() => 'Input password'} error>
-					<Input type="password" placeholder="Placeholder" aria-label="Real label" />
+					<Input
+						// we need an unique id for password input for FormControl to
+						// correctly associate the label
+						id="input-4"
+						type="password"
+						placeholder="Placeholder"
+					/>
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Positive'} caption={() => 'Input password'} positive>
-					<Input type="password" placeholder="Placeholder" aria-label="Real label" />
+					<Input
+						// we need an unique id for password input for FormControl to
+						// correctly associate the label
+						id="input-5"
+						type="password"
+						placeholder="Placeholder"
+					/>
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
 				<FormControl label={'Warning'} caption={() => 'Input password'}>
-					<Input type="password" placeholder="Placeholder" aria-label="Real label" warning />
+					<Input
+						// we need an unique id for password input for FormControl to
+						// correctly associate the label
+						id="input-6"
+						type="password"
+						placeholder="Placeholder"
+						warning
+					/>
 				</FormControl>
 			</div>
 		</div>
 	);
 };
-export const Color = (args: IPropTypes) => {
+export const Colour = (args: IPropTypes) => {
 	return (
 		<div className="d-flex flex-wrap">
 			<div className="w-6-24 pr-m">
@@ -336,7 +369,12 @@ export const CaptionOptions = (args: IPropTypes) => {
 					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
 					caption-props={{ className: 'd-inline ml-m' }}
 				>
-					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24 d-inline-block" />
+					<Input
+						placeholder="Placeholder"
+						aria-label="Real label"
+						className="w-3-24 d-inline-block"
+						disabled
+					/>
 				</FormControl>
 			</div>
 		</div>
@@ -403,30 +441,38 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Root: {
-								style: {
-									height: '6.4rem',
-									minWidth: '100%',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Root: {
+									style: {
+										height: '6.4rem',
+										minWidth: '100%',
+									},
+								},
+								Input: {
+									style: {
+										fontSize: 'var(--epods--font-size-h2)',
+									},
 								},
 							},
-							Input: {
-								style: {
-									fontSize: 'var(--epods--font-size-h2)',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

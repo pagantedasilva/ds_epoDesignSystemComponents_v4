@@ -1,14 +1,16 @@
 /* eslint-disable no-script-url */
 import React from 'react';
 
-import { DocBreadcrumbs as Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
-
+import { Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
 import { Link } from '../../Link';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
 import { IItems } from '..';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
+import { Breadcrumbs as _Breadcrumbs } from '../';
+import { Tooltip } from '../../Tooltip';
+import { FormControl } from '../../Form-control';
 import { Breadcrumbs as DSBreadcrumbs } from '../';
 import { MIcon } from '../../Icon';
 
@@ -16,14 +18,17 @@ export default {
 	title: 'Navigation/Breadcrumbs',
 	component: Breadcrumbs,
 	argTypes: {
-		collapse: { table: { category: 'Theming and layout' } },
-		showTrailingSeparator: { table: { category: 'Theming and layout' } },
-		uncollapsedItems: { table: { category: 'Theming and layout' } },
+		collapse: { table: { category: 'Options' }, defaultValue: true },
+		uncollapsedItems: { table: { category: 'Options' }, defaultValue: 2 },
 		items: { table: { category: 'Content' } },
 		children: { table: { category: 'Content' } },
-		...getStorybookBaseTableConfig,
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
+		displayHomeIcon: {
+			control: { type: 'boolean' },
+			table: { category: 'Non-properties' },
+		},
+		...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		actions: {
@@ -60,10 +65,10 @@ export const Icon = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Breadcrumbs {...args}>
-				<Link href="javascript:void(0)" iconBefore="home" className="icon-small text-brand-light" />
+				<Link iconBefore="home" href="javascript:void(0)" aria-label="Homepage" />
 				<Link href="javascript:void(0)">Link 1</Link>
 				<Link href="javascript:void(0)">Link 2</Link>
-				<span>current</span>
+				<span>Current</span>
 			</Breadcrumbs>
 		</>
 	);
@@ -85,7 +90,7 @@ const values: IItems[] = [
 	{ home: true, href: 'javascript:void(0)' },
 	{ label: 'Link 1', href: 'javascript:void(0)' },
 	{ label: 'Link 2', href: 'javascript:void(0)' },
-	{ icon: 'search', label: 'Link 3', href: 'javascript:void(0)' },
+	{ label: 'Link 3', href: 'javascript:void(0)' },
 	{ label: 'Link 4', href: 'javascript:void(0)' },
 	{ label: 'Link 5', href: 'javascript:void(0)' },
 	{ label: 'Link 6', href: 'javascript:void(0)' },
@@ -94,7 +99,7 @@ const values: IItems[] = [
 export const Collapse = ({ children = 'Breadcrumbs', collapse = true, ...args }: IPropTypes) => {
 	return (
 		<>
-			<Breadcrumbs items={values} collapse={collapse} />
+			<Breadcrumbs items={values} collapse={collapse} {...args} />
 		</>
 	);
 };
@@ -106,9 +111,7 @@ export const CollapseChildrenItems = ({ children = 'Breadcrumbs', collapse = tru
 				<Link href="javascript:void(0)" iconBefore="home" />
 				<Link href="javascript:void(0)">Link 1</Link>
 				<Link href="javascript:void(0)">Link 2</Link>
-				<Link href="javascript:void(0)" iconBefore="search">
-					Link 3
-				</Link>
+				<Link href="javascript:void(0)">Link 3</Link>
 				<Link href="javascript:void(0)">Link 4</Link>
 				<Link href="javascript:void(0)">Link 5</Link>
 				<Link href="javascript:void(0)">Link 6</Link>
@@ -121,6 +124,27 @@ export const JsonItems = ({ children = 'Breadcrumbs', ...args }: IPropTypes) => 
 	return (
 		<>
 			<Breadcrumbs items={values} />
+		</>
+	);
+};
+
+const valuesWithoutHomeIcon: IItems[] = [
+	{ label: 'Link 1', href: 'javascript:void(0)' },
+	{ label: 'Link 2', href: 'javascript:void(0)' },
+	{ label: 'Link 3', href: 'javascript:void(0)' },
+	{ label: 'Link 4', href: 'javascript:void(0)' },
+	{ label: 'Link 5', href: 'javascript:void(0)' },
+	{ label: 'Link 6', href: 'javascript:void(0)' },
+];
+
+export const HomeToggle = ({ children = 'Breadcrumbs', displayHomeIcon, ...args }: IPropTypes) => {
+	const items = displayHomeIcon
+		? [{ home: true, href: 'javascript:void(0)' }, ...valuesWithoutHomeIcon]
+		: valuesWithoutHomeIcon;
+
+	return (
+		<>
+			<Breadcrumbs items={items} />
 		</>
 	);
 };
@@ -159,22 +183,30 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Separator: {
-								component: '() => { return <div className="mx-s"> {"--"} </div> }',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Separator: {
+									component: '() => { return <div className="mx-s"> {"--"} </div> }',
+								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

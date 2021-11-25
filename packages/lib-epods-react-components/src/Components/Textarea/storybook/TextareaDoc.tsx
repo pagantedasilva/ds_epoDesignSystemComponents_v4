@@ -1,5 +1,5 @@
 import React, { FC, ReactNode } from 'react';
-import { Textarea } from '../index';
+import { Textarea as BaseTextarea } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -92,10 +92,14 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	value?: string | number;
 	//clearOnEscape?: boolean;
+	/**
+	 * Defines the size of the component
+	 */
+	size?: 'default' | 'large' | 'compact' | 'mini';
 }
 
-export const DocTextarea: FC<IPropTypes> = props => {
-	return <Textarea {...props} />;
+export const Textarea: FC<IPropTypes> = props => {
+	return <BaseTextarea {...props} />;
 };
 
 export default React.memo(Textarea);

@@ -77,7 +77,6 @@ export const View = (props: EpoType & IOpenInterface) => {
 			<Container>
 				{props.navLink ? (
 					// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
-					// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
 					<></>
 				) : (
 					// @ts-ignore

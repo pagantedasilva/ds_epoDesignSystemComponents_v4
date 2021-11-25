@@ -1,21 +1,32 @@
 import React from 'react';
-import { TooltipDoc as Tooltip } from './TooltipDoc';
+import { Tooltip } from '../';
 import { Button } from '../../Button';
-import { Link } from '../../Link';
 import { TooltipProps } from '../';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Link } from '../../Link';
 export default {
 	title: 'Drupal/Overlays/Tooltip',
 	component: Tooltip,
 	argTypes: {
-		placement: { table: { category: 'Theming and layout' }, defaultValue: 'right' },
-		showArrow: { table: { category: 'Theming and layout' }, defaultValue: true },
+		placement: {
+			table: { category: 'Theming and layout' },
+			defaultValue: 'bottom',
+			options: ['top', 'bottom', 'left', 'right', 'auto'],
+		},
+
+		iconBefore: { table: { disable: true } },
+		apps: { table: { disable: true } },
+		iconAfter: { table: { disable: true } },
+		link: { table: { disable: true } },
+		position: { table: { disable: true } },
+		anchor: { table: { disable: true } },
+		BodyStyle: { table: { disable: true } },
+
 		children: { table: { disable: true } },
+		initialState: { table: { disable: true } },
 		content: { table: { disable: true } },
 		triggerType: { table: { category: 'Control' } },
-		anchor: { table: { disable: true } },
 		accessibilityType: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		focusLock: { table: { disable: true } },
@@ -27,7 +38,6 @@ export default {
 		popperOptions: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		isOpen: { table: { disable: true } },
-		initialState: { table: { category: 'Control' }, defaultValue: { isOpen: true } },
 		stateReducer: { table: { disable: true } },
 		onMouseEnterDelay: { table: { disable: true } },
 		onMouseLeaveDelay: { table: { disable: true } },
@@ -54,75 +64,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{`
-						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
-							color: #333333;
-							text-transform: none;
-							font-size: var(--epods--font-size-p);
-							font-family: var(--epods--font-base-semibold);
-							font-weight: 100;
-							letter-spacing: 0;
-						}
-						
-						.docblock-argstable-body tr[title*="Hide"] td {
-							background: #f7f7f7 !important;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						.docblock-argstable-body tr:not([title*="Hide"]) td:first-child span {
-							font-weight: 100;
-						}
-						
-						tbody.docblock-argstable-body {
-							border-radius: 0 !important;
-							box-shadow: 0 0 0 0.1rem var(--epods--color-bluegrey-100) !important;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							border: 0.1rem solid var(--epods--color-bluegrey-100) !important;
-							box-shadow: none;
-							border-radius: 0;
-						}
-						
-						.os-content {
-							padding-left: 0.6rem !important;
-							background: #f7f7f7;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						button[title="Reset controls"] {
-    border-radius: 0.4rem;
-    height: 3rem;
-    margin-top: -0.6rem;
-    background: white;
-    color: var(--epods--color-bluegrey-500);
-}
-
-thead.docblock-argstable-head tr th {
-    color: #333 !important;
-}
-
-.os-content pre {
-    background: #333 !important;
-    margin-left: -0.6rem;
-}
-.os-content button {
-
-							height: 3rem;
-							width: 3rem;
-							border-radius: 0;
-							margin-top: 0.5rem;
-							margin-left: 0;
-
-							color: #333;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							margin-top: 0;
-						}
-						.sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {placement: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }`}
-					</style>
+					<style>{playgroundStyles}</style>
 					{/* <Title />
 			<Subtitle />
 			<Description /> */}
@@ -135,13 +77,13 @@ thead.docblock-argstable-head tr th {
 	},
 };
 
-export const PlaygroundLite = ({ placement = 'right', ...args }: TooltipProps) => {
+export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
 	return (
-		<div className="p-xl">
+		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '13rem', alignItems: 'center', marginLeft: '20rem' }}>
 			<Tooltip
 				{...args}
 				initialState={{ isOpen: true }}
-				content="Tooltips display short messages"
+				content="Download invoice"
 				placement={placement}
 			>
 				<span>

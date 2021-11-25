@@ -1,11 +1,11 @@
 import React from 'react';
-
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Accordion } from '..';
 import { Panel, StatefulPanel } from '../../Panel';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Experimental/Accordion',
@@ -101,24 +101,28 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Root: {
-								style: {
-									backgroundColor: 'lightgray',
-									padding: '32px',
+				<FormControl label="Ref result">
+					<Textarea id="ref" value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Root: {
+									style: {
+										backgroundColor: 'lightgray',
+										padding: '32px',
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

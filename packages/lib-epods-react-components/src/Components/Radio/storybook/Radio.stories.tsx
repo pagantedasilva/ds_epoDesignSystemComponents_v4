@@ -7,6 +7,9 @@ import { RadioGroup } from '../../Radio-group';
 import { Radio as _Radio } from '../';
 import { Textarea } from '../../Textarea';
 import MemoRadio, { DocRadio as Radio, IPropTypes } from './RadioDoc';
+import { FormControl } from '../../Form-control';
+import { RadioGroup as BaseRadioGroup } from '../../Radio-group/base';
+import { Radio as BaseRadio } from '../base';
 
 export default {
 	title: 'Form/Radio',
@@ -183,47 +186,91 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							RadioMarkOuter: {
-								style: {
-									height: '4.2rem',
-									width: '4.2rem',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								RadioMarkOuter: {
+									style: {
+										height: '4.2rem',
+										width: '4.2rem',
+									},
+								},
+								RadioMarkInner: {
+									style: {
+										height: '1.6rem',
+										width: '1.6rem',
+									},
+								},
+								Label: {
+									props: {
+										className: 'bg-brand-light text-white p-xs ml-s rounded',
+									},
+									style: {
+										marginLeft: '0.8rem',
+									},
+								},
+								Description: {
+									style: {
+										marginLeft: '5rem',
+										marginTop: '0.8rem',
+										marginBottom: '2.4rem',
+									},
 								},
 							},
-							RadioMarkInner: {
-								style: {
-									height: '1.6rem',
-									width: '1.6rem',
-								},
-							},
-							Label: {
-								props: {
-									className: 'bg-brand-light text-white p-xs ml-s rounded',
-								},
-								style: {
-									marginLeft: '0.8rem',
-								},
-							},
-							Description: {
-								style: {
-									marginLeft: '5rem',
-									marginTop: '0.8rem',
-									marginBottom: '2.4rem',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = ({
+	children = 'Medium label. Medium label.',
+	description = 'Medium description. Medium description.',
+	...args
+}: IPropTypes) => {
+	const [value, setValue] = useState('1');
+	const [css] = useStyletron();
+
+	const radioHandler = (e: any) => {
+		setValue(e.target.value);
+	};
+	return (
+		<BaseRadioGroup name="radio-g" value={value} onChange={radioHandler}>
+			<BaseRadio value="1" description={description} data-test="manu-test">
+				{children}
+				<MIcon
+					icon="info"
+					color="lightblue"
+					size="1.6rem"
+					className={css({ verticalAlign: 'text-top' })}
+				></MIcon>
+			</BaseRadio>
+			<BaseRadio value="2" description={description}>
+				{'Medium label'}
+				<MIcon
+					icon="info"
+					color="lightblue"
+					size="1.6rem"
+					className={css({ verticalAlign: 'text-top' })}
+				></MIcon>
+			</BaseRadio>
+		</BaseRadioGroup>
 	);
 };

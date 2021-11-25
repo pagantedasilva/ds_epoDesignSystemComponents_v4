@@ -5,8 +5,12 @@ import { View } from './view';
 import { Column } from '../Column';
 import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
-import { Paginator } from '../Paginator-prime';
-import { PaginatorTemplate } from '../Paginator-prime/types';
+import { Paginator } from '../Paginator';
+import { PaginatorTemplate } from '../Paginator/types';
+
+import { Client as Styletron } from 'styletron-engine-atomic';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Theme, BaseProvider } from '../../Themes';
 
 export { Column, Row, ColumnGroup };
 
@@ -131,8 +135,8 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 			>
 				{props.children}
 				{columnComponents}
-			</View>{' '}
-			{paginator && value?.length && showPaginator && (
+			</View>
+			{paginator && !!value?.length && showPaginator && (
 				<Paginator
 					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
 					first={firstPage}
@@ -147,3 +151,15 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 		</>
 	);
 });
+
+export const TestDataTable = (props: any) => {
+	const engine = new Styletron({ prefix: 'root-' });
+
+	return (
+		<StyletronProvider value={engine}>
+			<BaseProvider theme={Theme}>
+				<DataTable {...props} />
+			</BaseProvider>
+		</StyletronProvider>
+	);
+};

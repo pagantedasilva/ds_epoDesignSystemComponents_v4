@@ -16,6 +16,10 @@ export interface ISharedOwnProps {
 	 * Renders component in readonly state
 	 */
 	readOnly?: boolean;
+	/**
+	 * Defines the size of the component
+	 */
+	size?: 'default' | 'large' | 'compact' | 'mini';
 }
 
 // External libraries props shared between smart and dummy
@@ -24,7 +28,7 @@ type ISharedExternalProps = TextareaProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<React.ComponentProps<'textarea'>, 'ref'>;
+	Omit<Omit<Omit<React.ComponentProps<'textarea'>, 'ref'>, 'mode'>, 'inputMode'>;
 
 /**
  * ---------------------------------

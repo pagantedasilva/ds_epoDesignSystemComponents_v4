@@ -3,6 +3,7 @@
  */
 export { Button } from './Button';
 export { ButtonGroup } from './Button-group';
+export { DropdownButton } from './Dropdown-button';
 export { MIcon as Icon } from './Icon';
 export { Icon as IconLegacy } from './Icon';
 
@@ -29,6 +30,8 @@ export { FileUpload } from './Upload';
  * INFORMATION
  */
 export { Accordion } from './Accordion';
+export { ApplicationNumber } from './Application-number';
+export { DossierInput } from './Dossier-input';
 export { Avatar } from './Avatar';
 export { Badge } from './Badge';
 export { Card } from './Card';
@@ -60,7 +63,6 @@ export { Feedback } from './Feedback';
 /**
  * NAVIGATION
  */
-export { Item } from './Item';
 export { Link } from './Link';
 export { Breadcrumbs } from './Breadcrumbs';
 export { List } from './List';
@@ -72,7 +74,8 @@ export { TreeView } from './Treeview';
 export { Sidebar } from './Sidebar';
 export { SidebarLegacy } from './SidebarLegacy';
 export { Header } from './Header';
-export { Paginator } from './Paginator-prime';
+export { Paginator } from './Paginator';
+export { SplitButton } from './Split-button';
 
 /**
  * PoC

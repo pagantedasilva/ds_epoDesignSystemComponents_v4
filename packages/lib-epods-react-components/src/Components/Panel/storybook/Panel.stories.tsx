@@ -8,7 +8,7 @@ import { Panel as _Panel } from '../';
 import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
 import { Textarea } from '../../Textarea';
-import { DocPanel as Panel, IPropTypes } from './PanelDoc';
+import { Panel, IPropTypes } from './PanelDoc';
 
 export default {
 	title: 'Information/Panel',
@@ -29,13 +29,6 @@ export default {
 		tabIndex: { table: { category: 'Header item properties' } },
 		'header-props': { table: { category: 'Header item properties' } },
 	},
-	decorators: [
-		/* Story => (
-			<div style={{ width: '50rem' }}>
-				<Story />
-			</div>
-		), */
-	],
 	parameters: {
 		docs: {
 			source: {
@@ -84,7 +77,7 @@ export const ActionButton = ({ ...args }: IPropTypes) => {
 
 export const Variants = (args: IPropTypes) => {
 	const [value, setValue] = useState(false);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	return (
 		<div style={{ width: '50rem' }}>
@@ -98,21 +91,14 @@ export const Variants = (args: IPropTypes) => {
 						}
 					>
 						<div>Panel header</div>
-						<div className="d-flex align-items-center">
-							<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some sumary '}</p>
-							<Button
-								theme="secondary"
-								onClick={(e: any) => {
-									alert('button clicked');
-									e.stopPropagation();
-								}}
-								onKeyPress={(e: any) => {
-									alert('button pressed');
-									e.stopPropagation();
-								}}
-							>
-								action
-							</Button>
+						<div
+							className="d-flex align-items-center"
+							onClick={(e: any) => {
+								e.stopPropagation();
+							}}
+						>
+							<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some summary '}</p>
+							<Button theme="tertiary">Action</Button>
 						</div>
 					</div>
 				}
@@ -184,13 +170,11 @@ export const RefOverrides = () => {
 	const [value, setValue] = useState<any>('');
 	const [expanded, setExpanded] = useState(false);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
-
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
 
 	return (
 		<div>
@@ -204,7 +188,7 @@ export const RefOverrides = () => {
 					expanded={expanded}
 					onChange={() => setExpanded(!expanded)}
 					title={
-						<div className="d-flex p-xl justify-content-space-between w-100">
+						<div className="d-flex justify-content-space-between w-100">
 							Panel header<div>1324</div>
 						</div>
 					}
@@ -241,34 +225,42 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							PanelContainer: {
-								style: {
-									borderTopWidth: 0,
-									borderBottomWidth: 0,
-									borderRightWidth: 0,
-									borderLeftWidth: 0,
-									boxShadow: 'none',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								PanelContainer: {
+									style: {
+										borderTopWidth: 0,
+										borderBottomWidth: 0,
+										borderRightWidth: 0,
+										borderLeftWidth: 0,
+										boxShadow: 'none',
+									},
+								},
+								Content: {
+									style: {
+										//TODO: use a color palette variable instead of hex colors
+										backgroundColor: '#f2f2f2',
+									},
 								},
 							},
-							Content: {
-								style: {
-									//TODO: use a color palette variable instead of hex colors
-									backgroundColor: '#f2f2f2',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

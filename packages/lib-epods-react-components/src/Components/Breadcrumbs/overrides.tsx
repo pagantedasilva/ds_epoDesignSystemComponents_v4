@@ -4,18 +4,15 @@ import {
 	breadcrumbsSeparatorStyle,
 	BreadcrumbsStylesList,
 } from './styles';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { ISmartProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
-	const { collapse, showTrailingSeparator, ...rest } = props;
-	const HTMLAttrs = getHTMLAttributes(props);
+	const { collapse, ...rest } = props;
 	return {
 		ListItem: {
 			style: ({ $theme }: any) => {
-				// if ($itemIndex === 0 || $itemIndex === 1) return {};
 				return { ...BreadcrumbsStylesListItems($theme) };
 			},
 		},
@@ -44,6 +41,10 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				overrides: {
 					Svg: {
+						props: {
+							title: undefined,
+							'aria-hidden': true,
+						},
 						style: ({ $theme }: any) => ({
 							verticalAlign: 'text-top',
 						}),

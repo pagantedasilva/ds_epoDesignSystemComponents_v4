@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Button, Dialog, Input, Dropdown } from 'index';
+import { Button, Dialog, Input, Dropdown } from '../../index';
 
 const SearchInputCombined = () => {
 	const [input, setInput] = useState();
@@ -29,18 +29,15 @@ const SearchInputCombined = () => {
 					/>
 				</div>
 				<div>
-					<Button noMargin iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
+					<Button iconBefore="search" onClick={() => setIsOpenDialog(true)}></Button>
 				</div>
 			</div>
 			<Dialog
-				onCancelButton={() => {
+				onClose={() => {
 					setIsOpenDialog(false);
 				}}
 				isOpen={isOpenDialog}
 				header="Searching..."
-				onPrimaryButton={() => {
-					setIsOpenDialog(false);
-				}}
 			>
 				<div className="epo-grid epo-flex-flow-column">
 					<div className="epo-row">

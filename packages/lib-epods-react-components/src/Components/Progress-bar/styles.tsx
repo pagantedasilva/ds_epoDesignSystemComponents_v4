@@ -8,7 +8,8 @@ const barLargeStyle = () => {
 
 const barSmallStyle = () => {
 	return {
-		height: 'var(--epods--progressbar-size-small-height)',
+		//height: 'var(--epods--progressbar-size-small-height)', // TODO: small is the new default, medium desapears, (for the moment)
+		height: 'var(--epods--progressbar-size-default-height)',
 	};
 };
 

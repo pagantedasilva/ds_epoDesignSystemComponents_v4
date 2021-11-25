@@ -25,6 +25,21 @@
 	--epods--padding-left-input: 0.8rem;
 	--epods--padding-color-height-input: 1.4rem;
 
+
+	--epods--input-large-height: 3.6rem;
+	--epods--input-default-height: 3rem;
+	--epods--input-compact-height: 2.6rem;
+	--epods--input-mini-height: 2.2rem;
+
+	--epods--input-large-font-size: var(--epods--font-size-h4);
+	--epods--input-default-font-size: var(--epods--font-size-h5);
+	--epods--input-compact-font-size: var(--epods--font-size-h5);
+	--epods--input-mini-font-size: var(--epods--font-size-h6);
+
+	--epods--button-large-icon-size: var(--epods--icon-small);
+	--epods--button-default-icon-size: var(--epods--icon-small);
+
+
 	@media screen and (min-width: $epo-laptop-xl2) {
 		/***/
 		/* Input */
@@ -35,6 +50,9 @@
 		--epods--padding-topBottom-input: 0.3rem;
 		--epods--padding-left-input: 0.8rem;
 		--epods--padding-color-height-input: 1.4rem;
+
+
+		--epods--input-large-height: 3.8rem;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
@@ -49,5 +67,15 @@
 		--epods--padding-topBottom-input: 0.4rem;
 		--epods--padding-left-input: 0.9rem;
 		--epods--padding-color-height-input: 2rem;
+
+
+		--epods--input-large-height: 4.4rem;
+		--epods--input-default-height: 3.6rem;
+		--epods--input-compact-height: 3rem;
+		--epods--input-mini-height: 2.4rem;
+
+		--epods--input-mini-font-size: var(--epods--font-size-c6);
+
+		--epods--button-large-icon-size: var(--epods--icon-medium);
 	}
 }

@@ -24,7 +24,7 @@ export const cardRootStyle = (props: IDummyProps) => {
 };
 
 export const CardGeneralStyles = {
-	cardTitleContiner: (props: IDummyProps, theme: any) => {
+	cardTitleContiner: () => {
 		return {
 			paddingBottom: 'var(--epods--space-inset-m)',
 			borderBottom: 'solid 0.1rem var(--epods--color-border)',

@@ -1,6 +1,9 @@
 import React from 'react';
 import { focusRing } from '../../Themes/base/focusRing';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { Button } from '../Button';
+import { MIcon } from '../Icon';
+import { Tooltip } from '../Tooltip';
 import {
 	InputEpoCustoms,
 	InputBaseFontStyle,
@@ -22,6 +25,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		autoComplete,
 		autoFocus,
 		onFocus,
+		onBlur,
 		inputRef,
 		className,
 		error,
@@ -29,6 +33,8 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		iconBefore,
 		type,
 		clearable,
+		endEnhancer,
+		startEnhancer,
 		warning,
 		...rest
 	} = noDataAriaProps;
@@ -39,7 +45,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		Root: {
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
-					...InputBaseFontStyle($theme),
+					...InputBaseFontStyle($theme, rest),
 					...InputBaseStyle($theme, props, $isFocused),
 					// Note: for some reason warning is not passed in this function
 					// (maybe it comes from form control)
@@ -60,18 +66,20 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				return {
 					...ForceRemoveBorders,
 					backgroundColor: 'transparent',
+					color: 'inherit'
 				};
 			},
 		},
 		Input: {
 			style: ({ $theme }: any) => {
 				return {
-					...InputBaseFontStyle($theme),
+					...InputBaseFontStyle($theme, rest),
 					...InputSpacing($theme, props),
 					...InputDisabledStyle($theme, props),
 					...InputColorStyle($theme, props),
+					color: 'inherit',
 					backgroundColor: 'transparent',
-					color: 'var(--epods--color-text-primary)',
+					//color: 'var(--epods--color-text-primary)', //TODO: review v3.0
 				};
 			},
 			props: {
@@ -98,17 +106,35 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 			}: any) => <CloseIcon {...args} />,
 		},
 		MaskToggleButton: {
+			component: (args: any) => {
+				return (
+					<Tooltip content="Show password">
+						<span>
+							<Button {...args} theme="minimal" aria-label="Show password" />
+						</span>
+					</Tooltip>
+				);
+			},
 			style: () => {
 				return {
+					// Todo: not working :(
+					paddingLeft: '0.9rem',
+					paddingRight: '0.9rem',
 					':focus': focusRing,
 				};
 			},
 		},
+		MaskToggleShowIcon: {
+			component: (props: any) => <MIcon icon="visibility" size="1.rem" {...props} />,
+		},
+		MaskToggleHideIcon: {
+			component: (props: any) => <MIcon icon="visibility" size="1.rem" {...props} />,
+		},
 		ClearIconContainer: {
-			style: () => {
+			style: ({ $theme }: any) => {
 				return {
 					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
-					/* ':before': {
+					/* ':before': {   // TODO: review v3.0 // TODO: use the same clear icon as other components
 						content: "'close' !important",
 						fontFamily: 'Material Icons',
 						display: 'block',

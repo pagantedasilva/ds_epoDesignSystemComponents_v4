@@ -1,10 +1,20 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Panel } from '..';
+import { Panel, TestPanel } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Panel component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestPanel />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const PanelWithTheme = wrappedWithTheme(
 			<Panel data-testid="epo-panel" title="Panel header">
@@ -35,7 +45,20 @@ describe('Panel component', () => {
 			</Panel>,
 		);
 		render(<PanelWithTheme />);
+		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Panel header'));
 		expect(onClose).toBeCalled();
+	});
+
+	test('is rendered with base icons', async () => {
+		const PanelWithTheme = wrappedWithTheme(
+			<Panel data-testid="epo-panel" title="Panel header">
+				Panel body text
+			</Panel>,
+		);
+
+		render(<PanelWithTheme />);
+
+		expect(screen.getByText('keyboard_arrow_right')).toBeInTheDocument();
 	});
 });

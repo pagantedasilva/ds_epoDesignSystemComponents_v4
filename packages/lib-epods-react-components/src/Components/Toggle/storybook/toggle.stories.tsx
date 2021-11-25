@@ -4,7 +4,8 @@ import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { Toggle as _Toggle } from '../';
-import { ToggleDoc as Toggle, IPropTypes } from './ToggleDoc';
+import { Toggle, IPropTypes } from './ToggleDoc';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Form/Toggle',
@@ -66,7 +67,7 @@ export const Disabled = (args: IPropTypes) => {
 	return (
 		<>
 			<p>
-				<Toggle disabled>Toggle label</Toggle>
+				<Toggle disabled>Toggle large label</Toggle>
 			</p>
 			<p>
 				<Toggle checked disabled>
@@ -90,15 +91,6 @@ export const InnerLabels = (onChange, checked, args: IPropTypes) => {
 		>
 			Toggle label
 		</_Toggle>
-	);
-};
-
-export const InnerLabelsActivated = (onChange, checked, args: IPropTypes) => {
-	const [isChecked, setChecked] = React.useState(true);
-	return (
-		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)} innerLabels={['On', 'Off']}>
-			Toggle label
-		</Toggle>
 	);
 };
 
@@ -169,13 +161,21 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={`{
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={`{
 	Toggle: {
 		style: {
 			borderTopLeftRadius: '0.3rem',
@@ -193,7 +193,8 @@ export const RefOverrides = () => {
 		},
 	},
 }`}
-				></Textarea>
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

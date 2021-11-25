@@ -1,9 +1,9 @@
 import React, { FC } from 'react';
-import { StatefulTooltip } from '../index';
+import { StatefulTooltip as BaseStatefulTooltip, TooltipProps } from '../index';
 import { StatefulTooltipProps } from 'baseui/tooltip';
-import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT, TRIGGER_TYPE } from '../types';
+import { ACCESSIBILITY_TYPE, TETHER_PLACEMENT, TRIGGER_TYPE } from '../types';
 
-interface ITooltip extends StatefulTooltipProps {
+interface ITooltip extends TooltipProps {
 	/**
 	 * Controls how this popover behaves for screen readers and other assistive devices
 	 */
@@ -20,10 +20,6 @@ interface ITooltip extends StatefulTooltipProps {
 	 * If true, focus will shift back to the original element after popover closes. Set this to false if focusing the original element triggers the popover.
 	 */
 	returnFocus?: boolean;
-	/**
-	 * If true, popover element will not avoid element boundaries.
-	 */
-	ignoreBoundary?: boolean;
 	/**
 	 * Number of milliseconds to wait before showing the popover after mouse enters the trigger element.
 	 */
@@ -80,22 +76,11 @@ interface ITooltip extends StatefulTooltipProps {
 	/**
 	 *
 	 */
-	initialState?: State;
-	/**
-	 *
-	 */
 	onClose?: () => any;
 	/**
 	 *
 	 */
 	onOpen?: () => any;
-	/**
-	 *
-	 */
-	/**
-	 *
-	 */
-	anchor?: any;
 
 	// TODO: Review, this is what the Documentation says, avove, what the real props are (stateful vs stateless ??)
 	// stateReducer?: StateReducer;
@@ -121,8 +106,8 @@ interface ITooltip extends StatefulTooltipProps {
 	// onMouseLeave: (e: any) => any;
 }
 
-export const TooltipDoc: FC<ITooltip> = props => {
-	return <StatefulTooltip {...props} />;
+export const StatefulTooltip: FC<ITooltip> = props => {
+	return <BaseStatefulTooltip {...props} />;
 };
 
 export default React.memo(StatefulTooltip);

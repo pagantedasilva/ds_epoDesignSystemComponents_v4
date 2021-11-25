@@ -21,6 +21,8 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	};
 };
 
+/* export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $selected: boolean, $isHovered: boolean) => {
+	const dayBG = $selected ? {} : { backgroundColor: 'transparent' }; */ // TODO: review v3.0
 export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered }: any) => {
 	const bkColor = $selected
 		? {}

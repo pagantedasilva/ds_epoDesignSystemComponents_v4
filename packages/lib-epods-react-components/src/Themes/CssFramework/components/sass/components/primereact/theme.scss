@@ -2276,6 +2276,7 @@
 
 			.p-button {
 				padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+				margin: 0;
 
 				.p-fileupload-choose.p-focus {
 					outline: 0 none;
@@ -2290,7 +2291,7 @@
 			}
 
 			button.p-button:last-child {
-				margin-right: 1.2rem;
+				margin-right: var(--epods--space-inset-s);
 				order: 2;
 			}
 
@@ -2371,8 +2372,15 @@
 				&.pi-plus,
 				&.pi-upload,
 				&.pi-times {
-					margin-right: var(--epods--textIcon-space-button);
+					margin-right: var(--epods--space-inset-xs2);
 					width: 1.8rem;
+				}
+			}
+
+			.pi-upload-button,
+			.pi-delete-button {
+				i {
+					padding-right: var(--epods--space-inset-xs2);
 				}
 			}
 

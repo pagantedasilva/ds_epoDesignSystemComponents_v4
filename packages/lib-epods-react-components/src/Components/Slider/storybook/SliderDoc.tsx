@@ -1,6 +1,6 @@
 import { SliderOverrides, State } from 'baseui/slider';
 import React, { FC } from 'react';
-import { Slider } from '../index';
+import { Slider as BaseSlider } from '../index';
 import { ISmartCustomProps, KIND } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -38,8 +38,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	kind?: KIND[keyof KIND];
 }
 
-export const DocSlider: FC<IPropTypes> = props => {
-	return <Slider {...props} />;
+export const Slider: FC<IPropTypes> = props => {
+	return <BaseSlider {...props} />;
 };
 
 export default React.memo(Slider);

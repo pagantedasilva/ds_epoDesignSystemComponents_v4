@@ -33,18 +33,20 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 		<MIcon
 			icon="keyboard_arrow_down"
 			color="#404955"
-			size="1.8rem"
+			size="small"
 			className={css({ marginLeft: 'var(--epods--space-inset-xs)' })}
 		/>
 	);
 };
 
-const InputIcon = () => {
+const InputIcon = ({size = "small"}: {size?: string}) => {
 	const [css]: any = useStyletron();
+
+	const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 	return (
 		<MIcon
 			icon="calendar_today"
-			size="1.8rem"
+			size={_iconSize}
 			color="var(--epods--color-grey-950)"
 			className={css({
 				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
@@ -81,7 +83,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				id: props.id,
 				...dataAria,
 				...getFormCustomProps(props),
-				iconAfter: 'today',
+				//iconAfter: 'today',
 				placeholder: props.range
 					? props.timeSelectStart
 						? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
@@ -89,7 +91,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					: props.timeSelectStart
 					? 'dd.mm.yyyy hh:mm'
 					: 'dd.mm.yyyy',
-				startEnhancer: <InputIcon />,
+				startEnhancer: <InputIcon size={props.size} />,
 				clearOnEscape: true,
 				// tabIndex: props.tabIndex || 0, // TODO: review
 				// TODO: get the props from the method

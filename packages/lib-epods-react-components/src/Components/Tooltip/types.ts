@@ -41,7 +41,7 @@ export interface TETHER_PLACEMENT {
 	leftBottom: 'leftBottom';
 	left: 'left';
 	leftTop: 'leftTop';
-}
+  }
 /**
  * ---------------------------------
  * Dummy and Smart shared props

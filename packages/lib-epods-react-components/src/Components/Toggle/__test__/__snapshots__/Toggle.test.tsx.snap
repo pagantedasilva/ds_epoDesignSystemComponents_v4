@@ -30,7 +30,6 @@ exports[`Toggle component is rendered 1`] = `
     aria-checked="false"
     aria-label="toggle"
     class="epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
-    tabindex="0"
     type="checkbox"
     value=""
   />
@@ -68,7 +67,6 @@ exports[`Toggle component is rendered in disabled mode 1`] = `
     aria-label="toggle"
     class="epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8"
     disabled=""
-    tabindex="0"
     type="checkbox"
     value=""
   />

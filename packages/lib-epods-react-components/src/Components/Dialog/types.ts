@@ -11,12 +11,6 @@ export interface KIND {
 	neutral: 'neutral';
 }
 
-export interface SIZE {
-	default: 'default';
-	full: 'full';
-	auto: 'auto';
-}
-
 export interface ROLE {
 	dialog: 'dialog';
 	alertdialog: 'alertdialog';
@@ -28,6 +22,8 @@ export interface CLOSE_SOURCE {
 	escape: 'escape';
 }
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -37,7 +33,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Header of the dialog
 	 */
-	header: ReactNode;
+	header?: ReactNode;
 	/**
 	 * Icon of the header of the dialog
 	 */
@@ -50,10 +46,18 @@ export interface ISharedOwnProps {
 	 * Cuts the header text and adds "..." at the end
 	 */
 	headerEllipsis?: boolean;
+	/**
+	 * Hides the header
+	 */
+	hideHeader?: boolean;
+	/**
+	 * Size dialog
+	 */
+	size?: TSize;
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ModalProps & Omit<React.ComponentProps<'div'>, 'ref'>;
+type ISharedExternalProps = Omit<ModalProps, 'size'> & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

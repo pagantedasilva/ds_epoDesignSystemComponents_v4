@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { DocDrawer as Drawer, IPropTypes } from './DrawerDoc';
+import { Drawer, IPropTypes } from './DrawerDoc';
 import { Button } from '../../Button';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/Drawer',
@@ -8,9 +9,18 @@ export default {
 	argTypes: {
 		isOpen: { table: { disable: true } },
 		anchor: { table: { disable: true } },
-		closeable: { table: { category: 'Control' } },
-		size: { table: { category: 'Control' } },
-		offset: { table: { category: 'Control' } },
+		closeable: { table: { category: 'Control' }, defaultValue: false },
+		size: { table: { category: 'Control' }, control: {   type: 'select'   }, options: ['default', 'full', 'auto'] },
+		offset: {
+			table: {
+				category: 'Control',
+			},
+			name: (
+				<>
+					{'offset'} <small style={{ color: '#666' }}>{'(e.g.: 50px)'}</small>
+				</>
+			),
+		},
 		showBackdrop: { table: { category: 'Control' }, defaultValue: false },
 		zIndex: { table: { disable: true } },
 		children: { table: { disable: true } },
@@ -37,80 +47,18 @@ export default {
 				<div className="docstable">
 					<style>
 						{`
-						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
-							color: #333333;
-							text-transform: none;
-							font-size: var(--epods--font-size-p);
-							font-family: var(--epods--font-base-semibold);
-							font-weight: 100;
-							letter-spacing: 0;
+						table.docblock-argstable {
+							position: relative;
+							z-index: 9999999999999;
+							box-shadow: 0 100px 0px 130px white;
 						}
-						
-						.docblock-argstable-body tr[title*="Hide"] td {
-							background: #f7f7f7 !important;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						.docblock-argstable-body tr:not([title*="Hide"]) td:first-child span {
-							font-weight: 100;
-						}
-						
-						tbody.docblock-argstable-body {
-							border-radius: 0 !important;
-							box-shadow: 0 0 0 0.1rem var(--epods--color-bluegrey-100) !important;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							border: 0.1rem solid var(--epods--color-bluegrey-100) !important;
-							box-shadow: none;
-							border-radius: 0;
-						}
-						
-						.os-content {
-							padding-left: 0.6rem !important;
-							background: #f7f7f7;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						button[title="Reset controls"] {
-							border-radius: 0.4rem;
-							height: 3rem;
-							margin-top: -0.6rem;
+						.docblock-argstable-head {
 							background: white;
-							color: var(--epods--color-bluegrey-500);
 						}
-
-						thead.docblock-argstable-head tr th {
-    color: #333 !important;
-}
-
-.os-content pre {
-    background: #333 !important;
-    margin-left: -0.6rem;
-}
-.os-content button {
-
-							height: 3rem;
-							width: 3rem;
-							border-radius: 0;
-							margin-top: 0.5rem;
-							margin-left: 0;
-
-							color: #333;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							margin-top: 0;
-						}
-						.sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }
-						`}
+						${playgroundStyles}`}
 					</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -129,7 +77,7 @@ export const PlaygroundLite = ({
 	const [openDrawer4, setOpenDrawer4] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
-		<div className="p-m" >
+		<div className="p-m" style={{ height: '400px' }}>
 			<Button
 				className="m-s"
 				onClick={() => {
@@ -148,9 +96,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer1(false);
 				}}
 			>
-				<p className="mt-l">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
-				</p>
+				<PlaceholderComponent />
 			</Drawer>
 			<Button
 				className="m-s"
@@ -170,9 +116,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer2(false);
 				}}
 			>
-				<p className="mt-l">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
-				</p>
+				<PlaceholderComponent />
 			</Drawer>
 			<Button
 				className="m-s"
@@ -192,9 +136,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer3(false);
 				}}
 			>
-				<p className="mt-l">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
-				</p>
+				<PlaceholderComponent />
 			</Drawer>
 			<Button
 				className="m-s"
@@ -214,9 +156,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer4(false);
 				}}
 			>
-				<p className="mt-l">
-					Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet
-				</p>
+				<PlaceholderComponent />
 			</Drawer>
 		</div>
 	);

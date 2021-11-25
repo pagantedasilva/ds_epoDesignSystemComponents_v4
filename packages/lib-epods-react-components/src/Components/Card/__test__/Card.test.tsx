@@ -1,13 +1,24 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, cleanup } from '@testing-library/react';
+
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Card } from '../';
+import { Card, TestCard } from '../';
 import { CardFooter } from '../view';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
 
 describe('Card component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestCard />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered without icon', () => {
 		const CardWithTheme = wrappedWithTheme(<Card data-testid="epo-card" />);
 		const { getByTestId } = render(<CardWithTheme />);

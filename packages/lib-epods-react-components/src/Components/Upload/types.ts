@@ -140,6 +140,10 @@ export interface ISharedOwnProps {
 	 */
 	cancelLabel?: string; //	Cancel
 	/**
+	 * Label of the drag and drop area.
+	 */
+	dragDropLabel?: string;
+	/**
 	 * Whether to use the default upload or a manual implementation defined in uploadHandler callback.
 	 */
 	customUpload?: boolean; //	false

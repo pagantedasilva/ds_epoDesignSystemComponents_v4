@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { withPermissionsProps } from '.';
-import { StatefulTooltip, TooltipProps } from '../../Components/Tooltip';
+import { StatefulTooltip, TooltipProps, Tooltip } from '../../Components/Tooltip';
 
 interface IInjectedProps {}
 
@@ -47,7 +47,7 @@ export const withTooltip = (WrapperComponent: any) => {
 
 			if (tooltip?.content) {
 				return (
-					<StatefulTooltip
+					<Tooltip
 						showArrow
 						placement={pos}
 						content={tooltip?.content}
@@ -72,7 +72,7 @@ export const withTooltip = (WrapperComponent: any) => {
 						) : (
 							<WrapperComponent {...rest} ref={rest.RootRef} />
 						)}
-					</StatefulTooltip>
+					</Tooltip>
 				);
 			}
 

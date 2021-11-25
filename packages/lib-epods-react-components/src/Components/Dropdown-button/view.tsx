@@ -1,0 +1,87 @@
+import React from 'react';
+import { StatefulPopover, PLACEMENT } from 'baseui/popover';
+import { IDummyProps } from './types';
+import { Button } from '../Button';
+import { overrides as customOverrides } from './overrides';
+import { List } from '../List';
+import { useStyletron } from 'baseui';
+
+export const View = (props: IDummyProps) => {
+	const {
+		items = [],
+		onItemSelect,
+		styleListContainer = {
+			width: '300px',
+		},
+		icon,
+		disabled = false,
+		multiselect,
+		children,
+		buttongroupShape,
+		className,
+		overrides,
+		popoverPlacement = PLACEMENT.bottomLeft,
+		shape,
+		nestedComponent,
+		size,
+		onKeyDown,
+		...rest
+	} = props;
+
+	const _icon: { iconBefore?: string } = icon ? { iconBefore: icon } : {};
+	const buttonRef = React.createRef<HTMLDivElement>();
+	const [css] = useStyletron();
+
+	const onKeyDownHandler = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+		switch (e.key) {
+			case 'ArrowDown':
+				e.preventDefault();
+				let element: HTMLElement = buttonRef?.current?.lastChild as HTMLElement;
+				element.click();
+				break;
+		}
+		onKeyDown && onKeyDown(e);
+	};
+	return (
+		<div ref={buttonRef} {...props.rootProps}>
+			<StatefulPopover
+				focusLock
+				placement={popoverPlacement}
+				content={({ close }: { close: any }) =>
+					!props.nestedComponent ? (
+						<List
+							size={props.size}
+							multiselect={multiselect}
+							items={items}
+							styleListContainer={styleListContainer}
+							onItemSelect={(item: any) => {
+								if (!multiselect) {
+									close();
+								}
+								if (onItemSelect) {
+									onItemSelect(item);
+								}
+							}}
+							overrides={customOverrides(props, close)} // TODO: Check fail builds
+						/>
+					) : (
+						nestedComponent
+					)
+				}
+			>
+				<Button
+					disabled={disabled}
+					className={className}
+					iconAfter="keyboard_arrow_down"
+					{..._icon}
+					{...rest}
+					size={size}
+					shape={buttongroupShape || shape}
+					onKeyDown={onKeyDownHandler}
+				>
+					{children || (icon && ' ')}
+				</Button>
+			</StatefulPopover>
+		</div>
+	);
+};

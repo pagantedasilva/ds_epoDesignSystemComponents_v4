@@ -13,8 +13,6 @@ export default {
 		icon: { table: { category: 'Options' } },
 		size: { table: { category: 'Options' } },
 		color: { table: { category: 'Options' } },
-		presetSize: { table: { category: 'Options' } },
-		presetColor: { table: { category: 'Options' } },
 		...getStorybookBaseTableConfig,
 		...getStorybookFormTableConfig,
 	},

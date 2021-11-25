@@ -1,6 +1,7 @@
-import { popoverBaseStyle, popoverBodyStyle, popoverArrow } from './styles';
+import { popoverBaseStyle, popoverArrow, popoverBodyStyle } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
+import { marginSize } from 'src/Utilities/utils/Theming';
 
 export const overrides = (props: any) => {
 	const {
@@ -23,6 +24,9 @@ export const overrides = (props: any) => {
 		overrides = {},
 		isOpen,
 		onClickOutside,
+		initialState,
+		dismissOnEsc,
+		dismissOnClickOutside,
 		...rest
 	} = props;
 
@@ -38,13 +42,6 @@ export const overrides = (props: any) => {
 			style: ({ $theme }: any) => {
 				return {
 					...popoverBaseStyle($theme, props),
-				};
-			},
-		},
-		Body: {
-			style: () => {
-				return {
-					...popoverBodyStyle(),
 				};
 			},
 		},

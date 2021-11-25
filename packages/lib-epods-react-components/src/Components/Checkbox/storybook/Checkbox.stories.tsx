@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { DocCheckbox as Checkbox, IPropTypes } from './CheckboxDoc';
-
+import { Checkbox, IPropTypes } from './CheckboxDoc';
 import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
+import { FormControl, FormControlFieldset } from '../../Form-control';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { Checkbox as _Checkbox } from '../';
+import { Tooltip } from '../../Tooltip';
 
 export default {
 	title: 'Form/Checkbox',
@@ -22,9 +22,9 @@ export default {
 		children: { table: { category: 'Content' } },
 		description: { table: { category: 'Content' } },
 		autoFocus: { table: { category: 'Content' } },
-		onBlur: { table: { category: 'Events' }, action: 'onBlur' },
-		onChange: { table: { category: 'Events' }, action: 'onChange' },
-		onFocus: { table: { category: 'Events' }, action: 'onFocus' },
+		onBlur: { table: { category: 'Events' }, }, // action: 'onBlur' }, // TODO: add actions in a separate stories file
+		onChange: { table: { category: 'Events' }, }, // action: 'onChange' },
+		onFocus: { table: { category: 'Events' }, }, // action: 'onFocus' },
 		onMouseDown: { table: { category: 'Events' } },
 		onMouseUp: { table: { category: 'Events' } },
 		onMouseEnter: { table: { category: 'Events' } },
@@ -49,8 +49,8 @@ export default {
 	},
 };
 
-export const Info = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
+export const Info = ({ onChange, children, description, ...rest }: IPropTypes) => {
+	const [value, setValue] = useState(false);
 	return (
 		<>
 			<Checkbox
@@ -59,164 +59,181 @@ export const Info = (args: IPropTypes) => {
 				className="test-class"
 				id="test-id"
 				name="test-name"
-				description={args.description || 'Medium description. Medium description. Medium description'}
-				checked={value}
+				description={description || 'Optional text'}
+				checked={true || value}
 				onChange={(e: any) => {
 					setValue(e.target.checked);
-					args.onChange && args.onChange(e);
+					onChange && onChange(e);
 				}}
+				{...rest}
 			>
-				{args.children || 'Checkbox label'}
+				{children || 'Checkbox label'}
 			</Checkbox>
 		</>
 	);
 };
 export const VerticalLayout = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
+	const [valueFirst, setValueFirst] = useState(false);
+	const [valueSecond, setValueSecond] = useState(true);
+	const [valueThird, setValueThird] = useState(false);
 	return (
 		<div style={{ display: 'flex', width: '100%' }}>
 			<div style={{ width: '32%' }}>
-				<FormControl label="Default:">
+				<FormControlFieldset label="Default:">
 					<>
 						<div style={{ width: '100%' }}>
-							<Checkbox aria-label="Checkbox label">
-								{args.children || 'Long label. Very long label. Very very long label.'}
+							<Checkbox
+								aria-label="Checkbox label"
+								checked={valueFirst}
+								onChange={(e: any) => setValueFirst(e.target.checked)}
+							>
+								{args.children || 'Checkbox label'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
-							<Checkbox aria-label="Checkbox label" className="mt-xs" checked>
-								{args.children || 'Medium label. Medium label.'}
+							<Checkbox
+								aria-label="Checkbox label"
+								className="mt-xs"
+								checked={valueSecond}
+								onChange={(e: any) => setValueSecond(e.target.checked)}
+							>
+								{args.children || 'Checkbox label'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								className="mt-xs"
 								aria-label="Checkbox label"
-								description={
-									args.description ||
-									'Long description. Long description. Long description. Long description. Long description'
-								}
+								description={args.description || 'Checkbox label'}
 								isIndeterminate
+								checked={valueThird}
+								onChange={(e: any) => setValueThird(e.target.checked)}
 							>
 								{args.children || 'Short label'}
 							</Checkbox>
 						</div>
 					</>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 			<div style={{ width: '32%' }}>
-				<FormControl label="Error:">
+				<FormControlFieldset label="Error:">
 					<>
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								error
 								aria-label="Checkbox label"
-								description={args.description || 'Short Description'}
+								checked={valueFirst}
+								onChange={(e: any) => setValueFirst(e.target.checked)}
+								description={args.description || 'Optional text'}
 							>
-								{args.children || 'Long label. Very long label. Very very long label.'}
+								{args.children || 'Checkboxlabel'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description || 'Medium description. Medium description. Medium description'
-								}
-								checked
+								description={args.description || 'Optional text'}
+								checked={valueSecond}
+								onChange={(e: any) => setValueSecond(e.target.checked)}
 								error
 							>
-								{args.children || 'Medium label. Medium label.'}
+								{args.children || 'Checkbox label'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description ||
-									'Long description. Long description. Long description. Long description. Long description'
-								}
+								description={args.description || 'Checkbox label'}
 								isIndeterminate
 								error
+								checked={valueThird}
+								onChange={(e: any) => setValueThird(e.target.checked)}
 							>
 								{args.children || 'Short label'}
 							</Checkbox>
 						</div>
 					</>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 			<div style={{ width: '32%' }}>
-				<FormControl label="Disabled:">
+				<FormControlFieldset label="Disabled:">
 					<>
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								disabled
 								aria-label="Checkbox label"
-								description={args.description || 'Short Description'}
+								description={args.description || 'Optional text'}
+								checked={valueFirst}
+								onChange={(e: any) => setValueFirst(e.target.checked)}
 							>
-								{args.children || 'Long label. Very long label. Very very long label.'}
+								{args.children || 'Checkboxlabel'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description || 'Medium description. Medium description. Medium description'
-								}
-								checked
+								description={args.description || 'Optional text'}
 								disabled
+								checked={valueSecond}
+								onChange={(e: any) => setValueSecond(e.target.checked)}
 							>
-								{args.children || 'Medium label. Medium label.'}
+								{args.children || 'Checkbox label'}
 							</Checkbox>
 						</div>
 						<div style={{ width: '100%' }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description ||
-									'Long description. Long description. Long description. Long description. Long description'
-								}
+								description={args.description || 'Checkbox label'}
 								isIndeterminate
 								disabled
+								checked={valueThird}
+								onChange={(e: any) => setValueThird(e.target.checked)}
 							>
 								{args.children || 'Short label'}
 							</Checkbox>
 						</div>
 					</>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 		</div>
 	);
 };
 
 export const HorizontalLayout = (args: IPropTypes) => {
+	const [valueFirst, setValueFirst] = useState(false);
+	const [valueSecond, setValueSecond] = useState(true);
+	const [valueThird, setValueThird] = useState(false);
 	return (
 		<>
 			<FormControl label="Default:">
 				<div style={{ display: 'flex', width: '100%' }}>
-					<div style={{ width: '32%' }}>
-						<Checkbox aria-label="Checkbox label" description={args.description || 'Short Description'}>
-							{args.children || 'Long label. Very long label. Very very long label.'}
-						</Checkbox>
-					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description || 'Medium description. Medium description. Medium description'
-							}
-							checked
+							description={args.description || 'Optional text'}
+							checked={valueFirst}
+							onChange={(e: any) => setValueFirst(e.target.checked)}
 						>
-							{args.children || 'Medium label. Medium label.'}
+							{args.children || 'Checkboxlabel'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description ||
-								'Long description. Long description. Long description. Long description. Long description'
-							}
+							description={args.description || 'Optional text'}
+							checked={valueSecond}
+							onChange={(e: any) => setValueSecond(e.target.checked)}
+						>
+							{args.children || 'Checkbox label'}
+						</Checkbox>
+					</div>
+					<div style={{ marginRight: '16px' }}>
+						<Checkbox
+							aria-label="Checkbox label"
+							description={args.description || 'Checkbox label'}
 							isIndeterminate
+							checked={valueThird}
+							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
@@ -225,36 +242,36 @@ export const HorizontalLayout = (args: IPropTypes) => {
 			</FormControl>
 			<FormControl label="Error:">
 				<div style={{ display: 'flex', width: '100%' }}>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							error
 							aria-label="Checkbox label"
-							description={args.description || 'Short Description'}
+							description={args.description || 'Optional text'}
+							checked={valueFirst}
+							onChange={(e: any) => setValueFirst(e.target.checked)}
 						>
-							{args.children || 'Long label. Very long label. Very very long label.'}
+							{args.children || 'Checkboxlabel'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description || 'Medium description. Medium description. Medium description'
-							}
-							checked
+							description={args.description || 'Optional text'}
+							checked={valueSecond}
+							onChange={(e: any) => setValueSecond(e.target.checked)}
 							error
 						>
-							{args.children || 'Medium label. Medium label.'}
+							{args.children || 'Checkbox label'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description ||
-								'Long description. Long description. Long description. Long description. Long description'
-							}
+							description={args.description || 'Checkbox label'}
 							isIndeterminate
 							error
+							checked={valueThird}
+							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
@@ -263,36 +280,36 @@ export const HorizontalLayout = (args: IPropTypes) => {
 			</FormControl>
 			<FormControl label="Disabled:">
 				<div style={{ display: 'flex', width: '100%' }}>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							disabled
 							aria-label="Checkbox label"
-							description={args.description || 'Short Description'}
+							description={args.description || 'Optional text'}
+							checked={valueFirst}
+							onChange={(e: any) => setValueFirst(e.target.checked)}
 						>
-							{args.children || 'Long label. Very long label. Very very long label.'}
+							{args.children || 'Checkboxlabel'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description || 'Medium description. Medium description. Medium description'
-							}
-							checked
+							description={args.description || 'Optional text'}
+							checked={valueSecond}
+							onChange={(e: any) => setValueSecond(e.target.checked)}
 							disabled
 						>
-							{args.children || 'Medium label. Medium label.'}
+							{args.children || 'Checkbox label'}
 						</Checkbox>
 					</div>
-					<div style={{ width: '32%' }}>
+					<div style={{ marginRight: '16px' }}>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description ||
-								'Long description. Long description. Long description. Long description. Long description'
-							}
+							description={args.description || 'Checkbox label'}
 							isIndeterminate
 							disabled
+							checked={valueThird}
+							onChange={(e: any) => setValueThird(e.target.checked)}
 						>
 							{args.children || 'Short label'}
 						</Checkbox>
@@ -309,27 +326,35 @@ export const CustomWithIcons = (args: IPropTypes) => {
 	return (
 		<div style={{ width: '2.5rem' }}>
 			<div>
-				<Checkbox
-					aria-label="Checkbox label"
-					checked={checkA}
-					onChange={(e: any) => {
-						const target = e.target as HTMLInputElement;
-						setCheckA(target.checked);
-					}}
-					checkmarkIcon="star"
-				/>
+				<Tooltip content="Favourite" placement="right">
+					<div>
+						<Checkbox
+							aria-label="Favourite"
+							checked={checkA}
+							onChange={(e: any) => {
+								const target = e.target as HTMLInputElement;
+								setCheckA(target.checked);
+							}}
+							checkmarkIcon="star"
+						/>
+					</div>
+				</Tooltip>
 			</div>
 			<div>
-				<Checkbox
-					aria-label="Checkbox label"
-					checked={checkB}
-					onChange={(e: any) => {
-						const target = e.target as HTMLInputElement;
-						setCheckB(target.checked);
-					}}
-					checkmarkIcon="star"
-					checkmarkIconActive="purple"
-				/>
+				<Tooltip content="Like">
+					<div>
+						<Checkbox
+							aria-label="Like"
+							checked={checkB}
+							onChange={(e: any) => {
+								const target = e.target as HTMLInputElement;
+								setCheckB(target.checked);
+							}}
+							checkmarkIcon="favorite"
+							checkmarkIconActive="purple"
+						/>
+					</div>
+				</Tooltip>
 			</div>
 		</div>
 	);
@@ -351,13 +376,11 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 	return (
 		<>
 			<div style={{ display: 'inline-block', width: '30rem' }}>
-				<FormControl label="Default:">
+				<FormControlFieldset label="Default:">
 					<div>
 						<Checkbox
 							aria-label="Checkbox label"
-							description={
-								args.description || 'Medium description. Medium description. Medium description'
-							}
+							description={args.description || 'Optional text'}
 							onChange={(e: any) => {
 								const target = e.target as HTMLInputElement;
 								setCheckA(target.checked);
@@ -371,9 +394,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 						<div style={{ ...placement() }}>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description || 'Medium description. Medium description. Medium description'
-								}
+								description={args.description || 'Optional text'}
 								checked={checkA}
 								onChange={(e: any) => {
 									const target = e.target as HTMLInputElement;
@@ -384,9 +405,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 							</Checkbox>
 							<Checkbox
 								aria-label="Checkbox label"
-								description={
-									args.description || 'Medium description. Medium description. Medium description'
-								}
+								description={args.description || 'Optional text'}
 								checked={checkB}
 								onChange={(e: any) => {
 									const target = e.target as HTMLInputElement;
@@ -397,10 +416,10 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</div>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 			<div style={{ display: 'inline-block', width: '30rem' }}>
-				<FormControl label="Error:">
+				<FormControlFieldset label="Error:">
 					<div>
 						<Checkbox
 							aria-label="Checkbox label"
@@ -443,10 +462,10 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</div>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 			<div style={{ display: 'inline-block', width: '30rem' }}>
-				<FormControl label="Disabled:">
+				<FormControlFieldset label="Disabled:">
 					<div>
 						<Checkbox
 							aria-label="Checkbox label"
@@ -489,7 +508,7 @@ export const NestedGroupLayout = (args: IPropTypes) => {
 							</Checkbox>
 						</div>
 					</div>
-				</FormControl>
+				</FormControlFieldset>
 			</div>
 		</>
 	);
@@ -537,25 +556,34 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Label: {
-								style: {
-									fontStyle: 'oblique',
-									color: theme.colors.primary,
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Label: {
+									style: {
+										fontStyle: 'oblique',
+										color: theme.colors.primary,
+									},
 								},
 							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

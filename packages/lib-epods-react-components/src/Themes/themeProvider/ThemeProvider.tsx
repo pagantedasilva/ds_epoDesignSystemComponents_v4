@@ -7,15 +7,15 @@ import * as components from './components/index';
 import { ThemeColors } from './theme-colors';
 
 export const CloseIcon = (props: IIconSVG) => {
-	return <MIcon icon="close" size="1.8rem" color={props.color} />;
+	return <MIcon icon="close" size="small" color={props.color} />;
 };
 
 export const ArrowRightIcon = (props: IIconSVG) => {
-	return <MIcon icon="keyboard_arrow_right" size="1.8rem" color={props.color} />;
+	return <MIcon icon="keyboard_arrow_right" size="small" color={props.color} />;
 };
 
 export const ArrowLeftIcon = (props: IIconSVG) => {
-	return <MIcon icon="keyboard_arrow_left" size="1.8rem" color={props.color} />;
+	return <MIcon icon="keyboard_arrow_left" size="small" color={props.color} />;
 };
 
 const primitives = {
@@ -477,6 +477,9 @@ export const Theme: any = {
 	},
 	skeleton: {
 		...components.Skeleton,
+	},
+	applicationNumber: {
+		...components.ApplicationNumber,
 	},
 	spinner: {
 		...components.Spinner,

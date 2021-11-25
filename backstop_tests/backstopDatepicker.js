@@ -1,14 +1,14 @@
 module.exports = {
-	id: 'EPO Design System - Datepicker component visual tests',
+	id: 'Datepicker visual tests',
 	viewports: [
 		{
-			label: 'phone_v',
+			label: 'XS',
 			width: 320,
 			height: 480,
 		},
 		{
-			label: 'iPhone_v',
-			width: 375,
+			label: 'SM',
+			width: 576,
 			height: 667,
 			deviceScaleFactor: 2.0,
 			pageScaleFactor: 1.0,
@@ -17,14 +17,14 @@ module.exports = {
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
 		},
 		{
-			label: 'tablet_h',
-			width: 1024,
-			height: 768,
+			label: 'MD',
+			width: 768,
+			height: 1024,
 		},
 		{
-			label: 'iPad_h',
-			width: 1024,
-			height: 768,
+			label: 'LG',
+			width: 960,
+			height: 1280,
 			deviceScaleFactor: 1.0,
 			pageScaleFactor: 1.0,
 			mobile: true,
@@ -32,7 +32,7 @@ module.exports = {
 				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
 		},
 		{
-			label: 'desktop full HD',
+			label: 'XL2',
 			width: 1920,
 			height: 1080,
 		},
@@ -41,65 +41,83 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'datepicker in default mode',
-			url: 'http://localhost:49605/iframe.html?id=form-datepicker--info&args=&viewMode=story',
+			label: 'with default mode',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--info&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'datepicker in disabled mode',
-			url: 'http://localhost:49605/iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
+			label: 'with disabled mode',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--disabled&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'datepicker in error mode',
-			url: 'http://localhost:49605/iframe.html?id=form-datepicker--error&args=&viewMode=story',
+			label: 'with error mode',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--error&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'datepicker in positive mode',
-			url: 'http://localhost:49605/iframe.html?id=form-datepicker--positive&args=&viewMode=story',
+			label: 'with positive mode',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--positive&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'datepicker in clearable mode',
-			url: 'http://localhost:49605/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
-			selectors: ['#root'],
+			label: 'after clearing date',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--clearable&args=&viewMode=story',
+			clickSelectors: ['i[title="Clear value"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'datepicker with min/max dates',
-			url: 'http://localhost:49605/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
-			selectors: ['#root'],
+			label: 'after opening min/max dates',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--min-max-dates&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'datepicker with exclude dates',
-			url: 'http://localhost:49605/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
-			selectors: ['#root'],
+			label: 'after opening exclude dates',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--with-exclude-dates&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy"]'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'datepicker with range',
-			url: 'http://localhost:49605/iframe.html?id=form-datepicker--range&args=&viewMode=story',
-			selectors: ['#root'],
+			label: 'after selecting range',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--range&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'check if icons exist',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-datepicker--info&args=&viewMode=story',
+			clickSelectors: ['input[placeholder="dd.mm.yyyy - dd.mm.yyyy"]'],
+			selectors: ['#root i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -108,7 +126,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/datepicker_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/datepicker_test/bitmaps_test',
-		engine_scripts: 'backstop_data/datepicker_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/datepicker_test/html_report',
 		ci_report: 'backstop_data/datepicker_test/ci_report',
 	},

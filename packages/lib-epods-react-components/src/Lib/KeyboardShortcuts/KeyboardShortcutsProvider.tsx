@@ -42,21 +42,8 @@ function KeyboardSpotlightController() {
 		handler: toggle,
 	});
 
-	useKeyboardShortcut({
-		id: 'START_VOICE_SHORTCUT',
-		handler: () => {
-			if (isOpened) {
-				setIsOpened(false);
-				setShouldStartOnMic(false);
-			} else {
-				setIsOpened(true);
-				setShouldStartOnMic(true);
-			}
-		},
-	});
-
 	if (isOpened) {
-		return <ShortcutsSpotlight onComplete={() => toggle()} initialFocusOnMic={shouldStartOnMic} />;
+		return <ShortcutsSpotlight onComplete={() => toggle()} />;
 	}
 
 	return null;
@@ -71,22 +58,35 @@ const EVENT_TO_REDUX_ACTION: Record<string, ActionType> = {
 	'ds-keyboard-shortcuts-override-conflict': 'OVERRIDE_CONNFLICT',
 };
 
-export const KeyboardShortcutsProvider: React.FC<{
+// async function sleep(ms: number = 1000) {
+// 	return new Promise(resolve => {
+// 		setTimeout(() => {
+// 			resolve();
+// 		}, ms);
+// 	});
+// }
+
+type Props = {
 	id?: string;
 	allShortcuts: KeyboardShortcutDefinition[];
 	disableManagement?: boolean;
 	disableSpotlight?: boolean;
-	listenChildrenEvents?: boolean;
-	listenParentEvents?: boolean;
-}> = ({
-	id = 'empty',
-	allShortcuts,
-	disableManagement = false,
-	disableSpotlight = false,
-	listenChildrenEvents = false,
-	listenParentEvents = true,
-	children,
-}) => {
+	context?: 'root' | 'child';
+	// listenChildrenEvents?: boolean;
+	// listenParentEvents?: boolean;
+	mfeConfigUrls?: string[];
+};
+export const KeyboardShortcutsProvider: React.FC<Props> = props => {
+	const {
+		id = 'empty',
+		allShortcuts,
+		disableManagement = false,
+		disableSpotlight = false,
+		// listenChildrenEvents = false,
+		// listenParentEvents = true,
+		children,
+		mfeConfigUrls,
+	} = props;
 	const [state, dispatch] = React.useReducer(
 		keyboardShortcutReducer,
 		initializeStateFromDefinition(allShortcuts, {
@@ -94,20 +94,55 @@ export const KeyboardShortcutsProvider: React.FC<{
 			includeSpotlight: !disableSpotlight,
 		}),
 	);
+	const [isLoading, setIsLoading] = React.useState(false);
 
-	function onKeyboardShortcutStarter() {
-		if (listenChildrenEvents) {
+	const onKeyboardShortcutStarter = async function(props: Props) {
+		if (isLoading) {
+			console.log('exit onKeyboardShortcutStarter');
+			return;
+		}
+		console.log('onKeyboardShortcutStarter');
+		if (props.mfeConfigUrls) {
+			setIsLoading(true);
+			// await sleep(5000);
+			const configs = await Promise.all(
+				props.mfeConfigUrls.map(async url => {
+					console.log('loading', url);
+					const result = await fetch(url);
+					const json = result.json();
+					console.log('got result for', url, json);
+					return json;
+				}),
+			);
+			console.log('dispatching', configs);
+			configs.forEach(config => {
+				dispatch({ type: 'ADD_CHILD_SHORTCUTS', payload: { shortcuts: config } });
+			});
+			console.log('done');
+			setIsLoading(false);
+		}
+
+		if (props.context === 'root') {
 			// @ts-ignore
 			document.addEventListener('ds-keyboard-shortcuts-initialized', event => {
-				// extract data
-				// @ts-ignore
-				const { state: childState } = event.detail;
+				// Root provider listens for children being initializes and syncs its current state
 
-				dispatch({ type: 'ADD_CHILD_SHORTCUTS', payload: { state: childState } });
+				// @ts-ignore
+				document.dispatchEvent(
+					new CustomEvent('ds-keyboard-shortcuts-sync', {
+						bubbles: true, // bubble event to containing elements
+						composed: true, // let the event pass through the shadowDOM boundary
+						detail: {
+							state,
+						},
+					}),
+				);
 			});
 		}
 
-		if (listenParentEvents && !listenChildrenEvents) {
+		// Listen for all root events for UI changes
+		// e.g.: changing a shortcut, enabling disabling...
+		if (props.context === 'child') {
 			Object.keys(EVENT_TO_REDUX_ACTION).forEach(eventName => {
 				document.addEventListener(eventName, event => {
 					// @ts-ignore
@@ -119,21 +154,40 @@ export const KeyboardShortcutsProvider: React.FC<{
 					dispatch({ type: EVENT_TO_REDUX_ACTION[eventName], payload });
 				});
 			});
+
+			document.addEventListener('ds-keyboard-shortcuts-sync', event => {
+				// @ts-ignore
+				const { state } = event.detail;
+
+				// @ts-ignore
+				dispatch({
+					// @ts-ignore
+					type: EVENT_TO_REDUX_ACTION[eventName],
+					// @ts-ignore
+					payload: { state },
+				});
+			});
 		}
 
-		const myEvent = new CustomEvent('ds-keyboard-shortcuts-initialized', {
-			bubbles: true, // bubble event to containing elements
-			composed: true, // let the event pass through the shadowDOM boundary
-			detail: {
-				state,
-			},
-		});
-
+		// Providers dispatch events to root when they are complete
 		// @ts-ignore
-		document.dispatchEvent(myEvent);
-	}
-
-	React.useEffect(onKeyboardShortcutStarter, []);
+		document.dispatchEvent(
+			new CustomEvent('ds-keyboard-shortcuts-initialized', {
+				bubbles: true,
+				composed: true,
+			}),
+		);
+	};
+	React.useEffect(
+		() => {
+			console.log('useEffect');
+			if (props.mfeConfigUrls && !isLoading) {
+				onKeyboardShortcutStarter(props);
+			}
+		},
+		// eslint-disable-next-line
+		[props],
+	);
 
 	React.useEffect(() => {
 		localStorage.setItem('EPO_KEYBOARD_SHORTCUTS_STATE', JSON.stringify(state));
@@ -144,7 +198,7 @@ export const KeyboardShortcutsProvider: React.FC<{
 		<KeyboardShortcutsContext.Provider value={{ state, dispatch }}>
 			{disableManagement ? null : <KeyboardPanelController id={id} />}
 			{disableSpotlight ? null : <KeyboardSpotlightController />}
-			{children}
+			{mfeConfigUrls && isLoading ? null : children}
 		</KeyboardShortcutsContext.Provider>
 	);
 };

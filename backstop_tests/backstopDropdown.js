@@ -1,14 +1,14 @@
 module.exports = {
-	id: 'EPO Design System - Dropdown component visual tests',
+	id: 'Dropdown visual tests',
 	viewports: [
 		{
-			label: 'phone_v',
+			label: 'XS',
 			width: 320,
 			height: 480,
 		},
 		{
-			label: 'iPhone_v',
-			width: 375,
+			label: 'SM',
+			width: 576,
 			height: 667,
 			deviceScaleFactor: 2.0,
 			pageScaleFactor: 1.0,
@@ -17,14 +17,14 @@ module.exports = {
 				'Mozilla/5.0 (iPhone; CPU iPhone OS 11_0 like Mac OS X) AppleWebKit/604.1.38 (KHTML, like Gecko) Version/11.0 Mobile/15A372 Safari/604.1',
 		},
 		{
-			label: 'tablet_h',
-			width: 1024,
-			height: 768,
+			label: 'MD',
+			width: 768,
+			height: 1024,
 		},
 		{
-			label: 'iPad_h',
-			width: 1024,
-			height: 768,
+			label: 'LG',
+			width: 960,
+			height: 1280,
 			deviceScaleFactor: 1.0,
 			pageScaleFactor: 1.0,
 			mobile: true,
@@ -32,7 +32,7 @@ module.exports = {
 				'Mozilla/5.0 (iPad; CPU iPad OS 11_0 like Mac OS X) AppleWebKit/604.1.34 (KHTML, like Gecko) Version/11.0 Mobile/15A5341f Safari/604.1',
 		},
 		{
-			label: 'desktop full HD',
+			label: 'XL2',
 			width: 1920,
 			height: 1080,
 		},
@@ -41,57 +41,85 @@ module.exports = {
 	onReadyScript: 'puppet/onReady.js',
 	scenarios: [
 		{
-			label: 'dropdown in default mode',
-			url: 'http://localhost:56385/iframe.html?id=form-dropdown--info&args=&viewMode=story',
+			label: 'with default mode',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--info&args=&viewMode=story',
+			clickSelector: '.undefined.material-icons',
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with preset combo mode',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
+			clickSelector: '.undefined.material-icons',
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with multi-select mode after adding option',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
+			clickSelectors: [
+				"span[class='epo-gsb-ak epo-gsb-di epo-gsb-ek'] i[class='undefined material-icons']",
+				"li[id='bui-4'] span:nth-child(3)",
+			],
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with multi-select-search mode after applying tags',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
+			keyPressSelectors: [{ selector: '#root input', keyPress: 'aqua' }],
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with items after depending on label',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--item-after-depending-on-label-info&args=&viewMode=story',
+			clickSelector: '.undefined.material-icons',
+			selectorExpansion: true,
+			misMatchThreshold: 0,
+			requireSameDimensions: true,
+		},
+		{
+			label: 'with different variants',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'dropdown with preset combo mode',
-			url: 'http://localhost:56385/iframe.html?id=form-dropdown--preset-combo&args=&viewMode=story',
+			label: 'with different sizes',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--sizes&args=&viewMode=story',
 			selectors: ['#root'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'dropdown with multi-select mode',
-			url: 'http://localhost:56385/iframe.html?id=form-dropdown--preset-multi&args=&viewMode=story',
-			selectors: ['#root'],
+			label: 'in web component',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--dropdown-in-web-component&args=&viewMode=story',
+			clickSelector: '.undefined.material-icons',
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
 		},
 		{
-			label: 'dropdown with multi-select mode and tags',
-			url: 'http://localhost:56385/iframe.html?id=form-dropdown--preset-multi-tags&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'dropdown with different variants',
-			url: 'http://localhost:56385/iframe.html?id=form-dropdown--variants&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'dropdown with different sizes',
-			url: 'http://localhost:56385/iframe.html?id=form-dropdown--sizes&args=&viewMode=story',
-			selectors: ['#root'],
-			selectorExpansion: true,
-			misMatchThreshold: 0,
-			requireSameDimensions: true,
-		},
-		{
-			label: 'dropdown in web component',
-			url: 'http://localhost:56385/iframe.html?id=form-dropdown--dropdown-in-web-component&args=&viewMode=story',
-			selectors: ['#root'],
+			label: 'check if icons exist',
+			url:
+				'https://endurance.internal.epo.org/designsystemdevelop/sites/storybook/iframe.html?id=form-dropdown--multi-search&args=&viewMode=story',
+			selectors: ['#root i'],
 			selectorExpansion: true,
 			misMatchThreshold: 0,
 			requireSameDimensions: true,
@@ -100,7 +128,7 @@ module.exports = {
 	paths: {
 		bitmaps_reference: 'backstop_data/dropdown_test/bitmaps_reference',
 		bitmaps_test: 'backstop_data/dropdown_test/bitmaps_test',
-		engine_scripts: 'backstop_data/dropdown_test/engine_scripts',
+		engine_scripts: 'backstop_data/engine_scripts',
 		html_report: 'backstop_data/dropdown_test/html_report',
 		ci_report: 'backstop_data/dropdown_test/ci_report',
 	},

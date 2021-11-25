@@ -55,9 +55,11 @@ export const overrides = (props: ISmartProps, theme: any) => {
 						onClick(e);
 					}
 				};
+				if (props.hideHeader) return null;
+
 				return (
 					<CloseIcon
-						style={dialogCloseIconStyle(theme)}
+						style={dialogCloseIconStyle(theme, props.size)}
 						onClick={onClick}
 						onKeyPress={onKeyPress}
 						aria-label="Close icon"

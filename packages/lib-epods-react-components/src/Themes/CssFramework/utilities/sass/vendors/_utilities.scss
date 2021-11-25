@@ -199,6 +199,10 @@
 	border-color: var(--epods--border-color-light) !important;
 }
 
+.border-dashed {
+	border-style: dashed !important;
+}
+
 .w-1-24 {
 	width: calc((100% / 24) * 1) !important;
 }
@@ -1244,6 +1248,18 @@
 
 .pl-xl {
 	padding-left: var(--epods--space-inset-xl) !important;
+}
+
+.text-regular {
+	font-family: var(--epods--font-secondary);
+}
+
+.text-semibold {
+	font-family: var(--epods--font-secondary-semibold);
+}
+
+.text-bold {
+	font-family: var(--epods--font-secondary-semibold);
 }
 
 .font-weight-light {

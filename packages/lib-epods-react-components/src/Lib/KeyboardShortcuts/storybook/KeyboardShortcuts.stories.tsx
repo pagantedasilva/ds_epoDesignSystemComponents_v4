@@ -1,5 +1,10 @@
 // import '../../../wdyr';
+import { styled } from 'baseui';
 import React from 'react';
+import { Button } from '../../../Components';
+import { MIcon } from '../../../Components/Icon';
+import { StatefulTooltip } from '../../../Components/Tooltip/viewStateful';
+import { focusRing } from '../../../Themes/base/focusRing';
 import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
 
@@ -20,7 +25,6 @@ export default {
 };
 const withProvider = Story => (
 	<KeyboardShortcutsProvider
-		initialPanelIsOpened={false}
 		allShortcuts={[
 			{
 				id: 'C0',
@@ -149,3 +153,93 @@ export const Base = ({ children = 50, ...args }: any) => {
 	);
 };
 Base.decorators = [withProvider];
+
+const WidgetBase = styled('div', {
+	background: '#fdfdfd',
+	border: '1px solid #ddd',
+	borderRadius: '4px',
+	padding: '1rem',
+	':focus-within': focusRing,
+});
+
+export const Widget: React.FC<React.ComponentProps<'div'> & {
+	id: number;
+	title: string;
+}> = ({ id, title, children, ...rest }) => {
+	const ref = React.useRef<HTMLDivElement>();
+	const [isCollapsed, setIsCollapsed] = React.useState(false);
+
+	const { keys: keysCollapse } = useKeyboardShortcut({
+		id: 'widget-collapse',
+		focusedScope: ref,
+		handler: () => {
+			setIsCollapsed(true);
+		},
+	});
+	const { keys: keysExpand } = useKeyboardShortcut({
+		id: 'widget-expand',
+		focusedScope: ref,
+		handler: () => {
+			setIsCollapsed(false);
+		},
+	});
+
+	const { keys: keysFocus } = useKeyboardShortcut({
+		id: `W${id}`,
+		handler: () => {
+			ref.current?.focus();
+		},
+	});
+
+	return (
+		<div {...rest}>
+			<WidgetBase tabIndex={0} ref={ref} id={`widget-${id}`} style={isCollapsed ? {} : { height: '100%' }}>
+				<div className="d-flex align-items-center mb-s">
+					<h2 className="h4">
+						{title} <span style={{ fontSize: '75%' }}>({keysFocus})</span>
+					</h2>
+					<div className="ml-auto">
+						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom">
+							<MIcon
+								aria-hidden="true"
+								size="1em"
+								icon={isCollapsed ? 'unfold_more' : 'unfold_less'}
+								className="mr-xs"
+							/>
+							{isCollapsed ? <>Expand ({keysExpand})</> : <>Collapse ({keysCollapse})</>}
+						</Button>
+					</div>
+				</div>
+
+				{isCollapsed ? null : children}
+			</WidgetBase>
+		</div>
+	);
+};
+
+export const MFE = () => {
+	const root = useKeyboardShortcut({
+		id: 'root',
+		handler: () => {
+			alert('root shortcut');
+		},
+	});
+	return <button onClick={() => root.trigger()}>Trigger Root Manually ({root.keys})</button>;
+};
+MFE.decorators = [
+	Story => (
+		<KeyboardShortcutsProvider
+			allShortcuts={[
+				{
+					id: 'root',
+					name: `Root`,
+					initialKeys: 'ctrl+a',
+				},
+			]}
+			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']}
+		>
+			<pre>decorator</pre>
+			<Story />
+		</KeyboardShortcutsProvider>
+	),
+];

@@ -2,13 +2,13 @@ import React from 'react';
 
 import { IDummyProps } from './types';
 import { Card } from 'baseui/card';
-import { styled, useStyletron } from '../../Themes';
+import { styled } from '../../Themes';
 
 import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { headerBackground, headerEllipsis, hideSeparator, expanded, overrides, ...rest } = props;
+	const { headerEllipsis, overrides, ...rest } = props;
 	return (
 		<Card
 			{...rest}

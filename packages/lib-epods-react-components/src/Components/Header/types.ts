@@ -23,6 +23,10 @@ export interface ISharedOwnProps {
 	 */
 	appName?: ReactNode;
 	/**
+	 * Defines the header actions
+	 */
+	headerActions?: any[];
+	/**
 	 * Defines the menu as ReactNode
 	 */
 	globalMenu?: ReactNode | boolean;
@@ -54,6 +58,10 @@ export interface ISharedOwnProps {
 	 * Children of the component
 	 */
 	//children?: ReactNode;
+	/**
+	 * Defines the additional class namea of the header
+	 */
+	className?: string;
 }
 
 /**

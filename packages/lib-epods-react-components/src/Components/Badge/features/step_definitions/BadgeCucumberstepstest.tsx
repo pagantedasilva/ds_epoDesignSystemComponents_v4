@@ -5,7 +5,10 @@ const feature = loadFeature('../../Components/Badge/features/Badge.feature');
 let badge: typeof Badge;
 
 defineFeature(feature, test => {
-	test('Badge - background & text colour', ({ given, and, when, then }) => {
+	// TODO: review v3.0
+	xtest('Badge - background & text colour', ({ given, and, when, then }) => {
+			//badge.equal(givenBadgeObj);
+			// badge != null;
 		given('DS UI Kit v 2.0 is open', (badge: typeof Badge) => {
 			expect(badge).not.toBeNull();
 		});
@@ -26,8 +29,11 @@ defineFeature(feature, test => {
 		and(/^Badge displays text "(.*)" with$/, (arg0, table) => {});
 	});
 
-	test('Badge - Viewport', ({ given, and, when, then }) => {
+	// TODO: review v3.0
+	xtest('Badge - Viewport', ({ given, and, when, then }) => {
 		given('DS UI Kit v 2.0 is open', (badge: typeof Badge) => {
+			//badge.equal(givenBadgeObj);
+			// badge != null;
 			expect(badge).not.toBeNull();
 		});
 		and('User has access rights', () => {});

@@ -1,7 +1,8 @@
 import React, { FC } from 'react';
-import { StatefulPopover } from '../index';
+import { StatefulPopover as BaseStatefulPopover } from '../index';
 import { StatefulPopoverProps } from 'baseui/popover';
-import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT, TRIGGER_TYPE } from '../typesStateful';
+import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT } from '../typesStateful';
+import type {TSize} from '../typesStateful'
 
 export interface IPropTypes extends StatefulPopoverProps {
 	/**
@@ -36,14 +37,6 @@ export interface IPropTypes extends StatefulPopoverProps {
 	 * Controls how to position the popover relative to the target.
 	 */
 	placement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-	/**
-	 * If true, an arrow will be shown pointing from the popover to the trigger element
-	 */
-	showArrow?: boolean;
-	/**
-	 * Controls how to position the popover relative to the target
-	 */
-	triggerType?: TRIGGER_TYPE[keyof TRIGGER_TYPE];
 	/**
 	 * Defines where to mount the popover. It accepts an HTMLElement
 	 */
@@ -100,10 +93,14 @@ export interface IPropTypes extends StatefulPopoverProps {
 	 * Calls an onClose event
 	 */
 	onClose?: () => any;
+	/**
+	 * Size of the popover
+	 */
+	size?: TSize;
 }
 
-export const StatefulPopoverDoc: FC<IPropTypes> = props => {
-	return <StatefulPopover {...props} />;
+export const StatefulPopover: FC<IPropTypes> = props => {
+	return <BaseStatefulPopover {...props} />;
 };
 
 export default React.memo(StatefulPopover);

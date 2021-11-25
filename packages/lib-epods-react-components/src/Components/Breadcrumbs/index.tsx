@@ -1,15 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import { useStyletron } from '../../Themes';
 import { Link } from '../Link';
+import { Tooltip } from '../Tooltip';
 import { breadcrumbsHomeIconStyle } from './styles';
 import { IItems as _items, ISmartProps } from './types';
 import { View } from './view';
+import { Client as Styletron } from 'styletron-engine-atomic';
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Theme, BaseProvider } from '../../Themes';
+
+export const TestBreadcrumbs = (props: any) => {
+	const engine = new Styletron({ prefix: 'root-' });
+
+	return (
+		<StyletronProvider value={engine}>
+			<BaseProvider theme={Theme}>
+				<View {...props} />
+			</BaseProvider>
+		</StyletronProvider>
+	);
+};
 
 export type IItems = _items;
 export type BreadcrumbsProps = ISmartProps;
 
 export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { items: initialJsonItems, children = [], uncollapsedItems = 2, ...rest } = props;
+
 	const [displayedItems, updateDisplayedItems] = useState<any>([]);
 	const [css, theme]: any = useStyletron();
 
@@ -52,34 +69,39 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 		<View {...rest} ref={ref}>
 			{displayedItems?.map((item: any, index: number) => {
 				const { home, ...itemRest } = item;
+				const key = `${item.label}_${index}`;
+
 				if (item.ellipsis) {
 					return (
-						<Link key={index} as="button" onClick={onClickExpand}>
+						<Link key={key} as="button" onClick={onClickExpand}>
 							...
 						</Link>
 					);
 				}
-				if (item.home) {
+				if (item.home || item.iconBefore === 'home') {
 					return (
-						<Link
-							{...itemRest}
-							key={index}
-							iconBefore={'home'}
-							className={css(breadcrumbsHomeIconStyle(theme))}
-						/>
+						<Tooltip content="Homepage" placement="bottomLeft">
+							<Link
+								{...itemRest}
+								key={key}
+								iconBefore={'home'}
+								className={css(breadcrumbsHomeIconStyle(theme))}
+								aria-label="Homepage"
+							/>
+						</Tooltip>
 					);
 				}
 				if (displayedItems && index === displayedItems.length) {
-					return <span key={index}>{item.label}</span>;
+					return <span key={key}>{item.label}</span>;
 				}
 				if (item.href) {
 					return (
-						<Link key={index} iconBefore={item.icon} {...item}>
+						<Link key={key} iconBefore={item.icon} {...item}>
 							{item.label}
 						</Link>
 					);
 				}
-				return <span>{item.label}</span>;
+				return <span key={key}>{item.label}</span>;
 			})}
 		</View>
 	);

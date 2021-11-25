@@ -1,5 +1,5 @@
-import React, { FC, ReactNode } from 'react';
-import { Dialog, CLOSE_SOURCE, ROLE, SIZE } from '../index';
+import React, { FC } from 'react';
+import { Dialog as BaseDialog, CLOSE_SOURCE, ROLE } from '../index';
 import { ISmartCustomProps } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
@@ -40,17 +40,13 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	role?: ROLE[keyof ROLE];
 	/**
-	 * 	Defines the size of the component
-	 */
-	size?: SIZE[keyof SIZE];
-	/**
 	 * Makes modal scrollable while cursor is over the modal's backdrop. Will be removed and implemented as the default behavior in the next major version.
 	 */
 	unstable_ModalBackdropScroll?: boolean;
 }
 
-export const DocDialog: FC<IPropTypes> = props => {
-	return <Dialog {...props} />;
+export const Dialog: FC<IPropTypes> = props => {
+	return <BaseDialog {...props} />;
 };
 
 export default React.memo(Dialog);

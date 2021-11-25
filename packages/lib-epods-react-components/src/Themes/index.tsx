@@ -1,11 +1,3 @@
-/* import './CssFramework/reset/sass/main.scss';
-import './CssFramework/root/sass/main.scss';
-import './CssFramework/base/sass/main.scss';
-import './CssFramework/fontfaces/sass/main.scss';
-import './CssFramework/typography/sass/main.scss';
-import './CssFramework/components/sass/main.scss'; */
-//import 'primeicons/primeicons.css';
-
 import { ColorPalette as _ColorPalette } from './base/colorPalette';
 
 import { ThemeColors as _ThemeColors } from './themeProvider/theme-colors';
@@ -33,7 +25,7 @@ export const Theme = _Theme;
 export const BaseProvider = _BaseProvider;
 export const styled = _styled;
 export const LocaleProvider = _LocaleProvider;
-export type ITheme = _ITheme & {
+export type ITheme = _ITheme & { // TODO: update the type
 	textarea: object;
 	input: object;
 	button: object;

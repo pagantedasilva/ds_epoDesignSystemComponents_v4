@@ -1,4 +1,4 @@
-import { Panel } from '../index';
+import { Panel as BasePanel } from '../index';
 import React, { FC, ReactNode } from 'react';
 import { ISmartCustomProps } from '../types';
 
@@ -37,8 +37,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	children?: ReactNode;
 }
 
-export const DocPanel: FC<IPropTypes> = props => {
-	return <Panel {...props}>{props.children}</Panel>;
+export const Panel: FC<IPropTypes> = props => {
+	return <BasePanel {...props}>{props.children}</BasePanel>;
 };
 
 export default React.memo(Panel);

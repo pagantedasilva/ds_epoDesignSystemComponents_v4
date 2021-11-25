@@ -12,6 +12,8 @@
 	--epods--slider--font-color: var(--epods--color-text-primary);
 	--epods--slider--thumb-height: 2.4rem;
 	--epods--slider--thumb-width: 1.7rem;
+	--epods--slider--inner-thumb-width: 0.1rem;
+	--epods--slider--inner-thumb-height: 1rem;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods-slider-trackPaddingBottom: 0.8rem;

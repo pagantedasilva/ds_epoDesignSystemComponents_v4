@@ -1,17 +1,22 @@
 import React from 'react';
-import { StatefulPopoverDoc as StatefulPopover, IPropTypes } from './PopoverDoc';
+import { StatefulPopover, IPropTypes } from './PopoverDoc';
 import { Button } from '../../Button';
-
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Overlays/StatefulPopover',
 	component: StatefulPopover,
 	argTypes: {
-		placement: { table: { category: 'Theming and layout' }, defaultValue: 'right' },
-		showArrow: { table: { category: 'Theming and layout' }, defaultValue: true },
+		placement: {
+			table: { category: 'Theming and layout' },
+			defaultValue: 'auto',
+			options: ['top', 'bottom', 'left', 'right', 'auto'],
+		},
+		showArrow: { table: { disable: true }, defaultValue: true },
+		BgColor: { table: { disable: true } },
 		children: { table: { disable: true } },
 		content: { table: { disable: true } },
-		triggerType: { table: { category: 'Control' } },
+		triggerType: { table: { disable: true } },
 		accessibilityType: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		focusLock: { table: { disable: true } },
@@ -23,7 +28,7 @@ export default {
 		popperOptions: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		isOpen: { table: { disable: true } },
-		initialState: { table: { category: 'Control' }, defaultValue: { isOpen: true } },
+		initialState: { table: { disable: true }, defaultValue: { isOpen: true } },
 		stateReducer: { table: { disable: true } },
 		onMouseEnterDelay: { table: { disable: true } },
 		onMouseLeaveDelay: { table: { disable: true } },
@@ -49,82 +54,9 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{`
-						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
-							color: #333333;
-							text-transform: none;
-							font-size: var(--epods--font-size-p);
-							font-family: var(--epods--font-base-semibold);
-							font-weight: 100;
-							letter-spacing: 0;
-						}
-						
-						.docblock-argstable-body tr[title*="Hide"] td {
-							background: #f7f7f7 !important;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						.docblock-argstable-body tr:not([title*="Hide"]) td:first-child span {
-							font-weight: 100;
-						}
-						
-						tbody.docblock-argstable-body {
-							border-radius: 0 !important;
-							box-shadow: 0 0 0 0.1rem var(--epods--color-bluegrey-100) !important;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							border: 0.1rem solid var(--epods--color-bluegrey-100) !important;
-							box-shadow: none;
-							border-radius: 0;
-						}
-						
-						.os-content {
-							padding-left: 0.6rem !important;
-							background: #f7f7f7;
-							border-bottom: 0.1rem solid #d9d9d9;
-						}
-						
-						button[title="Reset controls"] {
-							border-radius: 0.4rem;
-							height: 3rem;
-							margin-top: -0.6rem;
-							background: white;
-							color: var(--epods--color-bluegrey-500);
-						}
-
-						thead.docblock-argstable-head tr th {
-							color: #333 !important;
-						}
-
-						.os-content pre {
-							background: #333 !important;
-							margin-left: -0.6rem;
-						}
-						.os-content button {
-
-							height: 3rem;
-							width: 3rem;
-							border-radius: 0;
-							margin-top: 0.5rem;
-							margin-left: 0;
-
-							color: #333;
-						}
-						
-						.sbdocs.sbdocs-preview {
-							margin-top: 0;
-						}
-						.sbdocs.sbdocs-content {max-width: none;width: 99.6%;} .sbdocs.sbdocs-wrapper{padding: 0}  #anchor--drupal-overlays-dialog--info     {position: relative; z-index: 100;} .docstable table tr th:not(:first-child):not(:last-child), .docstable table tr td:not(:first-child):not(:last-child) { display: none }
-						`}
-					</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
+					<style>{playgroundStyles}</style>
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -139,12 +71,7 @@ export const PlaygroundLite = ({
 	ignoreBoundary = true,
 	...args
 }: IPropTypes) => (
-	<div
-		className="py-xl my-0"
-		style={{
-			width: '60rem',
-		}}
-	>
+	<div className="d-flex" style={{ height: '20rem', width: '100%', alignItems: 'center', justifyContent: 'center' }}>
 		<StatefulPopover
 			{...args}
 			placement={placement}
@@ -154,17 +81,14 @@ export const PlaygroundLite = ({
 			ignoreBoundary={ignoreBoundary}
 			content={({ close }) => (
 				<div style={{ maxWidth: '35rem' }}>
-					<p>
-						Content render prop is passed a <code>close()</code> callback so it you can manually trigger
-						popover close from within
-					</p>
-					<Button theme="tertiary" onClick={close}>
-						Close
+					<p>Check the following link for more information:</p>
+					<Button theme="tertiary" onClick={close} iconBefore="open_in_new">
+						Open all notifications
 					</Button>
 				</div>
 			)}
 		>
-			<Button>Open popover</Button>
+			<Button iconBefore="info" theme="tertiary-phantom"></Button>
 		</StatefulPopover>
 	</div>
 );

@@ -1,12 +1,25 @@
 /* Dossier input */
-[data-epo='epo-dossier-input-#{$version}'],
-:root ::part(epo-dossier-input-#{$version}) {
+[data-epo='epo-dossier-input'] {
+	--epods--color-text-primary: var(--epods--color-grey-950);
+	--epods--color-text-disabled: var(--epods--color-grey-600);
+	--epods--color-text-primary-action: var(--epods--color-blue-a-700);
+	--epods--color-text-secondary: var(--epods--color-grey-600);
+	--epods--color-border: var(--epods--color-bluegrey-100);
+	--epods--color-bg-input: var(--epods--color-grey-0);
+	--epods--color-bg-input-readonly: var(--epods--color-bluegrey-50);
+	--epods--color-bg-active: var(--epods--color-blue-50);
+	--epods--box-shadow-forth-elevation: 0rem 0.4rem 0.8rem #c2c2c2;
+	--epods--border-color-dark: #37474f;
+	--epods--border-radius: 0.4rem;
+	--epods--border-width: 0.1rem;
+	--epods--item-bg: transparent;
+
 	--epods--dossier-input-width: 28.8rem;
 	--epods--dossier-input-modal-height: 28.2rem;
 	--epods--dossier-input-modal-footer-height: 4.2rem;
 	--epods--dossier-input-modal-body-height: 24rem;
 
-	@media screen and (min-width: $epo-laptop-small-xl) {
+	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--dossier-input-modal-height: 28.8rem;
 		--epods--dossier-input-width: 32.4rem;
 		--epods--dossier-input-modal-footer-height: 4.7rem;

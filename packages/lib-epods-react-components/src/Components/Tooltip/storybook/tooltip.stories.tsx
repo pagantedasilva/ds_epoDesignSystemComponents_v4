@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
-import { TooltipDoc as Tooltip } from './TooltipDoc';
+import { StatefulTooltip } from './TooltipDoc';
 import { Link } from '../../Link';
 import { TooltipProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { StatelessTooltip } from '../../Tooltip';
+import { Tooltip, StatelessTooltip } from '../../Tooltip';
 
 import { Textarea } from '../../Textarea';
-import { Tooltip as _Tooltip } from '../';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 import { StatefulTooltip as BaseTooltip } from '../base';
 
 export default {
 	title: 'Overlays/Tooltip',
-	component: Tooltip,
+	component: StatefulTooltip,
 	argsType: {
 		...getStorybookBaseTableConfig,
 	},
@@ -140,13 +140,13 @@ export const StatelessTooltips = (args: TooltipProps) => {
 
 export const TooltipWithAnchor = (args: TooltipProps) => {
 	return (
-		<Tooltip
+		<StatefulTooltip
 			content="Tooltip "
 			placement="right"
 			anchor={{ Anchor: 'span', anchorProps: { style: { display: 'inline-block' } } }}
 		>
 			<div style={{ display: 'inline-block' }}>Some text in DIV</div>
-		</Tooltip>
+		</StatefulTooltip>
 	);
 };
 
@@ -171,7 +171,7 @@ export const RefOverrides = () => {
 					width: '50rem',
 				}}
 			>
-				<_Tooltip
+				<Tooltip
 					ref={myRef}
 					content="Tooltips display short messages."
 					placement="left"
@@ -189,39 +189,44 @@ export const RefOverrides = () => {
 					}}
 				>
 					<Button>Open tooltip</Button>
-				</_Tooltip>
+				</Tooltip>
 			</div>
 			<div className="m-xl p-l border rounded">
 				<Button className="mb-l" disabled>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea
-					readOnly
-					value={'NO AVAILABLE IN STATEFULL COMPONENTS'}
-					className={`mb-l ${css({ minHeight: '20rem' })}`}
-				></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Inner: {
-								style: {
-									backgroundColor: 'purple',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={'NO AVAILABLE IN STATEFULL COMPONENTS'}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Inner: {
+									style: {
+										backgroundColor: 'purple',
+									},
+								},
+								Arrow: {
+									style: {
+										backgroundColor: 'purple',
+									},
 								},
 							},
-							Arrow: {
-								style: {
-									backgroundColor: 'purple',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

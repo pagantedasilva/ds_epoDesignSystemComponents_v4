@@ -32,6 +32,10 @@ export interface ISharedOwnProps {
 	 * Wraps the panel as a LI item
 	 */
 	accordionList?: boolean;
+	/**
+	 * Truncates the header text with ellipsis
+	 */
+	headerEllipsis?: boolean;
 }
 
 type ISharedExternalProps = StatefulPanelProps; //AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy

@@ -1,12 +1,13 @@
 import React from 'react';
 
-import { DocTag as Tag, IPropTypes } from './TagDoc';
+import { Tag } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Tag as _Tag } from '../';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Information/Tag',
@@ -47,7 +48,7 @@ export default {
 
 const label = 'This is a tag';
 
-export const Base = (args: IPropTypes) => {
+export const Base = () => {
 	return (
 		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
 			{label}
@@ -55,7 +56,7 @@ export const Base = (args: IPropTypes) => {
 	);
 };
 
-export const Variants = (args: IPropTypes) => {
+export const Variants = () => {
 	return (
 		<>
 			<Tag>{label}</Tag>
@@ -64,15 +65,7 @@ export const Variants = (args: IPropTypes) => {
 	);
 };
 
-const tagColours = {
-	negative: {
-		customColor: ColorPalette.red50,
-		hoverColor: ColorPalette.red100,
-		activeColor: ColorPalette.red200,
-	},
-};
-
-export const Color = (args: IPropTypes) => {
+export const Color = () => {
 	return (
 		<>
 			<Tag>{label}</Tag>
@@ -90,11 +83,11 @@ export const Color = (args: IPropTypes) => {
 	);
 };
 
-export const Disabled = (args: IPropTypes) => {
+export const Disabled = () => {
 	return <Tag disabled>{label}</Tag>;
 };
 
-export const Closeable = (args: IPropTypes) => {
+export const Closeable = () => {
 	const [showTag, setShowTag] = React.useState(true);
 	return (
 		<div>
@@ -107,7 +100,7 @@ export const Closeable = (args: IPropTypes) => {
 	);
 };
 
-export const NonCloseable = (args: IPropTypes) => {
+export const NonCloseable = () => {
 	return (
 		<Tag closeable={false} onClick={() => alert('onClick event')}>
 			{label}
@@ -117,17 +110,14 @@ export const NonCloseable = (args: IPropTypes) => {
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = React.useState<any>('');
 	const [svalue, setSValue] = React.useState([20]);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
-
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
 
 	return (
 		<div>
@@ -147,7 +137,6 @@ export const RefOverrides = () => {
 								borderBottomLeftRadius: '0.4rem',
 								borderBottomRightRadius: '0.4rem',
 								height: '2rem',
-								paddingRight: '0.2rem',
 							},
 						},
 						Text: {
@@ -182,46 +171,54 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							Root: {
-								style: {
-									borderTopLeftRadius: '0.4rem',
-									borderTopRightRadius: '0.4rem',
-									borderBottomLeftRadius: '0.4rem',
-									borderBottomRightRadius: '0.4rem',
-									height: '2rem',
-									paddingRight: '0.2rem',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								Root: {
+									style: {
+										borderTopLeftRadius: '0.4rem',
+										borderTopRightRadius: '0.4rem',
+										borderBottomLeftRadius: '0.4rem',
+										borderBottomRightRadius: '0.4rem',
+										height: '2rem',
+										paddingRight: '0.2rem',
+									},
+								},
+								Text: {
+									style: {
+										fontSize: '1.4rem',
+									},
+								},
+								Action: {
+									style: {
+										borderTopLeftRadius: '0rem',
+										borderTopRightRadius: '0.4rem',
+										borderBottomLeftRadius: '0rem',
+										borderBottomRightRadius: '0.4rem',
+										height: '2rem',
+										marginLeft: '0.3rem',
+										marginRight: '0rem',
+										width: 'auto',
+									},
 								},
 							},
-							Text: {
-								style: {
-									fontSize: '1.4rem',
-								},
-							},
-							Action: {
-								style: {
-									borderTopLeftRadius: '0rem',
-									borderTopRightRadius: '0.4rem',
-									borderBottomLeftRadius: '0rem',
-									borderBottomRightRadius: '0.4rem',
-									height: '2rem',
-									marginLeft: '0.3rem',
-									marginRight: '0rem',
-									width: 'auto',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

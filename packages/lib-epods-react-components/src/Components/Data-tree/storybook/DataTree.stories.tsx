@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 
-import { DocDataTree as DataTree, IPropTypes } from './DataTreeDoc';
+import { DataTree, DataTreeProps } from '..';
 import { Column } from '../../Column';
 import { Input } from '../../Input';
 import { Button } from '../../Button';

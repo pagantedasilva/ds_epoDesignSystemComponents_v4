@@ -8,7 +8,10 @@ import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { overrides, warning, ...rest } = props;
+	const { overrides, ...rest } = props;
+
+	const _iconSize =
+		props.size === 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 
 	return (
 		<Input
@@ -23,28 +26,34 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					: customOverrides(rest, HTMLAttrs.dataProps, HTMLAttrs.ariaProps, HTMLAttrs.rest)
 			}
 			endEnhancer={
-				props.iconAfter && (
+				props.iconAfter ? (
 					<MIcon
 						icon={props.iconAfter}
-						size="1.8rem"
+						size={_iconSize}
 						color={
 							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
 						}
 						aria-hidden="true"
 						// @ts-ignore - // TODO: Check with Joao
-						focusable="false"
+						focusable={false}
 					/>
+				) : (
+					props.endEnhancer
 				)
 			}
 			startEnhancer={
-				props.iconBefore && (
+				props.iconBefore ? (
 					<MIcon
 						icon={props.iconBefore}
-						size="1.8rem"
+						size={_iconSize}
 						color={
 							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
 						}
+						aria-hidden="true"
+						focusable={false}
 					/>
+				) : (
+					props.startEnhancer
 				)
 			}
 		/>

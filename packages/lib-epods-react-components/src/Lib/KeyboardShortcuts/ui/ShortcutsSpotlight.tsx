@@ -64,12 +64,7 @@ const Transcript = styled('span', {
 	zIndex: 100,
 });
 
-const CustomSelect: React.FC<SelectProps & {
-	micButtonProps: ButtonProps;
-	renderMic?: boolean;
-	isListening: boolean;
-	transcript?: string;
-}> = ({ micButtonProps, isListening, renderMic = false, transcript, ...rest }) => {
+const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 	return (
 		<Select
 			type={TYPE.search}
@@ -85,38 +80,6 @@ const CustomSelect: React.FC<SelectProps & {
 						'data-epo': 'epo-dropdown', // TODO add version suffix
 					},
 				},
-				Placeholder: {
-					component: (props: any) => {
-						if (isListening) {
-							if (transcript) {
-								return null;
-							}
-							return <StyledPlaceholder {...props}>listening...</StyledPlaceholder>;
-						}
-
-						return <StyledPlaceholder {...props} />;
-					},
-				},
-				IconsContainer: {
-					component: (props: any) => {
-						return (
-							<>
-								<StyledIconsContainer {...props} />
-								{renderMic ? (
-									<Button
-										aria-label="Voice shortcuts"
-										theme="toggle"
-										type="button"
-										className="px-xs"
-										{...micButtonProps}
-									>
-										<MIcon icon="mic" size={'20px'} aria-hidden="true" />
-									</Button>
-								) : null}
-							</>
-						);
-					},
-				},
 				ClearIcon: {
 					component: () => <MIcon icon="clear" size="18px" color="var(--epods--dropdrown-text-color)" />,
 				},
@@ -128,16 +91,6 @@ const CustomSelect: React.FC<SelectProps & {
 						...borderStyle('none'),
 					} as StyleObject,
 				},
-				// InputContainer: {
-				// 	component: (props: any) => {
-				// 		return (
-				// 			<>
-				// 				<StyledInputContainer {...props} />
-				// 				{transcript && isListening ? <span>{transcript}</span> : null}
-				// 			</>
-				// 		);
-				// 	},
-				// },
 				SearchIcon: {
 					component: () => <MIcon icon={'search'} size="18px" color={'#0B0C0C'} />,
 				},
@@ -190,50 +143,8 @@ const CustomSelect: React.FC<SelectProps & {
 export const ShortcutsSpotlight: React.FC<{
 	initialFocusOnMic?: boolean;
 	onComplete: () => void;
-}> = ({ onComplete, initialFocusOnMic = false }) => {
+}> = ({ onComplete }) => {
 	const { state } = useKeyboardManagerState();
-
-	const [isListening, setIsListening] = React.useState(initialFocusOnMic);
-	const commands = Object.keys(state.shortcuts)
-		.map(id => {
-			const shortcut = state.shortcuts[id];
-
-			return {
-				command: shortcut.name,
-				callback: (...args: any[]) => {
-					setIsListening(false);
-					SpeechRecognition.stopListening();
-					resetTranscript();
-					if (shortcut.handler) {
-						onComplete();
-						shortcut.handler(...args);
-					}
-				},
-				isFuzzyMatch: true,
-				fuzzyMatchingThreshold: 0.7,
-				bestMatchOnly: true,
-			};
-		})
-		.filter(Boolean);
-	const { transcript, resetTranscript } = useSpeechRecognition({
-		commands: commands.concat(
-			// @ts-ignore
-			VOICE_SHORTCUTS.map(def => ({
-				...def,
-				callback: (...args: any) => {
-					def.callback(...args);
-					setIsListening(false);
-					SpeechRecognition.stopListening();
-					resetTranscript();
-					onComplete();
-				},
-				// isFuzzyMatch: true,
-				// fuzzyMatchingThreshold: 0.7,
-				// bestMatchOnly: true,
-			})),
-		),
-		clearTranscriptOnListen: true,
-	});
 
 	const controlRef = React.useRef<HTMLInputElement | HTMLDivElement>(null);
 	const shortcuts = Object.values(state.shortcuts);
@@ -249,7 +160,8 @@ export const ShortcutsSpotlight: React.FC<{
 	const [results, setResults] = React.useState<Array<Fuse.FuseResult<KeyboardShortcutState>>>([]);
 	// TODO: stackoverflow.com/questions/63288798/typescript-error-on-importing-fuse-js-library
 
-	React.useEffect(() => {
+	const [isLoading, setIsLoading] = React.useState(false); // TODO: review 3.0 @Joao
+	/* React.useEffect(() => {
 		if (transcript.indexOf('stop') !== -1) {
 			resetTranscript();
 			SpeechRecognition.stopListening();
@@ -269,7 +181,7 @@ export const ShortcutsSpotlight: React.FC<{
 				}, 100);
 			}
 		}
-	}, [initialFocusOnMic, controlRef, resetTranscript]);
+	}, [initialFocusOnMic, controlRef, resetTranscript]); */
 
 	const handleInputChange = function(term: string) {
 		if (!term) {
@@ -285,9 +197,7 @@ export const ShortcutsSpotlight: React.FC<{
 			<Backdrop />
 			<Container>
 				<CustomSelect
-					transcript={transcript}
 					aria-label="Search shortcuts"
-					isListening={isListening}
 					controlRef={controlRef}
 					escapeClearsValue={true}
 					placeholder={'Type shortcuts or use voice input'}
@@ -328,25 +238,7 @@ export const ShortcutsSpotlight: React.FC<{
 							/>
 						);
 					}}
-					renderMic={SpeechRecognition.browserSupportsSpeechRecognition()}
-					micButtonProps={{
-						isSelected: isListening,
-						// @ts-ignore
-						onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
-							// So the select doesn't get focus
-							event.stopPropagation();
-							if (isListening) {
-								setIsListening(false);
-								SpeechRecognition.stopListening();
-							} else {
-								setIsListening(true);
-								resetTranscript();
-								SpeechRecognition.startListening();
-							}
-						},
-					}}
 				/>
-				{isListening && transcript ? <Transcript>{transcript}</Transcript> : null}
 			</Container>
 		</Aside>
 	);

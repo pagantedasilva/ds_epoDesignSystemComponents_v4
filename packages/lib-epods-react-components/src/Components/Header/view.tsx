@@ -60,7 +60,6 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 				border: '0',
 				background: 'transparent',
 				marginLeft: 'var(--epods--header-menu-margin-left)',
-				marginRight: '0',
 				padding: '0',
 			})}
 		>

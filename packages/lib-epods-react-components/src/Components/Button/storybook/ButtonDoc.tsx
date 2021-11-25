@@ -1,4 +1,4 @@
-import { Button } from '../index';
+import { Button as BaseButton } from '../index';
 import React, { FC, ReactNode } from 'react';
 import { ISmartCustomProps } from '../types';
 
@@ -42,7 +42,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Defines the size of the component
 	 */
-	size?: 'compact' | 'default' | 'large';
+	size?: 'compact' | 'default' | 'large' | 'mini';
 	/**
 	 * Defines the type of the component
 	 */
@@ -57,9 +57,9 @@ export interface IPropTypes extends ISmartCustomProps {
 	endEnhancer?: ReactNode;
 }
 
-export const DocButton: FC<IPropTypes> = props => {
+export const Button: FC<IPropTypes> = props => {
 	// @ts-ignore
-	return <Button {...props} />;
+	return <BaseButton {...props} />;
 };
 
-export default React.memo(Button);
+export default React.memo(BaseButton);

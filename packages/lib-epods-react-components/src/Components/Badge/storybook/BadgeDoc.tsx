@@ -1,4 +1,4 @@
-import { Badge } from '../index';
+import { Badge as BaseBadge } from '../index';
 import React, { FC, ReactNode } from 'react';
 import { IBadgeColors } from '../types';
 import { BaseCustomProps } from '../../../Utilities/types/SharedProps';
@@ -14,8 +14,8 @@ export interface IPropTypes extends BaseCustomProps {
 	children?: ReactNode;
 }
 
-export const DocBadge: FC<IPropTypes> = props => {
-	return <Badge {...props} />;
+export const Badge: FC<IPropTypes> = props => {
+	return <BaseBadge {...props} />;
 };
 
 export default React.memo(Badge);

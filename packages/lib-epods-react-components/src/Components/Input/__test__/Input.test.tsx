@@ -1,10 +1,19 @@
 import React from 'react';
-import { render } from '@testing-library/react';
-
+import { axe, toHaveNoViolations } from 'jest-axe';
+import { render, screen, cleanup } from '@testing-library/react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Input } from '../';
+import { Input, TestInput } from '../';
 
 describe('Input component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestInput />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const InputWithTheme = wrappedWithTheme(
 			<Input
@@ -70,7 +79,9 @@ describe('Input component', () => {
 				type="password"
 			/>,
 		);
-		const { getByText } = render(<InputWithTheme />);
-		expect(getByText('Show password text')).toBeInTheDocument();
+		const { getByTestId } = render(<InputWithTheme />);
+
+		expect(getByTestId('epo-input').children[0].children[0]).toHaveAttribute('type', 'password');
+		expect(screen.getByText('visibility')).toBeInTheDocument();
 	});
 });

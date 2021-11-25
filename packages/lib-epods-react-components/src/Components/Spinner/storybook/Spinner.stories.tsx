@@ -45,6 +45,6 @@ export const PresetSize = ({ presetSize = 'large', ...rest }: IPropTypes) => {
 	return <Spinner presetSize={presetSize} {...rest} />;
 };
 
-export const CustomSize = ({ size = 150, ...rest }: IPropTypes) => {
+export const CustomSize = ({ size = '150px', ...rest }: IPropTypes) => {
 	return <Spinner size={size} {...rest} />;
 };

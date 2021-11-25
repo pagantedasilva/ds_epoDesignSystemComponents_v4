@@ -78,7 +78,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			<Tabs
 				// ref={ref}  // TODO : not accepted review on the next version
 				activeKey={activeKey}
-				onChange={({ activeKey }) => setActiveKey(activeKey)}
+				onChange={({ activeKey }: { activeKey: React.Key }) => setActiveKey(activeKey)}
 				orientation={orientation}
 				fill={fill}
 				activateOnFocus={activateOnFocus}
@@ -90,9 +90,9 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 				}
 			>
 				{props.items &&
-					props.items.map((item: any) => {
+					props.items.map((item: any, index: number) => {
 						return (
-							<Tab key={item.value} title={item.title}>
+							<Tab key={index} title={item.title}>
 								{item.allowed === false ? null : item.content}
 							</Tab>
 						);

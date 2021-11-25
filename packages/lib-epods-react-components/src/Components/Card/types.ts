@@ -21,13 +21,13 @@ export interface ISharedOwnProps {
 	 */
 	headerEllipsis?: boolean;
 	/**
+	 * Hides the header
+	 */
+	hideHeader?: boolean;
+	/**
 	 * Set the header background color
 	 */
 	headerBackground?: string;
-	/**
-	 * Content of the card
-	 */
-	children?: ReactNode;
 	/**
 	 * Expands the card using all the available height
 	 */
@@ -36,9 +36,13 @@ export interface ISharedOwnProps {
 	 * Hide the separator between the header and the body
 	 */
 	hideSeparator?: boolean;
+	/**
+	 * Content of the card
+	 */
+	children?: ReactNode;
 }
 
-type ISharedExternalProps = Omit<Omit<CardProps, 'title'>, 'headerImage'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<CardProps, 'headerImage'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

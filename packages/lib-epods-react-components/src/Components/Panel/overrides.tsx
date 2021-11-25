@@ -64,6 +64,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 				part: `epo-panel-${meta.version}`,
 				id: uniqueIdContent,
 				'aria-labelledby': uniqueIdHeader,
+				$as: 'section',
 			},
 		},
 	};

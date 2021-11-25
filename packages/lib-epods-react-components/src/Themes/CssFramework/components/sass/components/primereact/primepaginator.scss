@@ -9,12 +9,18 @@
 	.p-paginator {
 		span.p-paginator-pages {
 			button.p-highlight {
-				border: 0.1rem solid #cfd8dc;
-				background: #e3f2fd;
-				color: #066ae3;
+				border: 0.1rem solid var(--epods--color-bluegrey-100);
+				background: var(--epods--color-blue-50);
+				color: var(--epods--color-blue-a-700);
 				margin-right: 0.4rem;
 				box-sizing: border-box;
 				border-radius: 0.4rem;
+			}
+
+			button.p-page-btn {
+				max-width: var(--epods--paginator--page-btn-max-width);
+				height: var(--epods--paginator--page-btn-height);
+				width: var(--epods--paginator--page-btn-width);
 			}
 		}
 
@@ -23,20 +29,37 @@
 		}
 
 		.p-dropdown {
-			height: 3rem;
-			width: 6rem;
+			height: var(--epods--paginator--rows-dropdown-height);
+			width: var(--epods--paginator--rows-dropdown-width);
 
 			.p-dropdown-label {
 				line-height: 2.4rem;
 				position: relative;
 				bottom: 0.3rem;
-				font-size: 1.6rem;
+				font-size: var(--epods--font-size-p);
 				text-align: center;
+				font-family: var(--epods--font-secondary);
 			}
 
 			.p-dropdown-trigger > .pi-chevron-down {
 				margin-top: 0.4rem;
+				color: var(--epods--color-grey-950);
 			}
+		}
+
+		.p-dropdown:not(.p-disabled):hover {
+			border-color: var(--epods--paginator-background-color-hover);
+		}
+
+		.p-dropdown:not(.p-disabled).p-focus {
+			outline-color: var(--epods--color-focus);
+			outline-offset: -.1rem;
+			outline-style: solid;
+			outline-width: .2rem;
+		}
+
+		.p-dropdown:focus {
+			box-shadow: 0 0 0 0.2rem var(--epods--color-focus);
 		}
 
 		.first-page-link {
@@ -89,6 +112,24 @@
 			max-width: var(--epods--paginator--page-link-max-width);
 			height: var(--epods--paginator--page-link-height);
 			width: var(--epods--paginator--page-link-width);
+		}
+
+		.first-page-toolbar {
+			margin: 0;
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		.last-page-toolbar {
+			margin: 0;
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
+
+		.next-page-toolbar,
+		.prev-page-toolbar {
+			margin: 0;
+			border-radius: 0;
 		}
 	}
 }

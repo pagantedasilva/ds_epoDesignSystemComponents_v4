@@ -1,0 +1,12 @@
+ul[data-epo="epo-list"] li:not([role="option"]),
+ul[data-baseweb="menu"] li:not([role="option"]) {
+    border-bottom: 1px solid #afafaf;
+    font-family: var(--epods--font-secondary);
+    color: #4a4b53;
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: var(--epods--space-inset-m);
+    list-style: none;
+    margin-right: var(--epods--space-inset-m);
+    margin-bottom: var(--epods--space-inset-xs);
+}

@@ -1,9 +1,19 @@
 import React from 'react';
-import { render } from '@testing-library/react';
+import { render, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Button } from '../';
+import { Button, TestButton } from '../';
 
-describe('button component', () => {
+describe('Button component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<TestButton />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const { getByTestId } = render(
 			<Button theme="primary" data-testid="epo-button">
@@ -37,6 +47,7 @@ describe('button component', () => {
 				click me
 			</Button>,
 		);
+
 		expect(getByTestId('epo-button')).toHaveAttribute('theme', 'secondary');
 		expect(getByTestId('epo-button')?.firstChild?.firstChild).toHaveClass('icon-warning');
 	});
@@ -47,6 +58,7 @@ describe('button component', () => {
 				click me
 			</Button>,
 		);
+
 		expect(getByTestId('epo-button')).toHaveAttribute('theme', 'tertiary');
 		expect(getByTestId('epo-button')?.lastChild?.firstChild).toHaveClass('icon-check');
 	});
@@ -57,6 +69,7 @@ describe('button component', () => {
 				click me
 			</Button>,
 		);
+
 		const button = getByTestId('epo-button');
 		expect(button).toHaveAttribute('mode', 'radio');
 		expect(button).toHaveAttribute('aria-checked', 'false');
@@ -68,6 +81,7 @@ describe('button component', () => {
 				click me
 			</Button>,
 		);
+
 		const button = getByTestId('epo-button');
 		expect(button).toHaveAttribute('mode', 'checkbox');
 		expect(button).toHaveAttribute('aria-checked', 'true');

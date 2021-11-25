@@ -1,11 +1,20 @@
 import React from 'react';
-import { render, screen, fireEvent } from '@testing-library/react';
-
-import { Datepicker } from '../';
+import { render, screen, fireEvent, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+import { Datepicker, TestDatepicker } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { FormControl } from '../../Form-control';
 
 describe('Datepicker component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<TestDatepicker />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
 	test('is rendered', () => {
 		const onChange = jest.fn();
 
@@ -222,6 +231,28 @@ describe('Datepicker component', () => {
 			await fireEvent.click(screen.getByText('April 2021'));
 
 			expect(screen.getByText('April 2021')).toBeInTheDocument();
+		}
+	});
+
+	test('is rendered with base icons', async () => {
+		const onChange = jest.fn();
+
+		const DPComponent = wrappedWithTheme(
+			<FormControl positive label={'label'} caption={() => 'caption'}>
+				<Datepicker onChange={onChange} value={new Date()} />
+			</FormControl>,
+		);
+
+		const { container } = render(<DPComponent />);
+		const element = container.querySelector('input');
+
+		if (element) {
+			element.focus();
+			await fireEvent.click(element);
+			expect(screen.getByText('calendar_today')).toBeInTheDocument();
+			expect(screen.getByText('chevron_left')).toBeInTheDocument();
+			expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+			expect(screen.getByText('chevron_right')).toBeInTheDocument();
 		}
 	});
 });

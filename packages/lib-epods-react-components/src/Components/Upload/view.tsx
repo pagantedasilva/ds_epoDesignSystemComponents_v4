@@ -1,5 +1,5 @@
-import React, { forwardRef } from 'react';
-import { Icon } from '../Icon';
+import React from 'react';
+import { MIcon } from '../Icon';
 import { useStyletron } from 'baseui';
 import { languageProvider } from './i18n';
 import { FileUpload } from 'primereact/fileupload';
@@ -7,12 +7,12 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
 import * as meta from '../../meta-data.json';
 
-const EmptyTmpt = () => {
+const EmptyTemplate = ({ dragDropLabel }: any) => {
 	const [useCss] = useStyletron();
 	return (
 		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
-			<Icon icon="publish" color="rgb(159, 164, 170)"></Icon>
-			<span>{languageProvider.en.dragdropArea}</span>
+			<MIcon icon="file_upload" color="rgb(159, 164, 170)" size="var(--epods--icon-small)" />
+			<span>{dragDropLabel}</span>
 		</div>
 	);
 };
@@ -20,20 +20,30 @@ const EmptyTmpt = () => {
 export const View = (props: IDummyProps) => {
 	const { rootref, testId = 'epo-upload', ...rest } = props;
 	const cssVersion = `epo-upload-${meta.version}`;
-	
+
+	const uploadOptions = {
+		label: props.uploadLabel || languageProvider.en.uploadLabel,
+		icon: <MIcon icon="file_upload" size="var(--epods--icon-small)" />,
+		className: 'pi-upload-button',
+	};
+
+	const cancelOptions = {
+		label: props.cancelLabel || languageProvider.en.cancelLabel,
+		icon: <MIcon icon="delete_sweep" color="var(--epods--color-grey-700)" size="var(--epods--icon-small)" />,
+		className: 'pi-delete-button',
+	};
+
 	return (
-		<div
-			data-testid={testId}
-			data-epo={cssVersion}
-			{...{ part: cssVersion }}
-			className={cssVersion}
-		>
+		<div data-testid={testId} data-epo={cssVersion} {...{ part: cssVersion }} className={cssVersion}>
 			<FileUpload
 				ref={rootref}
 				{...rest}
 				chooseLabel={props.chooseLabel || languageProvider.en.chooseLabel}
-				cancelLabel={props.cancelLabel || languageProvider.en.cancelLabel}
-				emptyTemplate={() => <EmptyTmpt />}
+				uploadOptions={uploadOptions}
+				cancelOptions={cancelOptions}
+				emptyTemplate={() => (
+					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
+				)}
 				multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}

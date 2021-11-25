@@ -1,6 +1,6 @@
 import React from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { DocSkeleton as Skeleton, IPropTypes } from './SkeletonDoc';
+import { Skeleton, IPropTypes } from './SkeletonDoc';
 
 export default {
 	title: 'Information/Skeleton',

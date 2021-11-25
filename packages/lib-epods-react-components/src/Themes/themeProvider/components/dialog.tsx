@@ -20,9 +20,6 @@ export const CustomDialog = {
 	dialogNeutralText: 'var(--epods--color-text-brand)',
 	borderColorNeutral: 'var(--epods--color-border)',
 
-	dialogBodyPaddingHorizontal: 'var(--epods--dialog-body-padding-horizontal)',
-	dialogBodyPaddingVertical: 'var(--epods--dialog-body-padding-vertical)',
-
 	footerMargin: 'var(--epods--dialog-footer-margin)',
 
 	iconSize: 'var(--epods--dialog-header-icon-size)',

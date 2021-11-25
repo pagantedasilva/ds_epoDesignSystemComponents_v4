@@ -1,12 +1,13 @@
 import React from 'react';
 
-import { DocBadge as Badge, IPropTypes } from './BadgeDoc';
+import { Badge, IPropTypes } from './BadgeDoc';
 import { Badge as _Badge } from '../';
 
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
+import { FormControl } from '../../Form-control';
 
 export default {
 	title: 'Information/Badge',
@@ -47,7 +48,17 @@ export const Themes = ({ children = 'Badge', ...args }: IPropTypes) => {
 			<Badge className="mr-l" theme="grey">
 				400
 			</Badge>
-			<Badge>5000</Badge>
+		</>
+	);
+};
+
+export const Placement = ({ children = 50, ...args }: IPropTypes) => {
+	const [css] = useStyletron();
+	return (
+		<>
+			<Button iconBefore="search">
+				<Badge theme="green" className={`position-absolute ${css({ right: '-25%', top: '-25%' })}`}>1</Badge>
+			</Button>
 		</>
 	);
 };
@@ -78,14 +89,23 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={'Customizable via className: \n\n className={css({ backgroundColor: "purple" })}'}
-				></Textarea>
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={'Customizable via className: \n\n className={css({ backgroundColor: "purple" })}'}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);

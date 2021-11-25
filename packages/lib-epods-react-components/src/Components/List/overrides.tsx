@@ -1,10 +1,10 @@
 import React from 'react';
 import { ListItemStyle } from './styles';
 import { useStyletron } from '../../Themes';
-import { DocCheckbox as Checkbox } from '../Checkbox/storybook/CheckboxDoc';
+import { Checkbox } from '../Checkbox';
 import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
-import { MIcon } from '../Icon';
+import { MIcon, NoIcon } from '../Icon';
 import * as meta from '../../meta-data.json';
 
 const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
@@ -12,16 +12,46 @@ const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.l
 export const RenderBasicItemsList = (item: TItem) => {
 	const [css] = useStyletron();
 
+	let enhancer;
+	if (typeof item.icon == 'string') {
+		enhancer = (
+			<MIcon
+				icon={item.icon}
+				size="var(--epods--icon-size-small)"
+				color="var(--epods--color-grey-900)"
+				title={item.icon}
+				className={css({
+					marginRight: 'var(--epods--space-inset-s)',
+				})}
+			/>
+		);
+	}
+	if (typeof item.icon == 'boolean' && item.icon === false) {
+		enhancer = (
+			<NoIcon
+				className={css({
+					marginRight: 'var(--epods--space-inset-s)',
+				})}
+			/>
+		);
+	}
+
 	return (
-		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-			<div style={{ display: 'flex', alignItems: 'center' }}>
-				<MIcon
-					icon={item.icon}
-					size="var(--epods--icon-size-small)"
-					color="var(--epods--color-text-primary)"
-					title={item.icon}
-					className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
-				/>
+		<div
+			style={{
+				display: 'flex',
+				justifyContent: 'space-between',
+				alignItems: 'center',
+				width: '100%',
+			}}
+		>
+			<div
+				style={{
+					display: 'flex',
+					alignItems: 'center',
+				}}
+			>
+				{enhancer}
 				{item.label}
 			</div>
 			{hasSubItems(item) && (
@@ -33,54 +63,104 @@ export const RenderBasicItemsList = (item: TItem) => {
 
 export const RenderCheckboxItemsList = (item: TItem) => {
 	return (
-		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-			<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked}>
-				{item.label}
-			</Checkbox>
+		<div style={{ display: 'flex', alignItems: 'center' }}>
+			<Checkbox aria-label="List Checkbox label" name="test-name" checked={item.checked} />
+			{item.label}
 		</div>
 	);
 };
 
-const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
-	<StatefulMenu
-		size="compact"
-		items={itemsParameter}
-		overrides={{
-			List: {
-				style: {
-					width: '300px',
+export const RenderChildComponents = ({
+	close,
+	onItemSelect,
+	items: itemsParameter,
+	size,
+	styleListContainer = {
+		width: '300px',
+	},
+}: {
+	close?: any;
+	onItemSelect: any;
+	items: any;
+	size?: string;
+	styleListContainer?: any;
+}) => {
+	return (
+		<StatefulMenu
+			items={itemsParameter}
+			onItemSelect={(item: any) => {
+				close && close();
+				onItemSelect && onItemSelect(item);
+			}}
+			overrides={{
+				List: {
+					style: {
+						boxShadow: '0 0 0 transparent',
+						...styleListContainer,
+					},
+					props: {
+						'data-epo': `epo-list-${meta.version}`,
+						part: `epo-list-${meta.version}`,
+					},
 				},
-			},
-			Option: {
-				props: {
-					getItemLabel: (item: any) => {
-						return <RenderBasicItemsList {...item} />;
-					},
-					getChildMenu: (item: any) => {
-						return item.subList ? <RenderChildComponents items={item.subList} /> : null;
-					},
-					overrides: {
-						ListItem: {
-							style: ListItemStyle,
+				/* OptgroupHeader: {    // TODO: v3.0
+					style: ({ $theme }) => {
+						return {
+						}
+					}
+				}, */
+				Option: {
+					props: {
+						'data-size': size,
+						getItemLabel: (item: any) => {
+							return <RenderBasicItemsList {...item} />;
+						},
+						getChildMenu: (item: any) => {
+							return item.subList ? (
+								<RenderChildComponents
+									styleListContainer={styleListContainer}
+									close={close}
+									size={size}
+									onItemSelect={onItemSelect}
+									items={item.subList}
+								/>
+							) : null;
+						},
+						overrides: {
+							ListItem: {
+								style: ({ $theme, $selected, $isHighlighted }: any) =>
+									ListItemStyle({ $theme, $selected, $isHighlighted, size }),
+							},
 						},
 					},
 				},
-			},
-		}}
-	/>
-);
+			}}
+		/>
+	);
+};
 
 export const overrides = (props: IDummyProps) => {
-	const { styleListContainer = {} } = props;
+	const {
+		styleListContainer = {
+			width: '300px',
+		},
+		size = 'default',
+	} = props;
 
 	return {
 		List: {
 			style: {
 				...styleListContainer,
+				boxShadow: '0 0 0 transparent',
+			},
+			props: {
+				'data-epo': `epo-list-${meta.version}`,
+				part: `epo-list-${meta.version}`,
 			},
 		},
 		Option: {
 			props: {
+				'data-size': size,
 				getItemLabel: (item: any) => {
 					return props.multiselect ? (
 						<RenderCheckboxItemsList {...item} />
@@ -89,13 +169,22 @@ export const overrides = (props: IDummyProps) => {
 					);
 				},
 				getChildMenu: (item: any) => {
-					return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+					return item.subList ? (
+						<RenderChildComponents
+							styleListContainer={styleListContainer}
+							onItemSelect={props.onItemSelect}
+							items={item.subList}
+							size={size}
+						/>
+					) : null;
 				},
 				'data-epo': `epo-list-${meta.version}`,
 				part: `epo-list-${meta.version}`,
 				overrides: {
 					ListItem: {
-						style: ListItemStyle,
+						style: ({ $theme, $selected, $isHighlighted }: any) => {
+							return ListItemStyle({ $theme, $selected, $isHighlighted, size });
+						},
 					},
 				},
 			},

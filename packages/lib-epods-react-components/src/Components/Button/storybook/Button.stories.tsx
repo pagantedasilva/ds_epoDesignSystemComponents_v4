@@ -1,18 +1,20 @@
 import React from 'react';
-
-import { DocButton as Button, IPropTypes } from './ButtonDoc';
+import { Button, IPropTypes } from './ButtonDoc';
 import { Textarea } from '../../Textarea';
 import { Button as _Button } from '../';
 import { Button as BaseButton, ButtonProps } from '../base';
-
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
+import { Link } from '../../Link';
 
 export default {
 	title: 'Basics/Button',
 	component: Button,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' } },
+		theme: {
+			table: { category: 'Theming and layout' },
+			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom', 'outline'],
+		},
 		size: { table: { category: 'Theming and layout' } },
 		shape: { table: { category: 'Theming and layout' } },
 		isSelected: { table: { category: 'Theming and layout' } },
@@ -50,7 +52,11 @@ export default {
 	},
 };
 
-export const Info = ({ children = 'Button', ...args }: IPropTypes) => <Button {...args}>{children}</Button>;
+export const Info = ({ children = 'Button', ...args }: IPropTypes) => (
+	<Button {...args} className="m-l">
+		{children}
+	</Button>
+);
 
 export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
@@ -104,46 +110,70 @@ export const Toggle = ({ children = 'Button', ...args }: IPropTypes) => {
 		</>
 	);
 };
+
 export const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} className="mr-s">
-				Primary
-			</Button>
-			<Button {...args} className="mr-s" size="compact">
-				Secondary
-			</Button>
-			<Button {...args} size="large">
-				Tertiary
-			</Button>
+			<div className="mb-s">
+				<Button {...args} size="large" className="mr-s">
+					Large
+				</Button>
+				<Button {...args} className="mr-s">
+					Default
+				</Button>
+				<Button {...args} className="mr-s" size="compact">
+					Compact
+				</Button>
+				<Button {...args} className="mr-s" size="mini">
+					Mini
+				</Button>
+			</div>
+			<div className="mb-s">
+				<Button {...args} iconBefore="create" size="large" className="mr-s">
+					Large
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s">
+					Default
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s" size="compact">
+					Compact
+				</Button>
+				<Button {...args} iconBefore="create" className="mr-s" size="mini">
+					Mini
+				</Button>
+			</div>
+			<div className="mb-s">
+				<Button {...args} iconBefore="create" size="large" className="mr-s" />
+				<Button {...args} iconBefore="create" className="mr-s" />
+				<Button {...args} iconBefore="create" className="mr-s" size="compact" />
+				<Button {...args} iconBefore="create" className="mr-s" size="mini" />
+			</div>
 		</>
 	);
 };
+
 export const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} className="mr-s">
-				default
-			</Button>
-			<Button {...args} className="mr-s" shape="pill">
+			<Button {...args}>default</Button>
+			<Button {...args} shape="pill">
 				pill
 			</Button>
-			<Button {...args} className="mr-s" shape="round">
+			<Button {...args} shape="round">
 				round
 			</Button>
-			<Button {...args} className="mr-s" shape="square">
+			<Button {...args} shape="square">
 				square
 			</Button>
-			<Button {...args} className="mr-s" shape="last">
+			<Button {...args} shape="last">
 				last
 			</Button>
-			<Button {...args} className="mr-s" shape="first">
+			<Button {...args} shape="first">
 				first
 			</Button>
 		</>
 	);
 };
-
 export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
@@ -153,26 +183,32 @@ export const Icons = ({ children = 'Button', ...args }: IPropTypes) => {
 			<Button {...args} className="mr-s" iconBefore="fullscreen" theme="toggle" isSelected>
 				Full screen
 			</Button>
-			<Button {...args} className="mr-s" iconBefore="cancel" aria-label="action_name" theme="secondary" />
+			<Button {...args} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary" />
 			<Button {...args} className="mr-s" iconBefore="send" aria-label="action_name" />
 		</>
 	);
 };
-
 export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
-			<Button {...args} theme="tertiary-phantom" className="mr-l">
-				Print
-			</Button>
-			<Button {...args} theme="tertiary-phantom" iconAfter="mode_edit" className="mr-l">
-				Button
-			</Button>
-			<Button {...args} iconBefore="print" theme="tertiary-phantom" />
+			<div className="mb-m">
+				<Button {...args} theme="tertiary-phantom" iconBefore="star">
+					Favourites
+				</Button>
+			</div>
+			<div className="mb-m">
+				<Button {...args} theme="tertiary-phantom" iconBefore="search">
+					Search
+				</Button>
+			</div>
+			<div className="mb-m">
+				<Button {...args} className="mr-s" iconBefore="person" theme="tertiary-phantom">
+					User
+				</Button>
+			</div>
 		</>
 	);
 };
-
 export const Loading = ({ children = 'Button', ...args }: IPropTypes) => {
 	const [started, setStart] = React.useState(false);
 	React.useEffect(() => {

@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
-import { DocTabs as Tabs, IPropTypes } from './TabsMotionDoc';
-
+import { Tabs, IPropTypes } from './TabsMotionDoc';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab-motion';
@@ -49,7 +48,7 @@ export default {
 export const Info = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<Tabs>
+		<Tabs arrows>
 			<Tab title="First">Content 1</Tab>
 			<Tab title="Second">Content 2</Tab>
 			<Tab title="Third">Content 3</Tab>
@@ -244,37 +243,45 @@ export const RefOverrides = () => {
 				>
 					Press to get the REF
 				</Button>
-				<h4>Ref result</h4>
-				<Textarea readOnly value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
-				<h4>Override</h4>
-				<Textarea
-					readOnly
-					className={css({ minHeight: '30rem' })}
-					value={JSON.stringify(
-						{
-							TabHighlight: {
-								style: {
-									':after': {
-										boxShadow: 'var(--epods--color-signal-success-icon) 0rem 0rem 0.6rem -0.1rem',
-										backgroundColor: 'var(--epods--color-signal-success-border)',
-										width: '1rem',
-										minWidth: 'none',
-										maxHeight: 'none',
-										height: '1rem',
-										borderRadius: '50%',
+				<FormControl label="Ref result">
+					<Textarea
+						id="ref"
+						readOnly
+						value={value}
+						className={`mb-l ${css({ minHeight: '20rem' })}`}
+					></Textarea>
+				</FormControl>
+				<FormControl label="Override">
+					<Textarea
+						id="override"
+						readOnly
+						className={css({ minHeight: '30rem' })}
+						value={JSON.stringify(
+							{
+								TabHighlight: {
+									style: {
+										':after': {
+											boxShadow: 'var(--epods--color-bluegrey-500) 0rem 0rem 0.6rem -0.1rem',
+											backgroundColor: 'var(--epods--color-bluegrey-500)',
+											width: '1rem',
+											minWidth: 'none',
+											maxHeight: 'none',
+											height: '1rem',
+											borderRadius: '50%',
+										},
+									},
+								},
+								TabList: {
+									style: {
+										backgroundColor: 'var(--epods--color-signal-success)',
 									},
 								},
 							},
-							TabList: {
-								style: {
-									backgroundColor: 'var(--epods--color-signal-success-bg)',
-								},
-							},
-						},
-						null,
-						4,
-					)}
-				></Textarea>
+							null,
+							4,
+						)}
+					></Textarea>
+				</FormControl>
 			</div>
 		</div>
 	);
