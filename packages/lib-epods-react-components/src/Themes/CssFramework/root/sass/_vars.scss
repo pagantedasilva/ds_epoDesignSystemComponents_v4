@@ -1,5 +1,3 @@
-@use "../../abstracts/breakpoints" as breakpoints;
-
 :root,
 .light {
 		/* Text */
@@ -404,10 +402,10 @@
   --epods--color-sidebar-selected-border-left: var(--epods--color-blue-50);
   --epods--color-sidebar-selected-border-right: var(--epods--color-blue-100);
   --epods--color-sidebar-hover: var(--epods--color-bluegrey-50);
-  @media only screen and (min-width: breakpoints.$epo-laptop-xl2) {
+  @media only screen and (min-width: $epo-laptop-xl2) {
     --epods--sidebar-item-height: 5rem;
   }
-  @media only screen and (min-width: breakpoints.$epo-desktop-2017-xxl) {
+  @media only screen and (min-width: $epo-desktop-2017-xxl) {
     --epods--sidebar-item-height: 4rem;
   }
 }
