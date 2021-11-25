@@ -32,7 +32,7 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		borderRightColor: isactive === 'true' ? 'var(--epods--item-selected-mark)' : 'var(--epods--item-bg)',
 		color: isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)',
 		fontSize: 18,
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)',
 		fontWeight: 'normal',
 		lineHeight: 24 / 18,
 		textDecoration: 'none',

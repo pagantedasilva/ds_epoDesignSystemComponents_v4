@@ -1,5 +1,4 @@
 import React from 'react';
-import '../../../Themes/CssFramework/layout/sass/main.scss';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {

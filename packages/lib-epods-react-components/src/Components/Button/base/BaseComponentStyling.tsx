@@ -6,37 +6,36 @@ export const BaseComponentStyling = (props: any, childrenText: any, ariaChecked:
 	const { iconBefore, iconAfter, isLoading, isSelected, startEnhancer, endEnhancer, ...rest } = props;
 	return {
 		BaseButton: {
-			style: ({ isSelected, $theme }: any) => {
+			style: ({ isSelected }: any) => {
 				return {
 					...buttonBaseStyle(props),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds({ ...props, kind: props.theme }, isSelected, props.navigationStyle),
+					...buttonKinds({ ...props, kind: props.theme }, isSelected, props.navigationStyle), //TODO: review 3.0 (Kind or theme)
 					...shapes(props),
 					position: 'relative',
 				};
 			},
 			props: {
-				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': `epo-button-${meta.version}`,
 				part: `epo-button-${meta.version}`,
 				...ariaChecked,
 			},
 		},
-		StartEnhancer: {
-			style: () => {
-				return !props.iconAfter && !props.children && !props.text
-					? { marginRight: '0' }
-					: { marginRight: 'var(--epods--textIcon-space-button)' };
-			},
-		},
-		EndEnhancer: {
-			style: () => {
-				return !props.iconBefore && !props.children && !props.text
-					? { marginLeft: '0' }
-					: { marginLeft: 'var(--epods--textIcon-space-button)' };
-			},
-		},
+		// StartEnhancer: {
+		// 	style: () => {
+		// 		return !props.iconAfter && !props.children && !props.text
+		// 			? { marginRight: '0' }
+		// 			: { marginRight: 'var(--epods--textIcon-space-button)' };
+		// 	},
+		// },
+		// EndEnhancer: {
+		// 	style: () => {
+		// 		return !props.iconBefore && !props.children && !props.text
+		// 			? { marginLeft: '0' }
+		// 			: { marginLeft: 'var(--epods--textIcon-space-button)' };
+		// 	},
+		// },
 		LoadingSpinner: {
 			style: () => {
 				return {

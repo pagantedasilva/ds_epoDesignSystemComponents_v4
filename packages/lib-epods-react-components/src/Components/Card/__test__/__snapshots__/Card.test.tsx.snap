@@ -110,7 +110,7 @@ exports[`Card component is rendered with thumbnail 1`] = `
           theme="secondary"
         >
           <span
-            style="font-weight: 600; font-family: var(--epods--font-secondary);"
+            style="font-weight: 600; font-family: var(--epods--font-base);"
           >
             Button
           </span>

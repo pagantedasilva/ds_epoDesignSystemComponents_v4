@@ -39,7 +39,7 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 	return {
 		width: 'fit-content',
 		maxWidth: '37.5rem',
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-staticText-line-height)',
 		zIndex: 'var(--epods--zindex-notification)' as any,
