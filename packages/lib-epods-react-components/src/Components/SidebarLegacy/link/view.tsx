@@ -1,20 +1,13 @@
 import React from 'react';
 import {
-	linkBaseStyle,
-	linkSideBarStyle,
-	linkBaseStyleDisabled,
-	labelLinkSidebar,
-	containerLinkSidebarExpanded,
-	linkWrapper,
-	marginLeftAuto,
-	paddingRightZero,
-	paddingLeftZero,
+  itemContainer, iconAfterContainer, iconBeforeStyles, labelLinkSidebar, linkBaseStyle,
+  linkBaseStyleDisabled, linkContainer, linkSideBarStyle,
 } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
 import { Icon } from '../../Icon';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../../../Utilities/hoc/withPermissions';
-import { useStyletron } from '../../../Themes';
+import { styled, useStyletron } from 'styletron-react';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -34,10 +27,13 @@ export const View = (props: EpoType & IOpenInterface) => {
 	} = props;
 
 	const [css] = useStyletron();
+  const Container = styled('span', linkContainer);
+  const ItemContainer = styled('div', itemContainer(!!collapsed))
+  const IconAfterContainer = styled('span', iconAfterContainer);
 
 	if (allowed === false) {
 		return (
-			<span className={css(linkWrapper(htmlFor))}>
+			<Container>
 				{props.navLink ? (
 					// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
 					// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
@@ -52,22 +48,33 @@ export const View = (props: EpoType & IOpenInterface) => {
 						title={props.title || props.label || ''}
 						{...rest}
 					>
-						{iconBefore && <Icon for={htmlFor} icon={iconBefore} color={iconColor} />}
-						{props.label ? props.label : props.children}
-						{iconAfter && htmlFor == 'sideBar' ? (
-							<span className={css(marginLeftAuto())}>
-								<Icon icon={iconAfter} color={iconColor} />
-							</span>
-						) : (
-							<Icon icon={iconAfter as any} color={iconColor} />
-						)}
+            <ItemContainer>
+              {iconBefore && (
+                <Icon
+                  for={htmlFor}
+                  icon={iconBefore}
+                  color={iconColor}
+                  style={iconBeforeStyles(htmlFor, props.label, !!iconAfter)}
+                />
+              )}
+              {props.label ? props.label : props.children}
+              {iconAfter && htmlFor == 'sideBar' ? (
+                <IconAfterContainer $itemHasLabel={!!props.label}>
+                  <Icon icon={iconAfter} color={iconColor} />
+                </IconAfterContainer>
+              ) : (
+                <Icon icon={iconAfter as any} color={iconColor} />
+              )}
+            </ItemContainer>
 					</LinkBW>
 				)}
-			</span>
+			</Container>
 		);
 	} else {
+	  const labelIsPresented = props.label || props.children;
+
 		return (
-			<span className={css(linkWrapper(htmlFor))}>
+			<Container>
 				{props.navLink ? (
 					// TODO: recover conditional router, check depenendencies, do we want add react-router as a peer-dependency for the developers?
 					// <NavLink {...rest.navLink}>{props.navLink.label}</NavLink>
@@ -82,42 +89,36 @@ export const View = (props: EpoType & IOpenInterface) => {
 						title={props.title || props.label || ''}
 						{...rest}
 					>
-						<div
-							className={
-								htmlFor === 'sideBar' && collapsed ? css(containerLinkSidebarExpanded()) : undefined
-							}
-						>
+						<ItemContainer>
 							{iconBefore && (
-								<Icon
-									for={htmlFor}
-									size={htmlFor === 'sideBar' ? 'var(--epods--icon-size-sidebar)' : undefined}
-									icon={iconBefore}
-									color={iconColor}
-									className={
-										htmlFor === 'sideBar' && !props.label && iconAfter
-											? css(paddingRightZero())
-											: undefined
-									}
-								/>
+                <Icon
+                  for={htmlFor}
+                  icon={iconBefore}
+                  color={iconColor}
+                  style={iconBeforeStyles(htmlFor, props.label, !!iconAfter)}
+                />
 							)}
-							<div className={htmlFor === 'sideBar' ? css(labelLinkSidebar(!iconAfter)) : undefined}>
-								{props.label ? props.label : props.children}
-							</div>
-							{iconAfter && htmlFor == 'sideBar' ? (
-								<span className={props.label ? css(marginLeftAuto()) : undefined}>
-									<Icon
-										icon={iconAfter}
-										color="var(--epods--color-brand-dark)"
-										className={!props.label ? css(paddingLeftZero()) : undefined}
-									/>
-								</span>
-							) : (
-								<Icon icon={iconAfter || ''} color="var(--epods--color-brand-dark)" />
-							)}
-						</div>
+
+              {labelIsPresented && (
+                <div className={htmlFor === 'sideBar' ? css(labelLinkSidebar(!iconAfter)) : undefined}>
+                  {props.label ? props.label : props.children}
+                </div>
+              )}
+              {iconAfter && htmlFor === 'sideBar' ? (
+                <IconAfterContainer $itemHasLabel={!!props.label}>
+                  <Icon
+                    icon={iconAfter}
+                    color="var(--epods--color-brand-blue)"
+                    style={!props.label ? { paddingLeft: 0 } : undefined}
+                  />
+                </IconAfterContainer>
+              ) : (
+                <Icon icon={iconAfter || ''} color="var(--epods--color-brand-blue)" />
+              )}
+						</ItemContainer>
 					</LinkBW>
 				)}
-			</span>
+			</Container>
 		);
 	}
 };

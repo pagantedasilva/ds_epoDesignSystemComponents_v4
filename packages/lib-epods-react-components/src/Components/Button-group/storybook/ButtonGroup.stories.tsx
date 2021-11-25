@@ -10,7 +10,7 @@ import { ButtonGroup as _ButtonGroup } from '../';
 import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
-import { IDummyProps } from 'src/Components/Button/types';
+import { IDummyProps } from '../types';
 import { ButtonGroup as BaseComponentButtonGroup, ButtonGroupProps } from '../base';
 
 export default {

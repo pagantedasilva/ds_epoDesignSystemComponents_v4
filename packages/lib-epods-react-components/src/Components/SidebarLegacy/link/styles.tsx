@@ -1,5 +1,7 @@
 import { StyleObject } from '../../../Themes';
 
+export const linkContainer = { display: 'flex' };
+
 export const linkBaseStyle = (props: any) => {
 	return {
 		fontFamily: props.bold ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
@@ -75,9 +77,11 @@ export const linkSideBarStyle = {
 	},
 };
 
-export const containerLinkSidebarExpanded = () => {
-	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' } as StyleObject;
-};
+export const itemContainer = (collapsed: boolean): StyleObject => {
+  return collapsed
+    ? { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center', position: 'relative' }
+    : {};
+}
 
 export const labelLinkSidebar = (labelEnded: boolean) => {
 	return {
@@ -102,3 +106,18 @@ export const paddingRightZero = () => {
 export const paddingLeftZero = () => {
 	return { paddingLeft: 0 } as StyleObject;
 };
+
+export const iconBeforeStyles = (htmlFor: string = '', label: string = '', iconAfter: boolean) => {
+  return htmlFor === 'sideBar' && !label && iconAfter
+    ? { paddingRight: 0, paddingLeft: 0, display: 'flex', alignItems: 'center' }
+    : { paddingTop: 0, paddingBottom: 0, display: 'flex', alignItems: 'center' }
+};
+
+const indentFromWrapper = '-1.5rem';
+export const iconAfterContainer = ({ $itemHasLabel }: { $itemHasLabel: boolean }): StyleObject => {
+  return $itemHasLabel
+    // has label - icon right after the label
+    ? { marginLeft: 'auto' }
+    // no label - icon has fixed position
+    : { position: 'absolute', right: indentFromWrapper, top: '50%', transform: 'translateY(-50%)' };
+}

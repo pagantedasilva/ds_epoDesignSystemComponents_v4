@@ -1,4 +1,4 @@
-import { Theme } from 'src/Themes/themeProvider/ThemeProvider';
+import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { PopoverProps, StatefulPopoverProps } from '.';
 import { borderRadius, paddingSize } from '../../Utilities/utils/Theming';
 

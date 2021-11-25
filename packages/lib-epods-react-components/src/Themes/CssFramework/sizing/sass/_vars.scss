@@ -1,5 +1,24 @@
+@use "../../abstracts/breakpoints" as breakpoints;
+
 :root,
 .sizing-in-rem {
+	/***/
+	/* Font Family Primary - Corporate theme */
+	/* ------------------------- */
+	--epods--font-primary: 'opensans-regular', Lato, 'Lucida Grande', Tahoma, sans-serif;
+	--epods--font-primary-semibold: 'opensans-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
+	--epods--font-primary-bold: 'opensans-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
+
+	/***/
+	/* Font Family Secondary - Neutral theme */
+	/* ------------------------- */
+	--epods--font-secondary: 'sourcesanspro-regular', Lato, 'Lucida Grande', Tahoma, sans-serif;
+	--epods--font-secondary-semibold: 'sourcesanspro-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
+	--epods--font-secondary-bold: 'sourcesanspro-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
+
+	/***/
+	/* Font Family Droid_Sans_Mono */
+	--epods--font-code: 'droidsansmono', monospace;
 
 	/***/
 	/* Font size Typography */
@@ -233,7 +252,17 @@
 	--epods--sidebar-item-height: 5.7rem;
 	--epods--sidebar-width: 29.2rem;
 	--epods--sidebar-width-collapsed: 9.6rem;
-	--epods--color-sidebar-selected-border-left: #e8f2fd;
-	--epods--color-sidebar-selected-border-right: #94bdf9;
-	--epods--color-sidebar-hover: #cbd0d6;
+	--epods--color-sidebar-selected-border-left: var(--epods--color-blue-50);
+	--epods--color-sidebar-selected-border-right: var(--epods--color-blue-100);
+	--epods--color-sidebar-hover: var(--epods--color-bluegrey-50);
+
+	/**
+	Post CSS doesn't accept breakpoints.$epo-desktop-2017-xxl
+	*/
+	@media only screen and (min-width: 1600px) {
+		--epods--sidebar-item-height: 5rem;
+	}
+	@media only screen and (min-width: 1921px) {
+		--epods--sidebar-item-height: 4rem;
+	}
 }
