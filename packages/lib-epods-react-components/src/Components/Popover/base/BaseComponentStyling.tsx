@@ -12,7 +12,7 @@ export const BaseComponentStyling = (props: any) => ({
     style: ({ $theme }: any) => ({
         backgroundColor: $theme.popover.popoverBackground,
         color: $theme.popover.popoverText,
-        fontFamily: 'var(--epods--font-secondary)',
+        fontFamily: 'var(--epods--font-base)',
         border: 'none',
         ...paddingSize(
           props.accessibilityType === 'tooltip'

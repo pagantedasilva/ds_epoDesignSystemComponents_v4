@@ -28,7 +28,7 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 	return {
 		backgroundColor: $theme.popover.popoverBackground,
 		color: $theme.popover.popoverText,
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		border: 'none',
 		...marginSize('0px', '0px', '0px', '0px'),
 		...paddingSize(`${paddingValueSize}`, `${paddingValueSize}`, `${paddingValueSize}`, `${paddingValueSize}`),
