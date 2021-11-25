@@ -54,7 +54,7 @@ export const sidebarItem = (collapsed: boolean | undefined) => {
 		borderRight: '0.4rem solid transparent',
 		height: 'var(--epods--sidebar-item-height)',
 		display: 'flex',
-		justifyContent: collapsed ? '' : 'center',
+		justifyContent: collapsed ? 'flex-start' : 'center',
 		alignItems: 'center',
 		position: 'relative',
 
