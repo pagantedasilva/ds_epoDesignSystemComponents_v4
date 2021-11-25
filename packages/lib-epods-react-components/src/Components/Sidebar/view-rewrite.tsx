@@ -19,7 +19,7 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest })
 	}
 
 	return (
-		<nav className={css(STYLES.GROUP)} {...rest}>
+		<nav className={css(STYLES.GROUP)} {...rest} data-gg="me">
 			<ul role="list" className={css(STYLES.GROUP_LIST)}>
 				{React.Children.map(children || null, (child, i) => {
 					if (!child) {
@@ -76,7 +76,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 					size={'medium'}
 					className={css({
 						...STYLES.ICON,
-						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
+						...(isCollapsed && false ? {} : STYLES.ICON_WITH_TEXT),
 					})}
 				/>
 			) : null}
@@ -135,18 +135,15 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	widthExpanded = '38rem',
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
+	asOverlay = false,
 	...rest
 }) => {
 	const [css] = useStyletron();
 	const { className, ...restWithoutClassName } = rest;
 	const [isCollapsed, setIsCollapsed] = React.useState(defaultIsCollapsed);
-	const [isHoverActive, setIsHoverActive] = React.useState(false);
+	const [isHoverActive, setIsHoverActive] = React.useState(asOverlay);
+	const [isContentPushed, setIsContentPushed] = React.useState(!asOverlay);
 	const collapseButton = React.useRef<any>();
-
-	let abc = { position: 'absolute' };
-	// if (position) {
-	// 	position = { position: 'absolute' };
-	// }
 
 	if (!children && !bottomGroup) {
 		throw new Error('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
@@ -160,9 +157,9 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);
 
-	/**
-	 * cacl
-	 */
+	const parentClassName = isContentPushed
+		? css({ height: '100%' })
+		: css({ position: 'relative', width: '9rem', height: '100%' });
 
 	return (
 		<SidebarContext.Provider
@@ -171,66 +168,83 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 			}}
 		>
 			<FocusManager direction={ArrowDirection.UpDown} whitelistSelector={"[data-epo='epo-sidebar-item']"}>
-				<div
-					data-epo="epo-sidebar"
-					className={
-						css({
-							...STYLES.CONTAINER,
-							width: isCollapsed ? 'auto' : widthExpanded,
-							zIndex: 9999,
-							position: 'relative',
-							// position: isHoverActive ? 'absolute' : 'static',
-						}) + ` ${className || ''}	`
-					}
-					onMouseEnter={() => {
-						setIsCollapsed(false);
-						setIsHoverActive(true);
-					}}
-					onMouseLeave={() => {
-						setIsCollapsed(true);
-						setIsHoverActive(false);
-					}}
-					{...restWithoutClassName}
-				>
-					{!hideCollapseButton && collapseButtonPlacement === 'top' && (
-						<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
-							<SidebarItem
-								as="button"
-								icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
-								icononly={isCollapsed?.toString()}
-								onClick={() => {
-									setIsCollapsed(!isCollapsed);
-									setIsHoverActive(false);
-								}}
-								aria-pressed={isCollapsed}
-								aria-label="collapse"
-								data-epo="epo-sidebar-collapse"
-							>
-								{isCollapsed ? 'Expand' : 'Collapse'}
-							</SidebarItem>
-						</div>
-					)}
-					<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
-					<div className={css(STYLES.LAST_GROUP)}>
-						{bottomGroup}
-						{!hideCollapseButton && collapseButtonPlacement === 'bottom' && (
+				<div data-epo="epo-sidebar" className={parentClassName}>
+					<div
+						className={
+							css({
+								...STYLES.CONTAINER,
+								width: isCollapsed ? 'auto' : widthExpanded,
+								position: 'relative',
+								overflow: 'visible',
+								boxShadow:
+									isCollapsed && isHoverActive ? '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)' : 'none',
+							}) + ` ${className || ''}	`
+						}
+						onMouseEnter={() => {
+							if (!isContentPushed) {
+								setIsCollapsed(false);
+								setIsHoverActive(true);
+							}
+						}}
+						onMouseLeave={() => {
+							if (!isContentPushed) {
+								setIsCollapsed(true);
+								setIsHoverActive(false);
+							}
+						}}
+						{...restWithoutClassName}
+					>
+						{!hideCollapseButton && collapseButtonPlacement === 'top' && (
 							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 								<SidebarItem
 									as="button"
-									icon={isCollapsed ? 'navigate_next' : 'navigate_before'}
+									icon={isCollapsed && isHoverActive ? 'navigate_next' : 'navigate_before'}
 									icononly={isCollapsed?.toString()}
 									onClick={() => {
 										setIsCollapsed(!isCollapsed);
-										// debugger;
+										setIsHoverActive(false);
 									}}
 									aria-pressed={isCollapsed}
 									aria-label="collapse"
 									data-epo="epo-sidebar-collapse"
 								>
-									{isCollapsed ? 'Expand' : 'Collapse'}
+									{isCollapsed && isHoverActive ? 'Expand' : 'Collapse'}
 								</SidebarItem>
 							</div>
 						)}
+						<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
+						<div className={css(STYLES.LAST_GROUP)}>
+							{bottomGroup}
+							{!hideCollapseButton && collapseButtonPlacement === 'bottom' && (
+								<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
+									<SidebarItem
+										as="button"
+										icon={isHoverActive || isCollapsed ? 'navigate_next' : 'navigate_before'}
+										icononly={isCollapsed?.toString()}
+										onClick={() => {
+											/**
+											 * When hover is not active then content is pushed and the sidebar stays
+											 */
+											const collapseState = isHoverActive ? false : !isCollapsed;
+											setIsCollapsed(collapseState);
+											setIsHoverActive(false);
+											/**
+											 * Needed only when content is pushed. e.g. You don't need to push if you don't
+											 * have overlay active. Content is pushed by default
+											 */
+											if (asOverlay) {
+												setIsContentPushed(!isContentPushed);
+											}
+										}}
+										aria-pressed={isCollapsed}
+										aria-label="collapse"
+										data-epo="epo-sidebar-collapse"
+									>
+										{isHoverActive ? 'Persist expand' : isCollapsed ? 'Expand' : 'Collapse'}
+									</SidebarItem>
+								</div>
+							)}
+						</div>
 					</div>
 				</div>
 			</FocusManager>

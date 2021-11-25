@@ -26,8 +26,6 @@ export const OnlyTopLinks = () => {
 					background: '#ffffff',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
-					overflowX: 'hidden',
-					overflowY: 'hidden',
 				})}
 			>
 				<Sidebar>
@@ -70,8 +68,6 @@ export const OnlyBottomLinks = () => {
 					background: '#ffffff',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
-					overflowX: 'hidden',
-					overflowY: 'hidden',
 				})}
 			>
 				<Sidebar
@@ -116,8 +112,6 @@ export const TopAndBottomLinks = () => {
 					background: '#ffffff',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
-					overflowX: 'hidden',
-					overflowY: 'hidden',
 				})}
 			>
 				<Sidebar
@@ -177,11 +171,10 @@ export const MultipleTopAndBottomLinks = () => {
 					background: '#ffffff',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
-					overflowX: 'hidden',
-					overflowY: 'hidden',
 				})}
 			>
 				<Sidebar
+					asOverlay
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
 							<SidebarItem icon="account_balance" href="javascript:void(0)">
@@ -302,8 +295,6 @@ export const LinksAndButtons = () => {
 					background: '#ffffff',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
-					overflowX: 'hidden',
-					overflowY: 'hidden',
 				})}
 			>
 				<Sidebar>
@@ -341,8 +332,6 @@ export const WithReactRouter = () => {
 					background: '#ffffff',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
-					overflowX: 'hidden',
-					overflowY: 'hidden',
 				})}
 			>
 				<Sidebar>
@@ -420,8 +409,6 @@ export const WithMenuItem = () => {
 					background: '#ffffff',
 					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
 					height: '100%',
-					overflowX: 'hidden',
-					overflowY: 'hidden',
 				})}
 			>
 				<Sidebar>
@@ -446,6 +433,48 @@ export const WithMenuItem = () => {
 						>
 							Menu
 						</SidebarMenuItem>
+					</SidebarGroup>
+				</Sidebar>
+			</div>
+			<div className={'p-m ' + css({ display: 'flex', flex: '1' })}>
+				<p>
+					Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore
+					et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+					aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse
+					cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+					culpa qui officia deserunt mollit anim id est laborum.
+				</p>
+			</div>
+		</div>
+	);
+};
+
+export const SidebarWithOverlay = () => {
+	const [css] = useStyletron();
+
+	return (
+		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+			<div
+				className={css({
+					background: '#ffffff',
+					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					height: '100%',
+				})}
+			>
+				<Sidebar asOverlay>
+					<SidebarGroup aria-label="Actions">
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
+							Menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="javascript:void(0)" isactive="true">
+							Medium menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
+							This is a long menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="javascript:void(0)">
+							This is a very very long menu item, This is a very very long menu item
+						</SidebarItem>
 					</SidebarGroup>
 				</Sidebar>
 			</div>
