@@ -1,3 +1,4 @@
+import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
@@ -115,8 +116,9 @@ export const TextareaSpacing = ($theme: typeof Theme, props: any) => {
 
 const TextareaContainerFocused = ($theme: typeof Theme, $isFocused: boolean) => {
 	return {
-		boxShadow: $isFocused ? '0 0 0 ' + $theme.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
-		...borderColor($theme.colors.inputBorder),
+		...focusRingNoGap,
+		// we need to override the :hover so we only have the focus ring
+		...borderColor('transparent !important'),
 		backgroundColor: $theme.colors.inputFill,
 	};
 };

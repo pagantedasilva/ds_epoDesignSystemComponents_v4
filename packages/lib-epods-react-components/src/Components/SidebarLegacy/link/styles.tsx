@@ -1,3 +1,4 @@
+// import { focusRing } from '../../../Themes/base/focusRing';
 import { StyleObject } from '../../../Themes';
 
 export const linkContainer = { display: 'flex' };
@@ -23,7 +24,7 @@ export const linkBaseStyle = (props: any) => {
 				textDecoration: 'underline',
 			},
 		},
-		outlineColor: 'var(--epods--color-border-focus) !important',
+		// ':focus': focusRing,
 	} as StyleObject;
 };
 

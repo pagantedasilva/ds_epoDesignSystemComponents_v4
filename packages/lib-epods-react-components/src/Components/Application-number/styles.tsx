@@ -1,5 +1,6 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
+import { focusRing } from '../../Themes/base/focusRing';
 
 export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
 	border: 'none',
@@ -16,6 +17,7 @@ export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
 	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,
 	...getPhaseDetails(phase, theme),
+	':focus': focusRing,
 });
 
 export const getProcedureCode = (appNumber: string) => {
@@ -44,6 +46,7 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
 		color: languageStyle.language.color,
 		backgroundColor: languageStyle.language.backgroundColor,
 		lineHeight: theme.applicationNumber.lineHeight,
+		':focus': focusRing,
 	};
 };
 
@@ -76,6 +79,7 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 		backgroundColor: procedureStyle.procedure.backgroundColor,
 		lineHeight: theme.applicationNumber.lineHeight,
 		...borderLeftRadius,
+		':focus': focusRing,
 	};
 };
 

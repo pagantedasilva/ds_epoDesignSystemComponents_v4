@@ -39,10 +39,11 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 	);
 };
 
-const InputIcon = ({size = "small"}: {size?: string}) => {
+const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	const [css]: any = useStyletron();
 
-	const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+	const _iconSize =
+		size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 	return (
 		<MIcon
 			icon="calendar_today"
@@ -152,8 +153,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 		},
 		Day: {
-			style: ({ $isHighlighted, $selected, $isHovered, $theme, $hasRange }: any) => {
-				return DayStyles({ $theme, $isHighlighted, $selected, $isHovered, $hasRange });
+			style: props => {
+				return DayStyles(props);
 			},
 		},
 	};

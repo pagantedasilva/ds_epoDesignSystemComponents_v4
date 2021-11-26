@@ -1,3 +1,4 @@
+import { focusRing } from '../../Themes/base/focusRing';
 import { styled } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderRadius } from '../../Utilities/utils/Theming';
@@ -65,6 +66,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 			color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
 			textDecoration: 'none',
 		},
+		':focus': focusRing,
 	};
 };
 
@@ -93,6 +95,7 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 		color: disabled ? $theme.link.linkDisabled : $theme.colors.linkVisited,
 		textDecoration: 'none',
 	},
+	':focus': focusRing,
 }));
 
 /** Icons */

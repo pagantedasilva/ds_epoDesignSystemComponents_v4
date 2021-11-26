@@ -1,3 +1,4 @@
+import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const snackbarBaseStyles = {
@@ -16,6 +17,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 			color: $theme.feedback.toastPositiveBackground,
 			backgroundColor: $theme.colors.toastPositiveBackground,
 			...borderWidth('var(--epods--border-width)'),
+			'--epods--color-bg': $theme.colors.toastPositiveBackground, // TODO : confirm with Joao
 			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorPositive),
 		};
@@ -24,6 +26,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 			color: $theme.feedback.toastWarningBackground,
 			backgroundColor: $theme.colors.toastWarningBackground,
 			...borderWidth('var(--epods--border-width)'),
+			'--epods--color-bg': $theme.colors.toastWarningBackground, // TODO : confirm with Joao
 			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorWarning),
 		};
@@ -31,6 +34,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 		return {
 			color: $theme.feedback.toastNegativeBackground,
 			backgroundColor: $theme.colors.toastNegativeBackground,
+			'--epods--color-bg': $theme.colors.toastNegativeBackground, // TODO : confirm with Joao
 			borderStyle: 'solid',
 			...borderWidth('var(--epods--border-width)'),
 			...borderColor($theme.feedback.borderColorNegative),
@@ -40,6 +44,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 			color: $theme.feedback.toastInfoBackground,
 			backgroundColor: $theme.colors.toastInfoBackground,
 			...borderWidth('var(--epods--border-width)'),
+			'--epods--color-bg': $theme.colors.toastInfoBackground,  // TODO : confirm with Joao
 			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorInfo),
 		};
@@ -136,4 +141,5 @@ export const feedbackCloseStyle = {
 	color: 'var(--epods--color-signal-text)',
 	display: 'flex',
 	alighItems: 'center',
+	':focus': focusRing,
 };
