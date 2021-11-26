@@ -141,3 +141,34 @@
 	content: attr(data-count);
 	display: block;
 }
+
+.react-contextmenu-splitmenu {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+
+	> .react-contextmenu-item.react-contextmenu-submenu {
+		border-left: 0.1rem solid var(--epods--color-border);
+		padding-left: var(--epods--space-inset-xs);
+
+		> .react-contextmenu-item {
+			padding-left: 2.1rem;
+		}
+	}
+}
+
+.react-contextmenu-splitmenu > div {
+	width: 100%;
+	padding-right: var(--epods--space-inset-xs);
+
+	:hover {
+		background-color: var(--epods--color-bg-active);
+	}
+
+	> div {
+		border-radius: var(--epods--border-radius);
+		padding: 0.6rem 0;
+		padding-left: var(--epods--space-inset-s);
+		margin-left: var(--epods--space-inset-negative-s);
+	}
+}
