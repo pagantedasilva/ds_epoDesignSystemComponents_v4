@@ -56,7 +56,11 @@ const label = 'This is a tag';
 
 export const Base = (args: IPropTypes) => {
 	return (
-		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')} {...args}>
+		<Tag
+			onClick={() => console.log('onClick event')}
+			onActionClick={() => console.log('onActionClick event')}
+			{...args}
+		>
 			{label}
 		</Tag>
 	);
@@ -66,40 +70,40 @@ export const Themes = (args: IPropTypes) => {
 	return (
 		<>
 			<Tag
-				onClick={() => alert('onClick event')}
-				onActionClick={() => alert('onActionClick event')}
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
 				{...args}
 				theme="indigo"
 			>
 				{'indigo'}
 			</Tag>
 			<Tag
-				onClick={() => alert('onClick event')}
-				onActionClick={() => alert('onActionClick event')}
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
 				{...args}
 				theme="cyan"
 			>
 				{'cyan'}
 			</Tag>
 			<Tag
-				onClick={() => alert('onClick event')}
-				onActionClick={() => alert('onActionClick event')}
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
 				{...args}
 				theme="blue-grey"
 			>
 				{'blue-grey'}
 			</Tag>
 			<Tag
-				onClick={() => alert('onClick event')}
-				onActionClick={() => alert('onActionClick event')}
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
 				{...args}
 				theme="outline"
 			>
 				{'outline'}
 			</Tag>
 			<Tag
-				onClick={() => alert('onClick event')}
-				onActionClick={() => alert('onActionClick event')}
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
 				{...args}
 				disabled
 				theme="indigo"
@@ -107,8 +111,8 @@ export const Themes = (args: IPropTypes) => {
 				{'indigo'}
 			</Tag>
 			<Tag
-				onClick={() => alert('onClick event')}
-				onActionClick={() => alert('onActionClick event')}
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
 				{...args}
 				disabled
 				theme="cyan"
@@ -116,8 +120,8 @@ export const Themes = (args: IPropTypes) => {
 				{'cyan'}
 			</Tag>
 			<Tag
-				onClick={() => alert('onClick event')}
-				onActionClick={() => alert('onActionClick event')}
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
 				{...args}
 				disabled
 				theme="blue-grey"
@@ -125,8 +129,8 @@ export const Themes = (args: IPropTypes) => {
 				{'blue-grey'}
 			</Tag>
 			<Tag
-				onClick={() => alert('onClick event')}
-				onActionClick={() => alert('onActionClick event')}
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
 				{...args}
 				disabled
 				theme="outline"
@@ -164,7 +168,7 @@ export const Closeable = () => {
 	return (
 		<div>
 			{showTag && (
-				<Tag onClick={() => alert('onClick event')} onActionClick={() => setShowTag(false)}>
+				<Tag onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
 					{label}
 				</Tag>
 			)}
@@ -174,7 +178,7 @@ export const Closeable = () => {
 
 export const NonCloseable = () => {
 	return (
-		<Tag closeable={false} onClick={() => alert('onClick event')}>
+		<Tag closeable={false} onClick={() => console.log('onClick event')}>
 			{label}
 		</Tag>
 	);

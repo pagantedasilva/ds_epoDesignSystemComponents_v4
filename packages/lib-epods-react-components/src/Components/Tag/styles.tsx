@@ -100,8 +100,8 @@ export const tagActionStyles = (props: IDummyProps) => {
 		display: 'flex',
 		justifyContent: 'center',
 		...paddingSize('0', '0.6rem', '0', '0.2rem'),
-		borderLeftWidth: props.theme === 'outline' ? '0.1rem' : '',
-		borderLeftStyle: props.theme === 'outline' ? 'solid' : '',
+		borderLeftWidth: props.theme === 'outline' ? '0.1rem' : '0',
+		borderLeftStyle: props.theme === 'outline' ? 'solid' : 'unset',
 		borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : backgroundColors[theme],
 		...BG,
 	};
