@@ -1,9 +1,20 @@
 import React from 'react';
 import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
+import { List } from '../List';
 import { MIcon } from '../Icon';
 
 export const ContextMenuView = (props: any) => {
 	return <ContextMenu {...props} />;
+};
+
+export const ContextMenuListView = (props: any) => {
+	const { children, items } = props;
+	return (
+		<ContextMenu {...props}>
+			{items && <List {...props} />}
+			{children}
+		</ContextMenu>
+	);
 };
 
 export const ContextMenuTriggerView = (props: any) => {
@@ -32,6 +43,24 @@ export const LabelView = (props: any) => {
 			>
 				{children}
 			</div>
+		</div>
+	);
+};
+
+export const SplitSubMenuView = (props: any) => {
+	const { attributes, data, disabled, preventClose, onClick, title, children } = props;
+	return (
+		<div className="react-contextmenu-splitmenu">
+			<MenuItemView
+				attributes={attributes}
+				disabled={disabled}
+				preventClose={preventClose}
+				data={data}
+				onClick={onClick}
+			>
+				{title}
+			</MenuItemView>
+			<SubMenuView title={<span></span>}>{children}</SubMenuView>
 		</div>
 	);
 };
