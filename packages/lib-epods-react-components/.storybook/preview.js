@@ -12,7 +12,7 @@ import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
 import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
 import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
-import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
+import '../src/Themes/CssFramework/fontface-corporate/sass/main.scss';
 import '../src/Themes/CssFramework/fontface-epoicons/sass/main.scss';
 import '../src/Themes/CssFramework/typography/sass/main.scss';
 import '../src/Themes/CssFramework/iconography/sass/essentials.scss';
