@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-components-testing-css",
+	"name": "@epo/epods-react-components-testing",
 	"version": "2.0.56",
 	"private": false,
 	"main": "lib/index.js",
