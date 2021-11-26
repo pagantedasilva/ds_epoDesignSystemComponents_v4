@@ -9,7 +9,9 @@ import { Theme, BaseProvider } from '../../Themes';
 export type TagProps = ISmartProps;
 
 export const Tag = React.forwardRef((props: TagProps, ref: any) => {
-	return <View {...props} ref={ref} />;
+	const { theme = 'blue-grey' } = props;
+
+	return <View {...props} theme={theme} ref={ref} />;
 });
 
 export const TestTag = (props: any) => {
