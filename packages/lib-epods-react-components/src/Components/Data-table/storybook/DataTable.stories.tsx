@@ -8,8 +8,6 @@ import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { dataCars, data, statuses, leads, sales, scrollData } from '../exampleData';
 import { DataTable } from '..';
-import { Dropdown } from '../../Dropdown';
-import { Datepicker } from '../../index';
 
 export default {
 	title: 'Information/DataTable',
@@ -131,16 +129,8 @@ export default {
 };
 
 export const Info = (props: any) => {
-	const data = [
-		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
-		{ brand: 'Audi', year: 2011, color: 'Black', vin: 'gwregre345' },
-		{ brand: 'Renault', year: 2005, color: 'Gray', vin: 'h354htr' },
-		{ brand: 'BMW', year: 2003, color: 'Blue', vin: 'j6w54qgh' },
-		{ brand: 'Mercedes', year: 1995, color: 'Orange', vin: 'hrtwy34' },
-	];
-
 	return (
-		<DataTable value={data} onRowClick={(e: any) => console.log(e)}>
+		<DataTable value={dataCars} {...props}>
 			<Column field="vin" header="Vin" />
 			<Column field="year" header="Year" />
 			<Column field="brand" header="Brand" />
@@ -149,14 +139,107 @@ export const Info = (props: any) => {
 	);
 };
 
-export const Base = (props: any) => {
+export const Default = (props: any) => {
+	const [selectedRows, setSelectedRows] = useState(null);
+	const [globalFilter, setGlobalFilter] = useState<any>(null);
+
+	const dt = useRef<any>(null);
+
+	const header = (
+		<div className="p-datatable-title p-datatable-divider">
+			<h3 style={{ fontWeight: 'bold' }}>Simple table</h3>
+			<div style={{ width: '400px', marginLeft: '40px' }}>
+				<Input
+					placeholder="Global Search"
+					iconBefore="search"
+					onChange={(e: any) => setGlobalFilter((e.target as HTMLInputElement).value)}
+				/>
+			</div>
+		</div>
+	);
+	const actionTemplate = () => {
+		return (
+			<div>
+				<Button iconBefore="more_vert" theme="minimal"></Button>
+			</div>
+		);
+	};
+	const tagTemplate = (rowData: any) => {
+		return (
+			<Tag closeable={false} variant={'solid'} kind="neutral">
+				{rowData['status']}
+			</Tag>
+		);
+	};
+
 	return (
-		<DataTable value={dataCars}>
-			<Column field="vin" header="Vin" />
-			<Column field="year" header="Year" />
-			<Column field="brand" header="Brand" />
-			<Column field="color" header="Color" />
-		</DataTable>
+		<div className="datatable-responsive-demo">
+			<div className="card">
+				<DataTable
+					forwardedRef={dt}
+					value={leads}
+					greyHeader
+					header={header}
+					globalFilter={globalFilter}
+					emptyMessage="No records found"
+					className="p-datatable-responsive-demo"
+					selectionMode="multiple"
+					selection={selectedRows}
+					onSelectionChange={(e: any) => setSelectedRows(e.value)}
+				>
+					<Column
+						field="name"
+						header="Name"
+						sortable={true}
+						filter
+						filterPlaceholder="Search by name"
+						filterMatchMode="contains"
+					/>
+					<Column
+						field="country"
+						header="Country"
+						sortable={true}
+						filter
+						filterPlaceholder="Search by country"
+						filterMatchMode="contains"
+					/>
+					<Column
+						field="representative"
+						header="Representative"
+						sortable={true}
+						filter
+						filterPlaceholder="Search by name"
+						filterMatchMode="contains"
+					/>
+					<Column field="date" header="Date" sortable={true} filter filterPlaceholder="Search by date" />
+					<Column
+						field="status"
+						header="Status"
+						body={tagTemplate}
+						sortable={true}
+						filter
+						filterPlaceholder="Search by country"
+					/>
+					<Column
+						field="phone"
+						header="Phone"
+						sortable={true}
+						filter
+						filterPlaceholder="Search by phone"
+						filterMatchMode="contains"
+					/>
+					<Column
+						body={actionTemplate}
+						style={{ textAlign: 'center', width: '8em' }}
+						header={
+							<div style={{ display: 'inline-block' }}>
+								<Button iconBefore="settings" theme="minimal"></Button>
+							</div>
+						}
+					/>
+				</DataTable>
+			</div>
+		</div>
 	);
 };
 
@@ -619,11 +702,10 @@ export const DynamicColumns = () => {
 	);
 };
 
-export const ReponsiveColumnsWidthWithBoundaries = () => {
-	const [cars] = useState([]);
+export const ResponsiveColumnsWidthWithBoundaries = () => {
 	return (
 		<div>
-			<DataTable value={cars} paginator rowsPerPage={10} emptyMessage="No records found" autoLayout>
+			<DataTable value={dataCars} paginator rowsPerPage={10} emptyMessage="No records found" autoLayout>
 				<Column
 					field="vin"
 					header="Vin"
@@ -642,12 +724,14 @@ export const ReponsiveColumnsWidthWithBoundaries = () => {
 					field="brand"
 					header="Brand"
 					filter
+					filterPlaceholder="Brand contains"
 					style={{ width: '15rem', minWidth: '10rem', maxWidth: '100%' }}
 				/>
 				<Column
 					field="color"
 					header="Color"
 					filter
+					filterPlaceholder="Color contains"
 					style={{ width: '15rem', minWidth: '10rem', maxWidth: '100%' }}
 				/>
 			</DataTable>
@@ -1060,154 +1144,6 @@ export const Paginator = (args: IPropTypes) => {
 		</DataTable>
 	);
 };
-
-// export const Default = (props: any) => {
-// 	const [selectedRows, setSelectedRows] = useState(null);
-// 	const [globalFilter, setGlobalFilter] = useState<any>(null);
-// 	const [selectedStatus, setSelectedStatus] = useState<any>(null);
-// 	const [selectedDate, setSelectedDate] = useState([]);
-
-// 	const dt = useRef<any>(null);
-
-// 	const header = (
-// 		<div style={{ textAlign: 'left', display: 'flex', justifyContent: 'space-between' }}>
-// 			<h2 style={{ fontWeight: 'bold' }}>Simple table</h2>
-// 			<div style={{ width: '400px', marginLeft: '40px' }}>
-// 				<Input
-// 					placeholder="Global Search"
-// 					iconBefore="search"
-// 					onChange={(e: any) => setGlobalFilter((e.target as HTMLInputElement).value)}
-// 				/>
-// 			</div>
-// 		</div>
-// 	);
-// 	const actionTemplate = () => {
-// 		return (
-// 			<div>
-// 				<Button iconBefore="more_vert" theme="minimal"></Button>
-// 			</div>
-// 		);
-// 	};
-// 	const tagTemplate = (rowData: any) => {
-// 		return (
-// 			<Tag closeable={false} variant={'solid'} kind="neutral">
-// 				{rowData['status']}
-// 			</Tag>
-// 		);
-// 	};
-// 	const onStatusChange = (event: any) => {
-// 		if (event.value.length == 0) {
-// 			// dt.current.filter([], 'status', 'equals');
-// 		} else {
-// 			// dt.current.filter(event.value[0].id, 'status', 'equals');
-// 			setSelectedStatus([event.value[0]]);
-// 		}
-// 	};
-// 	const statusFilter = (
-// 		<Dropdown
-// 			placeholder="Select a Status"
-// 			value={selectedStatus}
-// 			options={statuses}
-// 			onChange={onStatusChange}
-// 			clearable
-// 		/>
-// 	);
-// 	const formatDate = (date: any) => {
-// 		return date.toLocaleDateString().replace(/\//g, '.');
-// 	};
-// 	const filterDate = (value: any, filter: any) => {
-// 		if (filter === undefined || filter === null) {
-// 			return true;
-// 		}
-
-// 		if (value === undefined || value === null) {
-// 			return false;
-// 		}
-// 		return value === filter;
-// 	};
-// 	const onDateChange = (event: any) => {
-// 		const date = formatDate(event.date);
-// 		setSelectedDate(date);
-// 		// dt.current.filter(date, 'date', 'custom');
-// 	};
-// 	const dateFilter = <Datepicker value={selectedDate} onDayClick={dateClick => onDateChange(dateClick)} />;
-// 	return (
-// 		<div className="datatable-responsive-demo">
-// 			<div className="card">
-// 				<DataTable
-// 					forwardedRef={dt}
-// 					value={leads}
-// 					greyHeader
-// 					header={header}
-// 					globalFilter={globalFilter}
-// 					emptyMessage="No records found"
-// 					className="p-datatable-responsive-demo"
-// 					selectionMode="multiple"
-// 					selection={selectedRows}
-// 					onSelectionChange={(e: any) => setSelectedRows(e.value)}
-// 				>
-// 					<Column
-// 						field="name"
-// 						header="Name"
-// 						sortable={true}
-// 						filter
-// 						filterPlaceholder="Search by name"
-// 						filterMatchMode="contains"
-// 					/>
-// 					<Column
-// 						field="country"
-// 						header="Country"
-// 						sortable={true}
-// 						filter
-// 						filterPlaceholder="Search by country"
-// 						filterMatchMode="contains"
-// 					/>
-// 					<Column
-// 						field="representative"
-// 						header="Representative"
-// 						sortable={true}
-// 						filter
-// 						filterPlaceholder="Search by name"
-// 						filterMatchMode="contains"
-// 					/>
-// 					<Column
-// 						field="date"
-// 						header="Date"
-// 						sortable={true}
-// 						filter
-// 						filterElement={dateFilter}
-// 						filterFunction={filterDate}
-// 					/>
-// 					<Column
-// 						field="status"
-// 						header="Status"
-// 						body={tagTemplate}
-// 						sortable={true}
-// 						filter
-// 						filterElement={statusFilter}
-// 					/>
-// 					<Column
-// 						field="phone"
-// 						header="Phone"
-// 						sortable={true}
-// 						filter
-// 						filterPlaceholder="Search by phone"
-// 						filterMatchMode="contains"
-// 					/>
-// 					<Column
-// 						body={actionTemplate}
-// 						style={{ textAlign: 'center', width: '8em' }}
-// 						header={
-// 							<div style={{ display: 'inline-block' }}>
-// 								<Button iconBefore="settings" theme="minimal"></Button>
-// 							</div>
-// 						}
-// 					/>
-// 				</DataTable>
-// 			</div>
-// 		</div>
-// 	);
-// };
 
 // export const MultipleFilters = (props: any) => {
 // 	const items = leads;

@@ -1687,7 +1687,7 @@
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				padding: 0.9rem 3.6rem;
+				padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 			}
 			&-search {
 				max-width: 30rem;
@@ -1702,7 +1702,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
@@ -1716,16 +1716,7 @@
 					}
 
 					&.p-filter-column {
-						// padding: 0 2.8rem 1.8rem 2.8rem;
-						padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-m) var(--epods--space-inset-s);
-
-						@media screen and (min-width: $epo-laptop-xl2) {
-							padding: 0 3.2rem 1.8rem 3.2rem;
-						}
-
-						@media screen and (min-width: 2560px) {
-							padding: 0 3.6rem 1.8rem 3.6rem;
-						}
+						padding: 0 var(--epods--space-inset-l) var(--epods--space-inset-s) var(--epods--space-inset-l);
 					}
 
 					&.p-sortable-column {
@@ -1751,16 +1742,10 @@
 					}
 				}
 				& > tr > td {
-					padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s)
+						var(--epods--space-inset-l);
 					border-color: var(--epods--color-border-light);
 
-					@media screen and (min-width: $epo-laptop-xl2) {
-						padding: 1.2rem 3.4rem;
-					}
-
-					@media screen and (min-width: 2560px) {
-						padding: 1.3rem 3.6rem;
-					}
 					.p-datatable-reorderablerow-handle {
 						cursor: grab;
 						margin-left: -1.5rem;
@@ -1864,7 +1849,7 @@
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				padding: 0.9rem 3.6rem;
+				padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 			}
 			&-search {
 				max-width: 30rem;
@@ -1879,7 +1864,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
@@ -1892,18 +1877,7 @@
 					}
 
 					&.p-filter-column {
-						// padding: 0 2.8rem 1.8rem 2.8rem;
-						padding: 0 var(--epods--space-inset-s) var(--epods--space-inset-m) var(--epods--space-inset-s);
-
-						// padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
-
-						@media screen and (min-width: $epo-laptop-xl2) {
-							padding: 0 3.2rem 1.8rem 3.2rem;
-						}
-
-						@media screen and (min-width: 2560px) {
-							padding: 0 3.6rem 1.8rem 3.6rem;
-						}
+						padding: 0 var(--epods--space-inset-l) var(--epods--space-inset-s) var(--epods--space-inset-l);
 					}
 
 					&.p-sortable-column {
@@ -1931,16 +1905,9 @@
 					}
 				}
 				& > tr > td {
-					padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s)
+						var(--epods--space-inset-l);
 					border-color: var(--epods--color-border-light);
-
-					@media screen and (min-width: $epo-laptop-xl2) {
-						padding: 1.2rem 3.4rem;
-					}
-
-					@media screen and (min-width: 2560px) {
-						padding: 1.3rem 3.6rem;
-					}
 
 					&:first-child {
 						padding: 1rem 0.6rem;
