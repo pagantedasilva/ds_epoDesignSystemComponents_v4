@@ -18,7 +18,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Theme attribute.
 	 */
-	theme?: 'default' | 'warning' | 'positive' | 'error';
+	theme?: 'default' | 'warning' | 'success' | 'error';
 }
 
 export type ISharedExternalProps = SpinnerProps; // External libraries props shared between smart and dummy

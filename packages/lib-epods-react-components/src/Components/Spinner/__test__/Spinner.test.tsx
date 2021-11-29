@@ -37,12 +37,12 @@ describe('spinner component', () => {
 		expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'error');
 	});
 
-	test('is rendered with positive theme', () => {
-		const SpinnerWithTheme = wrappedWithTheme(<Spinner theme="positive" data-testid="epo-spinner"></Spinner>);
+	test('is rendered with success theme', () => {
+		const SpinnerWithTheme = wrappedWithTheme(<Spinner theme="success" data-testid="epo-spinner"></Spinner>);
 
 		const { getByTestId } = render(<SpinnerWithTheme />);
 
-		expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'positive');
+		expect(getByTestId('epo-spinner')).toHaveAttribute('theme', 'success');
 	});
 
 	test('is rendered with warning theme', () => {
