@@ -15,7 +15,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 		return {
 			color: $theme.feedback.toastPositiveBackground,
 			backgroundColor: $theme.colors.toastPositiveBackground,
-			...borderWidth('0.1rem'),
+			...borderWidth('var(--epods--border-width)'),
 			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorPositive),
 		};
@@ -23,7 +23,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 		return {
 			color: $theme.feedback.toastWarningBackground,
 			backgroundColor: $theme.colors.toastWarningBackground,
-			...borderWidth('0.1rem'),
+			...borderWidth('var(--epods--border-width)'),
 			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorWarning),
 		};
@@ -32,21 +32,25 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 			color: $theme.feedback.toastNegativeBackground,
 			backgroundColor: $theme.colors.toastNegativeBackground,
 			borderStyle: 'solid',
-			...borderWidth('0.1rem'),
+			...borderWidth('var(--epods--border-width)'),
 			...borderColor($theme.feedback.borderColorNegative),
 		};
 	} else {
 		return {
 			color: $theme.feedback.toastInfoBackground,
 			backgroundColor: $theme.colors.toastInfoBackground,
-			...borderWidth('0.1rem'),
+			...borderWidth('var(--epods--border-width)'),
 			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorInfo),
 		};
 	}
 };
 
-export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any, noShadow: boolean) => {
+export const snackbarBaseStyle = (
+	kind: 'info' | 'positive' | 'warning' | 'negative' | undefined,
+	$theme: any,
+	noShadow: boolean,
+) => {
 	return {
 		//width: 'fit-content',
 		maxWidth: '100%',
@@ -54,11 +58,12 @@ export const snackbarBaseStyle = (kind: 'info' | 'positive' | 'warning' | 'negat
 		flex: '1',
 		...borderRadius('var(--epods--space-inset-xs)'),
 		//TODO: Change rgba color for color palette variables
-		boxShadow: noShadow ? 'none' : '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
+		boxShadow: noShadow ? 'none' : 'var(--epods--box-shadow-fifth-elevation)',
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
-		lineHeight: 'var(--epods--feedback-staticText-line-height)',
+		lineHeight: 'var(--epods--feedback-static-text-line-height)',
+		verticalAlign: 'center',
 		zIndex: 'var(--epods--zindex-feedback)' as any,
 		...marginSize('0', '0', '0', '0'),
 		...paddingSize(
@@ -76,7 +81,7 @@ export const snackbarTitleStyle = {
 	fontSize: 'var(--epods--feedback-text-font-size)',
 	color: 'var(--epods--color-signal-text)',
 	marginRight: 'var(--epods--feedback-title-margin)',
-	lineHeight: 'var(--epods--feedback-staticText-line-height)',
+	lineHeight: 'var(--epods--feedback-static-text-line-height)',
 };
 
 export const snackbarIconStyle = {
@@ -84,7 +89,7 @@ export const snackbarIconStyle = {
 	paddingRight: 'var(--epods--feedback-icon-padding-right)',
 	color: 'var(--epods--color-signal-text)',
 	display: 'flex',
-	alighItems: 'center'
+	alighItems: 'center',
 };
 
 export const staticBodyContentStyle = {
@@ -130,5 +135,5 @@ export const feedbackCloseStyle = {
 	cursor: 'pointer',
 	color: 'var(--epods--color-signal-text)',
 	display: 'flex',
-	alighItems: 'center'
+	alighItems: 'center',
 };

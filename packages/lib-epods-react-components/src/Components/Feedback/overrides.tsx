@@ -45,25 +45,23 @@ export const overrides = (props: any) => {
 							alignSelf: props.noEllipsis ? 'baseline' : 'initial',
 						}}
 					>
-						{/* <Tooltip content="Close">  // TODO: review v3.0
-							<span>
-								<Button
-									onClick={onKeyPress}
-									theme="minimal"
-									aria-label="Close"
-									overrides={{
-										BaseButton: {
-											style: {
-												...paddingSize('0', '0', '0', '0'),
-											},
+						<Tooltip content="Close">
+							<Button
+								onClick={onKeyPress}
+								theme="minimal"
+								aria-label="Close"
+								overrides={{
+									BaseButton: {
+										style: {
+											...paddingSize('0', '0', '0', '0'),
+											':hover': { background: 'transparent' },
 										},
-									}}
-								>
-									<Delete aria-hidden="true" size="small" />
-								</Button>
-							</span>
-						</Tooltip> */}
-						<Delete color="var(--epods--color-text-primary)" />
+									},
+								}}
+							>
+								<Delete aria-hidden="true" size="small" color="var(--epods--color-text-primary)" />
+							</Button>
+						</Tooltip>
 					</div>
 				);
 			}),
