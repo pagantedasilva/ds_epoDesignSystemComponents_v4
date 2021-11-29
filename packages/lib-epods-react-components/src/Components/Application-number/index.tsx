@@ -1,6 +1,6 @@
 import * as React from 'react';
 
-import View from './view';
+import {View} from './view';
 import { IDummyProps } from './types';
 
 import { Client as Styletron } from 'styletron-engine-atomic';

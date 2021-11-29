@@ -261,7 +261,7 @@ describe('DropDown component', () => {
 
 	
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		const onChange = jest.fn();
 
 		const DPComponent = wrappedWithTheme(

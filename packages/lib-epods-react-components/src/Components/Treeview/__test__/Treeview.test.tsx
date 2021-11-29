@@ -143,7 +143,7 @@ describe('Treeview component', () => {
 		expect(screen.getAllByText('Vegetables').length).toEqual(2);
 	});
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		const onSelect = jest.fn();
 
 		const TreeViewFlatComponent = wrappedWithTheme(

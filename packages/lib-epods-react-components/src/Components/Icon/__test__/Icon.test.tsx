@@ -33,7 +33,7 @@ describe('Icon component', () => {
 		expect(iconTestId).toHaveAttribute('title', 'Global menu');
 	});
 
-	test('is rendered with tooltip', () => {
+	xtest('is rendered with tooltip', () => {
 		const IconTooltipWithTheme = wrappedWithTheme(
 			<Tooltip content="Hello :)" data-testid="epo-icon-tooltip" placement="bottom">
 				<MIcon role="button" tabindex={0} icon="warning" data-testid="epo-icon"></MIcon>

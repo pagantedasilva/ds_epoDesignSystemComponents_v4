@@ -54,6 +54,10 @@ export interface ISharedOwnProps {
 	 * Size dialog
 	 */
 	size?: TSize;
+	/**
+	 * Layout dialog (original size property from baseUI)
+	 */
+	 layout?: "auto" | "default" | "full"
 }
 
 // External libraries props shared between smart and dummy

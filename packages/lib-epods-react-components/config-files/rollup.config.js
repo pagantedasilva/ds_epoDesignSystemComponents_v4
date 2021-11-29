@@ -48,7 +48,7 @@ export default [
 	{
 		input: [
 			...barrel.input, 
-			...iconsBarrel.input
+			//...iconsBarrel.input
 		],
 		output: [
 			{
@@ -101,6 +101,7 @@ export default [
 		],
 	},
 	// */
+	/*
 	{...createCSS('reset/index.js', 'reset')},
 	{...createCSS('reboot/index.js', 'reboot')},
 	{...createCSS('typography/index.js', 'typography')},
@@ -125,6 +126,7 @@ export default [
 	{...createCSS('base-guest.scss', 'base-guest')},
 	{...createCSS('drupal-doc/index.js', 'drupal-doc')},
 	//...cssReleases
+	// */
 ];
 
 
