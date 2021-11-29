@@ -7,7 +7,10 @@ export const COLOR_OPTIONS = {
 
 export const popoverInnerStyle = () => {
 	return {
-		padding: 0,
+		paddingTop: 0,
+		paddingBottom: 0,
+		paddingRight: 0,
+		paddingLeft: 0,
 	};
 };
 

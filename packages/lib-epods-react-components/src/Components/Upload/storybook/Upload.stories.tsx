@@ -3,7 +3,6 @@ import { FileUpload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Feedback } from '../../Feedback';
 import { FileUpload as _FileUpload } from '..';
-import '@epo/css-framework-fonts/lib/index.min.css';
 
 export default {
 	title: 'Form/Upload',
