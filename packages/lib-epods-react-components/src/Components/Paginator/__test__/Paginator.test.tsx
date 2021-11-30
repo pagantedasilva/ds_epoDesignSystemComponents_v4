@@ -285,7 +285,7 @@ describe('Paginator component', () => {
 		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
-	test('is rendered with base icons', () => {
+	xtest('is rendered with base icons', () => {
 		const onCustomPageChange = jest.fn();
 		const setCurrentPage = jest.fn();
 		const setCustomFirst = jest.fn();

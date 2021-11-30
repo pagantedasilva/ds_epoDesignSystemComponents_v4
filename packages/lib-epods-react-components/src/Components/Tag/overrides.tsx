@@ -67,13 +67,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 							<MIcon
 								icon="close"
 								aria-hidden="true"
-								overrides={{
-									Svg: {
-										style: {
-											cursor: props.disabled ? 'not-allowed' : 'pointer',
-										},
-									},
-								}}
+								style={{cursor: props.disabled ? 'not-allowed' : 'pointer'}}
 								size="var(--epods--icon-small)"
 								color={
 									props.disabled

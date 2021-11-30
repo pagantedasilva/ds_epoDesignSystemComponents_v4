@@ -39,11 +39,9 @@ exports[`Context-menu component is rendered 1`] = `
         style="flex-shrink: 0;"
       >
         <i
-          class="material-icons"
+          class="epo-icons icon-mode_edit"
           style="box-sizing: content-box;"
-        >
-          mode_edit
-        </i>
+        />
       </div>
       <div
         style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -58,7 +56,23 @@ exports[`Context-menu component is rendered 1`] = `
     role="menuitem"
     tabindex="-1"
   >
-    Menu Item 2
+    <div
+      style="display: flex;"
+    >
+      <div
+        style="flex-shrink: 0;"
+      >
+        <i
+          class="epo-icons icon-false"
+          style="box-sizing: content-box;"
+        />
+      </div>
+      <div
+        style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+      >
+        Menu Item 2
+      </div>
+    </div>
   </div>
   <div
     aria-disabled="false"
@@ -73,7 +87,23 @@ exports[`Context-menu component is rendered 1`] = `
     role="menuitem"
     tabindex="-1"
   >
-    Menu Item 3
+    <div
+      style="display: flex;"
+    >
+      <div
+        style="flex-shrink: 0;"
+      >
+        <i
+          class="epo-icons icon-false"
+          style="box-sizing: content-box;"
+        />
+      </div>
+      <div
+        style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+      >
+        Menu Item 3
+      </div>
+    </div>
   </div>
 </nav>
 `;
@@ -227,11 +257,9 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="material-icons"
+            class="epo-icons icon-attachment"
             style="box-sizing: content-box;"
-          >
-            attachment
-          </i>
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -253,11 +281,9 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="material-icons"
+            class="epo-icons icon-delete"
             style="box-sizing: content-box;"
-          >
-            delete
-          </i>
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -290,11 +316,9 @@ Array [
             style="flex-shrink: 0;"
           >
             <i
-              class="material-icons"
+              class="epo-icons icon-cloud_queue"
               style="box-sizing: content-box;"
-            >
-              cloud_queue
-            </i>
+            />
           </div>
           <div
             style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -322,11 +346,9 @@ Array [
               style="flex-shrink: 0;"
             >
               <i
-                class="material-icons"
+                class="epo-icons icon-room"
                 style="box-sizing: content-box;"
-              >
-                room
-              </i>
+              />
             </div>
             <div
               style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -345,7 +367,23 @@ Array [
           <div
             class="react-contextmenu-item"
           >
-            Another SubMenu
+            <div
+              style="display: flex;"
+            >
+              <div
+                style="flex-shrink: 0;"
+              >
+                <i
+                  class="epo-icons icon-false"
+                  style="box-sizing: content-box;"
+                />
+              </div>
+              <div
+                style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+              >
+                Another SubMenu
+              </div>
+            </div>
           </div>
           <nav
             class="react-contextmenu"
@@ -366,11 +404,9 @@ Array [
                   style="flex-shrink: 0;"
                 >
                   <i
-                    class="material-icons"
+                    class="epo-icons icon-label"
                     style="box-sizing: content-box;"
-                  >
-                    label
-                  </i>
+                  />
                 </div>
                 <div
                   style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -392,11 +428,9 @@ Array [
                   style="flex-shrink: 0;"
                 >
                   <i
-                    class="material-icons"
+                    class="epo-icons icon-label"
                     style="box-sizing: content-box;"
-                  >
-                    label
-                  </i>
+                  />
                 </div>
                 <div
                   style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -417,7 +451,23 @@ Array [
           <div
             class="react-contextmenu-item react-contextmenu-item--disabled"
           >
-            Yet Another SubMenu
+            <div
+              style="display: flex;"
+            >
+              <div
+                style="flex-shrink: 0;"
+              >
+                <i
+                  class="epo-icons icon-false"
+                  style="box-sizing: content-box;"
+                />
+              </div>
+              <div
+                style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+              >
+                Yet Another SubMenu
+              </div>
+            </div>
           </div>
           <nav
             class="react-contextmenu"
@@ -463,11 +513,9 @@ Array [
               style="flex-shrink: 0;"
             >
               <i
-                class="material-icons"
+                class="epo-icons icon-filter_3"
                 style="box-sizing: content-box;"
-              >
-                filter_3
-              </i>
+              />
             </div>
             <div
               style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -498,11 +546,9 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="material-icons"
+            class="epo-icons icon-room"
             style="box-sizing: content-box;"
-          >
-            room
-          </i>
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -521,7 +567,23 @@ Array [
       <div
         class="react-contextmenu-item"
       >
-        Another SubMenu
+        <div
+          style="display: flex;"
+        >
+          <div
+            style="flex-shrink: 0;"
+          >
+            <i
+              class="epo-icons icon-false"
+              style="box-sizing: content-box;"
+            />
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+          >
+            Another SubMenu
+          </div>
+        </div>
       </div>
       <nav
         class="react-contextmenu"
@@ -542,11 +604,9 @@ Array [
               style="flex-shrink: 0;"
             >
               <i
-                class="material-icons"
+                class="epo-icons icon-label"
                 style="box-sizing: content-box;"
-              >
-                label
-              </i>
+              />
             </div>
             <div
               style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -568,11 +628,9 @@ Array [
               style="flex-shrink: 0;"
             >
               <i
-                class="material-icons"
+                class="epo-icons icon-label"
                 style="box-sizing: content-box;"
-              >
-                label
-              </i>
+              />
             </div>
             <div
               style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -593,7 +651,23 @@ Array [
       <div
         class="react-contextmenu-item react-contextmenu-item--disabled"
       >
-        Yet Another SubMenu
+        <div
+          style="display: flex;"
+        >
+          <div
+            style="flex-shrink: 0;"
+          >
+            <i
+              class="epo-icons icon-false"
+              style="box-sizing: content-box;"
+            />
+          </div>
+          <div
+            style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
+          >
+            Yet Another SubMenu
+          </div>
+        </div>
       </div>
       <nav
         class="react-contextmenu"
@@ -639,11 +713,9 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="material-icons"
+            class="epo-icons icon-filter_3"
             style="box-sizing: content-box;"
-          >
-            filter_3
-          </i>
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -672,11 +744,9 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="material-icons"
+            class="epo-icons icon-label"
             style="box-sizing: content-box;"
-          >
-            label
-          </i>
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"
@@ -698,11 +768,9 @@ Array [
           style="flex-shrink: 0;"
         >
           <i
-            class="material-icons"
+            class="epo-icons icon-label"
             style="box-sizing: content-box;"
-          >
-            label
-          </i>
+          />
         </div>
         <div
           style="flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1.6rem;"

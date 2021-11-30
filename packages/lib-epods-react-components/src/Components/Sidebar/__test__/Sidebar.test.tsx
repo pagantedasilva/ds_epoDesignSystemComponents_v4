@@ -58,7 +58,7 @@ describe('Sidebar component', () => {
 		).toBeInTheDocument();
 	});
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		const SidebarWithTheme = wrappedWithTheme(
 			<div>
 				<div>

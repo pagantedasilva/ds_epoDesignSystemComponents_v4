@@ -2,24 +2,23 @@
 
 exports[`Slider component is rendered and disabled 1`] = `
 <div
-  class="epo_ae epo_af epo_ag epo_c9"
+  class="epo_ae epo_af epo_ag epo_c5"
   data-baseweb="slider"
   data-epo="epo-slider-20x"
   data-testid="epo-slider-disabled"
-  part="epo-slider-20x"
 >
   <div
-    class="epo_ai epo_aj epo_ak epo_al epo_am epo_ca"
+    class="epo_ai epo_aj epo_ak epo_al epo_am epo_c6 epo_ao"
   >
     <div
-      class="epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_af epo_au epo_ca"
+      class="epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_af epo_av epo_c6"
     >
       <div
         aria-label="slider-thumb"
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="15"
-        class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_am epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_ca"
+        class="epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_am epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_c6 epo_b8 epo_b9 epo_ba epo_bb"
         disabled=""
         draggable="false"
         role="slider"
@@ -28,26 +27,26 @@ exports[`Slider component is rendered and disabled 1`] = `
         value="15"
       >
         <div
-          class="epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by"
+          class="epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_al epo_ak epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_b6 epo_bx"
         >
           15
         </div>
         <div
-          class="epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4"
+          class="epo_bg epo_by epo_bz epo_bw epo_c0"
         />
       </div>
     </div>
   </div>
   <div
-    class="epo_am epo_c5 epo_b6 epo_ak epo_al epo_c6"
+    class="epo_am epo_c1 epo_b4 epo_ak epo_al epo_c2"
   >
     <div
-      class="epo_bq epo_c7 epo_bs epo_c8 epo_bw"
+      class="epo_bi epo_c3 epo_bk epo_c4 epo_bn"
     >
       0
     </div>
     <div
-      class="epo_bq epo_c7 epo_bs epo_c8 epo_bw"
+      class="epo_bi epo_c3 epo_bk epo_c4 epo_bn"
     >
       100
     </div>

@@ -254,12 +254,13 @@ export const RefOverrides = () => {
 	);
 };
 
-export const BaseComponent = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
+// TODO review size props for base component
+export const BaseComponent = ({ header = 'Lorem ipsum dolor sit amet', size, layout, ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<BaseDialog icon="chat" kind="neutral" isOpen={isOpen} onClose={() => setIsOpen(false)} {...args}>
+			<BaseDialog icon="chat" kind="neutral" isOpen={isOpen} onClose={() => setIsOpen(false)} size={layout} {...args}>
 				<ModalHeader>Title</ModalHeader>
 				<ModalBody>
 					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.

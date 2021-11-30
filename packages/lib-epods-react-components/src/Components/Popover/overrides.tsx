@@ -1,4 +1,4 @@
-import { popoverBaseStyle, popoverArrow, popoverBodyStyle } from './styles';
+import { popoverBaseStyle, popoverArrow } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
 import { marginSize } from 'src/Utilities/utils/Theming';

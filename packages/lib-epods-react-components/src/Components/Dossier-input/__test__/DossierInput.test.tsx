@@ -121,7 +121,7 @@ describe.only('Dossier input component', () => {
 		expect(screen.getByText(NO_RESULTS_FROUND_MESSAGE)).toBeInTheDocument();
 	});
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		const DossierInputWithTheme = wrappedWithTheme(
 			<DossierInput
 				searchResult={searchResults}

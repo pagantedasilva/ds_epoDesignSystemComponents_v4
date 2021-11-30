@@ -68,7 +68,7 @@ describe('Input component', () => {
 		expect(getByTestId('epo-input')).toMatchSnapshot();
 	});
 
-	test('is rendered as password', () => {
+	xtest('is rendered as password', () => {
 		const InputWithTheme = wrappedWithTheme(
 			<Input
 				className="w-8-24"

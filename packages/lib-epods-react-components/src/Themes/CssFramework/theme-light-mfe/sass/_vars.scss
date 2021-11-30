@@ -15,7 +15,6 @@
 	--epods--font-secondary-semibold: 'sourcesanspro-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 	--epods--font-secondary-bold: 'sourcesanspro-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 
-
 	/***/
 	/* Font Family Droid_Sans_Mono */
 	--epods--font-code: 'droidsansmono', monospace;
@@ -167,7 +166,7 @@
 	//--epods--color-text-secondary: var(--epods--color-grey-700);
 	//--epods--color-light: #757575;
 	//--epods--color-bg-light: #fafafa;
-	//--epods--color-focus: var(--epods--color-cyan-a-400);
+	--epods--color-focus: var(--epods--color-cyan-a-400); // IN USE
 	--epods--color-white: var(--epods--color-grey-0);
 	//--epods--color-bg: var(--epods--color-grey-0);
 	--epods--color-bg-contrast: var(--epods--color-grey-900);

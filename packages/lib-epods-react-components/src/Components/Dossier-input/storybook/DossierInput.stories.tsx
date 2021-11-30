@@ -9,7 +9,7 @@ import { useStyletron } from '../../../Themes';
 import { Value } from '../../Dropdown/types';
 
 export default {
-	title: 'Form/DossierInput',
+	title: 'Form/DossierInput1',
 	component: DossierInput,
 	argTypes: {
 		readOnly: { table: { category: 'Options' } },

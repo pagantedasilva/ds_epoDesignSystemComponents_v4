@@ -7,7 +7,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { DossierOption } from '../types';
 
 export default {
-	title: 'Drupal/Forms/DossierInput',
+	title: 'Drupal/Forms/DossierInput2',
 	component: DossierInput,
 	argTypes: {
 		readOnly: { table: { category: 'Options' } },
