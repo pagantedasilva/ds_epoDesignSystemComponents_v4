@@ -328,6 +328,10 @@ export interface ISharedExternalProps {
 	 */
 	onContextMenu?(e: EventParams): void;
 	/**
+	 * Callback to invoke on pagination.
+	 */
+	onPage?(e: PageParams): void;
+	/**
 	 *
 	 */
 	forwardedRef?: any;
@@ -384,10 +388,7 @@ export interface IDummyOwnProps {
 	 * Number of total records, defaults to length of value when not defined.
 	 */
 	totalRecords?: number;
-	/**
-	 * Callback to invoke on pagination.
-	 */
-	onPage?(e: PageParams): void;
+
 	/**
 	 * Position of the paginator, options are "top","bottom" or "both".
 	 */
