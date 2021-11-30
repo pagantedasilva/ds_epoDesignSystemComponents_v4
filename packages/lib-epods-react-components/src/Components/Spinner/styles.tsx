@@ -4,18 +4,18 @@ type themeOptions = {
 	[key: string]: string;
 };
 
-const activePathThemes: themeOptions = {
-	default: 'var(--epods--color-blue-a-700)',
-	error: 'var(--epods--color-deeporange-900)',
-	positive: 'var(--epods--color-green-900)',
-	warning: 'var(--epods--color-amber-900)',
+const trackPathThemes: themeOptions = {
+	success: 'var(--epods--color-signal-success-bg)',
+	warning: 'var(--epods--color-signal-warning-bg)',
+	error: 'var(--epods--color-signal-error-bg)',
+	default: 'var(--epods--color-signal-info-bg)',
 };
 
-const trackPathThemes: themeOptions = {
-	default: 'var(--epods--color-grey-200)',
-	error: 'var(--epods--color-deeporange-100)',
-	positive: 'var(--epods--color-green-100)',
-	warning: 'var(--epods--color-amber-100)',
+const activePathThemes: themeOptions = {
+	success: 'var(--epods--color-signal-success-border)',
+	warning: 'var(--epods--color-signal-warning-border)',
+	error: 'var(--epods--color-signal-error-border)',
+	default: 'var(--epods--color-signal-info-border)',
 };
 
 const presetSizes = {

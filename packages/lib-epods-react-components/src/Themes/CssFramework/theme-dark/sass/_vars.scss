@@ -6,7 +6,6 @@
 } */
 [epo-theme='dark'],
 .dark {
-
 	/***/
 	/* Font Family Primary - Corporate theme */
 	/* ------------------------- */
@@ -21,11 +20,10 @@
 	--epods--font-secondary-semibold: 'sourcesanspro-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 	--epods--font-secondary-bold: 'sourcesanspro-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
 
-
 	/***/
 	/* Font Family Droid_Sans_Mono */
 	--epods--font-code: 'droidsansmono', monospace;
-	
+
 	/* Text */
 	--epods--color-text-primary: var(--epods--color-grey-0);
 	--epods--color-text-secondary: var(--epods--color-grey-400);
@@ -298,4 +296,21 @@
 
 	--epods--tag-solid-background-disabled: var(--epods--color-grey-700);
 	--epods--tag-outline-background-disabled: var(--epods--color-bluegrey-900);
+
+	/* Skeleton colors */
+	--epods--skeleton-background: linear-gradient(
+		99.09deg,
+		var(--epods--color-bluegrey-600) 0%,
+		var(--epods--color-bluegrey-700) 100%
+	);
+
+	--epods--skeleton-background-animation: var(--epods--color-bluegrey-700);
+	--epods--skeleton-background-animation-stripe: var(--epods--color-bluegrey-600);
+
+	/* Badge colors */
+	--epods--badge-background-red: var(--epods--color-red-900);
+	--epods--badge-background-green: var(--epods--color-lightgreen-700);
+	--epods--badge-background-grey: var(--epods--color-bluegrey-500);
+
+	--epods--badge-text-gray: var(--epods--color-grey-0);
 }

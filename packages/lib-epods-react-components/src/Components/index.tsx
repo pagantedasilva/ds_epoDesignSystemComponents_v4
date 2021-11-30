@@ -43,6 +43,8 @@ export { DataTable } from './Data-table';
 export { DataTree } from './Data-tree';
 export { Panel } from './Panel';
 export { ProgressBar } from './Progress-bar';
+export { Skeleton } from './Skeleton';
+export { Spinner } from './Spinner';
 
 /**
  * OVERLAYS
