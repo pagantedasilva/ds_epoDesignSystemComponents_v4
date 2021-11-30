@@ -2048,6 +2048,15 @@
 			color: var(--epods--color-text-secondary);
 			border-radius: var(--epods--border-radius);
 			padding: var(--epods--space-inset-l) var(--epods--space-inset-l);
+			min-height: 8rem;
+
+			@media screen and (min-width: $epo-laptop-xl2) {
+				min-height: 8.8rem;
+			}
+
+			@media screen and (min-width: $epo-desktop-2017-xxl) {
+				min-height: 10rem;
+			}
 
 			.p-fileupload-files {
 				width: 100%;
