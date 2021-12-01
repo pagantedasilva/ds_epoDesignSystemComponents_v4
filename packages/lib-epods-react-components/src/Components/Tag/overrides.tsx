@@ -67,13 +67,14 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 							<MIcon
 								icon="close"
 								aria-hidden="true"
-								style={{cursor: props.disabled ? 'not-allowed' : 'pointer'}}
-								size="var(--epods--icon-small)"
-								color={
-									props.disabled
+								style={{
+									cursor: props.disabled ? 'not-allowed' : 'pointer',
+									color: props.disabled
 										? getDisabledTextColor(props.theme)
-										: props.actionIconColor || getTextColor(props.theme)
-								}
+										: props.actionIconColor || getTextColor(props.theme),
+								}}
+								size="var(--epods--icon-small)"
+								// }
 							/>
 						</Button>
 					</span>
