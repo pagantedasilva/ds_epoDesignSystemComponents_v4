@@ -63,6 +63,8 @@ export const tagDefaultStyles = (props: IDummyProps) => {
 };
 
 export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
+	const { theme } = props;
+
 	return {
 		...borderWidth('0.1rem'),
 		...borderColor(
@@ -70,7 +72,9 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 				? $theme.tag.tagOutlineTextDisabledColor
 				: props.customColor || $theme.tag.tagOutlineTextColor,
 		),
-		backgroundColor: $theme.tag.tagOutlinedBackgroundColor,
+		backgroundColor: props.disabled
+			? getDisabledBackgroundColor(theme)
+			: props.customColor || backgroundColors[theme],
 	};
 };
 
