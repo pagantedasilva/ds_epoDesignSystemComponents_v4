@@ -2,6 +2,7 @@ import React from 'react';
 import { Button, IPropTypes } from './ButtonDoc';
 import { Textarea } from '../../Textarea';
 import { Button as _Button } from '../';
+import { Button as BaseButton, ButtonProps } from '../base';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
 import { Link } from '../../Link';
@@ -276,7 +277,7 @@ export const RefOverrides = () => {
 				}}
 				overrides={{
 					BaseButton: {
-						style: { backgroundColor: 'red', height: '2.4rem', fontFamily: 'var(--epods--font-secondary)' },
+						style: { backgroundColor: 'red', height: '2.4rem', fontFamily: 'var(--epods--font-base)' },
 					},
 				}}
 			>
@@ -293,7 +294,7 @@ export const RefOverrides = () => {
 							style: {
 								backgroundColor: 'red',
 								height: '2.4rem',
-								fontFamily: 'var(--epods--font-secondary)',
+								fontFamily: 'var(--epods--font-base)',
 							},
 						},
 					},
@@ -302,5 +303,19 @@ export const RefOverrides = () => {
 				)}
 			></Textarea>
 		</div>
+	);
+};
+
+export const BaseComponent = ({ children = 'Button', ...args }: ButtonProps) => {
+	return (
+		<>
+			<BaseButton {...args}>Primary</BaseButton>{' '}
+			<BaseButton kind="secondary" {...args}>
+				Secondary
+			</BaseButton>{' '}
+			<BaseButton kind="tertiary" {...args}>
+				Tertiary
+			</BaseButton>{' '}
+		</>
 	);
 };

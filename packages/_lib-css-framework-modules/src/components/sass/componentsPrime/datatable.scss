@@ -18,7 +18,7 @@
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				padding: 0.9rem 3.6rem;
+				padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 			}
 			&-search {
 				max-width: 30rem;
@@ -33,7 +33,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: 1rem 3.2rem;
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 					background: var(--epods--table-header-background);
 					color: var(--epods--color-grey-950);
 					border-bottom-width: 0;
@@ -47,15 +47,7 @@
 					}
 
 					&.p-filter-column {
-						padding: 0 2.8rem 1.8rem 2.8rem;
-
-						@media screen and (min-width: 1600px) {
-							padding: 0 3.2rem 1.8rem 3.2rem;
-						}
-
-						@media screen and (min-width: 2560px) {
-							padding: 0 3.6rem 1.8rem 3.6rem;
-						}
+						padding: 0 var(--epods--space-inset-l) var(--epods--space-inset-s) var(--epods--space-inset-l);
 					}
 				}
 			}
@@ -69,15 +61,8 @@
 					}
 				}
 				& > tr > td {
-					padding: 1rem 3.2rem;
-
-					@media screen and (min-width: 1600px) {
-						padding: 1.2rem 3.4rem;
-					}
-
-					@media screen and (min-width: 2560px) {
-						padding: 1.3rem 3.6rem;
-					}
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s)
+						var(--epods--space-inset-l);
 
 					.p-datatable-reorderablerow-handle {
 						margin-left: -2.5em;

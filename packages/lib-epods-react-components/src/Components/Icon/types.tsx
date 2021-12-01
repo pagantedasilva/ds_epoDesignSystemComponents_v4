@@ -65,6 +65,10 @@ export interface IIcon extends React.ComponentPropsWithRef<'i'> {
 	 * Sets the style
 	 */
 	style?: any;
+	/**
+	 * A11y focusable props
+	 */
+	focusable?: boolean;
 }
 
 export interface IIconSVG {

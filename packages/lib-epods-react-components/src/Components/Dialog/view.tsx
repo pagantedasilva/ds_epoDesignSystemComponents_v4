@@ -8,7 +8,7 @@ import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'neutral', icon = 'chat', unstable_ModalBackdropScroll, overrides, ...rest } = props;
+	const { kind = 'neutral', icon = 'chat', unstable_ModalBackdropScroll, overrides, size, layout, ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const iconColor: any = {
 		info: theme.dialog.dialogInfoText,
@@ -22,6 +22,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		return (
 			<Modal
 				{...rest}
+				size={layout}
 				ref={ref}
 				overrides={
 					overrides

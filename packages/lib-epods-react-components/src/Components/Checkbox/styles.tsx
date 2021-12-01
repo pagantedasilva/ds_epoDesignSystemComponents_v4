@@ -14,7 +14,7 @@ export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, 
 		textAlign: labelplacement === 'left' ? 'right' : 'left',
 
 		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.checkbox.descriptionSize,
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.descriptionColor,
@@ -86,7 +86,7 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 		textOverflow: 'ellipsis',
 
 		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.labelSize,
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,
@@ -115,7 +115,7 @@ export enum PseudoState {
 	DISABLED = 'DISABLED',
 }
 
-export const ALL_STYLES: any = { //Record<State, Record<FormState, Record<PseudoState, StyleObject>>> = { // TODO: check
+export const ALL_STYLES: any = {
 	[State.CHECKED]: {
 		[FormState.DEFAULT]: {
 			[PseudoState.DEFAULT]: {
@@ -210,9 +210,9 @@ export const CheckboxCheckmark = (
 ) => {
 	const state = $checked || $isIndeterminate ? State.CHECKED : State.UNCHECKED;
 	const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
-	const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT; 
+	const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT;
 	const styles = ALL_STYLES[state][formState][pseudoState];
-	
+
 	return {
 		// override base web defaults
 		...marginSize('0', '0', '0', '0'),

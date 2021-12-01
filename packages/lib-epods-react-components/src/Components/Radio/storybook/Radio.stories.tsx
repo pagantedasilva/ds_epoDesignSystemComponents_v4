@@ -8,6 +8,8 @@ import { Radio as _Radio } from '../';
 import { Textarea } from '../../Textarea';
 import MemoRadio, { DocRadio as Radio, IPropTypes } from './RadioDoc';
 import { FormControl } from '../../Form-control';
+import { RadioGroup as BaseRadioGroup } from '../../Radio-group/base';
+import { Radio as BaseRadio } from '../base';
 
 export default {
 	title: 'Form/Radio',
@@ -235,5 +237,40 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = ({
+	children = 'Medium label. Medium label.',
+	description = 'Medium description. Medium description.',
+	...args
+}: IPropTypes) => {
+	const [value, setValue] = useState('1');
+	const [css] = useStyletron();
+
+	const radioHandler = (e: any) => {
+		setValue(e.target.value);
+	};
+	return (
+		<BaseRadioGroup name="radio-g" value={value} onChange={radioHandler}>
+			<BaseRadio value="1" description={description} data-test="manu-test">
+				{children}
+				<MIcon
+					icon="info"
+					color="lightblue"
+					size="1.6rem"
+					className={css({ verticalAlign: 'text-top' })}
+				></MIcon>
+			</BaseRadio>
+			<BaseRadio value="2" description={description}>
+				{'Medium label'}
+				<MIcon
+					icon="info"
+					color="lightblue"
+					size="1.6rem"
+					className={css({ verticalAlign: 'text-top' })}
+				></MIcon>
+			</BaseRadio>
+		</BaseRadioGroup>
 	);
 };

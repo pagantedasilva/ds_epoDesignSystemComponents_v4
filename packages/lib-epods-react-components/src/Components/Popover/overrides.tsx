@@ -1,6 +1,7 @@
 import { popoverBaseStyle, popoverArrow } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
+import { marginSize } from 'src/Utilities/utils/Theming';
 
 export const overrides = (props: any) => {
 	const {
@@ -44,13 +45,6 @@ export const overrides = (props: any) => {
 				};
 			},
 		},
-		/*Body: {
-			style: () => {
-				return {
-					...popoverBodyStyle(), // TODO: review v3.0
-				};
-			},
-		}, */
 		Arrow: {
 			props: {
 				'data-epo': `epo-popover-${meta.version}`,

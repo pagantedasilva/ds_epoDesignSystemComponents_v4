@@ -73,7 +73,7 @@ export const View = (props: IDummyProps) => {
 	return (
 		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
 			<HeaderSubContainerMain>
-				{logo && <HeaderLogo alt="global-logo" src={logo} />}
+				{logo && <HeaderLogo alt="Logo European Patent Office" src={logo} />}
 				{globalMenu && <HeaderGlobalMenu onClickDrawer={onClickGlobalMenu} />}
 				{appName && <HeaderTitle>{appName}</HeaderTitle>}
 				{leftSide}

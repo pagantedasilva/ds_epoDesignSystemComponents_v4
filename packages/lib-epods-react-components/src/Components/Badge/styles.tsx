@@ -2,17 +2,17 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IBadgeColors } from './types';
 
 const backgroundColors: { [key: string]: string } = {
-	red: Theme.colors.red900,
-	green: Theme.colors.green800,
-	grey: Theme.colors.blueGrey50,
-	default: Theme.colors.green800,
+	red: 'var(--epods--badge-background-red)',
+	green: 'var(--epods--badge-background-green)',
+	grey: 'var(--epods--badge-background-grey)',
+	default: 'var(--epods--color-bg)',
 };
 
 const textColors: { [key: string]: string } = {
-	red: 'white',
-	green: 'white',
-	grey: Theme.colors.primary,
-	default: 'var(--epods--color-text-inverted)',
+	red: 'var(--epods--color-grey-0)',
+	green: 'var(--epods--color-grey-0)',
+	grey: 'var(--epods--badge-text-gray)',
+	default: 'var(--epods--color-text-primary)',
 };
 
 export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default') => {
@@ -20,43 +20,24 @@ export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default') =
 		theme === 'grey'
 			? {
 					borderStyle: 'solid',
-					borderWidth: '1px',
+					borderWidth: 'var(--epods--border-width)',
 					borderColor: Theme.colors.blueGrey500,
 			  }
 			: {};
 	return {
-		// TODO review v3.0
-		/* borderRadius: '0.4rem', */
-		/* backgroundColor:
-			theme === 'red' ? Theme.colors.red900 : theme === 'grey' ? Theme.colors.blueGrey50 : Theme.colors.green800, */
-		/* color:
-			theme === 'red'
-				? 'white'
-				: theme === 'green'
-				? 'white'
-				: theme === 'grey'
-				? Theme.colors.blueGrey600
-				: 'white',
-		...(theme === 'grey'
-			? {
-					borderStyle: 'solid',
-					borderWidth: '1px',
-					borderColor: Theme.colors.blueGrey500,
-			  }
-			: {}), */
 		..._greyBorder,
 		borderRadius: 'var(--epods--border-radius)',
 		backgroundColor: backgroundColors[theme],
 		color: textColors[theme],
 		display: 'inline-block',
 		textAlign: 'center' as const,
-		paddingLeft: 'var(--epods--space-inset-s)',
 		paddingRight: 'var(--epods--space-inset-s)',
+		paddingLeft: 'var(--epods--space-inset-s)',
 		height: '2.2rem',
 		lineHeight: '2.3rem',
 		minWidth: '2.2rem',
 		fontSize: 'var(--epods--font-size-p)',
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)',
 		[Theme.mediaQuery.large]: {
 			height: '2.4rem',
 			lineHeight: '2.5rem',

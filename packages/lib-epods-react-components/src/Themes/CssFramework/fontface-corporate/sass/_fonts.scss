@@ -1,0 +1,27 @@
+@import "~@fontsource/open-sans/scss/mixins";
+
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/open-sans/files",
+	$weight: 300,
+	$fontName: "opensans-regular"
+);
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/open-sans/files",
+  $weight: 600,
+  $fontName: "opensans-semibold"
+);
+
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/open-sans/files",
+  $weight: 700,
+  $fontName: "opensans-bold"
+);
+
+:root {
+	--epods--font-base: var(--epods--font-primary);
+	--epods--font-base-semibold: var(--epods--font-primary-semibold);
+	--epods--font-base-bold: var(--epods--font-primary-bold);
+}

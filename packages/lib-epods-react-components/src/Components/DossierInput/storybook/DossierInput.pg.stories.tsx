@@ -7,7 +7,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { DossierOption } from '../types';
 
 export default {
-	title: 'Drupal/Forms/DossierInput',
+	title: 'Drupal/Forms/DossierInput2',
 	component: DossierInput,
 	argTypes: {
 		readOnly: { table: { category: 'Options' } },
@@ -37,7 +37,7 @@ export default {
 							color: #333333;
 							text-transform: none;
 							font-size: var(--epods--font-size-p);
-							font-family: var(--epods--font-secondary-semibold);
+							font-family: var(--epods--font-base-semibold);
 							font-weight: 100;
 							letter-spacing: 0;
 						}

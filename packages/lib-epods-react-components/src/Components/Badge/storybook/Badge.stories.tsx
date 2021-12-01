@@ -57,7 +57,9 @@ export const Placement = ({ children = 50, ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button iconBefore="search">
-				<Badge theme="green" className={`position-absolute ${css({ right: '-25%', top: '-25%' })}`}>1</Badge>
+				<Badge theme="green" className={`position-absolute ${css({ right: '-25%', top: '-25%' })}`}>
+					1
+				</Badge>
 			</Button>
 		</>
 	);

@@ -6,7 +6,7 @@ import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
 import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
-import MemoPanel, { DocPanel as _Panel, IPropTypes } from './PanelDoc';
+import MemoPanel, { Panel as _Panel, IPropTypes } from './PanelDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';

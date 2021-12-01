@@ -18,7 +18,7 @@ export default {
 				</>
 			),
 		},
-		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'positive', 'warning'] },
+		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'success', 'warning'] },
 		...getStorybookBaseTableConfig,
 		id: { table: { disable: true, category: 'Root item properties' } },
 		'root-ref': { table: { disable: true, category: 'Root item properties' } },

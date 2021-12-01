@@ -144,7 +144,6 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 export const TooltipDropdown = (args: ISmartProps) => {
 	const [isOpen, setIsOpenT] = React.useState<boolean>(false);
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const myRef = React.useRef(null);
 
 	const setIsOpen = (val: boolean, log: string) => {
 		console.log('setIsOpen :: ', log, JSON.stringify(val));
@@ -227,19 +226,46 @@ export const FocusControl = (args: ISmartProps) => {
 	);
 };
 
+export const Sizes = (args: ISmartProps) => {
+	const myRef = React.useRef(null);
+	return (
+		<div style={{ width: '40rem' }}>
+			<StatefulPopover
+				placement="right"
+				mountNode={myRef.current}
+				focusLock
+				content={({ close }) => (
+					<div>
+						<p>
+							Press <kbd>tab</kbd> key
+						</p>
+						<Input aria-label="first input"></Input>
+						<br />
+						<Button theme="tertiary" onClick={close}>
+							Close
+						</Button>
+					</div>
+				)}
+				size="mini"
+			>
+				<span role="button" tabIndex={0} onKeyPress={(e: any) => e.target.click()}>
+					Popover with mini size
+				</span>
+			</StatefulPopover>
+		</div>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = useState<any>('');
 	const [expanded, setExpanded] = useState(false);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
-
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
 
 	return (
 		<div>

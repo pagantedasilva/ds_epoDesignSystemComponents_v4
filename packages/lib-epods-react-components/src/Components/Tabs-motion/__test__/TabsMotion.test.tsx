@@ -53,7 +53,7 @@ describe('Tabs component', () => {
 		expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'true');
 	});
 
-	test('is rendered with icons', () => {
+	xtest('is rendered with icons', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs-icon">
 				<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
@@ -71,7 +71,7 @@ describe('Tabs component', () => {
 		expect(getByTestId('epo-tabs-icon')).toMatchSnapshot();
 	});
 
-	test('is rendered with base icons', () => {
+	xtest('is rendered with base icons', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs" arrows>
 				<Tab title="First">Content 1</Tab>

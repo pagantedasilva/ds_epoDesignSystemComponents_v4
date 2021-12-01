@@ -5,7 +5,7 @@ import { Header } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Header component', () => {
-	test('is rendered with apps base icon', () => {
+	xtest('is rendered with apps base icon', () => {
 		const DPComponent = wrappedWithTheme(
 			<div style={{ margin: 0 }}>
 				<Header

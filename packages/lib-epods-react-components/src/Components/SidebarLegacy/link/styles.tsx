@@ -1,8 +1,10 @@
 import { StyleObject } from '../../../Themes';
 
+export const linkContainer = { display: 'flex' };
+
 export const linkBaseStyle = (props: any) => {
 	return {
-		fontFamily: props.bold ? 'var(--epods--font-secondary-semibold)' : 'var(--epods--font-secondary)',
+		fontFamily: props.bold ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
 		textDecoration: props.removeUnderline ? 'none' : 'inherit',
 		fontSize: 'var(--epods--font-size-p)',
 		lineSize: 'var(--epods--line-height-h3)',
@@ -26,7 +28,7 @@ export const linkBaseStyle = (props: any) => {
 };
 
 export const linkBaseStyleDisabled = {
-	fontFamily: 'var(--epods--font-secondary)',
+	fontFamily: 'var(--epods--font-base)',
 	fontSize: 'var(--epods--font-size-p)',
 	lineSize: 'var(--epods--line-height-h3)',
 	color: 'var(--epods--color-btn-primary-disabled)',
@@ -50,7 +52,7 @@ export const linkBaseStyleDisabled = {
 export const linkSideBarStyle = {
 	paddingTop: 'var(--epods--space-inset-s)',
 	paddingBottom: 'var(--epods--space-inset-s)',
-	fontFamily: 'var(--epods--font-secondary-semibold)',
+	fontFamily: 'var(--epods--font-base-semibold)',
 	fontSize: 'var(--epods--font-size-p)',
 	lineSize: 'var(--epods--line-height-h3)',
 	color: 'var(--epods--color-black)',
@@ -75,9 +77,11 @@ export const linkSideBarStyle = {
 	},
 };
 
-export const containerLinkSidebarExpanded = () => {
-	return { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center' } as StyleObject;
-};
+export const itemContainer = (collapsed: boolean): StyleObject => {
+  return collapsed
+    ? { flex: '1', minWidth: '0', display: 'flex', alignItems: 'center', position: 'relative' }
+    : {};
+}
 
 export const labelLinkSidebar = (labelEnded: boolean) => {
 	return {
@@ -102,3 +106,18 @@ export const paddingRightZero = () => {
 export const paddingLeftZero = () => {
 	return { paddingLeft: 0 } as StyleObject;
 };
+
+export const iconBeforeStyles = (htmlFor: string = '', label: string = '', iconAfter: boolean) => {
+  return htmlFor === 'sideBar' && !label && iconAfter
+    ? { paddingRight: 0, paddingLeft: 0, display: 'flex', alignItems: 'center' }
+    : { paddingTop: 0, paddingBottom: 0, display: 'flex', alignItems: 'center' }
+};
+
+const indentFromWrapper = '-1.5rem';
+export const iconAfterContainer = ({ $itemHasLabel }: { $itemHasLabel: boolean }): StyleObject => {
+  return $itemHasLabel
+    // has label - icon right after the label
+    ? { marginLeft: 'auto' }
+    // no label - icon has fixed position
+    : { position: 'absolute', right: indentFromWrapper, top: '50%', transform: 'translateY(-50%)' };
+}

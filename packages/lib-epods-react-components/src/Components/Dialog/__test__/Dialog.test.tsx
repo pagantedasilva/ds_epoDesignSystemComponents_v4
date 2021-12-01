@@ -36,7 +36,7 @@ describe('Dialog component', () => {
 		render(<DialogWithTheme />);
 		expect(screen.getByText('Dialog body text')).toBeInTheDocument();
 	});
-	test('is rendered with clear base icon', () => {
+	xtest('is rendered with clear base icon', () => {
 		const DialogWithTheme = wrappedWithTheme(
 			<Dialog kind="neutral" isOpen data-testid="epo-dialog" header="Test header">
 				<p>Dialog body text</p>
