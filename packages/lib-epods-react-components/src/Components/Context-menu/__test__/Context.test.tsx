@@ -3,22 +3,23 @@ import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { ContextMenu, ContextMenuTrigger, TestContextMenu } from '../';
+import { ContextMenu, ContextMenuTrigger } from '../';
 import { Info, NestedComponents, NestedDisabled } from '../storybook/Context.stories';
 
 describe('Context-menu component', () => {
+	const ContextWithThemeDefault = wrappedWithTheme(<Info data-testid="epo-contextmenu" />);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestContextMenu />);
+		const { container } = render(<ContextWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const ContextWithTheme = wrappedWithTheme(<Info data-testid="epo-contextmenu" />);
-		render(<ContextWithTheme />);
+		render(<ContextWithThemeDefault />);
 		expect(screen.getByRole('menu')).toMatchSnapshot();
 	});
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Dropdown, TestDropdown } from '../';
+import { Dropdown } from '../';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { MIcon } from '../../Icon';
@@ -16,45 +16,34 @@ describe('DropDown component', () => {
 		{ label: 'Beige', id: '#F5F5DC' },
 	];
 
+	const onChange = jest.fn();
+	const DPComponentDefault = wrappedWithTheme(
+		<Dropdown
+			id="epo-dropdown-97586"
+			value={[{ label: 'Azure', id: '#F0FFFF' }]}
+			onChange={onChange}
+			options={options}
+		/>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestDropdown />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const onChange = jest.fn();
-
-		const DPComponent = wrappedWithTheme(
-			<Dropdown
-				id="epo-dropdown-97586"
-				value={[{ label: 'Azure', id: '#F0FFFF' }]}
-				onChange={onChange}
-				options={options}
-			/>,
-		);
-		render(<DPComponent />);
+		render(<DPComponentDefault />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
 		expect(screen.getByText('Clear value')).toBeInTheDocument();
 	});
 
 	test('renders the list of items', async () => {
-		const onChange = jest.fn();
-
-		const DPComponent = wrappedWithTheme(
-			<Dropdown
-				id="epo-dropdown-97586"
-				value={[{ label: 'Azure', id: '#F0FFFF' }]}
-				onChange={onChange}
-				options={options}
-			/>,
-		);
-
-		render(<DPComponent />);
+		render(<DPComponentDefault />);
 		const azureElement = screen.getByText('Azure');
 		await fireEvent.click(azureElement);
 
@@ -66,17 +55,7 @@ describe('DropDown component', () => {
 	});
 
 	test('lets the user to select a value', async () => {
-		const onChange = jest.fn();
-
-		const DPComponent = wrappedWithTheme(
-			<Dropdown
-				id="epo-dropdown-97586"
-				value={[{ label: 'Azure', id: '#F0FFFF' }]}
-				onChange={onChange}
-				options={options}
-			/>,
-		);
-		render(<DPComponent />);
+		render(<DPComponentDefault />);
 
 		const azureElement = screen.getByText('Azure');
 
@@ -84,13 +63,10 @@ describe('DropDown component', () => {
 		expect(azureElement).toBeInTheDocument();
 
 		await fireEvent.click(screen.getByText('Aquamarine'));
-
 		expect(onChange).toHaveBeenCalledTimes(1);
 	});
 
 	test('in multi select mode', async () => {
-		const onChange = jest.fn();
-
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
 				id="epo-dropdown-97586"
@@ -110,8 +86,6 @@ describe('DropDown component', () => {
 	});
 
 	test('in multi select mode with tags', async () => {
-		const onChange = jest.fn();
-
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
 				id="epo-dropdown-97586"
@@ -131,8 +105,6 @@ describe('DropDown component', () => {
 	});
 
 	test('with status check before', async () => {
-		const onChange = jest.fn();
-
 		const beforeOptions = {
 			default: (
 				<span style={{ paddingRight: '0.8rem' }}>
@@ -167,7 +139,6 @@ describe('DropDown component', () => {
 	});
 
 	test('with item after', async () => {
-		const onChange = jest.fn();
 		const afterOptions = (color: string) => ({
 			backgroundColor: color,
 		});
@@ -249,17 +220,7 @@ describe('DropDown component', () => {
 	});
 
 	test('is rendered with base icons', async () => {
-		const onChange = jest.fn();
-
-		const DPComponent = wrappedWithTheme(
-			<Dropdown
-				id="epo-dropdown-97586"
-				value={[{ label: 'Azure', id: '#F0FFFF' }]}
-				onChange={onChange}
-				options={options}
-			/>,
-		);
-		render(<DPComponent />);
+		render(<DPComponentDefault />);
 
 		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
@@ -268,8 +229,6 @@ describe('DropDown component', () => {
 
 	//TODO: review v3 merge
 	xtest('is rendered with search base icon', async () => {
-		const onChange = jest.fn();
-
 		const DPComponent = wrappedWithTheme(
 			<Dropdown
 				id="epo-dropdown-97586"
@@ -282,7 +241,7 @@ describe('DropDown component', () => {
 		render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		//expect(screen.getByText('#F0FFFF')).toBeInTheDocument();		
+		//expect(screen.getByText('#F0FFFF')).toBeInTheDocument();
 		expect(screen.getByText('search')).toBeInTheDocument();
 	});
 });

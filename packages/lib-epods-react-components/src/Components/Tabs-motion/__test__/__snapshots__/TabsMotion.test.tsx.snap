@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`Tabs component is rendered 1`] = `
+exports[`Tabs-motion component is rendered 1`] = `
 <div
   class="epo_ag epo_ah epo_ai epo_aj epo_ak"
   data-epo="epo-tabs"
@@ -93,7 +93,7 @@ exports[`Tabs component is rendered 1`] = `
 </div>
 `;
 
-exports[`Tabs component is rendered with icons 1`] = `
+exports[`Tabs-motion component is rendered with icons 1`] = `
 <div
   class="epo_ag epo_ah epo_ai epo_aj epo_ak"
   data-epo="epo-tabs"

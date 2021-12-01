@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Feedback, TestFeedback } from '..';
+import { Feedback } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const text = 'Feedback component body text prop text';
@@ -10,21 +10,21 @@ const title = 'Feedback component body title prop text';
 const link = { text: 'Open page', url: 'http://www.test.com' };
 
 describe('Feedback component', () => {
+	const FeedbackWithThemeDefault = wrappedWithTheme(
+		<Feedback text={text} title={title} link={link} kind="info" data-testid="epo-feedback" />,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestFeedback />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<FeedbackWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const FeedbackWithTheme = wrappedWithTheme(
-			<Feedback text={text} title={title} link={link} kind="info" data-testid="epo-feedback" />,
-		);
-
-		render(<FeedbackWithTheme />);
+		render(<FeedbackWithThemeDefault />);
 		expect(screen.getByText(text)).toBeInTheDocument();
 		expect(screen.getByText(title)).toBeInTheDocument();
 		expect(screen.getByText(link.text)).toBeInTheDocument();
@@ -34,7 +34,6 @@ describe('Feedback component', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="info" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
 		expect(screen.getByText('info')).toBeInTheDocument();
 	});
@@ -43,7 +42,6 @@ describe('Feedback component', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="positive" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
 		expect(screen.getByText('check')).toBeInTheDocument();
 	});
@@ -52,7 +50,6 @@ describe('Feedback component', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="warning" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
 		expect(screen.getByText('warning')).toBeInTheDocument();
 	});
@@ -61,7 +58,6 @@ describe('Feedback component', () => {
 		const FeedbackWithTheme = wrappedWithTheme(
 			<Feedback text="Feedback message" kind="negative" data-testid="epo-feedback" />,
 		);
-
 		render(<FeedbackWithTheme />);
 		expect(screen.getByText('error')).toBeInTheDocument();
 	});
@@ -76,8 +72,8 @@ describe('Feedback component', () => {
 				data-testid="epo-feedback"
 			/>,
 		);
-
 		render(<FeedbackWithTheme />);
+
 		expect(
 			screen.getByText('Here is a clear explanation of the message props: autohide duration = 100'),
 		).toBeInTheDocument();
