@@ -8,21 +8,7 @@ import { ColumnGroup } from '../Column-group';
 import { Paginator } from '../Paginator';
 import { PaginatorTemplate } from '../Paginator/types';
 
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme, BaseProvider } from '../../Themes';
-
 export { Column, Row, ColumnGroup };
-
-const getPageNumber = (inputNumber: any, totalPages: any) => {
-	if (isNaN(parseInt(inputNumber))) return;
-
-	if (inputNumber <= 0) return 1;
-
-	if (parseInt(inputNumber) > totalPages) return totalPages;
-
-	return inputNumber;
-};
 
 export type DataTableProps = ISmartProps;
 

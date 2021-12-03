@@ -3,7 +3,7 @@ import { fireEvent, render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { DossierInput, TestDossierInput } from '..';
+import { DossierInput } from '..';
 import { DossierOption } from '../types';
 import { EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE, NO_RESULTS_FROUND_MESSAGE } from '../const';
 
@@ -22,64 +22,43 @@ const searchResults: DossierOption[] = [
 
 const recentOpenedDossiers: DossierOption[] = [{ label: 'EX1231321', id: 'r1' }];
 
-describe.only('Dossier input component', () => {
+describe.only('Dossier-input component', () => {
+	const DossierInputWithThemeDefault = wrappedWithTheme(
+		<DossierInput
+			searchResult={searchResults}
+			recentOpenedDossiers={recentOpenedDossiers}
+			onSearchTrigger={value => console.log('searching...', value)}
+			onSelectDossier={value => console.log('Dossier selected: ', value)}
+			data-testid="epo-dossier-input"
+		/>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestDossierInput />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<DossierInputWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const DossierInputWithTheme = wrappedWithTheme(
-			<DossierInput
-				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				data-testid="epo-dossier-input"
-			/>,
-		);
-		render(<DossierInputWithTheme />);
-
+		render(<DossierInputWithThemeDefault />);
 		expect(screen.getByTestId('epo-dossier-input')).toBeInTheDocument();
 	});
 
 	test('is opens the modal when the expand icon is clicked', async () => {
-		const DossierInputWithTheme = wrappedWithTheme(
-			<DossierInput
-				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				data-testid="epo-dossier-input"
-			/>,
-		);
-		render(<DossierInputWithTheme />);
+		render(<DossierInputWithThemeDefault />);
 
 		await fireEvent.click(screen.getByLabelText('Open modal'));
-
 		expect(screen.getByText('Search')).toBeInTheDocument();
 	});
 
 	test('is opens the modal when typing in the input', async () => {
-		const DossierInputWithTheme = wrappedWithTheme(
-			<DossierInput
-				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				data-testid="epo-dossier-input"
-			/>,
-		);
-		render(<DossierInputWithTheme />);
-
+		render(<DossierInputWithThemeDefault />);
 		const input = screen.getByLabelText('Search dossier');
 
 		await fireEvent.change(input, { target: { value: 'aa' } });
-
 		expect(screen.getByText('No results found')).toBeInTheDocument();
 	});
 
@@ -95,11 +74,9 @@ describe.only('Dossier input component', () => {
 			/>,
 		);
 		render(<DossierInputWithTheme />);
-
 		const input = screen.getByLabelText('Search dossier');
 
 		await fireEvent.change(input, { target: { value: 'aa' } });
-
 		expect(screen.getByText(EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE)).toBeInTheDocument();
 	});
 
@@ -113,25 +90,14 @@ describe.only('Dossier input component', () => {
 			/>,
 		);
 		render(<DossierInputWithTheme />);
-
 		const input = screen.getByLabelText('Search dossier');
 
 		await fireEvent.change(input, { target: { value: 'aa' } });
-
 		expect(screen.getByText(NO_RESULTS_FROUND_MESSAGE)).toBeInTheDocument();
 	});
 
 	test('is rendered with base icons', async () => {
-		const DossierInputWithTheme = wrappedWithTheme(
-			<DossierInput
-				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				data-testid="epo-dossier-input"
-			/>,
-		);
-		render(<DossierInputWithTheme />);
+		render(<DossierInputWithThemeDefault />);
 		const input = screen.getByLabelText('Search dossier');
 
 		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();

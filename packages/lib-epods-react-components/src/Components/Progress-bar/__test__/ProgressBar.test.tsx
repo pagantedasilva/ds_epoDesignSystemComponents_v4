@@ -2,20 +2,23 @@ import React from 'react';
 import { render, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { ProgressBar, TestProgressBar } from '../';
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { ProgressBar } from '../';
 
 describe('Progress bar component', () => {
+	const ProgressBarWithThemeDefault = wrappedWithTheme(<ProgressBar data-testid="epo-progressbar" value={20} />);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestProgressBar />);
+		const { container } = render(<ProgressBarWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const { getByTestId } = render(<ProgressBar data-testid="epo-progressbar" value={20} />);
+		const { getByTestId } = render(<ProgressBarWithThemeDefault />);
 
 		const progressBar = getByTestId('epo-progressbar');
 		expect(progressBar).toHaveAttribute('value', '20');

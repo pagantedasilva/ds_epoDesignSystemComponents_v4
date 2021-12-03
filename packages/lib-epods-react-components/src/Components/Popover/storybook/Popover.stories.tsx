@@ -192,39 +192,30 @@ export const TooltipDropdown = (args: ISmartProps) => {
 };
 
 export const FocusControl = (args: ISmartProps) => {
-	const [isOpen, setIsOpen] = React.useState<boolean>(false);
 	const myRef = React.useRef(null);
 	return (
 		<div style={{ width: '40rem' }}>
-			<Popover
-				isOpen={isOpen}
+			<StatefulPopover
 				placement="right"
-				onClickOutside={() => setIsOpen(false)}
-				onClick={() => setIsOpen(!isOpen)}
-				onEsc={() => setIsOpen(false)}
 				mountNode={myRef.current}
-				content={() => (
+				focusLock
+				content={({ close }) => (
 					<div className="m-s">
 						<p>
 							Press <kbd>tab</kbd> key
 						</p>
 						<Input aria-label="first input"></Input>
 						<br />
-						<Button
-							theme="tertiary"
-							onClick={() => {
-								setIsOpen(false);
-							}}
-						>
+						<Button theme="tertiary" onClick={close}>
 							Close
 						</Button>
 					</div>
 				)}
 			>
-				<span role="button" tabIndex={0} onKeyPress={() => setIsOpen(true)}>
+				<span role="button" tabIndex={0} onKeyPress={(e: any) => e.target.click()}>
 					Popover stateful example
 				</span>
-			</Popover>
+			</StatefulPopover>
 			<br />
 			<small ref={myRef} className="brand-blue-color">
 				(Mount node for the popover)

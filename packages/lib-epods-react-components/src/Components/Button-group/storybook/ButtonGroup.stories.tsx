@@ -235,6 +235,7 @@ export const Tooltips = (args: IPropTypes) => {
 		</ButtonGroup>
 	);
 };
+
 const Size = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 

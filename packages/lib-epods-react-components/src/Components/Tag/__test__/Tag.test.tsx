@@ -3,7 +3,7 @@ import { render, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Tag, TestTag } from '../';
+import { Tag } from '../';
 
 const TagCloseable = (props: any) => {
 	const [showTag, setShowTag] = React.useState(true);
@@ -23,18 +23,19 @@ const TagCloseable = (props: any) => {
 };
 
 describe('Tag component', () => {
+	const TagWithThemeDefault = wrappedWithTheme(<Tag data-testid="epo-tag" />);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestTag />);
+		const { container } = render(<TagWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const TagWithTheme = wrappedWithTheme(<Tag data-testid="epo-tag" />);
-		const { getByTestId } = render(<TagWithTheme />);
+		const { getByTestId } = render(<TagWithThemeDefault />);
 		expect(getByTestId('epo-tag')).toMatchSnapshot();
 	});
 

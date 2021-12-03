@@ -1,18 +1,20 @@
 import React from 'react';
 import { render, cleanup, getByTestId } from '@testing-library/react';
 
-import { Badge, TestBadge } from '../index';
+import { Badge } from '../index';
 import { Themes } from '../storybook/Badge.stories';
 
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Badge Component Tests', () => {
+	const BadgeWithThemeThemes = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestBadge />);
+		const { container } = render(<BadgeWithThemeThemes />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
@@ -36,8 +38,7 @@ describe('Badge Component Tests', () => {
 	});
 
 	test('is rendered with themes', () => {
-		const BadgeWithTheme = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
-		const { getByText } = render(<BadgeWithTheme />);
+		const { getByText } = render(<BadgeWithThemeThemes />);
 
 		expect(getByText('5')).toBeInTheDocument();
 		expect(getByText('20')).toBeInTheDocument();

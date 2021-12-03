@@ -10,10 +10,6 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { itemStyles, StyledLinkAsButton } from './view';
 import * as meta from '../../meta-data.json';
 
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { BaseProvider } from '../../Themes';
-
 export type LinkProps = ISmartProps & any;
 
 const _Link: ComponentWithAs<any, ISmartProps> = props => {
@@ -64,15 +60,3 @@ export const Link = React.forwardRef((props: ISmartProps & { as?: any }, ref: an
 		{props.children}
 	</_Link>
 ));
-
-export const TestLink = (props: any) => {
-	const engine = new Styletron({ prefix: 'root-' });
-
-	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<Link {...props} />
-			</BaseProvider>
-		</StyletronProvider>
-	);
-};

@@ -1,10 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { StatefulPopover, PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
 import { overrides as customOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
+import { Popover } from '../Popover';
+import { popoverArrow, popoverInnerStyle } from './styles';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -43,12 +45,21 @@ export const View = (props: IDummyProps) => {
 		onKeyDown && onKeyDown(e);
 	};
 
+	const spanRef = React.useRef<any>(null);
+
+	const [isOpen, setOpen] = useState(false);
+
 	return (
 		<div ref={buttonRef} className={css({ marginLeft: '0.1rem' })} {...props.rootProps}>
-			<StatefulPopover
+			<Popover
 				focusLock
 				placement={popoverPlacement}
-				content={({ close }: {close: any}) =>
+				mountNode={spanRef.current}
+				isOpen={isOpen}
+				onClick={event => setOpen(!isOpen)}
+				onClickOutside={event => setOpen(false)}
+				onEsc={() => setOpen(false)}
+				content={() =>
 					!props.nestedComponent ? (
 						<List
 							size={props.size}
@@ -56,19 +67,36 @@ export const View = (props: IDummyProps) => {
 							items={items}
 							styleListContainer={styleListContainer}
 							onItemSelect={(item: any) => {
+								item.event.stopPropagation();
 								if (!multiselect) {
-									close();
+									setOpen(false);
 								}
 								if (onItemSelect) {
 									onItemSelect(item);
 								}
 							}}
-							overrides={customOverrides(props, close)} // TODO: Check fail builds
+							overrides={customOverrides(props)} // TODO: Check fail builds
 						/>
 					) : (
 						nestedComponent
 					)
 				}
+				overrides={{
+					Arrow: {
+						style: ({ $theme }: any) => {
+							return {
+								...popoverArrow(),
+							};
+						},
+					},
+					Inner: {
+						style: ({ $theme }: any) => {
+							return {
+								...popoverInnerStyle(),
+							};
+						},
+					},
+				}}
 			>
 				<Button
 					disabled={disabled}
@@ -82,7 +110,11 @@ export const View = (props: IDummyProps) => {
 				>
 					{children || (icon && ' ')}
 				</Button>
-			</StatefulPopover>
+			</Popover>
+			<span ref={spanRef}></span>
 		</div>
 	);
 };
+// function popoverArrow($theme: any, props: IDummyProps) {
+// 	return;
+// }

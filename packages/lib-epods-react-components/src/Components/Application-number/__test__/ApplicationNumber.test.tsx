@@ -3,23 +3,24 @@ import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { ApplicationNumber, TestApplicationNumber } from '../';
+import { ApplicationNumber } from '../';
 
 describe('ApplicationNumber component', () => {
+	const ApplicationNumberWithThemeDefault = wrappedWithTheme(
+		<ApplicationNumber phase="search" data-epo="epo-application-number" number="PCT 123 456 78" />,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestApplicationNumber />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<ApplicationNumberWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const ApplicationNumberWithTheme = wrappedWithTheme(
-			<ApplicationNumber phase="search" data-epo="epo-application-number" number="PCT 123 456 78" />,
-		);
-		render(<ApplicationNumberWithTheme />);
+		render(<ApplicationNumberWithThemeDefault />);
 
 		expect(screen.getByText('S')).toBeInTheDocument();
 		expect(screen.getByText('PCT 123 456 78')).toBeInTheDocument();
