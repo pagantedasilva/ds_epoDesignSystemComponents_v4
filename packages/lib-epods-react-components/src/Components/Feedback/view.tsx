@@ -24,24 +24,24 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const [css] = useStyletron();
 	let kindIcon = 'info';
-	let colorIcon = 'var(--epods--color-blue-800)';
+	let colorIcon = 'var(--epods--color-signal-info-icon)';
 
 	if (kind === 'positive') {
 		kindIcon = 'check';
-		colorIcon = 'var(--epods--color-lightgreen-800)';
+		colorIcon = 'var(--epods--color-signal-success-icon)';
 	}
 
 	if (kind === 'warning') {
 		kindIcon = kind;
-		colorIcon = 'var(--epods--color-orange-800)';
+		colorIcon = 'var(--epods--color-signal-warning-icon)';
 	}
 
 	if (kind === 'negative') {
 		kindIcon = 'error';
-		colorIcon = 'var(--epods--color-deeporange-800)';
+		colorIcon = 'var(--epods--color-signal-error-icon)';
 	}
 
-	const automaticTitles = {
+	const automaticTitles: any = {
 		info: 'Information',
 		positive: 'Success',
 		warning: 'Warning',
@@ -74,10 +74,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							)}
 						>
 							{!props.hideIcon && props.displayTitleOnTooltip && (
-								<StatefulTooltip position={'bottom'} content={props.title || automaticTitles[kind]}>
-									<span>
-										<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
-									</span>
+								<StatefulTooltip
+									placement={'bottom'}
+									ignoreBoundary
+									content={props.title || automaticTitles[kind]} // TODO: review v.3 confirm the tooltip is above of the feedback box
+								>
+									<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
 								</StatefulTooltip>
 							)}
 							{!props.hideIcon && !props.displayTitleOnTooltip && (

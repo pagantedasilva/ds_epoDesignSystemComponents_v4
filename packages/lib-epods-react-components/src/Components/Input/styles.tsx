@@ -5,7 +5,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 	return {
 		...borderWidth($theme.input.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
-		...borderRadius('0.4rem'),
+		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
 		margin: '0.2rem',
 		':hover': {
@@ -20,7 +20,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 				? 'var(--epods--input-mini-height)'
 				: 'var(--epods--input-default-height)',
 		alignItems: 'center',
-		backgroundColor: $theme.colors.white,
+		backgroundColor: $theme.colors.inputFill,
 	};
 };
 
@@ -38,6 +38,7 @@ export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
 				: props.size === 'mini'
 				? 'var(--epods--input-mini-font-size)'
 				: 'var(--epods--input-default-font-size)',
+		//color: 'var(--epods--color-text-primary)', //TODO: review v3.0
 	};
 };
 
@@ -59,21 +60,21 @@ const InputContainerFocused = ($theme: any, $isFocused: boolean) => {
 const InputContainerError = ($theme: any, $error: boolean) => {
 	return {
 		...borderColor($error ? $theme.colors.inputBorderError : $theme.colors.inputBorder),
-		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,
+		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.inputFill,
 	};
 };
 
 const InputContainerWarning = ($theme: any, $warning: boolean) => {
 	return {
 		...borderColor($warning ? $theme.colors.inputBorderWarning : $theme.colors.inputBorder),
-		backgroundColor: $warning ? $theme.colors.inputFillWarning : $theme.colors.white,
+		backgroundColor: $warning ? $theme.colors.inputFillWarning : $theme.colors.inputFill,
 	};
 };
 
 const InputContainerPositive = ($theme: any, $positive: boolean) => {
 	return {
 		...borderColor($positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder),
-		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,
+		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.inputFill,
 	};
 };
 
@@ -91,10 +92,10 @@ const InputDisabledStyles = ($theme: any) => {
 	return {
 		...borderColor($theme.colors.inputBorderDisabled),
 		...borderWidth($theme.input.inputBorderWidth),
-		backgroundColor: $theme.colors.white,
-		color: $theme.colors.grey600,
+		backgroundColor: $theme.colors.inputFill,
+		color: $theme.colors.grey500, //TODO: Theming
 		':hover': {
-			backgroundColor: $theme.colors.white,
+			backgroundColor: $theme.colors.inputFill,
 		},
 	};
 };

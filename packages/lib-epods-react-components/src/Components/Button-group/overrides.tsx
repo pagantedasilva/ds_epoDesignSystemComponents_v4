@@ -1,7 +1,8 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { groupStyles } from './styles';
+import * as meta from '../../meta-data.json';
 
-export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr: any) => {
+export const overrides = (props: any) => {
 	const { ariaLabel, viewref, columnGap, disableKeyboardSupport, ...rest } = props;
 	return {
 		Root: {
@@ -15,7 +16,8 @@ export const overrides = (dataProps: any, dataAria: any, props: any, dataEpoAttr
 				...rest,
 				className: `${props.className} buttongroup`,
 				role: props.mode,
-				'data-epo': dataEpoAttr,
+				'data-epo': `epo-buttongroup-${meta.version}`,
+				part: `epo-buttongroup-${meta.version}`,
 				'aria-hidden': !props.children ? true : null,
 			},
 		},

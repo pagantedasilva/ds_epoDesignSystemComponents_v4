@@ -42,12 +42,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />*/}
-					{/* <Subtitle /> */}
-					{/* <Description />  */}
 					<Primary />
 					{/* <ArgsTable story={PRIMARY_STORY} /> */}
-					{/* <Stories /> */}
 				</div>
 			),
 		},

@@ -47,16 +47,16 @@ export const Info = ({ text = 'Feedback message', kind = 'info', ...args }: IPro
 );
 
 export const Success = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="positive" />
+	<Feedback {...args} text={'Feedback message'} kind="positive" className="w-50" />
 );
 export const Warning = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="warning" />
+	<Feedback {...args} text={'Feedback message'} kind="warning" className="w-50" />
 );
 export const Error = ({ text = 'Feedback message', ...args }: IPropTypes) => (
-	<Feedback {...args} text={'Feedback message'} kind="negative" />
+	<Feedback {...args} text={'Feedback message'} kind="negative" className="w-50" />
 );
 export const Link = ({ text = 'Feedback message', link, ...args }: IPropTypes) => (
-	<Feedback text={'Feedback message'} kind="negative" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
+	<Feedback text={'Feedback message'} kind="negative" className="w-50" link={{ text: `Undo`, url: 'javascript:void(0)' }} />
 );
 export const Autohide = ({ text = 'Feedback message', ...args }: IPropTypes) => (
 	<>
@@ -96,12 +96,13 @@ export const LongText = ({ text, ...args }: IPropTypes) => (
 	/>
 );
 export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
-	<div style={{ width: '40rem' }}>
+	<div>
 		<_Feedback
 			{...args}
 			link={{ text: `Undo`, url: 'javascript:void(0)' }}
 			displayTitleOnTooltip
 			noEllipsis
+			 className="w-50"
 			overrides={{
 				Body: {
 					style: {

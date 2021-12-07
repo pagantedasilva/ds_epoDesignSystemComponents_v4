@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Dialog, IPropTypes } from './DialogDoc';
+import { Dialog as BaseDialog, ModalBody, ModalHeader } from '../base';
+
 import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
@@ -90,7 +92,7 @@ export const Footer = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IProp
 					<Link as="button" onClick={() => showDetail(!detail)} className="mr-auto">
 						{detail ? 'Hide' : 'More'} info...
 					</Link>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s ml-auto">
 						Cancel
 					</Button>
 					<Button onClick={() => setIsOpen(false)}>Accept</Button>
@@ -127,13 +129,10 @@ export const CustomHeader = ({ header, ...args }: IPropTypes) => {
 					Maecenas aliquet mauris ut tempus.
 				</p>
 				<DialogFooter>
-					<div></div>
-					<div>
-						<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
-							Cancel
-						</Button>
-						<Button onClick={() => setIsOpen(false)}>Accept</Button>
-					</div>
+					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
+						Cancel
+					</Button>
+					<Button onClick={() => setIsOpen(false)}>Accept</Button>
 				</DialogFooter>
 			</Dialog>
 		</>
@@ -149,7 +148,7 @@ export const RefOverrides = () => {
 	const myOnChange = ({ date }: any) => {
 		setDValue(Array.isArray(date) ? date : [date]);
 	};
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
@@ -219,5 +218,21 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = ({ header = 'Lorem ipsum dolor sit amet', ...args }: IPropTypes) => {
+	const [isOpen, setIsOpen] = useState(false);
+	return (
+		<>
+			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
+			<BaseDialog icon="chat" kind="neutral" isOpen={isOpen} onClose={() => setIsOpen(false)} {...args}>
+				<ModalHeader>Title</ModalHeader>
+				<ModalBody>
+					Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.
+					Maecenas aliquet mauris ut tempuss.
+				</ModalBody>
+			</BaseDialog>
+		</>
 	);
 };

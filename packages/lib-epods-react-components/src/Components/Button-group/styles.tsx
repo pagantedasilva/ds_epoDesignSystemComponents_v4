@@ -17,10 +17,6 @@ export const sizeMiniWidth = (props: any, itemProps: any) => {
 
 export const firstButtonStyles = {};
 
-export const lastButtonStyles = {
-			marginLeft: '-0.1rem !important',
-		};
-
 export const buttonBaseStyles = {
 			marginLeft: '-0.1rem !important',
 		};

@@ -39,7 +39,7 @@ describe('DropDown component', () => {
 		render(<DPComponentDefault />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(screen.getByText('Clear value')).toBeInTheDocument();
+		expect(screen.getByTitle('Clear value')).toBeInTheDocument();
 	});
 
 	test('renders the list of items', async () => {
@@ -102,6 +102,9 @@ describe('DropDown component', () => {
 
 		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
 		expect(screen.getByText('Aqua')).toBeInTheDocument();
+		await fireEvent.click(screen.getByLabelText('Selected Azure.'));
+		expect(screen.getByText('Aqua')).toBeInTheDocument();
+		expect(screen.getAllByRole('option')[2]).toBeInTheDocument();
 	});
 
 	test('with status check before', async () => {
@@ -113,7 +116,8 @@ describe('DropDown component', () => {
 			),
 			selected: (
 				<span style={{ paddingRight: '0.8remremrem' }}>
-					<MIcon icon="check" color="var(--epods--color-primary)" />
+					{/* <MIcon icon="check" color="var(--epods--color-primary)" /> */}
+					<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 				</span>
 			),
 		};
@@ -129,13 +133,18 @@ describe('DropDown component', () => {
 				options={options}
 			/>,
 		);
-		const { getAllByText } = render(<DPComponent />);
+		/* const { getAllByText } = render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
 
 		expect(screen.getByText('AntiqueWhite')).toBeInTheDocument();
-		expect(getAllByText('check')[0]).toBeInTheDocument();
+		expect(getAllByText('check')[0]).toBeInTheDocument(); */
+		render(<DPComponent />);
+
+		await fireEvent.click(screen.getByText('Azure'));
+		expect(screen.getByText('AntiqueWhite')).toBeInTheDocument();
+		expect(screen.getAllByRole('option')[0]).toBeInTheDocument();
 	});
 
 	test('with item after', async () => {
@@ -212,8 +221,13 @@ describe('DropDown component', () => {
 		);
 		render(<DPComponent />);
 
-		expect(screen.getByText('Azure')).toBeInTheDocument();
+		/* expect(screen.getByText('Azure')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('keyboard_arrow_down'));
+
+		expect(screen.getByText('Beige')).toBeInTheDocument();
+		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();
+	}); */
+		await fireEvent.click(screen.getByText('Azure'));
 
 		expect(screen.getByText('Beige')).toBeInTheDocument();
 		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();

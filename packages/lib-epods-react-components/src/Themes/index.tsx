@@ -1,9 +1,3 @@
-import './sass/components/primereact.scss';
-import './sass/components/theme.scss';
-import './sass/components/icons.scss';
-import './sass/main.scss';
-import './fonts/primeicons/primeicons.scss';
-
 import { ColorPalette as _ColorPalette } from './base/colorPalette';
 
 import { ThemeColors as _ThemeColors } from './themeProvider/theme-colors';
@@ -31,7 +25,7 @@ export const Theme = _Theme;
 export const BaseProvider = _BaseProvider;
 export const styled = _styled;
 export const LocaleProvider = _LocaleProvider;
-export type ITheme = _ITheme & {
+export type ITheme = _ITheme & { // TODO: update the type
 	textarea: object;
 	input: object;
 	button: object;

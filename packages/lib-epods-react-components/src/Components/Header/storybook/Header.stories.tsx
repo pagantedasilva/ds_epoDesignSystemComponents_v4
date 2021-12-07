@@ -28,27 +28,16 @@ export default {
 };
 
 const MenuSection = (
-	<div style={{ display: 'flex', marginLeft: '6rem' }}>
-		<div
-			className="mr-l"
-			style={{
-				whiteSpace: 'nowrap',
-			}}
-		>
-			<Link href={'#'} iconBefore="home">
-				Go to Home
-			</Link>
-		</div>
-		<div className="mr-l" style={{ whiteSpace: 'nowrap' }}>
-			<Link href={'#'} iconBefore="account_balance">
-				Go to Orders
-			</Link>
-		</div>
-		<div className="mr-l" style={{ whiteSpace: 'nowrap' }}>
-			<Link href={'#'} iconBefore="receipt">
-				Go to Invoices
-			</Link>
-		</div>
+	<div className="d-flex ml-xl">
+		<Link href={'#'} iconBefore="home" className="mr-l text-nowrap">
+			Go to Home
+		</Link>
+		<Link href={'#'} iconBefore="account_balance" className="mr-l text-nowrap">
+			Go to Orders
+		</Link>
+		<Link href={'#'} iconBefore="receipt" className="mr-l text-nowrap">
+			Go to Invoices
+		</Link>
 	</div>
 );
 
@@ -75,7 +64,7 @@ export const UtilityComponent = () => {
 			{/*These buttons are used till we implement the toolbar component */}
 			<Button
 				theme="toggle"
-				iconBefore="create"
+				iconBefore="mode_edit"
 				className="h-100 px-l border-0 rounded-0"
 				isSelected={activeKeyDrawer['create']}
 				onClick={() => {
@@ -232,6 +221,65 @@ export const OnlyDrawerMenuInHeader = () => {
 					</SidebarGroup>
 				</Sidebar>
 			)}
+		</div>
+	);
+};
+
+export const SampleHeaderWithoutFlexLayout = () => {
+	const [displaySidebar, setDisplaySidebar] = useState(false);
+	const [css] = useStyletron();
+
+	return (
+		<div className={css({ margin: 0 })}>
+			<Header
+				hasDrawerMenu
+				onClickDrawerMenu={() => {
+					setDisplaySidebar(displaySidebar => !displaySidebar);
+				}}
+				leftSide={MenuSection}
+				rightSide={<UtilityComponent />}
+				backgroundColor="var(--epods--color-bg)"
+				zIndex={101}
+			/>
+			<div
+				className={css({
+					background: 'var(--epods--color-bg)',
+					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					height: '100vh',
+					overflow: 'hidden',
+					display: 'flex',
+				})}
+			>
+				{displaySidebar && (
+					<Sidebar>
+						<SidebarGroup aria-label="Actions" className="border-top-0">
+							<SidebarItem icon="account_balance" href="#">
+								Menu Item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#" isActive>
+								Medium menu item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#">
+								This is a long menu item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#">
+								This is a very very long menu item, This is a very very long menu item
+							</SidebarItem>
+						</SidebarGroup>
+					</Sidebar>
+				)}
+				<div className={'p-m ' + css({ display: 'flex', flex: '1', flexDirection: 'column' })}>
+					<h1>Container application</h1>
+					<p>The current implementation is a sample of using header without Flex Layout libray</p>
+					<p>
+						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+						labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+						laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+						voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+						non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+					</p>
+				</div>
+			</div>
 		</div>
 	);
 };

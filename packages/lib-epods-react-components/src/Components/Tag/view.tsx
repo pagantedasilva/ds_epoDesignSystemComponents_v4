@@ -5,11 +5,10 @@ import { overrides as customOverrides } from './overrides';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
+import { Theme } from 'src/Themes/themeProvider/ThemeProvider';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	//need css var to use the theme properly
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const [css, theme]: any = useStyletron();
+	const [, theme]: [any, typeof Theme] = useStyletron();
 
 	const {
 		variant = 'solid',
@@ -25,7 +24,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
 	const _activeColor = !activeColor && actionActiveColor ? actionActiveColor : activeColor;
 
-	const dataEpoAttr = 'epo-tag';
 	const HTMLAttrs = getHTMLAttributes(props);
 	const defaultColors = {
 		customColor:
@@ -44,40 +42,40 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				: _activeColor || theme.tag.tagActionActiveDefaultColor,
 	};
 	return (
-		<Tag
-			variant={variant}
-			//kind="neutral"
-			ref={ref}
-			title={props.title}
-			overrides={
-				overrides
-					? mergeOverrides(
-							customOverrides(
+		<>
+			<Tag
+				variant={variant}
+				//kind="neutral"
+				ref={ref}
+				title={props.title}
+				overrides={
+					overrides
+						? mergeOverrides(
+								customOverrides(
+									{
+										...props,
+										...defaultColors,
+									},
+									HTMLAttrs.dataProps,
+									HTMLAttrs.ariaProps,
+									theme,
+								) as any,
+								overrides as any,
+						  )
+						: (customOverrides(
 								{
 									...props,
 									...defaultColors,
 								},
 								HTMLAttrs.dataProps,
 								HTMLAttrs.ariaProps,
-								dataEpoAttr,
 								theme,
-							) as any,
-							overrides as any,
-					  )
-					: (customOverrides(
-							{
-								...props,
-								...defaultColors,
-							},
-							HTMLAttrs.dataProps,
-							HTMLAttrs.ariaProps,
-							dataEpoAttr,
-							theme,
-					  ) as any)
-			}
-			{...rest}
-		>
-			{props.children}
-		</Tag>
+						  ) as any)
+				}
+				{...rest}
+			>
+				{props.children}
+			</Tag>
+		</>
 	);
 });

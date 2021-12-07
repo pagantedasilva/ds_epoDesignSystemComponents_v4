@@ -3,6 +3,7 @@ import React from 'react';
 import { Button, IPropTypes } from './ButtonDoc';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+
 export default {
 	title: 'Drupal/Basics/Button',
 	component: Button,
@@ -21,6 +22,7 @@ export default {
 		children: { table: { disable: true } },
 		iconBefore: { table: { category: 'Content' } },
 		iconAfter: { table: { category: 'Content' } },
+		$as: { table: { disable: true } },
 		startEnhancer: { table: { disable: true } },
 		endEnhancer: { table: { disable: true } },
 		$as: { table: { disable: true } },

@@ -72,15 +72,15 @@ export const CustomClear = () => {
 	const myRef: any = React.createRef();
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
-			<div data-epo="epo-upload" className="epo-upload">
-				<_FileUpload
+			{/* <div data-epo="epo-upload" {...{ part: 'epo-upload' }} className="epo-upload"> // TODO: review v3.0 */}
+				<FileUpload
 					ref={myRef}
 					name="uploadErrorMessage"
 					accept="image/*"
 					maxFileSize={60000}
 					url="./upload.php"
 				/>
-			</div>
+			{/* </div> */}
 			<button onClick={() => myRef.current.clear()}></button>
 		</div>
 	);

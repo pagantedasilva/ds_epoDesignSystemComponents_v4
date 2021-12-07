@@ -51,6 +51,7 @@ describe('Button-group component', () => {
 		);
 		const { container } = render(<ButtonGroupWithTheme />);
 
+// TODO: review v3.0 which one?
 		expect(container.querySelector('[shape="first"]')).toBeInTheDocument();
 		expect(container.querySelector('[shape="last"]')).toBeInTheDocument();
 
@@ -59,6 +60,20 @@ describe('Button-group component', () => {
 
 		fireEvent.focus(screen.getByText('collections'));
 		expect(screen.getByText('Tooltip for right button')).toBeInTheDocument();
+// TODO: review v3.0 which one?
+		expect(container.querySelector('.icon-library_books')).toBeInTheDocument();
+		expect(container.querySelector('.icon-library')).not.toBeInTheDocument();
+		expect(container.querySelector('.icon-collections_bookmark')).toBeInTheDocument();
+		expect(container.querySelector('.icon-collectible')).not.toBeInTheDocument();
+		expect(screen.getByLabelText('button group')).toBeInTheDocument();
+		expect(screen.getByLabelText('button group')).toHaveAttribute('theme', 'toggle');
+
+		expect(container.querySelector('#bui-1__anchor')).toHaveAttribute('aria-expanded', 'false');
+		expect(container.querySelector('#bui-2__anchor')).toHaveAttribute('aria-expanded', 'false');
+		fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-library_books')[0]);
+		fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-collections_bookmark')[0]);
+		expect(container.querySelector('#bui-1__anchor')).toHaveAttribute('aria-expanded', 'true');
+		expect(container.querySelector('#bui-2__anchor')).toHaveAttribute('aria-expanded', 'true');
 	});
 
 	xtest('is rendered with radio buttons', () => {
@@ -105,6 +120,7 @@ describe('Button-group component', () => {
 		render(<ButtonGroupWithTheme />);
 		const nodesText = screen.queryAllByText('Select');
 
+		// TODO: review v3.0 which one?
 		expect(getByText(nodesText[0], 'Select')).toHaveAttribute('aria-expanded', 'false');
 		expect(getByText(nodesText[0], 'Select')).toBeInTheDocument();
 		fireEvent.click(getByText(nodesText[0], 'Select'));
@@ -114,5 +130,15 @@ describe('Button-group component', () => {
 		expect(screen.getByText('Item Three')).toBeInTheDocument();
 		expect(screen.getByText('Item Four')).toBeInTheDocument();
 		expect(getByText(nodesText[0], 'Select')).toHaveAttribute('aria-expanded', 'true');
+		const nodesText = screen.queryAllByText('Primary');
+		// TODO: review v3.0 which one?
+		expect(getByText(nodesText[2], 'Primary')).toHaveAttribute('aria-expanded', 'false');
+		expect(getByText(nodesText[2], 'Primary')).toBeInTheDocument();
+		fireEvent.click(getByText(nodesText[2], 'Primary'));
+		expect(screen.getByRole('listbox')).toBeInTheDocument();
+		expect(screen.getByText('deploy')).toBeInTheDocument();
+		expect(screen.getByText('scale')).toBeInTheDocument();
+		expect(screen.getByText('abort')).toBeInTheDocument();
+		expect(getByText(nodesText[2], 'Primary')).toHaveAttribute('aria-expanded', 'true');
 	});
 });

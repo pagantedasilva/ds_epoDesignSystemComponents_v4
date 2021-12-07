@@ -40,7 +40,7 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 		fontSize: $theme.radio.labelSize,
 		marginRight: $theme.radio.labelHPadding,
 
-		color: $disabled ? 'var(--epods--color-grey-500)' : $theme.radio.labelColor, // TODO: review disabled var is not working properly
+		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor, // TODO: review disabled var is not working properly
 	};
 };
 

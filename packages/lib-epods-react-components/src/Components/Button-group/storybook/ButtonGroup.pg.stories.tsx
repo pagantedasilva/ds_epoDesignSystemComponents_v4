@@ -47,6 +47,13 @@ export default {
 				type: 'code', // It shows all code of story not only the button definition
 				code: `export const Example = (args: IExampleProps) => {
 	const [selected, setSelected] = React.useState<any>([2]);
+	const initialState = [
+		{ id: 1, label: 'Item one', checked: true },
+		{ id: 2, label: 'Item two', checked: true },
+		{ id: 3, label: 'Item three', checked: false },
+		{ id: 4, label: 'Item four', checked: true },
+	];
+	const [items, setItems] = React.useState(initialState);
 
 	const onClickHandle = (_event, index) => {
 		if (index >= 0) {
@@ -62,22 +69,58 @@ export default {
 			}
 		}
 	};
-
-	const WithTooltip = ({ ...args }: any) => {
+	
+	const WithPopover = ({ ...args }: any) => {
 		return (
-			<Tooltip content="Go to applications" placement="bottomLeft">
+			<StatefulPopover content={<PlaceholderComponent />} placement="top">
 				<Button {...args}></Button>
-			</Tooltip>
+			</StatefulPopover>
 		);
 	};
 
 	return (
 		<div className="p-m">
-			<ButtonGroup id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected} {...args}>
-				<WithTooltip iconBefore="apps" aria-label="Apps"></WithTooltip>
-				<Button>Option 01</Button>
-				<Button iconBefore="edit">Option 02</Button>
-				<Button iconAfter="chevron_right">Option 03</Button>
+			<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
+				<TButton
+					tooltip={{
+						content: 'Go to applications',
+						placement: 'bottomLeft',
+					}}
+					iconBefore="apps"
+					aria-label="Apps"
+				></TButton>
+				<Button>Manager</Button>
+				<Button iconBefore="star">Favorites</Button>
+				<DropdownButton
+					icon="create"
+					forceShape="square"
+					multiselect
+					styleListContainer={{
+						width: '300px',
+					}}
+					onItemSelect={(data: any) => {
+						const { item } = data;
+
+						const newArrayState = items.map(localItem => {
+							if (localItem.id !== item.id) {
+								return localItem;
+							}
+
+							return {
+								...localItem,
+								checked: !item.checked,
+							};
+						});
+
+						setItems(newArrayState);
+					}}
+					items={items}
+				>
+					<Badge theme="green" className="ml-xs">
+						{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
+					</Badge>
+				</DropdownButton>
+				<WithPopover iconAfter="tune">Options</WithPopover>
 			</ButtonGroup>
 		</div>
 	);

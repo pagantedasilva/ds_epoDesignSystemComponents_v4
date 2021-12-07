@@ -24,6 +24,10 @@ export interface ISharedOwnProps {
 	 * Sets the z-index attribute
 	 */
 	zIndex?: number;
+	/**
+	 * Remove paddings for full width content like navigation lists
+	 */
+	noLateralMargins?: boolean;
 }
 
 type ISharedExternalProps = DrawerProps; // External libraries props shared between smart and dummy

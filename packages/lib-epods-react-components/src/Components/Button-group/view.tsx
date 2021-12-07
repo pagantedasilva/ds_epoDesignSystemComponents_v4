@@ -2,12 +2,9 @@ import React from 'react';
 import { ButtonGroup } from 'baseui/button-group';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
-import { lastButtonStyles, firstButtonStyles, buttonBaseStyles, sizeMiniWidth } from './styles';
+import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import { FocusScope, useFocusManager } from '@react-aria/focus';
-// import { useFocusManager } from '../../Lib/FocusManager';
 
 export const ToolbarButton = (props: any) => {
 	const { item, childrenProps, disableKeyboardSupport = false, dataKey, ...rest } = props;
@@ -65,8 +62,6 @@ export const ToolbarButton = (props: any) => {
 
 export const View = (props: IDummyProps) => {
 	const { children, overrides, disableKeyboardSupport, ...rest } = props;
-	const dataEpoAttr = 'buttongroup';
-	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
 	let shape;
 	let buttonClassName;
@@ -75,14 +70,7 @@ export const View = (props: IDummyProps) => {
 		<ButtonGroup
 			{...rest}
 			//ref={ref} //TODO: check with future versions
-			overrides={
-				overrides
-					? mergeOverrides(
-							customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr),
-							overrides as any,
-					  )
-					: customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)
-			}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
 		>
 			{/* <FocusScope> */}
 			{React.Children.map(children, (item, index) => {

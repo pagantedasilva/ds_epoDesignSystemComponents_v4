@@ -7,6 +7,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) => {
 	const onKeyPress = (e: any) => {
@@ -34,25 +35,12 @@ const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) =
 							},
 						}}
 					>
-						<Delete aria-hidden="true" />
+						<Delete aria-hidden="true" color="var(--epods--color-text-primary)" />
 					</Button>
 				</span>
 			</Tooltip>
 		</div>
 	);
-	// return (
-	// 	<div
-	// 		style={notificationCloseStyle}
-	// 		ref={ref}
-	// 		role="button"
-	// 		tabIndex={0}
-	// 		onClick={onClick}
-	// 		onKeyPress={onKeyPress}
-	// 		aria-label="Close icon"
-	// 	>
-	// 		<Delete color="var(--epods--color-grey-950)" />
-	// 	</div>
-	// );
 });
 
 export const overrides = (props: ISmartProps) => {
@@ -66,7 +54,8 @@ export const overrides = (props: ISmartProps) => {
 				};
 			},
 			props: {
-				'data-epo': 'epo-notification',
+				'data-epo': `epo-notification-${meta.version}`,
+				part: `epo-notification-${meta.version}`,
 				className: props.className,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,

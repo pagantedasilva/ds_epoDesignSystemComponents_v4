@@ -236,7 +236,7 @@ export const Expanded = ({ header = 'Card title', ...args }: IPropTypes) => {
 
 const CustomHeader = (
 	<div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size={48} />
+		<MIcon icon="school" color="var(--epods--color-bluegrey-400)" size="48px" />
 		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
 			<h2 style={{ fontWeight: 600, fontSize: '2.4rem', lineHeight: '3rem' }}>Training & Development</h2>
 			<p style={{ margin: 0, fontWeight: 600, fontSize: '1.4rem', lineHeight: '1.8rem' }}>
@@ -433,7 +433,11 @@ export const CardWithPredefinedFilter = ({ ...args }: IPropTypes) => {
 					border: '0.1rem solid #f2f2f2',
 				}}
 			>
-				<Card header={CustomCardTitle} icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>} expanded>
+				<Card
+					expanded
+					header={CustomCardTitle}
+					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
+				>
 					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
@@ -554,7 +558,7 @@ export const CardWithFilter = ({ ...args }: IPropTypes) => {
 							</Badge>
 						</div>
 					}
-					icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>}
+					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
 				>
 					<Input
 						placeholder="Search"
@@ -653,7 +657,7 @@ export const CardWithHighlightFilter = ({ ...args }: IPropTypes) => {
 							</Badge>
 						</div>
 					}
-					icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>}
+					icon={<MIcon className="mr-s" aria-hidden="true" icon="mode_edit"></MIcon>}
 				>
 					<Input
 						placeholder="Search"

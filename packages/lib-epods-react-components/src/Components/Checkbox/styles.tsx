@@ -28,10 +28,11 @@ interface ICheckboxIcon {
 
 export const CheckboxIcon = (theme: any) => {
 	return {
+		fill: theme.colors.tickMarkFill,
 		color: theme.colors.tickMarkFill,
-		fontSize: '1.4rem',
-		width: '1.4rem',
-		height: '1.4rem',
+		fontSize: '1.6rem',
+		width: '1.6rem',
+		height: '1.6rem',
 	};
 };
 
@@ -55,6 +56,13 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 			justifyContent: 'center',
 			alignItems: 'center',
 			color: disabled ? $theme.colors.tickFillDisabled : colorStatus,
+			fontSize: '2.2rem',
+			lineHeight: 'var(--epods--line-height-h3)',
+			verticalAlign: '0',
+			cursor: 'pointer',
+			textShadow: isfocused
+				? '0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.3rem var(--epods--color-border-focus), 0 0 0.3rem var(--epods--color-border-focus)'
+				: 'none',
 		};
 	},
 );
@@ -200,18 +208,90 @@ export const CheckboxCheckmark = (
 	$isIndeterminate: any,
 	props: any,
 ) => {
+	/* // TODO: review v3.0 ask Joao
 	const state = $checked || $isIndeterminate ? State.CHECKED : State.UNCHECKED;
 	const formState = props.error ? FormState.ERROR : FormState.DEFAULT;
-	const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT;
+	const pseudoState = $disabled ? PseudoState.DISABLED : $isHovered ? PseudoState.HOVER : PseudoState.DEFAULT; */
+	const BG = $disabled
+		? $checked || $isIndeterminate
+			? { backgroundColor: $theme.toggle.tickFillDisabledSelected }
+			: { backgroundColor: $theme.colors.tickFillDisabled }
+		: {};
 
-	const styles = ALL_STYLES[state][formState][pseudoState];
-	console.log({ state, formState, pseudoState });
+	let errorBG =
+		$checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillErrorSelected }
+			: { backgroundColor: $theme.colors.tickFillError };
+
+	errorBG = $isActive ? { backgroundColor: $theme.colors.tickFillErrorActive } : errorBG;
+
+	errorBG = $isHovered
+		? $checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillErrorSelectedHover }
+			: { backgroundColor: $theme.colors.tickFillErrorHover }
+		: errorBG;
+
+	let positiveBG =
+		$checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillPositiveSelected }
+			: { backgroundColor: $theme.colors.tickFillPositive };
+
+	let disabledBG = { backgroundColor: 'var(--epods--checkbox-tickFillDisabled)' };
+
+	positiveBG = $isActive ? { backgroundColor: $theme.colors.tickFillPositiveActive } : positiveBG;
+
+	positiveBG = $isHovered
+		? $checked || $isIndeterminate
+			? { backgroundColor: $theme.colors.tickFillPositiveSelectedHover }
+			: { backgroundColor: $theme.colors.tickFillPositiveHover }
+		: positiveBG;
+
+	const errorBorder =
+		$checked || $isIndeterminate || props.disabled
+			? {}
+			: $isHovered
+			? { ...borderWidth('0.1rem'), ...borderColor($theme.colors.tickFillErrorSelected), ...borderStyle('solid') }
+			: {
+					...borderWidth('0.1rem'),
+					...borderColor($theme.colors.tickFillErrorSelected),
+					...borderStyle('solid'),
+			  };
+
+	const positiveBorder =
+		$checked || $isIndeterminate || props.disabled
+			? {}
+			: $isHovered && {
+					...borderWidth('0.1rem'),
+					...borderColor($theme.colors.tickFillPositiveSelected),
+					...borderStyle('solid'),
+			  };
+
+	const errorControl = props.error
+		? {
+				...errorBG,
+				...errorBorder,
+		  }
+		: {};
+
+	const positiveControl = props.positive
+		? {
+				...positiveBG,
+				...positiveBorder,
+				color: $disabled ? $theme.colors.tickMarkFillDisabled : $theme.colors.tickMarkFill,
+		  }
+		: {};
+
+	const disabledControl = props.disabled ? { ...disabledBG } : {};
+
+	//const styles = ALL_STYLES[state][formState][pseudoState];// TODO: review v3.0 ask Joao
+	
 	return {
 		// override base web defaults
 		...marginSize('0', '0', '0', '0'),
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
-		borderStyle: 'solid',
+	/* 	// TODO: review v3.0 ask Joao
+		borderStyle: 'solid', 
 		...borderWidth('0.1rem'),
 		...borderColor('transparent'),
 		...styles,
@@ -222,6 +302,18 @@ export const CheckboxCheckmark = (
 						boxShadow: `${styles.boxShadow}, 0 0 0 0.2rem var(--epods--color-focus)`,
 				  }
 				: focusRing
-			: {}),
+			: {}), */
+		backgroundImage: 'none',
+		display: 'flex',
+		outline: 'none !important', //TODO: check to remove the !important
+		boxShadow: $isFocused ? '0 0 0 0.2rem var(--epods--color-border-focus)' : 'none',
+		marginRight: 0,
+		marginTop: 0,
+		marginBottom: 0,
+		marginLeft: 0,
+		...BG,
+		...positiveControl,
+		...errorControl,
+		...disabledControl,
 	};
 };

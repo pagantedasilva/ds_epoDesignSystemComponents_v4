@@ -6,6 +6,7 @@ import {
 } from './styles';
 import { ISmartProps } from './types';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
 	const { collapse, ...rest } = props;
@@ -27,7 +28,8 @@ export const overrides = (props: ISmartProps) => {
 			props: {
 				...rest,
 				...getBaseCustomProps(props),
-				'data-epo': 'epo-breadcrumbs',
+				'data-epo': `epo-breadcrumbs-${meta.version}`,
+				part: `epo-breadcrumbs-${meta.version}`,
 			},
 		},
 		Separator: {

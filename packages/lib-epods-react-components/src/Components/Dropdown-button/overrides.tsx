@@ -1,6 +1,7 @@
 import React from 'react';
 import { RenderChildComponents } from '../List/overrides';
 import { IDummyProps } from './types';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, close?: () => void | undefined) => {
 	const { styleListContainer = {} } = props;
@@ -9,6 +10,10 @@ export const overrides = (props: IDummyProps, close?: () => void | undefined) =>
 		List: {
 			style: {
 				...styleListContainer,
+			},
+			props: {
+				'data-epo': `epo-list-${meta.version}`,
+				part: `epo-list-${meta.version}`,
 			},
 		},
 		Option: {
@@ -28,3 +33,5 @@ export const overrides = (props: IDummyProps, close?: () => void | undefined) =>
 		},
 	};
 };
+
+

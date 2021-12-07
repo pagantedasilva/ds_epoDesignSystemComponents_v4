@@ -13,7 +13,7 @@ export default {
 	component: Tabs,
 	argTypes: {
 		disabled: { table: { category: 'Theme and layout' } },
-		reverse: { table: { category: 'Theme and layout' } },
+		reverse: { table: { disable: true } },
 		headerColor: { table: { category: 'Theme and layout' } },
 		fill: { table: { category: 'Theme and layout' }, options: ['fixed', 'intrinsic'] },
 		orientation: { table: { category: 'Theme and layout' }, options: ['horizontal', 'vertical'] },
@@ -45,12 +45,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},

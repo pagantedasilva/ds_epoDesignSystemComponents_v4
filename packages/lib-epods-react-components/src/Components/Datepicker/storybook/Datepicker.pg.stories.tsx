@@ -70,12 +70,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -85,7 +81,7 @@ export default {
 export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
-	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDay());
+	const maxDate = new Date(new Date().getFullYear(), +(new Date().getMonth()) + 1, new Date().getDay());
 	return (
 		<div
 			className="p-xs my-0"

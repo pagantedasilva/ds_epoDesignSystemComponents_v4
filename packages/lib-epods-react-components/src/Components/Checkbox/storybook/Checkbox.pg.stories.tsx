@@ -16,10 +16,10 @@ export default {
 		isIndeterminate: { table: { category: 'Status' } },
 		checkmarkIcon: { table: { disable: true } },
 		checkmarkIconActive: { table: { disable: true } },
-		labelPlacement: { table: { category: 'Content' }, options: ['right', 'left'] },
-		children: { table: { category: 'Content' }, defaultValue: 'Checkbox label' },
+		labelPlacement: { table: { disable: true } },
+		children: { table: { disable: true }, defaultValue: 'Checkbox label' },
 		description: {
-			table: { category: 'Content' },
+			table: { disable: true },
 			defaultValue: 'Optional text',
 		},
 		autoFocus: { table: { disable: true } },
@@ -50,12 +50,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title /> */}
-					{/* <Subtitle /> */}
-					{/* <Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},

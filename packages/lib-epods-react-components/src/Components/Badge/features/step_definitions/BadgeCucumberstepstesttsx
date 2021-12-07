@@ -1,27 +1,23 @@
 import { defineFeature, loadFeature } from 'jest-cucumber';
-//import sum from '../../utils/sum';
 import { Badge } from '../../index';
 
 const feature = loadFeature('src/Components/Badge/features/Badge.feature');
 let badge: typeof Badge;
 
 defineFeature(feature, test => {
-	test('Badge - background & text colour', ({ given, and, when, then }) => {
-		//let badge: typeof Badge;
-		//let badge: object;
-
-		given('DS UI Kit v 2.0 is open', (badge: typeof Badge) => {
+	// TODO: review v3.0
+	xtest('Badge - background & text colour', ({ given, and, when, then }) => {
 			//badge.equal(givenBadgeObj);
 			// badge != null;
+		given('DS UI Kit v 2.0 is open', (badge: typeof Badge) => {
+			expect(badge).not.toBeNull();
 		});
 		and('User has access rights', () => {});
 
-		//when('User selects Badge in Variant', (badgeVariant: string) => {
 		when(/^User selects Badge in variant (.*)$/, (badgeVariant: string) => {
 			badgeVariant = 'Default';
 		});
 
-		//then('Badge is displayed in Background Colour', (badgeBackgroundColour: string, badgeTextColour: string, badgeTextAlign: string) => {
 		then(
 			/^Badge is displayed in Background Colour (.*)$/,
 			(badgeBackgroundColour: string, badgeTextColour: string, badgeTextAlign: string) => {
@@ -30,24 +26,15 @@ defineFeature(feature, test => {
 				badgeTextAlign = 'Center';
 			},
 		);
-		//and('Badge displays text', () => {});
 		and(/^Badge displays text "(.*)" with$/, (arg0, table) => {});
 	});
 
-	test('Badge - Viewport', ({ given, and, when, then }) => {
-		//let viewportTable = {
-		let sizes: [
-			{ id: 1; deviceSize: 'Computer'; badgeSize: 'XXL' },
-			{ id: 2; deviceSize: 'Laptop'; badgeSize: 'XL2' },
-			{ id: 3; deviceSize: 'Tablet'; badgeSize: 'LG' },
-		];
-		//};
-		//console.log(viewportTable(sizes[id(2)]));
-		//console.log('CONSOLE.LOG sizes table: ' + sizes);
-
+	// TODO: review v3.0
+	xtest('Badge - Viewport', ({ given, and, when, then }) => {
 		given('DS UI Kit v 2.0 is open', (badge: typeof Badge) => {
 			//badge.equal(givenBadgeObj);
 			// badge != null;
+			expect(badge).not.toBeNull();
 		});
 		and('User has access rights', () => {});
 
@@ -56,34 +43,14 @@ defineFeature(feature, test => {
 		});
 
 		when('User selects Badge with', table => {
-			table.forEach((row: any) => {
-				// badge.add({
-				// 	name: row.TaskName,
-				// 	priority: row.Priority,
-				// });
+			table.forEach((row: { TaskName: any; Priority: any }) => {
+				badge.add({
+					name: row.TaskName,
+					priority: row.Priority,
+				});
 			});
 		});
 
 		then('Badge is displayed with', table => {});
 	});
 });
-
-/*
-defineFeature(feature, test => {
-	test('adds x + y to equal sum', ({ given, when, then }) => {
-		let x: number; let z: number;
-
-		given(/^x is (.*)$/, (givenXStr: string) => {
-			const givenX = parseInt(givenXStr, 10); x = givenX;
-		});
-
-		when(/^add (.*)$/, (givenYStr: string) => {
-			const givenY = parseInt(givenYStr, 10); z = sum(x, givenY);
-		});
-
-		then(/^the sum is (.*)$/, (givenSumStr: string) => {
-			const givenSum = parseInt(givenSumStr, 10); expect(z).toBe(givenSum);
-		});
-	});
-});
-*/

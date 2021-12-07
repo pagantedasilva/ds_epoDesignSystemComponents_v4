@@ -1,8 +1,6 @@
-import { ColorPalette } from '../../base/colorPalette';
-
 export const CustomPopover = {
-	popoverBackground: ColorPalette.blueGrey800,
-	popoverText: ColorPalette.white,
+	popoverBackground: 'var(--epods--popover-background)',
+	popoverText: 'var(--epods--popover-text)',
 	popoverPadding: 'var(--epods--popover-padding)',
 	popoverFontSize: 'var(--epods--popover-fontSize)',
 	popoverLineHeight: 'var(--epods--popover-lineHeight)',

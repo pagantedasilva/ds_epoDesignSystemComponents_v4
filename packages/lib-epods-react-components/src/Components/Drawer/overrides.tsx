@@ -7,6 +7,8 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { StatefulTooltip, Tooltip } from '../Tooltip';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
+import { CloseIcon } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -21,6 +23,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 						onClick(e);
 					}
 				};
+				// TODO: move the Hook React.useRef to a real functional component
 				const mountNode = React.useRef<HTMLDivElement | null>(null);
 				return (
 					<div ref={mountNode} className={css({ position: 'relative', ...drawerCloseStyles(props) })}>
@@ -28,7 +31,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 							content="Close"
 							// @ts-ignore
 							mountNode={mountNode.current}
-							position="bottomRight"
+							placement="bottomRight"
 						>
 							<span
 								role="button"
@@ -37,7 +40,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 								onKeyPress={onKeyPress}
 								aria-label="Close"
 							>
-								<MIcon icon="clear" aria-hidden="true" color="var(--epods--color-grey-950)" />
+								<CloseIcon role="none" style={{ color: 'var(--epods--color-text-primary)' }} />
 							</span>
 						</StatefulTooltip>
 					</div>
@@ -51,20 +54,24 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 				};
 			},
 			props: {
-				'data-epo': 'epo-drawer',
+				'data-epo': `epo-drawer-${meta.version}`,
+				part: `epo-drawer-${meta.version}`,
 			},
 		},
 		DrawerContainer: {
 			style: () => ({
 				boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143,0.3)',
+				backgroundColor: 'var(--epods--color-bg)',
+				zIndex: 'var(--epods--zindex-drawer)' as any,
 			}),
 		},
 		Root: {
 			style: {
-				zIndex: props.zIndex || 99,
+				zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
 			},
 			props: {
-				'data-epo': 'epo-drawer',
+				'data-epo': `epo-drawer-${meta.version}`,
+				part: `epo-drawer-${meta.version}`,
 				id: props.id,
 				className: props.className,
 				...HTMLAttrs.ariaProps,

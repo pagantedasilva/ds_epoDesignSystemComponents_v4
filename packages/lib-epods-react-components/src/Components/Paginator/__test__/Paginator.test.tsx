@@ -40,7 +40,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the LabelBorder template', () => {
@@ -56,7 +56,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -64,7 +63,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the GoTo template', () => {
@@ -80,7 +79,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -88,7 +86,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the GoToBorder template', () => {
@@ -104,7 +102,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -112,7 +109,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the GoToLabel template', () => {
@@ -128,7 +125,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -136,7 +132,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the GoToLabelBorder template', () => {
@@ -152,7 +148,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -160,7 +155,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the ButtonsItemsGoTo template', () => {
@@ -176,7 +171,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -184,7 +178,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the ButtonsItemsGoToBorder template', () => {
@@ -200,7 +194,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -208,7 +201,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the ItemsLabel template', () => {
@@ -224,7 +217,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -232,7 +224,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('should display the Paginator with the ItemsLabelBorder template', () => {
@@ -248,7 +240,6 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
-
 		const { container } = render(<EPOPaginator />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
@@ -256,7 +247,7 @@ describe('Paginator component', () => {
 		expect(container).toBeInTheDocument();
 		expect(paginatorParent).toBeInTheDocument();
 		expect(paginatorParent).not.toHaveClass();
-		expect(paginator).toHaveClass('epo-paginator');
+		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
 	test('is rendered with base icons', () => {

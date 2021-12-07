@@ -35,7 +35,7 @@ describe('Feedback component', () => {
 			<Feedback text="Feedback message" kind="info" data-testid="epo-feedback" />,
 		);
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('info')).toBeInTheDocument();
+		expect(screen.getByText('Information:')).toBeInTheDocument();
 	});
 
 	test('is kind of positive', () => {
@@ -43,7 +43,7 @@ describe('Feedback component', () => {
 			<Feedback text="Feedback message" kind="positive" data-testid="epo-feedback" />,
 		);
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('check')).toBeInTheDocument();
+		expect(screen.getByText('Success:')).toBeInTheDocument();
 	});
 
 	test('is kind of warning', () => {
@@ -51,7 +51,7 @@ describe('Feedback component', () => {
 			<Feedback text="Feedback message" kind="warning" data-testid="epo-feedback" />,
 		);
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('warning')).toBeInTheDocument();
+		expect(screen.getByText('Warning:')).toBeInTheDocument();
 	});
 
 	test('is kind of negative', () => {
@@ -59,7 +59,7 @@ describe('Feedback component', () => {
 			<Feedback text="Feedback message" kind="negative" data-testid="epo-feedback" />,
 		);
 		render(<FeedbackWithTheme />);
-		expect(screen.getByText('error')).toBeInTheDocument();
+		expect(screen.getByText('Error:')).toBeInTheDocument();
 	});
 
 	test('is autohide', async () => {

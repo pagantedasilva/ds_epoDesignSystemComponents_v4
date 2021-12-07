@@ -12,7 +12,7 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 
 	return (
 		<ThemeProvider theme={Theme}>
-			{ICONS.hasOwnProperty(props.icon) && (
+			{props.icon && ICONS.hasOwnProperty(props.icon) && (
 				//TODO: Review paddings icon + text
 				<span style={svgOptions.iconStyles}>
 					<SvgIcon
@@ -26,7 +26,7 @@ export const Icon: React.FC<IIcon> = (props: IIcon) => {
 		</ThemeProvider>
 	);
 };
-
+// TODO: review v3.0
 const _MIcon = React.forwardRef((props: any, ref: any) => {
 	const { size = 'var(--epods--icon-small)', color, icon, className, ...rest } = props;
 	const defaultIcon = 'material-icons';
@@ -67,7 +67,23 @@ const _MIcon = React.forwardRef((props: any, ref: any) => {
 			{props.icon}
 		</i>
 	);
-});
+}); 
+
+/* export const MIcon = React.forwardRef((props: IIcon, ref: any) => {
+	const { size, color, icon, className, presetSize, presetColor, ...rest } = props;
+
+	return (
+		<i
+			ref={ref}
+			className={`${props.className} epo-icons icon-${props.icon}`}
+			style={{
+				...iconStyle({ presetColor, presetSize, color, size }),
+				...props.style,
+			}}
+			{...rest}
+		/>
+	);
+}); */
 
 export const MIcon = React.memo(_MIcon);
 

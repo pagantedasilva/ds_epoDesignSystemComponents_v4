@@ -30,4 +30,6 @@ export const CustomCalendar = {
 	containerPaddingHorizontal: 'var(--epods--calendar-container-padding-horizontal)',
 
 	weekPaddingBottom: 'var(--epods--calendar-week-padding-bottom)',
+
+	calendarHeaderBackground: 'var(--epods--calendar-header-background)',
 };

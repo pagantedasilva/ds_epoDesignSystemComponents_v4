@@ -28,18 +28,20 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		cursor: 'pointer',
 		display: 'flex',
 		alignItems: 'center',
-		backgroundColor: isactive === 'true' ? ColorPalette.blue50 : 'transparent',
-		borderRightColor: isactive === 'true' ? ColorPalette.blueA100 : 'transparent',
+		backgroundColor: isactive === 'true' ? 'var(--epods--item-selected)' : 'var(--epods--item-bg)',
+		borderRightColor: isactive === 'true' ? 'var(--epods--item-selected-mark)' : 'var(--epods--item-bg)',
+		color: isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)',
 		fontSize: 18,
 		fontFamily: 'var(--epods--font-secondary-semibold)',
 		fontWeight: 'normal',
 		lineHeight: 24 / 18,
 		textDecoration: 'none',
-		color: 'var(--epods--color-grey-950)',
+		//color: 'var(--epods--color-grey-950)', // TODO: review 3.0
 
 		':hover': {
 			textDecoration: 'none',
-			backgroundColor: isactive === 'true' ? ColorPalette.blue50 : ColorPalette.blueGrey50,
+			color: isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--item-hover-text)',
+			backgroundColor: isactive === 'true' ? 'var(--epods--item-selected)' : 'var(--epods--item-hover)',
 		},
 		':focus': {
 			...focusRingOutline,
@@ -49,53 +51,56 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 }
 
 export const STYLES: Record<string, StyleObject> = {
-			CONTAINER: {
-				display: 'inline-flex',
-				height: '100%',
-				overflowY: 'hidden',
-				flexDirection: 'column',
-				maxWidth: '100%',
-				backgroundColor: 'var(--epods--color-grey-0)',
-			},
-			SCROLLABLE_CONTAINER: {
-				display: 'flex',
-				flexDirection: 'column',
-				overflowY: 'auto',
-			},
-			GROUP_LIST: {
-				// unstyled list
-				margin: 0,
-				padding: 0,
-				listStyle: 'none',
-			},
-			GROUP: {
-				background: ColorPalette.white,
-				// trick to make "fake" borders collapse
-				marginTop: '0.1rem',
-				outline: `0.1rem solid ${ColorPalette.grey300}`,
-			},
-			LAST_GROUP: {
-				marginTop: 'auto',
-			},
-			ICON: {
-				display: 'flex',
-				alignItems: 'center',
-				justifyContent: 'center',
-				color: ColorPalette.blueGrey500,
-			},
-			ICON_WITH_TEXT: {
-				marginRight: Theme.sizing.scale300,
-			},
-			LABEL: {
-				// text overflow ellipsis
-				whiteSpace: 'nowrap',
-				textOverflow: 'ellipsis',
-				overflowX: 'hidden',
-				fontFamily: 'inherit',
-			},
-			COLLAPSE_BUTTON_CONTAINER: {
-				// trick to make "fake" borders collapse
-				marginTop: '0.1rem',
-				outline: `0.1rem solid ${ColorPalette.grey300}`,
-			},
-		};
+	CONTAINER: {
+		display: 'inline-flex',
+		height: '100%',
+		overflowY: 'hidden',
+		flexDirection: 'column',
+		maxWidth: '100%',
+		background: 'var(--epods--color-bg)',
+	},
+	SCROLLABLE_CONTAINER: {
+		display: 'flex',
+		flexDirection: 'column',
+		overflowY: 'auto',
+	},
+	GROUP_LIST: {
+		// unstyled list
+		margin: 0,
+		padding: 0,
+		listStyle: 'none',
+	},
+	GROUP: {
+		background: 'var(--epods--color-bg)',
+		// trick to make "fake" borders collapse
+		marginTop: '0.1rem',
+		outline: `0.1rem solid var(--epods--border-color-separator)`,
+	},
+	LAST_GROUP: {
+		marginTop: 'auto',
+	},
+	ICON: {
+		width: Theme.sizing.scale650,
+		height: Theme.sizing.scale650,
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center',
+		color: 'var(--epods--color-text-brand)',
+	},
+	ICON_WITH_TEXT: {
+		marginRight: Theme.sizing.scale300,
+	},
+	LABEL: {
+		// text overflow ellipsis
+		whiteSpace: 'nowrap',
+		textOverflow: 'ellipsis',
+		overflowX: 'hidden',
+		fontFamily: 'inherit',
+		color: 'var(--epods--item-selected-text)',
+	},
+	COLLAPSE_BUTTON_CONTAINER: {
+		// trick to make "fake" borders collapse
+		marginTop: '0.1rem',
+		outline: `0.1rem solid var(--epods--border-color-separator)`,
+	},
+};

@@ -55,12 +55,12 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>
+<<<<<<< HEAD
 						{playgroundStyles}
-					</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
-					<Primary />
+=======
+						{`
+						.docblock-argstable-body tr[title*="Hide"] td:first-child span {
+							text-transform: none;
 					<ArgsTable story={PRIMARY_STORY} />
 					{/* <Stories /> */}
 				</div>

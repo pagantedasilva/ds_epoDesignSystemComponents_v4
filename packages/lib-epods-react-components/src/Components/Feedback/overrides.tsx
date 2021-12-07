@@ -6,6 +6,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -18,8 +19,8 @@ export const overrides = (props: any) => {
 				};
 			},
 			props: {
-				'data-epo': 'epo-feedback',
-				className: props.className,
+				'data-epo': `epo-feedback-${meta.version}`,
+				part: `epo-feedback-${meta.version}`,
 				...HTMLAttrs.dataProps,
 				...HTMLAttrs.ariaProps,
 				...getBaseCustomProps(props),
@@ -44,7 +45,7 @@ export const overrides = (props: any) => {
 							alignSelf: props.noEllipsis ? 'baseline' : 'initial',
 						}}
 					>
-						<Tooltip content="Close">
+						{/* <Tooltip content="Close">  // TODO: review v3.0
 							<span>
 								<Button
 									onClick={onKeyPress}
@@ -58,10 +59,11 @@ export const overrides = (props: any) => {
 										},
 									}}
 								>
-									<Delete aria-hidden="true" size="1.8rem" />
+									<Delete aria-hidden="true" size="small" />
 								</Button>
 							</span>
-						</Tooltip>
+						</Tooltip> */}
+						<Delete color="var(--epods--color-text-primary)" />
 					</div>
 				);
 			}),

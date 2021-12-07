@@ -10,7 +10,6 @@ export default {
 	title: 'Drupal/Forms/Input',
 	component: Input,
 	argTypes: {
-		clearable: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
 		readOnly: { table: { category: 'Theme and layout' } },
 		iconBefore: { table: { category: 'Theme and layout' } },
@@ -106,12 +105,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},

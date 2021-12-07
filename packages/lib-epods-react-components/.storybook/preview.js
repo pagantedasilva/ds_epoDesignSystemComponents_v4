@@ -6,13 +6,20 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
-import '@epo/css-framework-modules/lib/reset.min.css';
-import '@epo/css-framework-modules/lib/root.min.css';
-import '@epo/css-framework-modules/lib/base.min.css';
-import '@epo/css-framework-modules/lib/fontfaces.min.css';
-import '@epo/css-framework-modules/lib/typography.min.css';
-import '@epo/css-framework-modules/lib/layout.min.css';
-import '@epo/css-framework-modules/lib/utilities.min.css';
+import '../src/Themes/CssFramework/reset/sass/main.scss';
+import '../src/Themes/CssFramework/root/sass/main.scss';
+import '../src/Themes/CssFramework/base/sass/main.scss';
+import '../src/Themes/CssFramework/fontfaces/sass/main.scss';
+import '../src/Themes/CssFramework/typography/sass/main.scss';
+import '../src/Themes/CssFramework/components/sass/components/common';
+import '../src/Themes/CssFramework/components/sass/components/primereact';
+import '../src/Themes/CssFramework/layout/sass/main.scss';
+import '../src/Themes/CssFramework/utilities/sass/main.scss';
+import '../src/Themes/CssFramework/baseDark/sass/main.scss';
+//import './manager-head.css';
+
+import { ThemeSwitcher } from './ThemeSwitcher';
+
 if (process.env.NODE_ENV === 'development') {
 	addHeadWarning('development', 'Under development');
 }
@@ -34,8 +41,12 @@ export const parameters = {
 		storySort: {
 			order: [
 				'Intro',
+				'CssFramework',
+				'ComponentsLibrary',
+				['GettingStarted'],
+				['Instalation', 'SimpleReactApp', 'ShadowRoot', 'StylingWithStyletron'],
 				'Pages',
-				['Home', 'Login', 'Admin'],
+				['CssFramework', 'Home', 'Login', 'Admin'],
 				'Components',
 				'Basics',
 				'Form',
@@ -48,17 +59,37 @@ export const parameters = {
 		},
 	},
 	docs: {
-		theme: themes.light,
+		theme: themes.default,
 		// TODO it is giving error to RUI
 		///page: () => <DocsPage subtitleSlot={({ kind }) => `Subtitle: ${kind}`} />,
 	},
 	backgrounds: {
+		default: 'white',
 		values: [
 			{ name: 'white', value: '#fff' },
-			{ name: 'lightgray', value: '#f9f9f9' },
 			{ name: 'gray', value: '#f2f2f2' },
-			{ name: 'dark', value: '#333' },
+			{ name: 'dark', value: '#333', default: true },
 		],
+	},
+
+	themes: {
+		default: 'corporate',
+		list: [
+			{ name: 'corporate', class: '', color: '#ffffff' },
+			{ name: 'dark', class: 'dark', color: '#2f3a40' },
+		],
+	},
+
+	darkMode: {
+		// Override the corporate dark theme
+		dark: { ...themes.dark, appBg: '#2f3a40' },
+		// Override the corporate light theme
+		light: { ...themes.light, appBg: 'white' },
+		current: 'light',
+		darkClass: 'dark',
+		lightClass: 'light',
+		classTarget: 'body',
+		stylePreview: true,
 	},
 	/*
     layout: 'centered'
@@ -71,7 +102,11 @@ export const decorators = [
 	Story => (
 		<StyletronProvider value={engine}>
 			<BaseProvider theme={Theme}>
-				<Story />
+				<div className="wv-100 hv-100">
+					<ThemeSwitcher type="global">
+						<Story />
+					</ThemeSwitcher>
+				</div>
 			</BaseProvider>
 		</StyletronProvider>
 	),

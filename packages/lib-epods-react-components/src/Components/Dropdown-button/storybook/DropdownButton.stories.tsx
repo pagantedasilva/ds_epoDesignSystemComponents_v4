@@ -55,10 +55,10 @@ export const SecondaryThemeWithIcons = () => {
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
-				{ label: 'Item one', icon: 'create' },
-				{ label: 'Item two', icon: 'search' },
-				{ label: 'Item three', icon: 'home' },
-				{ label: 'Item four', icon: 'create' },
+				{ label: 'Item One', icon: 'mode_edit' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three', icon: 'home' },
+				{ label: 'Item Four', icon: 'mode_edit' },
 			]}
 		/>
 	);
@@ -77,6 +77,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 		<DropdownButton
 			icon="create"
 			theme="tertiary"
+			icon="filter_funnel"
 			multiselect
 			styleListContainer={{
 				width: '300px',
@@ -117,10 +118,10 @@ export const ToggleVariant = () => {
 			}}
 			onItemSelect={(item: any) => setItem(item.item)}
 			items={[
-				{ label: 'Item one', icon: 'create' },
-				{ label: 'Item two', icon: 'search' },
-				{ label: 'Item three', icon: false },
-				{ label: 'Item four', icon: false },
+				{ label: 'Item One', icon: 'mode_edit' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
 			]}
 		/>
 	);
@@ -136,10 +137,10 @@ export const DisabledVariant = () => {
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
-				{ label: 'Item one', icon: 'create' },
-				{ label: 'Item two', icon: 'search' },
-				{ label: 'Item three', icon: false },
-				{ label: 'Item four', icon: false },
+				{ label: 'Item One', icon: 'mode_edit' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
 			]}
 		>
 			<Badge theme="green">2</Badge>
@@ -206,8 +207,8 @@ export const NestedLists = () => {
 };
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
-	const listItemColor = 'var(--epods--color-grey-950)';
-	const listItemHoverBorder = '1px solid var(--epods--color-grey-600)';
+	const listItemColor = 'var(--epods--color-text-primary)';
+	const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
 	const listItemTransparentBorder = '1px solid transparent';
 
 	return {
@@ -243,7 +244,7 @@ const getItemLabel = (item: TItem) => {
 				</div>
 			</div>
 			{hasSubItems(item) && (
-				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
 			)}
 		</div>
 	);

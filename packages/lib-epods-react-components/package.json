@@ -1,6 +1,6 @@
 {
-	"name": "@epo/epods-react-components",
-	"version": "2.1.1",
+	"name": "@epo/epods-react-components-testing",
+	"version": "2.0.51",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -14,7 +14,8 @@
 		"@react-aria/focus": "3.3.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@types/baseui": "8.0.0",
-		"baseui": "9.95.1",
+		"@types/styled-components": "5.1.10",
+		"baseui": "10.3.0",
 		"classnames": "2.2.6",
 		"element-is-visible": "1.0.0",
 		"flexlayout-react": "0.5.6",
@@ -30,7 +31,8 @@
 		"react-table": "7.6.3",
 		"react-to-print": "2.12.6",
 		"react-transition-group": "4.4.1",
-		"react-use-uuid": "1.1.0"
+		"react-use-uuid": "1.1.0",
+		"styled-components": "5.3.0"
 	},
 	"peerDependencies": {
 		"classnames": "2.2.6",
@@ -38,11 +40,18 @@
 		"primereact": "6.3.0",
 		"react-contextmenu": "2.11.0",
 		"react-transition-group": "4.4.1",
-		"styletron-engine-atomic": "1.4.3",
-		"styletron-react": "5.2.6"
+		"styletron-engine-atomic": "1.4.8",
+		"styletron-react": "6.0.1"
 	},
 	"scripts": {
-		"build-prod": "rollup -c ",
+		"build-prod2": "npm run build-lib && npm run build-css-init && npm run build-css-components && npm run build-css-base && npm run build-css-typography && npm run build-css-utilities && npm run build-css-layout",
+		"build-prod": "rollup --config config-files/rollup.config.js",
+		"build-css-init": "rollup --config config-files/css/rollup.config.js",
+		"build-css-components": "rollup --config config-files/css/rollup.components.config.js",
+		"build-css-base": "rollup --config config-files/css/rollup.base.config.js",
+		"build-css-typography": "rollup --config config-files/css/rollup.typography.config.js",
+		"build-css-utilities": "rollup --config config-files/css/rollup.utilities.config.js",
+		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
 		"test-u": "npm test -- -u",
 		"test:single": "jest --verbose --env=jsdom --passWithNoTests -i src/Components/Drawer/__test__/Drawer.test.tsx",
@@ -52,7 +61,8 @@
 		"build-storybook": "build-storybook  -c .storybook -o .out",
 		"build-storybook-docs": "build-storybook --docs",
 		"prepublishOnly": "npm run build-prod",
-		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
+		"lint": "eslint ./src/Components/Datepicker/** --color --quiet --fix",
+		"lint2": "eslint ./src/Components/Datepicker/** --color --quiet --fix"
 	},
 	"eslintConfig": {
 		"extends": "react-app"
@@ -100,6 +110,7 @@
 		"@types/react-table": "7.0.29",
 		"@types/react-test-renderer": "17.0.1",
 		"@types/storybook__react": "*",
+		"@types/styled-components": "^5.1.10",
 		"@types/styletron-engine-atomic": "1.1.0",
 		"@types/styletron-react": "5.0.2",
 		"@types/styletron-standard": "*",
@@ -126,9 +137,11 @@
 		"rollup-plugin-peer-deps-external": "2.2.0",
 		"rollup-plugin-postcss": "2.0.3",
 		"rollup-plugin-sass": "1.2.2",
-		"rollup-plugin-scss": "1.0.2",
+		"rollup-plugin-scss": "3.0.0",
 		"rollup-plugin-typescript-paths": "1.2.0",
 		"rollup-plugin-typescript2": "0.27.0",
+		"storybook-addon-themes": "^6.1.0",
+		"storybook-dark-mode": "^1.0.8",
 		"styletron-engine-atomic": "1.4.3",
 		"styletron-react": "5.2.6",
 		"true-case-path": "*",

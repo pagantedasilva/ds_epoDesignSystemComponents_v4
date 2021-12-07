@@ -18,6 +18,7 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 	return {
 		position: 'relative',
 		boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
+		zIndex: 'var(--epods--zindex-dialog)' as any,
 		...paddingSize('1.8rem', '2.6rem', '1.8rem', '2.6rem'),
 		...dialogDialogColor(props.kind, theme),
 	};
@@ -25,7 +26,8 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 
 // TODO change background color to var(--epods--color-grey-950) with color opacity (needed alignment with UX team)
 export const dialogBackdropStyles = {
-	backgroundColor: 'rgba(11, 12, 12, 0.15)',
+	backgroundColor: 'rgba(69, 90, 100, 0.15)',
+	zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
 };
 
 export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) => {
@@ -53,19 +55,18 @@ export const dialogHeaderIconStyles = (theme: typeof Theme) => {
 	return { marginRight: theme.dialog.iconMargin };
 };
 
-export const dialogCloseIconStyle = (theme: typeof Theme) => {
+export const dialogCloseIconStyle = (theme: typeof Theme = {}) => {
 	return {
 		cursor: 'pointer',
 		position: 'absolute',
-		top: theme.dialog.closeIconTop,
-		right: theme.dialog.closeIconRight,
-		color: 'var(--epods--color-grey-950)',
+		top: theme?.dialog?.closeIconTop || 'var(--epods--dialog-header-closeicon-top)',
+		right: theme?.dialog?.closeIconRight || 'var(--epods--dialog-header-closeicon-right)',
 	} as StyleObject;
 };
 
 const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Theme) => {
 	const borderSetup = {
-		...borderRadius('0.4rem'),
+		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
 		...borderWidth('0.1rem'),
 	};

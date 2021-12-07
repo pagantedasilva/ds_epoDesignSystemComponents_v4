@@ -1,7 +1,8 @@
 import { ISmartProps } from './types';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
+	const { overrides, ...rest } = props;
 	return {
 		Root: {
 			style: ({ $theme, $size }: any) => {
@@ -16,8 +17,9 @@ export const overrides = (props: ISmartProps) => {
 				};
 			},
 			props: {
-				'data-epo': 'epo-avatar',
-				className: props.className,
+				'data-epo': `epo-avatar-${meta.version}`,
+				part: `epo-avatar-${meta.version}`,
+				...rest
 			},
 		},
 
@@ -43,6 +45,7 @@ export const overrides = (props: ISmartProps) => {
 			style: ({ $theme }: any) => {
 				return {
 					fontFamily: $theme.avatar.fontFamily,
+					color: 'var(--epods--color-text-inverted)',
 				};
 			},
 		},

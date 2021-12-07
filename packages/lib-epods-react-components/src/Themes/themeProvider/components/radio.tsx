@@ -11,7 +11,7 @@ export const CustomRadio = {
 	tickIconFont: 'material-icons',
 	labelPadding: 'var(--epods--checkbox-label-padding)',
 	labelHPadding: 'var(--epods--checkbox-label-horizontal-padding)',
-	labelSize: 'var(--epods--checkbox-label-size)',
+	labelSize: 'var(--epods--font-size-p)',
 	labelHeight: 'var(--epods--checkbox-label-height)',
 	labelColor: 'var(--epods--checkbox-label-color)',
 	descriptionSize: 'var(--epods--checkbox-caption-size)',

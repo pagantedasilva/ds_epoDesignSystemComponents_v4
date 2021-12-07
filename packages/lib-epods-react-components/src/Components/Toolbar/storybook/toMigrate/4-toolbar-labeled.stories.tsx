@@ -18,7 +18,7 @@ storiesOf('Experimental/Toolbar', module).add('Toolbar labeled', () => (
 		</Toolbar>
 		<Toolbar>
 			<ButtonGroup mode="radio" labeled>
-				<Button iconBefore="edit" text="Edit" />
+				<Button iconBefore="mode_edit" text="Edit" />
 				<Button iconBefore="search" text="Search" />
 				<Button iconBefore="chat" text="Chat" />
 			</ButtonGroup>

@@ -5,6 +5,7 @@ import { Checkbox } from '../Checkbox';
 import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';
+import * as meta from '../../meta-data.json';
 
 const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
@@ -54,7 +55,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				{item.label}
 			</div>
 			{hasSubItems(item) && (
-				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
 			)}
 		</div>
 	);
@@ -176,7 +177,8 @@ export const overrides = (props: IDummyProps) => {
 						/>
 					) : null;
 				},
-				'data-epo': 'epo-list',
+				'data-epo': `epo-list-${meta.version}`,
+				part: `epo-list-${meta.version}`,
 				overrides: {
 					ListItem: {
 						style: ({ $theme, $selected, $isHighlighted }: any) => {

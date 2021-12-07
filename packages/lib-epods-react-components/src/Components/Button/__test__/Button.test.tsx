@@ -44,25 +44,25 @@ describe('Button component', () => {
 	});
 
 	test('is rendered with secondary theme and icon before', () => {
-		const { getByTestId, getByText } = render(
+		const { getByTestId } = render(
 			<Button theme="secondary" iconBefore="warning" data-testid="epo-button">
 				click me
 			</Button>,
 		);
 
 		expect(getByTestId('epo-button')).toHaveAttribute('theme', 'secondary');
-		expect(getByText('warning')).toBeInTheDocument();
+		expect(getByTestId('epo-button')?.firstChild?.firstChild).toHaveClass('icon-warning');
 	});
 
 	test('is rendered with tertiary theme and icon after', () => {
-		const { getByTestId, getByText } = render(
+		const { getByTestId } = render(
 			<Button theme="tertiary" iconAfter="check" data-testid="epo-button">
 				click me
 			</Button>,
 		);
 
 		expect(getByTestId('epo-button')).toHaveAttribute('theme', 'tertiary');
-		expect(getByText('check')).toBeInTheDocument();
+		expect(getByTestId('epo-button')?.lastChild?.firstChild).toHaveClass('icon-check');
 	});
 
 	test('is rendered in radio mode', () => {

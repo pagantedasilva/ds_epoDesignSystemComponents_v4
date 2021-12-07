@@ -1,6 +1,6 @@
 import { styled } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { borderRadius, borderWidth } from '../../Utilities/utils/Theming';
+import { borderRadius } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
 /**
@@ -15,8 +15,11 @@ export const linkStyles = (disabled: boolean, $theme: typeof Theme) => {
 		fontSize: $theme.link.linkTextSize,
 		lineHeight: $theme.link.linkTextHeight,
 		cursor: disabled ? 'not-allowed' : 'pointer',
-		...borderWidth('0rem'),
 		...borderRadius('0rem'),
+		borderTopWidth: '0rem',
+		borderRightWidth: '0rem',
+		borderBottomWidth: '0.1rem',
+		borderLeftWidth: '0rem',
 		paddingRight: '0',
 		paddingLeft: '0',
 		borderBottomStyle: 'solid',
@@ -50,7 +53,7 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 		fontSize: $theme.link.linkTextSize,
 		lineHeight: $theme.link.linkTextHeight,
 		cursor: disabled ? 'not-allowed' : 'pointer',
-		borderBottomWidth: '0rem',
+		borderBottomWidth: '0.1rem',
 		borderBottomStyle: 'solid',
 		borderBottomColor: 'transparent',
 		color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
@@ -73,11 +76,21 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 });
 
 /** Icons */
-export const iconStyles = ({ iconBefore, iconAfter }: IDummyProps, theme: typeof Theme) => {
+export const iconStyles = ({ iconBefore, iconAfter, disabled }: IDummyProps, theme: typeof Theme) => {
 	return {
 		fontSize: theme.link.iconSize,
 		lineHeight: theme.link.linkTextHeight,
-		verticalAlign: 'sub',
+		verticalAlign: 'sub', // TODO: @manu review the aligment
+		color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
+		':hover': {
+			color: disabled ? theme.link.linkDisabled : theme.colors.linkHover,
+		},
+		':active': {
+			color: disabled ? theme.link.linkDisabled : theme.colors.linkActive,
+		},
+		':visited': {
+			color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
+		},
 	};
 };
 

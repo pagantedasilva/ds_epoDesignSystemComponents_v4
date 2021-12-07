@@ -47,7 +47,7 @@ export const ListItemStyle = ({
 		paddingRight: 'var(--epods--space-inset-s)',
 		backgroundColor: $selected ? 'var(--epods--color-blue-50)' : 'none',
 		borderRadius: listItemBorderRadius,
-		//border: $isHighlighted ? listItemHoverBorder : listItemTransparentBorder, //TODO: v.3 review
+		//border: $isHighlighted ? listItemHoverBorder : listItemTransparentBorder, //TODO: review 3.0
 		border: $isHighlighted ? '0.1rem solid var(--epods--color-focus)' : listItemTransparentBorder,
 		':hover': {
 			border: listItemHoverBorder,

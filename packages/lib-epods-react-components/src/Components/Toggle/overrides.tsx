@@ -12,6 +12,7 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { CheckboxOverrides } from 'baseui/checkbox';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { StyleObject } from 'styletron-standard';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps): CheckboxOverrides => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -19,7 +20,8 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 		Root: {
 			style: ToggleBaseStyles,
 			props: {
-				'data-epo': 'epo-toggle',
+				'data-epo': `epo-toggle-${meta.version}`,
+				part: `epo-toggle-${meta.version}`,
 				...HTMLAttrs.dataProps,
 				className: props.className,
 				...getBaseCustomProps(props),

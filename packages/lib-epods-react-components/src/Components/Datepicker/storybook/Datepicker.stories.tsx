@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { FormControl } from '../../Form-control';
 //import { Datepicker } from '../..';
 import { Datepicker, IPropTypes } from './DatepickerDoc';
@@ -8,6 +8,7 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Datepicker as _Datepicker } from '../';
 import { useStyletron } from '../../../Themes';
+import { Datepicker as BaseDatepicker } from '../base';
 
 export default {
 	title: 'Form/Datepicker',
@@ -309,5 +310,23 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: IPropTypes) => {
+	const [value, setValue] = React.useState([new Date()]);
+
+	return (
+		<FormControl
+			label={'Baseweb datepicker with DS styling on it (no custom logic)'}
+			caption={() => 'Select a date'}
+		>
+			<BaseDatepicker
+				{...args}
+				value={value}
+				onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+				clearable
+			/>
+		</FormControl>
 	);
 };

@@ -2,6 +2,7 @@ import React from 'react';
 
 import { Badge, IPropTypes } from './BadgeDoc';
 import { Badge as _Badge } from '../';
+
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
@@ -11,7 +12,6 @@ import { FormControl } from '../../Form-control';
 export default {
 	title: 'Information/Badge',
 	component: Badge,
-	// argTypes: { onClick: { action: 'clicked' } }
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },

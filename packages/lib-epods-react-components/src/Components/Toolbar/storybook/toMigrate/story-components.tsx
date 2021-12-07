@@ -16,7 +16,7 @@ export const Demo = () => {
 					console.log(index as any, index);
 				}}
 			>
-				<Button iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit"></Button>
 				<Button iconBefore="search"></Button>
 				<Button iconBefore="chat"></Button>
 			</ButtonGroup>

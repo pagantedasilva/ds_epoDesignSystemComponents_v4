@@ -31,6 +31,8 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Determines how to position the label relative to the toggle
 	 */
 	labelPlacement?: 'left' | 'right';
+	/* */
+	innerLabels?: [string, string];
 	/**
 	 * Calls an onBlur event
 	 */

@@ -8,6 +8,7 @@ import {
 	TextareaInputResizable,
 	TextareaSpacing,
 } from './styles'; 
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -39,8 +40,10 @@ export const overrides = (props: any, disabled: any) => {
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				className: props.className,
-				'data-epo': 'epo-textarea',
+				'data-epo': `epo-textarea-${meta.version}`,
+				part: `epo-textarea-${meta.version}`,
 				key: props.key,
+				tabIndex: props.tabIndex || 0,  // TODO: review if needed
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {

@@ -7,8 +7,8 @@ export default {
 	title: 'Drupal/Information/Tag',
 	component: Tag,
 	argTypes: {
-		closeable: { table: { category: 'Theme and layout' }, type: 'boolean' },
-		disabled: { table: { category: 'Theme and layout' }, type: 'boolean' },
+		closeable: { table: { category: 'Theme and layout' }, control: {type: 'boolean'} },
+		disabled: { table: { category: 'Theme and layout' }, control: {type: 'boolean'} },
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
 		variant: { table: { category: 'Theme and layout' }, options: ['solid', 'outlined'] },
@@ -48,12 +48,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},

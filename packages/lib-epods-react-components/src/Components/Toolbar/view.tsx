@@ -10,7 +10,7 @@ const Toolbar = styled('div', {
 type EpoType = IDummyProps;
 export const View = (props: EpoType) => {
 	return (
-			<Toolbar data-epo="toolbar-group" className={`${props.spacing} toolbar-group`}>
+			<Toolbar data-epo="toolbar-group"  className={`${props.spacing} toolbar-group`}>
 				{React.Children.map(props.children, item => {
 					return React.cloneElement(item, { toolbar });
 				})}
