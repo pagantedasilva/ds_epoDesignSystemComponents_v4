@@ -33,3 +33,20 @@
 		--epods--dossier-input-modal-body-height: 27.7rem;
 	}
 }
+
+ul[data-epo='epo-dossier-input'] {
+	li:not([role='option']):not([aria-live='polite']) {
+		background: var(--epods--color-bg-input);
+		border-bottom: none;
+		padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
+		margin: 0;
+	}
+
+	li[aria-live='polite'] {
+		cursor: default;
+		padding-bottom: 0 !important;
+		padding-top: 0 !important;
+		border-bottom: none !important;
+		margin: 0 var(--epods--space-inset-xs) var(--epods--space-inset-s) var(--epods--space-inset-xs) !important;
+	}
+}
