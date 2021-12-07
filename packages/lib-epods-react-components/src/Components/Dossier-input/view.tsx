@@ -153,7 +153,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				onClose={() => setIsExpanded(false)}
 				onInputChange={(event: any) => {
 					setInputValue((event?.target as HTMLInputElement)?.value);
-					onSearchTrigger && onSearchTrigger();
+					onSearchTrigger && onSearchTrigger(event?.target?.value);
 				}}
 				overrides={overrides ? mergeOverrides(localOverrides, overrides as Overrides<any>) : localOverrides}
 				error={error}
