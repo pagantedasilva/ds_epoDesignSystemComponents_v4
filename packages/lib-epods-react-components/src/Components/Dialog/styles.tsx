@@ -60,7 +60,7 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 
 	return {
 		position: 'relative',
-		boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
+		boxShadow: 'var(--epods--box-shadow-fifth-elevation)',
 		zIndex: 'var(--epods--zindex-dialog)' as any,
 		...paddingSize(topPadding, rightPadding, bottomPadding, leftPadding),
 		...dialogDialogColor(props.kind, theme),
@@ -90,7 +90,7 @@ export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) 
 		fontFamily: theme.dialog.headerTextFont,
 		paddingRight: '4.5rem',
 		flexGrow: 1,
-		color: 'var(--epods--color-grey-950)',
+		color: 'var(--epods--color-text-primary)',
 		...withEllipsis,
 	};
 };
@@ -119,7 +119,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 		...borderWidth('0.1rem'),
 	};
 	const commonSetup = {
-		color: 'var(--epods--color-grey-950)',
+		color: 'var(--epods--color-text-primary)',
 		fontFamily: 'var(--epods-font-secondary-semibold)',
 	};
 	if (kind === 'positive') {

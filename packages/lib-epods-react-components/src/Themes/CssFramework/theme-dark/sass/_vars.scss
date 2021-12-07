@@ -43,11 +43,11 @@
 	/* Backgrounds */
 	--epods--color-bg-canvas: #191f22;
 	--epods--color-bg: var(--epods--color-bluegrey-900);
-	--epods--color-bg-first-alevation: #2c363b;
-	--epods--color-bg-second-alevation: #2f3a40;
-	--epods--color-bg-third-alevation: #333e44;
-	--epods--color-bg-forth-alevation: #3a444a;
-	--epods--color-bg-fifth-alevation: #404b50;
+	--epods--color-bg-first-elevation: #2c363b;
+	--epods--color-bg-second-elevation: #2f3a40;
+	--epods--color-bg-third-elevation: #333e44;
+	--epods--color-bg-forth-elevation: #3a444a;
+	--epods--color-bg-fifth-elevation: #404b50;
 	--epods--color-bg-primary: var(--epods--color-lightblue-100);
 	--epods--color-bg-secondary: var(--epods--color-grey-500);
 	--epods--color-bg-tertiary: var(--epods--color-bluegrey-900);
@@ -99,6 +99,7 @@
 	--epods--color-signal-info-border: var(--epods--color-blue-300);
 	--epods--color-signal-info-text: var(--epods--color-blue-100);
 	--epods--color-signal-info-icon: var(--epods--color-blue-300);
+	--epods--color-signal-neutral-border: var(--epods--color-bluegrey-200);
 
 	/* Button text */
 	--epods--color-text-button: var(--epods--color-grey-950);
