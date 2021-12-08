@@ -1,6 +1,7 @@
 export const ApplicationNumber = {
-	phaseDefaultColor: 'var(--epods--color-grey-0)',
-	phaseDefaultBackgroundColor: 'var(--epods--color-grey-1000)',
+	phaseDefaultColor: 'var(--epods--color-grey-1000)',
+	phaseDefaultBackgroundColor: 'var(--epods--color-grey-0)',
+	phaseDefaultBorderColor: 'var(--epods--color-grey-1000)',
 
 	phaseSearchColor: 'var(--epods--color-grey-0)',
 	phaseSearchBackgroundColor: 'var(--epods--color-green-600)',
@@ -44,7 +45,7 @@ export const ApplicationNumber = {
 
 	procedureDefaultColor: 'var(--epods--color-grey-950)',
 	procedureDefaultBackgroundColor: 'var(--epods--color-grey-0)',
-	procedureDefaultBorderColor: 'var(--epods--color-grey-1000)',
+	procedureDefaultBorderColor: 'var(--epods--color-blue-700)',
 	languageDefaultColor: 'var(--epods--color-grey-0)',
 	languageDefaultBackgroundColor: 'var(--epods--color-grey-1000)',
 
@@ -133,7 +134,7 @@ export const ApplicationNumber = {
 	languageTOBackgroundColor: 'var(--epods--color-red-900)',
 
 	procedureBorderColor: 'var(--epods--color-grey-1000)',
-	procedureBorderWidth: '0',
+	procedureBorderWidth: '0.1rem',
 
 	height: 'var(--epods--application-number-height)',
 	fontSize: 'var(--epods--application-number-font-size)',
