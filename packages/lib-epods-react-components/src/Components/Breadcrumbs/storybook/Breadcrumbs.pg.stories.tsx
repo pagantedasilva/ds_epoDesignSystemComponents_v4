@@ -1,10 +1,8 @@
 import React from 'react';
 
 import { Breadcrumbs, IPropTypes } from './BreadcrumbsDoc';
-import { Link } from '../../Link';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Navigation/Breadcrumbs',

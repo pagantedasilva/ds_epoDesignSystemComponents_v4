@@ -77,7 +77,7 @@ export const blueContainer = () => {
 
 export const boldSubtitle = () => {
 	return {
-		fontFamily: 'var(--epods--font-secondary-bold)',
+		fontFamily: 'var(--epods--font-base-bold)',
 		display: 'flex',
 		alignItems: 'center',
 	} as StyleObject;

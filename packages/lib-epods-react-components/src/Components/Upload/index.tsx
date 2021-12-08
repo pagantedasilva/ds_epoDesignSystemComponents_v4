@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { ISmartProps } from './types';
 import { View } from './view';
 

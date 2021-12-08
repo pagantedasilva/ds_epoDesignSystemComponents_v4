@@ -19,10 +19,10 @@ export const HeaderTitle: StyletronComponent<any> = styled('h4', {
 	marginBottom: '0',
 	marginTop: '0',
 	fontWeight: 100,
+	fontFamily: 'var(--epods--font-base-semibold)',
+	marginLeft: 'var(--epods--header-menu-margin-right)',
 	paddingRight: '0',
-	fontFamily: 'var(--epods--font-secondary-semibold)',
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',
 	whiteSpace: 'nowrap',
-	marginLeft: 'var(--epods--header-menu-margin-right)',
 });

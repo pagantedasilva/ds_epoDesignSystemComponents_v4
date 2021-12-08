@@ -1,5 +1,6 @@
 @import '../../../meta-data';
 @import '../../../../abstracts/breakpoints';
+@import '../common/icons';
 
 @import 'primereact';
 @import 'theme';
@@ -7,3 +8,4 @@
 
 @import 'treeview';
 @import 'table';
+@import 'paginator';

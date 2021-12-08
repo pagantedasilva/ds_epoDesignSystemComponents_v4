@@ -2,7 +2,7 @@ import React from 'react';
 import { MIcon } from '../Icon';
 import { useStyletron } from '../../Themes';
 import { CardGeneralStyles, cardRootStyle } from './styles';
-import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any, ref: any) => {

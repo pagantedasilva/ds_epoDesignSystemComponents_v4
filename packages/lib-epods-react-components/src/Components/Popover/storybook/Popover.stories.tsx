@@ -144,7 +144,6 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 export const TooltipDropdown = (args: ISmartProps) => {
 	const [isOpen, setIsOpenT] = React.useState<boolean>(false);
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const myRef = React.useRef(null);
 
 	const setIsOpen = (val: boolean, log: string) => {
 		console.log('setIsOpen :: ', log, JSON.stringify(val));
@@ -227,64 +226,46 @@ export const FocusControl = (args: ISmartProps) => {
 	);
 };
 
-export const PopoverInWebComponent = (args: ISmartProps) => {
-	const [isOpen, setIsOpen] = React.useState<boolean>(false);
+export const Sizes = (args: ISmartProps) => {
 	const myRef = React.useRef(null);
-
 	return (
-		<p style={{ width: '40rem' }}>
-			<Popover
-				ref={myRef}
-				onClick={() => setIsOpen(!isOpen)}
-				onClickOutside={() => setIsOpen(false)}
-				isOpen={isOpen}
-				placement="bottom"
-				content={
-					<div
-						style={{
-							border: 'solid 0.1rem var(--epods--color-grey-200)',
-							padding: 'var(--epods--space-inset-m)',
-						}}
-					>
-						<p>Popover Content:</p>
-						<Button
-							style={{ margin: 'var(--epods--space-inset-m) 0' }}
-							onClick={() => {
-								setIsOpen(false);
-							}}
-						>
-							Close the popover
-						</Button>
+		<div style={{ width: '40rem' }}>
+			<StatefulPopover
+				placement="right"
+				mountNode={myRef.current}
+				focusLock
+				content={({ close }) => (
+					<div>
 						<p>
-							<Button
-								style={{ padding: 'var(--epods--space-inset-m)' }}
-								onMouseEnter={() => alert('Triggered on hover')}
-							>
-								Triggered on hover
-							</Button>
+							Press <kbd>tab</kbd> key
 						</p>
+						<Input aria-label="first input"></Input>
+						<br />
+						<Button theme="tertiary" onClick={close}>
+							Close
+						</Button>
 					</div>
-				}
+				)}
+				size="mini"
 			>
-				<Button>Open the popover</Button>
-			</Popover>
-		</p>
+				<span role="button" tabIndex={0} onKeyPress={(e: any) => e.target.click()}>
+					Popover with mini size
+				</span>
+			</StatefulPopover>
+		</div>
 	);
 };
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = useState<any>('');
 	const [expanded, setExpanded] = useState(false);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
-
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
 
 	return (
 		<div>

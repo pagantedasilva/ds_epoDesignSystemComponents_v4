@@ -39,16 +39,16 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 	return {
 		width: 'fit-content',
 		maxWidth: '37.5rem',
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
-		lineHeight: 'var(--epods--feedback-staticText-line-height)',
+		lineHeight: 'var(--epods--feedback-static-text-line-height)',
 		zIndex: 'var(--epods--zindex-notification)' as any,
-		...borderWidth('0.1rem'),
+		...borderWidth('var(--epods--border-width)'),
 		borderStyle: 'solid',
 		...borderRadius('var(--epods--space-inset-xs)'),
 
 		//TODO: change rgba colors for color palette variables
-		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
+		boxShadow: 'var(--epods--box-shadow-fifth-elevation)',
 		...paddingSize(
 			$theme.notification.notificationBodyPaddingTopBottom,
 			$theme.notification.notificationBodyPaddingRight,

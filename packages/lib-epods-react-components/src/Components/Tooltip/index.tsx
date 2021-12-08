@@ -17,6 +17,15 @@ export const Tooltip = React.forwardRef(
 			triggerType={triggerType}
 			accessibilityType={accessibilityType}
 			ignoreBoundary={ignoreBoundary}
+			overrides={{
+				Inner: {
+					style: () => {
+						return {
+							width: 'unset',
+						};
+					},
+				},
+			}}
 			{...props}
 		/>
 	),

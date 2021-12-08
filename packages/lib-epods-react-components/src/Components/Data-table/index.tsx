@@ -122,7 +122,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 				{props.children}
 				{columnComponents}
 			</View>
-			{paginator && value?.length && showPaginator && (
+			{paginator && !!value?.length && showPaginator && (
 				<Paginator
 					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
 					first={firstPage}
@@ -138,7 +138,6 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	);
 });
 
-
 export const TestDataTable = (props: any) => {
 	const engine = new Styletron({ prefix: 'root-' });
 
@@ -149,4 +148,4 @@ export const TestDataTable = (props: any) => {
 			</BaseProvider>
 		</StyletronProvider>
 	);
-}
+};

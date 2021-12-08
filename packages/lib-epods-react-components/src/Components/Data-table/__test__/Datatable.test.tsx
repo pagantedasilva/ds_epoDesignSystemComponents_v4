@@ -159,7 +159,6 @@ describe('Datatable component', () => {
 
 	test('is rendered', () => {
 		render(<DatatableWithThemeDefault />);
-
 		expect(screen.getByText('Cloud text')).toBeInTheDocument();
 		expect(screen.getByText('Downloads text')).toBeInTheDocument();
 		expect(screen.getByText('Desktop text')).toBeInTheDocument();

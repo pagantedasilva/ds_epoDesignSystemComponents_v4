@@ -44,6 +44,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 				<span
 					className={css({
 						pointerEvents: 'none',
+						display: 'flex',
 					})}
 				>
 					<MIcon

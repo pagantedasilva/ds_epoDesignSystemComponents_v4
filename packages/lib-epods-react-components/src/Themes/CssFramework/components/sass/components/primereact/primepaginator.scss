@@ -3,7 +3,7 @@
 
 	font-size: var(--epods--font-size-p);
 	line-height: var(--epods--line-height-p);
-	font-family: var(--epods--font-family-secondary);
+	font-family: var(--epods--font-base);
 	color: var(--epods--color-gray-950);
 
 	.p-paginator {
@@ -15,6 +15,12 @@
 				margin-right: 0.4rem;
 				box-sizing: border-box;
 				border-radius: 0.4rem;
+			}
+
+			button.p-page-btn {
+				max-width: var(--epods--paginator--page-btn-max-width);
+				height: var(--epods--paginator--page-btn-height);
+				width: var(--epods--paginator--page-btn-width);
 			}
 		}
 
@@ -106,6 +112,24 @@
 			max-width: var(--epods--paginator--page-link-max-width);
 			height: var(--epods--paginator--page-link-height);
 			width: var(--epods--paginator--page-link-width);
+		}
+
+		.first-page-toolbar {
+			margin: 0;
+			border-top-right-radius: 0;
+			border-bottom-right-radius: 0;
+		}
+
+		.last-page-toolbar {
+			margin: 0;
+			border-top-left-radius: 0;
+			border-bottom-left-radius: 0;
+		}
+
+		.next-page-toolbar,
+		.prev-page-toolbar {
+			margin: 0;
+			border-radius: 0;
 		}
 	}
 }

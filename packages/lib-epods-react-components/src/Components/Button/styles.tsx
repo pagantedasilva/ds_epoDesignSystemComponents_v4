@@ -23,14 +23,15 @@ const onlyIcon = (childrenText: any, initProps: any) => {
 
 export const buttonBaseStyle = (_props: any) => {
 	return {
-		//fontSize: '1.6rem',
 		...marginSize('0', '0', '0', '0'),
-		//fontFamily: 'var(--epods--font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)', // todo check if needed
+		width: 'auto',
 		verticalAlign: 'middle',
 		...borderWidth('0'),
 		position: 'relative',
 		transitionDuration: '0 !important', //TODO: check to remove !important,
 		textDecoration: 'none',
+		boxShadow: 'none',
 		':hover': {
 			cursor: 'pointer',
 		},
@@ -94,17 +95,18 @@ export const buttonSizes = (props: ButtonProps, initProps: any, childrenText: an
 };
 
 export const shapes = (props: any) => {
-	return props.shape === 'default'
-		? { ...borderRadius('var(--epods--border-radius)') } // TODO: review 3.0
-		: props.shape === 'pill'
+	const _shape = props.buttongroupShape || props.shape;
+	return _shape === 'default'
+		? { ...borderRadius('0') } // TODO: review 3.0
+		: _shape === 'pill'
 		? { ...borderRadius('1.8rem') }
-		: props.shape === 'round'
+		: _shape === 'round'
 		? { ...borderRadius('var(--epods--border-radius)') }
-		: props.shape === 'square'
+		: _shape === 'square'
 		? { ...borderRadius('0rem') }
-		: props.shape === 'last'
+		: _shape === 'last'
 		? { ...getshapeComplex('0rem', 'var(--epods--border-radius)', 'var(--epods--border-radius)', '0rem') }
-		: props.shape === 'first'
+		: _shape === 'first'
 		? { ...getshapeComplex('var(--epods--border-radius)', '0rem', '0rem', 'var(--epods--border-radius)') }
 		: { ...borderRadius('var(--epods--border-radius)') };
 };

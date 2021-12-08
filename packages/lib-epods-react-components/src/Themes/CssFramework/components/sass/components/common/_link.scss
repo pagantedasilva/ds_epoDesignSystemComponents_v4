@@ -9,8 +9,58 @@
 	--epods--link-icon-margin: 0.4rem;
 	--epods--link-icon-size: 1.8rem;
 
+	/**
+	FONT SIZE
+	*/
+	--epods--link-large-font-size: 1.8rem;
+	--epods--link-default-font-size: 1.6rem;
+	--epods--link-compact-font-size: 1.6rem;
+	--epods--link-mini-font-size: 1.4rem;
+
+	/**
+	LINE HEIGHT SIZE
+	*/
+	--epods--link-large-line-height: 2.2rem;
+	--epods--link-default-line-height: 2.2rem;
+	--epods--link-compact-line-height: 2.2rem;
+	--epods--link-mini-line-height: 2.2rem;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		/**
+		FONT SIZE
+		*/
+		--epods--link-large-font-size: 1.8rem;
+		--epods--link-default-font-size: 1.6rem;
+		--epods--link-compact-font-size: 1.6rem;
+		--epods--link-mini-font-size: 1.4rem;
+
+		/**
+		LINE HEIGHT SIZE
+		*/
+		--epods--link-large-line-height: 2.2rem;
+		--epods--link-default-line-height: 2.2rem;
+		--epods--link-compact-line-height: 2.2rem;
+		--epods--link-mini-line-height: 2.2rem;
+	}
+
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--link-icon-margin: 0.5rem;
 		--epods--link-icon-size: 2rem;
+
+		/**
+		FONT SIZE
+		*/
+		--epods--link-large-font-size: 2rem;
+		--epods--link-default-font-size: 1.8rem;
+		--epods--link-compact-font-size: 1.8rem;
+		--epods--link-mini-font-size: 1.5rem;
+
+		/**
+		LINE HEIGHT SIZE
+		*/
+		--epods--link-large-line-height: 2.5rem;
+		--epods--link-default-line-height: 2.5rem;
+		--epods--link-compact-line-height: 2.5rem;
+		--epods--link-mini-line-height: 2.5rem;
 	}
 }

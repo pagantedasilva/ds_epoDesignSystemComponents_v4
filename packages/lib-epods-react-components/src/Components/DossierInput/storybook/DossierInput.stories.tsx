@@ -6,7 +6,7 @@ import { DossierOption } from '../types';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 
 export default {
-	title: 'Form/DossierInput',
+	title: 'Form/DossierInput2',
 	component: DossierInput,
 	argTypes: {
 		readOnly: { table: { category: 'Options' } },

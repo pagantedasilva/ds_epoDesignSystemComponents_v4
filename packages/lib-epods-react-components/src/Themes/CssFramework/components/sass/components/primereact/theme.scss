@@ -19,7 +19,7 @@
 }
 
 .p-component {
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 	font-size: var(--epods--font-size-p);
 	line-height: var(--epods--card-header-font-height);
 	font-weight: 100;
@@ -1117,10 +1117,8 @@
 	font-weight: 600;
 }
 .p-datatable .p-datatable-footer {
-	background: #f8f9fa;
-	color: #495057;
-	border: 0.1rem solid #e9ecef;
-	border-width: 0 0 0.1rem 0;
+	background: var(--epods--color-bg-heading);
+	color: var(--epods--color-text-primary);
 	padding: 1rem 1rem;
 	font-weight: 600;
 }
@@ -1397,10 +1395,8 @@
 }
 
 .p-treetable .p-treetable-footer {
-	background: #f8f9fa;
-	color: #495057;
-	border: 0.1rem solid #e9ecef;
-	border-width: 0 0 0.1rem 0;
+	background: var(--epods--color-bg-heading);
+	color: var(--epods--color-text-primary);
 	padding: 1rem 1rem;
 	font-weight: 600;
 }
@@ -1687,7 +1683,7 @@
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				padding: 0.9rem 3.6rem;
+				padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 			}
 			&-search {
 				max-width: 30rem;
@@ -1702,7 +1698,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: 1rem 3.2rem;
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
@@ -1716,15 +1712,7 @@
 					}
 
 					&.p-filter-column {
-						padding: 0 2.8rem 1.8rem 2.8rem;
-
-						@media screen and (min-width: $epo-laptop-xl2) {
-							padding: 0 3.2rem 1.8rem 3.2rem;
-						}
-
-						@media screen and (min-width: 2560px) {
-							padding: 0 3.6rem 1.8rem 3.6rem;
-						}
+						padding: 0 var(--epods--space-inset-l) var(--epods--space-inset-s) var(--epods--space-inset-l);
 					}
 
 					&.p-sortable-column {
@@ -1750,16 +1738,10 @@
 					}
 				}
 				& > tr > td {
-					padding: 1rem 3.2rem;
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s)
+						var(--epods--space-inset-l);
 					border-color: var(--epods--color-border-light);
 
-					@media screen and (min-width: $epo-laptop-xl2) {
-						padding: 1.2rem 3.4rem;
-					}
-
-					@media screen and (min-width: 2560px) {
-						padding: 1.3rem 3.6rem;
-					}
 					.p-datatable-reorderablerow-handle {
 						cursor: grab;
 						margin-left: -1.5rem;
@@ -1783,7 +1765,7 @@
 			text-overflow: ellipsis;
 		}
 		.p-inputtext {
-			font-family: var(--epods--font-secondary);
+			font-family: var(--epods--font-base);
 			font-size: var(--epods--font-size-p);
 			color: var(--epods--color-input-text);
 			width: 100%;
@@ -1816,7 +1798,7 @@
 			}
 		}
 		.p-column-title {
-			font-family: var(--epods--font-secondary-bold);
+			font-family: var(--epods--font-base-bold);
 			font-weight: 100;
 			vertical-align: middle;
 		}
@@ -1863,7 +1845,7 @@
 				display: flex;
 				align-items: center;
 				justify-content: space-between;
-				padding: 0.9rem 3.6rem;
+				padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 			}
 			&-search {
 				max-width: 30rem;
@@ -1878,7 +1860,7 @@
 
 				& > tr > th {
 					border: none;
-					padding: 1rem 3.2rem;
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-l);
 					background: var(--epods--color-bg-heading);
 					color: var(--epods--color-text-primary);
 					border-bottom-width: 0;
@@ -1891,19 +1873,11 @@
 					}
 
 					&.p-filter-column {
-						padding: 0 2.8rem 1.8rem 2.8rem;
-
-						@media screen and (min-width: $epo-laptop-xl2) {
-							padding: 0 3.2rem 1.8rem 3.2rem;
-						}
-
-						@media screen and (min-width: 2560px) {
-							padding: 0 3.6rem 1.8rem 3.6rem;
-						}
+						padding: 0 var(--epods--space-inset-l) var(--epods--space-inset-s) var(--epods--space-inset-l);
 					}
 
 					&.p-sortable-column {
-						font-family: var(--epods--font-secondary-bold);
+						font-family: var(--epods--font-base-bold);
 						font-weight: 100;
 						.p-column-title {
 							display: inline-block;
@@ -1927,16 +1901,9 @@
 					}
 				}
 				& > tr > td {
-					padding: 1rem 3.2rem;
+					padding: var(--epods--space-inset-s) var(--epods--space-inset-s) var(--epods--space-inset-s)
+						var(--epods--space-inset-l);
 					border-color: var(--epods--color-border-light);
-
-					@media screen and (min-width: $epo-laptop-xl2) {
-						padding: 1.2rem 3.4rem;
-					}
-
-					@media screen and (min-width: 2560px) {
-						padding: 1.3rem 3.6rem;
-					}
 
 					&:first-child {
 						padding: 1rem 0.6rem;
@@ -1974,7 +1941,7 @@
 			text-overflow: ellipsis;
 		}
 		.p-inputtext {
-			font-family: var(--epods--font-secondary);
+			font-family: var(--epods--font-base);
 			font-size: var(--epods--font-size-p);
 			color: var(--epods--color-input-text);
 			width: 100%;
@@ -1997,7 +1964,7 @@
 		}
 
 		.p-column-title {
-			font-family: var(--epods--font-secondary-bold);
+			font-family: var(--epods--font-base-bold);
 			font-weight: 100;
 			vertical-align: middle;
 		}
@@ -2044,7 +2011,7 @@
 
 	font-size: var(--epods--font-size-p);
 	line-height: var(--epods--line-height-p);
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 	color: var(--epods--color-text-primary);
 
 	.p-button {
@@ -2060,13 +2027,13 @@
 			font-weight: 100;
 			font-size: var(--epods--font-size-p);
 			line-height: var(--epods--line-height-p);
-			font-family: var(--epods--font-secondary-semibold);
+			font-family: var(--epods--font-base-semibold);
 		}
 	}
 
 	.p-fileupload {
 		.p-fileupload-content {
-			font-family: var(--epods--font-secondary);
+			font-family: var(--epods--font-base);
 			position: relative;
 			display: flex;
 			flex-direction: column;
@@ -2077,13 +2044,22 @@
 			color: var(--epods--color-text-secondary);
 			border-radius: var(--epods--border-radius);
 			padding: var(--epods--space-inset-l) var(--epods--space-inset-l);
+			min-height: 8rem;
+
+			@media screen and (min-width: $epo-laptop-xl2) {
+				min-height: 8.8rem;
+			}
+
+			@media screen and (min-width: $epo-desktop-2017-xxl) {
+				min-height: 10rem;
+			}
 
 			.p-fileupload-files {
 				width: 100%;
 
 				font-size: var(--epods--font-size-p);
 				line-height: var(--epods--line-height-p);
-				font-family: var(--epods--font-secondary);
+				font-family: var(--epods--font-base);
 				color: var(--epods--color-text-primary);
 			}
 
@@ -2120,7 +2096,7 @@
 					font-weight: 100;
 					font-size: var(--epods--font-size-p);
 					line-height: var(--epods--line-height-p);
-					font-family: var(--epods--font-secondary-semibold);
+					font-family: var(--epods--font-base-semibold);
 					color: var(--epods--color-text-primary);
 				}
 
@@ -2276,6 +2252,7 @@
 
 			.p-button {
 				padding: var(--epods--space-inset-xs) var(--epods--space-inset-m);
+				margin: 0;
 
 				.p-fileupload-choose.p-focus {
 					outline: 0 none;
@@ -2290,7 +2267,7 @@
 			}
 
 			button.p-button:last-child {
-				margin-right: 1.2rem;
+				margin-right: var(--epods--space-inset-s);
 				order: 2;
 			}
 
@@ -2371,8 +2348,15 @@
 				&.pi-plus,
 				&.pi-upload,
 				&.pi-times {
-					margin-right: var(--epods--textIcon-space-button);
+					margin-right: var(--epods--space-inset-xs2);
 					width: 1.8rem;
+				}
+			}
+
+			.pi-upload-button,
+			.pi-delete-button {
+				i {
+					padding-right: var(--epods--space-inset-xs2);
 				}
 			}
 
@@ -2469,7 +2453,7 @@
 
 	/* THEME */
 	.p-fileupload {
-		font-family: var(--epods--font-secondary-semibold);
+		font-family: var(--epods--font-base-semibold);
 		&.p-progressbar {
 			height: 0.5rem;
 			background-color: rgb(218, 223, 228);
@@ -2502,7 +2486,7 @@
 /* BEGIN - Stepper component */
 .epo-stepper-#{$version} {
 	width: 100%;
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 
 	.p-steps {
 		position: relative;
@@ -2574,6 +2558,12 @@
 		align-items: center;
 		overflow: hidden;
 		text-decoration: none;
+		width: fit-content;
+		overflow: visible;
+	}
+
+	.p-steps.content-icon.alignment-center .p-steps-item .p-menuitem-link {
+		align-items: center;
 	}
 
 	.p-steps.p-steps-readonly .p-steps-item {

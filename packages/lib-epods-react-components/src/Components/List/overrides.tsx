@@ -49,10 +49,19 @@ export const RenderBasicItemsList = (item: TItem) => {
 				style={{
 					display: 'flex',
 					alignItems: 'center',
+					overflow: 'hidden',
 				}}
 			>
 				{enhancer}
-				{item.label}
+				<div
+					style={{
+						textOverflow: 'ellipsis',
+						overflow: 'hidden',
+						whiteSpace: 'nowrap',
+					}}
+				>
+					{item.label}
+				</div>
 			</div>
 			{hasSubItems(item) && (
 				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
@@ -87,7 +96,6 @@ export const RenderChildComponents = ({
 }) => {
 	return (
 		<StatefulMenu
-			size="compact"
 			items={itemsParameter}
 			onItemSelect={(item: any) => {
 				close && close();
@@ -100,7 +108,8 @@ export const RenderChildComponents = ({
 						...styleListContainer,
 					},
 					props: {
-						'data-epo': 'epo-list',
+						'data-epo': `epo-list-${meta.version}`,
+						part: `epo-list-${meta.version}`,
 					},
 				},
 				/* OptgroupHeader: {    // TODO: v3.0
@@ -154,7 +163,8 @@ export const overrides = (props: IDummyProps) => {
 				boxShadow: '0 0 0 transparent',
 			},
 			props: {
-				'data-epo': 'epo-list',
+				'data-epo': `epo-list-${meta.version}`,
+				part: `epo-list-${meta.version}`,
 			},
 		},
 		Option: {

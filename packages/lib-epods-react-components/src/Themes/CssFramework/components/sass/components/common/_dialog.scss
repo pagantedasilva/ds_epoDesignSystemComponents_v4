@@ -3,10 +3,8 @@
 	/**
     DIALOG MODAL
     */
-	--epods--dialog-body-padding-horizontal: 2.6rem;
-	--epods--dialog-body-padding-vertical: 1.8rem;
 	--epods--dialog-text-color: var(--epods--color-text-primary);
-	
+
 	/**
     STATUS
     */
@@ -40,6 +38,93 @@
 	--epods--dialog-header-closeicon-right: 2.6rem;
 	--epods--dialog-header-font-size: var(--epods--font-size-h4);
 	--epods--dialog-header-font-height: var(--epods--line-height-h4);
-	--epods--dialog-header-font-font: var(--epods--font-secondary-semibold);
+	--epods--dialog-header-font-font: var(--epods--font-base-semibold);
 	--epods--dialog-header-margin: 1.8rem;
+
+	/**
+	MODAL SIZING
+	*/
+	--epods--dialog-large-size: 60rem;
+	--epods--dialog-default-size: 50rem;
+	--epods--dialog-compact-size: 50rem;
+	--epods--dialog-mini-size: 42rem;
+
+	/**
+	TOP/BOTTOM PADDING SIZE
+	*/
+	--epods--dialog-large-top-padding: 1.8rem;
+	--epods--dialog-default-top-padding: var(--epods--space-inset-m);
+	--epods--dialog-compact-top-padding: var(--epods--space-inset-m);
+	--epods--dialog-mini-top-padding: var(--epods--space-inset-m);
+
+	--epods--dialog-large-bottom-padding: 1.8rem;
+	--epods--dialog-default-bottom-padding: 1.4rem;
+	--epods--dialog-compact-bottom-padding: 1.4rem;
+	--epods--dialog-mini-bottom-padding: 1.4rem;
+
+	/**
+	LEFT/RIGHT PADDING SIZE
+	*/
+	--epods--dialog-large-left-padding: 2.6rem;
+	--epods--dialog-default-left-padding: 2rem;
+	--epods--dialog-compact-left-padding: var(--epods--space-inset-m);
+	--epods--dialog-mini-left-padding: var(--epods--space-inset-m);
+
+	--epods--dialog-large-right-padding: 1.8rem;
+	--epods--dialog-default-right-padding: 1.8rem;
+	--epods--dialog-compact-right-padding: var(--epods--space-inset-m);
+	--epods--dialog-mini-right-padding: var(--epods--space-inset-m);
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		/**
+		MODAL SIZING
+		*/
+		--epods--dialog-large-size: 65rem;
+		--epods--dialog-default-size: 55rem;
+		--epods--dialog-compact-size: 55rem;
+		--epods--dialog-mini-size: 47rem;
+
+		/**
+		TOP/BOTTOM PADDING SIZE
+		*/
+		--epods--dialog-large-top-padding: 2.2rem;
+
+		--epods--dialog-default-bottom-padding: 1.4rem;
+		--epods--dialog-compact-bottom-padding: 1.4rem;
+		--epods--dialog-mini-bottom-padding: 1.4rem;
+
+		/**
+		LEFT/RIGHT PADDING SIZE
+		*/
+		--epods--dialog-large-left-padding: 3rem;
+		--epods--dialog-default-left-padding: 2.2rem;
+
+		--epods--dialog-large-right-padding: 3rem;
+		--epods--dialog-default-right-padding: 2.2rem;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--dialog-large-size: 70rem;
+		--epods--dialog-default-size: 60rem;
+		--epods--dialog-compact-size: 60rem;
+		--epods--dialog-mini-size: 52rem;
+
+		/**
+		TOP/BOTTOM PADDING SIZE
+		*/
+		--epods--dialog-large-top-padding: 2.6rem;
+
+		--epods--dialog-default-bottom-padding: 1.8rem;
+		--epods--dialog-compact-bottom-padding: 1.8rem;
+		--epods--dialog-mini-bottom-padding: 1.8rem;
+
+		/**
+		LEFT/RIGHT PADDING SIZE
+		*/
+		--epods--dialog-large-left-padding: 3.4rem;
+		--epods--dialog-default-left-padding: 2.6rem;
+
+		--epods--dialog-large-right-padding: 3.4rem;
+		--epods--dialog-default-right-padding: 2.6rem;
+	}
 }

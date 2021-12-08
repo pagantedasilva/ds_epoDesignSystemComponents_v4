@@ -1,10 +1,22 @@
 import React from 'react';
-import { withPermissions } from '../../Utilities/hoc/withPermissions';
-import { ContextMenuTriggerView, ContextMenuView, MenuItemView, LabelView, SubMenuView } from './view';
+import {
+	ContextMenuTriggerView,
+	ContextMenuView,
+	ContextMenuListView,
+	MenuItemView,
+	LabelView,
+	SubMenuView,
+	SplitSubMenuView,
+} from './view';
 
 export const ContextMenu = (props: any) => {
 	const { ...rest } = props;
 	return <ContextMenuView {...rest} />;
+};
+
+export const ContextMenuList = (props: any) => {
+	const { ...rest } = props;
+	return <ContextMenuListView {...rest} />;
 };
 
 export const ContextMenuTrigger = (props: any) => {
@@ -15,3 +27,4 @@ export const ContextMenuTrigger = (props: any) => {
 export const MenuItem: any = MenuItemView;
 export const SubMenu: any = SubMenuView;
 export const Label: any = LabelView;
+export const SplitSubMenu: any = SplitSubMenuView;

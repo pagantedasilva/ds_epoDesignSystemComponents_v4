@@ -96,7 +96,6 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			props: {
 				...getFormCustomProps(props),
 				...HTMLAttrs.ariaProps,
-				...rest,
 				tabIndex: props.tabIndex || 0,
 				name: props.name,
 			},

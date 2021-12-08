@@ -1,5 +1,5 @@
 import { styled } from 'baseui';
-import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { ISmartProps } from './types';
 import { ALL_STYLES, State, FormState, PseudoState } from '../Checkbox/styles';
 import { focusRing } from '../../Themes/base/focusRing';
@@ -26,9 +26,9 @@ export const RadioRoot = ($theme: any) => {
 };
 
 export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) => {
-	const mb = props.description ? {} : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
+	const marginBottom = props.description ? {} : { marginBottom: $theme.radio.labelPadding };
 	return {
-		...mb,
+		...marginBottom,
 		paddingLeft: $theme.radio.labelPadding,
 		alignItems: 'center',
 		overflow: 'hidden',
@@ -36,11 +36,11 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 		textOverflow: 'ellipsis',
 
 		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.labelSize,
 		marginRight: $theme.radio.labelHPadding,
 
-		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor, // TODO: review disabled var is not working properly
+		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
 	};
 };
 
@@ -51,19 +51,19 @@ export const RadioDescription = ($theme: any) => {
 		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
 		alignItems: 'center',
 		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.descriptionSize,
 		color: $theme.radio.descriptionColor,
 	};
 };
 
 export const RadioInput = ($theme: any, props: ISmartProps) => {
-	const mb = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
+	const marginBottom = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
 	return {
 		cursor: !props.disabled ? 'pointer' : 'not-allowed',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
-		...mb,
+		...marginBottom,
 	};
 };
 

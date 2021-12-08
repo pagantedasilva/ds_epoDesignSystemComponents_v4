@@ -1,4 +1,5 @@
-[data-epo='epo-paginator'] {
+[data-epo='epo-paginator-#{$version}'],
+:root ::part(epo-paginator-#{$version}) {
 	--epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
 	--epods--paginator--page-link-width: 3rem;
 	--epods--paginator--page-link-max-width: 3rem;
@@ -6,6 +7,9 @@
 	--epods--paginator--page-link-margin: 0.8rem;
 	--epods--paginator--rows-dropdown-width: 6rem;
 	--epods--paginator--rows-dropdown-height: 3rem;
+	--epods--paginator--page-btn-max-width: 3.3rem;
+	--epods--paginator--page-btn-height: 3rem;
+	--epods--paginator--page-btn-width: 3.3rem;
 
 	@media screen and (min-width: $tablet-landscape-lg) {
 		--epods--paginator--page-link-width: 4.2rem;
@@ -14,6 +18,9 @@
 		--epods--paginator--page-link-margin: 0.7rem;
 		--epods--paginator--rows-dropdown-width: 6rem;
 		--epods--paginator--rows-dropdown-height: 3rem;
+		--epods--paginator--page-btn-max-width: 3.1rem;
+		--epods--paginator--page-btn-height: 3rem;
+		--epods--paginator--page-btn-width: 3.1rem;
 	}
 
 	@media screen and (min-width: $epo-laptop-xl2) {
@@ -23,6 +30,9 @@
 		--epods--paginator--page-link-margin: 0.8rem;
 		--epods--paginator--rows-dropdown-width: 6rem;
 		--epods--paginator--rows-dropdown-height: 3rem;
+		--epods--paginator--page-btn-max-width: 3.3rem;
+		--epods--paginator--page-btn-height: 3rem;
+		--epods--paginator--page-btn-width: 3.3rem;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
@@ -32,5 +42,8 @@
 		--epods--paginator--page-link-margin: 0.9rem;
 		--epods--paginator--rows-dropdown-width: 6rem;
 		--epods--paginator--rows-dropdown-height: 3.6rem;
+		--epods--paginator--page-btn-max-width: 3.8rem;
+		--epods--paginator--page-btn-height: 3.6rem;
+		--epods--paginator--page-btn-width: 3.8rem;
 	}
 }

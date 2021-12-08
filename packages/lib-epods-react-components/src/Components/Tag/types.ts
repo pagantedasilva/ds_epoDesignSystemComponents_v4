@@ -1,5 +1,12 @@
-import { TagProps, VARIANT } from 'baseui/tag';
+import { TagProps } from 'baseui/tag';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
+
+export interface Theme {
+	indigo: 'indigo';
+	cyan: 'cyan';
+	'blue-grey': 'blue-grey';
+	outline: 'outline';
+}
 
 /**
  * ---------------------------------
@@ -7,7 +14,6 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
  * ----------------------------------
  */
 export interface ISharedOwnProps {
-	variant?: Exclude<keyof VARIANT, 'light'>;
 	customColor?: string;
 	textColor?: string;
 	actionHoverColor?: string;
@@ -33,7 +39,12 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
+export interface ISmartOwnProps {
+	/**
+	 * Defines the variant of the component
+	 */
+	theme?: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
+}
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
@@ -52,6 +63,10 @@ export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedP
 
 export interface IDummyOwnProps {
 	rootref?: any;
+	/**
+	 * Defines the variant of the component
+	 */
+	theme: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
 }
 
 /**
@@ -59,6 +74,4 @@ export interface IDummyOwnProps {
  * Types for event handlings
  * ---------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}

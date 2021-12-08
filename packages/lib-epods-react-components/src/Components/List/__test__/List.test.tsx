@@ -40,7 +40,7 @@ describe('List component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	test('is rendered with base icons', () => {
+	xtest('is rendered with base icons', () => {
 		render(<DPComponentDefault />);
 
 		expect(screen.getByText('chevron_right')).toBeInTheDocument();

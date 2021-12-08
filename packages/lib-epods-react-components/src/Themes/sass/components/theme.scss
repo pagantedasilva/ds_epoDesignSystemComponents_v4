@@ -1914,10 +1914,8 @@
 	font-weight: 600;
 }
 .p-datatable .p-datatable-footer {
-	background: #f8f9fa;
-	color: #495057;
-	border: 0.1rem solid #e9ecef;
-	border-width: 0 0 0.1rem 0;
+	background: var(--epods--color-bg-heading);
+	color: var(--epods--color-text-primary);
 	padding: 1rem 1rem;
 	font-weight: 600;
 }
@@ -2657,10 +2655,8 @@
 	font-weight: 600;
 }
 .p-treetable .p-treetable-footer {
-	background: #f8f9fa;
-	color: #495057;
-	border: 0.1rem solid #e9ecef;
-	border-width: 0 0 0.1rem 0;
+	background: var(--epods--color-bg-heading);
+	color: var(--epods--color-text-primary);
 	padding: 1rem 1rem;
 	font-weight: 600;
 }

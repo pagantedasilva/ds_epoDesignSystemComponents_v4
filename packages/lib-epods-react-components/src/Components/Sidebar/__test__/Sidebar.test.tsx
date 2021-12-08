@@ -59,7 +59,7 @@ describe('Sidebar component', () => {
 		).toBeInTheDocument();
 	});
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		render(<SidebarWithThemeDefault />);
 
 		expect(screen.getByText('Menu item')).toBeInTheDocument();

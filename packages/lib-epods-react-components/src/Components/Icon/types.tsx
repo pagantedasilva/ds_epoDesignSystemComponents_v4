@@ -56,23 +56,19 @@ export interface IIcon extends React.ComponentPropsWithRef<'i'> {
 	/**
 	 * Sets the icon type
 	 */
-	size?: string;
+	size?: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | string;
 	/**
 	 * Sets the custom color
 	 */
-	color?: string;
+	color?: 'validated' | 'error' | 'warning' | 'information' | string;
 	/**
 	 * Sets the style
 	 */
 	style?: any;
 	/**
-	 * Sets the preset size
+	 * A11y focusable props
 	 */
-	presetSize?: 'small' | 'medium' | 'large' | 'x-large';
-	/**
-	 * Sets the preset color
-	 */
-	presetColor?: 'validated' | 'error' | 'warning' | 'information';
+	focusable?: boolean;
 }
 
 export interface IIconSVG {

@@ -35,8 +35,8 @@ export const Themes = (args: IPropTypes) => {
 		<div style={{ display: 'flex', justifyContent: 'space-between', width: '300px' }}>
 			<Spinner {...args} theme="default" />
 			<Spinner {...args} theme="warning" />
+			<Spinner {...args} theme="success" />
 			<Spinner {...args} theme="error" />
-			<Spinner {...args} theme="positive" />
 		</div>
 	);
 };

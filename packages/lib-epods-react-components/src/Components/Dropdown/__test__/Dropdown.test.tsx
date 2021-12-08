@@ -233,7 +233,7 @@ describe('DropDown component', () => {
 		expect(screen.getByText('#F5F5DC')).toBeInTheDocument();
 	});
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		render(<DPComponentDefault />);
 
 		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();

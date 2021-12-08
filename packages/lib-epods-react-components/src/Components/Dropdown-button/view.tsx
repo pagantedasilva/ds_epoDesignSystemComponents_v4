@@ -19,7 +19,7 @@ export const View = (props: IDummyProps) => {
 		disabled = false,
 		multiselect,
 		children,
-		forceShape,
+		buttongroupShape,
 		className,
 		overrides,
 		popoverPlacement = PLACEMENT.bottomLeft,
@@ -100,12 +100,12 @@ export const View = (props: IDummyProps) => {
 			>
 				<Button
 					disabled={disabled}
-					className={'mb-s ' + className}
+					className={className}
 					iconAfter="keyboard_arrow_down"
 					{..._icon}
 					{...rest}
 					size={size}
-					shape={forceShape || shape}
+					shape={buttongroupShape || shape}
 					onKeyDown={onKeyDownHandler}
 				>
 					{children || (icon && ' ')}

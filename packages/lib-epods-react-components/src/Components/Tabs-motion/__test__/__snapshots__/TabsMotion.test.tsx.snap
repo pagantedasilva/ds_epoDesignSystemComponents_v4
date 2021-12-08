@@ -14,11 +14,11 @@ exports[`Tabs-motion component is rendered 1`] = `
     role="tablist"
   >
     <button
-      aria-controls="tabs-4-tabpanel-1"
+      aria-controls="tabs-bui1-tabpanel-1"
       aria-selected="true"
-      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_aj epo_bs epo_bt epo_bu epo_bv"
+      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
       data-baseweb="tab"
-      id="tabs-4-tab-1"
+      id="tabs-bui1-tab-1"
       role="tab"
       tabindex="0"
       type="button"
@@ -26,11 +26,11 @@ exports[`Tabs-motion component is rendered 1`] = `
       First
     </button>
     <button
-      aria-controls="tabs-4-tabpanel-2"
+      aria-controls="tabs-bui1-tabpanel-2"
       aria-selected="false"
-      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_aj epo_bs epo_bt epo_bu epo_bv"
+      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
       data-baseweb="tab"
-      id="tabs-4-tab-2"
+      id="tabs-bui1-tab-2"
       role="tab"
       tabindex="-1"
       type="button"
@@ -38,11 +38,11 @@ exports[`Tabs-motion component is rendered 1`] = `
       Second
     </button>
     <button
-      aria-controls="tabs-4-tabpanel-3"
+      aria-controls="tabs-bui1-tabpanel-3"
       aria-selected="false"
-      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_aj epo_bs epo_bt epo_bu epo_bv"
+      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
       data-baseweb="tab"
-      id="tabs-4-tab-3"
+      id="tabs-bui1-tab-3"
       role="tab"
       tabindex="-1"
       type="button"
@@ -51,44 +51,40 @@ exports[`Tabs-motion component is rendered 1`] = `
     </button>
     <div
       aria-hidden="true"
-      class="epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_co epo_c4 epo_cp epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj"
+      class="epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cp epo_c5 epo_cq epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck"
       data-baseweb="tab-highlight"
       role="presentation"
     />
   </div>
   <div
     aria-hidden="true"
-    class="epo_ck epo_ae epo_cl epo_cm"
+    class="epo_cl epo_ae epo_cm epo_cn"
     data-baseweb="tab-border"
     role="presentation"
   />
   <div
-    aria-expanded="true"
-    aria-labelledby="tabs-4-tab-1"
-    class="epo_cn epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    aria-labelledby="tabs-bui1-tab-1"
+    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
-    id="tabs-4-tabpanel-1"
+    id="tabs-bui1-tabpanel-1"
     role="tabpanel"
-    tabindex="0"
   >
     Content 1
   </div>
   <div
-    aria-expanded="false"
-    aria-labelledby="tabs-4-tab-2"
-    class="epo_cn epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    aria-labelledby="tabs-bui1-tab-2"
+    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     hidden=""
-    id="tabs-4-tabpanel-2"
+    id="tabs-bui1-tabpanel-2"
     role="tabpanel"
   />
   <div
-    aria-expanded="false"
-    aria-labelledby="tabs-4-tab-3"
-    class="epo_cn epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    aria-labelledby="tabs-bui1-tab-3"
+    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     hidden=""
-    id="tabs-4-tabpanel-3"
+    id="tabs-bui1-tabpanel-3"
     role="tabpanel"
   />
 </div>
@@ -108,108 +104,104 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
     role="tablist"
   >
     <button
-      aria-controls="tabs-14-tabpanel-1"
+      aria-controls="tabs-bui1-tabpanel-1"
       aria-selected="true"
-      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_aj epo_bs epo_bt epo_bu epo_bv"
+      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
       data-baseweb="tab"
-      id="tabs-14-tab-1"
+      id="tabs-bui1-tab-1"
       role="tab"
       tabindex="0"
       type="button"
     >
       <div
-        class="epo_al epo_cq"
+        class="epo_al epo_cr"
         data-baseweb="artwork-container"
       >
         <i
-          class="undefined epo-icons icon-open_in_new"
-          style="font-size: 1.8rem; height: 1.8rem; width: 1.8rem;"
+          class="epo-icons icon-open_in_new"
+          style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem; box-sizing: content-box;"
         />
       </div>
       First
     </button>
     <button
-      aria-controls="tabs-14-tabpanel-2"
+      aria-controls="tabs-bui1-tabpanel-2"
       aria-selected="false"
-      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_aj epo_bs epo_bt epo_bu epo_bv"
+      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
       data-baseweb="tab"
-      id="tabs-14-tab-2"
+      id="tabs-bui1-tab-2"
       role="tab"
       tabindex="-1"
       type="button"
     >
       <div
-        class="epo_al epo_cq"
+        class="epo_al epo_cr"
         data-baseweb="artwork-container"
       >
         <i
-          class="undefined epo-icons icon-open_in_new"
-          style="font-size: 1.8rem; height: 1.8rem; width: 1.8rem;"
+          class="epo-icons icon-open_in_new"
+          style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem; box-sizing: content-box;"
         />
       </div>
       Second
     </button>
     <button
-      aria-controls="tabs-14-tabpanel-3"
+      aria-controls="tabs-bui1-tabpanel-3"
       aria-selected="false"
-      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_aj epo_bs epo_bt epo_bu epo_bv"
+      class="epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw"
       data-baseweb="tab"
-      id="tabs-14-tab-3"
+      id="tabs-bui1-tab-3"
       role="tab"
       tabindex="-1"
       type="button"
     >
       <div
-        class="epo_al epo_cq"
+        class="epo_al epo_cr"
         data-baseweb="artwork-container"
       >
         <i
-          class="undefined epo-icons icon-open_in_new"
-          style="font-size: 1.8rem; height: 1.8rem; width: 1.8rem;"
+          class="epo-icons icon-open_in_new"
+          style="font-size: 1.8rem; width: 1.8rem; height: 1.8rem; box-sizing: content-box;"
         />
       </div>
       Third
     </button>
     <div
       aria-hidden="true"
-      class="epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_co epo_c4 epo_cp epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj"
+      class="epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cp epo_c5 epo_cq epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck"
       data-baseweb="tab-highlight"
       role="presentation"
     />
   </div>
   <div
     aria-hidden="true"
-    class="epo_ck epo_ae epo_cl epo_cm"
+    class="epo_cl epo_ae epo_cm epo_cn"
     data-baseweb="tab-border"
     role="presentation"
   />
   <div
-    aria-expanded="true"
-    aria-labelledby="tabs-14-tab-1"
-    class="epo_cn epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    aria-labelledby="tabs-bui1-tab-1"
+    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
-    id="tabs-14-tabpanel-1"
+    id="tabs-bui1-tabpanel-1"
     role="tabpanel"
-    tabindex="0"
   >
     Content 1
   </div>
   <div
-    aria-expanded="false"
-    aria-labelledby="tabs-14-tab-2"
-    class="epo_cn epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    aria-labelledby="tabs-bui1-tab-2"
+    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     hidden=""
-    id="tabs-14-tabpanel-2"
+    id="tabs-bui1-tabpanel-2"
     role="tabpanel"
   />
   <div
-    aria-expanded="false"
-    aria-labelledby="tabs-14-tab-3"
-    class="epo_cn epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    aria-labelledby="tabs-bui1-tab-3"
+    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     hidden=""
-    id="tabs-14-tabpanel-3"
+    id="tabs-bui1-tabpanel-3"
     role="tabpanel"
   />
 </div>

@@ -74,7 +74,7 @@ describe('Datepicker component', () => {
 		expect(container.querySelector('input')).toHaveAttribute('aria-invalid', 'false');
 	});
 
-	test('is rendered with min max dates', async () => {
+	xtest('is rendered with min max dates', async () => {
 		const date = new Date('6 04 2021');
 
 		const minDate = new Date(date.getFullYear(), date.getMonth(), 4);
@@ -101,7 +101,7 @@ describe('Datepicker component', () => {
 		}
 	});
 
-	test('is rendered with excluded dates', async () => {
+	xtest('is rendered with excluded dates', async () => {
 		const date = new Date('6 04 2021');
 		const beforeExcludedDate = new Date('6 03 2021');
 		const afterExcludedDate = new Date('6 05 2021');
@@ -223,7 +223,7 @@ describe('Datepicker component', () => {
 		}
 	});
 
-	test('is rendered with base icons', async () => {
+	xtest('is rendered with base icons', async () => {
 		const DPComponent = wrappedWithTheme(
 			<FormControl positive label={'label'} caption={() => 'caption'}>
 				<Datepicker onChange={onChange} value={new Date()} />

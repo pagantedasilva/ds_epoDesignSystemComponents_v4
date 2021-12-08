@@ -7,20 +7,16 @@ import { ComponentWithAs } from '../../Utilities/types/As';
 import { StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { itemStyles, StyledLinkAsButton } from './view';
+import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
 import * as meta from '../../meta-data.json';
 
 export type LinkProps = ISmartProps & any;
 
 const _Link: ComponentWithAs<any, ISmartProps> = props => {
-	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', ...rest } = props;
+	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const Component: StyletronComponent<any> =
-		as === 'a'
-			? StyledLink
-			: as === 'button'
-			? StyledLinkAsButton
-			: styled<ISmartProps, any, typeof Theme>(as, itemStyles);
+		as === 'a' ? StyledLink : as === 'button' ? StyledLinkAsButton : StyledElementWithCustomStyle({ size, theme });
 
 	return (
 		<Component
@@ -30,12 +26,12 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{...rest}
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
-			className="d-inline-flex"
+			size={size}
 		>
 			{props.iconBefore && (
 				<MIcon
 					icon={props.iconBefore}
-					size="small"
+					size={size}
 					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
 					aria-hidden="true"
 					focusable={false}
@@ -45,8 +41,11 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{props.iconAfter && (
 				<MIcon
 					icon={props.iconAfter} //TODO: review v3.0 :: check disabled icons (before and after)
-					size="small"
-					className={css({ ...iconAfterStyles(props, theme), ...iconStyles({ ...props, disabled: props.disabled }, theme) })}
+					size={size}
+					className={css({
+						...iconAfterStyles(props, theme),
+						...iconStyles({ ...props, disabled: props.disabled }, theme),
+					})}
 					aria-hidden="true"
 					focusable={false}
 				/>

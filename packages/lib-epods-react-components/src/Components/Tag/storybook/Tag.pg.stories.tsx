@@ -1,22 +1,22 @@
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Tag, TagProps } from '..';
 export default {
 	title: 'Drupal/Information/Tag',
 	component: Tag,
 	argTypes: {
-		closeable: { table: { category: 'Theme and layout' }, control: {type: 'boolean'} },
-		disabled: { table: { category: 'Theme and layout' }, control: {type: 'boolean'} },
+		closeable: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
+		disabled: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
-		variant: { table: { category: 'Theme and layout' }, options: ['solid', 'outlined'] },
-		/*kind: {
-			table: { category: 'Theme and layout' },
+		variant: { table: { category: 'Theme and layout', disable: true } },
+		theme: { table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline'] },
+		kind: {
+			table: { category: 'Theme and layout', disable: false },
 			options: ['neutral', 'positive', 'warning', 'negative'],
 			control: { type: 'select' },
-		},*/
+		},
 		customColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		textColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		actionHoverColor: { table: { disable: true } },
@@ -30,7 +30,6 @@ export default {
 		onActionKeyDown: { table: { disable: true } },
 		onClick: { table: { disable: true } },
 		onKeyDown: { table: { disable: true } },
-		// -----------------------------------
 		id: { table: { disable: true } },
 		key: { table: { disable: true } },
 		ref: { table: { disable: true } },
