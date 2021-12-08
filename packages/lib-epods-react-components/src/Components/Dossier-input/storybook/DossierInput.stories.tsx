@@ -58,6 +58,9 @@ export const Info = (args: DossierInputProps) => {
 				console.log('Dossier selected: ', value);
 				setValue(value);
 			}}
+			onSearchTrigger={value => {
+				console.log('onSearchTrigger', value);
+			}}
 			data-testid="epo-dossier-input"
 			{...args}
 		/>

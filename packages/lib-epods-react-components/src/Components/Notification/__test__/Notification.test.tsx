@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Notification, TestNotification } from '..';
+import { Notification } from '..';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 const text = 'User communication coming from the system or from another user, i.e., inbox message';
@@ -10,21 +10,21 @@ const externalLink = { text: 'Take action', action: () => alert('click') };
 const link = { text: 'Open page', url: 'http://www.test.com' };
 
 describe('Notification component', () => {
+	const NotificationWithThemeDefault = wrappedWithTheme(
+		<Notification text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestNotification />);
+		const { container } = render(<NotificationWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const NotificationWithTheme = wrappedWithTheme(
-			<Notification text={text} externalLink={externalLink} link={link} data-testid="epo-notification" />,
-		);
-
-		render(<NotificationWithTheme />);
+		render(<NotificationWithThemeDefault />);
 		expect(screen.getByText(text)).toBeInTheDocument();
 		expect(screen.getByText(externalLink.text)).toBeInTheDocument();
 		expect(screen.getByText(link.text)).toBeInTheDocument();

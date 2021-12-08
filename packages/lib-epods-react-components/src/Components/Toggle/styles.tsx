@@ -13,6 +13,7 @@ import { ISmartCustomProps } from './types';
 export const ToggleBaseStyles = {
 	alignItems: 'center',
 	display: 'inline-flex',
+	marginBottom: 0,
 };
 
 export const ToggleTrackBaseStyles = {

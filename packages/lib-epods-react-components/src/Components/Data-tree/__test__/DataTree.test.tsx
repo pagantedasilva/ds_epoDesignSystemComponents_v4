@@ -2,7 +2,6 @@ import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { TestDataTree } from '../';
 import { DataTree, Badge, Button, Column } from '../..';
 import { Tag } from '../../Tag';
 import { Input } from '../../Input';
@@ -141,20 +140,19 @@ const DataTreeComponent = (props: any) => {
 
 describe('DataTree component', () => {
 	const testId = 'epo-data-tree';
+	const DataTreeWithThemeDefault = wrappedWithTheme(<DataTreeComponent testId={testId} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
-		const { container } = render(<TestDataTree />);
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<DataTreeWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const DataTreeWithTheme = wrappedWithTheme(<DataTreeComponent testId={testId} />);
-
-		render(<DataTreeWithTheme />);
+		render(<DataTreeWithThemeDefault />);
 		expect(screen.getByTestId('epo-data-tree')).toMatchSnapshot();
 		expect(screen.getByText('Table title')).toBeInTheDocument();
 		expect(screen.getByText('Cloud text')).toBeInTheDocument();

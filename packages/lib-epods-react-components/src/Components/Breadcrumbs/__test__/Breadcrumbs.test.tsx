@@ -2,33 +2,34 @@ import React from 'react';
 import { render, fireEvent, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Breadcrumbs, IItems, TestBreadcrumbs } from '../';
+import { Breadcrumbs, IItems } from '../';
 import { Link } from '../../Link';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Breadcrumbs component', () => {
+	const BreadcrumbsWithThemeDefault = wrappedWithTheme(
+		<Breadcrumbs data-testid="epo-breadcrumbs">
+			<Link href="#parent">Home</Link>
+			<Link href="#parent">Services</Link>
+			<Link href="#parent">Platforms</Link>
+			<Link href="#parent">Technologies</Link>
+			<Link href="#parent">Prices</Link>
+			<span>Current</span>
+		</Breadcrumbs>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestBreadcrumbs />);
+		const { container } = render(<BreadcrumbsWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const BreadcrumbsWithTheme = wrappedWithTheme(
-			<Breadcrumbs data-testid="epo-breadcrumbs">
-				<Link href="#parent">Home</Link>
-				<Link href="#parent">Services</Link>
-				<Link href="#parent">Platforms</Link>
-				<Link href="#parent">Technologies</Link>
-				<Link href="#parent">Prices</Link>
-				<span>Current</span>
-			</Breadcrumbs>,
-		);
+		render(<BreadcrumbsWithThemeDefault />);
 
-		render(<BreadcrumbsWithTheme />);
 		expect(screen.getByTestId('epo-breadcrumbs')).toHaveAttribute('aria-label', 'Breadcrumbs navigation');
 		expect(screen.getByText('Home')).toBeInTheDocument();
 		expect(screen.getByText('Services')).toBeInTheDocument();
@@ -46,7 +47,6 @@ describe('Breadcrumbs component', () => {
 				<span>current</span>
 			</Breadcrumbs>,
 		);
-
 		render(<BreadcrumbsWithTheme />);
 		expect(screen.getByTestId('epo-link').children[0].classList.contains('icon-home')).toBeTruthy();
 		expect(screen.getByText('Link 1')).toBeInTheDocument();

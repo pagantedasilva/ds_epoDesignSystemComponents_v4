@@ -3,10 +3,6 @@ import { StatefulTooltip as StatefullView } from './viewStateful';
 import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '../Popover';
 import React from 'react';
 
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme, BaseProvider } from '../../Themes';
-
 export type TooltipProps = ISmartProps;
 
 export const StatefulTooltip = StatefullView;
@@ -50,15 +46,3 @@ export const StatelessTooltip = React.forwardRef(
 		/>
 	),
 );
-
-export const TestTooltip = (props: any) => {
-	const engine = new Styletron({ prefix: 'root-' });
-
-	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<Tooltip {...props} />
-			</BaseProvider>
-		</StyletronProvider>
-	);
-};
