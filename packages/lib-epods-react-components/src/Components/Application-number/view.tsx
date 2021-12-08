@@ -68,6 +68,8 @@ function ViewLocal(props: IDummyProps) {
 	};
 
 	const handleOnKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, value: string) => {
+		console.log('copy value', value);
+
 		if ([' ', 'Enter'].includes(event.key)) {
 			writeToClipboard(value);
 		}
@@ -106,7 +108,7 @@ function ViewLocal(props: IDummyProps) {
 
 	return (
 		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
-			<div className={css({ display: 'flex' })} onClick={() => writeToClipboard(number)}>
+			<div className={css({ display: 'flex' })} onClick={() => writeToClipboard(labelApplicationNumber)}>
 				{isPhaseDisplayed && (
 					<Tooltip content={phaseTooltip} placement="top">
 						<button className={phaseCssRules}>{codePhase}</button>
