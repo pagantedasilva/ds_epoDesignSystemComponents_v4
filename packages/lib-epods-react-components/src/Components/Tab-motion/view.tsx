@@ -2,7 +2,7 @@ import React from 'react';
 import { Tab } from 'baseui/tabs-motion';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { Link } from '../Link';
+import { FunctionalRenderedLink } from '../Link';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -20,7 +20,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					},
 					// TODO: not working in the current BaseWeb version
 					// once it is done remove styles.scss
-					component: Link,
+					component: FunctionalRenderedLink,
 				},
 			}}
 		>

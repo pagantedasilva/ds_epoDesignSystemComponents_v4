@@ -30,7 +30,7 @@ export const overrides = (props: any) => {
 		},
 		CloseIcon: {
 			style: snackbarCloseStyle,
-			component: React.forwardRef(({ onClick }: any, ref: any) => {
+			component: ({ onClick }: any) => {
 				const onKeyPress = (e: any) => {
 					const enterOrSpace =
 						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -64,7 +64,7 @@ export const overrides = (props: any) => {
 						</Tooltip>
 					</div>
 				);
-			}),
+			},
 		},
 		InnerContainer: {
 			style: () => {

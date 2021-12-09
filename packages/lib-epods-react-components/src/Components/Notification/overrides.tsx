@@ -9,7 +9,7 @@ import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
-const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) => {
+const CloseComponent = ({ onClick }: any) => {
 	const onKeyPress = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -41,7 +41,7 @@ const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) =
 			</Tooltip>
 		</div>
 	);
-});
+};
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -66,7 +66,7 @@ export const overrides = (props: ISmartProps) => {
 		InnerContainer: {
 			style: () => {
 				return {
-					width: 'calc(100% - 22px)'
+					width: 'calc(100% - 22px)',
 				};
 			},
 		},
