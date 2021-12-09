@@ -95,6 +95,7 @@ export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
 	lineHeight: theme.applicationNumber.lineHeight,
 	border: 'none',
 	background: 'transparent',
+	color: 'var(--epods--color-text-primary)',
 });
 
 const noneBorders = {
@@ -107,12 +108,18 @@ const noneBorders = {
 const cssDefaultPhaseStyling = (theme: typeof Theme) => ({
 	code: 'D',
 	label: '',
-	color: theme.applicationNumber.phaseDefaultBackgroundColor,
-	backgroundColor: theme.applicationNumber.phaseDefaultBackgroundColor,
-	borderLeft: `0.1rem solid ${theme.applicationNumber.phaseDefaultBorderColor}`,
+	color: 'var(--epods--color-bg)',
+	backgroundColor: 'var(--epods--color-bg)',
+	borderLeft: `0.1rem solid var(--epods--color-text-primary)`,
 	borderRight: 'none',
-	borderTop: `0.1rem solid ${theme.applicationNumber.phaseDefaultBorderColor}`,
-	borderBottom: `0.1rem solid ${theme.applicationNumber.phaseDefaultBorderColor}`,
+	borderTop: `0.1rem solid var(--epods--color-text-primary)`,
+	borderBottom: `0.1rem solid var(--epods--color-text-primary)`,
+});
+
+export const cssApplicationNumberContainer = (theme: typeof Theme) => ({
+	border: '0.1rem solid var(--epods--color-grey-0)',
+	display: 'flex',
+	borderRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
 });
 
 export const getPhaseDetails = (phaseKey: string = 'default', theme: typeof Theme) => {

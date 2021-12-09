@@ -7,6 +7,7 @@ import {
 	applicationNumberDossierLines,
 	applicationNumberDossierNumber,
 	getPhaseDetails,
+	cssApplicationNumberContainer,
 } from './styles';
 import { IDummyProps } from './types';
 import { StatefulTooltip as Tooltip } from '../Tooltip';
@@ -109,28 +110,26 @@ function ViewLocal(props: IDummyProps) {
 	return (
 		<div data-epo="epo-application-number" className={css({ display: 'inline-flex', flexDirection: 'column' })}>
 			<div className={css({ display: 'flex' })} onClick={() => writeToClipboard(labelApplicationNumber)}>
-				{isPhaseDisplayed && (
-					<Tooltip content={phaseTooltip} placement="top">
-						<button className={phaseCssRules}>{codePhase}</button>
-					</Tooltip>
-				)}
-				<Tooltip
-					content="Click to copy the number"
-					placement="top"
-					mountNode={ref.current ? ref.current : undefined}
-				>
-					<button
-						className={css(applicationProcedureStyle(procedureCode, theme, phase))}
-						onKeyDown={event => handleOnKeyDown(event, labelApplicationNumber)}
-					>
-						{labelApplicationNumber}
-					</button>
-				</Tooltip>
-				<Tooltip content="Procedural language" placement="top">
-					{language && (
-						<button className={css(applicationLanguageStyle(procedureCode, theme))}>{language}</button>
+				<div className={css(cssApplicationNumberContainer(theme))}>
+					{isPhaseDisplayed && (
+						<Tooltip content={phaseTooltip} placement="top">
+							<button className={phaseCssRules}>{codePhase}</button>
+						</Tooltip>
 					)}
-				</Tooltip>
+					<Tooltip content="Click to copy the number" placement="top">
+						<button
+							className={css(applicationProcedureStyle(procedureCode, theme, phase))}
+							onKeyDown={event => handleOnKeyDown(event, labelApplicationNumber)}
+						>
+							{labelApplicationNumber}
+						</button>
+					</Tooltip>
+					<Tooltip content="Procedural language" placement="top">
+						{language && (
+							<button className={css(applicationLanguageStyle(procedureCode, theme))}>{language}</button>
+						)}
+					</Tooltip>
+				</div>
 				<span ref={ref}></span>
 				{contextMenu}
 			</div>

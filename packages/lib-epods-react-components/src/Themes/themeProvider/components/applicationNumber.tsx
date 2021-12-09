@@ -1,8 +1,4 @@
 export const ApplicationNumber = {
-	phaseDefaultColor: 'var(--epods--color-grey-1000)',
-	phaseDefaultBackgroundColor: 'var(--epods--color-grey-0)',
-	phaseDefaultBorderColor: 'var(--epods--color-grey-1000)',
-
 	phaseSearchColor: 'var(--epods--color-grey-0)',
 	phaseSearchBackgroundColor: 'var(--epods--color-green-600)',
 	phaseExaminationColor: 'var(--epods--color-grey-0)',
