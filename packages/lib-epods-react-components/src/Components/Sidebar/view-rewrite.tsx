@@ -73,7 +73,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon ? (
 				<MIcon
 					icon={icon}
-					size={"medium"}
+					size={'medium'}
 					className={css({
 						...STYLES.ICON,
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
@@ -104,9 +104,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				returnFocus={false}
 				placement="right"
 			>
-				<div>
-					<Item />
-				</div>
+				<Item />
 			</StatefulTooltip>
 		);
 	}
@@ -115,16 +113,6 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 };
 
 const SidebarContext = React.createContext({ isCollapsed: false });
-
-function useDidUpdateEffect(fn: Function, inputs: Array<any>) {
-	const didMountRef = React.useRef(false);
-
-	React.useEffect(() => {
-		if (didMountRef.current) fn();
-		else didMountRef.current = true;
-	}, [fn]);
-}
-
 export const CustomSidebar: React.FC<IDummyProps> = ({
 	defaultIsCollapsed = true,
 	bottomGroup,
@@ -144,13 +132,9 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		throw new Error('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
 	}
 
-	useDidUpdateEffect(() => {
-		if (collapseButton.current) {
-			// @ts-ignore
-			Array.from(collapseButton.current.childNodes)[0]?.focus();
-		}
-		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
-	}, [isCollapsed]);
+	React.useEffect(() => {
+		collapseButton?.current?.querySelector('button')?.focus();
+	}, [isCollapsed, collapseButton.current]);
 
 	return (
 		<SidebarContext.Provider value={{ isCollapsed }}>
