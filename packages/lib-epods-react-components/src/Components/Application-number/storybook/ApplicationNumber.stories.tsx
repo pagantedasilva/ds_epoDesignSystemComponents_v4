@@ -6,9 +6,10 @@ import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
 import { NestedMenus, StatefulMenu } from 'baseui/menu';
-import { PLACEMENT, StatefulPopover } from 'baseui/popover';
+import { PLACEMENT } from 'baseui/popover';
 import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
+import { StatefulPopover } from '../../Popover';
 
 export default {
 	title: 'Information/ApplicationNumber',
@@ -280,16 +281,18 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 			}
 		}
 	};
+	const ref = React.useRef(null);
 
 	return (
 		<StatefulPopover
 			focusLock
 			placement={PLACEMENT.bottomLeft}
-			content={({ close }) => (
+			content={() => (
 				<NestedMenus>
-					<SampleMenu close={close} items={props.items} onItemSelect={onItemSelect} />
+					<SampleMenu items={props.items} onItemSelect={onItemSelect} />
 				</NestedMenus>
 			)}
+			mountNode={ref.current}
 		>
 			<Button
 				className="ml-s h-auto p-xs"
