@@ -5,11 +5,12 @@ import { Dropdown } from '../../Dropdown';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
-import { NestedMenus, StatefulMenu } from 'baseui/menu';
+// import { NestedMenus } from 'baseui/menu';
 import { PLACEMENT } from 'baseui/popover';
 import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
 import { StatefulPopover } from '../../Popover';
+import { List } from '../../List';
 
 export default {
 	title: 'Information/ApplicationNumber',
@@ -207,30 +208,33 @@ const SampleMenu = props => {
 	const [css] = useStyletron();
 
 	return (
-		<StatefulMenu
-			items={props.items}
+		<List
+			styleListContainer={{
+				width: '24.8rem',
+				boxShadow: '0 0 0 transparent',
+			}}
 			onItemSelect={item => {
 				props.onItemSelect(item);
 				props.close();
 			}}
+			items={props.items}
 			overrides={{
-				List: {
-					style: {
-						width: '24.8rem',
-					},
-				},
 				Option: {
 					props: {
 						getItemLabel: (item: any) => {
 							const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
 
 							return (
-								<div className={`d-flex align-items-center ${flexJustifyItems}`}>
+								<div
+									className={`d-flex align-items-center ${flexJustifyItems} ${css({
+										color: 'var(--epods--color-text-primary)',
+									})}`}
+								>
 									{item.iconBefore && (
 										<MIcon
 											icon={item.iconBefore}
 											size="var(--epods--icon-size-small)"
-											color="var(--epods--color-grey-900)"
+											color="var(--epods--color-text-primary)"
 											title={item.icon}
 											className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
 										/>
@@ -240,7 +244,7 @@ const SampleMenu = props => {
 										<MIcon
 											icon={item.iconAfter}
 											size="var(--epods--icon-size-small)"
-											color="var(--epods--color-grey-900)"
+											color="var(--epods--color-text-primary)"
 											title={item.icon}
 											className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
 										/>
@@ -287,11 +291,8 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 		<StatefulPopover
 			focusLock
 			placement={PLACEMENT.bottomLeft}
-			content={() => (
-				<NestedMenus>
-					<SampleMenu items={props.items} onItemSelect={onItemSelect} />
-				</NestedMenus>
-			)}
+			size="auto"
+			content={() => <SampleMenu items={props.items} onItemSelect={onItemSelect} />}
 			mountNode={ref.current}
 		>
 			<Button
