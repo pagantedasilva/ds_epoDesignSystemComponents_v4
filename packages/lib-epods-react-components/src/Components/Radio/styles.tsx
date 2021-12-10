@@ -94,14 +94,12 @@ export const RadioCheckmark = (
 		...borderWidth('0.1rem'),
 		...borderColor('transparent'),
 		...styles,
-		...($isFocused
-			? styles.boxShadow
-				? // merge box shadow with focus ring
-				  {
-						boxShadow: `${styles.boxShadow}, 0 0 0 0.2rem var(--epods--color-focus)`,
-				  }
-				: focusRing
+		...(props.error
+			? {
+					'--epods--color-bg-primary': 'var(--epods--color-deeporange-800)',
+			  }
 			: {}),
+		...($isFocused ? focusRing : {}),
 	};
 };
 

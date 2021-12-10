@@ -65,9 +65,9 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 			// },
 		},
 		ToggleTrack: {
-			style: ({ $theme, $checked, $isHovered, $error, $disabled }: any) => {
+			style: ({ $theme, $checked, $isHovered, $error, $disabled, $isFocused }: any) => {
 				let toggleProps = {};
-				toggleProps = ToggleTrack($theme, $isHovered, $error, $checked, $disabled);
+				toggleProps = ToggleTrack($theme, $isHovered, $error, $checked, $disabled, $isFocused);
 				return {
 					...toggleProps,
 					...ToggleTrackBaseStyles,

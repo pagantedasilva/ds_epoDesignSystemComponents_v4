@@ -2283,7 +2283,8 @@
 			}
 
 			button.p-button:last-child:not(.p-disabled):focus {
-				box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-bg), 0 0 0 0.4rem var(--epods--color-bg-primary) !important;
+				outline: 0.2rem solid transparent !important;
 			}
 
 			button.p-button:last-child:not(.p-disabled):active {
@@ -2311,7 +2312,8 @@
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):focus {
-				box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-bg), 0 0 0 0.4rem var(--epods--color-bg-primary) !important;
+				outline: 0.2rem solid transparent !important;
 			}
 
 			button.p-button:nth-child(2):not(.p-disabled):hover {
@@ -2366,12 +2368,14 @@
 					margin-right: auto;
 
 					&:focus {
-						box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus);
+						box-shadow: 0 0 0 0.2rem var(--epods--color-bg), 0 0 0 0.4rem var(--epods--color-bg-primary) !important;
+						outline: 0.2rem solid transparent !important;
 					}
 				}
 
 				&:focus {
-					box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus);
+					box-shadow: 0 0 0 0.2rem var(--epods--color-bg), 0 0 0 0.4rem var(--epods--color-bg-primary) !important;
+					outline: 0.2rem solid transparent !important;
 				}
 			}
 
@@ -2470,7 +2474,8 @@
 			width: var(--epods--line-height-p);
 
 			&:focus {
-				box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus);
+				box-shadow: 0 0 0 0.2rem var(--epods--color-bg), 0 0 0 0.4rem var(--epods--color-bg-primary) !important;
+				outline: 0.2rem solid transparent !important;
 			}
 
 			& span.pi:before {
@@ -2597,9 +2602,8 @@
 		padding: var(--epods--space-inset-s);
 
 		&:focus {
-			box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus) !important;
+			box-shadow: 0 0 0 0.2rem var(--epods--color-bg), 0 0 0 0.4rem var(--epods--color-bg-primary);
 			outline: 0.2rem solid transparent !important;
-			outline-offset: 0;
 		}
 	}
 
@@ -2669,9 +2673,8 @@
 	}
 
 	.p-steps .p-steps-item .p-menuitem-link:not(.p-disabled):focus {
-		outline: 0 none;
-		outline-offset: 0;
-		box-shadow: 0 0 0 0.2rem #a6d5fa;
+		box-shadow: 0 0 0 0.2rem var(--epods--color-bg), 0 0 0 0.4rem var(--epods--color-bg-primary);
+		outline: 0.2rem solid transparent !important;
 	}
 
 	.p-steps {

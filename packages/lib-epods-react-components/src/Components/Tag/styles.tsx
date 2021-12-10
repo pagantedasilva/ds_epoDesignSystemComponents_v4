@@ -1,6 +1,7 @@
 import { borderRadius, borderWidth, paddingSize, borderColor } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { focusRing } from '../..//Themes/base/focusRing';
 
 const backgroundColors: { [key: string]: string } = {
 	indigo: 'var(--epods--tag-background-indigo)',
@@ -78,8 +79,8 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	};
 };
 
-export const tagActionStyles = (props: IDummyProps) => {
-	const { theme } = props;
+export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme, $isFocused: boolean) => {
+	const { theme } = props; // theme variants
 
 	const BG = props?.kind
 		? {}
@@ -97,6 +98,7 @@ export const tagActionStyles = (props: IDummyProps) => {
 					backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : closableClickColors[theme],
 					borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : getTextColor(theme),
 				},
+				':focus': focusRing,
 		  };
 	return {
 		width: '3.2rem',
@@ -108,6 +110,7 @@ export const tagActionStyles = (props: IDummyProps) => {
 		borderLeftStyle: props.theme === 'outline' ? 'solid' : 'unset',
 		borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : backgroundColors[theme],
 		...BG,
+		...($isFocused ? focusRing : {}),
 	};
 };
 

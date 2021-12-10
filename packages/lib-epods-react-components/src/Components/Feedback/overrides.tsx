@@ -1,11 +1,12 @@
 import { Delete } from 'baseui/icon';
 import React from 'react';
-import { snackbarBaseStyle, snackbarCloseStyle } from './styles';
+import { snackbarBaseStyle, snackbarCloseStyle, feedbackCloseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
 import { paddingSize } from '../../Utilities/utils/Theming';
+import { useStyletron } from '../../Themes';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
@@ -31,6 +32,7 @@ export const overrides = (props: any) => {
 		CloseIcon: {
 			style: snackbarCloseStyle,
 			component: React.forwardRef(({ onClick }: any, ref: any) => {
+				const [css] = useStyletron();
 				const onKeyPress = (e: any) => {
 					const enterOrSpace =
 						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -41,9 +43,15 @@ export const overrides = (props: any) => {
 				};
 				return (
 					<div
-						style={{
-							alignSelf: props.noEllipsis ? 'baseline' : 'initial',
-						}}
+						ref={ref}
+						className={css(
+							props.noEllipsis ? { ...feedbackCloseStyle, alignSelf: 'baseline' } : feedbackCloseStyle,
+						)}
+						role="button"
+						tabIndex={0}
+						onClick={onClick}
+						onKeyPress={onKeyPress}
+						aria-label="Close icon"
 					>
 						<Tooltip content="Close">
 							<Button

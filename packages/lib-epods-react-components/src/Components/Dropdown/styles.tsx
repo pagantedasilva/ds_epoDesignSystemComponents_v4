@@ -1,4 +1,5 @@
 import React from 'react';
+import { focusRingNoGap } from '../../Themes/base/focusRing';
 import {
 	borderColor,
 	borderRadius,
@@ -31,7 +32,8 @@ export const dropdownStatusStyle = (
 	const focusCrtl = $isFocused
 		? {
 				backgroundColor: 'var(--epods--dropdown-background-focus-color)',
-				boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+				...focusRingNoGap,
+				...borderColor('transparent !important'),
 		  }
 		: {};
 
