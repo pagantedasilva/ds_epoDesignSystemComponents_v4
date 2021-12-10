@@ -5,7 +5,6 @@ import { Dropdown } from '../../Dropdown';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
 import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
-// import { NestedMenus } from 'baseui/menu';
 import { PLACEMENT } from 'baseui/popover';
 import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
