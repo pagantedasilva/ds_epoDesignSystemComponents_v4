@@ -35,17 +35,18 @@ export const boldSubtitle = () => {
 
 export const noResultsBoldText = () => {
 	return {
-		marginLeft: 'var(--epods--space-inset-s)',
+		marginLeft: 'var(--epods--space-inset-m)',
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
 		whiteSpace: 'break-spaces',
+		textAlign: 'left',
 	} as StyleObject;
 };
 
 export const modalHeaderText = () => {
 	return {
 		color: 'var(--epods--color-text-primary)',
-		paddingLeft: 'var(--epods--space-inset-m)',
+		paddingLeft: 'var(--epods--space-inset-s)',
 		paddingBottom: 'var(--epods--space-inset-s)',
 		textAlign: 'left',
 	} as StyleObject;

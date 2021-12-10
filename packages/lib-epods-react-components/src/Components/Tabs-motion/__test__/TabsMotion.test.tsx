@@ -1,5 +1,5 @@
 import React from 'react';
-import { fireEvent, getByText, render, screen , cleanup } from '@testing-library/react';
+import { fireEvent, getByText, render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -7,25 +7,26 @@ import { Tabs } from '../';
 import { Tab } from '../../Tab-motion';
 import { MIcon } from '../../Icon';
 
-describe('Tabs component', () => {
+describe('Tabs-motion component', () => {
+	const TabsWithThemeDefault = wrappedWithTheme(
+		<Tabs data-testid="epo-tabs">
+			<Tab title="First">Content 1</Tab>
+			<Tab title="Second">Content 2</Tab>
+			<Tab title="Third">Content 3</Tab>
+		</Tabs>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<Tabs />);
+		const { container } = render(<TabsWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const TabsWithTheme = wrappedWithTheme(
-			<Tabs data-testid="epo-tabs">
-				<Tab title="First">Content 1</Tab>
-				<Tab title="Second">Content 2</Tab>
-				<Tab title="Third">Content 3</Tab>
-			</Tabs>,
-		);
-		const { getByTestId } = render(<TabsWithTheme />);
+		const { getByTestId } = render(<TabsWithThemeDefault />);
 		expect(getByTestId('epo-tabs')).toMatchSnapshot();
 	});
 
@@ -37,6 +38,7 @@ describe('Tabs component', () => {
 				<Tab title="Third">Content 3</Tab>
 			</Tabs>,
 		);
+
 		const { getByTestId } = render(<TabsWithTheme />);
 		const tabsTestId = getByTestId('epo-tabs-navigate');
 

@@ -1,4 +1,4 @@
-import { relative } from 'path';
+import { StyleObject } from 'styletron-react';
 import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const tooltipBaseStyle = ($theme: any) => {
@@ -31,5 +31,8 @@ export const tooltipArrow = ($theme: any) => {
 export const tooltipBody = ($theme: any) => {
 	return {
 		boxShadow: '0 0.1rem 0.2rem rgba(94, 124, 143, 0.4)',
-	};
+		'@media print': {
+			visibility: 'hidden',
+		},
+	} as StyleObject;
 };

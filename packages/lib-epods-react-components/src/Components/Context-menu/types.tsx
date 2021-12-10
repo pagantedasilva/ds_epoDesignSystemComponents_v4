@@ -1,3 +1,13 @@
+export interface MenuItemProps {
+	children?: JSX.Element;
+	attributes?: React.HTMLAttributes<HTMLDivElement>;
+	data?: Object;
+	disabled?: boolean;
+	divider?: boolean;
+	preventClose?: boolean;
+	onClick?: (props: any) => void | Function;
+}
+
 // Dummy and Smart shared props
 export interface ISharedOwnProps {}
 

@@ -60,7 +60,7 @@ export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
 
 	return {
 		position: 'relative',
-		boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
+		boxShadow: 'var(--epods--box-shadow-fifth-elevation)',
 		zIndex: 'var(--epods--zindex-dialog)' as any,
 		...paddingSize(topPadding, rightPadding, bottomPadding, leftPadding),
 		...dialogDialogColor(props.kind, theme),
@@ -90,7 +90,7 @@ export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) 
 		fontFamily: theme.dialog.headerTextFont,
 		paddingRight: '4.5rem',
 		flexGrow: 1,
-		color: 'var(--epods--color-grey-950)',
+		color: 'var(--epods--color-text-primary)',
 		...withEllipsis,
 	};
 };
@@ -119,12 +119,13 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 		...borderWidth('0.1rem'),
 	};
 	const commonSetup = {
-		color: 'var(--epods--color-grey-950)',
+		color: 'var(--epods--color-text-primary)',
 		fontFamily: 'var(--epods-font-secondary-semibold)',
 	};
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.dialog.dialogPositiveBackground,
+			'--epods--color-bg': $theme.dialog.dialogPositiveBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorPositive),
 			...commonSetup,
@@ -132,6 +133,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: $theme.dialog.dialogWarningBackground,
+			'--epods--color-bg': $theme.dialog.dialogWarningBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorWarning),
 			...commonSetup,
@@ -139,6 +141,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: $theme.dialog.dialogNegativeBackground,
+			'--epods--color-bg': $theme.dialog.dialogNegativeBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorNegative),
 			...commonSetup,
@@ -146,6 +149,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 	} else if (kind === 'info') {
 		return {
 			backgroundColor: $theme.dialog.dialogInfoBackground,
+			'--epods--color-bg': $theme.dialog.dialogInfoBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorInfo),
 			...commonSetup,
@@ -153,6 +157,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 	} else {
 		return {
 			backgroundColor: $theme.dialog.dialogNeutralBackground,
+			'--epods--color-bg': $theme.dialog.dialogNeutralBackground,
 			...borderSetup,
 			...borderColor($theme.dialog.borderColorNeutral),
 			...commonSetup,

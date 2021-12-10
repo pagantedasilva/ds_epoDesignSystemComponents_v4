@@ -3,36 +3,37 @@ import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { render, cleanup, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { Paginator, TestPaginator } from '..';
+import { Paginator } from '..';
 
 describe('Paginator component', () => {
+	const onCustomPageChange = jest.fn();
+	const setCurrentPage = jest.fn();
+	const setCustomFirst = jest.fn();
+
+	const PaginatorWithThemeDefault = wrappedWithTheme(
+		<Paginator
+			paginatorTemplate="Label"
+			first={0}
+			page={0}
+			rows={0}
+			totalRecords={120}
+			setCurrentPage={setCurrentPage}
+			setCustomFirst={setCustomFirst}
+			onPageChange={onCustomPageChange}
+		/>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestPaginator />);
+		const { container } = render(<PaginatorWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('should display the Paginator with the Label template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
-		const EPOPaginator = wrappedWithTheme(
-			<Paginator
-				paginatorTemplate="Label"
-				first={0}
-				page={0}
-				rows={0}
-				totalRecords={120}
-				setCurrentPage={setCurrentPage}
-				setCustomFirst={setCustomFirst}
-				onPageChange={onCustomPageChange}
-			/>,
-		);
-		const { container } = render(<EPOPaginator />);
+		const { container } = render(<PaginatorWithThemeDefault />);
 		const paginatorParent = container.firstChild;
 		const paginator = paginatorParent?.firstChild;
 
@@ -43,10 +44,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the LabelBorder template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="LabelBorder"
@@ -70,10 +67,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the GoTo template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="GoTo"
@@ -97,10 +90,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the GoToBorder template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="GoToBorder"
@@ -124,10 +113,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the GoToLabel template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="GoToLabel"
@@ -151,10 +136,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the GoToLabelBorder template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="GoToLabelBorder"
@@ -178,10 +159,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the ButtonsItemsGoTo template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="ButtonsItemsGoTo"
@@ -205,10 +182,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the ButtonsItemsGoToBorder template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="ButtonsItemsGoToBorder"
@@ -232,10 +205,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the ItemsLabel template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="ItemsLabel"
@@ -259,10 +228,6 @@ describe('Paginator component', () => {
 	});
 
 	test('should display the Paginator with the ItemsLabelBorder template', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="ItemsLabelBorder"
@@ -286,10 +251,6 @@ describe('Paginator component', () => {
 	});
 
 	xtest('is rendered with base icons', () => {
-		const onCustomPageChange = jest.fn();
-		const setCurrentPage = jest.fn();
-		const setCustomFirst = jest.fn();
-
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="Label"

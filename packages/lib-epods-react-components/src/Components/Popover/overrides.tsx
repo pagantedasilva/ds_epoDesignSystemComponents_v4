@@ -27,6 +27,7 @@ export const overrides = (props: any) => {
 		initialState,
 		dismissOnEsc,
 		dismissOnClickOutside,
+		onEsc,
 		...rest
 	} = props;
 

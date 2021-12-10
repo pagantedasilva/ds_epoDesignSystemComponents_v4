@@ -3,8 +3,7 @@ import { RenderChildComponents } from '../List/overrides';
 import { IDummyProps } from './types';
 import * as meta from '../../meta-data.json';
 
-
-export const overrides = (props: IDummyProps, close: () => void | undefined) => {
+export const overrides = (props: IDummyProps, close?: () => void | undefined) => {
 	const { styleListContainer = {} } = props;
 
 	return {

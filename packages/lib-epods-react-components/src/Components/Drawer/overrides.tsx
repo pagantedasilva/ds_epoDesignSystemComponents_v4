@@ -1,6 +1,5 @@
 import { drawerBodyStyle, drawerCloseStyles } from './styles';
 import React from 'react';
-import { useStyletron } from 'baseui';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
@@ -9,12 +8,14 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
 import { CloseIcon } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
+import { useStyletron } from '../../Themes';
+import { focusRing } from '../../Themes/base/focusRing';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Close: {
-			component: ({ onClick }: any) => {
+			component: (({ onClick }: any) => {
 				const onKeyPress = (e: any) => {
 					const enterOrSpace =
 						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -25,6 +26,8 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 				};
 				// TODO: move the Hook React.useRef to a real functional component
 				const mountNode = React.useRef<HTMLDivElement | null>(null);
+				const [css] = useStyletron();
+
 				return (
 					<div ref={mountNode} className={css({ position: 'relative', ...drawerCloseStyles(props) })}>
 						<StatefulTooltip
@@ -39,13 +42,14 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 								onClick={onClick}
 								onKeyPress={onKeyPress}
 								aria-label="Close"
+								className={css(focusRing)}
 							>
 								<CloseIcon role="none" style={{ color: 'var(--epods--color-text-primary)' }} />
 							</span>
 						</StatefulTooltip>
 					</div>
 				);
-			},
+			}) as React.FC<any>,
 		},
 		DrawerBody: {
 			style: ({ $theme }: any) => {

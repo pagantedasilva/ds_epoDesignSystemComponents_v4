@@ -10,6 +10,15 @@ export const View = (props: IDummyProps, ref: any) => {
 	const [, theme] = useStyletron();
 	const tt: typeof Theme = theme;
 	const { overrides, size = tt.avatar.size, ...rest } = props;
+
+	const getFirstAndLastName = (name: string) => {
+		const nameArr = name.split(' ');
+		if (nameArr.length > 1) {
+			return nameArr[0] + ' ' + nameArr[nameArr.length - 1];
+		}
+		return name;
+	};
+
 	return (
 		<Avatar
 			{...rest}
@@ -18,6 +27,7 @@ export const View = (props: IDummyProps, ref: any) => {
 			overrides={
 				overrides ? mergeOverrides(customOverrides(props), overrides as Overrides<any>) : customOverrides(props)
 			}
+			name={getFirstAndLastName(props.name)}
 		/>
 	);
 };

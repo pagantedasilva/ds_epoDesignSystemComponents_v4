@@ -3,37 +3,38 @@ import { getByText, render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { RadioGroup, TestRadioGroup } from '../';
+import { RadioGroup } from '../';
 import { Radio } from '../../Radio';
 
 describe('Radio-group component', () => {
+	const RadioGroupWithThemeDefault = wrappedWithTheme(
+		<RadioGroup
+			data-testid="epo-radio-group"
+			name="option"
+			items={[
+				{ label: 'label 001', value: '1' },
+				{ label: 'label 002', value: '2', disabled: true },
+				{
+					label: 'label 003',
+					value: '3',
+					description:
+						'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
+				},
+			]}
+		></RadioGroup>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestRadioGroup />);
+		const { container } = render(<RadioGroupWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const RadioGroupWithTheme = wrappedWithTheme(
-			<RadioGroup
-				data-testid="epo-radio-group"
-				name="option"
-				items={[
-					{ label: 'label 001', value: '1' },
-					{ label: 'label 002', value: '2', disabled: true },
-					{
-						label: 'label 003',
-						value: '3',
-						description:
-							'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
-					},
-				]}
-			></RadioGroup>,
-		);
-		const { getByTestId } = render(<RadioGroupWithTheme />);
+		const { getByTestId } = render(<RadioGroupWithThemeDefault />);
 		const radioGroupTestId = getByTestId('epo-radio-group');
 
 		expect(getByText(radioGroupTestId, 'label 001')).toBeInTheDocument();

@@ -2,6 +2,7 @@ import React from 'react';
 import { FileUpload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Feedback } from '../../Feedback';
+import { FileUpload as _FileUpload } from '..';
 
 export default {
 	title: 'Form/Upload',

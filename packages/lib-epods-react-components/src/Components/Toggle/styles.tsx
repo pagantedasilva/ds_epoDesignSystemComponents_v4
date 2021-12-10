@@ -1,3 +1,4 @@
+
 import { StyleObject } from 'styletron-standard';
 import {
 	borderColor,
@@ -7,12 +8,14 @@ import {
 	marginSize,
 	paddingSize,
 } from '../../Utilities/utils/Theming';
+import { focusRing } from '../../Themes/base/focusRing';
 import { ISmartCustomProps } from './types';
 
 // Toggle base styles
 export const ToggleBaseStyles = {
 	alignItems: 'center',
 	display: 'inline-flex',
+	marginBottom: 0,
 };
 
 export const ToggleTrackBaseStyles = {
@@ -30,16 +33,17 @@ export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any
 		borderStyle: 'solid',
 		...borderColor($theme.toggle.toggleTrackErrorBorder),
 		...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
-		boxShadow: $isFocused ? `0 0 0 0.2rem ${$theme.colors.focus}` : '',
+		boxShadow: 'none',
 	};
 };
 
 // Toggle track default styles
-export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked: any, $disabled: any) => {
+export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $checked: any, $disabled: any, $isFocused: boolean) => {
 	// Default
-	let result = {
+	let result: any = {
 		backgroundColor: $theme.colors.toggleTrackFill,
 		...borderWidth('0rem'),
+		...($isFocused ? focusRing : {}),
 	};
 	if ($isHovered) {
 		result = { ...result, backgroundColor: $theme.toggle.toggleTrackHover };
@@ -60,6 +64,8 @@ export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked:
 			...borderWidth('0.1rem'),
 			...borderStyle('solid'),
 			...borderColor($theme.toggle.toggleTrackErrorBorder),
+			// override focusRing color
+			'--epods--color-bg-primary': $theme.toggle.toggleTrackErrorBorder,
 		};
 
 		if ($isHovered) {

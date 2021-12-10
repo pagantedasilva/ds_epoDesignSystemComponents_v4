@@ -3,14 +3,22 @@ import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Textarea, TestTextarea } from '../';
+import { Textarea } from '../';
 
 describe('Textarea component', () => {
+	const TextareaWithThemeDefault = wrappedWithTheme(
+		<Textarea
+			placeholder="Placeholder"
+			id="textarea"
+			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+		></Textarea>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestTextarea />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<TextareaWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
@@ -25,7 +33,6 @@ describe('Textarea component', () => {
 				data-testid="epo-textarea-read"
 			/>,
 		);
-
 		render(<TextareaWithTheme />);
 
 		expect(
@@ -45,7 +52,6 @@ describe('Textarea component', () => {
 				data-testid="epo-textarea-disabled"
 			/>,
 		);
-
 		const { container } = render(<TextareaWithTheme />);
 
 		expect(
@@ -53,7 +59,6 @@ describe('Textarea component', () => {
 				'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
 			),
 		).toBeInTheDocument();
-
 		expect(container.querySelector('textarea')).toHaveAttribute('aria-disabled', 'true');
 	});
 
@@ -67,7 +72,6 @@ describe('Textarea component', () => {
 				data-testid="epo-textarea-error"
 			/>,
 		);
-
 		const { container } = render(<TextareaWithTheme />);
 
 		expect(
@@ -75,7 +79,6 @@ describe('Textarea component', () => {
 				'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
 			),
 		).toBeInTheDocument();
-
 		expect(container.querySelector('textarea')).toHaveAttribute('aria-invalid', 'true');
 	});
 });

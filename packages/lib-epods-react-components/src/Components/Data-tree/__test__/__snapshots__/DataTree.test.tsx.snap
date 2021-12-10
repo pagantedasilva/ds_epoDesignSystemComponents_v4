@@ -68,7 +68,7 @@ exports[`DataTree component filters the data 1`] = `
           3 Selected
         </h5>
         <button
-          class="mr-m epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+          class="mr-m epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
           data-baseweb="button"
           data-epo="epo-button-20x"
           part="epo-button-20x"
@@ -78,7 +78,7 @@ exports[`DataTree component filters the data 1`] = `
            
         </button>
         <a
-          class="mr-m epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+          class="mr-m epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
           data-epo="epo-link-20x"
           part="epo-link-20x"
         >
@@ -254,7 +254,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_e4 epo_e5 epo_e6 epo_bh epo_bo epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_am epo_an epo_ao epo_ap epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ae epo_ek epo_ce epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es epo_b6 epo_et epo_c5 epo_eu "
+                class="tag undefined epo_ax epo_e9 epo_ea epo_eb epo_bh epo_bo epo_ec epo_ed epo_ee epo_ef epo_eg epo_am epo_an epo_ao epo_ap epo_eh epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ae epo_ep epo_ce epo_eq epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_b6 epo_ey epo_c5 epo_ez "
                 data-baseweb="tag"
                 data-epo="epo-tag-20x"
                 part="epo-tag-20x"
@@ -262,7 +262,7 @@ exports[`DataTree component filters the data 1`] = `
                 tabindex="1"
               >
                 <span
-                  class="epo_ag epo_ev epo_ew epo_ex epo_ey epo_b0 epo_ez epo_f0"
+                  class="epo_ag epo_f0 epo_f1 epo_f2 epo_f3 epo_b0 epo_f4 epo_f5"
                   title="Tag 1"
                 >
                   Tag 1
@@ -280,7 +280,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+                class="epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
                 data-epo="epo-link-20x"
                 part="epo-link-20x"
               >
@@ -291,7 +291,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <span
-                class="epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_et epo_fa epo_fb epo_fc epo_ez epo_fd epo_fe epo_ff epo_fg"
+                class="epo_f6 epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc epo_fd epo_ey epo_fe epo_ff epo_fg epo_fh epo_f4 epo_fi epo_fj epo_fk epo_fl"
                 theme="grey"
               >
                 Badge 1
@@ -301,7 +301,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <button
-                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
                 data-baseweb="button"
                 data-epo="epo-button-20x"
                 part="epo-button-20x"
@@ -327,7 +327,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_e4 epo_e5 epo_e6 epo_bh epo_bo epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_am epo_an epo_ao epo_ap epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ae epo_ek epo_ce epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es epo_b6 epo_et epo_c5 epo_eu "
+                class="tag undefined epo_ax epo_e9 epo_ea epo_eb epo_bh epo_bo epo_ec epo_ed epo_ee epo_ef epo_eg epo_am epo_an epo_ao epo_ap epo_eh epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ae epo_ep epo_ce epo_eq epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_b6 epo_ey epo_c5 epo_ez "
                 data-baseweb="tag"
                 data-epo="epo-tag-20x"
                 part="epo-tag-20x"
@@ -335,7 +335,7 @@ exports[`DataTree component filters the data 1`] = `
                 tabindex="1"
               >
                 <span
-                  class="epo_ag epo_ev epo_ew epo_ex epo_ey epo_b0 epo_ez epo_f0"
+                  class="epo_ag epo_f0 epo_f1 epo_f2 epo_f3 epo_b0 epo_f4 epo_f5"
                   title="Tag 2"
                 >
                   Tag 2
@@ -353,7 +353,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+                class="epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
                 data-epo="epo-link-20x"
                 part="epo-link-20x"
               >
@@ -364,7 +364,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <span
-                class="epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_et epo_fa epo_fb epo_fc epo_ez epo_fd epo_fe epo_ff epo_fg"
+                class="epo_f6 epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc epo_fd epo_ey epo_fe epo_ff epo_fg epo_fh epo_f4 epo_fi epo_fj epo_fk epo_fl"
                 theme="grey"
               >
                 Badge 2
@@ -374,7 +374,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <button
-                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
                 data-baseweb="button"
                 data-epo="epo-button-20x"
                 part="epo-button-20x"
@@ -400,7 +400,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_e4 epo_e5 epo_e6 epo_bh epo_bo epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_am epo_an epo_ao epo_ap epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ae epo_ek epo_ce epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es epo_b6 epo_et epo_c5 epo_eu "
+                class="tag undefined epo_ax epo_e9 epo_ea epo_eb epo_bh epo_bo epo_ec epo_ed epo_ee epo_ef epo_eg epo_am epo_an epo_ao epo_ap epo_eh epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ae epo_ep epo_ce epo_eq epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_b6 epo_ey epo_c5 epo_ez "
                 data-baseweb="tag"
                 data-epo="epo-tag-20x"
                 part="epo-tag-20x"
@@ -408,7 +408,7 @@ exports[`DataTree component filters the data 1`] = `
                 tabindex="1"
               >
                 <span
-                  class="epo_ag epo_ev epo_ew epo_ex epo_ey epo_b0 epo_ez epo_f0"
+                  class="epo_ag epo_f0 epo_f1 epo_f2 epo_f3 epo_b0 epo_f4 epo_f5"
                   title="Tag 3"
                 >
                   Tag 3
@@ -426,7 +426,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+                class="epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
                 data-epo="epo-link-20x"
                 part="epo-link-20x"
               >
@@ -437,7 +437,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <span
-                class="epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_et epo_fa epo_fb epo_fc epo_ez epo_fd epo_fe epo_ff epo_fg"
+                class="epo_f6 epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc epo_fd epo_ey epo_fe epo_ff epo_fg epo_fh epo_f4 epo_fi epo_fj epo_fk epo_fl"
                 theme="grey"
               >
                 Badge 3
@@ -447,7 +447,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <button
-                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
                 data-baseweb="button"
                 data-epo="epo-button-20x"
                 part="epo-button-20x"
@@ -473,7 +473,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_e4 epo_e5 epo_e6 epo_bh epo_bo epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_am epo_an epo_ao epo_ap epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ae epo_ek epo_ce epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es epo_b6 epo_et epo_c5 epo_eu "
+                class="tag undefined epo_ax epo_e9 epo_ea epo_eb epo_bh epo_bo epo_ec epo_ed epo_ee epo_ef epo_eg epo_am epo_an epo_ao epo_ap epo_eh epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ae epo_ep epo_ce epo_eq epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_b6 epo_ey epo_c5 epo_ez "
                 data-baseweb="tag"
                 data-epo="epo-tag-20x"
                 part="epo-tag-20x"
@@ -481,7 +481,7 @@ exports[`DataTree component filters the data 1`] = `
                 tabindex="1"
               >
                 <span
-                  class="epo_ag epo_ev epo_ew epo_ex epo_ey epo_b0 epo_ez epo_f0"
+                  class="epo_ag epo_f0 epo_f1 epo_f2 epo_f3 epo_b0 epo_f4 epo_f5"
                   title="Tag 4"
                 >
                   Tag 4
@@ -499,7 +499,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <a
-                class="epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+                class="epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
                 data-epo="epo-link-20x"
                 part="epo-link-20x"
               >
@@ -510,7 +510,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <span
-                class="epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_et epo_fa epo_fb epo_fc epo_ez epo_fd epo_fe epo_ff epo_fg"
+                class="epo_f6 epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc epo_fd epo_ey epo_fe epo_ff epo_fg epo_fh epo_f4 epo_fi epo_fj epo_fk epo_fl"
                 theme="grey"
               >
                 Badge
@@ -520,7 +520,7 @@ exports[`DataTree component filters the data 1`] = `
               class=""
             >
               <button
-                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
                 data-baseweb="button"
                 data-epo="epo-button-20x"
                 part="epo-button-20x"
@@ -606,7 +606,7 @@ exports[`DataTree component is rendered 1`] = `
           3 Selected
         </h5>
         <button
-          class="mr-m epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+          class="mr-m epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
           data-baseweb="button"
           data-epo="epo-button-20x"
           part="epo-button-20x"
@@ -616,7 +616,7 @@ exports[`DataTree component is rendered 1`] = `
            
         </button>
         <a
-          class="mr-m epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+          class="mr-m epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
           data-epo="epo-link-20x"
           part="epo-link-20x"
         >
@@ -792,7 +792,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_e4 epo_e5 epo_e6 epo_bh epo_bo epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_am epo_an epo_ao epo_ap epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ae epo_ek epo_ce epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es epo_b6 epo_et epo_c5 epo_eu "
+                class="tag undefined epo_ax epo_e9 epo_ea epo_eb epo_bh epo_bo epo_ec epo_ed epo_ee epo_ef epo_eg epo_am epo_an epo_ao epo_ap epo_eh epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ae epo_ep epo_ce epo_eq epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_b6 epo_ey epo_c5 epo_ez "
                 data-baseweb="tag"
                 data-epo="epo-tag-20x"
                 part="epo-tag-20x"
@@ -800,7 +800,7 @@ exports[`DataTree component is rendered 1`] = `
                 tabindex="1"
               >
                 <span
-                  class="epo_ag epo_ev epo_ew epo_ex epo_ey epo_b0 epo_ez epo_f0"
+                  class="epo_ag epo_f0 epo_f1 epo_f2 epo_f3 epo_b0 epo_f4 epo_f5"
                   title="Tag 1"
                 >
                   Tag 1
@@ -818,7 +818,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+                class="epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
                 data-epo="epo-link-20x"
                 part="epo-link-20x"
               >
@@ -829,7 +829,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_et epo_fa epo_fb epo_fc epo_ez epo_fd epo_fe epo_ff epo_fg"
+                class="epo_f6 epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc epo_fd epo_ey epo_fe epo_ff epo_fg epo_fh epo_f4 epo_fi epo_fj epo_fk epo_fl"
                 theme="grey"
               >
                 Badge 1
@@ -839,7 +839,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <button
-                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
                 data-baseweb="button"
                 data-epo="epo-button-20x"
                 part="epo-button-20x"
@@ -865,7 +865,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_e4 epo_e5 epo_e6 epo_bh epo_bo epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_am epo_an epo_ao epo_ap epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ae epo_ek epo_ce epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es epo_b6 epo_et epo_c5 epo_eu "
+                class="tag undefined epo_ax epo_e9 epo_ea epo_eb epo_bh epo_bo epo_ec epo_ed epo_ee epo_ef epo_eg epo_am epo_an epo_ao epo_ap epo_eh epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ae epo_ep epo_ce epo_eq epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_b6 epo_ey epo_c5 epo_ez "
                 data-baseweb="tag"
                 data-epo="epo-tag-20x"
                 part="epo-tag-20x"
@@ -873,7 +873,7 @@ exports[`DataTree component is rendered 1`] = `
                 tabindex="1"
               >
                 <span
-                  class="epo_ag epo_ev epo_ew epo_ex epo_ey epo_b0 epo_ez epo_f0"
+                  class="epo_ag epo_f0 epo_f1 epo_f2 epo_f3 epo_b0 epo_f4 epo_f5"
                   title="Tag 2"
                 >
                   Tag 2
@@ -891,7 +891,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+                class="epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
                 data-epo="epo-link-20x"
                 part="epo-link-20x"
               >
@@ -902,7 +902,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_et epo_fa epo_fb epo_fc epo_ez epo_fd epo_fe epo_ff epo_fg"
+                class="epo_f6 epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc epo_fd epo_ey epo_fe epo_ff epo_fg epo_fh epo_f4 epo_fi epo_fj epo_fk epo_fl"
                 theme="grey"
               >
                 Badge 2
@@ -912,7 +912,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <button
-                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
                 data-baseweb="button"
                 data-epo="epo-button-20x"
                 part="epo-button-20x"
@@ -938,7 +938,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_e4 epo_e5 epo_e6 epo_bh epo_bo epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_am epo_an epo_ao epo_ap epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ae epo_ek epo_ce epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es epo_b6 epo_et epo_c5 epo_eu "
+                class="tag undefined epo_ax epo_e9 epo_ea epo_eb epo_bh epo_bo epo_ec epo_ed epo_ee epo_ef epo_eg epo_am epo_an epo_ao epo_ap epo_eh epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ae epo_ep epo_ce epo_eq epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_b6 epo_ey epo_c5 epo_ez "
                 data-baseweb="tag"
                 data-epo="epo-tag-20x"
                 part="epo-tag-20x"
@@ -946,7 +946,7 @@ exports[`DataTree component is rendered 1`] = `
                 tabindex="1"
               >
                 <span
-                  class="epo_ag epo_ev epo_ew epo_ex epo_ey epo_b0 epo_ez epo_f0"
+                  class="epo_ag epo_f0 epo_f1 epo_f2 epo_f3 epo_b0 epo_f4 epo_f5"
                   title="Tag 3"
                 >
                   Tag 3
@@ -964,7 +964,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+                class="epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
                 data-epo="epo-link-20x"
                 part="epo-link-20x"
               >
@@ -975,7 +975,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_et epo_fa epo_fb epo_fc epo_ez epo_fd epo_fe epo_ff epo_fg"
+                class="epo_f6 epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc epo_fd epo_ey epo_fe epo_ff epo_fg epo_fh epo_f4 epo_fi epo_fj epo_fk epo_fl"
                 theme="grey"
               >
                 Badge 3
@@ -985,7 +985,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <button
-                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
                 data-baseweb="button"
                 data-epo="epo-button-20x"
                 part="epo-button-20x"
@@ -1011,7 +1011,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="tag undefined epo_ax epo_e4 epo_e5 epo_e6 epo_bh epo_bo epo_e7 epo_e8 epo_e9 epo_ea epo_eb epo_am epo_an epo_ao epo_ap epo_ec epo_ed epo_ee epo_ef epo_eg epo_eh epo_ei epo_ej epo_ae epo_ek epo_ce epo_el epo_em epo_en epo_eo epo_ep epo_eq epo_er epo_es epo_b6 epo_et epo_c5 epo_eu "
+                class="tag undefined epo_ax epo_e9 epo_ea epo_eb epo_bh epo_bo epo_ec epo_ed epo_ee epo_ef epo_eg epo_am epo_an epo_ao epo_ap epo_eh epo_ei epo_ej epo_ek epo_el epo_em epo_en epo_eo epo_ae epo_ep epo_ce epo_eq epo_er epo_es epo_et epo_eu epo_ev epo_ew epo_ex epo_b6 epo_ey epo_c5 epo_ez "
                 data-baseweb="tag"
                 data-epo="epo-tag-20x"
                 part="epo-tag-20x"
@@ -1019,7 +1019,7 @@ exports[`DataTree component is rendered 1`] = `
                 tabindex="1"
               >
                 <span
-                  class="epo_ag epo_ev epo_ew epo_ex epo_ey epo_b0 epo_ez epo_f0"
+                  class="epo_ag epo_f0 epo_f1 epo_f2 epo_f3 epo_b0 epo_f4 epo_f5"
                   title="Tag 4"
                 >
                   Tag 4
@@ -1037,7 +1037,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <a
-                class="epo_cl epo_ax epo_az epo_ds epo_dt epo_cq epo_cj epo_ap epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3"
+                class="epo_cl epo_ax epo_az epo_dw epo_dx epo_cq epo_cj epo_ap epo_dy epo_dz epo_e0 epo_e1 epo_e2 epo_e3 epo_e4 epo_e5 epo_e6 epo_e7 epo_e8 epo_do epo_dp epo_dq"
                 data-epo="epo-link-20x"
                 part="epo-link-20x"
               >
@@ -1048,7 +1048,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <span
-                class="epo_f1 epo_f2 epo_f3 epo_f4 epo_f5 epo_f6 epo_f7 epo_f8 epo_f9 epo_et epo_fa epo_fb epo_fc epo_ez epo_fd epo_fe epo_ff epo_fg"
+                class="epo_f6 epo_f7 epo_f8 epo_f9 epo_fa epo_fb epo_fc epo_fd epo_ey epo_fe epo_ff epo_fg epo_fh epo_f4 epo_fi epo_fj epo_fk epo_fl"
                 theme="grey"
               >
                 Badge
@@ -1058,7 +1058,7 @@ exports[`DataTree component is rendered 1`] = `
               class=""
             >
               <button
-                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr"
+                class="epo_ce epo_cf epo_bh epo_bi epo_cg epo_ch epo_ci epo_cj epo_am epo_ao epo_an epo_ap epo_c5 epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_av epo_aw epo_at epo_au epo_d3 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_b3 epo_b4 epo_b2 epo_b1 epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_dt epo_du epo_dv"
                 data-baseweb="button"
                 data-epo="epo-button-20x"
                 part="epo-button-20x"

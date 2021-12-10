@@ -32,9 +32,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			},
 		},
 		Action: {
-			style: () => {
+			style: ({ $variant, $theme, $isHovered, $isFocused }: any) => {
 				return {
-					...tagActionStyles(props),
+					...tagActionStyles(props, $variant, $theme, $isFocused),
 				};
 			},
 			props: {

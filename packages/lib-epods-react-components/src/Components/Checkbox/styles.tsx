@@ -3,7 +3,7 @@ import { StyleObject } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
-import { focusRing } from '../../Themes/base/focusRing';
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement }) => {
 	return {
@@ -116,6 +116,7 @@ export enum PseudoState {
 }
 
 export const ALL_STYLES: any = {
+	//Record<State, Record<FormState, Record<PseudoState, StyleObject>>> = { // TODO: check
 	[State.CHECKED]: {
 		[FormState.DEFAULT]: {
 			[PseudoState.DEFAULT]: {
@@ -167,29 +168,29 @@ export const ALL_STYLES: any = {
 			[PseudoState.DEFAULT]: {
 				background: 'var(--epods--color-bluegrey-200)',
 				borderColor: 'var(--epods--color-bluegrey-500)',
-				boxShadow: 'white 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.HOVER]: {
 				background: 'var(--epods--color-bluegrey-100)',
 				borderColor: 'var(--epods--color-bluegrey-500)',
-				boxShadow: 'white 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.DISABLED]: {
 				background: 'var(--epods--color-bluegrey-50)',
 				borderColor: 'var(--epods--color-bluegrey-100)',
-				boxShadow: 'white 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 		},
 		[FormState.ERROR]: {
 			[PseudoState.DEFAULT]: {
 				background: 'var(--epods--color-bluegrey-200)',
 				borderColor: 'var(--epods--color-deeporange-800)',
-				boxShadow: 'white 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.HOVER]: {
 				background: 'var(--epods--color-bluegrey-100)',
 				borderColor: 'var(--epods--color-deeporange-800)',
-				boxShadow: 'white 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.DISABLED]: {
 				// Not on DS
@@ -222,13 +223,21 @@ export const CheckboxCheckmark = (
 		...borderWidth('0.1rem'),
 		...borderColor('transparent'),
 		...styles,
+		// if it has an error, override focus ring color
+		...(props.error
+			? {
+					'--epods--color-bg-primary': 'var(--epods--color-deeporange-800)',
+			  }
+			: {}),
 		...($isFocused
-			? styles.boxShadow
-				? // merge box shadow with focus ring
-				  {
-						boxShadow: `${styles.boxShadow}, 0 0 0 0.2rem var(--epods--color-focus)`,
+			? $checked || $isIndeterminate
+				? // if checked, add the focusring with gap, otherwise, merge inner box
+				  // shadow on the focusRingNGap
+				  focusRing
+				: {
+						...focusRingNoGap,
+						boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
 				  }
-				: focusRing
 			: {}),
 	};
 };
