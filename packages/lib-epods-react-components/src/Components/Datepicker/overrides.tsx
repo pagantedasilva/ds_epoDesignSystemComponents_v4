@@ -137,12 +137,12 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			},
 		},
 		NextButton: {
-			component: ({ ...args }) => {
+			component: ({ ...args }: any) => {
 				return <MonthButtons icon="navigate_next" tooltip={datepickerLiterals.nextMonth} {...args} />;
 			},
 		},
 		PrevButton: {
-			component: ({ ...args }) => {
+			component: ({ ...args }: any) => {
 				return <MonthButtons icon="navigate_before" tooltip={datepickerLiterals.prevMonth} {...args} />;
 			},
 		},
@@ -153,7 +153,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 		},
 		Day: {
-			style: props => {
+			style: (props: any) => {
 				return DayStyles(props);
 			},
 		},

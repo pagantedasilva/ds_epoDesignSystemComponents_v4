@@ -76,7 +76,7 @@ export const BaseComponentStyling = (props: any) => ({
 		style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 	},
 	Day: {
-		style: props => {
+		style: (props: any) => {
 			return DayStyles(props);
 		},
 	},

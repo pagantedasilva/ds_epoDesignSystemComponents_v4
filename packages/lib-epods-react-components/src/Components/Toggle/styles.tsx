@@ -1,3 +1,4 @@
+
 import { StyleObject } from 'styletron-standard';
 import {
 	borderColor,
@@ -37,9 +38,9 @@ export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any
 };
 
 // Toggle track default styles
-export const ToggleTrack = ($theme: any, $isHovered: any, $error: any, $checked: any, $disabled: any, $isFocused) => {
+export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $checked: any, $disabled: any, $isFocused: boolean) => {
 	// Default
-	let result = {
+	let result: any = {
 		backgroundColor: $theme.colors.toggleTrackFill,
 		...borderWidth('0rem'),
 		...($isFocused ? focusRing : {}),
