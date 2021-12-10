@@ -13,7 +13,7 @@ export const modalContainer = () => {
 		boxShadow: 'var(--epods--box-shadow-forth-elevation)',
 		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
-		border: '0.1rem solid var(--epods--color-border)',
+		border: '1px solid var(--epods--color-border)',
 		marginLeft: 'var(--epods--space-inset-xxs)',
 	} as StyleObject;
 };
@@ -29,7 +29,7 @@ export const modalBody = () => {
 export const modalFooter = () => {
 	return {
 		alignItems: 'center',
-		borderTop: '0.1rem solid var(--epods--color-border)',
+		borderTop: '1px solid var(--epods--color-border)',
 		display: 'flex',
 		height: 'var(--epods--dossier-input-modal-footer-height)',
 		justifyContent: 'center',
@@ -40,7 +40,7 @@ export const modalFooter = () => {
 export const modalSectionSubtitle = () => {
 	return {
 		background: 'var(--epods--dossier-bg-color)',
-		borderBottom: '0.1rem solid var(--epods--color-border)',
+		borderBottom: '1px solid var(--epods--color-border)',
 		color: 'var(--epods--color-text-secondary)',
 		padding: 'var(--epods--space-inset-s)',
 	};

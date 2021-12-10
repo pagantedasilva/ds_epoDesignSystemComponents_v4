@@ -20,7 +20,7 @@ export const RadioIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
 export const RadioRoot = ($theme: any) => {
 	return {
 		alignItems: 'center',
-		...marginSize('0', '0.2rem', '0', '0.2rem'),
+		...marginSize('0', '2px', '0', '2px'),
 		...paddingSize('0', '0', '0', '0'),
 	};
 };
@@ -35,7 +35,7 @@ export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) 
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.labelSize,
 		marginRight: $theme.radio.labelHPadding,
@@ -50,7 +50,7 @@ export const RadioDescription = ($theme: any) => {
 		marginLeft: $theme.radio.descriptionMargin,
 		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
 		alignItems: 'center',
-		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.descriptionSize,
 		color: $theme.radio.descriptionColor,
@@ -91,7 +91,7 @@ export const RadioCheckmark = (
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 		borderStyle: 'solid',
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderColor('transparent'),
 		...styles,
 		...(props.error

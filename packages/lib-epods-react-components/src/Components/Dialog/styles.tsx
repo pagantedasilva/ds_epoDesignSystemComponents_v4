@@ -88,7 +88,7 @@ export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) 
 		fontSize: theme.dialog.headerTextSize,
 		fontHeight: theme.dialog.headerTextHeight,
 		fontFamily: theme.dialog.headerTextFont,
-		paddingRight: '4.5rem',
+		paddingRight: '45px',
 		flexGrow: 1,
 		color: 'var(--epods--color-text-primary)',
 		...withEllipsis,
@@ -116,7 +116,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 	const borderSetup = {
 		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 	};
 	const commonSetup = {
 		color: 'var(--epods--color-text-primary)',

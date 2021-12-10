@@ -31,7 +31,9 @@ export const overrides = (props: any) => {
 		},
 		CloseIcon: {
 			style: snackbarCloseStyle,
-			component: React.forwardRef(({ onClick }: any, ref: any) => {
+			           // TODO: review : why it? Joao
+			component: // React.forwardRef(({ onClick }: any, ref: any) => {
+				({ onClick }: any) => {
 				const [css] = useStyletron();
 				const onKeyPress = (e: any) => {
 					const enterOrSpace =
@@ -43,7 +45,7 @@ export const overrides = (props: any) => {
 				};
 				return (
 					<div
-						ref={ref}
+						//ref={ref}
 						className={css(
 							props.noEllipsis ? { ...feedbackCloseStyle, alignSelf: 'baseline' } : feedbackCloseStyle,
 						)}

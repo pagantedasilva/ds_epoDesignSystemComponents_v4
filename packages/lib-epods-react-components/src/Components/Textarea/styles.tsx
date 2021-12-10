@@ -82,8 +82,8 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
-			minHeight: '10rem',
-			minWidth: '30rem',
+			minHeight: '100px',
+			minWidth: '300px',
 			width: '100vw', // fill all available space up to parent max-width
 			resize: 'both',
 		};

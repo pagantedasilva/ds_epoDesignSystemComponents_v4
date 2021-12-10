@@ -307,10 +307,10 @@ export const TaskManagerExample = () => {
 					display: 'grid',
 					gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
 					gridTemplateRows: 'repeat(2, minmax(0, 1fr))',
-					gap: '2rem',
+					gap: '20px',
 					width: '100vw',
 					height: '100vh',
-					padding: '2rem',
+					padding: '20px',
 
 					gridAutoFlow: 'column',
 				}}
@@ -411,8 +411,8 @@ export const TaskManagerExample = () => {
 					{activeEmployeeOrTask ? (
 						activeEmployeeOrTask.type === 'employee' ? (
 							<>
-								<h2 style={{ fontSize: '3rem' }}>{activeEmployeeOrTask.id}</h2>
-								<h3 style={{ fontSize: '2rem', marginTop: '2rem' }}>Open Tasks</h3>
+								<h2 style={{ fontSize: '30px' }}>{activeEmployeeOrTask.id}</h2>
+								<h3 style={{ fontSize: '20px', marginTop: '20px' }}>Open Tasks</h3>
 								{employeesWithTasks[activeEmployeeOrTask.id].openTasksIds.length === 0 ? (
 									'No Tasks'
 								) : (
@@ -465,7 +465,7 @@ export const TaskManagerExample = () => {
 									</ul>
 								)}
 
-								<h3 style={{ fontSize: '2rem', marginTop: '2rem' }}>Completed Tasks</h3>
+								<h3 style={{ fontSize: '20px', marginTop: '20px' }}>Completed Tasks</h3>
 								{employeesWithTasks[activeEmployeeOrTask.id].completedTasksIds.length === 0 ? (
 									'No Tasks'
 								) : (
@@ -520,17 +520,17 @@ export const TaskManagerExample = () => {
 							</>
 						) : (
 							<>
-								<h2 style={{ fontSize: '3rem' }}>
+								<h2 style={{ fontSize: '30px' }}>
 									({activeEmployeeOrTask.id}) {tasksWithEmployees[activeEmployeeOrTask.id].task.name}
 								</h2>
 								<div>
-									<h3 style={{ fontSize: '2rem', marginTop: '2rem' }}>Assigned To</h3>
+									<h3 style={{ fontSize: '20px', marginTop: '20px' }}>Assigned To</h3>
 
 									<span>
 										{tasksWithEmployees[activeEmployeeOrTask.id].employee?.lastname ?? 'UNASSIGNED'}
 									</span>
 								</div>
-								<div style={{ marginTop: '2rem' }} />
+								<div style={{ marginTop: '20px' }} />
 
 								{tasksWithEmployees[activeEmployeeOrTask.id].task.completed ? (
 									<Button onClick={() => markTaskAsCompleted(activeEmployeeOrTask.id, false)}>
@@ -541,7 +541,7 @@ export const TaskManagerExample = () => {
 										Mark as Completed
 									</Button>
 								)}
-								<div style={{ marginTop: '1rem' }} />
+								<div style={{ marginTop: '10px' }} />
 								<Button
 									onClick={() =>
 										assignTaskTo(

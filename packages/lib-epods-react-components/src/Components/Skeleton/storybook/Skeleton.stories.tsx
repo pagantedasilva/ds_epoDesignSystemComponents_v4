@@ -48,7 +48,7 @@ export const Shapes = ({ width = '200px', rows = 3, ...rest }: IPropTypes) => {
 		<div style={{ display: 'flex', flexDirection: 'row', width: '350px', justifyContent: 'space-between' }}>
 			<Skeleton height="100px" width="100px" {...rest} />
 			<Skeleton height="100px" width="100px" borderRadius="50%" {...rest} />
-			<Skeleton width="100px" rows={rows} rowHeight="2.2rem" {...rest} />
+			<Skeleton width="100px" rows={rows} rowHeight="22px" {...rest} />
 		</div>
 	);
 };

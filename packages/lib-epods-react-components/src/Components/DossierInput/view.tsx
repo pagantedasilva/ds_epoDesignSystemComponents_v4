@@ -46,7 +46,7 @@ const ModalSection = ({ dossiers = [], subtitle = 'Search', onSelectDossier, hid
 					>
 						{result.label}
 						{!hideDossierIcon && (
-							<MIcon size="1.8rem" icon="open_in_new" color="var(--epods--color-text-primary)" />
+							<MIcon size="18px" icon="open_in_new" color="var(--epods--color-text-primary)" />
 						)}
 					</div>
 				);
@@ -63,7 +63,7 @@ const NoResultsModalContent = ({ inputValue, externalLinkLabel = 'Go to Ansera',
 			<div className={css(modalHeaderText())}>Oh! No search results found in your files</div>
 			<div className={css(blueContainer())}>
 				<div className={css(boldSubtitle())}>
-					<MIcon size="4.8rem" icon="search" color={'var(--epods--color-text-primary-action)'} />
+					<MIcon size="48px" icon="search" color={'var(--epods--color-text-primary-action)'} />
 
 					<div className={css(noResultsBoldText())}>{`Do you want to do a search for "${inputValue}"?`}</div>
 				</div>
@@ -243,7 +243,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					overrides={inputOverrides({ disabled, readOnly }, {}, {}, {})}
 					startEnhancer={
 						<MIcon
-							size="1.8rem"
+							size="18px"
 							icon="epo_dossier_outline"
 							color={
 								props.disabled
@@ -257,7 +257,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							{!disabled && !readOnly && (
 								<MIcon
 									icon="close"
-									size="1.8rem"
+									size="18px"
 									color={
 										props.disabled
 											? 'var(--epods--color-text-disabled)'
@@ -272,7 +272,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							)}
 							<MIcon
 								icon="expand_more"
-								size="1.8rem"
+								size="18px"
 								color={
 									props.disabled
 										? 'var(--epods--color-text-disabled)'

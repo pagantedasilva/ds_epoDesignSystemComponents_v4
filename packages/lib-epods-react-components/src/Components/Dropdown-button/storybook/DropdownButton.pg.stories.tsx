@@ -44,7 +44,7 @@ export default {
 		styleListContainer: {
 			table: { category: 'Styling' },
 			defaultValue: {
-				width: '28rem',
+				width: '280px',
 			},
 		},
 	},
@@ -149,7 +149,7 @@ export const PlaygroundLite = ({
 	};
 
 	return (
-		<div style={{ height: '22rem' }}>
+		<div style={{ height: '220px' }}>
 			<DropdownButton
 				{...args}
 				icon={icon}
@@ -166,7 +166,7 @@ export const PlaygroundLite = ({
 
 const CodeOfTheExample = () => {
 	return (
-		<div style={{ height: '22rem' }}>
+		<div style={{ height: '220px' }}>
 			<StatefulPanel title="Complete code" expanded>
 				<pre>
 					<code>
@@ -257,7 +257,7 @@ const CodeOfTheExample = () => {
 	};
 
 	return (
-		<div style={{ height: '22rem' }}>
+		<div style={{ height: '220px' }}>
 			<DropdownButton
 				{...args}
 				icon={icon}

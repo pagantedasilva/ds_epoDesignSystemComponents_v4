@@ -43,7 +43,7 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: an
 export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme: any) => {
 	return {
 		width: 'fit-content',
-		maxWidth: '37.5rem',
+		maxWidth: '375px',
 		fontFamily: 'var(--epods--font-base-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
 		lineHeight: 'var(--epods--feedback-static-text-line-height)',
@@ -64,7 +64,7 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		//TODO: Update media queries and use the corresponding breakpoint css-variable
 		'@media screen and (min-width: $epo-desktop-2017-xxl)': {
 			// TODO: not working $theme.mediaQuery.large
-			maxWidth: '40rem',
+			maxWidth: '400px',
 		},
 	};
 };
@@ -86,8 +86,8 @@ export const notificationExternalLinkStyle = {
 export const notificationCloseStyle = {
 	color: 'var(--epods--color-text-primary)',
 	fill: 'var(--epods--color-text-primary)',
-	width: '2.4rem',
-	height: '2.4rem',
+	width: '24px',
+	height: '24px',
 	alignSelf: 'flex-start',
 	marginLeft: 'var(--epods--notification-close-margin-left)',
 };

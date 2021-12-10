@@ -9,7 +9,7 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 		<MIcon
 			{...args}
 			icon="close"
-			size="1.8rem"
+			size="18px"
 			role={role}
 			tabIndex={tabIndex}
 			className={css({

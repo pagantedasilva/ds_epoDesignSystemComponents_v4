@@ -23,7 +23,7 @@ export const Dot = () => {
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<Stepper model={items} activeIndex={activeIndex} variant="dot" />
 		</div>
 	);
@@ -34,7 +34,7 @@ export const CircleWithNumber = () => {
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<Stepper model={items} activeIndex={activeIndex} variant="circle-number" />
 		</div>
 	);
@@ -45,7 +45,7 @@ export const SquareWithNumber = () => {
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<Stepper model={items} activeIndex={activeIndex} variant="square-number" />
 		</div>
 	);
@@ -56,7 +56,7 @@ export const SquareWithIcon = () => {
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<Stepper model={items} activeIndex={activeIndex} variant="square-icon-center" />
 		</div>
 	);

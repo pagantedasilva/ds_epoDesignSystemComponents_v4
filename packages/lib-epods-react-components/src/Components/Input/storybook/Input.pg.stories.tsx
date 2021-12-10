@@ -69,7 +69,7 @@ export default {
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
+				width: '400px',
 			}}
 		>
 			<FormControl
@@ -120,7 +120,7 @@ export const PlaygroundLite = ({ error, positive, disabled, size, ...args }: IPr
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
+				width: '400px',
 			}}
 		>
 			<FormControl

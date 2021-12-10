@@ -33,15 +33,15 @@ export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default') =
 		textAlign: 'center' as const,
 		paddingRight: 'var(--epods--space-inset-s)',
 		paddingLeft: 'var(--epods--space-inset-s)',
-		height: '2.2rem',
-		lineHeight: '2.3rem',
-		minWidth: '2.2rem',
+		height: '22px',
+		lineHeight: '23px',
+		minWidth: '22px',
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-base-semibold)',
 		[Theme.mediaQuery.large]: {
-			height: '2.4rem',
-			lineHeight: '2.5rem',
-			minWidth: '2.4rem',
+			height: '24px',
+			lineHeight: '25px',
+			minWidth: '24px',
 		},
 	};
 };

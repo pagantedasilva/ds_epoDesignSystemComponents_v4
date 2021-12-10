@@ -110,12 +110,12 @@ describe('DropDown component', () => {
 	test('with status check before', async () => {
 		const beforeOptions = {
 			default: (
-				<span style={{ paddingRight: '0.8rem' }}>
+				<span style={{ paddingRight: '8px' }}>
 					<MIcon icon="check" color="transparent" />
 				</span>
 			),
 			selected: (
-				<span style={{ paddingRight: '0.8remremrem' }}>
+				<span style={{ paddingRight: '8pxremrem' }}>
 					{/* <MIcon icon="check" color="var(--epods--color-primary)" /> */}
 					<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 				</span>

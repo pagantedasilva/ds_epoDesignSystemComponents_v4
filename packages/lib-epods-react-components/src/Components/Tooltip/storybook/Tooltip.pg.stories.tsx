@@ -79,7 +79,7 @@ export default {
 
 export const PlaygroundLite = ({ placement = 'right' as any, ...args }: TooltipProps) => {
 	return (
-		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '13rem', alignItems: 'center', marginLeft: '20rem' }}>
+		<div className="py-m my-0 pl-l d-flex" style={{ width: 'fit-content', height: '130px', alignItems: 'center', marginLeft: '200px' }}>
 			<Tooltip
 				{...args}
 				initialState={{ isOpen: true }}

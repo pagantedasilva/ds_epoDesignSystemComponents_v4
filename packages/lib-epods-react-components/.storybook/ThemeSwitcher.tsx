@@ -5,6 +5,7 @@ export const ThemeSwitcher = ({ children }: any) => {
 	const [value, setValue] = useState(false);
 
 	const handleChange = (newStatus: boolean) => {
+		document.querySelector("body").setAttribute('class', value ? 'dark' : 'light')
 		setValue(newStatus);
 	};
 
