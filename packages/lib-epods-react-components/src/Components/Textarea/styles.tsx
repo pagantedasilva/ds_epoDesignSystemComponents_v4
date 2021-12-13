@@ -139,9 +139,9 @@ const TextareaContainerPositive = ($theme: typeof Theme, $positive: boolean) => 
 
 const TextareaReadonlyStyles = ($theme: typeof Theme) => {
 	return {
-		backgroundColor: $theme.colors.blueGrey50,
+		backgroundColor: 'var(--epods--color-bg-input-readonly)',
 		':hover': {
-			backgroundColor: $theme.colors.blueGrey50,
+			backgroundColor: 'var(--epods--color-bg-input-readonly)',
 		},
 	};
 };
@@ -153,7 +153,7 @@ const TextareaDisabledStyles = ($theme: typeof Theme) => {
 		backgroundColor: $theme.colors.inputFill,
 		color: 'var(--epods--color-text-disabled)',
 		':hover': {
-			backgroundColor: $theme.colors.inputFill,
+			backgroundColor: '$theme.colors.inputFill',
 		},
 	};
 };
