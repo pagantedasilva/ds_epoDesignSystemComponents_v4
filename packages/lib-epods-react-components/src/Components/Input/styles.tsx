@@ -80,10 +80,10 @@ const InputContainerPositive = ($theme: any, $positive: boolean) => {
 
 const InputReadonlyStyles = ($theme: any) => {
 	return {
-		backgroundColor: $theme.colors.blueGrey50,
+		backgroundColor: $theme.colors.inputFillReadOnly,
 		...borderColor($theme.colors.inputBorderReadonly),
 		':hover': {
-			backgroundColor: $theme.colors.blueGrey50,
+			backgroundColor: $theme.colors.inputFillReadOnly,
 		},
 	};
 };
@@ -114,7 +114,8 @@ export const InputEpoCustoms = (
 	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
 	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
-	const readOnlyColorType = props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
+	const readOnlyColorType =
+		props.readOnly && props.disabled ? { backgroundColor: $theme.colors.inputFillReadOnly } : {};
 
 	return {
 		...focusCtrl,
