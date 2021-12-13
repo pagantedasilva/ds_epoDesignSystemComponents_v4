@@ -1,6 +1,6 @@
 import { addons } from '@storybook/addons';
 import epoTheme from './epoTheme';
-//import './manager-head.css';
+import './manager-head.css';
 
 addons.setConfig({
 	isFullscreen: false,
