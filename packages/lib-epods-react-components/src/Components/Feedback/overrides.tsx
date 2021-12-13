@@ -74,7 +74,7 @@ export const overrides = (props: any) => {
 						</Tooltip>
 					</div>
 				);
-			}),
+			} //),
 		},
 		InnerContainer: {
 			style: () => {
