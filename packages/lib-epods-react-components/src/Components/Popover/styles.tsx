@@ -38,7 +38,7 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 		':hover': {
 			cursor: 'pointer',
 		},
-		width,
+		maxWidth: width,
 	};
 };
 

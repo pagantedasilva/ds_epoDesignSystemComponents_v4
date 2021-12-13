@@ -19,7 +19,7 @@ export const ListItemStyle = ({
 
 
 	return {
-		color: listItemColor,
+		color: 'var(--epods--color-text-primary)', //listItemColor,
 		height:
 			size === 'large'
 				? 'var(--epods--list-item-large-height)'
