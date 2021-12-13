@@ -12,7 +12,7 @@ const textColors: { [key: string]: string } = {
 	red: 'var(--epods--color-grey-0)',
 	green: 'var(--epods--color-grey-0)',
 	grey: 'var(--epods--badge-text-gray)',
-	default: 'var(--epods--color-text-primary)',
+	default: 'var(--epods--badge-text-gray)',
 };
 
 export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default') => {
@@ -34,7 +34,7 @@ export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default') =
 		paddingRight: 'var(--epods--space-inset-s)',
 		paddingLeft: 'var(--epods--space-inset-s)',
 		height: '22px',
-		lineHeight: '23px',
+		lineHeight: '22px',
 		minWidth: '22px',
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-base-semibold)',

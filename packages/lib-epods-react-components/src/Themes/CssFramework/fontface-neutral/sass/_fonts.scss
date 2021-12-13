@@ -4,24 +4,24 @@
 	$display: fallback,
 	$fontDir: "~@fontsource/source-sans-pro/files",
 	$weight: 400,
-	$fontName: "opensans-regular"
+	$fontName: "sourcesanspro-regular"
 );
 @include fontFace(
 	$display: fallback,
 	$fontDir: "~@fontsource/source-sans-pro/files",
   $weight: 600,
-  $fontName: "opensans-semibold"
+  $fontName: "sourcesanspro-semibold"
 );
 
 @include fontFace(
 	$display: fallback,
 	$fontDir: "~@fontsource/source-sans-pro/files",
   $weight: 700,
-  $fontName: "opensans-bold"
+  $fontName: "sourcesanspro-bold"
 );
 
 :root {
-	--epods--font-base: var(--epods--font-primary);
-	--epods--font-base-semibold: var(--epods--font-primary-semibold);
-	--epods--font-base-bold: var(--epods--font-primary-bold);
+	--epods--font-base: var(--epods--font-secondary);
+	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
+	--epods--font-base-bold: var(--epods--font-secondary-bold);
 }
