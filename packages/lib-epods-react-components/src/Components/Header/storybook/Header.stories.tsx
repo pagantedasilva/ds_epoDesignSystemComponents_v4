@@ -102,7 +102,7 @@ export const UtilityComponent = () => {
 				onClose={() => {
 					setActiveKeyDrawer({ ...activeKeyDrawer, [activeKey]: false });
 				}}
-				offset="7.5rem"
+				offset="75px"
 			>
 				<DrawerTitle>{activeKey.substring(0, 1).toUpperCase() + activeKey.substring(1)}</DrawerTitle>
 			</Drawer>
@@ -244,7 +244,7 @@ export const SampleHeaderWithoutFlexLayout = () => {
 			<div
 				className={css({
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100vh',
 					overflow: 'hidden',
 					display: 'flex',

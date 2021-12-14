@@ -64,7 +64,7 @@ export const _MIcon = React.forwardRef((props: IIcon, ref: any) => {
 export const MIcon = React.memo(_MIcon);
 
 export const NoIcon = React.forwardRef((props: any, ref: any) => {
-	const { size = '1.8rem', color, style, className, ...rest } = props;
+	const { size = '18px', color, style, className, ...rest } = props;
 	const [css] = useStyletron();
 
 	const isPresetSize = ['x-small', 'small', 'medium', 'large', 'x-large'].includes(size);

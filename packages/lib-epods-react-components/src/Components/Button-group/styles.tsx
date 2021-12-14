@@ -1,7 +1,7 @@
 export const groupStyles = (props: any) => {
 	return {
-		columnGap: props.columnGap || '0rem',
-		height: props.labeled ? '8.5rem' : 'auto',
+		columnGap: props.columnGap || '0px',
+		height: props.labeled ? '85px' : 'auto',
 	};
 };
 
@@ -16,18 +16,18 @@ export const sizeMiniWidth = (props: any, itemProps: any) => {
 };
 
 export const firstButtonStyles = (theme: string = '') => ({
-	marginRight: '0rem !important',
-	marginLeft: '0rem !important',
+	marginRight: '0px !important',
+	marginLeft: '0px !important',
 });
 
 export const buttonBaseStyles = (theme: string = '') => (
 	theme === 'secondary' || theme === 'tertiary'  || theme === 'toggle' 
 	? {
-		marginLeft: '-0.1rem !important',
-		marginRight: '0rem !important',	
+		marginLeft: '-1px !important',
+		marginRight: '0px !important',	
 	}
 	: {
-		marginLeft: '0.1rem !important',
-		marginRight: '0rem !important',	
+		marginLeft: '1px !important',
+		marginRight: '0px !important',	
 	}
 );

@@ -19,17 +19,17 @@ export const ToggleBaseStyles = {
 };
 
 export const ToggleTrackBaseStyles = {
-	minHeight: '2.2rem',
-	...borderRadius('1.3rem'),
-	paddingLeft: '0.2rem',
+	minHeight: '22px',
+	...borderRadius('13px'),
+	paddingLeft: '2px',
 };
 
 export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any) => {
 	return {
-		width: '1.8rem',
-		height: '1.8rem',
+		width: '18px',
+		height: '18px',
 		backgroundColor: $theme.toggle.toggleCircleBackground,
-		...borderWidth($error && !$checked ? '0.1rem' : '0'),
+		...borderWidth($error && !$checked ? '1px' : '0'),
 		borderStyle: 'solid',
 		...borderColor($theme.toggle.toggleTrackErrorBorder),
 		...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
@@ -42,7 +42,7 @@ export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $che
 	// Default
 	let result: any = {
 		backgroundColor: $theme.colors.toggleTrackFill,
-		...borderWidth('0rem'),
+		...borderWidth('0px'),
 		...($isFocused ? focusRing : {}),
 	};
 	if ($isHovered) {
@@ -61,7 +61,7 @@ export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $che
 	if ($error) {
 		result = {
 			...result,
-			...borderWidth('0.1rem'),
+			...borderWidth('1px'),
 			...borderStyle('solid'),
 			...borderColor($theme.toggle.toggleTrackErrorBorder),
 			// override focusRing color
@@ -77,7 +77,7 @@ export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $che
 		if ($checked) {
 			result = {
 				...result,
-				...borderWidth('0rem'),
+				...borderWidth('0px'),
 				...borderStyle('solid'),
 				backgroundColor: $theme.toggle.toggleTrackErrorChecked,
 			};
@@ -148,7 +148,7 @@ export const ToggleInnerLabelStyles = ({ $theme, $checked }: any, props: ISmartC
 export const ToggleLabelStyles = ({ $theme }: any): StyleObject => ({
 	...marginSize('0', '0', '0', '0'),
 	...paddingSize('0', '0', '0', '0'),
-	lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+	lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 	fontFamily: 'var(--epods--font-base)',
 	fontSize: $theme.radio.labelSize,
 	color: 'var(--epods--color-text-primary)',

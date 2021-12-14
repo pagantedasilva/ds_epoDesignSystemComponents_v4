@@ -6,7 +6,7 @@ import { useStyletron } from 'baseui';
 type SVGProps = React.ComponentProps<'svg'>;
 
 export const Icon = (props: IIconSVG & React.ComponentProps<'svg'>) => {
-	const { size = '2rem', color = 'var(--epods--color-brand-grey)', for: _for, icon, ...rest } = props;
+	const { size = '20px', color = 'var(--epods--color-brand-grey)', for: _for, icon, ...rest } = props;
 	const [css] = useStyletron();
 	const styles = {
 		svg: {

@@ -41,7 +41,7 @@ export const OuterDrawerComponent: React.FC = () => {
 				Add tab
 			</Button>
 			<Dropdown
-				className={css({ maxWidth: '40rem' })}
+				className={css({ maxWidth: '400px' })}
 				id="epo-dropdown-97586"
 				value={value}
 				onChange={params => setValue(params.value)}

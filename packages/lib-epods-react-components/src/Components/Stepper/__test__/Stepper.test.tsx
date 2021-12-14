@@ -27,7 +27,7 @@ const StepperComponent = (props: any) => {
 	];
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<Stepper
 				model={interactiveItems}
 				activeIndex={activeIndex}

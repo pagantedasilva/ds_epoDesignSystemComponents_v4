@@ -99,7 +99,7 @@ export const Info = (args: ISmartProps) => {
 			}
 		>
 			<Dropdown
-				className={css({ maxWidth: '40rem' })}
+				className={css({ maxWidth: '400px' })}
 				id="epo-dropdown-97586"
 				value={value}
 				onChange={params => setValue(params.value)}
@@ -120,7 +120,7 @@ const options = [
 export const PresetSelect = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown select">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -147,7 +147,7 @@ export const PresetCombo = (args: ISmartProps) => {
 	const ref = React.useRef(null);
 
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown combo">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -174,7 +174,7 @@ export const PresetCombo = (args: ISmartProps) => {
 export const PresetMulti = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -199,7 +199,7 @@ export const PresetMulti = (args: ISmartProps) => {
 export const PresetMultiTags = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -224,7 +224,7 @@ export const PresetMultiTags = (args: ISmartProps) => {
 export const MultiSearch = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -252,18 +252,18 @@ export const ItemBeforeDependingOnStatus = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
 		default: (
-			<span style={{ paddingRight: '0.8rem' }}>
+			<span style={{ paddingRight: '8px' }}>
 				<MIcon icon="check" color="transparent" />
 			</span>
 		),
 		selected: (
-			<span style={{ paddingRight: '0.8rem' }}>
+			<span style={{ paddingRight: '8px' }}>
 				<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 			</span>
 		),
 	};
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -298,17 +298,17 @@ export const ItemBeforeDependingOnLabelInfo = (args: ISmartProps) => {
 
 	const beforeOptions = (color: string) => {
 		return {
-			marginRight: '0.8rem',
-			height: '1.6rem',
-			width: '1.6rem',
-			borderRadius: '0.4rem',
+			marginRight: '8px',
+			height: '16px',
+			width: '16px',
+			borderRadius: '4px',
 			display: 'inline-block',
 			backgroundColor: color,
-			border: '0.1rem solid #999',
+			border: '1px solid #999',
 		};
 	};
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -349,18 +349,18 @@ export const ItemAfterDependingOnLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
-			marginRight: '0.8rem',
-			height: '1.6rem',
-			width: '1.6rem',
-			borderRadius: '0.4rem',
+			marginRight: '8px',
+			height: '16px',
+			width: '16px',
+			borderRadius: '4px',
 			display: 'inline-block',
 			backgroundColor: color,
-			border: '0.1rem solid #999',
+			border: '1px solid #999',
 		};
 	};
 
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -443,13 +443,13 @@ export const CustomValueLabel = (args: ISmartProps) => {
 	const customValueLabel = ({ option }: any) => {
 		const styles = (color: string) => {
 			return {
-				marginRight: '0.8rem',
-				height: '1.6rem',
-				width: '1.6rem',
-				borderRadius: '0.4rem',
+				marginRight: '8px',
+				height: '16px',
+				width: '16px',
+				borderRadius: '4px',
 				display: 'inline-block',
 				backgroundColor: color,
-				border: '0.1rem solid #999',
+				border: '1px solid #999',
 			};
 		};
 		return (
@@ -462,7 +462,7 @@ export const CustomValueLabel = (args: ISmartProps) => {
 	};
 
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -493,7 +493,7 @@ export const CustomValueLabel = (args: ISmartProps) => {
 };
 export const Variants = (args: ISmartProps) => {
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<Dropdown
 				options={[
 					{ label: 'AntiqueWhite', id: '#FAEBD7' },
@@ -545,7 +545,7 @@ export const Variants = (args: ISmartProps) => {
 };
 const Sizes = (args: ISmartProps) => {
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<Dropdown
 				size={'compact'}
 				options={[
@@ -610,8 +610,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					padding: '1.6rem',
+					width: '600px',
+					padding: '16px',
 				}}
 			>
 				<DropdownWC
@@ -624,7 +624,7 @@ export const RefOverrides = () => {
 							},
 						},
 					}}
-					className={css({ maxWidth: '40rem' })}
+					className={css({ maxWidth: '400px' })}
 					id="epo-dropdown-97586"
 					value={dvalue}
 					onChange={params => setDValue(params.value)}
@@ -647,14 +647,14 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								ControlContainer: {

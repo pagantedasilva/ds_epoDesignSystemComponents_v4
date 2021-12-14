@@ -106,7 +106,7 @@ export const VoiceShortcuts: React.FC = () => {
 						}}
 					>
 						<h2 className="text-brand-dark d-flex align-items-center mb-m">
-							<MIcon aria-hidden="true" icon="mic" size={'2.25rem'} className="mr-s" />
+							<MIcon aria-hidden="true" icon="mic" size={'22px'} className="mr-s" />
 							<span className="h4">Voice Commands</span>
 						</h2>
 						{transcript ? <span className="font-italic">&ldquo;{transcript}&rdquo;</span> : null}
@@ -120,7 +120,7 @@ export const VoiceShortcuts: React.FC = () => {
 											<MIcon
 												aria-hidden="true"
 												icon={type === 'voice_shortcut' ? 'mic' : 'keyboard'}
-												size={'1.5rem'}
+												size={'15px'}
 												className="mr-s"
 											/>
 											<span>
@@ -144,7 +144,7 @@ export const VoiceShortcuts: React.FC = () => {
 									}}
 								>
 									Stop
-									<MIcon aria-hidden="true" icon="stop" size={'2rem'} className="ml-xs" />
+									<MIcon aria-hidden="true" icon="stop" size={'20px'} className="ml-xs" />
 								</Button>
 							) : (
 								<Button
@@ -156,7 +156,7 @@ export const VoiceShortcuts: React.FC = () => {
 									}}
 								>
 									Start
-									<MIcon aria-hidden="true" icon="play_arrow" size={'2rem'} className="ml-xs" />
+									<MIcon aria-hidden="true" icon="play_arrow" size={'20px'} className="ml-xs" />
 								</Button>
 							)}
 						</div>

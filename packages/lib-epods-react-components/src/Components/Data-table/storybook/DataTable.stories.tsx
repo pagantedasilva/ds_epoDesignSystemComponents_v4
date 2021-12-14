@@ -711,28 +711,28 @@ export const ResponsiveColumnsWidthWithBoundaries = () => {
 					header="Vin"
 					filter
 					filterPlaceholder="Vin starts with"
-					style={{ minWidth: '5rem' }}
+					style={{ minWidth: '50px' }}
 				/>
 				<Column
 					field="year"
 					header="Year"
 					filter
 					filterPlaceholder="Year contains"
-					style={{ width: '15rem', minWidth: '10rem', maxWidth: '100%' }}
+					style={{ width: '150px', minWidth: '100px', maxWidth: '100%' }}
 				/>
 				<Column
 					field="brand"
 					header="Brand"
 					filter
 					filterPlaceholder="Brand contains"
-					style={{ width: '15rem', minWidth: '10rem', maxWidth: '100%' }}
+					style={{ width: '150px', minWidth: '100px', maxWidth: '100%' }}
 				/>
 				<Column
 					field="color"
 					header="Color"
 					filter
 					filterPlaceholder="Color contains"
-					style={{ width: '15rem', minWidth: '10rem', maxWidth: '100%' }}
+					style={{ width: '150px', minWidth: '100px', maxWidth: '100%' }}
 				/>
 			</DataTable>
 		</div>
