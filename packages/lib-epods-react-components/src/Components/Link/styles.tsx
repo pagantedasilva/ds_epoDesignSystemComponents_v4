@@ -115,6 +115,10 @@ export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: t
 	},
 });
 
+export const wrapperStyle = () => {
+	return { display: 'inline-flex' };
+};
+
 export const iconBeforeStyles = (props: IDummyProps, theme: typeof Theme) => {
 	return { marginRight: props.children ? theme.link.iconMargin : '0' };
 };
