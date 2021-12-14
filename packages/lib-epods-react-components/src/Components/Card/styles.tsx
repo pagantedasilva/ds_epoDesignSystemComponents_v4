@@ -76,6 +76,7 @@ export const CardGeneralStyles = {
 			overflowY: 'auto',
 			flex: '1 1',
 			position: 'relative',
+			color: 'var(--epods--color-text-primary)',
 		} as StyleObject;
 	},
 };

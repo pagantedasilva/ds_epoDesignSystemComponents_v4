@@ -44,7 +44,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 								aria-label="Close"
 								className={css(focusRing)}
 							>
-								<CloseIcon role="none" style={{ color: 'var(--epods--color-text-primary)' }} />
+								<CloseIcon role="none" color="var(--epods--color-text-primary)" />
 							</span>
 						</StatefulTooltip>
 					</div>
