@@ -80,3 +80,4 @@ export { Paginator } from './Paginator';
  * PoC
  */
 //export { Shell } from './Shell';
+export { EpoFlexlayout } from './Flexlayout';
