@@ -1,5 +1,5 @@
 {
-	"name": "@epo/epods-react-components",
+	"name": "@epo/epods-react-components-flexlayout-test",
 	"version": "2.1.1",
 	"private": false,
 	"main": "lib/index.js",
@@ -17,7 +17,7 @@
 		"baseui": "9.95.1",
 		"classnames": "2.2.6",
 		"element-is-visible": "1.0.0",
-		"flexlayout-react": "0.5.6",
+		"flexlayout-react": "0.6.1",
 		"fuse.js": "6.4.6",
 		"keycode": "2.2.0",
 		"nanoid": "3.1.23",

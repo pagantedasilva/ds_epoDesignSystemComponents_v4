@@ -54,6 +54,7 @@ module.exports = {
 		'../src/Components/Application-number/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Filter/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dossier-input/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Flexlayout/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
