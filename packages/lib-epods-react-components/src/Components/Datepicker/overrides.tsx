@@ -22,7 +22,7 @@ import * as meta from '../../meta-data.json';
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	return (
 		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
-			<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
+			<Button theme="tertiary-phantom" size="compact" iconBefore={icon} {...rest} />
 		</StatefulPopover>
 	);
 };
@@ -32,7 +32,7 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 	return (
 		<MIcon
 			icon="keyboard_arrow_down"
-			color="#404955"
+			color="var(--epods--color-text-primary)"
 			size="small"
 			className={css({ marginLeft: 'var(--epods--space-inset-xs)' })}
 		/>
@@ -48,7 +48,7 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 		<MIcon
 			icon="calendar_today"
 			size={_iconSize}
-			color="var(--epods--color-grey-950)"
+			color="var(--epods--color-text-primary)"
 			className={css({
 				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
 				display: 'block',
@@ -77,6 +77,10 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					...getBaseCustomProps(props),
 					...dataProps,
 				},
+				style: {
+					borderRadius: '4px',
+					border: '1px solid var(--epods--border-color)',
+				},
 			},
 		},
 		Input: {
@@ -84,7 +88,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				id: props.id,
 				...dataAria,
 				...getFormCustomProps(props),
-				//iconAfter: 'today',
 				placeholder: props.range
 					? props.timeSelectStart
 						? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
@@ -94,8 +97,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					: 'dd.mm.yyyy',
 				startEnhancer: <InputIcon size={props.size} />,
 				clearOnEscape: true,
-				// tabIndex: props.tabIndex || 0, // TODO: review
-				// TODO: get the props from the method
 				overrides: { ...InputOver },
 			},
 		},

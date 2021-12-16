@@ -1,10 +1,8 @@
-import { ThemeColors } from '../theme-colors';
-
 export const Calendar = {
 	calendarBackground: 'var(--epods--calendar-background)',
 	calendarForeground: 'var(--epods--calendar-foreground)',
 	calendarForegroundDisabled: 'var(--epods--calendar-foreground-disabled)',
-	calendarHeaderBackground: 'var(--epods--calendar-header-background)',
+	calendarHeaderBackground: 'var(--epods--color-bg-heading)',
 	calendarHeaderForeground: 'var(--epods--calendar-header-foreground)',
 	calendarHeaderBackgroundActive: 'var(--epods--calendar-header-background-active)',
 	calendarHeaderForegroundDisabled: 'var(--epods--calendar-header-foreground-disabled)',
