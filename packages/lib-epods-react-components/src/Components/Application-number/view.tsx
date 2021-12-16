@@ -105,6 +105,4 @@ function ViewLocal(props: IDummyProps) {
 	);
 }
 
-const View = React.memo(ViewLocal);
-
-export default View;
+export const View = React.memo(ViewLocal);

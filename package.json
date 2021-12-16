@@ -32,16 +32,16 @@
 		"lib-css-modules:build-dev": "lerna run build-dev --scope=@epo/css-framework-modules --stream",
 		"lib-css-modules:build-dev:watch": "lerna run build-dev:watch --scope=@epo/css-framework-modules --stream",
 		"lib-css-modules:lint": "lerna run lint --scope=@epo/css-framework-modules --stream",
-		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"lib-react-ui:test:u": "lerna run test-u --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"lib-react-ui:test:single": "lerna run test:single --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"lib-react-ui:test:snapshot": "lerna run test:snapshot --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components-flexlayout-test1 --stream",
-		"build-storybook": "build-storybook --scope=@epo/epods-react-components-flexlayout-test1 --stream"
+		"lib-react-ui:build-prod": "lerna run build-prod --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"lib-react-ui:storybook": "lerna run storybook --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"lib-react-ui:test": "lerna run test --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"lib-react-ui:test:u": "lerna run test-u --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"lib-react-ui:test:single": "lerna run test:single --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"lib-react-ui:test:snapshot": "lerna run test:snapshot --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"lib-react-ui:test:watch": "lerna run test:watch --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"lib-react-ui:lint": "lerna run lint --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"lib-react-ui:build-storybook": "lerna run build-storybook --scope=@epo/epods-react-components-flexlayout-test1-manu --stream",
+		"build-storybook": "build-storybook --scope=@epo/epods-react-components-flexlayout-test1-manu --stream"
 	},
 	"repository": {
 		"type": "git",
@@ -141,7 +141,6 @@
 	},
 	"dependencies": {
 		"all": "0.0.0",
-		"flexlayout-react": "^0.6.1",
 		"react-highlight-words": "^0.17.0",
 		"rollup-plugin-modulepreload": "1.2.2",
 		"yarn": "1.22.10"
