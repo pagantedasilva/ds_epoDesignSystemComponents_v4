@@ -21,20 +21,24 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	};
 };
 
-export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $disabled, $outsideMonth, $date }: any) => {
+export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date }: any) => {
 	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
 	const isToday = $date.toISOString() === today;
-	console.log({ $date: $date.toISOString(), today: today, isToday });
+
 	// Note: highlighted === isHovered
-	let bgColor = $selected
+	const bgColor = $selected
 		? {
 				backgroundColor: 'var(--epods--color-bg-toggle-hover)',
-				border: 'none',
+				border: '1px solid var(--epods--color-cyan-a-400)',
 				outline: '1px solid var(--epods--color-cyan-a-400)',
 		  }
 		: $isHovered
 		? { backgroundColor: 'transparent', border: '1px solid var(--epods--color-text-primary)' }
 		: {};
+
+	const rangeBackgroundColor = {
+		backgroundColor: 'var(--epods--color-bg-visited)',
+	};
 
 	return {
 		width: $theme.calendar.dayWidth,
@@ -46,6 +50,9 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $disa
 		marginTop: $theme.calendar.marginTop,
 		marginBottom: $theme.calendar.marginBottom,
 		fontFamily: 'var(--epods--font-base)',
+		':before': {
+			...rangeBackgroundColor,
+		},
 		':after': {
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
@@ -55,9 +62,6 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $disa
 				? borderColor('transparent')
 				: borderColor('var(--epods--color-bg-primary)')),
 			...bgColor,
-		},
-		':before': {
-			backgroundColor: 'var(--epods--color-bg-toggle-hover)', // range
 		},
 		':last-child:before': {
 			borderBottomRightRadius: 'var(--epods--border-radius) !important',
