@@ -28,7 +28,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 	// Note: highlighted === isHovered
 	const bgColor = $selected
 		? {
-				backgroundColor: 'var(--epods--color-bg-toggle-hover)',
+				backgroundColor: 'var(--epods--color-bg-brand)',
 				border: '1px solid var(--epods--color-cyan-a-400)',
 				outline: '1px solid var(--epods--color-cyan-a-400)',
 		  }
@@ -50,6 +50,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 		marginTop: $theme.calendar.marginTop,
 		marginBottom: $theme.calendar.marginBottom,
 		fontFamily: 'var(--epods--font-base)',
+		color: $selected ? 'var(--epods--color-text-inverted)' : 'var(--epods--color-text-primary)',
 		':before': {
 			...rangeBackgroundColor,
 		},
