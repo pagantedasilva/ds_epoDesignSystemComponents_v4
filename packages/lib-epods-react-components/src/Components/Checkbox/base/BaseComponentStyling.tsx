@@ -80,7 +80,7 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 					<MIcon
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
 						color="var(--epods--color-text-button)"
-						size="1.8rem"
+						size="18px"
 						style={CheckboxIcon(theme)}
 					/>
 				),

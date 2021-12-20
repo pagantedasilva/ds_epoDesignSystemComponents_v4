@@ -8,7 +8,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 		...borderColor($theme.colors.inputBorder),
 		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
-		margin: '0.2rem',
+		margin: '2px',
 		':hover': {
 			...borderColor($theme.input.inputHoverBorder),
 		},

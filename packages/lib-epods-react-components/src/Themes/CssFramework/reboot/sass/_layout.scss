@@ -182,12 +182,12 @@ a {
 
 .table {
 	width: 100%;
-	margin-bottom: 1rem;
+	margin-bottom: 10px;
 	color: #212529;
 }
 .table td,
 .table th {
-	padding: 0.75rem;
+	padding: 7px;
 	vertical-align: top;
 	border-top: 1px solid var(--epods--color-border);
 }
@@ -200,7 +200,7 @@ a {
 }
 .table-sm td,
 .table-sm th {
-	padding: 0.3rem;
+	padding: 3px;
 }
 .table-bordered {
 	border: 1px solid var(--epods--color-border);

@@ -82,27 +82,27 @@ describe('Radio-group component', () => {
 				<Radio
 					value="1"
 					description="Medium description. Medium description. "
-					className={'w-6-24 ' + { minWidth: '25rem' }}
+					className={'w-6-24 ' + { minWidth: '250px' }}
 				>
 					Medium label. Medium label.
 				</Radio>
-				<Radio value="2" description="Short Description" className={'w-6-24 ' + { minWidth: '25rem' }}>
+				<Radio value="2" description="Short Description" className={'w-6-24 ' + { minWidth: '250px' }}>
 					Long label. Very long label. Very very long label.
 				</Radio>
 				<Radio
 					value="3"
-					className={'w-6-24 ' + { minWidth: '25rem' }}
+					className={'w-6-24 ' + { minWidth: '250px' }}
 					description="Large description. Large description. Large description"
 				>
 					Radio label
 				</Radio>
-				<Radio value="4" className={'w-6-24 ' + { minWidth: '25rem' }}>
+				<Radio value="4" className={'w-6-24 ' + { minWidth: '250px' }}>
 					Medium label. Medium label.
 				</Radio>
-				<Radio value="5" className={'w-6-24 ' + { minWidth: '25rem' }}>
+				<Radio value="5" className={'w-6-24 ' + { minWidth: '250px' }}>
 					Long label. Very long label. Very very long label.
 				</Radio>
-				<Radio value="6" className={'w-6-24 ' + { minWidth: '25rem' }}>
+				<Radio value="6" className={'w-6-24 ' + { minWidth: '250px' }}>
 					Radio label
 				</Radio>
 			</RadioGroup>,

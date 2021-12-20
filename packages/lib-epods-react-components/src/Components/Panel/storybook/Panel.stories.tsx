@@ -44,7 +44,7 @@ export default {
 export const Info = ({ title = 'Panel header', ...args }: IPropTypes) => {
 	const [expanded, setExpanded] = useState(false);
 	return (
-		<div style={{ width: '50rem' }}>
+		<div style={{ width: '500px' }}>
 			<Panel title={'Panel header '} expanded={expanded} onChange={() => setExpanded(!expanded)}>
 				Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero
 				scelerisque, accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in
@@ -57,7 +57,7 @@ export const Info = ({ title = 'Panel header', ...args }: IPropTypes) => {
 export const ActionButton = ({ ...args }: IPropTypes) => {
 	const [expanded, setExpanded] = useState(false);
 	return (
-		<div style={{ width: '50rem' }}>
+		<div style={{ width: '500px' }}>
 			<Panel title={'Panel header '} expanded={expanded} onChange={() => setExpanded(!expanded)}>
 				Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero
 				scelerisque, accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in
@@ -80,14 +80,14 @@ export const Variants = (args: IPropTypes) => {
 	const [css] = useStyletron();
 
 	return (
-		<div style={{ width: '50rem' }}>
+		<div style={{ width: '500px' }}>
 			<Panel
 				expanded={value}
 				onChange={(e: any) => setValue(e.expanded)}
 				title={
 					<div
 						className={
-							'd-flex justify-content-between align-items-center w-100 ' + css({ height: '1.8rem' })
+							'd-flex justify-content-between align-items-center w-100 ' + css({ height: '18px' })
 						}
 					>
 						<div>Panel header</div>
@@ -116,9 +116,9 @@ const WithDSComponent = ({ ...args }: IPropTypes) => {
 	const [checkB, setCheckB] = useState(true);
 	const [expanded, setExpanded] = useState(false);
 	return (
-		<div style={{ width: '50rem' }}>
+		<div style={{ width: '500px' }}>
 			<Panel title={'Panel header'} expanded={expanded} onChange={() => setExpanded(!expanded)}>
-				<div style={{ display: 'inline-block', width: '30rem' }}>
+				<div style={{ display: 'inline-block', width: '300px' }}>
 					<FormControl label="Default:">
 						<div>
 							<Checkbox
@@ -180,8 +180,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<_Panel
@@ -230,14 +230,14 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								PanelContainer: {

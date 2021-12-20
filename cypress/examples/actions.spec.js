@@ -107,7 +107,7 @@ context('Actions', () => {
 		// that controls where the click occurs :)
 
 		cy.get('#action-canvas')
-			.click(80, 75) // click 8rem on x coord and 7.5rem on y coord
+			.click(80, 75) // click 80px on x coord and 75px on y coord
 			.click(170, 75)
 			.click(80, 165)
 			.click(100, 185)

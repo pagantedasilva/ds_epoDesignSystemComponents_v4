@@ -3,7 +3,7 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
-	height: '2rem',
+	height: '20px',
 });
 
 export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
@@ -104,22 +104,22 @@ export const DatepickerSpacingWeek = (theme: typeof Theme) => {
 };
 
 export const DatepickerMothSelectorOption = {
-	...borderWidth('0.1rem'),
+	...borderWidth('1px'),
 	...borderColor('transparent'),
 	...borderStyle('solid'),
 	...borderRadius('var(--epods--border-radius)'),
-	marginLeft: '0.4rem',
-	marginRight: '0.4rem',
+	marginLeft: '4px',
+	marginRight: '4px',
 	color: 'var(--epods--color-text-primary)',
 	fontFamily: 'var(--epods--font-base)',
-	fontSize: '1.6rem',
-	lineHeight: '2.4rem',
-	paddingTop: '0.5rem',
-	paddingBottom: '0.5rem',
+	fontSize: '16px',
+	lineHeight: '24px',
+	paddingTop: '5px',
+	paddingBottom: '5px',
 	backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 	fontWeiht: '100',
 	':hover': {
-		border: `0.1rem solid var(--epods--color-text-primary)`,
+		border: `1px solid var(--epods--color-text-primary)`,
 		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 		color: 'var(--epods--color-text-primary)',
 	},

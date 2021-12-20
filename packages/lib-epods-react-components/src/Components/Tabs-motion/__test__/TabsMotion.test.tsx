@@ -58,13 +58,13 @@ describe('Tabs-motion component', () => {
 	xtest('is rendered with icons', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs-icon">
-				<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+				<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 					Content 1
 				</Tab>
-				<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+				<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 					Content 2
 				</Tab>
-				<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+				<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 					Content 3
 				</Tab>
 			</Tabs>,

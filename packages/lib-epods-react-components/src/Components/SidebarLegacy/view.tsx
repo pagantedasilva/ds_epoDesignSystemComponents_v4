@@ -57,7 +57,7 @@ export const View = (props: EpoType) => {
     color: 'var(--epods--color-grey-950)',
 		':hover': {
 			background: 'var(--epods--color-sidebar-hover)',
-			borderRight: '0.4rem solid var(--epods--color-sidebar-hover)',
+			borderRight: '4px solid var(--epods--color-sidebar-hover)',
 		},
 	}));
 

@@ -58,7 +58,7 @@ export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined
 			fontSize: 'var(--epods--progressbar-label-size)',
 			position: 'absolute',
 			content: showLabel && value > 5 ? `"${value}%"` : '',
-			right: '0.9rem',
+			right: '9px',
 			lineHeight: 'var(--epods--progressbar-size-large-height)',
 		},
 	};

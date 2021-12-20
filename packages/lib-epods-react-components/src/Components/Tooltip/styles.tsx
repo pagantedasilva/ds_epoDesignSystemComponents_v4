@@ -30,7 +30,7 @@ export const tooltipArrow = ($theme: any) => {
 
 export const tooltipBody = ($theme: any) => {
 	return {
-		boxShadow: '0 0.1rem 0.2rem rgba(94, 124, 143, 0.4)',
+		boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
 		'@media print': {
 			visibility: 'hidden',
 		},

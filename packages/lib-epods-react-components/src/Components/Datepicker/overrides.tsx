@@ -50,7 +50,7 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 			size={_iconSize}
 			color="var(--epods--color-text-primary)"
 			className={css({
-				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
+				marginRight: 'calc(00px - var(--epods--padding-right-iconBefore-input))',
 				display: 'block',
 				width: '1em',
 				direction: 'rtl',
@@ -109,11 +109,11 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 		MonthYearSelectButton: {
 			style: ({ $theme }: any) => {
 				return {
-					height: '2.6rem',
+					height: '26px',
 					...borderRadius('var(--epods--border-radius)'),
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
+						boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 					},
 				};
 			},

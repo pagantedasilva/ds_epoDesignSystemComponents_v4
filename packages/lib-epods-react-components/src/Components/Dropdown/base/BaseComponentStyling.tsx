@@ -93,10 +93,10 @@ export const BaseComponentStyling = (props: any) => ({
 				role="button"
 				tabIndex={0}
 				style={{
-					fontSize: '1.8rem',
+					fontSize: '18px',
 					cursor: 'pointer',
-					width: '2.2rem',
-					height: '2.2rem',
+					width: '22px',
+					height: '22px',
 				}}
 				{...props}
 			/>

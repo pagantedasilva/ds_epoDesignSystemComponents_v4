@@ -11,9 +11,9 @@ export default {
 						{`
                         .bd-example-border-utils [class^="border"] {
                             display: inline-block;
-                            width: 5rem;
-                            height: 5rem;
-                            margin: .25rem;
+                            width: 50px;
+                            height: 50px;
+                            margin: 2px;
                             background-color: #f5f5f5;
                         }
                         `}
@@ -31,9 +31,9 @@ export const Typography = () => {
 				{`
             .bd-example-border-utils [class^="border"] {
                 display: inline-block;
-                width: 5rem;
-                height: 5rem;
-                margin: .25rem;
+                width: 50px;
+                height: 50px;
+                margin: 2px;
                 background-color: #f9f9f9;
             }
             .bd-example-border-utils-0 [class^="border"] {
@@ -41,15 +41,15 @@ export const Typography = () => {
             }
             .bd-example {
                 position: relative;
-                padding: 1rem;
+                padding: 10px;
                 border-style: solid;
                 border-color: #f8f9fa;
-                border-width: .2rem;
+                border-width: 2px;
             }
             .highlight {
 				line-height: var(--epods--line-height-base-p);
-                padding: 1rem;
-                margin-bottom: 1rem;
+                padding: 10px;
+                margin-bottom: 10px;
                 background-color: var(--epods--color-brand-light);
                 -ms-overflow-style: -ms-autohiding-scrollbar;
             }

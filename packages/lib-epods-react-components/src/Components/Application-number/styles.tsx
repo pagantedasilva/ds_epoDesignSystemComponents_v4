@@ -55,8 +55,8 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
 	const borderLeftRadius = {
-		borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0rem',
-		borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0rem',
+		borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0px',
+		borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0px',
 	};
 
 	return {
@@ -89,17 +89,17 @@ export const applicationNumberDossierLines = (applicationNumber: string, theme: 
 
 	return {
 		position: 'relative',
-		width: '0.6rem',
-		height: '1.9rem',
-		borderBottom: `0.25rem solid ${procedureStyle.procedure.borderColor}`,
-		borderLeft: `0.25rem solid ${procedureStyle.procedure.borderColor}`,
-		marginLeft: '3.2rem',
+		width: '6px',
+		height: '19px',
+		borderBottom: `2px solid ${procedureStyle.procedure.borderColor}`,
+		borderLeft: `2px solid ${procedureStyle.procedure.borderColor}`,
+		marginLeft: '32px',
 	};
 };
 
 export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
-	marginTop: '0.6rem',
-	marginLeft: '0.4rem',
+	marginTop: '6px',
+	marginLeft: '4px',
 	fontSize: theme.applicationNumber.fontSize,
 	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,

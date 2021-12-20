@@ -15,7 +15,7 @@ const UploadComponent = (props: any) => {
 	const myRef: any = React.createRef();
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<FileUpload
 				ref={myRef}
 				testId={props.testId}
@@ -24,10 +24,10 @@ const UploadComponent = (props: any) => {
 				accept="image/*"
 				url="./upload.php"
 			/>
-			<div style={{ paddingTop: '1.8rem' }}>
+			<div style={{ paddingTop: '18px' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
-						<div style={{ minWidth: '58.5rem' }}>Files uploaded</div>
+						<div style={{ minWidth: '585px' }}>Files uploaded</div>
 					</Feedback>
 				)}
 			</div>
