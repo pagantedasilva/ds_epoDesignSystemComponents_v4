@@ -39,17 +39,18 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 	);
 };
 
-const InputIcon = ({size = "small"}: {size?: string}) => {
+const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	const [css]: any = useStyletron();
 
-	const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+	const _iconSize =
+		size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 	return (
 		<MIcon
 			icon="calendar_today"
 			size={_iconSize}
 			color="var(--epods--color-grey-950)"
 			className={css({
-				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
+				marginRight: 'calc(00px - var(--epods--padding-right-iconBefore-input))',
 				display: 'block',
 				width: '1em',
 				direction: 'rtl',
@@ -107,11 +108,11 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 		MonthYearSelectButton: {
 			style: ({ $theme }: any) => {
 				return {
-					height: '2.6rem',
+					height: '26px',
 					...borderRadius('var(--epods--border-radius)'),
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 0.2rem var(--epods--color-border-focus)',
+						boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 					},
 				};
 			},
@@ -136,12 +137,12 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			},
 		},
 		NextButton: {
-			component: ({ ...args }) => {
+			component: ({ ...args }: any) => {
 				return <MonthButtons icon="navigate_next" tooltip={datepickerLiterals.nextMonth} {...args} />;
 			},
 		},
 		PrevButton: {
-			component: ({ ...args }) => {
+			component: ({ ...args }: any) => {
 				return <MonthButtons icon="navigate_before" tooltip={datepickerLiterals.prevMonth} {...args} />;
 			},
 		},
@@ -152,8 +153,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 		},
 		Day: {
-			style: ({ $isHighlighted, $selected, $isHovered, $theme, $hasRange }: any) => {
-				return DayStyles({ $theme, $isHighlighted, $selected, $isHovered, $hasRange });
+			style: (props: any) => {
+				return DayStyles(props);
 			},
 		},
 	};

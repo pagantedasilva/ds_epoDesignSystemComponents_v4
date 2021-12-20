@@ -3,13 +3,13 @@
 .pi {
 	color: var(--epods--color-brand-blue);
 	font-family: '#{$icomoon-font-family}';
-	font-size: 1.8rem;
-	height: 2.4rem;
-	width: 1.8rem;
+	font-size: 18px;
+	height: 24px;
+	width: 18px;
 }
 
 .pi:before {
-	font-size: 1.8rem;
+	font-size: 18px;
 }
 
 .pi-bars:before {
@@ -56,10 +56,10 @@
 
 :not(.pi-paginator-icon) {
 	&.pi:before {
-		font-size: 1.8rem;
+		font-size: 18px;
 	}
 	&.pi-bars:before {
-		font-size: 1.8rem;
+		font-size: 18px;
 	}
 
 	&.pi-check:before {

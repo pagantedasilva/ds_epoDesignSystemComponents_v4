@@ -184,7 +184,7 @@ export function NestedListWithComponents() {
 				onItemSelect={handleClick}
 				items={items}
 				styleListContainer={{
-					width: '22.8rem',
+					width: '228px',
 				}}
 			>
 				<RadioGroup

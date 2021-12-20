@@ -9,7 +9,7 @@ export default {
 	title: 'Drupal/Navigation/Sidebar',
 	component: Sidebar,
 	argTypes: {
-		widthExpanded: { table: { category: 'Control' }, defaultValue: '30rem' },
+		widthExpanded: { table: { category: 'Control' }, defaultValue: '300px' },
 		defaultIsCollapsed: { table: { category: 'Control' }, defaultValue: false },
 		collapseButtonPlacement: { table: { category: 'Control' }, options: ['top', 'bottom'], defaultValue: 'top' },
 		fit: { table: { disable: true } },
@@ -46,15 +46,15 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ widthExpanded = '30rem', defaultIsCollapsed = false, ...args }: SideBarProps) => {
+export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = false, ...args }: SideBarProps) => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',

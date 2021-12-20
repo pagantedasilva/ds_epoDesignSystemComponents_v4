@@ -1,5 +1,6 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
+import { focusRing } from '../../Themes/base/focusRing';
 
 export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
 	border: 'none',
@@ -16,6 +17,7 @@ export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
 	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,
 	...getPhaseDetails(phase, theme),
+	':focus': focusRing,
 });
 
 export const getProcedureCode = (appNumber: string) => {
@@ -44,6 +46,7 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
 		color: languageStyle.language.color,
 		backgroundColor: languageStyle.language.backgroundColor,
 		lineHeight: theme.applicationNumber.lineHeight,
+		':focus': focusRing,
 	};
 };
 
@@ -52,8 +55,8 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
 	const borderLeftRadius = {
-		borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0rem',
-		borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0rem',
+		borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0px',
+		borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0px',
 	};
 
 	return {
@@ -76,6 +79,7 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 		backgroundColor: procedureStyle.procedure.backgroundColor,
 		lineHeight: theme.applicationNumber.lineHeight,
 		...borderLeftRadius,
+		':focus': focusRing,
 	};
 };
 
@@ -85,17 +89,17 @@ export const applicationNumberDossierLines = (applicationNumber: string, theme: 
 
 	return {
 		position: 'relative',
-		width: '0.6rem',
-		height: '1.9rem',
-		borderBottom: `0.25rem solid ${procedureStyle.procedure.borderColor}`,
-		borderLeft: `0.25rem solid ${procedureStyle.procedure.borderColor}`,
-		marginLeft: '3.2rem',
+		width: '6px',
+		height: '19px',
+		borderBottom: `2px solid ${procedureStyle.procedure.borderColor}`,
+		borderLeft: `2px solid ${procedureStyle.procedure.borderColor}`,
+		marginLeft: '32px',
 	};
 };
 
 export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
-	marginTop: '0.6rem',
-	marginLeft: '0.4rem',
+	marginTop: '6px',
+	marginLeft: '4px',
 	fontSize: theme.applicationNumber.fontSize,
 	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,

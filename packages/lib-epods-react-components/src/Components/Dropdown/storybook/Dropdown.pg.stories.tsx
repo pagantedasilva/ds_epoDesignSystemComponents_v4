@@ -109,8 +109,8 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPr
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
-				height: '30rem',
+				width: '400px',
+				height: '300px',
 			}}
 		>
 			<FormControl
@@ -128,7 +128,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPr
 				<Dropdown
 					{...args}
 					size={size}
-					className={css({ maxWidth: '40rem' })}
+					className={css({ maxWidth: '400px' })}
 					id="epo-dropdown-97586"
 					value={value}
 					onChange={params => setValue(params.value)}

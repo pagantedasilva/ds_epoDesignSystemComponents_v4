@@ -1,6 +1,7 @@
 import { borderRadius, borderWidth, paddingSize, borderColor } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { focusRing } from '../..//Themes/base/focusRing';
 
 const backgroundColors: { [key: string]: string } = {
 	indigo: 'var(--epods--tag-background-indigo)',
@@ -45,7 +46,7 @@ export const tagDefaultStyles = (props: IDummyProps) => {
 	const BG = props?.kind
 		? { backgroundColor: props.customColor }
 		: {
-				...borderWidth('0rem'),
+				...borderWidth('0px'),
 				backgroundColor: props.disabled
 					? getDisabledBackgroundColor(theme)
 					: props.customColor || backgroundColors[theme],
@@ -56,7 +57,7 @@ export const tagDefaultStyles = (props: IDummyProps) => {
 
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
-		height: '2.4rem',
+		height: '24px',
 		paddingRight: props.closeable || props.closeable === undefined ? 0 : 'var(--epods--space-inset-s)',
 		...BG,
 	};
@@ -66,7 +67,7 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	const { theme } = props;
 
 	return {
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderColor(
 			props.disabled
 				? $theme.tag.tagOutlineTextDisabledColor
@@ -78,8 +79,8 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	};
 };
 
-export const tagActionStyles = (props: IDummyProps) => {
-	const { theme } = props;
+export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme, $isFocused: boolean) => {
+	const { theme } = props; // theme variants
 
 	const BG = props?.kind
 		? {}
@@ -97,17 +98,19 @@ export const tagActionStyles = (props: IDummyProps) => {
 					backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : closableClickColors[theme],
 					borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : getTextColor(theme),
 				},
+				':focus': focusRing,
 		  };
 	return {
-		width: '3.2rem',
-		height: props.theme === 'outline' ? '2.2rem' : '2.4rem',
+		width: '32px',
+		height: props.theme === 'outline' ? '22px' : '24px',
 		display: 'flex',
 		justifyContent: 'center',
-		...paddingSize('0', '0.6rem', '0', '0.2rem'),
-		borderLeftWidth: props.theme === 'outline' ? '0.1rem' : '0',
+		...paddingSize('0', '6px', '0', '2px'),
+		borderLeftWidth: props.theme === 'outline' ? '1px' : '0',
 		borderLeftStyle: props.theme === 'outline' ? 'solid' : 'unset',
 		borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : backgroundColors[theme],
 		...BG,
+		...($isFocused ? focusRing : {}),
 	};
 };
 

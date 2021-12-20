@@ -34,11 +34,11 @@ export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverPro
 		...paddingSize(`${paddingValueSize}`, `${paddingValueSize}`, `${paddingValueSize}`, `${paddingValueSize}`),
 		fontSize: $theme.popover.popoverFontSize,
 		lineHeight: $theme.popover.popoverLineHeight,
-		...borderRadius('0rem'),
+		...borderRadius('0px'),
 		':hover': {
 			cursor: 'pointer',
 		},
-		width,
+		maxWidth: width,
 	};
 };
 

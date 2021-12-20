@@ -168,7 +168,7 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
+					padding: '16px',
 				}}
 			>
 				<Link
@@ -194,7 +194,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -202,7 +202,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={
 							'StyledComponent. Overriden via className:\n-----------------------------------\n\n' +
 							'className={css({ color: "darkslateblue", fontWeight: 800 })}'

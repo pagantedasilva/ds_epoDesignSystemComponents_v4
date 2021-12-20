@@ -15,12 +15,12 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		textAlign: 'left',
 
 		width: '100%', //TODO: review if it is really needed :: icononly === 'true' ? undefined : '100%',
-		minHeight: '5.4rem',
+		minHeight: '54px',
 
 		paddingTop: $theme.sizing.scale600,
 		paddingBottom: $theme.sizing.scale600,
 		borderRightStyle: 'solid',
-		borderRightWidth: '0.5rem',
+		borderRightWidth: '5px',
 
 		paddingRight: icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
 		paddingLeft: 'var(--epods--space-inset-l)',
@@ -45,7 +45,7 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		},
 		':focus': {
 			...focusRingOutline,
-			outlineOffset: '-0.2rem',
+			outlineOffset: '-2px',
 		},
 	};
 }
@@ -73,8 +73,8 @@ export const STYLES: Record<string, StyleObject> = {
 	GROUP: {
 		background: 'var(--epods--color-bg)',
 		// trick to make "fake" borders collapse
-		marginTop: '0.1rem',
-		outline: `0.1rem solid var(--epods--border-color-separator)`,
+		marginTop: '1px',
+		outline: `1px solid var(--epods--border-color-separator)`,
 	},
 	LAST_GROUP: {
 		marginTop: 'auto',
@@ -100,7 +100,7 @@ export const STYLES: Record<string, StyleObject> = {
 	},
 	COLLAPSE_BUTTON_CONTAINER: {
 		// trick to make "fake" borders collapse
-		marginTop: '0.1rem',
-		outline: `0.1rem solid var(--epods--border-color-separator)`,
+		marginTop: '1px',
+		outline: `1px solid var(--epods--border-color-separator)`,
 	},
 };

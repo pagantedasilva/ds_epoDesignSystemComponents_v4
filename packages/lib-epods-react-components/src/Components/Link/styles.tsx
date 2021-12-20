@@ -1,3 +1,4 @@
+import { focusRing } from '../../Themes/base/focusRing';
 import { styled } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderRadius } from '../../Utilities/utils/Theming';
@@ -38,11 +39,11 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 		fontSize: getFontSize(size),
 		lineHeight: getLineHeight(size),
 		cursor: disabled ? 'not-allowed' : 'pointer',
-		...borderRadius('0rem'),
-		borderTopWidth: '0rem',
-		borderRightWidth: '0rem',
-		borderBottomWidth: '0.1rem',
-		borderLeftWidth: '0rem',
+		...borderRadius('0px'),
+		borderTopWidth: '0px',
+		borderRightWidth: '0px',
+		borderBottomWidth: '1px',
+		borderLeftWidth: '0px',
 		paddingRight: '0',
 		paddingLeft: '0',
 		borderBottomStyle: 'solid',
@@ -51,8 +52,8 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 		color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
 		display: 'inline-flex',
 		':hover': {
-			borderBottomWidth: '0.1rem',
-			marginBottom: '-0.1rem',
+			borderBottomWidth: '1px',
+			marginBottom: '-1px',
 			color: disabled ? theme.link.linkDisabled : theme.colors.linkHover,
 			borderBottomColor: 'unset',
 			textDecoration: 'none',
@@ -65,6 +66,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 			color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
 			textDecoration: 'none',
 		},
+		':focus': focusRing,
 	};
 };
 
@@ -75,12 +77,12 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 	fontSize: getFontSize(size),
 	lineHeight: getLineHeight(size),
 	cursor: disabled ? 'not-allowed' : 'pointer',
-	borderBottomWidth: '0.1rem',
+	borderBottomWidth: '1px',
 	borderBottomStyle: 'solid',
 	borderBottomColor: 'transparent',
 	color: disabled ? $theme.link.linkDisabled : $theme.colors.linkText,
 	':hover': {
-		borderBottomWidth: '0.1rem',
+		borderBottomWidth: '1px',
 		color: disabled ? $theme.link.linkDisabled : $theme.colors.linkHover,
 		borderBottomColor: 'unset',
 		textDecoration: 'none',
@@ -93,6 +95,7 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 		color: disabled ? $theme.link.linkDisabled : $theme.colors.linkVisited,
 		textDecoration: 'none',
 	},
+	':focus': focusRing,
 }));
 
 /** Icons */

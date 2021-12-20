@@ -86,8 +86,8 @@ export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
-				height: '45rem',
+				width: '400px',
+				height: '450px',
 			}}
 		>
 			<FormControl

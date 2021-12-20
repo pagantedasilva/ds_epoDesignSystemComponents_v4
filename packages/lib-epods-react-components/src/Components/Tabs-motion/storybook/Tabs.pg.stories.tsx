@@ -71,7 +71,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 			>
 				<Tab title="First">Content 1</Tab>
 				<Tab title="Second">Content 2</Tab>
-				<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+				<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 					Content 3
 				</Tab>
 			</Tabs>

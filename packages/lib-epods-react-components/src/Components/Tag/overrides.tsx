@@ -32,9 +32,9 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			},
 		},
 		Action: {
-			style: () => {
+			style: ({ $variant, $theme, $isHovered, $isFocused }: any) => {
 				return {
-					...tagActionStyles(props),
+					...tagActionStyles(props, $variant, $theme, $isFocused),
 				};
 			},
 			props: {
@@ -55,7 +55,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 									style: {
 										...paddingSize('0', '0', '0', '0'),
 										background: 'transparent',
-										height: '1.8rem',
+										height: '18px',
 										cursor: props.disabled ? 'not-allowed' : 'pointer',
 										':hover': {
 											background: 'transparent',

@@ -1,22 +1,22 @@
 /* Checkbox */
 [data-epo='epo-dropdown-#{$version}'],
 :root ::part(epo-dropdown-#{$version}) {
-	--epods--dropdown-input-size-small: 2.2rem;
-	--epods--dropdown-input-size-default: 2.4rem;
-	--epods--dropdown-input-size-large: 3.6rem;
+	--epods--dropdown-input-size-small: 22px;
+	--epods--dropdown-input-size-default: 24px;
+	--epods--dropdown-input-size-large: 36px;
 
-	--epods--dropdown-height-small: 2.6rem;
-	--epods--dropdown-height-default: 3rem;
-	--epods--dropdown-height-large: 4.2rem;
+	--epods--dropdown-height-small: 26px;
+	--epods--dropdown-height-default: 30px;
+	--epods--dropdown-height-large: 42px;
 
 	--epods--dropdown-padding-sides:  var(--epods--space-inset-s);
-	--epods--dropdown-padding-left-icon: 3.8rem;
+	--epods--dropdown-padding-left-icon: 38px;
 
 	/* Shapes */
 	--epods--dropdrown-border-radius: var(--epods--border-radius);
-	--epods--dropdrown-border-width: 0.1rem;
-	--epods--dropdrown-text-size: 1.6rem;
-	--epods--dropdrown-text-height: 2.4rem;
+	--epods--dropdrown-border-width: 1px;
+	--epods--dropdrown-text-size: 16px;
+	--epods--dropdrown-text-height: 24px;
 	--epods--dropdrown-text-color: var(--epods--color-text-primary);
 
 	/* States*/
@@ -38,11 +38,11 @@
 	--epods--dropdown-background-readonly-color: var(--epods--color-bluegrey-50);
 
 	/* Tags */
-	--epods--dropdown-multi-tag-height: 2.2rem;
-	--epods--dropdown-multi-tag-margin-v-small: 0.1rem;
-	--epods--dropdown-multi-tag-margin-v-default: 0.3rem;
-	--epods--dropdown-multi-tag-margin-v-large: 0.7rem;
-	--epods--dropdown-multi-tag-border-radius: 1.1rem;
+	--epods--dropdown-multi-tag-height: 22px;
+	--epods--dropdown-multi-tag-margin-v-small: 1px;
+	--epods--dropdown-multi-tag-margin-v-default: 3px;
+	--epods--dropdown-multi-tag-margin-v-large: 7px;
+	--epods--dropdown-multi-tag-border-radius: 11px;
 	--epods--dropdown-multi-tag-color: var(--epods--color-bluegrey-800);
 
 	--epods--dropdown-multi-tag-border-color: var(--epods--color-indigo-50);
@@ -58,56 +58,56 @@
 	--epods--dropdown-multi-tag-bg-color-focus: var(--epods-color-tag-default-active);
 
 	/* Popover */
-	--epods--dropdown-popover-padding-v: 0.9rem;
-	--epods--dropdown-popover-padding-h: 0.5rem;
-	--epods--dropdown-popover-option-padding-v: 0.5rem;
-	--epods--dropdown-popover-option-padding-h: 0.9rem;
+	--epods--dropdown-popover-padding-v: 9px;
+	--epods--dropdown-popover-padding-h: 5px;
+	--epods--dropdown-popover-option-padding-v: 5px;
+	--epods--dropdown-popover-option-padding-h: 9px;
 	--epods--dropdown-popover-option-border-color-hover: var(--epods--color-bluegrey-800);
 
 	// TODO why cannot use css-vars for min-width?
-	--epods--dropdrown-text-size: 1.6rem;
-	--epods--dropdrown-text-height: 2.4rem;
+	--epods--dropdrown-text-size: 16px;
+	--epods--dropdrown-text-height: 24px;
 	--epods--dropdrown-text-color: var(--epods--color-text-primary);
 	--epods--placeholder-color: var(--epods--color-text-disabled);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		// TODO why cannot use css-vars for min-width?
-		--epods--dropdrown-text-size: 1.6rem;
-		--epods--dropdrown-text-height: 2.4rem;
+		--epods--dropdrown-text-size: 16px;
+		--epods--dropdrown-text-height: 24px;
 
 		/* Dropdown */
-		--epods--dropdown-input-size-default: 2.4rem;
-		--epods--dropdown-height-default: 3rem;
+		--epods--dropdown-input-size-default: 24px;
+		--epods--dropdown-height-default: 30px;
 
 		/* Popover */
-		--epods--dropdown-popover-padding-v: 0.8rem;
-		--epods--dropdown-popover-padding-h: 0.5rem;
-		--epods--dropdown-popover-option-padding-v: 0.4rem;
-		--epods--dropdown-popover-option-padding-h: 0.8rem;
+		--epods--dropdown-popover-padding-v: 8px;
+		--epods--dropdown-popover-padding-h: 5px;
+		--epods--dropdown-popover-option-padding-v: 4px;
+		--epods--dropdown-popover-option-padding-h: 8px;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		// TODO why cannot use css-vars for min-width?
-		--epods--dropdrown-text-size: 1.8rem;
-		--epods--dropdrown-text-height: 2.8rem;
+		--epods--dropdrown-text-size: 18px;
+		--epods--dropdrown-text-height: 28px;
 
 		/* Dropdown*/
-		--epods--dropdown-input-size-default: 2.8rem;
-		--epods--dropdown-height-default: 3.6rem;
-		--epods--dropdown-padding-left-icon: 4.2rem;
+		--epods--dropdown-input-size-default: 28px;
+		--epods--dropdown-height-default: 36px;
+		--epods--dropdown-padding-left-icon: 42px;
 
 		/* Tags */
-		--epods--dropdown-multi-tag-height: 2.4rem;
-		--epods--dropdown-multi-tag-margin-v-small: 0rem;
-		--epods--dropdown-multi-tag-margin-v-default: 0.2rem;
-		--epods--dropdown-multi-tag-margin-v-large: 0.6rem;
-		--epods--dropdown-multi-tag-border-radius: 1.2rem;
+		--epods--dropdown-multi-tag-height: 24px;
+		--epods--dropdown-multi-tag-margin-v-small: 0px;
+		--epods--dropdown-multi-tag-margin-v-default: 2px;
+		--epods--dropdown-multi-tag-margin-v-large: 6px;
+		--epods--dropdown-multi-tag-border-radius: 12px;
 
 		/* Popover */
-		--epods--dropdown-popover-padding-v: 0.8rem;
-		--epods--dropdown-popover-padding-h: 0.4rem;
-		--epods--dropdown-popover-option-padding-v: 0.4rem;
-		--epods--dropdown-popover-option-padding-h: 0.7rem;
+		--epods--dropdown-popover-padding-v: 8px;
+		--epods--dropdown-popover-padding-h: 4px;
+		--epods--dropdown-popover-option-padding-v: 4px;
+		--epods--dropdown-popover-option-padding-h: 7px;
 	}
 }
 

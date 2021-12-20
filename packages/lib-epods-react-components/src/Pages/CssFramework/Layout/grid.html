@@ -2,18 +2,20 @@
 	<style>
 		.bd-example {
 			position: relative;
-			padding: 1rem;
+			padding: 10px;
 			border-style: solid;
 			border-color: #f8f9fa;
-			border-width: 0.2rem;
+			border-width: 2px;
 		}
+
 		.highlight {
 			line-height: var(--epods--line-height-base-p);
-			padding: 1rem;
-			margin-bottom: 1rem;
+			padding: 10px;
+			margin-bottom: 10px;
 			background-color: var(--epods--color-brand-light);
 			-ms-overflow-style: -ms-autohiding-scrollbar;
 		}
+
 		.highlighter-rouge {
 			padding: 2px 4px;
 			font-size: 90%;
@@ -24,10 +26,11 @@
 			font-weight: 700;
 			line-height: 28px;
 		}
-		.bd-example-row .row > .col,
-		.bd-example-row .row > [class^='col-'] {
-			padding-top: 0.75rem;
-			padding-bottom: 0.75rem;
+
+		.bd-example-row .row>.col,
+		.bd-example-row .row>[class^='col-'] {
+			padding-top: 7px;
+			padding-bottom: 7px;
 			background-color: rgba(86, 61, 124, 0.15);
 			border: 1px solid rgba(86, 61, 124, 0.2);
 		}
@@ -42,16 +45,14 @@
 	<p>
 		Bootstrap’s grid system uses a series of containers, rows, and columns to layout and align content. It’s built
 		with
-		<a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox"
-			>flexbox</a
-		>
+		<a
+			href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Flexible_Box_Layout/Basic_Concepts_of_Flexbox">flexbox</a>
 		and is fully responsive. Below is an example and an in-depth look at how the grid comes together.
 	</p>
 	<p>
 		<strong>New to or unfamiliar with flexbox?</strong>
-		<a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/#flexbox-background"
-			>Read this CSS Tricks flexbox guide</a
-		>
+		<a href="https://css-tricks.com/snippets/css/a-guide-to-flexbox/#flexbox-background">Read this CSS Tricks
+			flexbox guide</a>
 		for background, terminology, guidelines, and code snippets.
 	</p>
 	<div class="bd-example bd-example-row">
@@ -128,9 +129,8 @@
 	<p>
 		Be aware of the limitations and <a href="https://github.com/philipwalton/flexbugs">bugs around flexbox</a>, like
 		the
-		<a href="https://github.com/philipwalton/flexbugs#flexbug-9"
-			>inability to use some HTML elements as flex containers</a
-		>.
+		<a href="https://github.com/philipwalton/flexbugs#flexbug-9">inability to use some HTML elements as flex
+			containers</a>.
 	</p>
 	<h2 id="grid-options"><span class="bd-content-title">Grid options</span></h2>
 	<hr />
@@ -522,10 +522,8 @@
 	<hr />
 	<p>
 		Use flexbox alignment utilities to vertically and horizontally align columns.
-		<strong
-			>Internet Explorer 10-11 do not support vertical alignment of flex items when the flex container has a
-			<code>min-height</code> as shown below.</strong
-		>
+		<strong>Internet Explorer 10-11 do not support vertical alignment of flex items when the flex container has a
+			<code>min-height</code> as shown below.</strong>
 		<a href="https://github.com/philipwalton/flexbugs#flexbug-3">See Flexbugs #3 for more details.</a>
 	</p>
 	<h3 id="vertical-alignment"><span class="bd-content-title">Vertical alignment</span></h3>
@@ -792,9 +790,9 @@
 	</div>
 	<p>
 		There are also responsive <code>.order-first</code> and <code>.order-last</code> classes that change the
-		<code>order</code> of an element by applying <code>order: -1</code> and <code>order: 13</code> (<code
-			>order: $columns + 1</code
-		>), respectively. These classes can also be intermixed with the numbered <code>.order-*</code> classes as
+		<code>order</code> of an element by applying <code>order: -1</code> and <code>order: 13</code>
+		(<code>order: $columns + 1</code>), respectively. These classes can also be intermixed with the numbered
+		<code>.order-*</code> classes as
 		needed.
 	</p>
 	<div class="bd-example bd-example-row">
@@ -837,7 +835,9 @@
 				<div class="col-md-3 offset-md-3">.col-md-3 .offset-md-3</div>
 				<div class="col-md-3 offset-md-3">.col-md-3 .offset-md-3</div>
 			</div>
-			<div class="row"><div class="col-md-6 offset-md-3">.col-md-6 .offset-md-3</div></div>
+			<div class="row">
+				<div class="col-md-6 offset-md-3">.col-md-6 .offset-md-3</div>
+			</div>
 		</div>
 	</div>
 	<div class="highlight border-bottom border-left border-right">

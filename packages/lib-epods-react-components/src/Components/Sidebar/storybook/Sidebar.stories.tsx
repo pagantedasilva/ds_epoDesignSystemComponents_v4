@@ -20,11 +20,11 @@ export const OnlyTopLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -64,11 +64,11 @@ export const OnlyBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -110,11 +110,11 @@ export const TopAndBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -171,11 +171,11 @@ export const MultipleTopAndBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -296,11 +296,11 @@ export const LinksAndButtons = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -335,11 +335,11 @@ export const WithReactRouter = () => {
 	}
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',
@@ -414,11 +414,11 @@ export const WithMenuItem = () => {
 		);
 	}
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',

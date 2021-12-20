@@ -2,33 +2,38 @@
 	<style type="text/css">
 		.bd-example-border-utils [class^='border'] {
 			display: inline-block;
-			width: 5rem;
-			height: 5rem;
-			margin: 0.25rem;
+			width: 50px;
+			height: 50px;
+			margin: 2px;
 			background-color: var(--epods--color-bg-canvas);
 		}
+
 		.bd-example-border-utils-0 [class^='border'] {
 			border: 1px solid var(--epods--color-border);
 		}
+
 		.bd-example {
 			position: relative;
-			padding: 1rem;
+			padding: 10px;
 			border-style: solid;
 			border-color: #f8f9fa;
-			border-width: 0.2rem;
+			border-width: 2px;
 		}
+
 		.highlight {
 			line-height: var(--epods--line-height-base-p);
-			margin-bottom: 1rem;
+			margin-bottom: 10px;
 			background-color: var(--epods--color-brand-light);
 			-ms-overflow-style: -ms-autohiding-scrollbar;
 		}
+
 		.highlight pre {
 			border: 0;
 			margin: 0;
 			border-radius: 0;
 			background-color: #f8f8f8;
 		}
+
 		.highlighter-rouge {
 			padding: 2px 4px;
 			font-size: 90%;
@@ -42,17 +47,15 @@
 	</style>
 	<h1 class="bd-title" id="content">Spacing</h1>
 	<p class="py-s mt-s mb-l">
-		<b
-			>The framework includes a wide range of shorthand responsive margin and padding utility classes to modify an
-			element’s appearance.</b
-		>
+		<b>The framework includes a wide range of shorthand responsive margin and padding utility classes to modify an
+			element’s appearance.</b>
 	</p>
 	<h4 id="how-it-works"><span class="bd-content-title">How it works</span></h4>
 	<p>
 		Assign responsive-friendly <code>margin</code> or <code>padding</code> values to an element or a subset of its
 		sides with shorthand classes. Includes support for individual properties, all properties, and vertical and
-		horizontal properties. Classes are built from a default Sass map ranging from <code>.25rem</code> to
-		<code>3rem</code>.
+		horizontal properties. Classes are built from a default Sass map ranging from <code>2px</code> to
+		<code>30px</code>.
 	</p>
 	<h4 id="notation"><span class="bd-content-title">Notation</span></h4>
 	<p>
@@ -166,27 +169,27 @@
 			</tr>
 			<tr>
 				<th scope="row" class="text-right pr-xs"><span>LG</span></th>
-				<td class="text-center"><span>0.3rem</span></td>
-				<td class="text-center"><span>0.7rem</span></td>
-				<td class="text-center"><span>1.4rem</span></td>
-				<td class="text-center"><span>2.8rem</span></td>
-				<td class="text-center"><span>5.6rem</span></td>
+				<td class="text-center"><span>3px</span></td>
+				<td class="text-center"><span>7px</span></td>
+				<td class="text-center"><span>14px</span></td>
+				<td class="text-center"><span>28px</span></td>
+				<td class="text-center"><span>56px</span></td>
 			</tr>
 			<tr>
 				<th scope="row" class="text-right pr-xs"><span>XL2 (base)</span></th>
-				<td class="text-center"><span>0.4rem</span></td>
-				<td class="text-center"><span>0.8rem</span></td>
-				<td class="text-center"><span>1.6rem</span></td>
-				<td class="text-center"><span>3.2rem</span></td>
-				<td class="text-center"><span>6.4rem</span></td>
+				<td class="text-center"><span>4px</span></td>
+				<td class="text-center"><span>8px</span></td>
+				<td class="text-center"><span>16px</span></td>
+				<td class="text-center"><span>32px</span></td>
+				<td class="text-center"><span>64px</span></td>
 			</tr>
 			<tr>
 				<th scope="row" class="text-right pr-xs"><span>XXL</span></th>
-				<td class="text-center"><span>0.5rem</span></td>
-				<td class="text-center"><span>0.9rem</span></td>
-				<td class="text-center"><span>1.8rem</span></td>
-				<td class="text-center"><span>3.6rem</span></td>
-				<td class="text-center"><span>7.2rem</span></td>
+				<td class="text-center"><span>5px</span></td>
+				<td class="text-center"><span>9px</span></td>
+				<td class="text-center"><span>18px</span></td>
+				<td class="text-center"><span>36px</span></td>
+				<td class="text-center"><span>72px</span></td>
 			</tr>
 			<tr>
 				<th scope="row" class="text-right pr-xs"><span>XXXL</span></th>
@@ -233,12 +236,12 @@
 		content—that is, content that has <code>display: block</code> and a <code>width</code> set—by setting the
 		horizontal margins to <code>auto</code>.
 	</p>
-	<div class="bd-example border"><div class="mx-auto p-m bg-primary text-white w-50">Centered element</div></div>
+	<div class="bd-example border">
+		<div class="mx-auto p-m bg-primary text-white w-50">Centered element</div>
+	</div>
 	<div class="bd-clipboard"></div>
 	<div class="highlight border-bottom border-left border-right">
-		<pre
-			class="chroma"
-		><code class="language-html" data-lang="html">&lt;div className="mx-auto p-m bg-primary text-white w-50"&gt;
+		<pre class="chroma"><code class="language-html" data-lang="html">&lt;div className="mx-auto p-m bg-primary text-white w-50"&gt;
 	Centered element
 &lt;/div&gt;</code></pre>
 	</div>
@@ -256,7 +259,7 @@
 	<div class="bd-clipboard"></div>
 	<div class="highlight border-bottom border-left border-right">
 		<pre class="chroma"><code class="language-scss" data-lang="scss">.mt-n1 {
-  margin-top: -0.25rem !important;
+  margin-top: -2px !important;
 }</code></pre>
 	</div>
 	<p>
@@ -266,8 +269,12 @@
 	</p>
 	<div class="bd-example border">
 		<div class="row mx-xl-nxl">
-			<div class="col px-xl-xl"><div class="p-m border bg-light">Custom column padding</div></div>
-			<div class="col px-xl-xl"><div class="p-m border bg-light">Custom column padding</div></div>
+			<div class="col px-xl-xl">
+				<div class="p-m border bg-light">Custom column padding</div>
+			</div>
+			<div class="col px-xl-xl">
+				<div class="p-m border bg-light">Custom column padding</div>
+			</div>
 		</div>
 	</div>
 	<div class="bd-clipboard"></div>

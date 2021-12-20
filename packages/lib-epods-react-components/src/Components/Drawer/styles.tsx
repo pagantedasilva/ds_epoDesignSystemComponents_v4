@@ -23,7 +23,7 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 		fontFamily: 'var(--epods--font-base)',
 		paddingTop: 'var(--epods--drawer-base-spacing-top)',
 		...marginSize(
-			props.offset || '0rem',
+			props.offset || '0px',
 			props.noLateralMargins ? '0' : 'var(--epods--drawer-base-spacing-right)',
 			'var(--epods--drawer-base-spacing-bottom)',
 			props.noLateralMargins ? '0' : 'var(--epods--drawer-base-spacing-left)',
@@ -37,9 +37,9 @@ export const drawerTitlesText = (heading: string) => {
 		fontFamily: heading === 'h1' ? 'var(--epods--font-base-bold)' : 'var(--epods--font-base-semibold)',
 		lineHeight: 'var(--epods--drawer-' + heading + '-height)',
 		fontStyle: 'normal',
-		letterSpacing: '0rem',
+		letterSpacing: '0px',
 		textAlign: 'left',
-		marginBottom: '0rem',
-		marginTop: '0rem',
+		marginBottom: '0px',
+		marginTop: '0px',
 	};
 };
