@@ -91,6 +91,7 @@ export const overrides = (
 				return {
 					...display,
 					...inputSizesStyle(props),
+					color: 'var(--epods--color-text-secondary)',
 				};
 			},
 		},
