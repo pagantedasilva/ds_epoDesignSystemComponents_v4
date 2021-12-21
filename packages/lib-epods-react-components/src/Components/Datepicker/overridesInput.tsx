@@ -26,10 +26,10 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 			size="small"
 			role={role}
 			tabIndex={tabIndex}
+			color="var(--epods--color-text-primary)"
 			className={css({
 				cursor: 'pointer',
 				':focus': focusRing,
-				color: 'var(--epods--color-text-primary)',
 				...style,
 			})}
 		/>
@@ -113,7 +113,6 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		StartEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					//...inputBackStyle,
 					...IconBeforeInputStyles($theme),
 					backgroundColor: 'transparent',
 				};

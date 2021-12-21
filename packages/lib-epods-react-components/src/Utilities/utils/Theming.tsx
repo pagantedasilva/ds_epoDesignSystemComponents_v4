@@ -12,10 +12,10 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 			size="18px"
 			role={role}
 			tabIndex={tabIndex}
+			color="var(--epods--color-text-primary)"
 			className={css({
 				cursor: 'pointer',
 				':focus': focusRing,
-				color: 'var(--epods--color-text-primary)',
 				...style,
 			})}
 		/>

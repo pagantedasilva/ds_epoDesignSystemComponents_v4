@@ -11,6 +11,8 @@ import { Button } from '../../Button';
 import { Avatar } from '../../Avatar';
 import { useStyletron } from '../../../Themes';
 
+const logo = require('./EPO-logo.gif');
+
 export default {
 	title: 'Navigation/Header',
 	component: Header,
@@ -49,7 +51,6 @@ export const UtilityComponent = () => {
 	};
 	const [activeKeyDrawer, setActiveKeyDrawer] = useState(defaultConfig);
 	const [activeKey, setActiveKey] = useState('create');
-	const [css]: any = useStyletron();
 
 	return (
 		<div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
@@ -84,8 +85,7 @@ export const UtilityComponent = () => {
 			/>
 			<Button
 				theme="toggle"
-
-				style={{width: '60px'}}
+				style={{ width: '60px' }}
 				className="h-100 px-l border-0 rounded-0"
 				isSelected={activeKeyDrawer['userProfile']}
 				onClick={() => {
@@ -93,7 +93,7 @@ export const UtilityComponent = () => {
 					setActiveKeyDrawer({ ...defaultConfig, userProfile: true });
 				}}
 			>
-					<Avatar name="Agustin Bernal" />
+				<Avatar name="Agustin Bernal" />
 			</Button>
 			<Drawer
 				showBackdrop={false}
@@ -111,44 +111,44 @@ export const UtilityComponent = () => {
 };
 
 export const LogoDrawerBrandNameHeader = ({ ...args }: HeaderProps) => {
-			const [displaySidebar, setDisplaySidebar] = useState(false);
+	const [displaySidebar, setDisplaySidebar] = useState(false);
 
-			return (
-				<div style={{ margin: 0 }}>
-					<Header
-						id="header-basic"
-						logo={'./EPO-logo.gif'}
-						appName="This is a title"
-						globalMenu
-						onClickGlobalMenu={() => {
-							setDisplaySidebar(displaySidebar => !displaySidebar);
-						}}
-						leftSide={MenuSection}
-						rightSide={<UtilityComponent />}
-						backgroundColor="white"
-						zIndex={100}
-					/>
-					{displaySidebar && (
-						<Sidebar>
-							<SidebarGroup aria-label="Actions">
-								<SidebarItem icon="account_balance" href="#">
-									Menu Item
-								</SidebarItem>
-								<SidebarItem icon="account_balance" href="#" isActive>
-									Medium menu item
-								</SidebarItem>
-								<SidebarItem icon="account_balance" href="#">
-									This is a long menu item
-								</SidebarItem>
-								<SidebarItem icon="account_balance" href="#">
-									This is a very very long menu item, This is a very very long menu item
-								</SidebarItem>
-							</SidebarGroup>
-						</Sidebar>
-					)}
-				</div>
-			);
-		};
+	return (
+		<div style={{ margin: 0 }}>
+			<Header
+				id="header-basic"
+				logo={logo.default}
+				appName="This is a title"
+				globalMenu
+				onClickGlobalMenu={() => {
+					setDisplaySidebar(displaySidebar => !displaySidebar);
+				}}
+				leftSide={MenuSection}
+				rightSide={<UtilityComponent />}
+				backgroundColor="var(--epods--color-bg)"
+				zIndex={100}
+			/>
+			{displaySidebar && (
+				<Sidebar>
+					<SidebarGroup aria-label="Actions">
+						<SidebarItem icon="account_balance" href="#">
+							Menu Item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#" isActive>
+							Medium menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#">
+							This is a long menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#">
+							This is a very very long menu item, This is a very very long menu item
+						</SidebarItem>
+					</SidebarGroup>
+				</Sidebar>
+			)}
+		</div>
+	);
+};
 
 export const BrandNameAndDrawerMenuInHeader = () => {
 	const [displaySidebar, setDisplaySidebar] = useState(false);
@@ -163,7 +163,7 @@ export const BrandNameAndDrawerMenuInHeader = () => {
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
-				backgroundColor="white"
+				backgroundColor="var(--epods--color-bg)"
 				zIndex={100}
 			/>
 			{displaySidebar && (
@@ -200,7 +200,7 @@ export const OnlyDrawerMenuInHeader = () => {
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
-				backgroundColor="white"
+				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
 			/>
 			{displaySidebar && (
