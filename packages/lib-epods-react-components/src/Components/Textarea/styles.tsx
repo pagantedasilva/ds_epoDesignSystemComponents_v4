@@ -153,7 +153,7 @@ const TextareaDisabledStyles = ($theme: typeof Theme) => {
 		backgroundColor: $theme.colors.inputFill,
 		color: 'var(--epods--color-text-disabled)',
 		':hover': {
-			backgroundColor: '$theme.colors.inputFill',
+			backgroundColor: $theme.colors.inputFill,
 		},
 	};
 };

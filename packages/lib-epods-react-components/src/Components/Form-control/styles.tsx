@@ -31,7 +31,6 @@ export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $pos
 	};
 };
 
-//TODO: Change hex colors for color palette variables
 export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean, size: string) => {
 	const statusColor = $error
 		? 'var(--epods--color-signal-error-text)'
