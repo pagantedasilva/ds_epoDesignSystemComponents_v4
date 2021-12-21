@@ -26,7 +26,7 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 	);
 };
 
-export const CloseButtonComponent = ({ onClick, color, ...restProps }: any) => {
+export const CloseButtonComponent = ({ onClick, color }: any) => {
 	const onKeyPress = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -40,6 +40,7 @@ export const CloseButtonComponent = ({ onClick, color, ...restProps }: any) => {
 		<Tooltip content="Close">
 			<Button
 				onKeyPress={onKeyPress}
+				onClick={onClick}
 				theme="minimal"
 				aria-label="Close"
 				overrides={{

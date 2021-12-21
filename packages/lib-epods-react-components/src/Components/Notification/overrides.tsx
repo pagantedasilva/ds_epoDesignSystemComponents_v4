@@ -1,12 +1,9 @@
-import { Delete } from 'baseui/icon';
 import React from 'react';
-import { notificationBaseStyle, notificationCloseStyle } from './styles';
+import { notificationBaseStyle } from './styles';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { Tooltip } from '../Tooltip';
-import { Button } from '../Button';
-import { paddingSize, CloseButtonComponent } from '../../Utilities/utils/Theming';
+import { CloseButtonComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps) => {
