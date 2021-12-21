@@ -1,7 +1,7 @@
 import React from 'react';
 import { Delete } from 'baseui/icon';
 import { MIcon } from '../../Components/Icon';
-import { Tooltip } from '../../Components/Tooltip';
+import { StatefulTooltip, Tooltip } from '../../Components/Tooltip';
 import { Button } from '../../Components/Button';
 import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
@@ -26,6 +26,45 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 	);
 };
 
+export const CloseIconComponent = ({ onClick, style = {} }: any) => {
+	const onKeyPress = (e: any) => {
+		const enterOrSpace =
+			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+		if (enterOrSpace) {
+			e.preventDefault();
+			onClick(e);
+		}
+	};
+	// TODO: move the Hook React.useRef to a real functional component
+	const mountNode = React.useRef<HTMLDivElement | null>(null);
+	const [css] = useStyletron();
+
+	return (
+		<div ref={mountNode} className={css(style)}>
+			<StatefulTooltip
+				content="Close"
+				// @ts-ignore
+				mountNode={mountNode.current}
+				placement="bottomRight"
+			>
+				<span
+					role="button"
+					tabIndex={0}
+					onClick={onClick}
+					onKeyPress={onKeyPress}
+					aria-label="Close"
+					className={css({ display: 'flex' })}
+				>
+					<CloseIcon role="none" color="var(--epods--color-text-primary)" />
+				</span>
+			</StatefulTooltip>
+		</div>
+	);
+};
+
+/**
+ * Used in Feedback and Notification components
+ */
 export const CloseButtonComponent = ({ onClick, color }: any) => {
 	const onKeyPress = (e: any) => {
 		const enterOrSpace =
