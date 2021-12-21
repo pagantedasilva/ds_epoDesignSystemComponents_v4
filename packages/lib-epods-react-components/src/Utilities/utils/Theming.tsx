@@ -1,10 +1,14 @@
 import React from 'react';
+import { Delete } from 'baseui/icon';
 import { MIcon } from '../../Components/Icon';
+import { Tooltip } from '../../Components/Tooltip';
+import { Button } from '../../Components/Button';
 import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
 export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }: any) => {
 	const [css]: any = useStyletron();
+
 	return (
 		<MIcon
 			{...args}
@@ -19,6 +23,38 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 				...style,
 			})}
 		/>
+	);
+};
+
+export const CloseButtonComponent = ({ onClick, color, ...restProps }: any) => {
+	const onKeyPress = (e: any) => {
+		const enterOrSpace =
+			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+		if (enterOrSpace) {
+			e.preventDefault();
+			onClick(e);
+		}
+	};
+
+	return (
+		<Tooltip content="Close">
+			<Button
+				onKeyPress={onKeyPress}
+				theme="minimal"
+				aria-label="Close"
+				overrides={{
+					BaseButton: {
+						style: {
+							...paddingSize('0', '0', '0', '0'),
+							':hover': { background: 'transparent' },
+							color: color || 'var(--epods--color-text-primary)',
+						},
+					},
+				}}
+			>
+				<Delete aria-hidden="true" />
+			</Button>
+		</Tooltip>
 	);
 };
 

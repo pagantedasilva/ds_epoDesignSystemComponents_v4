@@ -4,7 +4,6 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { StyleObject } from 'styletron-react';
 import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from './styles';
 import React from 'react';
-import { MIcon } from '../Icon';
 import { CloseIcon } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
@@ -24,11 +23,6 @@ export const overrides = (props: ISmartProps, theme: any) => {
 				part: `epo-dialog-${meta.version}`,
 			},
 		},
-		/* Backdrop: {
-			style: {
-				...dialogBackdropStyles,
-			},
-		}, */
 		Dialog: {
 			style: ({ $theme }: any) => {
 				return dialogDialogStyles(props, $theme) as StyleObject;

@@ -6,42 +6,8 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
-import { paddingSize } from '../../Utilities/utils/Theming';
+import { paddingSize, CloseButtonComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
-
-const CloseComponent = React.forwardRef(({ onClick, ...props }: any, ref: any) => {
-	const onKeyPress = (e: any) => {
-		const enterOrSpace =
-			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-		if (enterOrSpace) {
-			e.preventDefault();
-			onClick(e);
-		}
-	};
-
-	return (
-		<div style={notificationCloseStyle}>
-			<Tooltip content="Close">
-				<span>
-					<Button
-						onKeyPress={onKeyPress}
-						theme="minimal"
-						aria-label="Close"
-						overrides={{
-							BaseButton: {
-								style: {
-									...paddingSize('0', '0', '0', '0'),
-								},
-							},
-						}}
-					>
-						<Delete aria-hidden="true" color="var(--epods--color-text-primary)" />
-					</Button>
-				</span>
-			</Tooltip>
-		</div>
-	);
-});
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -66,13 +32,13 @@ export const overrides = (props: ISmartProps) => {
 		InnerContainer: {
 			style: () => {
 				return {
-					width: 'calc(100% - 22px)'
+					width: 'calc(100% - 22px)',
 				};
 			},
 		},
 		CloseIcon: {
 			// TODO: add florinel's lint-tab fix
-			component: (restProps: any) => <CloseComponent {...restProps} />,
+			component: (restProps: any) => <CloseButtonComponent {...restProps} />,
 		},
 	};
 };
