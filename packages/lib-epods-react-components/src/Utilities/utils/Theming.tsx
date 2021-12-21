@@ -26,13 +26,16 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 	);
 };
 
-export const CloseIconComponent = ({ onClick, style = {} }: any) => {
-	const onKeyPress = (e: any) => {
+export const CloseIconComponent = ({ onClick, onKeyPress, style = {} }: any) => {
+	const onKeyPressLocal = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
 		if (enterOrSpace) {
 			e.preventDefault();
 			onClick(e);
+		}
+		if (onKeyPress) {
+			onKeyPress(e);
 		}
 	};
 	// TODO: move the Hook React.useRef to a real functional component
@@ -51,7 +54,7 @@ export const CloseIconComponent = ({ onClick, style = {} }: any) => {
 					role="button"
 					tabIndex={0}
 					onClick={onClick}
-					onKeyPress={onKeyPress}
+					onKeyPress={onKeyPressLocal}
 					aria-label="Close"
 					className={css({ display: 'flex' })}
 				>

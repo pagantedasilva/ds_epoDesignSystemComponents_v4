@@ -14,7 +14,7 @@ import {
 } from './styles';
 import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { CloseIcon, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { CloseIcon, marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
 
@@ -146,16 +146,15 @@ export const overrides = (
 				};
 
 				return (
-					<span
-						className={css({
+					<CloseIconComponent
+						style={{
 							display: 'block',
 							height: '18px',
 							lineHeight: 'var(--epods--font-size-p)',
-						})}
+						}}
 						onKeyPress={onKeyPress}
-					>
-						<CloseIcon {...args} />
-					</span>
+						{...args}
+					/>
 				);
 			},
 		},
