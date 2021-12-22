@@ -48,7 +48,7 @@ export const CloseIconComponent = ({ onClick, onKeyPress, style = {} }: any) => 
 				content="Close"
 				// @ts-ignore
 				mountNode={mountNode.current}
-				placement="bottomRight"
+				placement="bottom"
 			>
 				<span
 					role="button"
