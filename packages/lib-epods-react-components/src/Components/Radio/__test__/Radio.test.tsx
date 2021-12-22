@@ -26,27 +26,27 @@ describe('Radio component', () => {
 	test('is rendered', () => {
 		const { getByTestId } = render(<RadioWithThemeDefault />);
 		expect(getByTestId('epo-radio')).toMatchInlineSnapshot(`
-<label
-  class="epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
-  data-baseweb="radio"
-  data-epo="epo-radio-20x"
-  data-testid="epo-radio"
-  part="epo-radio-20x"
->
-  <div
-    class="epo_ah epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ag epo_ax epo_ay epo_aj epo_az epo_al epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb"
-  >
-    <div
-      class="epo_ar epo_as epo_at epo_au epo_av epo_bc epo_b5 epo_b6 epo_bd"
-    />
-  </div>
-  <input
-    class="epo_be epo_b3 epo_bf epo_bg epo_bh epo_bi epo_ai epo_ax"
-    tabindex="0"
-    type="radio"
-    value="1"
-  />
-</label>
-`);
+		<label
+		  class="epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"
+		  data-baseweb="radio"
+		  data-epo="epo-radio-20x"
+		  data-testid="epo-radio"
+		  part="epo-radio-20x"
+		>
+		  <div
+		    class="epo_ah epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ag epo_ax epo_ay epo_aj epo_az epo_al epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh"
+		  >
+		    <div
+		      class="epo_bi epo_as epo_at epo_au epo_av epo_bj epo_b5 epo_b6 epo_bk"
+		    />
+		  </div>
+		  <input
+		    class="epo_b3 epo_ax epo_aj epo_az epo_al epo_b0 epo_an epo_ap epo_ao epo_aq epo_bl epo_bm epo_ai"
+		    tabindex="0"
+		    type="radio"
+		    value="1"
+		  />
+		</label>
+	`);
 	});
 });
