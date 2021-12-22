@@ -50,7 +50,7 @@ export const View = (props: IDummyProps) => {
 	const [isOpen, setOpen] = useState(false);
 
 	return (
-		<div ref={buttonRef} className={css({ marginLeft: '0.1rem' })} {...props.rootProps}>
+		<div ref={buttonRef} className={css({ marginLeft: '1px' })} {...props.rootProps}>
 			<Popover
 				focusLock
 				placement={popoverPlacement}

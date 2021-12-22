@@ -1,15 +1,13 @@
 import { styled, StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
-	height: '2rem',
+	height: '20px',
 });
 
 export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	return {
-		//TODO: Change hex/rgba colors for color palette variables
 		color: 'var(--epods--color-text-primary)',
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-base)',
@@ -19,39 +17,29 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 		paddingTop: '0',
 		paddingBottom: '0',
 		lineHeight: 'var(--epods--font-height-p)',
+		backgroundColor: 'var(--epods--color-bg-heading)',
 	};
-}; // TODO: review v3.0
+};
 
-/* export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $selected: boolean, $isHovered: boolean) => {
-	const dayBG = $selected ? {} : { backgroundColor: 'transparent' }; */ export const DayStyles = ({
-	$theme,
-	$isHighlighted,
-	$selected,
-	$isHovered,
-	$disabled,
-	$outsideMonth,
-	$date,
-}: any) => {
+export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date }: any) => {
 	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
 	const isToday = $date.toISOString() === today;
-	console.log({ $date: $date.toISOString(), today: today, isToday });
+
 	// Note: highlighted === isHovered
 	const bgColor = $selected
 		? {
-				backgroundColor: $theme.calendar.calendarDayBackgroundSelected,
+				backgroundColor: 'var(--epods--color-bg-brand)',
+				border: '1px solid var(--epods--color-cyan-a-400)',
+				outline: '1px solid var(--epods--color-cyan-a-400)',
 		  }
+		: $isHovered
+		? { backgroundColor: 'transparent', border: '1px solid var(--epods--color-text-primary)' }
 		: {};
-	// // : $isHovered ||
-	// // ? { backgroundColor: $theme.calendar.calendarHeaderBackground }
-	// // : { backgroundColor: 'transparent' }
-	// const border =
-	// 	$isHighlighted || $isHovered
-	// 		? {
-	// 				...borderRadius('var(--epods--border-radius)'),
-	// 				...borderWidth('0.1rem'),
-	// 				...borderColor('white'),
-	// 		  }
-	// 		: {};
+
+	const rangeBackgroundColor = {
+		backgroundColor: 'var(--epods--color-bg-visited)',
+	};
+
 	return {
 		width: $theme.calendar.dayWidth,
 		height: $theme.calendar.dayHeight,
@@ -62,9 +50,11 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 		marginTop: $theme.calendar.marginTop,
 		marginBottom: $theme.calendar.marginBottom,
 		fontFamily: 'var(--epods--font-base)',
+		color: $selected ? 'var(--epods--color-text-inverted)' : 'var(--epods--color-text-primary)',
+		':before': {
+			...rangeBackgroundColor,
+		},
 		':after': {
-			// background: 'transparent',
-			// ...borderWidth('0'),
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
 			...(isToday
@@ -72,26 +62,8 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 				: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
 				? borderColor('transparent')
 				: borderColor('var(--epods--color-bg-primary)')),
-			// outline: 'none',
-			// ...($isHighlighted || $isHovered
-			// 	? {
-			// 			// '--epods--color-bg-primary': 'black',
-			// 			...focusRingNoGap,
-			// 	  }
-			// 	: {}),
-			// ...bgColor,
-			// ...border,
-			// 	...borderRadius('var(--epods--border-radius)'),
-			// 	...borderWidth('0'),
-			// 	...($isHighlighted ? focusRing : {}),
-			// 	fontSize: 'var(--epods--font-size-p)',
-			// 	...bgColor,
+			...bgColor,
 		},
-		// ':before': {
-		// 	...borderRadius('0rem'),
-		// 	...borderColor('var(--epods--color-bluegrey-50)'), // range bg
-		// 	fontSize: 'var(--epods--font-size-p)',
-		// },
 		':last-child:before': {
 			borderBottomRightRadius: 'var(--epods--border-radius) !important',
 			borderTopRightRadius: 'var(--epods--border-radius) !important',
@@ -118,7 +90,7 @@ export const DatepickerSpacingMonthSelector = (theme: typeof Theme) => {
 		paddingRight: 'var(--epods--space-inset-m)',
 		paddingTop: theme.calendar.containerPaddingTop,
 		paddingBottom: theme.calendar.containerPaddingBottom,
-		backgroundColor: theme.calendar.calendarHeaderBackground,
+		backgroundColor: 'var(--epods--color-bg-heading)',
 	};
 };
 
@@ -132,22 +104,22 @@ export const DatepickerSpacingWeek = (theme: typeof Theme) => {
 };
 
 export const DatepickerMothSelectorOption = {
-	...borderWidth('0.1rem'),
+	...borderWidth('1px'),
 	...borderColor('transparent'),
 	...borderStyle('solid'),
 	...borderRadius('var(--epods--border-radius)'),
-	marginLeft: '0.4rem',
-	marginRight: '0.4rem',
+	marginLeft: '4px',
+	marginRight: '4px',
 	color: 'var(--epods--color-text-primary)',
 	fontFamily: 'var(--epods--font-base)',
-	fontSize: '1.6rem',
-	lineHeight: '2.4rem',
-	paddingTop: '0.5rem',
-	paddingBottom: '0.5rem',
+	fontSize: '16px',
+	lineHeight: '24px',
+	paddingTop: '5px',
+	paddingBottom: '5px',
 	backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 	fontWeiht: '100',
 	':hover': {
-		border: `0.1rem solid var(--epods--color-text-primary)`,
+		border: `1px solid var(--epods--color-text-primary)`,
 		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 		color: 'var(--epods--color-text-primary)',
 	},

@@ -3,7 +3,7 @@
 @include fontFace(
 	$display: fallback,
 	$fontDir: "~@fontsource/open-sans/files",
-	$weight: 300,
+	$weight: 400,
 	$fontName: "opensans-regular"
 );
 @include fontFace(
@@ -16,7 +16,7 @@
 @include fontFace(
 	$display: fallback,
 	$fontDir: "~@fontsource/open-sans/files",
-  $weight: 700,
+  $weight: 800,
   $fontName: "opensans-bold"
 );
 

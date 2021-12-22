@@ -39,7 +39,7 @@ export const Default = (args: TooltipProps) => {
 };
 export const Left = (args: TooltipProps) => {
 	return (
-		<div style={{ marginLeft: '25rem' }}>
+		<div style={{ marginLeft: '250px' }}>
 			<Tooltip content="Download invoice" placement="left">
 				<Link tabIndex={0} href="#" target="_blank">
 					Open
@@ -51,7 +51,7 @@ export const Left = (args: TooltipProps) => {
 
 export const Right = (args: TooltipProps) => {
 	return (
-		<div style={{ marginRight: '5rem' }}>
+		<div style={{ marginRight: '50px' }}>
 			<Tooltip content="Download invoice" placement="right">
 				<Link tabIndex={0} href="#" target="_blank">
 					Open
@@ -63,7 +63,7 @@ export const Right = (args: TooltipProps) => {
 
 export const Top = (args: TooltipProps) => {
 	return (
-		<div style={{ marginTop: '5rem' }}>
+		<div style={{ marginTop: '50px' }}>
 			<Tooltip content="Download invoice" placement="top">
 				<Link tabIndex={0} href="#" target="_blank">
 					Open
@@ -75,7 +75,7 @@ export const Top = (args: TooltipProps) => {
 
 export const Bottom = (args: TooltipProps) => {
 	return (
-		<div style={{ marginBottom: '5rem' }}>
+		<div style={{ marginBottom: '50px' }}>
 			<Tooltip content="Download invoice" placement="bottom">
 				<Link tabIndex={0} href="#" target="_blank">
 					Open
@@ -167,8 +167,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<Tooltip
@@ -200,7 +200,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={'NO AVAILABLE IN STATEFULL COMPONENTS'}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -208,7 +208,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Inner: {

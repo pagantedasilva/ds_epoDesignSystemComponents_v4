@@ -60,6 +60,7 @@
 	--epods--color-bg-input: var(--epods--color-bluegrey-900);
 	--epods--color-bg-input-readonly: var(--epods--color-bluegrey-700);
 	--epods--color-bg-backdrop: var(--epods--color-grey-950);
+	--epods--color-bg-brand: var(--epods--color-grey-0);
 	/* Hover */
 	--epods--color-bg-hover: var(--epods--color-bluegrey-800);
 	--epods--color-bg-primary-hover: var(--epods--color-lightblue-200);
@@ -134,7 +135,7 @@
 	--epods--input-boxes-bg-hover: var(--epods--color-grey-200);
 	--epods--color-input-bg: var(--epods--color-grey-700);
 	--epods--border-color: var(--epods--color-bluegrey-900);
-	--epods--border-radius: 0.4rem; 
+	--epods--border-radius: 4px; 
 	*/
 
 	/* - */
@@ -257,12 +258,12 @@
 	--epods--border-color-separator: #567385;
 	--epods--border-color-dark: var(--epods--color-grey-0);
 	--epods--border-color-light: var(--epods--color-bluegrey-100);
-	--epods--border-radius: 0.4rem;
-	--epods--border-radius-sm: 0.2rem;
-	--epods--border-radius-lg: 0.8rem;
-	--epods--border-radius-badge: 0.8rem;
-	--epods--border-radius-tag: 1.2rem;
-	--epods--border-width: 0.1rem;
+	--epods--border-radius: 4px;
+	--epods--border-radius-sm: 2px;
+	--epods--border-radius-lg: 8px;
+	--epods--border-radius-badge: 8px;
+	--epods--border-radius-tag: 12px;
+	--epods--border-width: 1px;
 	/* TODO: MOVE STYLES :: LEGACY COMPONENTS (SIDEBAR - ANSERA) */
 	--epods--toolbar-button-height: 36px;
 	--epods--toolbar-button-width: 40px;

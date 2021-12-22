@@ -44,7 +44,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 								aria-label="Close"
 								className={css(focusRing)}
 							>
-								<CloseIcon role="none" style={{ color: 'var(--epods--color-text-primary)' }} />
+								<CloseIcon role="none" color="var(--epods--color-text-primary)" />
 							</span>
 						</StatefulTooltip>
 					</div>
@@ -64,7 +64,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 		},
 		DrawerContainer: {
 			style: () => ({
-				boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143,0.3)',
+				boxShadow: '0px 8px 16px 0px rgba(94, 124, 143,0.3)',
 				backgroundColor: 'var(--epods--color-bg)',
 				zIndex: 'var(--epods--zindex-drawer)' as any,
 			}),

@@ -86,7 +86,7 @@ export const Basic = () => {
 			<div className="d-flex">
 				<FormControl caption="Select the phase" label={<>Phase</>}>
 					<Dropdown
-						className={css({ width: '30rem', marginRight: '2rem' })}
+						className={css({ width: '350px', marginRight: '20px' })}
 						id="epo-dropdown-82728"
 						value={phaseValue}
 						onChange={params => setPhaseValue(params.value)}
@@ -95,7 +95,7 @@ export const Basic = () => {
 				</FormControl>
 				<FormControl caption="Select the application number" label={<>Application number</>}>
 					<Dropdown
-						className={css({ width: '200px' })}
+						className={css({ width: '300px' })}
 						id="epo-dropdown-82729"
 						value={appNumberValue}
 						onChange={params => setAppNumberValue(params.value)}
@@ -125,7 +125,7 @@ export const ApplicationNumberWithoutPhase = () => {
 			<div className="d-flex">
 				<FormControl caption="Select the application number" label={<>Application number</>}>
 					<Dropdown
-						className={css({ width: '30rem' })}
+						className={css({ width: '300px' })}
 						id="epo-dropdown-82729"
 						value={appNumberValue}
 						onChange={params => setAppNumberValue(params.value)}
@@ -154,7 +154,7 @@ export const DisplayDossierNumber = () => {
 			<div className="d-flex">
 				<FormControl caption="Select the phase" label={<>Phase</>}>
 					<Dropdown
-						className={css({ width: '30rem', marginRight: '2rem' })}
+						className={css({ width: '300px', marginRight: '20px' })}
 						id="epo-dropdown-82728"
 						value={phaseValue}
 						onChange={params => setPhaseValue(params.value)}
@@ -163,7 +163,7 @@ export const DisplayDossierNumber = () => {
 				</FormControl>
 				<FormControl caption="Select the application number" label={<>Application number</>}>
 					<Dropdown
-						className={css({ width: '30rem' })}
+						className={css({ width: '300px' })}
 						id="epo-dropdown-82729"
 						value={appNumberValue}
 						onChange={params => setAppNumberValue(params.value)}
@@ -186,8 +186,8 @@ export const DisplayDossierNumber = () => {
 const ListItemStyle = ({ $isHighlighted, $disabled }: { $isHighlighted: boolean; $disabled: boolean }) => {
 	return {
 		color: $disabled ? 'var(--epods--color-grey-600)' : 'var(--epods--color-grey-950)',
-		marginLeft: '0.4rem',
-		marginRight: '0.4rem',
+		marginLeft: '4px',
+		marginRight: '4px',
 		backgroundColor: $isHighlighted && !$disabled ? 'var(--epods--color-blue-50)' : 'none',
 		borderRadius: $disabled ? 0 : 'var(--epods--border-radius)',
 		border: 'var(--epods--border-width) solid transparent',
@@ -218,6 +218,11 @@ const SampleMenu = props => {
 			}}
 			items={props.items}
 			overrides={{
+				List: {
+					style: {
+						width: '248px',
+					},
+				},
 				Option: {
 					props: {
 						getItemLabel: (item: any) => {
@@ -297,7 +302,7 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 			<Button
 				className="ml-s h-auto p-xs"
 				theme="tertiary"
-				endEnhancer={() => <MIcon icon="more_vert" size="2.4rem" title="Open menu" />}
+				endEnhancer={() => <MIcon icon="more_vert" size="24px" title="Open menu" />}
 			/>
 		</StatefulPopover>
 	);
@@ -328,7 +333,7 @@ export const ApplicationNumberWithMenu = () => {
 			<div className="d-flex">
 				<FormControl caption="Select the phase" label={<>Phase</>}>
 					<Dropdown
-						className={css({ width: '30rem', marginRight: '2rem' })}
+						className={css({ width: '300px', marginRight: '20px' })}
 						id="epo-dropdown-82728"
 						value={phaseValue}
 						onChange={params => setPhaseValue(params.value)}
@@ -337,7 +342,7 @@ export const ApplicationNumberWithMenu = () => {
 				</FormControl>
 				<FormControl caption="Select the application number" label={<>Application number</>}>
 					<Dropdown
-						className={css({ width: '30rem' })}
+						className={css({ width: '300px' })}
 						id="epo-dropdown-82729"
 						value={appNumberValue}
 						onChange={params => setAppNumberValue(params.value)}

@@ -6,23 +6,23 @@
 	--epods--popover-text: var(--epods--color-text-inverted);
 	--epods--popover-background: var(--epods--color-bg-overlays);
 
-	--epods--popover-padding: 0.7rem;
+	--epods--popover-padding: 7px;
 	--epods--popover-fontSize: var(--epods--font-size-p);
-	--epods--popover-lineHeight: 2.4rem;
+	--epods--popover-lineHeight: 24px;
 
-	--epods--popover-dsComponentMarginTop: 0.4rem;
+	--epods--popover-dsComponentMarginTop: 4px;
 
 	z-index: 99;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--popover-padding: 0.8rem;
+		--epods--popover-padding: 8px;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--popover-padding: 0.9rem;
-		--epods--popover-lineHeight: 2.8rem;
+		--epods--popover-padding: 9px;
+		--epods--popover-lineHeight: 28px;
 
-		--epods--popover-dsComponentMarginTop: 0.5rem;
+		--epods--popover-dsComponentMarginTop: 5px;
 	}
 }
 
@@ -33,52 +33,52 @@
 	/**
 	POPOVER SIZING
 	*/
-	--epods--popover-large-size: 42.6rem;
-	--epods--popover-default-size: 38rem;
-	--epods--popover-compact-size: 38rem;
-	--epods--popover-mini-size: 33.5rem;
+	--epods--popover-large-size: 426px;
+	--epods--popover-default-size: 380px;
+	--epods--popover-compact-size: 380px;
+	--epods--popover-mini-size: 335px;
 
 	/**
 	TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
 	*/
-	--epods--popover-large-padding: 0.7rem;
-	--epods--popover-default-padding: 0.7rem;
-	--epods--popover-compact-padding: 0.7rem;
-	--epods--popover-mini-padding: 0.7rem;
+	--epods--popover-large-padding: 7px;
+	--epods--popover-default-padding: 7px;
+	--epods--popover-compact-padding: 7px;
+	--epods--popover-mini-padding: 7px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		/**
 		POPOVER SIZING
 		*/
-		--epods--popover-large-size: 42.8rem;
-		--epods--popover-default-size: 38.2rem;
-		--epods--popover-compact-size: 38.2rem;
-		--epods--popover-mini-size: 33.7rem;
+		--epods--popover-large-size: 428px;
+		--epods--popover-default-size: 382px;
+		--epods--popover-compact-size: 382px;
+		--epods--popover-mini-size: 337px;
 
 		/**
 		TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
 		*/
-		--epods--popover-large-padding: 0.8rem;
-		--epods--popover-default-padding: 0.8rem;
-		--epods--popover-compact-padding: 0.8rem;
-		--epods--popover-mini-padding: 0.8rem;
+		--epods--popover-large-padding: 8px;
+		--epods--popover-default-padding: 8px;
+		--epods--popover-compact-padding: 8px;
+		--epods--popover-mini-padding: 8px;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		/**
 		POPOVER SIZING
 		*/
-		--epods--popover-large-size: 47.6rem;
-		--epods--popover-default-size: 43rem;
-		--epods--popover-compact-size: 43rem;
-		--epods--popover-mini-size: 36.1rem;
+		--epods--popover-large-size: 476px;
+		--epods--popover-default-size: 430px;
+		--epods--popover-compact-size: 430px;
+		--epods--popover-mini-size: 361px;
 
 		/**
 		TOP/BOTTOM/LEFT/RIGHT PADDING SIZE
 		*/
-		--epods--popover-large-padding: 0.9rem;
-		--epods--popover-default-padding: 0.9rem;
-		--epods--popover-compact-padding: 0.9rem;
-		--epods--popover-mini-padding: 0.9rem;
+		--epods--popover-large-padding: 9px;
+		--epods--popover-default-padding: 9px;
+		--epods--popover-compact-padding: 9px;
+		--epods--popover-mini-padding: 9px;
 	}
 }

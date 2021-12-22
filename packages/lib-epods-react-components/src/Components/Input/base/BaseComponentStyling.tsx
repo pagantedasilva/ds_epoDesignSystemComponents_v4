@@ -96,7 +96,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 		ClearIconContainer: {
 			style: () => {
 				return {
-					paddingRight: '1.2rem',
+					paddingRight: '12px',
 				};
 			},
 		},

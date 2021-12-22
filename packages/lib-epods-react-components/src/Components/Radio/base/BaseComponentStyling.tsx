@@ -12,7 +12,7 @@ export const BaseComponentStyling = (props: any) => ({
 		style: () => {
 			return {
 				alignItems: 'center',
-				...marginSize('0', '0.2rem', '0', '0.2rem'),
+				...marginSize('0', '2px', '0', '2px'),
 				...paddingSize('0', '0', '0', '0'),
 			};
 		},
@@ -91,14 +91,14 @@ export const BaseComponentStyling = (props: any) => ({
 				height: $theme.checkbox.tickSize,
 				width: $theme.checkbox.tickSize,
 				borderStyle: 'solid',
-				...borderWidth('0.1rem'),
+				...borderWidth('1px'),
 				...borderColor('transparent'),
 				...styles,
 				...($isFocused
 					? styles.boxShadow
 						? // merge box shadow with focus ring
 						  {
-								boxShadow: `${styles.boxShadow}, 0 0 0 0.2rem var(--epods--color-focus)`,
+								boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-focus)`,
 						  }
 						: focusRing
 					: {}),

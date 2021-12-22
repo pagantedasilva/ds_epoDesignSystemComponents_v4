@@ -71,7 +71,7 @@ export const PlaygroundLite = ({
 	ignoreBoundary = true,
 	...args
 }: IPropTypes) => (
-	<div className="d-flex" style={{ height: '20rem', width: '100%', alignItems: 'center', justifyContent: 'center' }}>
+	<div className="d-flex" style={{ height: '200px', width: '100%', alignItems: 'center', justifyContent: 'center' }}>
 		<StatefulPopover
 			{...args}
 			placement={placement}
@@ -80,7 +80,7 @@ export const PlaygroundLite = ({
 			dismissOnClickOutside={dismissOnClickOutside}
 			ignoreBoundary={ignoreBoundary}
 			content={({ close }) => (
-				<div style={{ maxWidth: '35rem' }}>
+				<div style={{ maxWidth: '350px' }}>
 					<p>Check the following link for more information:</p>
 					<Button theme="tertiary" onClick={close} iconBefore="open_in_new">
 						Open all notifications

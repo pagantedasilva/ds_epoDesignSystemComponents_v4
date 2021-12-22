@@ -1,6 +1,6 @@
 import React from 'react';
 import { useStyletron } from 'baseui';
-import { Toast } from 'baseui/toast';
+import { Toast, ToastOverrides } from 'baseui/toast';
 import { Link } from '../Link';
 import { MIcon } from '../Icon';
 import {
@@ -57,6 +57,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		textToShow = props.text.substring(0, limit) + '';
 	}
 
+	const _overrides = overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)
+
 	return (
 		<span className={css(props.noShadow ? snackbarBaseStylesInline : snackbarBaseStyles)}>
 			<div className={props.className}>
@@ -64,7 +66,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					ref={ref}
 					{...rest}
 					overrides={
-						overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)
+						_overrides
 					}
 				>
 					<div className={css(snackbarBodyStyle)}>
@@ -79,11 +81,11 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 									ignoreBoundary
 									content={props.title || automaticTitles[kind]} // TODO: review v.3 confirm the tooltip is above of the feedback box
 								>
-									<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'2.4rem'}></MIcon>
+									<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
 								</StatefulTooltip>
 							)}
 							{!props.hideIcon && !props.displayTitleOnTooltip && (
-								<MIcon icon={kindIcon} color={colorIcon} size={'2.4rem'} aria-hidden="true"></MIcon>
+								<MIcon icon={kindIcon} color={colorIcon} size={'24px'} aria-hidden="true"></MIcon>
 							)}
 						</div>
 						<div className={css(fluidBodyContentStyle)}>

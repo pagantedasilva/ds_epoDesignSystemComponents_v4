@@ -38,7 +38,7 @@ exports[`Card component is rendered with react node body 1`] = `
       </div>
     </div>
     <div
-      style="margin-top: 0rem; margin-bottom: 0rem; height: 0.1rem;"
+      style="margin-top: 0px; margin-bottom: 0px; height: 1px;"
     />
     <div
       class="epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp"
@@ -81,7 +81,7 @@ exports[`Card component is rendered with thumbnail 1`] = `
       </div>
     </div>
     <div
-      style="margin-top: 0rem; margin-bottom: 0rem; height: 0.1rem;"
+      style="margin-top: 0px; margin-bottom: 0px; height: 1px;"
     />
     <div
       class="epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp"
@@ -141,7 +141,7 @@ exports[`Card component is rendered without icon 1`] = `
       />
     </div>
     <div
-      style="margin-top: 0rem; margin-bottom: 0rem; height: 0.1rem;"
+      style="margin-top: 0px; margin-bottom: 0px; height: 1px;"
     />
     <div
       class="epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp"

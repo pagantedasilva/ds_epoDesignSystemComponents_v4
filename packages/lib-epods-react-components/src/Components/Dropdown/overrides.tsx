@@ -91,6 +91,7 @@ export const overrides = (
 				return {
 					...display,
 					...inputSizesStyle(props),
+					color: 'var(--epods--color-text-secondary)',
 				};
 			},
 		},
@@ -111,7 +112,7 @@ export const overrides = (
 					className={css({
 						pointerEvents: 'none',
 						display: 'block',
-						height: '1.8rem',
+						height: '18px',
 						lineHeight: 'var(--epods--font-size-p)',
 					})}
 				>
@@ -148,7 +149,7 @@ export const overrides = (
 					<span
 						className={css({
 							display: 'block',
-							height: '1.8rem',
+							height: '18px',
 							lineHeight: 'var(--epods--font-size-p)',
 						})}
 						onKeyPress={onKeyPress}
@@ -161,7 +162,7 @@ export const overrides = (
 		IconsContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
+					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
 				};
 			},
 		},

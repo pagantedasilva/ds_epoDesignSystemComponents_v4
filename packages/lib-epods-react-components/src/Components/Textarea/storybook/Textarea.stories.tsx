@@ -190,8 +190,8 @@ export const FocusAndRef = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<FormControl label="Label:">
@@ -236,8 +236,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<FormControl label="Label:">
@@ -250,7 +250,7 @@ export const RefOverrides = () => {
 						overrides={{
 							InputContainer: {
 								style: ({ $isFocused }) => {
-									const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
+									const bs = $isFocused ? {} : { boxShadow: '0 0 12px -6px black inset' };
 									return {
 										...bs,
 										background: '#f2f2f2',
@@ -293,7 +293,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Ref result">
@@ -301,7 +301,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value2}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -309,11 +309,11 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={`{
 	InputContainer: {
 		style: ({ $isFocused }) => {
-			const bs = $isFocused ? {} : { boxShadow: '0 0 1.2rem -0.6rem black inset' };
+			const bs = $isFocused ? {} : { boxShadow: '0 0 12px -6px black inset' };
 			return {
 				...bs,
 				background: '#f2f2f2',

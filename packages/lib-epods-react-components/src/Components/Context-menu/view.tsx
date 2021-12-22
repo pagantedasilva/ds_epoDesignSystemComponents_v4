@@ -47,7 +47,7 @@ export const LabelView = (props: any) => {
 					whiteSpace: 'nowrap',
 					overflow: 'hidden',
 					textOverflow: 'ellipsis',
-					paddingRight: '1.6rem',
+					paddingRight: '16px',
 				}}
 			>
 				{children}

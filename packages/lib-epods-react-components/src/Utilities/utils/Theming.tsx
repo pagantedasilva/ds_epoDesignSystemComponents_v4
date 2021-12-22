@@ -9,13 +9,13 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 		<MIcon
 			{...args}
 			icon="close"
-			size="1.8rem"
+			size="18px"
 			role={role}
 			tabIndex={tabIndex}
+			color="var(--epods--color-text-primary)"
 			className={css({
 				cursor: 'pointer',
 				':focus': focusRing,
-				color: 'var(--epods--color-text-primary)',
 				...style,
 			})}
 		/>

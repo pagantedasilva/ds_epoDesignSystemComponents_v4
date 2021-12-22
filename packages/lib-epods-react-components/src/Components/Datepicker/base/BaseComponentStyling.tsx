@@ -15,13 +15,13 @@ import { CloseIcon } from '../../../Utilities/utils/Theming';
 const monthButtonsStyling = {
 	backgroundColor: 'transparent',
 	fill: 'var(--epods--color-text-primary)',
-	fontSize: '1.8rem',
-	width: '2.0rem',
-	height: '2.0rem',
+	fontSize: '18px',
+	width: '20px',
+	height: '20px',
 	':focus': {
 		outline: 'none !important',
 		border: 'none !important',
-		boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+		boxShadow: '0 0 0 2px var(--epods--color-focus)',
 	},
 };
 
@@ -45,11 +45,11 @@ export const BaseComponentStyling = (props: any) => ({
 	MonthYearSelectButton: {
 		style: ({ $theme }: any) => {
 			return {
-				height: '2.6rem',
+				height: '26px',
 				...borderRadius('var(--epods--border-radius)'),
 				':focus': {
 					outline: '0',
-					boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+					boxShadow: '0 0 0 2px var(--epods--color-focus)',
 				},
 			};
 		},

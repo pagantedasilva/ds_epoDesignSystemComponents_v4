@@ -4,10 +4,10 @@
 [data-epo='epo-dropdown-#{$version}'],
 :root ::part(epo-dropdown-#{$version}) {
 
-	--epods--list-item-large-height: 3.6rem;
-	--epods--list-item-default-height: 3rem;
-	--epods--list-item-compact-height: 2.6rem;
-	--epods--list-item-mini-height: 2.2rem;
+	--epods--list-item-large-height: 36px;
+	--epods--list-item-default-height: 30px;
+	--epods--list-item-compact-height: 26px;
+	--epods--list-item-mini-height: 22px;
 
 	--epods--dropdown-large-font-size: var(--epods--font-size-h4);
 	--epods--dropdown-default-font-size: var(--epods--font-size-h5);
@@ -20,16 +20,16 @@
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 
-		--epods--list-item-large-height: 4.4rem;
-		--epods--list-item-default-height: 3.6rem;
-		--epods--list-item-compact-height: 3rem;
-		--epods--list-item-mini-height: 2.4rem;
+		--epods--list-item-large-height: 44px;
+		--epods--list-item-default-height: 36px;
+		--epods--list-item-compact-height: 30px;
+		--epods--list-item-mini-height: 24px;
 	}
 }
 
 ul[data-epo="epo-list"] li:not([role="option"]),
 ul[data-baseweb="menu"] li:not([role="option"]) {
-    border-bottom: 0.1rem solid var(--epods--color-bluegrey-100);
+    border-bottom: 1px solid var(--epods--color-bluegrey-100);
     font-family: var(--epods--font-secondary);
     color: var(--epods--color-text-secondary);
     padding-left: var(--epods--space-inset-s);
