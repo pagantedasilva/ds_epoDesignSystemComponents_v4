@@ -484,6 +484,7 @@ export const BaseComponent = (args: InputProps) => {
 	return (
 		<FormControl label={'Baseweb input with DS styling on it'} caption="Optional help text" className="w-16-24">
 			<BaseInput
+				clearable
 				value={value}
 				onChange={event => setValue(event.currentTarget.value)}
 				aria-label="Base input"

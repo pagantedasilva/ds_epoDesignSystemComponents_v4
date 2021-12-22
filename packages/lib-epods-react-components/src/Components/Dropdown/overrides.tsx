@@ -14,7 +14,7 @@ import {
 } from './styles';
 import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { CloseIcon, marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
+import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
 

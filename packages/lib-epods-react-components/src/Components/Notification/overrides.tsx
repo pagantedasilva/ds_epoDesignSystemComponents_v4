@@ -34,7 +34,6 @@ export const overrides = (props: ISmartProps) => {
 			},
 		},
 		CloseIcon: {
-			// TODO: add florinel's lint-tab fix
 			component: (restProps: any) => <CloseButtonComponent {...restProps} />,
 		},
 	};

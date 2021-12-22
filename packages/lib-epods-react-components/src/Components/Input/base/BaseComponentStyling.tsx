@@ -12,7 +12,7 @@ import {
 	InputSpacing,
 	InputColorStyle,
 } from '../styles';
-import { CloseIcon } from '../../../Utilities/utils/Theming';
+import { CloseIconComponent } from '../../../Utilities/utils/Theming';
 import * as meta from '../../../meta-data.json';
 import { InputProps as BaseUIInputProps } from 'baseui/input';
 
@@ -84,7 +84,7 @@ export const BaseComponentStyling = (props: BaseUIInputProps = {}) => {
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIcon {...args} />,
+			}: any) => <CloseIconComponent {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {

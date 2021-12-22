@@ -26,7 +26,14 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 	);
 };
 
-export const CloseIconComponent = ({ onClick, onKeyPress, style = {} }: any) => {
+export const CloseIconComponent = ({
+	onClick,
+	onKeyPress,
+	style = {},
+	role = 'button',
+	tabIndex = 0,
+	...args
+}: any) => {
 	const onKeyPressLocal = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -58,7 +65,19 @@ export const CloseIconComponent = ({ onClick, onKeyPress, style = {} }: any) => 
 					aria-label="Close"
 					className={css({ display: 'flex' })}
 				>
-					<CloseIcon role="none" color="var(--epods--color-text-primary)" />
+					<MIcon
+						{...args}
+						icon="close"
+						size="18px"
+						role={role}
+						tabIndex={tabIndex}
+						color="var(--epods--color-text-primary)"
+						className={css({
+							cursor: 'pointer',
+							':focus': focusRing,
+							...style,
+						})}
+					/>
 				</span>
 			</StatefulTooltip>
 		</div>
@@ -72,6 +91,7 @@ export const CloseButtonComponent = ({ onClick, color }: any) => {
 	const onKeyPress = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+
 		if (enterOrSpace) {
 			e.preventDefault();
 			onClick(e);
