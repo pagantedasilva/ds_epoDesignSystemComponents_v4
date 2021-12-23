@@ -113,14 +113,14 @@ const cssDefaultPhaseStyling = (theme: typeof Theme) => ({
 	label: '',
 	color: 'var(--epods--color-bg)',
 	backgroundColor: 'var(--epods--color-bg)',
-	borderLeft: `0.1rem solid var(--epods--color-text-primary)`,
+	borderLeft: `1px solid var(--epods--color-text-primary)`,
 	borderRight: 'none',
-	borderTop: `0.1rem solid var(--epods--color-text-primary)`,
-	borderBottom: `0.1rem solid var(--epods--color-text-primary)`,
+	borderTop: `1px solid var(--epods--color-text-primary)`,
+	borderBottom: `1px solid var(--epods--color-text-primary)`,
 });
 
 export const cssApplicationNumberContainer = (theme: typeof Theme) => ({
-	border: '0.1rem solid var(--epods--color-grey-0)',
+	border: '1px solid var(--epods--color-grey-0)',
 	display: 'flex',
 	borderRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
 });

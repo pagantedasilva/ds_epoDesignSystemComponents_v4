@@ -130,7 +130,7 @@ export const ApplicationNumber = {
 	languageTOBackgroundColor: 'var(--epods--color-red-900)',
 
 	procedureBorderColor: 'var(--epods--color-grey-1000)',
-	procedureBorderWidth: '0.1rem',
+	procedureBorderWidth: '1px',
 
 	height: 'var(--epods--application-number-height)',
 	fontSize: 'var(--epods--application-number-font-size)',

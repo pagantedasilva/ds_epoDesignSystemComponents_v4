@@ -49,7 +49,7 @@ const procedureTypes: { [key: string]: { label: string; code: string } } = {
 	NS_RO: { label: 'RO', code: 'RO' },
 	NS_CO: { label: 'CO', code: 'CO' },
 	NS_IO: { label: 'IO', code: 'IO' },
-	NS_MO: { label: 'MO', code: 'NO' },
+	NS_MO: { label: 'MO', code: 'MO' },
 	NS_SN: { label: 'SN', code: 'SN' },
 	NS_LT: { label: 'LT', code: 'LT' },
 	NS_NO: { label: 'NO', code: 'NO' },
@@ -69,8 +69,6 @@ function ViewLocal(props: IDummyProps) {
 	};
 
 	const handleOnKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, value: string) => {
-		console.log('copy value', value);
-
 		if ([' ', 'Enter'].includes(event.key)) {
 			writeToClipboard(value);
 		}

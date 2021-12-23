@@ -209,7 +209,7 @@ const SampleMenu = props => {
 	return (
 		<List
 			styleListContainer={{
-				width: '24.8rem',
+				width: '248px',
 				boxShadow: '0 0 0 transparent',
 			}}
 			onItemSelect={item => {
