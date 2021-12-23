@@ -26,7 +26,7 @@ export const ColorPalette = {
 	blueGrey500: 'var(--epods--color-bluegrey-500)',
 	blueGrey600: 'var(--epods--color-bluegrey-600)',
 	blueGrey700: 'var(--epods--color-bluegrey-700)',
-	blueGrey800: 'red', // 'var(--epods--color-bluegrey-800)',
+	blueGrey800: 'var(--epods--color-bluegrey-800)',
 	blueGrey900: 'var(--epods--color-bluegrey-900)',
 	blueGreyA100: 'var(--epods--color-bluegrey-a-100)',
 	blueGreyA200: 'var(--epods--color-bluegrey-a-200)',
