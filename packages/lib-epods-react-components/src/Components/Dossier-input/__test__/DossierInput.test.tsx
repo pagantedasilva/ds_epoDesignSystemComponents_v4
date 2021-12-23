@@ -96,15 +96,15 @@ describe.only('Dossier-input component', () => {
 		expect(screen.getByText(NO_RESULTS_FROUND_MESSAGE)).toBeInTheDocument();
 	});
 
-	xtest('is rendered with base icons', async () => {
-		render(<DossierInputWithThemeDefault />);
+	test('is rendered with base icons', async () => {
+		const { container } = render(<DossierInputWithThemeDefault />);
 		const input = screen.getByLabelText('Search dossier');
 
-		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 		await fireEvent.click(screen.getByLabelText('Open modal'));
 		await fireEvent.change(input, { target: { value: 'aa' } });
-		expect(screen.getByText('keyboard_arrow_up')).toBeInTheDocument();
-		expect(screen.getByText('search')).toBeInTheDocument();
-		expect(screen.getByText('open_in_new')).toBeInTheDocument();
+		expect(container.querySelector('.icon-keyboard_arrow_up')).toBeInTheDocument();
+		expect(container.querySelector('.icon-search')).toBeInTheDocument();
+		expect(container.querySelector('.icon-open_in_new')).toBeInTheDocument();
 	});
 });
