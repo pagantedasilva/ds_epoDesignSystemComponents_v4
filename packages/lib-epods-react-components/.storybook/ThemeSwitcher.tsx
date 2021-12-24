@@ -26,7 +26,7 @@ export const ThemeSwitcher = ({ children }: any) => {
 	};
 
 	return (
-		<div className={`p-m bg-body text-body`}>
+		<div className={'p-m bg-body text-body'}>
 			<div className="float-right">
 				<Button
 					theme="minimal"
