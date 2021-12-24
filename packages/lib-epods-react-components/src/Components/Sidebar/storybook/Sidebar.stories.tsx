@@ -174,7 +174,6 @@ export const MultipleTopAndBottomLinks = () => {
 				})}
 			>
 				<Sidebar
-					asOverlay
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
 							<SidebarItem icon="account_balance" href="javascript:void(0)">

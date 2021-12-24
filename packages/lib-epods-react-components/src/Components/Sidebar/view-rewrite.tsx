@@ -10,6 +10,7 @@ import { STYLES, itemStyles } from './styles';
 import { IDummyProps } from './types';
 import { StatefulTooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
+import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest }) => {
 	const [css] = useStyletron();
@@ -20,16 +21,12 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest })
 
 	return (
 		<nav className={css(STYLES.GROUP)} {...rest} data-gg="me">
-			<ul role="list" className={css(STYLES.GROUP_LIST)}>
+			<ul className={css(STYLES.GROUP_LIST)}>
 				{React.Children.map(children || null, (child, i) => {
 					if (!child) {
 						return null;
 					}
-					return (
-						<li key={i} role="listitem">
-							{child}
-						</li>
-					);
+					return <li key={i}>{child}</li>;
 				})}
 			</ul>
 		</nav>
@@ -149,6 +146,36 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		throw new Error('Sidebar needs to have either one of `children` or `bottomGroup` passed as prop.');
 	}
 
+	const onClickPinButton = () => {
+		/**
+		 * When hover is not active then content is pushed and the sidebar stays
+		 */
+		const collapseState = isHoverActive ? false : !isCollapsed;
+		setIsCollapsed(collapseState);
+		setIsHoverActive(false);
+		/**
+		 * Needed only when content is pushed. e.g. You don't need to push if you don't
+		 * have overlay active. Content is pushed by default
+		 */
+		if (asOverlay) {
+			setIsContentPushed(!isContentPushed);
+		}
+	};
+
+	const onMouseEnter = () => {
+		if (!isContentPushed) {
+			setIsCollapsed(false);
+			setIsHoverActive(true);
+		}
+	};
+
+	const onMouseLeave = () => {
+		if (!isContentPushed) {
+			setIsCollapsed(true);
+			setIsHoverActive(false);
+		}
+	};
+
 	useDidUpdateEffect(() => {
 		if (collapseButton.current) {
 			// @ts-ignore
@@ -157,9 +184,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 		onIsCollapsedChange && onIsCollapsedChange(isCollapsed);
 	}, [isCollapsed]);
 
+	/**
+	 * To create space for Pin button
+	 */
+	const sidebarContainerHeight = { height: asOverlay ? 'calc(100% - 58px)' : '100%' };
 	const parentClassName = isContentPushed
-		? css({ height: '100%' })
-		: css({ position: 'relative', width: '9rem', height: '100%' });
+		? css(sidebarContainerHeight)
+		: css({ position: 'relative', width: '90px', ...sidebarContainerHeight });
 
 	return (
 		<SidebarContext.Provider
@@ -180,21 +211,11 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 									isCollapsed && isHoverActive ? '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)' : 'none',
 							}) + ` ${className || ''}	`
 						}
-						onMouseEnter={() => {
-							if (!isContentPushed) {
-								setIsCollapsed(false);
-								setIsHoverActive(true);
-							}
-						}}
-						onMouseLeave={() => {
-							if (!isContentPushed) {
-								setIsCollapsed(true);
-								setIsHoverActive(false);
-							}
-						}}
+						onMouseEnter={onMouseEnter}
+						onMouseLeave={onMouseLeave}
 						{...restWithoutClassName}
 					>
-						{!hideCollapseButton && collapseButtonPlacement === 'top' && (
+						{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'top' && (
 							<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 								<SidebarItem
 									as="button"
@@ -215,27 +236,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						<div className={css(STYLES.SCROLLABLE_CONTAINER)}>{children}</div>
 						<div className={css(STYLES.LAST_GROUP)}>
 							{bottomGroup}
-							{!hideCollapseButton && collapseButtonPlacement === 'bottom' && (
+							{!asOverlay && !hideCollapseButton && collapseButtonPlacement === 'bottom' && (
 								<div ref={collapseButton} className={css(STYLES.COLLAPSE_BUTTON_CONTAINER)}>
 									<SidebarItem
 										as="button"
 										icon={isHoverActive || isCollapsed ? 'navigate_next' : 'navigate_before'}
 										icononly={isCollapsed?.toString()}
-										onClick={() => {
-											/**
-											 * When hover is not active then content is pushed and the sidebar stays
-											 */
-											const collapseState = isHoverActive ? false : !isCollapsed;
-											setIsCollapsed(collapseState);
-											setIsHoverActive(false);
-											/**
-											 * Needed only when content is pushed. e.g. You don't need to push if you don't
-											 * have overlay active. Content is pushed by default
-											 */
-											if (asOverlay) {
-												setIsContentPushed(!isContentPushed);
-											}
-										}}
+										onClick={onClickPinButton}
 										aria-pressed={isCollapsed}
 										aria-label="collapse"
 										data-epo="epo-sidebar-collapse"
@@ -247,6 +254,35 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						</div>
 					</div>
 				</div>
+				{asOverlay ? (
+					<button
+						className={css({
+							width: isContentPushed ? '100%' : '93px',
+							background: 'var(--epods--item-bg)',
+							height: '32px',
+							display: 'flex',
+							alignItems: 'center',
+							justifyContent: isContentPushed ? 'flex-end' : 'flex-start',
+							oultine: '1px solid var(--epods--border-color-separator)',
+							border: '1px solid var(--epods--border-color-separator)',
+							...paddingSize('28px', '28px', '28px', '28px'),
+							boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
+						})}
+						onClick={onClickPinButton}
+						onMouseEnter={onMouseEnter}
+						onMouseLeave={onMouseLeave}
+					>
+						<MIcon
+							icon={isContentPushed ? 'keyboard_arrow_left' : 'keyboard_arrow_right'}
+							size="24px"
+							className={css({
+								...STYLES.ICON,
+							})}
+						/>
+					</button>
+				) : (
+					<span></span>
+				)}
 			</FocusManager>
 		</SidebarContext.Provider>
 	);
