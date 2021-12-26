@@ -462,10 +462,17 @@ export const BaseComponent = (args: ButtonGroupProps) => {
 	};
 
 	return (
-		<BaseComponentButtonGroup onClick={onClickHandle} selected={selected} {...args}>
-			<Button>Primary</Button>
-			<Button>Primary</Button>
-			<Button>Primary</Button>
-		</BaseComponentButtonGroup>
+		<>
+			<BaseComponentButtonGroup onClick={onClickHandle} selected={selected} {...args}>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+			</BaseComponentButtonGroup>
+			<BaseComponentButtonGroup onClick={onClickHandle} selected={selected} {...args}>
+				<Button theme="secondary">Secondary</Button>
+				<Button theme="secondary">Secondary</Button>
+				<Button theme="secondary">Secondary</Button>
+			</BaseComponentButtonGroup>
+		</>
 	);
 };

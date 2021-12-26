@@ -10,7 +10,7 @@ export const BaseComponentStyling = (props: any, childrenText: any, ariaChecked:
 				return {
 					...buttonBaseStyle(props),
 					...buttonSizes(props, props, childrenText),
-					...buttonKinds({ ...props, kind: props.theme }, isSelected, props.navigationStyle), //TODO: review 3.0 (Kind or theme)
+					...buttonKinds({ ...props, theme: props.kind }, isSelected, props.navigationStyle),
 					...shapes(props),
 					position: 'relative',
 				};
