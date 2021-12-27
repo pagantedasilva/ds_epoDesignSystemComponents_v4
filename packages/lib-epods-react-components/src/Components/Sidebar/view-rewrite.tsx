@@ -73,7 +73,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 					size={'medium'}
 					className={css({
 						...STYLES.ICON,
-						...(isCollapsed && false ? {} : STYLES.ICON_WITH_TEXT),
+						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
 					})}
 				/>
 			) : null}
@@ -247,7 +247,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 										aria-label="collapse"
 										data-epo="epo-sidebar-collapse"
 									>
-										{isHoverActive ? 'Persist expand' : isCollapsed ? 'Expand' : 'Collapse'}
+										{isCollapsed ? 'Expand' : 'Collapse'}
 									</SidebarItem>
 								</div>
 							)}
