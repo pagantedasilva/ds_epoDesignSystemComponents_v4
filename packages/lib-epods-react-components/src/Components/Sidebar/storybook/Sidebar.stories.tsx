@@ -16,15 +16,18 @@ export default {
 	},
 };
 
+const boxShadow = '3px 0px 3px -3px gray';
+const sideBarContainerStyle = { background: '#fafafa', height: '600px', display: 'flex' };
+
 export const OnlyTopLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow,
 					height: '100%',
 				})}
 			>
@@ -62,11 +65,11 @@ export const OnlyBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow,
 					height: '100%',
 				})}
 			>
@@ -106,11 +109,11 @@ export const TopAndBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow,
 					height: '100%',
 				})}
 			>
@@ -165,11 +168,11 @@ export const MultipleTopAndBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow,
 					height: '100%',
 				})}
 			>
@@ -288,11 +291,11 @@ export const LinksAndButtons = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow,
 					height: '100%',
 				})}
 			>
@@ -325,11 +328,11 @@ export const WithReactRouter = () => {
 	}
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow,
 					height: '100%',
 				})}
 			>
@@ -402,11 +405,11 @@ export const WithMenuItem = () => {
 		);
 	}
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow,
 					height: '100%',
 				})}
 			>
@@ -452,11 +455,11 @@ export const SidebarWithOverlay = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '60rem', display: 'flex' })}>
+		<div className={css(sideBarContainerStyle)}>
 			<div
 				className={css({
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow,
 					height: '100%',
 				})}
 			>

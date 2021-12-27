@@ -20,7 +20,7 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest })
 	}
 
 	return (
-		<nav className={css(STYLES.GROUP)} {...rest} data-gg="me">
+		<nav className={css(STYLES.GROUP)} {...rest}>
 			<ul className={css(STYLES.GROUP_LIST)}>
 				{React.Children.map(children || null, (child, i) => {
 					if (!child) {
@@ -129,7 +129,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	bottomGroup,
 	children,
 	onIsCollapsedChange,
-	widthExpanded = '38rem',
+	widthExpanded = '380px',
 	collapseButtonPlacement = 'bottom',
 	hideCollapseButton = false,
 	asOverlay = false,
@@ -208,7 +208,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								position: 'relative',
 								overflow: 'visible',
 								boxShadow:
-									isCollapsed && isHoverActive ? '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)' : 'none',
+									isCollapsed && isHoverActive ? '0px 16px 32px rgba(69, 90, 100, 0.3)' : 'none',
 							}) + ` ${className || ''}	`
 						}
 						onMouseEnter={onMouseEnter}
@@ -266,7 +266,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 							oultine: '1px solid var(--epods--border-color-separator)',
 							border: '1px solid var(--epods--border-color-separator)',
 							...paddingSize('28px', '28px', '28px', '28px'),
-							boxShadow: '0rem 1.6rem 3.2rem rgba(69, 90, 100, 0.3)',
+							boxShadow: '0px 16px 32px rgba(69, 90, 100, 0.3)',
 						})}
 						onClick={onClickPinButton}
 						onMouseEnter={onMouseEnter}
