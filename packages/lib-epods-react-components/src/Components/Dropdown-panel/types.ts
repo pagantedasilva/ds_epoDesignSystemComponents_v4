@@ -12,17 +12,7 @@ export const SIZE = {
 	large: 'large',
 };
 
-// export interface ISmartProps {
-// 	smartProp1: boolean;
-// }
-
 export interface ISmartState {}
-
-// export interface IDummyProps {
-// 	dummyProp1: ISmartProps['smartProp1'];
-// 	dummyProp2: ISmartState['smartState1'];
-// 	dummyProp3: boolean;
-// }
 
 // // Dummy and Smart shared props
 export interface ISharedOwnProps {
@@ -35,11 +25,6 @@ export interface ISharedOwnProps {
 	onAction?: (e?: any) => void;
 	multiple?: boolean;
 	id?: string;
-	// Custom props shared between smart and dummy
-	// dossierCodesResult: string[];
-	// lastDossierCodesOpened: string[];
-	// onOpen: React.MouseEventHandler<HTMLButtonElement>;
-	// onSearchInputChanged: (dossierCode: string) => any;
 }
 
 type ISharedExternalProps = AccordionProps & StatefulPanelProps; // External libraries props shared between smart and dummy
@@ -71,6 +56,4 @@ export interface IDummyOwnProps {
 }
 
 // // Types for event handlings
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+export interface IHandlers {}
