@@ -3,7 +3,7 @@ import { ISmartProps } from './types';
 
 import { SidebarItemProps as _SidebarItemProps } from './types';
 import { SidebarGroupProps as _SidebarGroupProps } from './types';
-import { CustomSidebar, SidebarItem as _SidebarItem, SidebarGroup as _SidebarGroup } from './view-rewrite';
+import { CustomSidebar, SidebarItem as _SidebarItem, SidebarGroup as _SidebarGroup } from './view';
 
 export type SidebarItemProps = _SidebarItemProps;
 export type SidebarGroupProps = _SidebarGroupProps;

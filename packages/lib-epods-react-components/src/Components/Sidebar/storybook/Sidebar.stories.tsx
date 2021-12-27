@@ -1,3 +1,4 @@
+/* eslint-disable no-script-url */
 import { StatefulPopover } from '../../Popover';
 import React from 'react';
 import { useUID } from 'react-uid';
@@ -20,7 +21,14 @@ export const OnlyTopLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
+		<div
+			className={css({
+				background: '#fafafa',
+				height: '600px',
+				display: 'flex',
+				color: 'var(--epods--color-grey-950)',
+			})}
+		>
 			<div
 				className={css({
 					background: '#ffffff',
@@ -64,7 +72,14 @@ export const OnlyBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
+		<div
+			className={css({
+				background: '#fafafa',
+				height: '600px',
+				display: 'flex',
+				color: 'var(--epods--color-grey-950)',
+			})}
+		>
 			<div
 				className={css({
 					background: '#ffffff',
@@ -110,7 +125,14 @@ export const TopAndBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
+		<div
+			className={css({
+				background: '#fafafa',
+				height: '600px',
+				display: 'flex',
+				color: 'var(--epods--color-grey-950)',
+			})}
+		>
 			<div
 				className={css({
 					background: '#ffffff',
@@ -171,7 +193,14 @@ export const MultipleTopAndBottomLinks = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
+		<div
+			className={css({
+				background: '#fafafa',
+				height: '600px',
+				display: 'flex',
+				color: 'var(--epods--color-grey-950)',
+			})}
+		>
 			<div
 				className={css({
 					background: '#ffffff',
@@ -296,7 +325,14 @@ export const LinksAndButtons = () => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
+		<div
+			className={css({
+				background: '#fafafa',
+				height: '600px',
+				display: 'flex',
+				color: 'var(--epods--color-grey-950)',
+			})}
+		>
 			<div
 				className={css({
 					background: '#ffffff',
@@ -335,7 +371,14 @@ export const WithReactRouter = () => {
 	}
 
 	return (
-		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
+		<div
+			className={css({
+				background: '#fafafa',
+				height: '600px',
+				display: 'flex',
+				color: 'var(--epods--color-grey-950)',
+			})}
+		>
 			<div
 				className={css({
 					background: '#ffffff',
@@ -414,7 +457,14 @@ export const WithMenuItem = () => {
 		);
 	}
 	return (
-		<div className={css({ background: '#fafafa', height: '600px', display: 'flex' })}>
+		<div
+			className={css({
+				background: '#fafafa',
+				height: '600px',
+				display: 'flex',
+				color: 'var(--epods--color-grey-950)',
+			})}
+		>
 			<div
 				className={css({
 					background: '#ffffff',

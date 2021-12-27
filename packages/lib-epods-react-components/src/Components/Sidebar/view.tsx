@@ -1,3 +1,4 @@
+/* eslint-disable jsx-a11y/no-redundant-roles */
 import React from 'react';
 import { styled } from 'baseui';
 import { useStyletron } from 'baseui';
@@ -73,7 +74,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon ? (
 				<MIcon
 					icon={icon}
-					size={"medium"}
+					size={'medium'}
 					className={css({
 						...STYLES.ICON,
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
@@ -171,7 +172,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								icononly={isCollapsed?.toString()}
 								onClick={() => {
 									setIsCollapsed(!isCollapsed);
-									// debugger;
 								}}
 								aria-pressed={isCollapsed}
 								aria-label="collapse"
@@ -192,7 +192,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 									icononly={isCollapsed?.toString()}
 									onClick={() => {
 										setIsCollapsed(!isCollapsed);
-										// debugger;
 									}}
 									aria-pressed={isCollapsed}
 									aria-label="collapse"
