@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { List } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -18,19 +19,29 @@ const items = [
 ];
 
 describe('List component', () => {
-	test('is rendered with base icons', () => {
-		const DPComponent = wrappedWithTheme(
-			<List
-				onItemSelect={(item: any) => {
-					console.log(`${item.item.label} selected`);
-				}}
-				items={items}
-				styleListContainer={{
-					width: '300px',
-				}}
-			/>,
-		);
-		render(<DPComponent />);
+	const DPComponentDefault = wrappedWithTheme(
+		<List
+			onItemSelect={(item: any) => {
+				console.log(`${item.item.label} selected`);
+			}}
+			items={items}
+			styleListContainer={{
+				width: '300px',
+			}}
+		/>,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	xtest('is rendered with base icons', () => {
+		render(<DPComponentDefault />);
 
 		expect(screen.getByText('chevron_right')).toBeInTheDocument();
 	});

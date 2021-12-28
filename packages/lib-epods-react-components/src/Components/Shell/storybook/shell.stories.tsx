@@ -122,11 +122,11 @@ export function ShellV2() {
 							<Button theme="toggle" className="h-100 border-0 rounded-0">
 								<span
 									className={css({
-										padding: '0.7rem',
-										fontSize: '1.4rem',
+										padding: '7px',
+										fontSize: '14px',
 										borderRadius: '50%',
 										color: 'var(--epods--color-white)',
-										lineHeight: '1.8rem',
+										lineHeight: '18px',
 										backgroundColor: 'var(--epods--color-bluegrey-500)',
 									})}
 								>

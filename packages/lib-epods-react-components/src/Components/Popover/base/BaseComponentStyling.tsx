@@ -12,7 +12,7 @@ export const BaseComponentStyling = (props: any) => ({
     style: ({ $theme }: any) => ({
         backgroundColor: $theme.popover.popoverBackground,
         color: $theme.popover.popoverText,
-        fontFamily: 'var(--epods--font-secondary)',
+        fontFamily: 'var(--epods--font-base)',
         border: 'none',
         ...paddingSize(
           props.accessibilityType === 'tooltip'
@@ -32,7 +32,7 @@ export const BaseComponentStyling = (props: any) => ({
         lineHeight: $theme.popover.popoverLineHeight,
         //TODO: remove !important
         ...borderRadius(
-          props.accessibilityType === 'tooltip' ? '0rem !important' : 'var(--epods--border-radius) !important',
+          props.accessibilityType === 'tooltip' ? '0px !important' : 'var(--epods--border-radius) !important',
         ),
         ':hover': {
           cursor: 'pointer',
@@ -43,7 +43,7 @@ export const BaseComponentStyling = (props: any) => ({
     style: () => {
       return {
         ...borderRadius('var(--epods--border-radius) !important'),
-        boxShadow: '0 0.2rem 0.6rem rgba(28, 55, 89, 0.16), 0 0.8rem 2.4rem rgba(28, 51, 79, 0.38)',
+        boxShadow: '0 2px 6px rgba(28, 55, 89, 0.16), 0 8px 24px rgba(28, 51, 79, 0.38)',
       };
     },
   },

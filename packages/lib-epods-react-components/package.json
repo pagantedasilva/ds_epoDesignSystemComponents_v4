@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-testing",
-	"version": "2.0.51",
+	"version": "2.0.56",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -11,6 +11,8 @@
 	},
 	"types": "lib/index.d.ts",
 	"dependencies": {
+		"@fontsource/source-sans-pro": "4.5.0",
+		"@fontsource/open-sans": "4.5.0",
 		"@react-aria/focus": "3.3.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@types/baseui": "8.0.0",
@@ -54,7 +56,7 @@
 		"build-css-layout": "rollup --config config-files/css/rollup.layout.config.js",
 		"test": "jest --coverage --verbose --env=jsdom --passWithNoTests",
 		"test-u": "npm test -- -u",
-		"test:single": "jest --verbose --env=jsdom --passWithNoTests -i src/Components/Drawer/__test__/Drawer.test.tsx",
+		"test:single": "jest --verbose --env=jsdom --passWithNoTests -i src/Components/Stepper/__test__/Stepper.test.tsx",
 		"test:snapshot": "jest --coverage --env=jsdom --passWithNoTests --updateSnapshot",
 		"test:watch": "jest --coverage --env=jsdom --passWithNoTests --watch",
 		"storybook": "start-storybook",
@@ -83,9 +85,6 @@
 		"@babel/core": "7.10.3",
 		"@babel/preset-env": "7.13.15",
 		"@babel/preset-react": "7.13.13",
-		"@epo/css-framework": "*",
-		"@epo/css-framework-fonts": "*",
-		"@epo/css-framework-modules": "*",
 		"@rollup/plugin-commonjs": "17.0.0",
 		"@rollup/plugin-json": "4.1.0",
 		"@sambego/storybook-state": "2.0.1",

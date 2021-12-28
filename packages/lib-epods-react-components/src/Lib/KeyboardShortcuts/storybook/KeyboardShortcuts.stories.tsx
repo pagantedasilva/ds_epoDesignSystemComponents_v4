@@ -158,7 +158,7 @@ const WidgetBase = styled('div', {
 	background: '#fdfdfd',
 	border: '1px solid #ddd',
 	borderRadius: '4px',
-	padding: '1rem',
+	padding: '10px',
 	':focus-within': focusRing,
 });
 

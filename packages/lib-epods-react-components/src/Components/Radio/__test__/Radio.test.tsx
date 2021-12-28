@@ -3,27 +3,28 @@ import { render, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Radio, TestRadio } from '../';
+import { Radio } from '../';
 import { MIcon } from '../../Icon';
 
 describe('Radio component', () => {
+	const RadioWithThemeDefault = wrappedWithTheme(
+		<Radio value="1" description={'Some description for the radio button'} data-testid="epo-radio">
+			{'Some label for the radio button'}
+			<MIcon icon="info" color="lightblue" size="16px" style={{ verticalAlign: 'text-top' }}></MIcon>
+		</Radio>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestRadio />);
+		const { container } = render(<RadioWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
-	xtest('is rendered', () => {
-		const RadioWithTheme = wrappedWithTheme(
-			<Radio value="1" description={'Some description for the radio button'} data-testid="epo-radio">
-				{'Some label for the radio button'}
-				<MIcon icon="info" color="lightblue" size="1.6rem"></MIcon>
-			</Radio>,
-		);
-		const { getByTestId } = render(<RadioWithTheme />);
+	test('is rendered', () => {
+		const { getByTestId } = render(<RadioWithThemeDefault />);
 		expect(getByTestId('epo-radio')).toMatchInlineSnapshot(`
 <label
   class="epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq"

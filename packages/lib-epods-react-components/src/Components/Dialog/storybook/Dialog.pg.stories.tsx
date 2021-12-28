@@ -56,7 +56,7 @@ export default {
 export const PlaygroundLite = ({ header = 'Dialog title', icon = 'chat_bubble', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
-		<div className="p-m" style={{ height: '25rem' }}>
+		<div className="p-m" style={{ height: '250px' }}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<PlaceholderComponent />

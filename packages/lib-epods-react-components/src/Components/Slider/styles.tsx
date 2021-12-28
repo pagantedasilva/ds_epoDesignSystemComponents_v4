@@ -8,7 +8,7 @@ export const sliderRootStyles = (props: IDummyProps) => {
 	return {
 		style: () => {
 			return {
-				fontFamily: 'var(--epods--font-secondary)',
+				fontFamily: 'var(--epods--font-base)',
 				opacity: props.disabled ? 0.6 : 1,
 			};
 		},
@@ -62,17 +62,17 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 					backgroundColor: $theme.slider.thumbBackground,
 
 					fontSize: 'var(--epods--font-size-p)',
-					boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
+					boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 					':focus': props.disabled ? null : focusRing,
 				} as StyleObject;
 			}
 			return {
 				height: $theme.slider.thumbHeight,
 				width: $theme.slider.thumbWidth,
-				...borderRadius('0.5rem'),
+				...borderRadius('5px'),
 				...borderWidth('0'),
 				backgroundColor: $theme.slider.thumbBackground,
-				boxShadow: '0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3)',
+				boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 				':focus': props.disabled ? null : focusRing,
 			} as StyleObject;
 		},
@@ -91,7 +91,7 @@ export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 				width: $theme.slider.thumbTickWidth,
 				height: $theme.slider.thumbTickHeight,
 				position: 'absolute',
-				top: '0.7rem',
+				top: '7px',
 				backgroundColor: 'var(--epods--color-bluegrey-600)',
 			};
 		},

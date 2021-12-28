@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="drupal-doc.min.css">
+    <script>
+        const smartphonexs = 1;
+        const smartphoneplusxs = 414;
+        const tabletportraitmd = 768;
+        const tabletlandscapelg = 960;
+        const epolaptopsmallxl = 1280;
+        const epolaptopxl2 = 1600;
+        const epodesktop2017xxl = 1921;
+        const ultrawide4kxxxl = 2600;
+        const superultrawide5kxxxl2 = 5120;
+        const onResizeHandler = () => {
+            document.getElementById("width-ruler").innerText = document.body.clientWidth;
+            document.getElementById("width-viewport").innerText = "Smartphone XS";
+            if (document.body.clientWidth >= smartphoneplusxs) {
+                document.getElementById("width-viewport").innerText = "Smartphone plus XS";
+            }
+            if (document.body.clientWidth >= tabletportraitmd) {
+                document.getElementById("width-viewport").innerText = "Tablet portrait MD";
+            }
+            if (document.body.clientWidth >= tabletlandscapelg) {
+                document.getElementById("width-viewport").innerText = "Tablet landscape MD";
+            }
+            if (document.body.clientWidth >= epolaptopsmallxl) {
+                document.getElementById("width-viewport").innerText = "Laptop small XL";
+            }
+            if (document.body.clientWidth >= epolaptopxl2) {
+                document.getElementById("width-viewport").innerText = "Laptop XL2";
+            }
+            if (document.body.clientWidth >= epodesktop2017xxl) {
+                document.getElementById("width-viewport").innerText = "Desktop XXL";
+            }
+            if (document.body.clientWidth >= ultrawide4kxxxl) {
+                document.getElementById("width-viewport").innerText = "Ultrawide 4k XXXL";
+            }
+            if (document.body.clientWidth >= superultrawide5kxxxl2) {
+                document.getElementById("width-viewport").innerText = "Super ultrawide 5k XXXL2";
+            }
+        }
+        const openWindow = (data) => {
+            let params = `scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=0,height=0,left=-1000,top=-1000`;
+            open('?data=' + data, 'test', params);
+        }
+        (function () {
+            setTimeout(function () {
+                const queryString = window.location.search;
+                const urlParams = new URLSearchParams(queryString);
+                const data = urlParams.get('data');
+                document.getElementById(data || "how-it-works").style.display = "block";
+                onResizeHandler()
+            }, 500)
+        })();
+    </script>
+    <style>
+        .epods-drupal-doc>div {
+            display: none;
+        }
+
+        .bd-example {
+            position: relative;
+            padding: 10px;
+            border-width: 0;
+        }
+
+        .highlight {
+            line-height: var(--epods--line-height-base-p);
+            padding: 10px;
+            -ms-overflow-style: -ms-autohiding-scrollbar;
+        }
+
+        .highlighter-rouge {
+            padding: 2px 4px;
+            font-size: 90%;
+            color: #c7254e;
+            background-color: #f9f2f4;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 700;
+            line-height: 28px;
+        }
+
+        .highlight pre {
+            border: 0;
+            margin: 0;
+            border-radius: 0;
+            background-color: #f8f8f8;
+        }
+
+        .bd-example-row .row>.col,
+        .bd-example-row .row>[class^="col-"] {
+            padding-top: 7px;
+            padding-bottom: 7px;
+            background-color: var(--epods--color-brand-dark);
+            border: 0;
+            box-shadow: 0 0 0 1px var(--epods--color-blue-50);
+            color: white;
+        }
+
+        button.tag {
+            background: #4b008226;
+            padding: 3px 8px;
+            border-radius: 12px;
+            border: 1px solid indigo;
+            color: indigo;
+            margin: 6px;
+        }
+    </style>
+</head>
+
+<body onresize="onResizeHandler()">
+    <div class="epods-drupal-doc">
+        <section class="border" id="ruler"
+            style="background-color: #fafafa; padding: 8px; margin : 8px; position: relative; z-index: 2;">
+            <div style="
+            border: 2px solid #999; 
+            border-width: 0 0 1px 0; 
+            padding: 0 4px 4px; 
+            text-align: center;
+            font-size: 18px;
+            color: #333;">
+                <span>Document width: </span><span id="width-ruler"></span><span> px</span>
+            </div>
+            <div style="
+            border-top: 1px solid #ccc;
+            padding: 4px 4px; 
+            text-align: center;
+            font-size: 15px;
+            color: #444;
+            font-weight: 600;">
+                <span>Viewport: </span><span id="width-viewport"> </span>
+            </div>
+        </section>
+        <footer class="border"
+            style=" max-height: 50vh; overflow-y: auto; position: fixed; bottom: 0; background-color: #fafafa; padding: 8px; margin : 8px;width: calc(100% - 16px);">
+            <button class="tag" onclick="openWindow('how-it-works')">How it works</button>
+            <button class="tag" onclick="openWindow('equal-width')">Equal width</button>
+            <button class="tag" onclick="openWindow('equal-width-multi-line')">Equal width multi line</button>
+            <button class="tag" onclick="openWindow('setting-one-column-width')">Setting one column width</button>
+            <button class="tag" onclick="openWindow('variable-width-content')">Variable width content</button>
+            <button class="tag" onclick="openWindow('responsive-classes')">Responsive classes</button>
+            <button class="tag" onclick="openWindow('stacked-to-horizontal')">Stacked to horizontal</button>
+            <button class="tag" onclick="openWindow('mix-and-match')">Mix and match</button>
+            <button class="tag" onclick="openWindow('gutters')">Gutters</button>
+            <button class="tag" onclick="openWindow('vertical-alignment')">Vertical alignment</button>
+            <button class="tag" onclick="openWindow('vertical-alignment-self')">Vertical alignment self</button>
+            <button class="tag" onclick="openWindow('horizontal-alignment')">Horizontal alignment</button>
+            <button class="tag" onclick="openWindow('no-gutters')">No gutters</button>
+            <button class="tag" onclick="openWindow('column-wrapping')">Column wrapping</button>
+            <button class="tag" onclick="openWindow('column-breaks')">Column breaks</button>
+            <button class="tag" onclick="openWindow('column-breaks-2')">Column breaks 2</button>
+        </footer>
+        <div class="bd-example bd-example-row" id="how-it-works">
+            <div class="container">
+                <div class="row">
+                    <div class="col">One of three columns</div>
+                    <div class="col">One of three columns</div>
+                    <div class="col">One of three columns</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bd-example bd-example-row" id="equal-width">
+            <div class="container">
+                <div class="row">
+                    <div class="col">1 of 2</div>
+                    <div class="col">2 of 2</div>
+                </div>
+                <div class="row">
+                    <div class="col">1 of 3</div>
+                    <div class="col">2 of 3</div>
+                    <div class="col">3 of 3</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="equal-width-multi-line">
+            <div class="container">
+                <div class="row">
+                    <div class="col">col</div>
+                    <div class="col">col</div>
+                    <div class="w-100"></div>
+                    <div class="col">col</div>
+                    <div class="col">col</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="setting-one-column-width">
+            <div class="container">
+                <div class="row">
+                    <div class="col">1 of 3</div>
+                    <div class="col-xs-6">2 of 3 (wider)</div>
+                    <div class="col">3 of 3</div>
+                </div>
+                <div class="row">
+                    <div class="col">1 of 3</div>
+                    <div class="col-xs-5">2 of 3 (wider)</div>
+                    <div class="col">3 of 3</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="variable-width-content">
+            <div class="container">
+                <div class="row justify-content-md-center">
+                    <div class="col col-lg-2">1 of 3</div>
+                    <div class="col-auto">Variable width content</div>
+                    <div class="col col-md-2">3 of 3</div>
+                </div>
+                <div class="row">
+                    <div class="col">1 of 3</div>
+                    <div class="col-auto col-md-6">Variable width content</div>
+                    <div class="col col-lg-2">3 of 3</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="responsive-classes">
+            <div class="container">
+                <div class="row">
+                    <div class="col">col</div>
+                    <div class="col">col</div>
+                    <div class="col">col</div>
+                    <div class="col">col</div>
+                </div>
+                <div class="row">
+                    <div class="col-8">col-8</div>
+                    <div class="col-4">col-4</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="stacked-to-horizontal">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-8">col-sm-8</div>
+                    <div class="col-sm-4">col-sm-4</div>
+                </div>
+                <div class="row">
+                    <div class="col-sm">col-sm</div>
+                    <div class="col-sm">col-sm</div>
+                    <div class="col-sm">col-sm</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="mix-and-match">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-8">.col-md-8</div>
+                    <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+                </div>
+                <div class="row">
+                    <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+                    <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+                    <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+                </div>
+                <div class="row">
+                    <div class="col-6">.col-6</div>
+                    <div class="col-6">.col-6</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example border" id="gutters">
+            <div class="container px-lg-xl">
+                <div class="row mx-lg-nxl">
+                    <div class="col py-m px-lg-xl border bg-light">Custom column padding</div>
+                    <div class="col py-m px-lg-xl border bg-light">Custom column padding</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row bd-example-row-flex-cols" id="vertical-alignment">
+            <div class="container">
+                <div class="row align-items-start bg-light mb-s" style="height: 100px;">
+                    <div class="col">One of three columns</div>
+                    <div class="col">One of three columns</div>
+                    <div class="col">One of three columns</div>
+                </div>
+                <div class="row align-items-center bg-light mb-s" style="height: 100px;">
+                    <div class="col">One of three columns</div>
+                    <div class="col">One of three columns</div>
+                    <div class="col">One of three columns</div>
+                </div>
+                <div class="row align-items-end bg-light mb-s" style="height: 100px;">
+                    <div class="col">One of three columns</div>
+                    <div class="col">One of three columns</div>
+                    <div class="col">One of three columns</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row bd-example-row-flex-cols" id="vertical-alignment-self">
+            <div class="container">
+                <div class="row bg-light mb-s" style="height: 100px;">
+                    <div class="col align-self-start">One of three columns</div>
+                    <div class="col align-self-center">One of three columns</div>
+                    <div class="col align-self-end">One of three columns</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="horizontal-alignment">
+            <div class="container">
+                <div class="row justify-content-start">
+                    <div class="col-4">One of two columns</div>
+                    <div class="col-4">One of two columns</div>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-4">One of two columns</div>
+                    <div class="col-4">One of two columns</div>
+                </div>
+                <div class="row justify-content-end">
+                    <div class="col-4">One of two columns</div>
+                    <div class="col-4">One of two columns</div>
+                </div>
+                <div class="row justify-content-around">
+                    <div class="col-4">One of two columns</div>
+                    <div class="col-4">One of two columns</div>
+                </div>
+                <div class="row justify-content-between">
+                    <div class="col-4">One of two columns</div>
+                    <div class="col-4">One of two columns</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="no-gutters">
+            <div class="row no-gutter">
+                <div class="col-sm-6 col-md-8">.col-sm-6 .col-md-8</div>
+                <div class="col-6 col-md-4">.col-6 .col-md-4</div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="column-wrapping">
+            <div class="container">
+                <div class="row">
+                    <div class="col-9">.col-9</div>
+                    <div class="col-4">.col-4<br>Since 9 + 4 = 13 &gt; 12, this 4-column-wide div gets wrapped onto a
+                        new
+                        line as one contiguous unit.</div>
+                    <div class="col-6">.col-6<br>Subsequent columns continue along the new line.</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="column-breaks">
+            <div class="container">
+                <div class="row">
+                    <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+                    <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+                    <div class="w-100"></div>
+                    <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+                    <div class="col-6 col-sm-3">.col-6 .col-sm-3</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="column-breaks-2">
+            <div class="container">
+                <div class="row">
+                    <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+                    <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+                    <div class="w-100 d-none d-md-block"></div>
+                    <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+                    <div class="col-6 col-sm-4">.col-6 .col-sm-4</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="order-classes">
+            <div class="container">
+                <div class="row">
+                    <div class="col">First in DOM, no order applied</div>
+                    <div class="col order-3">Second in DOM, with a larger order</div>
+                    <div class="col order-1">Third in DOM, with an order of 1</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row">
+            <div class="container">
+                <div class="row">
+                    <div class="col order-last">First in DOM, ordered last</div>
+                    <div class="col">Second in DOM, unordered</div>
+                    <div class="col order-first">Third in DOM, ordered first</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="offsetting-columns">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">.col-md-4</div>
+                    <div class="col-md-4 offset-md-4">.col-md-4 .offset-md-4</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 offset-md-3">.col-md-3 .offset-md-3</div>
+                    <div class="col-md-3 offset-md-3">.col-md-3 .offset-md-3</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 offset-md-3">.col-md-6 .offset-md-3</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-5 col-md-6">.col-sm-5 .col-md-6</div>
+                    <div class="col-sm-5 offset-sm-2 col-md-6 offset-md-0">.col-sm-5 .offset-sm-2 .col-md-6 .offset-md-0
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6 col-md-5 col-lg-6">.col-sm-6 .col-md-5 .col-lg-6</div>
+                    <div class="col-sm-6 col-md-5 offset-md-2 col-lg-6 offset-lg-0">.col-sm-6 .col-md-5 .offset-md-2
+                        .col-lg-6 .offset-lg-0</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="margin-utilities">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-4">.col-md-4</div>
+                    <div class="col-md-4 ml-auto">.col-md-4 .ml-auto</div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 ml-md-auto">.col-md-3 .ml-md-auto</div>
+                    <div class="col-md-3 ml-md-auto">.col-md-3 .ml-md-auto</div>
+                </div>
+                <div class="row">
+                    <div class="col-auto mr-auto">.col-auto .mr-auto</div>
+                    <div class="col-auto">.col-auto</div>
+                </div>
+            </div>
+        </div>
+        <div class="bd-example bd-example-row" id="nesting">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-9">Level 1: .col-sm-9<div class="row">
+                            <div class="col-8 col-sm-6">Level 2: .col-8 .col-sm-6</div>
+                            <div class="col-4 col-sm-6">Level 2: .col-4 .col-sm-6</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>

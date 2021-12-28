@@ -2,42 +2,37 @@ import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { StatefulPopover, Popover, TestPopover } from '../';
+import { StatefulPopover, Popover } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Button } from '../../Button';
 import { Input } from '../../Input';
 
 describe('Popover component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<StatefulPopover content="Popovers display short messages.">
+			<Button theme="tertiary">Popover stateful example</Button>
+		</StatefulPopover>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestPopover />);
+		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const DPComponent = wrappedWithTheme(
-			<StatefulPopover content="Popovers display short messages.">
-				<Button theme="tertiary">Popover stateful example</Button>
-			</StatefulPopover>,
-		);
-		render(<DPComponent />);
+		render(<DPComponentDefault />);
 
 		expect(screen.getByText('Popover stateful example')).toBeInTheDocument();
 	});
 
 	test('displays the content message', async () => {
-		const DPComponent = wrappedWithTheme(
-			<StatefulPopover content="Popovers display short messages.">
-				<Button theme="tertiary">Popover stateful example</Button>
-			</StatefulPopover>,
-		);
-		render(<DPComponent />);
+		render(<DPComponentDefault />);
 
 		await fireEvent.click(screen.getByText('Popover stateful example'));
-
 		expect(screen.getByText('Popovers display short messages.')).toBeInTheDocument();
 	});
 

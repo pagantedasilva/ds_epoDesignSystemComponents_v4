@@ -3,37 +3,38 @@ import { getByText, render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { RadioGroup, TestRadioGroup } from '../';
+import { RadioGroup } from '../';
 import { Radio } from '../../Radio';
 
 describe('Radio-group component', () => {
+	const RadioGroupWithThemeDefault = wrappedWithTheme(
+		<RadioGroup
+			data-testid="epo-radio-group"
+			name="option"
+			items={[
+				{ label: 'label 001', value: '1' },
+				{ label: 'label 002', value: '2', disabled: true },
+				{
+					label: 'label 003',
+					value: '3',
+					description:
+						'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
+				},
+			]}
+		></RadioGroup>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<TestRadioGroup />);
+		const { container } = render(<RadioGroupWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const RadioGroupWithTheme = wrappedWithTheme(
-			<RadioGroup
-				data-testid="epo-radio-group"
-				name="option"
-				items={[
-					{ label: 'label 001', value: '1' },
-					{ label: 'label 002', value: '2', disabled: true },
-					{
-						label: 'label 003',
-						value: '3',
-						description:
-							'Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.Medium description. Medium description. Medium description. Medium description. Medium description. Medium description.',
-					},
-				]}
-			></RadioGroup>,
-		);
-		const { getByTestId } = render(<RadioGroupWithTheme />);
+		const { getByTestId } = render(<RadioGroupWithThemeDefault />);
 		const radioGroupTestId = getByTestId('epo-radio-group');
 
 		expect(getByText(radioGroupTestId, 'label 001')).toBeInTheDocument();
@@ -81,27 +82,27 @@ describe('Radio-group component', () => {
 				<Radio
 					value="1"
 					description="Medium description. Medium description. "
-					className={'w-6-24 ' + { minWidth: '25rem' }}
+					className={'w-6-24 ' + { minWidth: '250px' }}
 				>
 					Medium label. Medium label.
 				</Radio>
-				<Radio value="2" description="Short Description" className={'w-6-24 ' + { minWidth: '25rem' }}>
+				<Radio value="2" description="Short Description" className={'w-6-24 ' + { minWidth: '250px' }}>
 					Long label. Very long label. Very very long label.
 				</Radio>
 				<Radio
 					value="3"
-					className={'w-6-24 ' + { minWidth: '25rem' }}
+					className={'w-6-24 ' + { minWidth: '250px' }}
 					description="Large description. Large description. Large description"
 				>
 					Radio label
 				</Radio>
-				<Radio value="4" className={'w-6-24 ' + { minWidth: '25rem' }}>
+				<Radio value="4" className={'w-6-24 ' + { minWidth: '250px' }}>
 					Medium label. Medium label.
 				</Radio>
-				<Radio value="5" className={'w-6-24 ' + { minWidth: '25rem' }}>
+				<Radio value="5" className={'w-6-24 ' + { minWidth: '250px' }}>
 					Long label. Very long label. Very very long label.
 				</Radio>
-				<Radio value="6" className={'w-6-24 ' + { minWidth: '25rem' }}>
+				<Radio value="6" className={'w-6-24 ' + { minWidth: '250px' }}>
 					Radio label
 				</Radio>
 			</RadioGroup>,

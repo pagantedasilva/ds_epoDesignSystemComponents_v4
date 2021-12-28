@@ -1,31 +1,28 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
+import { focusRing } from '../../Themes/base/focusRing';
 
-export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => ({
-	border: 'none',
-	display: 'flex',
-	alignItems: 'center',
-	fontWeight: 'normal',
-	borderTopLeftRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
-	borderBottomLeftRadius: theme.applicationNumber.phaseBorderBottomLeftRadius,
-	paddingTop: theme.applicationNumber.phaseTopPadding,
-	paddingBottom: theme.applicationNumber.phaseBottomPadding,
-	paddingLeft: theme.applicationNumber.phaseLeftPadding,
-	paddingRight: theme.applicationNumber.phaseRightPadding,
-	fontSize: theme.applicationNumber.fontSize,
-	fontFamily: 'var(--epods--font-secondary)',
-	lineHeight: theme.applicationNumber.lineHeight,
-	...getPhaseDetails(phase, theme),
-});
+export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => {
+	const { label, ...rest } = getPhaseDetails(phase, theme);
 
-export const getProcedureCode = (appNumber: string) => {
-	const regexp = /(PCT|EP|FA|FS|BO|GO|RO|CO|IO|MO|SN|LT|NO|TO)/g;
-	const result = appNumber.toUpperCase().match(regexp);
-	return Array.isArray(result) && result.length > 0 ? result[0] : 'default';
+	return {
+		display: 'flex',
+		alignItems: 'center',
+		fontWeight: 'normal',
+		borderTopLeftRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
+		borderBottomLeftRadius: theme.applicationNumber.phaseBorderBottomLeftRadius,
+		paddingTop: theme.applicationNumber.phaseTopPadding,
+		paddingBottom: theme.applicationNumber.phaseBottomPadding,
+		paddingLeft: theme.applicationNumber.phaseLeftPadding,
+		paddingRight: theme.applicationNumber.phaseRightPadding,
+		fontSize: theme.applicationNumber.fontSize,
+		fontFamily: 'var(--epods--font-secondary)',
+		lineHeight: theme.applicationNumber.lineHeight,
+		...rest,
+	};
 };
 
-export const applicationLanguageStyle = (applicationNumber: string, theme: typeof Theme) => {
-	const procedureCode = getProcedureCode(applicationNumber);
+export const applicationLanguageStyle = (procedureCode: string, theme: typeof Theme) => {
 	const languageStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
 	return {
@@ -44,16 +41,16 @@ export const applicationLanguageStyle = (applicationNumber: string, theme: typeo
 		color: languageStyle.language.color,
 		backgroundColor: languageStyle.language.backgroundColor,
 		lineHeight: theme.applicationNumber.lineHeight,
+		':focus': focusRing,
 	};
 };
 
-export const applicationProcedureStyle = (applicationNumber: string, theme: typeof Theme, phase?: string) => {
-	const procedureCode = getProcedureCode(applicationNumber);
+export const applicationProcedureStyle = (procedureCode: string, theme: typeof Theme, phase?: string) => {
 	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
 	const borderLeftRadius = {
-		borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0rem',
-		borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0rem',
+		borderTopLeftRadius: !phase ? theme.applicationNumber.phaseBorderTopLeftRadius : '0px',
+		borderBottomLeftRadius: !phase ? theme.applicationNumber.phaseBorderBottomLeftRadius : '0px',
 	};
 
 	return {
@@ -76,31 +73,56 @@ export const applicationProcedureStyle = (applicationNumber: string, theme: type
 		backgroundColor: procedureStyle.procedure.backgroundColor,
 		lineHeight: theme.applicationNumber.lineHeight,
 		...borderLeftRadius,
+		':focus': focusRing,
 	};
 };
 
-export const applicationNumberDossierLines = (applicationNumber: string, theme: typeof Theme) => {
-	const procedureCode = getProcedureCode(applicationNumber);
+export const applicationNumberDossierLines = (procedureCode: string, theme: typeof Theme) => {
 	const procedureStyle = getApplicationNumbeProcedureAndLanguageColors(procedureCode, theme);
 
 	return {
 		position: 'relative',
-		width: '0.6rem',
-		height: '1.9rem',
-		borderBottom: `0.25rem solid ${procedureStyle.procedure.borderColor}`,
-		borderLeft: `0.25rem solid ${procedureStyle.procedure.borderColor}`,
-		marginLeft: '3.2rem',
+		width: '6px',
+		height: '19px',
+		borderBottom: `2px solid ${procedureStyle.procedure.borderColor}`,
+		borderLeft: `2px solid ${procedureStyle.procedure.borderColor}`,
+		marginLeft: '32px',
 	};
 };
 
 export const applicationNumberDossierNumber = (theme: typeof Theme) => ({
-	marginTop: '0.6rem',
-	marginLeft: '0.4rem',
+	marginTop: '6px',
+	marginLeft: '4px',
 	fontSize: theme.applicationNumber.fontSize,
 	fontFamily: 'var(--epods--font-secondary)',
 	lineHeight: theme.applicationNumber.lineHeight,
 	border: 'none',
 	background: 'transparent',
+	color: 'var(--epods--color-text-primary)',
+});
+
+const noneBorders = {
+	borderLeft: 'none',
+	borderRight: 'none',
+	borderTop: 'none',
+	borderBottom: 'none',
+};
+
+const cssDefaultPhaseStyling = (theme: typeof Theme) => ({
+	code: 'D',
+	label: '',
+	color: 'var(--epods--color-bg)',
+	backgroundColor: 'var(--epods--color-bg)',
+	borderLeft: `1px solid var(--epods--color-text-primary)`,
+	borderRight: 'none',
+	borderTop: `1px solid var(--epods--color-text-primary)`,
+	borderBottom: `1px solid var(--epods--color-text-primary)`,
+});
+
+export const cssApplicationNumberContainer = (theme: typeof Theme) => ({
+	border: '1px solid var(--epods--color-grey-0)',
+	display: 'flex',
+	borderRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
 });
 
 export const getPhaseDetails = (phaseKey: string = 'default', theme: typeof Theme) => {
@@ -110,66 +132,67 @@ export const getPhaseDetails = (phaseKey: string = 'default', theme: typeof Them
 			label: 'Search',
 			color: theme.applicationNumber.phaseSearchColor,
 			backgroundColor: theme.applicationNumber.phaseSearchBackgroundColor,
+			...noneBorders,
 		},
 		examination: {
 			code: 'E',
 			label: 'Examination',
 			color: theme.applicationNumber.phaseExaminationColor,
 			backgroundColor: theme.applicationNumber.phaseExaminationBackgroundColor,
+			...noneBorders,
 		},
 		opposition: {
 			code: 'O',
 			label: 'Opposition',
 			color: theme.applicationNumber.phaseOppositionColor,
 			backgroundColor: theme.applicationNumber.phaseOppositionBackgroundColor,
+			...noneBorders,
 		},
 		appeal: {
 			code: 'A',
 			label: 'Appeal',
 			color: theme.applicationNumber.phaseAppealColor,
 			backgroundColor: theme.applicationNumber.phaseAppealBackgroundColor,
+			...noneBorders,
 		},
 		'post grand': {
 			code: 'P',
 			label: 'Post grand',
 			color: theme.applicationNumber.phasePostGrandColor,
 			backgroundColor: theme.applicationNumber.phasePostGrandBackgroundColor,
+			...noneBorders,
 		},
 		intake: {
 			code: 'I',
 			label: 'Intake',
 			color: theme.applicationNumber.phaseIntakeColor,
 			backgroundColor: theme.applicationNumber.phaseIntakeBackgroundColor,
+			...noneBorders,
 		},
 		'receiving section office': {
 			code: 'R',
 			label: 'Receiving Section Office',
 			color: theme.applicationNumber.phaseReceivingSectionOfficeColor,
 			backgroundColor: theme.applicationNumber.phaseReceivingSectionOfficeBackgroundColor,
+			...noneBorders,
 		},
-		default: {
-			code: 'D',
-			label: 'Default',
-			color: theme.applicationNumber.phaseDefaultColor,
-			backgroundColor: theme.applicationNumber.phaseDefaultBackgroundColor,
-		},
+		default: cssDefaultPhaseStyling(theme),
 	};
 	const key = phaseKey.toLowerCase();
 	const phaseColors = {
 		label: phase[key].label,
 		color: phase[key].color,
 		backgroundColor: phase[key].backgroundColor,
-	};
-	const defaultPhaseColors = {
-		label: phase[key].label,
-		color: theme.applicationNumber.phaseDefaultColor,
-		backgroundColor: theme.applicationNumber.phaseDefaultBackgroundColor,
+		borderLeft: phase[key].borderLeft,
+		borderRight: phase[key].borderRight,
+		borderTop: phase[key].borderTop,
+		borderBottom: phase[key].borderBottom,
 	};
 
-	return phaseColors || defaultPhaseColors;
+	return phaseColors || cssDefaultPhaseStyling(theme);
 };
 
-const getApplicationNumbeProcedureAndLanguageColors = (procedureCode: string = 'default', theme: typeof Theme) => {
+const getApplicationNumbeProcedureAndLanguageColors = (procedureCode: string = 'DEFAULT', theme: typeof Theme) => {
 	const applicationNumberMap: TProcedureLanguageColors = {
 		PCT: {
 			id: 'PCT',
@@ -353,7 +376,7 @@ const getApplicationNumbeProcedureAndLanguageColors = (procedureCode: string = '
 				backgroundColor: theme.applicationNumber.languageTOBackgroundColor,
 			},
 		},
-		default: {
+		DEFAULT: {
 			id: 'default',
 			label: 'National Search/default',
 			procedure: {

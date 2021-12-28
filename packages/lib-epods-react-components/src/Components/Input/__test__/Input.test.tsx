@@ -2,32 +2,33 @@ import React from 'react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { render, screen, cleanup } from '@testing-library/react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Input, TestInput } from '../';
+import { Input } from '../';
 
 describe('Input component', () => {
+	const InputWithThemeDefault = wrappedWithTheme(
+		<Input
+			tabIndex={0}
+			name="name"
+			id="id-input"
+			data-test="test"
+			aria-label="Real label"
+			className="w-8-24"
+			value="test123"
+			data-testid="epo-input"
+		/>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestInput />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<InputWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const InputWithTheme = wrappedWithTheme(
-			<Input
-				tabIndex={0}
-				name="name"
-				id="id-input"
-				data-test="test"
-				aria-label="Real label"
-				className="w-8-24"
-				value="test123"
-				data-testid="epo-input"
-			/>,
-		);
-		const { getByTestId } = render(<InputWithTheme />);
+		const { getByTestId } = render(<InputWithThemeDefault />);
 		expect(getByTestId('epo-input')).toMatchSnapshot();
 	});
 
@@ -68,7 +69,7 @@ describe('Input component', () => {
 		expect(getByTestId('epo-input')).toMatchSnapshot();
 	});
 
-	test('is rendered as password', () => {
+	xtest('is rendered as password', () => {
 		const InputWithTheme = wrappedWithTheme(
 			<Input
 				className="w-8-24"

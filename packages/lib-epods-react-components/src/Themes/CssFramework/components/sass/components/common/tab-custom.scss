@@ -3,7 +3,7 @@
 */
 [data-epo='epo-tabs'] [role='tablist'] button:focus {
 	outline: none !important;
-	box-shadow: 0 0 0 0.2rem var(--epods--color-border-focus) inset;
+	box-shadow: 0 0 0 2px var(--epods--color-border-focus) inset;
 	border-radius: var(--epods--border-radius);
 }
 
@@ -17,8 +17,8 @@
 	button[data-baseweb='tab'] {
 		flex-shrink: 0;
 		background-color: transparent;
-		color: var(--epods--color-bluegrey-600);
-		font-family: var(--epods--font-secondary-semibold);
+		color: var(--epods--color-brand-dark);
+		font-family: var(--epods--font-base-semibold);
 		font-size: var(--epods--tab-font-size);
 		line-height: var(--epods--tab-height);
 		padding: var(--epods--tab-padding);

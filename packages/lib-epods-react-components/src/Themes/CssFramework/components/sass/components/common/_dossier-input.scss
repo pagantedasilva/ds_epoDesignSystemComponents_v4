@@ -8,28 +8,45 @@
 	--epods--color-bg-input: var(--epods--color-grey-0);
 	--epods--color-bg-input-readonly: var(--epods--color-bluegrey-50);
 	--epods--color-bg-active: var(--epods--color-blue-50);
-	--epods--box-shadow-forth-elevation: 0rem 0.4rem 0.8rem #c2c2c2;
+	--epods--box-shadow-forth-elevation: 0px 4px 8px #c2c2c2;
 	--epods--border-color-dark: #37474f;
-	--epods--border-radius: 0.4rem;
-	--epods--border-width: 0.1rem;
+	--epods--border-radius: 4px;
+	--epods--border-width: 1px;
 	--epods--item-bg: transparent;
 
-	--epods--dossier-input-width: 28.8rem;
-	--epods--dossier-input-modal-height: 28.2rem;
-	--epods--dossier-input-modal-footer-height: 4.2rem;
-	--epods--dossier-input-modal-body-height: 24rem;
+	--epods--dossier-input-width: 288px;
+	--epods--dossier-input-modal-height: 282px;
+	--epods--dossier-input-modal-footer-height: 42px;
+	--epods--dossier-input-modal-body-height: 240px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--dossier-input-modal-height: 28.8rem;
-		--epods--dossier-input-width: 32.4rem;
-		--epods--dossier-input-modal-footer-height: 4.7rem;
-		--epods--dossier-input-modal-body-height: 24.1rem;
+		--epods--dossier-input-modal-height: 288px;
+		--epods--dossier-input-width: 324px;
+		--epods--dossier-input-modal-footer-height: 47px;
+		--epods--dossier-input-modal-body-height: 241px;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--dossier-input-modal-height: 32.4rem;
-		--epods--dossier-input-width: 32.9rem;
-		--epods--dossier-input-modal-footer-height: 4.7rem;
-		--epods--dossier-input-modal-body-height: 27.7rem;
+		--epods--dossier-input-modal-height: 324px;
+		--epods--dossier-input-width: 329px;
+		--epods--dossier-input-modal-footer-height: 47px;
+		--epods--dossier-input-modal-body-height: 277px;
+	}
+}
+
+ul[data-epo='epo-dossier-input'] {
+	li:not([role='option']):not([aria-live='polite']) {
+		background: var(--epods--color-bg-input);
+		border-bottom: none;
+		padding: var(--epods--space-inset-s) var(--epods--space-inset-m);
+		margin: 0;
+	}
+
+	li[aria-live='polite'] {
+		cursor: default;
+		padding-bottom: 0 !important;
+		padding-top: 0 !important;
+		border-bottom: none !important;
+		margin: 0 var(--epods--space-inset-xs) var(--epods--space-inset-s) var(--epods--space-inset-xs) !important;
 	}
 }

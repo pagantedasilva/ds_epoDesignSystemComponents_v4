@@ -3,42 +3,37 @@ import { fireEvent, getByText, render, screen, cleanup } from '@testing-library/
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { ButtonGroup, TestButtonGroup } from '..';
+import { ButtonGroup } from '..';
 import { Dropdown, Disabled, Tooltips, Radio, Checkbox } from '../storybook/ButtonGroup.stories';
 import { Button } from '../../Button';
 
 // TODO review v3, check after the merges, the arrow tooltip, dropdown-bbutton, button...
 
 describe('Button-group component', () => {
+	const ButtonGroupThemeDefault = wrappedWithTheme(
+		<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs">
+			<Button>Primary</Button>
+			<Button iconBefore="edit">Primary</Button>
+			<Button iconAfter="edit">Primary</Button>
+			<Button iconBefore="edit"></Button>
+			<Button>Primary</Button>
+			<Button>Primary</Button>
+			<Button disabled>Primary</Button>
+			<Button>Primary</Button>
+		</ButtonGroup>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestButtonGroup />);
+		const { container } = render(<ButtonGroupThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	xtest('is rendered with buttons and icons', () => {
-		const IconWithTheme = wrappedWithTheme(
-			<ButtonGroup data-testid="epo-buttongroup" id="id-group" aria-label="asdf" className="mr-xs">
-{/* // TODO: review v3.0 which one? */}
-				<Button>Primary</Button>
-				<Button iconBefore="edit">Primary</Button>
-				<Button iconAfter="edit">Primary</Button>
-				<Button iconBefore="edit"></Button>
-{/* // TODO: review v3.0 which one? */}
-				<Button shape="first">Primary</Button>
-				<Button iconBefore="mode_edit">Primary</Button>
-				<Button iconAfter="mode_edit">Primary</Button>
-				<Button iconBefore="mode_edit"></Button>
-				<Button>Primary</Button>
-				<Button>Primary</Button>
-				<Button disabled>Primary</Button>
-				<Button>Primary</Button>
-			</ButtonGroup>,
-		);
-		const { getByTestId } = render(<IconWithTheme />);
+		const { getByTestId } = render(<ButtonGroupThemeDefault />);
 		expect(getByTestId('epo-buttongroup')).toMatchSnapshot();
 	});
 
@@ -123,7 +118,7 @@ describe('Button-group component', () => {
 			<Dropdown data-testid="epo-buttongroup-dropdown">Select</Dropdown>,
 		);
 		render(<ButtonGroupWithTheme />);
-		const nodesText = screen.queryAllByText('Select');
+		let  nodesText = screen.queryAllByText('Select');
 
 		// TODO: review v3.0 which one?
 		expect(getByText(nodesText[0], 'Select')).toHaveAttribute('aria-expanded', 'false');
@@ -135,7 +130,8 @@ describe('Button-group component', () => {
 		expect(screen.getByText('Item Three')).toBeInTheDocument();
 		expect(screen.getByText('Item Four')).toBeInTheDocument();
 		expect(getByText(nodesText[0], 'Select')).toHaveAttribute('aria-expanded', 'true');
-		const nodesText = screen.queryAllByText('Primary');
+
+		nodesText = screen.queryAllByText('Primary');
 		// TODO: review v3.0 which one?
 		expect(getByText(nodesText[2], 'Primary')).toHaveAttribute('aria-expanded', 'false');
 		expect(getByText(nodesText[2], 'Primary')).toBeInTheDocument();

@@ -6,7 +6,7 @@ import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
 import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
-import MemoPanel, { DocPanel as _Panel, IPropTypes } from './PanelDoc';
+import MemoPanel, { Panel as _Panel, IPropTypes } from './PanelDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -87,8 +87,8 @@ export const PlaygroundLite = ({
 		<div
 			className="p-m my-0"
 			style={{
-				width: '50rem',
-				height: '25rem',
+				width: '500px',
+				height: '250px',
 			}}
 		>
 			<Panel

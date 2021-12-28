@@ -1,0 +1,10 @@
+import React from 'react';
+import { SvgIcon } from '../SvgIcon';
+
+
+
+export const Phone = React.memo(React.forwardRef((props: any, ref: any) => {
+  return <SvgIcon data-testid={`${'Phone'}Icon`} ref={ref} {...props}>
+    <path transform="scale(1,1)" d="M282 564c62-120 162-220 282-282l94 94c12 12 30 16 44 10 48-16 100-24 152-24 24 0 42-18 42-42v-150c0-24-18-42-42-42-400 0-726 326-726 726 0 24 18 42 42 42h150c24 0 42-18 42-42 0-54 8-104 24-152 4-14 2-32-10-44z" />,
+  </SvgIcon>;
+}));

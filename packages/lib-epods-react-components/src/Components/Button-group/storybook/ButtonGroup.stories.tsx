@@ -10,7 +10,8 @@ import { ButtonGroup as _ButtonGroup } from '../';
 import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
-import { IDummyProps } from '../../Button/types';
+import { IDummyProps } from '../types';
+import { ButtonGroup as BaseComponentButtonGroup, ButtonGroupProps } from '../base';
 import { DropdownButton } from '../../Dropdown-button';
 
 export default {
@@ -235,6 +236,7 @@ export const Tooltips = (args: IPropTypes) => {
 		</ButtonGroup>
 	);
 };
+
 const Size = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
@@ -349,7 +351,7 @@ export const Dropdown = (args: IPropTypes) => {
 				<Button>Button</Button>
 				<Button>Button</Button>
 				<DropdownButton
-					className={css({ marginLeft: '0.1rem' })}
+					className={css({ marginLeft: '1px' })}
 					buttongroupShape="last"
 					onItemSelect={(item: any) => console.log('selected item', item)}
 					items={[
@@ -417,7 +419,7 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								columnGap: '1rem',
+								columnGap: '10px',
 							},
 						},
 					}}
@@ -431,16 +433,16 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<Textarea readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '30rem' })}
+					className={css({ minHeight: '300px' })}
 					value={JSON.stringify(
 						{
 							Root: {
 								style: {
-									columnGap: '1rem',
+									columnGap: '10px',
 								},
 							},
 						},

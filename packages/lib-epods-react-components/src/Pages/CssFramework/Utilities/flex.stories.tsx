@@ -1,5 +1,4 @@
 import React from 'react';
-import '../../../Themes/CssFramework/layout/sass/main.scss';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
@@ -21,15 +20,15 @@ export const Flex = () => {
 				{`
             .bd-example {
                 position: relative;
-                padding: 1rem;
+                padding: 10px;
                 border-style: solid;
                 border-color: #f8f9fa;
-                border-width: .2rem;
+                border-width: 2px;
             }
             .highlight {
 				line-height: var(--epods--line-height-base-p);
-                padding: 1rem;
-                margin-bottom: 1rem;
+                padding: 10px;
+                margin-bottom: 10px;
                 background-color: var(--epods--color-brand-light);;;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
             }
@@ -726,7 +725,7 @@ export const Flex = () => {
 			</p>
 			<hr />
 			<div className="bd-example border">
-				<div className="d-flex flex-nowrap bg-secondary" style={{ width: '8rem' }}>
+				<div className="d-flex flex-nowrap bg-secondary" style={{ width: '80px' }}>
 					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 					<div className="p-s bg-primary text-body-inverted">Flex item</div>
 					<div className="p-s bg-primary text-body-inverted">Flex item</div>
@@ -738,7 +737,7 @@ export const Flex = () => {
 			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
 					<code className="language-html" data-lang="html">
-						{`<div className="d-flex flex-nowrap bg-secondary" style={{ width: '8rem' }}>
+						{`<div className="d-flex flex-nowrap bg-secondary" style={{ width: '80px' }}>
 	<div className="p-s bg-primary text-body-inverted">Flex item</div>
 	<div className="p-s bg-primary text-body-inverted">Flex item</div>
 	<div className="p-s bg-primary text-body-inverted">Flex item</div>

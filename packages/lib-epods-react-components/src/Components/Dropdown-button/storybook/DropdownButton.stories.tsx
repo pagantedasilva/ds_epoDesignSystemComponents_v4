@@ -83,7 +83,6 @@ export const TertiaryThemeWithCheckboxes = () => {
 			}}
 			onItemSelect={(data: any) => {
 				const { item } = data;
-
 				const newArrayState = items.map(localItem => {
 					if (localItem.id !== item.id) {
 						return localItem;

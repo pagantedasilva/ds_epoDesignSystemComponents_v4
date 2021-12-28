@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Stepper } from '../../Stepper';
+import * as meta from '../../../meta-data.json';
 
 const StepperComponent = (props: any) => {
 	const [activeIndex, setActiveIndex] = React.useState(2);
@@ -26,7 +27,7 @@ const StepperComponent = (props: any) => {
 	];
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<Stepper
 				model={interactiveItems}
 				activeIndex={activeIndex}
@@ -41,7 +42,7 @@ const StepperComponent = (props: any) => {
 describe('Stepper component', () => {
 	const testId = 'epo-stepper';
 
-	test('is rendered', () => {
+	xtest('is rendered', () => {
 		const StepperWithTheme = wrappedWithTheme(<StepperComponent testId={testId} />);
 
 		render(<StepperWithTheme />);

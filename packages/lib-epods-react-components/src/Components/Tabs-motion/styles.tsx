@@ -5,7 +5,7 @@ import { StyleObject } from 'styletron-react';
 export const tabWrapperStyles = (props: IDummyProps) => {
 	return {
 		position: 'relative',
-		marginLeft: props.arrows ? '0.1rem' : '',
+		marginLeft: props.arrows ? '1px' : '',
 	} as StyleObject;
 };
 
@@ -13,7 +13,7 @@ export const tabRootStyles = (reverse: boolean, orientation: string) => {
 	return {
 		flexDirection: reverse ? (orientation === 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
 		display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--font-size-p)',
 	};
 };
@@ -34,23 +34,23 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 		backgroundColor: 'transparent',
 		transitionDuration: '0 !important',
 		position: 'absolute',
-		left: props.reverse && props.orientation === 'vertical' ? '0rem' : 'inherit',
-		top: props.reverse && props.orientation !== 'vertical' ? '-0.3rem' : 'inherit',
+		left: props.reverse && props.orientation === 'vertical' ? '0px' : 'inherit',
+		top: props.reverse && props.orientation !== 'vertical' ? '-3px' : 'inherit',
 		':after': {
 			content: '""',
 			display: 'block',
-			maxHeight: '2.5rem',
-			height: props?.orientation === 'vertical' ? '100%' : '0.2rem',
+			maxHeight: '25px',
+			height: props?.orientation === 'vertical' ? '100%' : '2px',
 			borderRadius: bRadius,
-			minWidth: props?.orientation === 'vertical' ? '0.2rem' : '2rem',
-			maxWidth: 'calc(100% - 4rem)',
-			width: props?.orientation === 'vertical' ? '0.2rem' : '100%',
+			minWidth: props?.orientation === 'vertical' ? '2px' : '20px',
+			maxWidth: 'calc(100% - 40px)',
+			width: props?.orientation === 'vertical' ? '2px' : '100%',
 			position: 'absolute',
 			background: props.noUnderline ? 'transparent' : 'var(--epods--color-bg-primary)',
 			margin: '0 auto',
-			left: props?.orientation === 'vertical' ? (props.reverse ? '0.1rem' : 'calc(100% - 0.1rem)') : '50%',
+			left: props?.orientation === 'vertical' ? (props.reverse ? '1px' : 'calc(100% - 1px)') : '50%',
 			transform: 'translate(-50%, 50%)',
-			bottom: props?.orientation === 'vertical' ? '50%' : '0.1rem',
+			bottom: props?.orientation === 'vertical' ? '50%' : '1px',
 		},
 	};
 };
@@ -66,23 +66,23 @@ export const tabBorderStyles = (props: IDummyProps) => {
 			props?.orientation === 'vertical' && !props?.fitTabs
 				? 'inherit'
 				: props?.orientation !== 'vertical' && props?.fitTabs
-				? '0rem'
-				: '0.1rem',
-		width: props?.orientation === 'vertical' ? '0.1rem' : 'inherit',
+				? '0px'
+				: '1px',
+		width: props?.orientation === 'vertical' ? '1px' : 'inherit',
 	};
 };
 
 export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => {
 	const base = {
-		marginBottom: '0rem',
-		marginLeft: arrows ? '4rem' : '0rem',
-		marginRight: arrows ? '4rem' : '0rem',
+		marginBottom: '0px',
+		marginLeft: arrows ? '40px' : '0px',
+		marginRight: arrows ? '40px' : '0px',
 		overflow: 'hidden',
 		justifyContent: 'flex-start',
-		paddingBottom: '0rem',
-		paddingRight: '0rem',
+		paddingBottom: '0px',
+		paddingRight: '0px',
 		display: fitTabs ? 'inline-flex' : 'flex',
-		borderBottom: fitTabs ? '0.06rem solid rgb(226, 226, 226)' : 'inherit',
+		borderBottom: fitTabs ? '1px solid rgb(226, 226, 226)' : 'inherit',
 	};
 	if (headerColor) {
 		return { ...base, backgroundColor: 'var(--epods--color-bluegrey-50)' };
@@ -98,9 +98,9 @@ export const IconContainerF = (props: any, pos: string) => {
 		return {
 			...{
 				position: $theme?.tab?.icon?.position || 'absolute',
-				width: '4rem',
+				width: '40px',
 				height:
-					'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 0.2rem)',
+					'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 				paddingTop: '0',
 				background: 'transparent',
 				cursor: 'pointer',
@@ -117,7 +117,7 @@ export const iconContainerButton = {
 	display: 'block',
 	cursor: 'pointer',
 	borderWidth: 0,
-	height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 0.2rem)',
+	height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 	width: '100%',
-	paddingLeft: '0.4rem',
+	paddingLeft: '4px',
 };

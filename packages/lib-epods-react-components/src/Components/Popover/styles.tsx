@@ -1,34 +1,44 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { PopoverProps, StatefulPopoverProps } from '.';
-import { borderRadius, paddingSize } from '../../Utilities/utils/Theming';
+import { borderRadius, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+
+const PopoverSizes: { [key: string]: string } = {
+	large: 'var(--epods--popover-large-size)',
+	default: 'var(--epods--popover-default-size)',
+	compact: 'var(--epods--popover-compact-size)',
+	mini: 'var(--epods--popover-mini-size)',
+};
+
+const PopoverPadding: { [key: string]: string } = {
+	large: 'var(--epods--popover-large-padding)',
+	default: 'var(--epods--popover-default-padding)',
+	compact: 'var(--epods--popover-compact-padding)',
+	mini: 'var(--epods--popover-mini-padding)',
+};
 
 export const popoverBaseStyle = ($theme: typeof Theme, props: StatefulPopoverProps & PopoverProps) => {
+	const { size = 'default' } = props;
+
+	const isPresetPopoverSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	const width = isPresetPopoverSize ? PopoverSizes[size] : size;
+
+	const isPresetPopoverPaddingSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	const paddingValueSize = isPresetPopoverPaddingSize ? PopoverPadding[size] : size;
+
 	return {
 		backgroundColor: $theme.popover.popoverBackground,
 		color: $theme.popover.popoverText,
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		border: 'none',
-		...paddingSize(
-			$theme.tooltip.tooltipPaddingLeftRight,
-			$theme.tooltip.tooltipPaddingLeftRight,
-			$theme.tooltip.tooltipPaddingLeftRight,
-			$theme.tooltip.tooltipPaddingLeftRight,
-		),
+		...marginSize('0px', '0px', '0px', '0px'),
+		...paddingSize(`${paddingValueSize}`, `${paddingValueSize}`, `${paddingValueSize}`, `${paddingValueSize}`),
 		fontSize: $theme.popover.popoverFontSize,
 		lineHeight: $theme.popover.popoverLineHeight,
-		//TODO: remove !important
-		...borderRadius('0rem !important'),
+		...borderRadius('0px'),
 		':hover': {
 			cursor: 'pointer',
 		},
-	};
-};
-
-export const popoverBodyStyle = () => {
-	//TODO: Change hex/rgba colors for color palette variables
-	return {
-		...borderRadius('var(--epods--border-radius) !important'),
-		boxShadow: '0 0.2rem 0.6rem rgba(28, 55, 89, 0.16), 0 0.8rem 2.4rem rgba(28, 51, 79, 0.38)',
+		maxWidth: width,
 	};
 };
 

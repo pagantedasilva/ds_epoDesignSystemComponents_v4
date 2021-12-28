@@ -6,17 +6,21 @@ import { Client as Styletron } from 'styletron-engine-atomic';
 import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
-import '../src/Themes/CssFramework/reset/sass/main.scss';
-import '../src/Themes/CssFramework/root/sass/main.scss';
-import '../src/Themes/CssFramework/base/sass/main.scss';
-import '../src/Themes/CssFramework/fontfaces/sass/main.scss';
+
+import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
+import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
+import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
+import '../src/Themes/CssFramework/theme-light/sass/main.scss'; // base
+import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
+import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
+import '../src/Themes/CssFramework/fontface-epoicons/sass/main.scss';
 import '../src/Themes/CssFramework/typography/sass/main.scss';
+import '../src/Themes/CssFramework/iconography/sass/essentials.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
-import '../src/Themes/CssFramework/layout/sass/main.scss';
+import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
-import '../src/Themes/CssFramework/baseDark/sass/main.scss';
-//import './manager-head.css';
 
 import { ThemeSwitcher } from './ThemeSwitcher';
 

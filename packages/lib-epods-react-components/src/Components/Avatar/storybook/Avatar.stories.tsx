@@ -1,6 +1,4 @@
-//import { DocAvatar as Avatar } from './AvatarDoc';
 import React from 'react';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Avatar, AvatarProps } from '../';
 import { Button } from '../../Button';
 import { Textarea } from '../../Textarea';
@@ -14,8 +12,6 @@ export default {
 		name: { table: { category: 'content' }, control: { type: 'text' }, defaultValue: 'Florinel Maierean' },
 		size: { table: { category: 'content' }, control: { type: 'text' } },
 		src: { table: { category: 'content' }, control: { type: 'text' } },
-		//id: { table: { category: 'Root item properties' } },
-		//...getStorybookBaseTableConfig,
 	},
 	parameters: {
 		docs: {
@@ -36,10 +32,20 @@ export const Info = ({ name = 'Florinel Maierean', ...args }: AvatarProps) => {
 	);
 };
 
+const multipleNames = 'Ivan Plemeniti Zajc';
+export const MultipleNames = ({ name = multipleNames, ...args }: AvatarProps) => {
+	return (
+		<>
+			<Avatar {...args} name={multipleNames}></Avatar>
+			<span className="ml-s">{multipleNames}</span>
+		</>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState('');
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
@@ -72,13 +78,13 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<FormControl label="Ref result">
-					<Textarea id="ref" value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+					<Textarea id="ref" value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
 				</FormControl>
 
 				<FormControl label="Override">
 					<Textarea
 						id="override"
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Root: {

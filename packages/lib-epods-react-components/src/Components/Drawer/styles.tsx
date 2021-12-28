@@ -20,10 +20,10 @@ export const drawerCloseStyles = (props: any) => {
 export const drawerBodyStyle = (props: any, $theme: any) => {
 	return {
 		color: 'var(--epods--drawer-text-color)',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		paddingTop: 'var(--epods--drawer-base-spacing-top)',
 		...marginSize(
-			props.offset || '0rem',
+			props.offset || '0px',
 			props.noLateralMargins ? '0' : 'var(--epods--drawer-base-spacing-right)',
 			'var(--epods--drawer-base-spacing-bottom)',
 			props.noLateralMargins ? '0' : 'var(--epods--drawer-base-spacing-left)',
@@ -34,12 +34,12 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 export const drawerTitlesText = (heading: string) => {
 	return {
 		fontSize: 'var(--epods--drawer-' + heading + '-size)',
-		fontFamily: heading === 'h1' ? 'var(--epods--font-secondary-bold)' : 'var(--epods--font-secondary-semibold)',
+		fontFamily: heading === 'h1' ? 'var(--epods--font-base-bold)' : 'var(--epods--font-base-semibold)',
 		lineHeight: 'var(--epods--drawer-' + heading + '-height)',
 		fontStyle: 'normal',
-		letterSpacing: '0rem',
+		letterSpacing: '0px',
 		textAlign: 'left',
-		marginBottom: '0rem',
-		marginTop: '0rem',
+		marginBottom: '0px',
+		marginTop: '0px',
 	};
 };

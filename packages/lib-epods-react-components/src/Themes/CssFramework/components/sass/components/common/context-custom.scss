@@ -4,26 +4,26 @@
 	border: none;
 	border-radius: var(--epods--border-radius);
 	color: var(--epods--color-text-primary);
-	min-width: 22.8rem;
-	max-width: 22.8rem;
-	max-height: 391rem;
+	min-width: 228px;
+	max-width: 228px;
+	max-height: 3910px;
 	outline: none;
 	opacity: 0;
-	padding: 0.7rem 0.4rem;
+	padding: 7px 4px;
 	pointer-events: none;
 	text-align: left;
 	transition: opacity 250ms ease !important; //TODO: chech to remove the !important
-	box-shadow: 0rem 0.4rem 0.8rem rgba(94, 124, 143, 0.3); //TODO: check for the corresponding variable
+	box-shadow: 0px 4px 8px rgba(94, 124, 143, 0.3); //TODO: check for the corresponding variable
 
 	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: $epo-laptop-xl2) {
-		max-height: 39.3rem;
-		padding: 0.8rem 0.4rem;
+		max-height: 393px;
+		padding: 8px 4px;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		max-height: 45.5rem;
-		padding: 0.9rem 0.5rem;
+		max-height: 455px;
+		padding: 9px 5px;
 	}
 }
 
@@ -35,17 +35,17 @@
 
 .react-contextmenu-item {
 	background: 0 0;
-	border: 0.1rem solid transparent;
+	border: 1px solid transparent;
 	border-radius: var(--epods--border-radius);
 	color: var(--epods--item-text);
 	cursor: pointer;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
-	font-size: 1.6rem;
+	font-size: 16px;
 	font-weight: 400;
-	height: 3.2rem;
-	line-height: 2.4rem;
+	height: 32px;
+	line-height: 24px;
 	padding-left: var(--epods--space-inset-s);
 	padding-right: var(--epods--space-inset-s);
 	text-align: inherit;
@@ -53,25 +53,25 @@
 
 	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		height: 3.8rem;
-		line-height: 2.8rem;
-		font-size: 1.8rem;
+		height: 38px;
+		line-height: 28px;
+		font-size: 18px;
 	}
 
 	&:not(:first-child) {
-		margin-top: 0.5rem;
+		margin-top: 5px;
 	}
 
 	.itemWithIcon {
-		margin-left: 0.4rem;
+		margin-left: 4px;
 
 		//TODO: use css-variables for min-width sizes
 		@media screen and (min-width: $epo-laptop-xl2) {
-			margin-left: 0.5rem;
+			margin-left: 5px;
 		}
 
 		@media screen and (min-width: $epo-desktop-2017-xxl) {
-			margin-left: 0.6rem;
+			margin-left: 6px;
 		}
 	}
 }
@@ -85,8 +85,8 @@
 	color: var(--epods--item-selected-text);
 
 	&:focus {
-		box-shadow: 0 0 0 0.2rem var(--epods--color-cyan-a-400);
-		outline: 0.2rem solid transparent;
+		box-shadow: 0 0 0 2px var(--epods--color-cyan-a-400);
+		outline: 2px solid transparent;
 		outline-offset: 0;
 		border-color: transparent;
 	}
@@ -105,7 +105,7 @@
 }
 
 .react-contextmenu-item--divider {
-	border-bottom: 0.1rem solid rgba(0, 0, 0, 0.15);
+	border-bottom: 1px solid rgba(0, 0, 0, 0.15);
 	border-radius: 0;
 	height: 0;
 	cursor: inherit;
@@ -123,21 +123,52 @@
 .react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item:after {
 	display: inline-block;
 	position: absolute;
-	right: 0.7rem;
+	right: 7px;
 	font-family: 'Material Icons';
 	content: 'navigate_next';
 
 	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: $epo-laptop-xl2) {
-		right: 0.8rem;
+		right: 8px;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		right: 0.9rem;
+		right: 9px;
 	}
 }
 
 .example-multiple-targets::after {
 	content: attr(data-count);
 	display: block;
+}
+
+.react-contextmenu-splitmenu {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+
+	> .react-contextmenu-item.react-contextmenu-submenu {
+		border-left: 1px solid var(--epods--color-border);
+		padding-left: var(--epods--space-inset-xs);
+
+		> .react-contextmenu-item {
+			padding-left: 21px;
+		}
+	}
+}
+
+.react-contextmenu-splitmenu > div {
+	width: 100%;
+	padding-right: var(--epods--space-inset-xs);
+
+	:hover {
+		background-color: var(--epods--color-bg-active);
+	}
+
+	> div {
+		border-radius: var(--epods--border-radius);
+		padding: 6px 0;
+		padding-left: var(--epods--space-inset-s);
+		margin-left: var(--epods--space-inset-negative-s);
+	}
 }

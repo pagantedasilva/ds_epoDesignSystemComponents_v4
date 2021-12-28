@@ -49,10 +49,19 @@ export const RenderBasicItemsList = (item: TItem) => {
 				style={{
 					display: 'flex',
 					alignItems: 'center',
+					overflow: 'hidden',
 				}}
 			>
 				{enhancer}
-				{item.label}
+				<div
+					style={{
+						textOverflow: 'ellipsis',
+						overflow: 'hidden',
+						whiteSpace: 'nowrap',
+					}}
+				>
+					{item.label}
+				</div>
 			</div>
 			{hasSubItems(item) && (
 				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />

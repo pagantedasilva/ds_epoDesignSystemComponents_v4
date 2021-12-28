@@ -1,12 +1,9 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import { DossierInput, DossierInputProps } from '..';
 
 import { DossierOption } from '../types';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { FormControl } from '../../Form-control';
-import { useStyletron } from '../../../Themes';
-import { Value } from '../../Dropdown/types';
 
 export default {
 	title: 'Form/DossierInput',
@@ -60,6 +57,9 @@ export const Info = (args: DossierInputProps) => {
 			onSelectDossier={value => {
 				console.log('Dossier selected: ', value);
 				setValue(value);
+			}}
+			onSearchTrigger={value => {
+				console.log('onSearchTrigger', value);
 			}}
 			data-testid="epo-dossier-input"
 			{...args}

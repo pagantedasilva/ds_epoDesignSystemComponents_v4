@@ -9,6 +9,7 @@ export const Input = {
 	inputFillActive: 'var(--epods--color-bg-input)',
 	inputFillPositive: 'var(--epods--color-signal-success-bg)',
 	inputFillWarning: 'var(--epods--color-signal-warning-bg)',
+	inputFillReadOnly: 'var(--epods--color-bg-input-readonly)',
 	inputTextDisabled: 'var(--epods--color-text-disabled)',
 	inputBorderError: 'var(--epods--color-signal-error-border)',
 	inputBorderPositive: 'var(--epods--color-signal-success-border)',

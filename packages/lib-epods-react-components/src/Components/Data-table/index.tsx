@@ -8,23 +8,10 @@ import { ColumnGroup } from '../Column-group';
 import { Paginator } from '../Paginator';
 import { PaginatorTemplate } from '../Paginator/types';
 
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme, BaseProvider } from '../../Themes';
-
 export { Column, Row, ColumnGroup };
 
-const getPageNumber = (inputNumber: any, totalPages: any) => {
-	if (isNaN(parseInt(inputNumber))) return;
-
-	if (inputNumber <= 0) return 1;
-
-	if (parseInt(inputNumber) > totalPages) return totalPages;
-
-	return inputNumber;
-};
-
 export type DataTableProps = ISmartProps;
+
 
 export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	const {
@@ -57,8 +44,15 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 
 		setSelectedColumns(orderedSelectedColumns);
 	};
-
+	
+	
 	const handleChangeCurrentPage = (page: any) => {
+		const getPageNumber = (inputNumber: any, totalPages: any) => {
+			if (isNaN(parseInt(inputNumber))) return;
+			if (inputNumber <= 0) return 1;
+			if (parseInt(inputNumber) > totalPages) return totalPages;
+			return inputNumber;
+		};
 		const newPage = paginatorTemplate === 'Toolbar' ? page?.[0]?.id : page;
 		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / customRows));
 
@@ -151,15 +145,3 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 		</>
 	);
 });
-
-export const TestDataTable = (props: any) => {
-	const engine = new Styletron({ prefix: 'root-' });
-
-	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<DataTable {...props} />
-			</BaseProvider>
-		</StyletronProvider>
-	);
-};

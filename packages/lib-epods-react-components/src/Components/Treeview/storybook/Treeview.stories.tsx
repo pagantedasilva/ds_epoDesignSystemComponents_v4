@@ -74,14 +74,14 @@ export function BasicTreeview() {
 	const [text, setText] = React.useState('');
 	const [css, theme] = useStyletron();
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -131,14 +131,14 @@ export function DirectoryTreeView() {
 	const [text, setText] = React.useState('');
 	const [css, theme] = useStyletron();
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -211,14 +211,14 @@ export function Multiselect() {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -298,8 +298,8 @@ export function Multiselect() {
 					<div
 						className={css({
 							columnCount: 3,
-							columnGap: '4rem',
-							columnRule: '0.1rem solid lightgrey',
+							columnGap: '40px',
+							columnRule: '1px solid lightgrey',
 							columnFill: 'auto',
 							height: '100%',
 						})}
@@ -318,14 +318,14 @@ export function Multiselect2() {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -420,14 +420,14 @@ export function Multiselect3() {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',

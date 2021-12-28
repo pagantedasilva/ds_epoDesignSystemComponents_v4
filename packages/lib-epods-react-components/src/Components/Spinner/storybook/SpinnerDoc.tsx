@@ -11,7 +11,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/**
 	 * Theme attribute.
 	 */
-	theme?: 'default' | 'warning' | 'positive' | 'error';
+	theme?: 'default' | 'warning' | 'success' | 'error';
 }
 
 export const Spinner: FC<IPropTypes> = props => {

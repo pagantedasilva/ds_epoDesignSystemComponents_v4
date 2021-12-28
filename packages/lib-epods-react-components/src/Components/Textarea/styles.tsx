@@ -1,3 +1,4 @@
+import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
@@ -6,7 +7,7 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 	return {
 		...borderWidth($theme.textarea.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
-		...marginSize('0.2rem', '0.2rem', '0.2rem', '0.2rem'),
+		...marginSize('0', '0', '0', '0'),
 		/**
 		 * Baseui v10.3.0 added the Root on the textarea and
 		 * borderStyle and borderRadius where not there - see DES-1228
@@ -16,6 +17,7 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 		':hover': {
 			...borderColor($theme.colors.grey700),
 		},
+		overflow: 'hidden',
 	};
 };
 
@@ -80,8 +82,8 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
-			minHeight: '10rem',
-			minWidth: '30rem',
+			minHeight: '100px',
+			minWidth: '300px',
 			width: '100vw', // fill all available space up to parent max-width
 			resize: 'both',
 		};
@@ -114,8 +116,9 @@ export const TextareaSpacing = ($theme: typeof Theme, props: any) => {
 
 const TextareaContainerFocused = ($theme: typeof Theme, $isFocused: boolean) => {
 	return {
-		boxShadow: $isFocused ? '0 0 0 ' + $theme.textarea.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
-		...borderColor($theme.colors.inputBorder),
+		...focusRingNoGap,
+		// we need to override the :hover so we only have the focus ring
+		...borderColor('transparent !important'),
 		backgroundColor: $theme.colors.inputFill,
 	};
 };
@@ -136,9 +139,9 @@ const TextareaContainerPositive = ($theme: typeof Theme, $positive: boolean) => 
 
 const TextareaReadonlyStyles = ($theme: typeof Theme) => {
 	return {
-		backgroundColor: $theme.colors.blueGrey50,
+		backgroundColor: 'var(--epods--color-bg-input-readonly)',
 		':hover': {
-			backgroundColor: $theme.colors.blueGrey50,
+			backgroundColor: 'var(--epods--color-bg-input-readonly)',
 		},
 	};
 };

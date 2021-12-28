@@ -57,7 +57,9 @@ export const Placement = ({ children = 50, ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button iconBefore="search">
-				<Badge theme="green" className={`position-absolute ${css({ right: '-25%', top: '-25%' })}`}>1</Badge>
+				<Badge theme="green" className={`position-absolute ${css({ right: '-25%', top: '-25%' })}`}>
+					1
+				</Badge>
 			</Button>
 		</>
 	);
@@ -94,7 +96,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -102,7 +104,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={'Customizable via className: \n\n className={css({ backgroundColor: "purple" })}'}
 					></Textarea>
 				</FormControl>

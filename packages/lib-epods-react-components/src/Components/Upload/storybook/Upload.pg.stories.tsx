@@ -61,7 +61,7 @@ export const PlaygroundLite = (args: FileUploadProps) => {
 		<div className="p-m">
 			<div className="flex-grow-1">
 				<FileUpload {...args} name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
-				<div style={{ paddingTop: '1.8rem' }}>
+				<div style={{ paddingTop: '18px' }}>
 					{isUploadSuccessFull && (
 						<Feedback text="" title="Success:" kind="positive">
 							<div style={{ minWidth: 585 }}>Files uploaded</div>
