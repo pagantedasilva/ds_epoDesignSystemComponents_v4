@@ -40,9 +40,8 @@ describe('List component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	xtest('is rendered with base icons', () => {
-		render(<DPComponentDefault />);
-
-		expect(screen.getByText('chevron_right')).toBeInTheDocument();
+	test('is rendered with base icons', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
 	});
 });

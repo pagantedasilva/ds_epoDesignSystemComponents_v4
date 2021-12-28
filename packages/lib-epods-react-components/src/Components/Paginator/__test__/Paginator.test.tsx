@@ -250,7 +250,7 @@ describe('Paginator component', () => {
 		expect(paginator).toHaveClass('epo-paginator-20x');
 	});
 
-	xtest('is rendered with base icons', () => {
+	test('is rendered with base icons', () => {
 		const EPOPaginator = wrappedWithTheme(
 			<Paginator
 				paginatorTemplate="Label"
@@ -263,12 +263,11 @@ describe('Paginator component', () => {
 				onPageChange={onCustomPageChange}
 			/>,
 		);
+		const { container } = render(<EPOPaginator />);
 
-		render(<EPOPaginator />);
-
-		expect(screen.getByText('first_page')).toBeInTheDocument();
-		expect(screen.getByText('chevron_left')).toBeInTheDocument();
-		expect(screen.getByText('chevron_right')).toBeInTheDocument();
-		expect(screen.getByText('last_page')).toBeInTheDocument();
+		expect(container.querySelector('.icon-first_page')).toBeInTheDocument();
+		expect(container.querySelector('.icon-navigate_before')).toBeInTheDocument();
+		expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
+		expect(container.querySelector('.icon-last_page')).toBeInTheDocument();
 	});
 });
