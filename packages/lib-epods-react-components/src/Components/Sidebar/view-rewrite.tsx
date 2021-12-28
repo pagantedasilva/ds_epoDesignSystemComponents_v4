@@ -257,8 +257,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 				{asOverlay ? (
 					<button
 						className={css({
-							width: isContentPushed ? '100%' : '93px',
-							background: 'var(--epods--item-bg)',
+							width: isContentPushed ? '100%' : '90px',
+							background: 'var(--epods--color-bg)',
 							height: '32px',
 							display: 'flex',
 							alignItems: 'center',
@@ -266,7 +266,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 							oultine: '1px solid var(--epods--border-color-separator)',
 							border: '1px solid var(--epods--border-color-separator)',
 							...paddingSize('28px', '28px', '28px', '28px'),
-							boxShadow: '0px 16px 32px rgba(69, 90, 100, 0.3)',
 						})}
 						onClick={onClickPinButton}
 						onMouseEnter={onMouseEnter}
@@ -274,10 +273,8 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 					>
 						<MIcon
 							icon={isContentPushed ? 'keyboard_arrow_left' : 'keyboard_arrow_right'}
+							color="var(--epods--color-text-primary)"
 							size="24px"
-							className={css({
-								...STYLES.ICON,
-							})}
 						/>
 					</button>
 				) : (
