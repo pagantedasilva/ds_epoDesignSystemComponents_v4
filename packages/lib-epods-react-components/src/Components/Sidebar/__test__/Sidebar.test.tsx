@@ -59,8 +59,8 @@ describe('Sidebar component', () => {
 		).toBeInTheDocument();
 	});
 
-	xtest('is rendered with base icons', async () => {
-		render(<SidebarWithThemeDefault />);
+	test('is rendered with base icons', async () => {
+		const { container } = render(<SidebarWithThemeDefault />);
 
 		expect(screen.getByText('Menu item')).toBeInTheDocument();
 		expect(screen.getByText('Medium menu item')).toBeInTheDocument();
@@ -68,9 +68,10 @@ describe('Sidebar component', () => {
 		expect(
 			screen.getByText('This is a very very long menu item, This is a very very long menu item'),
 		).toBeInTheDocument();
-		// TODO review v3 merge
-		expect(screen.getByText('navigate_next')).toBeInTheDocument();
+
+		expect(container.querySelector('.icon-account_balance')).toBeInTheDocument();
+		expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Expand'));
-		expect(screen.getByText('navigate_before')).toBeInTheDocument();
+		expect(container.querySelector('.icon-navigate_before')).toBeInTheDocument();
 	});
 });

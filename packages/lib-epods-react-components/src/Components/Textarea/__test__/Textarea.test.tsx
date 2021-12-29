@@ -42,7 +42,7 @@ describe('Textarea component', () => {
 		).toBeInTheDocument();
 	});
 
-	xtest('is rendered in disabled mode', () => {
+	test('is rendered in disabled mode', () => {
 		const TextareaWithTheme = wrappedWithTheme(
 			<Textarea
 				disabled
@@ -59,7 +59,9 @@ describe('Textarea component', () => {
 				'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
 			),
 		).toBeInTheDocument();
-		expect(container.querySelector('textarea')).toHaveAttribute('aria-disabled', 'true');
+		expect(container.querySelector('textarea')).toHaveAttribute('disabled', '');
+		expect(container.querySelector('textarea')).toHaveAttribute('id', 'textarea-disabled');
+		expect(container.querySelector('textarea')).toHaveAttribute('aria-invalid', 'false');
 	});
 
 	test('is rendered in error mode', () => {

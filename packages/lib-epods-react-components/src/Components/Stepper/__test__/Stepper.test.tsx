@@ -1,5 +1,6 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Stepper } from '../../Stepper';
@@ -41,11 +42,19 @@ const StepperComponent = (props: any) => {
 
 describe('Stepper component', () => {
 	const testId = 'epo-stepper';
+	const StepperWithThemeDefault = wrappedWithTheme(<StepperComponent data-testid={testId} />);
 
-	xtest('is rendered', () => {
-		const StepperWithTheme = wrappedWithTheme(<StepperComponent testId={testId} />);
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
 
-		render(<StepperWithTheme />);
-		expect(screen.getByTestId('epo-stepper')).toMatchSnapshot();
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<StepperWithThemeDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		render(<StepperWithThemeDefault />);
+		expect(screen.getByTestId('epo-step')).toMatchSnapshot();
 	});
 });
