@@ -10,7 +10,7 @@ import * as meta from '../../../meta-data.json';
 import React from 'react';
 import { borderRadius } from '../../../Utilities/utils/Theming';
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
-import { CloseIcon } from '../../../Utilities/utils/Theming';
+import { CloseIconComponent } from '../../../Utilities/utils/Theming';
 
 const monthButtonsStyling = {
 	backgroundColor: 'transparent',
@@ -89,6 +89,11 @@ export const BaseComponentStyling = (props: any) => ({
 	Input: {
 		props: {
 			overrides: {
+				Input: {
+					style: () => {
+						return { color: 'var(--epods--color-text-primary)' };
+					},
+				},
 				ClearIcon: {
 					component: ({
 						$isFocused,
@@ -100,7 +105,7 @@ export const BaseComponentStyling = (props: any) => ({
 						$required,
 						$adjoined,
 						...args
-					}: any) => <CloseIcon {...args} />,
+					}: any) => <CloseIconComponent {...args} />,
 				},
 			},
 		},

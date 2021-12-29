@@ -16,7 +16,7 @@ import {
 	InputColorStyle,
 } from './styles';
 import { IDummyProps } from './types';
-import { CloseIcon } from '../../Utilities/utils/Theming';
+import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
@@ -102,7 +102,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIcon {...args} color="var(--epods--color-text-primary)" />,
+			}: any) => <CloseIconComponent {...args} />,
 		},
 		MaskToggleButton: {
 			component: (args: any) => {

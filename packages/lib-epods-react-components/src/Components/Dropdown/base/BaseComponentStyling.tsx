@@ -61,6 +61,7 @@ export const BaseComponentStyling = (props: any) => ({
 				cursor: props.preset === 'multi' ? 'pointer' : undefined,
 				...(valueContainerInputBadge(props) as any),
 				...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+				color: 'var(--epods--color-text-primary)',
 			};
 		},
 	},
