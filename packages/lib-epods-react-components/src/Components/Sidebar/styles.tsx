@@ -36,7 +36,6 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		fontWeight: 'normal',
 		lineHeight: 24 / 18,
 		textDecoration: 'none',
-		//color: 'var(--epods--color-grey-950)', // TODO: review 3.0
 
 		':hover': {
 			textDecoration: 'none',
@@ -52,11 +51,9 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 
 export const STYLES: Record<string, StyleObject> = {
 	CONTAINER: {
-		display: 'inline-flex',
+		display: 'flex',
 		height: '100%',
-		overflowY: 'hidden',
 		flexDirection: 'column',
-		maxWidth: '100%',
 		background: 'var(--epods--color-bg)',
 	},
 	SCROLLABLE_CONTAINER: {
