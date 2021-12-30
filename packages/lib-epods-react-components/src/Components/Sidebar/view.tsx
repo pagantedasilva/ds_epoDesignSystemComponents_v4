@@ -1,4 +1,3 @@
-/* eslint-disable jsx-a11y/no-redundant-roles */
 import React from 'react';
 import { styled } from 'baseui';
 import { useStyletron } from 'baseui';
@@ -21,16 +20,12 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest })
 
 	return (
 		<nav className={css(STYLES.GROUP)} {...rest}>
-			<ul role="list" className={css(STYLES.GROUP_LIST)}>
+			<ul className={css(STYLES.GROUP_LIST)}>
 				{React.Children.map(children || null, (child, i) => {
 					if (!child) {
 						return null;
 					}
-					return (
-						<li key={i} role="listitem">
-							{child}
-						</li>
-					);
+					return <li key={i}>{child}</li>;
 				})}
 			</ul>
 		</nav>
