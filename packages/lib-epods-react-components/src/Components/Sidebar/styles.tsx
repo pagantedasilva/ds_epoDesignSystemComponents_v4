@@ -50,11 +50,9 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 
 export const STYLES: Record<string, StyleObject> = {
 	CONTAINER: {
-		display: 'inline-flex',
+		display: 'flex',
 		height: '100%',
-		overflowY: 'hidden',
 		flexDirection: 'column',
-		maxWidth: '100%',
 		background: 'var(--epods--color-bg)',
 	},
 	SCROLLABLE_CONTAINER: {

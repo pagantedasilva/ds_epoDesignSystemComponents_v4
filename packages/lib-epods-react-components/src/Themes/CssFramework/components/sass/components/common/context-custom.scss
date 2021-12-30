@@ -12,10 +12,9 @@
 	padding: 7px 4px;
 	pointer-events: none;
 	text-align: left;
-	transition: opacity 250ms ease !important; //TODO: chech to remove the !important
-	box-shadow: 0px 4px 8px rgba(94, 124, 143, 0.3); //TODO: check for the corresponding variable
+	transition: opacity 250ms ease;
+	box-shadow: var(--epods--box-shadow-forth-dark-elevation);
 
-	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: $epo-laptop-xl2) {
 		max-height: 393px;
 		padding: 8px 4px;
@@ -51,7 +50,6 @@
 	text-align: inherit;
 	white-space: nowrap;
 
-	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		height: 38px;
 		line-height: 28px;
@@ -65,7 +63,6 @@
 	.itemWithIcon {
 		margin-left: 4px;
 
-		//TODO: use css-variables for min-width sizes
 		@media screen and (min-width: $epo-laptop-xl2) {
 			margin-left: 5px;
 		}
@@ -127,7 +124,6 @@
 	font-family: 'Material Icons';
 	content: 'navigate_next';
 
-	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: $epo-laptop-xl2) {
 		right: 8px;
 	}
