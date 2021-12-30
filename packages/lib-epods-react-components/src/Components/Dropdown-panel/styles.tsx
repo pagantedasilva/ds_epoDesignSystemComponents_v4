@@ -19,14 +19,14 @@ export const panelContentStyles = (status: any) => {
 export const panelPanelConatinerStyles = {
 	style: {
 		marginLeft: '0',
-		border: '0px solid var(--epods--color-border)',
+		border: 'none',
 	},
 };
 
 export const decoupledPanelPanelContainerStyles = () => {
 	return {
 		marginLeft: '0',
-		border: '0px solid var(--epods--color-border)',
+		border: 'none',
 	};
 };
 export const decoupledPanelPanelContainerCoverStyles = () => {
@@ -34,7 +34,7 @@ export const decoupledPanelPanelContainerCoverStyles = () => {
 		position: 'absolute',
 		zIndex: 2,
 		marginLeft: '0',
-		border: '0px solid var(--epods--color-border)',
+		border: 'none',
 	};
 };
 
