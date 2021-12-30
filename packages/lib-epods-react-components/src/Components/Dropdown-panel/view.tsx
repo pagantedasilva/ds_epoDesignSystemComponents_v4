@@ -1,5 +1,4 @@
 import React from 'react';
-import { Button } from '../Button';
 import { Panel as PanelBW } from 'baseui/accordion';
 import { IDummyProps } from './types';
 import {
