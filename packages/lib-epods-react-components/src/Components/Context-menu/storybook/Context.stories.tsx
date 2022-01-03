@@ -107,11 +107,23 @@ export function Nested() {
 					<Label icon="delete">Delete (delete delete delete delete delete delete delete)</Label>
 				</MenuItem>
 				<MenuItem divider />
-				<SubMenu title={<Label icon="cloud_queue">Cloud (cloud cloud cloud cloud cloud cloud cloud)</Label>}>
+				<SubMenu
+					title={
+						<Label icon="cloud_queue" submenu>
+							Cloud (cloud cloud cloud cloud cloud cloud cloud)
+						</Label>
+					}
+				>
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
 						<Label icon="room">Room</Label>
 					</MenuItem>
-					<SubMenu title={<Label icon={false}>Another SubMenu</Label>}>
+					<SubMenu
+						title={
+							<Label icon={false} submenu>
+								Another SubMenu
+							</Label>
+						}
+					>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
 							<Label icon="label">Move file</Label>
 						</MenuItem>
@@ -119,7 +131,13 @@ export function Nested() {
 							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
-					<SubMenu title={<Label icon={false}>Yet Another SubMenu</Label>}>
+					<SubMenu
+						title={
+							<Label icon={false} submenu>
+								Yet Another SubMenu
+							</Label>
+						}
+					>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 3' }}>
 							SubSubItem 3
 						</MenuItem>
@@ -261,11 +279,23 @@ export function NestedDisabled() {
 					<Label icon="delete">Delete (delete delete delete delete delete delete delete)</Label>
 				</MenuItem>
 				<MenuItem divider />
-				<SubMenu title={<Label icon="cloud_queue">Cloud (cloud cloud cloud cloud cloud cloud cloud)</Label>}>
+				<SubMenu
+					title={
+						<Label icon="cloud_queue" submenu>
+							Cloud (cloud cloud cloud cloud cloud cloud cloud)
+						</Label>
+					}
+				>
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
 						<Label icon="room">Room</Label>
 					</MenuItem>
-					<SubMenu title={<Label icon={false}>Another SubMenu</Label>}>
+					<SubMenu
+						title={
+							<Label icon={false} submenu>
+								Another SubMenu
+							</Label>
+						}
+					>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
 							<Label icon="label">Move file</Label>
 						</MenuItem>
@@ -273,7 +303,14 @@ export function NestedDisabled() {
 							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
-					<SubMenu title={<Label icon={false}>Yet Another SubMenu</Label>} disabled>
+					<SubMenu
+						title={
+							<Label icon={false} submenu>
+								Yet Another SubMenu
+							</Label>
+						}
+						disabled
+					>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 3' }}>
 							SubSubItem 3
 						</MenuItem>
@@ -323,7 +360,13 @@ export function Split() {
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
 						<Label icon="room">Room</Label>
 					</MenuItem>
-					<SubMenu title={<Label icon={false}>Another SubMenu</Label>}>
+					<SubMenu
+						title={
+							<Label icon={false} submenu>
+								Another SubMenu
+							</Label>
+						}
+					>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
 							<Label icon="label">Move file</Label>
 						</MenuItem>
@@ -331,7 +374,13 @@ export function Split() {
 							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
-					<SubMenu title={<Label icon={false}>Yet Another SubMenu</Label>}>
+					<SubMenu
+						title={
+							<Label icon={false} submenu>
+								Yet Another SubMenu
+							</Label>
+						}
+					>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 3' }}>
 							SubSubItem 3
 						</MenuItem>
@@ -344,11 +393,23 @@ export function Split() {
 						<Label icon="filter_3">SubItem 2</Label>
 					</MenuItem>
 				</SplitSubMenu>
-				<SubMenu title={<Label icon="cloud_queue">Cloud (cloud cloud cloud cloud cloud cloud cloud)</Label>}>
+				<SubMenu
+					title={
+						<Label icon="cloud_queue" submenu>
+							Cloud (cloud cloud cloud cloud cloud cloud cloud)
+						</Label>
+					}
+				>
 					<MenuItem onClick={handleClick} data={{ item: 'subitem 1' }}>
 						<Label icon="room">Room</Label>
 					</MenuItem>
-					<SubMenu title={<Label icon={false}>Another SubMenu</Label>}>
+					<SubMenu
+						title={
+							<Label icon={false} submenu>
+								Another SubMenu
+							</Label>
+						}
+					>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 1' }}>
 							<Label icon="label">Move file</Label>
 						</MenuItem>
@@ -356,7 +417,14 @@ export function Split() {
 							<Label icon="label">Upload folder</Label>
 						</MenuItem>
 					</SubMenu>
-					<SubMenu title={<Label icon={false}>Yet Another SubMenu</Label>} disabled>
+					<SubMenu
+						title={
+							<Label icon={false} submenu>
+								Yet Another SubMenu
+							</Label>
+						}
+						disabled
+					>
 						<MenuItem onClick={handleClick} data={{ item: 'subsubitem 3' }}>
 							SubSubItem 3
 						</MenuItem>

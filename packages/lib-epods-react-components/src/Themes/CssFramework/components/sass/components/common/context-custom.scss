@@ -117,22 +117,6 @@
 	border-color: transparent;
 }
 
-.react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item:after {
-	display: inline-block;
-	position: absolute;
-	right: 7px;
-	font-family: 'Material Icons';
-	content: 'navigate_next';
-
-	@media screen and (min-width: $epo-laptop-xl2) {
-		right: 8px;
-	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		right: 9px;
-	}
-}
-
 .example-multiple-targets::after {
 	content: attr(data-count);
 	display: block;
@@ -146,10 +130,6 @@
 	> .react-contextmenu-item.react-contextmenu-submenu {
 		border-left: 1px solid var(--epods--color-border);
 		padding-left: var(--epods--space-inset-xs);
-
-		> .react-contextmenu-item {
-			padding-left: 21px;
-		}
 	}
 }
 

@@ -35,10 +35,17 @@ export const MenuItemView = (props: MenuItemProps) => {
 export const SubMenuView: typeof SubMenu = SubMenu;
 
 export const LabelView = (props: any) => {
-	const { children, icon } = props;
+	const { children, icon, submenu } = props;
 	return (
 		<div style={{ display: 'flex' }}>
-			<div style={{ flexShrink: 0, marginRight: 'var(--epods--space-inset-s)' }}>
+			<div
+				style={{
+					flexShrink: 0,
+					marginRight: 'var(--epods--space-inset-s)',
+					display: 'flex',
+					alignItems: 'center',
+				}}
+			>
 				<MIcon icon={icon} />
 			</div>
 			<div
@@ -47,11 +54,22 @@ export const LabelView = (props: any) => {
 					whiteSpace: 'nowrap',
 					overflow: 'hidden',
 					textOverflow: 'ellipsis',
-					paddingRight: '16px',
 				}}
 			>
 				{children}
 			</div>
+			{submenu && (
+				<div
+					style={{
+						flexShrink: 0,
+						marginLeft: 'var(--epods--space-inset-s)',
+						display: 'flex',
+						alignItems: 'center',
+					}}
+				>
+					<MIcon icon="navigate_next" />
+				</div>
+			)}
 		</div>
 	);
 };
@@ -69,7 +87,7 @@ export const SplitSubMenuView = (props: any) => {
 			>
 				{title}
 			</MenuItemView>
-			<SubMenuView title={<span></span>}>{children}</SubMenuView>
+			<SubMenuView title={<MIcon icon="navigate_next" />}>{children}</SubMenuView>
 		</div>
 	);
 };
