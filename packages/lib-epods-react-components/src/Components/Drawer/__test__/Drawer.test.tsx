@@ -54,7 +54,7 @@ describe('Drawer component', () => {
 		expect(onClose).toBeCalled();
 
 		await fireEvent.click(screen.getByText('Got it'));
-		await fireEvent.click(screen.getByRole('none'));
+		await fireEvent.click(screen.getByLabelText('Close'));
 		expect(onClose).toBeCalled();
 	});
 
