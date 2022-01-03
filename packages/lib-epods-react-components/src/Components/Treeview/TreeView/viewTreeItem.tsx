@@ -14,7 +14,6 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		opacity: props.disabled ? 0.5 : 1,
-		//padding: '6px',
 		...paddingSize(
 			$theme.treeview.treeviewItemPaddingV,
 			$theme.treeview.treeviewItemPaddingH,
@@ -133,7 +132,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 			className={
 				'mr-s ' + onClick &&
 				css({
-					':hover': { background: '#ffffff' },
+					':hover': { background: 'var(--epods--color-text-inverted)' },
 					marginRight: 'var(--epods--space-inset-s)',
 				})
 			}
@@ -147,7 +146,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 			className={
 				'mr-s ' + onClick &&
 				css({
-					':hover': { background: '#ffffff' },
+					':hover': { background: 'var(--epods--color-text-inverted)' },
 					marginRight: 'var(--epods--space-inset-s)',
 				})
 			}
