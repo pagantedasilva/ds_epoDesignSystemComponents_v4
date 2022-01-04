@@ -1,5 +1,6 @@
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { DossierInput } from '..';
@@ -20,59 +21,47 @@ const searchResults: DossierOption[] = [
 
 const recentOpenedDossiers: DossierOption[] = [{ label: 'EX1231321', id: 'r1' }];
 
-describe.only('Dossier input component', () => {
-	test('is rendered', () => {
-		const DossierInputWithTheme = wrappedWithTheme(
-			<DossierInput
-				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				data-testid="epo-dossier-input"
-			/>,
-		);
-		render(<DossierInputWithTheme />);
+const DossierInputWithThemeDefault = wrappedWithTheme(
+	<DossierInput
+		searchResult={searchResults}
+		recentOpenedDossiers={recentOpenedDossiers}
+		onSearchTrigger={value => console.log('searching...', value)}
+		onSelectDossier={value => console.log('Dossier selected: ', value)}
+		data-testid="epo-dossier-input"
+	/>,
+);
 
+describe.only('Dossier input component', () => {
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<DossierInputWithThemeDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		render(<DossierInputWithThemeDefault />);
 		expect(screen.getByTestId('epo-dossier-input')).toBeInTheDocument();
 	});
 
-	test('is opens the modal when the expand icon is clicked', async () => {
-		const DossierInputWithTheme = wrappedWithTheme(
-			<DossierInput
-				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				data-testid="epo-dossier-input"
-			/>,
-		);
-		render(<DossierInputWithTheme />);
+	test('opens the modal when the expand icon is clicked', async () => {
+		render(<DossierInputWithThemeDefault />);
 
 		await fireEvent.click(screen.getByLabelText('Open modal'));
-
 		expect(screen.getByText('See all results')).toBeInTheDocument();
 	});
 
-	test('is opens the modal when typing in the input', async () => {
-		const DossierInputWithTheme = wrappedWithTheme(
-			<DossierInput
-				searchResult={searchResults}
-				recentOpenedDossiers={recentOpenedDossiers}
-				onSearchTrigger={value => console.log('searching...', value)}
-				onSelectDossier={value => console.log('Dossier selected: ', value)}
-				data-testid="epo-dossier-input"
-			/>,
-		);
-		render(<DossierInputWithTheme />);
+	test('opens the modal when typing in the input', async () => {
+		render(<DossierInputWithThemeDefault />);
 
 		const input = screen.getByLabelText('Search dossier');
-
 		await fireEvent.change(input, { target: { value: 'aa' } });
-
 		expect(screen.getByText('See all results')).toBeInTheDocument();
 	});
 
-	test('is opens the modal with the first user text', async () => {
+	test('opens the modal with the first user text', async () => {
 		const DossierInputWithTheme = wrappedWithTheme(
 			<DossierInput
 				searchResult={searchResults}
@@ -86,13 +75,11 @@ describe.only('Dossier input component', () => {
 		render(<DossierInputWithTheme />);
 
 		const input = screen.getByLabelText('Search dossier');
-
 		await fireEvent.change(input, { target: { value: 'aa' } });
-
 		expect(screen.getByText('Hi there! First time usage? No worries')).toBeInTheDocument();
 	});
 
-	test('is opens the modal with no results', async () => {
+	test('opens the modal with no results', async () => {
 		const DossierInputWithTheme = wrappedWithTheme(
 			<DossierInput
 				searchResult={[]}
@@ -104,9 +91,7 @@ describe.only('Dossier input component', () => {
 		render(<DossierInputWithTheme />);
 
 		const input = screen.getByLabelText('Search dossier');
-
 		await fireEvent.change(input, { target: { value: 'aa' } });
-
 		expect(screen.getByText('Oh! No search results found in your files')).toBeInTheDocument();
 	});
 });

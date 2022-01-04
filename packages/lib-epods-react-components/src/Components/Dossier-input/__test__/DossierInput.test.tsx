@@ -47,14 +47,14 @@ describe.only('Dossier-input component', () => {
 		expect(screen.getByTestId('epo-dossier-input')).toBeInTheDocument();
 	});
 
-	test('is opens the modal when the expand icon is clicked', async () => {
+	test('opens the modal when the expand icon is clicked', async () => {
 		render(<DossierInputWithThemeDefault />);
 
 		await fireEvent.click(screen.getByLabelText('Open modal'));
 		expect(screen.getByText('Search')).toBeInTheDocument();
 	});
 
-	test('is opens the modal when typing in the input', async () => {
+	test('opens the modal when typing in the input', async () => {
 		render(<DossierInputWithThemeDefault />);
 		const input = screen.getByLabelText('Search dossier');
 
@@ -62,7 +62,7 @@ describe.only('Dossier-input component', () => {
 		expect(screen.getByText('No results found')).toBeInTheDocument();
 	});
 
-	test('is opens the modal with the first user text', async () => {
+	test('opens the modal with the first user text', async () => {
 		const DossierInputWithTheme = wrappedWithTheme(
 			<DossierInput
 				searchResult={searchResults}
@@ -80,7 +80,7 @@ describe.only('Dossier-input component', () => {
 		expect(screen.getByText(EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE)).toBeInTheDocument();
 	});
 
-	test('is opens the modal with no results', async () => {
+	test('opens the modal with no results', async () => {
 		const DossierInputWithTheme = wrappedWithTheme(
 			<DossierInput
 				searchResult={[]}
