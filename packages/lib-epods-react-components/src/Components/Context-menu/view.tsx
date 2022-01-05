@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
 import { CirclePicker } from 'react-color';
 import { List } from '../List';
@@ -100,11 +100,66 @@ export const TagSubMenuView = (props: any) => {
 	const [searchValue, setSearchValue] = useState('');
 	const [hasFocus, setFocus] = useState(false);
 	const [isColorPickerVisible, setIsColorPickerVisible] = useState(false);
+	const [colorPickerColor, setColorPickerColor] = useState('');
 	const [randomTagColor, setRandomTagColor] = useState(`#${Math.floor(Math.random() * 16777215).toString(16)}`);
 	const lowercasedFilter = searchValue.toLowerCase();
-	const filteredData = tags.filter((item: { [x: string]: string }): any => {
+	const filteredTags = tags.filter((item: { [x: string]: string }): any => {
 		return Object.keys(item).some(key => item[key].toLowerCase().includes(lowercasedFilter));
 	});
+
+	// Must be HEX colors because of the react-color lib
+	const colorPickerColors = [
+		'#BE0F05',
+		'#C62828',
+		'#BF360C',
+		'#E64A19',
+		'#F57F17',
+		'#FDD835',
+		'#FFEE58',
+		'#43A047',
+		'#006064',
+		'#0097A7',
+		'#26C6DA',
+		'#2196F3',
+		'#64B5F6',
+		'#BBDEFB',
+		'#673AB7',
+		'#311B92',
+		'#CE93D8',
+		'#BA68C8',
+		'#AD1457',
+		'#F06292',
+		'#FCE4EC',
+		'#795548',
+		'#BCAAA4',
+		'#E0E0E0',
+		'#546E7A',
+		'#424242',
+		'#0B0C0C',
+	];
+
+	const handleSelectedColor = (color: { hex: React.SetStateAction<string> }, event: any) => {
+		setColorPickerColor(color.hex);
+	};
+
+	const resetForm = () => {
+		setSearchValue('');
+		setIsColorPickerVisible(false);
+		setColorPickerColor('');
+	};
+
+	const handleCreateTagClick = () => {
+		if (colorPickerColor !== '') {
+			onCreateTag(searchValue, colorPickerColor);
+			resetForm();
+		}
+	};
+
+	useEffect(() => {
+		if (searchValue === '') {
+			resetForm();
+		}
+	}, [searchValue]);
 
 	return (
 		<div className="react-contextmenu-tagmenu">
@@ -124,8 +179,8 @@ export const TagSubMenuView = (props: any) => {
 						onFocus={() => setFocus(true)}
 					/>
 					<div className="tagsContainer">
-						{filteredData && filteredData.length > 0 ? (
-							filteredData.map((tag: { color: string; name: string }): any => {
+						{filteredTags && filteredTags.length > 0 ? (
+							filteredTags.map((tag: { color: string; name: string }): any => {
 								return (
 									<MenuItemView data={tags} onClick={onClick}>
 										<LabelView icon="tag" tagColor={tag.color}>
@@ -150,13 +205,23 @@ export const TagSubMenuView = (props: any) => {
 							</div>
 						</div>
 					)}
-					{isColorPickerVisible && (
+					{isColorPickerVisible && hasFocus && searchValue !== '' && (
 						<div className="createTagContainer">
+							<div className="colorPickerWrapper">
+								<CirclePicker
+									width="100%"
+									circleSize={23}
+									circleSpacing={7}
+									color={colorPickerColor}
+									colors={colorPickerColors}
+									onChangeComplete={handleSelectedColor}
+								/>
+							</div>
 							<div className="buttonsWrapper">
 								<Button theme="secondary" onClick={() => setIsColorPickerVisible(false)}>
 									Cancel
 								</Button>
-								<Button>Create</Button>
+								<Button onClick={handleCreateTagClick}>Create</Button>
 							</div>
 						</div>
 					)}

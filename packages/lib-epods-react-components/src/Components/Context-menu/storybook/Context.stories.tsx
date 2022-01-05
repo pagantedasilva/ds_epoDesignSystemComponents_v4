@@ -13,73 +13,6 @@ import {
 import { RadioGroup } from '../../Radio-group';
 import { Slider } from '../../Slider';
 
-const initialTags = [
-	{
-		name: 'Tag 1',
-		color: 'information',
-	},
-	{
-		name: 'Tag 2',
-		color: 'error',
-	},
-	{
-		name: 'Tag 3',
-		color: 'green',
-	},
-	{
-		name: 'Tag 4',
-		color: 'purple',
-	},
-	{
-		name: 'Tag 1',
-		color: 'information',
-	},
-	{
-		name: 'Tag 2',
-		color: 'error',
-	},
-	{
-		name: 'Tag 3',
-		color: 'green',
-	},
-	{
-		name: 'Tag 4',
-		color: 'purple',
-	},
-	{
-		name: 'Tag 1',
-		color: 'information',
-	},
-	{
-		name: 'Tag 2',
-		color: 'error',
-	},
-	{
-		name: 'Tag 3',
-		color: 'green',
-	},
-	{
-		name: 'Tag 4',
-		color: 'purple',
-	},
-	{
-		name: 'Tag 1',
-		color: 'information',
-	},
-	{
-		name: 'Tag 2',
-		color: 'error',
-	},
-	{
-		name: 'Tag 3',
-		color: 'green',
-	},
-	{
-		name: 'Tag 4',
-		color: 'purple',
-	},
-];
-
 export default {
 	title: 'Overlays/ContextMenu',
 	component: ContextMenu,
@@ -518,10 +451,56 @@ export function Split() {
 	);
 }
 
+const initialTags = [
+	{
+		name: 'Tag 1',
+		color: 'information',
+	},
+	{
+		name: 'Tag 2',
+		color: 'error',
+	},
+	{
+		name: 'Tag 3',
+		color: 'green',
+	},
+	{
+		name: 'Tag 4',
+		color: 'purple',
+	},
+	{
+		name: 'Tag 5',
+		color: 'information',
+	},
+	{
+		name: 'Tag 6',
+		color: 'error',
+	},
+	{
+		name: 'Tag 7',
+		color: 'green',
+	},
+	{
+		name: 'Tag 8',
+		color: 'purple',
+	},
+	{
+		name: 'Tag 9',
+		color: 'purple',
+	},
+	{
+		name: 'Tag 10',
+		color: 'information',
+	},
+];
+
 export function Tag() {
 	const [tags, setTags] = useState(initialTags);
 	const handleClick = (e: any, data: any) => {
 		console.log(e, data);
+	};
+	const handleCreateTag = (tagName: string, tagColor: string) => {
+		setTags([...tags, { name: tagName, color: tagColor }]);
 	};
 	return (
 		<>
@@ -543,7 +522,7 @@ export function Tag() {
 					<Label icon="delete">Delete (delete delete delete delete delete delete delete)</Label>
 				</MenuItem>
 				<MenuItem divider />
-				<TagSubMenu tags={tags} onClick={handleClick} />
+				<TagSubMenu tags={tags} onClick={handleClick} onCreateTag={handleCreateTag} />
 				<SubMenu
 					title={
 						<Label icon="cloud_queue" submenu>
