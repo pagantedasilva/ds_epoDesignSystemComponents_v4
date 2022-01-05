@@ -1,7 +1,10 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
+import { CirclePicker } from 'react-color';
 import { List } from '../List';
 import { MIcon } from '../Icon';
+import { Input } from '../Input';
+import { Button } from '../Button';
 import { MenuItemProps } from './types';
 
 export const ContextMenuView = (props: any) => {
@@ -35,7 +38,7 @@ export const MenuItemView = (props: MenuItemProps) => {
 export const SubMenuView: typeof SubMenu = SubMenu;
 
 export const LabelView = (props: any) => {
-	const { children, icon, submenu } = props;
+	const { children, icon, tagColor, submenu } = props;
 	return (
 		<div style={{ display: 'flex' }}>
 			<div
@@ -46,7 +49,7 @@ export const LabelView = (props: any) => {
 					alignItems: 'center',
 				}}
 			>
-				<MIcon icon={icon} />
+				{tagColor ? <MIcon icon={icon} color={tagColor} /> : <MIcon icon={icon} />}
 			</div>
 			<div
 				style={{
@@ -88,6 +91,77 @@ export const SplitSubMenuView = (props: any) => {
 				{title}
 			</MenuItemView>
 			<SubMenuView title={<MIcon icon="navigate_next" />}>{children}</SubMenuView>
+		</div>
+	);
+};
+
+export const TagSubMenuView = (props: any) => {
+	const { tags, onClick, onCreateTag } = props;
+	const [searchValue, setSearchValue] = useState('');
+	const [hasFocus, setFocus] = useState(false);
+	const [isColorPickerVisible, setIsColorPickerVisible] = useState(false);
+	const [randomTagColor, setRandomTagColor] = useState(`#${Math.floor(Math.random() * 16777215).toString(16)}`);
+	const lowercasedFilter = searchValue.toLowerCase();
+	const filteredData = tags.filter((item: { [x: string]: string }): any => {
+		return Object.keys(item).some(key => item[key].toLowerCase().includes(lowercasedFilter));
+	});
+
+	return (
+		<div className="react-contextmenu-tagmenu">
+			<SubMenuView
+				title={
+					<LabelView icon="tag" submenu>
+						Tag
+					</LabelView>
+				}
+			>
+				<div className="tagmenu">
+					<Input
+						value={searchValue}
+						placeholder="Search tag"
+						clearable
+						onChange={(e: any) => setSearchValue(e.target.value)}
+						onFocus={() => setFocus(true)}
+					/>
+					<div className="tagsContainer">
+						{filteredData && filteredData.length > 0 ? (
+							filteredData.map((tag: { color: string; name: string }): any => {
+								return (
+									<MenuItemView data={tags} onClick={onClick}>
+										<LabelView icon="tag" tagColor={tag.color}>
+											{tag.name}
+										</LabelView>
+									</MenuItemView>
+								);
+							})
+						) : (
+							<div className="noTagContainer">
+								<div>No tag found</div>
+								<div>Create a new tag</div>
+							</div>
+						)}
+					</div>
+					{!isColorPickerVisible && hasFocus && searchValue !== '' && (
+						<div className="createTagContainer">
+							<div className="createFromMarkerLabel">Create tag from marker</div>
+							<div className="createFromMarkerLink" onClick={() => setIsColorPickerVisible(true)}>
+								<MIcon icon="tag" color={randomTagColor} />
+								<span>Automated</span>
+							</div>
+						</div>
+					)}
+					{isColorPickerVisible && (
+						<div className="createTagContainer">
+							<div className="buttonsWrapper">
+								<Button theme="secondary" onClick={() => setIsColorPickerVisible(false)}>
+									Cancel
+								</Button>
+								<Button>Create</Button>
+							</div>
+						</div>
+					)}
+				</div>
+			</SubMenuView>
 		</div>
 	);
 };

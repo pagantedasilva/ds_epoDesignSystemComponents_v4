@@ -148,3 +148,64 @@
 		margin-left: var(--epods--space-inset-negative-s);
 	}
 }
+
+.react-contextmenu-tagmenu {
+	.tagmenu {
+		position: 'relative';
+		padding: var(--epods--space-inset-s);
+		min-height: 420px;
+		max-height: 420px;
+		cursor: default;
+		overflow: hidden;
+
+		.tagsContainer {
+			max-height: 370px;
+			overflow-y: auto;
+		}
+
+		.noTagContainer {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			margin-top: 64px;
+		}
+
+		.createTagContainer {
+			position: absolute;
+			bottom: 0;
+			background-color: var(--epods--dropdown-panels-color-bg);
+			left: var(--epods--space-inset-s);
+			right: var(--epods--space-inset-s);
+			padding: var(--epods--space-inset-s);
+			padding-right: 0;
+			border-top: 1px solid var(--epods--border-color-separator);
+			width: 93%;
+
+			.createFromMarkerLabel {
+				color: var(--epods--color-text-secondary);
+				padding: 4px 0;
+			}
+
+			.createFromMarkerLink {
+				display: inline-flex;
+				align-items: center;
+				cursor: pointer;
+				padding: 4px 0 13px 0;
+
+				> span {
+					margin-left: var(--epods--space-inset-s);
+				}
+			}
+
+			.buttonsWrapper {
+				display: flex;
+				justify-content: flex-end;
+
+				button:first-child {
+					margin-right: var(--epods--space-inset-s);
+				}
+			}
+		}
+	}
+}
