@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
-import { CirclePicker } from 'react-color';
+import { CirclePicker, SketchPicker } from 'react-color';
+import { useStyletron } from '../../Themes';
 import { List } from '../List';
 import { MIcon } from '../Icon';
 import { Input } from '../Input';
@@ -96,10 +97,12 @@ export const SplitSubMenuView = (props: any) => {
 };
 
 export const TagSubMenuView = (props: any) => {
+	const [css]: any = useStyletron();
 	const { tags, onClick, onCreateTag } = props;
 	const [searchValue, setSearchValue] = useState('');
 	const [hasFocus, setFocus] = useState(false);
 	const [isColorPickerVisible, setIsColorPickerVisible] = useState(false);
+	const [isSliderColorPickerVisible, setIsSliderColorPickerVisible] = useState(false);
 	const [colorPickerColor, setColorPickerColor] = useState('');
 	const [randomTagColor, setRandomTagColor] = useState(`#${Math.floor(Math.random() * 16777215).toString(16)}`);
 	const lowercasedFilter = searchValue.toLowerCase();
@@ -140,6 +143,10 @@ export const TagSubMenuView = (props: any) => {
 
 	const handleSelectedColor = (color: { hex: React.SetStateAction<string> }, event: any) => {
 		setColorPickerColor(color.hex);
+	};
+
+	const handleSketchPickerClick = () => {
+		setIsSliderColorPickerVisible(!isSliderColorPickerVisible);
 	};
 
 	const resetForm = () => {
@@ -216,7 +223,20 @@ export const TagSubMenuView = (props: any) => {
 									colors={colorPickerColors}
 									onChangeComplete={handleSelectedColor}
 								/>
+								<Button
+									iconBefore="add"
+									theme="tertiary"
+									shape="pill"
+									className="customColorPickerButton"
+									onClick={handleSketchPickerClick}
+								/>
 							</div>
+							{isSliderColorPickerVisible ? (
+								<div className="colorPickerPopover">
+									<div className="cover" onClick={() => setIsSliderColorPickerVisible(false)} />
+									<SketchPicker color={colorPickerColor} onChange={handleSelectedColor} />
+								</div>
+							) : null}
 							<div className="buttonsWrapper">
 								<Button theme="secondary" onClick={() => setIsColorPickerVisible(false)}>
 									Cancel
