@@ -153,14 +153,21 @@
 	.tagmenu {
 		position: 'relative';
 		padding: var(--epods--space-inset-s);
-		min-height: 420px;
-		max-height: 420px;
+		height: 420px;
 		cursor: default;
 		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+
+		.inputWrapper {
+			height: fit-content;
+		}
 
 		.tagsContainer {
-			max-height: 330px;
+			max-height: 320px;
 			overflow-y: auto;
+			margin-top: 8px;
+			margin-bottom: var(--epods--space-inset-s);
 		}
 
 		.noTagContainer {
@@ -168,25 +175,24 @@
 			flex-direction: column;
 			align-items: center;
 			justify-content: center;
-			margin-top: 64px;
+			margin-top: 48px;
 		}
 
 		.createTagContainer {
-			position: absolute;
-			bottom: 0;
+			margin-top: auto;
+			margin-bottom: 30px;
+			margin-left: -4px;
+			margin-right: -4px;
 			background-color: var(--epods--dropdown-panels-color-bg);
-			left: var(--epods--space-inset-s);
-			right: var(--epods--space-inset-s);
 			padding-top: var(--epods--space-inset-s);
-			padding-right: 0;
 			padding-bottom: var(--epods--space-inset-m);
-			padding-left: var(--epods--space-inset-xxs);
 			border-top: 1px solid var(--epods--border-color-separator);
-			width: 93%;
+			height: fit-content;
 
 			.createFromMarkerLabel {
 				color: var(--epods--color-text-secondary);
 				padding-top: var(--epods--space-inset-xs2);
+				padding-left: var(--epods--space-inset-xs2);
 			}
 
 			.createFromMarkerLink {
@@ -194,6 +200,7 @@
 				align-items: center;
 				cursor: pointer;
 				padding-top: var(--epods--space-inset-m);
+				padding-left: var(--epods--space-inset-xs2);
 
 				> span {
 					margin-left: var(--epods--space-inset-s);

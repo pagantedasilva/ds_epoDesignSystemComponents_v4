@@ -107,14 +107,13 @@ export const SplitSubMenuView = (props: any) => {
 };
 
 export const TagSubMenuView = (props: any) => {
-	const [css]: any = useStyletron();
-	const { tags, onClick, onCreateTag } = props;
+	const { tags = [], onClick, onCreateTag } = props;
 	const [searchValue, setSearchValue] = useState('');
 	const [hasFocus, setFocus] = useState(false);
 	const [isColorPickerVisible, setIsColorPickerVisible] = useState(false);
 	const [isSliderColorPickerVisible, setIsSliderColorPickerVisible] = useState(false);
 	const [colorPickerColor, setColorPickerColor] = useState('');
-	const [randomTagColor, setRandomTagColor] = useState(`#${Math.floor(Math.random() * 16777215).toString(16)}`);
+	const [randomTagColor] = useState(`#${Math.floor(Math.random() * 16777215).toString(16)}`);
 	const lowercasedFilter = searchValue.toLowerCase();
 	const filteredTags = tags.filter((item: { [x: string]: string }): any => {
 		return Object.keys(item).some(key => item[key].toLowerCase().includes(lowercasedFilter));
@@ -157,16 +156,18 @@ export const TagSubMenuView = (props: any) => {
 				}
 			>
 				<div className="tagmenu">
-					<Input
-						value={searchValue}
-						placeholder="Search tag"
-						clearable
-						onChange={(e: any) => setSearchValue(e.target.value)}
-						onFocus={() => setFocus(true)}
-					/>
-					<div className="tagsContainer">
-						{filteredTags && filteredTags.length > 0 ? (
-							filteredTags.map((tag: { color: string; name: string }): any => {
+					<div className="inputWrapper">
+						<Input
+							value={searchValue}
+							placeholder="Search tag"
+							clearable
+							onChange={(e: any) => setSearchValue(e.target.value)}
+							onFocus={() => setFocus(true)}
+						/>
+					</div>
+					{filteredTags && filteredTags.length > 0 ? (
+						<div className="tagsContainer">
+							{filteredTags.map((tag: { color: string; name: string }): any => {
 								return (
 									<MenuItemView data={tags} onClick={onClick}>
 										<LabelView icon="tag" tagColor={tag.color}>
@@ -174,14 +175,14 @@ export const TagSubMenuView = (props: any) => {
 										</LabelView>
 									</MenuItemView>
 								);
-							})
-						) : (
-							<div className="noTagContainer">
-								<div>No tag found</div>
-								<div>Create a new tag</div>
-							</div>
-						)}
-					</div>
+							})}
+						</div>
+					) : (
+						<div className="noTagContainer">
+							<div>No tag found</div>
+							<div>Create a new tag</div>
+						</div>
+					)}
 					{!isColorPickerVisible && hasFocus && searchValue !== '' && (
 						<div className="createTagContainer">
 							<div className="createFromMarkerLabel">Create tag from marker</div>
