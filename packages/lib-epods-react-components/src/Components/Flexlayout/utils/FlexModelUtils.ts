@@ -204,6 +204,8 @@ export const stackYAxis = (modelToAdapt: IAnalyzedModel): IAnalyzedModel | undef
 };
 
 export const migrateModel = (sourceModel: IAnalyzedModel, targetModel: IAnalyzedModel) => {
+	console.log('sourceModel', sourceModel);
+	console.log('targetModel', targetModel);
 	let actions: Action[] = [];
 	let lastTabSet: TabSetNode;
 	console.log('migrating model');

@@ -57,16 +57,19 @@ export const ItalicText: StyletronComponent<any> = styled('span', {
 });
 
 export const WidgetContainer: StyletronComponent<any> = styled('div', {
-	display: 'flex',
-	flexDirection: 'column',
-	justifyContent: 'flex-start',
-	width: '100%',
+	// display: 'flex',
+	// flexDirection: 'column',
+	// justifyContent: 'flex-start',
+	// width: '100%',
+	// height: '100%',
+	// padding: '1.8rem',
+	// backgroundColor: 'var(--epods--color-white)',
+	// fontFamily: 'var(--epods--font-secondary)',
+	// fontSize: 'var(--epods--font-size-base-p)',
+	// color: 'var(--epods--color-bluegrey-500)',
+
 	height: '100%',
-	padding: '1.8rem',
-	backgroundColor: 'var(--epods--color-white)',
-	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: 'var(--epods--font-size-base-p)',
-	color: 'var(--epods--color-bluegrey-500)',
+	position: 'relative',
 });
 
 export const WidgetHeader: StyletronComponent<any> = styled('div', {
@@ -80,16 +83,28 @@ export const WidgetHeader: StyletronComponent<any> = styled('div', {
 	backgroundColor: 'var(--epods--color-grey-100)',
 });
 
+export const StyledSelect: StyletronComponent<any> = styled('select', {
+	position: 'absolute',
+	top: '10px',
+});
+
 export const WidgetBody: StyletronComponent<any> = styled('div', {
-	width: '100%',
-	padding: '0.4rem',
-	backgroundColor: 'var(--epods--color-grey-100)',
-	marginTop: '36px',
-	marginBottom: '26px',
-	height: '-webkit-fill-available',
-	display: 'flex',
-	alignItems: 'center',
-	justifyContent: 'center',
+	// width: '100%',
+	// padding: '0.4rem',
+	// backgroundColor: 'var(--epods--color-grey-100)',
+	// marginTop: '36px',
+	// marginBottom: '26px',
+	// height: '-webkit-fill-available',
+	// display: 'flex',
+	// alignItems: 'center',
+	// justifyContent: 'center',
+
+	left: '1rem',
+	top: '4rem',
+	right: '0',
+	bottom: '0',
+	position: 'absolute',
+	// border: '0.3rem solid red',
 });
 
 export const WidgetFooter: StyletronComponent<any> = styled('div', {

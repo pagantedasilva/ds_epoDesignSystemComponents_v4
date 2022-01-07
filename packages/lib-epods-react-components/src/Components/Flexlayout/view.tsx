@@ -88,6 +88,7 @@ export const EpoFlexlayoutView: React.FC<IDummyProps> = () => {
 
 	const setCurrentModel = useCallback(() => {
 		// make sure that the current model is always pointing to the last in the stashed list
+		debugger;
 		_setCurrentModel(stashedModels[stashedModels.length - 1]);
 	}, [stashedModels]);
 
@@ -137,7 +138,10 @@ export const EpoFlexlayoutView: React.FC<IDummyProps> = () => {
 
 		if (isTooWide) {
 			console.log('Too Switching BACK to  model: ' + (stashedModels.length - 2));
-
+			// debugger;
+			if (stashedModels.length < 2) {
+				return;
+			}
 			migrateModel(currentModel, stashedModels[stashedModels.length - 2]);
 			stashedModels.pop();
 			setCurrentModel();
