@@ -7,6 +7,38 @@ import { MIcon } from '../Icon';
 import { Input } from '../Input';
 import { Button } from '../Button';
 import { MenuItemProps } from './types';
+import { labelIconStyles, labelContentStyles, labelSubmenuIconStyles } from './styles';
+
+// Must be HEX colors because of the react-color lib
+const colorPickerColors = [
+	'#BE0F05',
+	'#C62828',
+	'#BF360C',
+	'#E64A19',
+	'#F57F17',
+	'#FDD835',
+	'#FFEE58',
+	'#43A047',
+	'#006064',
+	'#0097A7',
+	'#26C6DA',
+	'#2196F3',
+	'#64B5F6',
+	'#BBDEFB',
+	'#673AB7',
+	'#311B92',
+	'#CE93D8',
+	'#BA68C8',
+	'#AD1457',
+	'#F06292',
+	'#FCE4EC',
+	'#795548',
+	'#BCAAA4',
+	'#E0E0E0',
+	'#546E7A',
+	'#424242',
+	'#0B0C0C',
+];
 
 export const ContextMenuView = (props: any) => {
 	return <ContextMenu {...props} />;
@@ -40,37 +72,15 @@ export const SubMenuView: typeof SubMenu = SubMenu;
 
 export const LabelView = (props: any) => {
 	const { children, icon, tagColor, submenu } = props;
+	const [css]: any = useStyletron();
 	return (
 		<div style={{ display: 'flex' }}>
-			<div
-				style={{
-					flexShrink: 0,
-					marginRight: 'var(--epods--space-inset-s)',
-					display: 'flex',
-					alignItems: 'center',
-				}}
-			>
+			<div className={css(labelIconStyles())}>
 				{tagColor ? <MIcon icon={icon} color={tagColor} /> : <MIcon icon={icon} />}
 			</div>
-			<div
-				style={{
-					flex: '1 1 auto',
-					whiteSpace: 'nowrap',
-					overflow: 'hidden',
-					textOverflow: 'ellipsis',
-				}}
-			>
-				{children}
-			</div>
+			<div className={css(labelContentStyles())}>{children}</div>
 			{submenu && (
-				<div
-					style={{
-						flexShrink: 0,
-						marginLeft: 'var(--epods--space-inset-s)',
-						display: 'flex',
-						alignItems: 'center',
-					}}
-				>
+				<div className={css(labelSubmenuIconStyles())}>
 					<MIcon icon="navigate_next" />
 				</div>
 			)}
@@ -109,37 +119,6 @@ export const TagSubMenuView = (props: any) => {
 	const filteredTags = tags.filter((item: { [x: string]: string }): any => {
 		return Object.keys(item).some(key => item[key].toLowerCase().includes(lowercasedFilter));
 	});
-
-	// Must be HEX colors because of the react-color lib
-	const colorPickerColors = [
-		'#BE0F05',
-		'#C62828',
-		'#BF360C',
-		'#E64A19',
-		'#F57F17',
-		'#FDD835',
-		'#FFEE58',
-		'#43A047',
-		'#006064',
-		'#0097A7',
-		'#26C6DA',
-		'#2196F3',
-		'#64B5F6',
-		'#BBDEFB',
-		'#673AB7',
-		'#311B92',
-		'#CE93D8',
-		'#BA68C8',
-		'#AD1457',
-		'#F06292',
-		'#FCE4EC',
-		'#795548',
-		'#BCAAA4',
-		'#E0E0E0',
-		'#546E7A',
-		'#424242',
-		'#0B0C0C',
-	];
 
 	const handleSelectedColor = (color: { hex: React.SetStateAction<string> }, event: any) => {
 		setColorPickerColor(color.hex);
