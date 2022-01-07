@@ -1,6 +1,5 @@
 import { StyleObject } from 'styletron-react';
 import { SidebarItemProps } from '.';
-import { ColorPalette } from '../../Themes/base/colorPalette';
 import { focusRingOutline } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 
