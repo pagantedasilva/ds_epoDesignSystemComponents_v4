@@ -17,7 +17,7 @@ pipelineBuildNpmModule {
 
   unitTests = [
     dir : ".",
-    testCmds: "npm run lib-react-ui:test && npm run lerna-publish"
+    testCmds: "npm run lib-react-ui:test"
   ]
 
   // integrationTests = [
