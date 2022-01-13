@@ -13,9 +13,10 @@ export interface IPropTypes {
 	toogleActionButton?: boolean;
 	label?: string;
 	icon?: string;
+	disabled?:boolean;
 	onItemSelect?: (item: any) => void;
 	onClickActionButton?: (selected: boolean) => void;
-	items: { label?: string; icon?: string | boolean }[];
+	items: { id?: string; label?: string; icon?: string | boolean }[];
 }
 
 export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
@@ -36,6 +37,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 	const [buttonLabel, setButtonLabel] = React.useState<{
 		label?: string;
 		icon?: string | boolean;
+		id?: string;
 	}>({});
 	const [selected, setSelected] = React.useState(false);
 

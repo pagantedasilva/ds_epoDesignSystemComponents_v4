@@ -1,5 +1,6 @@
 import { styled, StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
@@ -19,7 +20,7 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 		lineHeight: 'var(--epods--font-height-p)',
 		backgroundColor: 'var(--epods--color-bg-heading)',
 	};
-};
+}; 
 
 export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date }: any) => {
 	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();

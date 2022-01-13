@@ -13,7 +13,7 @@
 	pointer-events: none;
 	text-align: left;
 	transition: opacity 250ms ease;
-	box-shadow: var(--epods--box-shadow-forth-dark-elevation);
+	box-shadow: var(--epods--box-shadow-forth-dark-elevation); // TODO: review why this CSS var
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		max-height: 393px;

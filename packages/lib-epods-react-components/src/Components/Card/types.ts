@@ -44,7 +44,8 @@ export interface ISharedOwnProps {
 
 type ISharedExternalProps = Omit<CardProps, 'headerImage'>; // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps &
+Omit<Omit<Omit<React.ComponentPropsWithRef<'div'>, 'onClick'>, 'onFocus'>, 'onBlur'>;
 
 /**
  * ---------------------------------

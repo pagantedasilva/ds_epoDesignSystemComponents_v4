@@ -9,7 +9,7 @@ export const ThemeSwitcher = ({ children }: any) => {
 		const rootClasses = rootElement.getAttribute('class');
 
 		let themeClass;
-		if (rootClasses === null) {
+		if (rootClasses === null || value === false) {
 			themeClass = 'light';
 		} else {
 			const classesWithSwitchedThemeValue = rootClasses.includes('light')

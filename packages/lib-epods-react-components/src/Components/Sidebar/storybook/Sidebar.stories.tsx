@@ -16,7 +16,7 @@ export default {
 	},
 };
 
-const boxShadow = '3px 0px 3px -3px gray';
+const boxShadow = '3px 0px 3px -3px gray'; 
 const sideBarContainerStyle = {
 	background: '#fafafa',
 	height: '600px',
