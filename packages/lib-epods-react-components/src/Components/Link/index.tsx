@@ -27,7 +27,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
 			size={size}
-			className={css(wrapperStyle())}
+			className={`${css(wrapperStyle())} ${props.className}`}
 		>
 			{props.iconBefore && (
 				<MIcon
