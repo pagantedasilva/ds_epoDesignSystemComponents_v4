@@ -37,7 +37,7 @@ describe('Panel component', () => {
 		expect(screen.getByText('Panel body text')).toBeInTheDocument();
 	});
 
-	xtest('is closed when clicked on the panel', async () => {
+	test('is closed when clicked on the panel', async () => {
 		const onClose = jest.fn();
 
 		const PanelWithTheme = wrappedWithTheme(
@@ -45,15 +45,14 @@ describe('Panel component', () => {
 				Panel body text
 			</Panel>,
 		);
-		render(<PanelWithTheme />);
-		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+		const { container } = render(<PanelWithTheme />);
+		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Panel header'));
 		expect(onClose).toBeCalled();
 	});
 
-	xtest('is rendered with base icons', async () => {
-		render(<PanelWithThemeDefault />);
-
-		expect(screen.getByText('keyboard_arrow_right')).toBeInTheDocument();
+	test('is rendered with base icons', async () => {
+		const { container } = render(<PanelWithThemeDefault />);
+		expect(container.querySelector('.icon-keyboard_arrow_right')).toBeInTheDocument();
 	});
 });

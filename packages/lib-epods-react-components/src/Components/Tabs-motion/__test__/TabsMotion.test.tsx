@@ -55,7 +55,7 @@ describe('Tabs-motion component', () => {
 		expect(getByText(tabsTestId, 'Third')).toHaveAttribute('aria-selected', 'true');
 	});
 
-	xtest('is rendered with icons', () => {
+	test('is rendered with icons', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs-icon">
 				<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
@@ -73,7 +73,7 @@ describe('Tabs-motion component', () => {
 		expect(getByTestId('epo-tabs-icon')).toMatchSnapshot();
 	});
 
-	xtest('is rendered with base icons', () => {
+	test('is rendered with base icons', () => {
 		const TabsWithTheme = wrappedWithTheme(
 			<Tabs data-testid="epo-tabs" arrows>
 				<Tab title="First">Content 1</Tab>
@@ -81,9 +81,8 @@ describe('Tabs-motion component', () => {
 				<Tab title="Third">Content 3</Tab>
 			</Tabs>,
 		);
-		render(<TabsWithTheme />);
-
-		expect(screen.getByText('chevron_left')).toBeInTheDocument();
-		expect(screen.getByText('chevron_right')).toBeInTheDocument();
+		const { container } = render(<TabsWithTheme />);
+		expect(container.querySelector('.icon-navigate_before')).toBeInTheDocument();
+		expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
 	});
 });

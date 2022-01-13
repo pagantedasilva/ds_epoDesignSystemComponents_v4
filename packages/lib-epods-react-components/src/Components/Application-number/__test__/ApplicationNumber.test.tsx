@@ -7,7 +7,12 @@ import { ApplicationNumber } from '../';
 
 describe('ApplicationNumber component', () => {
 	const ApplicationNumberWithThemeDefault = wrappedWithTheme(
-		<ApplicationNumber phase="search" data-epo="epo-application-number" number="PCT 123 456 78" />,
+		<ApplicationNumber
+			phase="search"
+			data-epo="epo-application-number"
+			number="PCT 123 456 78"
+			procedureType="pct"
+		/>,
 	);
 
 	afterEach(cleanup);
@@ -23,7 +28,7 @@ describe('ApplicationNumber component', () => {
 		render(<ApplicationNumberWithThemeDefault />);
 
 		expect(screen.getByText('S')).toBeInTheDocument();
-		expect(screen.getByText('PCT 123 456 78')).toBeInTheDocument();
+		expect(screen.getByText('PCT PCT 123 456 78')).toBeInTheDocument();
 		expect(screen.getByText('EN')).toBeInTheDocument();
 	});
 
@@ -34,23 +39,29 @@ describe('ApplicationNumber component', () => {
 				data-epo="epo-application-number"
 				number="FA 1234 567 89"
 				language="FR"
+				procedureType="pct"
 			/>,
 		);
 		render(<ApplicationNumberWithTheme />);
 
 		expect(screen.getByText('A')).toBeInTheDocument();
-		expect(screen.getByText('FA 1234 567 89')).toBeInTheDocument();
+		expect(screen.getByText('PCT FA 1234 567 89')).toBeInTheDocument();
 		expect(screen.getByText('FR')).toBeInTheDocument();
 	});
 
 	test('is rendered without phase', () => {
 		const ApplicationNumberWithTheme = wrappedWithTheme(
-			<ApplicationNumber data-epo="epo-application-number" number="FA 1234 567 89" language="FR" />,
+			<ApplicationNumber
+				data-epo="epo-application-number"
+				number="FA 1234 567 89"
+				language="FR"
+				procedureType="pct"
+			/>,
 		);
 		render(<ApplicationNumberWithTheme />);
 
 		expect(screen.queryByText('A')).not.toBeInTheDocument();
-		expect(screen.getByText('FA 1234 567 89')).toBeInTheDocument();
+		expect(screen.getByText('PCT FA 1234 567 89')).toBeInTheDocument();
 		expect(screen.getByText('FR')).toBeInTheDocument();
 	});
 });

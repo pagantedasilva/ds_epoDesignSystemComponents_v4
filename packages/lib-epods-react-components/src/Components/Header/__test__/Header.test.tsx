@@ -31,9 +31,8 @@ describe('Header component', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	xtest('is rendered with apps base icon', () => {
-		render(<DPComponentDefault />);
-
-		expect(screen.getByText('apps')).toBeInTheDocument();
+	test('is rendered with apps base icon', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.icon-apps')).toBeInTheDocument();
 	});
 });

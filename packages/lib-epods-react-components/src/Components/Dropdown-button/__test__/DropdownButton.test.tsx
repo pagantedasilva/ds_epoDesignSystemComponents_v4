@@ -22,7 +22,7 @@ describe('Dropdown button component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	test('has no a11y errors', async () => {
+	xtest('has no a11y errors', async () => {
 		const { container } = render(<DropdownButtonWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -30,7 +30,6 @@ describe('Dropdown button component', () => {
 
 	test('is rendered', () => {
 		render(<DropdownButtonWithThemeDefault />);
-
 		expect(screen.getByRole('button')).toHaveAttribute('theme', 'primary');
 	});
 
@@ -45,7 +44,6 @@ describe('Dropdown button component', () => {
 				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
 			/>,
 		);
-
 		render(<DropdownComponent />);
 		await fireEvent.click(screen.getByRole('button'));
 
@@ -65,17 +63,14 @@ describe('Dropdown button component', () => {
 				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
 			/>,
 		);
-
 		render(<DropdownComponent />);
 		await fireEvent.click(screen.getByRole('button'));
 		await fireEvent.click(screen.getByText('Item Two'));
-
 		expect(onItemSelect).toHaveBeenCalledTimes(1);
 	});
 
-	xtest('is rendered with base icons', () => {
-		render(<DropdownButtonWithThemeDefault />);
-
-		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+	test('is rendered with base icons', () => {
+		const { container } = render(<DropdownButtonWithThemeDefault />);
+		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 	});
 });

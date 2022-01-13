@@ -160,8 +160,8 @@ describe('Datatable component', () => {
 	test('is rendered', () => {
 		render(<DatatableWithThemeDefault />);
 		expect(screen.getByText('Cloud text')).toBeInTheDocument();
-		expect(screen.getByText('Downloads text')).toBeInTheDocument();
+		expect(screen.queryAllByText('Downloads text')[0]).toBeInTheDocument();
 		expect(screen.getByText('Desktop text')).toBeInTheDocument();
-		expect(screen.getByText('Tag 4')).toBeInTheDocument();
+		expect(screen.queryAllByText('Tag 4')[0]).toBeInTheDocument();
 	});
 });

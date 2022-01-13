@@ -1,7 +1,7 @@
 pipelineBuildNpmModule {
  build = [
    dir: ".",
-   buildCmds: "npm run install-all && git stash && npm run lerna-publish"
+   buildCmds: "npm run install-all && npm run lerna-publish"
  ]
 
   staticAnalysis = [
@@ -15,10 +15,10 @@ pipelineBuildNpmModule {
     ]
   ]
 
-  // unitTests = [
-  //   dir : ".",
-  //   testCmds: "npm run lib-react-ui:test && git stash && npm run lerna-publish"
-  // ]
+  unitTests = [
+    dir : ".",
+    testCmds: "npm run lib-react-ui:test"
+  ]
 
   // integrationTests = [
   //   // htmlReport: [
