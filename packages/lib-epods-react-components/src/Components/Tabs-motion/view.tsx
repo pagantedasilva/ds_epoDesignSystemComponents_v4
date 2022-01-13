@@ -89,15 +89,20 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						: customOverrides(props, orientation)
 				}
 			>
+				
 				{props.items &&
 					props.items.map((item: any, index: number) => {
+						const TabPanelComponentOverride = item.content ? {} : {component: () => <></> }
 						return (
-							<Tab key={index} title={item.title}>
-								{item.allowed === false ? null : item.content}
-							</Tab>
+							<Tab key={index} title={item.title} overrides={{
+							   TabPanel: {
+								   ...TabPanelComponentOverride
+							   }
+						   }} />
 						);
 					})}
-				{!props.items && props.children}
+				
+				{!props.items && props.children }
 			</Tabs>
 			{orientation === 'vertical'
 				? null

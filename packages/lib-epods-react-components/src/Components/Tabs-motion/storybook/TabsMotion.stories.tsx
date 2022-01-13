@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Tabs, IPropTypes } from './TabsMotionDoc';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
-import { Tab } from '../../Tab-motion';
+import { View as Tab } from '../../Tab-motion/view';
 import { MIcon } from '../../Icon';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
@@ -55,6 +55,20 @@ export const Info = (args: IPropTypes) => {
 		</Tabs>
 	);
 };
+
+export const Navigation = (args: IPropTypes) => {
+	const [value, setValue] = useState(true);
+	return (
+		<>
+		<Tabs arrows headerColor>
+			<Tab title="First"  />
+			<Tab title="Second" />
+			<Tab title="Third" />
+		</Tabs>
+		Text after the tabs
+		</>
+	);
+};
 export const Icon = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
@@ -74,16 +88,14 @@ export const Icon = (args: IPropTypes) => {
 export const HeaderColor = (args: IPropTypes) => {
 	const [value, setValue] = useState(true);
 	return (
-		<Tabs
-			headerColor
+		<><Tabs
+			
 			items={[
 				{
-					content: 'Content Tab Link 000',
 					value: '0',
 					title: 'First',
 				},
 				{
-					content: 'Content Tab Link 001',
 					value: '1',
 					title: 'Second',
 				},
@@ -93,7 +105,7 @@ export const HeaderColor = (args: IPropTypes) => {
 					title: 'Third',
 				},
 			]}
-		></Tabs>
+		></Tabs>text after</>
 	);
 };
 export const Vertical = (args: IPropTypes) => {
