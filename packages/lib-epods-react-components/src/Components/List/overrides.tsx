@@ -44,6 +44,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				alignItems: 'center',
 				width: '100%',
 			}}
+			id={String(item?.id)}
 		>
 			<div
 				style={{

@@ -1,8 +1,9 @@
 import { MenuProps } from 'baseui/menu';
+import { String } from 'lodash';
 import { StandardEngine } from 'styletron-react';
 
 export type TItem = {
-	id?: number;
+	id?: number | string;
 	label: string;
 	disabled?: boolean;
 	icon?: string | boolean;
