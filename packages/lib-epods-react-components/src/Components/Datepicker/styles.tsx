@@ -20,7 +20,7 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 		lineHeight: 'var(--epods--font-height-p)',
 		backgroundColor: 'var(--epods--color-bg-heading)',
 	};
-}; // TODO: review v3.0
+}; 
 
 export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date }: any) => {
 	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
@@ -56,8 +56,6 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 			...rangeBackgroundColor,
 		},
 		':after': {
-			// background: 'transparent',
-			// ...borderWidth('0'),
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
 			...(isToday
@@ -67,11 +65,6 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 				: borderColor('var(--epods--color-bg-primary)')),
 			...bgColor,
 		},
-		// ':before': {
-		// 	...borderRadius('0px'),
-		// 	...borderColor('var(--epods--color-bluegrey-50)'), // range bg
-		// 	fontSize: 'var(--epods--font-size-p)',
-		// },
 		':last-child:before': {
 			borderBottomRightRadius: 'var(--epods--border-radius) !important',
 			borderTopRightRadius: 'var(--epods--border-radius) !important',
