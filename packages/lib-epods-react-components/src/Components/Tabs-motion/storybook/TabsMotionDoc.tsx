@@ -38,7 +38,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/*
 	 * Tab elements within the tabs container
 	 */
-	items?: { content: string; value: string; title: string; allowed?: boolean }[];
+	items?: { content?: string; value: string; title: string; allowed?: boolean }[];
 	/**
 	 * Shows arrows to move throught the tabs
 	 */
