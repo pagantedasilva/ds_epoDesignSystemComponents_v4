@@ -63,9 +63,9 @@ export const FilterOnOverlayDialog = ({ ...args }: CardProps) => {
 	return (
 		<div
 			style={{
-				width: '60rem',
+				width: '600px',
 				margin: '0 auto',
-				padding: '1.6rem',
+				padding: '16px',
 			}}
 		>
 			<Card>
@@ -78,13 +78,13 @@ export const FilterOnOverlayDialog = ({ ...args }: CardProps) => {
 					value={query}
 					className="mb-m"
 				/>
-				<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
+				<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 					<div className="h4">Pre-defined filters</div>
 					<Badge className="ml-s" theme="grey">
 						{carResults.length}
 					</Badge>
 				</div>
-				<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '1.6rem' }}>
+				<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
 					{carResults.map((car, index) => {
 						const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
 						return (
@@ -151,7 +151,7 @@ export const FiltersOnCard = ({ ...args }: CardProps) => {
 	const [isBurgerHighlighted, setIsBurgerHighlighted] = useState(false);
 	return (
 		<div>
-			<div style={{ display: 'flex', padding: '0.8rem' }}>
+			<div style={{ display: 'flex', padding: '8px' }}>
 				<div className="h4">Pre-defined filters</div>
 				<Badge className="ml-s" theme="grey">
 					1 0 1
@@ -165,10 +165,10 @@ export const FiltersOnCard = ({ ...args }: CardProps) => {
 			</Tag>
 			<div
 				style={{
-					width: '60rem',
+					width: '600px',
 					margin: '0 auto',
-					padding: '1.6rem',
-					border: '0.1rem solid #f2f2f2',
+					padding: '16px',
+					border: '1px solid #f2f2f2',
 				}}
 			>
 				<Card
@@ -176,7 +176,7 @@ export const FiltersOnCard = ({ ...args }: CardProps) => {
 					header={CustomCardTitle}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>}
 				>
-					<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
+					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 						<div className="h4">Pre-defined filters</div>
 						<Badge className="ml-s" theme="grey">
 							{isPizzaHighlighted ? (
@@ -257,8 +257,8 @@ const CheckboxGroupHorizontal = (props, args: IPropTypes) => {
 
 	return (
 		<>
-			<div style={{ display: 'inline-block', width: '30rem' }}>
-				<div style={{ display: 'flex', padding: '0.8rem' }} className="mb-s">
+			<div style={{ display: 'inline-block', width: '300px' }}>
+				<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 					<div className="h4">Pre-defined filters</div>
 					<Badge className="ml-s" theme="grey">
 						{checkedItems.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}

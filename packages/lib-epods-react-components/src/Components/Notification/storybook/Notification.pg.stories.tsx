@@ -72,7 +72,7 @@ export const PlaygroundLite = ({
 			<div
 				className="px-m my-0"
 				style={{
-					height: '15rem',
+					height: '150px',
 				}}
 			>
 				<Notification {...args} text={text} externalLink={externalLink} link={link}>

@@ -85,7 +85,7 @@ export const Right = (args: IPropTypes) => {
 
 export const Top = (args: IPropTypes) => {
 	return (
-		<div style={{ marginTop: '5rem' }}>
+		<div style={{ marginTop: '50px' }}>
 			<p style={{ textAlign: 'center' }}>
 				<StatefulPopover content="Popovers display short messages." placement="top">
 					<Button theme="tertiary">Popover stateful example</Button>
@@ -124,7 +124,7 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 				dismissOnEsc={true}
 				dismissOnClickOutside={true}
 				content={({ close }) => (
-					<div style={{ maxWidth: '35rem' }}>
+					<div style={{ maxWidth: '350px' }}>
 						<p>
 							Content render prop is passed a <code>close()</code> callback so it you can manually trigger
 							popover close from within
@@ -158,7 +158,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 		{ label: 'Beige', id: '#F5F5DC' },
 	];
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<Popover
 				isOpen={isOpen}
 				accessibilityType="tooltip"
@@ -193,7 +193,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 export const FocusControl = (args: ISmartProps) => {
 	const myRef = React.useRef(null);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<StatefulPopover
 				placement="right"
 				mountNode={myRef.current}
@@ -229,7 +229,7 @@ export const FocusControl = (args: ISmartProps) => {
 export const Sizes = (args: ISmartProps) => {
 	const myRef = React.useRef(null);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<StatefulPopover
 				placement="right"
 				mountNode={myRef.current}
@@ -271,8 +271,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<Popover
@@ -314,7 +314,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -322,7 +322,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Inner: {

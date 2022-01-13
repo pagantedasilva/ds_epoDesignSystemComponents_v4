@@ -114,7 +114,7 @@ export const iconBeforeStyles = (htmlFor: string = '', label: string = '', iconA
     : { paddingTop: 0, paddingBottom: 0, display: 'flex', alignItems: 'center' }
 };
 
-const indentFromWrapper = '-1.5rem';
+const indentFromWrapper = '-15px';
 export const iconAfterContainer = ({ $itemHasLabel }: { $itemHasLabel: boolean }): StyleObject => {
   return $itemHasLabel
     // has label - icon right after the label

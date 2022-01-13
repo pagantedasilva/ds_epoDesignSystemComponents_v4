@@ -98,15 +98,15 @@ export const shapes = (props: any) => {
 	return _shape === 'default'
 		? { ...borderRadius('0') } // TODO: review 3.0
 		: _shape === 'pill'
-		? { ...borderRadius('1.8rem') }
+		? { ...borderRadius('18px') }
 		: _shape === 'round'
 		? { ...borderRadius('var(--epods--border-radius)') }
 		: _shape === 'square'
-		? { ...borderRadius('0rem') }
+		? { ...borderRadius('0px') }
 		: _shape === 'last'
-		? { ...getshapeComplex('0rem', 'var(--epods--border-radius)', 'var(--epods--border-radius)', '0rem') }
+		? { ...getshapeComplex('0px', 'var(--epods--border-radius)', 'var(--epods--border-radius)', '0px') }
 		: _shape === 'first'
-		? { ...getshapeComplex('var(--epods--border-radius)', '0rem', '0rem', 'var(--epods--border-radius)') }
+		? { ...getshapeComplex('var(--epods--border-radius)', '0px', '0px', 'var(--epods--border-radius)') }
 		: { ...borderRadius('var(--epods--border-radius)') };
 };
 
@@ -199,7 +199,7 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 				: 'var(--epods--color-text-button-secondary)',
 
 		...borderColor('var(--epods--color-bluegrey-500)'), // TODO: review 3.0 use variables
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 
 		':hover': {
@@ -241,13 +241,13 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
 		/* ...borderColor('var(--epods--color-bluegrey-500)'),
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-600)', */
 		...borderColor('var(--epods--color-border)'),
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 		backgroundColor:
 			props.isSelected || isSelected
@@ -263,7 +263,7 @@ const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 				: 'var(--epods--color-text-button-tertiary)',
 
 		'button:first-child': {
-			borderLeft: '0.1rem',
+			borderLeft: '1px',
 		},
 		':hover': {
 			color: props.disabled
@@ -370,7 +370,7 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 	return {
 		/* backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
 		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
-		//fontSize: 'max(var(--epods--font-size-p), 1.6rem)',
+		//fontSize: 'max(var(--epods--font-size-p), 16px)',
 		...borderColor('var(--epods--color-bluegrey-100)'), */
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-toggle)',
@@ -383,7 +383,7 @@ const buttonThemeToggle = (props: any, isSelected: boolean) => {
 				? 'var(--epods--color-text-button-toggle-active)'
 				: 'var(--epods--color-text-button-tertiary)',
 		...borderColor('var(--epods--color-border)'),
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 		':hover': {
 			color: props.disabled
@@ -536,11 +536,11 @@ const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
 
 const buttonThemeOutline = (props: any, isSelected: boolean) => {
 	return {
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderStyle('solid'),
 		...borderColor('var(--epods--color-border)'),
 		...borderRadius('0'),
-		marginRight: '0rem',
+		marginRight: '0px',
 		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-btn-outline-active)' : 'white',
 		zIndex: props.isSelected || isSelected ? 1 : 0,
 		':hover': {
@@ -611,7 +611,7 @@ const buttonThemeNavigation = (props: any, isSelected: boolean) => {
 		':focus': {
 			outlineColor: 'var(--epods--color-header-navigation-focus)',
 			outlineStyle: 'solid',
-			outlineWidth: '0.2rem',
+			outlineWidth: '2px',
 		},
 	};
 };

@@ -9,11 +9,11 @@ export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, 
 	return {
 		marginLeft: labelplacement === 'left' ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
 		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
-		marginRight: labelplacement === 'left' ? '4.2rem' : $theme.checkbox.labelHPadding,
+		marginRight: labelplacement === 'left' ? '42px' : $theme.checkbox.labelHPadding,
 		//alignItems: 'center',
 		textAlign: labelplacement === 'left' ? 'right' : 'left',
 
-		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.checkbox.descriptionSize,
 
@@ -30,9 +30,9 @@ export const CheckboxIcon = (theme: any) => {
 	return {
 		fill: theme.colors.tickMarkFill,
 		color: theme.colors.tickMarkFill,
-		fontSize: '1.6rem',
-		width: '1.6rem',
-		height: '1.6rem',
+		fontSize: '16px',
+		width: '16px',
+		height: '16px',
 	};
 };
 
@@ -56,12 +56,12 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 			justifyContent: 'center',
 			alignItems: 'center',
 			color: disabled ? $theme.colors.tickFillDisabled : colorStatus,
-			fontSize: '2.2rem',
+			fontSize: '22px',
 			lineHeight: 'var(--epods--line-height-h3)',
 			verticalAlign: '0',
 			cursor: 'pointer',
 			textShadow: isfocused
-				? '0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.2rem var(--epods--color-border-focus), 0 0 0.3rem var(--epods--color-border-focus), 0 0 0.3rem var(--epods--color-border-focus)'
+				? '0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus)'
 				: 'none',
 		};
 	},
@@ -71,7 +71,7 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	const aligment = props.labelPlacement === 'left' ? { justifyContent: 'end' } : {};
 	return {
 		alignItems: 'center',
-		...marginSize('0', $theme.checkbox.labelHPadding, '0', '0.2rem'),
+		...marginSize('0', $theme.checkbox.labelHPadding, '0', '2px'),
 		padding: '0',
 		...aligment,
 	};
@@ -85,7 +85,7 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
+		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.labelSize,
 
@@ -220,7 +220,7 @@ export const CheckboxCheckmark = (
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 		borderStyle: 'solid',
-		...borderWidth('0.1rem'),
+		...borderWidth('1px'),
 		...borderColor('transparent'),
 		...styles,
 		// if it has an error, override focus ring color

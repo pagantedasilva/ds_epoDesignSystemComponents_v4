@@ -61,6 +61,7 @@ export const BaseComponentStyling = (props: any) => ({
 				cursor: props.preset === 'multi' ? 'pointer' : undefined,
 				...(valueContainerInputBadge(props) as any),
 				...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+				color: 'var(--epods--color-text-primary)',
 			};
 		},
 	},
@@ -93,10 +94,10 @@ export const BaseComponentStyling = (props: any) => ({
 				role="button"
 				tabIndex={0}
 				style={{
-					fontSize: '1.8rem',
+					fontSize: '18px',
 					cursor: 'pointer',
-					width: '2.2rem',
-					height: '2.2rem',
+					width: '22px',
+					height: '22px',
 				}}
 				{...props}
 			/>

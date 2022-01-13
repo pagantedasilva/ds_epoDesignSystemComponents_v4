@@ -1,19 +1,19 @@
 [data-epo='epo-application-number'] {
-  --epods--application-number-height: 3.6rem;
+  --epods--application-number-height: 36px;
   --epods--application-number-font-size: var(--epods--font-size-h5);
   --epods--application-number-line-height: var(--epods--line-height-h5);
   --epods--application-number-padding-vertical: var(--epods--space-inset-xs);
 
-  --epods--application-number-phase-left-padding: 0.9rem;
-  --epods--application-number-phase-right-padding: 0.9rem;
+  --epods--application-number-phase-left-padding: 9px;
+  --epods--application-number-phase-right-padding: 9px;
 
   @media screen and (min-width: $epo-laptop-xl2) {
-    --epods--application-number-phase-left-padding: 0.95rem;
-    --epods--application-number-phase-right-padding: 0.95rem;
+    --epods--application-number-phase-left-padding: 9px;
+    --epods--application-number-phase-right-padding: 9px;
   }
 
   @media screen and (min-width: $epo-desktop-2017-xxl) {
-    --epods--application-number-phase-left-padding: 1rem;
-    --epods--application-number-phase-right-padding: 1rem;
+    --epods--application-number-phase-left-padding: 10px;
+    --epods--application-number-phase-right-padding: 10px;
   }
 }

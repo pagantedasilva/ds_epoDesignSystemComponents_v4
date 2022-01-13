@@ -3,7 +3,7 @@ import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const tooltipBaseStyle = ($theme: any) => {
 	return {
-		backgroundColor: $theme.tooltip.tooltipBackground,
+		backgroundColor: 'var(--epods--color-bg-overlays)',
 		fontFamily: 'var(--epods--font-base)',
 		color: 'var(--epods--color-text-inverted)',
 		border: 'none',
@@ -24,13 +24,13 @@ export const tooltipBaseStyle = ($theme: any) => {
 
 export const tooltipArrow = ($theme: any) => {
 	return {
-		backgroundColor: $theme.tooltip.tooltipBackground,
+		backgroundColor: 'var(--epods--color-bg-overlays)',
 	};
 };
 
 export const tooltipBody = ($theme: any) => {
 	return {
-		boxShadow: '0 0.1rem 0.2rem rgba(94, 124, 143, 0.4)',
+		boxShadow: '0 1px 2px rgba(94, 124, 143, 0.4)',
 		'@media print': {
 			visibility: 'hidden',
 		},

@@ -397,7 +397,7 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
+					padding: '16px',
 				}}
 			>
 				<_Input
@@ -405,7 +405,7 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								height: '6.4rem',
+								height: '64px',
 								minWidth: '100%',
 							},
 						},
@@ -446,19 +446,19 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Root: {
 									style: {
-										height: '6.4rem',
+										height: '64px',
 										minWidth: '100%',
 									},
 								},
@@ -484,6 +484,7 @@ export const BaseComponent = (args: InputProps) => {
 	return (
 		<FormControl label={'Baseweb input with DS styling on it'} caption="Optional help text" className="w-16-24">
 			<BaseInput
+				clearable
 				value={value}
 				onChange={event => setValue(event.currentTarget.value)}
 				aria-label="Base input"

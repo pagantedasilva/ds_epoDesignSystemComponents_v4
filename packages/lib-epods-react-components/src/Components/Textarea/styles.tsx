@@ -82,8 +82,8 @@ export const TextareaInputResizable = (props: IDummyProps) => {
 	// Values shouldn't be manipulated by the theme provider
 	if (props.resizable) {
 		return {
-			minHeight: '10rem',
-			minWidth: '30rem',
+			minHeight: '100px',
+			minWidth: '300px',
 			width: '100vw', // fill all available space up to parent max-width
 			resize: 'both',
 		};
@@ -139,9 +139,9 @@ const TextareaContainerPositive = ($theme: typeof Theme, $positive: boolean) => 
 
 const TextareaReadonlyStyles = ($theme: typeof Theme) => {
 	return {
-		backgroundColor: $theme.colors.blueGrey50,
+		backgroundColor: 'var(--epods--color-bg-input-readonly)',
 		':hover': {
-			backgroundColor: $theme.colors.blueGrey50,
+			backgroundColor: 'var(--epods--color-bg-input-readonly)',
 		},
 	};
 };

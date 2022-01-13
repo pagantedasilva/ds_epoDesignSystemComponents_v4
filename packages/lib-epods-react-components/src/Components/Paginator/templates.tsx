@@ -141,7 +141,7 @@ const RowsPerPageDropdownDropdownTemplate = (options: any) => {
 const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 	return (
 		<>
-			<span style={{ userSelect: 'none', marginRight: '1.2rem' }}>Items per page </span>
+			<span style={{ userSelect: 'none', marginRight: '12px' }}>Items per page </span>
 			<Dropdown
 				value={options.value}
 				options={dropdownOptions}
@@ -156,7 +156,7 @@ const CurrentPageReportWithSimpleInput = (props: any) => {
 	return (
 		<span>
 			<Input
-				style={{ width: '6rem', height: '3rem' }}
+				style={{ width: '60px', height: '30px' }}
 				value={props.page}
 				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
@@ -171,7 +171,7 @@ const CurrentPageReportWithInputAndLabel = (props: any) => {
 	return (
 		<div style={{ display: 'flex' }}>
 			<Input
-				style={{ width: '6rem', height: '3rem' }}
+				style={{ width: '60px', height: '30px' }}
 				value={props.page}
 				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
@@ -179,8 +179,8 @@ const CurrentPageReportWithInputAndLabel = (props: any) => {
 			<span
 				style={{
 					whiteSpace: 'nowrap',
-					marginLeft: '1.2rem',
-					marginRight: '1.2rem',
+					marginLeft: '12px',
+					marginRight: '12px',
 					marginBottom: 'auto',
 					marginTop: 'auto',
 				}}
@@ -197,8 +197,8 @@ const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
 			<span
 				style={{
 					whiteSpace: 'nowrap',
-					marginLeft: '1.2rem',
-					marginRight: '1.2rem',
+					marginLeft: '12px',
+					marginRight: '12px',
 					marginBottom: 'auto',
 					marginTop: 'auto',
 				}}
@@ -206,7 +206,7 @@ const CurrentPageReportWithInputAndGoToLabel = (props: any) => {
 				Go to
 			</span>
 			<Input
-				style={{ width: '6rem', height: '3rem' }}
+				style={{ width: '60px', height: '30px' }}
 				value={props.page}
 				onKeyDown={(event: React.KeyboardEvent) => onPageInputKeyDown(event, props)}
 				onChange={(event: React.ChangeEvent<HTMLInputElement>) => onPageInputChange(event, props)}
@@ -232,8 +232,8 @@ const CurrentPageReportWithSearch = (props: any) => {
 				id="epo-dropdown-97586"
 				name="epo-dropdown-97586"
 				ControlContainerStyle={{
-					minWidth: '5.6rem',
-					maxWidth: '7rem',
+					minWidth: '56px',
+					maxWidth: '70px',
 					borderRadius: 0,
 					...borderColor('var(--epods--color-border)'),
 				}}
@@ -244,11 +244,11 @@ const CurrentPageReportWithSearch = (props: any) => {
 				onChange={(e: OnChangeParams) => onDropdownPageChange(e, props)}
 				options={items}
 				className="paginator-combo-select"
-				maxDropdownHeight="20rem"
+				maxDropdownHeight="200px"
 				IconsContainerStyle={{ paddingRight: '0' }}
 				noResultsMsg=" "
 				aria-label="paginator-dropdown"
-				DropdownContainerStyle={{ maxWidth: '10rem' }}
+				DropdownContainerStyle={{ maxWidth: '100px' }}
 				overrides={{
 					Root: {
 						style: ({ $isFocused }: any) => {
@@ -338,7 +338,7 @@ export const ItemsLabel: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', width: '10rem', textAlign: 'center' }}>
+			<span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -352,7 +352,7 @@ export const ItemsLabelBorder: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', width: '10rem', textAlign: 'center' }}>
+			<span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -370,7 +370,7 @@ export const ButtonsItemsGoTo: PaginatorTemplateOptions = {
 
 		return (
 			<Button
-				style={{ marginRight: '0.4rem' }}
+				style={{ marginRight: '4px' }}
 				className={`${highlightClass} p-page-btn`}
 				theme="minimal"
 				onClick={options.onClick}
@@ -394,7 +394,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 				aria-label="Prev"
 				iconAfter="navigate_before"
 				theme="tertiary"
-				style={{ margin: '0.4rem' }}
+				style={{ margin: '4px' }}
 				onClick={options.onClick}
 				disabled={options.disabled}
 			></Button>
@@ -405,7 +405,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 
 		return (
 			<Button
-				style={{ marginRight: '0.4rem' }}
+				style={{ marginRight: '4px' }}
 				className={`${highlightClass} p-page-btn`}
 				theme="tertiary"
 				onClick={options.onClick}
@@ -421,7 +421,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 				aria-label="Next"
 				iconAfter="navigate_next"
 				theme="tertiary"
-				style={{ marginRight: '0.4rem' }}
+				style={{ marginRight: '4px' }}
 				onClick={options.onClick}
 				disabled={options.disabled}
 			></Button>

@@ -105,7 +105,7 @@ export const LongTextNoEllipsis = ({ text, ...args }: IPropTypes) => (
 			overrides={{
 				Body: {
 					style: {
-						fontSize: '0.8rem',
+						fontSize: '8px',
 					},
 				},
 			}}
@@ -140,8 +140,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					padding: '1.6rem',
+					width: '600px',
+					padding: '16px',
 				}}
 			>
 				<_Feedback
@@ -150,10 +150,10 @@ export const RefOverrides = () => {
 					overrides={{
 						Body: {
 							style: {
-								borderTopLeftRadius: '5rem',
-								borderTopRightRadius: '5rem',
-								borderBottomLeftRadius: '5rem',
-								borderBottomRightRadius: '5rem',
+								borderTopLeftRadius: '50px',
+								borderTopRightRadius: '50px',
+								borderBottomLeftRadius: '50px',
+								borderBottomRightRadius: '50px',
 							},
 						},
 					}}
@@ -174,22 +174,22 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="overrides"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Body: {
 									style: {
-										borderTopLeftRadius: '5rem',
-										borderTopRightRadius: '5rem',
-										borderBottomLeftRadius: '5rem',
-										borderBottomRightRadius: '5rem',
+										borderTopLeftRadius: '50px',
+										borderTopRightRadius: '50px',
+										borderBottomLeftRadius: '50px',
+										borderBottomRightRadius: '50px',
 									},
 								},
 							},

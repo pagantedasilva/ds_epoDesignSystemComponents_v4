@@ -21,7 +21,7 @@ const SvgIconRoot = styled('svg', ({ $theme, size = "small" }: any) => {
     height: sizeDefinition,
     display: 'inline-block',
     fill: 'currentColor',
-    padding: '0.1rem 0 0 0.1rem',
+    padding: '1px 0 0 1px',
     flexShrink: 0,
     fontSize: sizeDefinition,
     transform: 'rotateX(180deg)'

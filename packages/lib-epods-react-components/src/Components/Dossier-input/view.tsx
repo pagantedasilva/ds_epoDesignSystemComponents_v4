@@ -36,7 +36,7 @@ const NoResultsModalContent = ({ value = '', externalLinkLabel = 'Go to Ansera',
 			<div className={css(modalHeaderText())}>{NO_RESULTS_FROUND_MESSAGE}</div>
 			<div className={css(blueContainer())}>
 				<div className={css(boldSubtitle())}>
-					<MIcon size="4.8rem" icon="search" color={'var(--epods--color-text-primary-action)'} />
+					<MIcon size="48px" icon="search" color={'var(--epods--color-text-primary-action)'} />
 
 					<div className={css(noResultsBoldText())}>{`Do you want to do a search for "${value}"?`}</div>
 				</div>

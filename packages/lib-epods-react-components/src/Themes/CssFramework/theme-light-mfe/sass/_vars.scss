@@ -109,11 +109,12 @@
 	/**
 	Elevation levels
 	*/
-	--epods--box-shadow-first-elevation: 0rem 0.05rem 0.1rem #c2c2c2;
-	--epods--box-shadow-second-elevation: 0rem 0.1rem 0.2rem #c2c2c2;
-	--epods--box-shadow-third-elevation: 0rem 0.2rem 0.4rem #c2c2c2;
-	--epods--box-shadow-forth-elevation: 0rem 0.4rem 0.8rem #c2c2c2;
-	--epods--box-shadow-fifth-elevation: 0rem 0.8rem 1.6rem #c2c2c2;
+	--epods--box-shadow-first-elevation: 0px 1px 1px #c2c2c2;
+	--epods--box-shadow-second-elevation: 0px 1px 2px #c2c2c2;
+	--epods--box-shadow-third-elevation: 0px 2px 4px #c2c2c2;
+	--epods--box-shadow-forth-elevation: 0px 4px 8px #c2c2c2;
+	--epods--box-shadow-forth-dark-elevation: 0px 4px 8px rgba(94, 124, 143, 0.3);
+	--epods--box-shadow-fifth-elevation: 0px 8px 16px #c2c2c2;
 
 	/*
 	OLD VARIABLES
@@ -140,12 +141,12 @@
 	--epods--border-color-separator: var(--epods--color-grey-300);
 	--epods--border-color-dark: #37474f;
 	--epods--border-color-light: var(--epods--color-bluegrey-100);
-	--epods--border-radius: 0.4rem;
-	--epods--border-radius-sm: 0.2rem;
-	--epods--border-radius-lg: 0.8rem;
-	--epods--border-radius-badge: 0.8rem;
-	--epods--border-radius-tag: 1.2rem;
-	--epods--border-width: 0.1rem;
+	--epods--border-radius: 4px;
+	--epods--border-radius-sm: 2px;
+	--epods--border-radius-lg: 8px;
+	--epods--border-radius-badge: 8px;
+	--epods--border-radius-tag: 12px;
+	--epods--border-width: 1px;
 
 	/* - */
 	/* Corporate colors */

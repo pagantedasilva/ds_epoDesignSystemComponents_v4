@@ -230,7 +230,7 @@ const Widget: React.FC<{
 							color: '#444',
 							padding: '4px 6px',
 							borderRadius: '4px',
-							margin: '1rem',
+							margin: '10px',
 						}}
 					>
 						{indexKeys}
@@ -242,7 +242,7 @@ const Widget: React.FC<{
 								color: '#444',
 								padding: '4px 6px',
 								borderRadius: '4px',
-								margin: '1rem',
+								margin: '10px',
 							}}
 						>
 							{nameKeys}
@@ -437,8 +437,8 @@ export function FlexLayoutDemo() {
         display: grid;
         grid-template-columns: 1fr 1fr 1fr;
         grid-template-rows: 1fr 1fr 1fr;
-        gap: 1rem;
-        padding: 1rem;
+        gap: 10px;
+        padding: 10px;
       }
       [data-epo="widget-container"][data-template="1"] {
         grid-template-areas:
@@ -456,7 +456,7 @@ export function FlexLayoutDemo() {
 				</style>
 				<div ref={flexRef} data-epo="widget-container" data-template={template} className="vw-100 vh-100">
 					<Widget index={1} area={1} setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							1
 						</span>
 						<ButtonGroup
@@ -471,7 +471,7 @@ export function FlexLayoutDemo() {
 						</ButtonGroup>
 					</Widget>
 					<Widget index={2} area={2} setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							2
 						</span>
 						<div>
@@ -479,7 +479,7 @@ export function FlexLayoutDemo() {
 						</div>
 					</Widget>
 					<Widget index={3} area={3} name="main" setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							3
 						</span>
 						<div
@@ -494,14 +494,14 @@ export function FlexLayoutDemo() {
 								alignItems: 'center',
 								justifyContent: 'center',
 								color: '#444',
-								fontSize: '4rem',
+								fontSize: '40px',
 							}}
 						>
 							Main Widget
 						</div>
 					</Widget>
 					<Widget index={4} area={4} setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							4
 						</span>
 						<div>
@@ -509,7 +509,7 @@ export function FlexLayoutDemo() {
 						</div>
 					</Widget>
 					<Widget index={5} area={5} setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							5
 						</span>
 						<div>
@@ -517,7 +517,7 @@ export function FlexLayoutDemo() {
 						</div>
 					</Widget>
 					<Widget index={6} area={6} name="document" setShowWidgetKeyboardMap={setShowWidgetKeyboardMap}>
-						<span style={{ fontSize: '3rem', fontWeight: 'bold', display: 'block', margin: '1rem' }}>
+						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							6
 						</span>
 						<div
@@ -532,7 +532,7 @@ export function FlexLayoutDemo() {
 								alignItems: 'center',
 								justifyContent: 'center',
 								color: '#444',
-								fontSize: '4rem',
+								fontSize: '40px',
 							}}
 						>
 							Document Widget
