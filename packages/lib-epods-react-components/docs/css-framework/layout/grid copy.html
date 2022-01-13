@@ -17,7 +17,7 @@
             document.getElementById("width-ruler").innerText = document.body.clientWidth;
             document.getElementById("width-viewport").innerText = "Smartphone XS";
             if (document.body.clientWidth >= smartphoneplusxs) {
-                document.getElementById("width-viewport").innerText = "Smartphone plus XS";
+                document.getElementById("width-viewport").innerText = "Smartphone plus SM";
             }
             if (document.body.clientWidth >= tabletportraitmd) {
                 document.getElementById("width-viewport").innerText = "Tablet portrait MD";
@@ -152,6 +152,16 @@
             <button class="tag" onclick="openWindow('column-wrapping')">Column wrapping</button>
             <button class="tag" onclick="openWindow('column-breaks')">Column breaks</button>
             <button class="tag" onclick="openWindow('column-breaks-2')">Column breaks 2</button>
+            <button class="tag" onclick="openWindow('order-classes')">order-classes</button>
+            <button class="tag" onclick="openWindow('order-classes-2')">order-classes-2</button>
+            <button class="tag" onclick="openWindow('offsetting-columns')">offsetting-columns</button>
+            <button class="tag" onclick="openWindow('offsetting-columns-2')">offsetting-columns-2</button>
+            <button class="tag" onclick="openWindow('margin-utilities')">margin-utilities</button>
+            <button class="tag" onclick="openWindow('nesting')">nesting</button>
+
+
+
+
         </footer>
         <div class="bd-example bd-example-row" id="how-it-works">
             <div class="container">
@@ -367,7 +377,7 @@
                 </div>
             </div>
         </div>
-        <div class="bd-example bd-example-row">
+        <div class="bd-example bd-example-row" id="order-classes-2">
             <div class="container">
                 <div class="row">
                     <div class="col order-last">First in DOM, ordered last</div>
@@ -391,7 +401,7 @@
                 </div>
             </div>
         </div>
-        <div class="bd-example bd-example-row">
+        <div class="bd-example bd-example-row" id="offsetting-columns-2">
             <div class="container">
                 <div class="row">
                     <div class="col-sm-5 col-md-6">.col-sm-5 .col-md-6</div>

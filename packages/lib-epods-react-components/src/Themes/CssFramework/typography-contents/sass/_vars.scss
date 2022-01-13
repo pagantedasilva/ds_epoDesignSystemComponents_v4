@@ -1,0 +1,101 @@
+:root {
+	/***/
+	/* Font Family Primary - Corporate theme */
+	/* ------------------------- */
+	--epods--font-primary: 'opensans-regular', Lato, 'Lucida Grande', Tahoma, sans-serif;
+	--epods--font-primary-semibold: 'opensans-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
+	--epods--font-primary-bold: 'opensans-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
+
+	/***/
+	/* Font Family Secondary - Neutral theme */
+	/* ------------------------- */
+	--epods--font-secondary: 'sourcesanspro-regular', Lato, 'Lucida Grande', Tahoma, sans-serif;
+	--epods--font-secondary-semibold: 'sourcesanspro-semibold', Lato, 'Lucida Grande', Tahoma, sans-serif;
+	--epods--font-secondary-bold: 'sourcesanspro-bold', Lato, 'Lucida Grande', Tahoma, sans-serif;
+
+	/***/
+	/* Font Family Droid_Sans_Mono */
+	--epods--font-code: 'droidsansmono', monospace;
+
+	/***/
+	/* Font size Typography */
+	/* ------------------------- */
+	--epods--font-size-base-contents-p: 16px;
+	--epods--font-size-base-contents-h1: 28px;
+	--epods--font-size-base-contents-h2: 24px;
+	--epods--font-size-base-contents-h3: 20px;
+	--epods--font-size-base-contents-h4: 18px;
+	--epods--font-size-base-contents-h5: 16px;
+	--epods--font-size-base-contents-h6: 14px;
+	--epods--font-size-base-contents-link: 16px;
+	--epods--font-size-base-contents-c5: 16px;
+	--epods--font-size-base-contents-c6: 14px;
+	/***/
+	/* Line height Typography */
+	/* ------------------------- */
+	--epods--line-height-base-contents-p: 24px;
+	--epods--line-height-base-contents-h1: 48px;
+	--epods--line-height-base-contents-h2: 30px;
+	--epods--line-height-base-contents-h3: 28px;
+	--epods--line-height-base-contents-h4: 24px;
+	--epods--line-height-base-contents-h5: 22px;
+	--epods--line-height-base-contents-h6: 18px;
+	--epods--line-height-base-contents-link: 24px;
+	--epods--line-height-base-contents-c5: 22px;
+	--epods--line-height-base-contents-c6: 18px;
+
+	--epods--font-size-contents-p: 16px;
+	--epods--font-size-contents-h1: 28px;
+	--epods--font-size-contents-h2: 24px;
+	--epods--font-size-contents-h3: 20px;
+	--epods--font-size-contents-h4: 18px;
+	--epods--font-size-contents-h5: 16px;
+	--epods--font-size-contents-h6: 14px;
+	--epods--font-size-contents-link: 16px;
+	--epods--font-size-contents-c5: 16px;
+	--epods--font-size-contents-c6: 14px;
+	/***/
+	/* Line height Typography */
+	/* ------------------------- */
+	--epods--line-height-contents-p: 24px;
+	--epods--line-height-contents-h1: 48px;
+	--epods--line-height-contents-h2: 30px;
+	--epods--line-height-contents-h3: 28px;
+	--epods--line-height-contents-h4: 24px;
+	--epods--line-height-contents-h5: 22px;
+	--epods--line-height-contents-h6: 18px;
+	--epods--line-height-contents-link: 24px;
+	--epods--line-height-contents-c5: 22px;
+	--epods--line-height-contents-c6: 18px;
+
+
+	// XXL and up variables
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		/***/
+		/* Font size Typography */
+		/* ------------------------- */
+		--epods--font-size-contents-p: 18px;
+		--epods--font-size-contents-h1: 32px;
+		--epods--font-size-contents-h2: 28px;
+		--epods--font-size-contents-h3: 24px;
+		--epods--font-size-contents-h4: 20px;
+		--epods--font-size-contents-h5: 18px;
+		--epods--font-size-contents-h6: 15px;
+		--epods--font-size-contents-link: 18px;
+		--epods--font-size-contents-c5: 18px;
+		--epods--font-size-contents-c6: 15px;
+		/***/
+		/* Line height Typography */
+		/* ------------------------- */
+		--epods--line-height-contents-p: 28px;
+		--epods--line-height-contents-h1: 50px;
+		--epods--line-height-contents-h2: 36px;
+		--epods--line-height-contents-h3: 31px;
+		--epods--line-height-contents-h4: 27px;
+		--epods--line-height-contents-h5: 26px;
+		--epods--line-height-contents-h6: 20px;
+		--epods--line-height-contents-link: 28px;
+		--epods--line-height-contents-c5: 26px;
+		--epods--line-height-contents-c6: 20px;
+	}
+}
