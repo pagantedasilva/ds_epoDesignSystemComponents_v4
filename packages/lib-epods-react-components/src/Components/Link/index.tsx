@@ -1,6 +1,6 @@
 import React from 'react';
 import { ISmartProps } from './types';
-import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink } from './styles';
+import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink, wrapperStyle } from './styles';
 import { MIcon } from '../Icon';
 import { styled, useStyletron } from '../../Themes';
 import { ComponentWithAs } from '../../Utilities/types/As';
@@ -27,6 +27,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
 			size={size}
+			className={`${css(wrapperStyle())} ${props.className}`}
 		>
 			{props.iconBefore && (
 				<MIcon
