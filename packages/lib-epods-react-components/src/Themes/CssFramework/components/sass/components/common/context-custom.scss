@@ -12,10 +12,9 @@
 	padding: 7px 4px;
 	pointer-events: none;
 	text-align: left;
-	transition: opacity 250ms ease !important; //TODO: chech to remove the !important
-	box-shadow: 0px 4px 8px rgba(94, 124, 143, 0.3); //TODO: check for the corresponding variable
+	transition: opacity 250ms ease;
+	box-shadow: var(--epods--box-shadow-forth-dark-elevation); // TODO: review why this CSS var
 
-	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: $epo-laptop-xl2) {
 		max-height: 393px;
 		padding: 8px 4px;
@@ -51,7 +50,6 @@
 	text-align: inherit;
 	white-space: nowrap;
 
-	//TODO: use css-variables for min-width sizes
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		height: 38px;
 		line-height: 28px;
@@ -65,7 +63,6 @@
 	.itemWithIcon {
 		margin-left: 4px;
 
-		//TODO: use css-variables for min-width sizes
 		@media screen and (min-width: $epo-laptop-xl2) {
 			margin-left: 5px;
 		}
@@ -120,23 +117,6 @@
 	border-color: transparent;
 }
 
-.react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item:after {
-	display: inline-block;
-	position: absolute;
-	right: 7px;
-	font-family: 'Material Icons';
-	content: 'navigate_next';
-
-	//TODO: use css-variables for min-width sizes
-	@media screen and (min-width: $epo-laptop-xl2) {
-		right: 8px;
-	}
-
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		right: 9px;
-	}
-}
-
 .example-multiple-targets::after {
 	content: attr(data-count);
 	display: block;
@@ -150,10 +130,6 @@
 	> .react-contextmenu-item.react-contextmenu-submenu {
 		border-left: 1px solid var(--epods--color-border);
 		padding-left: var(--epods--space-inset-xs);
-
-		> .react-contextmenu-item {
-			padding-left: 21px;
-		}
 	}
 }
 
@@ -170,5 +146,107 @@
 		padding: 6px 0;
 		padding-left: var(--epods--space-inset-s);
 		margin-left: var(--epods--space-inset-negative-s);
+	}
+}
+
+.react-contextmenu-tagmenu {
+	.tagmenu {
+		position: 'relative';
+		padding: var(--epods--space-inset-s);
+		height: 420px;
+		cursor: default;
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+
+		.inputWrapper {
+			height: fit-content;
+		}
+
+		.tagsContainer {
+			max-height: 320px;
+			overflow-y: auto;
+			margin-top: 8px;
+			margin-bottom: var(--epods--space-inset-s);
+		}
+
+		.noTagContainer {
+			display: flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			margin-top: 48px;
+		}
+
+		.createTagContainer {
+			margin-top: auto;
+			margin-bottom: 30px;
+			margin-left: -4px;
+			margin-right: -4px;
+			background-color: var(--epods--dropdown-panels-color-bg);
+			padding-top: var(--epods--space-inset-s);
+			padding-bottom: var(--epods--space-inset-m);
+			border-top: 1px solid var(--epods--border-color-separator);
+			height: fit-content;
+
+			.createFromMarkerLabel {
+				color: var(--epods--color-text-secondary);
+				padding-top: var(--epods--space-inset-xs2);
+				padding-left: var(--epods--space-inset-xs2);
+			}
+
+			.createFromMarkerLink {
+				display: inline-flex;
+				align-items: center;
+				cursor: pointer;
+				padding-top: var(--epods--space-inset-m);
+				padding-left: var(--epods--space-inset-xs2);
+
+				> span {
+					margin-left: var(--epods--space-inset-s);
+				}
+			}
+
+			.buttonsWrapper {
+				display: flex;
+				justify-content: flex-end;
+
+				margin-top: var(--epods--space-inset-m);
+
+				button:first-child {
+					margin-right: var(--epods--space-inset-s);
+				}
+			}
+
+			.colorPickerWrapper {
+				display: flex;
+				justify-content: center;
+				padding: var(--epods--space-inset-s) 0;
+				position: relative;
+
+				.customColorPickerButton {
+					position: absolute;
+					bottom: 6px;
+					right: 2px;
+					min-width: 25px;
+					max-width: 25px;
+					min-height: 25px;
+					max-height: 25px;
+					border-radius: 50%;
+				}
+			}
+			.colorPickerPopover {
+				position: absolute;
+				z-index: 2;
+
+				.cover {
+					position: fixed;
+					top: 0;
+					right: 0;
+					bottom: 0;
+					left: 0;
+				}
+			}
+		}
 	}
 }

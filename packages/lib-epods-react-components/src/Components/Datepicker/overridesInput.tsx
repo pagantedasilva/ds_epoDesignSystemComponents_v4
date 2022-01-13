@@ -14,27 +14,7 @@ import {
 import { IDummyProps } from '../Input/types';
 
 import * as meta from '../../meta-data.json';
-import { useStyletron } from '../../Themes';
-import { MIcon } from '../Icon';
-
-export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }: any) => {
-	const [css]: any = useStyletron();
-	return (
-		<MIcon
-			{...args}
-			icon="close"
-			size="small"
-			role={role}
-			tabIndex={tabIndex}
-			className={css({
-				cursor: 'pointer',
-				':focus': focusRing,
-				color: 'var(--epods--color-text-primary)',
-				...style,
-			})}
-		/>
-	);
-};
+import { CloseIconComponent } from '../../Utilities/utils/Theming';
 
 export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
@@ -86,7 +66,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIcon {...args} />,
+			}: any) => <CloseIconComponent {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {
@@ -113,7 +93,6 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		StartEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					//...inputBackStyle,
 					...IconBeforeInputStyles($theme),
 					backgroundColor: 'transparent',
 				};

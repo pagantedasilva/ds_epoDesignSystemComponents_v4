@@ -1,10 +1,14 @@
 import React from 'react';
+import { Delete } from 'baseui/icon';
 import { MIcon } from '../../Components/Icon';
+import { StatefulTooltip, Tooltip } from '../../Components/Tooltip';
+import { Button } from '../../Components/Button';
 import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
 export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }: any) => {
 	const [css]: any = useStyletron();
+
 	return (
 		<MIcon
 			{...args}
@@ -12,13 +16,95 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 			size="18px"
 			role={role}
 			tabIndex={tabIndex}
+			color="var(--epods--color-text-primary)"
 			className={css({
 				cursor: 'pointer',
 				':focus': focusRing,
-				color: 'var(--epods--color-text-primary)',
 				...style,
 			})}
 		/>
+	);
+};
+
+export const CloseIconComponent = ({
+	onClick,
+	onKeyPress,
+	style = {},
+	role = 'button',
+	tabIndex = 0,
+	...args
+}: any) => {
+	const onKeyPressLocal = (e: any) => {
+		const enterOrSpace =
+			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+		if (enterOrSpace) {
+			e.preventDefault();
+			onClick(e);
+		}
+		if (onKeyPress) {
+			onKeyPress(e);
+		}
+	};
+	// TODO: move the Hook React.useRef to a real functional component
+	const mountNode = React.useRef<HTMLDivElement | null>(null);
+	const [css] = useStyletron();
+
+	return (
+		<div ref={mountNode} className={css(style)}>
+			<StatefulTooltip
+				content="Close"
+				// @ts-ignore
+				mountNode={mountNode.current}
+				placement="bottom"
+			>
+				<span
+					role="button"
+					tabIndex={0}
+					onClick={onClick}
+					onKeyPress={onKeyPressLocal}
+					aria-label="Close"
+					className={css({ display: 'flex' })}
+				>
+					<CloseIcon {...args} />
+				</span>
+			</StatefulTooltip>
+		</div>
+	);
+};
+
+/**
+ * Used in Feedback and Notification components
+ */
+export const CloseButtonComponent = ({ onClick, color }: any) => {
+	const onKeyPress = (e: any) => {
+		const enterOrSpace =
+			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
+		if (enterOrSpace) {
+			e.preventDefault();
+			onClick(e);
+		}
+	};
+
+	return (
+		<Tooltip content="Close">
+			<Button
+				onKeyPress={onKeyPress}
+				onClick={onClick}
+				theme="minimal"
+				aria-label="Close"
+				overrides={{
+					BaseButton: {
+						style: {
+							...paddingSize('0', '0', '0', '0'),
+							':hover': { background: 'transparent' },
+							color: color || 'var(--epods--color-text-primary)',
+						},
+					},
+				}}
+			>
+				<Delete aria-hidden="true" />
+			</Button>
+		</Tooltip>
 	);
 };
 

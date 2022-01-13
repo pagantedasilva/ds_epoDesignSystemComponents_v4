@@ -1,47 +1,10 @@
-import { Delete } from 'baseui/icon';
 import React from 'react';
-import { notificationBaseStyle, notificationCloseStyle } from './styles';
+import { notificationBaseStyle } from './styles';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { Tooltip } from '../Tooltip';
-import { Button } from '../Button';
-import { paddingSize } from '../../Utilities/utils/Theming';
+import { CloseButtonComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
-
-const CloseComponent = ({ onClick }: any) => {
-	const onKeyPress = (e: any) => {
-		const enterOrSpace =
-			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-		if (enterOrSpace) {
-			e.preventDefault();
-			onClick(e);
-		}
-	};
-
-	return (
-		<div style={notificationCloseStyle}>
-			<Tooltip content="Close">
-				<span>
-					<Button
-						onKeyPress={onKeyPress}
-						theme="minimal"
-						aria-label="Close"
-						overrides={{
-							BaseButton: {
-								style: {
-									...paddingSize('0', '0', '0', '0'),
-								},
-							},
-						}}
-					>
-						<Delete aria-hidden="true" color="var(--epods--color-text-primary)" />
-					</Button>
-				</span>
-			</Tooltip>
-		</div>
-	);
-};
 
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
@@ -71,8 +34,7 @@ export const overrides = (props: ISmartProps) => {
 			},
 		},
 		CloseIcon: {
-			// TODO: add florinel's lint-tab fix
-			component: (restProps: any) => <CloseComponent {...restProps} />,
+			component: (restProps: any) => <CloseButtonComponent {...restProps} />,
 		},
 	};
 };

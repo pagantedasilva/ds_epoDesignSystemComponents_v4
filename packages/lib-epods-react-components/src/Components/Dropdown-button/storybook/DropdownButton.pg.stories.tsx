@@ -30,7 +30,7 @@ export default {
 			options: ['mini', 'compact', 'default', 'large'],
 		},
 		theme: { table: { category: 'Layout and content' }, options: ['primary', 'secondary', 'tertiary', 'toggle'] },
-		icon: { table: { category: 'Layout and content' }, defaultValue: 'create' },
+		icon: { table: { category: 'Layout and content' }, defaultValue: 'mode_edit' },
 		disabled: { table: { category: 'Control' }, defaultValue: false },
 		popoverPlacement: { table: { category: 'Control' } },
 		shape: { table: { category: 'Layout and content' } },

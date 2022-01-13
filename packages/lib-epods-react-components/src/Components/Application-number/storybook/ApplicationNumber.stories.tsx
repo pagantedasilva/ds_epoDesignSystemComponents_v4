@@ -4,11 +4,12 @@ import { FormControl } from '../../Form-control';
 import { Dropdown } from '../../Dropdown';
 import { useState } from 'react';
 import { useStyletron } from '../../../Themes';
-import { TContextMenuItems, TPhaseTypes } from '../types';
-import { NestedMenus, StatefulMenu } from 'baseui/menu';
-import { PLACEMENT, StatefulPopover } from 'baseui/popover';
+import { TContextMenuItems, TPhaseTypes, TProcedureTypes } from '../types';
+import { PLACEMENT } from 'baseui/popover';
 import { Button } from '../../Button';
 import { MIcon } from '../../Icon';
+import { StatefulPopover } from '../../Popover';
+import { List } from '../../List';
 
 export default {
 	title: 'Information/ApplicationNumber',
@@ -42,31 +43,42 @@ const phaseOptions = [
 	{ label: 'Default', id: 'default' },
 ];
 
-const appNumberOptions = [
-	{ label: 'PCT 1234 567 89', id: 'pct' },
-	{ label: 'EP 1234 567 89', id: 'ep' },
-	{ label: 'FA 1234 567 89', id: 'fa' },
-	{ label: 'FS 1234 567 89', id: 'fs' },
-	{ label: 'BO 1234 567 89', id: 'bo' },
-	{ label: 'GO 1234 567 89', id: 'go' },
-	{ label: 'RO 1234 567 89', id: 'ro' },
-	{ label: 'CO 1234 567 89', id: 'co' },
-	{ label: 'IO 1234 567 89', id: 'io' },
-	{ label: 'MO 1234 567 89', id: 'mo' },
-	{ label: 'SN 1234 567 89', id: 'sn' },
-	{ label: 'LT 1234 567 89', id: 'lt' },
-	{ label: 'NO 1234 567 89', id: 'no' },
-	{ label: 'TO 1234 567 89', id: 'to' },
-	{ label: 'Default', id: 'default' },
-];
+const getApplicationNumberOptions = () => {
+	const appNumbers = [
+		{ number: '1234 567 89', procedureType: 'PCT', id: 'pct' },
+		{ number: '1234 567 89', procedureType: 'EP', id: 'ep' },
+		{ number: '1234 567 89', procedureType: 'BO', id: 'ns_bo' },
+		{ number: '1234 567 89', procedureType: 'FA', id: 'ns_fa' },
+		{ number: '1234 567 89', procedureType: 'FS', id: 'ns_fs' },
+		{ number: '1234 567 89', procedureType: 'GO', id: 'ns_go' },
+		{ number: '1234 567 89', procedureType: 'RO', id: 'ns_ro' },
+		{ number: '1234 567 89', procedureType: 'CO', id: 'ns_co' },
+		{ number: '1234 567 89', procedureType: 'IO', id: 'ns_io' },
+		{ number: '1234 567 89', procedureType: 'MO', id: 'ns_mo' },
+		{ number: '1234 567 89', procedureType: 'SN', id: 'ns_sn' },
+		{ number: '1234 567 89', procedureType: 'LT', id: 'ns_lt' },
+		{ number: '1234 567 89', procedureType: 'NO', id: 'ns_no' },
+		{ number: '1234 567 89', procedureType: 'TO', id: 'ns_to' },
+		{ number: '1234 567 89', procedureType: 'Default', id: 'ns_default' },
+		{ number: '1234 567 89', procedureType: 'missing', id: 'Invalid' },
+	];
+
+	return appNumbers.map(
+		({ number, procedureType, ...rest }: { id: string; procedureType: string; number: string }) => ({
+			label: `${procedureType} ${number}`,
+			number,
+			...rest,
+		}),
+	);
+};
 
 export const Basic = () => {
 	const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
 		{ label: 'Search', id: 'search' },
 	]);
-	const [appNumberValue, setAppNumberValue] = useState<{ label: string; id: string }[]>([
-		{ label: 'PCT 1234 567 89', id: 'pct' },
-	]);
+	const [appNumberValue, setAppNumberValue] = useState<
+		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
+	>([{ label: 'PCT 1234 567 89', id: 'pct', number: '1234 567 89', procedureType: 'PCT' }]);
 	const [css] = useStyletron();
 
 	return (
@@ -87,21 +99,25 @@ export const Basic = () => {
 						id="epo-dropdown-82729"
 						value={appNumberValue}
 						onChange={params => setAppNumberValue(params.value)}
-						options={appNumberOptions}
+						options={getApplicationNumberOptions()}
 					/>
 				</FormControl>
 			</div>
 			<div className="mt-l">
-				<ApplicationNumber phase={phaseValue[0].id} number={appNumberValue[0].label} />
+				<ApplicationNumber
+					phase={phaseValue[0].id}
+					number={appNumberValue[0].number}
+					procedureType={appNumberValue[0].id}
+				/>
 			</div>
 		</div>
 	);
 };
 
 export const ApplicationNumberWithoutPhase = () => {
-	const [appNumberValue, setAppNumberValue] = useState<{ label: string; id: string }[]>([
-		{ label: 'PCT 1234 567 89', id: 'pct' },
-	]);
+	const [appNumberValue, setAppNumberValue] = useState<
+		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
+	>([{ label: 'PCT 1234 567 89', id: 'pct', number: '1234 567 89', procedureType: 'PCT' }]);
 	const [css] = useStyletron();
 
 	return (
@@ -113,12 +129,12 @@ export const ApplicationNumberWithoutPhase = () => {
 						id="epo-dropdown-82729"
 						value={appNumberValue}
 						onChange={params => setAppNumberValue(params.value)}
-						options={appNumberOptions}
+						options={getApplicationNumberOptions()}
 					/>
 				</FormControl>
 			</div>
 			<div className="mt-l">
-				<ApplicationNumber number={appNumberValue[0].label || 'default'} />
+				<ApplicationNumber number={appNumberValue[0].number} procedureType={appNumberValue[0].id} />
 			</div>
 		</div>
 	);
@@ -128,9 +144,9 @@ export const DisplayDossierNumber = () => {
 	const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
 		{ label: 'Search', id: 'search' },
 	]);
-	const [appNumberValue, setAppNumberValue] = useState<{ label: string; id: string }[]>([
-		{ label: 'PCT 1234 567 89', id: 'pct' },
-	]);
+	const [appNumberValue, setAppNumberValue] = useState<
+		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
+	>([{ label: 'PCT 1234 567 89', id: 'pct', number: '1234 567 89', procedureType: 'PCT' }]);
 	const [css] = useStyletron();
 
 	return (
@@ -151,14 +167,15 @@ export const DisplayDossierNumber = () => {
 						id="epo-dropdown-82729"
 						value={appNumberValue}
 						onChange={params => setAppNumberValue(params.value)}
-						options={appNumberOptions}
+						options={getApplicationNumberOptions()}
 					/>
 				</FormControl>
 			</div>
 			<div className="mt-l">
 				<ApplicationNumber
-					phase={phaseValue[0].id || 'default'}
-					number={appNumberValue[0].label || 'default'}
+					phase={phaseValue[0].id}
+					number={appNumberValue[0].number}
+					procedureType={appNumberValue[0].id}
 					dossierNumber="SA 154 38987"
 				/>
 			</div>
@@ -190,12 +207,16 @@ const SampleMenu = props => {
 	const [css] = useStyletron();
 
 	return (
-		<StatefulMenu
-			items={props.items}
+		<List
+			styleListContainer={{
+				width: '248px',
+				boxShadow: '0 0 0 transparent',
+			}}
 			onItemSelect={item => {
 				props.onItemSelect(item);
 				props.close();
 			}}
+			items={props.items}
 			overrides={{
 				List: {
 					style: {
@@ -208,12 +229,16 @@ const SampleMenu = props => {
 							const flexJustifyItems = item.iconAfter ? ' justify-content-between' : '';
 
 							return (
-								<div className={`d-flex align-items-center ${flexJustifyItems}`}>
+								<div
+									className={`d-flex align-items-center ${flexJustifyItems} ${css({
+										color: 'var(--epods--color-text-primary)',
+									})}`}
+								>
 									{item.iconBefore && (
 										<MIcon
 											icon={item.iconBefore}
 											size="var(--epods--icon-size-small)"
-											color="var(--epods--color-grey-900)"
+											color="var(--epods--color-text-primary)"
 											title={item.icon}
 											className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
 										/>
@@ -223,7 +248,7 @@ const SampleMenu = props => {
 										<MIcon
 											icon={item.iconAfter}
 											size="var(--epods--icon-size-small)"
-											color="var(--epods--color-grey-900)"
+											color="var(--epods--color-text-primary)"
 											title={item.icon}
 											className={css({ paddingRight: 'var(--epods--space-inset-s)' })}
 										/>
@@ -264,16 +289,15 @@ const SamplePopover = (props: { items: TContextMenuItems[]; appNumber: string; d
 			}
 		}
 	};
+	const ref = React.useRef(null);
 
 	return (
 		<StatefulPopover
 			focusLock
 			placement={PLACEMENT.bottomLeft}
-			content={({ close }) => (
-				<NestedMenus>
-					<SampleMenu close={close} items={props.items} onItemSelect={onItemSelect} />
-				</NestedMenus>
-			)}
+			size="auto"
+			content={() => <SampleMenu items={props.items} onItemSelect={onItemSelect} />}
+			mountNode={ref.current}
 		>
 			<Button
 				className="ml-s h-auto p-xs"
@@ -288,14 +312,14 @@ export const ApplicationNumberWithMenu = () => {
 	const [phaseValue, setPhaseValue] = useState<{ label: string; id: TPhaseTypes }[]>([
 		{ label: 'Search', id: 'search' },
 	]);
-	const [appNumberValue, setAppNumberValue] = useState<{ label: string; id: string }[]>([
-		{ label: 'PCT 1234 567 89', id: 'pct' },
-	]);
+	const [appNumberValue, setAppNumberValue] = useState<
+		{ label: string; id: TProcedureTypes; number: string; procedureType: string }[]
+	>([{ label: 'PCT 1234 567 89', id: 'pct', number: '1234 567 89', procedureType: 'PCT' }]);
 	const [css] = useStyletron();
 
 	const menuItems = [
-		{ label: 'Copy application number', iconBefore: 'create' },
-		{ label: 'Copy dossier number', iconBefore: 'create' },
+		{ label: 'Copy application number', iconBefore: 'content_copy' },
+		{ label: 'Copy dossier number', iconBefore: 'content_copy' },
 		{ label: 'Share with...', iconBefore: 'share' },
 		{ label: 'Open in:', disabled: true },
 		{ label: 'DI+', iconAfter: 'launch', href: '//www.example.com/apple' },
@@ -322,14 +346,15 @@ export const ApplicationNumberWithMenu = () => {
 						id="epo-dropdown-82729"
 						value={appNumberValue}
 						onChange={params => setAppNumberValue(params.value)}
-						options={appNumberOptions}
+						options={getApplicationNumberOptions()}
 					/>
 				</FormControl>
 			</div>
 			<div className="mt-l">
 				<ApplicationNumber
-					phase={phaseValue[0].id || 'default'}
-					number={appNumberValue[0].label || 'default'}
+					phase={phaseValue[0].id}
+					number={appNumberValue[0].number}
+					procedureType={appNumberValue[0].id}
 					dossierNumber="SA 154 38987"
 					contextMenu={
 						<SamplePopover

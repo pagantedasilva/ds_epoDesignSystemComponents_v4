@@ -85,7 +85,7 @@ export const DrawerTop = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -115,7 +115,7 @@ export const DrawerBottom = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -145,7 +145,7 @@ export const DrawerRight = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -175,7 +175,7 @@ export const DrawerLeft = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);
@@ -206,7 +206,7 @@ export const DrawerOffset = (args: IPropTypes) => {
 				<DrawerTitle>Title</DrawerTitle>
 				<DrawerSubtitle>Subtitle</DrawerSubtitle>
 				<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit lorem ipsum dolor sit amet</p>
-				<Button>Got it</Button>
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);

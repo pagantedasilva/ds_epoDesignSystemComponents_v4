@@ -3,6 +3,7 @@ import { Tab } from 'baseui/tabs-motion';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { FunctionalRenderedLink } from '../Link';
+import { Link } from '../Link';
 import { tabBaseStyles } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;

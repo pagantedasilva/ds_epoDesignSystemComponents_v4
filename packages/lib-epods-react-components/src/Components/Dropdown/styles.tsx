@@ -124,8 +124,7 @@ export const valueContainerInputBadge = (_props: IDummyProps) => {
 
 export const defaultPaddingContainerStyles = {
 	minHeight: 'calc(var(--epods--dropdown-height-default) - 2px)',
-	paddingTop:
-		'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 2px) / 2)',
+	paddingTop: 'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 2px) / 2)',
 	paddingBottom:
 		'calc((var(--epods--dropdown-height-default) - var(--epods--dropdown-input-size-default) - 2px) / 2)',
 	paddingLeft: 'var(--epods--dropdown-padding-sides)',
