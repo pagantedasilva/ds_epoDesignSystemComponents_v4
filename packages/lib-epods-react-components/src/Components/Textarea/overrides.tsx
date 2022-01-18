@@ -23,6 +23,7 @@ export const overrides = (props: any, disabled: any) => {
 		error,
 		positive,
 		overrides,
+		clearable,
 		...rest
 	} = HTMLAttrs.rest;
 	return {
