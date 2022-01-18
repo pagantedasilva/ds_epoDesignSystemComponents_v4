@@ -32,6 +32,22 @@ export const CloseIconComponent = ({
 	style = {},
 	role = 'button',
 	tabIndex = 0,
+	$clearable,
+	$creatable,
+	$isLoading,
+	$isOpen,
+	$isPseudoFocused,
+	$multi,
+	$searchable,
+	$isEmpty,
+	clearable,
+	creatable,
+	isLoading,
+	isOpen,
+	isPseudoFocused,
+	multi,
+	searchable,
+	isEmpty,
 	...args
 }: any) => {
 	const onKeyPressLocal = (e: any) => {
