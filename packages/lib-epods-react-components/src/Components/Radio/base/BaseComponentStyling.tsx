@@ -1,5 +1,5 @@
 import React from 'react';
-import { borderColor, borderWidth, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
+import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../../Utilities/utils/Theming';
 import { getFormCustomProps } from '../../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-attrs';
 import { ALL_STYLES } from '../../Checkbox/styles';
@@ -95,7 +95,7 @@ export const BaseComponentStyling = (props: any) => ({
 				...marginSize('0', '0', '0', '0'),
 				height: $theme.checkbox.tickSize,
 				width: $theme.checkbox.tickSize,
-				borderStyle: 'solid',
+				...borderStyle('solid'),
 				...borderWidth('1px'),
 				...borderColor('transparent'),
 				...styles,

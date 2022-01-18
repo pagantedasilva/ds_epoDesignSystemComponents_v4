@@ -40,6 +40,7 @@ export const CloseIconComponent = ({
 	$multi,
 	$searchable,
 	$isEmpty,
+	$type,
 	clearable,
 	creatable,
 	isLoading,
@@ -48,6 +49,7 @@ export const CloseIconComponent = ({
 	multi,
 	searchable,
 	isEmpty,
+	type,
 	...args
 }: any) => {
 	const onKeyPressLocal = (e: any) => {
