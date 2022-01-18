@@ -53,10 +53,10 @@ export const View = (props: EpoType) => {
 	};
 
 	const Item = styled('div', ({ open }: any) => ({
-		background: open ? 'var(--epods--color-sidebar-hover)' : 'inherit',
+		backgroundColor: open ? 'var(--epods--color-sidebar-hover)' : 'inherit',
     color: 'var(--epods--color-grey-950)',
 		':hover': {
-			background: 'var(--epods--color-sidebar-hover)',
+			backgroundColor: 'var(--epods--color-sidebar-hover)',
 			borderRight: '4px solid var(--epods--color-sidebar-hover)',
 		},
 	}));

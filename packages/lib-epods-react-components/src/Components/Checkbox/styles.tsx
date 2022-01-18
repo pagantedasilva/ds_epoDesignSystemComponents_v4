@@ -120,7 +120,7 @@ export const ALL_STYLES: any = {
 	[State.CHECKED]: {
 		[FormState.DEFAULT]: {
 			[PseudoState.DEFAULT]: {
-				background: 'var(--epods--checkbox-tickFillSelected)',
+				backgroundColor: 'var(--epods--checkbox-tickFillSelected)',
 				...borderColor('var(--epods--checkbox-tickFillSelected)'),
 				display: 'flex',
 				alignItems: 'center',
@@ -128,15 +128,15 @@ export const ALL_STYLES: any = {
 			},
 			[PseudoState.HOVER]: {
 				// Not on DS (copy of default)
-				background: 'var(--epods--checkbox-tickFillSelected)',
+				backgroundColor: 'var(--epods--checkbox-tickFillSelected)',
 				...borderColor('var(--epods--checkbox-tickFillSelected)'),
 				display: 'flex',
 				alignItems: 'center',
 				justifyContent: 'center',
 			},
 			[PseudoState.DISABLED]: {
-				background: 'var(--epods--checkbox-tickFillDisabled)',
-				borderColor: 'var(--epods--checkbox-tickFillDisabled)',
+				backgroundColor: 'var(--epods--checkbox-tickFillDisabled)',
+				...borderColor('var(--epods--checkbox-tickFillDisabled)'),
 				display: 'flex',
 				alignItems: 'center',
 				justifyContent: 'center',
@@ -166,30 +166,30 @@ export const ALL_STYLES: any = {
 	[State.UNCHECKED]: {
 		[FormState.DEFAULT]: {
 			[PseudoState.DEFAULT]: {
-				background: 'var(--epods--color-bluegrey-200)',
-				borderColor: 'var(--epods--color-bluegrey-500)',
+				backgroundColor: 'var(--epods--color-bluegrey-200)',
+				...borderColor('var(--epods--color-bluegrey-500)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.HOVER]: {
-				background: 'var(--epods--color-bluegrey-100)',
-				borderColor: 'var(--epods--color-bluegrey-500)',
+				backgroundColor: 'var(--epods--color-bluegrey-100)',
+				...borderColor('var(--epods--color-bluegrey-500)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.DISABLED]: {
-				background: 'var(--epods--color-bluegrey-50)',
-				borderColor: 'var(--epods--color-bluegrey-100)',
+				backgroundColor: 'var(--epods--color-bluegrey-50)',
+				...borderColor('var(--epods--color-bluegrey-100)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 		},
 		[FormState.ERROR]: {
 			[PseudoState.DEFAULT]: {
-				background: 'var(--epods--color-bluegrey-200)',
-				borderColor: 'var(--epods--color-deeporange-800)',
+				backgroundColor: 'var(--epods--color-bluegrey-200)',
+				...borderColor('var(--epods--color-deeporange-800)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.HOVER]: {
-				background: 'var(--epods--color-bluegrey-100)',
-				borderColor: 'var(--epods--color-deeporange-800)',
+				backgroundColor: 'var(--epods--color-bluegrey-100)',
+				...borderColor('var(--epods--color-deeporange-800)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.DISABLED]: {
@@ -219,7 +219,7 @@ export const CheckboxCheckmark = (
 		...marginSize('0', '0', '0', '0'),
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
-		borderStyle: 'solid',
+		...borderStyle('solid'),
 		...borderWidth('1px'),
 		...borderColor('transparent'),
 		...styles,

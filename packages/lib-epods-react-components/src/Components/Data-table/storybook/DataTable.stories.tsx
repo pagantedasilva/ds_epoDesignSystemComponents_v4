@@ -781,7 +781,7 @@ export const RowGroups = (props: any) => {
 					style={{
 						width: '16px',
 						height: '16px',
-						background: data.color,
+						backgroundColor: data.color,
 						marginRight: '8px',
 						display: 'inline-block',
 						borderRadius: '4px',
@@ -844,7 +844,7 @@ export const RowGroupsExpand = (props: any) => {
 					style={{
 						width: '16px',
 						height: '16px',
-						background: data.color,
+						backgroundColor: data.color,
 						marginRight: '8px',
 						display: 'inline-block',
 						borderRadius: '4px',
@@ -926,7 +926,7 @@ export const RowSpanGroups = (props: any) => {
 					style={{
 						width: '16px',
 						height: '16px',
-						background: data.color,
+						backgroundColor: data.color,
 						marginRight: '8px',
 						display: 'inline-block',
 						borderRadius: '4px',

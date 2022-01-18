@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-	closeIconStyle,
+	//closeIconStyle, TODO: @Ionut - standardize the close icons
 	dropdownStatusStyle,
 	inputPresetMultiStyle,
 	inputSizesStyle,
@@ -65,13 +65,13 @@ export const BaseComponentStyling = (props: any) => ({
 			};
 		},
 	},
-	IconsContainer: {
+	/* IconsContainer: { TODO: @Ionut - standardize the close icons
 		style: ({ $isFocused }: { $isFocused: boolean }) => {
 			return {
 				...(closeIconStyle(props, $isFocused) as any),
 			};
 		},
-	},
+	}, */
 	/* DROPDOWN */
 	Popover: {
 		props: {

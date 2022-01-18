@@ -45,7 +45,12 @@ export const BaseComponentStyling = (props: any) => ({
 	},
 	Input: {
 		style: ({ $theme }: any) => {
-			const marginBottom = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding };
+			const marginBottom = props.description ? {} : { 
+				marginTop: '0',
+				marginRight: '0',
+				marginBottom: $theme.radio.labelPadding,
+				marginLeft: '0',
+			};
 			return {
 				cursor: !props.disabled ? 'pointer' : 'not-allowed',
 				height: $theme.checkbox.tickSize,

@@ -96,7 +96,7 @@ export const CloseButtonComponent = ({ onClick, color }: any) => {
 					BaseButton: {
 						style: {
 							...paddingSize('0', '0', '0', '0'),
-							':hover': { background: 'transparent' },
+							':hover': { backgroundColor: 'transparent' },
 							color: color || 'var(--epods--color-text-primary)',
 						},
 					},

@@ -278,7 +278,7 @@ export const PlagroundLite = (args: any) => {
 
 	const headerBar = (
 		<>
-			<div className="p-datatable-title p-datatable-divider">
+			<div className="p-datatable-title p-datatable-divider compact">
 				<h3>Table title</h3>
 				<div className="p-datatable-search">
 					<Input
@@ -339,6 +339,7 @@ export const PlagroundLite = (args: any) => {
 				onColReorder={onColReorder}
 				globalFilter={globalFilterValue}
 				onRowReorder={onRowReorder}
+				className="comp act"
 			>
 				{args.reordenable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
 
@@ -363,6 +364,7 @@ export const PlagroundLite = (args: any) => {
 					filter={args.filter}
 					filterMatchMode="contains"
 					filterField="data.tag"
+					style={{width: 'fit-content'}}
 				/>
 				<Column
 					field="badge"
