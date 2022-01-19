@@ -232,8 +232,8 @@ export const SampleHeaderWithoutFlexLayout = () => {
 	return (
 		<div className={css({ margin: 0 })}>
 			<Header
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
+				globalMenu
+				onClickGlobalMenu={() => {
 					setDisplaySidebar(displaySidebar => !displaySidebar);
 				}}
 				leftSide={MenuSection}
