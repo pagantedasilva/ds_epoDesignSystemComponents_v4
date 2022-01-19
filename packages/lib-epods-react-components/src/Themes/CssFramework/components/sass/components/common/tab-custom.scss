@@ -17,7 +17,7 @@
 	button[data-baseweb='tab'] {
 		flex-shrink: 0;
 		background-color: transparent;
-		color: var(--epods--color-brand-dark);
+		color: var(--epods--badge-text-gray); // var(--epods--color-brand-dark);
 		font-family: var(--epods--font-base-semibold);
 		font-size: var(--epods--tab-font-size);
 		line-height: var(--epods--tab-height);
@@ -25,15 +25,15 @@
 		border-radius: 0;
 
 		&:hover {
-			background-color: var(--epods--property-transparent);
-			color: var(--epods--color-bluegrey-700);
+			background-color: transparent;
+			color: var(--epods--color-link-text-hover);
 		}
 		&:disabled {
-			background-color: var(--epods--property-transparent);
+			background-color: transparent;
 			color: var(--epods--color-text-disabled);
 		}
 		&[aria-selected='true'] {
-			background-color: var(--epods--property-transparent);
+			background-color: transparent;
 			color: var(--epods--color-text-primary-action);
 		}
 	}
