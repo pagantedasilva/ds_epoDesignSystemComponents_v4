@@ -1,6 +1,6 @@
 import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
 export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _isFocused: boolean) => {
@@ -12,7 +12,7 @@ export const TextareaBaseStyle = ($theme: typeof Theme, _props: IDummyProps, _is
 		 * Baseui v10.3.0 added the Root on the textarea and
 		 * borderStyle and borderRadius where not there - see DES-1228
 		 */
-		borderStyle: 'solid',
+		...borderStyle('solid'),
 		borderRadius: 'var(--epods--border-radius)',
 		':hover': {
 			...borderColor($theme.colors.grey700),
