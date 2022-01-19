@@ -88,7 +88,6 @@ export const EpoFlexlayoutView: React.FC<IDummyProps> = () => {
 
 	const setCurrentModel = useCallback(() => {
 		// make sure that the current model is always pointing to the last in the stashed list
-		debugger;
 		_setCurrentModel(stashedModels[stashedModels.length - 1]);
 	}, [stashedModels]);
 
@@ -135,10 +134,13 @@ export const EpoFlexlayoutView: React.FC<IDummyProps> = () => {
 	const isTooWide = useMedia(`(min-width: ${tooWide}px`);
 	useEffect(() => {
 		console.log(`Too wide: ${isTooWide} ${tooWide} (looking at ${stashedModels.length - 2})`);
+		const widthNeeded =
+			stashedModels.length > 1
+				? (stashedModels[stashedModels.length - 2] as IAnalyzedModel).widthNeeded!
+				: 9999999999;
 
-		if (isTooWide) {
+		if (isTooWide && widthNeeded < window.innerWidth) {
 			console.log('Too Switching BACK to  model: ' + (stashedModels.length - 2));
-			// debugger;
 			if (stashedModels.length < 2) {
 				return;
 			}
