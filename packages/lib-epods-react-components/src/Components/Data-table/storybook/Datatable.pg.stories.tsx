@@ -339,7 +339,6 @@ export const PlagroundLite = (args: any) => {
 				onColReorder={onColReorder}
 				globalFilter={globalFilterValue}
 				onRowReorder={onRowReorder}
-				className="comp act"
 			>
 				{args.reordenable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
 
