@@ -40,10 +40,17 @@ describe('Icon component', () => {
 				<MIcon role="button" tabindex={0} icon="warning" data-testid="epo-icon-tooltip"></MIcon>
 			</Tooltip>,
 		);
-		const { getByTestId } = render(<IconTooltipWithTheme />);
+		const { getByTestId, container } = render(<IconTooltipWithTheme />);
 
 		expect(getByTestId('epo-icon-tooltip')).toBeInTheDocument();
-		fireEvent.focus(getByTestId('epo-icon-tooltip'));
-		expect(screen.getByText('Hello :)'));
+
+		const element = container.querySelector('span');
+		// .icon-warning
+		if (element) {
+			element.focus();
+			// fireEvent.focus(screen.getByTestId('epo-icon-tooltip').getElementsByClassName('icon-warning')[0]);
+			fireEvent.focus(screen.getByRole('button').getElementsByClassName('icon-warning')[0]);
+			expect(screen.getByText('Hello :)'));
+		}
 	});
 });
