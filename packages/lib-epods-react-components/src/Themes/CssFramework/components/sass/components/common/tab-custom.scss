@@ -15,14 +15,14 @@
 //TODO: refactor the styles with css-in-jss using ThemeProvider vars
 [data-baseweb='tab-list'] {
 	button[data-baseweb='tab'] {
-		flex-shrink: 0;
-		background-color: transparent;
-		color: var(--epods--badge-text-gray); // var(--epods--color-brand-dark);
-		font-family: var(--epods--font-base-semibold);
-		font-size: var(--epods--tab-font-size);
-		line-height: var(--epods--tab-height);
-		padding: var(--epods--tab-padding);
-		border-radius: 0;
+		// flex-shrink: 0;
+		// background-color: transparent;
+		// color: var(--epods--badge-text-gray); // var(--epods--color-brand-dark);
+		// font-family: var(--epods--font-base-semibold);
+		// font-size: 30px; // var(--epods--tab-font-size);
+		// line-height: var(--epods--tab-height);
+		// padding: var(--epods--tab-padding);
+		// border-radius: 0;
 
 		&:hover {
 			background-color: transparent;
@@ -39,6 +39,6 @@
 	}
 }
 [data-baseweb='artwork-container'] {
-	font-size: var(--epods--tab-icon-size);
-	margin-right: var(--epods--tab-icon-margin);
+	// font-size: 12px; // var(--epods--tab-icon-size);
+	// margin-right: var(--epods--tab-icon-margin);
 }

@@ -15,6 +15,8 @@ export const SIZE = {
 	large: 'large',
 };
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -31,6 +33,7 @@ export interface ISharedOwnProps {
 	className?: string;
 	fitTabs?: boolean;
 	noUnderline?: boolean;
+	size?: TSize;
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}

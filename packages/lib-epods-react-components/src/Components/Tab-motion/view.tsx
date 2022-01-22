@@ -3,7 +3,6 @@ import { Tab } from 'baseui/tabs-motion';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { FunctionalRenderedLink } from '../Link';
-import { Link } from '../Link';
 import { tabBaseStyles } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;
@@ -17,7 +16,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			// ref={ref}  // TODO : not accepted review on the next version
 			overrides={{
 				Tab: {
-					style: ({ ...args }) => {
+					style: () => {
 						return {
 							...tabBaseStyles,
 							background: 'red !important',

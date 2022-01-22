@@ -14,13 +14,14 @@ export const overrides = (props: any, orientation: any) => {
 		$isFocusVisible,
 		isFocusVisible,
 		reverse,
+		size,
 		...rest
 	} = props;
 	return {
 		Root: {
 			style: () => {
 				return {
-					...tabRootStyles(!!reverse, orientation),
+					...tabRootStyles(!!reverse, orientation, size),
 				} as StyleObject;
 			},
 			props: {
@@ -43,7 +44,7 @@ export const overrides = (props: any, orientation: any) => {
 		TabList: {
 			style: () => {
 				return {
-					...tabListStyles(props),
+					// ...tabListStyles(props),
 				};
 			},
 		},

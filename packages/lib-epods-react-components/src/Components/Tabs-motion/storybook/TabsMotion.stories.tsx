@@ -48,9 +48,15 @@ export default {
 export const Info = (args: IPropTypes) => {
 	return (
 		<Tabs arrows>
-			<Tab title="First">Content 1</Tab>
-			<Tab title="Second">Content 2</Tab>
-			<Tab title="Third">Content 3</Tab>
+			<Tab key="0" title="First">
+				Content 1
+			</Tab>
+			<Tab key="1" title="Second">
+				Content 2
+			</Tab>
+			<Tab key="2" title="Third">
+				Content 3
+			</Tab>
 		</Tabs>
 	);
 };
@@ -67,6 +73,7 @@ export const Navigation = (args: IPropTypes) => {
 		</>
 	);
 };
+
 export const Icon = (args: IPropTypes) => {
 	return (
 		<Tabs>

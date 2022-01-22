@@ -1,10 +1,10 @@
 import React, { useEffect } from 'react';
-import { Tabs } from 'baseui/tabs-motion';
+import { Tabs, Tab } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { Tab } from '../Tab-motion';
-import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
+// import { Tab } from '../Tab-motion';
+import { iconContainerButton, IconContainerF, tabWrapperStyles, tabsSizes } from './styles';
 import { MIcon } from '../Icon';
 import { overrides as customOverrides } from './overrides';
 
@@ -13,16 +13,18 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const colorIconDefault = 'var(--epods--color-brand-dark)';
 	const colorIconActive = 'var(--epods--color-bluegrey-700)';
-	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
+	const [activeKey, setActiveKey] = React.useState<React.Key>('2');
 	const [colorIconLeft, setColorIconLeft] = React.useState<string>(colorIconDefault);
 	const [colorIconRight, setColorIconRight] = React.useState<string>(colorIconDefault);
 	const {
 		orientation = 'horizontal',
 		fill = 'default',
-		initTab,
+		initTab = 0,
 		reverse,
 		activateOnFocus = false,
 		overrides,
+		size = 'default',
+		children,
 		...rest
 	} = props;
 	const IconRight = IconContainerF(props, 'right');
@@ -30,18 +32,58 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [css] = useStyletron();
 
 	// TODO: move to index.tsx, and review the types if they are in the correct interface
-	useEffect(() => {
-		let defaultInitTab = 1;
-		if (props.items) {
-			defaultInitTab = 0;
-		}
+	// useEffect(() => {
+	// 	const defaultInitTab = props.items ? 0 : 1;
 
-		setActiveKey(initTab || defaultInitTab);
-	}, [initTab, props.items]);
+	// 	setActiveKey(initTab || defaultInitTab);
 
-	useEffect(() => {
-		props.initTab && setActiveKey(props.initTab);
-	}, [props.initTab]);
+	// 	console.log('initTab 1');
+	// }, [initTab, props.items]);
+
+	// useEffect(() => {
+	// 	props.initTab && setActiveKey(initTab);
+
+	// 	console.log('initTab 2');
+	// }, [initTab, props.initTab]);
+
+	const onChange = ({ activeKey }: { activeKey: string }) => {
+		const { onChange } = props;
+		typeof onChange === 'function' && onChange({ activeKey });
+	};
+
+	const overridesTabsSizesStyle = {
+		Tab: {
+			style: {
+				color: 'red',
+				fontSize: '20px',
+			},
+		},
+	};
+
+	const getTabs = () => {
+		const { activeKey = 1, disabled, orientation, children, overrides = {} } = props;
+
+		const tabs = React.Children.map(children, (child: any, index) => {
+			if (!child) return;
+
+			const key = child.key || String(index);
+
+			console.log('key', key, activeKey);
+
+			return React.cloneElement(child, {
+				key,
+				id: key, // for aria-labelledby
+				active: true, // key === activeKey,
+				disabled: disabled || child.props.disabled,
+				$orientation: orientation,
+				// onSelect: () => onChange({ activeKey: key }),
+				children: child.props.title,
+				overrides: mergeOverrides(overridesTabsSizesStyle, child.props.overrides || {}),
+			});
+		});
+
+		return tabs;
+	};
 
 	const getMax = () => {
 		let max = 0;
@@ -71,12 +113,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
 								}}
 							>
+								{/* Icon doesn't have the same sizing type as tab */}
 								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
 							</button>
 						</IconLeft>
 				  )}
 			<Tabs
-				// ref={ref}  // TODO : not accepted review on the next version
 				activeKey={activeKey}
 				onChange={({ activeKey }: { activeKey: React.Key }) => setActiveKey(activeKey)}
 				orientation={orientation}
@@ -89,20 +131,24 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						: customOverrides(props, orientation)
 				}
 			>
-				
 				{props.items &&
 					props.items.map((item: any, index: number) => {
-						const TabPanelComponentOverride = item.content ? {} : {component: () => <></> }
+						const TabPanelComponentOverride = item.content ? {} : <></>;
 						return (
-							<Tab key={index} title={item.title} overrides={{
-							   TabPanel: {
-								   ...TabPanelComponentOverride
-							   }
-						   }} />
+							<Tab
+								key={index}
+								title={item.title}
+								overrides={{
+									TabPanel: {
+										...TabPanelComponentOverride,
+									},
+									...overridesTabsSizesStyle,
+								}}
+							/>
 						);
 					})}
-				
-				{!props.items && props.children }
+				{/* {!props	.items && props.children} */}
+				{!props.items && getTabs()}
 			</Tabs>
 			{orientation === 'vertical'
 				? null
@@ -118,6 +164,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 									setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 								}}
 							>
+								{/* Icon doesn't have the same sizing type as tab */}
 								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
 							</button>
 						</IconRight>
