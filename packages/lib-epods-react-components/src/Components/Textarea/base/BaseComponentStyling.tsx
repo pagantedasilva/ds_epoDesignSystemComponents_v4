@@ -43,7 +43,10 @@ export const BaseComponentStyling = (props: BaseUITextareaProps) => {
 				return {
 					...TextareaBaseFontStyle($theme, props),
 					...TextareaBaseStyle($theme, props as IDummyProps, $isFocused),
-					...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props as IDummyProps),
+					...TextareaEpoCustoms(
+						{ $theme, $isFocused, $error, $positive, warning: false },
+						props as IDummyProps,
+					),
 				};
 			},
 		},
