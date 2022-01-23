@@ -478,17 +478,28 @@ const buttonThemePhantomToggle = (props: any, isSelected: boolean) => {
 const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 	return {
 		backgroundColor: 'transparent',
-		/* color: 'var(--epods--color-progress-steps)',
-		':hover': {
-			color: 'var(--epods--color-progress-steps)',
-			backgroundColor: 'transparent', */
-		color: (props.isSelected || isSelected) && 'var(--epods--color-progress-steps)',
-		fill: (props.isSelected || isSelected) && 'var(--epods--color-progress-steps)',
+		color:
+			props.isSelected || isSelected
+				? 'var(--epods--color-text-button-tertiary-active)'
+				: 'var(--epods--color-text-button-tertiary)',
+		fill:
+			props.isSelected || isSelected
+				? 'var(--epods--color-text-button-tertiary-active)'
+				: 'var(--epods--color-text-button-tertiary)',
 
 		':hover': {
-			color: 'var(--epods--color-progress-steps)',
-			fill: 'var(--epods--color-progress-steps)',
-			backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
+			color: props.disabled
+				? 'var(--epods--color-text-button-tertiary-disabled)'
+				: 'var(--epods--color-text-button-tertiary-hover)',
+			fill: props.disabled
+				? 'var(--epods--color-text-button-tertiary-disabled)'
+				: 'var(--epods--color-text-button-tertiary-hover)',
+			backgroundColor: props.disabled
+				? 'var(--epods--color-bg-tertiary-disabled)'
+				: props.isSelected
+				? 'var(--epods--color-bg-tertiary-active)'
+				: 'var(--epods--color-bg-tertiary-hover)',
+			textDecoration: 'none !important',
 		},
 		':active': {
 			color: 'var(--epods--color-progress-steps)',
