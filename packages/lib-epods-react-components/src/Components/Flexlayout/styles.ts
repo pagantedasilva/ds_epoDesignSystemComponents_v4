@@ -19,7 +19,6 @@ export const Inner: StyletronComponent<any> = styled('div', {
 	right: '0px',
 	bottom: '10px',
 	position: 'absolute',
-	border: '3px solid red',
 	fontSize: '12px',
 	fontFamily: 'Arial, sans-serif',
 });
