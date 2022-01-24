@@ -11,7 +11,7 @@ import { Value } from '../types';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 
-import { Dropdown as BaseDropdown, BaseUIDropdownProps } from '../base';
+import { Dropdown as BaseDropdown } from '../base';
 
 export default {
 	title: 'Form/Dropdown',
@@ -99,7 +99,8 @@ export const Info = (args: ISmartProps) => {
 			}
 		>
 			<Dropdown
-				className={css({ maxWidth: '400px' })}
+				ControlContainerStyle={{ width: '150px' }}
+				className={css({ width: '400px' })}
 				id="epo-dropdown-97586"
 				value={value}
 				onChange={params => setValue(params.value)}
@@ -109,6 +110,7 @@ export const Info = (args: ISmartProps) => {
 		</FormControl>
 	);
 };
+
 const options = [
 	{ label: 'AntiqueWhite', id: '#FAEBD7' },
 	{ label: 'Aqua', id: '#00FFFF' },
