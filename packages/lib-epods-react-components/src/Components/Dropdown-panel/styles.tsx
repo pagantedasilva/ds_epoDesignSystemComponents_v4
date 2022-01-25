@@ -60,7 +60,7 @@ export const decoupledPanelContentStyles = (props: any) => {
 			borderRightColor: 'var(--epods--color-border)',
 			borderBottomColor: 'var(--epods--color-border)',
 			borderLeftColor: 'var(--epods--color-border)',
-			boxShadow: 'var(--epods--box-shadow-third-elevation)',
+			boxShadow: 'var(--epods--box-shadow-third-bottom)',
 			borderRadius: 'var(--epods--border-radius)',
 		},
 	};

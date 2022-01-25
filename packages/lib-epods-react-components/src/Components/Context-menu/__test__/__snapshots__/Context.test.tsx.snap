@@ -39,8 +39,7 @@ exports[`Context-menu component is rendered 1`] = `
         class="epo_ae epo_af epo_ag epo_ah"
       >
         <i
-          class="epo-icons icon-mode_edit"
-          style="box-sizing: content-box;"
+          class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-mode_edit"
         />
       </div>
       <div
@@ -63,8 +62,7 @@ exports[`Context-menu component is rendered 1`] = `
         class="epo_ae epo_af epo_ag epo_ah"
       >
         <i
-          class="epo-icons icon-false"
-          style="box-sizing: content-box;"
+          class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-false"
         />
       </div>
       <div
@@ -94,8 +92,7 @@ exports[`Context-menu component is rendered 1`] = `
         class="epo_ae epo_af epo_ag epo_ah"
       >
         <i
-          class="epo-icons icon-false"
-          style="box-sizing: content-box;"
+          class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-false"
         />
       </div>
       <div
@@ -116,66 +113,66 @@ exports[`Context-menu component when the user adds nested component 1`] = `
   tabindex="-1"
 >
   <div
-    class="epo_ag epo_am epo_an epo_ao epo_ap epo_aq"
-    data-epo="epo-radio-group-20x"
+    class="epo_ag epo_aw epo_ax epo_ay epo_az epo_b0"
+    data-epo="epo-radio-group-30x"
     name="option"
-    part="epo-radio-group-20x"
+    part="epo-radio-group-30x"
   >
     <div
-      class="undefined epo_ar"
+      class="undefined epo_b1"
     >
       <label
-        class="epo_as epo_ag epo_ah epo_ap epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0"
+        class="epo_b2 epo_ag epo_ah epo_az epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba"
         data-baseweb="radio"
-        data-epo="epo-radio-20x"
-        part="epo-radio-20x"
+        data-epo="epo-radio-30x"
+        part="epo-radio-30x"
       >
         <div
-          class="epo_ah epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_ag epo_b7 epo_b8 epo_at epo_b9 epo_av epo_ba epo_bb epo_bc epo_bd epo_ae epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br"
+          class="epo_ah epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_ag epo_bh epo_bi epo_b3 epo_bj epo_b5 epo_bk epo_bl epo_bm epo_bn epo_ae epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1"
         >
           <div
-            class="epo_bs epo_b2 epo_b3 epo_b4 epo_b5 epo_bt epo_be epo_bf epo_bu"
+            class="epo_c2 epo_bc epo_bd epo_be epo_bf epo_c3 epo_bo epo_bp epo_c4"
           />
         </div>
         <input
-          class="epo_bd epo_b7 epo_at epo_b9 epo_bv epo_ba epo_ax epo_az epo_ay epo_b0 epo_bw epo_bx epo_ap"
+          class="epo_bn epo_bh epo_b3 epo_bj epo_c5 epo_bk epo_b7 epo_b9 epo_b8 epo_ba epo_c6 epo_c7 epo_az"
           name="option"
           tabindex="0"
           type="radio"
           value="1"
         />
         <div
-          class="epo_bc epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_bv epo_ah epo_ak epo_aj epo_al epo_c4"
+          class="epo_bm epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_c5 epo_ah epo_ak epo_aj epo_al epo_ce"
         >
           label 001
         </div>
       </label>
     </div>
     <div
-      class="undefined epo_ar"
+      class="undefined epo_b1"
     >
       <label
-        class="epo_as epo_ag epo_ah epo_ap epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0"
+        class="epo_b2 epo_ag epo_ah epo_az epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba"
         data-baseweb="radio"
-        data-epo="epo-radio-20x"
-        part="epo-radio-20x"
+        data-epo="epo-radio-30x"
+        part="epo-radio-30x"
       >
         <div
-          class="epo_ah epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_ag epo_b7 epo_b8 epo_at epo_b9 epo_av epo_ba epo_bb epo_bc epo_bd epo_ae epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br"
+          class="epo_ah epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_ag epo_bh epo_bi epo_b3 epo_bj epo_b5 epo_bk epo_bl epo_bm epo_bn epo_ae epo_bo epo_bp epo_bq epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1"
         >
           <div
-            class="epo_bs epo_b2 epo_b3 epo_b4 epo_b5 epo_bt epo_be epo_bf epo_bu"
+            class="epo_c2 epo_bc epo_bd epo_be epo_bf epo_c3 epo_bo epo_bp epo_c4"
           />
         </div>
         <input
-          class="epo_bd epo_b7 epo_at epo_b9 epo_bv epo_ba epo_ax epo_az epo_ay epo_b0 epo_bw epo_bx epo_ap"
+          class="epo_bn epo_bh epo_b3 epo_bj epo_c5 epo_bk epo_b7 epo_b9 epo_b8 epo_ba epo_c6 epo_c7 epo_az"
           name="option"
           tabindex="-1"
           type="radio"
           value="2"
         />
         <div
-          class="epo_bc epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_bv epo_ah epo_ak epo_aj epo_al epo_c4"
+          class="epo_bm epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_c5 epo_ah epo_ak epo_aj epo_al epo_ce"
         >
           label 002
         </div>
@@ -183,22 +180,22 @@ exports[`Context-menu component when the user adds nested component 1`] = `
     </div>
   </div>
   <div
-    class="epo_c5 epo_c6 epo_c0 epo_c7"
+    class="epo_cf epo_cg epo_ca epo_ch"
     data-baseweb="slider"
-    data-epo="epo-slider-20x"
+    data-epo="epo-slider-30x"
   >
     <div
-      class="epo_c8 epo_c9 epo_ca epo_cb epo_ag epo_ap epo_cc"
+      class="epo_ci epo_cj epo_ck epo_cl epo_ag epo_az epo_cm"
     >
       <div
-        class="epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_c6 epo_cj epo_ck epo_cl"
+        class="epo_cn epo_co epo_cp epo_cq epo_cr epo_cs epo_cg epo_ct epo_cu epo_cv"
       >
         <div
           aria-label="slider-thumb"
           aria-valuemax="100"
           aria-valuemin="0"
           aria-valuenow="30"
-          class="epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_ag epo_b8 epo_ah epo_cs epo_bb epo_ct epo_ck epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1"
+          class="epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_ag epo_bi epo_ah epo_d2 epo_bl epo_d3 epo_cu epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db"
           draggable="false"
           max="100"
           min="0"
@@ -208,26 +205,26 @@ exports[`Context-menu component when the user adds nested component 1`] = `
           value="30"
         >
           <div
-            class="epo_bx epo_d2 epo_d3 epo_d4 epo_c2 epo_d5 epo_d6 epo_d7 epo_b0 epo_az epo_ax epo_ay epo_d8 epo_d9 epo_da epo_db epo_aj epo_dc epo_dd epo_bb"
+            class="epo_c7 epo_dc epo_ca epo_cb epo_cc epo_dd epo_de epo_df epo_ba epo_b9 epo_b7 epo_b8 epo_dg epo_dh epo_di epo_dj epo_aj epo_dk epo_dl epo_bl"
           >
             30
           </div>
           <div
-            class="epo_bx epo_de epo_df epo_dd epo_dg"
+            class="epo_c7 epo_dm epo_dn epo_dl epo_do"
           />
         </div>
       </div>
     </div>
     <div
-      class="epo_ag epo_dh epo_ah epo_ca epo_cb epo_di"
+      class="epo_ag epo_dp epo_ah epo_ck epo_cl epo_dq"
     >
       <div
-        class="epo_d3 epo_c1 epo_c2 epo_dj epo_d7"
+        class="epo_ca epo_cb epo_cc epo_dr epo_df"
       >
         0
       </div>
       <div
-        class="epo_d3 epo_c1 epo_c2 epo_dj epo_d7"
+        class="epo_ca epo_cb epo_cc epo_dr epo_df"
       >
         100
       </div>
@@ -257,8 +254,7 @@ Array [
           class="epo_ae epo_af epo_ag epo_ah"
         >
           <i
-            class="epo-icons icon-attachment"
-            style="box-sizing: content-box;"
+            class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-attachment"
           />
         </div>
         <div
@@ -281,8 +277,7 @@ Array [
           class="epo_ae epo_af epo_ag epo_ah"
         >
           <i
-            class="epo-icons icon-delete"
-            style="box-sizing: content-box;"
+            class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-delete"
           />
         </div>
         <div
@@ -316,8 +311,7 @@ Array [
             class="epo_ae epo_af epo_ag epo_ah"
           >
             <i
-              class="epo-icons icon-cloud_queue"
-              style="box-sizing: content-box;"
+              class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-cloud_queue"
             />
           </div>
           <div
@@ -326,11 +320,10 @@ Array [
             Cloud (cloud cloud cloud cloud cloud cloud cloud)
           </div>
           <div
-            class="epo_ae epo_dk epo_ag epo_ah"
+            class="epo_ae epo_ds epo_ag epo_ah"
           >
             <i
-              class="epo-icons icon-navigate_next"
-              style="box-sizing: content-box;"
+              class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-navigate_next"
             />
           </div>
         </div>
@@ -354,8 +347,7 @@ Array [
               class="epo_ae epo_af epo_ag epo_ah"
             >
               <i
-                class="epo-icons icon-room"
-                style="box-sizing: content-box;"
+                class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-room"
               />
             </div>
             <div
@@ -382,8 +374,7 @@ Array [
                 class="epo_ae epo_af epo_ag epo_ah"
               >
                 <i
-                  class="epo-icons icon-false"
-                  style="box-sizing: content-box;"
+                  class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-false"
                 />
               </div>
               <div
@@ -392,11 +383,10 @@ Array [
                 Another SubMenu
               </div>
               <div
-                class="epo_ae epo_dk epo_ag epo_ah"
+                class="epo_ae epo_ds epo_ag epo_ah"
               >
                 <i
-                  class="epo-icons icon-navigate_next"
-                  style="box-sizing: content-box;"
+                  class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-navigate_next"
                 />
               </div>
             </div>
@@ -420,8 +410,7 @@ Array [
                   class="epo_ae epo_af epo_ag epo_ah"
                 >
                   <i
-                    class="epo-icons icon-label"
-                    style="box-sizing: content-box;"
+                    class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-label"
                   />
                 </div>
                 <div
@@ -444,8 +433,7 @@ Array [
                   class="epo_ae epo_af epo_ag epo_ah"
                 >
                   <i
-                    class="epo-icons icon-label"
-                    style="box-sizing: content-box;"
+                    class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-label"
                   />
                 </div>
                 <div
@@ -474,8 +462,7 @@ Array [
                 class="epo_ae epo_af epo_ag epo_ah"
               >
                 <i
-                  class="epo-icons icon-false"
-                  style="box-sizing: content-box;"
+                  class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-false"
                 />
               </div>
               <div
@@ -484,11 +471,10 @@ Array [
                 Yet Another SubMenu
               </div>
               <div
-                class="epo_ae epo_dk epo_ag epo_ah"
+                class="epo_ae epo_ds epo_ag epo_ah"
               >
                 <i
-                  class="epo-icons icon-navigate_next"
-                  style="box-sizing: content-box;"
+                  class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-navigate_next"
                 />
               </div>
             </div>
@@ -537,8 +523,7 @@ Array [
               class="epo_ae epo_af epo_ag epo_ah"
             >
               <i
-                class="epo-icons icon-filter_3"
-                style="box-sizing: content-box;"
+                class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-filter_3"
               />
             </div>
             <div
@@ -570,8 +555,7 @@ Array [
           class="epo_ae epo_af epo_ag epo_ah"
         >
           <i
-            class="epo-icons icon-room"
-            style="box-sizing: content-box;"
+            class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-room"
           />
         </div>
         <div
@@ -598,8 +582,7 @@ Array [
             class="epo_ae epo_af epo_ag epo_ah"
           >
             <i
-              class="epo-icons icon-false"
-              style="box-sizing: content-box;"
+              class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-false"
             />
           </div>
           <div
@@ -608,11 +591,10 @@ Array [
             Another SubMenu
           </div>
           <div
-            class="epo_ae epo_dk epo_ag epo_ah"
+            class="epo_ae epo_ds epo_ag epo_ah"
           >
             <i
-              class="epo-icons icon-navigate_next"
-              style="box-sizing: content-box;"
+              class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-navigate_next"
             />
           </div>
         </div>
@@ -636,8 +618,7 @@ Array [
               class="epo_ae epo_af epo_ag epo_ah"
             >
               <i
-                class="epo-icons icon-label"
-                style="box-sizing: content-box;"
+                class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-label"
               />
             </div>
             <div
@@ -660,8 +641,7 @@ Array [
               class="epo_ae epo_af epo_ag epo_ah"
             >
               <i
-                class="epo-icons icon-label"
-                style="box-sizing: content-box;"
+                class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-label"
               />
             </div>
             <div
@@ -690,8 +670,7 @@ Array [
             class="epo_ae epo_af epo_ag epo_ah"
           >
             <i
-              class="epo-icons icon-false"
-              style="box-sizing: content-box;"
+              class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-false"
             />
           </div>
           <div
@@ -700,11 +679,10 @@ Array [
             Yet Another SubMenu
           </div>
           <div
-            class="epo_ae epo_dk epo_ag epo_ah"
+            class="epo_ae epo_ds epo_ag epo_ah"
           >
             <i
-              class="epo-icons icon-navigate_next"
-              style="box-sizing: content-box;"
+              class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-navigate_next"
             />
           </div>
         </div>
@@ -753,8 +731,7 @@ Array [
           class="epo_ae epo_af epo_ag epo_ah"
         >
           <i
-            class="epo-icons icon-filter_3"
-            style="box-sizing: content-box;"
+            class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-filter_3"
           />
         </div>
         <div
@@ -784,8 +761,7 @@ Array [
           class="epo_ae epo_af epo_ag epo_ah"
         >
           <i
-            class="epo-icons icon-label"
-            style="box-sizing: content-box;"
+            class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-label"
           />
         </div>
         <div
@@ -808,8 +784,7 @@ Array [
           class="epo_ae epo_af epo_ag epo_ah"
         >
           <i
-            class="epo-icons icon-label"
-            style="box-sizing: content-box;"
+            class="undefined epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo-icons icon-label"
           />
         </div>
         <div

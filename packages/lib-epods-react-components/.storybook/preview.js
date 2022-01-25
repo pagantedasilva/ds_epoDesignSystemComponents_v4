@@ -104,11 +104,11 @@ export const parameters = {
 
 export const decorators = [
 	Story => (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<div className="wv-100 hv-100">
-					<ThemeSwitcher type="global">
-						<Story />
+		<StyletronProvider value={engine} style={{height: '100%'}}>
+			<BaseProvider theme={Theme} style={{height: '100%'}}>
+				<div className="wv-100" style={{height: '100%'}}>
+					<ThemeSwitcher type="global" style={{height: '100%'}}>
+						<Story style={{height: '100%'}} />
 					</ThemeSwitcher>
 				</div>
 			</BaseProvider>

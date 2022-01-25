@@ -1,5 +1,5 @@
 import React from 'react';
-import { focusRingNoGap } from '../../Themes/base/focusRing';
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import {
 	borderColor,
 	borderRadius,
@@ -14,9 +14,9 @@ import { IDummyProps } from './types';
 
 export const rootStyle = () => {
 	return {
-		fontSize: 'var(--epods--dropdrown-text-size)',
+		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-base)',
-		color: 'var(--epods--dropdrown-text-color)',
+		color: 'var(--epods--color-text-primary)',
 		zIndex: 'var(--epods--zindex-dropdown)',
 	};
 };
@@ -31,47 +31,47 @@ export const dropdownStatusStyle = (
 ) => {
 	const focusCrtl = $isFocused
 		? {
-				backgroundColor: 'var(--epods--dropdown-background-focus-color)',
+				backgroundColor: 'var(--epods--color-bg-input)',
 				...focusRingNoGap,
 				...borderColor('transparent !important'),
-		  }
+		  } 
 		: {};
 
 	const errorCrtl = $error
 		? {
-				backgroundColor: 'var(--epods--dropdown-background-error-color)',
-				...borderColor('var(--epods--dropdown-border-error-color)'),
+			backgroundColor: 'var(--epods--color-signal-error-bg)',
+			...borderColor('var(--epods--color-signal-error-border)'),
 		  }
 		: {};
 
 	const positiveCrtl = $positive
 		? {
-				backgroundColor: 'var(--epods--dropdown-background-positive-color)',
-				...borderColor('var(--epods--dropdown-border-positive-color)'),
+				backgroundColor: 'var(--epods--color-signal-success-bg)',
+				...borderColor('var(--epods--color-signal-success-border)'),
 		  }
 		: {};
 
 	const readonlyCtrl = readOnly
 		? {
-				backgroundColor: 'var(--epods--dropdown-background-readonly-color)',
-				...borderColor('var(--epods--dropdown-border-readonly-color)'),
+				backgroundColor: 'var(--epods--color-bg-input-readonly)',
+				...borderColor('var(--epods--color-border)'),
 		  }
 		: {};
 
 	const defaultCrtl = {
-		backgroundColor: 'var(--epods--dropdown-background-color)',
-		...borderColor('var(--epods--dropdown-border-color)'),
+		backgroundColor: 'var(--epods--color-bg-input)',
+		...borderColor('var(--epods--color-border)'),
 		':hover': {
 			...borderColor(
-				$disabled ? 'var(--epods--dropdown-border-color)' : 'var(--epods--dropdown-background-color-hover)',
+				$disabled ? 'var(--epods--color-border)' : 'var(--epods--color-border-active)',
 			),
 		},
 	};
 
 	return {
 		...{
-			...borderRadius('var(--epods--dropdrown-border-radius)'),
-			...borderWidth('var(--epods--dropdrown-border-width)'),
+			...borderRadius('var(--epods--border-radius)'),
+			...borderWidth('var(--epods--border-width)'),
 		},
 		...defaultCrtl,
 		...positiveCrtl,
@@ -93,7 +93,7 @@ export const inputSizesStyle = (props: any) => {
 	const _size = props.size || 'default';
 	return {
 		fontSize: 'var(--epods--dropdown-' + _size + '-font-size)',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		height: 'auto',
 	};
 };
@@ -155,24 +155,6 @@ export const clearIconStyle = () => {
 		paddingRight: '18px', // Trick to hide the original icon
 	};
 };
-/* export const closeIconStyle = (props: any, $isFocused: boolean) => { TODO: @Ionut - standardize the close icons
-	if (props.clearable && $isFocused && props.value && props.value?.length > 0) {
-		return {
-			':before': {
-				content: "'close' !important",
-				fontFamily: "EPO-DS-Custom-Icon-Font-V2",
-				display: 'block',
-				position: 'absolute',
-				zIndex: 1,
-				color: 'black',
-				fontSize: '18px',
-			},
-			cursor: 'pointer',
-			...props.IconsContainerStyle,
-		};
-	}
-	return { cursor: 'pointer', ...props.IconsContainerStyle };
-}; */
 
 /**
  * DROPDOWN
@@ -180,9 +162,13 @@ export const clearIconStyle = () => {
 export const popOverBodyStyle = () => {
 	return {
 		zIndex: 100,
-		boxShadow: '0px 0px 10px rgba(0, 0, 0, 0.25)',
-		...borderRadius('var(--epods--dropdrown-border-radius)'),
-		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+		marginTop: 'var(--epods--space-inset-s)',
+		boxShadow: 'var(--epods--box-shadow-third-bottom)',
+		...borderRadius('var(--epods--border-radius)'),
+		...borderStyle("solid"),
+		...borderWidth("var(--epods--border-width)"),
+		...borderColor("var(--epods--color-border-light)"),
+		backgroundColor: 'var(--epods--color-bg-third-elevation)',
 		overflow: 'hidden',
 		...paddingSize(
 			'var(--epods--dropdown-popover-padding-v)',
@@ -212,7 +198,7 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 				: 'var(--epods--list-item-default-height)',
 		display: 'flex',
 		alignContent: 'center',
-		fontFamily: $selected ? 'var(--epods--font-secondary-semibold)' : 'var(--epods--font-secondary)',
+		fontFamily: $selected ? 'var(--epods--font-base-semibold)' : 'var(--epods--font-base)',
 		fontWeight: '100',
 		marginLeft: 'var(--epods--dropdown-popover-padding-h)',
 		marginRight: 'var(--epods--dropdown-popover-padding-h)',
@@ -225,11 +211,11 @@ export const optionContentStyle = ($theme: any, $selected: any, $isHighlighted: 
 				? 'var(--epods--dropdown-mini-font-size)'
 				: 'var(--epods--dropdown-default-font-size)',
 		color: 'var(--epods--color-text-primary)',
-		...borderWidth('1px'),
+		...borderWidth('var(--epods--border-width)'),
 		...borderStyle('solid'),
-		...borderColor($isHighlighted ? 'var(--epods--dropdown-popover-option-border-color-hover)' : 'transparent'),
+		...borderColor($isHighlighted ? 'var(--epods--color-border-active)' : 'transparent'),
 		backgroundColor: $selected && props.preset != 'multi' ? 'var(--epods--color-bg-active)' : 'transparent',
-		...borderRadius('var(--epods--dropdrown-border-radius)'),
+		...borderRadius('var(--epods--border-radius)'),
 		span: {
 			fontFamily: 'inherit',
 		},
@@ -274,27 +260,32 @@ export const tagOverrideDropdown = (props: any) => {
 							...borderWidth('1px'),
 							...tagBorderColor($disabled),
 							color: props.readOnly
-								? 'var(--epods--dropdown-multi-tag-color)'
+								? 'var(--epods--color-text-tag)'
 								: $disabled
-								? 'var(--epods--dropdown-multi-tag-disabled-color)'
-								: 'var(--epods--dropdown-multi-tag-color)',
+								? 'var(--epods--color-text-tag-disabled)'
+								: 'var(--epods--color-text-tag)',
 							backgroundColor: props.readOnly
-								? 'var(--epods--dropdown-multi-tag-readonly-bg-color)'
+								? 'var(--epods--color-bg-tag-indigo)'
 								: $disabled
-								? 'var(--epods--dropdown-multi-tag-disabled-bg-color)'
-								: 'var(--epods--dropdown-multi-tag-bg-color)',
+								? 'var(--epods--color-bg-tag-disabled)'
+								: 'var(--epods--color-bg-tag-indigo)',
 							display: props.preset == 'multi' ? 'none' : 'inherit',
 							marginTop: '0',
 							marginBottom: '0',
 							marginLeft: '0',
 							':focus': {
-								boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
+								//boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
+								...focusRing
 							},
 							height: props.size === 'mini' || props.size === 'compact' ? '20px' : '22px', //'var(--epods--dropdown-multi-tag-height)',
 						};
 					},
 				},
 				Action: {
+					props: {						
+						role: "button",
+						tabIndex: 0,
+					},
 					style: ({ $theme, $disabled }: any) => {
 						return {
 							display: $disabled ? 'none' : 'inherit',
@@ -305,26 +296,27 @@ export const tagOverrideDropdown = (props: any) => {
 							paddingRight: '8px',
 							paddingLeft: '3px',
 							marginLeft: '2px',
-							color: 'var(--epods--dropdown-multi-tag-color)',
+							color: 'var(--epods--color-text-tag)',
 							':hover': {
 								backgroundColor: props.readOnly
 									? 'inherit'
-									: 'var(--epods--dropdown-multi-tag-bg-color-hover)',
+									: 'var(--epods--color-bg-tag-indigo-hover)',
 							},
 							':active': {
 								backgroundColor: props.readOnly
 									? 'inherit'
-									: 'var(--epods--dropdown-multi-tag-bg-color-active)',
+									: 'var(--epods--color-bg-tag-indigo-active)',
 							},
 							':selected': {
 								backgroundColor: props.readOnly
 									? 'inherit'
-									: 'var(--epods--dropdown-multi-tag-bg-color-selected)',
+									: 'var(--epods--color-bg-tag-indigo-active)',
 							},
 							':focus': {
 								backgroundColor: props.readOnly
 									? 'inherit'
-									: 'var(--epods--dropdown-multi-tag-bg-color-focus)',
+									: 'var(--epods--color-bg-tag-indigo-active)',
+									...focusRing
 							},
 							height: '20px',
 							[$theme.mediaQuery.large]: {
@@ -337,16 +329,15 @@ export const tagOverrideDropdown = (props: any) => {
 					style: {
 						fontFamily: 'var(--epods--font-base)',
 						lineHeight: '25px',
-						paddingLeft: '8px',
 						fontSize: _fontSize,
 					},
 				},
 				ActionIcon: {
 					component: () => (
 						<MIcon
-							icon="clear"
+							icon="close"
 							size={props.size === 'mini' ? '15px' : props.size === 'compact' ? '16px' : 'small'}
-							color="var(--epods--dropdrown-text-color)"
+							color="var(--epods--color-text-primary)"
 						/>
 					),
 				},
@@ -372,12 +363,12 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 						})}
 					>
 						{props.value?.length > 0 && (
-							<span className={css({ color: 'var(--epods--dropdrown-text-color)' })}>
+							<span className={css({ color: 'var(--epods--color-text-primary)' })}>
 								{props.textMultiSummary}
 							</span>
 						)}
 						{props.value?.length === 0 && (
-							<span className={css({ color: 'var(--epods--placeholder-color)' })}>
+							<span className={css({ color: 'var(--epods--color-text-disabled)' })}>
 								{props.placeholder}
 							</span>
 						)}

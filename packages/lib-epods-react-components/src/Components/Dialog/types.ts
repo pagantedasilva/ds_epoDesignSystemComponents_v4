@@ -6,8 +6,10 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 export interface KIND {
 	info: 'info';
 	positive: 'positive';
+	success: 'success';
 	warning: 'warning';
 	negative: 'negative';
+	error: 'error';
 	neutral: 'neutral';
 }
 

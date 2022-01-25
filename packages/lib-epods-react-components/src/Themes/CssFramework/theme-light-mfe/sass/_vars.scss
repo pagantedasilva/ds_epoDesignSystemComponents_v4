@@ -24,7 +24,7 @@
 	--epods--color-text-disabled: var(--epods--color-grey-600);
 	--epods--color-text-primary-action: var(--epods--color-blue-a-700);
 	--epods--color-text-inverted: var(--epods--color-grey-0);
-	--epods--color-text-brand: var(--epods--color-bluegrey-500);
+	--epods--color-text-brand-blue: var(--epods--color-bluegrey-500);
 	--epods--color-text-brand-dark: var(--epods--color-bluegrey-800);
 
 	/* Borders */
@@ -109,12 +109,12 @@
 	/**
 	Elevation levels
 	*/
-	--epods--box-shadow-first-elevation: 0px 1px 1px #c2c2c2;
-	--epods--box-shadow-second-elevation: 0px 1px 2px #c2c2c2;
-	--epods--box-shadow-third-elevation: 0px 2px 4px #c2c2c2;
-	--epods--box-shadow-forth-elevation: 0px 4px 8px #c2c2c2;
+	--epods--box-shadow-first-bottom: 0px 1px 1px #c2c2c2;
+	--epods--box-shadow-second-bottom: 0px 1px 2px #c2c2c2;
+	--epods--box-shadow-third-bottom: 0px 2px 4px #c2c2c2;
+	--epods--box-shadow-forth-bottom: 0px 4px 8px #c2c2c2;
 	--epods--box-shadow-forth-dark-elevation: 0px 4px 8px rgba(94, 124, 143, 0.3); // TODO: FIX: the variable should be the same on light and dark
-	--epods--box-shadow-fifth-elevation: 0px 8px 16px #c2c2c2;
+	--epods--box-shadow-fifth-bottom: 0px 8px 16px #c2c2c2;
 
 	/*
 	OLD VARIABLES
@@ -176,7 +176,7 @@
 	/***/
 	/* Signal colors */
 	/* ------------------------- */
-	--epods--color-signal-text: var(--epods--color-grey-950);
+	--epods--color-text-primary: var(--epods--color-grey-950);
 
 	/*
 	DROPDOWN PANELS

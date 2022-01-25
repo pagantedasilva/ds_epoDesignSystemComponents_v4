@@ -82,7 +82,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				className={css({
 					...STYLES.LABEL,
 					color:
-						isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--color-text-primary)',
+						isactive === 'true' ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
 				})}
 				hidden={isCollapsible ? isCollapsed : false}
 			>
@@ -263,7 +263,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 							display: 'flex',
 							alignItems: 'center',
 							justifyContent: isContentPushed ? 'flex-end' : 'flex-start',
-							outline: '1px solid var(--epods--border-color-separator)',
+							outline: '1px solid var(--epods--color-border-light)',
 							borderTopWidth: '1px',
 							borderRightWidth: '1px',
 							borderBottomWidth: '1px',
@@ -272,10 +272,10 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 							borderRightStyle: 'solid',
 							borderBottomStyle: 'solid',
 							borderLeftStyle: 'solid',
-							borderTopColor: 'var(--epods--border-color-separator)',
-							borderRightColor: 'var(--epods--border-color-separator)',
-							borderBottomColor: 'var(--epods--border-color-separator)',
-							borderLeftColor: 'var(--epods--border-color-separator)',
+							borderTopColor: 'var(--epods--color-border-light)',
+							borderRightColor: 'var(--epods--color-border-light)',
+							borderBottomColor: 'var(--epods--color-border-light)',
+							borderLeftColor: 'var(--epods--color-border-light)',
 							...paddingSize('28px', '28px', '28px', '28px'),
 						})}
 						onClick={onClickPinButton}

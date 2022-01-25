@@ -2163,7 +2163,7 @@
 			color: var(--epods--color-text-primary);
 
 			.p-message-close {
-				color: var(--epods--color-text-brand);
+				color: var(--epods--color-text-brand-blue);
 			}
 
 			.p-message-icon {
@@ -2256,7 +2256,7 @@
 				.p-fileupload-choose.p-focus {
 					outline: 0 none;
 					outline-offset: 0;
-					box-shadow: var(--epods--box-shadow-second-elevation);
+					box-shadow: var(--epods--box-shadow-second-bottom);
 				}
 			}
 
@@ -2328,7 +2328,7 @@
 			}
 
 			button.p-button:nth-child(2).p-disabled {
-				background: var(--epods--color-bg-primary-disabled); // var(--epods--item-selected-mark);
+				background: var(--epods--color-bg-primary-disabled); // var(--epods--color-bg-highlight-active);
 				color: var(--epods--color-text-button);
 				border: none;
 

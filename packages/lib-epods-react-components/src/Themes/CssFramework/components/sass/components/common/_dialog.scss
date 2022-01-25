@@ -1,28 +1,5 @@
 [data-epo='epo-dialog-#{$version}'],
 :root ::part(epo-dialog-#{$version}) {
-	/**
-    DIALOG MODAL
-    */
-	--epods--dialog-text-color: var(--epods--color-text-primary);
-
-	/**
-    STATUS
-    */
-	--epods--dialog-info-background: var(--epods--color-blue-50);
-	--epods--dialog-info-text: var(--epods--color-blue-900);
-	--epods--dialog-positive-background: var(--epods--color-lightgreen-50);
-	--epods--dialog-positive-text: var(--epods--color-green-900);
-	--epods--dialog-warning-background: var(--epods--color-orange-50);
-	--epods--dialog-warning-text: var(--epods--color-orange-900);
-	--epods--dialog-negative-background: var(--epods--color-deeporange-50);
-	--epods--dialog-negative-text: var(--epods--color-deeporange-900);
-	--epods--dialog-border-color-info: var(--epods--color-blue-800);
-	--epods--dialog-border-color-negative: var(--epods--color-deeporange-800);
-	--epods--dialog-border-color-warning: var(--epods--color-orange-800);
-	--epods--dialog-border-color-positive: var(--epods--color-lightgreen-800);
-	--epods--dialog-neutral-background: var(--epods--color-white);
-	--epods--dialog-neutral-text: var(--epods--color-bluegrey-950);
-	--epods--dialog-border-color-neutral: var(--epods--color-bluegrey-500);
 
 	/**
     FOOTER
@@ -32,13 +9,10 @@
 	/**
     HEADER
     */
-	--epods--dialog-header-icon-size: 36px;
-	--epods--dialog-header-icon-margin: 9px;
-	--epods--dialog-header-closeicon-top: 24px;
+	--epods--dialog-header-icon-size: var(--epods--icon-medium);
+	--epods--dialog-header-icon-margin: 9px; // TODO: REALLY?? ask UX
+	--epods--dialog-header-closeicon-top: 16px;
 	--epods--dialog-header-closeicon-right: 26px;
-	--epods--dialog-header-font-size: var(--epods--font-size-h4);
-	--epods--dialog-header-font-height: var(--epods--line-height-h4);
-	--epods--dialog-header-font-font: var(--epods--font-base-semibold);
 	--epods--dialog-header-margin: 18px;
 
 	/**
@@ -103,7 +77,9 @@
 		--epods--dialog-default-right-padding: 22px;
 	}
 
-	@media screen and (min-width: $epo-desktop-2017-xxl) {
+	@media screen and (min-width: 1900px) {
+		--epods--dialog-header-icon-size: var(--epods--icon-large);
+
 		--epods--dialog-large-size: 700px;
 		--epods--dialog-default-size: 600px;
 		--epods--dialog-compact-size: 600px;

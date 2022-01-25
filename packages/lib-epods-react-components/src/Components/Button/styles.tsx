@@ -134,8 +134,6 @@ export const buttonKinds = (
 		? buttonThemePhantomToggle(props, isSelected)
 		: _theme === 'minimal'
 		? buttonThemeMinimal(props, isSelected)
-		: _theme === 'bluebrand'
-		? buttonThemeBluebrand(props, isSelected)
 		: _theme === 'outline'
 		? buttonThemeOutline(props, isSelected)
 		: _theme === 'tab'
@@ -240,12 +238,6 @@ const buttonThemeSecondary = (props: any, isSelected: boolean) => {
 
 const buttonThemeTertiary = (props: any, isSelected: boolean) => {
 	return {
-		/* ...borderColor('var(--epods--color-bluegrey-500)'),
-		...borderWidth('1px'),
-		...borderStyle('solid'),
-		backgroundColor:
-			props.isSelected || isSelected ? 'var(--epods--color-bluegrey-100)' : 'var(--epods--color-white)',
-		color: props.isSelected || isSelected ? 'var(--epods--color-bluegrey-700)' : 'var(--epods--color-bluegrey-600)', */
 		...borderColor('var(--epods--color-border)'),
 		...borderWidth('1px'),
 		...borderStyle('solid'),
@@ -368,10 +360,6 @@ const buttonThemePhantomTertiary = (props: any, isSelected: boolean) => {
 
 const buttonThemeToggle = (props: any, isSelected: boolean) => {
 	return {
-		/* backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-blue-50)' : 'var(--epods--color-white)',
-		color: props.isSelected || isSelected ? 'var(--epods--color-blue-a-700)' : 'var(--epods--color-bluegrey-500)',
-		//fontSize: 'max(var(--epods--font-size-p), 16px)',
-		...borderColor('var(--epods--color-bluegrey-100)'), */
 		backgroundColor:
 			props.isSelected || isSelected ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-toggle)',
 		color:
@@ -488,7 +476,7 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 		':hover': {
 			color: 'var(--epods--color-progress-steps)',
 			fill: 'var(--epods--color-progress-steps)',
-			backgroundColor: 'var(--epods--color-background-btn-secondary-hover)',
+			backgroundColor: 'var(--epods--color-bg-secondary-hover)',
 		},
 		':active': {
 			color: 'var(--epods--color-progress-steps)',
@@ -505,35 +493,6 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 	};
 };
 
-const buttonThemeBluebrand = (props: any, isSelected: boolean) => {
-	return {
-		/* backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-blue)' : 'white',
-		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-blue)', */
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-brand-dark)' : 'white',
-		color: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-dark)',
-		fill: props.isSelected || isSelected ? 'white' : 'var(--epods--color-brand-dark)',
-		':hover': {
-			color: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours
-			fill: props.isSelected || isSelected ? 'white' : '#3a5362', // Review those colours
-			backgroundColor:
-				props.isSelected || isSelected
-					? 'var(--epods--color-brand-grey-hover)'
-					: 'var(--epods--color-background-btn-secondary-hover)',
-		},
-		':active': {
-			color: 'white',
-			fill: 'white',
-			backgroundColor: '#3a5362', // Review those colours
-		},
-		':disabled': {
-			cursor: 'default',
-			color: 'var(--epods--color-btn-link-disabled)',
-			fill: 'var(--epods--color-btn-link-disabled)',
-		},
-		':focus': focusRing,
-	};
-};
-
 const buttonThemeOutline = (props: any, isSelected: boolean) => {
 	return {
 		...borderWidth('1px'),
@@ -541,13 +500,13 @@ const buttonThemeOutline = (props: any, isSelected: boolean) => {
 		...borderColor('var(--epods--color-border)'),
 		...borderRadius('0'),
 		marginRight: '0px',
-		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-btn-outline-active)' : 'white',
+		backgroundColor: props.isSelected || isSelected ? 'var(--epods--color-border-active)' : 'white',
 		zIndex: props.isSelected || isSelected ? 1 : 0,
 		':hover': {
 			backgroundColor: 'var(--epods--color-border)',
 		},
 		':active': {
-			backgroundColor: 'var(--epods--color-btn-outline-active)',
+			backgroundColor: 'var(--epods--color-border-active)',
 		},
 		':disabled': {
 			cursor: 'default',

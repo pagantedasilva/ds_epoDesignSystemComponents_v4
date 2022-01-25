@@ -20,6 +20,7 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
 export const View = (props: IDummyProps) => {
 	const { rootref, testId = 'epo-upload', ...rest } = props;
 	const cssVersion = `epo-upload-${meta.version}`;
+	const [useCss] = useStyletron();
 
 	const uploadOptions = {
 		label: props.uploadLabel || languageProvider.en.uploadLabel,
@@ -30,7 +31,7 @@ export const View = (props: IDummyProps) => {
 	const cancelOptions = {
 		label: props.cancelLabel || languageProvider.en.cancelLabel,
 		icon: <MIcon icon="delete_sweep" color="var(--epods--color-grey-700)" size="var(--epods--icon-small)" />,
-		className: 'pi-delete-button',
+		className: `pi-delete-button ${useCss({ marginLeft: 'auto !important' })}`,
 	};
 
 	return (
@@ -44,7 +45,7 @@ export const View = (props: IDummyProps) => {
 				emptyTemplate={() => (
 					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
 				)}
-				multiple={props.multiple || true}
+				//multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
 				// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG

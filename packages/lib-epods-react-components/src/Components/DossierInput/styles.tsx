@@ -10,7 +10,7 @@ export const dossierContainer = () => {
 export const modalContainer = () => {
 	return {
 		backgroundColor: 'var(--epods--color-bg-input)',
-		boxShadow: 'var(--epods--box-shadow-forth-elevation)',
+		boxShadow: 'var(--epods--box-shadow-forth-bottom)',
 		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
 		borderTopWidth: '1px',
@@ -70,7 +70,7 @@ export const selectionRow = () => {
 		marginBottom: 'var(--epods--space-inset-s)',
 
 		':hover': {
-			...borderColor('var(--epods--border-color-dark)'),
+			...borderColor('var(--epods--color-border)'),
 		},
 		cursor: 'pointer',
 	} as StyleObject;

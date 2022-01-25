@@ -25,7 +25,7 @@ export const CustomInput = {
 	inputHeight: 'var(--epods--height-input)',
 	inputColorHeight: 'var(--epods--height-color-input)',
 	inputBorderWidth: 'var(--epods--border-width-input)',
-	inputHoverBorder: 'var(--epods--border-color-dark)',
+	inputHoverBorder: 'var(--epods--color-border)',
 	inputFocusWidth: 'var(--epods--focus-width-input)',
 	inputPaddingLeftIconBefore: 'var(--epods--padding-left-iconBefore-input)',
 	inputPaddingRightIconBefore: 'var(--epods--padding-right-iconBefore-input)',

@@ -84,7 +84,7 @@
 			&-tbody {
 				& > tr {
 					color: var(--epods--color-grey-950);
-					outline-color: var(--epods--color-focus);
+					outline-color: var(--epods--color-border-focus);
 
 					&:hover {
 						background: var(--epods--table-hover-highlighted);
@@ -128,7 +128,7 @@
 			}
 
 			&:enabled:focus {
-				box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-focus);
+				box-shadow: 0 0 0 var(--epods--focus-width-input) var(--epods--color-border-focus);
 				border-color: var(--epods--color-bluegrey-100);
 			}
 			&:enabled:hover {

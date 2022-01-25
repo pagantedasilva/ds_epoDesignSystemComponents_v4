@@ -50,11 +50,11 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 	const [css] = useStyletron();
 
 	return (
-		<div className={css({ backgroundColor: '#fafafa', height: '600px', display: 'flex' })}>
+		<div className={css({ backgroundColor: 'var(--epods--color-bg-canvas)', height: '600px', display: 'flex' })}>
 			<div
 				className={css({
-					backgroundColor: '#ffffff',
-					boxShadow: '3px 0px 3px -3px gray',
+					backgroundColor: 'var(--epods--color-bg)',
+					boxShadow: 'var(--epods--box-shadow-third-right)',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'hidden',

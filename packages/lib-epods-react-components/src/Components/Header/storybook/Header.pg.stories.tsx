@@ -213,7 +213,6 @@ export const PlaygroundLite = ({ logo, appName, globalMenu, rightSide, leftSide,
 			leftSide={leftSide && MenuSection}
 			globalMenu={globalMenu}
 			rightSide={rightSide && <UtilityComponent />}
-			backgroundColor="white"
 			zIndex={9999}
 		/>
 	</div>

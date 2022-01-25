@@ -113,7 +113,7 @@ export const BaseComponentStyling = (props: any) => ({
 			return {
 				...marginSize('0', '0', '0', '0'),
 				...paddingSize('0', '0', '0', '0'),
-				backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-third-elevation)',
 			};
 		},
 	},
@@ -130,7 +130,7 @@ export const BaseComponentStyling = (props: any) => ({
 		style: () => {
 			return {
 				boxShadow: 'none',
-				backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-third-elevation)',
 			};
 		},
 		props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },

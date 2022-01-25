@@ -1343,7 +1343,7 @@ export const Paginator = (args: IPropTypes) => {
 // 			<div
 // 				style={{
 // 					display: 'flex',
-// 					borderTop: '1px solid var(--epods--border-color)',
+// 					borderTop: '1px solid var(--epods--color-border)',
 // 					padding: 'var(--epods--space-inset-base-m)',
 // 					alignItems: 'center',
 // 				}}

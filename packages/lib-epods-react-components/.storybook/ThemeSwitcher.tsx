@@ -26,10 +26,11 @@ export const ThemeSwitcher = ({ children }: any) => {
 	};
 
 	return (
-		<div className={'p-m bg-body text-body'}>
+		<div className={'p-m bg-body text-body'} style={{height: '100%', padding: '16px !important'}}>
 			<div className="float-right">
 				<Button
-					theme="minimal"
+					aria-label="theme switcher"
+					theme="toggle-phantom"
 					className="bg-transparent"
 					iconBefore={value ? 'wb_incandescent' : 'wb_sunny'}
 					onClick={() => {

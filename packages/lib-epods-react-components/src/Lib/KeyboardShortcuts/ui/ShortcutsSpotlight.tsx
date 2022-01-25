@@ -81,7 +81,7 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 					},
 				},
 				ClearIcon: {
-					component: () => <MIcon icon="clear" size="18px" color="var(--epods--dropdrown-text-color)" />,
+					component: () => <MIcon icon="clear" size="18px" color="var(--epods--color-text-primary)" />,
 				},
 				ControlContainer: {
 					style: {
