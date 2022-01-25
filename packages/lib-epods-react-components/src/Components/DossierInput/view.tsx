@@ -27,6 +27,7 @@ import debounce from 'lodash/debounce';
 import { FormControl } from '../Form-control';
 import * as meta from '../../meta-data.json';
 import { useStyletron } from '../../Themes';
+import { marginSize } from '../../Utilities/utils/Theming';
 
 const NUMBER_OF_RECENT_DOSSIERS_DISPLAYED = 3;
 const DOSSIER_ITEMS_LOCAL_STORAGE_KEY = 'dossierInputRecentItems';
@@ -233,7 +234,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				overrides={{
 					Label: { style: { display: 'none' } },
 					Caption: { style: { display: 'none' } },
-					ControlContainer: { style: { margin: '0' } },
+					ControlContainer: { style: { ...marginSize('0', '0', '0', '0') } },
 				}}
 			>
 				<Input

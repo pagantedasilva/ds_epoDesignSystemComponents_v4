@@ -11,7 +11,7 @@ export const NodeGroup = (props: any) => {
 				borderLeft: '1px solid rgb(226, 226, 226)',
 				marginLeft: 'var(--epods--treeview-children-ul-margin)',
 				paddingLeft: '25px',
-				background: 'var(--epods--color-bg)',
+				backgroundColor: 'var(--epods--color-bg)',
 			}}
 		>
 			{expandedIds.has(element.id) &&

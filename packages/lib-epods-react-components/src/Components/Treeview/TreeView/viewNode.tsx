@@ -171,7 +171,7 @@ export const Node = (props: NodeProps) => {
 
 	return isBranchNode(data, element.id) ? (
 		<li
-			style={{ listStyle: 'none', background: 'var(--epods--color-bg)' }}
+			style={{ listStyle: 'none', backgroundColor: 'var(--epods--color-bg)' }}
 			role="treeitem"
 			aria-expanded={expandedIds.has(element.id)}
 			aria-selected={getAriaSelected({
@@ -208,7 +208,7 @@ export const Node = (props: NodeProps) => {
 		</li>
 	) : (
 		<li
-			style={{ listStyle: 'none', background: 'var(--epods--color-bg)' }}
+			style={{ listStyle: 'none', backgroundColor: 'var(--epods--color-bg)' }}
 			role="none"
 			className={getClasses(baseClassNames.leafListItem) + ''}
 		>
