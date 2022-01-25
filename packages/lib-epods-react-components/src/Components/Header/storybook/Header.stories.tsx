@@ -232,8 +232,8 @@ export const SampleHeaderWithoutFlexLayout = () => {
 	return (
 		<div className={css({ margin: 0 })}>
 			<Header
-				hasDrawerMenu
-				onClickDrawerMenu={() => {
+				globalMenu
+				onClickGlobalMenu={() => {
 					setDisplaySidebar(displaySidebar => !displaySidebar);
 				}}
 				leftSide={MenuSection}
@@ -243,7 +243,7 @@ export const SampleHeaderWithoutFlexLayout = () => {
 			/>
 			<div
 				className={css({
-					background: 'var(--epods--color-bg)',
+					backgroundColor: 'var(--epods--color-bg)',
 					boxShadow: '3px 0px 3px -3px gray',
 					height: '100vh',
 					overflow: 'hidden',

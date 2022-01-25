@@ -291,7 +291,7 @@ export const RefOverrides = () => {
 						},
 						Arrow: {
 							style: {
-								background: 'white',
+								backgroundColor: 'white',
 							},
 						},
 					}}
@@ -327,13 +327,13 @@ export const RefOverrides = () => {
 							{
 								Inner: {
 									style: {
-										background: 'white',
+										backgroundColor: 'white',
 										color: '#222',
 									},
 								},
 								Arrow: {
 									style: {
-										background: 'white',
+										backgroundColor: 'white',
 									},
 								},
 							},

@@ -22,6 +22,8 @@ export const drawerBodyStyle = (props: any, $theme: any) => {
 		color: 'var(--epods--drawer-text-color)',
 		fontFamily: 'var(--epods--font-base)',
 		paddingTop: 'var(--epods--drawer-base-spacing-top)',
+		paddingLeft: '2px',
+		paddingRight: '2px',
 		...marginSize(
 			props.offset || '0px',
 			props.noLateralMargins ? '0' : 'var(--epods--drawer-base-spacing-right)',

@@ -58,6 +58,7 @@ export const ContextMenuTriggerView = (props: any) => {
 	return <ContextMenuTrigger {...props} />;
 };
 
+/* 
 export const MenuItemView = (props: MenuItemProps) => {
 	const { children, ...rest } = props;
 
@@ -67,7 +68,9 @@ export const MenuItemView = (props: MenuItemProps) => {
 		</MenuItem>
 	);
 };
-
+ /*/
+export const MenuItemView: typeof MenuItem = MenuItem;
+// */
 export const SubMenuView: typeof SubMenu = SubMenu;
 
 export const LabelView = (props: any) => {

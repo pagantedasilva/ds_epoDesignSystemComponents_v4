@@ -1,5 +1,5 @@
-import { useStyletron } from 'baseui';
 import React from 'react';
+import { borderColor } from '../../Utilities/utils/Theming';
 import { styled } from '../../Themes';
 import { Icon, MIcon } from '../Icon';
 import { TYPE } from './types';
@@ -9,7 +9,7 @@ export const CheckboxOn = styled('span', ({ ishighlighted, $theme }: any) => {
 		display: 'flex',
 		height: '18px',
 		width: '18px',
-		borderColor: 'var(--epods--color-bluegrey-500)',
+		...borderColor('var(--epods--color-bluegrey-500)'),
 		borderWidth: '1px',
 		borderStyle: 'solid',
 		boxShadow: 'none',
@@ -25,7 +25,7 @@ export const CheckboxOff = styled('span', ({ ishighlighted, $theme }: any) => {
 		display: 'flex',
 		height: '18px',
 		width: '18px',
-		borderColor: 'var(--epods--color-bluegrey-500)',
+		...borderColor('var(--epods--color-bluegrey-500)'),
 		borderWidth: '1px',
 		borderStyle: 'solid',
 		boxShadow: 'white 0px 0px 0px 2px inset',

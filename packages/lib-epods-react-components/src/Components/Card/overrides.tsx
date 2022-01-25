@@ -30,7 +30,7 @@ export const overrides = (props: any, ref: any) => {
 						display: 'flex',
 						alignItems: 'center',
 						flex: '0 0 auto',
-						background: props.headerBackground || 'var(--epods--color-bg)',
+						backgroundColor: props.headerBackground || 'var(--epods--color-bg)',
 					}}
 				>
 					{props.icon && typeof props.icon == 'string' && (

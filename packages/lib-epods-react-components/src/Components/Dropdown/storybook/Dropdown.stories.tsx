@@ -11,7 +11,7 @@ import { Value } from '../types';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 
-import { Dropdown as BaseDropdown } from '../base';
+import { Dropdown as BaseDropdown, DropdownProps } from '../base';
 
 export default {
 	title: 'Form/Dropdown',
@@ -109,7 +109,29 @@ export const Info = (args: ISmartProps) => {
 		</FormControl>
 	);
 };
-
+export const Filter = (args: ISmartProps) => {
+	const [value, setValue] = useState<Value>([
+		{ label: 'Azure', id: '#F0FFFF' },
+		{ label: 'AntiqueWhite', id: '#FAEBD7' },
+	]);
+	return (
+		<Dropdown
+			options={[
+				{ label: 'AliceBlue', id: '#F0F8FF' },
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+			value={value}
+			multi
+			type={'search'}
+			placeholder="Select color"
+			onChange={params => setValue(params.value)}
+		/>
+	);
+};
 const options = [
 	{ label: 'AntiqueWhite', id: '#FAEBD7' },
 	{ label: 'Aqua', id: '#00FFFF' },
@@ -701,7 +723,7 @@ export const RefOverrides = () => {
 	);
 };
 
-export const BaseComponent = (args: BaseUIDropdownProps) => {
+export const BaseComponent = (args: DropdownProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
 		<FormControl
