@@ -99,7 +99,6 @@ export const Info = (args: ISmartProps) => {
 			}
 		>
 			<Dropdown
-				ControlContainerStyle={{ width: '150px' }}
 				className={css({ width: '400px' })}
 				id="epo-dropdown-97586"
 				value={value}
@@ -545,6 +544,32 @@ export const Variants = (args: ISmartProps) => {
 		</div>
 	);
 };
+
+export const CustomWidthItemList = (args: ISmartProps) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css] = useStyletron();
+	return (
+		<FormControl
+			caption="Optional help text"
+			label={
+				<>
+					Dropdown example <span className="regular">(optional)</span>
+				</>
+			}
+		>
+			<Dropdown
+				ControlContainerStyle={{ width: '200px' }}
+				className={css({ width: '300px' })}
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+				{...args}
+			></Dropdown>
+		</FormControl>
+	);
+};
+
 const Sizes = (args: ISmartProps) => {
 	return (
 		<div style={{ width: '400px' }}>
