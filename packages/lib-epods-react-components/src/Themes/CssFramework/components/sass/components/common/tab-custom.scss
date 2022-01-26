@@ -16,7 +16,7 @@
 [data-baseweb='tab-list'] {
 	button[data-baseweb='tab'] {
 		flex-shrink: 0;
-		background-color: transparent;
+		background-color: var(--epods--color-bg-transparent);
 		color: var(--epods--color-text-tab);
 		font-family: var(--epods--font-base-semibold);
 		font-size: var(--epods--tab-font-size);
@@ -25,16 +25,16 @@
 		border-radius: 0;
 
 		&:hover {
-			background-color: var(--epods--property-transparent);
+			background-color: var(--epods--color-bg-transparent);
 			color: var(--epods--color-text-tab-hover);
 		}
 		&:disabled {
-			background-color: var(--epods--property-transparent);
+			background-color: var(--epods--color-bg-transparent);
 			color: var(--epods--color-text-tab-disabled);
 		}
 		&[aria-selected='true'] {
-			background-color: var(--epods--property-transparent);
-			color: var(--epods--color-bg-primary-active);
+			background-color: var(--epods--color-bg-transparent);
+			color: var(--epods--color-text-primary-action);
 		}
 	}
 }

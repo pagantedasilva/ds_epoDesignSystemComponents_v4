@@ -43,6 +43,7 @@
 	/* Backgrounds */
 	--epods--color-bg-canvas: #191f22;
 	--epods--color-bg: var(--epods--color-bluegrey-900);
+	--epods--color-bg-transparent : transparent;
 	--epods--color-bg-first-elevation: #2c363b;
 	--epods--color-bg-second-elevation: #2f3a40;
 	--epods--color-bg-third-elevation: #333e44;
@@ -164,13 +165,11 @@
 	--epods--color-link-text-disabled: var(--epods--color-bluegrey-200);
 
 	/**
-	Tabs
-	- Pending tasks
+	Tabs colors 
 	*/
-	//--epods--color-text-tab: var(--epods--color-grey-0);
-	//--epods--color-text-tab-hover: var(--epods--color-bluegrey-200);
-	//--epods--color-text-tab-disabled: var(--epods--color-grey-400);
-
+	--epods--color-text-tab: var(--epods--color-grey-0);
+	--epods--color-text-tab-hover: var(--epods--color-bluegrey-200);
+	--epods--color-text-tab-disabled: var(--epods--color-grey-400);
 
 	/** 
 	- Tag colors
@@ -249,16 +248,4 @@
 	--epods--box-shadow-fifth-right: 16px 0px 32px rgba(0, 0, 0, 0.3);
 	--epods--box-shadow-fifth-left: -16px 0px 32px rgba(0, 0, 0, 0.3);
 
-
-
-	/*
-	OLD VARIABLES
-	----------------------------------------------------------------------------------------------
-	*/
-
-
-	/*
-	LIST ITEMS
-	*/
-	--epods--item-bg: transparent;
 }

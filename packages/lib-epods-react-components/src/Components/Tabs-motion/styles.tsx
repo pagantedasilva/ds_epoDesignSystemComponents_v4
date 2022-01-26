@@ -86,7 +86,7 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 		borderBottom: fitTabs ? '1px solid rgb(226, 226, 226)' : 'inherit',
 	};
 	if (headerColor) {
-		return { ...base, backgroundColor: 'var(--epods--color-bluegrey-50)' };
+		return { ...base, backgroundColor: 'var(--epods--color-bg-heading)' };
 	} else {
 		return base;
 	}
