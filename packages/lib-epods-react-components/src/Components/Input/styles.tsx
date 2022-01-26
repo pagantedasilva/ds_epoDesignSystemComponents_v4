@@ -1,4 +1,4 @@
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
+import { focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 

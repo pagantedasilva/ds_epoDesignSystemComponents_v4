@@ -26,6 +26,8 @@ export const overrides = (props: any, disabled: any) => {
 		clearable,
 		...rest
 	} = HTMLAttrs.rest;
+	const { warning } = props;
+
 	return {
 		/**
 		 * Baseui v10.3.0 added the Root on the textarea and
@@ -79,7 +81,7 @@ export const overrides = (props: any, disabled: any) => {
 					// Colors and status
 					...TextareaBaseFontStyle($theme, props),
 					...TextareaBaseStyle($theme, props, $isFocused),
-					...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props),
+					...TextareaEpoCustoms({ $theme, $isFocused, $error, $positive, warning }, props),
 				};
 			},
 		},
