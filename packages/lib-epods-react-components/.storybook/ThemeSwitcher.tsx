@@ -39,7 +39,7 @@ export const ThemeSwitcher = ({ children }: any) => {
 	};
 
 	return (
-		<div className={'p-m bg-body text-body'} style={{height: '100%', padding: '16px !important'}}>
+		<div className={'p-m bg-body text-body'} style={{height: '100%', padding: '16px 16px 48px !important'}}>
 			<div className="float-right">
 				<Button
 					aria-label="theme switcher"

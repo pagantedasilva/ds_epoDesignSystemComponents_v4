@@ -24,24 +24,24 @@ export const View = (props: IDummyProps) => {
 
 	const uploadOptions = {
 		label: props.uploadLabel || languageProvider.en.uploadLabel,
-		icon: <MIcon icon="file_upload" size="var(--epods--icon-small)" />,
+		icon: <MIcon icon="file_upload" size="small" />,
 		className: 'pi-upload-button',
 	};
 
 	const cancelOptions = {
 		label: props.cancelLabel || languageProvider.en.cancelLabel,
-		icon: <MIcon icon="delete_sweep" color="var(--epods--color-grey-700)" size="var(--epods--icon-small)" />,
+		icon: <MIcon icon="delete_sweep" color="var(--epods--color-text-button-secondary)" size="small" />,
 		className: `pi-delete-button ${useCss({ marginLeft: 'auto !important' })}`,
 	};
 
 	return (
-		<div data-testid={testId} data-epo={cssVersion} {...{ part: cssVersion }} className={cssVersion}>
+		<div data-testid={testId} data-epo={cssVersion} {...{ part: cssVersion, mode: props.mode }} className={cssVersion + ' ' + props.mode}>
 			<FileUpload
 				ref={rootref}
 				{...rest}
-				chooseLabel={props.chooseLabel || languageProvider.en.chooseLabel}
-				uploadOptions={uploadOptions}
-				cancelOptions={cancelOptions}
+				chooseLabel={props.chooseLabel || props.mode == "basic" ? languageProvider.en.chooseLabel : languageProvider.en.chooseManyLabel}
+				uploadOptions={props.uploadOptions ? {...uploadOptions, ...props.uploadOptions} : uploadOptions}
+				cancelOptions={props.cancelOptions ? {...cancelOptions, ...props.cancelOptions} : cancelOptions}
 				emptyTemplate={() => (
 					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
 				)}
