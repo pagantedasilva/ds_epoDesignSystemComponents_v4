@@ -30,11 +30,30 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 	const bgColor = $selected
 		? {
 				backgroundColor: 'var(--epods--color-bg-brand)',
-				border: '1px solid var(--epods--color-cyan-a-400)',
+				borderTopWidth: '1px',
+				borderRightWidth: '1px',
+				borderBottomWidth: '1px',
+				borderLeftWidth: '1px',
+				...borderStyle('solid'),
+				borderTopColor: 'var(--epods--color-cyan-a-400)',
+				borderRightColor: 'var(--epods--color-cyan-a-400)',
+				borderBottomColor: 'var(--epods--color-cyan-a-400)',
+				borderLeftColor: 'var(--epods--color-cyan-a-400)',
 				outline: '1px solid var(--epods--color-cyan-a-400)',
 		  }
 		: $isHovered
-		? { backgroundColor: 'transparent', border: '1px solid var(--epods--color-text-primary)' }
+		? { 
+			backgroundColor: 'transparent', 
+			borderTopWidth: '1px',
+			borderRightWidth: '1px',
+			borderBottomWidth: '1px',
+			borderLeftWidth: '1px',
+			...borderStyle('solid'),
+			borderTopColor: 'var(--epods--color-text-primary)',
+			borderRightColor: 'var(--epods--color-text-primary)',
+			borderBottomColor: 'var(--epods--color-text-primary)',
+			borderLeftColor: 'var(--epods--color-text-primary)',
+		}
 		: {};
 
 	const rangeBackgroundColor = {
@@ -120,7 +139,15 @@ export const DatepickerMothSelectorOption = {
 	backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 	fontWeiht: '100',
 	':hover': {
-		border: `1px solid var(--epods--color-text-primary)`,
+		borderTopWidth: '1px',
+		borderRightWidth: '1px',
+		borderBottomWidth: '1px',
+		borderLeftWidth: '1px',
+		...borderStyle('solid'),
+		borderTopColor: 'var(--epods--color-text-primary)',
+		borderRightColor: 'var(--epods--color-text-primary)',
+		borderBottomColor: 'var(--epods--color-text-primary)',
+		borderLeftColor: 'var(--epods--color-text-primary)',
 		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
 		color: 'var(--epods--color-text-primary)',
 	},

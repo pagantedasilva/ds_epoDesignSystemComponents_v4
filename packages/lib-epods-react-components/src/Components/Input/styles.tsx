@@ -1,5 +1,5 @@
 import { focusRingNoGap } from '../../Themes/base/focusRing';
-import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
 export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boolean) => {
@@ -8,7 +8,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 		...borderColor($theme.colors.inputBorder),
 		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
-		margin: '2px',
+		...marginSize('2px', '2px', '2px', '2px'),
 		':hover': {
 			...borderColor($theme.input.inputHoverBorder),
 		},

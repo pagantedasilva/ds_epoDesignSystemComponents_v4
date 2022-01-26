@@ -48,7 +48,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 		paddingLeft: '0',
 		borderBottomStyle: 'solid',
 		borderBottomColor: 'transparent',
-		background: 'transparent',
+		backgroundColor: 'transparent',
 		color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
 		display: 'inline-flex',
 		':hover': {

@@ -33,11 +33,12 @@ exports[`Context-menu component is rendered 1`] = `
     tabindex="-1"
   >
     <div
-      class="menu-item-text"
+      style="display: flex;"
     >
       <div
-        style="display: flex;"
+        class="epo_ae epo_af epo_ag epo_ah"
       >
+<<<<<<< HEAD
         <div
           class="epo_ae epo_af epo_ag epo_ah"
         >
@@ -51,6 +52,17 @@ exports[`Context-menu component is rendered 1`] = `
         >
           Menu Item 1
         </div>
+=======
+        <i
+          class="epo-icons icon-mode_edit"
+          style="box-sizing: content-box;"
+        />
+      </div>
+      <div
+        class="epo_ai epo_aj epo_ak epo_al"
+      >
+        Menu Item 1
+>>>>>>> origin/develop
       </div>
     </div>
   </div>
@@ -61,11 +73,12 @@ exports[`Context-menu component is rendered 1`] = `
     tabindex="-1"
   >
     <div
-      class="menu-item-text"
+      style="display: flex;"
     >
       <div
-        style="display: flex;"
+        class="epo_ae epo_af epo_ag epo_ah"
       >
+<<<<<<< HEAD
         <div
           class="epo_ae epo_af epo_ag epo_ah"
         >
@@ -79,6 +92,17 @@ exports[`Context-menu component is rendered 1`] = `
         >
           Menu Item 2
         </div>
+=======
+        <i
+          class="epo-icons icon-false"
+          style="box-sizing: content-box;"
+        />
+      </div>
+      <div
+        class="epo_ai epo_aj epo_ak epo_al"
+      >
+        Menu Item 2
+>>>>>>> origin/develop
       </div>
     </div>
   </div>
@@ -96,11 +120,12 @@ exports[`Context-menu component is rendered 1`] = `
     tabindex="-1"
   >
     <div
-      class="menu-item-text"
+      style="display: flex;"
     >
       <div
-        style="display: flex;"
+        class="epo_ae epo_af epo_ag epo_ah"
       >
+<<<<<<< HEAD
         <div
           class="epo_ae epo_af epo_ag epo_ah"
         >
@@ -114,6 +139,17 @@ exports[`Context-menu component is rendered 1`] = `
         >
           Menu Item 3
         </div>
+=======
+        <i
+          class="epo-icons icon-false"
+          style="box-sizing: content-box;"
+        />
+      </div>
+      <div
+        class="epo_ai epo_aj epo_ak epo_al"
+      >
+        Menu Item 3
+>>>>>>> origin/develop
       </div>
     </div>
   </div>
@@ -143,6 +179,7 @@ exports[`Context-menu component when the user adds nested component 1`] = `
         part="epo-radio-20x"
       >
         <div
+<<<<<<< HEAD
           class="epo_ah epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_ag epo_b7 epo_b8 epo_at epo_b9 epo_av epo_ba epo_bb epo_bc epo_bd epo_ae epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq"
         >
           <div
@@ -151,13 +188,27 @@ exports[`Context-menu component when the user adds nested component 1`] = `
         </div>
         <input
           class="epo_bd epo_b7 epo_at epo_b9 epo_av epo_ba epo_ax epo_az epo_ay epo_b0 epo_bu epo_bv epo_ap epo_bw"
+=======
+          class="epo_ah epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_ag epo_b7 epo_b8 epo_at epo_b9 epo_av epo_ba epo_bb epo_bc epo_bd epo_ae epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br"
+        >
+          <div
+            class="epo_bs epo_b2 epo_b3 epo_b4 epo_b5 epo_bt epo_be epo_bf epo_bu"
+          />
+        </div>
+        <input
+          class="epo_bd epo_b7 epo_at epo_b9 epo_bv epo_ba epo_ax epo_az epo_ay epo_b0 epo_bw epo_bx epo_ap"
+>>>>>>> origin/develop
           name="option"
           tabindex="0"
           type="radio"
           value="1"
         />
         <div
+<<<<<<< HEAD
           class="epo_bc epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_ah epo_ak epo_aj epo_al epo_c4"
+=======
+          class="epo_bc epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_bv epo_ah epo_ak epo_aj epo_al epo_c4"
+>>>>>>> origin/develop
         >
           label 001
         </div>
@@ -173,6 +224,7 @@ exports[`Context-menu component when the user adds nested component 1`] = `
         part="epo-radio-20x"
       >
         <div
+<<<<<<< HEAD
           class="epo_ah epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_ag epo_b7 epo_b8 epo_at epo_b9 epo_av epo_ba epo_bb epo_bc epo_bd epo_ae epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq"
         >
           <div
@@ -181,13 +233,27 @@ exports[`Context-menu component when the user adds nested component 1`] = `
         </div>
         <input
           class="epo_bd epo_b7 epo_at epo_b9 epo_av epo_ba epo_ax epo_az epo_ay epo_b0 epo_bu epo_bv epo_ap epo_bw"
+=======
+          class="epo_ah epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_ag epo_b7 epo_b8 epo_at epo_b9 epo_av epo_ba epo_bb epo_bc epo_bd epo_ae epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo epo_bp epo_bq epo_br"
+        >
+          <div
+            class="epo_bs epo_b2 epo_b3 epo_b4 epo_b5 epo_bt epo_be epo_bf epo_bu"
+          />
+        </div>
+        <input
+          class="epo_bd epo_b7 epo_at epo_b9 epo_bv epo_ba epo_ax epo_az epo_ay epo_b0 epo_bw epo_bx epo_ap"
+>>>>>>> origin/develop
           name="option"
           tabindex="-1"
           type="radio"
           value="2"
         />
         <div
+<<<<<<< HEAD
           class="epo_bc epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_ah epo_ak epo_aj epo_al epo_c4"
+=======
+          class="epo_bc epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_bv epo_ah epo_ak epo_aj epo_al epo_c4"
+>>>>>>> origin/develop
         >
           label 002
         </div>
@@ -195,7 +261,11 @@ exports[`Context-menu component when the user adds nested component 1`] = `
     </div>
   </div>
   <div
+<<<<<<< HEAD
     class="epo_c5 epo_c6 epo_bz epo_c7"
+=======
+    class="epo_c5 epo_c6 epo_c0 epo_c7"
+>>>>>>> origin/develop
     data-baseweb="slider"
     data-epo="epo-slider-20x"
   >
@@ -203,14 +273,22 @@ exports[`Context-menu component when the user adds nested component 1`] = `
       class="epo_c8 epo_c9 epo_ca epo_cb epo_ag epo_ap epo_cc"
     >
       <div
+<<<<<<< HEAD
         class="epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_c6 epo_cj epo_ck"
+=======
+        class="epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_c6 epo_cj epo_ck epo_cl"
+>>>>>>> origin/develop
       >
         <div
           aria-label="slider-thumb"
           aria-valuemax="100"
           aria-valuemin="0"
           aria-valuenow="30"
+<<<<<<< HEAD
           class="epo_cl epo_cm epo_cn epo_co epo_cp epo_cq epo_ag epo_b8 epo_ah epo_cr epo_bb epo_cs epo_ck epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0"
+=======
+          class="epo_cm epo_cn epo_co epo_cp epo_cq epo_cr epo_ag epo_b8 epo_ah epo_cs epo_bb epo_ct epo_ck epo_cu epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1"
+>>>>>>> origin/develop
           draggable="false"
           max="100"
           min="0"
@@ -220,26 +298,45 @@ exports[`Context-menu component when the user adds nested component 1`] = `
           value="30"
         >
           <div
+<<<<<<< HEAD
             class="epo_bv epo_d1 epo_d2 epo_d3 epo_c1 epo_d4 epo_d5 epo_d6 epo_cb epo_ca epo_d7 epo_d8 epo_d9 epo_da epo_db epo_dc epo_aj epo_dd epo_de epo_bb epo_df"
+=======
+            class="epo_bx epo_d2 epo_d3 epo_d4 epo_c2 epo_d5 epo_d6 epo_d7 epo_b0 epo_az epo_ax epo_ay epo_d8 epo_d9 epo_da epo_db epo_aj epo_dc epo_dd epo_bb"
+>>>>>>> origin/develop
           >
             30
           </div>
           <div
+<<<<<<< HEAD
             class="epo_bv epo_dg epo_dh epo_de epo_di"
+=======
+            class="epo_bx epo_de epo_df epo_dd epo_dg"
+>>>>>>> origin/develop
           />
         </div>
       </div>
     </div>
     <div
+<<<<<<< HEAD
       class="epo_ag epo_dj epo_ah epo_ca epo_cb epo_dk"
     >
       <div
         class="epo_d2 epo_c0 epo_c1 epo_dl epo_d6"
+=======
+      class="epo_ag epo_dh epo_ah epo_ca epo_cb epo_di"
+    >
+      <div
+        class="epo_d3 epo_c1 epo_c2 epo_dj epo_d7"
+>>>>>>> origin/develop
       >
         0
       </div>
       <div
+<<<<<<< HEAD
         class="epo_d2 epo_c0 epo_c1 epo_dl epo_d6"
+=======
+        class="epo_d3 epo_c1 epo_c2 epo_dj epo_d7"
+>>>>>>> origin/develop
       >
         100
       </div>
@@ -263,11 +360,12 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
+<<<<<<< HEAD
           <div
             class="epo_ae epo_af epo_ag epo_ah"
           >
@@ -281,6 +379,17 @@ Array [
           >
             Attachment
           </div>
+=======
+          <i
+            class="epo-icons icon-attachment"
+            style="box-sizing: content-box;"
+          />
+        </div>
+        <div
+          class="epo_ai epo_aj epo_ak epo_al"
+        >
+          Attachment
+>>>>>>> origin/develop
         </div>
       </div>
     </div>
@@ -291,11 +400,12 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
+<<<<<<< HEAD
           <div
             class="epo_ae epo_af epo_ag epo_ah"
           >
@@ -309,6 +419,17 @@ Array [
           >
             Delete (delete delete delete delete delete delete delete)
           </div>
+=======
+          <i
+            class="epo-icons icon-delete"
+            style="box-sizing: content-box;"
+          />
+        </div>
+        <div
+          class="epo_ai epo_aj epo_ak epo_al"
+        >
+          Delete (delete delete delete delete delete delete delete)
+>>>>>>> origin/develop
         </div>
       </div>
     </div>
@@ -346,7 +467,11 @@ Array [
             Cloud (cloud cloud cloud cloud cloud cloud cloud)
           </div>
           <div
+<<<<<<< HEAD
             class="epo_ae epo_dm epo_ag epo_ah"
+=======
+            class="epo_ae epo_dk epo_ag epo_ah"
+>>>>>>> origin/develop
           >
             <i
               class="epo-icons icon-navigate_next"
@@ -368,11 +493,12 @@ Array [
           tabindex="-1"
         >
           <div
-            class="menu-item-text"
+            style="display: flex;"
           >
             <div
-              style="display: flex;"
+              class="epo_ae epo_af epo_ag epo_ah"
             >
+<<<<<<< HEAD
               <div
                 class="epo_ae epo_af epo_ag epo_ah"
               >
@@ -386,6 +512,17 @@ Array [
               >
                 Room
               </div>
+=======
+              <i
+                class="epo-icons icon-room"
+                style="box-sizing: content-box;"
+              />
+            </div>
+            <div
+              class="epo_ai epo_aj epo_ak epo_al"
+            >
+              Room
+>>>>>>> origin/develop
             </div>
           </div>
         </div>
@@ -416,7 +553,11 @@ Array [
                 Another SubMenu
               </div>
               <div
+<<<<<<< HEAD
                 class="epo_ae epo_dm epo_ag epo_ah"
+=======
+                class="epo_ae epo_dk epo_ag epo_ah"
+>>>>>>> origin/develop
               >
                 <i
                   class="epo-icons icon-navigate_next"
@@ -438,11 +579,20 @@ Array [
               tabindex="-1"
             >
               <div
-                class="menu-item-text"
+                style="display: flex;"
               >
                 <div
-                  style="display: flex;"
+                  class="epo_ae epo_af epo_ag epo_ah"
                 >
+                  <i
+                    class="epo-icons icon-label"
+                    style="box-sizing: content-box;"
+                  />
+                </div>
+                <div
+                  class="epo_ai epo_aj epo_ak epo_al"
+                >
+<<<<<<< HEAD
                   <div
                     class="epo_ae epo_af epo_ag epo_ah"
                   >
@@ -456,6 +606,9 @@ Array [
                   >
                     Move file
                   </div>
+=======
+                  Move file
+>>>>>>> origin/develop
                 </div>
               </div>
             </div>
@@ -466,11 +619,20 @@ Array [
               tabindex="-1"
             >
               <div
-                class="menu-item-text"
+                style="display: flex;"
               >
                 <div
-                  style="display: flex;"
+                  class="epo_ae epo_af epo_ag epo_ah"
                 >
+                  <i
+                    class="epo-icons icon-label"
+                    style="box-sizing: content-box;"
+                  />
+                </div>
+                <div
+                  class="epo_ai epo_aj epo_ak epo_al"
+                >
+<<<<<<< HEAD
                   <div
                     class="epo_ae epo_af epo_ag epo_ah"
                   >
@@ -484,6 +646,9 @@ Array [
                   >
                     Upload folder
                   </div>
+=======
+                  Upload folder
+>>>>>>> origin/develop
                 </div>
               </div>
             </div>
@@ -516,7 +681,11 @@ Array [
                 Yet Another SubMenu
               </div>
               <div
+<<<<<<< HEAD
                 class="epo_ae epo_dm epo_ag epo_ah"
+=======
+                class="epo_ae epo_dk epo_ag epo_ah"
+>>>>>>> origin/develop
               >
                 <i
                   class="epo-icons icon-navigate_next"
@@ -537,11 +706,7 @@ Array [
               role="menuitem"
               tabindex="-1"
             >
-              <div
-                class="menu-item-text"
-              >
-                SubSubItem 3
-              </div>
+              SubSubItem 3
             </div>
             <div
               aria-disabled="false"
@@ -549,11 +714,7 @@ Array [
               role="menuitem"
               tabindex="-1"
             >
-              <div
-                class="menu-item-text"
-              >
-                SubSubItem 4
-              </div>
+              SubSubItem 4
             </div>
           </nav>
         </nav>
@@ -571,11 +732,12 @@ Array [
           tabindex="-1"
         >
           <div
-            class="menu-item-text"
+            style="display: flex;"
           >
             <div
-              style="display: flex;"
+              class="epo_ae epo_af epo_ag epo_ah"
             >
+<<<<<<< HEAD
               <div
                 class="epo_ae epo_af epo_ag epo_ah"
               >
@@ -589,6 +751,17 @@ Array [
               >
                 SubItem 2
               </div>
+=======
+              <i
+                class="epo-icons icon-filter_3"
+                style="box-sizing: content-box;"
+              />
+            </div>
+            <div
+              class="epo_ai epo_aj epo_ak epo_al"
+            >
+              SubItem 2
+>>>>>>> origin/develop
             </div>
           </div>
         </div>
@@ -608,11 +781,12 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
+<<<<<<< HEAD
           <div
             class="epo_ae epo_af epo_ag epo_ah"
           >
@@ -626,6 +800,17 @@ Array [
           >
             Room
           </div>
+=======
+          <i
+            class="epo-icons icon-room"
+            style="box-sizing: content-box;"
+          />
+        </div>
+        <div
+          class="epo_ai epo_aj epo_ak epo_al"
+        >
+          Room
+>>>>>>> origin/develop
         </div>
       </div>
     </div>
@@ -656,7 +841,11 @@ Array [
             Another SubMenu
           </div>
           <div
+<<<<<<< HEAD
             class="epo_ae epo_dm epo_ag epo_ah"
+=======
+            class="epo_ae epo_dk epo_ag epo_ah"
+>>>>>>> origin/develop
           >
             <i
               class="epo-icons icon-navigate_next"
@@ -678,11 +867,12 @@ Array [
           tabindex="-1"
         >
           <div
-            class="menu-item-text"
+            style="display: flex;"
           >
             <div
-              style="display: flex;"
+              class="epo_ae epo_af epo_ag epo_ah"
             >
+<<<<<<< HEAD
               <div
                 class="epo_ae epo_af epo_ag epo_ah"
               >
@@ -696,6 +886,17 @@ Array [
               >
                 Move file
               </div>
+=======
+              <i
+                class="epo-icons icon-label"
+                style="box-sizing: content-box;"
+              />
+            </div>
+            <div
+              class="epo_ai epo_aj epo_ak epo_al"
+            >
+              Move file
+>>>>>>> origin/develop
             </div>
           </div>
         </div>
@@ -706,11 +907,12 @@ Array [
           tabindex="-1"
         >
           <div
-            class="menu-item-text"
+            style="display: flex;"
           >
             <div
-              style="display: flex;"
+              class="epo_ae epo_af epo_ag epo_ah"
             >
+<<<<<<< HEAD
               <div
                 class="epo_ae epo_af epo_ag epo_ah"
               >
@@ -724,6 +926,17 @@ Array [
               >
                 Upload folder
               </div>
+=======
+              <i
+                class="epo-icons icon-label"
+                style="box-sizing: content-box;"
+              />
+            </div>
+            <div
+              class="epo_ai epo_aj epo_ak epo_al"
+            >
+              Upload folder
+>>>>>>> origin/develop
             </div>
           </div>
         </div>
@@ -756,7 +969,11 @@ Array [
             Yet Another SubMenu
           </div>
           <div
+<<<<<<< HEAD
             class="epo_ae epo_dm epo_ag epo_ah"
+=======
+            class="epo_ae epo_dk epo_ag epo_ah"
+>>>>>>> origin/develop
           >
             <i
               class="epo-icons icon-navigate_next"
@@ -777,11 +994,7 @@ Array [
           role="menuitem"
           tabindex="-1"
         >
-          <div
-            class="menu-item-text"
-          >
-            SubSubItem 3
-          </div>
+          SubSubItem 3
         </div>
         <div
           aria-disabled="false"
@@ -789,11 +1002,7 @@ Array [
           role="menuitem"
           tabindex="-1"
         >
-          <div
-            class="menu-item-text"
-          >
-            SubSubItem 4
-          </div>
+          SubSubItem 4
         </div>
       </nav>
     </nav>
@@ -811,11 +1020,12 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
+<<<<<<< HEAD
           <div
             class="epo_ae epo_af epo_ag epo_ah"
           >
@@ -829,6 +1039,17 @@ Array [
           >
             SubItem 2
           </div>
+=======
+          <i
+            class="epo-icons icon-filter_3"
+            style="box-sizing: content-box;"
+          />
+        </div>
+        <div
+          class="epo_ai epo_aj epo_ak epo_al"
+        >
+          SubItem 2
+>>>>>>> origin/develop
         </div>
       </div>
     </div>
@@ -846,11 +1067,12 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
+<<<<<<< HEAD
           <div
             class="epo_ae epo_af epo_ag epo_ah"
           >
@@ -864,6 +1086,17 @@ Array [
           >
             Move file
           </div>
+=======
+          <i
+            class="epo-icons icon-label"
+            style="box-sizing: content-box;"
+          />
+        </div>
+        <div
+          class="epo_ai epo_aj epo_ak epo_al"
+        >
+          Move file
+>>>>>>> origin/develop
         </div>
       </div>
     </div>
@@ -874,11 +1107,12 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
+<<<<<<< HEAD
           <div
             class="epo_ae epo_af epo_ag epo_ah"
           >
@@ -892,6 +1126,17 @@ Array [
           >
             Upload folder
           </div>
+=======
+          <i
+            class="epo-icons icon-label"
+            style="box-sizing: content-box;"
+          />
+        </div>
+        <div
+          class="epo_ai epo_aj epo_ak epo_al"
+        >
+          Upload folder
+>>>>>>> origin/develop
         </div>
       </div>
     </div>
@@ -908,11 +1153,7 @@ Array [
       role="menuitem"
       tabindex="-1"
     >
-      <div
-        class="menu-item-text"
-      >
-        SubSubItem 3
-      </div>
+      SubSubItem 3
     </div>
     <div
       aria-disabled="false"
@@ -920,11 +1161,7 @@ Array [
       role="menuitem"
       tabindex="-1"
     >
-      <div
-        class="menu-item-text"
-      >
-        SubSubItem 4
-      </div>
+      SubSubItem 4
     </div>
   </nav>,
 ]

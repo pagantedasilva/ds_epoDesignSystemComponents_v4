@@ -105,7 +105,7 @@ export const PlaygroundLite = ({
 					lobortis in mauris.
 				</p>
 				<div className={detail ? 'd-block' : 'd-none'}>
-					<p style={{ background: 'var(--epods--color-bluegrey-50)' }} className="p-s bt-1">
+					<p style={{ backgroundColor: 'var(--epods--color-bluegrey-50)' }} className="p-s bt-1">
 						Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis
 						nisl. Maecenas aliquet mauris ut tempus.
 					</p>

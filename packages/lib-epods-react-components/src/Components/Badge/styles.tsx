@@ -1,3 +1,4 @@
+import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IBadgeColors } from './types';
 
@@ -19,9 +20,9 @@ export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default') =
 	const _greyBorder =
 		theme === 'grey'
 			? {
-					borderStyle: 'solid',
-					borderWidth: 'var(--epods--border-width)',
-					borderColor: Theme.colors.blueGrey500,
+					...borderStyle('solid'),
+					...borderWidth('var(--epods--border-width)'),
+					...borderColor(Theme.colors.blueGrey500),
 			  }
 			: {};
 	return {

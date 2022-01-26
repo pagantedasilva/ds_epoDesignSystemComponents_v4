@@ -12,6 +12,7 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		endEnhancer,
 		groupPosition,
 		parentTheme,
+		buttongroupShape,
 		...rest
 	} = props;
 	
