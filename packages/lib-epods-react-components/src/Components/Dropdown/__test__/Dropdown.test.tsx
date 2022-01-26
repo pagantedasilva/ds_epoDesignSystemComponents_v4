@@ -99,7 +99,7 @@ describe('DropDown component', () => {
 		const { container } = render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(container.querySelector('.icon-clear')).toBeInTheDocument();
+		expect(container.querySelector('.icon-close')).toBeInTheDocument();
 
 		await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(screen.getByText('Aqua')).toBeInTheDocument();

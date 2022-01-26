@@ -4,7 +4,7 @@ import {
   linkBaseStyleDisabled, linkContainer, linkSideBarStyle,
 } from './styles';
 import { StyledLink as LinkBW } from 'baseui/link';
-import { Icon } from '../../Icon';
+import { Icon } from '../icon';
 import { IDummyProps, IOpenInterface } from './types';
 import { withPermissionsProps } from '../../../Utilities/hoc/withPermissions';
 import { styled, useStyletron } from 'styletron-react';
