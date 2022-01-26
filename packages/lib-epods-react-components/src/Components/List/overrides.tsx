@@ -6,6 +6,7 @@ import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';
 import * as meta from '../../meta-data.json';
+import { focusRing } from '../../Themes/base/focusRing';
 
 const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
@@ -138,8 +139,8 @@ export const RenderChildComponents = ({
 						},
 						overrides: {
 							ListItem: {
-								style: ({ $theme, $selected, $isHighlighted }: any) =>
-									ListItemStyle({ $theme, $selected, $isHighlighted, size }),
+								style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
+									ListItemStyle({ $theme, $selected, $isHighlighted, $disabled , size }),
 							},
 						},
 					},
@@ -162,6 +163,9 @@ export const overrides = (props: IDummyProps) => {
 			style: {
 				...styleListContainer,
 				boxShadow: '0 0 0 transparent',
+				":focus": {
+					...focusRing
+				}
 			},
 			props: {
 				'data-epo': `epo-list-${meta.version}`,
@@ -192,8 +196,8 @@ export const overrides = (props: IDummyProps) => {
 				part: `epo-list-${meta.version}`,
 				overrides: {
 					ListItem: {
-						style: ({ $theme, $selected, $isHighlighted }: any) => {
-							return ListItemStyle({ $theme, $selected, $isHighlighted, size });
+						style: ({ $theme, $selected, $isHighlighted, $disabled }: any) => {
+							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled , size });
 						},
 					},
 				},

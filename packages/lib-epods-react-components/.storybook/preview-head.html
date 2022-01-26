@@ -25,9 +25,28 @@
 	html,
 	body,
 	#root,
-	#root>div {
+	#root>div:first-child {
 		height: 100%;
 		padding: 0 !important;
+	}
+
+	.docs-story>div:nth-child(1) {
+		padding: 0 !important;
+	}
+
+	.docs-story>div:nth-child(2) {
+		top: 7px;
+		right: 42px;
+		bottom: auto;
+	}
+
+	.docs-story>div:nth-child(2) button {
+		border: 1px solid lightgrey !important;
+		border-radius: 4px !important;
+	}
+
+	.docs-story>div:nth-child(1)>div {
+		height: auto !important;
 	}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport" />

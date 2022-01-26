@@ -6,7 +6,9 @@ export const ThemeSwitcher = ({ children }: any) => {
 
 	React.useEffect(() => {
 		const rootElement = document.querySelector('#root');
+		const docRootElement = document.querySelector('.docs-story');
 		const rootClasses = rootElement.getAttribute('class');
+		const docRootClasses = docRootElement ? docRootElement.getAttribute('class') : null;
 
 		let themeClass;
 		if (rootClasses === null || value === false) {
@@ -18,7 +20,18 @@ export const ThemeSwitcher = ({ children }: any) => {
 			themeClass = classesWithSwitchedThemeValue;
 		}
 
-		document.querySelector('#root').setAttribute('class', themeClass);
+		let themedocClass;
+		if (docRootClasses === null || value === false) {
+			themedocClass = ' docs-story light';
+		} else {
+			const classesWithSwitchedThemeValue = docRootClasses.includes('light')
+				? docRootClasses.replace('light', 'dark')
+				: docRootClasses.replace('dark', 'light');
+				themedocClass = classesWithSwitchedThemeValue;
+		}
+
+		rootElement && rootElement.setAttribute('class', themeClass);
+		docRootElement && docRootElement.setAttribute('class', themedocClass);
 	});
 
 	const handleChange = (newStatus: boolean) => {

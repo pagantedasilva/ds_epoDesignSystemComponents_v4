@@ -16,6 +16,8 @@ export default {
 		items: { table: { disable: true } },
 		bottomGroup: { table: { disable: true } },
 		onIsCollapsedChange: { table: { disable: true } },
+		hideCollapseButton: { table: { category: 'Control' }, defaultValue: false },
+		asOverlay: { table: { disable: true } },
 		// -----------------------------------
 		/* id: { table: { disable: true } },
 		key: { table: { disable: true } },
