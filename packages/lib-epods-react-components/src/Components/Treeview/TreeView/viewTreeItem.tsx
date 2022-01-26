@@ -132,7 +132,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 			className={
 				'mr-s ' + onClick &&
 				css({
-					':hover': { background: 'var(--epods--color-text-inverted)' },
+					':hover': { backgroundColor: 'var(--epods--color-text-inverted)' },
 					marginRight: 'var(--epods--space-inset-s)',
 				})
 			}
@@ -146,7 +146,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 			className={
 				'mr-s ' + onClick &&
 				css({
-					':hover': { background: 'var(--epods--color-text-inverted)' },
+					':hover': { backgroundColor: 'var(--epods--color-text-inverted)' },
 					marginRight: 'var(--epods--space-inset-s)',
 				})
 			}

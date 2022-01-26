@@ -15,6 +15,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		iconAfter = undefined,
 		iconBefore = undefined,
 		overrides,
+		groupPosition,
+		parentTheme,
 		buttongroupShape,
 		...rest
 	} = props;

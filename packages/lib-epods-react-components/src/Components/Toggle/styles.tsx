@@ -30,7 +30,7 @@ export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any
 		height: '18px',
 		backgroundColor: $theme.toggle.toggleCircleBackground,
 		...borderWidth($error && !$checked ? '1px' : '0'),
-		borderStyle: 'solid',
+		...borderStyle('solid'),
 		...borderColor($theme.toggle.toggleTrackErrorBorder),
 		...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
 		boxShadow: 'none',

@@ -1,6 +1,7 @@
 import { styled } from 'baseui';
 import { IDummyProps } from './types';
 import { StyleObject } from 'styletron-react';
+import { marginSize } from '../../Utilities/utils/Theming';
 
 export const tabWrapperStyles = (props: IDummyProps) => {
 	return {
@@ -46,8 +47,8 @@ export const tabHighlightStyles = (props: IDummyProps) => {
 			maxWidth: 'calc(100% - 40px)',
 			width: props?.orientation === 'vertical' ? '2px' : '100%',
 			position: 'absolute',
-			background: props.noUnderline ? 'transparent' : 'var(--epods--color-bg-primary)',
-			margin: '0 auto',
+			backgroundColor: props.noUnderline ? 'transparent' : 'var(--epods--color-bg-primary)',
+			...marginSize('0', 'auto', '0', 'auto'),
 			left: props?.orientation === 'vertical' ? (props.reverse ? '1px' : 'calc(100% - 1px)') : '50%',
 			transform: 'translate(-50%, 50%)',
 			bottom: props?.orientation === 'vertical' ? '50%' : '1px',
@@ -102,7 +103,7 @@ export const IconContainerF = (props: any, pos: string) => {
 				height:
 					'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 				paddingTop: '0',
-				background: 'transparent',
+				backgroundColor: 'transparent',
 				cursor: 'pointer',
 				zIndex: 9,
 			},
@@ -113,7 +114,7 @@ export const IconContainerF = (props: any, pos: string) => {
 };
 
 export const iconContainerButton = {
-	background: 'transparent',
+	backgroundColor: 'transparent',
 	display: 'block',
 	cursor: 'pointer',
 	borderWidth: 0,

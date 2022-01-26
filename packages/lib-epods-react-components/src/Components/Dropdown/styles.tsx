@@ -155,12 +155,12 @@ export const clearIconStyle = () => {
 		paddingRight: '18px', // Trick to hide the original icon
 	};
 };
-export const closeIconStyle = (props: any, $isFocused: boolean) => {
+/* export const closeIconStyle = (props: any, $isFocused: boolean) => { TODO: @Ionut - standardize the close icons
 	if (props.clearable && $isFocused && props.value && props.value?.length > 0) {
 		return {
 			':before': {
 				content: "'close' !important",
-				fontFamily: 'Material Icons',
+				fontFamily: "EPO-DS-Custom-Icon-Font-V2",
 				display: 'block',
 				position: 'absolute',
 				zIndex: 1,
@@ -172,7 +172,7 @@ export const closeIconStyle = (props: any, $isFocused: boolean) => {
 		};
 	}
 	return { cursor: 'pointer', ...props.IconsContainerStyle };
-};
+}; */
 
 /**
  * DROPDOWN

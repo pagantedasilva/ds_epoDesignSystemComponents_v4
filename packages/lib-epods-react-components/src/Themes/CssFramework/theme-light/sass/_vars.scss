@@ -116,7 +116,7 @@
 	--epods--box-shadow-second-elevation: 0px 1px 2px #c2c2c2;
 	--epods--box-shadow-third-elevation: 0px 2px 4px #c2c2c2;
 	--epods--box-shadow-forth-elevation: 0px 4px 8px #c2c2c2;
-	--epods--box-shadow-forth-dark-elevation: 0px 4px 8px rgba(94, 124, 143, 0.3);  // TODO: FIX: the variable should be the same on light and dark
+	--epods--box-shadow-forth-dark-elevation: 0px 4px 8px rgba(94, 124, 143, 0.3); // TODO: FIX: the variable should be the same on light and dark
 	--epods--box-shadow-fifth-elevation: 0px 8px 16px #c2c2c2;
 
 	/*
@@ -263,4 +263,9 @@
 	--epods--badge-background-grey: var(--epods--color-bluegrey-50);
 
 	--epods--badge-text-gray: var(--epods--color-bluegrey-600);
+
+	/* Tabs colors */
+	--epods--color-text-tab: var(--epods--color-bluegrey-600);
+	--epods--color-text-tab-hover: var(--epods--color-bluegrey-900);
+	--epods--color-text-tab-disabled: var(--epods--color-grey-500);
 }

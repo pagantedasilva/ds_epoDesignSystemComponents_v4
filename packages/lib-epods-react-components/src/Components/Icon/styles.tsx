@@ -1,3 +1,5 @@
+import { marginSize } from "../../Utilities/utils/Theming";
+
 export const sizes: { [key: string]: string } = {
 	'x-small': 'var(--epods--icon-x-small)',
 	small: 'var(--epods--icon-small)',
@@ -95,7 +97,10 @@ export const dialogIconStyle = {
 	paddingBottom: '0px',
 	paddingLeft: '0',
 	paddingRight: 'var(--epods--space-inset-m)',
-	margin: '0',
+	marginTop: '0px',
+	marginBottom: '0px',
+	marginLeft: '0px',
+	marginRight: '0px',
 	lineHeight: 'var(--epods--line-height-h3)',
 };
 

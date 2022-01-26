@@ -20,7 +20,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					style: ({ ...args }) => {
 						return {
 							...tabBaseStyles,
-							background: 'red !important',
+							backgroundColor: 'red !important',
 						};
 					},
 					// TODO: not working in the current BaseWeb version

@@ -562,21 +562,24 @@ const buttonThemeOutline = (props: any, isSelected: boolean) => {
 
 const buttonThemeTab = (props: any, isSelected: boolean) => {
 	return {
-		backgroundColor: 'white',
-		color: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--tab-color-default)',
-		fill: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--tab-color-default)',
+		backgroundColor: 'transparent',
+		color: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--color-text-tab)',
+		fill: props.isSelected || isSelected ? 'var(--epods--tab-color-active)' : 'var(--epods--color-text-tab)',
 		':hover': {
-			color: 'var(--epods--tab-color-hover)',
-			fill: 'var(--epods--tab-color-hover)',
+			color: 'var(--epods--color-text-tab-hover)',
+			fill: 'var(--epods--color-text-tab-hover)',
+			backgroundColor: 'transparent',
 		},
 		':active': {
-			color: 'var(--epods--tab-color-active)',
-			fill: 'var(--epods--tab-color-active)',
+			color: 'var(--epods--color-text-primary-action)',
+			fill: 'var(--epods--color-text-primary-action)',
+			backgroundColor: 'transparent',
 		},
 		':disabled': {
 			cursor: 'default',
-			color: 'var(--epods--tab-color-disabled)',
-			fill: 'var(--epods--tab-color-disabled)',
+			color: 'var(--epods--color-text-tab-disabled)',
+			fill: 'var(--epods--color-text-tab-disabled)',
+			backgroundColor: 'transparent',
 		},
 		':focus': focusRing,
 	};
