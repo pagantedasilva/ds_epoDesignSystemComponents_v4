@@ -93,12 +93,12 @@ export const PlaygroundLite = ({
 				showBackdrop={showBackdrop}
 				anchor="top"
 				isOpen={openDrawer1}
-				animate={false}
 				onClose={() => {
 					setOpenDrawer1(false);
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 			<Button
 				aria-label="anchor left"
@@ -115,12 +115,12 @@ export const PlaygroundLite = ({
 				showBackdrop={showBackdrop}
 				anchor="left"
 				isOpen={openDrawer2}
-				animate={false}
 				onClose={() => {
 					setOpenDrawer2(false);
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 			<Button
 				aria-label="anchor right"
@@ -137,12 +137,12 @@ export const PlaygroundLite = ({
 				showBackdrop={showBackdrop}
 				anchor="right"
 				isOpen={openDrawer3}
-				animate={false}
 				onClose={() => {
 					setOpenDrawer3(false);
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 			<Button
 				aria-label="anchor bottom"
@@ -159,12 +159,12 @@ export const PlaygroundLite = ({
 				showBackdrop={showBackdrop}
 				anchor="bottom"
 				isOpen={openDrawer4}
-				animate={false}
 				onClose={() => {
 					setOpenDrawer4(false);
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m">Got it</Button>
 			</Drawer>
 		</div>
 	);

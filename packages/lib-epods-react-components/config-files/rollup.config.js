@@ -46,7 +46,7 @@ function createCSS(path, item, cls = false) {
 }
 
 export default [
-	/*
+	//*
 	{
 		input: [...barrel.input, ...iconsBarrel.input],
 		output: [
@@ -101,7 +101,7 @@ export default [
 	},
 	// */
 	//*
-	{...createCSS('reset/index.js', 'reset', true)},
+	{...createCSS('reset/index.js', 'reset')},
 	{...createCSS('reboot/index.js', 'reboot')},
 	{...createCSS('typography/index.js', 'typography')},
 	{...createCSS('color-palette/index.js', 'color-palette')},

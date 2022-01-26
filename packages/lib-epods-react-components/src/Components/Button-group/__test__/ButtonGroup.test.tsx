@@ -53,10 +53,10 @@ describe('Button-group component', () => {
 		expect(container.querySelector('[shape="last"]')).toBeInTheDocument();
 
 		fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-library_books')[0]);
-		expect(screen.getByText('Tooltip for left button')).toBeInTheDocument();
+		expect(container.querySelector('#bui1__anchor')).toBeInTheDocument();
 
 		fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-collections_bookmark')[0]);
-		expect(screen.getByText('Tooltip for right button')).toBeInTheDocument();
+		expect(container.querySelector('#bui2__anchor')).toBeInTheDocument();
 		expect(container.querySelector('.icon-library_books')).toBeInTheDocument();
 		expect(container.querySelector('.icon-library')).not.toBeInTheDocument();
 		expect(container.querySelector('.icon-collections_bookmark')).toBeInTheDocument();
