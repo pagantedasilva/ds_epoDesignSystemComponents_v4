@@ -6,7 +6,7 @@ module.exports = {
 		'../src/Components/Avatar/**/*.stories.@(tsx|mdx)',
 		'../src/Pages/**/*.stories.@(tsx|mdx)',
 		'../src/Icons/**/*.stories.@(tsx|mdx)',
-		//'../src/Components/Accordion/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Accordion/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Badge/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Breadcrumbs/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Button/**/*.stories.@(tsx|mdx)',

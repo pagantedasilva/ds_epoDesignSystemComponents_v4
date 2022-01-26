@@ -1,5 +1,5 @@
 import { styled } from 'baseui';
-import { borderColor, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../Utilities/utils/Theming';
 import { ISmartProps } from './types';
 import { ALL_STYLES, State, FormState, PseudoState } from '../Checkbox/styles';
 import { focusRing } from '../../Themes/base/focusRing';
@@ -58,7 +58,12 @@ export const RadioDescription = ($theme: any) => {
 };
 
 export const RadioInput = ($theme: any, props: ISmartProps) => {
-	const marginBottom = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
+	const marginBottom = props.description ? {} : { 
+		marginTop: '0',
+		marginRight: '0',
+		marginBottom: $theme.radio.labelPadding,
+		marginLeft: '0',
+	}; // TODO: create new variable
 	return {
 		cursor: !props.disabled ? 'pointer' : 'not-allowed',
 		height: $theme.checkbox.tickSize,
@@ -90,7 +95,7 @@ export const RadioCheckmark = (
 		...marginSize('0', '0', '0', '0'),
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
-		borderStyle: 'solid',
+		...borderStyle('solid'),
 		...borderWidth('1px'),
 		...borderColor('transparent'),
 		...styles,

@@ -258,13 +258,24 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 					<button
 						className={css({
 							width: isContentPushed ? '100%' : '90px',
-							background: 'var(--epods--color-bg)',
+							backgroundColor: 'var(--epods--color-bg)',
 							height: '32px',
 							display: 'flex',
 							alignItems: 'center',
 							justifyContent: isContentPushed ? 'flex-end' : 'flex-start',
-							oultine: '1px solid var(--epods--border-color-separator)',
-							border: '1px solid var(--epods--border-color-separator)',
+							outline: '1px solid var(--epods--border-color-separator)',
+							borderTopWidth: '1px',
+							borderRightWidth: '1px',
+							borderBottomWidth: '1px',
+							borderLeftWidth: '1px',
+							borderTopStyle: 'solid',
+							borderRightStyle: 'solid',
+							borderBottomStyle: 'solid',
+							borderLeftStyle: 'solid',
+							borderTopColor: 'var(--epods--border-color-separator)',
+							borderRightColor: 'var(--epods--border-color-separator)',
+							borderBottomColor: 'var(--epods--border-color-separator)',
+							borderLeftColor: 'var(--epods--border-color-separator)',
 							...paddingSize('28px', '28px', '28px', '28px'),
 						})}
 						onClick={onClickPinButton}

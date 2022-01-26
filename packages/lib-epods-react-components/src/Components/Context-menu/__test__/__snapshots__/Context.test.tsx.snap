@@ -33,10 +33,10 @@ exports[`Context-menu component is rendered 1`] = `
     tabindex="-1"
   >
     <div
-      class="menu-item-text"
+      style="display: flex;"
     >
       <div
-        style="display: flex;"
+        class="epo_ae epo_af epo_ag epo_ah"
       >
         <div
           class="epo_ae epo_af epo_ag epo_ah"
@@ -61,10 +61,10 @@ exports[`Context-menu component is rendered 1`] = `
     tabindex="-1"
   >
     <div
-      class="menu-item-text"
+      style="display: flex;"
     >
       <div
-        style="display: flex;"
+        class="epo_ae epo_af epo_ag epo_ah"
       >
         <div
           class="epo_ae epo_af epo_ag epo_ah"
@@ -96,10 +96,10 @@ exports[`Context-menu component is rendered 1`] = `
     tabindex="-1"
   >
     <div
-      class="menu-item-text"
+      style="display: flex;"
     >
       <div
-        style="display: flex;"
+        class="epo_ae epo_af epo_ag epo_ah"
       >
         <div
           class="epo_ae epo_af epo_ag epo_ah"
@@ -263,10 +263,10 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
           <div
             class="epo_ae epo_af epo_ag epo_ah"
@@ -291,10 +291,10 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
           <div
             class="epo_ae epo_af epo_ag epo_ah"
@@ -368,10 +368,10 @@ Array [
           tabindex="-1"
         >
           <div
-            class="menu-item-text"
+            style="display: flex;"
           >
             <div
-              style="display: flex;"
+              class="epo_ae epo_af epo_ag epo_ah"
             >
               <div
                 class="epo_ae epo_af epo_ag epo_ah"
@@ -438,10 +438,18 @@ Array [
               tabindex="-1"
             >
               <div
-                class="menu-item-text"
+                style="display: flex;"
               >
                 <div
-                  style="display: flex;"
+                  class="epo_ae epo_af epo_ag epo_ah"
+                >
+                  <i
+                    class="epo-icons icon-label"
+                    style="box-sizing: content-box;"
+                  />
+                </div>
+                <div
+                  class="epo_ai epo_aj epo_ak epo_al"
                 >
                   <div
                     class="epo_ae epo_af epo_ag epo_ah"
@@ -466,10 +474,18 @@ Array [
               tabindex="-1"
             >
               <div
-                class="menu-item-text"
+                style="display: flex;"
               >
                 <div
-                  style="display: flex;"
+                  class="epo_ae epo_af epo_ag epo_ah"
+                >
+                  <i
+                    class="epo-icons icon-label"
+                    style="box-sizing: content-box;"
+                  />
+                </div>
+                <div
+                  class="epo_ai epo_aj epo_ak epo_al"
                 >
                   <div
                     class="epo_ae epo_af epo_ag epo_ah"
@@ -537,11 +553,7 @@ Array [
               role="menuitem"
               tabindex="-1"
             >
-              <div
-                class="menu-item-text"
-              >
-                SubSubItem 3
-              </div>
+              SubSubItem 3
             </div>
             <div
               aria-disabled="false"
@@ -549,11 +561,7 @@ Array [
               role="menuitem"
               tabindex="-1"
             >
-              <div
-                class="menu-item-text"
-              >
-                SubSubItem 4
-              </div>
+              SubSubItem 4
             </div>
           </nav>
         </nav>
@@ -571,10 +579,10 @@ Array [
           tabindex="-1"
         >
           <div
-            class="menu-item-text"
+            style="display: flex;"
           >
             <div
-              style="display: flex;"
+              class="epo_ae epo_af epo_ag epo_ah"
             >
               <div
                 class="epo_ae epo_af epo_ag epo_ah"
@@ -608,10 +616,10 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
           <div
             class="epo_ae epo_af epo_ag epo_ah"
@@ -678,10 +686,10 @@ Array [
           tabindex="-1"
         >
           <div
-            class="menu-item-text"
+            style="display: flex;"
           >
             <div
-              style="display: flex;"
+              class="epo_ae epo_af epo_ag epo_ah"
             >
               <div
                 class="epo_ae epo_af epo_ag epo_ah"
@@ -706,10 +714,10 @@ Array [
           tabindex="-1"
         >
           <div
-            class="menu-item-text"
+            style="display: flex;"
           >
             <div
-              style="display: flex;"
+              class="epo_ae epo_af epo_ag epo_ah"
             >
               <div
                 class="epo_ae epo_af epo_ag epo_ah"
@@ -777,11 +785,7 @@ Array [
           role="menuitem"
           tabindex="-1"
         >
-          <div
-            class="menu-item-text"
-          >
-            SubSubItem 3
-          </div>
+          SubSubItem 3
         </div>
         <div
           aria-disabled="false"
@@ -789,11 +793,7 @@ Array [
           role="menuitem"
           tabindex="-1"
         >
-          <div
-            class="menu-item-text"
-          >
-            SubSubItem 4
-          </div>
+          SubSubItem 4
         </div>
       </nav>
     </nav>
@@ -811,10 +811,10 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
           <div
             class="epo_ae epo_af epo_ag epo_ah"
@@ -846,10 +846,10 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
           <div
             class="epo_ae epo_af epo_ag epo_ah"
@@ -874,10 +874,10 @@ Array [
       tabindex="-1"
     >
       <div
-        class="menu-item-text"
+        style="display: flex;"
       >
         <div
-          style="display: flex;"
+          class="epo_ae epo_af epo_ag epo_ah"
         >
           <div
             class="epo_ae epo_af epo_ag epo_ah"
@@ -908,11 +908,7 @@ Array [
       role="menuitem"
       tabindex="-1"
     >
-      <div
-        class="menu-item-text"
-      >
-        SubSubItem 3
-      </div>
+      SubSubItem 3
     </div>
     <div
       aria-disabled="false"
@@ -920,11 +916,7 @@ Array [
       role="menuitem"
       tabindex="-1"
     >
-      <div
-        class="menu-item-text"
-      >
-        SubSubItem 4
-      </div>
+      SubSubItem 4
     </div>
   </nav>,
 ]

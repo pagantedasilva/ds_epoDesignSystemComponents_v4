@@ -46,10 +46,13 @@ export const TextareaBaseFontStyle = ($theme: typeof Theme, props: IDummyProps) 
 };
 
 export const TextareaEpoCustoms = (
-	$theme: any,
-	$isFocused: boolean,
-	$error: boolean,
-	$positive: boolean,
+	{
+		$theme,
+		$isFocused,
+		$error,
+		$positive,
+		warning,
+	}: { $theme: any; $isFocused: boolean; $error: boolean; $positive: boolean; warning: boolean },
 	props: IDummyProps,
 ) => {
 	const focusCtrl = $isFocused ? TextareaContainerFocused($theme, $isFocused) : {};
@@ -58,6 +61,7 @@ export const TextareaEpoCustoms = (
 	const readonlyCtrl = props.readOnly ? TextareaReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled ? TextareaDisabledStyles($theme) : {};
 	const resizable = props.resizable ? TextareaContainerResizable : {};
+	const warningCtrl = warning ? TextareaContainerWarning($theme, warning) : {};
 
 	return {
 		...focusCtrl,
@@ -66,6 +70,7 @@ export const TextareaEpoCustoms = (
 		...readonlyCtrl,
 		...disabledCtrl,
 		...resizable,
+		...warningCtrl,
 	};
 };
 
@@ -134,6 +139,13 @@ const TextareaContainerPositive = ($theme: typeof Theme, $positive: boolean) => 
 	return {
 		...borderColor($positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder),
 		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.inputFill,
+	};
+};
+
+const TextareaContainerWarning = ($theme: any, warning: boolean) => {
+	return {
+		...borderColor(warning ? $theme.colors.inputBorderWarning : $theme.colors.inputBorder),
+		backgroundColor: warning ? $theme.colors.inputFillWarning : $theme.colors.inputFill,
 	};
 };
 

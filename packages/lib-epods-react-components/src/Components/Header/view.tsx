@@ -58,7 +58,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 			onClick={(event: any) => onClick(event)}
 			className={css({
 				border: '0',
-				background: 'transparent',
+				backgroundColor: 'transparent',
 				marginLeft: 'var(--epods--header-menu-margin-left)',
 				padding: '0',
 			})}

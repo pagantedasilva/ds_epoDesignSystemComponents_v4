@@ -51,20 +51,20 @@ exports[`Tabs-motion component is rendered 1`] = `
     </button>
     <div
       aria-hidden="true"
-      class="epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cp epo_c5 epo_cq epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck"
+      class="epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cs epo_c5 epo_ct epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn"
       data-baseweb="tab-highlight"
       role="presentation"
     />
   </div>
   <div
     aria-hidden="true"
-    class="epo_cl epo_ae epo_cm epo_cn"
+    class="epo_co epo_ae epo_cp epo_cq"
     data-baseweb="tab-border"
     role="presentation"
   />
   <div
     aria-labelledby="tabs-bui1-tab-1"
-    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    class="epo_cr epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     id="tabs-bui1-tabpanel-1"
     role="tabpanel"
@@ -73,7 +73,7 @@ exports[`Tabs-motion component is rendered 1`] = `
   </div>
   <div
     aria-labelledby="tabs-bui1-tab-2"
-    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    class="epo_cr epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     hidden=""
     id="tabs-bui1-tabpanel-2"
@@ -81,7 +81,7 @@ exports[`Tabs-motion component is rendered 1`] = `
   />
   <div
     aria-labelledby="tabs-bui1-tab-3"
-    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    class="epo_cr epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     hidden=""
     id="tabs-bui1-tabpanel-3"
@@ -114,7 +114,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
       type="button"
     >
       <div
-        class="epo_al epo_cr"
+        class="epo_al epo_cu"
         data-baseweb="artwork-container"
       >
         <i
@@ -135,7 +135,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
       type="button"
     >
       <div
-        class="epo_al epo_cr"
+        class="epo_al epo_cu"
         data-baseweb="artwork-container"
       >
         <i
@@ -156,7 +156,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
       type="button"
     >
       <div
-        class="epo_al epo_cr"
+        class="epo_al epo_cu"
         data-baseweb="artwork-container"
       >
         <i
@@ -168,20 +168,20 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
     </button>
     <div
       aria-hidden="true"
-      class="epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cp epo_c5 epo_cq epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck"
+      class="epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_cs epo_c5 epo_ct epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn"
       data-baseweb="tab-highlight"
       role="presentation"
     />
   </div>
   <div
     aria-hidden="true"
-    class="epo_cl epo_ae epo_cm epo_cn"
+    class="epo_co epo_ae epo_cp epo_cq"
     data-baseweb="tab-border"
     role="presentation"
   />
   <div
     aria-labelledby="tabs-bui1-tab-1"
-    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    class="epo_cr epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     id="tabs-bui1-tabpanel-1"
     role="tabpanel"
@@ -190,7 +190,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
   </div>
   <div
     aria-labelledby="tabs-bui1-tab-2"
-    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    class="epo_cr epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     hidden=""
     id="tabs-bui1-tabpanel-2"
@@ -198,7 +198,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
   />
   <div
     aria-labelledby="tabs-bui1-tab-3"
-    class="epo_co epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
+    class="epo_cr epo_bm epo_b6 epo_b7 epo_b8 epo_b5"
     data-baseweb="tab-panel"
     hidden=""
     id="tabs-bui1-tabpanel-3"
