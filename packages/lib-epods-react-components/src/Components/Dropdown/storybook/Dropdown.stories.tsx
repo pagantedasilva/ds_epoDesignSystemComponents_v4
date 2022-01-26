@@ -99,7 +99,7 @@ export const Info = (args: ISmartProps) => {
 			}
 		>
 			<Dropdown
-				className={css({ maxWidth: '400px' })}
+				className={css({ width: '400px' })}
 				id="epo-dropdown-97586"
 				value={value}
 				onChange={params => setValue(params.value)}
@@ -112,24 +112,24 @@ export const Info = (args: ISmartProps) => {
 export const Filter = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([
 		{ label: 'Azure', id: '#F0FFFF' },
-		{ label: "AntiqueWhite", id: "#FAEBD7" }
+		{ label: 'AntiqueWhite', id: '#FAEBD7' },
 	]);
 	return (
-	  <Dropdown
-		options={[
-		  { label: "AliceBlue", id: "#F0F8FF" },
-		  { label: "AntiqueWhite", id: "#FAEBD7" },
-		  { label: "Aqua", id: "#00FFFF" },
-		  { label: "Aquamarine", id: "#7FFFD4" },
-		  { label: "Azure", id: "#F0FFFF" },
-		  { label: "Beige", id: "#F5F5DC" }
-		]}
-		value={value}
-		multi
-		type={"search"}
-		placeholder="Select color"
-		onChange={params => setValue(params.value)}
-	  />
+		<Dropdown
+			options={[
+				{ label: 'AliceBlue', id: '#F0F8FF' },
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+			value={value}
+			multi
+			type={'search'}
+			placeholder="Select color"
+			onChange={params => setValue(params.value)}
+		/>
 	);
 };
 const options = [
@@ -566,6 +566,32 @@ export const Variants = (args: ISmartProps) => {
 		</div>
 	);
 };
+
+export const CustomWidthItemList = (args: ISmartProps) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css] = useStyletron();
+	return (
+		<FormControl
+			caption="Optional help text"
+			label={
+				<>
+					Dropdown example <span className="regular">(optional)</span>
+				</>
+			}
+		>
+			<Dropdown
+				ControlContainerStyle={{ width: '200px' }}
+				className={css({ width: '300px' })}
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+				{...args}
+			></Dropdown>
+		</FormControl>
+	);
+};
+
 const Sizes = (args: ISmartProps) => {
 	return (
 		<div style={{ width: '400px' }}>
