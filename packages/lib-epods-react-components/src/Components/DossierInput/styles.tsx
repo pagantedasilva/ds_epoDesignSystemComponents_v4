@@ -61,7 +61,7 @@ export const selectionRow = () => {
 	return {
 		...borderRadius('var(--epods--border-radius)'),
 		...borderWidth('var(--epods--border-width)'),
-		...borderColor('var(--epods--item-bg)'),
+		...borderColor('var(--epods--color-bg-transparent)'),
 		...borderStyle('solid'),
 		display: 'flex',
 		justifyContent: 'space-between',

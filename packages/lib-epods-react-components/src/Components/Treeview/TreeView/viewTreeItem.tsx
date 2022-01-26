@@ -23,7 +23,7 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 		fontFamily: 'var(--epods--font-base-semibold)',
 		cursor: 'pointer',
 		color: isSelected ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
-		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--item-bg)',
+		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
 		borderRightStyle: $theme.treeview.treeviewBorderStyle,
 		borderRightWidth: $theme.treeview.treeviewBorderWidth,
 		borderRightColor: isSelected ? 'var(--epods--color-bg-highlight-active)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
