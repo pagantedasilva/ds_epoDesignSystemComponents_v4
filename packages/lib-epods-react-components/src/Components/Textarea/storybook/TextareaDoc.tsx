@@ -20,7 +20,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	error?: boolean;
 	/**
-	 * Renders component in error state
+	 * Renders component in warning state
 	 */
 	warning?: boolean;
 	/**
