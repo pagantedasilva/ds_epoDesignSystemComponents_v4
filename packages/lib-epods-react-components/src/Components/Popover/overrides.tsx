@@ -3,7 +3,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
 import { marginSize } from 'src/Utilities/utils/Theming';
 
-export const overrides = (props) => {
+export const overrides = (props: any) => {
 	const {
 		accessibilityType,
 		focusLock,
