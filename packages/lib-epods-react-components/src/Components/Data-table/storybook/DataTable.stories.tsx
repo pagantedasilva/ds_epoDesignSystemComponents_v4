@@ -6,7 +6,9 @@ import { Tag } from '../../Tag';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
 import { Badge } from '../../Badge';
-import { dataCars, data, statuses, leads, sales, scrollData } from '../exampleData';
+import { Dropdown } from '../../Dropdown';
+import { dataCars, data, leads, sales, scrollData } from '../exampleData';
+import { useStyletron } from '../../../Themes';
 import { DataTable } from '..';
 
 export default {
@@ -139,11 +141,22 @@ export const Info = (props: any) => {
 	);
 };
 
+const options = [
+	{ label: 'AntiqueWhite', id: '#FAEBD7' },
+	{ label: 'Aqua', id: '#00FFFF' },
+	{ label: 'Aquamarine', id: '#7FFFD4' },
+	{ label: 'Azure', id: '#F0FFFF' },
+	{ label: 'Beige', id: '#F5F5DC' },
+];
+
 export const Default = (props: any) => {
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
 
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+
 	const dt = useRef<any>(null);
+	const [css] = useStyletron();
 
 	const header = (
 		<div className="p-datatable-title p-datatable-divider">
@@ -172,6 +185,19 @@ export const Default = (props: any) => {
 		);
 	};
 
+	const dropdownTemplate = () => {
+		return (
+			<Dropdown
+				ControlContainerStyle={{ width: '25%' }}
+				className={css({ width: '450px' })}
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+			></Dropdown>
+		);
+	};
+
 	return (
 		<div className="datatable-responsive-demo">
 			<div className="card">
@@ -187,6 +213,14 @@ export const Default = (props: any) => {
 					selection={selectedRows}
 					onSelectionChange={(e: any) => setSelectedRows(e.value)}
 				>
+					<Column
+						field="status"
+						header="Status"
+						body={dropdownTemplate}
+						sortable={true}
+						filter
+						filterPlaceholder="Dropdown selection"
+					/>
 					<Column
 						field="name"
 						header="Name"
