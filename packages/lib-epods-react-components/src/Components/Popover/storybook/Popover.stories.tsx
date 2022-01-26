@@ -256,6 +256,82 @@ export const Sizes = (args: ISmartProps) => {
 	);
 };
 
+export const StatefulPopoverInMicrofrontend = (args: ISmartProps) => {
+	const [inputValue, setInputValue] = React.useState('Default');
+	const [isOpen, setIsOpen] = React.useState(false);
+
+	return (
+		<div style={{ width: '400px' }}>
+			<Popover
+				onClick={() => {
+					setIsOpen(!isOpen);
+				}}
+				onClickOutside={() => {
+					setIsOpen(false);
+					console.log('Click outside');
+				}}
+				isOpen={isOpen}
+				placement="bottom"
+				overrides={{
+					Inner: {
+						props: {
+							onClick: event => {
+								event.preventDefault();
+							},
+						},
+					},
+				}}
+				content={
+					<div
+						style={{
+							border: 'solid 0.1rem var(--epods--color-grey-200)',
+							padding: 'var(--epods--space-inset-m)',
+						}}
+					>
+						<p>Popover Content:</p>
+						<FormControl
+							caption={<span className="text-white">Optional help text</span>}
+							label={<span className="text-white">Input example (optional)</span>}
+							className="text-white"
+						>
+							<Input
+								tabIndex={0}
+								name="name"
+								id="id-input"
+								data-test="test"
+								value={inputValue}
+								aria-label="Real label"
+								onChange={e => {
+									setInputValue(e.target.value);
+								}}
+								className="w-auto"
+							/>
+						</FormControl>
+						<Button
+							style={{ margin: 'var(--epods--space-inset-m) 0' }}
+							onClick={() => {
+								setIsOpen(false);
+							}}
+						>
+							Close the popover
+						</Button>
+						<p>
+							<Button
+								style={{ padding: 'var(--epods--space-inset-m)' }}
+								onMouseEnter={() => alert('Triggered on hover')}
+							>
+								Triggered on hover
+							</Button>
+						</p>
+					</div>
+				}
+			>
+				<Button>Open</Button>
+			</Popover>
+		</div>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = useState<any>('');
