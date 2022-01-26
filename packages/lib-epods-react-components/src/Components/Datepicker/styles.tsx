@@ -78,7 +78,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
 			...(isToday
-				? borderColor('var(--epods--dropdown-popover-option-border-color-hover) !important')
+				? borderColor('var(--epods--color-border-active) !important')
 				: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
 				? borderColor('transparent')
 				: borderColor('var(--epods--color-bg-primary)')),
@@ -136,7 +136,7 @@ export const DatepickerMothSelectorOption = {
 	lineHeight: '24px',
 	paddingTop: '5px',
 	paddingBottom: '5px',
-	backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+	backgroundColor: 'var(--epods--color-bg-third-elevation)',
 	fontWeiht: '100',
 	':hover': {
 		borderTopWidth: '1px',
@@ -148,7 +148,7 @@ export const DatepickerMothSelectorOption = {
 		borderRightColor: 'var(--epods--color-text-primary)',
 		borderBottomColor: 'var(--epods--color-text-primary)',
 		borderLeftColor: 'var(--epods--color-text-primary)',
-		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+		backgroundColor: 'var(--epods--color-bg-third-elevation)',
 		color: 'var(--epods--color-text-primary)',
 	},
 };

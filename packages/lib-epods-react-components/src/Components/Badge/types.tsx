@@ -13,6 +13,10 @@ export interface IBadgeProps extends BaseCustomProps {
 	 */
 	theme?: keyof IBadgeColors;
 	/**
+	 * Defines the variant of the component
+	 */
+	disabled?: boolean;
+	/**
 	 * Content of the badge
 	 */
 	children?: ReactNode;

@@ -21,6 +21,7 @@
 		"isolatedModules": true,
 		"noEmit": true,
 		"jsx": "react",
+		"noImplicitAny": false,
 		// extra configuration when using TypeScript in the project
 		"baseUrl": "./",
     	"types": ["cypress", "cypress-axe", "node", "jest", "@testing-library/jest-dom"]

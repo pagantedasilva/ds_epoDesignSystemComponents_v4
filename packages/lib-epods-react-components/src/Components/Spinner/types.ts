@@ -1,4 +1,3 @@
-import { SpinnerProps } from 'baseui/spinner';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
@@ -10,18 +9,18 @@ export interface ISharedOwnProps {
 	/**
 	 * Size attribute.
 	 */
-	size?: string;
-	/**
-	 * Preset size attribute.
-	 */
-	presetSize?: 'small' | 'medium' | 'large';
+	size?: 'small' | 'medium' | 'large';
 	/**
 	 * Theme attribute.
 	 */
 	theme?: 'default' | 'warning' | 'success' | 'error';
+	customSize?: string;
+	customWidth?: string;
+	customTrackColor?: string;
+	customActiveColor?: string;
 }
 
-export type ISharedExternalProps = SpinnerProps; // External libraries props shared between smart and dummy
+export type ISharedExternalProps = {} // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

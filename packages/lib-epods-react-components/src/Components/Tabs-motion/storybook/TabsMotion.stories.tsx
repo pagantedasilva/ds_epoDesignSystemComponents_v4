@@ -46,7 +46,6 @@ export default {
 };
 
 export const Info = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs arrows>
 			<Tab title="First">Content 1</Tab>
@@ -57,20 +56,18 @@ export const Info = (args: IPropTypes) => {
 };
 
 export const Navigation = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<>
-		<Tabs arrows headerColor>
-			<Tab title="First"  />
-			<Tab title="Second" />
-			<Tab title="Third" />
-		</Tabs>
-		Text after the tabs
+			<Tabs arrows headerColor>
+				<Tab title="First" />
+				<Tab title="Second" />
+				<Tab title="Third" />
+			</Tabs>
+			Text after the tabs
 		</>
 	);
 };
 export const Icon = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs>
 			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
@@ -86,30 +83,30 @@ export const Icon = (args: IPropTypes) => {
 	);
 };
 export const HeaderColor = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
-		<><Tabs
-			
-			items={[
-				{
-					value: '0',
-					title: 'First',
-				},
-				{
-					value: '1',
-					title: 'Second',
-				},
-				{
-					content: 'Content Tab Link 002',
-					value: '2',
-					title: 'Third',
-				},
-			]}
-		></Tabs>text after</>
+		<>
+			<Tabs
+				items={[
+					{
+						value: '0',
+						title: 'First',
+					},
+					{
+						value: '1',
+						title: 'Second',
+					},
+					{
+						content: 'Content Tab Link 002',
+						value: '2',
+						title: 'Third',
+					},
+				]}
+			></Tabs>
+			text after
+		</>
 	);
 };
 export const Vertical = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs orientation={'vertical'}>
 			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
@@ -125,7 +122,6 @@ export const Vertical = (args: IPropTypes) => {
 	);
 };
 export const Reverse = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs reverse>
 			<Tab title="First">Content 1</Tab>
@@ -135,7 +131,6 @@ export const Reverse = (args: IPropTypes) => {
 	);
 };
 export const DefaultActive = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs initTab={2}>
 			<Tab title="First">Content 1</Tab>
@@ -145,7 +140,6 @@ export const DefaultActive = (args: IPropTypes) => {
 	);
 };
 export const FillSpace = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs fill={'fixed'}>
 			<Tab title="One Flew Over the Cuckoo's Nest">Content 1</Tab>
@@ -157,7 +151,6 @@ export const FillSpace = (args: IPropTypes) => {
 };
 
 export const JsonDefinition = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs
 			items={[
@@ -193,17 +186,13 @@ export const fitTabs = () => {
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = React.useState<any>('');
-	const [svalue, setSValue] = React.useState([20]);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
-
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
 
 	return (
 		<div>

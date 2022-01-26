@@ -17,6 +17,7 @@ import {
 import { Tooltip } from '../../Tooltip';
 import { ListComponent } from './FlexLayoutSamples/ListComponent';
 import { FormComponent } from './FlexLayoutSamples/FormComponent';
+import { Avatar } from '../..';
 
 export default {
 	title: 'Experimental/Shell',
@@ -119,20 +120,11 @@ export function ShellV2() {
 								isSelected={activeDrawer === UtilityPanels.Settings}
 								onClick={() => setActiveDrawer(UtilityPanels.Settings)}
 							/>
-							<Button theme="toggle" className="h-100 border-0 rounded-0">
-								<span
-									className={css({
-										padding: '7px',
-										fontSize: '14px',
-										borderRadius: '50%',
-										color: 'var(--epods--color-white)',
-										lineHeight: '18px',
-										backgroundColor: 'var(--epods--color-bluegrey-500)',
-									})}
-								>
-									AB
-								</span>
-							</Button>
+							<Avatar
+								name="Manuel Calvo"
+								role="button"
+								className={`mr-s ${css({ cursor: 'pointer' })}`}
+							/>
 						</div>
 					}
 				/>

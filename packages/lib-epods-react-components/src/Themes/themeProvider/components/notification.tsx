@@ -19,7 +19,7 @@ export const CustomNotification = {
 	borderColorWarning: 'var(--epods--color-signal-warning-border)',
 	borderColorPositive: 'var(--epods--color-signal-success-border)',
 
-	notificationNeutralBackground: 'var(--epods--panels-color-bg)',
+	notificationNeutralBackground: 'var(--epods--color-bg-forth-elevation)',
 	notificationNeutralText: 'var(--epods--color-text-primary)',
 	borderColorNeutral: 'var(--epods--color-border)',
 

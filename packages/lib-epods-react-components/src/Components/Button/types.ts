@@ -18,7 +18,6 @@ export interface ISharedOwnProps {
 		| 'secondary'
 		| 'tertiary'
 		| 'minimal'
-		| 'bluebrand'
 		| 'tab'
 		| 'toggle'
 		| 'outline'

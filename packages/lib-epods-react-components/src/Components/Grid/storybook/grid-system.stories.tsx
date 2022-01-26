@@ -2,7 +2,6 @@ import React from 'react';
 import { storiesOf } from '@storybook/react';
 
 import { State, Store } from '@sambego/storybook-state';
-import { engine } from '../../../../.storybook/StyletronEngine';
 import { Button } from '../../Button';
 import { Panel as EpoPanel } from '../../Panel';
 import { Input as EpoTextField } from '../../Input';
@@ -12,7 +11,6 @@ import { FormControl } from '../../Form-control';
 import { Dropdown as EpoDropdown } from '../../Dropdown';
 import { action } from '@storybook/addon-actions';
 import { Card as EpoCard } from '../../Card';
-import { Icon } from '../../Icon';
 // import ToggleExample from '../../Examples/ToggleExample';
 
 export default {
@@ -95,7 +93,7 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 		<div className="epo-grid-fluid">
 			<div className="epo-row">
 				<div className="col-md-3">
-					<EpoSidebar items={content} isExpanded collapseButton scrollable></EpoSidebar>
+					<EpoSidebar items={content} ></EpoSidebar>
 				</div>
 				<div className="epo-col">
 					<div className="epo-row">
@@ -103,7 +101,7 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 							<EpoPanel title="Title">Panel content</EpoPanel>
 
 							<FormControl label="Input label" caption="Caption">
-								<EpoTextField allowed={true} placeholder="Placeholder" iconAfter="search" />
+								<EpoTextField  placeholder="Placeholder" iconAfter="search" />
 							</FormControl>
 						</div>
 
@@ -113,9 +111,8 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 									return (
 										<>
 											<Textarea
-												allowed
-												displayMode={1}
-												denied={<Icon icon="warning" />}
+												
+												
 												value={state.value}
 												onChange={textareaHandler}
 												placeholder="Controlled Input"
@@ -132,12 +129,10 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 							<EpoCard
 								title={'Card title'}
 								action={'Action button'}
-								allowed={true}
-								displayMode={0}
-								denied={<Icon icon="warning" />}
-								image={
-									'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'
-								}
+								
+								
+								
+								
 								icon={'menu'}
 							>
 								<p>
@@ -150,12 +145,10 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 							<EpoCard
 								title={'Card title'}
 								action={'Action button'}
-								allowed={true}
-								displayMode={0}
-								denied={<Icon icon="warning" />}
-								image={
-									'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'
-								}
+								
+								
+								
+								
 								icon={'menu'}
 							>
 								<p>
@@ -168,12 +161,10 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 							<EpoCard
 								title={'Card title'}
 								action={'Action button'}
-								allowed={true}
-								displayMode={0}
-								denied={<Icon icon="warning" />}
-								image={
-									'https://ep01.epimg.net/elpais/imagenes/2018/07/04/del_tirador_a_la_ciudad/1530715150_017089_1530715369_noticia_normal.jpg'
-								}
+								
+								
+								
+								
 								icon={'menu'}
 							>
 								<p>
@@ -207,7 +198,7 @@ storiesOf('CSS-Framework/Grid', module).add('Grid System', () => (
 						</div>
 						<div className="col-xs-12 col-md-6 col-lg-4">
 							<FormControl label="Input label" caption="Caption">
-								<EpoTextField allowed={true} placeholder="Placeholder" iconAfter="search" />
+								<EpoTextField  placeholder="Placeholder" iconAfter="search" />
 							</FormControl>
 						</div>
 					</div>

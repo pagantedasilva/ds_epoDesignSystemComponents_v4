@@ -87,10 +87,10 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					borderRightStyle: 'solid',
 					borderBottomStyle: 'solid',
 					borderLeftStyle: 'solid',
-					borderTopColor: 'var(--epods--border-color)',
-					borderRightColor: 'var(--epods--border-color)',
-					borderBottomColor: 'var(--epods--border-color)',
-					borderLeftColor: 'var(--epods--border-color)',
+					borderTopColor: 'var(--epods--color-border)',
+					borderRightColor: 'var(--epods--color-border)',
+					borderBottomColor: 'var(--epods--color-border)',
+					borderLeftColor: 'var(--epods--color-border)',
 				},
 			},
 		},
@@ -139,7 +139,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					List: {
 						style: () => ({
 							...borderRadius('var(--epods--border-radius)'),
-							backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+							backgroundColor: 'var(--epods--color-bg-third-elevation)',
 						}),
 					},
 					Option: {

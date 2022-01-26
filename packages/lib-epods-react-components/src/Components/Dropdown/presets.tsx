@@ -1,7 +1,7 @@
 import React from 'react';
 import { borderColor } from '../../Utilities/utils/Theming';
 import { styled } from '../../Themes';
-import { Icon, MIcon } from '../Icon';
+import { MIcon } from '../Icon';
 import { TYPE } from './types';
 
 export const CheckboxOn = styled('span', ({ ishighlighted, $theme }: any) => {
@@ -30,7 +30,7 @@ export const CheckboxOff = styled('span', ({ ishighlighted, $theme }: any) => {
 		borderStyle: 'solid',
 		boxShadow: 'white 0px 0px 0px 2px inset',
 		borderRadius: 'var(--epods--border-radius)',
-		backgroundColor: ishighlighted ? 'var(--epods--input-boxes-bg-hover)' : 'var(--epods--input-boxes-bg)',
+		backgroundColor: ishighlighted ? 'var(--epods--color-bg-inactive-boxes-hover)' : 'var(--epods--color-bg-inactive-boxes)',
 		marginRight: '8px',
 		paddingLeft: '0px',
 	};

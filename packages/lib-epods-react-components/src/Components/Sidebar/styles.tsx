@@ -27,9 +27,9 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		cursor: 'pointer',
 		display: 'flex',
 		alignItems: 'center',
-		backgroundColor: isactive === 'true' ? 'var(--epods--item-selected)' : 'var(--epods--item-bg)',
-		borderRightColor: isactive === 'true' ? 'var(--epods--item-selected-mark)' : 'var(--epods--item-bg)',
-		color: isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)',
+		backgroundColor: isactive === 'true' ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
+		borderRightColor: isactive === 'true' ? 'var(--epods--color-bg-highlight-active)' : 'var(--epods--color-bg-transparent)',
+		color: isactive === 'true' ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
 		fontSize: 18,
 		fontFamily: 'var(--epods--font-base-semibold)',
 		fontWeight: 'normal',
@@ -38,8 +38,8 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 
 		':hover': {
 			textDecoration: 'none',
-			color: isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--item-hover-text)',
-			backgroundColor: isactive === 'true' ? 'var(--epods--item-selected)' : 'var(--epods--item-hover)',
+			color: isactive === 'true' ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
+			backgroundColor: isactive === 'true' ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-hover)',
 		},
 		':focus': {
 			...focusRingOutline,
@@ -70,7 +70,7 @@ export const STYLES: Record<string, StyleObject> = {
 		backgroundColor: 'var(--epods--color-bg)',
 		// trick to make "fake" borders collapse
 		marginTop: '1px',
-		outline: `1px solid var(--epods--border-color-separator)`,
+		outline: `1px solid var(--epods--color-border-light)`,
 	},
 	LAST_GROUP: {
 		marginTop: 'auto',
@@ -81,7 +81,7 @@ export const STYLES: Record<string, StyleObject> = {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
-		color: 'var(--epods--color-text-brand)',
+		color: 'var(--epods--color-text-brand-blue)',
 	},
 	ICON_WITH_TEXT: {
 		marginRight: Theme.sizing.scale300,
@@ -92,11 +92,11 @@ export const STYLES: Record<string, StyleObject> = {
 		textOverflow: 'ellipsis',
 		overflowX: 'hidden',
 		fontFamily: 'inherit',
-		color: 'var(--epods--item-selected-text)',
+		color: 'var(--epods--color-text-primary)',
 	},
 	COLLAPSE_BUTTON_CONTAINER: {
 		// trick to make "fake" borders collapse
 		marginTop: '1px',
-		outline: `1px solid var(--epods--border-color-separator)`,
+		outline: `1px solid var(--epods--color-border-light)`,
 	},
 };

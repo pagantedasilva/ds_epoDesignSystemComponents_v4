@@ -3,9 +3,9 @@
 exports[`Tabs-motion component is rendered 1`] = `
 <div
   class="epo_ag epo_ah epo_ai epo_aj epo_ak"
-  data-epo="epo-tabs-20x"
+  data-epo="epo-tabs-30x"
   data-testid="epo-tabs"
-  part="epo-tabs-20x"
+  part="epo-tabs-30x"
 >
   <div
     aria-orientation="horizontal"
@@ -93,9 +93,9 @@ exports[`Tabs-motion component is rendered 1`] = `
 exports[`Tabs-motion component is rendered with icons 1`] = `
 <div
   class="epo_ag epo_ah epo_ai epo_aj epo_ak"
-  data-epo="epo-tabs-20x"
+  data-epo="epo-tabs-30x"
   data-testid="epo-tabs-icon"
-  part="epo-tabs-20x"
+  part="epo-tabs-30x"
 >
   <div
     aria-orientation="horizontal"
@@ -118,8 +118,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
         data-baseweb="artwork-container"
       >
         <i
-          class="epo-icons icon-open_in_new"
-          style="font-size: 18px; width: 18px; height: 18px; box-sizing: content-box;"
+          class="undefined epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo-icons icon-open_in_new"
         />
       </div>
       First
@@ -139,8 +138,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
         data-baseweb="artwork-container"
       >
         <i
-          class="epo-icons icon-open_in_new"
-          style="font-size: 18px; width: 18px; height: 18px; box-sizing: content-box;"
+          class="undefined epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo-icons icon-open_in_new"
         />
       </div>
       Second
@@ -160,8 +158,7 @@ exports[`Tabs-motion component is rendered with icons 1`] = `
         data-baseweb="artwork-container"
       >
         <i
-          class="epo-icons icon-open_in_new"
-          style="font-size: 18px; width: 18px; height: 18px; box-sizing: content-box;"
+          class="undefined epo_cv epo_cw epo_cx epo_cy epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_d4 epo-icons icon-open_in_new"
         />
       </div>
       Third

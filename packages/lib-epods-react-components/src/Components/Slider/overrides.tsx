@@ -33,8 +33,8 @@ export const overrides = (props: ISmartProps, ref: any) => {
 		Tick: {
 			style: ({ $theme }: any) => {
 				return {
-					fontFamily: $theme.slider.fontFamily,
-					color: $theme.slider.fontColor,
+					fontFamily:"var(--epods--font-base)",
+					color: "var(--epods--color-text-primary)",
 				};
 			},
 		},

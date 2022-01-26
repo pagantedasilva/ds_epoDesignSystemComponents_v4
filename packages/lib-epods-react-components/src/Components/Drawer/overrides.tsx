@@ -27,11 +27,21 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 			},
 		},
 		DrawerContainer: {
-			style: () => ({
-				boxShadow: '0px 8px 16px 0px rgba(94, 124, 143,0.3)',
-				backgroundColor: 'var(--epods--color-bg)',
-				zIndex: 'var(--epods--zindex-drawer)' as any,
-			}),
+			style: () => {
+				let _shadowMap: any = {
+					'left': 'var(--epods--box-shadow-forth-right)',
+					'right': 'var(--epods--box-shadow-forth-left)',
+					'top': 'var(--epods--box-shadow-forth-bottom)',
+					'bottom': 'var(--epods--box-shadow-forth-top)',
+				}
+				let _shadow = 'var(--epods--box-shadow-forth-left)';
+				_shadow = props.anchor ? _shadowMap[props.anchor] : _shadow;
+				return {
+					boxShadow: _shadow,
+					backgroundColor: 'var(--epods--color-bg)',
+					zIndex: 'var(--epods--zindex-drawer)' as any,
+				}
+			},
 		},
 		Root: {
 			style: {

@@ -103,7 +103,7 @@ export const BaseComponentStyling = (props: any) => ({
 					? styles.boxShadow
 						? // merge box shadow with focus ring
 						  {
-								boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-focus)`,
+								boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-border-focus)`,
 						  }
 						: focusRing
 					: {}),

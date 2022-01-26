@@ -104,17 +104,17 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 			if (kind === 'circle') {
 				return {
 					top: 'unset',
-					fontFamily: $theme.slider.fontFamily,
-					color: $theme.slider.fontColor,
+					fontFamily: "var(--epods--font-base)",
+					color: "var(--epods--color-text-primary)",
 					outline: 'none',
 					backgroundColor: 'none',
 				};
 			}
 			return {
-				fontFamily: $theme.slider.fontFamily,
-				color: $theme.slider.fontColor,
-				fontSize: $theme.slider.fontSize,
-				lineHeight: $theme.slider.lineHeight,
+				fontFamily: "var(--epods--font-base)", 
+				color: "var(--epods--color-text-primary)",
+				fontSize: "var(--epods--font-size-p)",
+				lineHeight: "var(--epods--line-height-p)",
 				top: $theme.slider.thumbValueTop,
 				width: 'auto',
 				height: $theme.slider.thumbTickHeight,

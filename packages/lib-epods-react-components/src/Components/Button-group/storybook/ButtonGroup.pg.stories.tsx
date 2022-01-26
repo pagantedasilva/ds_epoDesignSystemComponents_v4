@@ -193,7 +193,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 					<Button>Manager</Button>
 					<Button iconBefore="star">Favorites</Button>
 					<DropdownButton
-						icon="create"
+						icon="mode_edit"
 						multiselect
 						styleListContainer={{
 							width: '300px',

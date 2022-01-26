@@ -22,7 +22,7 @@ export const panelContentStyles = () => {
 			return {
 				...paddingSize('0', '0', '0', '0'),
 				transitionDuration: '0s',
-				backgroundColor: 'var(--epods--panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-second-elevation)',
 				color: $theme.panel.panelTextColor,
 			} as StyleObject;
 		},
@@ -61,7 +61,7 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				outline: $isFocused ? '2px solid ' + $theme.colors.focus : undefined,
 				outlineOffset: '0',
 				//...ellipsis, //TODO: to implement like card, need layout
-				backgroundColor: 'var(--epods--panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-second-elevation)',
 				...paddingSize(
 					$theme.panel.panelPadding,
 					$theme.panel.panelPadding,
