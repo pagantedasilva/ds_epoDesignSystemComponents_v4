@@ -89,7 +89,6 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 		let activeTabset: TabSetNode | undefined = undefined;
 		let rootRow = modelToAnalyse.getRoot();
 
-		console.log(`Too doing analysis (${updateIfNeeded})`);
 		// find the tabset that is currently active, and also the first tabset (as fallback)
 		modelToAnalyse.visitNodes(node => {
 			if (!prioTabset && node.getType().toLowerCase() === 'tabset') prioTabset = node as TabSetNode;
@@ -102,8 +101,6 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 		// call analyze row with root
 		const size = analyseRow(rootRow, updateIfNeeded);
 
-		console.log('done');
-
 		const result: State = {
 			model: modelToAnalyse,
 			activeTabset: activeTabset,
@@ -113,9 +110,6 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 			heightNeeded: size.heightNeeded,
 		};
 
-		console.log(modelToAnalyse.toJson());
-
-		console.log(`SIZE : ${size.heightNeeded} x ${size.widthNeeded}`);
 		return result;
 	};
 
@@ -181,12 +175,6 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 			let success = false;
 
 			modelToAdapt.model.visitNodes(node => {
-				console.log(node.getType() + ' is ' + node.getId());
-				if (node.getParent()) {
-					console.log(' and parent is: ' + node!.getParent()!.getId());
-				} else {
-					console.log('none');
-				}
 				if (node.getType().toLowerCase() === 'tab' && node.getParent()?.getId() !== targetTabset!.getId()) {
 					tabsToMove.push(node);
 				}
@@ -213,7 +201,6 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 
 			if (targetRow) {
 				modelToAdapt.model.visitNodes(node => {
-					console.log(node.getType() + ' is ' + node.getId());
 					if (node.getType().toLowerCase() === 'tabset' && node.getId() !== activeTabset.getId()) {
 						tabSetsToMove.push(node);
 					}
@@ -222,16 +209,8 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 				tabSetsToMove.forEach(node => {
 					let mv = Actions.moveNode(node.getId(), targetRow!.getId(), DockLocation.BOTTOM, -1);
 
-					console.log(mv);
-
-					console.log('before parent IS ' + node.getParent()!.getId());
-					console.log('node is ');
-					console.log(node);
 					modelToAdapt.model.doAction(mv);
 					success = true;
-
-					// targetRow = node.getParent();
-					console.log('after parent IS ' + node.getParent()!.getId());
 				});
 			}
 
@@ -244,7 +223,6 @@ export default function useFlexLayout(): FlexLayoutActionsType {
 		migrateModel: (sourceModel, targetModel) => {
 			let actions: Action[] = [];
 			let lastTabSet: TabSetNode;
-			console.log('migrating model');
 
 			// Which nodes need to be deleted from target?
 			targetModel.model.visitNodes(node => {

@@ -97,7 +97,6 @@ export const analyseModel = (modelToAnalyse: Model, updateIfNeeded: boolean = fa
 	let activeTabset: TabSetNode | undefined = undefined;
 	let rootRow = modelToAnalyse.getRoot();
 
-	console.log('Too doing analysis (' + updateIfNeeded);
 	// find the tabset that is currently active, and also the first tabset (as fallback)
 	modelToAnalyse.visitNodes(node => {
 		if (!prioTabset && node.getType().toLowerCase() === 'tabset') prioTabset = node as TabSetNode;

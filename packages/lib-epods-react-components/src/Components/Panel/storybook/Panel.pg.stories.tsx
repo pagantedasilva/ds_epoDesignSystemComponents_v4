@@ -1,22 +1,22 @@
 import React, { useState } from 'react';
-import { PanelFooter, StatefulPanel, Panel } from '..';
-import { useStyletron } from '../../../Themes';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { PanelFooter, Panel } from '..';
 import { Button } from '../../Button';
-import { Checkbox } from '../../Checkbox';
-import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
-import MemoPanel, { Panel as _Panel, IPropTypes } from './PanelDoc';
+import { IPropTypes } from './PanelDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { PanelState } from 'baseui/accordion';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
 export default {
 	title: 'Drupal/Information/Panel',
 	component: Notification,
 	argTypes: {
 		title: { table: { category: 'Content' }, defaultValue: 'Panel header ' },
-		headerEllipsis: { table: { category: 'Content', disable: true }, type: 'boolean', defaultValue: 'Panel header ' },
+		headerEllipsis: {
+			table: { category: 'Content', disable: true },
+			type: 'boolean',
+			defaultValue: 'Panel header ',
+		},
 		children: { table: { disable: true } },
 		//action: { table: { category: 'Content' } },
 		//onAction: { table: { category: 'Content' } },
@@ -51,9 +51,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
-					<style>
-						{playgroundStyles}
-					</style>
+					<style>{playgroundStyles}</style>
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
 				</div>
