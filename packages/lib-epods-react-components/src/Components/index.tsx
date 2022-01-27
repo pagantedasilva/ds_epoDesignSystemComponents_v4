@@ -82,3 +82,4 @@ export { SplitButton } from './Split-button';
  * PoC
  */
 //export { Shell } from './Shell';
+export { EpoFlexlayout } from './Flexlayout';

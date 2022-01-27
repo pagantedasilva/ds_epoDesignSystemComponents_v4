@@ -1,10 +1,20 @@
-import { Model } from 'flexlayout-react';
+import { Model, Node as FLNode } from 'flexlayout-react';
 
 export type State = {
 	model: Model;
 	componentMap: Record<string, any>;
 	instanceProps: Record<string, object>;
+	// activeTabset: FLNode | undefined;
+	// prioTabset: FLNode | undefined;
+	// widthNeeded?: number;
+	// heightNeeded?: number;
+	// rootRow?: FLNode | undefined;
 };
+
+// export interface IDimensions {
+// 	widthNeeded: number;
+// 	heightNeeded: number;
+// }
 
 type ADD_TAB_ACTION = {
 	type: 'ADD_COMPONENT_INSTANCE';
@@ -47,4 +57,9 @@ export type FlexLayoutActionsType = {
 	deleteTab: (id: string) => void;
 	getTabs: () => TabType[] | [];
 	addTabSet: (config: TabConfig) => void;
+	// analyseModel: (modelToAnalyse: State, updateIfNeeded: boolean) => State;
+	// cloneModel: (modelToClone: State) => State;
+	// stackZAxis: (modelToAdapt: State) => State | undefined;
+	// stackYAxis: (modelToAdapt: State) => State | undefined;
+	// migrateModel: (sourceModel: State, targetModel: State) => void;
 };
