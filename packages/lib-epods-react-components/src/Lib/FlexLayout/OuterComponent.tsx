@@ -1,7 +1,7 @@
 import React from 'react';
 import { nanoid } from 'nanoid';
 import { Button } from '../../Components/Button';
-import { DocInput as Input } from '../../Components/Input/storybook/InputDoc';
+import { Input } from '../../Components/Input';
 import { LayoutContainer } from './styles';
 import useFlexLayout from './utils/hooks/useFlexLayout';
 
