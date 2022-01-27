@@ -125,12 +125,12 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		},
 		MaskToggleShowIcon: {
 			component: (props: any) => (
-				<MIcon icon="visibility" size="1.rem" color="var(--epods--color-text-primary)" {...props} />
+				<MIcon icon="visibility" size="small" color="var(--epods--color-text-primary)" {...props} />
 			),
 		},
 		MaskToggleHideIcon: {
 			component: (props: any) => (
-				<MIcon icon="visibility" size="1.rem" color="var(--epods--color-text-primary)" {...props} />
+				<MIcon icon="visibility" size="small" color="var(--epods--color-text-primary)" {...props} />
 			),
 		},
 		ClearIconContainer: {
