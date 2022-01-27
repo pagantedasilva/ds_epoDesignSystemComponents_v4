@@ -75,7 +75,7 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 					style: {
 						...popOverBodyStyle(),
 						...paddingSize('0', '0', '0', '0'),
-					},
+					} as any,
 					props: {
 						'data-epo': 'epo-dropdown', // TODO add version suffix
 					},
