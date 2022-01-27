@@ -1,12 +1,11 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import { FormControl } from '../../Form-control';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Textarea, TextareaProps } from '..';
+import { Textarea } from '..';
 import { IPropTypes } from './TextareaDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Forms/Textarea',
 	component: Textarea,
@@ -15,15 +14,15 @@ export default {
 		'aria-describedby': { table: { disable: true } },
 		'aria-labelledby': { table: { disable: true } },
 		error: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
+		warning: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		positive: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		placeholder: { table: { disable: true } },
 		clearable: { table: { disable: true } },
 		disabled: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		readOnly: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		resizable: { table: { category: 'Theme and layout' } },
-		//size: {table: {category: 'Events'}},
 		size: {
-			table: { category: 'Theming and layout' },
+			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
 			options: ['mini', 'compact', 'default', 'large'],
 		},
@@ -55,36 +54,36 @@ export default {
 			source: {
 				type: 'code',
 				code: `export const Example = ({ error, disabled, positive, ...args }: IExampleTypes) => {
-	const [value, setValue] = React.useState('');
-	const maxChars = 50;
-	return (
-		<div className="p-xs my-0">
-			<FormControl
-				error={error || value?.length > maxChars}
-				disabled={disabled}
-				positive={positive}
-				label={
-					<>
-						Textarea: <span className="regular">(optional)</span>
-					</>
-				}
-				caption={() => (
-					<>
-						Counter: {value?.length} / {maxChars}
-					</>
-				)}
-			>
-				<Textarea
-					{...args}
-					placeholder="Placeholder"
-					id="textarea"
-					value={value}
-					onChange={(e: any) => setValue(e.target.value)}
-				></Textarea>
-			</FormControl>
-		</div>
-	);
-};`,
+						const [value, setValue] = React.useState('');
+						const maxChars = 50;
+						return (
+							<div className="p-xs my-0">
+								<FormControl
+									error={error || value?.length > maxChars}
+									disabled={disabled}
+									positive={positive}
+									label={
+										<>
+											Textarea: <span className="regular">(optional)</span>
+										</>
+									}
+									caption={() => (
+										<>
+											Counter: {value?.length} / {maxChars}
+										</>
+									)}
+								>
+									<Textarea
+										{...args}
+										placeholder="Placeholder"
+										id="textarea"
+										value={value}
+										onChange={(e: any) => setValue(e.target.value)}
+									></Textarea>
+								</FormControl>
+							</div>
+						);
+					};`,
 			},
 			page: () => (
 				<div className="docstable">
