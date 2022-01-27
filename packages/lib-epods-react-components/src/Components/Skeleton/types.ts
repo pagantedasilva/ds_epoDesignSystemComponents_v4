@@ -1,4 +1,4 @@
-import { OverridesT } from 'baseui/skeleton';
+import { SkeletonOverrides } from 'baseui/skeleton';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
@@ -34,7 +34,7 @@ export interface ISharedOwnProps {
 	/**
 	 *
 	 */
-	overrides?: OverridesT;
+	overrides?: SkeletonOverrides;
 }
 
 // External libraries props shared between smart and dummy

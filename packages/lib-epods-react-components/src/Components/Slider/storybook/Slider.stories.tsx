@@ -127,8 +127,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<_Slider
@@ -140,8 +140,8 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								background: 'linear-gradient(to right, transparent calc(100% - 0.2rem), #aaaaaa 0)',
-								backgroundSize: 'calc((100% - 4 * 0.2rem)/5 + 0.2rem) 100%',
+								backgroundColor: 'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
+								backgroundSize: 'calc((100% - 4 * 2px)/5 + 2px) 100%',
 								padding: 0,
 							},
 						},
@@ -173,21 +173,21 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Root: {
 									style: {
-										background:
-											'linear-gradient(to right, transparent calc(100% - 0.2rem), #aaaaaa 0)',
-										backgroundSize: 'calc((100% - 4 * 0.2rem)/5 + 0.2rem) 100%',
+										backgroundColor:
+											'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
+										backgroundSize: 'calc((100% - 4 * 2px)/5 + 2px) 100%',
 										padding: 0,
 									},
 								},

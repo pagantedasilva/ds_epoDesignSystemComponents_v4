@@ -1,0 +1,44 @@
+/**
+* Tabs
+*/
+[data-epo='epo-tabs'] [role='tablist'] button:focus {
+	outline: none !important;
+	box-shadow: 0 0 0 2px var(--epods--color-border-focus) inset;
+	border-radius: var(--epods--border-radius);
+}
+
+.tree-node__branch[data-selected='true'] {
+	background-color: var(--epods--color-bg-active);
+	border-right-color: var(--epods--color-bg-highlight-active);
+}
+
+//TODO: refactor the styles with css-in-jss using ThemeProvider vars
+[data-baseweb='tab-list'] {
+	button[data-baseweb='tab'] {
+		flex-shrink: 0;
+		background-color: var(--epods--color-bg-transparent);
+		color: var(--epods--color-text-tab);
+		font-family: var(--epods--font-base-semibold);
+		font-size: var(--epods--tab-font-size);
+		line-height: var(--epods--tab-height);
+		padding: var(--epods--tab-padding);
+		border-radius: 0;
+
+		&:hover {
+			background-color: var(--epods--color-bg-transparent);
+			color: var(--epods--color-text-tab-hover);
+		}
+		&:disabled {
+			background-color: var(--epods--color-bg-transparent);
+			color: var(--epods--color-text-tab-disabled);
+		}
+		&[aria-selected='true'] {
+			background-color: var(--epods--color-bg-transparent);
+			color: var(--epods--color-text-primary-action);
+		}
+	}
+}
+[data-baseweb='artwork-container'] {
+	font-size: var(--epods--tab-icon-size);
+	margin-right: var(--epods--tab-icon-margin);
+}

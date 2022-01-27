@@ -1,8 +1,7 @@
 import React from 'react';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { IPropTypes } from './SpinnerDoc';
 
-import { Spinner } from '../index';
+import { Spinner, SpinnerProps } from '../index';
 
 export default {
 	title: 'Information/Spinner',
@@ -26,25 +25,31 @@ export default {
 	},
 };
 
-export const Info = (args: IPropTypes) => {
-	return <Spinner {...args} />;
+export const Info = (args: SpinnerProps) => {
+	return <Spinner {...args}  />;
 };
 
-export const Themes = (args: IPropTypes) => {
+export const Themes = (args: SpinnerProps) => {
 	return (
 		<div style={{ display: 'flex', justifyContent: 'space-between', width: '300px' }}>
 			<Spinner {...args} theme="default" />
 			<Spinner {...args} theme="warning" />
+			<Spinner {...args} theme="success" />
 			<Spinner {...args} theme="error" />
-			<Spinner {...args} theme="positive" />
 		</div>
 	);
 };
 
-export const PresetSize = ({ presetSize = 'large', ...rest }: IPropTypes) => {
-	return <Spinner presetSize={presetSize} {...rest} />;
+export const Sizes = (args: SpinnerProps) => {
+	return (
+		<div style={{ display: 'flex', justifyContent: 'space-between', width: '300px' }}>
+			<Spinner {...args} size="small" />
+			<Spinner {...args} size="medium" />
+			<Spinner {...args} size="large" />
+		</div>
+	);
 };
 
-export const CustomSize = ({ size = '150px', ...rest }: IPropTypes) => {
-	return <Spinner size={size} {...rest} />;
+export const Custom = (args: SpinnerProps) => {
+	return <Spinner customSize="20px" customWidth="10px" customTrackColor="purple" customActiveColor="#ffe0e0" {...args} />;
 };

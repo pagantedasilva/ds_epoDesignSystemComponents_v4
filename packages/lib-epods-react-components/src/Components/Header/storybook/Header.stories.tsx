@@ -11,6 +11,8 @@ import { Button } from '../../Button';
 import { Avatar } from '../../Avatar';
 import { useStyletron } from '../../../Themes';
 
+const logo = require('./EPO-logo.gif');
+
 export default {
 	title: 'Navigation/Header',
 	component: Header,
@@ -28,27 +30,16 @@ export default {
 };
 
 const MenuSection = (
-	<div style={{ display: 'flex', marginLeft: '6rem' }}>
-		<div
-			className="mr-l"
-			style={{
-				whiteSpace: 'nowrap',
-			}}
-		>
-			<Link href={'#'} iconBefore="home">
-				Go to Home
-			</Link>
-		</div>
-		<div className="mr-l" style={{ whiteSpace: 'nowrap' }}>
-			<Link href={'#'} iconBefore="account_balance">
-				Go to Orders
-			</Link>
-		</div>
-		<div className="mr-l" style={{ whiteSpace: 'nowrap' }}>
-			<Link href={'#'} iconBefore="receipt">
-				Go to Invoices
-			</Link>
-		</div>
+	<div className="d-flex ml-xl">
+		<Link href={'#'} iconBefore="home" className="mr-l text-nowrap">
+			Go to Home
+		</Link>
+		<Link href={'#'} iconBefore="account_balance" className="mr-l text-nowrap">
+			Go to Orders
+		</Link>
+		<Link href={'#'} iconBefore="receipt" className="mr-l text-nowrap">
+			Go to Invoices
+		</Link>
 	</div>
 );
 
@@ -60,7 +51,6 @@ export const UtilityComponent = () => {
 	};
 	const [activeKeyDrawer, setActiveKeyDrawer] = useState(defaultConfig);
 	const [activeKey, setActiveKey] = useState('create');
-	const [css]: any = useStyletron();
 
 	return (
 		<div style={{ display: 'flex', alignItems: 'center', height: '100%' }}>
@@ -75,7 +65,7 @@ export const UtilityComponent = () => {
 			{/*These buttons are used till we implement the toolbar component */}
 			<Button
 				theme="toggle"
-				iconBefore="create"
+				iconBefore="mode_edit"
 				className="h-100 px-l border-0 rounded-0"
 				isSelected={activeKeyDrawer['create']}
 				onClick={() => {
@@ -95,8 +85,7 @@ export const UtilityComponent = () => {
 			/>
 			<Button
 				theme="toggle"
-
-				style={{width: '60px'}}
+				style={{ width: '60px' }}
 				className="h-100 px-l border-0 rounded-0"
 				isSelected={activeKeyDrawer['userProfile']}
 				onClick={() => {
@@ -104,7 +93,7 @@ export const UtilityComponent = () => {
 					setActiveKeyDrawer({ ...defaultConfig, userProfile: true });
 				}}
 			>
-					<Avatar name="Agustin Bernal" />
+				<Avatar name="Agustin Bernal" />
 			</Button>
 			<Drawer
 				showBackdrop={false}
@@ -113,7 +102,7 @@ export const UtilityComponent = () => {
 				onClose={() => {
 					setActiveKeyDrawer({ ...activeKeyDrawer, [activeKey]: false });
 				}}
-				offset="7.5rem"
+				offset="75px"
 			>
 				<DrawerTitle>{activeKey.substring(0, 1).toUpperCase() + activeKey.substring(1)}</DrawerTitle>
 			</Drawer>
@@ -122,44 +111,44 @@ export const UtilityComponent = () => {
 };
 
 export const LogoDrawerBrandNameHeader = ({ ...args }: HeaderProps) => {
-			const [displaySidebar, setDisplaySidebar] = useState(false);
+	const [displaySidebar, setDisplaySidebar] = useState(false);
 
-			return (
-				<div style={{ margin: 0 }}>
-					<Header
-						id="header-basic"
-						logo={'./EPO-logo.gif'}
-						appName="This is a title"
-						globalMenu
-						onClickGlobalMenu={() => {
-							setDisplaySidebar(displaySidebar => !displaySidebar);
-						}}
-						leftSide={MenuSection}
-						rightSide={<UtilityComponent />}
-						backgroundColor="white"
-						zIndex={100}
-					/>
-					{displaySidebar && (
-						<Sidebar>
-							<SidebarGroup aria-label="Actions">
-								<SidebarItem icon="account_balance" href="#">
-									Menu Item
-								</SidebarItem>
-								<SidebarItem icon="account_balance" href="#" isActive>
-									Medium menu item
-								</SidebarItem>
-								<SidebarItem icon="account_balance" href="#">
-									This is a long menu item
-								</SidebarItem>
-								<SidebarItem icon="account_balance" href="#">
-									This is a very very long menu item, This is a very very long menu item
-								</SidebarItem>
-							</SidebarGroup>
-						</Sidebar>
-					)}
-				</div>
-			);
-		};
+	return (
+		<div style={{ margin: 0 }}>
+			<Header
+				id="header-basic"
+				logo={logo.default}
+				appName="This is a title"
+				globalMenu
+				onClickGlobalMenu={() => {
+					setDisplaySidebar(displaySidebar => !displaySidebar);
+				}}
+				leftSide={MenuSection}
+				rightSide={<UtilityComponent />}
+				backgroundColor="var(--epods--color-bg)"
+				zIndex={100}
+			/>
+			{displaySidebar && (
+				<Sidebar>
+					<SidebarGroup aria-label="Actions">
+						<SidebarItem icon="account_balance" href="#">
+							Menu Item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#" isActive>
+							Medium menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#">
+							This is a long menu item
+						</SidebarItem>
+						<SidebarItem icon="account_balance" href="#">
+							This is a very very long menu item, This is a very very long menu item
+						</SidebarItem>
+					</SidebarGroup>
+				</Sidebar>
+			)}
+		</div>
+	);
+};
 
 export const BrandNameAndDrawerMenuInHeader = () => {
 	const [displaySidebar, setDisplaySidebar] = useState(false);
@@ -174,7 +163,7 @@ export const BrandNameAndDrawerMenuInHeader = () => {
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
-				backgroundColor="white"
+				backgroundColor="var(--epods--color-bg)"
 				zIndex={100}
 			/>
 			{displaySidebar && (
@@ -211,7 +200,7 @@ export const OnlyDrawerMenuInHeader = () => {
 				}}
 				leftSide={MenuSection}
 				rightSide={<UtilityComponent />}
-				backgroundColor="white"
+				backgroundColor="var(--epods--color-bg)"
 				zIndex={101}
 			/>
 			{displaySidebar && (
@@ -232,6 +221,65 @@ export const OnlyDrawerMenuInHeader = () => {
 					</SidebarGroup>
 				</Sidebar>
 			)}
+		</div>
+	);
+};
+
+export const SampleHeaderWithoutFlexLayout = () => {
+	const [displaySidebar, setDisplaySidebar] = useState(false);
+	const [css] = useStyletron();
+
+	return (
+		<div className={css({ margin: 0 })}>
+			<Header
+				globalMenu
+				onClickGlobalMenu={() => {
+					setDisplaySidebar(displaySidebar => !displaySidebar);
+				}}
+				leftSide={MenuSection}
+				rightSide={<UtilityComponent />}
+				backgroundColor="var(--epods--color-bg)"
+				zIndex={101}
+			/>
+			<div
+				className={css({
+					backgroundColor: 'var(--epods--color-bg)',
+					boxShadow: '3px 0px 3px -3px gray',
+					height: '100vh',
+					overflow: 'hidden',
+					display: 'flex',
+				})}
+			>
+				{displaySidebar && (
+					<Sidebar>
+						<SidebarGroup aria-label="Actions" className="border-top-0">
+							<SidebarItem icon="account_balance" href="#">
+								Menu Item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#" isActive>
+								Medium menu item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#">
+								This is a long menu item
+							</SidebarItem>
+							<SidebarItem icon="account_balance" href="#">
+								This is a very very long menu item, This is a very very long menu item
+							</SidebarItem>
+						</SidebarGroup>
+					</Sidebar>
+				)}
+				<div className={'p-m ' + css({ display: 'flex', flex: '1', flexDirection: 'column' })}>
+					<h1>Container application</h1>
+					<p>The current implementation is a sample of using header without Flex Layout libray</p>
+					<p>
+						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
+						labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+						laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in
+						voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat
+						non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+					</p>
+				</div>
+			</div>
 		</div>
 	);
 };

@@ -17,7 +17,7 @@ export const Checkbox = {
 	tickFillDisabled: 'var(--epods--checkbox-tickFillDisabled)',
 	tickBorder: 'var(--epods--checkbox-tickBorder)',
 	tickBorderError: 'var(--epods--checkbox-tickBorderError)', // TODO: not defined yet
-	tickMarkFill: ThemeColors.white,
+	tickMarkFill: 'var(--epods--color-text-inverted)',
 	tickMarkFillError: ThemeColors.white,
 	tickMarkFillDisabled: ThemeColors.white,
 };
@@ -48,7 +48,7 @@ export const CustomCheckbox = {
 	tickFillPositiveSelectedHover: 'var(--epods--color-lightgreen-600)', // TODO: not defined yet
 	tickFillPositiveSelectedHoverActive: 'var(--epods--color-lightgreen-900)', // TODO: not defined yet
 	tickBorderPositive: 'var(--epods--color-bluegrey-100)', // TODO: not defined yet
-	labelColorDisabled: 'var(--epods--color-grey-500)',
+	labelColorDisabled: 'var(--epods--color-text-disabled)',
 	tickFillCustomIcon: 'grey', // TODO: tbd #
 	tickFillCustomIconChecked: 'black', // TODO: tbd #
 };

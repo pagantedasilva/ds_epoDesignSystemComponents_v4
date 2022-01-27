@@ -1,8 +1,5 @@
 import React from 'react';
-import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
-import { MIcon } from '../Icon';
 import {
 	InputEpoCustoms,
 	InputBaseFontStyle,
@@ -16,22 +13,8 @@ import {
 } from '../Input/styles';
 import { IDummyProps } from '../Input/types';
 
-const CloseIcon = ({ style, ...args }: any) => {
-	const [css]: any = useStyletron();
-	return (
-		<MIcon
-			{...args}
-			icon="clear"
-			size="1.8rem"
-			role="button"
-			tabIndex={0}
-			className={css({
-				cursor: 'pointer',
-				':focus': focusRing,
-			})}
-		/>
-	);
-};
+import * as meta from '../../meta-data.json';
+import { CloseIconComponent } from '../../Utilities/utils/Theming';
 
 export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any, noDataAriaProps: any) => {
 	const { clearOnEscape, autoComplete, autoFocus, inputRef, className, ...rest } = noDataAriaProps;
@@ -48,7 +31,8 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				};
 			},
 			props: {
-				'data-epo': 'epo-input',
+				'data-epo': `epo-input-${meta.version}`,
+				part: `epo-input-${meta.version}`,
 			},
 		},
 		InputContainer: {
@@ -67,19 +51,11 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 					...InputDisabledStyle($theme, props),
 					...InputColorStyle($theme, props),
 					backgroundColor: 'transparent',
+					color: 'var(--epods--color-text-primary)',
 				};
 			},
 		},
 		ClearIcon: {
-			// style: () => {
-			// 	return {
-			// 		fill: 'var(--epods--color-grey-950)',
-			// 		position: 'relative',
-			// 		zIndex: 2,
-			// 		paddingRight: '1.8rem', // Trick to hide the original icon
-			// 		':focus': focusRing,
-			// 	};
-			// },
 			component: ({
 				$isFocused,
 				$isFocusVisible,
@@ -90,7 +66,7 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 				$required,
 				$adjoined,
 				...args
-			}: any) => <CloseIcon {...args} />,
+			}: any) => <CloseIconComponent {...args} />,
 		},
 		MaskToggleButton: {
 			style: () => {
@@ -102,23 +78,13 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		ClearIconContainer: {
 			style: () => {
 				return {
-					paddingRight: props.iconAfter ? '0' : '1.2rem', // Trick to hide the original icon
-					// ':before': {
-					// 	content: "'close' !important",
-					// 	fontFamily: 'Material Icons',
-					// 	display: 'block',
-					// 	position: 'absolute',
-					// 	zIndex: 1,
-					// 	color: '#5E7C8F',
-					// 	fontSize: '1.8rem',
-					// },
+					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
 				};
 			},
 		},
 		EndEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					//...inputBackStyle,
 					...IconAfterInputStyles($theme),
 					backgroundColor: 'transparent',
 				};
@@ -127,7 +93,6 @@ export const overridesInput = (props: IDummyProps, dataProps: any, dataAria: any
 		StartEnhancer: {
 			style: ({ $theme }: any) => {
 				return {
-					//...inputBackStyle,
 					...IconBeforeInputStyles($theme),
 					backgroundColor: 'transparent',
 				};

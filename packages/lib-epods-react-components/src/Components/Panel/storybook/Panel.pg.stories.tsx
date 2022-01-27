@@ -6,7 +6,7 @@ import { Button } from '../../Button';
 import { Checkbox } from '../../Checkbox';
 import { FormControl } from '../../Form-control';
 import { Link } from '../../Link';
-import MemoPanel, { DocPanel as _Panel, IPropTypes } from './PanelDoc';
+import MemoPanel, { Panel as _Panel, IPropTypes } from './PanelDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -54,12 +54,8 @@ export default {
 					<style>
 						{playgroundStyles}
 					</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -91,8 +87,8 @@ export const PlaygroundLite = ({
 		<div
 			className="p-m my-0"
 			style={{
-				width: '50rem',
-				height: '25rem',
+				width: '500px',
+				height: '250px',
 			}}
 		>
 			<Panel
@@ -109,7 +105,7 @@ export const PlaygroundLite = ({
 					lobortis in mauris.
 				</p>
 				<div className={detail ? 'd-block' : 'd-none'}>
-					<p style={{ background: 'var(--epods--color-bluegrey-50)' }} className="p-s bt-1">
+					<p style={{ backgroundColor: 'var(--epods--color-bluegrey-50)' }} className="p-s bt-1">
 						Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis
 						nisl. Maecenas aliquet mauris ut tempus.
 					</p>

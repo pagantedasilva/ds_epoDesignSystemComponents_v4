@@ -1,13 +1,14 @@
-import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+import { focusRingNoGap } from '../../Themes/base/focusRing';
+import { borderColor, borderRadius, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 
 export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boolean) => {
 	return {
 		...borderWidth($theme.input.inputBorderWidth),
 		...borderColor($theme.colors.inputBorder),
-		...borderRadius('0.4rem'),
+		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
-		margin: '0.2rem',
+		...marginSize('2px', '2px', '2px', '2px'),
 		':hover': {
 			...borderColor($theme.input.inputHoverBorder),
 		},
@@ -20,7 +21,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 				? 'var(--epods--input-mini-height)'
 				: 'var(--epods--input-default-height)',
 		alignItems: 'center',
-		backgroundColor: $theme.colors.white,
+		backgroundColor: $theme.colors.inputFill,
 	};
 };
 
@@ -29,7 +30,6 @@ export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
 		maxWidth: '100%',
 		minWidth: '0',
 		...$theme.typography.fontBaseP,
-		//fontSize: 'var(--epods--font-size-p)',
 		fontSize:
 			props.size === 'large'
 				? 'var(--epods--input-large-font-size)'
@@ -38,6 +38,7 @@ export const InputBaseFontStyle = ($theme: any, props: IDummyProps) => {
 				: props.size === 'mini'
 				? 'var(--epods--input-mini-font-size)'
 				: 'var(--epods--input-default-font-size)',
+		color: 'var(--epods--color-text-primary)',
 	};
 };
 
@@ -51,38 +52,38 @@ export const InputSpacing = ($theme: any, props: IDummyProps) => {
 
 const InputContainerFocused = ($theme: any, $isFocused: boolean) => {
 	return {
-		boxShadow: $isFocused ? '0 0 0 ' + $theme.input.inputFocusWidth + ' ' + $theme.colors.borderFocus : 'none',
-		...borderColor($theme.colors.inputBorder),
+		...($isFocused ? focusRingNoGap : {}),
+		...borderColor('transparent !important'),
 	};
 };
 
 const InputContainerError = ($theme: any, $error: boolean) => {
 	return {
 		...borderColor($error ? $theme.colors.inputBorderError : $theme.colors.inputBorder),
-		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.white,
+		backgroundColor: $error ? $theme.colors.inputFillError : $theme.colors.inputFill,
 	};
 };
 
 const InputContainerWarning = ($theme: any, $warning: boolean) => {
 	return {
 		...borderColor($warning ? $theme.colors.inputBorderWarning : $theme.colors.inputBorder),
-		backgroundColor: $warning ? $theme.colors.inputFillWarning : $theme.colors.white,
+		backgroundColor: $warning ? $theme.colors.inputFillWarning : $theme.colors.inputFill,
 	};
 };
 
 const InputContainerPositive = ($theme: any, $positive: boolean) => {
 	return {
 		...borderColor($positive ? $theme.colors.inputBorderPositive : $theme.colors.inputBorder),
-		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.white,
+		backgroundColor: $positive ? $theme.colors.inputFillPositive : $theme.colors.inputFill,
 	};
 };
 
 const InputReadonlyStyles = ($theme: any) => {
 	return {
-		backgroundColor: $theme.colors.blueGrey50,
+		backgroundColor: $theme.colors.inputFillReadOnly,
 		...borderColor($theme.colors.inputBorderReadonly),
 		':hover': {
-			backgroundColor: $theme.colors.blueGrey50,
+			backgroundColor: $theme.colors.inputFillReadOnly,
 		},
 	};
 };
@@ -91,10 +92,10 @@ const InputDisabledStyles = ($theme: any) => {
 	return {
 		...borderColor($theme.colors.inputBorderDisabled),
 		...borderWidth($theme.input.inputBorderWidth),
-		backgroundColor: $theme.colors.white,
-		color: $theme.colors.grey600,
+		backgroundColor: $theme.colors.inputFill,
+		color: 'var(--epods--color-text-disabled)',
 		':hover': {
-			backgroundColor: $theme.colors.white,
+			backgroundColor: $theme.colors.inputFill,
 		},
 	};
 };
@@ -113,7 +114,8 @@ export const InputEpoCustoms = (
 	const warningCtrl = $warning ? InputContainerWarning($theme, $warning) : {};
 	const readonlyCtrl = props.readOnly && !props.disabled ? InputReadonlyStyles($theme) : {};
 	const disabledCtrl = props.disabled && !props.readOnly ? InputDisabledStyles($theme) : {};
-	const readOnlyColorType = props.readOnly && props.disabled ? { backgroundColor: $theme.colors.blueGrey50 } : {};
+	const readOnlyColorType =
+		props.readOnly && props.disabled ? { backgroundColor: $theme.colors.inputFillReadOnly } : {};
 
 	return {
 		...focusCtrl,

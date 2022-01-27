@@ -5,19 +5,18 @@ import {
 	valueContainerPaddingStyles,
 	valueContainerInputBadge,
 	optionContentStyle,
-	closeIconStyle,
 	inputSizesStyle,
 	inputPresetMultiStyle,
 	rootStyle,
-	clearIconStyle,
 	popOverBodyStyle,
 	multiSumaryDropdown,
 	tagOverrideDropdown,
 } from './styles';
 import { MIcon } from '../Icon';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { marginSize, paddingSize, CloseIconComponent } from '../../Utilities/utils/Theming';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
 
 const getOverrideDropdownElement = (props: any) => {
 	return React.forwardRef<any, any>((p, ref) => {
@@ -32,8 +31,17 @@ const getOverrideDropdownElement = (props: any) => {
 	});
 };
 
-export const overrides = (props: any, isExpanded: boolean, positive: boolean, icon: string, css: any, ref: any) => {
+export const overrides = (
+	props: any,
+	isExpanded: boolean,
+	positive: boolean,
+	icon: string,
+	css: any,
+	ref: any,
+	selectRef: any,
+) => {
 	const HTMLAttrs = getHTMLAttributes(props);
+
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
@@ -53,7 +61,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					...props.ControlContainerStyle,
 				};
 			},
-			props: { 'data-epo': 'epo-dropdown' },
+			props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
 		},
 		/* SPACING */
 		SingleValue: {
@@ -83,6 +91,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				return {
 					...display,
 					...inputSizesStyle(props),
+					color: 'var(--epods--color-text-secondary)',
 				};
 			},
 		},
@@ -92,6 +101,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					cursor: props.preset === 'multi' ? 'pointer' : undefined,
 					...(valueContainerInputBadge(props) as any),
 					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
+					color: 'var(--epods--color-text-primary)',
 				};
 			},
 		},
@@ -102,32 +112,57 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					className={css({
 						pointerEvents: 'none',
 						display: 'block',
-						height: '1.8rem',
+						height: '18px',
 						lineHeight: 'var(--epods--font-size-p)',
 					})}
 				>
 					<MIcon
 						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-						color={props.disabled ? '#9E9E9E' : '#0B0C0C'}
+						color={
+							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+						}
 						size="small"
 					/>{' '}
 					{/* grey 950 */}
 				</span>
 			),
 		},
-		/* CLOSE ICON */
+		// Clear icon
 		ClearIcon: {
-			style: ({ $isFocused }: any) => {
-				return {
-					...(clearIconStyle() as any),
+			component: ({
+				$isFocused,
+				$isFocusVisible,
+				$disabled,
+				$size,
+				$error,
+				$positive,
+				$required,
+				$adjoined,
+				...args
+			}: any) => {
+				const onKeyPress = () => {
+					selectRef.current.popValue();
+					selectRef.current.focus();
 				};
+
+				return (
+					<CloseIconComponent
+						style={{
+							display: 'block',
+							height: '18px',
+							lineHeight: 'var(--epods--font-size-p)',
+						}}
+						onKeyPress={onKeyPress}
+						{...args}
+						placement="left"
+					/>
+				);
 			},
-			props: { tabIndex: 0 },
 		},
 		IconsContainer: {
-			style: ({ $isFocused }: any) => {
+			style: () => {
 				return {
-					...(closeIconStyle(props, $isFocused) as any),
+					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
 				};
 			},
 		},
@@ -138,7 +173,7 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 					props.size == 'large'
 						? 'var(--epods--dropdown-large-icon-size)'
 						: 'var(--epods--dropdown-default-icon-size)';
-				return <MIcon icon={icon} size={_iconSize} color={'#0B0C0C'} />;
+				return <MIcon icon={icon} size={_iconSize} color={'var(--epods--color-text-primary)'} />;
 			},
 		},
 		/* DROPDOWN */
@@ -149,12 +184,13 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				mountNode: ref.current,
 				overrides: {
 					Body: {
-						style: () => {
-							return { ...popOverBodyStyle() };
-						},
+						style: () => ({
+							...popOverBodyStyle(),
+						}),
 						props: {
 							...props.PopoverBodyProps,
-							'data-epo': 'epo-dropdown',
+							'data-epo': `epo-dropdown-${meta.version}`,
+							part: `epo-dropdown-${meta.version}`,
 						},
 					},
 				},
@@ -170,8 +206,8 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 				return {
 					...marginSize('0', '0', '0', '0'),
 					...paddingSize('0', '0', '0', '0'),
-					backgroundColor: 'transparent',
 					fontSize: 'var(--epods--font-size-p)',
+					backgroundColor: 'var(--epods--color-bg-third-elevation)',
 				};
 			},
 		},
@@ -192,10 +228,11 @@ export const overrides = (props: any, isExpanded: boolean, positive: boolean, ic
 			style: () => {
 				return {
 					boxShadow: 'none',
+					backgroundColor: 'var(--epods--color-bg-third-elevation)',
 					...props.DropdownContainerStyle,
 				};
 			},
-			props: { 'data-epo': 'epo-dropdown' },
+			props: { 'data-epo': `epo-dropdown-${meta.version}`, part: `epo-dropdown-${meta.version}` },
 		},
 		/* TAGS OVERRIDES */
 		MultiValue: {

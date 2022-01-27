@@ -2,7 +2,7 @@ import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
-import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem, TreeView, TestTreeview } from '../';
+import { flattenTree, Label, LabelActions, LabelArrow, LabelContainer, TreeItem, TreeView } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Badge } from '../../Badge';
 import { BasicTreeview, DirectoryTreeView } from '../storybook/Treeview.stories';
@@ -71,41 +71,41 @@ describe('Treeview component', () => {
 	const data = flattenTree(folder);
 	const dataFlat = flattenTree(singleFolder);
 
+	const onSelect = jest.fn();
+	const TreeViewWithThemeBasic = wrappedWithTheme(
+		<TreeView
+			data={data}
+			className="basic"
+			aria-label="basic example tree"
+			onSelect={onSelect}
+			nodeRenderer={({ element, getNodeProps, isExpanded, isBranch }) => (
+				<TreeItem {...getNodeProps()}>
+					<LabelContainer>
+						<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
+						<Label>{element.name}</Label>
+						<LabelActions>
+							100{' '}
+							<Badge className="ml-s" theme="green">
+								1
+							</Badge>
+						</LabelActions>
+					</LabelContainer>
+				</TreeItem>
+			)}
+		/>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestTreeview />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<TreeViewWithThemeBasic />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered in basic mode', () => {
-		const onSelect = jest.fn();
-
-		const TreeViewComponent = wrappedWithTheme(
-			<TreeView
-				data={data}
-				className="basic"
-				aria-label="basic example tree"
-				onSelect={onSelect}
-				nodeRenderer={({ element, getNodeProps, isExpanded, isBranch }) => (
-					<TreeItem {...getNodeProps()}>
-						<LabelContainer>
-							<LabelArrow isOpen={isExpanded} isBranch={isBranch} />
-							<Label>{element.name}</Label>
-							<LabelActions>
-								100{' '}
-								<Badge className="ml-s" theme="green">
-									1
-								</Badge>
-							</LabelActions>
-						</LabelContainer>
-					</TreeItem>
-				)}
-			/>,
-		);
-		render(<TreeViewComponent />);
+		render(<TreeViewWithThemeBasic />);
 
 		expect(screen.getByText('Vegetables')).toBeInTheDocument();
 		expect(screen.getByText('Drinks')).toBeInTheDocument();
@@ -115,16 +115,16 @@ describe('Treeview component', () => {
 	});
 
 	test('expands the content when users clicks on tree item', async () => {
-		const TreeViewComponent = wrappedWithTheme(<BasicTreeview />);
-		render(<TreeViewComponent />);
+		const TreeViewWithTheme = wrappedWithTheme(<BasicTreeview />);
+		render(<TreeViewWithTheme />);
 
 		await fireEvent.click(screen.getByText('Vegetables'));
 		expect(screen.getAllByText('Vegetables').length).toEqual(2);
 	});
 
 	test('has the functionality of disabling the item tree', async () => {
-		const TreeViewComponent = wrappedWithTheme(<DirectoryTreeView />);
-		render(<TreeViewComponent />);
+		const TreeViewWithTheme = wrappedWithTheme(<DirectoryTreeView />);
+		render(<TreeViewWithTheme />);
 
 		await fireEvent.click(screen.getByText('Fruits'));
 		await fireEvent.click(screen.getByText('Bananas'));
@@ -136,8 +136,8 @@ describe('Treeview component', () => {
 	});
 
 	test('expands the content when users clicks on tree item', async () => {
-		const TreeViewComponent = wrappedWithTheme(<BasicTreeview />);
-		render(<TreeViewComponent />);
+		const TreeViewWithTheme = wrappedWithTheme(<BasicTreeview />);
+		render(<TreeViewWithTheme />);
 
 		await fireEvent.click(screen.getByText('Vegetables'));
 		expect(screen.getAllByText('Vegetables').length).toEqual(2);
@@ -168,10 +168,9 @@ describe('Treeview component', () => {
 				)}
 			/>,
 		);
-		render(<TreeViewFlatComponent />);
-
-		expect(screen.getByText('keyboard_arrow_right')).toBeInTheDocument();
+		const { container } = render(<TreeViewFlatComponent />);
+		expect(container.querySelector('.icon-keyboard_arrow_right')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Fruits'));
-		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 	});
 });

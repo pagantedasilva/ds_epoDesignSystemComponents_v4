@@ -7,7 +7,7 @@ import { FormControl } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
-	title: 'Drupal/Forms/DossierInput',
+	title: 'Drupal/Forms/DossierInput1',
 	component: DossierInput,
 	argTypes: {
 		readOnly: { table: { category: 'Options' } },

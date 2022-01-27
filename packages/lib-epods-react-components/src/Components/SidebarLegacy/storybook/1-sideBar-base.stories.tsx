@@ -30,16 +30,16 @@ export const SidebarBase = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					height: '60rem',
+					width: '600px',
+					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '0.1rem solid #f2f2f2',
+					border: '1px solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
 				<div
 					style={{
-						width: '22rem',
+						width: '220px',
 						display: 'flex',
 					}}
 				>
@@ -60,7 +60,7 @@ export const SidebarBase = () => {
 export const SideBarExpanded = (args: any) => {
 	return (
 		<div>
-			<div style={{ width: '60rem', height: '30rem', backgroundColor: '#f2f2f2' }}>
+			<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 				<SidebarLegacy items={contentSideBarExpanded} isExpanded collapseButton={false}></SidebarLegacy>
 			</div>
 		</div>
@@ -70,7 +70,7 @@ export const SideBarExpanded = (args: any) => {
 export const SideBarCollapseButton = () => {
 	return (
 		<div>
-			<div style={{ width: '60rem', height: '30rem', backgroundColor: '#f2f2f2' }}>
+			<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 				<SidebarLegacy
 					items={contentSideBarCollapseButton}
 					isExpanded
@@ -89,14 +89,14 @@ export const SideBarScrollable = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					height: '60rem',
+					width: '600px',
+					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '0.1rem solid #f2f2f2',
+					border: '1px solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
-				<div style={{ width: '25rem' }}>
+				<div style={{ width: '250px' }}>
 					<SidebarLegacy
 						items={contentSideBarScrollable}
 						isExpanded
@@ -113,7 +113,7 @@ export const SideBarScrollable = () => {
 export const SideBarWithTitle = () => {
 	return (
 		<div>
-			<div style={{ width: '60rem', height: '30rem', backgroundColor: '#f2f2f2' }}>
+			<div style={{ width: '600px', height: '300px', backgroundColor: '#f2f2f2' }}>
 				<SidebarLegacy items={contentSideBarWithTitle} isExpanded collapseButton title="Title"></SidebarLegacy>
 			</div>
 		</div>
@@ -125,10 +125,10 @@ export const SideBarItemSelected = (args: any) => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					height: '60rem',
+					width: '600px',
+					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '0.1rem solid #f2f2f2',
+					border: '1px solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -151,10 +151,10 @@ export const SideBarAlignItems = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					height: '60rem',
+					width: '600px',
+					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '0.1rem solid #f2f2f2',
+					border: '1px solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -178,10 +178,10 @@ export const SideBarBottomSection = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					height: '60rem',
+					width: '600px',
+					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '0.1rem solid #f2f2f2',
+					border: '1px solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -205,10 +205,10 @@ export const SideBarCollapseButtonAtTop = (args: any) => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					height: '60rem',
+					width: '600px',
+					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '0.1rem solid #f2f2f2',
+					border: '1px solid #f2f2f2',
 					display: 'flex',
 				}}
 			>
@@ -231,10 +231,10 @@ export const SideBarWithSubItems = (args: any) => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					height: '60rem',
+					width: '600px',
+					height: '600px',
 					backgroundColor: '#f9f9f9',
-					border: '0.1rem solid #f2f2f2',
+					border: '1px solid #f2f2f2',
 					display: 'flex',
 				}}
 			>

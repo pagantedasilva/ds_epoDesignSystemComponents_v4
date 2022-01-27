@@ -1,34 +1,36 @@
-import React, { forwardRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { ISmartProps } from './types';
 import { Dropdown } from '../Dropdown';
 import { View } from './view';
 import { Column } from '../Column';
 import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
-
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme, BaseProvider } from '../../Themes';
+import { Paginator } from '../Paginator';
+import { PaginatorTemplate } from '../Paginator/types';
 
 export { Column, Row, ColumnGroup };
 
-export const TestDataTable = (props: any) => {
-	const engine = new Styletron({ prefix: 'root-' });
-
-	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<DataTable {...props} />
-			</BaseProvider>
-		</StyletronProvider>
-	);
-};
-
 export type DataTableProps = ISmartProps;
-export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
-	const { columns, hideColumns } = props;
 
-	const [selectedColumns, setSelectedColumns] = useState(columns);
+
+export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
+	const {
+		columns,
+		value,
+		hideColumns,
+		rowsPerPage = 5,
+		paginator,
+		paginatorTemplate = 'GoToLabel',
+		alwaysShowPaginator,
+		...rest
+	} = props;
+
+	const [selectedColumns, setSelectedColumns] = React.useState(columns);
+	const [firstPage, setFirstPage] = useState<number>(0);
+	const [customRows, setCustomRows] = useState(rowsPerPage);
+	const [currentPage, setCurrentPage] = useState<number | undefined>(1);
+	const [data, setData] = useState<any[]>([]);
+	const [totalFilteredRecords, setFilteredTotalRecords] = useState<number>();
 
 	const onColumnToggle = (event: any) => {
 		const selectedColumns = event.value;
@@ -42,6 +44,30 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 
 		setSelectedColumns(orderedSelectedColumns);
 	};
+	
+	
+	const handleChangeCurrentPage = (page: any) => {
+		const getPageNumber = (inputNumber: any, totalPages: any) => {
+			if (isNaN(parseInt(inputNumber))) return;
+			if (inputNumber <= 0) return 1;
+			if (parseInt(inputNumber) > totalPages) return totalPages;
+			return inputNumber;
+		};
+		const newPage = paginatorTemplate === 'Toolbar' ? page?.[0]?.id : page;
+		const pageNumber = getPageNumber(newPage, Math.ceil(data.length / customRows));
+
+		setCurrentPage(pageNumber);
+	};
+
+	const onCustomPageChange = (event: any) => {
+		setFirstPage(event.first);
+		setCustomRows(event.rows);
+		setCurrentPage(event.page + 1);
+	};
+
+	const totalRecords = useMemo(() => {
+		return totalFilteredRecords ? totalFilteredRecords : data.length;
+	}, [data, totalFilteredRecords]);
 
 	const headerContent = (
 		<div style={{ textAlign: 'left', width: '20em' }}>
@@ -58,14 +84,14 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 		</div>
 	);
 
-	let newProps = { ...props };
+	let newProps = { ...rest };
 
 	if (hideColumns === 'header') {
-		newProps = { ...props, header: headerContent };
+		newProps = { ...rest, header: headerContent };
 	}
 
 	if (hideColumns === 'footer') {
-		newProps = { ...props, footer: headerContent };
+		newProps = { ...rest, footer: headerContent };
 	}
 
 	const columnComponents =
@@ -74,10 +100,48 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 			return <Column key={col.field} field={col.field} header={col.header} />;
 		});
 
+	useEffect(() => {
+		setData(
+			value && value.length
+				? value.map(item => {
+						return { ...item, toEdit: false };
+				  })
+				: [],
+		);
+	}, [value]);
+
+	const page = paginatorTemplate === 'Toolbar' ? [{ label: currentPage, id: currentPage }] : currentPage;
+	const showPaginator = alwaysShowPaginator || customRows < totalRecords;
+
 	return (
-		<View rootref={ref} {...newProps}>
-			{props.children}
-			{columnComponents}
-		</View>
+		<>
+			<View
+				rootref={ref}
+				value={value}
+				rows={paginator ? customRows : undefined}
+				onPage={() => {}}
+				first={firstPage}
+				onValueChange={(tableItems: any[]) => {
+					setFilteredTotalRecords(tableItems?.length);
+				}}
+				paginator={false}
+				{...newProps}
+			>
+				{props.children}
+				{columnComponents}
+			</View>
+			{paginator && !!value?.length && showPaginator && (
+				<Paginator
+					paginatorTemplate={paginatorTemplate as PaginatorTemplate}
+					first={firstPage}
+					page={page}
+					rows={customRows}
+					totalRecords={totalRecords}
+					setCurrentPage={handleChangeCurrentPage}
+					setCustomFirst={setFirstPage}
+					onPageChange={onCustomPageChange}
+				/>
+			)}
+		</>
 	);
 });

@@ -3,13 +3,13 @@ import { StatefulTooltip } from './TooltipDoc';
 import { Link } from '../../Link';
 import { TooltipProps } from '../';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { StatelessTooltip } from '../../Tooltip';
+import { Tooltip, StatelessTooltip } from '../../Tooltip';
 
 import { Textarea } from '../../Textarea';
-import { Tooltip as _Tooltip } from '../';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
+import { StatefulTooltip as BaseTooltip } from '../base';
 
 export default {
 	title: 'Overlays/Tooltip',
@@ -28,77 +28,113 @@ export default {
 
 export const Default = (args: TooltipProps) => {
 	return (
-		<p>
-			<StatefulTooltip content="Tooltips display short messages">
+		<p className="pl-xl">
+			<Tooltip content="Download invoice" placement="right">
 				<Link tabIndex={0} href="#" target="_blank">
-					Tooltip stateful example in links
+					Open
 				</Link>
-			</StatefulTooltip>
+			</Tooltip>
 		</p>
 	);
 };
-
 export const Left = (args: TooltipProps) => {
 	return (
-		<div style={{ marginLeft: '25rem' }}>
-			<StatefulTooltip content="Tooltips display short messages." placement="left">
+		<div style={{ marginLeft: '250px' }}>
+			<Tooltip content="Download invoice" placement="left">
 				<Link tabIndex={0} href="#" target="_blank">
-					Tooltip stateful example in links
+					Open
 				</Link>
-			</StatefulTooltip>
+			</Tooltip>
 		</div>
 	);
 };
 
 export const Right = (args: TooltipProps) => {
 	return (
-		<div style={{ marginRight: '5rem' }}>
-			<StatefulTooltip content="Tooltips display short messages." placement="right">
+		<div style={{ marginRight: '50px' }}>
+			<Tooltip content="Download invoice" placement="right">
 				<Link tabIndex={0} href="#" target="_blank">
-					Tooltip stateful example in links
+					Open
 				</Link>
-			</StatefulTooltip>
+			</Tooltip>
 		</div>
 	);
 };
 
 export const Top = (args: TooltipProps) => {
 	return (
-		<div style={{ marginTop: '5rem' }}>
-			<StatefulTooltip content="Tooltips display short messages." placement="top">
+		<div style={{ marginTop: '50px' }}>
+			<Tooltip content="Download invoice" placement="top">
 				<Link tabIndex={0} href="#" target="_blank">
-					Tooltip stateful example in links
+					Open
 				</Link>
-			</StatefulTooltip>
+			</Tooltip>
 		</div>
 	);
 };
 
 export const Bottom = (args: TooltipProps) => {
 	return (
-		<StatefulTooltip content="Tooltips display short messages" placement="bottom">
-			<Link tabIndex={0} href="#" target="_blank">
-				Tooltip stateful example in links
-			</Link>
-		</StatefulTooltip>
-	);
-};
-
-export const TooltipButton = (args: TooltipProps) => {
-	return (
-		<StatefulTooltip content="Tooltips display short messages" placement="right">
-			<Button theme="primary">Hover here</Button>
-		</StatefulTooltip>
+		<div style={{ marginBottom: '50px' }}>
+			<Tooltip content="Download invoice" placement="bottom">
+				<Link tabIndex={0} href="#" target="_blank">
+					Open
+				</Link>
+			</Tooltip>
+		</div>
 	);
 };
 
 export const TooltipLink = (args: TooltipProps) => {
 	return (
-		<StatefulTooltip content="Download invoice">
+		<Tooltip content="Tooltips display short messages" placement="bottom">
 			<Link tabIndex={0} href="#" target="_blank">
-				Open
+				Tooltip stateful example in links
 			</Link>
-		</StatefulTooltip>
+		</Tooltip>
+	);
+};
+
+export const TooltipButton = (args: TooltipProps) => {
+	return (
+		<p className="pl-xl">
+			<Tooltip content="Enter full screen (F11)" placement="bottom">
+				<Button iconBefore="fullscreen" theme="secondary" className="mr-xl" />
+			</Tooltip>
+			<Tooltip content="Exit full screen (F11)" placement="bottom">
+				<Button iconBefore="fullscreen_exit" theme="secondary" className="ml-m" />
+			</Tooltip>
+		</p>
+	);
+};
+export const Links = (args: TooltipProps) => {
+	return (
+		<p className="pl-xl">
+			<Tooltip content="Ctrl+Shift+," placement="bottom">
+				<Link tabIndex={0} href="#" target="_blank">
+					Open settings
+				</Link>
+			</Tooltip>
+		</p>
+	);
+};
+export const StatelessTooltips = (args: TooltipProps) => {
+	const [isOpen, setOpen] = React.useState(false);
+
+	return (
+		<p className="pl-xl">
+			<StatelessTooltip
+				content="Tooltips display short messages"
+				isOpen={isOpen}
+				placement="right"
+				onMouseEnter={() => setOpen(true)}
+				onMouseLeave={() => setOpen(false)}
+			>
+				<span role="button" tabIndex={0}>
+					Click here
+				</span>
+			</StatelessTooltip>
+		</p>
 	);
 };
 
@@ -131,11 +167,11 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
-				<_Tooltip
+				<Tooltip
 					ref={myRef}
 					content="Tooltips display short messages."
 					placement="left"
@@ -153,7 +189,7 @@ export const RefOverrides = () => {
 					}}
 				>
 					<Button>Open tooltip</Button>
-				</_Tooltip>
+				</Tooltip>
 			</div>
 			<div className="m-xl p-l border rounded">
 				<Button className="mb-l" disabled>
@@ -164,7 +200,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={'NO AVAILABLE IN STATEFULL COMPONENTS'}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -172,7 +208,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Inner: {
@@ -207,5 +243,17 @@ export const TooltipDisabledButton = (args: TooltipProps) => {
 				</Button>
 			</StatelessTooltip>
 		</span>
+	);
+};
+
+export const BaseComponent = (args: TooltipProps) => {
+	return (
+		<p className="pl-xl">
+			<BaseTooltip content="Base component tooltip" placement="bottom">
+				<Link tabIndex={0} href="#" target="_blank">
+					Open
+				</Link>
+			</BaseTooltip>
+		</p>
 	);
 };

@@ -2,12 +2,10 @@ import React from 'react';
 import { ButtonGroup } from 'baseui/button-group';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { useStyletron } from '../../Themes';
-import { lastButtonStyles, firstButtonStyles, buttonBaseStyles, sizeMiniWidth } from './styles';
+import { firstButtonStyles, buttonBaseStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import { FocusScope, useFocusManager } from '@react-aria/focus';
-// import { useFocusManager } from '../../Lib/FocusManager';
+import * as meta from '../../meta-data.json';
 
 export const ToolbarButton = (props: any) => {
 	const { item, childrenProps, disableKeyboardSupport = false, dataKey, ...rest } = props;
@@ -16,7 +14,7 @@ export const ToolbarButton = (props: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
 			const limitParents = 2;
 			if (loop <= limitParents) {
-				if (target.parentElement.getAttribute('data-epo') == 'buttongroup') {
+				if (target.parentElement.getAttribute('data-epo') == `epo-buttongroup-${meta.version}`) {
 					return target.parentElement;
 				} else {
 					return findButtonGroup(target.parentElement, loop++);
@@ -41,6 +39,16 @@ export const ToolbarButton = (props: any) => {
 					focussableElements = '[data-key="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;
+				case 'Tab':
+					newPosition = _buttongroupTarget.childNodes.length - 1;
+					focussableElements = '[data-key="' + newPosition + '"]';
+					_buttongroupTarget.querySelector(focussableElements).focus();
+					break;
+			}
+			if (e.shiftKey && e.key === "Tab") {
+				newPosition = 0;
+				focussableElements = '[data-key="' + newPosition + '"]';
+				_buttongroupTarget.querySelector(focussableElements).focus();
 			}
 		}
 	};
@@ -56,7 +64,7 @@ export const ToolbarButton = (props: any) => {
 				...childrenProps,
 				...item?.props,
 				'data-key': dataKey,
-				onKeyUp: (e: any) => focusNextElement(e, dataKey),
+				onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
 				...rest,
 		  };
 
@@ -65,8 +73,6 @@ export const ToolbarButton = (props: any) => {
 
 export const View = (props: IDummyProps) => {
 	const { children, overrides, disableKeyboardSupport, ...rest } = props;
-	const dataEpoAttr = 'buttongroup';
-	const HTMLAttrs = getHTMLAttributes(props);
 	const [css] = useStyletron();
 	let shape;
 	let buttonClassName;
@@ -75,57 +81,37 @@ export const View = (props: IDummyProps) => {
 		<ButtonGroup
 			{...rest}
 			//ref={ref} //TODO: check with future versions
-			overrides={
-				overrides
-					? mergeOverrides(
-							customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr),
-							overrides as any,
-					  )
-					: customOverrides(HTMLAttrs.dataProps, HTMLAttrs.ariaProps, props, dataEpoAttr)
-			}
+			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
 		>
-			{/* <FocusScope> */}
 			{React.Children.map(children, (item, index) => {
 				shape = item.props.shape || props.shape || 'square';
-				buttonClassName = buttonBaseStyles;
+				buttonClassName = buttonBaseStyles(props.theme);
 
 				if (!props.shape || props.shape === 'default') {
 					if (index === 0) {
 						shape = item.props.shape || props.shape || 'first';
-						buttonClassName = firstButtonStyles;
+						buttonClassName = firstButtonStyles(props.theme);
 					}
 					if (index === React.Children.toArray(props.children).length - 1) {
 						shape = item.props.shape || props.shape || 'last';
 					}
 				}
+				
 				return (
 					<ToolbarButton
 						item={item}
 						key={index}
 						dataKey={index}
 						childrenProps={children.props}
-						shape={shape}
 						theme={props.theme}
 						size={props.size}
 						tabIndex="0" // TODO - ask Joao
-						className={
-							props.theme === 'tertiary' || props.theme === 'toggle'
-								? `${item?.props?.className} ${css({
-										...buttonClassName,
-										//...sizeMiniWidth(props, item?.props),
-								  })}`
-								: `${item?.props?.className} ${css({
-										//...sizeMiniWidth(props, item?.props),
-								  })}`
-						}
+						buttongroupShape={shape}
+						className={ `${item?.props?.className} ${css({ ...buttonClassName  })}` }
 						disableKeyboardSupport={disableKeyboardSupport}
 					/>
 				);
 			})}
-			{/* </FocusScope> */}
 		</ButtonGroup>
 	);
 };
-function _sizeMiniWidth(props: IDummyProps) {
-	throw new Error('Function not implemented.');
-}

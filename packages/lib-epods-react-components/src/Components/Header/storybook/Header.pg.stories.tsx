@@ -39,7 +39,7 @@ export default {
 				code: `export const Example = ({ logo, appName, globalMenu, rightSide, leftSide }: IExampleProps) => {
  
 	const MenuSection = (
-		<div style={{ display: 'flex', marginLeft: '6rem' }}>
+		<div style={{ display: 'flex', marginLeft: '60px' }}>
 			<div
 				className="mr-l"
 				style={{
@@ -109,7 +109,7 @@ export default {
 	};
 
 	return 	(
-		<div style={{ height: '10rem' }}>
+		<div style={{ height: '100px' }}>
 			<Header
 				logo={logo && './EPO-logo.gif'}
 				appName={appName && 'This is a title'}
@@ -135,7 +135,7 @@ export default {
 };
  
 const MenuSection = (
-	<div style={{ display: 'flex', marginLeft: '6rem' }}>
+	<div style={{ display: 'flex', marginLeft: '60px' }}>
 		<div
 			className="mr-l"
 			style={{
@@ -205,7 +205,7 @@ const UtilityComponent = () => {
 };
 
 export const PlaygroundLite = ({ logo, appName, globalMenu, rightSide, leftSide, ...args }: IDummyProps) => (
-	<div style={{ margin: '-1rem', height: '10rem' }}>
+	<div style={{ margin: '-10px', height: '100px' }}>
 		<Header
 			{...args}
 			logo={logo && './EPO-logo.gif'}
@@ -213,7 +213,6 @@ export const PlaygroundLite = ({ logo, appName, globalMenu, rightSide, leftSide,
 			leftSide={leftSide && MenuSection}
 			globalMenu={globalMenu}
 			rightSide={rightSide && <UtilityComponent />}
-			backgroundColor="white"
 			zIndex={9999}
 		/>
 	</div>

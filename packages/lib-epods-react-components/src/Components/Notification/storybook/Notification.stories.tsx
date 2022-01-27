@@ -6,6 +6,7 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Notification as _Notification } from '../';
 import { useStyletron } from '../../../Themes';
+import { MIcon } from '../../Icon';
 import { FormControl } from '../../Form-control';
 
 export default {
@@ -157,16 +158,16 @@ export const RefOverrides = () => {
 	};
 
 	const text = 'User communication coming from the system or from another user, i.e., inbox message';
-
 	return (
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
+					padding: '16px',
 				}}
 			>
 				<_Notification
 					theme="positive"
+					className={css({ position: 'fixed' })}
 					ref={myRef}
 					text={text}
 					overrides={{
@@ -175,6 +176,9 @@ export const RefOverrides = () => {
 								backgroundColor: 'var(--epods--color-lime-200)',
 							},
 						},
+							CloseIcon : {
+								component: ({...rest}) => <MIcon icon="warning" />
+							}
 					}}
 				/>
 			</div>
@@ -193,14 +197,14 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Body: {

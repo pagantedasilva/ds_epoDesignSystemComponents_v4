@@ -2,7 +2,7 @@ import { StyleObject } from 'styletron-standard';
 
 export const modalContainer = () => {
 	return {
-		background: 'var(--epods--color-bg-input)',
+		backgroundColor: 'var(--epods--color-bg-input)',
 		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
 		marginLeft: 'var(--epods--space-inset-xxs)',
@@ -17,7 +17,7 @@ export const dropdownStyle = () => {
 
 export const blueContainer = () => {
 	return {
-		background: 'var(--epods--color-bg-active)',
+		backgroundColor: 'var(--epods--color-bg-active)',
 		color: 'var(--epods--color-text-primary)',
 		display: 'flex',
 		flexDirection: 'column',
@@ -35,17 +35,18 @@ export const boldSubtitle = () => {
 
 export const noResultsBoldText = () => {
 	return {
-		marginLeft: 'var(--epods--space-inset-s)',
+		marginLeft: 'var(--epods--space-inset-m)',
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
 		whiteSpace: 'break-spaces',
+		textAlign: 'left',
 	} as StyleObject;
 };
 
 export const modalHeaderText = () => {
 	return {
 		color: 'var(--epods--color-text-primary)',
-		paddingLeft: 'var(--epods--space-inset-m)',
+		paddingLeft: 'var(--epods--space-inset-s)',
 		paddingBottom: 'var(--epods--space-inset-s)',
 		textAlign: 'left',
 	} as StyleObject;

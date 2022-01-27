@@ -1,4 +1,4 @@
-import React from 'react';
+import * as React from 'react';
 import { FormControl } from '../../Form-control';
 //import { Datepicker } from '../..';
 import { Datepicker, IPropTypes } from './DatepickerDoc';
@@ -8,6 +8,7 @@ import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
 import { Datepicker as _Datepicker } from '../';
 import { useStyletron } from '../../../Themes';
+import { Datepicker as BaseDatepicker } from '../base';
 
 export default {
 	title: 'Form/Datepicker',
@@ -81,7 +82,7 @@ export const Info = (args: IPropTypes) => {
 	const ref = React.useRef();
 
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				label={
 					<>
@@ -241,8 +242,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					padding: '1.6rem',
+					width: '600px',
+					padding: '16px',
 				}}
 			>
 				<_Datepicker
@@ -253,7 +254,7 @@ export const RefOverrides = () => {
 								overrides: {
 									Root: {
 										style: {
-											height: '6.4rem',
+											height: '64px',
 										},
 									},
 								},
@@ -279,7 +280,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -287,7 +288,7 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Input: {
@@ -295,7 +296,7 @@ export const RefOverrides = () => {
 										overrides: {
 											Root: {
 												style: {
-													height: '6.4rem',
+													height: '64px',
 												},
 											},
 										},
@@ -309,5 +310,23 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: IPropTypes) => {
+	const [value, setValue] = React.useState([new Date()]);
+
+	return (
+		<FormControl
+			label={'Baseweb datepicker with DS styling on it (no custom logic)'}
+			caption={() => 'Select a date'}
+		>
+			<BaseDatepicker
+				{...args}
+				value={value}
+				onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+				clearable
+			/>
+		</FormControl>
 	);
 };

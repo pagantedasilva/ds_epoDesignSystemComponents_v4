@@ -1,15 +1,13 @@
 import React from 'react';
-
 import { Badge, IPropTypes } from './BadgeDoc';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Information/Badge',
 	component: Badge,
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' }, options: ['green', 'red', 'grey'] },
-		color: { table: { disable: true } },
+		color: { table: { disable: true }, control: { type: 'color' } },
 		children: { table: { disable: true } },
 		textInside: { table: { category: 'Non-properties' }, defaultValue: '50', type: 'string' },
 		id: { table: { disable: true } },
@@ -24,21 +22,17 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
 	},
 };
-export const PlaygroundLite = ({ textInside, ...args }: IPropTypes & { textInside: string }) => {
+export const PlaygroundLite = ({ children = 50, theme, ...args }: IPropTypes) => {
 	return (
 		<div className="p-m">
-			<Badge {...args}>{textInside}</Badge>
+			<Badge theme={theme}>{children}</Badge>
 		</div>
 	);
 };

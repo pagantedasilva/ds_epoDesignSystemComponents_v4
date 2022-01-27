@@ -3,7 +3,7 @@ export const CustomCard = {
 	iconSize: 'var(--epods--card-header-icon-size)',
 	iconMargin: 'var(--epods--card-header-icon-margin)',
 
-	footerMargin: 'var(--epods--card-footer-margin)',
+	//footerMargin: 'var(--epods--card-footer-margin)',
 
 	headerFontSize: 'var(--epods--card-header-font-size)',
 	headerFontHeight: 'var(--epods--card-header-font-height)',

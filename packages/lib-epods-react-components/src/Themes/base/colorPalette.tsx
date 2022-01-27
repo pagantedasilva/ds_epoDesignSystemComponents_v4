@@ -85,7 +85,7 @@ export const ColorPalette = {
 	lightGreenA700: 'var(--epods--color-lightgreen-a-700)',
 
 	// greychrome Palette
-	white: 'var(--epods--color-white)',
+	white: 'var(--epods--color-grey-0)',
 	grey50: 'var(--epods--color-grey-50)',
 	grey100: 'var(--epods--color-grey-100)',
 	grey200: 'var(--epods--color-grey-200)',
@@ -97,8 +97,8 @@ export const ColorPalette = {
 	grey800: 'var(--epods--color-grey-800)',
 	grey900: 'var(--epods--color-grey-900)',
 	grey950: 'var(--epods--color-grey-950)',
-	grey1000: 'var(--epods--color-black)',
-	black: 'var(--epods--color-black)',
+	grey1000: 'var(--epods--color-grey-1000)',
+	black: 'var(--epods--color-grey-1000)',
 
 	//Red
 	red50: 'var(--epods--color-red-50)',
@@ -305,9 +305,9 @@ export const ColorPalette = {
 	brown900: 'var(--epods--color-brown-900)',
 
 	//Corporate colors
-	brandRed: 'var(--epods--color-brand-red)',
-	brandBlue: 'var(--epods--color-brand-blue)',
-	focus: 'var(--epods--color-focus)',
+	brandRed: 'var(--epods--color-red-900)',
+	brandBlue: 'var(--epods--color-text-brand-blue)',
+	focus: 'var(--epods--color-border-focus)',
 	textPrimary: 'var(--epods--color-text-primary)',
 	textSecondary: 'var(--epods--color-text-secondary)',
 

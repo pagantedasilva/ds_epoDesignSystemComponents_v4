@@ -1,6 +1,7 @@
 import { popoverBaseStyle, popoverArrow } from './styles';
-import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
+import * as meta from '../../meta-data.json';
+import { marginSize } from 'src/Utilities/utils/Theming';
 
 export const overrides = (props: any) => {
 	const {
@@ -35,7 +36,8 @@ export const overrides = (props: any) => {
 			props: {
 				...getBaseCustomProps(props),
 				...rest,
-				'data-epo': 'epo-popover',
+				'data-epo': `epo-popover-${meta.version}`,
+				part: `epo-popover-${meta.version}`,
 				$as: 'div',
 			},
 			style: ({ $theme }: any) => {
@@ -45,6 +47,10 @@ export const overrides = (props: any) => {
 			},
 		},
 		Arrow: {
+			props: {
+				'data-epo': `epo-popover-${meta.version}`,
+				part: `epo-popover-${meta.version}`,
+			},
 			style: ({ $theme }: any) => {
 				return {
 					...popoverArrow($theme, props),

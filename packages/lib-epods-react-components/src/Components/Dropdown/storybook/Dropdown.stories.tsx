@@ -1,13 +1,17 @@
 import React, { useState } from 'react';
 import { FormControl } from '../../Form-control';
-import { Dropdown, IPropTypes } from './DropdownDoc';
+import { Dropdown } from '../index';
+import { ISmartProps } from '../types';
 import { Dropdown as DropdownWC } from '../';
+
 import { MIcon } from '../../Icon';
 import { useStyletron } from '../../../Themes';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Value } from '../types';
 import { Textarea } from '../../Textarea';
 import { Button } from '../../Button';
+
+import { Dropdown as BaseDropdown, DropdownProps } from '../base';
 
 export default {
 	title: 'Form/Dropdown',
@@ -82,7 +86,7 @@ export default {
 	},
 };
 
-export const Info = (args: IPropTypes) => {
+export const Info = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [css] = useStyletron();
 	return (
@@ -95,7 +99,7 @@ export const Info = (args: IPropTypes) => {
 			}
 		>
 			<Dropdown
-				className={css({ maxWidth: '40rem' })}
+				className={css({ width: '400px' })}
 				id="epo-dropdown-97586"
 				value={value}
 				onChange={params => setValue(params.value)}
@@ -103,6 +107,29 @@ export const Info = (args: IPropTypes) => {
 				{...args}
 			></Dropdown>
 		</FormControl>
+	);
+};
+export const Filter = (args: ISmartProps) => {
+	const [value, setValue] = useState<Value>([
+		{ label: 'Azure', id: '#F0FFFF' },
+		{ label: 'AntiqueWhite', id: '#FAEBD7' },
+	]);
+	return (
+		<Dropdown
+			options={[
+				{ label: 'AliceBlue', id: '#F0F8FF' },
+				{ label: 'AntiqueWhite', id: '#FAEBD7' },
+				{ label: 'Aqua', id: '#00FFFF' },
+				{ label: 'Aquamarine', id: '#7FFFD4' },
+				{ label: 'Azure', id: '#F0FFFF' },
+				{ label: 'Beige', id: '#F5F5DC' },
+			]}
+			value={value}
+			multi
+			type={'search'}
+			placeholder="Select color"
+			onChange={params => setValue(params.value)}
+		/>
 	);
 };
 const options = [
@@ -113,10 +140,10 @@ const options = [
 	{ label: 'Beige', id: '#F5F5DC' },
 ];
 
-export const PresetSelect = (args: IPropTypes) => {
+export const PresetSelect = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown select">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -131,17 +158,19 @@ export const PresetSelect = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
+					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
-export const PresetCombo = (args: IPropTypes) => {
+
+export const PresetCombo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const ref = React.useRef(null);
 
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown combo">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -158,15 +187,17 @@ export const PresetCombo = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
+					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
-export const PresetMulti = (args: IPropTypes) => {
+
+export const PresetMulti = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -181,15 +212,17 @@ export const PresetMulti = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
+					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
-export const PresetMultiTags = (args: IPropTypes) => {
+
+export const PresetMultiTags = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -205,15 +238,16 @@ export const PresetMultiTags = (args: IPropTypes) => {
 						{ label: 'Azure', id: '#F0FFFF' },
 						{ label: 'Beige', id: '#F5F5DC' },
 					]}
+					{...args}
 				/>
 			</FormControl>
 		</div>
 	);
 };
-export const MultiSearch = (args: IPropTypes) => {
+export const MultiSearch = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl label="Dropdown multi-select with tags">
 				<Dropdown
 					id="epo-dropdown-97586"
@@ -237,22 +271,22 @@ export const MultiSearch = (args: IPropTypes) => {
 	);
 };
 
-export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
+export const ItemBeforeDependingOnStatus = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const beforeOptions = {
 		default: (
-			<span style={{ paddingRight: '0.8rem' }}>
+			<span style={{ paddingRight: '8px' }}>
 				<MIcon icon="check" color="transparent" />
 			</span>
 		),
 		selected: (
-			<span style={{ paddingRight: '0.8rem' }}>
-				<MIcon icon="check" color="var(--epods--color-primary)" />
+			<span style={{ paddingRight: '8px' }}>
+				<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 			</span>
 		),
 	};
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -282,22 +316,22 @@ export const ItemBeforeDependingOnStatus = (args: IPropTypes) => {
 	);
 };
 
-export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
+export const ItemBeforeDependingOnLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const beforeOptions = (color: string) => {
 		return {
-			marginRight: '0.8rem',
-			height: '1.6rem',
-			width: '1.6rem',
-			borderRadius: '0.4rem',
+			marginRight: '8px',
+			height: '16px',
+			width: '16px',
+			borderRadius: '4px',
 			display: 'inline-block',
 			backgroundColor: color,
-			border: '0.1rem solid #999',
+			border: '1px solid #999',
 		};
 	};
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -334,22 +368,22 @@ export const ItemBeforeDependingOnLabelInfo = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
+export const ItemAfterDependingOnLabelInfo = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const afterOptions = (color: string) => {
 		return {
-			marginRight: '0.8rem',
-			height: '1.6rem',
-			width: '1.6rem',
-			borderRadius: '0.4rem',
+			marginRight: '8px',
+			height: '16px',
+			width: '16px',
+			borderRadius: '4px',
 			display: 'inline-block',
 			backgroundColor: color,
-			border: '0.1rem solid #999',
+			border: '1px solid #999',
 		};
 	};
 
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -426,19 +460,19 @@ export const ItemAfterDependingOnLabelInfo = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const CustomValueLabel = (args: IPropTypes) => {
+export const CustomValueLabel = (args: ISmartProps) => {
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const customValueLabel = ({ option }: any) => {
 		const styles = (color: string) => {
 			return {
-				marginRight: '0.8rem',
-				height: '1.6rem',
-				width: '1.6rem',
-				borderRadius: '0.4rem',
+				marginRight: '8px',
+				height: '16px',
+				width: '16px',
+				borderRadius: '4px',
 				display: 'inline-block',
 				backgroundColor: color,
-				border: '0.1rem solid #999',
+				border: '1px solid #999',
 			};
 		};
 		return (
@@ -451,7 +485,7 @@ export const CustomValueLabel = (args: IPropTypes) => {
 	};
 
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
@@ -480,9 +514,9 @@ export const CustomValueLabel = (args: IPropTypes) => {
 		</div>
 	);
 };
-export const Variants = (args: IPropTypes) => {
+export const Variants = (args: ISmartProps) => {
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<Dropdown
 				options={[
 					{ label: 'AntiqueWhite', id: '#FAEBD7' },
@@ -532,9 +566,35 @@ export const Variants = (args: IPropTypes) => {
 		</div>
 	);
 };
-const Sizes = (args: IPropTypes) => {
+
+export const CustomWidthItemList = (args: ISmartProps) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [css] = useStyletron();
 	return (
-		<div style={{ width: '40rem' }}>
+		<FormControl
+			caption="Optional help text"
+			label={
+				<>
+					Dropdown example <span className="regular">(optional)</span>
+				</>
+			}
+		>
+			<Dropdown
+				ControlContainerStyle={{ width: '200px' }}
+				className={css({ width: '300px' })}
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+				{...args}
+			></Dropdown>
+		</FormControl>
+	);
+};
+
+const Sizes = (args: ISmartProps) => {
+	return (
+		<div style={{ width: '400px' }}>
 			<Dropdown
 				size={'compact'}
 				options={[
@@ -584,12 +644,12 @@ const Sizes = (args: IPropTypes) => {
 };
 
 export const RefOverrides = () => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [, setIsOpen] = useState(false);
 	const myRef = React.createRef();
 	const [dvalue, setDValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 	const [value, setValue] = useState<any>('');
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
@@ -599,8 +659,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					width: '60rem',
-					padding: '1.6rem',
+					width: '600px',
+					padding: '16px',
 				}}
 			>
 				<DropdownWC
@@ -608,12 +668,12 @@ export const RefOverrides = () => {
 					overrides={{
 						ControlContainer: {
 							style: {
-								backgroundColor: 'var(--epods--color-primary)',
+								backgroundColor: 'transparent',
 								color: 'white',
 							},
 						},
 					}}
-					className={css({ maxWidth: '40rem' })}
+					className={css({ maxWidth: '400px' })}
 					id="epo-dropdown-97586"
 					value={dvalue}
 					onChange={params => setDValue(params.value)}
@@ -636,14 +696,14 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								ControlContainer: {
@@ -660,5 +720,26 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: DropdownProps) => {
+	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	return (
+		<FormControl
+			caption="Optional help text"
+			label={
+				<>
+					<span>Dropdown component only with DS styling (no custom logic)</span>
+				</>
+			}
+		>
+			<BaseDropdown
+				id="epo-dropdown-97586"
+				value={value}
+				onChange={params => setValue(params.value)}
+				options={options}
+			/>
+		</FormControl>
 	);
 };

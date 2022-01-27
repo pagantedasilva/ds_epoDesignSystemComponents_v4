@@ -55,12 +55,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -76,7 +72,7 @@ export const PlaygroundLite = ({
 			<div
 				className="px-m my-0"
 				style={{
-					height: '15rem',
+					height: '150px',
 				}}
 			>
 				<Notification {...args} text={text} externalLink={externalLink} link={link}>

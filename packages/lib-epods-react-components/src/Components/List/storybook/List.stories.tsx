@@ -36,14 +36,14 @@ export const ListWithIcons = () => {
 		<List
 			styleListContainer={{
 				width: '300px',
-				boxShadow: '0 0 0 transparent'
+				boxShadow: '0 0 0 transparent',
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
-				{ label: 'Item One', icon: 'create' },
+				{ label: 'Item One', icon: 'mode_edit' },
 				{ label: 'Item Two', icon: 'search' },
-				{ label: 'Item Three' },
-				{ label: 'Item Four' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
 			]}
 		/>
 	);
@@ -63,6 +63,7 @@ export const ListWithCheckboxes = () => {
 		<List
 			styleListContainer={{
 				width: '300px',
+				backgroundColor: 'var(--epods--color-bg)',
 			}}
 			onItemSelect={(data: any) => {
 				const { item } = data;
@@ -132,7 +133,7 @@ const getItemLabel = (item: TItem) => {
 		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 			<div style={{ display: 'flex', alignItems: 'center' }}>{item.label}</div>
 			{hasSubItems(item) && (
-				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
 			)}
 		</div>
 	);
@@ -145,8 +146,8 @@ const parentListStyle = {
 };
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
-	const listItemColor = 'var(--epods--color-grey-950)';
-	const listItemHoverBorder = '1px solid var(--epods--color-grey-950)';
+	const listItemColor = $isHighlighted ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)';
+	const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
 	const listItemTransparentBorder = '1px solid transparent';
 
 	return {
@@ -156,7 +157,7 @@ const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 		paddingTop: 'var(--epods--space-inset-xs)',
 		paddingBottom: 'var(--epods--space-inset-xs)',
 		lineHeight: 'var(--epods--line-height-p)',
-		backgroundColor: $isHighlighted ? 'var(--epods--color-blue-50)' : 'none',
+		backgroundColor: $isHighlighted ? 'var(--epods--color-bg-active)' : 'none',
 		borderRadius: '4px',
 		border: listItemTransparentBorder,
 		':hover': {
@@ -239,6 +240,7 @@ export const CustomLists = () => {
 			items={items}
 			styleListContainer={{
 				width: '300px',
+				backgroundColor: 'var(--epods--color-bg)',
 			}}
 			overrides={overridesSample}
 		/>

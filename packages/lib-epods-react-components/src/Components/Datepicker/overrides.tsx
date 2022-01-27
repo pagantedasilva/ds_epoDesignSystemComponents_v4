@@ -15,14 +15,14 @@ import { ISmartProps } from './types';
 import { overridesInput } from './overridesInput';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
-import { Popover } from '../Popover';
 import { borderRadius } from '../../Utilities/utils/Theming';
 import { mergeOverrides } from 'baseui';
+import * as meta from '../../meta-data.json';
 
 const MonthButtons = ({ icon, tooltip, children, ...rest }: any) => {
 	return (
 		<StatefulPopover triggerType="hover" content={tooltip} placement="top">
-			<Button theme="minimal" size="compact" iconBefore={icon} {...rest} />
+			<Button theme="tertiary-phantom" size="compact" iconBefore={icon} {...rest} />
 		</StatefulPopover>
 	);
 };
@@ -32,24 +32,25 @@ const YearButton = ({ icon, tooltip, children, ...rest }: any) => {
 	return (
 		<MIcon
 			icon="keyboard_arrow_down"
-			color="#404955"
-			size="1.8rem"
+			color="var(--epods--color-text-primary)"
+			size="small"
 			className={css({ marginLeft: 'var(--epods--space-inset-xs)' })}
 		/>
 	);
 };
 
-const InputIcon = ({size = "1.8rem"}: {size?: string}) => {
+const InputIcon = ({ size = 'small' }: { size?: string }) => {
 	const [css]: any = useStyletron();
 
-	const _iconSize = size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+	const _iconSize =
+		size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
 	return (
 		<MIcon
 			icon="calendar_today"
 			size={_iconSize}
-			color="var(--epods--color-grey-950)"
+			color="var(--epods--color-text-primary)"
 			className={css({
-				marginRight: 'calc(0rem - var(--epods--padding-right-iconBefore-input))',
+				marginRight: 'calc(00px - var(--epods--padding-right-iconBefore-input))',
 				display: 'block',
 				width: '1em',
 				direction: 'rtl',
@@ -57,14 +58,6 @@ const InputIcon = ({size = "1.8rem"}: {size?: string}) => {
 		/>
 	);
 };
-
-const CustomPopover = (props: any) => (
-	<Popover
-		overrides={{ Inner: { style: { paddingTop: 0, paddingBottom: 0, paddingLeft: 0, paddingRight: 0 } } }}
-		showArrow={false}
-		{...props}
-	/>
-);
 
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
 	const InputOver = IOverrides
@@ -79,9 +72,25 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			props: {
 				...{
 					className: props.className,
-					'data-epo': 'epo-datepicker',
+					'data-epo': `epo-datepicker-${meta.version}`,
+					part: `epo-datepicker-${meta.version}`,
 					...getBaseCustomProps(props),
 					...dataProps,
+				},
+				style: {
+					borderRadius: '4px',
+					borderTopWidth: '1px',
+					borderRightWidth: '1px',
+					borderBottomWidth: '1px',
+					borderLeftWidth: '1px',
+					borderTopStyle: 'solid',
+					borderRightStyle: 'solid',
+					borderBottomStyle: 'solid',
+					borderLeftStyle: 'solid',
+					borderTopColor: 'var(--epods--color-border)',
+					borderRightColor: 'var(--epods--color-border)',
+					borderBottomColor: 'var(--epods--color-border)',
+					borderLeftColor: 'var(--epods--color-border)',
 				},
 			},
 		},
@@ -90,7 +99,6 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				id: props.id,
 				...dataAria,
 				...getFormCustomProps(props),
-				//iconAfter: 'today',
 				placeholder: props.range
 					? props.timeSelectStart
 						? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
@@ -100,13 +108,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					: 'dd.mm.yyyy',
 				startEnhancer: <InputIcon size={props.size} />,
 				clearOnEscape: true,
-				// tabIndex: props.tabIndex || 0, // TODO: review
-				// TODO: get the props from the method
 				overrides: { ...InputOver },
 			},
-		},
-		Popover: {
-			component: CustomPopover,
 		},
 		CalendarHeader: {
 			style: ({ $theme }: any) => DatepickerSpacingMonthSelector($theme),
@@ -117,11 +120,11 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 		MonthYearSelectButton: {
 			style: ({ $theme }: any) => {
 				return {
-					height: '2.6rem',
-					...borderRadius('0.4rem'),
+					height: '26px',
+					...borderRadius('var(--epods--border-radius)'),
 					':focus': {
 						outline: '0',
-						boxShadow: '0 0 0 0.2rem var(--epods--color-focus)',
+						boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 					},
 				};
 			},
@@ -135,7 +138,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				overrides: {
 					List: {
 						style: () => ({
-							...borderRadius('0.4rem'),
+							...borderRadius('var(--epods--border-radius)'),
+							backgroundColor: 'var(--epods--color-bg-third-elevation)',
 						}),
 					},
 					Option: {
@@ -145,13 +149,13 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			},
 		},
 		NextButton: {
-			component: ({ ...args }) => {
-				return <MonthButtons icon="chevron_right" tooltip={datepickerLiterals.nextMonth} {...args} />;
+			component: ({ ...args }: any) => {
+				return <MonthButtons icon="navigate_next" tooltip={datepickerLiterals.nextMonth} {...args} />;
 			},
 		},
 		PrevButton: {
-			component: ({ ...args }) => {
-				return <MonthButtons icon="chevron_left" tooltip={datepickerLiterals.prevMonth} {...args} />;
+			component: ({ ...args }: any) => {
+				return <MonthButtons icon="navigate_before" tooltip={datepickerLiterals.prevMonth} {...args} />;
 			},
 		},
 		WeekdayHeader: {
@@ -161,8 +165,8 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 			style: ({ $theme }: any) => DatepickerSpacingWeek($theme),
 		},
 		Day: {
-			style: ({ $isHighlighted, $selected, $isHovered, $theme }: any) => {
-				return DayStyles($theme, $isHighlighted, $selected, $isHovered);
+			style: (props: any) => {
+				return DayStyles(props);
 			},
 		},
 	};

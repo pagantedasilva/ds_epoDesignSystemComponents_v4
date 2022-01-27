@@ -3,21 +3,55 @@
 		display: flex;
 		flex-flow: row wrap;
 	}
+
 	dt {
 		flex-basis: 20%;
-		padding: 0.2rem 0.4rem;
+		padding: 2px 4px;
 		text-align: right;
 	}
+
 	dd {
 		flex-basis: 70%;
 		flex-grow: 1;
 		margin: 0;
-		padding: 0.2rem 0.4rem;
+		padding: 2px 4px;
 	}
 
 	a.sidebar-item * {
-		font-size: 1.6rem;
+		font-size: 16px;
 		font-family: var(--epods--font-secondary);
+	}
+
+	html,
+	body,
+	#root,
+	#root>div:first-child {
+		height: 100%;
+		padding: 0 !important;
+	}
+
+	.docs-story>div:nth-child(1) {
+		padding: 0 !important;
+	}
+
+	.docs-story>div:nth-child(2) {
+		top: 7px;
+		right: 42px;
+		bottom: auto;
+	}
+
+	.docs-story>div:nth-child(2):focus {
+		box-shadow: 0 0px 0px 1px white, 0 0px 0px 3px #1EA7FD;
+	}
+
+
+	.docs-story>div:nth-child(2) button {
+		border: 1px solid lightgrey !important;
+		border-radius: 4px !important;
+	}
+
+	.docs-story>div:nth-child(1)>div {
+		height: auto !important;
 	}
 </style>
 <meta content="width=device-width, initial-scale=1" name="viewport" />

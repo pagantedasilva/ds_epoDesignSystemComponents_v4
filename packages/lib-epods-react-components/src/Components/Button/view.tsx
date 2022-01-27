@@ -15,6 +15,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		iconAfter = undefined,
 		iconBefore = undefined,
 		overrides,
+		groupPosition,
+		parentTheme,
+		buttongroupShape,
 		...rest
 	} = props;
 
@@ -39,13 +42,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					props.startEnhancer
 				)
 			}
-			endEnhancer={
-				props.iconAfter ? (
-					<MIcon icon={props.iconAfter} size={_iconSize} />
-				) : (
-					props.endEnhancer
-				)
-			}
+			endEnhancer={props.iconAfter ? <MIcon icon={props.iconAfter} size={_iconSize} /> : props.endEnhancer}
 			overrides={
 				overrides
 					? mergeOverrides(

@@ -106,14 +106,14 @@ export default {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
+		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
 					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					boxShadow: '3px 0px 3px -3px gray',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',
@@ -262,14 +262,14 @@ export const PlaygroundLite = (args: any) => {
 	const [css, theme] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: '#f2f2f2', height: '50rem', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
-					width: '35rem',
-					padding: '0.2rem',
-					margin: '-0.2rem',
-					background: '#ffffff',
-					boxShadow: '0.3rem 0rem 0.3rem -0.3rem gray',
+					width: '350px',
+					padding: '2px',
+					margin: '-2px',
+					background: 'var(--epods--color-bg)',
+					boxShadow: 'var(--epods--box-shadow-second-right)',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',

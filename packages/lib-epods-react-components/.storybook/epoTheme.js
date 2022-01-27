@@ -1,7 +1,7 @@
 import { create } from '@storybook/theming/create';
 
 export default create({
-	base: 'light',
+	base: 'default-theme',
 
 	colorPrimary: '#066AE3',
 	colorSecondary: '#066AE3',

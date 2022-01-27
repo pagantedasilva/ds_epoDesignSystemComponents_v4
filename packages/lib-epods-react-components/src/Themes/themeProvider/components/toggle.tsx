@@ -12,7 +12,7 @@ export const Toggle = {
 export const CustomToggle = {
 	toggleTrackHover: ColorPalette.grey500,
 	toggleTrackBorder: ThemeColors.white,
-	toggleTrackCheckedHover: ColorPalette.blue600,
+	toggleTrackCheckedHover: 'var(--epods--color-bg-primary-hover)',
 	toggleTrackError: ColorPalette.deepOrange700,
 	toggleTrackErrorHover: ColorPalette.grey500,
 	toggleTrackErrorBorder: ColorPalette.deepOrange700,

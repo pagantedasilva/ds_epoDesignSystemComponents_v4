@@ -4,44 +4,28 @@ type themeOptions = {
 	[key: string]: string;
 };
 
-const activePathThemes: themeOptions = {
-	default: 'var(--epods--color-blue-a-700)',
-	error: 'var(--epods--color-deeporange-900)',
-	positive: 'var(--epods--color-green-900)',
-	warning: 'var(--epods--color-amber-900)',
+export const trackPathThemes: themeOptions = {
+	success: 'var(--epods--color-bg-spinner-track-validated)',
+	warning: 'var(--epods--color-bg-spinner-track-warning)',
+	error: 'var(--epods--color-bg-spinner-track-error)',
+	default: 'var(--epods--color-bg-spinner-track)',
 };
 
-const trackPathThemes: themeOptions = {
-	default: 'var(--epods--color-grey-200)',
-	error: 'var(--epods--color-deeporange-100)',
-	positive: 'var(--epods--color-green-100)',
-	warning: 'var(--epods--color-amber-100)',
+export const activePathThemes: themeOptions = {
+	success: 'var(--epods--color-bg-spinner-validated)',
+	warning: 'var(--epods--color-bg-spinner-warning)',
+	error: 'var(--epods--color-bg-spinner-error)',
+	default: 'var(--epods--color-bg-spinner)',
 };
 
-const presetSizes = {
-	small: 'var(--epods--spinner-small-size)',
-	medium: 'var(--epods--spinner-medium-size)',
-	large: 'var(--epods--spinner-large-size)',
+export const presetSizes = {
+	small: '24px',
+	medium: '32px',
+	large: '40px',
 };
 
-export const spinnerActivePath = ({ theme = 'default' }: IDummyProps) => {
-	return {
-		fill: activePathThemes[theme],
-	};
-};
-
-export const spinnerTrackPath = ({ theme = 'default' }: IDummyProps) => {
-	return {
-		opacity: 1,
-		fill: trackPathThemes[theme],
-	};
-};
-
-export const spinnerSvgSize = ({ presetSize }: IDummyProps, $theme: any) => {
-	return (
-		presetSize && {
-			height: presetSizes[presetSize],
-			width: presetSizes[presetSize],
-		}
-	);
+export const presetBorderSizes = {
+	small: '2px',
+	medium: '4px',
+	large: '6px',
 };

@@ -4,6 +4,7 @@ import { Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
 import { Button } from '../../Button';
 import { Input as _Input } from '../';
+import { Input as BaseInput, InputProps } from '../base';
 import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
@@ -91,6 +92,7 @@ export const Info = (args: IPropTypes) => {
 					console.log(myRef);
 				}}
 				className="w-8-24"
+				{...args}
 			/>
 		</FormControl>
 	);
@@ -367,7 +369,12 @@ export const CaptionOptions = (args: IPropTypes) => {
 					caption="Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption Caption "
 					caption-props={{ className: 'd-inline ml-m' }}
 				>
-					<Input placeholder="Placeholder" aria-label="Real label" className="w-3-24 d-inline-block" />
+					<Input
+						placeholder="Placeholder"
+						aria-label="Real label"
+						className="w-3-24 d-inline-block"
+						disabled
+					/>
 				</FormControl>
 			</div>
 		</div>
@@ -390,7 +397,7 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
+					padding: '16px',
 				}}
 			>
 				<_Input
@@ -398,7 +405,7 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								height: '6.4rem',
+								height: '64px',
 								minWidth: '100%',
 							},
 						},
@@ -439,19 +446,19 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Root: {
 									style: {
-										height: '6.4rem',
+										height: '64px',
 										minWidth: '100%',
 									},
 								},
@@ -468,5 +475,21 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: InputProps) => {
+	const [value, setValue] = React.useState('Default text');
+
+	return (
+		<FormControl label={'Baseweb input with DS styling on it'} caption="Optional help text" className="w-16-24">
+			<BaseInput
+				clearable
+				value={value}
+				onChange={event => setValue(event.currentTarget.value)}
+				aria-label="Base input"
+				{...args}
+			/>
+		</FormControl>
 	);
 };

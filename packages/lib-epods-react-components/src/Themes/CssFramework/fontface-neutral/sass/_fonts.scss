@@ -1,0 +1,27 @@
+@import "~@fontsource/source-sans-pro/scss/mixins";
+
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/source-sans-pro/files",
+	$weight: 400,
+	$fontName: "sourcesanspro-regular"
+);
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/source-sans-pro/files",
+  $weight: 600,
+  $fontName: "sourcesanspro-semibold"
+);
+
+@include fontFace(
+	$display: fallback,
+	$fontDir: "~@fontsource/source-sans-pro/files",
+  $weight: 700,
+  $fontName: "sourcesanspro-bold"
+);
+
+:root {
+	--epods--font-base: var(--epods--font-secondary);
+	--epods--font-base-semibold: var(--epods--font-secondary-semibold);
+	--epods--font-base-bold: var(--epods--font-secondary-bold);
+}

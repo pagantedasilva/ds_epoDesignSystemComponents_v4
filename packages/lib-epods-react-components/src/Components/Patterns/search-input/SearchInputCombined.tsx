@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { Button, Dialog, Input, Dropdown } from '../../index';
 
-import '@epo/css-framework/lib/index.min.css';
-
 const SearchInputCombined = () => {
 	const [input, setInput] = useState();
 	const [search, setSearch] = useState<any>([]);
@@ -11,7 +9,7 @@ const SearchInputCombined = () => {
 	return (
 		<>
 			<div className="epo-flex">
-				<div style={{ minWidth: '20rem', flexGrow: 1 }} className="mr-xs">
+				<div style={{ minWidth: '200px', flexGrow: 1 }} className="mr-xs">
 					<Input
 						value={input}
 						onChange={(e: any) => setInput(e.target.value)}
@@ -19,7 +17,7 @@ const SearchInputCombined = () => {
 						clearable
 					/>
 				</div>
-				<div style={{ minWidth: '20rem', flexGrow: 1 }} className="mr-xs">
+				<div style={{ minWidth: '200px', flexGrow: 1 }} className="mr-xs">
 					<Dropdown
 						preset={'select'}
 						options={[

@@ -1,94 +1,94 @@
 .pi {
 	font-style: normal;
 	color: var(--epods--color-brand-blue);
-	font-size: 1.8rem;
+	font-size: 18px;
 }
 
 .pi:before {
-	font-size: 1.8rem;
+	font-size: 18px;
 }
 .pi-bars:before {
-	font-size: 1.8rem;
+	font-size: 18px;
 }
 
 .pi-check:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 
 	content: 'check';
 }
 .p-treetable .p-treetable-tbody > tr > td .p-treetable-toggler + .p-checkbox .p-indeterminate .p-checkbox-icon {
-	color: var(--epods--color-white);
+	color: var(--epods--color-text-inverted);
 }
 
 .p-treetable-toggler-icon.pi.pi-chevron-down:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'expand_more';
 }
 
 .pi.pi-chevron-right:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'chevron_right';
 }
 
 // .p-paginator-icon.pi.pi-angle-right:before {
-// 	font-family: 'Material Icons';
+// 	font-family: "EPO-DS-Custom-Icon-Font-V2";
 // 	content: 'chevron_right';
 // }
 
 // .p-paginator-icon.pi.pi-angle-double-left:before {
-// 	font-family: 'Material Icons';
+// 	font-family: "EPO-DS-Custom-Icon-Font-V2";
 // 	content: 'first_page';
 // }
 
 /* .pi.pi-angle-double-right:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'remove';
 } */
 
 .p-checkbox-icon.p-c.pi.pi-minus:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'remove';
 }
 .p-treetable-loading-icon.pi-spin.pi.pi-spinner:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'rotate_right';
 }
 .pi.pi-search:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'search';
 }
 
 .pi.pi-bars:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'drag_handle';
 }
 
 .p-row-toggler-icon.pi.pi-chevron-down:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'expand_more';
 }
 
 .p-row-toggler-icon.pi.pi-chevron-right:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'chevron_right';
 }
 
 .pi-sort-amount-up-alt:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'arrow_drop_up';
 }
 
 .pi-sort-amount-down:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'arrow_drop_down';
 }
 
 .pi-sort-alt:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'unfold_more';
 }
 
 .pi-chevron-down:before {
-	font-family: 'Material Icons';
+	font-family: "EPO-DS-Custom-Icon-Font-V2";
 	content: 'keyboard_arrow_down';
 }

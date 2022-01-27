@@ -1,0 +1,93 @@
+[data-epo='epo-button-#{$version}'],
+.epo-upload-#{$version},
+:root ::part(epo-button-#{$version}),
+:root ::part(epo-upload-#{$version}) {
+	
+	/**
+	* SIZING
+	*/
+	--epods--button-large-vertical-padding: var(--epods--space-inset-s);
+	--epods--button-default-vertical-padding: 4px;
+	--epods--button-compact-vertical-padding: 4px;
+	--epods--button-mini-vertical-padding: var(--epods--space-inset-xxxs);
+
+	--epods--button-large-horizontal-padding: var(--epods--space-inset-s2);
+	--epods--button-default-horizontal-padding: var(--epods--space-inset-s2);
+	--epods--button-compact-horizontal-padding: var(--epods--space-inset-s);
+	--epods--button-mini-horizontal-padding: var(--epods--space-inset-s);
+
+	--epods--button-large-height: 36px;
+	--epods--button-default-height: 30px;
+	--epods--button-compact-height: 26px;
+	--epods--button-mini-height: 22px;
+
+	--epods--button-onlyicon-large-width: 40px;
+	--epods--button-onlyicon-default-width: 40px;
+	--epods--button-onlyicon-compact-width: 40px;
+	--epods--button-onlyicon-mini-width: 40px;
+
+	--epods--button-large-icon-margin: var(--epods--space-inset-xs2);
+	--epods--button-default-icon-margin: var(--epods--space-inset-xs2);
+	--epods--button-compact-icon-margin: var(--epods--space-inset-xxxs);
+	--epods--button-mini-icon-margin: var(--epods--space-inset-xs2);
+
+	--epods--button-large-font-size: var(--epods--font-size-h4);
+	--epods--button-default-font-size: var(--epods--font-size-h5);
+	--epods--button-compact-font-size: var(--epods--font-size-h6);
+	--epods--button-mini-font-size: var(--epods--font-size-h6);
+
+	--epods--button-large-icon-size: var(--epods--icon-small);
+	--epods--button-default-icon-size: var(--epods--icon-small);
+
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--button-large-vertical-padding: var(--epods--space-inset-s);
+		--epods--button-default-vertical-padding: var(--epods--space-inset-xs);
+		--epods--button-compact-vertical-padding: var(--epods--space-inset-xs);
+		--epods--button-mini-vertical-padding: var(--epods--space-inset-xxxs);
+
+		--epods--button-large-horizontal-padding: var(--epods--space-inset-s2);
+		--epods--button-default-horizontal-padding: var(--epods--space-inset-s2);
+		--epods--button-compact-horizontal-padding: var(--epods--space-inset-s);
+		--epods--button-mini-horizontal-padding: var(--epods--space-inset-s);
+
+		--epods--button-large-height: 38px;
+		--epods--button-default-height: 30px;
+		--epods--button-compact-height: 26px;
+		--epods--button-mini-height: 22px;
+
+		--epods--button-onlyicon-large-width: var(--epods--button-large-height);
+		--epods--button-onlyicon-default-width: var(--epods--button-default-height);
+		--epods--button-onlyicon-compact-width: var(--epods--button-compact-height);
+		--epods--button-onlyicon-mini-width: var(--epods--button-mini-height);
+		
+		--epods--button-large-font-size: var(--epods--font-size-h4);
+		--epods--button-default-font-size: var(--epods--font-size-h5);
+		--epods--button-compact-font-size: var(--epods--font-size-h6);
+		--epods--button-mini-font-size: var(--epods--font-size-h6);
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--button-large-vertical-padding: var(--epods--space-inset-s);
+		--epods--button-default-vertical-padding: var(--epods--space-inset-xs);
+		--epods--button-compact-vertical-padding: var(--epods--space-inset-xxxs);
+		--epods--button-mini-vertical-padding: var(--epods--space-inset-xxxs);
+
+		--epods--button-large-horizontal-padding: var(--epods--space-inset-s2);
+		--epods--button-default-horizontal-padding: var(--epods--space-inset-s2);
+		--epods--button-compact-horizontal-padding: var(--epods--space-inset-s);
+		--epods--button-mini-horizontal-padding: var(--epods--space-inset-s);
+
+		--epods--button-large-height: 44px;
+		--epods--button-default-height: 36px;
+		--epods--button-compact-height: 30px;
+		--epods--button-mini-height: 24px;
+
+		--epods--button-large-font-size: var(--epods--font-size-h4);
+		--epods--button-default-font-size: var(--epods--font-size-h5);
+		--epods--button-compact-font-size: var(--epods--font-size-h5);
+		--epods--button-mini-font-size: var(--epods--font-size-h6);
+		
+		--epods--button-large-icon-size: var(--epods--icon-medium);
+	}
+}

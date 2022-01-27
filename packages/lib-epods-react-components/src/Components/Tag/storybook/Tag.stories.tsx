@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Tag, IPropTypes } from './TagDoc';
+import { IPropTypes, Tag } from './TagDoc';
 import { ColorPalette } from '../../../Themes/base/colorPalette';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
@@ -18,13 +18,19 @@ export default {
 		isFocused: { table: { disable: true } },
 		isHovered: { table: { disable: true } },
 		customColor: { table: { category: 'Theme and layout' } },
+		variant: { table: { category: 'Theme and layout', disable: true } },
+		theme: { table: { category: 'Theme and layout' } },
+		kind: {
+			table: { category: 'Theme and layout', disable: false },
+			options: ['neutral', 'positive', 'warning', 'negative'],
+			control: { type: 'select' },
+		},
 		textColor: { table: { category: 'Theme and layout' } },
 		actionHoverColor: { table: { category: 'Theme and layout' } },
 		actionActiveColor: { table: { category: 'Theme and layout' } },
 		hoverColor: { table: { category: 'Theme and layout' } },
 		activeColor: { table: { category: 'Theme and layout' } },
 		actionIconColor: { table: { category: 'Theme and layout' } },
-		variant: { table: { category: 'Theme and layout' } },
 		children: { table: { category: 'Content' } },
 		title: { table: { disable: true } },
 		onActionClick: { table: { category: 'Events' } },
@@ -50,27 +56,89 @@ const label = 'This is a tag';
 
 export const Base = (args: IPropTypes) => {
 	return (
-		<Tag onClick={() => alert('onClick event')} onActionClick={() => alert('onActionClick event')}>
+		<Tag
+			onClick={() => console.log('onClick event')}
+			onActionClick={() => console.log('onActionClick event')}
+			{...args}
+		>
 			{label}
 		</Tag>
 	);
 };
 
-export const Variants = (args: IPropTypes) => {
+export const Themes = (args: IPropTypes) => {
 	return (
 		<>
-			<Tag>{label}</Tag>
-			<Tag variant="outlined">{label}</Tag>
+			<Tag
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
+				{...args}
+				theme="indigo"
+			>
+				{'indigo'}
+			</Tag>
+			<Tag
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
+				{...args}
+				theme="cyan"
+			>
+				{'cyan'}
+			</Tag>
+			<Tag
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
+				{...args}
+				theme="blue-grey"
+			>
+				{'blue-grey'}
+			</Tag>
+			<Tag
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
+				{...args}
+				theme="outline"
+			>
+				{'outline'}
+			</Tag>
+			<Tag
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
+				{...args}
+				disabled
+				theme="indigo"
+			>
+				{'indigo'}
+			</Tag>
+			<Tag
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
+				{...args}
+				disabled
+				theme="cyan"
+			>
+				{'cyan'}
+			</Tag>
+			<Tag
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
+				{...args}
+				disabled
+				theme="blue-grey"
+			>
+				{'blue-grey'}
+			</Tag>
+			<Tag
+				onClick={() => console.log('onClick event')}
+				onActionClick={() => console.log('onActionClick event')}
+				{...args}
+				disabled
+				theme="outline"
+			>
+				{'outline'}
+			</Tag>
 		</>
 	);
-};
-
-const tagColours = {
-	negative: {
-		customColor: ColorPalette.red50,
-		hoverColor: ColorPalette.red100,
-		activeColor: ColorPalette.red200,
-	},
 };
 
 export const Color = (args: IPropTypes) => {
@@ -91,16 +159,16 @@ export const Color = (args: IPropTypes) => {
 	);
 };
 
-export const Disabled = (args: IPropTypes) => {
+export const Disabled = () => {
 	return <Tag disabled>{label}</Tag>;
 };
 
-export const Closeable = (args: IPropTypes) => {
+export const Closeable = () => {
 	const [showTag, setShowTag] = React.useState(true);
 	return (
 		<div>
 			{showTag && (
-				<Tag onClick={() => alert('onClick event')} onActionClick={() => setShowTag(false)}>
+				<Tag onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
 					{label}
 				</Tag>
 			)}
@@ -108,9 +176,9 @@ export const Closeable = (args: IPropTypes) => {
 	);
 };
 
-export const NonCloseable = (args: IPropTypes) => {
+export const NonCloseable = () => {
 	return (
-		<Tag closeable={false} onClick={() => alert('onClick event')}>
+		<Tag closeable={false} onClick={() => console.log('onClick event')}>
 			{label}
 		</Tag>
 	);
@@ -118,24 +186,21 @@ export const NonCloseable = (args: IPropTypes) => {
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = React.useState<any>('');
 	const [svalue, setSValue] = React.useState([20]);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
-
 	return (
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<_Tag
@@ -143,28 +208,27 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								borderTopLeftRadius: '0.4rem',
-								borderTopRightRadius: '0.4rem',
-								borderBottomLeftRadius: '0.4rem',
-								borderBottomRightRadius: '0.4rem',
-								height: '2rem',
-								paddingRight: '0.2rem',
+								borderTopLeftRadius: '4px',
+								borderTopRightRadius: '4px',
+								borderBottomLeftRadius: '4px',
+								borderBottomRightRadius: '4px',
+								height: '20px',
 							},
 						},
 						Text: {
 							style: {
-								fontSize: '1.4rem',
+								fontSize: '14px',
 							},
 						},
 						Action: {
 							style: {
-								borderTopLeftRadius: '0rem',
-								borderTopRightRadius: '0.4rem',
-								borderBottomLeftRadius: '0rem',
-								borderBottomRightRadius: '0.4rem',
-								height: '2rem',
-								marginLeft: '0.3rem',
-								marginRight: '0rem',
+								borderTopLeftRadius: '0px',
+								borderTopRightRadius: '4px',
+								borderBottomLeftRadius: '0px',
+								borderBottomRightRadius: '4px',
+								height: '20px',
+								marginLeft: '3px',
+								marginRight: '0px',
 								width: 'auto',
 							},
 						},
@@ -188,40 +252,40 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Root: {
 									style: {
-										borderTopLeftRadius: '0.4rem',
-										borderTopRightRadius: '0.4rem',
-										borderBottomLeftRadius: '0.4rem',
-										borderBottomRightRadius: '0.4rem',
-										height: '2rem',
-										paddingRight: '0.2rem',
+										borderTopLeftRadius: '4px',
+										borderTopRightRadius: '4px',
+										borderBottomLeftRadius: '4px',
+										borderBottomRightRadius: '4px',
+										height: '20px',
+										paddingRight: '2px',
 									},
 								},
 								Text: {
 									style: {
-										fontSize: '1.4rem',
+										fontSize: '14px',
 									},
 								},
 								Action: {
 									style: {
-										borderTopLeftRadius: '0rem',
-										borderTopRightRadius: '0.4rem',
-										borderBottomLeftRadius: '0rem',
-										borderBottomRightRadius: '0.4rem',
-										height: '2rem',
-										marginLeft: '0.3rem',
-										marginRight: '0rem',
+										borderTopLeftRadius: '0px',
+										borderTopRightRadius: '4px',
+										borderBottomLeftRadius: '0px',
+										borderBottomRightRadius: '4px',
+										height: '20px',
+										marginLeft: '3px',
+										marginRight: '0px',
 										width: 'auto',
 									},
 								},

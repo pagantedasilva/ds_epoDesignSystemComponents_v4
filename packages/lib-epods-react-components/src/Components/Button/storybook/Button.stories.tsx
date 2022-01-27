@@ -1,9 +1,9 @@
 import React from 'react';
-
 import { Button, IPropTypes } from './ButtonDoc';
 import { Textarea } from '../../Textarea';
 import { Button as _Button } from '../';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { Button as BaseButton, ButtonProps } from '../base';
+import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { useStyletron } from '../../../Themes';
 import { Link } from '../../Link';
 
@@ -68,7 +68,7 @@ export const Hierarchy = ({ children = 'Button', ...args }: IPropTypes) => {
 				<Button {...args} theme="toggle" isSelected>
 					Full screen
 				</Button>{' '}
-				<Button {...args} theme="minimal">
+				<Button {...args} theme="tertiary-phantom">
 					Read more
 				</Button>{' '}
 			</div>
@@ -152,7 +152,7 @@ export const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
 	);
 };
 
-const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
+export const Shapes = ({ children = 'Button', ...args }: IPropTypes) => {
 	return (
 		<>
 			<Button {...args}>default</Button>
@@ -210,11 +210,20 @@ export const Phantom = ({ children = 'Button', ...args }: IPropTypes) => {
 	);
 };
 export const Loading = ({ children = 'Button', ...args }: IPropTypes) => {
+	const [started, setStart] = React.useState(false);
+	React.useEffect(() => {
+		if (started) {
+			setTimeout(() => {
+				setStart(false);
+			}, 3000);
+		}
+	}, [started]);
+
 	return (
 		<>
 			<Button {...args} className="mr-s" isLoading />
-			<Button {...args} className="mr-s" isLoading>
-				After
+			<Button {...args} className="mr-s" isLoading={started} onClick={() => setStart(true)}>
+				Start
 			</Button>
 		</>
 	);
@@ -268,24 +277,24 @@ export const RefOverrides = () => {
 				}}
 				overrides={{
 					BaseButton: {
-						style: { backgroundColor: 'red', height: '2.4rem', fontFamily: 'var(--epods--font-secondary)' },
+						style: { backgroundColor: 'red', height: '24px', fontFamily: 'var(--epods--font-base)' },
 					},
 				}}
 			>
 				Press to get the REF
 			</_Button>
 			<h4>Ref result</h4>
-			<Textarea value={value} className={css({ minHeight: '10rem' })}></Textarea>
+			<Textarea value={value} className={css({ minHeight: '100px' })}></Textarea>
 			<h4>Override</h4>
 			<Textarea
-				className={css({ minHeight: '30rem' })}
+				className={css({ minHeight: '300px' })}
 				value={JSON.stringify(
 					{
 						BaseButton: {
 							style: {
 								backgroundColor: 'red',
-								height: '2.4rem',
-								fontFamily: 'var(--epods--font-secondary)',
+								height: '24px',
+								fontFamily: 'var(--epods--font-base)',
 							},
 						},
 					},
@@ -294,5 +303,19 @@ export const RefOverrides = () => {
 				)}
 			></Textarea>
 		</div>
+	);
+};
+
+export const BaseComponent = ({ children = 'Button', ...args }: ButtonProps) => {
+	return (
+		<>
+			<BaseButton {...args}>Primary</BaseButton>{' '}
+			<BaseButton kind="secondary" {...args}>
+				Secondary
+			</BaseButton>{' '}
+			<BaseButton kind="tertiary" {...args}>
+				Tertiary
+			</BaseButton>{' '}
+		</>
 	);
 };

@@ -1,0 +1,29 @@
+/* Slider */
+[data-epo='epo-slider-#{$version}'],
+:root ::part(epo-slider-#{$version}) {
+	--epods-slider-trackHeight: 4px;
+	--epods-slider-thumbValueTop: -24px;
+	--epods-slider-trackPaddingBottom: 7px;
+	--epods-slider-thumbCircleWidh: 40px;
+	--epods-slider-thumbCircleHeight: 40px;
+	--epods--slider--thumb-height: 24px;
+	--epods--slider--thumb-width: 17px;
+	--epods--slider--inner-thumb-width: 1px;
+	--epods--slider--inner-thumb-height: 10px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods-slider-trackPaddingBottom: 8px;
+		--epods-slider-thumbCircleWidh: 32px;
+		--epods-slider-thumbCircleHeight: 32px;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		//--epods-slider-fontSize: 18px;
+		//--epods-slider-lineHeight: 24px;
+		--epods-slider-trackHeight: 5px;
+		--epods-slider-thumbValueTop: -25px;
+		--epods-slider-trackPaddingBottom: 9px;
+		--epods-slider-thumbCircleWidh: 34px;
+		--epods-slider-thumbCircleHeight: 34px;
+	}
+}

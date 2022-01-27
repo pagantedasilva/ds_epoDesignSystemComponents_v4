@@ -1,5 +1,5 @@
 import { styled } from 'baseui';
-import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../Utilities/utils/Theming';
 import { ISmartProps } from './types';
 import { ALL_STYLES, State, FormState, PseudoState } from '../Checkbox/styles';
 import { focusRing } from '../../Themes/base/focusRing';
@@ -20,27 +20,27 @@ export const RadioIcon = styled<ICheckboxIcon, 'i', any>('i', ({ $theme }) => {
 export const RadioRoot = ($theme: any) => {
 	return {
 		alignItems: 'center',
-		...marginSize('0', '0.2rem', '0', '0.2rem'),
+		...marginSize('0', '2px', '0', '2px'),
 		...paddingSize('0', '0', '0', '0'),
 	};
 };
 
 export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) => {
-	const mb = props.description ? {} : { marginBottom: $theme.radio.labelPadding }; // TODO: create new variable
+	const marginBottom = props.description ? {} : { marginBottom: $theme.radio.labelPadding };
 	return {
-		...mb,
+		...marginBottom,
 		paddingLeft: $theme.radio.labelPadding,
 		alignItems: 'center',
 		overflow: 'hidden',
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.labelSize,
 		marginRight: $theme.radio.labelHPadding,
 
-		color: $disabled ? 'var(--epods--color-grey-500)' : $theme.radio.labelColor, // TODO: review disabled var is not working properly
+		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
 	};
 };
 
@@ -50,20 +50,25 @@ export const RadioDescription = ($theme: any) => {
 		marginLeft: $theme.radio.descriptionMargin,
 		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
 		alignItems: 'center',
-		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 2.4rem when fontsize is 1.6rem
-		fontFamily: 'var(--epods--font-secondary)',
+		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.descriptionSize,
 		color: $theme.radio.descriptionColor,
 	};
 };
 
 export const RadioInput = ($theme: any, props: ISmartProps) => {
-	const mb = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding }; // TODO: create new variable
+	const marginBottom = props.description ? {} : { 
+		marginTop: '0',
+		marginRight: '0',
+		marginBottom: $theme.radio.labelPadding,
+		marginLeft: '0',
+	}; // TODO: create new variable
 	return {
 		cursor: !props.disabled ? 'pointer' : 'not-allowed',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
-		...mb,
+		...marginBottom,
 	};
 };
 
@@ -90,18 +95,16 @@ export const RadioCheckmark = (
 		...marginSize('0', '0', '0', '0'),
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
-		borderStyle: 'solid',
-		...borderWidth('0.1rem'),
+		...borderStyle('solid'),
+		...borderWidth('1px'),
 		...borderColor('transparent'),
 		...styles,
-		...($isFocused
-			? styles.boxShadow
-				? // merge box shadow with focus ring
-				  {
-						boxShadow: `${styles.boxShadow}, 0 0 0 0.2rem var(--epods--color-focus)`,
-				  }
-				: focusRing
+		...(props.error
+			? {
+					'--epods--color-bg-primary': 'var(--epods--color-deeporange-800)',
+			  }
 			: {}),
+		...($isFocused ? focusRing : {}),
 	};
 };
 

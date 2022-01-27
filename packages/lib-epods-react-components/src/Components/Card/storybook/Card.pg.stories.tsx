@@ -1,10 +1,11 @@
 import React from 'react';
-import { Card, IPropTypes } from './CardDoc';
 
 import { Button } from '../../Button';
 import { CardFooter } from '../view';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Card, CardProps } from '..';
+
 export default {
 	title: 'Drupal/Information/Card',
 	component: Card,
@@ -16,7 +17,6 @@ export default {
 		headerBackground: { table: { disable: true } },
 		expanded: { table: { disable: true } },
 		hideSeparator: { table: { disable: true } },
-		// -----------------------------------
 		children: { table: { disable: true } },
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
@@ -31,28 +31,21 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }: IPropTypes) => {
-	const no = 6;
-	const arr = new Array(no - 1).fill(true, 0, no - 1);
-
+export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }: CardProps) => {
 	return (
 		<div
 			className="p-m my-0"
 			style={{
-				height: '30rem',
-				width: '50rem',
+				height: '300px',
+				width: '500px',
 			}}
 		>
 			<Card header={header} {...args} icon={icon}>
@@ -61,7 +54,7 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
 						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
 					</p>
-					<img width="250px" className="ml-s" src="https://picsum.photos/130" />
+					<img width="250px" className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 				</div>
 				<CardFooter>
 					<Button theme="tertiary">Button</Button>

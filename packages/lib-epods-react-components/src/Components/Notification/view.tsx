@@ -1,4 +1,3 @@
-import React from 'react';
 import { Toast as ToastBW } from 'baseui/toast';
 import { IDummyProps } from './types';
 import { Link } from '../Link';
@@ -8,6 +7,7 @@ import { overrides as customOverrides } from './overrides';
 import { Button } from '../Button';
 import { styled, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
+import React from 'react';
 
 type EpoType = IDummyProps & withPermissionsProps;
 

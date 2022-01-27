@@ -1,48 +1,19 @@
 import { drawerBodyStyle, drawerCloseStyles } from './styles';
 import React from 'react';
-import { useStyletron } from 'baseui';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
-import { StatefulTooltip, Tooltip } from '../Tooltip';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { MIcon } from '../Icon';
+import { CloseIconComponent } from '../../Utilities/utils/Theming';
+import * as meta from '../../meta-data.json';
 
 export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Close: {
-			component: ({ onClick }: any) => {
-				const onKeyPress = (e: any) => {
-					const enterOrSpace =
-						e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
-					if (enterOrSpace) {
-						e.preventDefault();
-						onClick(e);
-					}
-				};
-				const mountNode = React.useRef<HTMLDivElement | null>(null);
-				return (
-					<div ref={mountNode} className={css({ position: 'relative', ...drawerCloseStyles(props) })}>
-						<StatefulTooltip
-							content="Close"
-							// @ts-ignore
-							mountNode={mountNode.current}
-							position="bottomRight"
-						>
-							<span
-								role="button"
-								tabIndex={0}
-								onClick={onClick}
-								onKeyPress={onKeyPress}
-								aria-label="Close"
-							>
-								<MIcon icon="clear" aria-hidden="true" color="var(--epods--color-grey-950)" />
-							</span>
-						</StatefulTooltip>
-					</div>
-				);
-			},
+			component: ({ onClick }: any) => (
+				<CloseIconComponent onClick={onClick} style={{ position: 'relative', ...drawerCloseStyles(props) }} />
+			),
 		},
 		DrawerBody: {
 			style: ({ $theme }: any) => {
@@ -51,20 +22,34 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 				};
 			},
 			props: {
-				'data-epo': 'epo-drawer',
+				'data-epo': `epo-drawer-${meta.version}`,
+				part: `epo-drawer-${meta.version}`,
 			},
 		},
 		DrawerContainer: {
-			style: () => ({
-				boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143,0.3)',
-			}),
+			style: () => {
+				let _shadowMap: any = {
+					'left': 'var(--epods--box-shadow-forth-right)',
+					'right': 'var(--epods--box-shadow-forth-left)',
+					'top': 'var(--epods--box-shadow-forth-bottom)',
+					'bottom': 'var(--epods--box-shadow-forth-top)',
+				}
+				let _shadow = 'var(--epods--box-shadow-forth-left)';
+				_shadow = props.anchor ? _shadowMap[props.anchor] : _shadow;
+				return {
+					boxShadow: _shadow,
+					backgroundColor: 'var(--epods--color-bg)',
+					zIndex: 'var(--epods--zindex-drawer)' as any,
+				}
+			},
 		},
 		Root: {
 			style: {
-				zIndex: props.zIndex || 99,
+				zIndex: props.zIndex || ('var(--epods--zindex-modal-backdrop)' as any),
 			},
 			props: {
-				'data-epo': 'epo-drawer',
+				'data-epo': `epo-drawer-${meta.version}`,
+				part: `epo-drawer-${meta.version}`,
 				id: props.id,
 				className: props.className,
 				...HTMLAttrs.ariaProps,

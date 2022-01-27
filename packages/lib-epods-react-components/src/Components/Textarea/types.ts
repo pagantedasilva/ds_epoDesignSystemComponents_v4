@@ -1,6 +1,5 @@
 import { TextareaProps } from 'baseui/textarea';
-import { StandardEngine } from 'styletron-react';
-import { BaseCustomFormProps, BaseCustomProps, SpacingProp } from '../../Utilities/types/SharedProps';
+import { BaseCustomFormProps, BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 /**
  * ---------------------------------
@@ -20,6 +19,10 @@ export interface ISharedOwnProps {
 	 * Defines the size of the component
 	 */
 	size?: 'default' | 'large' | 'compact' | 'mini';
+	/**
+	 * Renders component in warning state
+	 */
+	warning?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -28,7 +31,7 @@ type ISharedExternalProps = TextareaProps;
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
 	BaseCustomFormProps &
-	Omit<React.ComponentProps<'textarea'>, 'ref'>;
+	Omit<Omit<Omit<React.ComponentProps<'textarea'>, 'ref'>, 'mode'>, 'inputMode'>;
 
 /**
  * ---------------------------------

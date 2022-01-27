@@ -2,32 +2,33 @@ import React from 'react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { render, screen, cleanup } from '@testing-library/react';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Input, TestInput } from '../';
+import { Input } from '../';
 
 describe('Input component', () => {
+	const InputWithThemeDefault = wrappedWithTheme(
+		<Input
+			tabIndex={0}
+			name="name"
+			id="id-input"
+			data-test="test"
+			aria-label="Real label"
+			className="w-8-24"
+			value="test123"
+			data-testid="epo-input"
+		/>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestInput />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<InputWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const InputWithTheme = wrappedWithTheme(
-			<Input
-				tabIndex={0}
-				name="name"
-				id="id-input"
-				data-test="test"
-				aria-label="Real label"
-				className="w-8-24"
-				value="test123"
-				data-testid="epo-input"
-			/>,
-		);
-		const { getByTestId } = render(<InputWithTheme />);
+		const { getByTestId } = render(<InputWithThemeDefault />);
 		expect(getByTestId('epo-input')).toMatchSnapshot();
 	});
 
@@ -45,8 +46,10 @@ describe('Input component', () => {
 				iconBefore="search"
 			/>,
 		);
-		const { getByText } = render(<InputWithTheme />);
-		expect(getByText('search')).toBeInTheDocument();
+		const { container } = render(<InputWithTheme />);
+
+		expect(container.querySelector('.icon-search')).toBeInTheDocument();
+		expect(container.querySelector('.icon-researching')).not.toBeInTheDocument();
 	});
 
 	test('is rendered as number', () => {
@@ -77,9 +80,9 @@ describe('Input component', () => {
 				type="password"
 			/>,
 		);
-		const { getByTestId } = render(<InputWithTheme />);
+		const { container, getByTestId } = render(<InputWithTheme />);
 
 		expect(getByTestId('epo-input').children[0].children[0]).toHaveAttribute('type', 'password');
-		expect(screen.getByText('visibility')).toBeInTheDocument();
+		expect(container.querySelector('.icon-visibility')).toBeInTheDocument();
 	});
 });

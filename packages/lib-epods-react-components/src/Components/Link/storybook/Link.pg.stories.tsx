@@ -1,8 +1,6 @@
 import React from 'react';
 
 import { Link, LinkProps } from '../';
-import { ISmartProps } from '../types';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
@@ -34,12 +32,8 @@ export default {
 					<style>
 						{playgroundStyles}
 					</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},

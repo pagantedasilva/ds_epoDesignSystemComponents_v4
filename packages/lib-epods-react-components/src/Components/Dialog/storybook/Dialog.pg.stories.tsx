@@ -4,6 +4,7 @@ import { Button } from '../../Button';
 import { DialogFooter } from '../';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+
 export default {
 	title: 'Drupal/Overlays/Dialog',
 	component: Dialog,
@@ -19,6 +20,8 @@ export default {
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },
 		closeable: { table: { category: 'Content' } },
+		size: { table: { category: 'Content' }, control: { type: 'select' }, defaultValue: "default", options: ['mini', 'compact', 'defaul', 'large'],  },
+		layout: { table: { category: 'Content' }, control: { type: 'select' }, defaultValue: "default", options: ['default', 'full', 'auto'], },
 		isOpen: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
 		animate: { table: { disable: true } },
@@ -44,24 +47,20 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Dialog title', icon = 'chat_bubble', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ header = 'Dialog title', ...args }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
-		<div className="p-m" style={{ height: '25rem' }}>
+		<div className="p-m" style={{ height: '250px' }}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} icon={icon} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<PlaceholderComponent />
 				<DialogFooter>
 					<Button theme="tertiary" className="mr-auto">

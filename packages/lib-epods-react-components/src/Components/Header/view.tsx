@@ -3,6 +3,7 @@ import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';
 import { headerRootStyles, HeaderTitle } from './styles';
+import * as meta from '../../meta-data.json';
 
 const HeaderLogo = styled('img', ({ $theme }: any) => {
 	return {
@@ -19,11 +20,20 @@ const HeaderContainer = ({ className, children, backgroundColor, zIndex, ...rest
 	}
 
 	return (
-		<header data-epo="epo-header" className={cssClass} {...rest}>
+		<header data-epo={`epo-header-${meta.version}`} className={cssClass} {...rest}>
 			{children}
 		</header>
 	);
 };
+
+const HeaderSubContainerMain = styled('div', ({ $theme }: any) => {
+	return {
+		display: 'flex',
+		height: '100%',
+		alignItems: 'center',
+		flex: 1,
+	};
+});
 
 const HeaderSubContainer = styled('div', ({ $theme }: any) => {
 	return {
@@ -48,7 +58,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 			onClick={(event: any) => onClick(event)}
 			className={css({
 				border: '0',
-				background: 'transparent',
+				backgroundColor: 'transparent',
 				marginLeft: 'var(--epods--header-menu-margin-left)',
 				padding: '0',
 			})}
@@ -59,15 +69,15 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 };
 
 export const View = (props: IDummyProps) => {
-	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor, ...rest } = props;
+	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor = "var(--epods--color-bg)", ...rest } = props;
 	return (
 		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
-			<HeaderSubContainer>
-				{logo && <HeaderLogo src={logo} alt="Logo European Patent Office" />}
+			<HeaderSubContainerMain>
+				{logo && <HeaderLogo alt="Logo European Patent Office" src={logo} />}
 				{globalMenu && <HeaderGlobalMenu onClickDrawer={onClickGlobalMenu} />}
 				{appName && <HeaderTitle>{appName}</HeaderTitle>}
 				{leftSide}
-			</HeaderSubContainer>
+			</HeaderSubContainerMain>
 			<HeaderSubContainer>{rightSide}</HeaderSubContainer>
 		</HeaderContainer>
 	);

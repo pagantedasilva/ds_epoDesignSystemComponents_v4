@@ -1,0 +1,81 @@
+/* Textarea */
+[data-epo='epo-input-#{$version}'],
+[data-epo='epo-table-#{$version}'],
+[data-epo='epo-data-table-#{$version}'],
+:root ::part(epo-input-#{$version}),
+:root ::part(epo-table-#{$version}),
+:root ::part(epo-data-table-#{$version}),
+[data-epo='epo-data-tree-#{$version}'],
+[data-epo='epo-data-table-#{$version}'] {
+	--epods--border-width-input: 1px;
+	--epods--focus-width-input: 2px;
+	--epods--color-input-text: var(--epods--color-text-primary);
+	--epods--color-input-placeholder: var(--epods--color-text-disabled);
+	--epods--input-border: 1px solid var(--epods--color-border);
+
+	/***/
+	/* Input */
+	/* ------------------------- */
+	--epods--height-input: 30px;
+	--epods--height-color-input: 14px;
+	--epods--padding-left-iconBefore-input: 7px;
+	--epods--padding-right-iconBefore-input: 4px;
+	--epods--padding-right-iconAfter-input: 7px;
+	--epods--padding-topBottom-input: 3px;
+	--epods--padding-left-input: 8px;
+	--epods--padding-color-height-input: 14px;
+
+
+	--epods--input-large-height: 36px;
+	--epods--input-default-height: 30px;
+	--epods--input-compact-height: 26px;
+	--epods--input-mini-height: 22px;
+
+	--epods--input-large-font-size: var(--epods--font-size-h4);
+	--epods--input-default-font-size: var(--epods--font-size-h5);
+	--epods--input-compact-font-size: var(--epods--font-size-h5);
+	--epods--input-mini-font-size: var(--epods--font-size-h6);
+
+	--epods--button-large-icon-size: var(--epods--icon-small);
+	--epods--button-default-icon-size: var(--epods--icon-small);
+
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		/***/
+		/* Input */
+		/* ------------------------- */
+		--epods--padding-left-iconBefore-input: 8px;
+		--epods--padding-right-iconBefore-input: 4px;
+		--epods--padding-right-iconAfter-input: 8px;
+		--epods--padding-topBottom-input: 3px;
+		--epods--padding-left-input: 8px;
+		--epods--padding-color-height-input: 14px;
+
+
+		--epods--input-large-height: 38px;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		/***/
+		/* Input */
+		/* ------------------------- */
+		--epods--height-input: 36px;
+		--epods--height-color-input: 20px;
+		--epods--padding-left-iconBefore-input: 9px;
+		--epods--padding-right-iconBefore-input: 5px;
+		--epods--padding-right-iconAfter-input: 9px;
+		--epods--padding-topBottom-input: 4px;
+		--epods--padding-left-input: 9px;
+		--epods--padding-color-height-input: 20px;
+
+
+		--epods--input-large-height: 44px;
+		--epods--input-default-height: 36px;
+		--epods--input-compact-height: 30px;
+		--epods--input-mini-height: 24px;
+
+		--epods--input-mini-font-size: var(--epods--font-size-c6);
+
+		--epods--button-large-icon-size: var(--epods--icon-medium);
+	}
+}

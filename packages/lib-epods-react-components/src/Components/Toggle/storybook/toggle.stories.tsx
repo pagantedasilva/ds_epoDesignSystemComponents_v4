@@ -51,14 +51,14 @@ export const Default = (onChange, checked, args: IPropTypes) => {
 export const Error = ({ error = true, ...args }: any) => {
 	return (
 		<>
-			<p>
+			<div>
 				<Toggle error>Toggle label</Toggle>
-			</p>
-			<p>
+			</div>
+			<div>
 				<Toggle error checked>
 					Toggle label
 				</Toggle>
-			</p>
+			</div>
 		</>
 	);
 };
@@ -66,14 +66,14 @@ export const Error = ({ error = true, ...args }: any) => {
 export const Disabled = (args: IPropTypes) => {
 	return (
 		<>
-			<p>
+			<div>
 				<Toggle disabled>Toggle large label</Toggle>
-			</p>
-			<p>
+			</div>
+			<div>
 				<Toggle checked disabled>
 					Toggle label
 				</Toggle>
-			</p>
+			</div>
 		</>
 	);
 };
@@ -121,8 +121,8 @@ export const RefOverrides = () => {
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<_Toggle
@@ -132,18 +132,18 @@ export const RefOverrides = () => {
 					overrides={{
 						Toggle: {
 							style: {
-								borderTopLeftRadius: '0.3rem',
-								borderTopRightRadius: '0.3rem',
-								borderBottomLeftRadius: '0.3rem',
-								borderBottomRightRadius: '0.3rem',
+								borderTopLeftRadius: '3px',
+								borderTopRightRadius: '3px',
+								borderBottomLeftRadius: '3px',
+								borderBottomRightRadius: '3px',
 							},
 						},
 						ToggleTrack: {
 							style: {
-								borderTopLeftRadius: '0.4rem',
-								borderTopRightRadius: '0.4rem',
-								borderBottomLeftRadius: '0.4rem',
-								borderBottomRightRadius: '0.4rem',
+								borderTopLeftRadius: '4px',
+								borderTopRightRadius: '4px',
+								borderBottomLeftRadius: '4px',
+								borderBottomRightRadius: '4px',
 							},
 						},
 					}}
@@ -166,7 +166,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -174,22 +174,22 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={`{
 	Toggle: {
 		style: {
-			borderTopLeftRadius: '0.3rem',
-			borderTopRightRadius: '0.3rem',
-			borderBottomLeftRadius: '0.3rem',
-			borderBottomRightRadius: '0.3rem',
+			borderTopLeftRadius: '3px',
+			borderTopRightRadius: '3px',
+			borderBottomLeftRadius: '3px',
+			borderBottomRightRadius: '3px',
 		},
 	},
 	ToggleTrack: {
 		style: {
-			borderTopLeftRadius: '0.4rem',
-			borderTopRightRadius: '0.4rem',
-			borderBottomLeftRadius: '0.4rem',
-			borderBottomRightRadius: '0.4rem',
+			borderTopLeftRadius: '4px',
+			borderTopRightRadius: '4px',
+			borderBottomLeftRadius: '4px',
+			borderBottomRightRadius: '4px',
 		},
 	},
 }`}

@@ -5,7 +5,6 @@ export { Button } from './Button';
 export { ButtonGroup } from './Button-group';
 export { DropdownButton } from './Dropdown-button';
 export { MIcon as Icon } from './Icon';
-export { Icon as IconLegacy } from './Icon';
 
 /**
  * FORM
@@ -43,6 +42,8 @@ export { DataTable } from './Data-table';
 export { DataTree } from './Data-tree';
 export { Panel } from './Panel';
 export { ProgressBar } from './Progress-bar';
+export { Skeleton } from './Skeleton';
+export { Spinner } from './Spinner';
 
 /**
  * OVERLAYS
@@ -75,6 +76,7 @@ export { Sidebar } from './Sidebar';
 export { SidebarLegacy } from './SidebarLegacy';
 export { Header } from './Header';
 export { Paginator } from './Paginator';
+export { SplitButton } from './Split-button';
 
 /**
  * PoC

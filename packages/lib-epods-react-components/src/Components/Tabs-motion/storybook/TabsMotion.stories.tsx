@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Tabs, IPropTypes } from './TabsMotionDoc';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
-import { Tab } from '../../Tab-motion';
+import { View as Tab } from '../../Tab-motion/view';
 import { MIcon } from '../../Icon';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';
@@ -46,7 +46,6 @@ export default {
 };
 
 export const Info = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs arrows>
 			<Tab title="First">Content 1</Tab>
@@ -55,65 +54,74 @@ export const Info = (args: IPropTypes) => {
 		</Tabs>
 	);
 };
+
+export const Navigation = (args: IPropTypes) => {
+	return (
+		<>
+			<Tabs arrows headerColor>
+				<Tab title="First" />
+				<Tab title="Second" />
+				<Tab title="Third" />
+			</Tabs>
+			Text after the tabs
+		</>
+	);
+};
 export const Icon = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs>
-			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 				Content 1
 			</Tab>
-			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 				Content 2
 			</Tab>
-			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 				Content 3
 			</Tab>
 		</Tabs>
 	);
 };
 export const HeaderColor = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
-		<Tabs
-			headerColor
-			items={[
-				{
-					content: 'Content Tab Link 000',
-					value: '0',
-					title: 'First',
-				},
-				{
-					content: 'Content Tab Link 001',
-					value: '1',
-					title: 'Second',
-				},
-				{
-					content: 'Content Tab Link 002',
-					value: '2',
-					title: 'Third',
-				},
-			]}
-		></Tabs>
+		<>
+			<Tabs
+				items={[
+					{
+						value: '0',
+						title: 'First',
+					},
+					{
+						value: '1',
+						title: 'Second',
+					},
+					{
+						content: 'Content Tab Link 002',
+						value: '2',
+						title: 'Third',
+					},
+				]}
+			></Tabs>
+			text after
+		</>
 	);
 };
 export const Vertical = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs orientation={'vertical'}>
-			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+			<Tab title="First" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 				Content 1
 			</Tab>
-			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+			<Tab title="Second" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 				Content 2
 			</Tab>
-			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+			<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 				Content 3
 			</Tab>
 		</Tabs>
 	);
 };
 export const Reverse = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs reverse>
 			<Tab title="First">Content 1</Tab>
@@ -123,7 +131,6 @@ export const Reverse = (args: IPropTypes) => {
 	);
 };
 export const DefaultActive = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs initTab={2}>
 			<Tab title="First">Content 1</Tab>
@@ -133,7 +140,6 @@ export const DefaultActive = (args: IPropTypes) => {
 	);
 };
 export const FillSpace = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs fill={'fixed'}>
 			<Tab title="One Flew Over the Cuckoo's Nest">Content 1</Tab>
@@ -145,7 +151,6 @@ export const FillSpace = (args: IPropTypes) => {
 };
 
 export const JsonDefinition = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<Tabs
 			items={[
@@ -181,24 +186,20 @@ export const fitTabs = () => {
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = React.useState<any>('');
-	const [svalue, setSValue] = React.useState([20]);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
-
 	return (
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<_Tabs
@@ -207,19 +208,19 @@ export const RefOverrides = () => {
 						TabHighlight: {
 							style: {
 								':after': {
-									boxShadow: 'var(--epods--color-bluegrey-500) 0rem 0rem 0.6rem -0.1rem',
-									backgroundColor: 'var(--epods--color-bluegrey-500)',
-									width: '1rem',
+									boxShadow: 'var(--epods--color-signal-success-icon) 0px 0px 6px -1px',
+									backgroundColor: 'var(--epods--color-signal-success-border)',
+									width: '10px',
 									minWidth: 'none',
 									maxHeight: 'none',
-									height: '1rem',
+									height: '10px',
 									borderRadius: '50%',
 								},
 							},
 						},
 						TabList: {
 							style: {
-								backgroundColor: 'var(--epods--color-signal-success)',
+								backgroundColor: 'var(--epods--color-signal-success-bg)',
 							},
 						},
 					}}
@@ -248,25 +249,25 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 				<FormControl label="Override">
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								TabHighlight: {
 									style: {
 										':after': {
-											boxShadow: 'var(--epods--color-bluegrey-500) 0rem 0rem 0.6rem -0.1rem',
+											boxShadow: 'var(--epods--color-bluegrey-500) 0px 0px 6px -1px',
 											backgroundColor: 'var(--epods--color-bluegrey-500)',
-											width: '1rem',
+											width: '10px',
 											minWidth: 'none',
 											maxHeight: 'none',
-											height: '1rem',
+											height: '10px',
 											borderRadius: '50%',
 										},
 									},

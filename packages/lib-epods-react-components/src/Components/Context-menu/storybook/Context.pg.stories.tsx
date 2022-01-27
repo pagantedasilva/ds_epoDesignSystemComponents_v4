@@ -31,8 +31,8 @@ export default {
 		<div
 			className="p-m my-0"
 			style={{
-				width: '50rem',
-				height: '30rem'
+				width: '500px',
+				height: '300px'
 			}}
 		>
 			<ContextMenuTrigger id="same_unique_identifier">
@@ -86,12 +86,7 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title /> */}
-					{/* <Subtitle /> */}
-					{/* <Description /> */}
 					<Primary />
-					{/* <ArgsTable story={PRIMARY_STORY} /> */}
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -106,8 +101,8 @@ export const PlaygroundLite = () => {
 		<div
 			className="p-m my-0"
 			style={{
-				width: '50rem',
-				height: '30rem'
+				width: '500px',
+				height: '300px'
 			}}
 		>
 			<ContextMenuTrigger id="same_unique_identifier">

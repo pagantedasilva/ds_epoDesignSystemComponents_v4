@@ -31,10 +31,10 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 			style: {
 				':before': {
 					color: props.disabled ? 'var(--epods--color-blue-200)' : 'var(--epods--color-text-primary-action)',
-					content: "'folder' !important",
+					content: "'folder-outline' !important",
 					display: 'inline-block',
-					fontFamily: 'Material Icons',
-					fontSize: '1.8rem',
+					fontFamily: "EPO-DS-Custom-Icon-Font-V2",
+					fontSize: '18px',
 					paddingRight: '3px',
 				},
 			},
@@ -44,6 +44,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 				<span
 					className={css({
 						pointerEvents: 'none',
+						display: 'flex',
 					})}
 				>
 					<MIcon
@@ -51,7 +52,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 						color={props.disabled ? 'var(--epods--color-grey-500)' : 'var(--epods--color-grey-950)'}
 						aria-hidden="true"
 						aria-label="Open modal"
-						size="1.8rem"
+						size="18px"
 					/>{' '}
 				</span>
 			),

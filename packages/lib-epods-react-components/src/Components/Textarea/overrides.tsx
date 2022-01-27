@@ -7,21 +7,53 @@ import {
 	TextareaDisabledInputStyles,
 	TextareaInputResizable,
 	TextareaSpacing,
-} from './styles'; 
+} from './styles';
+import * as meta from '../../meta-data.json';
+import { marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, disabled: any) => {
 	const HTMLAttrs = getHTMLAttributes(props);
-	const { autoFocus, onFocus, onBlur, inputRef, children, resizable, error, positive, ...rest } = HTMLAttrs.rest;
+	const {
+		autoFocus,
+		onFocus,
+		onBlur,
+		inputRef,
+		children,
+		resizable,
+		error,
+		positive,
+		overrides,
+		clearable,
+		...rest
+	} = HTMLAttrs.rest;
+	const { warning } = props;
+
 	return {
+		/**
+		 * Baseui v10.3.0 added the Root on the textarea and
+		 * the content is pushed on the right and it breaks
+		 * the normal behaviour - see DES-1228
+		 */
+		Root: {
+			style: {
+				borderTopWidth: '0',
+				borderRightWidth: '0',
+				borderBottomWidth: '0',
+				borderLeftWidth: '0',
+				backgroundColor: 'transparent',
+				...marginSize('2px', '2px', '2px', '2px'),
+				...paddingSize('0', '0', '0', '0'),
+				overflow: 'visible',
+			},
+		},
 		Input: {
 			props: {
 				...getFormCustomProps(props),
 				...HTMLAttrs.ariaProps,
 				...rest,
 				name: props.name,
-				readOnly: props.readOnly || disabled ? 'readonly' : undefined,
-				disabled: false,
-				'aria-disabled': props.disabled || props['aria-disabled'],
+				tabIndex: props.tabIndex || 0,
+				readOnly: props.readOnly ? 'readonly' : undefined,
 			},
 			style: ({ $theme, $disabled }: any) => {
 				return {
@@ -39,15 +71,17 @@ export const overrides = (props: any, disabled: any) => {
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
 				className: props.className,
-				'data-epo': 'epo-textarea',
+				'data-epo': `epo-textarea-${meta.version}`,
+				part: `epo-textarea-${meta.version}`,
 				key: props.key,
+				tabIndex: props.tabIndex || 0,
 			},
 			style: ({ $theme, $isFocused, $error, $positive }: any) => {
 				return {
 					// Colors and status
 					...TextareaBaseFontStyle($theme, props),
 					...TextareaBaseStyle($theme, props, $isFocused),
-					...TextareaEpoCustoms($theme, $isFocused, $error, $positive, props),
+					...TextareaEpoCustoms({ $theme, $isFocused, $error, $positive, warning }, props),
 				};
 			},
 		},

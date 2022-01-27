@@ -6,22 +6,6 @@ import { breadcrumbsHomeIconStyle } from './styles';
 import { IItems as _items, ISmartProps } from './types';
 import { View } from './view';
 
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme, BaseProvider } from '../../Themes';
-
-export const TestBreadcrumbs = (props: any) => {
-	const engine = new Styletron({ prefix: 'root-' });
-
-	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<View {...props} />
-			</BaseProvider>
-		</StyletronProvider>
-	);
-};
-
 export type IItems = _items;
 export type BreadcrumbsProps = ISmartProps;
 
@@ -79,7 +63,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 						</Link>
 					);
 				}
-				if (item.home) {
+				if (item.home || item.iconBefore === 'home') {
 					return (
 						<Tooltip content="Homepage" placement="bottomLeft">
 							<Link

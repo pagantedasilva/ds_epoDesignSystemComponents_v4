@@ -11,11 +11,11 @@ import { overrides as customOverrides } from './overrides';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const colorIconDefault = 'var(--epods--color-brand-blue)';
-	const colorIconActive = 'var(--epods--color-bluegrey-700)';
+	const colorIconDefault = 'var(--epods--color-text-button-tertiary)';
+	const colorIconActive = 'var(--epods--color-text-button-tertiary-active)';
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
-	const [colorIconLeft, setColorIconLeft] = React.useState<React.Key>(colorIconDefault);
-	const [colorIconRight, setColorIconRight] = React.useState<React.Key>(colorIconDefault);
+	const [colorIconLeft, setColorIconLeft] = React.useState<string>(colorIconDefault);
+	const [colorIconRight, setColorIconRight] = React.useState<string>(colorIconDefault);
 	const {
 		orientation = 'horizontal',
 		fill = 'default',
@@ -71,14 +71,14 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
 								}}
 							>
-								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="chevron_left" />
+								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
 							</button>
 						</IconLeft>
 				  )}
 			<Tabs
 				// ref={ref}  // TODO : not accepted review on the next version
 				activeKey={activeKey}
-				onChange={({ activeKey }) => setActiveKey(activeKey)}
+				onChange={({ activeKey }: { activeKey: React.Key }) => setActiveKey(activeKey)}
 				orientation={orientation}
 				fill={fill}
 				activateOnFocus={activateOnFocus}
@@ -89,17 +89,20 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						: customOverrides(props, orientation)
 				}
 			>
+				
 				{props.items &&
 					props.items.map((item: any, index: number) => {
-						// TODO: new interface for Item
-						//index == activeKey; // TODO: what is this?
+						const TabPanelComponentOverride = item.content ? {} : {component: () => <></> }
 						return (
-							<Tab key={item.value} title={item.title}>
-								{item.allowed === false ? null : item.content}
-							</Tab>
+							<Tab key={index} title={item.title} overrides={{
+							   TabPanel: {
+								   ...TabPanelComponentOverride
+							   }
+						   }} />
 						);
 					})}
-				{!props.items && props.children}
+				
+				{!props.items && props.children }
 			</Tabs>
 			{orientation === 'vertical'
 				? null
@@ -115,7 +118,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 									setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 								}}
 							>
-								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="chevron_right" />
+								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
 							</button>
 						</IconRight>
 				  )}

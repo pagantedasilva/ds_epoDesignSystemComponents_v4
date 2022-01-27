@@ -1,17 +1,12 @@
 import React, { useRef, useEffect, useState, createRef } from 'react';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
-import { Tag } from '../../Tag';
-import { Input } from '../../Input';
-import { Link } from '../../Link';
 import { Badge } from '../../Badge';
 import { data } from '../../Data-tree/exampleData';
-import { InputText } from 'primereact/inputtext';
-import { Dropdown } from 'primereact/dropdown';
-import { MultiSelect } from 'primereact/multiselect';
 import { DataTable, DataTableProps } from '..';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Input } from '../../Input';
 export default {
 	title: 'Drupal/Information/Datatable',
 	component: DataTable,
@@ -24,10 +19,10 @@ export default {
 		className: { table: { disable: true } },
 		tableStyle: { table: { disable: true } },
 		tableClassName: { table: { disable: true } },
-		paginator: { table: { disable: true } },
+		paginator: { table: { disable: false } },
 		paginatorPosition: { table: { disable: true } },
-		alwaysShowPaginator: { table: { disable: true } },
-		paginatorTemplate: { table: { disable: true } },
+		alwaysShowPaginator: { table: { disable: false } },
+		paginatorTemplate: { table: { disable: false } },
 		paginatorLeft: { table: { disable: true } },
 		paginatorRight: { table: { disable: true } },
 		pageLinkSize: { table: { disable: true } },
@@ -283,7 +278,7 @@ export const PlagroundLite = (args: any) => {
 
 	const headerBar = (
 		<>
-			<div className="p-datatable-title p-datatable-divider">
+			<div className="p-datatable-title p-datatable-divider compact">
 				<h3>Table title</h3>
 				<div className="p-datatable-search">
 					<Input
@@ -368,6 +363,7 @@ export const PlagroundLite = (args: any) => {
 					filter={args.filter}
 					filterMatchMode="contains"
 					filterField="data.tag"
+					style={{width: 'fit-content'}}
 				/>
 				<Column
 					field="badge"

@@ -10,7 +10,8 @@ import { ButtonGroup as _ButtonGroup } from '../';
 import { useFocusManager } from '@react-aria/focus';
 import { Textarea } from '../../Textarea';
 import { useStyletron } from '../../../Themes';
-import { IDummyProps } from '../../Button/types';
+import { IDummyProps } from '../types';
+import { ButtonGroup as BaseComponentButtonGroup, ButtonGroupProps } from '../base';
 import { DropdownButton } from '../../Dropdown-button';
 
 export default {
@@ -42,7 +43,7 @@ export default {
 	},
 };
 
-const clickControl = (args: IDummyProps, selected: number[], index: number, setSelected: any) => {
+const clickControl = (args: IDummyProps | ButtonGroupProps, selected: number[], index: number, setSelected: any) => {
 	// TODO: check for setSelected type, should not be any
 	if (index >= -1) {
 		if (args.mode === 'checkbox') {
@@ -57,12 +58,12 @@ const clickControl = (args: IDummyProps, selected: number[], index: number, setS
 	}
 };
 
-export const Base = (args: IPropTypes) => {
-	const [_selected, setSelected] = React.useState<any>([4]);
+export const Info = (args: IPropTypes) => {
+	const [selected, setSelected] = React.useState<any>([4]);
 	const myRef = React.createRef<any>();
 
 	const onClickHandle = (_event: MouseEvent, index: number) => {
-		clickControl(args, _selected, index, setSelected);
+		clickControl(args, selected, index, setSelected);
 	};
 
 	//fix any type
@@ -89,18 +90,17 @@ export const Base = (args: IPropTypes) => {
 			root-ref={myRef}
 			className="mr-xs"
 			onClick={onClickHandle}
-			selected={_selected}
+			selected={selected}
+			{...args}
 		>
-			<TButton tooltip={{ content: '1st tooltip button', position: 'bottom' }}>Primary</TButton>
-			<TButton iconBefore="edit" tooltip={{ content: '2nd tooltip' }}>
-				Primary
-			</TButton>
-			<Button iconAfter="edit">Primary</Button>
-			<Button iconBefore="edit"></Button>
-			<Button>Primary</Button>
-			<Button>Primary</Button>
-			<Button disabled>Primary</Button>
-			<Button>Primary</Button>
+			<ToolbarButton shape="first">Primary</ToolbarButton>
+			<ToolbarButton iconBefore="mode_edit">Primary</ToolbarButton>
+			<ToolbarButton iconAfter="mode_edit">Primary</ToolbarButton>
+			<ToolbarButton iconBefore="mode_edit"></ToolbarButton>
+			<ToolbarButton>Primary</ToolbarButton>
+			<ToolbarButton>Primary</ToolbarButton>
+			<ToolbarButton disabled>Primary</ToolbarButton>
+			<ToolbarButton shape="last">Primary</ToolbarButton>
 		</ButtonGroup>
 	);
 };
@@ -115,9 +115,9 @@ export const Variants = (args: IPropTypes) => {
 		<>
 			<ButtonGroup {...args} mode={args.mode} theme="primary" onClick={onClickHandle} selected={selected}>
 				<Button>Primary</Button>
-				<Button iconBefore="edit">Primary</Button>
-				<Button iconAfter="edit">Primary</Button>
-				<Button iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit">Primary</Button>
+				<Button iconAfter="mode_edit">Primary</Button>
+				<Button iconBefore="mode_edit"></Button>
 				<Button>Primary</Button>
 				<Button>Primary</Button>
 				<Button disabled>Primary</Button>
@@ -132,9 +132,9 @@ export const Variants = (args: IPropTypes) => {
 				selected={selected}
 			>
 				<Button>Secondary</Button>
-				<Button iconBefore="edit">Secondary</Button>
-				<Button iconAfter="edit">Secondary</Button>
-				<Button aria-hidden="true" iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit">Secondary</Button>
+				<Button iconAfter="mode_edit">Secondary</Button>
+				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				<Button>Secondary</Button>
 				<Button>Secondary</Button>
 				<Button disabled>Secondary</Button>
@@ -150,9 +150,9 @@ export const Variants = (args: IPropTypes) => {
 				selected={selected}
 			>
 				<Button>Tertiary</Button>
-				<Button iconBefore="edit">Tertiary</Button>
-				<Button iconAfter="edit">Tertiary</Button>
-				<Button aria-hidden="true" iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit">Tertiary</Button>
+				<Button iconAfter="mode_edit">Tertiary</Button>
+				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				<Button>Tertiary</Button>
 				<Button>Tertiary</Button>
 				<Button disabled>Tertiary</Button>
@@ -168,9 +168,9 @@ export const Variants = (args: IPropTypes) => {
 				selected={selected}
 			>
 				<Button>Toggle</Button>
-				<Button iconBefore="edit">Toggle</Button>
-				<Button iconAfter="edit">Toggle</Button>
-				<Button aria-hidden="true" iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit">Toggle</Button>
+				<Button iconAfter="mode_edit">Toggle</Button>
+				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				<Button>Toggle</Button>
 				<Button disabled>Toggle</Button>
 				<Button>Toggle</Button>
@@ -187,9 +187,9 @@ export const Icon = (args: IPropTypes) => {
 	};
 	return (
 		<ButtonGroup {...args} mode={args.mode} onClick={onClickHandle} selected={selected}>
-			<Button iconBefore="edit">Primary</Button>
-			<Button iconAfter="edit">Primary</Button>
-			<Button aria-hidden="true" iconBefore="edit"></Button>
+			<Button iconBefore="mode_edit">Primary</Button>
+			<Button iconAfter="mode_edit">Primary</Button>
+			<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 		</ButtonGroup>
 	);
 };
@@ -203,9 +203,9 @@ export const Disabled = (args: IPropTypes) => {
 	return (
 		<ButtonGroup {...args} mode={args.mode} disabled onClick={onClickHandle} selected={selected}>
 			<Button>Disabled</Button>
-			<Button iconBefore="edit">Disabled</Button>
-			<Button iconAfter="edit">Disabled</Button>
-			<Button aria-hidden="true" iconBefore="edit"></Button>
+			<Button iconBefore="mode_edit">Disabled</Button>
+			<Button iconAfter="mode_edit">Disabled</Button>
+			<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 			<Button>Disabled</Button>
 			<Button>Disabled</Button>
 			<Button disabled>Disabled</Button>
@@ -230,12 +230,13 @@ export const Tooltips = (args: IPropTypes) => {
 			</StatefulTooltip>
 			<StatefulTooltip content={'Tooltip for right button'}>
 				<span>
-					<Button iconBefore="collections" shape="last" />
+					<Button iconBefore="collections_bookmark" shape="last" />
 				</span>
 			</StatefulTooltip>
 		</ButtonGroup>
 	);
 };
+
 const Size = (args: IPropTypes) => {
 	const [selected, setSelected] = React.useState<any>([4]);
 
@@ -246,9 +247,9 @@ const Size = (args: IPropTypes) => {
 		<>
 			<ButtonGroup {...args} mode={args.mode} size="mini" onClick={onClickHandle} selected={selected}>
 				<Button>Default</Button>
-				<Button iconBefore="edit">Default</Button>
-				<Button iconAfter="edit">Default</Button>
-				<Button aria-hidden="true" iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit">Default</Button>
+				<Button iconAfter="mode_edit">Default</Button>
+				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				<Button>Default</Button>
 				<Button>Default</Button>
 				<Button disabled>Default</Button>
@@ -264,9 +265,9 @@ const Size = (args: IPropTypes) => {
 				selected={selected}
 			>
 				<Button>Compact</Button>
-				<Button iconBefore="edit">Compact</Button>
-				<Button iconAfter="edit">Compact</Button>
-				<Button aria-hidden="true" iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit">Compact</Button>
+				<Button iconAfter="mode_edit">Compact</Button>
+				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				<Button>Compact</Button>
 				<Button>Compact</Button>
 				<Button disabled>Compact</Button>
@@ -283,9 +284,9 @@ const Size = (args: IPropTypes) => {
 				selected={selected}
 			>
 				<Button>Large</Button>
-				<Button iconBefore="edit">Large</Button>
-				<Button iconAfter="edit">Large</Button>
-				<Button aria-hidden="true" iconBefore="edit"></Button>
+				<Button iconBefore="mode_edit">Large</Button>
+				<Button iconAfter="mode_edit">Large</Button>
+				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 				<Button>Large</Button>
 				<Button>Large</Button>
 				<Button disabled>Large</Button>
@@ -305,9 +306,9 @@ export const Radio = (args: IPropTypes) => {
 	return (
 		<ButtonGroup {...args} mode={args.mode} onClick={onClickHandle} selected={selected}>
 			<Button>Radio</Button>
-			<Button iconBefore="edit">Radio</Button>
-			<Button iconAfter="edit">Radio</Button>
-			<Button aria-hidden="true" iconBefore="edit"></Button>
+			<Button iconBefore="mode_edit">Radio</Button>
+			<Button iconAfter="mode_edit">Radio</Button>
+			<Button aria-hidden="true" iconBefore="mode_edit"></Button>
 			<Button>Radio</Button>
 			<Button>Radio</Button>
 			<Button disabled>Radio</Button>
@@ -327,9 +328,9 @@ export const Checkbox = (args: IPropTypes) => {
 	return (
 		<ButtonGroup {...args} mode={args.mode} onClick={onClickHandle} selected={selected}>
 			<Button>Checkbox</Button>
-			<Button iconBefore="edit">Checkbox</Button>
-			<Button iconAfter="edit">Checkbox</Button>
-			<Button iconBefore="edit"></Button>
+			<Button iconBefore="mode_edit">Checkbox</Button>
+			<Button iconAfter="mode_edit">Checkbox</Button>
+			<Button iconBefore="mode_edit"></Button>
 			<Button>Checkbox</Button>
 			<Button>Checkbox</Button>
 			<Button disabled>Checkbox</Button>
@@ -350,8 +351,8 @@ export const Dropdown = (args: IPropTypes) => {
 				<Button>Button</Button>
 				<Button>Button</Button>
 				<DropdownButton
-					className={css({ marginLeft: '0.1rem' })}
-					forceShape="last"
+					className={css({ marginLeft: '1px' })}
+					buttongroupShape="last"
 					onItemSelect={(item: any) => console.log('selected item', item)}
 					items={[
 						{ label: 'Item One', icon: 'create' },
@@ -386,9 +387,9 @@ export const Playground = (args: IPropTypes) => {
 	return (
 		<ButtonGroup {...args} onClick={onClickHandle} selected={selected}>
 			<Button>Primary</Button>
-			<Button iconBefore="edit">Primary</Button>
-			<Button iconAfter="edit">Primary</Button>
-			<Button iconBefore="edit"></Button>
+			<Button iconBefore="mode_edit">Primary</Button>
+			<Button iconAfter="mode_edit">Primary</Button>
+			<Button iconBefore="mode_edit"></Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
@@ -418,7 +419,7 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								columnGap: '1rem',
+								columnGap: '10px',
 							},
 						},
 					}}
@@ -432,16 +433,16 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<h4>Ref result</h4>
-				<Textarea readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+				<Textarea readOnly value={'NOT AVAILABLE'} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
 				<h4>Override</h4>
 				<Textarea
 					readOnly
-					className={css({ minHeight: '30rem' })}
+					className={css({ minHeight: '300px' })}
 					value={JSON.stringify(
 						{
 							Root: {
 								style: {
-									columnGap: '1rem',
+									columnGap: '10px',
 								},
 							},
 						},
@@ -451,5 +452,27 @@ export const RefOverrides = () => {
 				></Textarea>
 			</div>
 		</div>
+	);
+};
+
+export const BaseComponent = (args: ButtonGroupProps) => {
+	const [selected, setSelected] = React.useState<any>([]);
+	const onClickHandle = (_event: React.MouseEvent<HTMLButtonElement, MouseEvent>, index: number) => {
+		clickControl(args, selected, index, setSelected);
+	};
+
+	return (
+		<>
+			<BaseComponentButtonGroup onClick={onClickHandle} selected={selected} {...args}>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+				<Button>Primary</Button>
+			</BaseComponentButtonGroup>
+			<BaseComponentButtonGroup onClick={onClickHandle} selected={selected} {...args}>
+				<Button theme="secondary">Secondary</Button>
+				<Button theme="secondary">Secondary</Button>
+				<Button theme="secondary">Secondary</Button>
+			</BaseComponentButtonGroup>
+		</>
 	);
 };

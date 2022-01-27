@@ -1,0 +1,67 @@
+/* Textarea */
+[data-epo='epo-textarea-#{$version}'],
+:root ::part(epo-textarea-#{$version}) {
+	--epods--border-width-input: 1px;
+	--epods--focus-width-input: 2px;
+
+	--epods--textarea-text-color: 16px;
+	--epods--textarea-placeholder-color: 24px;
+
+	--epods--textarea-large-font-size: var(--epods--font-size-h4);
+	--epods--textarea-default-font-size: var(--epods--font-size-h5);
+	--epods--textarea-compact-font-size: var(--epods--font-size-h5);
+	--epods--textarea-mini-font-size: var(--epods--font-size-h6);
+
+	--epods--textarea-large-line-height-size: 24px;
+	--epods--textarea-default-line-height-size: 24px;
+	--epods--textarea-compact-line-height-size: 24px;
+	--epods--textarea-mini-line-height-size: 24px;
+
+	
+	--epods--textarea-large-padding-vertical: 5px;
+	--epods--textarea-default-padding-vertical: 5px;
+	--epods--textarea-compact-padding-vertical: 1px;
+	--epods--textarea-mini-padding-vertical: 0px;
+
+	--epods--textarea-large-padding-horizontal: 7px;
+	--epods--textarea-default-padding-horizontal: 7px;
+	--epods--textarea-compact-padding-horizontal: 5px;
+	--epods--textarea-mini-padding-horizontal: 5px;
+	
+	--epods--textarea-padding-top: 4px; // TODO: review v3.0 are those variables be used?
+	--epods--textarea-padding-bottom: 4px;
+	--epods--textarea-padding-right: 8px;
+	--epods--textarea-padding-left: 7px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--textarea-large-line-height-size: 28px;
+		--epods--textarea-large-padding-horizontal: 8px;
+		--epods--textarea-default-padding-horizontal: 8px;
+		--epods--textarea-compact-padding-horizontal: 6px;
+		--epods--textarea-mini-padding-horizontal: 6px;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		// TODO why cannot use css-vars for min-width?
+		--epods--textarea-text-size: 18px;
+		--epods--textarea-text-height: 28px;
+
+		--epods--textarea-padding-top: 5px; // TODO: review v3.0 are those variables be used?
+		--epods--textarea-padding-bottom: 5px;
+		--epods--textarea-padding-right: 10px;
+		--epods--textarea-padding-left: 9px;
+
+		--epods--textarea-mini-font-size: var(--epods--font-size-c6);
+		--epods--textarea-mini-line-height-size: var(--epods--line-height-size-c6);
+
+		--epods--textarea-large-line-height-size: 28px;
+		--epods--textarea-default-line-height-size: 28px;
+		--epods--textarea-compact-line-height-size: 28px;
+		--epods--textarea-mini-line-height-size: 28px;
+
+		--epods--textarea-large-padding-horizontal: 9px;
+		--epods--textarea-default-padding-horizontal: 9px;
+		--epods--textarea-compact-padding-horizontal: 7px;
+		--epods--textarea-mini-padding-horizontal: 7px;
+	}
+}

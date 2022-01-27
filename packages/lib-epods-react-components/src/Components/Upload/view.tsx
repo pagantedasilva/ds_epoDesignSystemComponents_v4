@@ -1,18 +1,17 @@
-import React, { forwardRef } from 'react';
-
-import { Icon } from '../Icon';
+import React from 'react';
+import { MIcon } from '../Icon';
 import { useStyletron } from 'baseui';
 import { languageProvider } from './i18n';
-
 import { FileUpload } from 'primereact/fileupload';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { IDummyProps } from './types';
+import * as meta from '../../meta-data.json';
 
 const EmptyTemplate = ({ dragDropLabel }: any) => {
 	const [useCss] = useStyletron();
 	return (
 		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
-			<Icon icon="file_upload" color="rgb(159, 164, 170)"></Icon>
+			<MIcon icon="file_upload" color="rgb(159, 164, 170)" size="var(--epods--icon-small)" />
 			<span>{dragDropLabel}</span>
 		</div>
 	);
@@ -20,24 +19,33 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
 
 export const View = (props: IDummyProps) => {
 	const { rootref, testId = 'epo-upload', ...rest } = props;
-	const uploadOptions = { label: 'Upload', icon: <Icon icon="file_upload" />, className: 'pi-upload-button' };
+	const cssVersion = `epo-upload-${meta.version}`;
+	const [useCss] = useStyletron();
+
+	const uploadOptions = {
+		label: props.uploadLabel || languageProvider.en.uploadLabel,
+		icon: <MIcon icon="file_upload" size="small" />,
+		className: 'pi-upload-button',
+	};
+
 	const cancelOptions = {
 		label: props.cancelLabel || languageProvider.en.cancelLabel,
-		icon: <Icon icon="delete_sweep" />,
-		className: 'pi-delete-button',
+		icon: <MIcon icon="delete_sweep" color="var(--epods--color-text-button-secondary)" size="small" />,
+		className: `pi-delete-button ${useCss({ marginLeft: 'auto !important' })}`,
 	};
+
 	return (
-		<div data-testid={testId} data-epo="epo-upload" className="epo-upload">
+		<div data-testid={testId} data-epo={cssVersion} {...{ part: cssVersion, mode: props.mode }} className={cssVersion + ' ' + props.mode}>
 			<FileUpload
 				ref={rootref}
 				{...rest}
-				chooseLabel={props.chooseLabel || languageProvider.en.chooseLabel}
-				uploadOptions={uploadOptions}
-				cancelOptions={cancelOptions}
+				chooseLabel={props.chooseLabel || props.mode == "basic" ? languageProvider.en.chooseLabel : languageProvider.en.chooseManyLabel}
+				uploadOptions={props.uploadOptions ? {...uploadOptions, ...props.uploadOptions} : uploadOptions}
+				cancelOptions={props.cancelOptions ? {...cancelOptions, ...props.cancelOptions} : cancelOptions}
 				emptyTemplate={() => (
 					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
 				)}
-				multiple={props.multiple || true}
+				//multiple={props.multiple || true}
 				mode={props.mode || 'advanced'}
 				auto={props.auto || false}
 				// onSelect={(e: any) => console.log('files selected')} // NOT WORKING :: PRIME BUG

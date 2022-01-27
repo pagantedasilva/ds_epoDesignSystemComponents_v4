@@ -3,6 +3,7 @@ import React from 'react';
 import { Button, IPropTypes } from './ButtonDoc';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+
 export default {
 	title: 'Drupal/Basics/Button',
 	component: Button,
@@ -12,7 +13,10 @@ export default {
 			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
 		},
 		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default', 'large'] },
-		shape: { table: { category: 'Theming and layout', disable: true } },
+		shape: {
+			table: { category: 'Theming and layout' },
+			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
+		},
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
 		type: { table: { disable: true } },
@@ -21,6 +25,7 @@ export default {
 		children: { table: { disable: true } },
 		iconBefore: { table: { category: 'Content' } },
 		iconAfter: { table: { category: 'Content' } },
+		$as: { table: { disable: true } },
 		startEnhancer: { table: { disable: true } },
 		endEnhancer: { table: { disable: true } },
 		$as: { table: { disable: true } },

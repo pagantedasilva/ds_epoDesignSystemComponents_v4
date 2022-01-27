@@ -1,0 +1,287 @@
+<div class="epods-drupal-doc">
+	<style type="text/css">
+		.bd-example-border-utils [class^='border'] {
+			display: inline-block;
+			width: 50px;
+			height: 50px;
+			margin: 2px;
+			background-color: var(--epods--color-bg-canvas);
+		}
+
+		.bd-example-border-utils-0 [class^='border'] {
+			border: 1px solid var(--epods--color-border);
+		}
+
+		.bd-example {
+			position: relative;
+			padding: 10px;
+			border-style: solid;
+			border-color: #f8f9fa;
+			border-width: 2px;
+		}
+
+		.highlight {
+			line-height: var(--epods--line-height-base-p);
+			margin-bottom: 10px;
+			background-color: var(--epods--color-brand-light);
+			-ms-overflow-style: -ms-autohiding-scrollbar;
+		}
+
+		.highlight pre {
+			border: 0;
+			margin: 0;
+			border-radius: 0;
+			background-color: #f8f8f8;
+		}
+
+		.highlighter-rouge {
+			padding: 2px 4px;
+			font-size: 90%;
+			color: #c7254e;
+			background-color: #f9f2f4;
+			border-radius: 4px;
+			font-size: 14px;
+			font-weight: 700;
+			line-height: 28px;
+		}
+	</style>
+	<h1 class="bd-title" id="content">Spacing</h1>
+	<p class="py-s mt-s mb-l">
+		<b>The framework includes a wide range of shorthand responsive margin and padding utility classes to modify an
+			element’s appearance.</b>
+	</p>
+	<h4 id="how-it-works"><span class="bd-content-title">How it works</span></h4>
+	<p>
+		Assign responsive-friendly <code>margin</code> or <code>padding</code> values to an element or a subset of its
+		sides with shorthand classes. Includes support for individual properties, all properties, and vertical and
+		horizontal properties. Classes are built from a default Sass map ranging from <code>2px</code> to
+		<code>30px</code>.
+	</p>
+	<h4 id="notation"><span class="bd-content-title">Notation</span></h4>
+	<p>
+		Spacing utilities that apply to all breakpoints, from <code>xs</code> to <code>xl</code>, have no breakpoint
+		abbreviation in them. This is because those classes are applied from <code>min-width: 0</code> and up, and thus
+		are not bound by a media query. The remaining breakpoints, however, do include a breakpoint abbreviation.
+	</p>
+	<p>
+		The classes are named using the format <code>{property}{sides}-{size}</code> for <code>xs</code> and
+		<code>{property}{sides}-{breakpoint}-{size}</code> for <code>sm</code>, <code>md</code>, <code>lg</code>, and
+		<code>xl</code>.
+	</p>
+	<p>Where <em>property</em> is one of:</p>
+	<dl>
+		<dt class="flex-basis-2-24">m</dt>
+		<dd class="flex-basis-22-24">- for classes that set <code>margin</code></dd>
+		<dt class="flex-basis-2-24">p</dt>
+		<dd class="flex-basis-22-24">- for classes that set <code>padding</code></dd>
+	</dl>
+	<p>Where <em>sides</em> is one of:</p>
+	<dl>
+		<dt class="flex-basis-2-24">t</dt>
+		<dd class="flex-basis-22-24">- for classes that set <code>margin-top</code> or <code>padding-top</code></dd>
+		<dt class="flex-basis-2-24">b</dt>
+		<dd class="flex-basis-22-24">
+			- for classes that set <code>margin-bottom</code> or <code>padding-bottom</code>
+		</dd>
+		<dt class="flex-basis-2-24">l</dt>
+		<dd class="flex-basis-22-24">- for classes that set <code>margin-left</code> or <code>padding-left</code></dd>
+		<dt class="flex-basis-2-24">r</dt>
+		<dd class="flex-basis-22-24">- for classes that set <code>margin-right</code> or <code>padding-right</code></dd>
+		<dt class="flex-basis-2-24">x</dt>
+		<dd class="flex-basis-22-24">- for classes that set both <code>*-left</code> and <code>*-right</code></dd>
+		<dt class="flex-basis-2-24">y</dt>
+		<dd class="flex-basis-22-24">- for classes that set both <code>*-top</code> and <code>*-bottom</code></dd>
+		<dt class="flex-basis-2-24">blank</dt>
+		<dd class="flex-basis-22-24">
+			- for classes that set a <code>margin</code> or <code>padding</code> on all 4 sides of the element
+		</dd>
+	</dl>
+	<p>Where <em>size</em> is one of:</p>
+	<dl>
+		<dt class="flex-basis-2-24">0</dt>
+		<dd class="flex-basis-22-24">
+			- for classes that eliminate the <code>margin</code> or <code>padding</code> by setting it to <code>0</code>
+		</dd>
+		<dt class="flex-basis-2-24">xs</dt>
+		<dd class="flex-basis-22-24">
+			- (by default) for classes that set the <code>margin</code> or <code>padding</code> to
+			<code>--epods--space-inset-xs</code>
+		</dd>
+		<dt class="flex-basis-2-24">s</dt>
+		<dd class="flex-basis-22-24">
+			- (by default) for classes that set the <code>margin</code> or <code>padding</code> to
+			<code>--epods--space-inset-s</code>
+		</dd>
+		<dt class="flex-basis-2-24">m</dt>
+		<dd class="flex-basis-22-24">
+			- (by default) for classes that set the <code>margin</code> or <code>padding</code> to
+			<code>--epods--space-inset-m</code>
+		</dd>
+		<dt class="flex-basis-2-24">l</dt>
+		<dd class="flex-basis-22-24">
+			- (by default) for classes that set the <code>margin</code> or <code>padding</code> to
+			<code>--epods--space-inset-l</code>
+		</dd>
+		<dt class="flex-basis-2-24">xl</dt>
+		<dd class="flex-basis-22-24">
+			- (by default) for classes that set the <code>margin</code> or <code>padding</code> to
+			<code>--epods--space-inset-xl</code>
+		</dd>
+		<dt class="flex-basis-2-24">auto</dt>
+		<dd class="flex-basis-22-24">- for classes that set the <code>margin</code> to auto</dd>
+	</dl>
+	<p>Where <em>size</em> per viewport is one of:</p>
+	<table class="table table-bordered table-striped w-100">
+		<thead>
+			<tr>
+				<th scope="row" class="text-right pr-xs" style="width: 8%;">Viewport</th>
+				<th scope="col" class="text-center" style="width: 19%;">--epods--space-inset-xs</th>
+				<th scope="col" class="text-center" style="width: 19%;">--epods--space-inset-s</th>
+				<th scope="col" class="text-center" style="width: 19%;">--epods--space-inset-m</th>
+				<th scope="col" class="text-center" style="width: 19%;">--epods--space-inset-l</th>
+				<th scope="col" class="text-center" style="width: 19%;">--epods--space-inset-xl</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr>
+				<th scope="row" class="text-right pr-xs"><span>XS</span></th>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+			</tr>
+			<tr>
+				<th scope="row" class="text-right pr-xs"><span>SM</span></th>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+			</tr>
+			<tr>
+				<th scope="row" class="text-right pr-xs"><span>MD</span></th>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+			</tr>
+			<tr>
+				<th scope="row" class="text-right pr-xs"><span>LG</span></th>
+				<td class="text-center"><span>3px</span></td>
+				<td class="text-center"><span>7px</span></td>
+				<td class="text-center"><span>14px</span></td>
+				<td class="text-center"><span>28px</span></td>
+				<td class="text-center"><span>56px</span></td>
+			</tr>
+			<tr>
+				<th scope="row" class="text-right pr-xs"><span>XL2 (base)</span></th>
+				<td class="text-center"><span>4px</span></td>
+				<td class="text-center"><span>8px</span></td>
+				<td class="text-center"><span>16px</span></td>
+				<td class="text-center"><span>32px</span></td>
+				<td class="text-center"><span>64px</span></td>
+			</tr>
+			<tr>
+				<th scope="row" class="text-right pr-xs"><span>XXL</span></th>
+				<td class="text-center"><span>5px</span></td>
+				<td class="text-center"><span>9px</span></td>
+				<td class="text-center"><span>18px</span></td>
+				<td class="text-center"><span>36px</span></td>
+				<td class="text-center"><span>72px</span></td>
+			</tr>
+			<tr>
+				<th scope="row" class="text-right pr-xs"><span>XXXL</span></th>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+			</tr>
+			<tr>
+				<th scope="row" class="text-right pr-xs"><span>XXXL2</span></th>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+				<td class="text-center"><span>-</span></td>
+			</tr>
+		</tbody>
+	</table>
+	<h2 id="examples" class="mt-xl"><span class="bd-content-title">Examples</span></h2>
+	<p>Here are some representative examples of these classes:</p>
+	<div class="bd-clipboard"></div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre class="chroma"><code class="language-scss" data-lang="scss">.mt-0 {
+  margin-top: 0 !important;
+}
+
+.ml-1 {
+  margin-left: ($spacer * .25) !important;
+}
+
+.px-2 {
+  padding-left: ($spacer * .5) !important;
+  padding-right: ($spacer * .5) !important;
+}
+
+.p-3 {
+  padding: $spacer !important;
+}</code></pre>
+	</div>
+	<h3 id="horizontal-centering" class="mt-l"><span class="bd-content-title">Horizontal centering</span></h3>
+	<p>
+		Additionally, it also includes an <code>.mx-auto</code> class for horizontally centering fixed-width block level
+		content—that is, content that has <code>display: block</code> and a <code>width</code> set—by setting the
+		horizontal margins to <code>auto</code>.
+	</p>
+	<div class="bd-example border">
+		<div class="mx-auto p-m bg-primary text-white w-50">Centered element</div>
+	</div>
+	<div class="bd-clipboard"></div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre class="chroma"><code class="language-html" data-lang="html">&lt;div className="mx-auto p-m bg-primary text-white w-50"&gt;
+	Centered element
+&lt;/div&gt;</code></pre>
+	</div>
+	<h3 id="negative-margin" class="mt-l"><span class="bd-content-title">Negative margin</span></h3>
+	<p>
+		In CSS, <code>margin</code> properties can utilize negative values (<code>padding</code> cannot). As of 4.2,
+		we’ve added negative margin utilities for every non-zero integer size listed above (e.g., <code>1</code>,
+		<code>2</code>, <code>3</code>, <code>4</code>, <code>5</code>). These utilities are ideal for customizing grid
+		column gutters across breakpoints.
+	</p>
+	<p>
+		The syntax is nearly the same as the default, positive margin utilities, but with the addition of
+		<code>n</code> before the requested size. Here’s an example class that’s the opposite of <code>.mt-1</code>:
+	</p>
+	<div class="bd-clipboard"></div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre class="chroma"><code class="language-scss" data-lang="scss">.mt-n1 {
+  margin-top: -2px !important;
+}</code></pre>
+	</div>
+	<p>
+		Here’s an example of customizing the grid at the medium (<code>md</code>) breakpoint and above. We’ve increased
+		the <code>.col</code> padding with <code>.px-xl-5</code> and then counteracted that with
+		<code>.mx-xl-n5</code> on the parent <code>.row</code>.
+	</p>
+	<div class="bd-example border">
+		<div class="row mx-xl-nxl">
+			<div class="col px-xl-xl">
+				<div class="p-m border bg-light">Custom column padding</div>
+			</div>
+			<div class="col px-xl-xl">
+				<div class="p-m border bg-light">Custom column padding</div>
+			</div>
+		</div>
+	</div>
+	<div class="bd-clipboard"></div>
+	<div class="highlight border-bottom border-left border-right">
+		<pre class="chroma"><code class="language-html" data-lang="html">&lt;div class="row mx-xl-nxl"&gt;
+  &lt;div class="col px-xl-xl"&gt;&lt;div class="p-m border bg-light"&gt;Custom column padding&lt;/div&gt;&lt;/div&gt;
+  &lt;div class="col px-xl-xl"&gt;&lt;div class="p-m border bg-light"&gt;Custom column padding&lt;/div&gt;&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+	</div>
+</div>

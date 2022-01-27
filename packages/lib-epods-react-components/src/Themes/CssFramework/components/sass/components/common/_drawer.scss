@@ -1,0 +1,46 @@
+[data-epo='epo-drawer-#{$version}'],
+:root ::part(epo-drawer-#{$version}) {
+	--epods--drawer-text-size: var(--epods--font-size-p);
+	--epods--drawer-text-height: var(--epods--font-height-p);
+	--epods--drawer-text-color: var(--epods--color-text-primary);
+
+	--epods--drawer-base-spacing-top: 14px;
+	--epods--drawer-base-spacing-right: 52px;
+	--epods--drawer-base-spacing-bottom: 14px;
+	--epods--drawer-base-spacing-left: 28px;
+
+	--epods--drawer-close-spacing-top: 24px;
+	--epods--drawer-close-spacing-right: 14px;
+
+	--epods--drawer-h1-size: 28px;
+	--epods--drawer-h1-height: 42px;
+
+	--epods--drawer-h2-size: 24px;
+	--epods--drawer-h2-height: 30px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--drawer-base-spacing-top: 16px;
+		--epods--drawer-base-spacing-right: 56px;
+		--epods--drawer-base-spacing-bottom: 16px;
+		--epods--drawer-base-spacing-left: 32px;
+
+		--epods--drawer-close-spacing-top: 26px;
+		--epods--drawer-close-spacing-right: 16px;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--drawer-base-spacing-top: 18px;
+		--epods--drawer-base-spacing-right: 60px;
+		--epods--drawer-base-spacing-bottom: 18px;
+		--epods--drawer-base-spacing-left: 36px;
+
+		--epods--drawer-close-spacing-top: 28px;
+		--epods--drawer-close-spacing-right: 18px;
+
+		--epods--drawer-h1-size: 32px;
+		--epods--drawer-h1-height: 50px;
+
+		--epods--drawer-h2-size: 28px;
+		--epods--drawer-h2-height: 36px;
+	}
+}

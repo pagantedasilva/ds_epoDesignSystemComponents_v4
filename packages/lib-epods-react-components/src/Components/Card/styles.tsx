@@ -11,21 +11,23 @@ import { IDummyProps } from './types';
 
 export const cardRootStyle = (props: IDummyProps) => {
 	return {
-		...paddingSize('0rem', '0rem', '0rem', '0rem'),
-		...borderRadius('0.4rem'),
-		...borderWidth('0.1rem'),
-		...borderStyle('solid'),
-		...borderColor('#CFD8DC'),
+		...paddingSize('0px', '0px', '0px', '0px'),
 		height: props.expanded ? '100%' : 'auto',
-		boxShadow: '0rem 0.20.4rem 0.4rem rgba(94, 124, 143, 0.15)',
+		...borderRadius('var(--epods--border-radius)'),
+		...borderWidth('1px'),
+		...borderStyle('solid'),
+		...borderColor('var(--epods--color-border)'),
+		boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
+		backgroundColor: 'var(--epods--color-bg)',
+		overflow: 'hidden',
 	} as StyleObject;
 };
 
 export const CardGeneralStyles = {
-	cardTitleContiner: (props: IDummyProps, theme: any) => {
+	cardTitleContiner: () => {
 		return {
 			paddingBottom: 'var(--epods--space-inset-m)',
-			borderBottom: 'solid 0.1rem #d8d8d8',
+			borderBottom: 'solid 1px var(--epods--color-border)',
 			display: 'flex',
 			alignItems: 'flex-end',
 		} as StyleObject;
@@ -46,13 +48,13 @@ export const CardGeneralStyles = {
 			fontFamily: theme.card.headerFontFont,
 			fontSize: theme.card.headerFontSize,
 			lineHeight: theme.card.headerFontHeight,
-			color: 'var(--epods--color-grey-950)',
+			color: 'var(--epods--color-text-primary)',
 			display: 'display',
 			paddingRight: 'var(--epods--space-inset-s)',
 		} as StyleObject;
 	},
 	cardContentStyle: () => {
-		const paddingValue = '0rem';
+		const paddingValue = '0px';
 
 		return {
 			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
@@ -74,6 +76,7 @@ export const CardGeneralStyles = {
 			overflowY: 'auto',
 			flex: '1 1',
 			position: 'relative',
+			color: 'var(--epods--color-text-primary)',
 		} as StyleObject;
 	},
 };

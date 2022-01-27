@@ -1,7 +1,7 @@
 import React, { FC } from 'react';
 import { StatefulTooltip as BaseStatefulTooltip, TooltipProps } from '../index';
 import { StatefulTooltipProps } from 'baseui/tooltip';
-import { ACCESSIBILITY_TYPE, TETHER_PLACEMENT } from '../types';
+import { ACCESSIBILITY_TYPE, TETHER_PLACEMENT, TRIGGER_TYPE } from '../types';
 
 interface ITooltip extends TooltipProps {
 	/**
@@ -33,6 +33,14 @@ interface ITooltip extends TooltipProps {
 	 * overwrite by props.position
 	 */
 	placement?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	/**
+	 * If true, an arrow will be shown pointing from the popover to the trigger element.
+	 */
+	showArrow?: boolean;
+	/**
+	 * Controls how to position the popover relative to the target.
+	 */
+	triggerType?: TRIGGER_TYPE[keyof TRIGGER_TYPE];
 	/**
 	 * Defines where to mount the popover. It accepts an HTMLElement.
 	 */

@@ -17,7 +17,7 @@ const ButtonReset = styled('button', {
 	top: '50%',
 	right: '0.375em',
 	transform: 'translateY(-50%)',
-	background: 'transparent',
+	backgroundColor: 'transparent',
 	border: 'none',
 	padding: 0,
 	display: 'flex',

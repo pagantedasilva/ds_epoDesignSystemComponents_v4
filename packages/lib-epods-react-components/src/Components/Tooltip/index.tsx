@@ -3,17 +3,13 @@ import { StatefulTooltip as StatefullView } from './viewStateful';
 import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '../Popover';
 import React from 'react';
 
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { Theme, BaseProvider } from '../../Themes';
-
 export type TooltipProps = ISmartProps;
 
 export const StatefulTooltip = StatefullView;
 
 export const Tooltip = React.forwardRef(
 	(
-		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', ...props }: StatefulPopoverProps,
+		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', onMouseEnterDelay = 500, ...props }: StatefulPopoverProps,
 		ref: any,
 	) => (
 		<StatefulPopover
@@ -21,6 +17,16 @@ export const Tooltip = React.forwardRef(
 			triggerType={triggerType}
 			accessibilityType={accessibilityType}
 			ignoreBoundary={ignoreBoundary}
+			onMouseEnterDelay={onMouseEnterDelay}
+			overrides={{
+				Inner: {
+					style: () => {
+						return {
+							width: 'unset',
+						};
+					},
+				},
+			}}
 			{...props}
 		/>
 	),
@@ -28,7 +34,7 @@ export const Tooltip = React.forwardRef(
 
 export const StatelessTooltip = React.forwardRef(
 	(
-		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', isOpen, ...props }: PopoverProps,
+		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', isOpen, onMouseEnterDelay = 500, ...props }: PopoverProps,
 		ref: any,
 	) => (
 		<Popover
@@ -37,19 +43,8 @@ export const StatelessTooltip = React.forwardRef(
 			triggerType={triggerType}
 			accessibilityType={accessibilityType}
 			ignoreBoundary={ignoreBoundary}
+			onMouseEnterDelay={onMouseEnterDelay}
 			{...props}
 		/>
 	),
 );
-
-export const TestTooltip = (props: any) => {
-	const engine = new Styletron({ prefix: 'root-' });
-
-	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<Tooltip {...props} />
-			</BaseProvider>
-		</StyletronProvider>
-	);
-};

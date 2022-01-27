@@ -6,8 +6,10 @@ import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 export interface KIND {
 	info: 'info';
 	positive: 'positive';
+	success: 'success';
 	warning: 'warning';
 	negative: 'negative';
+	error: 'error';
 	neutral: 'neutral';
 }
 
@@ -22,6 +24,8 @@ export interface CLOSE_SOURCE {
 	escape: 'escape';
 }
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -35,7 +39,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Icon of the header of the dialog
 	 */
-	icon?: string;
+	icon?: ReactNode;
 	/**
 	 * Defines the variant of the component
 	 */
@@ -48,10 +52,18 @@ export interface ISharedOwnProps {
 	 * Hides the header
 	 */
 	hideHeader?: boolean;
+	/**
+	 * Size dialog
+	 */
+	size?: TSize;
+	/**
+	 * Layout dialog (original size property from baseUI)
+	 */
+	 layout?: "auto" | "default" | "full"
 }
 
 // External libraries props shared between smart and dummy
-type ISharedExternalProps = ModalProps & Omit<React.ComponentProps<'div'>, 'ref'>;
+type ISharedExternalProps = Omit<ModalProps, 'size'> & Omit<React.ComponentProps<'div'>, 'ref'>;
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps;
 

@@ -35,7 +35,7 @@ export default {
 export const PrimaryBasic = () => {
 	return (
 		<DropdownButton
-			icon="create"
+			icon="mode_edit"
 			styleListContainer={{
 				width: '300px',
 			}}
@@ -48,17 +48,17 @@ export const PrimaryBasic = () => {
 export const SecondaryThemeWithIcons = () => {
 	return (
 		<DropdownButton
-			icon="create"
+			icon="mode_edit"
 			theme="secondary"
 			styleListContainer={{
 				width: '300px',
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
-				{ label: 'Item one', icon: 'create' },
-				{ label: 'Item two', icon: 'search' },
-				{ label: 'Item three', icon: 'home' },
-				{ label: 'Item four', icon: 'create' },
+				{ label: 'Item One', icon: 'mode_edit' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three', icon: 'home' },
+				{ label: 'Item Four', icon: 'mode_edit' },
 			]}
 		/>
 	);
@@ -75,7 +75,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 
 	return (
 		<DropdownButton
-			icon="create"
+			icon="mode_edit"
 			theme="tertiary"
 			multiselect
 			styleListContainer={{
@@ -83,7 +83,6 @@ export const TertiaryThemeWithCheckboxes = () => {
 			}}
 			onItemSelect={(data: any) => {
 				const { item } = data;
-
 				const newArrayState = items.map(localItem => {
 					if (localItem.id !== item.id) {
 						return localItem;
@@ -107,7 +106,7 @@ export const TertiaryThemeWithCheckboxes = () => {
 };
 
 export const ToggleVariant = () => {
-	const [item, setItem] = React.useState({ label: 'Item one', icon: 'create' });
+	const [item, setItem] = React.useState({ label: 'Item one', icon: 'mode_edit' });
 	return (
 		<DropdownButton
 			icon={item.icon}
@@ -117,10 +116,10 @@ export const ToggleVariant = () => {
 			}}
 			onItemSelect={(item: any) => setItem(item.item)}
 			items={[
-				{ label: 'Item one', icon: 'create' },
-				{ label: 'Item two', icon: 'search' },
-				{ label: 'Item three', icon: false },
-				{ label: 'Item four', icon: false },
+				{ label: 'Item One', icon: 'mode_edit' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
 			]}
 		/>
 	);
@@ -129,17 +128,17 @@ export const ToggleVariant = () => {
 export const DisabledVariant = () => {
 	return (
 		<DropdownButton
-			icon="create"
+			icon="mode_edit"
 			disabled
 			styleListContainer={{
 				width: '300px',
 			}}
 			onItemSelect={(item: any) => console.log('selected item', item)}
 			items={[
-				{ label: 'Item one', icon: 'create' },
-				{ label: 'Item two', icon: 'search' },
-				{ label: 'Item three', icon: false },
-				{ label: 'Item four', icon: false },
+				{ label: 'Item One', icon: 'mode_edit' },
+				{ label: 'Item Two', icon: 'search' },
+				{ label: 'Item Three', icon: false },
+				{ label: 'Item Four', icon: false },
 			]}
 		>
 			<Badge theme="green">2</Badge>
@@ -192,7 +191,7 @@ export const NestedLists = () => {
 	return (
 		<>
 			<DropdownButton
-				icon="create"
+				icon="mode_edit"
 				onItemSelect={(item: any) => {
 					console.log(`${item.item.label} selected`, item);
 				}}
@@ -206,8 +205,8 @@ export const NestedLists = () => {
 };
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
-	const listItemColor = 'var(--epods--color-grey-950)';
-	const listItemHoverBorder = '1px solid var(--epods--color-grey-600)';
+	const listItemColor = 'var(--epods--color-text-primary)';
+	const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
 	const listItemTransparentBorder = '1px solid transparent';
 
 	return {
@@ -243,7 +242,7 @@ const getItemLabel = (item: TItem) => {
 				</div>
 			</div>
 			{hasSubItems(item) && (
-				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
 			)}
 		</div>
 	);
@@ -359,7 +358,7 @@ export const CustomLists = () => {
 			</p>
 			<p>The developer has the freedom to implement any custom behaviour of dropdown button list</p>
 			<DropdownButton
-				icon="create"
+				icon="mode_edit"
 				onItemSelect={(item: any) => {
 					console.log(`${item.item.label} selected`);
 				}}

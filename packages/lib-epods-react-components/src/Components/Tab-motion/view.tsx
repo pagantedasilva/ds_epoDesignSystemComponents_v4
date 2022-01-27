@@ -1,12 +1,10 @@
 import React from 'react';
-//import { TabProps, Tab, Tabs } from 'baseui/tabs';
 import { Tab } from 'baseui/tabs-motion';
-import { ThemeProvider, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
-import { Theme } from '../../Themes/index';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import './styles.scss';
+import { FunctionalRenderedLink } from '../Link';
 import { Link } from '../Link';
+import { tabBaseStyles } from './styles';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -20,11 +18,14 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			overrides={{
 				Tab: {
 					style: ({ ...args }) => {
-						return {};
+						return {
+							...tabBaseStyles,
+							backgroundColor: 'red !important',
+						};
 					},
 					// TODO: not working in the current BaseWeb version
 					// once it is done remove styles.scss
-					component: Link,
+					component: FunctionalRenderedLink,
 				},
 			}}
 		>

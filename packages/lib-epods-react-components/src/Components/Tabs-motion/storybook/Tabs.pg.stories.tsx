@@ -13,7 +13,7 @@ export default {
 	component: Tabs,
 	argTypes: {
 		disabled: { table: { category: 'Theme and layout' } },
-		reverse: { table: { category: 'Theme and layout' } },
+		reverse: { table: { disable: true } },
 		headerColor: { table: { category: 'Theme and layout' } },
 		fill: { table: { category: 'Theme and layout' }, options: ['fixed', 'intrinsic'] },
 		orientation: { table: { category: 'Theme and layout' }, options: ['horizontal', 'vertical'] },
@@ -45,12 +45,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -75,7 +71,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 			>
 				<Tab title="First">Content 1</Tab>
 				<Tab title="Second">Content 2</Tab>
-				<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="1.8rem" />}>
+				<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
 					Content 3
 				</Tab>
 			</Tabs>

@@ -25,7 +25,7 @@ export default {
 };
 export const Base = ({ children = 50, ...args }: any) => {
 	return (
-		<div style={{ width: '40rem', marginLeft: '4rem' }}>
+		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)}>
 				<Panel accordionList title="Panel 1">
@@ -43,13 +43,13 @@ export const Base = ({ children = 50, ...args }: any) => {
 };
 export const Multiple = ({ children = 50, ...args }: any) => {
 	return (
-		<div style={{ width: '40rem', marginLeft: '4rem' }}>
+		<div style={{ width: '400px', marginLeft: '40px' }}>
 			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
 			<Accordion onChange={({ expanded }: any) => console.log(expanded)} accordion={false}>
 				<StatefulPanel accordionList title="Panel 1">
 					Content 1
 				</StatefulPanel>
-				<StatefulPanel accordionList title="Panel 2">
+				<StatefulPanel accordionList title="Panel 2" expanded>
 					Content 2
 				</StatefulPanel>
 				<StatefulPanel accordionList title="Panel 3">
@@ -102,13 +102,13 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<FormControl label="Ref result">
-					<Textarea id="ref" value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+					<Textarea id="ref" value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
 				</FormControl>
 
 				<FormControl label="Override">
 					<Textarea
 						id="override"
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Root: {

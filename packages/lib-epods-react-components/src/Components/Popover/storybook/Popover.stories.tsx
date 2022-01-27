@@ -10,6 +10,7 @@ import { Popover } from '../';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
+import { StatefulPopover as BaseStatefulPopover, Popover as BaseStatelessPopover } from '../base';
 
 export default {
 	title: 'Overlays/Popover',
@@ -84,7 +85,7 @@ export const Right = (args: IPropTypes) => {
 
 export const Top = (args: IPropTypes) => {
 	return (
-		<div style={{ marginTop: '5rem' }}>
+		<div style={{ marginTop: '50px' }}>
 			<p style={{ textAlign: 'center' }}>
 				<StatefulPopover content="Popovers display short messages." placement="top">
 					<Button theme="tertiary">Popover stateful example</Button>
@@ -123,7 +124,7 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 				dismissOnEsc={true}
 				dismissOnClickOutside={true}
 				content={({ close }) => (
-					<div style={{ maxWidth: '35rem' }}>
+					<div style={{ maxWidth: '350px' }}>
 						<p>
 							Content render prop is passed a <code>close()</code> callback so it you can manually trigger
 							popover close from within
@@ -143,7 +144,6 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 export const TooltipDropdown = (args: ISmartProps) => {
 	const [isOpen, setIsOpenT] = React.useState<boolean>(false);
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
-	const myRef = React.useRef(null);
 
 	const setIsOpen = (val: boolean, log: string) => {
 		console.log('setIsOpen :: ', log, JSON.stringify(val));
@@ -158,7 +158,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 		{ label: 'Beige', id: '#F5F5DC' },
 	];
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<Popover
 				isOpen={isOpen}
 				accessibilityType="tooltip"
@@ -193,7 +193,7 @@ export const TooltipDropdown = (args: ISmartProps) => {
 export const FocusControl = (args: ISmartProps) => {
 	const myRef = React.useRef(null);
 	return (
-		<div style={{ width: '40rem' }}>
+		<div style={{ width: '400px' }}>
 			<StatefulPopover
 				placement="right"
 				mountNode={myRef.current}
@@ -226,71 +226,53 @@ export const FocusControl = (args: ISmartProps) => {
 	);
 };
 
-export const PopoverInWebComponent = (args: ISmartProps) => {
-	const [isOpen, setIsOpen] = React.useState<boolean>(false);
+export const Sizes = (args: ISmartProps) => {
 	const myRef = React.useRef(null);
-
 	return (
-		<p style={{ width: '40rem' }}>
-			<Popover
-				ref={myRef}
-				onClick={() => setIsOpen(!isOpen)}
-				onClickOutside={() => setIsOpen(false)}
-				isOpen={isOpen}
-				placement="bottom"
-				content={
-					<div
-						style={{
-							border: 'solid 0.1rem var(--epods--color-grey-200)',
-							padding: 'var(--epods--space-inset-m)',
-						}}
-					>
-						<p>Popover Content:</p>
-						<Button
-							style={{ margin: 'var(--epods--space-inset-m) 0' }}
-							onClick={() => {
-								setIsOpen(false);
-							}}
-						>
-							Close the popover
-						</Button>
+		<div style={{ width: '400px' }}>
+			<StatefulPopover
+				placement="right"
+				mountNode={myRef.current}
+				focusLock
+				content={({ close }) => (
+					<div>
 						<p>
-							<Button
-								style={{ padding: 'var(--epods--space-inset-m)' }}
-								onMouseEnter={() => alert('Triggered on hover')}
-							>
-								Triggered on hover
-							</Button>
+							Press <kbd>tab</kbd> key
 						</p>
+						<Input aria-label="first input"></Input>
+						<br />
+						<Button theme="tertiary" onClick={close}>
+							Close
+						</Button>
 					</div>
-				}
+				)}
+				size="mini"
 			>
-				<Button>Open the popover</Button>
-			</Popover>
-		</p>
+				<span role="button" tabIndex={0} onKeyPress={(e: any) => e.target.click()}>
+					Popover with mini size
+				</span>
+			</StatefulPopover>
+		</div>
 	);
 };
 
 export const RefOverrides = () => {
 	const myRef = React.createRef();
-	const myIRef = React.createRef<HTMLInputElement>();
 	const [value, setValue] = useState<any>('');
 	const [expanded, setExpanded] = useState(false);
 
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 
 	const f = function(k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
-	const text = 'User communication coming from the system or from another user, i.e., inbox message';
-
 	return (
 		<div>
 			<div
 				style={{
-					padding: '1.6rem',
-					width: '50rem',
+					padding: '16px',
+					width: '500px',
 				}}
 			>
 				<Popover
@@ -309,7 +291,7 @@ export const RefOverrides = () => {
 						},
 						Arrow: {
 							style: {
-								background: 'white',
+								backgroundColor: 'white',
 							},
 						},
 					}}
@@ -332,7 +314,7 @@ export const RefOverrides = () => {
 						id="ref"
 						readOnly
 						value={value}
-						className={`mb-l ${css({ minHeight: '20rem' })}`}
+						className={`mb-l ${css({ minHeight: '200px' })}`}
 					></Textarea>
 				</FormControl>
 
@@ -340,18 +322,18 @@ export const RefOverrides = () => {
 					<Textarea
 						id="override"
 						readOnly
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Inner: {
 									style: {
-										background: 'white',
+										backgroundColor: 'white',
 										color: '#222',
 									},
 								},
 								Arrow: {
 									style: {
-										background: 'white',
+										backgroundColor: 'white',
 									},
 								},
 							},
@@ -362,5 +344,35 @@ export const RefOverrides = () => {
 				</FormControl>
 			</div>
 		</div>
+	);
+};
+
+export const StatelessBaseComponent = (args: IPropTypes) => {
+	const [isOpen, setIsOpen] = React.useState<boolean>(false);
+	const myRef = React.useRef(null);
+
+	return (
+		<p style={{ textAlign: 'center' }}>
+			<BaseStatelessPopover
+				ref={myRef}
+				showArrow
+				isOpen={isOpen}
+				onClick={() => setIsOpen(true)}
+				onEsc={() => setIsOpen(false)}
+				content="Popovers display short messages."
+			>
+				<Button theme="tertiary">Click here to open</Button>
+			</BaseStatelessPopover>
+		</p>
+	);
+};
+
+export const StatefulBaseComponent = (args: IPropTypes) => {
+	return (
+		<p style={{ textAlign: 'center' }}>
+			<BaseStatefulPopover content="Popovers display short messages." showArrow>
+				<Button theme="tertiary">Popover stateful example</Button>
+			</BaseStatefulPopover>
+		</p>
 	);
 };

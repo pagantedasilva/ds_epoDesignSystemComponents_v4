@@ -60,7 +60,7 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								backgroundColor: 'var(--epods--color-primary)',
+								backgroundColor: 'var(--epods--color-bg-primary)',
 							},
 						},
 					}}
@@ -78,13 +78,13 @@ export const RefOverrides = () => {
 					Press to get the REF
 				</Button>
 				<FormControl label="Ref result">
-					<Textarea id="ref" value={value} className={`mb-l ${css({ minHeight: '20rem' })}`}></Textarea>
+					<Textarea id="ref" value={value} className={`mb-l ${css({ minHeight: '200px' })}`}></Textarea>
 				</FormControl>
 
 				<FormControl label="Override">
 					<Textarea
 						id="override"
-						className={css({ minHeight: '30rem' })}
+						className={css({ minHeight: '300px' })}
 						value={JSON.stringify(
 							{
 								Root: {

@@ -27,19 +27,19 @@ export default {
 		},
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },
+		type: { table: { category: 'Theming and layout' } },
 		icon: { table: { category: 'Theming and layout' } },
 		autoFocus: { table: { disable: true } },
 		backspaceRemoves: { table: { disable: true } },
-		closeOnSelect: { table: { category: 'Interaction' } },
-		creatable: { table: { category: 'Interaction' } },
+		closeOnSelect: { table: { disable: true } },
+		creatable: { table: { disable: true } },
 		deleteRemoves: { table: { disable: true } },
 		openOnClick: { table: { disable: true } },
 		escapeClearsValue: { table: { disable: true } },
 		startOpen: { table: { disable: true } },
-		multi: { table: { category: 'Interaction' } },
+		multi: { table: { disable: true } },
 		noResultsMsg: { table: { disable: true } },
-		searchable: { table: { category: 'Interaction' } },
-		type: { table: { category: 'Interaction' } },
+		searchable: { table: { disable: true } },
 		badge: { table: { disable: true } },
 		getOptionLabel: { table: { disable: true } },
 		getValueLabel: { table: { disable: true } },
@@ -64,7 +64,7 @@ export default {
 		controlRef: { table: { disable: true } },
 		PopoverProps: { table: { disable: true } },
 		PopoverBodyProps: { table: { disable: true } },
-		ControlContainerStyle: { table: { disable: true } },
+		ControlContainerStyle: { table: { category: 'Theming and layout' } },
 		DropdownContainerStyle: { table: { disable: true } },
 		DropdownStyle: { table: { disable: true } },
 		IconsContainerStyle: { table: { disable: true } },
@@ -87,12 +87,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -113,8 +109,8 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPr
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
-				height: '30rem',
+				width: '400px',
+				height: '300px',
 			}}
 		>
 			<FormControl
@@ -132,7 +128,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPr
 				<Dropdown
 					{...args}
 					size={size}
-					className={css({ maxWidth: '40rem' })}
+					className={css({ maxWidth: '400px' })}
 					id="epo-dropdown-97586"
 					value={value}
 					onChange={params => setValue(params.value)}

@@ -10,7 +10,6 @@ export default {
 	title: 'Drupal/Forms/Input',
 	component: Input,
 	argTypes: {
-		clearable: { table: { category: 'Theme and layout' } },
 		disabled: { table: { category: 'Theme and layout' } },
 		readOnly: { table: { category: 'Theme and layout' } },
 		iconBefore: { table: { category: 'Theme and layout' } },
@@ -70,7 +69,7 @@ export default {
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
+				width: '400px',
 			}}
 		>
 			<FormControl
@@ -106,12 +105,8 @@ export default {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
 					<Primary />
 					<ArgsTable story={PRIMARY_STORY} />
-					{/* <Stories /> */}
 				</div>
 			),
 		},
@@ -125,7 +120,7 @@ export const PlaygroundLite = ({ error, positive, disabled, size, ...args }: IPr
 		<div
 			className="p-xs my-0"
 			style={{
-				width: '40rem',
+				width: '400px',
 			}}
 		>
 			<FormControl

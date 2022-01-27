@@ -2,16 +2,7 @@ import { StandardEngine, Styletron } from 'styletron-react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-// export interface INavLink {
-// 	to: string;
-// 	label: string;
-// 	exact?: boolean;
-// 	strict?: boolean;
-// 	activeStyle?: {};
-// 	activeClassName?: string;
-// }
-
-// // Dummy and Smart shared props
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
 export interface ISharedOwnProps {
 	//collapsed?: boolean;
 	/**
@@ -30,14 +21,10 @@ export interface ISharedOwnProps {
 	 * Text within the link
 	 */
 	children?: React.ReactNode;
-	//htmlFor?: string;
-	//navLink?: INavLink;
-	//bold?: boolean; // TODO
-	//iconColor?: string; // TODO
 	/**
-	 * Defines a component displayed as a link
+	 * Sizes of the link
 	 */
-	//as?: any;
+	size?: TSize;
 }
 
 type ISharedExternalProps = {}; // External libraries props shared between smart and dummy

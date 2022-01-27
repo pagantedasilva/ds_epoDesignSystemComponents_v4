@@ -21,7 +21,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the brand name as string
 	 */
-	appName?: string;
+	appName?: ReactNode;
 	/**
 	 * Defines the header actions
 	 */
@@ -29,7 +29,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Defines the menu as ReactNode
 	 */
-	globalMenu?: ReactNode;
+	globalMenu?: ReactNode | boolean;
 	/**
 	 * Defines the onClick event for menu
 	 */

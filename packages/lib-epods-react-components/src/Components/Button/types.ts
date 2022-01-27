@@ -18,7 +18,6 @@ export interface ISharedOwnProps {
 		| 'secondary'
 		| 'tertiary'
 		| 'minimal'
-		| 'bluebrand'
 		| 'tab'
 		| 'toggle'
 		| 'outline'
@@ -57,6 +56,10 @@ export interface ISharedOwnProps {
 	$as?: 'a' | 'button';
 	parentTheme?: any;
 	groupPosition?: any;
+	/**
+	 * Internal property for managin the shapes of the elements within a buttongroup
+	 */
+	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

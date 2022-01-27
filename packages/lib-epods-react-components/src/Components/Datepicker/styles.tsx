@@ -1,28 +1,65 @@
 import { styled, StyletronComponent } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const MonthYearSelectIconContainer: StyletronComponent<any> = styled('div', {
-	height: '2rem',
+	height: '20px',
 });
 
 export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 	return {
-		//TODO: Change hex/rgba colors for color palette variables
-		color: '#404955',
+		color: 'var(--epods--color-text-primary)',
 		fontSize: 'var(--epods--font-size-p)',
-		fontFamily: 'var(--epods--font-secondary)',
+		fontFamily: 'var(--epods--font-base)',
 		width: $theme.calendar.dayWidth,
 		height: 'var(--epods--font-height-p)',
 		marginBottom: $theme.calendar.weekPaddingBottom,
 		paddingTop: '0',
 		paddingBottom: '0',
 		lineHeight: 'var(--epods--font-height-p)',
+		backgroundColor: 'var(--epods--color-bg-heading)',
 	};
-};
+}; 
 
-export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $selected: boolean, $isHovered: boolean) => {
-	const dayBG = $selected ? {} : { backgroundColor: 'transparent' };
+export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outsideMonth, $date }: any) => {
+	const today = new Date(new Date().setHours(0, 0, 0, 0)).toISOString();
+	const isToday = $date.toISOString() === today;
+
+	// Note: highlighted === isHovered
+	const bgColor = $selected
+		? {
+				backgroundColor: 'var(--epods--color-bg-brand)',
+				borderTopWidth: '1px',
+				borderRightWidth: '1px',
+				borderBottomWidth: '1px',
+				borderLeftWidth: '1px',
+				...borderStyle('solid'),
+				borderTopColor: 'var(--epods--color-cyan-a-400)',
+				borderRightColor: 'var(--epods--color-cyan-a-400)',
+				borderBottomColor: 'var(--epods--color-cyan-a-400)',
+				borderLeftColor: 'var(--epods--color-cyan-a-400)',
+				outline: '1px solid var(--epods--color-cyan-a-400)',
+		  }
+		: $isHovered
+		? { 
+			backgroundColor: 'transparent', 
+			borderTopWidth: '1px',
+			borderRightWidth: '1px',
+			borderBottomWidth: '1px',
+			borderLeftWidth: '1px',
+			...borderStyle('solid'),
+			borderTopColor: 'var(--epods--color-text-primary)',
+			borderRightColor: 'var(--epods--color-text-primary)',
+			borderBottomColor: 'var(--epods--color-text-primary)',
+			borderLeftColor: 'var(--epods--color-text-primary)',
+		}
+		: {};
+
+	const rangeBackgroundColor = {
+		backgroundColor: 'var(--epods--color-bg-visited)',
+	};
+
 	return {
 		width: $theme.calendar.dayWidth,
 		height: $theme.calendar.dayHeight,
@@ -32,26 +69,28 @@ export const DayStyles = ($theme: typeof Theme, $isHighlighted: boolean, $select
 		paddingTop: '0',
 		marginTop: $theme.calendar.marginTop,
 		marginBottom: $theme.calendar.marginBottom,
-		fontFamily: 'var(--epods--font-secondary)',
-		':after': {
-			...borderRadius('0.4rem'),
-			...borderWidth('0'),
-			boxShadow: $isHighlighted ? '0 0 0 0.2rem var(--epods--color-focus) inset' : 'transparent',
-			fontSize: 'var(--epods--font-size-p)',
-			...dayBG,
-		},
+		fontFamily: 'var(--epods--font-base)',
+		color: $selected ? 'var(--epods--color-text-inverted)' : 'var(--epods--color-text-primary)',
 		':before': {
-			...borderRadius('0rem'),
-			...borderColor('var(--epods--color-bluegrey-50)'), // range bg
-			fontSize: 'var(--epods--font-size-p)',
+			...rangeBackgroundColor,
+		},
+		':after': {
+			...borderRadius('var(--epods--border-radius)'),
+			boxShadow: 'none',
+			...(isToday
+				? borderColor('var(--epods--color-border-active) !important')
+				: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
+				? borderColor('transparent')
+				: borderColor('var(--epods--color-bg-primary)')),
+			...bgColor,
 		},
 		':last-child:before': {
-			borderBottomRightRadius: '0.4rem !important',
-			borderTopRightRadius: '0.4rem !important',
+			borderBottomRightRadius: 'var(--epods--border-radius) !important',
+			borderTopRightRadius: 'var(--epods--border-radius) !important',
 		},
 		':first-child:before': {
-			borderBottomLeftRadius: '0.4rem !important',
-			borderTopLeftRadius: '0.4rem !important',
+			borderBottomLeftRadius: 'var(--epods--border-radius) !important',
+			borderTopLeftRadius: 'var(--epods--border-radius) !important',
 		},
 	};
 };
@@ -64,12 +103,14 @@ export const DatepickerSpacingGlobal = (theme: typeof Theme) => {
 		paddingBottom: theme.calendar.containerPaddingBottom,
 	};
 };
+
 export const DatepickerSpacingMonthSelector = (theme: typeof Theme) => {
 	return {
 		paddingLeft: 'var(--epods--space-inset-m)',
 		paddingRight: 'var(--epods--space-inset-m)',
 		paddingTop: theme.calendar.containerPaddingTop,
 		paddingBottom: theme.calendar.containerPaddingBottom,
+		backgroundColor: 'var(--epods--color-bg-heading)',
 	};
 };
 
@@ -83,22 +124,31 @@ export const DatepickerSpacingWeek = (theme: typeof Theme) => {
 };
 
 export const DatepickerMothSelectorOption = {
-	...borderWidth('0.1rem'),
+	...borderWidth('1px'),
 	...borderColor('transparent'),
 	...borderStyle('solid'),
-	...borderRadius('0.4rem'),
-	marginLeft: '0.4rem',
-	marginRight: '0.4rem',
-	color: '#404955',
-	fontFamily: 'var(--epods--font-secondary)',
-	fontSize: '1.6rem',
-	lineHeight: '2.4rem',
-	paddingTop: '0.5rem',
-	paddingBottom: '0.5rem',
+	...borderRadius('var(--epods--border-radius)'),
+	marginLeft: '4px',
+	marginRight: '4px',
+	color: 'var(--epods--color-text-primary)',
+	fontFamily: 'var(--epods--font-base)',
+	fontSize: '16px',
+	lineHeight: '24px',
+	paddingTop: '5px',
+	paddingBottom: '5px',
+	backgroundColor: 'var(--epods--color-bg-third-elevation)',
 	fontWeiht: '100',
 	':hover': {
-		border: `0.1rem solid #404955`,
-		backgroundColor: 'white',
-		color: '#404955',
+		borderTopWidth: '1px',
+		borderRightWidth: '1px',
+		borderBottomWidth: '1px',
+		borderLeftWidth: '1px',
+		...borderStyle('solid'),
+		borderTopColor: 'var(--epods--color-text-primary)',
+		borderRightColor: 'var(--epods--color-text-primary)',
+		borderBottomColor: 'var(--epods--color-text-primary)',
+		borderLeftColor: 'var(--epods--color-text-primary)',
+		backgroundColor: 'var(--epods--color-bg-third-elevation)',
+		color: 'var(--epods--color-text-primary)',
 	},
 };

@@ -5,6 +5,8 @@ import { Checkbox } from '../Checkbox';
 import { StatefulMenu } from 'baseui/menu';
 import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';
+import * as meta from '../../meta-data.json';
+import { focusRing } from '../../Themes/base/focusRing';
 
 const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
@@ -17,7 +19,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 			<MIcon
 				icon={item.icon}
 				size="var(--epods--icon-size-small)"
-				color="var(--epods--color-grey-900)"
+				color="var(--epods--color-text-primary)"
 				title={item.icon}
 				className={css({
 					marginRight: 'var(--epods--space-inset-s)',
@@ -43,18 +45,28 @@ export const RenderBasicItemsList = (item: TItem) => {
 				alignItems: 'center',
 				width: '100%',
 			}}
+			id={String(item?.id)}
 		>
 			<div
 				style={{
 					display: 'flex',
 					alignItems: 'center',
+					overflow: 'hidden',
 				}}
 			>
 				{enhancer}
-				{item.label}
+				<div
+					style={{
+						textOverflow: 'ellipsis',
+						overflow: 'hidden',
+						whiteSpace: 'nowrap',
+					}}
+				>
+					{item.label}
+				</div>
 			</div>
 			{hasSubItems(item) && (
-				<MIcon icon="chevron_right" size="var(--epods--icon-size-small)" title="chevron_right" />
+				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
 			)}
 		</div>
 	);
@@ -86,7 +98,6 @@ export const RenderChildComponents = ({
 }) => {
 	return (
 		<StatefulMenu
-			size="compact"
 			items={itemsParameter}
 			onItemSelect={(item: any) => {
 				close && close();
@@ -99,7 +110,8 @@ export const RenderChildComponents = ({
 						...styleListContainer,
 					},
 					props: {
-						'data-epo': 'epo-list',
+						'data-epo': `epo-list-${meta.version}`,
+						part: `epo-list-${meta.version}`,
 					},
 				},
 				/* OptgroupHeader: {    // TODO: v3.0
@@ -127,8 +139,8 @@ export const RenderChildComponents = ({
 						},
 						overrides: {
 							ListItem: {
-								style: ({ $theme, $selected, $isHighlighted }: any) =>
-									ListItemStyle({ $theme, $selected, $isHighlighted, size }),
+								style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
+									ListItemStyle({ $theme, $selected, $isHighlighted, $disabled , size }),
 							},
 						},
 					},
@@ -151,9 +163,13 @@ export const overrides = (props: IDummyProps) => {
 			style: {
 				...styleListContainer,
 				boxShadow: '0 0 0 transparent',
+				":focus": {
+					...focusRing
+				}
 			},
 			props: {
-				'data-epo': 'epo-list',
+				'data-epo': `epo-list-${meta.version}`,
+				part: `epo-list-${meta.version}`,
 			},
 		},
 		Option: {
@@ -176,11 +192,12 @@ export const overrides = (props: IDummyProps) => {
 						/>
 					) : null;
 				},
-				'data-epo': 'epo-list',
+				'data-epo': `epo-list-${meta.version}`,
+				part: `epo-list-${meta.version}`,
 				overrides: {
 					ListItem: {
-						style: ({ $theme, $selected, $isHighlighted }: any) => {
-							return ListItemStyle({ $theme, $selected, $isHighlighted, size });
+						style: ({ $theme, $selected, $isHighlighted, $disabled }: any) => {
+							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled , size });
 						},
 					},
 				},

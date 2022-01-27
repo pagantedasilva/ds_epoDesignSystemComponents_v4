@@ -1,0 +1,85 @@
+// Responsive breakpoints
+// -------------------------
+$smartphone-xs: 1px;
+$smartphone-plus-xs: 414px;
+$tablet-portrait-md: 768px;
+$tablet-landscape-lg: 960px;
+$epo-laptop-small-xl: 1280px;
+$epo-laptop-xl2: 1600px;
+$epo-desktop-2017-xxl: 1921px;
+$ultrawide-4k-xxxl: 2600px;
+$super-ultrawide-5k-xxxl2: 5120px;
+
+$grid-gutter-side: 12px;
+$grid-gutter: 24px;
+$grid-fluid-margin: auto;
+$grid-smartphone-margin: auto;
+$grid-portable-margin: 12px;
+$grid-desktop-margin: 24px;
+
+// FLEXBOX CSS GRID
+//
+// VARiABLES
+
+// smartphone-xs grid ::XS
+$grid-smartphone-xs-columns: 12;
+$grid-smartphone-xs-sideMargin: 24px;
+$grid-smartphone-xs-gutter: 25px;
+$grid-smartphone-xs-breakpoint: $smartphone-xs;
+
+// smartphone-sm grid ::SM
+$grid-smartphone-sm-columns: 12;
+$grid-smartphone-sm-sideMargin: 24px;
+$grid-smartphone-sm-gutter: 26px;
+$grid-smartphone-sm-breakpoint: $smartphone-plus-xs;
+
+// tablet-md grid ::MD
+$grid-tablet-md-columns: 12;
+$grid-tablet-md-sideMargin: 20px;
+$grid-tablet-md-gutter: 28px;
+$grid-tablet-md-breakpoint: $tablet-portrait-md;
+
+// tablet-lg grid ::LG
+$grid-tablet-lg-columns: 12;
+$grid-tablet-lg-sideMargin: 20px;
+$grid-tablet-lg-gutter: 24px;
+$grid-tablet-lg-breakpoint: $tablet-landscape-lg;
+
+// laptop grid ::XL2
+$grid-laptop-columns: 12;
+$grid-laptop-sideMargin: 20px;
+$grid-laptop-gutter: 28px;
+$grid-laptop-breakpoint: $epo-laptop-small-xl;
+
+// laptop-xl2 grid ::XXL
+$grid-laptop-xl2-columns: 24;
+$grid-laptop-xl2-sideMargin: 20px;
+$grid-laptop-xl2-gutter: 24px;
+$grid-laptop-xl2-breakpoint: $epo-laptop-xl2;
+
+// desktop grid ::XXXL
+$grid-desktop-columns: 24;
+$grid-desktop-sideMargin: 0;
+$grid-desktop-gutter: 32px;
+$grid-desktop-breakpoint: $epo-desktop-2017-xxl;
+
+// ultrawide grid :::XXXL2
+$grid-ultrawide-columns: 48;
+$grid-ultrawide-sideMargin: 0;
+$grid-ultrawide-gutter: 24px;
+$grid-ultrawide-breakpoint: $ultrawide-4k-xxxl;
+
+// superultrawide grid
+$grid-superultrawide-columns: 48;
+$grid-superultrawide-sideMargin: 0;
+$grid-superultrawide-gutter: 24px;
+$grid-superultrawide-breakpoint: $super-ultrawide-5k-xxxl2;
+
+///Z-index
+$zindex-dropdown: 1000 !default;
+$zindex-sticky: 1020 !default;
+$zindex-fixed: 1030 !default;
+$zindex-modal-backdrop: 1040 !default;
+$zindex-modal: 1050 !default;
+$zindex-popover: 1060 !default;
+$zindex-tooltip: 1070 !default;

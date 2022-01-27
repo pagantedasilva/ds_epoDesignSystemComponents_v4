@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 import { Badge, Button, Column, DataTable, Dropdown, Tag } from '../../index';
 
-import '@epo/css-framework/lib/index.min.css';
-
 const dataTable = [
 	{ app: 'Management', language: 'Cobol', month: 'January', task: 'Task1' },
 	{ app: 'Insurance', language: 'Perl', month: 'February', task: 'Task2' },
@@ -64,7 +62,7 @@ const SearchNavigation = () => {
 				</div>
 			</div>
 			<div className="epo-flex epo-flex-wrap epo-flex-justify-start">
-				<div style={{ width: '20rem', padding: '1rem' }}>
+				<div style={{ width: '200px', padding: '10px' }}>
 					<Dropdown
 						preset={'select'}
 						placeholder="App type..."
@@ -84,7 +82,7 @@ const SearchNavigation = () => {
 						}}
 					/>
 				</div>
-				<div style={{ width: '20rem', padding: '1rem' }}>
+				<div style={{ width: '200px', padding: '10px' }}>
 					<Dropdown
 						preset={'select'}
 						options={[
@@ -104,7 +102,7 @@ const SearchNavigation = () => {
 						}}
 					/>
 				</div>
-				<div style={{ width: '20rem', padding: '1rem' }}>
+				<div style={{ width: '200px', padding: '10px' }}>
 					<Dropdown
 						preset={'select'}
 						options={[
@@ -124,7 +122,7 @@ const SearchNavigation = () => {
 						}}
 					/>
 				</div>
-				<div style={{ width: '20rem', padding: '1rem' }}>
+				<div style={{ width: '200px', padding: '10px' }}>
 					<Dropdown
 						preset={'select'}
 						options={[
@@ -149,7 +147,7 @@ const SearchNavigation = () => {
 			<div className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center">
 				<div
 					className="epo-flex epo-flex-justify-between epo-flex-align-center epo-flex-align-items-center"
-					style={{ padding: '1rem' }}
+					style={{ padding: '10px' }}
 				>
 					{filters.map((item: any) => (
 						<Tag key={item.id} variant="solid" kind="positive">

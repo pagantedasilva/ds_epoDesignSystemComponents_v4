@@ -3,7 +3,7 @@ import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { FileUpload, TestFileUpload } from '../../Upload';
+import { FileUpload } from '../../Upload';
 import { Feedback } from '../../Feedback';
 
 const UploadComponent = (props: any) => {
@@ -15,7 +15,7 @@ const UploadComponent = (props: any) => {
 	const myRef: any = React.createRef();
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'center', width: '70rem' }}>
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
 			<FileUpload
 				ref={myRef}
 				testId={props.testId}
@@ -24,10 +24,10 @@ const UploadComponent = (props: any) => {
 				accept="image/*"
 				url="./upload.php"
 			/>
-			<div style={{ paddingTop: '1.8rem' }}>
+			<div style={{ paddingTop: '18px' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
-						<div style={{ minWidth: '58.5rem' }}>Files uploaded</div>
+						<div style={{ minWidth: '585px' }}>Files uploaded</div>
 					</Feedback>
 				)}
 			</div>
@@ -38,20 +38,19 @@ const UploadComponent = (props: any) => {
 
 describe('Upload component', () => {
 	const testId = 'epo-upload';
+	const UploadWithThemeDefault = wrappedWithTheme(<UploadComponent testId={testId} />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestFileUpload />);
+		const { container } = render(<UploadWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const UploadWithTheme = wrappedWithTheme(<UploadComponent testId={testId} />);
-
-		render(<UploadWithTheme />);
+		render(<UploadWithThemeDefault />);
 		expect(screen.getByTestId('epo-upload')).toMatchSnapshot();
 		expect(screen.getByText('Drag and drop files here to upload')).toBeInTheDocument();
 	});
@@ -62,7 +61,6 @@ describe('Upload component', () => {
 		const UploadWithTheme = wrappedWithTheme(
 			<UploadComponent testId={`${testId}-clear`} onClear={onTemplateClear} />,
 		);
-
 		render(<UploadWithTheme />);
 
 		expect(screen.getByTestId('epo-upload-clear')).toMatchSnapshot();

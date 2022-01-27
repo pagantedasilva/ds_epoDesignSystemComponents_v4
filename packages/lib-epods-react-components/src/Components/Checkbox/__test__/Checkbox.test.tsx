@@ -1,36 +1,36 @@
 import React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 
-import { Checkbox, TestCheckbox } from '..';
+import { Checkbox } from '..';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Checkbox component', () => {
+	const CheckboxWithThemeDefault = wrappedWithTheme(
+		<Checkbox
+			data-testid="epo-checkbox"
+			aria-label="Checkbox label"
+			data-attr="custom attr"
+			id="test-id"
+			name="test-name"
+			description="Medium description"
+			checked={false}
+		>
+			Checkbox label
+		</Checkbox>,
+	);
+
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
-		const { container } = render(<TestCheckbox />);
+	test('has no a11y errors', async () => {
+		const { container } = render(<CheckboxWithThemeDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
 
 	test('is rendered', () => {
-		const CheckboxWithTheme = wrappedWithTheme(
-			<Checkbox
-				data-testid="epo-checkbox"
-				aria-label="Checkbox label"
-				data-attr="custom attr"
-				id="test-id"
-				name="test-name"
-				description="Medium description"
-				checked={false}
-			>
-				Checkbox label
-			</Checkbox>,
-		);
-
-		render(<CheckboxWithTheme />);
+		render(<CheckboxWithThemeDefault />);
 		expect(screen.getByText('Checkbox label')).toBeInTheDocument();
 		expect(screen.getByText('Medium description')).toBeInTheDocument();
 		expect(screen.getByTestId('epo-checkbox')).toContainHTML('aria-checked="false"');
@@ -96,6 +96,7 @@ describe('Checkbox component', () => {
 		render(<CheckboxWithTheme />);
 		expect(screen.getByTestId('epo-checkbox')).toContainHTML('aria-checked="true"');
 	});
+
 	test('is rendered with base checked icon', async () => {
 		const CheckboxWithTheme = wrappedWithTheme(
 			<Checkbox
@@ -111,9 +112,10 @@ describe('Checkbox component', () => {
 			</Checkbox>,
 		);
 
-		render(<CheckboxWithTheme />);
-		expect(screen.getByText('checked')).toBeInTheDocument();
+		const { container } = render(<CheckboxWithTheme />);
+		expect(container.querySelector('.icon-check')).toBeInTheDocument();
 	});
+
 	test('is rendered with base remove icon', async () => {
 		const CheckboxWithTheme = wrappedWithTheme(
 			<Checkbox
@@ -129,7 +131,7 @@ describe('Checkbox component', () => {
 			</Checkbox>,
 		);
 
-		render(<CheckboxWithTheme />);
-		expect(screen.getByText('remove')).toBeInTheDocument();
+		const { container } = render(<CheckboxWithTheme />);
+		expect(container.querySelector('.icon-remove')).toBeInTheDocument();
 	});
 });

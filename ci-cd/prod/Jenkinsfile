@@ -1,15 +1,15 @@
 pipelineBuildNpmModule {
-  build = [
-    dir: ".",
-    buildCmds: "npm run install-all"
-  ]
+ build = [
+   dir: ".",
+   buildCmds: "npm run install-all && git stash && npm run lerna-publish"
+ ]
 
   staticAnalysis = [
     enabled: ["onCommit", "onPullRequest", "onRelease"],
     projectKey : "design-system-library",
     failOnSonarQube : false,
     whitesource : [
-      projectName   : "DS - Design System Library",
+      projectName   : "DES - EPO Design System Testing",
       projectType   : 'internal',
       projectFolder : '.'
     ]
@@ -17,7 +17,7 @@ pipelineBuildNpmModule {
 
   unitTests = [
     dir : ".",
-    testCmds: "npm run lib-react-ui:test && git stash && npm run lerna-publish"
+    testCmds: "npm run lib-react-ui:test:snapshot"
   ]
 
   // integrationTests = [

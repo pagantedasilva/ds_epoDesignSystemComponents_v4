@@ -4,8 +4,6 @@ import { Button } from '../../../Button';
 import { ButtonGroup } from '../../../Button-group';
 import { Toolbar } from '../../../Toolbar';
 
-
-
 export default {
 	title: 'toMigrate/Toolbar',
 	component: Toolbar,
@@ -21,7 +19,7 @@ storiesOf('Experimental/Toolbar', module)
 			text: `
 			<Toolbar>
 				<ButtonGroup mode='checkbox'>
-					<Button iconBefore='edit'></Button>
+					<Button iconBefore='mode_edit'></Button>
 					<Button iconBefore='search'></Button>
 					<Button iconBefore='chat'></Button>
 				</ButtonGroup>
@@ -31,7 +29,7 @@ storiesOf('Experimental/Toolbar', module)
 	})
 	.add('Toolbar', () => (
 		<>
-			<div style={{ padding: '0.8rem', marginTop: '0.8rem' }}>
+			<div style={{ padding: '8px', marginTop: '8px' }}>
 				<Toolbar>
 					<ButtonGroup mode={'checkbox'}>
 						<Button>One</Button>
@@ -39,7 +37,7 @@ storiesOf('Experimental/Toolbar', module)
 						<Button>Three</Button>
 					</ButtonGroup>
 					<ButtonGroup mode={'checkbox'} selected={[1]}>
-						<Button iconBefore="edit"></Button>
+						<Button iconBefore="mode_edit"></Button>
 						<Button iconBefore="search"></Button>
 						<Button iconBefore="chat"></Button>
 					</ButtonGroup>

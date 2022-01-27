@@ -5,30 +5,35 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: an
 	if (kind === 'positive') {
 		return {
 			backgroundColor: $theme.notification.notificationPositiveBackground,
+			'--epods--color-bg': $theme.notification.notificationPositiveBackground,
 			...borderColor($theme.notification.borderColorPositive),
 			color: $theme.notificationPositiveText,
 		};
 	} else if (kind === 'warning') {
 		return {
 			backgroundColor: $theme.notification.notificationWarningBackground,
+			'--epods--color-bg': $theme.notification.notificationWarningBackground,
 			...borderColor($theme.notification.borderColorWarning),
 			color: $theme.notificationWarningText,
 		};
 	} else if (kind === 'negative') {
 		return {
 			backgroundColor: $theme.notification.notificationNegativeBackground,
+			'--epods--color-bg': $theme.notification.notificationNegativeBackground,
 			...borderColor($theme.notification.borderColorNegative),
 			color: $theme.notificationNegativeText,
 		};
 	} else if (kind === 'info') {
 		return {
 			backgroundColor: $theme.notification.notificationInfoBackground,
+			'--epods--color-bg': $theme.notification.notificationInfoBackground,
 			...borderColor($theme.notification.borderColorInfo),
 			color: $theme.notificationInfoText,
 		};
 	} else {
 		return {
 			backgroundColor: $theme.notification.notificationNeutralBackground,
+			'--epods--color-bg': $theme.notification.notificationNeutralBackground,
 			...borderColor($theme.notification.borderColorNeutral),
 			color: $theme.notificationNeutralText,
 		};
@@ -38,16 +43,17 @@ export const notificationColor = (kind: KIND[keyof KIND] | undefined, $theme: an
 export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme: any) => {
 	return {
 		width: 'fit-content',
-		maxWidth: '37.5rem',
-		fontFamily: 'var(--epods--font-secondary-semibold)',
+		maxWidth: '375px',
+		fontFamily: 'var(--epods--font-base-semibold)',
 		fontSize: 'var(--epods--font-size-p)',
-		lineHeight: 'var(--epods--feedback-staticText-line-height)',
-		...borderWidth('0.1rem'),
+		lineHeight: 'var(--epods--feedback-static-text-line-height)',
+		zIndex: 'var(--epods--zindex-notification)' as any,
+		...borderWidth('var(--epods--border-width)'),
 		borderStyle: 'solid',
 		...borderRadius('var(--epods--space-inset-xs)'),
 
 		//TODO: change rgba colors for color palette variables
-		boxShadow: '0rem 0.8rem 1.6rem 0rem rgba(94, 124, 143, 0.3)',
+		boxShadow: 'var(--epods--box-shadow-fifth-bottom)',
 		...paddingSize(
 			$theme.notification.notificationBodyPaddingTopBottom,
 			$theme.notification.notificationBodyPaddingRight,
@@ -56,15 +62,15 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		),
 		...notificationColor(kind, $theme),
 		//TODO: Update media queries and use the corresponding breakpoint css-variable
-		'@media screen and (min-width: 1921px)': {
+		'@media screen and (min-width: $epo-desktop-2017-xxl)': {
 			// TODO: not working $theme.mediaQuery.large
-			maxWidth: '40rem',
+			maxWidth: '400px',
 		},
 	};
 };
 
 export const notificationTextStyle = {
-	color: 'var(--epods--color-grey-950)',
+	color: 'var(--epods--color-text-primary)',
 };
 
 export const notificationActionStyle = {
@@ -78,5 +84,10 @@ export const notificationExternalLinkStyle = {
 };
 
 export const notificationCloseStyle = {
+	color: 'var(--epods--color-text-primary)',
+	fill: 'var(--epods--color-text-primary)',
+	width: '24px',
+	height: '24px',
+	alignSelf: 'flex-start',
 	marginLeft: 'var(--epods--notification-close-margin-left)',
 };

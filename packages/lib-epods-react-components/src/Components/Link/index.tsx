@@ -1,42 +1,37 @@
-import React from 'react';
+import React, { ForwardRefRenderFunction } from 'react';
 import { ISmartProps } from './types';
-import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink } from './styles';
+import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink, wrapperStyle } from './styles';
 import { MIcon } from '../Icon';
-import { styled, useStyletron } from '../../Themes';
+import { useStyletron } from '../../Themes';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { StyletronComponent } from 'styletron-react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { itemStyles, StyledLinkAsButton } from './view';
-
-import { Client as Styletron } from 'styletron-engine-atomic';
-import { Provider as StyletronProvider } from 'styletron-react';
-import { BaseProvider } from '../../Themes';
+import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
+import * as meta from '../../meta-data.json';
 
 export type LinkProps = ISmartProps & any;
 
 const _Link: ComponentWithAs<any, ISmartProps> = props => {
-	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', ...rest } = props;
+	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
 	const [css, theme]: any = useStyletron();
 	const Component: StyletronComponent<any> =
-		as === 'a'
-			? StyledLink
-			: as === 'button'
-			? StyledLinkAsButton
-			: styled<ISmartProps, any, typeof Theme>(as, itemStyles);
+		as === 'a' ? StyledLink : as === 'button' ? StyledLinkAsButton : StyledElementWithCustomStyle({ size, theme });
 
 	return (
 		<Component
-			data-epo="epo-link"
+			data-epo={`epo-link-${meta.version}`}
+			part={`epo-link-${meta.version}`}
 			tabIndex={tabIndex}
 			{...rest}
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
+			size={size}
+			className={`${css(wrapperStyle())} ${props.className}`}
 		>
 			{props.iconBefore && (
 				<MIcon
 					icon={props.iconBefore}
-					size="small"
+					size={size}
 					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
 					aria-hidden="true"
 					focusable={false}
@@ -45,9 +40,12 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			{props.children}
 			{props.iconAfter && (
 				<MIcon
-					icon={props.iconAfter}
-					size="small"
-					className={css({ ...iconAfterStyles(props, theme), ...iconStyles(props, theme) })}
+					icon={props.iconAfter} //TODO: review v3.0 :: check disabled icons (before and after)
+					size={size}
+					className={css({
+						...iconAfterStyles(props, theme),
+						...iconStyles({ ...props, disabled: props.disabled }, theme),
+					})}
 					aria-hidden="true"
 					focusable={false}
 				/>
@@ -56,20 +54,13 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	);
 };
 
-export const Link = React.forwardRef((props: ISmartProps & { as?: any }, ref: any) => (
+export const FunctionalRenderedLink: ForwardRefRenderFunction<typeof _Link, ISmartProps & { as?: any }> = (
+	props: ISmartProps & { as?: any },
+	ref,
+) => (
 	<_Link {...props} root-ref={ref}>
 		{props.children}
 	</_Link>
-));
+);
 
-export const TestLink = (props: any) => {
-	const engine = new Styletron({ prefix: 'root-' });
-
-	return (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<Link {...props} />
-			</BaseProvider>
-		</StyletronProvider>
-	);
-};
+export const Link = React.forwardRef(FunctionalRenderedLink);

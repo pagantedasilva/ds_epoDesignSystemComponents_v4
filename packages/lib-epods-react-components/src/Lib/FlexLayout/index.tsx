@@ -313,17 +313,28 @@ export const FlexLayoutRenderer: React.FC = () => {
 									// model={currentModel.model}
 									// factory={factory}
 									icons={{
-										maximize: <Button theme="bluebrand" size="large" iconBefore="zoom_out_map" />,
-										restore: <Button theme="bluebrand" size="large" iconBefore="zoom_in" />,
-										popout: <Button theme="bluebrand" size="large" iconBefore="open_in_new" />,
-										close: <Button theme="bluebrand" size="large" iconBefore="clear" />,
-										more: <Button theme="bluebrand" size="large" iconBefore="more_vert" />,
+										maximize: <Button theme="toggle" size="large" iconBefore="zoom_out_map" />,
+										restore: <Button theme="toggle" size="large" iconBefore="zoom_in" />,
+										popout: <Button theme="toggle" size="large" iconBefore="open_in_new" />,
+										close: <Button theme="toggle" size="large" iconBefore="clear" />,
+										more: <Button theme="toggle" size="large" iconBefore="more_vert" />,
 									}}
 								/>
 								{/* )} */}
 							</WidgetBody>
 							<WidgetFooter>Widget footer placeholder</WidgetFooter>
 						</WidgetContainer>
+						{/* <FlexLayout.Layout  // TODO: review v3.0 @Joao
+							model={state.model}
+							factory={factory}
+							icons={{
+								maximize: <Button theme="toggle" size="large" iconBefore="zoom_out_map" />,
+								restore: <Button theme="toggle" size="large" iconBefore="zoom_in" />,
+								popout: <Button theme="toggle" size="large" iconBefore="open_in_new" />,
+								close: <Button theme="toggle" size="large" iconBefore="close" />,
+								more: <Button theme="toggle" size="large" iconBefore="more_vert" />,
+							}}
+						></FlexLayout.Layout> */}
 					</LayoutWrapper>
 				</FlexLayoutWrapper>
 			</FlexLayoutContainer>
