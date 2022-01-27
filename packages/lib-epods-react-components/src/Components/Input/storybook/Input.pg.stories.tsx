@@ -15,9 +15,9 @@ export default {
 		placeholder: { table: { category: 'Theme and layout' }, defaultValue: 'Placeholder' },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
-		warning: { table: { disable: true } },
+		warning: { table: { category: 'Theme and layout' } },
 		size: {
-			table: { category: 'Theming and layout' },
+			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
 			options: ['mini', 'compact', 'default', 'large'],
 		},
