@@ -12,7 +12,6 @@ export const modalContainer = () => {
 export const dropdownStyle = () => {
 	return {
 		maxHeight: `var(--epods--dossier-input-modal-body-height)`,
-		borderRadius: '10px',
 	} as StyleObject;
 };
 
