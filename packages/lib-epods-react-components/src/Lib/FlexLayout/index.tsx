@@ -8,7 +8,7 @@ import { setInitialState } from './initialLayoutState';
 import { FlexLayoutContext } from './utils/context/FlexLayoutContext';
 import { useFlexLayoutState } from './utils/hooks/useFlexLayoutState';
 import useMedia from './utils/hooks/useMediaQuery';
-import { WidgetContainer, WidgetHeader, StyledSelect, WidgetBody, WidgetFooter } from './styles';
+import { WidgetContainer, WidgetHeader, WidgetBody, WidgetFooter } from './styles';
 
 export function reducer(state: State, action: Action): State {
 	switch (action.type) {

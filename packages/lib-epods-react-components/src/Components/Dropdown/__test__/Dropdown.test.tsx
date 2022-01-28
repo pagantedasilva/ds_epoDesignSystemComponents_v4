@@ -116,7 +116,7 @@ describe('DropDown component', () => {
 				</span>
 			),
 			selected: (
-				<span style={{ paddingRight: '8pxremrem' }}>
+				<span style={{ paddingRight: '8px' }}>
 					{/* <MIcon icon="check" color="var(--epods--color-primary)" /> */}
 					<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 				</span>

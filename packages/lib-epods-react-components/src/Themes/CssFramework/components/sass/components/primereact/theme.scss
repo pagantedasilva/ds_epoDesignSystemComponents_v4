@@ -53,7 +53,7 @@
 	right: 5px;
 }
 .p-autocomplete.p-autocomplete-dd .p-autocomplete-loader {
-	right: 2.857rem;
+	right: 28px;
 }
 .p-autocomplete.p-autocomplete-multiple .p-autocomplete-multiple-container {
 	padding: 2px 5px;
@@ -216,13 +216,13 @@
 .p-dropdown .p-dropdown-trigger {
 	background: transparent;
 	color: #6c757d;
-	width: 2.357rem;
+	width: 23px;
 	border-top-right-radius: 3px;
 	border-bottom-right-radius: 3px;
 }
 .p-dropdown .p-dropdown-clear-icon {
 	color: #6c757d;
-	right: 2.357rem;
+	right: 23px;
 }
 .p-dropdown.p-error,
 .p-dropdown.p-invalid {
@@ -296,7 +296,7 @@
 	border-left: 1px solid #ced4da;
 	border-bottom: 1px solid #ced4da;
 	padding: 5px 5px;
-	min-width: 2.357rem;
+	min-width: 23px;
 }
 .p-inputgroup-addon:last-child {
 	border-right: 1px solid #ced4da;
@@ -342,7 +342,7 @@
 	width: auto;
 }
 .p-fluid .p-inputgroup .p-button.p-button-icon-only {
-	width: 2.357rem;
+	width: 23px;
 }
 
 .p-inputnumber.p-error > .p-inputtext,
@@ -364,7 +364,7 @@
 	width: 12px;
 	height: 12px;
 	left: 2px;
-	margin-top: -0.625rem;
+	margin-top: -6px;
 	border-radius: 50%;
 	transition-duration: 0.2s;
 }
@@ -419,12 +419,12 @@
 	border-color: #f44336;
 }
 .p-inputtext.p-inputtext-sm {
-	font-size: 0.875rem;
-	padding: 0.4375rem 0.4375rem;
+	font-size: 8px;
+	padding: 4px 4px;
 }
 .p-inputtext.p-inputtext-lg {
 	font-size: 12px;
-	padding: 0.625rem 0.625rem;
+	padding: 6px 6px;
 }
 
 .p-input-icon-left > i:first-of-type {
@@ -472,13 +472,13 @@
 }
 
 .p-inputtext-sm .p-inputtext {
-	font-size: 0.875rem;
-	padding: 0.4375rem 0.4375rem;
+	font-size: 8px;
+	padding: 4px 4px;
 }
 
 .p-inputtext-lg .p-inputtext {
 	font-size: 12px;
-	padding: 0.625rem 0.625rem;
+	padding: 6px 6px;
 }
 
 .p-radiobutton {
@@ -683,7 +683,7 @@
 	border-radius: 20px;
 }
 .p-button.p-button-icon-only {
-	width: 2.357rem;
+	width: 23px;
 	padding: 5px 0;
 }
 .p-button.p-button-icon-only .p-button-icon-left,
@@ -692,18 +692,18 @@
 }
 .p-button.p-button-icon-only.p-button-rounded {
 	border-radius: 50%;
-	height: 2.357rem;
+	height: 23px;
 }
 .p-button.p-button-sm {
-	font-size: 0.875rem;
-	padding: 0.4375rem 0.875rem;
+	font-size: 8px;
+	padding: 4px 8px;
 }
 .p-button.p-button-sm .p-button-icon {
-	font-size: 0.875rem;
+	font-size: 8px;
 }
 .p-button.p-button-lg {
 	font-size: 12px;
-	padding: 0.625rem 12px;
+	padding: 6px 12px;
 }
 .p-button.p-button-lg .p-button-icon {
 	font-size: 12px;
@@ -713,7 +713,7 @@
 	width: 100%;
 }
 .p-fluid .p-button-icon-only {
-	width: 2.357rem;
+	width: 23px;
 }
 .p-fluid .p-buttonset {
 	display: flex;
@@ -1147,9 +1147,9 @@
 }
 .p-datatable .p-sortable-column .p-sortable-column-badge {
 	border-radius: 50%;
-	height: 1.143rem;
-	min-width: 1.143rem;
-	line-height: 1.143rem;
+	height: 11px;
+	min-width: 11px;
+	line-height: 11px;
 	color: #495057;
 	background: #e3f2fd;
 	margin-left: 5px;
@@ -1326,9 +1326,9 @@
 	background-color: transparent;
 	border: 0 none;
 	color: #6c757d;
-	min-width: 2.357rem;
-	height: 2.357rem;
-	margin: 0.143rem;
+	min-width: 23px;
+	height: 23px;
+	margin: 1px;
 	transition: box-shadow 0.2s;
 	border-radius: 3px;
 }
@@ -1350,7 +1350,7 @@
 }
 .p-paginator .p-dropdown {
 	margin-left: 5px;
-	height: 2.357rem;
+	height: 23px;
 }
 .p-paginator .p-dropdown .p-dropdown-label {
 	padding-right: 0;
@@ -1359,18 +1359,18 @@
 	background-color: transparent;
 	border: 0 none;
 	color: #6c757d;
-	min-width: 2.357rem;
-	height: 2.357rem;
-	margin: 0.143rem;
+	min-width: 23px;
+	height: 23px;
+	margin: 1px;
 	padding: 0 5px;
 }
 .p-paginator .p-paginator-pages .p-paginator-page {
 	background-color: transparent;
 	border: 0 none;
 	color: #6c757d;
-	min-width: 2.357rem;
-	height: 2.357rem;
-	margin: 0.143rem;
+	min-width: 23px;
+	height: 23px;
+	margin: 1px;
 	transition: box-shadow 0.2s;
 	border-radius: 3px;
 }
@@ -1428,9 +1428,9 @@
 }
 .p-treetable .p-sortable-column .p-sortable-column-badge {
 	border-radius: 50%;
-	height: 1.143rem;
-	min-width: 1.143rem;
-	line-height: 1.143rem;
+	height: 11px;
+	min-width: 11px;
+	line-height: 11px;
 	color: #495057;
 	background: #e3f2fd;
 	margin-left: 5px;
@@ -1536,7 +1536,7 @@
 	border-width: 1px;
 }
 .p-treetable.p-treetable-sm .p-treetable-header {
-	padding: 0.875rem 0.875rem;
+	padding: 8px 8px;
 }
 .p-treetable.p-treetable-sm .p-treetable-thead > tr > th {
 	padding: 5px 5px;
@@ -1578,7 +1578,7 @@
 	min-width: 20px;
 	height: 20px;
 	line-height: 20px;
-	font-size: 1.143rem;
+	font-size: 11px;
 	z-index: 1;
 	border-radius: 50%;
 }
