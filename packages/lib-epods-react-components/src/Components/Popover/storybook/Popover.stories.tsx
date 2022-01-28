@@ -256,7 +256,7 @@ export const Sizes = (args: ISmartProps) => {
 	);
 };
 
-export const StatefulPopoverInMicrofrontend = (args: ISmartProps) => {
+export const StatefulPopoverAlternativeInMicrofrontend = (args: ISmartProps) => {
 	const [inputValue, setInputValue] = React.useState('Default');
 	const [isOpen, setIsOpen] = React.useState(false);
 
@@ -268,19 +268,9 @@ export const StatefulPopoverInMicrofrontend = (args: ISmartProps) => {
 				}}
 				onClickOutside={() => {
 					setIsOpen(false);
-					console.log('Click outside');
 				}}
 				isOpen={isOpen}
 				placement="bottom"
-				overrides={{
-					Inner: {
-						props: {
-							onClick: event => {
-								event.preventDefault();
-							},
-						},
-					},
-				}}
 				content={
 					<div
 						style={{

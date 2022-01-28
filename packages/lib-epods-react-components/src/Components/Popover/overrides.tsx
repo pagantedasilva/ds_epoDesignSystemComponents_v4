@@ -28,6 +28,7 @@ export const overrides = (props: any) => {
 		dismissOnEsc,
 		dismissOnClickOutside,
 		onEsc,
+		onClick,
 		...rest
 	} = props;
 
