@@ -11,7 +11,8 @@
 :root ::part(epo-toggle-#{$version}),
 :root ::part(epo-table-#{$version}),
 :root ::part(p-datatable-#{$version}),
-:root ::part(p-treetable-#{$version}) {   /* TODO: review v3.0 :: Check the data-epo attribute fot the tables*/
+:root ::part(p-treetable-#{$version}) {
+	/* TODO: review v3.0 :: Check the data-epo attribute fot the tables*/
 	/* Colors */
 	--epods--checkbox-tickFill: var(--epods--color-bg-inactive-boxes);
 	--epods--checkbox-tickFillHover: var(--epods--color-bg-inactive-boxes-hover);
