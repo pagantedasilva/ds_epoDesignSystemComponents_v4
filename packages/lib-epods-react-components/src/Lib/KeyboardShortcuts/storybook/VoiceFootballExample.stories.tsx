@@ -133,7 +133,6 @@ export const FootballExample = () => {
 		name: 'Sell to Club',
 		command: 'sell to :club',
 		callback: club => {
-			console.log('sell to club', activePlayerName);
 			if (!activePlayerName) {
 				return null;
 			}

@@ -19,12 +19,20 @@ export default {
 };
 
 export const Dot = () => {
-	const [activeIndex] = React.useState(1);
+	const [activeIndex, setActiveIndex] = React.useState(1);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
-			<Stepper model={items} activeIndex={activeIndex} variant="dot" />
+			<Stepper
+				model={items}
+				activeIndex={activeIndex}
+				variant="dot"
+				onSelect={(event: any) => {
+					setActiveIndex(event.index);
+				}}
+				readOnly={false}
+			/>
 		</div>
 	);
 };

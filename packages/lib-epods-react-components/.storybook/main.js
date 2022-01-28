@@ -59,6 +59,7 @@ module.exports = {
 		'../src/Components/External-panel/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Paginator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Stepper/**/*.stories.@(tsx|mdx)',
+      	'../src/Components/Flexlayout/**/*.stories.@(tsx|mdx)',
 	],
 	addons: [
 		'@storybook/addon-links',
