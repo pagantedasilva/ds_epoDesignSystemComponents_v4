@@ -95,6 +95,7 @@ export const inputSizesStyle = (props: any) => {
 		fontSize: 'var(--epods--dropdown-' + _size + '-font-size)',
 		fontFamily: 'var(--epods--font-secondary)',
 		height: 'auto',
+		color: 'var(--epods--color-text-primary)',
 	};
 };
 
