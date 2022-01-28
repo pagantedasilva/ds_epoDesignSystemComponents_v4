@@ -6,14 +6,13 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, Story } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Drupal/Forms/File-upload/Examples/LimitOneFile',
+	title: 'Drupal/Forms/File-upload/ExampleLimitOneFile',
 	component: FileUpload,
 	parameters: {
 		docs: {
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
-					{/* <Story id="drupal-forms-file-upload-examples--limit-files" /> */}
 					<Primary />
 				</div>
 			),

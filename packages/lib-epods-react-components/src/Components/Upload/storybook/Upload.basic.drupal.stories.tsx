@@ -6,7 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Drupal/Forms/File-upload/Examples/BasicUpload',
+	title: 'Drupal/Forms/File-upload/ExampleBasicUpload',
 	component: FileUpload,
 	parameters: {
 		docs: {

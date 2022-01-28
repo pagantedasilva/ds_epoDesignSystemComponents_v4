@@ -56,7 +56,7 @@ module.exports = {
 		'../src/Components/Application-number/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Filter/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dropdown-button/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Dropdown-panel/**/*.stories.@(tsx|mdx)',
+		'../src/Components/External-panel/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Paginator/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Stepper/**/*.stories.@(tsx|mdx)',
 	],
