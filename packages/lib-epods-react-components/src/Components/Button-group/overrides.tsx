@@ -3,7 +3,7 @@ import { groupStyles } from './styles';
 import * as meta from '../../meta-data.json';
 
 export const overrides = (props: any) => {
-	const { ariaLabel, viewref, columnGap, disableKeyboardSupport, ...rest } = props;
+	const { ariaLabel, viewref, columnGap, disableKeyboardSupport, initialState, ...rest } = props;
 	return {
 		Root: {
 			style: () => {

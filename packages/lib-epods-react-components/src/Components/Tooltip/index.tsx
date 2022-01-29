@@ -18,6 +18,7 @@ export const Tooltip = React.forwardRef(
 			accessibilityType={accessibilityType}
 			ignoreBoundary={ignoreBoundary}
 			onMouseEnterDelay={onMouseEnterDelay}
+			dismissOnEsc={true}
 			overrides={{
 				Inner: {
 					style: () => {

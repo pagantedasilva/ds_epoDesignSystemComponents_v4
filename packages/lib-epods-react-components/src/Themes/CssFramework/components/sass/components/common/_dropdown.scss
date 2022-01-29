@@ -1,6 +1,8 @@
 /* Checkbox */
 [data-epo='epo-dropdown-#{$version}'],
-:root ::part(epo-dropdown-#{$version}) {
+:root ::part(epo-dropdown-#{$version}),
+[data-epo='epo-dropdownpanel-#{$version}'],
+:root ::part(epo-dropdownpanel-#{$version}) {
 	--epods--dropdown-large-height: 34px;  // removed 2 px because of the borders
 	--epods--dropdown-default-height: 28px;
 	--epods--dropdown-compact-height: 24px;

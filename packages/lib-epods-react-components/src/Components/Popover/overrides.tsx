@@ -1,7 +1,7 @@
 import { popoverBaseStyle, popoverArrow } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import * as meta from '../../meta-data.json';
-import { marginSize } from 'src/Utilities/utils/Theming';
+import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any) => {
 	const {
@@ -29,32 +29,42 @@ export const overrides = (props: any) => {
 		dismissOnClickOutside,
 		onEsc,
 		onClick,
+		inverted,
 		...rest
 	} = props;
 
 	return {
+		Body: {
+			style: {
+				boxShadow: "none",
+				...borderColor(props.inverted ? "var(--epods--color-border-light)" : "none"),
+				...borderWidth(props.inverted ? "var(--epods--border-width)" : "0px"),
+				borderStyle: "solid", //...borderStyle(props.inverted ? "solid" : "none"),
+			},
+			props: {
+				'data-epo': `epo-popover-${meta.version}`,
+				part: `epo-popover-${meta.version}`,
+				...rest,
+			},
+		},
 		Inner: {
 			props: {
 				...getBaseCustomProps(props),
-				...rest,
-				'data-epo': `epo-popover-${meta.version}`,
-				part: `epo-popover-${meta.version}`,
 				$as: 'div',
 			},
 			style: ({ $theme }: any) => {
 				return {
-					...popoverBaseStyle($theme, props),
+					...popoverBaseStyle(props),
 				};
 			},
 		},
 		Arrow: {
-			props: {
-				'data-epo': `epo-popover-${meta.version}`,
-				part: `epo-popover-${meta.version}`,
-			},
 			style: ({ $theme }: any) => {
 				return {
-					...popoverArrow($theme, props),
+					...popoverArrow(props),
+					...borderColor(props.inverted ? "var(--epods--color-border-light)" : "none"),
+					...borderWidth(props.inverted ? "var(--epods--border-width)" : "0px"),
+					borderStyle: "solid", //...borderStyle(props.inverted ? "solid" : "none"),
 				};
 			},
 		},

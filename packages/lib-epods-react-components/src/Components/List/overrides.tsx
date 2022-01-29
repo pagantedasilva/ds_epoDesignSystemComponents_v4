@@ -140,7 +140,7 @@ export const RenderChildComponents = ({
 						overrides: {
 							ListItem: {
 								style: ({ $theme, $selected, $isHighlighted, $disabled }: any) =>
-									ListItemStyle({ $theme, $selected, $isHighlighted, $disabled , size }),
+									ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size }),
 							},
 						},
 					},
@@ -154,18 +154,26 @@ export const overrides = (props: IDummyProps) => {
 	const {
 		styleListContainer = {
 			width: '300px',
+			paddingTop: "0",
+			paddingBottom: "0",
 		},
 		size = 'default',
+		hideFocusRing = false,
 	} = props;
+
+	const _focus = hideFocusRing
+		? { ":focus": { outline: "none" } }
+		: { ":focus": { ...focusRing } }
 
 	return {
 		List: {
 			style: {
 				...styleListContainer,
 				boxShadow: '0 0 0 transparent',
-				":focus": {
-					...focusRing
-				}
+				..._focus,
+				paddingTop: "0",
+				paddingBottom: "0",
+
 			},
 			props: {
 				'data-epo': `epo-list-${meta.version}`,
@@ -197,7 +205,7 @@ export const overrides = (props: IDummyProps) => {
 				overrides: {
 					ListItem: {
 						style: ({ $theme, $selected, $isHighlighted, $disabled }: any) => {
-							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled , size });
+							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size });
 						},
 					},
 				},
