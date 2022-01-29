@@ -32,7 +32,7 @@ export interface ISharedOwnProps {
 	 * Defines a gap between buttons
 	 */
 	disableKeyboardSupport?: boolean;
-	initialState: {selected: number | number[]};
+	initialState?: {selected: number | number[]};
 }
 
 type ISharedExternalProps = Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; // External libraries props shared between smart and dummy
