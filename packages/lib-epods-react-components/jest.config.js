@@ -33,7 +33,7 @@ module.exports = {
 		'!src/Components/**/features/**',
 		'!src/Components/**/__test__/**',
 		'!src/Components/Patterns/**',
-		'!src/Components/base/**',
+		'!src/Components/**/base/**',
 	],
 	// coverageThreshold: {
 	// 	global: {
