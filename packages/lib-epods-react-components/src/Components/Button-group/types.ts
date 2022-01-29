@@ -1,4 +1,4 @@
-import { ButtonGroupProps } from 'baseui/button-group';
+import { ButtonGroupProps, StatefulButtonGroupProps } from 'baseui/button-group';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface CustomKind {
@@ -32,6 +32,7 @@ export interface ISharedOwnProps {
 	 * Defines a gap between buttons
 	 */
 	disableKeyboardSupport?: boolean;
+	initialState: {selected: number | number[]};
 }
 
 type ISharedExternalProps = Omit<Omit<ButtonGroupProps, 'kind'>, 'children'>; // External libraries props shared between smart and dummy
@@ -45,6 +46,28 @@ type ISharedProps = ISharedOwnProps & BaseCustomProps;
  * ---------------------------------
  */
 export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+
+/* export interface InitialState {
+	selected: number | number[];
+  }
+  
+  export interface State {
+	selected: number[];
+  }
+  
+  export type StatefulButtonGroupProps = ISmartProps & {
+	initialState?: InitialState;
+	stateReducer?: (
+	  stateType: {
+		change: 'change';
+	  },
+	  nextState: State,
+	  currentState: State,
+	) => State;
+  }
+ */
+
+
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component

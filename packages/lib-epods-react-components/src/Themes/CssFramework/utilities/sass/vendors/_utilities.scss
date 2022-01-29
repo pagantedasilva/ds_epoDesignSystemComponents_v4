@@ -318,6 +318,9 @@
 .w-auto {
 	width: auto !important;
 }
+.w-fitcontent {
+	width: fit-content !important;
+}
 
 .mw-100 {
 	max-width: 100% !important;
@@ -1251,15 +1254,15 @@
 }
 
 .text-regular {
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 }
 
 .text-semibold {
-	font-family: var(--epods--font-secondary-semibold);
+	font-family: var(--epods--font-base-semibold);
 }
 
 .text-bold {
-	font-family: var(--epods--font-secondary-semibold);
+	font-family: var(--epods--font-base-semibold);
 }
 
 .font-weight-light {

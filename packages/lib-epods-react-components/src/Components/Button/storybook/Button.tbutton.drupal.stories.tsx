@@ -6,9 +6,9 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
 
 export default {
-	title: 'Drupal/Basics/Button/Examples/TooltipButton',
+	title: 'Drupal/Basics/Button/TooltipButton',
 	component: Button,
-	
+
 	parameters: {
 		docs: {
 			page: () => (
@@ -21,8 +21,11 @@ export default {
 	},
 };
 
-export const TooltipButton = ({ children = 'Button', ...args }: any) => (
+export const Example = ({ children = 'Button', ...args }: any) => (
 	<div className="p-m">
-		<TButton tooltip="Tooltip text" {...args} >{children}</TButton>
+		<TButton tooltip={{
+			content: 'Manager page',
+			placement: 'bottomLeft',
+		}} {...args} >{children}</TButton>
 	</div>
 );

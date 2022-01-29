@@ -55,6 +55,7 @@ export interface ISharedOwnProps {
 	anchorProps?: any;
 	overrides?: any;
 	size?: TSize;
+	inverted?: boolean;
 }
 
 // External libraries props shared between smart and dummy

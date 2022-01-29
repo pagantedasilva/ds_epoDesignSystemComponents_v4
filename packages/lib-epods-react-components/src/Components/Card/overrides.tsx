@@ -25,35 +25,36 @@ export const overrides = (props: any, ref: any) => {
 		return (
 			<>
 				<div
-					style={{
+					className={css({
 						...paddingSize(paddingSizeValue, paddingSizeValue, paddingSizeValue, paddingSizeValue),
 						display: 'flex',
 						alignItems: 'center',
 						flex: '0 0 auto',
 						backgroundColor: props.headerBackground || 'var(--epods--color-bg)',
-					}}
+					})}
 				>
 					{props.icon && typeof props.icon == 'string' && (
 						<MIcon
 							icon={props.icon || 'home'}
-							color={props.color || theme.card.iconColor}
-							size={theme.card.iconSize}
+							color={props.color || "var(--epods--color-text-brand-blue)"} //theme.card.iconColor}
+							size={"medium"} //theme.card.iconSize}
 							className={css({ marginRight: theme.card.iconMargin, alignSelf: 'center' })}
 						/>
 					)}
 					{typeof props.icon != 'string' && props.icon}
 					<div
-						style={
-							{
+						className={
+							css({
 								...withEllipsis,
 								fontWeight: 100,
-								fontFamily: theme.card.headerFontFont,
-								lineHeight: theme.card.headerFontHeight,
-								fontSize: theme.card.headerFontSize,
+								color: "var(--epods--color-text-primary)",
+								fontFamily: "var(--epods--font-base)", //theme.card.headerFontFont,
+								lineHeight: "var(--epods--line-height-h4)", //theme.card.headerFontHeight,
+								fontSize: "var(--epods--font-size-h4)", //theme.card.headerFontSize,
 								display: 'display',
 								paddingRight: 'var(--epods--space-inset-s)',
 								flexGrow: 1,
-							} as any
+							})
 						}
 					>
 						{props.header}

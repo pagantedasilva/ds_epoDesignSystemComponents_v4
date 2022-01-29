@@ -6,7 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Drupal/Forms/File-upload/ExampleBasicUpload',
+	title: 'Drupal/Forms/File-upload/CustomClear',
 	component: FileUpload,
 	parameters: {
 		docs: {
@@ -17,7 +17,7 @@ export default {
 				</div>
 			),
 			source: {
-				type: 'code', 
+				type: 'code',
 				code: `export const BasicUpload = () => {
 	const myRefBasic: any = React.createRef();
 
@@ -42,19 +42,19 @@ export default {
 	},
 };
 
-export const BasicUpload = () => {
+export const Example = () => {
 	const myRefBasic: any = React.createRef();
 
 	return (
 		<div className="d-flex mb-l align-items-baseline" style={{ width: '700px' }}>
-			<_FileUpload 
-				name="defaultUpload" 
-				accept="image/*" 
-				url="./upload.php" 
+			<_FileUpload
+				name="defaultUpload"
+				accept="image/*"
+				url="./upload.php"
 				multiple={false}
 				mode="basic"
 				ref={myRefBasic} />
-			<Button size='mini' className="ml-s" theme="tertiary-phantom" 
+			<Button size='mini' className="ml-s" theme="tertiary-phantom"
 				onClick={() => myRefBasic.current.clear()}>
 				clear
 			</Button>

@@ -1,0 +1,45 @@
+import React from 'react';
+
+import { Button, IPropTypes } from './ButtonDoc';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { TButton } from '..';
+import { Link } from '../../Link';
+
+export default {
+	title: 'Drupal/Basics/Button/Phantom',
+	component: Button,
+
+	parameters: {
+		docs: {
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					<Primary />
+				</div>
+			),
+		},
+	},
+};
+
+export const Example = ({ children = 'Button', className, ...args }: any) => {
+	return (
+		<>
+			<div className="mb-m">
+				<Button {...args} theme="tertiary-phantom" iconBefore="star">
+					Favourites
+				</Button>
+			</div>
+			<div className="mb-m">
+				<Button {...args} theme="tertiary-phantom" iconBefore="search">
+					Search
+				</Button>
+			</div>
+			<div className="mb-m">
+				<Button {...args} className="mr-s" iconBefore="person" theme="tertiary-phantom">
+					User
+				</Button>
+			</div>
+		</>
+	);
+};

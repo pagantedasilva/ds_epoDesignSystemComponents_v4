@@ -11,7 +11,7 @@ export const StatefulPopover = (props: IDummyProps, ref: any) => {
 		<BWStatefulPopover
 			showArrow={showArrow}
 			{...rest}
-			overrides={overrides ? mergeOverrides(customOverrides(props), overrides) : customOverrides(props)}
+			overrides={overrides ? mergeOverrides(customOverrides(props) as any, overrides) : customOverrides(props) as any}
 		>
 			{anchorProps && (
 				<div style={{ display: 'inline-flex' }} {...anchorProps}>

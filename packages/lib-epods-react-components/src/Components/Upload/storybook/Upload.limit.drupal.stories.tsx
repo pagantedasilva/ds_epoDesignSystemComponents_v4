@@ -6,7 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, Story } from '@storybook/addon-docs/blocks';
 
 export default {
-	title: 'Drupal/Forms/File-upload/ExampleLimitOneFile',
+	title: 'Drupal/Forms/File-upload/LimitToOneFile',
 	component: FileUpload,
 	parameters: {
 		docs: {
@@ -17,7 +17,7 @@ export default {
 				</div>
 			),
 			source: {
-				type: 'code', 
+				type: 'code',
 				code: `
 				export const LimitFiles = () => {
 	const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
@@ -82,7 +82,7 @@ export default {
 	},
 };
 
-export const LimitFiles = () => {
+export const Example = () => {
 	const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
 	const [hasFiles, setHasFiles] = React.useState<any>(0);
 	const [chooseButton, setChooseButton] = React.useState<any>({});
@@ -114,21 +114,21 @@ export const LimitFiles = () => {
 
 	return (
 		<div className="d-flex mb-l justify-content-center" style={{ width: '700px' }} >
-			<_FileUpload 
-				name="defaultUpload" 
-				onUpload={onUpload} 
-				accept="image/*" 
-				url="./upload.php" 
+			<_FileUpload
+				name="defaultUpload"
+				onUpload={onUpload}
+				accept="image/*"
+				url="./upload.php"
 				multiple={false}
 				onSelect={onSelectHandler}
 				onClear={onClearHandler}
 				maxFileSize={hasFiles}
 				chooseLabel="Select file"
 				chooseOptions={chooseButton}
-				cancelOptions={{label: "Delete"}}
+				cancelOptions={{ label: "Delete" }}
 				invalidFileSizeMessageDetail={sizeErrorMessage}
 				invalidFileSizeMessageSummary={summaryErrorMessage}
-				ref={myRefLimit} 
+				ref={myRefLimit}
 			/>
 			<div className='pt-l'>
 				{isUploadSuccessFull && (

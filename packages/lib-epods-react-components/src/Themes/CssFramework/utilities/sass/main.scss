@@ -3,3 +3,48 @@
 @import '../../abstracts/breakpoints', '../../abstracts/mixins';
 // 1. Resets
 @import 'vendors/utilities', 'vendors/utilities_resposive';
+
+
+/* use for any tag on your page */
+[data-title]:focus:after {
+    opacity: 1;
+    transition: all 0.2s ease var(--epods--title-tooltip-focusdalay);
+    visibility: visible;
+    top: var(--epods--title-tooltip-top); 
+    bottom: var(--epods--title-tooltip-bottom);
+    left: var(--epods--title-tooltip-left);
+    right: var(--epods--title-tooltip-right);
+}
+/* use for any tag on your page */
+[data-title]:hover:after {
+    opacity: 1;
+    transition: all 0.2s ease 0.5s;
+    visibility: visible;
+    top: var(--epods--title-tooltip-top); 
+    bottom: var(--epods--title-tooltip-bottom);
+    left: var(--epods--title-tooltip-left);
+    right: var(--epods--title-tooltip-right);
+}
+/* box for title text */
+[data-title]:after {
+    content: attr(data-title);
+  	/* position for title view box */
+  	position: absolute; 
+    z-index: 99999;
+    visibility: hidden;
+    /* optional */
+    white-space: nowrap;
+  	/* stilization */
+    background-color: var(--epods--color-bg-overlays);
+    color: var(--epods--color-text-inverted);
+    font-family: var(--epods--font-base);
+    font-size: var(--epods--font-size-p);
+    line-height: var(--epods--line-height-p);
+    padding: var(--epods--space-inset-s) var(--epods--space-inset-s);
+    opacity: 0;
+}
+[data-title] {
+    position: relative;
+    --epods--title-tooltip-top: calc(100% + var(--epods--space-inset-m)); 
+    --epods--title-tooltip-focusdalay: 2s;
+}

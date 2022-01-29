@@ -11,7 +11,7 @@ import { useStyletron } from '../../../Themes';
 
 
 export default {
-	title: 'Drupal/Information/List/Examples',
+	title: 'Drupal/Information/List/CustomItems',
 	component: List,
 	argTypes: {
 		exampleItems: {
