@@ -3,7 +3,7 @@ import { Tabs, IPropTypes } from './TabsMotionDoc';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab-motion';
-import { MIcon } from '../../Icon';
+import { OpenInNew } from '../../../Icons/OpenInNew';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
@@ -70,8 +70,8 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				noUnderline={args.noUnderline}
 			>
 				<Tab title="First">Content 1</Tab>
-				<Tab title="Second">Content 2</Tab>
-				<Tab title="Third" artwork={() => <MIcon icon="open_in_new" size="18px" />}>
+				<Tab title={(<>Second<OpenInNew className="m-0 ml-xs" /></>)}>Content 2</Tab>
+				<Tab title={(<><OpenInNew className="m-0 mr-xs" />Third</>)}>
 					Content 3
 				</Tab>
 			</Tabs>

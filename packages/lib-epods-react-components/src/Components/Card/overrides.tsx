@@ -13,12 +13,12 @@ export const overrides = (props: any, ref: any) => {
 
 		const withEllipsis = props.headerEllipsis
 			? {
-					textOverflow: 'ellipsis',
-					width: '100%',
-					overflow: 'hidden',
-					wordBreak: 'break-all',
-					whiteSpace: 'pre',
-			  }
+				textOverflow: 'ellipsis',
+				width: '100%',
+				overflow: 'hidden',
+				wordBreak: 'break-all',
+				whiteSpace: 'pre',
+			}
 			: {};
 		const paddingSizeValue = 'var(--epods--space-inset-m)';
 
@@ -82,7 +82,13 @@ export const overrides = (props: any, ref: any) => {
 		},
 
 		Contents: {
-			style: CardGeneralStyles.cardContentStyle(),
+			style: {
+				...CardGeneralStyles.cardContentStyle(),
+				...props.contentStyles
+			},
+			props: {
+				...props.contentProps
+			},
 		},
 
 		Body: {

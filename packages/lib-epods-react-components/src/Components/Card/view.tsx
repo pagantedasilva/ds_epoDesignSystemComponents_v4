@@ -27,7 +27,7 @@ export const CardFooter = styled('div', ({ $theme }: any) => {
 		display: 'flex',
 		justifyContent: 'space-between',
 		alignItems: 'center',
-		marginTop: 'var(--epods--card-footer-margin)', 
+		marginTop: 'var(--epods--space-inset-m)',
 		width: '100%',
 	};
 });

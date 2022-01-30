@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Button } from '../../Button';
 import { CardFooter } from '../view';
-import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { Card, CardProps } from '..';
 
@@ -50,15 +50,9 @@ export const PlaygroundLite = ({ header = 'Card title', icon = 'home', ...args }
 		>
 			<Card header={header} {...args} icon={icon}>
 				<div className="d-flex justify-content-between">
-					<p>
-						Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-						labore et dolore elitmagna aliqua ut labore et dolor eiusmod.
-					</p>
+					<PlaceholderComponent className="mt-0 mb-0" />
 					<img width="250px" className="ml-s" src="https://picsum.photos/130" alt="an abstract background" />
 				</div>
-				<CardFooter>
-					<Button theme="tertiary">Button</Button>
-				</CardFooter>
 			</Card>
 		</div>
 	);

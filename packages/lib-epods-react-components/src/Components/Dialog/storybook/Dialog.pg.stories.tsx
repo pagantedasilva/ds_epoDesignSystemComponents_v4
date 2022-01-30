@@ -20,7 +20,7 @@ export default {
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },
 		closeable: { table: { category: 'Content' } },
-		size: { table: { category: 'Content' }, control: { type: 'select' }, defaultValue: "default", options: ['mini', 'compact', 'defaul', 'large'],  },
+		size: { table: { category: 'Content' }, control: { type: 'select' }, defaultValue: "default", options: ['mini', 'compact', 'defaul', 'large'], },
 		layout: { table: { category: 'Content' }, control: { type: 'select' }, defaultValue: "default", options: ['default', 'full', 'auto'], },
 		isOpen: { table: { disable: true } },
 		mountNode: { table: { disable: true } },
@@ -62,15 +62,6 @@ export const PlaygroundLite = ({ header = 'Dialog title', ...args }: IPropTypes)
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
 			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<PlaceholderComponent />
-				<DialogFooter>
-					<Button theme="tertiary" className="mr-auto">
-						More info...
-					</Button>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
-						Cancel
-					</Button>
-					<Button onClick={() => setIsOpen(false)}>Accept</Button>
-				</DialogFooter>
 			</Dialog>
 		</div>
 	);

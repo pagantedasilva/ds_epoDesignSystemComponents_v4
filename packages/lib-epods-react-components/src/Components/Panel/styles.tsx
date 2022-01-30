@@ -1,3 +1,4 @@
+import { focusRingOutline } from '../../Themes/base/focusRing';
 import { StyleObject } from 'styletron-react';
 import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
@@ -71,6 +72,9 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				':hover': {
 					color: $theme.panel.panelTextColor,
 				},
+				':focus': {
+					...focusRingOutline
+				}
 			} as StyleObject;
 		},
 	};
