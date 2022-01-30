@@ -10,7 +10,7 @@ import { STYLES, itemStyles } from './styles';
 import { IDummyProps } from './types';
 import { StatefulTooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
-import { paddingSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
 
 export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, ...rest }) => {
 	const [css] = useStyletron();
@@ -51,8 +51,8 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 		as === 'a'
 			? StyledSidebarItem
 			: as === 'button'
-			? StyledSidebarItemAsButton
-			: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
+				? StyledSidebarItemAsButton
+				: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
 
 	const Item: React.FC = props => (
 		<Component
@@ -70,7 +70,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			{icon ? (
 				<MIcon
 					icon={icon}
-					size={'medium'}
+					size={'small'}
 					className={css({
 						...STYLES.ICON,
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
@@ -81,8 +81,8 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			<span
 				className={css({
 					...STYLES.LABEL,
-					color:
-						isactive === 'true' ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
+					color: 'inherit'
+					// isactive === 'true' ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
 				})}
 				hidden={isCollapsible ? isCollapsed : false}
 			>
@@ -187,10 +187,23 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	/**
 	 * To create space for Pin button
 	 */
-	const sidebarContainerHeight = { height: asOverlay ? 'calc(100% - 58px)' : '100%' };
+	const sidebarContainerHeight = {
+		height: asOverlay ? 'calc(100% - 33px)' : '100%'
+	};
 	const parentClassName = isContentPushed
 		? css(sidebarContainerHeight)
-		: css({ position: 'relative', width: '90px', ...sidebarContainerHeight });
+		: css({ position: 'relative', width: '52px', ...sidebarContainerHeight });
+
+	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
+
+	const overShadow = () => {
+		console.log(isCollapsed)
+		return isContentPushed
+			? 'none'
+			: asOverlay && !isCollapsed
+				? 'var(--epods--box-shadow-fifth-right)'
+				: 'none';
+	}
 
 	return (
 		<SidebarContext.Provider
@@ -207,8 +220,14 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 								width: isCollapsed ? 'auto' : widthExpanded,
 								position: 'relative',
 								overflow: 'visible',
-								boxShadow:
-									isCollapsed && isHoverActive ? '0px 16px 32px rgba(69, 90, 100, 0.3)' : 'none',
+								...borderColor('var(--epods--color-border-light)'),
+								borderStyle: 'solid',
+								...borderWidth('var(--epods--border-width)'),
+								/* boxShadow:
+									isCollapsed && isHoverActive ? '0px 16px 32px rgba(69, 90, 100, 0.3)' : 'none', */
+								//boxShadow: asOverlay ? 'var(--epods--box-shadow-fifth-right)' : 'none',
+								//':hover': { boxShadow: overShadow() },
+								boxShadow: overShadow()
 							}) + ` ${className || ''}	`
 						}
 						onMouseEnter={onMouseEnter}
@@ -255,29 +274,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 					</div>
 				</div>
 				{asOverlay ? (
-					<button
-						className={css({
-							width: isContentPushed ? '100%' : '90px',
-							backgroundColor: 'var(--epods--color-bg)',
-							height: '32px',
-							display: 'flex',
-							alignItems: 'center',
-							justifyContent: isContentPushed ? 'flex-end' : 'flex-start',
-							outline: '1px solid var(--epods--color-border-light)',
-							borderTopWidth: '1px',
-							borderRightWidth: '1px',
-							borderBottomWidth: '1px',
-							borderLeftWidth: '1px',
-							borderTopStyle: 'solid',
-							borderRightStyle: 'solid',
-							borderBottomStyle: 'solid',
-							borderLeftStyle: 'solid',
-							borderTopColor: 'var(--epods--color-border-light)',
-							borderRightColor: 'var(--epods--color-border-light)',
-							borderBottomColor: 'var(--epods--color-border-light)',
-							borderLeftColor: 'var(--epods--color-border-light)',
-							...paddingSize('28px', '28px', '28px', '28px'),
-						})}
+					<OverlayButton className={"border border-light border-top-0 " + css({ justifyContent: 'flex-end' })}
 						onClick={onClickPinButton}
 						onMouseEnter={onMouseEnter}
 						onMouseLeave={onMouseLeave}
@@ -285,13 +282,13 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						<MIcon
 							icon={isContentPushed ? 'keyboard_arrow_left' : 'keyboard_arrow_right'}
 							color="var(--epods--color-text-primary)"
-							size="24px"
+							size="small"
 						/>
-					</button>
+					</OverlayButton>
 				) : (
 					<span></span>
 				)}
 			</FocusManager>
-		</SidebarContext.Provider>
+		</SidebarContext.Provider >
 	);
 };

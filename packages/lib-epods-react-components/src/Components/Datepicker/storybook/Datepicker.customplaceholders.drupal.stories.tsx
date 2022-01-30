@@ -1,0 +1,63 @@
+import React from 'react';
+import { FormControl } from '../../Form-control';
+import { Datepicker } from '../..';
+import { IPropTypes } from './DatepickerDoc';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
+export default {
+	title: 'Drupal/Forms/Datepicker/CustomPlaceholders',
+	component: Datepicker,
+	parameters: {
+		docs: {
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					<Primary />
+				</div>
+			),
+			source: {
+				type: 'code',
+				code: `export const CustomPlaceholders = () => {
+	const [value, setValue] = React.useState([new Date()]);
+
+	const myOnChange = ({ date }: any) => {
+		setValue(Array.isArray(date) ? date : [date]);
+	};
+	return (
+		<FormControl label={'label'} caption={() => 'caption'}>
+			<Datepicker range monthsShown={2} onChange={myOnChange} value={value}
+				overrides: {
+				Input: {
+				props: {
+				placeholder: props.timeSelectStart ? 'dd.mm.yyyy hh:mm' : 'dd.mm.yyyy',
+					}
+				}
+			} />
+		</FormControl>
+	);
+};`
+			},
+		},
+	},
+};
+
+export const Example = () => {
+	const [value, setValue] = React.useState([new Date()]);
+
+	const myOnChange = ({ date }: any) => {
+		setValue(Array.isArray(date) ? date : [date]);
+	};
+	return (
+		<FormControl label={'label'} caption={() => 'caption'}>
+			<Datepicker range monthsShown={2} onChange={myOnChange} value={value}
+				overrides={{
+					Input: {
+						props: {
+							placeholder: 'dd.mm.yyyy',
+						}
+					}
+				}} />
+		</FormControl>
+	);
+};

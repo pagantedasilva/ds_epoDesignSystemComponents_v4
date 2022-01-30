@@ -48,3 +48,7 @@
     --epods--title-tooltip-top: calc(100% + var(--epods--space-inset-m)); 
     --epods--title-tooltip-focusdalay: 2s;
 }
+[data-title]:hover,
+[data-title]:focus {
+    overflow: visible;
+}

@@ -22,7 +22,7 @@ export const SIZE = {
  */
 export interface ISharedOwnProps {
 	children?: ReactNode;
-	items?: { content?: ReactNode; value: string; title: string; allowed?: boolean }[];
+	items?: { content?: ReactNode; value: string; title: React.ReactNode; allowed?: boolean }[];
 	fill?: string;
 	arrows?: boolean;
 	initTab?: number;
