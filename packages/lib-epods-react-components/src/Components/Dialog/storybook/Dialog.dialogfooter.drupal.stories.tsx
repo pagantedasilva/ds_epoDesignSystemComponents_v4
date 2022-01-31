@@ -7,7 +7,7 @@ import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils
 import { Link } from '../../Link';
 
 export default {
-	title: 'Drupal/Overlays/Dialog/dialogFooter',
+	title: 'Drupal/Overlays/Dialog/DialogFooter',
 	component: Dialog,
 	parameters: {
 		docs: {
