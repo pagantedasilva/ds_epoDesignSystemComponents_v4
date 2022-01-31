@@ -45,7 +45,7 @@ export default {
 	};
 
 	return (
-		<div style={{ width: '400px' }}>
+		<div style={{ width: '400px', height: '260px' }}>
 			<FormControl
 				caption="Optional help text"
 				label={
