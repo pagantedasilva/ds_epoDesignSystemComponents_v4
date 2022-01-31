@@ -48,7 +48,14 @@ export const Example = () => {
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
 	return (
-		<div data-epo="epo-datepicker">
+		<div
+			className="p-xs my-0"
+			style={{
+				width: '400px',
+				height: '450px',
+			}}
+			data-epo="epo-datepicker"
+		>
 			<FormControl label={'label'} caption={() => 'caption'}>
 				<Datepicker
 					minDate={minDate}

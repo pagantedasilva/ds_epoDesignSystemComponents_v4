@@ -56,7 +56,14 @@ export const Example = () => {
 	const excludeDates = [getNDaysFromNow(1), getNDaysFromNow(2), getNDaysFromNow(-1), getNDaysFromNow(-2)];
 
 	return (
-		<div data-epo="epo-datepicker">
+		<div
+			className="p-xs my-0"
+			style={{
+				width: '400px',
+				height: '450px',
+			}}
+			data-epo="epo-datepicker"
+		>
 			<FormControl label={'Exclude dates'}>
 				<Datepicker
 					excludeDates={excludeDates}
