@@ -64,7 +64,12 @@ export default {
 		controlRef: { table: { disable: true } },
 		PopoverProps: { table: { disable: true } },
 		PopoverBodyProps: { table: { disable: true } },
-		ControlContainerStyle: { table: { category: 'Theming and layout' } },
+		ControlContainerStyle: {
+			table: { category: 'Theming and layout' },
+			defaultValue: {
+				width: '200px',
+			},
+		},
 		DropdownContainerStyle: { table: { disable: true } },
 		DropdownStyle: { table: { disable: true } },
 		IconsContainerStyle: { table: { disable: true } },
