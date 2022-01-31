@@ -1,4 +1,3 @@
-import { SIZE } from 'baseui/input';
 import { StatefulPopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 

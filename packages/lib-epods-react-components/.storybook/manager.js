@@ -1,6 +1,6 @@
 import { addons } from '@storybook/addons';
 import epoTheme from './epoTheme';
-import './manager-head.css';
+//import './manager-head.css';
 //* SERVE
 import '../lib/CSS/sizing.min.css'; // root
 import '../lib/CSS/color-palette.min.css'; // root
