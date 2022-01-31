@@ -2,7 +2,7 @@ import React, { FC } from 'react';
 import { StatefulPopover as BaseStatefulPopover } from '../index';
 import { StatefulPopoverProps } from 'baseui/popover';
 import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT } from '../typesStateful';
-import type {TSize} from '../typesStateful'
+import type { TSize } from '../typesStateful'
 
 export interface IPropTypes extends StatefulPopoverProps {
 	/**

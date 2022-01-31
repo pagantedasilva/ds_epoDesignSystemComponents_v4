@@ -39,11 +39,11 @@ const PaddingSizes: { [key: string]: { top: string; right: string; bottom: strin
 
 export const dialogRootStyles = () => {
 	return {
-		color: 'var(--epods--color-text-primary)', 
+		color: 'var(--epods--color-text-primary)',
 		fontSize: 'var(--epods--font-size-p)',
 		fontHeight: 'var(--epods--line-height-p)',
 		fontFamily: 'var(--epods--font-base)',
-		zIndex: 'var(--epods--zindex-modal)' as any,
+		zIndex: 'var(--epods--zindex-dialog)' as any,
 	};
 };
 
@@ -76,12 +76,12 @@ export const dialogBackdropStyles = {
 export const dialogHeaderTextStyles = (props: IDummyProps) => {
 	const withEllipsis = props.headerEllipsis
 		? {
-				textOverflow: 'ellipsis',
-				width: '100%',
-				overflow: 'hidden',
-				wordBreak: 'break-all',
-				whiteSpace: 'pre',
-		  }
+			textOverflow: 'ellipsis',
+			width: '100%',
+			overflow: 'hidden',
+			wordBreak: 'break-all',
+			whiteSpace: 'pre',
+		}
 		: {};
 	return {
 		fontSize: 'var(--epods--font-size-h5)',
