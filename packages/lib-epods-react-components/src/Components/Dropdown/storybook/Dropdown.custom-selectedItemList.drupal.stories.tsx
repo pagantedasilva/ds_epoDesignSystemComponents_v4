@@ -67,6 +67,7 @@ export const Example = (args: ISmartProps) => {
                 }
             >
                 <Dropdown
+                    ControlContainerStyle={{ width: '200px' }}
                     id="epo-dropdown-97586"
                     value={value}
                     onChange={params => setValue(params.value)}

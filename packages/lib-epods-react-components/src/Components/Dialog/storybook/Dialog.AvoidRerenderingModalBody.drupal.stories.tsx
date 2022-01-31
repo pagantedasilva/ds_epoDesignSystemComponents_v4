@@ -7,7 +7,7 @@ import { Dropdown } from '../../Dropdown';
 import { Value } from '../../Dropdown/types';
 
 export default {
-    title: 'Drupal/Overlays/Dialog/AvoidRenderingModal',
+    title: 'Drupal/Overlays/Dialog/AvoidRerenderingModal',
     component: Dialog,
     parameters: {
         docs: {
