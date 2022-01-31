@@ -62,11 +62,12 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
 	const InputOver = IOverrides
 		? mergeOverrides(
-				overridesInput(props as any, dataProps, dataAria, propsRest) as any,
-				IOverrides?.props?.overrides as any,
-		  )
+			overridesInput(props as any, dataProps, dataAria, propsRest) as any,
+			IOverrides?.props?.overrides as any,
+		)
 		: overridesInput(props as any, dataProps, dataAria, propsRest);
 
+	console.log("InputOver :: ", InputOver, IOverrides)
 	return {
 		Root: {
 			props: {
@@ -104,11 +105,12 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 						? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
 						: 'dd.mm.yyyy - dd.mm.yyyy'
 					: props.timeSelectStart
-					? 'dd.mm.yyyy hh:mm'
-					: 'dd.mm.yyyy',
+						? 'dd.mm.yyyy hh:mm'
+						: 'dd.mm.yyyy',
 				startEnhancer: <InputIcon size={props.size} />,
 				clearOnEscape: true,
 				overrides: { ...InputOver },
+				...IOverrides?.props
 			},
 		},
 		CalendarHeader: {

@@ -1,11 +1,11 @@
 import React from 'react';
 
-import { Skeleton as _Skeleton, IPropTypes } from './SkeletonDoc';
+import { Skeleton, SkeletonProps } from '../';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Information/Skeleton',
-	component: _Skeleton,
+	component: Skeleton,
 	argTypes: {
 		height: {
 			table: { category: 'Layout' },
@@ -15,6 +15,7 @@ export default {
 					{'height'} <small style={{ color: '#666' }}>{'(e.g.: 100px)'}</small>
 				</>
 			),
+			defaultValue: '100px'
 		},
 		width: {
 			table: { category: 'Layout' },
@@ -24,6 +25,7 @@ export default {
 					{'width'} <small style={{ color: '#666' }}>{'(e.g.: 200px)'}</small>
 				</>
 			),
+			defaultValue: '200px'
 		},
 
 		rows: { table: { category: 'Layout' } },
@@ -46,7 +48,7 @@ export default {
 			),
 		},
 
-		animation: { table: { category: 'Behaviour' } },
+		animation: { table: { category: 'Behaviour' }, defaultValue: true },
 		overrides: { table: { disable: true } },
 		id: { table: { disable: true, category: 'Root item properties' } },
 		'root-ref': { table: { disable: true } },
@@ -70,8 +72,8 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IPropTypes) => (
+export const PlaygroundLite = ({ ...args }: SkeletonProps) => (
 	<div className="p-m">
-		<_Skeleton {...args}></_Skeleton>
+		<Skeleton {...args}></Skeleton>
 	</div>
 );

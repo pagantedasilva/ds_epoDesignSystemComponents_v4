@@ -7,6 +7,8 @@ import { List } from '../List';
 import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
 import { popoverArrow, popoverInnerStyle } from './styles';
+import { popOverBodyStyle } from '../Dropdown/styles';
+import * as meta from '../../meta-data.json';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -50,7 +52,10 @@ export const View = (props: IDummyProps) => {
 	const [isOpen, setOpen] = useState(false);
 
 	return (
-		<div ref={buttonRef} className={css({ marginLeft: '1px' })} {...props.rootProps}>
+		<div ref={buttonRef} className={css({ marginLeft: '1px' })} {...props.rootProps} {...{
+			'data-epo': `epo-dropdownpanel-${meta.version}`,
+			part: `epo-dropdownpanel-${meta.version}`,
+		}}>
 			<Popover
 				focusLock
 				placement={popoverPlacement}
@@ -62,6 +67,7 @@ export const View = (props: IDummyProps) => {
 				content={() =>
 					!props.nestedComponent ? (
 						<List
+							hideFocusRing
 							size={props.size}
 							multiselect={multiselect}
 							items={items}
@@ -82,6 +88,15 @@ export const View = (props: IDummyProps) => {
 					)
 				}
 				overrides={{
+					Body: {
+						style: () => ({
+							...popOverBodyStyle(),
+						}),
+						/* props: {
+							'data-epo': `epo-dropdown-${meta.version}`,
+							part: `epo-dropdown-${meta.version}`,
+						}, */
+					},
 					Arrow: {
 						style: ({ $theme }: any) => {
 							return {

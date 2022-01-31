@@ -35,6 +35,7 @@ export interface ISharedOwnProps {
 	styleListContainer?: object;
 	multiselect?: boolean;
 	disabled?: boolean;
+	hideFocusRing?: boolean;
 }
 
 // External libraries props shared between smart and dummy
