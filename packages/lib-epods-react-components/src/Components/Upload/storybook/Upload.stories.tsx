@@ -31,14 +31,7 @@ export const Default = () => {
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
-			<FileUpload
-				name="defaultUpload"
-				onUpload={onUpload}
-				accept="image/*"
-				url="./upload.php"
-				multiple={false}
-				cancelLabel="heloooo!"
-			/>
+			<FileUpload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" multiple={false} />
 			<div style={{ paddingTop: '18px' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
