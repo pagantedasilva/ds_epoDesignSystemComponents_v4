@@ -49,15 +49,23 @@ export const Example = () => {
 		setValue(Array.isArray(date) ? date : [date]);
 	};
 	return (
-		<FormControl label={'label'} caption={() => 'caption'}>
-			<Datepicker range monthsShown={2} onChange={myOnChange} value={value}
-				overrides={{
-					Input: {
-						props: {
-							placeholder: 'dd.mm.yyyy',
+		<div
+			className="p-xs my-0"
+			style={{
+				width: '400px',
+				height: '450px',
+			}}
+		>
+			<FormControl label={'label'} caption={() => 'caption'}>
+				<Datepicker range monthsShown={2} onChange={myOnChange} value={value}
+					overrides={{
+						Input: {
+							props: {
+								placeholder: 'dd.mm.yyyy',
+							}
 						}
-					}
-				}} />
-		</FormControl>
+					}} />
+			</FormControl>
+		</div>
 	);
 };

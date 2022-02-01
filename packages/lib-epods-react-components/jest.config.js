@@ -34,7 +34,7 @@ module.exports = {
 		'!src/Components/**/__test__/**',
 		'!src/Components/Patterns/**',
 		'!src/Components/**/base/**',
-		'!src/Components/**/base/*',
+		'!src/**/base/*',
 		'!src/Components/**/exampleData.tsx',
 	],
 	// coverageThreshold: {
