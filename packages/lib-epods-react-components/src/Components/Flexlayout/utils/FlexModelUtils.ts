@@ -106,11 +106,6 @@ export const analyseModel = (modelToAnalyse: Model, updateIfNeeded: boolean = fa
 		}
 	});
 
-	// call analyze row with root
-	const size = analyseRow(rootRow, updateIfNeeded);
-
-	console.log('done');
-
 	const result: IAnalyzedModel = {
 		model: modelToAnalyse,
 		activeTabset: activeTabset,
@@ -120,9 +115,6 @@ export const analyseModel = (modelToAnalyse: Model, updateIfNeeded: boolean = fa
 		heightNeeded: size.heightNeeded,
 	};
 
-	console.log(modelToAnalyse.toJson());
-
-	console.log(`SIZE : ${size.heightNeeded} x ${size.widthNeeded}`);
 	return result;
 };
 
