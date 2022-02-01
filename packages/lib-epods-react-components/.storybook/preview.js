@@ -7,7 +7,7 @@ import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
 
-/* SERVE
+//* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
@@ -120,11 +120,11 @@ export const parameters = {
 
 export const decorators = [
 	Story => (
-		<StyletronProvider value={engine} style={{height: '100%'}}>
-			<BaseProvider theme={Theme} style={{height: '100%'}}>
-				<div className="wv-100" style={{height: '100%'}}>
-					<ThemeSwitcher type="global" style={{height: '100%'}}>
-						<Story style={{height: '100%'}} />
+		<StyletronProvider value={engine} style={{ height: '100%' }}>
+			<BaseProvider theme={Theme} style={{ height: '100%' }}>
+				<div className="wv-100" style={{ height: '100%' }}>
+					<ThemeSwitcher type="global" style={{ height: '100%' }}>
+						<Story style={{ height: '100%' }} />
 					</ThemeSwitcher>
 				</div>
 			</BaseProvider>
