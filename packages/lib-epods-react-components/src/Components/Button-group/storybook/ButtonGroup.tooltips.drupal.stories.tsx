@@ -26,76 +26,12 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `export const ButtonsWithTooltips = (args: IPropTypes) => {
+				code: `export const Example = () => {
 	const [selected, setSelected] = React.useState<any>([1]);
 
 	const onClickHandle = (_event, index) => {
 		if (index >= 0) {
-			if (args.mode === 'checkbox') {
-				if (!selected.includes(index)) {
-					setSelected([...selected, index]);
-				} else {
-					setSelected(selected.filter(value => value !== index));
-				}
-			} else {
-				setSelected(index);
-			}
-		}
-	};
-	
-	const WithPopover = ({ ...args }: any) => {
-		return (
-			<StatefulPopover 
-				content={<PlaceholderComponent />} 
-				triggerType="hover"
-				inverted>
-				<Button {...args}></Button>
-			</StatefulPopover>
-		);
-	};
-
-	const TooltipButton = withTooltip(Button);
-
-	return (
-		<div className="p-m d-flex">
-			<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" 
-				onClick={onClickHandle} selected={selected}>
-				<TButton
-					tooltip={{
-						content: 'Go to applications',
-						placement: 'bottomLeft',
-					}}
-				>TButton component</TButton>
-				<TooltipButton tooltip={{
-						content: 'Manager page',
-						placement: 'bottomLeft',
-					}}>
-					Tooltip HOC
-				</TooltipButton>
-				<WithPopover>Popover</WithPopover>
-			</ButtonGroup>	
-		</div>
-	);
-};`
-			},
-		},
-	},
-};
-
-export const Example = (args: IPropTypes) => {
-	const [selected, setSelected] = React.useState<any>([1]);
-
-	const onClickHandle = (_event, index) => {
-		if (index >= 0) {
-			if (args.mode === 'checkbox') {
-				if (!selected.includes(index)) {
-					setSelected([...selected, index]);
-				} else {
-					setSelected(selected.filter(value => value !== index));
-				}
-			} else {
-				setSelected(index);
-			}
+			setSelected(index);
 		}
 	};
 
@@ -114,7 +50,56 @@ export const Example = (args: IPropTypes) => {
 
 	return (
 		<div className="p-m pb-xl d-flex">
-			<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup"
+			<ButtonGroup id="id-group" aria-label="ButtonGroup"
+				onClick={onClickHandle} selected={selected} theme="tertiary">
+				<TButton
+					tooltip={{
+						content: 'Go to applications',
+						placement: 'bottomLeft',
+					}}
+				>TButton component</TButton>
+				<TooltipButton tooltip={{
+					content: 'Manager page',
+					placement: 'bottomLeft',
+				}}>
+					Tooltip HOC
+				</TooltipButton>
+				<WithPopover data-title="Press to open the popover"
+					style={{ "--epods--title-tooltip-right": '0px' }}>Popover</WithPopover>
+			</ButtonGroup>
+		</div>
+	);
+};`
+			},
+		},
+	},
+};
+
+export const Example = () => {
+	const [selected, setSelected] = React.useState<any>([1]);
+
+	const onClickHandle = (_event, index) => {
+		if (index >= 0) {
+			setSelected(index);
+		}
+	};
+
+	const WithPopover = ({ ...args }: any) => {
+		return (
+			<StatefulPopover
+				content={<PlaceholderComponent />}
+				placement='right'
+				inverted>
+				<Button {...args}></Button>
+			</StatefulPopover>
+		);
+	};
+
+	const TooltipButton = withTooltip(Button);
+
+	return (
+		<div className="p-m pb-xl d-flex">
+			<ButtonGroup id="id-group" aria-label="ButtonGroup"
 				onClick={onClickHandle} selected={selected} theme="tertiary">
 				<TButton
 					tooltip={{

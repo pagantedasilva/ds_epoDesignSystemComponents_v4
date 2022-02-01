@@ -18,6 +18,32 @@ export default {
 					<Primary />
 				</div>
 			),
+			source: {
+				type: 'code',
+				code: `export const Example = () => {
+	return (
+		<>
+			<div className="mb-m">
+				<Button $as="a" href={'javascript:void(0)'}
+					endEnhancer={<OpenInNew />}
+					className="mr-s">
+					Primary Anchor
+				</Button>
+				<Button $as="a" href={'javascript:void(0)'}
+					theme="secondary" endEnhancer={<OpenInNew />}
+					className="mr-s">
+					Secondary Anchor
+				</Button>
+				<Button $as="a" href={'javascript:void(0)'}
+					theme="tertiary" endEnhancer={<OpenInNew />}
+					className="mr-s">
+					Tertiary Anchor
+				</Button>
+			</div>
+		</>
+	);
+};`
+			},
 		},
 	},
 };
@@ -26,17 +52,17 @@ export const Example = () => {
 	return (
 		<>
 			<div className="mb-m">
-				<Button $as="a" href="https://www.google.com"
+				<Button $as="a" href={'javascript:void(0)'}
 					endEnhancer={<OpenInNew />}
 					className="mr-s">
 					Primary Anchor
 				</Button>
-				<Button $as="a" href="https://www.google.com"
+				<Button $as="a" href={'javascript:void(0)'}
 					theme="secondary" endEnhancer={<OpenInNew />}
 					className="mr-s">
 					Secondary Anchor
 				</Button>
-				<Button $as="a" href="https://www.google.com"
+				<Button $as="a" href={'javascript:void(0)'}
 					theme="tertiary" endEnhancer={<OpenInNew />}
 					className="mr-s">
 					Tertiary Anchor

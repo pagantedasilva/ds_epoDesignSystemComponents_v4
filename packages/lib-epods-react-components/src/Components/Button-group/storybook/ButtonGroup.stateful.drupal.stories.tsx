@@ -17,14 +17,14 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `export const StatefulButtonGroupExamples = (args: StatefulButtonGroupProps) =>  {
+				code: `export const Example = () => {
 	return (
 		<div className="p-m pb-xl d-flex">
 			<StatefulButtonGroup
 				className='pr-s border-right'
 				theme="tertiary"
 				mode={'radio'}
-				initialState={{selected: 1}} >
+				initialState={{ selected: 1 }} >
 				<TButton tooltip={{
 					content: 'TButton component',
 					placement: 'bottomLeft',
@@ -37,7 +37,7 @@ export default {
 				className='pl-s border-left'
 				theme="tertiary"
 				mode={'checkbox'}
-				initialState={{selected: [0,1]}} >
+				initialState={{ selected: [0, 1] }} >
 				<Button shape='square'>Label</Button>
 				<Button>Label</Button>
 				<Button>Label</Button>
@@ -50,7 +50,7 @@ export default {
 	},
 };
 
-export const Example = (args: { mode: 'radio' | 'checkbox', initialState: { selected: number | number[] } }) => {
+export const Example = () => {
 	return (
 		<div className="p-m pb-xl d-flex">
 			<StatefulButtonGroup
