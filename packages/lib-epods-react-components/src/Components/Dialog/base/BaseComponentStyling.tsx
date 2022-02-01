@@ -11,9 +11,9 @@ export const BaseComponentStyling = (props: BaseUIDialogProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...dialogRootStyles($theme),
+					...dialogRootStyles(),
 				};
 			},
 			props: {
@@ -22,8 +22,8 @@ export const BaseComponentStyling = (props: BaseUIDialogProps) => {
 			},
 		},
 		Dialog: {
-			style: ({ $theme }: any) => {
-				return dialogDialogStyles(props as IDummyProps, $theme) as StyleObject;
+			style: () => {
+				return dialogDialogStyles(props as IDummyProps) as StyleObject;
 			},
 			props: {
 				...getBaseCustomProps(props),

@@ -30,11 +30,30 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 	const bgColor = $selected
 		? {
 				backgroundColor: 'var(--epods--color-bg-brand)',
-				border: '1px solid var(--epods--color-cyan-a-400)',
+				borderTopWidth: '1px',
+				borderRightWidth: '1px',
+				borderBottomWidth: '1px',
+				borderLeftWidth: '1px',
+				...borderStyle('solid'),
+				borderTopColor: 'var(--epods--color-cyan-a-400)',
+				borderRightColor: 'var(--epods--color-cyan-a-400)',
+				borderBottomColor: 'var(--epods--color-cyan-a-400)',
+				borderLeftColor: 'var(--epods--color-cyan-a-400)',
 				outline: '1px solid var(--epods--color-cyan-a-400)',
 		  }
 		: $isHovered
-		? { backgroundColor: 'transparent', border: '1px solid var(--epods--color-text-primary)' }
+		? { 
+			backgroundColor: 'transparent', 
+			borderTopWidth: '1px',
+			borderRightWidth: '1px',
+			borderBottomWidth: '1px',
+			borderLeftWidth: '1px',
+			...borderStyle('solid'),
+			borderTopColor: 'var(--epods--color-text-primary)',
+			borderRightColor: 'var(--epods--color-text-primary)',
+			borderBottomColor: 'var(--epods--color-text-primary)',
+			borderLeftColor: 'var(--epods--color-text-primary)',
+		}
 		: {};
 
 	const rangeBackgroundColor = {
@@ -59,7 +78,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 			...borderRadius('var(--epods--border-radius)'),
 			boxShadow: 'none',
 			...(isToday
-				? borderColor('var(--epods--dropdown-popover-option-border-color-hover) !important')
+				? borderColor('var(--epods--color-border-active) !important')
 				: ($selected && !($isHovered || $isHighlighted)) || $outsideMonth
 				? borderColor('transparent')
 				: borderColor('var(--epods--color-bg-primary)')),
@@ -117,11 +136,19 @@ export const DatepickerMothSelectorOption = {
 	lineHeight: '24px',
 	paddingTop: '5px',
 	paddingBottom: '5px',
-	backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+	backgroundColor: 'var(--epods--color-bg-third-elevation)',
 	fontWeiht: '100',
 	':hover': {
-		border: `1px solid var(--epods--color-text-primary)`,
-		backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+		borderTopWidth: '1px',
+		borderRightWidth: '1px',
+		borderBottomWidth: '1px',
+		borderLeftWidth: '1px',
+		...borderStyle('solid'),
+		borderTopColor: 'var(--epods--color-text-primary)',
+		borderRightColor: 'var(--epods--color-text-primary)',
+		borderBottomColor: 'var(--epods--color-text-primary)',
+		borderLeftColor: 'var(--epods--color-text-primary)',
+		backgroundColor: 'var(--epods--color-bg-third-elevation)',
 		color: 'var(--epods--color-text-primary)',
 	},
 };

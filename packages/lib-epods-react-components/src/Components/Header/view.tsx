@@ -58,7 +58,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 			onClick={(event: any) => onClick(event)}
 			className={css({
 				border: '0',
-				background: 'transparent',
+				backgroundColor: 'transparent',
 				marginLeft: 'var(--epods--header-menu-margin-left)',
 				padding: '0',
 			})}
@@ -69,7 +69,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 };
 
 export const View = (props: IDummyProps) => {
-	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor, ...rest } = props;
+	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor = "var(--epods--color-bg)", ...rest } = props;
 	return (
 		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
 			<HeaderSubContainerMain>

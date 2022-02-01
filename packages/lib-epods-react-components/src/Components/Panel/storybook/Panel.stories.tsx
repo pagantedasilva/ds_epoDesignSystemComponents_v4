@@ -32,7 +32,7 @@ export default {
 	parameters: {
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
+				//type: 'code', // It shows all code of story not only the button definition
 			},
 			description: {
 				component: '',
@@ -58,7 +58,7 @@ export const ActionButton = ({ ...args }: IPropTypes) => {
 	const [expanded, setExpanded] = useState(false);
 	return (
 		<div style={{ width: '500px' }}>
-			<Panel title={'Panel header '} expanded={expanded} onChange={() => setExpanded(!expanded)}>
+			<Panel renderAll title={'Panel header '} expanded={expanded} onChange={() => setExpanded(!expanded)}>
 				Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero
 				scelerisque, accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in
 				mauris.

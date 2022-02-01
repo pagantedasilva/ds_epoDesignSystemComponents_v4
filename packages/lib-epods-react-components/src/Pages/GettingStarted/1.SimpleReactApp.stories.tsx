@@ -25,7 +25,7 @@ const Story = () => (
 				line-height: var(--epods--line-height-base-p);
                 padding: 10px;
                 margin-bottom: 10px;
-                background-color: var(--epods--color-brand-light);;
+                background-color: var(--epods--color-bg-inactive);;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
             }
             .highlighter-rouge {

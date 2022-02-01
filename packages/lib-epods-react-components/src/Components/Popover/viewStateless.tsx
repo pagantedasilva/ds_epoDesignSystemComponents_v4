@@ -5,7 +5,7 @@ import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
 export const StatelessPopover = (props: IDummyProps, ref: any) => {
-	const { showArrow = true, anchorProps, overrides, onClickOutside, ...rest } = props;
+	const { showArrow = true, anchorProps, overrides, ...rest } = props;
 
 	return (
 		<Popover

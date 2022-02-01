@@ -1,6 +1,8 @@
 /* Checkbox */
 [data-epo='epo-dropdown-#{$version}'],
-:root ::part(epo-dropdown-#{$version}) {
+:root ::part(epo-dropdown-#{$version}),
+[data-epo='epo-dropdownpanel-#{$version}'],
+:root ::part(epo-dropdownpanel-#{$version}) {
 	--epods--dropdown-large-height: 34px;  // removed 2 px because of the borders
 	--epods--dropdown-default-height: 28px;
 	--epods--dropdown-compact-height: 24px;
@@ -16,31 +18,6 @@
 
 	--epods--dropdown-padding-sides: var(--epods--space-inset-s);
 	--epods--dropdown-padding-left-icon: 38px;
-
-	/* Shapes */
-	--epods--dropdrown-border-radius: var(--epods--border-radius);
-	--epods--dropdrown-border-width: 1px;
-	--epods--dropdrown-text-size: 16px;
-	--epods--dropdrown-text-height: 24px;
-	--epods--dropdrown-text-color: var(--epods--color-text-primary);
-
-	/* States*/
-	--epods--dropdown-border-color: var(--epods--color-bluegrey-500);
-	--epods--dropdown-border-color-hover: var(--epods--color-grey-950);
-	--epods--dropdown-background-color: var(--epods--color-bg);
-	--epods--dropdown-background-color-hover: var(--epods--color-bluegrey-800);
-
-	--epods--dropdown-border-focus-color: var(--epods--dropdown-border-color);
-	--epods--dropdown-background-focus-color: var(--epods--color-bg);
-
-	--epods--dropdown-border-error-color: var(--epods--color-signal-error);
-	--epods--dropdown-background-error-color: var(--epods--color-deeporange-50);
-
-	--epods--dropdown-border-positive-color: var(--epods--color-signal-success);
-	--epods--dropdown-background-positive-color: var(--epods--color-lightgreen-50);
-
-	--epods--dropdown-border-readonly-color: var(--epods--color-bluegrey-500);
-	--epods--dropdown-background-readonly-color: var(--epods--color-bluegrey-50);
 
 	/* Tags */
 	--epods--dropdown-multi-tag-border-radius: 11px;
@@ -63,18 +40,10 @@
 	--epods--dropdown-popover-padding-h: 5px;
 	--epods--dropdown-popover-option-padding-v: 5px;
 	--epods--dropdown-popover-option-padding-h: 9px;
-	--epods--dropdown-popover-option-border-color-hover: var(--epods--color-bluegrey-800);
+	//--epods--dropdown-popover-option-border-color-hover: var(--epods--color-bluegrey-800);
 
-	// TODO why cannot use css-vars for min-width?
-	--epods--dropdrown-text-size: 16px;
-	--epods--dropdrown-text-height: 24px;
-	--epods--dropdrown-text-color: var(--epods--color-text-primary);
-	--epods--placeholder-color: var(--epods--color-text-disabled);
 
 	@media screen and (min-width: $epo-laptop-xl2) {
-		// TODO why cannot use css-vars for min-width?
-		--epods--dropdrown-text-size: 16px;
-		--epods--dropdrown-text-height: 24px;
 
 		/* Dropdown */
 		--epods--dropdown-input-size-default: 24px;
@@ -91,9 +60,6 @@
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		// TODO why cannot use css-vars for min-width?
-		--epods--dropdrown-text-size: 18px;
-		--epods--dropdrown-text-height: 28px;
 
 		/* Dropdown*/
 		--epods--dropdown-input-size-default: 28px;
@@ -123,5 +89,5 @@
 
 
 [data-epo*='epo-dropdown-'] ul[data-baseweb='menu'] {
-	background-color: var(--epods--dropdown-panels-color-bg);
+	background-color: var(--epods--color-bg-third-elevation);
 }

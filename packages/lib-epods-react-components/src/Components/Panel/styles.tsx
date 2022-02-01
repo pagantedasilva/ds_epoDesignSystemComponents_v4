@@ -1,3 +1,4 @@
+import { focusRingOutline } from '../../Themes/base/focusRing';
 import { StyleObject } from 'styletron-react';
 import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
@@ -22,7 +23,7 @@ export const panelContentStyles = () => {
 			return {
 				...paddingSize('0', '0', '0', '0'),
 				transitionDuration: '0s',
-				backgroundColor: 'var(--epods--panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-second-elevation)',
 				color: $theme.panel.panelTextColor,
 			} as StyleObject;
 		},
@@ -61,7 +62,7 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				outline: $isFocused ? '2px solid ' + $theme.colors.focus : undefined,
 				outlineOffset: '0',
 				//...ellipsis, //TODO: to implement like card, need layout
-				backgroundColor: 'var(--epods--panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-second-elevation)',
 				...paddingSize(
 					$theme.panel.panelPadding,
 					$theme.panel.panelPadding,
@@ -71,6 +72,9 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				':hover': {
 					color: $theme.panel.panelTextColor,
 				},
+				':focus': {
+					...focusRingOutline
+				}
 			} as StyleObject;
 		},
 	};

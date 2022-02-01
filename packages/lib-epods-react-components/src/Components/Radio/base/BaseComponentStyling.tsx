@@ -1,5 +1,5 @@
 import React from 'react';
-import { borderColor, borderWidth, marginSize, paddingSize } from '../../../Utilities/utils/Theming';
+import { borderColor, borderWidth, marginSize, paddingSize, borderStyle } from '../../../Utilities/utils/Theming';
 import { getFormCustomProps } from '../../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-attrs';
 import { ALL_STYLES } from '../../Checkbox/styles';
@@ -45,7 +45,12 @@ export const BaseComponentStyling = (props: any) => ({
 	},
 	Input: {
 		style: ({ $theme }: any) => {
-			const marginBottom = props.description ? {} : { margin: '0 0 ' + $theme.radio.labelPadding };
+			const marginBottom = props.description ? {} : { 
+				marginTop: '0',
+				marginRight: '0',
+				marginBottom: $theme.radio.labelPadding,
+				marginLeft: '0',
+			};
 			return {
 				cursor: !props.disabled ? 'pointer' : 'not-allowed',
 				height: $theme.checkbox.tickSize,
@@ -90,7 +95,7 @@ export const BaseComponentStyling = (props: any) => ({
 				...marginSize('0', '0', '0', '0'),
 				height: $theme.checkbox.tickSize,
 				width: $theme.checkbox.tickSize,
-				borderStyle: 'solid',
+				...borderStyle('solid'),
 				...borderWidth('1px'),
 				...borderColor('transparent'),
 				...styles,
@@ -98,7 +103,7 @@ export const BaseComponentStyling = (props: any) => ({
 					? styles.boxShadow
 						? // merge box shadow with focus ring
 						  {
-								boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-focus)`,
+								boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-border-focus)`,
 						  }
 						: focusRing
 					: {}),

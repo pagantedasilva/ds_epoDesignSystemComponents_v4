@@ -45,7 +45,7 @@
 		span.p-paginator-pages {
 			button.p-highlight {
 				border: 1px solid var(--epods--color-bluegrey-100);
-				background: var(--epods--color-blue-50);
+				background-color: var(--epods--color-blue-50);
 				color: var(--epods--color-blue-a-700);
 				margin-right: 4px;
 				box-sizing: border-box;
@@ -75,6 +75,29 @@
 				text-align: center;
 				font-family: var(--epods--font-secondary);
 			}
+			// <<<<<<< HEAD
+			// =======
+
+			// 			.p-dropdown-trigger > .pi-chevron-down {
+			// 				margin-top: 4px;
+			// 				color: var(--epods--color-grey-950);
+			// 			}
+			// 		}
+
+			// 		.p-dropdown:not(.p-disabled):hover {
+			// 			border-color: var(--epods--paginator-background-color-hover);
+			// 		}
+
+			// 		.p-dropdown:not(.p-disabled).p-focus {
+			// 			outline-color: var(--epods--color-border-focus);
+			// 			outline-offset: -.10px;
+			// 			outline-style: solid;
+			// 			outline-width: 2px;
+			// 		}
+
+			// 		.p-dropdown:focus {
+			// 			box-shadow: 0 0 0 2px var(--epods--color-border-focus);
+			// >>>>>>> develop
 		}
 
 		.first-page-link {

@@ -40,6 +40,8 @@ export interface ISharedOwnProps {
 	 * Content of the card
 	 */
 	children?: ReactNode;
+	contentPros?: any;
+	contentStyles?: any;
 }
 
 type ISharedExternalProps = Omit<CardProps, 'headerImage'>; // External libraries props shared between smart and dummy

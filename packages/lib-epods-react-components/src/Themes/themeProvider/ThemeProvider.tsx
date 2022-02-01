@@ -1,6 +1,6 @@
 import { createTheme } from 'baseui';
 import React from 'react';
-import { Icon, MIcon } from '../../Components/Icon';
+import { MIcon } from '../../Components/Icon';
 import { IIconSVG } from '../../Components/Icon/types';
 import { ColorPalette } from '../base/colorPalette';
 import * as components from './components/index';
@@ -54,7 +54,7 @@ const overrides = {
 
 		background: 'var(--epods--color-bg)',
 		backgroundAlt: 'var(--epods--color-bg-canvas)',
-		backgroundInv: 'var(--epods--color-bg-contrast)',
+		backgroundInv: 'var(--epods--color-bg-overlays)',
 		foreground: 'var(--epods--color-text-primary)',
 		foregroundAlt: 'var(--epods--color-tag-active)',
 		foregroundInv: 'var(--epods--color-text-inverted)',
@@ -106,8 +106,8 @@ const overrides = {
 		sliderBorderDisabled: '#AFAFAF',
 
 		// Menu
-		menuFill: 'var(--epods--dropdown-panels-color-bg)',
-		menuFillHover: 'var(--epods--item-hover)',
+		menuFill: 'var(--epods--color-bg-third-elevation)',
+		menuFillHover: 'var(--epods--color-bg-hover)',
 		menuFontDefault: 'var(--epods--color-text-primary)',
 		menuFontDisabled: '#CBCBCB',
 		menuFontHighlighted: ThemeColors.black,

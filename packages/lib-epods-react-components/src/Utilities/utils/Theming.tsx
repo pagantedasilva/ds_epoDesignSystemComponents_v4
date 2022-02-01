@@ -14,14 +14,8 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 			{...args}
 			icon="close"
 			size="18px"
-			role={role}
-			tabIndex={tabIndex}
 			color="var(--epods--color-text-primary)"
-			className={css({
-				cursor: 'pointer',
-				':focus': focusRing,
-				...style,
-			})}
+			className={css({...style})}
 		/>
 	);
 };
@@ -31,7 +25,26 @@ export const CloseIconComponent = ({
 	onKeyPress,
 	style = {},
 	role = 'button',
+	placement = "bottom",
 	tabIndex = 0,
+	$clearable,
+	$creatable,
+	$isLoading,
+	$isOpen,
+	$isPseudoFocused,
+	$multi,
+	$searchable,
+	$isEmpty,
+	$type,
+	clearable,
+	creatable,
+	isLoading,
+	isOpen,
+	isPseudoFocused,
+	multi,
+	searchable,
+	isEmpty,
+	type,
 	...args
 }: any) => {
 	const onKeyPressLocal = (e: any) => {
@@ -55,7 +68,8 @@ export const CloseIconComponent = ({
 				content="Close"
 				// @ts-ignore
 				mountNode={mountNode.current}
-				placement="bottom"
+				placement={placement}
+				ignoreBoundary
 			>
 				<span
 					role="button"
@@ -63,7 +77,11 @@ export const CloseIconComponent = ({
 					onClick={onClick}
 					onKeyPress={onKeyPressLocal}
 					aria-label="Close"
-					className={css({ display: 'flex' })}
+					className={css({ 
+						display: 'flex', 
+						cursor: 'pointer',
+						borderRadius: '2px',
+						':focus': focusRing, })}
 				>
 					<CloseIcon {...args} />
 				</span>
@@ -96,7 +114,7 @@ export const CloseButtonComponent = ({ onClick, color }: any) => {
 					BaseButton: {
 						style: {
 							...paddingSize('0', '0', '0', '0'),
-							':hover': { background: 'transparent' },
+							':hover': { backgroundColor: 'transparent' },
 							color: color || 'var(--epods--color-text-primary)',
 						},
 					},

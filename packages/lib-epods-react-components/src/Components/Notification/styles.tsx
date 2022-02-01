@@ -53,7 +53,7 @@ export const notificationBaseStyle = (kind: KIND[keyof KIND] | undefined, $theme
 		...borderRadius('var(--epods--space-inset-xs)'),
 
 		//TODO: change rgba colors for color palette variables
-		boxShadow: 'var(--epods--box-shadow-fifth-elevation)',
+		boxShadow: 'var(--epods--box-shadow-fifth-bottom)',
 		...paddingSize(
 			$theme.notification.notificationBodyPaddingTopBottom,
 			$theme.notification.notificationBodyPaddingRight,

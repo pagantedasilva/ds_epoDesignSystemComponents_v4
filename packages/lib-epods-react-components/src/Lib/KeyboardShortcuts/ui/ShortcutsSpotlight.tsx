@@ -75,13 +75,13 @@ const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {
 					style: {
 						...popOverBodyStyle(),
 						...paddingSize('0', '0', '0', '0'),
-					},
+					} as any,
 					props: {
 						'data-epo': 'epo-dropdown', // TODO add version suffix
 					},
 				},
 				ClearIcon: {
-					component: () => <MIcon icon="clear" size="18px" color="var(--epods--dropdrown-text-color)" />,
+					component: () => <MIcon icon="clear" size="18px" color="var(--epods--color-text-primary)" />,
 				},
 				ControlContainer: {
 					style: {

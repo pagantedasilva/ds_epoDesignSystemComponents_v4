@@ -180,11 +180,11 @@
 }
 
 .border-brand-light {
-	border-color: var(--epods--color-brand-light) !important;
+	border-color: var(--epods--color-border-light) !important;
 }
 
 .border-brand-dark {
-	border-color: var(--epods--color-brand-dark) !important;
+	border-color: var(--epods--color-border) !important;
 }
 
 .border-white {
@@ -192,11 +192,11 @@
 }
 
 .border-dark {
-	border-color: var(--epods--border-color-dark) !important;
+	border-color: var(--epods--color-border) !important;
 }
 
 .border-light {
-	border-color: var(--epods--border-color-light) !important;
+	border-color: var(--epods--color-border-light) !important;
 }
 
 .border-dashed {
@@ -317,6 +317,9 @@
 
 .w-auto {
 	width: auto !important;
+}
+.w-fitcontent {
+	width: fit-content !important;
 }
 
 .mw-100 {
@@ -1251,15 +1254,15 @@
 }
 
 .text-regular {
-	font-family: var(--epods--font-secondary);
+	font-family: var(--epods--font-base);
 }
 
 .text-semibold {
-	font-family: var(--epods--font-secondary-semibold);
+	font-family: var(--epods--font-base-semibold);
 }
 
 .text-bold {
-	font-family: var(--epods--font-secondary-semibold);
+	font-family: var(--epods--font-base-semibold);
 }
 
 .font-weight-light {
@@ -1338,8 +1341,8 @@
 	color: var(--epods--color-signal-error-text) !important;
 }
 
-.text-brand-light {
-	color: var(--epods--color-bluegrey-500) !important;
+.text-brand { // TODO: remove from doc (.text-brand-light)
+	color: var(--epods--color-text-brand-blue) !important;
 }
 
 .text-dark {
@@ -1350,9 +1353,9 @@
 	color: var(--epods--color-bg-canvas) !important;
 }
 
-.text-brand-dark {
-	color: var(--epods--color-brand-grey) !important;
-}
+/* .text-brand-dark { // TODO: remove from doc
+	color: var(--epods--color-text-brand-blue) !important;
+} */
 
 .text-white {
 	color: #fff !important;
@@ -1440,11 +1443,11 @@
 }
 
 .bg-brand-light {
-	background-color: var(--epods--color-brand-light) !important;
+	background-color: var(--epods--color-bg-inactive) !important;
 }
 
 .bg-brand-dark {
-	background-color: var(--epods--color-brand-dark) !important;
+	background-color: var(--epods--color-bg-brand) !important;
 }
 .bg {
 	background-color: var(--epods--color-bg) !important;

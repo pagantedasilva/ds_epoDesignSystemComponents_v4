@@ -14,36 +14,40 @@ export function itemStyles({ isactive, $theme, icononly }: SidebarItemProps & { 
 		textAlign: 'left',
 
 		width: '100%', //TODO: review if it is really needed :: icononly === 'true' ? undefined : '100%',
-		minHeight: '54px',
+		//minHeight: '54px',
 
-		paddingTop: $theme.sizing.scale600,
-		paddingBottom: $theme.sizing.scale600,
-		borderRightStyle: 'solid',
-		borderRightWidth: '5px',
+		paddingTop: 'var(--epods--space-inset-s)',
+		paddingBottom: 'var(--epods--space-inset-s)',
+		//borderRightStyle: 'solid',
+		borderRightWidth: '0px', //'5px',
 
-		paddingRight: icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
-		paddingLeft: 'var(--epods--space-inset-l)',
+		paddingRight: 'var(--epods--space-inset-m)', //icononly === 'true' ? 'var(--epods--space-inset-l)' : $theme.sizing.scale700,
+		paddingLeft: 'var(--epods--space-inset-m)',
 
 		cursor: 'pointer',
 		display: 'flex',
 		alignItems: 'center',
-		backgroundColor: isactive === 'true' ? 'var(--epods--item-selected)' : 'var(--epods--item-bg)',
-		borderRightColor: isactive === 'true' ? 'var(--epods--item-selected-mark)' : 'var(--epods--item-bg)',
-		color: isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)',
-		fontSize: 18,
+		backgroundColor: isactive === 'true' ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-tertiary)',
+		//borderRightColor: isactive === 'true' ? 'var(--epods--color-bg-primary)' : 'var(--epods--color-bg-tertiary)',
+		boxShadow: isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
+		color: isactive === 'true' ? 'var(--epods--color-text-primary-action)' : 'var(--epods--color-text-button-tertiary)',
+		fontSize: 'var(--epods--font-size-h5)',
 		fontFamily: 'var(--epods--font-base-semibold)',
 		fontWeight: 'normal',
-		lineHeight: 24 / 18,
+		lineHeight: 'var(--epods--line-height-h5)',
 		textDecoration: 'none',
 
 		':hover': {
 			textDecoration: 'none',
-			color: isactive === 'true' ? 'var(--epods--item-selected-text)' : 'var(--epods--item-hover-text)',
-			backgroundColor: isactive === 'true' ? 'var(--epods--item-selected)' : 'var(--epods--item-hover)',
+			color: isactive === 'true' ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-button-tertiary-hover)',
+			boxShadow: isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
+			//borderRightColor: isactive === 'true' ? 'var(--epods--color-bg-primary)' : 'var(--epods--color-bg-toggle-hover)',
+			backgroundColor: 'var(--epods--color-bg-toggle-hover)',
 		},
 		':focus': {
 			...focusRingOutline,
 			outlineOffset: '-2px',
+			borderRadius: 'var(--epods--border-radius)'
 		},
 	};
 }
@@ -53,7 +57,7 @@ export const STYLES: Record<string, StyleObject> = {
 		display: 'flex',
 		height: '100%',
 		flexDirection: 'column',
-		background: 'var(--epods--color-bg)',
+		backgroundColor: 'var(--epods--color-bg)',
 	},
 	SCROLLABLE_CONTAINER: {
 		display: 'flex',
@@ -67,10 +71,10 @@ export const STYLES: Record<string, StyleObject> = {
 		listStyle: 'none',
 	},
 	GROUP: {
-		background: 'var(--epods--color-bg)',
+		backgroundColor: 'var(--epods--color-bg)',
 		// trick to make "fake" borders collapse
 		marginTop: '1px',
-		outline: `1px solid var(--epods--border-color-separator)`,
+		//outline: `1px solid var(--epods--color-border-light)`,
 	},
 	LAST_GROUP: {
 		marginTop: 'auto',
@@ -81,7 +85,7 @@ export const STYLES: Record<string, StyleObject> = {
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
-		color: 'var(--epods--color-text-brand)',
+		color: 'inherit',
 	},
 	ICON_WITH_TEXT: {
 		marginRight: Theme.sizing.scale300,
@@ -92,11 +96,11 @@ export const STYLES: Record<string, StyleObject> = {
 		textOverflow: 'ellipsis',
 		overflowX: 'hidden',
 		fontFamily: 'inherit',
-		color: 'var(--epods--item-selected-text)',
+		color: 'inherit',
 	},
 	COLLAPSE_BUTTON_CONTAINER: {
 		// trick to make "fake" borders collapse
 		marginTop: '1px',
-		outline: `1px solid var(--epods--border-color-separator)`,
+		//outline: `1px solid var(--epods--color-border-light)`,
 	},
 };

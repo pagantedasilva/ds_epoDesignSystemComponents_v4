@@ -101,7 +101,7 @@ export const overrides = (
 					cursor: props.preset === 'multi' ? 'pointer' : undefined,
 					...(valueContainerInputBadge(props) as any),
 					...(valueContainerPaddingStyles($theme, props) as any), // left paddings
-					color: 'var(--epods--dropdrown-text-color)',
+					color: 'var(--epods--color-text-primary)',
 				};
 			},
 		},
@@ -154,6 +154,7 @@ export const overrides = (
 						}}
 						onKeyPress={onKeyPress}
 						{...args}
+						placement="left"
 					/>
 				);
 			},
@@ -206,7 +207,7 @@ export const overrides = (
 					...marginSize('0', '0', '0', '0'),
 					...paddingSize('0', '0', '0', '0'),
 					fontSize: 'var(--epods--font-size-p)',
-					backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+					backgroundColor: 'var(--epods--color-bg-third-elevation)',
 				};
 			},
 		},
@@ -227,7 +228,7 @@ export const overrides = (
 			style: () => {
 				return {
 					boxShadow: 'none',
-					backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+					backgroundColor: 'var(--epods--color-bg-third-elevation)',
 					...props.DropdownContainerStyle,
 				};
 			},

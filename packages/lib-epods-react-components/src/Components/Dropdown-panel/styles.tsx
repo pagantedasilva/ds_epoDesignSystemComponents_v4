@@ -8,7 +8,7 @@ export const panelContentStyles = (status: any) => {
 			paddingBottom: status ? 'var(--epods--space-inset-m)' : '0',
 			paddingLeft: status ? 'var(--epods--space-inset-m)' : '0',
 			transitionDuration: '0s',
-			backgroundColor: 'var(--epods--item-bg)',
+			backgroundColor: 'var(--epods--color-bg-transparent)',
 			color: 'var(--epods--color-text-primary)',
 			fontFamily: 'var(--epods--font-base)',
 			fontSize: 'var(--epods--font-size-p)',
@@ -41,7 +41,7 @@ export const decoupledPanelPanelContainerCoverStyles = () => {
 export const decoupledPanelContentStyles = (props: any) => {
 	return {
 		style: {
-			backgroundColor: 'var(--epods--item-bg)',
+			backgroundColor: 'var(--epods--color-bg-transparent)',
 			color: 'var(--epods--color-text-primary)',
 			fontFamily: 'var(--epods--font-base)',
 			fontSize: 'var(--epods--font-size-p)',
@@ -51,8 +51,16 @@ export const decoupledPanelContentStyles = (props: any) => {
 			paddingLeft: props.expanded ? 'var(--epods--space-inset-m)' : '0',
 			transitionDuration: '0s',
 			display: props.expanded ? 'block' : 'none',
-			border: '1px solid var(--epods--color-border)',
-			boxShadow: 'var(--epods--box-shadow-third-elevation)',
+			borderTopWidth: '1px',
+			borderRightWidth: '1px',
+			borderBottomWidth: '1px',
+			borderLeftWidth: '1px',
+			borderStyle: 'solid',
+			borderTopColor: 'var(--epods--color-border)',
+			borderRightColor: 'var(--epods--color-border)',
+			borderBottomColor: 'var(--epods--color-border)',
+			borderLeftColor: 'var(--epods--color-border)',
+			boxShadow: 'var(--epods--box-shadow-third-bottom)',
 			borderRadius: 'var(--epods--border-radius)',
 		},
 	};

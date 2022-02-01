@@ -292,7 +292,7 @@
 /// Outline Radius
 /// @param {Size} $radius [5pxrem] - Radius
 /// @require {mixin} css3-prefix
-@mixin outline-radius($radius: 5pxrem) {
+@mixin outline-radius($radius: 5px) {
 	@include css3-prefix('outline-radius', $radius);
 }
 

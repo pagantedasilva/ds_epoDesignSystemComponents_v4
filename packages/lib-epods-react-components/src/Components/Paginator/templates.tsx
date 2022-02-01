@@ -5,7 +5,7 @@ import { Ripple } from 'primereact/ripple';
 import { PaginatorTemplateOptions } from './types';
 import { Dropdown as DSDropdown } from '../Dropdown';
 import { OnChangeParams } from '../Dropdown/types';
-import { borderColor } from '../../Utilities/utils/Theming';
+import { borderColor, marginSize } from '../../Utilities/utils/Theming';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks =
@@ -420,7 +420,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 				aria-label="Prev"
 				iconAfter="navigate_before"
 				theme="tertiary"
-				style={{ margin: '4px' }}
+				style={{ ...marginSize('4px', '4px', '4px', '4px') }}
 				onClick={options.onClick}
 				disabled={options.disabled}
 			></Button>

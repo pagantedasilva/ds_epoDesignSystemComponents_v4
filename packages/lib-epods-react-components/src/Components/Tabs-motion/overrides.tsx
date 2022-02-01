@@ -14,6 +14,8 @@ export const overrides = (props: any, orientation: any) => {
 		$isFocusVisible,
 		isFocusVisible,
 		reverse,
+		noUnderline,
+		fitTabs,
 		...rest
 	} = props;
 	return {

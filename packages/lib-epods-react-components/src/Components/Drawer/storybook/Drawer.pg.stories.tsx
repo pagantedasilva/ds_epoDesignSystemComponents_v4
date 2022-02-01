@@ -10,7 +10,7 @@ export default {
 		isOpen: { table: { disable: true } },
 		anchor: { table: { disable: true } },
 		closeable: { table: { category: 'Control' }, defaultValue: false },
-		size: { table: { category: 'Control' }, control: {   type: 'select'   }, options: ['default', 'full', 'auto'] },
+		size: { table: { category: 'Control' }, control: {   type: 'select'   }, options: ['default', 'full', 'auto'], defaultValue: 'auto' },
 		offset: {
 			table: {
 				category: 'Control',
@@ -79,6 +79,7 @@ export const PlaygroundLite = ({
 	return (
 		<div className="p-m" style={{ height: '400px' }}>
 			<Button
+				aria-label="anchor top"
 				className="m-s"
 				onClick={() => {
 					setOpenDrawer1(true);
@@ -97,8 +98,12 @@ export const PlaygroundLite = ({
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m" onClick={() => {
+					setOpenDrawer1(false);
+				}}>Got it</Button>
 			</Drawer>
 			<Button
+				aria-label="anchor left"
 				className="m-s"
 				onClick={() => {
 					setOpenDrawer2(true);
@@ -117,8 +122,12 @@ export const PlaygroundLite = ({
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m" onClick={() => {
+					setOpenDrawer2(false);
+				}}>Got it</Button>
 			</Drawer>
 			<Button
+				aria-label="anchor right"
 				className="m-s"
 				onClick={() => {
 					setOpenDrawer3(true);
@@ -137,8 +146,12 @@ export const PlaygroundLite = ({
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m" onClick={() => {
+					setOpenDrawer3(false);
+				}}>Got it</Button>
 			</Drawer>
 			<Button
+				aria-label="anchor bottom"
 				className="m-s"
 				onClick={() => {
 					setOpenDrawer4(true);
@@ -157,6 +170,9 @@ export const PlaygroundLite = ({
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m" onClick={() => {
+					setOpenDrawer4(false);
+				}}>Got it</Button>
 			</Drawer>
 		</div>
 	);
