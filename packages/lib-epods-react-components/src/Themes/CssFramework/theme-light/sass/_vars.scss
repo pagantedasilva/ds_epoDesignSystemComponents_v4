@@ -55,6 +55,10 @@
 	--epods--color-bg-input: var(--epods--color-grey-0);
 	--epods--color-bg-input-readonly: var(--epods--color-bluegrey-50);
 	--epods--color-bg-backdrop: rgba(11, 12, 12, 0.85);
+
+	--epods--color-bg-brand: var(--epods--color-bluegrey-500);
+	--epods--color-bg-info: var(--epods--color-blue-50);
+
 	--epods--color-bg-brand: var(--epods--color-bluegrey-500); // NOT IN FIGMA?
 	--epods--color-bg-autofill: var(--epods--color-yellow-100); // NEW ARE THE COMPONENTS USING IT?
 
@@ -146,6 +150,10 @@
 		var(--epods--color-grey-200) 100%
 	);
 
+	/*
+	OLD VARIABLES
+	----------------------------------------------------------------------------------------------
+	*/
 	--epods--skeleton-background-animation: var(--epods--color-grey-200);
 	--epods--skeleton-background-animation-stripe: var(--epods--color-grey-100);
 
