@@ -32,7 +32,10 @@ module.exports = {
 		'!src/Components/SidebarLegacy/**',
 		'!src/Components/**/features/**',
 		'!src/Components/**/__test__/**',
-		'!src/Components/**/storybook/**',
+		'!src/Components/Patterns/**',
+		'!src/Components/**/base/**',
+		'!src/Components/**/base/*',
+		'!src/Components/**/exampleData.tsx',
 	],
 	// coverageThreshold: {
 	// 	global: {

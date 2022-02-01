@@ -4,40 +4,40 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { focusRing } from '../..//Themes/base/focusRing';
 
 const backgroundColors: { [key: string]: string } = {
-	indigo: 'var(--epods--tag-background-indigo)',
-	cyan: 'var(--epods--tag-background-cyan)',
-	'blue-grey': 'var(--epods--tag-background-blue-grey)',
-	outline: 'var(--epods--tag-background-outline)',
+	indigo: 'var(--epods--color-bg-tag-indigo)',
+	cyan: 'var(--epods--color-bg-tag-cyan)',
+	'blue-grey': 'var(--epods--color-bg-tag-bluegrey)',
+	outline: 'var(--epods--color-bg-tag-outline)',
 };
 const closableHoverColors: { [key: string]: string } = {
-	indigo: 'var(--epods--tag-closable-hover-indigo)',
-	cyan: 'var(--epods--tag-closable-hover-cyan)',
-	'blue-grey': 'var(--epods--tag-closable-hover-blue-grey)',
-	outline: 'var(--epods--tag-closable-hover-outline)',
+	indigo: 'var(--epods--color-bg-tag-indigo-hover)',
+	cyan: 'var(--epods--color-bg-tag-cyan-hover)',
+	'blue-grey': 'var(--epods--color-bg-tag-bluegrey-hover)',
+	outline: 'var(--epods--color-bg-tag-outline-hover)',
 };
 const closableClickColors: { [key: string]: string } = {
-	indigo: 'var(--epods--tag-closable-click-indigo)',
-	cyan: 'var(--epods--tag-closable-click-cyan)',
-	'blue-grey': 'var(--epods--tag-closable-click-blue-grey)',
-	outline: 'var(--epods--tag-closable-click-outline)',
+	indigo: 'var(--epods--color-bg-tag-indigo-active)',
+	cyan: 'var(--epods--color-bg-tag-cyan-active)',
+	'blue-grey': 'var(--epods--color-bg-tag-bluegrey-active)',
+	outline: 'var(--epods--color-bg-tag-outline-active)',
 };
 
 export const getTextColor = (theme: string) => {
-	if (theme === 'outline') return 'var(--epods--tag-outline-text-color)';
+	if (theme === 'outline') return 'var(--epods--color-text-tag-outline)';
 
-	return 'var(--epods--tag-solid-text-color)';
+	return 'var(--epods--color-text-tag)';
 };
 
 export const getDisabledBackgroundColor = (theme: string) => {
-	if (theme === 'outline') return 'var(--epods--tag-outline-background-disabled)';
+	if (theme === 'outline') return 'var(--epods--color-bg-tag-outline-disabled)';
 
-	return 'var(--epods--tag-solid-background-disabled)';
+	return 'var(--epods--color-bg-tag-disabled)';
 };
 
 export const getDisabledTextColor = (theme: string) => {
-	if (theme === 'outline') return 'var(--epods--tag-outline-text-disabled-color)';
+	if (theme === 'outline') return 'var(--epods--color-text-tag-outline-disabled)';
 
-	return 'var(--epods--tag-solid-text-disabled-color)';
+	return 'var(--epods--color-text-tag-disabled)';
 };
 
 export const tagDefaultStyles = (props: IDummyProps) => {

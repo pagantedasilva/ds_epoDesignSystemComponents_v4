@@ -2,6 +2,7 @@ import React from 'react';
 import { Tab } from 'baseui/tabs-motion';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
+import { FunctionalRenderedLink } from '../Link';
 import { Link } from '../Link';
 import { tabBaseStyles } from './styles';
 
@@ -19,12 +20,12 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					style: ({ ...args }) => {
 						return {
 							...tabBaseStyles,
-							background: 'red !important',
+							backgroundColor: 'red !important',
 						};
 					},
 					// TODO: not working in the current BaseWeb version
-					// once it is dozne remove styles.scss
-					component: Link,
+					// once it is done remove styles.scss
+					component: FunctionalRenderedLink,
 				},
 			}}
 		>

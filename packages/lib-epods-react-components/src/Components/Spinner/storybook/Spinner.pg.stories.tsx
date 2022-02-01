@@ -1,30 +1,42 @@
 import React from 'react';
 
-import { Spinner as _Spinner, IPropTypes } from './SpinnerDoc';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Spinner, SpinnerProps } from '..';
 export default {
 	title: 'Drupal/Information/Spinner',
-	component: _Spinner,
+	component: Spinner,
 	argTypes: {
-		presetSize: { table: { category: 'Theming and size' }, options: ['small', 'medium', 'large'] },
-		size: {
-			table: { category: 'Theming and size' },
-			type: 'number',
+		size: { table: { category: 'Theming and size' }, options: ['small', 'medium', 'large'] },
+		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'success', 'warning'] },
+		customSize: { table: { category: 'Theming and size' }, 
+			type: 'text',
 			name: (
 				<>
-					{'size'} <small style={{ color: '#666' }}>{'(e.g.: 32px)'}</small>
+					{'customSize'} <small style={{ color: '#666' }}>{'(e.g.: 25px)'}</small>
 				</>
-			),
-		},
-		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'success', 'warning'] },
-		...getStorybookBaseTableConfig,
-		id: { table: { disable: true, category: 'Root item properties' } },
-		'root-ref': { table: { disable: true, category: 'Root item properties' } },
-		'root-role': { table: { disable: true, category: 'Root item properties' } },
-		'root-tabindex': { table: { disable: true, category: 'Root item properties' } },
-		'root-props': { table: { disable: true, category: 'Root item properties' } },
+			), },
+		customWidth: { table: { category: 'Theming and size' }, 
+			type: 'text',
+			name: (
+				<>
+					{'customWidth'} <small style={{ color: '#666' }}>{'(e.g.: 8px)'}</small>
+				</>
+			), },
+		customTrackColor: { table: { category: 'Theming and size' }, 
+			type: 'text',
+			name: (
+				<>
+					{'customTrackColor'} <small style={{ color: '#666' }}>{'(e.g.: var(--epods--color-bg-inactive))'}</small>
+				</>
+			), },
+		customActiveColor: { table: { category: 'Theming and size' }, 
+			type: 'text',
+			name: (
+				<>
+					{'customActiveColor'} <small style={{ color: '#666' }}>{'(e.g.: red)'}</small>
+				</>
+			), },
 	},
 	parameters: {
 		docs: {
@@ -39,8 +51,8 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IPropTypes) => (
+export const PlaygroundLite = ({ ...args }: SpinnerProps) => (
 	<div className="p-m">
-		<_Spinner {...args}></_Spinner>
+		<Spinner {...args} />
 	</div>
 );

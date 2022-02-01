@@ -43,10 +43,8 @@ describe('Dialog component', () => {
 		expect(screen.getByText('Dialog body text')).toBeInTheDocument();
 	});
 
-	xtest('is rendered with clear base icon', () => {
-		render(<DialogWithThemeDefault />);
-		expect(screen.getByText('clear')).toBeInTheDocument();
+	test('is rendered with clear base icon', () => {
+		const { container } = render(<DialogWithThemeDefault />);
+		expect(container.querySelector('.icon-close')).toBeInTheDocument();
 	});
 });
-
-

@@ -1,15 +1,11 @@
 /* Slider */
 [data-epo='epo-slider-#{$version}'],
 :root ::part(epo-slider-#{$version}) {
-	--epods-slider-fontSize: 16px;
-	--epods-slider-lineHeight: 22px;
 	--epods-slider-trackHeight: 4px;
 	--epods-slider-thumbValueTop: -24px;
 	--epods-slider-trackPaddingBottom: 7px;
 	--epods-slider-thumbCircleWidh: 40px;
 	--epods-slider-thumbCircleHeight: 40px;
-	--epods--slider--font-family: var(--epods--font-base);
-	--epods--slider--font-color: var(--epods--color-grey-950);
 	--epods--slider--thumb-height: 24px;
 	--epods--slider--thumb-width: 17px;
 	--epods--slider--inner-thumb-width: 1px;
@@ -22,8 +18,8 @@
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods-slider-fontSize: 18px;
-		--epods-slider-lineHeight: 24px;
+		//--epods-slider-fontSize: 18px;
+		//--epods-slider-lineHeight: 24px;
 		--epods-slider-trackHeight: 5px;
 		--epods-slider-thumbValueTop: -25px;
 		--epods-slider-trackPaddingBottom: 9px;

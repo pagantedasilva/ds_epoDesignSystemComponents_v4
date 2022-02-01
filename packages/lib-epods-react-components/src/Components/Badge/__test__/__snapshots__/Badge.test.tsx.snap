@@ -4,7 +4,6 @@ exports[`Badge Component Tests has snapshot render successfully 1`] = `
 <div>
   <span
     class=""
-    theme="red"
   >
     <div>
       This is a div to test snapshots of the Badge component.

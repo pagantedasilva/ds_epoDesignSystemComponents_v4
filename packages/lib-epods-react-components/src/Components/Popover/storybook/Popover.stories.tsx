@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
-import { StatefulPopover, IPropTypes } from './PopoverDoc';
+import { StatefulPopover, StatefulPopoverProps, PopoverProps, Popover } from '../'
 import { Link } from '../../Link';
 import { Input } from '../../Input';
 import { ISmartProps } from '../typesStateless';
 import { Dropdown } from '../../Dropdown';
 import { Value } from '../../Dropdown/types';
 import { Textarea } from '../../Textarea';
-import { Popover } from '../';
 import { Button } from '../../Button';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
@@ -49,7 +48,7 @@ export default {
 	},
 };
 
-export const Default = (args: IPropTypes) => {
+export const Default = (args: StatefulPopoverProps) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
 			<StatefulPopover content="Popovers display short messages.">
@@ -59,7 +58,7 @@ export const Default = (args: IPropTypes) => {
 	);
 };
 
-export const Left = (args: IPropTypes) => {
+export const Left = (args: StatefulPopoverProps) => {
 	return (
 		<div style={{ width: '100%' }}>
 			<p style={{ textAlign: 'center' }}>
@@ -71,7 +70,7 @@ export const Left = (args: IPropTypes) => {
 	);
 };
 
-export const Right = (args: IPropTypes) => {
+export const Right = (args: StatefulPopoverProps) => {
 	return (
 		<div style={{ width: '100%' }}>
 			<p style={{ textAlign: 'center' }}>
@@ -83,7 +82,7 @@ export const Right = (args: IPropTypes) => {
 	);
 };
 
-export const Top = (args: IPropTypes) => {
+export const Top = (args: StatefulPopoverProps) => {
 	return (
 		<div style={{ marginTop: '50px' }}>
 			<p style={{ textAlign: 'center' }}>
@@ -95,7 +94,7 @@ export const Top = (args: IPropTypes) => {
 	);
 };
 
-export const Bottom = (args: IPropTypes) => {
+export const Bottom = (args: StatefulPopoverProps) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
 			<StatefulPopover content="Popovers display short messages." placement="bottom">
@@ -105,7 +104,7 @@ export const Bottom = (args: IPropTypes) => {
 	);
 };
 
-export const PopoverLink = (args: IPropTypes) => {
+export const PopoverLink = (args: StatefulPopoverProps) => {
 	const myRef = React.createRef();
 	return (
 		<StatefulPopover content="Popovers display short messages.">
@@ -116,7 +115,7 @@ export const PopoverLink = (args: IPropTypes) => {
 	);
 };
 
-export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
+export const CustomPopoverWithClosingButton = (args: StatefulPopoverProps) => {
 	return (
 		<p>
 			<StatefulPopover
@@ -141,7 +140,7 @@ export const CustomPopoverWithClosingButton = (args: IPropTypes) => {
 	);
 };
 
-export const TooltipDropdown = (args: ISmartProps) => {
+export const TooltipDropdown = (args: PopoverProps) => {
 	const [isOpen, setIsOpenT] = React.useState<boolean>(false);
 	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
 
@@ -256,6 +255,72 @@ export const Sizes = (args: ISmartProps) => {
 	);
 };
 
+export const StatefulPopoverAlternativeInMicrofrontend = (args: PopoverProps) => {
+	const [inputValue, setInputValue] = React.useState('Default');
+	const [isOpen, setIsOpen] = React.useState(false);
+
+	return (
+		<div style={{ width: '400px' }}>
+			<Popover
+				onClick={() => {
+					setIsOpen(!isOpen);
+				}}
+				onClickOutside={() => {
+					setIsOpen(false);
+				}}
+				isOpen={isOpen}
+				placement="bottom"
+				content={
+					<div
+						style={{
+							border: 'solid 0.1rem var(--epods--color-grey-200)',
+							padding: 'var(--epods--space-inset-m)',
+						}}
+					>
+						<p>Popover Content:</p>
+						<FormControl
+							caption={<span className="text-white">Optional help text</span>}
+							label={<span className="text-white">Input example (optional)</span>}
+							className="text-white"
+						>
+							<Input
+								tabIndex={0}
+								name="name"
+								id="id-input"
+								data-test="test"
+								value={inputValue}
+								aria-label="Real label"
+								onChange={e => {
+									setInputValue(e.target.value);
+								}}
+								className="w-auto"
+							/>
+						</FormControl>
+						<Button
+							style={{ margin: 'var(--epods--space-inset-m) 0' }}
+							onClick={() => {
+								setIsOpen(false);
+							}}
+						>
+							Close the popover
+						</Button>
+						<p>
+							<Button
+								style={{ padding: 'var(--epods--space-inset-m)' }}
+								onMouseEnter={() => alert('Triggered on hover')}
+							>
+								Triggered on hover
+							</Button>
+						</p>
+					</div>
+				}
+			>
+				<Button>Open</Button>
+			</Popover>
+		</div>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = useState<any>('');
@@ -263,7 +328,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -291,7 +356,7 @@ export const RefOverrides = () => {
 						},
 						Arrow: {
 							style: {
-								background: 'white',
+								backgroundColor: 'white',
 							},
 						},
 					}}
@@ -327,13 +392,13 @@ export const RefOverrides = () => {
 							{
 								Inner: {
 									style: {
-										background: 'white',
+										backgroundColor: 'white',
 										color: '#222',
 									},
 								},
 								Arrow: {
 									style: {
-										background: 'white',
+										backgroundColor: 'white',
 									},
 								},
 							},
@@ -347,7 +412,7 @@ export const RefOverrides = () => {
 	);
 };
 
-export const StatelessBaseComponent = (args: IPropTypes) => {
+export const StatelessBaseComponent = (args: StatefulPopoverProps) => {
 	const [isOpen, setIsOpen] = React.useState<boolean>(false);
 	const myRef = React.useRef(null);
 
@@ -367,7 +432,7 @@ export const StatelessBaseComponent = (args: IPropTypes) => {
 	);
 };
 
-export const StatefulBaseComponent = (args: IPropTypes) => {
+export const StatefulBaseComponent = (args: StatefulPopoverProps) => {
 	return (
 		<p style={{ textAlign: 'center' }}>
 			<BaseStatefulPopover content="Popovers display short messages." showArrow>

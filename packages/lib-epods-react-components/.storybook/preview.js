@@ -7,6 +7,7 @@ import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning';
 
+//* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
@@ -21,6 +22,21 @@ import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
+/*/ // BUILD
+import './CSS/reset.min.css'; // root
+import './CSS/sizing.min.css'; // root
+import './CSS/color-palette.min.css'; // root
+import './CSS/theme-light.min.css'; // root
+import './CSS/theme-dark.min.css'; // root
+import './CSS/fontface-neutral.min.css';
+import './CSS/fontface-epoicons.min.css';
+import './CSS/typography.min.css';
+import './CSS/iconography-essentials.min.css'; // ????
+import './CSS/iconography.min.css';
+import './CSS/components.min.css';
+import './CSS/grid.min.css';
+import './CSS/utilities.min.css';
+//*/
 
 import { ThemeSwitcher } from './ThemeSwitcher';
 
@@ -104,11 +120,11 @@ export const parameters = {
 
 export const decorators = [
 	Story => (
-		<StyletronProvider value={engine}>
-			<BaseProvider theme={Theme}>
-				<div className="wv-100 hv-100">
-					<ThemeSwitcher type="global">
-						<Story />
+		<StyletronProvider value={engine} style={{height: '100%'}}>
+			<BaseProvider theme={Theme} style={{height: '100%'}}>
+				<div className="wv-100" style={{height: '100%'}}>
+					<ThemeSwitcher type="global" style={{height: '100%'}}>
+						<Story style={{height: '100%'}} />
 					</ThemeSwitcher>
 				</div>
 			</BaseProvider>

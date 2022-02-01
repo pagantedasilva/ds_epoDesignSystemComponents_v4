@@ -7,7 +7,7 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { Verified } from './Verified'
 import { data } from './Data';
 export default {
-	title: 'Icons',
+	title: 'Iconography/Icons',
 	component: Verified,
 	argTypes: {
 		fontSize: { table: { category: 'Theming and layout' }, options: ['x-small', 'small', 'medium', 'large', 'x-large'], control: { type: 'select' } },

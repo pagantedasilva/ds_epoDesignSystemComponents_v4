@@ -140,7 +140,7 @@ export const RefOverrides = () => {
 					overrides={{
 						Root: {
 							style: {
-								background: 'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
+								backgroundColor: 'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
 								backgroundSize: 'calc((100% - 4 * 2px)/5 + 2px) 100%',
 								padding: 0,
 							},
@@ -185,7 +185,7 @@ export const RefOverrides = () => {
 							{
 								Root: {
 									style: {
-										background:
+										backgroundColor:
 											'linear-gradient(to right, transparent calc(100% - 2px), #aaaaaa 0)',
 										backgroundSize: 'calc((100% - 4 * 2px)/5 + 2px) 100%',
 										padding: 0,

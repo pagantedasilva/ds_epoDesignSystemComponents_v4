@@ -7,6 +7,7 @@ import {
 	LabelView,
 	SubMenuView,
 	SplitSubMenuView,
+	TagSubMenuView,
 } from './view';
 
 export const ContextMenu = (props: any) => {
@@ -28,3 +29,4 @@ export const MenuItem: any = MenuItemView;
 export const SubMenu: any = SubMenuView;
 export const Label: any = LabelView;
 export const SplitSubMenu: any = SplitSubMenuView;
+export const TagSubMenu: any = TagSubMenuView;

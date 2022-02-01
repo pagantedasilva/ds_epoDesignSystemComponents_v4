@@ -35,7 +35,7 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 	return {
 		style: ({ $theme }: any) => {
 			return {
-				background:
+				backgroundColor:
 					thumbsNumber > 1
 						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
 						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`,
@@ -104,23 +104,26 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 			if (kind === 'circle') {
 				return {
 					top: 'unset',
-					fontFamily: $theme.slider.fontFamily,
-					color: $theme.slider.fontColor,
+					fontFamily: "var(--epods--font-base)",
+					color: "var(--epods--color-text-primary)",
 					outline: 'none',
 					backgroundColor: 'none',
 				};
 			}
 			return {
-				fontFamily: $theme.slider.fontFamily,
-				color: $theme.slider.fontColor,
-				fontSize: $theme.slider.fontSize,
-				lineHeight: $theme.slider.lineHeight,
+				fontFamily: "var(--epods--font-base)", 
+				color: "var(--epods--color-text-primary)",
+				fontSize: "var(--epods--font-size-p)",
+				lineHeight: "var(--epods--line-height-p)",
 				top: $theme.slider.thumbValueTop,
 				width: 'auto',
 				height: $theme.slider.thumbTickHeight,
 				outline: 'none',
 				backgroundColor: 'none',
-				padding: 0,
+				paddingTop: 0,
+				paddingRight: 0,
+				paddingBottom: 0,
+				paddingLeft: 0,
 			};
 		},
 	};

@@ -1,8 +1,9 @@
 import { MenuProps } from 'baseui/menu';
+import { String } from 'lodash';
 import { StandardEngine } from 'styletron-react';
 
 export type TItem = {
-	id?: number;
+	id?: number | string;
 	label: string;
 	disabled?: boolean;
 	icon?: string | boolean;
@@ -34,6 +35,7 @@ export interface ISharedOwnProps {
 	styleListContainer?: object;
 	multiselect?: boolean;
 	disabled?: boolean;
+	hideFocusRing?: boolean;
 }
 
 // External libraries props shared between smart and dummy

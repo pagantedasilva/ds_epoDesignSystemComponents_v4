@@ -15,10 +15,10 @@ pipelineBuildNpmModule {
     ]
   ]
 
-  // unitTests = [
-  //   dir : ".",
-  //   testCmds: "npm run lib-react-ui:test && git stash && npm run lerna-publish"
-  // ]
+  unitTests = [
+    dir : ".",
+    testCmds: "npm run lib-react-ui:test:snapshot"
+  ]
 
   // integrationTests = [
   //   // htmlReport: [

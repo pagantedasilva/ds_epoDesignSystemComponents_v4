@@ -1,4 +1,3 @@
-import { SIZE } from 'baseui/input';
 import { StatefulPopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
@@ -55,6 +54,7 @@ export interface ISharedOwnProps {
 	anchorProps?: any;
 	overrides?: any;
 	size?: TSize;
+	inverted?: boolean;
 }
 
 // External libraries props shared between smart and dummy

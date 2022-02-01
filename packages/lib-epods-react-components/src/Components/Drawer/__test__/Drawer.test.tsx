@@ -37,7 +37,7 @@ describe('Drawer component', () => {
 		expect(screen.getByText('Got it')).toBeInTheDocument();
 	});
 
-	xtest('is closed when user clicks on close button ', async () => {
+	test('is closed when user clicks on close button ', async () => {
 		const onClose = jest.fn();
 
 		const DrawerWithTheme = wrappedWithTheme(
@@ -50,23 +50,17 @@ describe('Drawer component', () => {
 		);
 		render(<DrawerWithTheme />);
 
-		await fireEvent.click(screen.getByText('clear'));
+		await fireEvent.click(screen.getByTestId('epo-drawer').getElementsByClassName('icon-close')[0]);
+		expect(onClose).toBeCalled();
+
+		await fireEvent.click(screen.getByText('Got it'));
+		await fireEvent.click(screen.getByLabelText('Close'));
 		expect(onClose).toBeCalled();
 	});
 
-		/* render(<DrawerWithTheme />);  // TODO: review v3.0
+	test('is rendered with clear base icons', () => {
+		const { container } = render(<DrawerWithThemeDefault />);
 
-		fireEvent.click(screen.getByText('Got it'));
-		fireEvent.click(screen.getByRole('none'));
-		expect(onClose).toBeCalled(); 
-	});*/
-
-
-	xtest('is rendered with clear base icons', () => {
-		render(<DrawerWithThemeDefault />);
-
-		//TODO: review v3.0 :: the icons now are different: look for tag with class "icon-close"
-		expect(screen.getByText('clear')).toBeInTheDocument();
+		expect(container.querySelector('.icon-close')).toBeInTheDocument();
 	});
-
 });

@@ -9,24 +9,26 @@ import json from '@rollup/plugin-json';
 import pkg from '../package.json';
 import copy from 'rollup-plugin-copy';
 import { iconsBarrel } from './rollup.barrel.icons.ts';
-import cssReleases from './rollup.css.releases.config'
+import cssReleases from './rollup.css.releases.config';
 
 var external = require('@yelo/rollup-node-external');
 const clear = require('rollup-plugin-clear');
 const distFolder = 'lib';
 
 function createCSS(path, item, cls = false) {
-	const _clear = cls ? clear({
+	const _clear = cls
+		? clear({
 				targets: [distFolder], // required, point out which directories should be cleared.
 				watch: true, // optional, whether clear the directores when rollup recompile on --watch mode. Default: false
-			}) : null
+		  })
+		: null;
 	return {
-		input: 'src/Themes/CssFramework/'+path,
+		input: 'src/Themes/CssFramework/' + path,
 		external: Object.keys(pkg.peerDependencies || {}),
 		plugins: [
 			postcss({
 				load: 'config-files/postcss.config.js',
-				extract: 'lib/CSS/'+item+'.min.css',
+				extract: 'lib/CSS/' + item + '.min.css',
 				minimize: true,
 				use: ['sass'],
 				plugins: [],
@@ -35,21 +37,18 @@ function createCSS(path, item, cls = false) {
 		output: [
 			{
 				name: pkg.name,
-				file: distFolder + '/CSS/'+item+'.js',
+				file: distFolder + '/CSS/' + item + '.js',
 				format: 'umd',
 			},
 		],
-		_clear
-	}
+		_clear,
+	};
 }
 
 export default [
 	//*
 	{
-		input: [
-			...barrel.input, 
-			...iconsBarrel.input
-		],
+		input: [...barrel.input, ...iconsBarrel.input],
 		output: [
 			{
 				dir: distFolder,
@@ -125,7 +124,4 @@ export default [
 	{...createCSS('base-guest.scss', 'base-guest')},
 	{...createCSS('drupal-doc/index.js', 'drupal-doc')},
 	//...cssReleases
-	// */
 ];
-
-

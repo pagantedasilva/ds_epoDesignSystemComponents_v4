@@ -143,7 +143,7 @@ describe('Treeview component', () => {
 		expect(screen.getAllByText('Vegetables').length).toEqual(2);
 	});
 
-	xtest('is rendered with base icons', async () => {
+	test('is rendered with base icons', async () => {
 		const onSelect = jest.fn();
 
 		const TreeViewFlatComponent = wrappedWithTheme(
@@ -168,10 +168,9 @@ describe('Treeview component', () => {
 				)}
 			/>,
 		);
-		render(<TreeViewFlatComponent />);
-
-		expect(screen.getByText('keyboard_arrow_right')).toBeInTheDocument();
+		const { container } = render(<TreeViewFlatComponent />);
+		expect(container.querySelector('.icon-keyboard_arrow_right')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Fruits'));
-		expect(screen.getByText('keyboard_arrow_down')).toBeInTheDocument();
+		expect(container.querySelector('.icon-keyboard_arrow_down')).toBeInTheDocument();
 	});
 });

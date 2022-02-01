@@ -10,7 +10,7 @@
 		span.p-paginator-pages {
 			button.p-highlight {
 				border: 1px solid var(--epods--color-bluegrey-100);
-				background: var(--epods--color-blue-50);
+				background-color: var(--epods--color-blue-50);
 				color: var(--epods--color-blue-a-700);
 				margin-right: 4px;
 				box-sizing: border-box;
@@ -52,14 +52,14 @@
 		}
 
 		.p-dropdown:not(.p-disabled).p-focus {
-			outline-color: var(--epods--color-focus);
+			outline-color: var(--epods--color-border-focus);
 			outline-offset: -.10px;
 			outline-style: solid;
 			outline-width: 2px;
 		}
 
 		.p-dropdown:focus {
-			box-shadow: 0 0 0 2px var(--epods--color-focus);
+			box-shadow: 0 0 0 2px var(--epods--color-border-focus);
 		}
 
 		.first-page-link {

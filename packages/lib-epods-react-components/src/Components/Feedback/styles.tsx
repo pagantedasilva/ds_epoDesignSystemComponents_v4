@@ -63,7 +63,7 @@ export const snackbarBaseStyle = (
 		flex: '1',
 		...borderRadius('var(--epods--space-inset-xs)'),
 		//TODO: Change rgba color for color palette variables
-		boxShadow: noShadow ? 'none' : 'var(--epods--box-shadow-fifth-elevation)',
+		boxShadow: noShadow ? 'none' : 'var(--epods--box-shadow-fifth-bottom)',
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
@@ -84,7 +84,7 @@ export const snackbarBaseStyle = (
 export const snackbarTitleStyle = {
 	fontFamily: 'var(--epods--font-base-semibold)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
-	color: 'var(--epods--color-signal-text)',
+	color: 'var(--epods--color-text-primary)',
 	marginRight: 'var(--epods--feedback-title-margin)',
 	lineHeight: 'var(--epods--feedback-static-text-line-height)',
 };
@@ -92,21 +92,21 @@ export const snackbarTitleStyle = {
 export const snackbarIconStyle = {
 	flexShrink: 0,
 	paddingRight: 'var(--epods--feedback-icon-padding-right)',
-	color: 'var(--epods--color-signal-text)',
+	color: 'var(--epods--color-text-primary)',
 	display: 'flex',
 	alighItems: 'center',
 };
 
 export const staticBodyContentStyle = {
 	flexShrink: 0,
-	color: 'var(--epods--color-signal-text)',
+	color: 'var(--epods--color-text-primary)',
 };
 
 export const fluidBodyContentStyle = {
 	flex: 1,
 	fontFamily: 'var(--epods--font-base)',
 	fontSize: 'var(--epods--feedback-text-font-size)',
-	color: 'var(--epods--color-signal-text)',
+	color: 'var(--epods--color-text-primary)',
 	lineHeight: 'var(--epods--feedback-text-line-height)',
 	overflow: 'hidden',
 };
@@ -115,13 +115,13 @@ export const fluidBodyStyle = {
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',
 	whiteSpace: 'nowrap' as const,
-	color: 'var(--epods--color-signal-text)',
+	color: 'var(--epods--color-text-primary)',
 };
 
 export const snackbarBodyStyle = {
 	display: 'flex',
 	alignItems: 'center',
-	color: 'var(--epods--color-signal-text)',
+	color: 'var(--epods--color-text-primary)',
 };
 
 export const snackbarLinkStyle = {
@@ -138,7 +138,7 @@ export const snackbarCloseStyle = {
 export const feedbackCloseStyle = {
 	marginLeft: 'var(--epods--feedback-icons-margin)',
 	cursor: 'pointer',
-	color: 'var(--epods--color-signal-text)',
+	color: 'var(--epods--color-text-primary)',
 	display: 'flex',
 	alighItems: 'center',
 	':focus': focusRing,

@@ -27,6 +27,13 @@
 // import { FormControl } from '../Form-control';
 // import * as meta from '../../meta-data.json';
 // import { useStyletron } from '../../Themes';
+// =======
+// import debounce from 'lodash/debounce';
+// import { FormControl } from '../Form-control';
+// import * as meta from '../../meta-data.json';
+// import { useStyletron } from '../../Themes';
+// import { marginSize } from '../../Utilities/utils/Theming';
+// >>>>>>> develop
 
 // const NUMBER_OF_RECENT_DOSSIERS_DISPLAYED = 3;
 // const DOSSIER_ITEMS_LOCAL_STORAGE_KEY = 'dossierInputRecentItems';
@@ -292,6 +299,81 @@
 // 					error={error}
 // 				/>
 // 			</FormControl>
+
+// New code from develop TODO test
+	// return (
+	// 	<div
+	// 		data-epo={`epo-dossier-input-${meta.version}`}
+	// 		part={`epo-datepicker-${meta.version}`}
+	// 		className={css(dossierContainer())}
+	// 		ref={ref}
+	// 		{...dataProps}
+	// 	>
+	// 		<FormControl
+	// 			positive={positive}
+	// 			overrides={{
+	// 				Label: { style: { display: 'none' } },
+	// 				Caption: { style: { display: 'none' } },
+	// 				ControlContainer: { style: { ...marginSize('0', '0', '0', '0') } },
+	// 			}}
+	// 		>
+	// 			<Input
+	// 				placeholder="Select or type..."
+	// 				aria-label="Search dossier"
+	// 				onChange={(event: any) => handleSearchChange(event.currentTarget.value)}
+	// 				overrides={inputOverrides({ disabled, readOnly }, {}, {}, {})}
+	// 				startEnhancer={
+	// 					<MIcon
+	// 						size="18px"
+	// 						icon="epo_dossier_outline"
+	// 						color={
+	// 							props.disabled
+	// 								? 'var(--epods--color-blue-200)'
+	// 								: 'var(--epods--color-text-primary-action)'
+	// 						}
+	// 					/>
+	// 				}
+	// 				endEnhancer={
+	// 					<>
+	// 						{!disabled && !readOnly && (
+	// 							<MIcon
+	// 								icon="close"
+	// 								size="18px"
+	// 								color={
+	// 									props.disabled
+	// 										? 'var(--epods--color-text-disabled)'
+	// 										: 'var(--epods--color-text-primary)'
+	// 								}
+	// 								aria-hidden="true"
+	// 								// @ts-ignore
+	// 								focusable="false"
+	// 								onClick={() => handleSearchChange('')}
+	// 								className={css(pointerCursor(props))}
+	// 							/>
+	// 						)}
+	// 						<MIcon
+	// 							icon="expand_more"
+	// 							size="18px"
+	// 							color={
+	// 								props.disabled
+	// 									? 'var(--epods--color-text-disabled)'
+	// 									: 'var(--epods--color-text-primary)'
+	// 							}
+	// 							aria-hidden="true"
+	// 							aria-label="Open modal"
+	// 							// @ts-ignore
+	// 							focusable="false"
+	// 							onClick={() => !disabled && setIsModalOpen(!isModalOpen)}
+	// 							className={css(pointerCursor(props))}
+	// 						/>
+	// 					</>
+	// 				}
+	// 				value={inputValue}
+	// 				disabled={disabled}
+	// 				error={error}
+	// 			/>
+	// 		</FormControl>
+
 
 // 			{isModalOpen && (
 // 				<DossierModal

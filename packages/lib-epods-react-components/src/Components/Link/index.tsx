@@ -1,11 +1,10 @@
-import React from 'react';
+import React, { ForwardRefRenderFunction } from 'react';
 import { ISmartProps } from './types';
-import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink } from './styles';
+import { iconStyles, iconBeforeStyles, iconAfterStyles, StyledLink, wrapperStyle } from './styles';
 import { MIcon } from '../Icon';
-import { styled, useStyletron } from '../../Themes';
+import { useStyletron } from '../../Themes';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { StyletronComponent } from 'styletron-react';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
 import * as meta from '../../meta-data.json';
@@ -27,6 +26,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			ref={props['root-ref']}
 			{...getBaseCustomProps(props)}
 			size={size}
+			className={`${css(wrapperStyle())} ${props.className}`}
 		>
 			{props.iconBefore && (
 				<MIcon
@@ -54,8 +54,13 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	);
 };
 
-export const Link = React.forwardRef((props: ISmartProps & { as?: any }, ref: any) => (
+export const FunctionalRenderedLink: ForwardRefRenderFunction<typeof _Link, ISmartProps & { as?: any }> = (
+	props: ISmartProps & { as?: any },
+	ref,
+) => (
 	<_Link {...props} root-ref={ref}>
 		{props.children}
 	</_Link>
-));
+);
+
+export const Link = React.forwardRef(FunctionalRenderedLink);

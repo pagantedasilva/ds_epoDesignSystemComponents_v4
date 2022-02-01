@@ -5,19 +5,23 @@ export const ListItemStyle = ({
 	$theme,
 	$selected,
 	$isHighlighted,
+	$disabled,
 	size,
 }: {
 	$theme: typeof Theme;
 	$isHighlighted: boolean;
 	size?: string;
+	$disabled?: boolean;
 	$selected: boolean;
 }) => {
 	const {
 		list: { listItemHoverBorder, listItemBorderRadius, listItemTransparentBorder },
 	} = $theme;
 
+	const _hoverDisabled = $disabled ? {borderColor: "transparent"} : {}
+
 	return {
-		color: 'var(--epods--color-text-primary)',
+		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
 		height:
 			size === 'large'
 				? 'var(--epods--list-item-large-height)'
@@ -50,9 +54,11 @@ export const ListItemStyle = ({
 		paddingRight: 'var(--epods--space-inset-s)',
 		backgroundColor: $selected ? 'var(--epods--color-blue-50)' : 'none',
 		borderRadius: listItemBorderRadius,
-		border: $isHighlighted ? '1px solid var(--epods--color-focus)' : listItemTransparentBorder,
+		border: $isHighlighted && !$disabled ? listItemHoverBorder : listItemTransparentBorder, //TODO: review 3.0
+		//border: $isHighlighted ? '1px solid var(--epods--color-border-focus)' : listItemTransparentBorder,
 		':hover': {
 			border: listItemHoverBorder,
+			..._hoverDisabled,
 			backgroundColor: 'transparent',
 		},
 	};

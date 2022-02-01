@@ -480,14 +480,21 @@ button {
 .p-datatable .p-column-resizer {
 	display: block;
 	position: absolute !important;
-	top: 0;
-	right: 0;
+	top: 20%;
+	right: 1px;
 	margin: 0;
-	width: 5px;
-	height: 100%;
+	width: 3px;
+	height: 60%;
 	padding: 0px;
 	cursor: col-resize;
 	border: 1px solid transparent;
+	background: var(--epods--color-border-light);
+	border-radius: 3px;
+	&:hover {
+		width: 5px;
+		right: 0px;
+		background: var(--epods--color-border);
+	}
 }
 
 .p-datatable .p-column-resizer-helper {
@@ -1252,14 +1259,21 @@ input.p-dropdown-label {
 .p-treetable .p-column-resizer {
 	display: block;
 	position: absolute !important;
-	top: 0;
-	right: 0;
+	top: 20%;
+	right: 1px;
 	margin: 0;
-	width: 5px;
-	height: 100%;
+	width: 3px;
+	height: 60%;
 	padding: 0px;
 	cursor: col-resize;
 	border: 1px solid transparent;
+	background: var(--epods--color-border-light);
+	border-radius: 3px;
+	&:hover {
+		width: 5px;
+		right: 0px;
+		background: var(--epods--color-border);
+	}
 }
 
 .p-treetable .p-column-resizer-helper {

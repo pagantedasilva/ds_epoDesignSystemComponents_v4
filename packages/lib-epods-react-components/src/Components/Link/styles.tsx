@@ -48,7 +48,7 @@ export const linkStyles = ({ disabled, theme, size }: { disabled: boolean; theme
 		paddingLeft: '0',
 		borderBottomStyle: 'solid',
 		borderBottomColor: 'transparent',
-		background: 'transparent',
+		backgroundColor: 'transparent',
 		color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
 		display: 'inline-flex',
 		':hover': {
@@ -114,6 +114,10 @@ export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: t
 		color: disabled ? theme.link.linkDisabled : theme.colors.linkVisited,
 	},
 });
+
+export const wrapperStyle = () => {
+	return { display: 'inline-flex' };
+};
 
 export const iconBeforeStyles = (props: IDummyProps, theme: typeof Theme) => {
 	return { marginRight: props.children ? theme.link.iconMargin : '0' };

@@ -31,9 +31,9 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 			style: {
 				':before': {
 					color: props.disabled ? 'var(--epods--color-blue-200)' : 'var(--epods--color-text-primary-action)',
-					content: "'folder' !important",
+					content: "'folder-outline' !important",
 					display: 'inline-block',
-					fontFamily: 'Material Icons',
+					fontFamily: "EPO-DS-Custom-Icon-Font-V2",
 					fontSize: '18px',
 					paddingRight: '3px',
 				},

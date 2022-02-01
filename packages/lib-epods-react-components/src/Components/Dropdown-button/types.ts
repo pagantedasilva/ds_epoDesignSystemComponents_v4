@@ -2,7 +2,7 @@ import { MenuProps } from 'baseui/menu';
 import { ReactNode } from 'react';
 
 export type TItem = {
-	id?: number;
+	id?: number | string;
 	label: string;
 	disabled?: boolean;
 	icon?: string | boolean;

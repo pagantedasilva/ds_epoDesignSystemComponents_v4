@@ -9,7 +9,7 @@ export const StatefulTooltip = StatefullView;
 
 export const Tooltip = React.forwardRef(
 	(
-		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', ...props }: StatefulPopoverProps,
+		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', onMouseEnterDelay = 500, ...props }: StatefulPopoverProps,
 		ref: any,
 	) => (
 		<StatefulPopover
@@ -17,6 +17,8 @@ export const Tooltip = React.forwardRef(
 			triggerType={triggerType}
 			accessibilityType={accessibilityType}
 			ignoreBoundary={ignoreBoundary}
+			onMouseEnterDelay={onMouseEnterDelay}
+			dismissOnEsc={true}
 			overrides={{
 				Inner: {
 					style: () => {
@@ -33,7 +35,7 @@ export const Tooltip = React.forwardRef(
 
 export const StatelessTooltip = React.forwardRef(
 	(
-		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', isOpen, ...props }: PopoverProps,
+		{ triggerType = 'hover', ignoreBoundary = true, accessibilityType = 'tooltip', isOpen, onMouseEnterDelay = 500, ...props }: PopoverProps,
 		ref: any,
 	) => (
 		<Popover
@@ -42,6 +44,7 @@ export const StatelessTooltip = React.forwardRef(
 			triggerType={triggerType}
 			accessibilityType={accessibilityType}
 			ignoreBoundary={ignoreBoundary}
+			onMouseEnterDelay={onMouseEnterDelay}
 			{...props}
 		/>
 	),

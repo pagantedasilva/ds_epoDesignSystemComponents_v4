@@ -2,10 +2,8 @@ import React, { useState } from 'react';
 
 import { Input, IPropTypes } from './InputDoc';
 import { FormControl } from '../../Form-control';
-import { Button } from '../../Button';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Forms/Input',
 	component: Input,
@@ -17,9 +15,9 @@ export default {
 		placeholder: { table: { category: 'Theme and layout' }, defaultValue: 'Placeholder' },
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
-		warning: { table: { disable: true } },
+		warning: { table: { category: 'Theme and layout' } },
 		size: {
-			table: { category: 'Theming and layout' },
+			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
 			options: ['mini', 'compact', 'default', 'large'],
 		},

@@ -62,11 +62,12 @@ const InputIcon = ({ size = 'small' }: { size?: string }) => {
 export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, propsRest: any, IOverrides: any) => {
 	const InputOver = IOverrides
 		? mergeOverrides(
-				overridesInput(props as any, dataProps, dataAria, propsRest) as any,
-				IOverrides?.props?.overrides as any,
-		  )
+			overridesInput(props as any, dataProps, dataAria, propsRest) as any,
+			IOverrides?.props?.overrides as any,
+		)
 		: overridesInput(props as any, dataProps, dataAria, propsRest);
 
+	console.log("InputOver :: ", InputOver, IOverrides)
 	return {
 		Root: {
 			props: {
@@ -79,7 +80,18 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 				},
 				style: {
 					borderRadius: '4px',
-					border: '1px solid var(--epods--border-color)',
+					borderTopWidth: '1px',
+					borderRightWidth: '1px',
+					borderBottomWidth: '1px',
+					borderLeftWidth: '1px',
+					borderTopStyle: 'solid',
+					borderRightStyle: 'solid',
+					borderBottomStyle: 'solid',
+					borderLeftStyle: 'solid',
+					borderTopColor: 'var(--epods--color-border)',
+					borderRightColor: 'var(--epods--color-border)',
+					borderBottomColor: 'var(--epods--color-border)',
+					borderLeftColor: 'var(--epods--color-border)',
 				},
 			},
 		},
@@ -93,11 +105,12 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 						? 'dd.mm.yyyy hh:mm - dd.mm.yyyy hh:mm'
 						: 'dd.mm.yyyy - dd.mm.yyyy'
 					: props.timeSelectStart
-					? 'dd.mm.yyyy hh:mm'
-					: 'dd.mm.yyyy',
+						? 'dd.mm.yyyy hh:mm'
+						: 'dd.mm.yyyy',
 				startEnhancer: <InputIcon size={props.size} />,
 				clearOnEscape: true,
 				overrides: { ...InputOver },
+				...IOverrides?.props
 			},
 		},
 		CalendarHeader: {
@@ -128,7 +141,7 @@ export const overrides = (props: ISmartProps, dataProps: any, dataAria: any, pro
 					List: {
 						style: () => ({
 							...borderRadius('var(--epods--border-radius)'),
-							backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+							backgroundColor: 'var(--epods--color-bg-third-elevation)',
 						}),
 					},
 					Option: {

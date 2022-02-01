@@ -34,7 +34,7 @@ export default {
 export const PlaygroundLite = ({
 	label,
 	items = [
-		{ label: 'Send', icon: 'send' },
+		{ id: "001-id", label: 'Send', icon: 'send' },
 		{ label: 'Preview', icon: false },
 		{ label: 'Save', icon: false },
 	],

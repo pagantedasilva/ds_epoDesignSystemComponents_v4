@@ -12,17 +12,18 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		endEnhancer,
 		groupPosition,
 		parentTheme,
+		buttongroupShape,
 		...rest
 	} = props;
-	
+
 	const _iconMargin =
 		props.size == 'large'
 			? 'var(--epods--button-large-icon-margin)'
 			: props.size == 'compact'
-			? 'var(--epods--button-compact-icon-margin)'
-			: props.size == 'mini'
-			? 'var(--epods--button-mini-icon-margin)'
-			: 'var(--epods--button-default-icon-margin)';
+				? 'var(--epods--button-compact-icon-margin)'
+				: props.size == 'mini'
+					? 'var(--epods--button-mini-icon-margin)'
+					: 'var(--epods--button-default-icon-margin)';
 
 	return {
 		BaseButton: {
@@ -33,6 +34,10 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 					...buttonKinds(newProps, isSelected, props.navigationStyle),
 					...shapes(props),
 					position: 'relative',
+					textOverflow: 'ellipsis',
+					overflow: 'hidden',
+					whiteSpace: 'nowrap',
+					maxWidth: '100%',
 				};
 			},
 			props: {

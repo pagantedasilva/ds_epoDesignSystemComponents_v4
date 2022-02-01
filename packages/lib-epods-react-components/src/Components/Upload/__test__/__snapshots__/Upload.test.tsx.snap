@@ -2,10 +2,10 @@
 
 exports[`Upload component is rendered 1`] = `
 <div
-  class="epo-upload-20x"
-  data-epo="epo-upload-20x"
+  class="epo-upload-30x"
+  data-epo="epo-upload-30x"
   data-testid="epo-upload"
-  part="epo-upload-20x"
+  part="epo-upload-30x"
 >
   <div
     class="p-fileupload p-fileupload-advanced p-component"
@@ -19,7 +19,6 @@ exports[`Upload component is rendered 1`] = `
       >
         <input
           accept="image/*"
-          multiple=""
           type="file"
         />
         <span
@@ -37,8 +36,7 @@ exports[`Upload component is rendered 1`] = `
         type="button"
       >
         <i
-          class="epo-icons icon-file_upload"
-          style="box-sizing: content-box;"
+          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo-icons icon-file_upload"
         />
         <span
           class="p-button-label p-c"
@@ -47,13 +45,12 @@ exports[`Upload component is rendered 1`] = `
         </span>
       </button>
       <button
-        class="p-button p-component pi-delete-button p-disabled"
+        class="p-button p-component pi-delete-button epo_ae p-disabled"
         disabled=""
         type="button"
       >
         <i
-          class="epo-icons icon-delete_sweep"
-          style="box-sizing: content-box;"
+          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_ap epo_ao epo-icons icon-delete_sweep"
         />
         <span
           class="p-button-label p-c"
@@ -69,11 +66,10 @@ exports[`Upload component is rendered 1`] = `
         <div />
       </div>
       <div
-        class="p-m-0 epo_ae epo_af"
+        class="p-m-0 epo_aq epo_ar"
       >
         <i
-          class="epo-icons icon-file_upload"
-          style="box-sizing: content-box; color: rgb(159, 164, 170);"
+          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_as epo_ao epo-icons icon-file_upload"
         />
         <span>
           Drag and drop files here to upload
@@ -86,10 +82,10 @@ exports[`Upload component is rendered 1`] = `
 
 exports[`Upload component upload list Delete All button is pressed 1`] = `
 <div
-  class="epo-upload-20x"
-  data-epo="epo-upload-20x"
+  class="epo-upload-30x"
+  data-epo="epo-upload-30x"
   data-testid="epo-upload-clear"
-  part="epo-upload-20x"
+  part="epo-upload-30x"
 >
   <div
     class="p-fileupload p-fileupload-advanced p-component"
@@ -103,7 +99,6 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
       >
         <input
           accept="image/*"
-          multiple=""
           type="file"
         />
         <span
@@ -121,8 +116,7 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         type="button"
       >
         <i
-          class="epo-icons icon-file_upload"
-          style="box-sizing: content-box;"
+          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo-icons icon-file_upload"
         />
         <span
           class="p-button-label p-c"
@@ -131,13 +125,12 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         </span>
       </button>
       <button
-        class="p-button p-component pi-delete-button p-disabled"
+        class="p-button p-component pi-delete-button epo_ae p-disabled"
         disabled=""
         type="button"
       >
         <i
-          class="epo-icons icon-delete_sweep"
-          style="box-sizing: content-box;"
+          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_ap epo_ao epo-icons icon-delete_sweep"
         />
         <span
           class="p-button-label p-c"
@@ -153,11 +146,10 @@ exports[`Upload component upload list Delete All button is pressed 1`] = `
         <div />
       </div>
       <div
-        class="p-m-0 epo_ae epo_af"
+        class="p-m-0 epo_aq epo_ar"
       >
         <i
-          class="epo-icons icon-file_upload"
-          style="box-sizing: content-box; color: rgb(159, 164, 170);"
+          class="undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_as epo_ao epo-icons icon-file_upload"
         />
         <span>
           Drag and drop files here to upload

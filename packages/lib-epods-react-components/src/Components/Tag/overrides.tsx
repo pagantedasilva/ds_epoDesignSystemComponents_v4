@@ -54,11 +54,11 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 								BaseButton: {
 									style: {
 										...paddingSize('0', '0', '0', '0'),
-										background: 'transparent',
+										backgroundColor: 'transparent',
 										height: '18px',
 										cursor: props.disabled ? 'not-allowed' : 'pointer',
 										':hover': {
-											background: 'transparent',
+											backgroundColor: 'transparent',
 										},
 									},
 								},

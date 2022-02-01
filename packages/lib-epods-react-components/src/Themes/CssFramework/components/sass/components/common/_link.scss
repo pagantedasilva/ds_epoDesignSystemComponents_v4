@@ -3,7 +3,7 @@
 :root ::part(epo-link-#{$version}) {
 	--epods--link-text: var(--epods--color-text-primary-action);
 	--epods--link-visited: var(--epods--color-link-text-visited);
-	--epods--link-hover: var(--epods--color-link-text-hover);
+	--epods--link-hover: var(--epods--color-link-text-hover); // TODO: not existing
 	--epods--link-active: var(--epods--color-link-text-active);
 	--epods--link-disabled: var(--epods--color-link-text-disabled);
 	--epods--link-icon-margin: 4px;
