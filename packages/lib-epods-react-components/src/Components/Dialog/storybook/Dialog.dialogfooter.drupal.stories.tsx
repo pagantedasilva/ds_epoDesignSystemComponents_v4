@@ -19,21 +19,18 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `export const AvoidRerender = ({ header = 'Dialog title', ...args }: IPropTypes) => {
+				code: `export const Example = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog header="Dialog header title" isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<PlaceholderComponent />
 				<DialogFooter>
-					<Button theme="tertiary" className="mr-auto">
-						More info...
-					</Button>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
-						Cancel
-					</Button>
-					<Button onClick={() => setIsOpen(false)}>Accept</Button>
+					<Link as="button" onClick={() => setIsOpen(false)} className="mr-auto">
+						Read more
+					</Link>
+					<Button onClick={() => setIsOpen(false)}>Next</Button>
 				</DialogFooter>
 			</Dialog>
 		</div>
@@ -44,12 +41,12 @@ export default {
 	},
 };
 
-export const Example = ({ header = 'Dialog title', ...args }: IPropTypes) => {
+export const Example = () => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog header="Dialog header title" isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<PlaceholderComponent />
 				<DialogFooter>
 					<Link as="button" onClick={() => setIsOpen(false)} className="mr-auto">

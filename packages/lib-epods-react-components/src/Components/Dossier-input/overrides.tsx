@@ -1,6 +1,6 @@
 /* eslint-disable react/react-in-jsx-scope */
 import { Overrides } from 'baseui/overrides';
-import { dropdownStyle, pointerCursor } from './styles';
+import { dropdownStyle, pointerCursor, popoverStyle } from './styles';
 import { MIcon } from '../Icon';
 import React from 'react';
 
@@ -49,13 +49,29 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 				>
 					<MIcon
 						icon={isExpanded ? 'keyboard_arrow_up' : 'keyboard_arrow_down'}
-						color={props.disabled ? 'var(--epods--color-grey-500)' : 'var(--epods--color-grey-950)'}
+						color={
+							props.disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)'
+						}
 						aria-hidden="true"
 						aria-label="Open modal"
 						size="18px"
 					/>{' '}
 				</span>
 			),
+		},
+		Popover: {
+			props: {
+				overrides: {
+					Body: {
+						style: () => ({
+							...popoverStyle(),
+						}),
+						props: {
+							'data-epo': 'epo-dossier-input',
+						},
+					},
+				},
+			},
 		},
 	} as Overrides<any>;
 };

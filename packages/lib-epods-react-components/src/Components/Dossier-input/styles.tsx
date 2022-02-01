@@ -2,7 +2,7 @@ import { StyleObject } from 'styletron-standard';
 
 export const modalContainer = () => {
 	return {
-		backgroundColor: 'var(--epods--color-bg-input)',
+		background: 'transparent',
 		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
 		marginLeft: 'var(--epods--space-inset-xxs)',
@@ -17,7 +17,7 @@ export const dropdownStyle = () => {
 
 export const blueContainer = () => {
 	return {
-		backgroundColor: 'var(--epods--color-bg-active)',
+		backgroundColor: 'var(--epods--color-bg-info)',
 		color: 'var(--epods--color-text-primary)',
 		display: 'flex',
 		flexDirection: 'column',
@@ -28,6 +28,7 @@ export const blueContainer = () => {
 export const boldSubtitle = () => {
 	return {
 		fontFamily: 'var(--epods--font-secondary-bold)',
+		color: 'var(--epods--color-text-primary)',
 		display: 'flex',
 		alignItems: 'center',
 	} as StyleObject;
@@ -35,6 +36,7 @@ export const boldSubtitle = () => {
 
 export const noResultsBoldText = () => {
 	return {
+		color: 'var(--epods--color-text-primary)',
 		marginLeft: 'var(--epods--space-inset-m)',
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
@@ -75,4 +77,10 @@ export const firstUserExamples = () => {
 export const pointerCursor = (props: any) => {
 	const { disabled, readOnly } = props;
 	return { cursor: disabled || readOnly ? 'not-allowed' : 'pointer' } as StyleObject;
+};
+
+export const popoverStyle = () => {
+	return {
+		marginTop: '2px',
+	} as StyleObject;
 };

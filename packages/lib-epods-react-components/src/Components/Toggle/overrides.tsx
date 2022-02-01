@@ -50,8 +50,8 @@ export const overrides = (props: IDummyProps): CheckboxOverrides => {
 			// },
 		},
 		Toggle: {
-			style: ({ $theme, $error, $checked, $isFocused }: any) => {
-				const styles = ToggleCircleStyles({ $theme, $error, $checked, $isFocused }) as StyleObject;
+			style: ({ $theme, $error, $checked, $isHovered, $isFocused }: any) => {
+				const styles = ToggleCircleStyles({ $theme, $error, $checked, $isHovered, $isFocused }) as StyleObject;
 				return {
 					...styles,
 					...(props.innerLabels

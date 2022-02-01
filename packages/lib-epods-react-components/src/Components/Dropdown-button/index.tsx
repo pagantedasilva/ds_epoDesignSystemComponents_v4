@@ -1,7 +1,9 @@
 import React from 'react';
-import { IDummyProps } from './types';
+import { ISmartProps } from './types';
 import { View } from './view';
 
-export const DropdownButton = (props: IDummyProps) => {
+export type DropdownButtonProps = ISmartProps;
+
+export const DropdownButton = (props: ISmartProps) => {
 	return <View {...props} />;
 };
