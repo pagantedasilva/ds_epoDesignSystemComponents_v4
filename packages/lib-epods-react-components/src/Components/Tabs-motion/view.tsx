@@ -55,6 +55,26 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		return max;
 	};
 
+	const renderAsItems = () => {
+		return (
+			props.items &&
+			props.items.map((item: any, index: number) => {
+				const TabPanelComponentOverride = item.content ? {} : { component: () => <></> };
+				return (
+					<Tab
+						key={index}
+						title={item.title}
+						overrides={{
+							TabPanel: {
+								...TabPanelComponentOverride,
+							},
+						}}
+					/>
+				);
+			})
+		);
+	};
+
 	return (
 		<div className={`${css(tabWrapperStyles(props))} ${props.className}`} ref={ref}>
 			{orientation === 'vertical'
@@ -76,7 +96,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						</IconLeft>
 				  )}
 			<Tabs
-				// ref={ref}  // TODO : not accepted review on the next version
 				activeKey={activeKey}
 				onChange={({ activeKey }: { activeKey: React.Key }) => setActiveKey(activeKey)}
 				orientation={orientation}
@@ -89,20 +108,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						: customOverrides(props, orientation)
 				}
 			>
-				
-				{props.items &&
-					props.items.map((item: any, index: number) => {
-						const TabPanelComponentOverride = item.content ? {} : {component: () => <></> }
-						return (
-							<Tab key={index} title={item.title} overrides={{
-							   TabPanel: {
-								   ...TabPanelComponentOverride
-							   }
-						   }} />
-						);
-					})}
-				
-				{!props.items && props.children }
+				{props.items ? renderAsItems() : props.children}
 			</Tabs>
 			{orientation === 'vertical'
 				? null

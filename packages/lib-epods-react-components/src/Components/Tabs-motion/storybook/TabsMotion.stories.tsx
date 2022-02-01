@@ -184,6 +184,30 @@ export const fitTabs = () => {
 	);
 };
 
+export const SizingOnlyWithJsonDefinition = (args: IPropTypes) => {
+	return (
+		<Tabs
+			items={[
+				{
+					content: 'Content Tab 0',
+					value: '0',
+					title: 'First',
+				},
+				{
+					content: 'Content Tab 1',
+					value: '1',
+					title: 'Second',
+				},
+				{
+					content: 'Content Tab 2',
+					value: '2',
+					title: 'Third',
+				},
+			]}
+		></Tabs>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState<any>('');

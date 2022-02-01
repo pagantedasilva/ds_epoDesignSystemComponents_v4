@@ -15,6 +15,8 @@ export const SIZE = {
 	large: 'large',
 };
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -22,7 +24,7 @@ export const SIZE = {
  */
 export interface ISharedOwnProps {
 	children?: ReactNode;
-	items?: { content?: ReactNode; value: string; title: string; allowed?: boolean }[];
+	items?: { content?: ReactNode; value: string; title: string; allowed?: boolean; size?: TSize }[];
 	fill?: string;
 	arrows?: boolean;
 	initTab?: number;
