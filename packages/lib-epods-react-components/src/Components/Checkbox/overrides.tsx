@@ -1,5 +1,4 @@
 import React from 'react';
-import { useStyletron } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
@@ -82,7 +81,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				children: (
 					<MIcon
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
-						//color="var(--epods--color-text-button)" TODO: review v3.0 theorically not longer needed
+						color="var(--epods--color-text-inverted)"
 						size="small"
 						style={CheckboxIcon(theme)}
 					/>
@@ -90,8 +89,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			},
 		},
 		Input: {
-			style: ({ $theme }: any) => {
-				return CheckboxInput($theme);
+			style: ({ $theme, $disabled }: any) => {
+				return CheckboxInput($theme, $disabled);
 			},
 			props: {
 				...getFormCustomProps(props),

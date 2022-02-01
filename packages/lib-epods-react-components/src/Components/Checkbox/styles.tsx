@@ -59,7 +59,7 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 			fontSize: '22px',
 			lineHeight: 'var(--epods--line-height-h3)',
 			verticalAlign: '0',
-			cursor: 'pointer',
+			cursor: disabled ? 'not-allowed' : 'pointer',
 			textShadow: isfocused
 				? '0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus)'
 				: 'none',
@@ -93,9 +93,9 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 	};
 };
 
-export const CheckboxInput = ($theme: any) => {
+export const CheckboxInput = ($theme: any, $disabled: boolean) => {
 	return {
-		cursor: 'pointer',
+		cursor: $disabled ? 'not-allowed' : 'pointer',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 	};
@@ -135,8 +135,8 @@ export const ALL_STYLES: any = {
 				justifyContent: 'center',
 			},
 			[PseudoState.DISABLED]: {
-				backgroundColor: 'var(--epods--checkbox-tickFillDisabled)',
-				...borderColor('var(--epods--checkbox-tickFillDisabled)'),
+				backgroundColor: 'var(--epods--color-bg-primary-disabled)',
+				...borderColor('var(--epods--color-border-light)'),
 				display: 'flex',
 				alignItems: 'center',
 				justifyContent: 'center',
@@ -176,20 +176,20 @@ export const ALL_STYLES: any = {
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.DISABLED]: {
-				backgroundColor: 'var(--epods--color-bluegrey-50)',
-				...borderColor('var(--epods--color-bluegrey-100)'),
+				backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)',
+				...borderColor('var(--epods--color-border-light)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 		},
 		[FormState.ERROR]: {
 			[PseudoState.DEFAULT]: {
 				backgroundColor: 'var(--epods--color-bluegrey-200)',
-				...borderColor('var(--epods--color-deeporange-800)'),
+				...borderColor('var(--epods--color-bg-toggle-error)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.HOVER]: {
 				backgroundColor: 'var(--epods--color-bluegrey-100)',
-				...borderColor('var(--epods--color-deeporange-800)'),
+				...borderColor('var(--epods--color-bg-toggle-error)'),
 				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
 			},
 			[PseudoState.DISABLED]: {
@@ -226,7 +226,7 @@ export const CheckboxCheckmark = (
 		// if it has an error, override focus ring color
 		...(props.error
 			? {
-					'--epods--color-bg-primary': 'var(--epods--color-deeporange-800)',
+					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
 			  }
 			: {}),
 		...($isFocused
