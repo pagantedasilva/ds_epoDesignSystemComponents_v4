@@ -111,8 +111,8 @@ export const analyseModel = (modelToAnalyse: Model, updateIfNeeded: boolean = fa
 		activeTabset: activeTabset,
 		prioTabset: prioTabset,
 		rootRow,
-		widthNeeded: size.widthNeeded,
-		heightNeeded: size.heightNeeded,
+		// widthNeeded: size.widthNeeded, // size object is missing and the build fails
+		// heightNeeded: size.heightNeeded,
 	};
 
 	return result;
