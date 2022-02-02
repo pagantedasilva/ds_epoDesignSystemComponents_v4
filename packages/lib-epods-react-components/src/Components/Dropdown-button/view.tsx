@@ -32,7 +32,7 @@ export const View = (props: IDummyProps) => {
 		...rest
 	} = props;
 
-	const _icon: { iconBefore?: string } = icon ? { iconBefore: icon } : {};
+	const _icon: { iconBefore?: React.ReactNode } = icon ? { iconBefore: icon } : {};
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
 
