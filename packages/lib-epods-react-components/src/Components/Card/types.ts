@@ -40,7 +40,7 @@ export interface ISharedOwnProps {
 	 * Content of the card
 	 */
 	children?: ReactNode;
-	contentPros?: any;
+	contentProps?: any;
 	contentStyles?: any;
 }
 

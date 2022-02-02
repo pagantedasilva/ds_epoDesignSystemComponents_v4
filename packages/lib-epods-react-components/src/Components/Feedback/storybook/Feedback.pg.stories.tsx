@@ -11,7 +11,7 @@ export default {
 	argTypes: {
 		kind: { table: { category: 'Theming and layout' }, type: 'radio', options: ['undefined', 'positive', 'info', 'warning', 'negative'] },
 		closeable: { table: { category: 'Theming and layout' }, type: 'boolean' },
-		noShadow: { table: { category: 'Theming and layout' }, type: 'boolean' },
+		displayBlock: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },
 		noEllipsis: { table: { category: 'Theming and layout' } },
 		autoHideDuration: {
@@ -65,7 +65,7 @@ export default {
 
 export const PlaygroundLite = ({ text = 'This is an example of a feedback message', ...args }: IPropTypes) => {
 	return (
-		<div className="p-m my-0">
+		<div className="p-m my-0" style={{ height: '120px' }}>
 			<Feedback {...args} text={text} />
 		</div>
 	);

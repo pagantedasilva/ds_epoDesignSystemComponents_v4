@@ -1,4 +1,4 @@
-import { StatefulPanelProps } from 'baseui/accordion';
+import { StatefulPanelProps as _StatefulPanelProps } from 'baseui/accordion';
 import React from 'react';
 import { ISmartProps } from './types';
 import { StatefulViewPanel, ViewPanel } from './viewPanel';
@@ -6,6 +6,7 @@ import { StatefulViewPanel, ViewPanel } from './viewPanel';
 export { PanelFooter } from './viewPanel';
 
 export type PanelProps = ISmartProps;
+export type StatefulPanelProps = ISmartProps & _StatefulPanelProps;
 
 export const StatefulPanel = (props: ISmartProps & StatefulPanelProps) => {
 	return <StatefulViewPanel {...props} />;

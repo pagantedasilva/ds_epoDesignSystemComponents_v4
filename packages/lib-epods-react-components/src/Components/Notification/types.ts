@@ -19,11 +19,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Notification text content
 	 */
-	text: string;
-	/**
-	 * Notification component content
-	 */
-	layout?: ReactNode;
+	text?: string;
 	/**
 	 * Notification title (bold text)
 	 */

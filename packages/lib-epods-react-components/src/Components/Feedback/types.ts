@@ -35,7 +35,7 @@ export interface ISharedOwnProps {
 	 */
 	displayTitleOnTooltip?: boolean;
 	noEllipsis?: boolean;
-	noShadow?: boolean;
+	displayBlock?: boolean;
 	hideIcon?: boolean;
 	/**
 	 * A ref to access to the close button element.

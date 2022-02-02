@@ -1,12 +1,9 @@
 import React from 'react';
 
-import { Notification as _Notification, IPropTypes } from './NotificationDoc';
+import { Notification, NotificationProps } from '..';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { Notification, NotificationFooter } from '..';
 import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
-import { Link } from '../../Link';
-import { Button } from '../../Button';
 export default {
 	title: 'Drupal/Overlays/Notification',
 	component: Notification,
@@ -27,8 +24,6 @@ export default {
 			table: { category: 'Content' },
 			defaultValue: 'User communication coming from the system or from another user, i.e., inbox message',
 		},
-		customContent: { table: { category: 'Non-properties' }, type: 'boolean', defaultValue: false },
-		layout: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
 		link: { table: { disable: true } },
 		children: { table: { disable: true } },
@@ -64,19 +59,14 @@ export default {
 };
 
 export const PlaygroundLite = ({
-			text = 'User communication coming from the system or from another user, i.e., inbox message',
-			externalLink = { text: 'Take action', action: () => alert('click') },
-			link = { text: 'Open page', url: 'javascript:void(0)' },
-			...args
-		}: IPropTypes & { customContent: boolean }) => (
-			<div
-				className="px-m my-0"
-				style={{
-					height: '150px',
-				}}
-			>
-				<Notification {...args} text={text} externalLink={externalLink} link={link}>
-					{args.customContent && <PlaceholderComponent />}
-				</Notification>
-			</div>
-		);
+	text = 'User communication coming from the system or from another user, i.e., inbox message',
+	externalLink = { text: 'Take action', action: () => alert('click') },
+	link = { text: 'Open page', url: 'javascript:void(0)' },
+	...args
+}: NotificationProps) => (
+	<div
+		className="px-m pb-l my-0"
+	>
+		<Notification {...args} text={text} externalLink={externalLink} link={link} />
+	</div>
+);

@@ -24,7 +24,7 @@ export default {
 		onKeyDown: { table: { disable: true } },
 		disabled: { table: { disable: true } },
 		expanded: { table: { disable: true } },
-		withoutContainer: { table: { disable: true } },
+		accordionList: { table: { disable: true } },
 		renderPanelContent: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		'header-props': { table: { disable: true } },
