@@ -10,7 +10,7 @@ export interface IPropTypes extends ISmartProps {
 	/**
 	 * Defines the icon for each item list
 	 */
-	icon?: string;
+	icon?: React.ReactNode;
 	/**
 	 * Content of the Dropdown button
 	 */

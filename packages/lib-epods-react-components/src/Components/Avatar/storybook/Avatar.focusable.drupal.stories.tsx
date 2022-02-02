@@ -6,6 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { useStyletron } from '../../../Themes';
+import { Button } from '../../Button';
 export default {
 	title: 'Drupal/Information/Avatar/Focusable',
 	component: Avatar,
@@ -47,18 +48,15 @@ export default {
 export const Example = () => {
 	const [css] = useStyletron();
 	return (
-		<span
-			tabIndex={0} role='button'
+		<Button
+			//tabIndex={0} role='button'
+			theme="minimal"
 			onClick={() => console.log("onclick event")}
-			onKeyPress={() => console.log("onclick event")}
-			className={`d-inline-flex align-items-center rounded-sm ${css({
-				cursor: 'pointer',
-				':hover': { ...focusRing },
-				':focus': { ...focusRing }
-			})}`
+			//onKeyPress={() => console.log("onclick event")}
+			className={`d-inline-flex align-items-center`
 			}>
 			<Avatar name={'Florinel Maierean'}></Avatar>
 			<span className="ml-s">{'Florinel Maierean'}</span>
-		</span >
+		</Button >
 	);
 };

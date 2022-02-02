@@ -14,11 +14,13 @@ export default {
 		},
 		size: {
 			table: { category: 'Control and layout' },
-			control: { type: 'radio' },
+			control: { type: 'select' },
 			options: ['mini', 'compact', 'default', 'large'],
 		},
 		labeledBy: {
 			table: { category: 'Control and layout' },
+			control: { type: 'select' },
+			options: ['label', 'icon', 'icon-label'],
 		},
 		labelFromOptions: {
 			table: { category: 'Control and layout' },
@@ -61,5 +63,7 @@ export const PlaygroundLite = ({
 	],
 	...args
 }) => {
-	return <SplitButton {...args} label={label} items={items} />;
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton {...args} label={label} items={items} />
+	</div>;
 };

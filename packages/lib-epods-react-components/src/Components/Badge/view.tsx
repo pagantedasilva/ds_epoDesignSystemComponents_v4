@@ -4,7 +4,7 @@ import { BadgeStyles } from './styles';
 import { IBadgeProps } from './types';
 
 export const View = (props: IBadgeProps & { rootref: any }) => {
-	const { rootref, className, disabled = false, theme="grey", ...rest } = props;
+	const { rootref, className, disabled = false, theme = "grey", ...rest } = props;
 	const [css] = useStyletron();
 	const classNames = className ? css(BadgeStyles(theme, disabled)) + ' ' + className : css(BadgeStyles(theme, disabled));
 
