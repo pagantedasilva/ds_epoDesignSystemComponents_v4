@@ -180,29 +180,29 @@ export const ALL_STYLES: any = {
 			[PseudoState.DEFAULT]: {
 				backgroundColor: 'var(--epods--color-bluegrey-200)',
 				...borderColor('var(--epods--color-bluegrey-500)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.HOVER]: {
 				backgroundColor: 'var(--epods--color-bluegrey-100)',
 				...borderColor('var(--epods--color-bluegrey-500)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.DISABLED]: {
 				backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)',
 				...borderColor('var(--epods--color-border-light)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 		},
 		[FormState.ERROR]: {
 			[PseudoState.DEFAULT]: {
 				backgroundColor: 'var(--epods--color-bluegrey-200)',
 				...borderColor('var(--epods--color-bg-toggle-error)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.HOVER]: {
 				backgroundColor: 'var(--epods--color-bluegrey-100)',
 				...borderColor('var(--epods--color-bg-toggle-error)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.DISABLED]: {
 				// Not on DS

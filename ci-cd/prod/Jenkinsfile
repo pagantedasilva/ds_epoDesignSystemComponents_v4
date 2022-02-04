@@ -22,7 +22,7 @@ pipelineBuildNpmModule {
       reportFile: 'test_results/jest-tests-report.html'
     ],
     dir : ".",
-    testCmds: "npm run lib-react-ui:test",
+    testCmds: "npm run lib-react-ui:test:snapshot",
     testReportCmds: "echo 'skip'"
 
   ]

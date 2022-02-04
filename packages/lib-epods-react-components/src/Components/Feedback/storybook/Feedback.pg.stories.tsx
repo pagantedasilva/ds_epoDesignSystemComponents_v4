@@ -65,7 +65,7 @@ export default {
 
 export const PlaygroundLite = ({ text = 'This is an example of a feedback message', ...args }: IPropTypes) => {
 	return (
-		<div className="p-m my-0" style={{ height: '120px' }}>
+		<div className="p-m my-0" style={{ height: '120px', paddingRight: '80px' }}>
 			<Feedback {...args} text={text} />
 		</div>
 	);

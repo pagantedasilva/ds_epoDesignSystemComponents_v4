@@ -23,7 +23,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		reverse,
 		activateOnFocus = false,
 		overrides,
-		size,
+		size = "default",
 		...rest
 	} = props;
 	const IconRight = IconContainerF(props, 'right');

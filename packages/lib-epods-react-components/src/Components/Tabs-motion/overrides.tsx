@@ -67,7 +67,15 @@ export const customTabOverrides = (item: TItem, size: TSize) => {
 		},
 		Tab: {
 			style: () => {
-				return { ...selectedSize, display: 'flex', justifyContent: 'flex-end' };
+				return {
+					...selectedSize,
+					flexShrink: '0',
+					backgroundColor: 'var(--epods--color-bg-transparent)',
+					color: 'var(--epods--color-text-tab)',
+					fontFamily: 'var(--epods--font-base-semibold)',
+					padding: 'var(--epods--tab-padding)',
+					borderRadius: '0',
+				};
 			},
 		},
 	};

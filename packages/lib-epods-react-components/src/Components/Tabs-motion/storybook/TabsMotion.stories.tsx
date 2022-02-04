@@ -27,6 +27,11 @@ export default {
 		onChange: { table: { category: 'Events' } },
 		renderAll: { table: { disable: true } },
 		id: { table: { category: 'Root item properties' } },
+		size: {
+			table: { category: 'Layout and content' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {
@@ -225,7 +230,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -271,8 +276,8 @@ export const RefOverrides = () => {
 					onClick={() => {
 						setValue(
 							'Check console log \n -------------------------\n ' +
-								'(Ref injected via overrides) \n -------------------------\n\n ' +
-								JSON.stringify(myRef, f, 4),
+							'(Ref injected via overrides) \n -------------------------\n\n ' +
+							JSON.stringify(myRef, f, 4),
 						);
 						console.log('myRef :: ', myRef);
 					}}
