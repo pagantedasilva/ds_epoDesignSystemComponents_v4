@@ -26,6 +26,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		children,
 		error,
 		positive,
+		size,
 		...rest
 	} = HTMLAttrs.rest;
 	return {
@@ -44,26 +45,26 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		},
 		Label: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxLabel($theme, $disabled, props);
+				return CheckboxLabel($theme, $disabled, size, props);
 			},
 		},
 		Checkmark: {
 			component: props.checkmarkIcon
 				? ({ $isFocused, $disabled, $checked }: any) => {
-						return (
-							//TODO: find a way of using:
-							// - theme.checkbox.tickIconFont
-							<CheckboxCustomIcon
-								isfocused={$isFocused.toString()}
-								disabled={$disabled}
-								className={'material-icons'}
-								checkmarkiconactive={props.checkmarkIconActive}
-								checked={$checked}
-							>
-								{props.checkmarkIcon}
-							</CheckboxCustomIcon>
-						);
-				  }
+					return (
+						//TODO: find a way of using:
+						// - theme.checkbox.tickIconFont
+						<CheckboxCustomIcon
+							isfocused={$isFocused.toString()}
+							disabled={$disabled}
+							className={'material-icons'}
+							checkmarkiconactive={props.checkmarkIconActive}
+							checked={$checked}
+						>
+							{props.checkmarkIcon}
+						</CheckboxCustomIcon>
+					);
+				}
 				: undefined,
 			style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }: any) => {
 				return CheckboxCheckmark(
