@@ -6,7 +6,8 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { Tab } from '../Tab-motion';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { MIcon } from '../Icon';
-import { overrides as customOverrides } from './overrides';
+import { customTabOverrides, overrides as customOverrides } from './overrides';
+import { Check } from 'baseui/icon';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
@@ -23,6 +24,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		reverse,
 		activateOnFocus = false,
 		overrides,
+		size,
 		...rest
 	} = props;
 	const IconRight = IconContainerF(props, 'right');
@@ -59,17 +61,15 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		return (
 			props.items &&
 			props.items.map((item: any, index: number) => {
-				const TabPanelComponentOverride = item.content ? {} : { component: () => <></> };
 				return (
 					<Tab
 						key={index}
 						title={item.title}
-						overrides={{
-							TabPanel: {
-								...TabPanelComponentOverride,
-							},
-						}}
-					/>
+						overrides={customTabOverrides(item, size)}
+						artwork={item.icon ? item.icon : null}
+					>
+						{item.content}
+					</Tab>
 				);
 			})
 		);

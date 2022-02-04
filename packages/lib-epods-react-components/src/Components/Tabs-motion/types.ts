@@ -15,7 +15,16 @@ export const SIZE = {
 	large: 'large',
 };
 
-export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string | undefined;
+
+export type TItem = {
+	content?: ReactNode;
+	value: string;
+	title: string;
+	allowed?: boolean;
+	size?: TSize;
+	icon?: ReactNode;
+};
 
 /**
  * ---------------------------------
@@ -24,7 +33,7 @@ export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
  */
 export interface ISharedOwnProps {
 	children?: ReactNode;
-	items?: { content?: ReactNode; value: string; title: string; allowed?: boolean; size?: TSize }[];
+	items?: TItem[];
 	fill?: string;
 	arrows?: boolean;
 	initTab?: number;
@@ -33,6 +42,7 @@ export interface ISharedOwnProps {
 	className?: string;
 	fitTabs?: boolean;
 	noUnderline?: boolean;
+	size?: TSize;
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}

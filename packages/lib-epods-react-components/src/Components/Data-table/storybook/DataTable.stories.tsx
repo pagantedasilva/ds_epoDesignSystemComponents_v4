@@ -338,7 +338,7 @@ export const Filter = () => {
 				globalFilter={globalFilter}
 				emptyMessage="No records found"
 			>
-				<Column``
+				<Column
 					field="year"
 					header="Year"
 					filter

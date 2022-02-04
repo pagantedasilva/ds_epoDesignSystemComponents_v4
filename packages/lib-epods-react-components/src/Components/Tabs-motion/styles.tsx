@@ -28,14 +28,13 @@ export const tabsSizes: { [key: string]: { fontSize: string; lineHeight: string 
 	},
 };
 
-export const isPresetTabsSize = (size: TSize) => ['large', 'default', 'compact', 'mini'].includes(size);
+export const isPresetTabsSize = (size: TSize) => size && ['large', 'default', 'compact', 'mini'].includes(size);
 
 export const tabRootStyles = (reverse: boolean, orientation: string, size: TSize) => {
 	return {
 		flexDirection: reverse ? (orientation === 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
 		display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
 		fontFamily: 'var(--epods--font-base)',
-		...(isPresetTabsSize(size) ? tabsSizes[size] : {}),
 	};
 };
 

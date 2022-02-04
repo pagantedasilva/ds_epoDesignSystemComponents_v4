@@ -1,7 +1,15 @@
 import { StyleObject } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { tabHighlightStyles, tabBorderStyles, tabListStyles, tabRootStyles } from './styles';
+import {
+	tabHighlightStyles,
+	tabBorderStyles,
+	tabListStyles,
+	tabRootStyles,
+	isPresetTabsSize,
+	tabsSizes,
+} from './styles';
 import * as meta from '../../meta-data.json';
+import { TItem, TSize } from './types';
 
 export const overrides = (props: any, orientation: any) => {
 	const {
@@ -46,6 +54,25 @@ export const overrides = (props: any, orientation: any) => {
 				return {
 					...tabListStyles(props),
 				};
+			},
+		},
+	};
+};
+
+export const customTabOverrides = (item: TItem, size: TSize) => {
+	const TabPanelComponentOverride = item.content ? {} : { component: () => null };
+	const selectedSize = size && isPresetTabsSize(size) ? tabsSizes[size] : {};
+
+	return {
+		TabPanel: {
+			...TabPanelComponentOverride,
+		},
+		ArtworkContainer: {
+			style: { marginRight: '2px' },
+		},
+		Tab: {
+			style: () => {
+				return { ...selectedSize, display: 'flex', justifyContent: 'flex-end' };
 			},
 		},
 	};

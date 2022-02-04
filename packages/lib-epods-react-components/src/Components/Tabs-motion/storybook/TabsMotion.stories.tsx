@@ -102,7 +102,7 @@ export const HeaderColor = (args: IPropTypes) => {
 					},
 				]}
 			></Tabs>
-			text after
+			Content out of the tab content
 		</>
 	);
 };
@@ -192,18 +192,22 @@ export const SizingOnlyWithJsonDefinition = (args: IPropTypes) => {
 					content: 'Content Tab 0',
 					value: '0',
 					title: 'First',
+					// icon: () => <MIcon icon="open_in_new" />,
 				},
 				{
 					content: 'Content Tab 1',
 					value: '1',
 					title: 'Second',
+					icon: () => <MIcon icon="open_in_new" />,
 				},
 				{
 					content: 'Content Tab 2',
 					value: '2',
 					title: 'Third',
+					icon: () => <MIcon icon="open_in_new" />,
 				},
 			]}
+			size="default"
 		></Tabs>
 	);
 };
