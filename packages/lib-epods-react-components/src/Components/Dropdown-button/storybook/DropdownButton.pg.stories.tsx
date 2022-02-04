@@ -10,13 +10,10 @@ export default {
 	title: 'Drupal/Basics/DropdownButton',
 	component: DropdownButton,
 	argTypes: {
-		theme: {
-			table: { category: 'Control and layout' },
-			options: ['primary', 'secondary', 'tertiary', 'toggle'],
-		},
+		theme: { table: { category: 'Layout and content' }, options: ['primary', 'secondary', 'tertiary', 'toggle'] },
 		size: {
-			table: { category: 'Control and layout' },
-			control: { type: 'select' },
+			table: { category: 'Layout and content' },
+			control: { type: 'radio' },
 			options: ['mini', 'compact', 'default', 'large'],
 		},
 		icon: { table: { category: 'Layout and content' }, defaultValue: 'mode_edit' },

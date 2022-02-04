@@ -48,9 +48,15 @@ export default {
 export const Info = (args: IPropTypes) => {
 	return (
 		<Tabs arrows>
-			<Tab title="First">Content 1</Tab>
-			<Tab title="Second">Content 2</Tab>
-			<Tab title="Third">Content 3</Tab>
+			<Tab key="0" title="First">
+				Content 1
+			</Tab>
+			<Tab key="1" title="Second">
+				Content 2
+			</Tab>
+			<Tab key="2" title="Third">
+				Content 3
+			</Tab>
 		</Tabs>
 	);
 };
@@ -67,6 +73,7 @@ export const Navigation = (args: IPropTypes) => {
 		</>
 	);
 };
+
 export const Icon = (args: IPropTypes) => {
 	return (
 		<Tabs>
@@ -102,7 +109,7 @@ export const HeaderColor = (args: IPropTypes) => {
 					},
 				]}
 			></Tabs>
-			text after
+			Content out of the tab content
 		</>
 	);
 };
@@ -181,6 +188,34 @@ export const fitTabs = () => {
 			<Tab title="Second">Content 2</Tab>
 			<Tab title="Third">Content 3</Tab>
 		</Tabs>
+	);
+};
+
+export const SizingOnlyWithJsonDefinition = (args: IPropTypes) => {
+	return (
+		<Tabs
+			items={[
+				{
+					content: 'Content Tab 0',
+					value: '0',
+					title: 'First',
+					// icon: () => <MIcon icon="open_in_new" />,
+				},
+				{
+					content: 'Content Tab 1',
+					value: '1',
+					title: 'Second',
+					icon: () => <MIcon icon="open_in_new" />,
+				},
+				{
+					content: 'Content Tab 2',
+					value: '2',
+					title: 'Third',
+					icon: () => <MIcon icon="open_in_new" />,
+				},
+			]}
+			size="default"
+		></Tabs>
 	);
 };
 

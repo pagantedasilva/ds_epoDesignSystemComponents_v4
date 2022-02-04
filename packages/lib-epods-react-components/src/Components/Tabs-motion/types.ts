@@ -1,8 +1,6 @@
 import { TabsProps } from 'baseui/tabs-motion';
-import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
-//import { TabsProps } from 'baseui/tabs-motion';
 
 export const TYPE = {
 	select: 'select',
@@ -15,6 +13,17 @@ export const SIZE = {
 	large: 'large',
 };
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string | undefined;
+
+export type TItem = {
+	content?: ReactNode;
+	value: string;
+	title: ReactNode;
+	allowed?: boolean;
+	size?: TSize;
+	icon?: ReactNode;
+};
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -22,7 +31,7 @@ export const SIZE = {
  */
 export interface ISharedOwnProps {
 	children?: ReactNode;
-	items?: { content?: ReactNode; value: string; title: React.ReactNode; allowed?: boolean }[];
+	items?: TItem[];
 	fill?: string;
 	arrows?: boolean;
 	initTab?: number;
@@ -31,6 +40,7 @@ export interface ISharedOwnProps {
 	className?: string;
 	fitTabs?: boolean;
 	noUnderline?: boolean;
+	size?: TSize;
 }
 
 export interface ITabsPropsLite extends Omit<TabsProps, 'children'> {}
