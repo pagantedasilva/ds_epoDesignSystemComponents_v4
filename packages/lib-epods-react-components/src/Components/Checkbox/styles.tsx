@@ -1,19 +1,41 @@
 import { styled } from 'baseui';
-import { StyleObject } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
-import { IDummyProps } from './types';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
+import { IDummyProps, TSize } from './types';
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing'
+
+const CheckboxLabelFontSizes: { [key: string]: string } = {
+	large: 'var(--epods--checkbox-label-large-font-size)',
+	default: 'var(--epods--checkbox-label-default-font-size)',
+	compact: 'var(--epods--checkbox-label-compact-font-size)',
+	mini: 'var(--epods--checkbox-label-mini-font-size)',
+};
+
+const CheckboxLabelLineHeightSizes: { [key: string]: string } = {
+	large: 'var(--epods--checkbox-label-large-line-height)',
+	default: 'var(--epods--checkbox-label-default-line-height)',
+	compact: 'var(--epods--checkbox-label-compact-line-height)',
+	mini: 'var(--epods--checkbox-label-mini-line-height)',
+};
+
+const getFontSize = (size: TSize) => {
+	const isPresetFontSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	return isPresetFontSize ? CheckboxLabelFontSizes[size] : size;
+};
+
+const getLineHeight = (size: TSize) => {
+	const isPresetLineHeight = ['large', 'default', 'compact', 'mini'].includes(size);
+	return isPresetLineHeight ? CheckboxLabelLineHeightSizes[size] : size;
+};
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement }) => {
 	return {
 		marginLeft: labelplacement === 'left' ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
-		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
+		marginBottom: $theme.checkbox.labelPadding,
 		marginRight: labelplacement === 'left' ? '42px' : $theme.checkbox.labelHPadding,
-		//alignItems: 'center',
 		textAlign: labelplacement === 'left' ? 'right' : 'left',
 
-		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: $theme.checkbox.descriptionHeight,
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.checkbox.descriptionSize,
 
@@ -77,7 +99,7 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	};
 };
 
-export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: IDummyProps) => {
+export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, size: TSize, props: IDummyProps) => {
 	return {
 		paddingLeft: props.children ? $theme.checkbox.labelPadding : '0',
 		alignItems: 'center',
@@ -85,9 +107,9 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: getLineHeight(size),
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: $theme.radio.labelSize,
+		fontSize: getFontSize(size),
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,
 	};
@@ -215,7 +237,7 @@ export const CheckboxCheckmark = (
 	const styles = ALL_STYLES[state][formState][pseudoState];
 
 	return {
-		// override base web defaults
+		// override for base web defaults
 		...marginSize('0', '0', '0', '0'),
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
@@ -226,18 +248,18 @@ export const CheckboxCheckmark = (
 		// if it has an error, override focus ring color
 		...(props.error
 			? {
-					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
-			  }
+				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			}
 			: {}),
 		...($isFocused
 			? $checked || $isIndeterminate
 				? // if checked, add the focusring with gap, otherwise, merge inner box
-				  // shadow on the focusRingNGap
-				  focusRing
+				// shadow on the focusRingNGap
+				focusRing
 				: {
-						...focusRingNoGap,
-						boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
-				  }
+					...focusRingNoGap,
+					boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
+				}
 			: {}),
 	};
 };
