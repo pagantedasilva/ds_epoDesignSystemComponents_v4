@@ -17,15 +17,26 @@ export default {
 					<Primary />
 				</div>
 			),
-		},
-	},
-};
-
-export const Example = ({ children = 'Button', ...args }: any) => (
+			source: {
+				type: 'code',
+				code: `export const Example = () => (
 	<div className="p-m">
 		<TButton tooltip={{
 			content: 'Manager page',
 			placement: 'bottomLeft',
-		}} {...args} >{children}</TButton>
+		}}>Button</TButton>
+	</div>
+);`
+			},
+		},
+	},
+};
+
+export const Example = () => (
+	<div className="p-m">
+		<TButton tooltip={{
+			content: 'Manager page',
+			placement: 'bottomLeft',
+		}}>Button</TButton>
 	</div>
 );

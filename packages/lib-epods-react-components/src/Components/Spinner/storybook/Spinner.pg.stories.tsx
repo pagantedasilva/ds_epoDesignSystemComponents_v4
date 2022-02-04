@@ -9,34 +9,16 @@ export default {
 	argTypes: {
 		size: { table: { category: 'Theming and size' }, options: ['small', 'medium', 'large'] },
 		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'success', 'warning'] },
-		customSize: { table: { category: 'Theming and size' }, 
-			type: 'text',
-			name: (
-				<>
-					{'customSize'} <small style={{ color: '#666' }}>{'(e.g.: 25px)'}</small>
-				</>
-			), },
-		customWidth: { table: { category: 'Theming and size' }, 
-			type: 'text',
-			name: (
-				<>
-					{'customWidth'} <small style={{ color: '#666' }}>{'(e.g.: 8px)'}</small>
-				</>
-			), },
-		customTrackColor: { table: { category: 'Theming and size' }, 
-			type: 'text',
-			name: (
-				<>
-					{'customTrackColor'} <small style={{ color: '#666' }}>{'(e.g.: var(--epods--color-bg-inactive))'}</small>
-				</>
-			), },
-		customActiveColor: { table: { category: 'Theming and size' }, 
-			type: 'text',
-			name: (
-				<>
-					{'customActiveColor'} <small style={{ color: '#666' }}>{'(e.g.: red)'}</small>
-				</>
-			), },
+		customSize: { table: { disable: true } },
+		customWidth: { table: { disable: true } },
+		customTrackColor: { table: { disable: true } },
+		customActiveColor: { table: { disable: true } },
+		id: { table: { disable: true } },
+		'root-ref': { table: { disable: true } },
+		className: { table: { disable: true } },
+		'root-role': { table: { disable: true } },
+		'root-tabindex': { table: { disable: true } },
+		'root-props': { table: { disable: true } },
 	},
 	parameters: {
 		docs: {

@@ -10,7 +10,6 @@ export default {
 	title: 'Drupal/Navigation/Stepper',
 	component: Stepper,
 	argTypes: {
-		title: { table: { category: 'Content' }, defaultValue: 'Stepper' },
 		id: { table: { disable: true } },
 		activeIndex: { table: { category: 'Content' } },
 		model: { table: { disable: true } },

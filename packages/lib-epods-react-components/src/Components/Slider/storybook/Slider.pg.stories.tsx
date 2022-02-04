@@ -17,10 +17,22 @@ export default {
 		},
 		kind: { table: { category: 'Theme and layout' }, options: ['circle', 'default'] },
 		disabled: { table: { category: 'Theme and layout' } },
-		value: { table: { disable: true } },
-		min: { table: { category: 'Control' }, defaultValue: 0 },
-		max: { table: { category: 'Control' }, defaultValue: 10 },
-		step: { table: { category: 'Control' }, defaultValue: 1 },
+		value: {
+			table: { disable: true },
+			control: { type: 'boolean' }
+		},
+		min: {
+			table: { category: 'Control' }, defaultValue: 0,
+			control: { type: 'number' }
+		},
+		max: {
+			table: { category: 'Control' }, defaultValue: 10,
+			control: { type: 'number' }
+		},
+		step: {
+			table: { category: 'Control' }, defaultValue: 1,
+			control: { type: 'number' }
+		},
 		onChange: { table: { disable: true } },
 		onFinalChange: { table: { disable: true } },
 		// -----------------------------------

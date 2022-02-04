@@ -62,7 +62,6 @@ export const Example = () => {
 				width: '400px',
 				height: '450px',
 			}}
-			data-epo="epo-datepicker"
 		>
 			<FormControl label={'Exclude dates'}>
 				<Datepicker

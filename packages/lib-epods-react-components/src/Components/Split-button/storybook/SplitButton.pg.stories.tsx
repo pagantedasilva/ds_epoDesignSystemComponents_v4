@@ -9,14 +9,37 @@ export default {
 	component: SplitButton,
 	argTypes: {
 		theme: {
-			table: { category: 'Theming and layout' },
+			table: { category: 'Control and layout' },
 			options: ['primary', 'secondary', 'tertiary', 'toggle'],
 		},
 		size: {
-			table: { category: 'Theming and layout' },
-			control: { type: 'radio' },
+			table: { category: 'Control and layout' },
+			control: { type: 'select' },
 			options: ['mini', 'compact', 'default', 'large'],
 		},
+		labeledBy: {
+			table: { category: 'Control and layout' },
+			control: { type: 'select' },
+			options: ['label', 'icon', 'icon-label'],
+		},
+		labelFromOptions: {
+			table: { category: 'Control and layout' },
+		},
+		toogleActionButton: {
+			table: { category: 'Control and layout' },
+		},
+		label: {
+			table: { category: 'Control and layout' },
+		},
+		icon: {
+			table: { category: 'Control and layout' },
+		},
+		disabled: {
+			table: { category: 'Control and layout' },
+		},
+		onItemSelect: { table: { disable: true } },
+		onClickActionButton: { table: { disable: true } },
+		items: { table: { disable: true } },
 	},
 	parameters: {
 		docs: {
@@ -40,5 +63,7 @@ export const PlaygroundLite = ({
 	],
 	...args
 }) => {
-	return <SplitButton {...args} label={label} items={items} />;
+	return <div className="p-m" style={{ height: '200px' }}>
+		<SplitButton {...args} label={label} items={items} />
+	</div>;
 };

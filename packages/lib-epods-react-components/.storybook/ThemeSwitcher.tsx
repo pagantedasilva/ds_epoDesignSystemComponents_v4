@@ -27,7 +27,7 @@ export const ThemeSwitcher = ({ children }: any) => {
 			const classesWithSwitchedThemeValue = docRootClasses.includes('light')
 				? docRootClasses.replace('light', 'dark')
 				: docRootClasses.replace('dark', 'light');
-				themedocClass = classesWithSwitchedThemeValue;
+			themedocClass = classesWithSwitchedThemeValue;
 		}
 
 		rootElement && rootElement.setAttribute('class', themeClass);
@@ -39,11 +39,12 @@ export const ThemeSwitcher = ({ children }: any) => {
 	};
 
 	return (
-		<div className={'p-m bg-body text-body'} style={{height: '100%', padding: '16px 16px 48px !important'}}>
-			<div className="float-right">
+		<div className={'p-m bg-body text-body position-relative'} style={{ height: '100%', padding: '16px 16px 48px !important' }}>
+			<div className="float-right position-absolute" style={{ top: '24px', right: '24px', zIndex: 999999999999 }}>
 				<Button
 					aria-label="theme switcher"
-					theme="toggle-phantom"
+					theme="secondary"
+					//shape="pill"
 					className="bg-transparent"
 					iconBefore={value ? 'wb_incandescent' : 'wb_sunny'}
 					onClick={() => {

@@ -19,24 +19,47 @@ export default {
 					<Primary />
 				</div>
 			),
+			source: {
+				type: 'code',
+				code: `export const Example = () => {
+	return (
+		<div style={{ height: '80px' }}>
+			<Button className="mr-s" endEnhancer={<FileDownload />} theme="toggle">
+				Download
+			</Button>
+			<Button className="mr-s" startEnhancer={<Fullscreen />} theme="toggle" isSelected>
+				Full screen
+			</Button>
+			<TButton tooltip={{
+				content: 'Close',
+				placement: 'bottomLeft',
+			}} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary" />
+			<TButton tooltip={{
+				content: 'Send',
+				placement: 'bottomLeft',
+			}} className="mr-s" iconAfter="send" aria-label="action_name" />
+		</div>
+	);
+};`
+			},
 		},
 	},
 };
 
-export const Example = ({ children = 'Button', className, iconAfter, theme, ...args }: any) => {
+export const Example = () => {
 	return (
 		<div style={{ height: '80px' }}>
-			<Button {...args} className="mr-s" endEnhancer={<FileDownload />} theme="toggle">
+			<Button className="mr-s" endEnhancer={<FileDownload />} theme="toggle">
 				Download
 			</Button>
-			<Button {...args} className="mr-s" startEnhancer={<Fullscreen />} theme="toggle" isSelected>
+			<Button className="mr-s" startEnhancer={<Fullscreen />} theme="toggle" isSelected>
 				Full screen
 			</Button>
-			<TButton {...args} tooltip={{
+			<TButton tooltip={{
 				content: 'Close',
 				placement: 'bottomLeft',
 			}} className="mr-s" iconBefore="close" aria-label="action_name" theme="secondary" />
-			<TButton {...args} tooltip={{
+			<TButton tooltip={{
 				content: 'Send',
 				placement: 'bottomLeft',
 			}} className="mr-s" iconAfter="send" aria-label="action_name" />

@@ -54,7 +54,7 @@ export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative'
 export const snackbarBaseStyle = (
 	kind: 'info' | 'positive' | 'warning' | 'negative' | undefined,
 	$theme: any,
-	noShadow: boolean,
+	displayBlock: boolean,
 ) => {
 	return {
 		//width: 'fit-content',
@@ -63,7 +63,7 @@ export const snackbarBaseStyle = (
 		flex: '1',
 		...borderRadius('var(--epods--space-inset-xs)'),
 		//TODO: Change rgba color for color palette variables
-		boxShadow: noShadow ? 'none' : 'var(--epods--box-shadow-fifth-bottom)',
+		boxShadow: displayBlock ? 'none' : 'var(--epods--box-shadow-fifth-bottom)',
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--feedback-text-font-size)',

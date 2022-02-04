@@ -1,8 +1,9 @@
+import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 
 export const modalContainer = () => {
 	return {
-		background: 'transparent',
+		backgroundColor: 'transparent',
 		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
 		marginLeft: 'var(--epods--space-inset-xxs)',
@@ -81,6 +82,12 @@ export const pointerCursor = (props: any) => {
 
 export const popoverStyle = () => {
 	return {
-		marginTop: '2px',
+		marginTop: 'var(--epods--space-inset-s)',
+		boxShadow: 'var(--epods--box-shadow-third-bottom)',
+		...borderRadius('var(--epods--border-radius)'),
+		...borderStyle("solid"),
+		...borderWidth("var(--epods--border-width)"),
+		...borderColor("var(--epods--color-border-light)"),
+		backgroundColor: 'transparent',
 	} as StyleObject;
 };

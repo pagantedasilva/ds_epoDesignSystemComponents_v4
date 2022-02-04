@@ -20,6 +20,44 @@ export default {
 					<Primary />
 				</div>
 			),
+			source: {
+				type: 'code',
+				code: `export const Example = () => {
+	const [status, setStatus] = React.useState(false);
+
+	return (
+		<div
+			className="p-m my-0"
+			style={{ height: '300px', width: '500px' }}
+		>
+			<Panel
+				expanded={status}
+				onClick={(e: any) => setStatus(!status)}
+				title={
+					<div
+						className={
+							'd-flex justify-content-between align-items-center w-100 '
+						}
+					>
+						<div>Panel header</div>
+						<div
+							className="d-flex align-items-center"
+							onClick={(e: any) => {
+								e.stopPropagation();
+							}}
+						>
+							<small className="mr-s my-0 brand-grey-color">{status ? '' : ' Some summary '}</small>
+							<Button theme="tertiary" size="mini">Action</Button>
+						</div>
+					</div>
+				}
+			>
+				<PlaceholderComponent className="mt-0 mb-0" />
+			</Panel>
+		</div >
+	);
+};`
+			},
 		},
 	},
 };

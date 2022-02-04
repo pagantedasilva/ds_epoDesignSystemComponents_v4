@@ -70,8 +70,18 @@ export default {
 				width: '200px',
 			},
 		},
-		DropdownContainerStyle: { table: { disable: true } },
-		DropdownStyle: { table: { disable: true } },
+		DropdownContainerStyle: {
+			table: { category: 'Theming and layout' },
+			defaultValue: {
+				width: '200px',
+			},
+		},
+		DropdownStyle: {
+			table: { category: 'Theming and layout' },
+			defaultValue: {
+				width: '200px',
+			},
+		},
 		IconsContainerStyle: { table: { disable: true } },
 		dropdownTopElement: { table: { disable: true } },
 		dropdownBottomElement: { table: { disable: true } },

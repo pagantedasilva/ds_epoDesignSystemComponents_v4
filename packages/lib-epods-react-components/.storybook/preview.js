@@ -16,8 +16,8 @@ import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
 import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
 import '../src/Themes/CssFramework/fontface-epoicons/sass/main.scss';
 import '../src/Themes/CssFramework/typography/sass/main.scss';
-import '../src/Themes/CssFramework/iconography/sass/essentials.scss';
-import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
+import '../src/Themes/CssFramework/iconography/sass/main.scss';
+// import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout

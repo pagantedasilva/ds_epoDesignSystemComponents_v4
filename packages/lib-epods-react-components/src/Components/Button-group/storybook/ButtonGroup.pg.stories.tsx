@@ -169,7 +169,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 			}
 		}
 	};
-	
+
 	const WithPopover = ({ ...args }: any) => {
 		return (
 			<StatefulPopover content={<PlaceholderComponent />} placement="top">
@@ -179,7 +179,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	};
 
 	return (
-		<div className="p-m d-flex">
+		<div className="p-m d-flex" style={{ height: '250px' }}>
 			<div className="mr-s">
 				<ButtonGroup {...args} id="id-group" aria-label="ButtonGroup" onClick={onClickHandle} selected={selected}>
 					<TButton
@@ -221,7 +221,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 						</Badge>
 					</DropdownButton>
 					<WithPopover iconAfter="tune">Options</WithPopover>
-				</ButtonGroup>				
+				</ButtonGroup>
 			</div>
 			<div>
 				<ButtonGroup {...args}>

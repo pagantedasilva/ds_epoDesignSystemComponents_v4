@@ -12,11 +12,11 @@ export interface IPropTypes {
 	labelFromOptions?: boolean;
 	toogleActionButton?: boolean;
 	label?: string;
-	icon?: string;
-	disabled?:boolean;
+	icon?: React.ReactNode;
+	disabled?: boolean;
 	onItemSelect?: (item: any) => void;
 	onClickActionButton?: (selected: boolean) => void;
-	items: { id?: string; label?: string; icon?: string | boolean }[];
+	items: { id?: string; label?: string; icon?: React.ReactNode | boolean }[];
 }
 
 export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
@@ -36,7 +36,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 
 	const [buttonLabel, setButtonLabel] = React.useState<{
 		label?: string;
-		icon?: string | boolean;
+		icon?: React.ReactNode | boolean;
 		id?: string;
 	}>({});
 	const [selected, setSelected] = React.useState(false);
@@ -50,15 +50,15 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 	const _iconB: any =
 		labeledBy === 'icon' || labeledBy === 'icon-label'
 			? {
-					iconBefore: (!icon && buttonLabel.icon) || icon,
-			  }
+				iconBefore: (!icon && buttonLabel.icon) || icon,
+			}
 			: {};
 
 	const _label =
 		labeledBy === 'label' || labeledBy === 'icon-label' ? (!label && buttonLabel.label) || label : undefined;
 
 	return (
-		<ButtonGroup {...rest} aria-label="button-group" ref={ref} theme={theme} size={size} 
+		<ButtonGroup {...rest} aria-label="button-group" ref={ref} theme={theme} size={size}
 			selected={selected ? [0] : []}
 			onClick={(item, index) => {
 				if (index == 0) {

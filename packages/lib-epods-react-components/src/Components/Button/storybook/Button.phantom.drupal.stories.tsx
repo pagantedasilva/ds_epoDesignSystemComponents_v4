@@ -18,25 +18,49 @@ export default {
 					<Primary />
 				</div>
 			),
-		},
-	},
-};
-
-export const Example = ({ children = 'Button', className, ...args }: any) => {
+			source: {
+				type: 'code',
+				code: `export const Example = () => {
 	return (
 		<>
 			<div className="mb-m">
-				<Button {...args} theme="tertiary-phantom" iconBefore="star">
+				<Button theme="tertiary-phantom" iconBefore="star">
 					Favourites
 				</Button>
 			</div>
 			<div className="mb-m">
-				<Button {...args} theme="tertiary-phantom" iconBefore="search">
+				<Button theme="tertiary-phantom" iconBefore="search">
 					Search
 				</Button>
 			</div>
 			<div className="mb-m">
-				<Button {...args} className="mr-s" iconBefore="person" theme="tertiary-phantom">
+				<Button className="mr-s" iconBefore="person" theme="tertiary-phantom">
+					User
+				</Button>
+			</div>
+		</>
+	);
+};`
+			},
+		},
+	},
+};
+
+export const Example = () => {
+	return (
+		<>
+			<div className="mb-m">
+				<Button theme="tertiary-phantom" iconBefore="star">
+					Favourites
+				</Button>
+			</div>
+			<div className="mb-m">
+				<Button theme="tertiary-phantom" iconBefore="search">
+					Search
+				</Button>
+			</div>
+			<div className="mb-m">
+				<Button className="mr-s" iconBefore="person" theme="tertiary-phantom">
 					User
 				</Button>
 			</div>

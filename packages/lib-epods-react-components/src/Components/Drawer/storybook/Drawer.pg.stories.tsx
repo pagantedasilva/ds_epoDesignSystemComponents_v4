@@ -9,8 +9,8 @@ export default {
 	argTypes: {
 		isOpen: { table: { disable: true } },
 		anchor: { table: { disable: true } },
-		closeable: { table: { category: 'Control' }, defaultValue: false },
-		size: { table: { category: 'Control' }, control: {   type: 'select'   }, options: ['default', 'full', 'auto'], defaultValue: 'auto' },
+		closeable: { table: { category: 'Control' }, defaultValue: true },
+		size: { table: { category: 'Control' }, control: { type: 'select' }, options: ['default', 'full', 'auto'], defaultValue: 'auto' },
 		offset: {
 			table: {
 				category: 'Control',
@@ -29,6 +29,7 @@ export default {
 		onBackdropClick: { table: { disable: true } },
 		onClose: { table: { disable: true } },
 		onEscapeKeyDown: { table: { disable: true } },
+		noLateralMargins: { table: { disable: true } },
 		// -----------------------------------
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
@@ -49,7 +50,7 @@ export default {
 						{`
 						table.docblock-argstable {
 							position: relative;
-							z-index: 9999999999999;
+							z-index: 1;
 							box-shadow: 0 100px 0px 130px white;
 						}
 						.docblock-argstable-head {
@@ -77,7 +78,7 @@ export const PlaygroundLite = ({
 	const [openDrawer4, setOpenDrawer4] = useState(false);
 	const [detail, showDetail] = useState(false);
 	return (
-		<div className="p-m" style={{ height: '400px' }}>
+		<div className="p-m" style={{ height: '400px', zIndex: 2 }}>
 			<Button
 				aria-label="anchor top"
 				className="m-s"
@@ -85,7 +86,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer1(true);
 				}}
 				iconBefore="arrow_upward"
-			></Button>
+			>Anchor top</Button>
 			<Drawer
 				{...args}
 				maintitle={maintitle}
@@ -109,7 +110,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer2(true);
 				}}
 				iconBefore="arrow_back"
-			></Button>
+			>Anchor left</Button>
 			<Drawer
 				{...args}
 				maintitle={maintitle}
@@ -133,7 +134,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer3(true);
 				}}
 				iconBefore="arrow_forward"
-			></Button>
+			>Anchor right</Button>
 			<Drawer
 				{...args}
 				maintitle={maintitle}
@@ -157,7 +158,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer4(true);
 				}}
 				iconBefore="arrow_downward"
-			></Button>
+			>Anchor bottom</Button>
 			<Drawer
 				{...args}
 				maintitle={maintitle}

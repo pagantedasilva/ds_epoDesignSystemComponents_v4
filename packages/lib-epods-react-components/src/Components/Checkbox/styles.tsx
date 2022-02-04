@@ -2,31 +2,7 @@ import { styled } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
-import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing'
-
-const CheckboxLabelFontSizes: { [key: string]: string } = {
-	large: 'var(--epods--checkbox-label-large-font-size)',
-	default: 'var(--epods--checkbox-label-default-font-size)',
-	compact: 'var(--epods--checkbox-label-compact-font-size)',
-	mini: 'var(--epods--checkbox-label-mini-font-size)',
-};
-
-const CheckboxLabelLineHeightSizes: { [key: string]: string } = {
-	large: 'var(--epods--checkbox-label-large-line-height)',
-	default: 'var(--epods--checkbox-label-default-line-height)',
-	compact: 'var(--epods--checkbox-label-compact-line-height)',
-	mini: 'var(--epods--checkbox-label-mini-line-height)',
-};
-
-const getFontSize = (size: TSize) => {
-	const isPresetFontSize = ['large', 'default', 'compact', 'mini'].includes(size);
-	return isPresetFontSize ? CheckboxLabelFontSizes[size] : size;
-};
-
-const getLineHeight = (size: TSize) => {
-	const isPresetLineHeight = ['large', 'default', 'compact', 'mini'].includes(size);
-	return isPresetLineHeight ? CheckboxLabelLineHeightSizes[size] : size;
-};
+import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement }) => {
 	return {
@@ -107,11 +83,25 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, size: TS
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: getLineHeight(size),
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: getFontSize(size),
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,
+		fontSize:
+			size === 'large'
+				? 'var(--epods--checkbox-label-large-font-size)'
+				: size === 'compact'
+					? 'var(--epods--checkbox-label-compact-font-size)'
+					: size === 'mini'
+						? 'var(--epods--checkbox-label-mini-font-size)'
+						: 'var(--epods--checkbox-label-default-font-size)',
+		lineHeight:
+			size === 'large'
+				? 'var(--epods--checkbox-label-large-line-height)'
+				: size === 'compact'
+					? 'var(--epods--checkbox-label-compact-line-height)'
+					: size === 'mini'
+						? 'var(--epods--checkbox-label-mini-line-height)'
+						: 'var(--epods--checkbox-label-default-line-height)',
 	};
 };
 
@@ -190,29 +180,29 @@ export const ALL_STYLES: any = {
 			[PseudoState.DEFAULT]: {
 				backgroundColor: 'var(--epods--color-bluegrey-200)',
 				...borderColor('var(--epods--color-bluegrey-500)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.HOVER]: {
 				backgroundColor: 'var(--epods--color-bluegrey-100)',
 				...borderColor('var(--epods--color-bluegrey-500)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.DISABLED]: {
 				backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)',
 				...borderColor('var(--epods--color-border-light)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 		},
 		[FormState.ERROR]: {
 			[PseudoState.DEFAULT]: {
 				backgroundColor: 'var(--epods--color-bluegrey-200)',
 				...borderColor('var(--epods--color-bg-toggle-error)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.HOVER]: {
 				backgroundColor: 'var(--epods--color-bluegrey-100)',
 				...borderColor('var(--epods--color-bg-toggle-error)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.DISABLED]: {
 				// Not on DS

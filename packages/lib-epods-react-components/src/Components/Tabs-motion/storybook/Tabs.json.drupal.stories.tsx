@@ -19,6 +19,34 @@ export default {
 					<Primary />
 				</div>
 			),
+			source: {
+				type: 'code',
+				code: `export const Example = () => {
+	return (
+		<>
+			<Tabs
+				items={[
+					{
+						content: 'Tab with content',
+						value: '0',
+						title: 'First',
+					},
+					{
+						content: 'Tab with content and custom title',
+						value: '1',
+						title: (<>Second <OpenInNew className="m-0 ml-xs" /></>),
+					},
+					{
+						value: '2',
+						title: 'Tab without content',
+					},
+				]}
+			></Tabs>
+			<PlaceholderComponent />
+		</>
+	);
+};`
+			}
 		},
 	},
 };

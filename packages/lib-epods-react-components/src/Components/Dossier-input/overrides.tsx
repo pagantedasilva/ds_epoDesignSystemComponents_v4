@@ -9,6 +9,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		Dropdown: {
 			style: {
 				...dropdownStyle(),
+				borderRadius: '3px'
 			},
 			props: {
 				'data-epo': 'epo-dossier-input',
@@ -59,6 +60,11 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 				</span>
 			),
 		},
+		DropdownContainer: {
+			style: {
+				borderRadius: '3px'
+			},
+		},
 		Popover: {
 			props: {
 				overrides: {
@@ -70,6 +76,11 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 							'data-epo': 'epo-dossier-input',
 						},
 					},
+					Inner: {
+						style: {
+							borderRadius: '3px'
+						},
+					}
 				},
 			},
 		},

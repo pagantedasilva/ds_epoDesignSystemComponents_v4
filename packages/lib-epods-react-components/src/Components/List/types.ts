@@ -1,12 +1,13 @@
 import { MenuProps } from 'baseui/menu';
 import { String } from 'lodash';
+import React from 'react';
 import { StandardEngine } from 'styletron-react';
 
 export type TItem = {
 	id?: number | string;
 	label: string;
 	disabled?: boolean;
-	icon?: string | boolean;
+	icon?: React.ReactNode | boolean;
 	checked?: boolean;
 	custom?: any; // forced to any
 };

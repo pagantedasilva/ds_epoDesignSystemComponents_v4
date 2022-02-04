@@ -31,11 +31,10 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		>
 			{props.title && (
 				<div>
-					<h4>{props.title}</h4>
+					<h4 className={css({ marginTop: 'var(--epods--space-inset-s)' })}>{props.title}</h4>
 				</div>
 			)}
 			<span style={notificationTextStyle}>{textToShow}</span>
-			{props.layout && <div>{props.layout}</div>}
 			{props.children}
 			{props.externalLink || props.link ? (
 				<div style={notificationActionStyle}>

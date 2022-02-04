@@ -1,28 +1,29 @@
 import React, { useEffect } from 'react';
-import { Tabs } from 'baseui/tabs-motion';
+import { Tabs, Tab } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { Tab } from '../Tab-motion';
+// import { Tab } from '../Tab-motion';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { MIcon } from '../Icon';
-import { overrides as customOverrides } from './overrides';
+import { customTabOverrides, overrides as customOverrides } from './overrides';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
-	const colorIconDefault = 'var(--epods--color-text-button-tertiary)';
-	const colorIconActive = 'var(--epods--color-text-button-tertiary-active)';
+	const colorIconDefault = 'var(--epods--color-text-tab)';
+	const colorIconActive = 'var(--epods--color-text-primary-action)';
 	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
 	const [colorIconLeft, setColorIconLeft] = React.useState<string>(colorIconDefault);
 	const [colorIconRight, setColorIconRight] = React.useState<string>(colorIconDefault);
 	const {
 		orientation = 'horizontal',
 		fill = 'default',
-		initTab,
+		initTab = 0,
 		reverse,
 		activateOnFocus = false,
 		overrides,
+		size = "default",
 		...rest
 	} = props;
 	const IconRight = IconContainerF(props, 'right');
@@ -55,6 +56,24 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		return max;
 	};
 
+	const renderAsItems = () => {
+		return (
+			props.items &&
+			props.items.map((item: any, index: number) => {
+				return (
+					<Tab
+						key={index}
+						title={item.title}
+						overrides={customTabOverrides(item, size)}
+						artwork={item.icon ? item.icon : null}
+					>
+						{item.content}
+					</Tab>
+				);
+			})
+		);
+	};
+
 	return (
 		<div className={`${css(tabWrapperStyles(props))} ${props.className}`} ref={ref}>
 			{orientation === 'vertical'
@@ -76,7 +95,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 					</IconLeft>
 				)}
 			<Tabs
-				// ref={ref}  // TODO : not accepted review on the next version
 				activeKey={activeKey}
 				onChange={({ activeKey }: { activeKey: React.Key }) => setActiveKey(activeKey)}
 				orientation={orientation}
@@ -89,26 +107,8 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						: customOverrides(props, orientation)
 				}
 			>
-
-				{props.items &&
-					props.items.map((item: any, index: number) => {
-						const TabPanelComponentOverride = item.content ? {} : { component: () => <></> }
-						return (
-							<Tab key={index} title={item.title} overrides={{
-								TabPanel: {
-									...TabPanelComponentOverride
-								},
-								ArtworkContainer: {
-									style: {
-										marginRight: 'var(--epods--space-inset-xs)'
-									}
-								}
-							}} >{item.content}</Tab>
-						);
-					})}
-
-				{!props.items && props.children}
-			</Tabs>
+				{props.items ? renderAsItems() : props.children}
+			</Tabs >
 			{orientation === 'vertical'
 				? null
 				: props.arrows && (
@@ -127,6 +127,6 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						</button>
 					</IconRight>
 				)}
-		</div>
+		</div >
 	);
 });
