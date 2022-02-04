@@ -40,6 +40,26 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			props: {
 				'data-testid': 'tag-close-button',
 			},
+			/* component: ({ $variant, $theme, $isHovered, $isFocused, ...rest }: any) => {
+				const [css] = useStyletron();
+				return (
+					<Tooltip content={props.disabled ? '' : 'Remove'}>
+						<div className={css(tagActionStyles(props, $variant, $theme, $isFocused) as any)}
+							{...{
+								'data-testid': 'tag-close-button',
+								role: "button",
+								'aria-label': "Remove",
+								tabIndex: 0,
+							}}>
+							<MIcon
+								icon="close"
+								size={props.size === 'mini' ? '15px' : props.size === 'compact' ? '16px' : 'small'}
+								color="var(--epods--color-text-primary)"
+							/>
+						</div>
+					</Tooltip>
+				)
+			} */
 		},
 		ActionIcon: {
 			component: () => (
@@ -74,7 +94,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 										: props.actionIconColor || getTextColor(props.theme),
 								}}
 								size="var(--epods--icon-small)"
-								// }
+							// }
 							/>
 						</Button>
 					</span>

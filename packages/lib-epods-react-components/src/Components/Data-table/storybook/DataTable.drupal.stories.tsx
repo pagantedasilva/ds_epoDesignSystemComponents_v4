@@ -10,6 +10,8 @@ import { Dropdown } from '../../Dropdown';
 import { dataCars, data, leads, sales, scrollData } from '../exampleData';
 import { useStyletron } from '../../../Themes';
 import { DataTable } from '..';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Primary, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
 
 export default {
 	title: 'Information/DataTable',
@@ -153,7 +155,8 @@ export const Default = (props: any) => {
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
 
-	const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	//const [value, setValue] = useState<Value>([{ label: 'Azure', id: '#F0FFFF' }]);
+	const [value, setValue] = useState<any>([{ label: 'Azure', id: '#F0FFFF' }]);
 
 	const dt = useRef<any>(null);
 	const [css] = useStyletron();
@@ -399,13 +402,14 @@ export const Filter = () => {
 };
 
 export const Resize = () => {
+	const [css] = useStyletron();
 	return (
 		<div style={{ width: '500px' }}>
 			<DataTable value={dataCars} resizableColumns={true} columnResizeMode="fit">
 				<Column field="vin" header="Vin" style={{ width: '20%' }} />
 				<Column field="year" header="Year" style={{ width: '40%' }} />
 				<Column field="brand" header="Brand" style={{ width: '20%' }} />
-				<Column field="color" header="Color" style={{ width: '20%' }} />
+				<Column field="color" header="Color" className={css({ width: 'auto !important' })} />
 			</DataTable>
 		</div>
 	);
@@ -919,9 +923,9 @@ export const RowGroupsExpand = (props: any) => {
 		);
 	};
 
-	const onRowGroupExpand = (_event: any) => {};
+	const onRowGroupExpand = (_event: any) => { };
 
-	const onRowGroupCollapse = (_event: any) => {};
+	const onRowGroupCollapse = (_event: any) => { };
 
 	return (
 		<div className="card">
