@@ -1,26 +1,25 @@
 import React, { useEffect } from 'react';
-import { Tabs } from 'baseui/tabs-motion';
+import { Tabs, Tab } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-import { Tab } from '../Tab-motion';
+// import { Tab } from '../Tab-motion';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { MIcon } from '../Icon';
 import { customTabOverrides, overrides as customOverrides } from './overrides';
-import { Check } from 'baseui/icon';
 
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const colorIconDefault = 'var(--epods--color-brand-dark)';
 	const colorIconActive = 'var(--epods--color-bluegrey-700)';
-	const [activeKey, setActiveKey] = React.useState<React.Key>(0);
+	const [activeKey, setActiveKey] = React.useState<React.Key>('2');
 	const [colorIconLeft, setColorIconLeft] = React.useState<string>(colorIconDefault);
 	const [colorIconRight, setColorIconRight] = React.useState<string>(colorIconDefault);
 	const {
 		orientation = 'horizontal',
 		fill = 'default',
-		initTab,
+		initTab = 0,
 		reverse,
 		activateOnFocus = false,
 		overrides,
@@ -33,17 +32,14 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 
 	// TODO: move to index.tsx, and review the types if they are in the correct interface
 	useEffect(() => {
-		let defaultInitTab = 1;
-		if (props.items) {
-			defaultInitTab = 0;
-		}
+		const defaultInitTab = props.items ? 0 : 1;
 
 		setActiveKey(initTab || defaultInitTab);
 	}, [initTab, props.items]);
 
 	useEffect(() => {
-		props.initTab && setActiveKey(props.initTab);
-	}, [props.initTab]);
+		props.initTab && setActiveKey(initTab);
+	}, [initTab, props.initTab]);
 
 	const getMax = () => {
 		let max = 0;
@@ -91,6 +87,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 									setActiveKey(+activeKey === 1 ? getMax() : +activeKey - 1);
 								}}
 							>
+								{/* Icon doesn't have the same sizing type as tab */}
 								<MIcon size="var(--epods--icon-medium)" color={colorIconLeft} icon="navigate_before" />
 							</button>
 						</IconLeft>
@@ -124,6 +121,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 									setActiveKey(+activeKey === getMax() ? 1 : +activeKey + 1);
 								}}
 							>
+								{/* Icon doesn't have the same sizing type as tab */}
 								<MIcon size={'var(--epods--icon-medium)'} color={colorIconRight} icon="navigate_next" />
 							</button>
 						</IconRight>

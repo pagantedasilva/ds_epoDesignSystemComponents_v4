@@ -2,13 +2,6 @@ import { styled } from 'baseui';
 import { IDummyProps, TSize } from './types';
 import { StyleObject } from 'styletron-react';
 
-export const tabWrapperStyles = (props: IDummyProps) => {
-	return {
-		position: 'relative',
-		marginLeft: props.arrows ? '1px' : '',
-	} as StyleObject;
-};
-
 export const tabsSizes: { [key: string]: { fontSize: string; lineHeight: string } } = {
 	large: {
 		fontSize: 'var(--epods--tabs-large-font-size)',
@@ -26,6 +19,13 @@ export const tabsSizes: { [key: string]: { fontSize: string; lineHeight: string 
 		fontSize: 'var(--epods--tabs-mini-font-size)',
 		lineHeight: 'var(--epods--tabs-mini-line-height)',
 	},
+};
+
+export const tabWrapperStyles = (props: IDummyProps) => {
+	return {
+		position: 'relative',
+		marginLeft: props.arrows ? '1px' : '',
+	} as StyleObject;
 };
 
 export const isPresetTabsSize = (size: TSize) => size && ['large', 'default', 'compact', 'mini'].includes(size);
@@ -140,4 +140,6 @@ export const iconContainerButton = {
 	height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 	width: '100%',
 	paddingLeft: '4px',
+	color: 'red',
+	fontSize: '30px',
 };

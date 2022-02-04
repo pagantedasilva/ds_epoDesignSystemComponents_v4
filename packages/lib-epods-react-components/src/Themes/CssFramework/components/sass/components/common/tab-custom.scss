@@ -15,15 +15,6 @@
 //TODO: refactor the styles with css-in-jss using ThemeProvider vars
 [data-baseweb='tab-list'] {
 	button[data-baseweb='tab'] {
-		// flex-shrink: 0;
-		// background-color: transparent;
-		// color: var(--epods--badge-text-gray); // var(--epods--color-brand-dark);
-		// font-family: var(--epods--font-base-semibold);
-		// font-size: var(--epods--tab-font-size);
-		// line-height: var(--epods--tab-height);
-		// padding: var(--epods--tab-padding);
-		// border-radius: 0;
-
 		&:hover {
 			background-color: transparent;
 			color: var(--epods--color-link-text-hover);
@@ -37,8 +28,4 @@
 			color: var(--epods--color-text-primary-action);
 		}
 	}
-}
-[data-baseweb='artwork-container'] {
-	// font-size: var(--epods--tab-icon-size);
-	// margin-right: var(--epods--tab-icon-margin);
 }

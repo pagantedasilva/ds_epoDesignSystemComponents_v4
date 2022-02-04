@@ -1,8 +1,6 @@
 import { TabsProps } from 'baseui/tabs-motion';
-import { StandardEngine } from 'styletron-react';
 import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
-//import { TabsProps } from 'baseui/tabs-motion';
 
 export const TYPE = {
 	select: 'select',
