@@ -2,7 +2,7 @@
 
 exports[`Upload component is rendered 1`] = `
 <div
-  class="epo-upload-30x"
+  class="epo-upload-30x undefined"
   data-epo="epo-upload-30x"
   data-testid="epo-upload"
   part="epo-upload-30x"
@@ -82,7 +82,7 @@ exports[`Upload component is rendered 1`] = `
 
 exports[`Upload component upload list Delete All button is pressed 1`] = `
 <div
-  class="epo-upload-30x"
+  class="epo-upload-30x undefined"
   data-epo="epo-upload-30x"
   data-testid="epo-upload-clear"
   part="epo-upload-30x"
