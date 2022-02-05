@@ -44,24 +44,24 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 		},
 		Label: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxLabel($theme, $disabled, props);
+				return CheckboxLabel($theme, $disabled, "default", props);
 			},
 		},
 		Checkmark: {
 			component: props.checkmarkIcon
 				? ({ $isFocused, $disabled, $checked }: any) => {
-						return (
-							<CheckboxCustomIcon
-								isfocused={$isFocused.toString()}
-								disabled={$disabled}
-								className={'material-icons'}
-								checkmarkiconactive={props.checkmarkIconActive}
-								checked={$checked}
-							>
-								{props.checkmarkIcon}
-							</CheckboxCustomIcon>
-						);
-				  }
+					return (
+						<CheckboxCustomIcon
+							isfocused={$isFocused.toString()}
+							disabled={$disabled}
+							className={'material-icons'}
+							checkmarkiconactive={props.checkmarkIconActive}
+							checked={$checked}
+						>
+							{props.checkmarkIcon}
+						</CheckboxCustomIcon>
+					);
+				}
 				: undefined,
 			style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }: any) => {
 				return CheckboxCheckmark(
@@ -87,8 +87,8 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 			},
 		},
 		Input: {
-			style: ({ $theme }: any) => {
-				return CheckboxInput($theme);
+			style: ({ $theme, $disabled }: any) => {
+				return CheckboxInput($theme, $disabled);
 			},
 			props: {
 				...getFormCustomProps(props),

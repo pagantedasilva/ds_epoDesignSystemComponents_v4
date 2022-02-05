@@ -7,7 +7,7 @@ import { BaseProvider } from '../src/Themes/';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
 import addHeadWarning from './head-warning'; // BUILD
 
-/* SERVE */
+//* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
 import '../src/Themes/CssFramework/sizing/sass/main.scss'; // root
 import '../src/Themes/CssFramework/color-palette/sass/main.scss'; // root
@@ -16,28 +16,27 @@ import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
 import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
 import '../src/Themes/CssFramework/fontface-epoicons/sass/main.scss';
 import '../src/Themes/CssFramework/typography/sass/main.scss';
-import '../src/Themes/CssFramework/iconography/sass/essentials.scss';
-import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
+import '../src/Themes/CssFramework/iconography/sass/main.scss';
+// import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
 import '../src/Themes/CssFramework/utilities/sass/main.scss';
-// import './CSS/reset.min.css'; // root
-// import './CSS/sizing.min.css'; // root
-// import './CSS/color-palette.min.css'; // root
-// import './CSS/theme-light.min.css'; // root
-// import './CSS/theme-dark.min.css'; // root
-// import './CSS/fontface-neutral.min.css';
-// import './CSS/fontface-epoicons.min.css';
-// import './CSS/typography.min.css';
-// import './CSS/iconography-essentials.min.css'; // ????
-// import './CSS/iconography.min.css';
-// import './CSS/components.min.css';
-// import './CSS/components-primereact.min.css';
-// import './CSS/grid.min.css';
-// import './CSS/utilities.min.css';
+/*/ // BUILD
+import './CSS/reset.min.css'; // root
+import './CSS/sizing.min.css'; // root
+import './CSS/color-palette.min.css'; // root
+import './CSS/theme-light.min.css'; // root
+import './CSS/theme-dark.min.css'; // root
+import './CSS/fontface-neutral.min.css';
+import './CSS/fontface-epoicons.min.css';
+import './CSS/typography.min.css';
+import './CSS/iconography-essentials.min.css'; // ????
+import './CSS/iconography.min.css';
+import './CSS/components.min.css';
+import './CSS/grid.min.css';
+import './CSS/utilities.min.css';
 //*/
-
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 if (process.env.NODE_ENV === 'development') {

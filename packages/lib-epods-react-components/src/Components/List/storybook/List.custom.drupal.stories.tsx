@@ -11,7 +11,7 @@ import { useStyletron } from '../../../Themes';
 
 
 export default {
-	title: 'Drupal/Information/List/Examples',
+	title: 'Drupal/Information/List/CustomItems',
 	component: List,
 	argTypes: {
 		exampleItems: {
@@ -40,12 +40,116 @@ export default {
 	},
 	parameters: {
 		docs: {
-			/* source: {
-				// type: 'code' // It shows all code of story not only the button definition
+			source: {
+				type: 'code',
+				code: `const getItemLabel = (item: TItem) => {
+	const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
+
+	return (
+		<div className="d-flex justify-content-between align-items-center">
+			<MIcon icon={item?.custom?.icon} size="large" title={item?.custom?.icon} />			
+			<div className="d-flex flex-column flex-grow-1 ml-m">
+				<div>{item.label}</div>
+				<div><small>{item?.custom?.caption}</small></div>
+			</div>
+			{hasSubItems(item) && (
+				<MIcon icon="navigate_next" size="small" title="navigate_next" />
+			)}
+		</div>
+	);
+};
+
+const parentListStyle = {
+	style: {
+		width: '300px',
+	},
+};
+
+const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
+	const listItemColor = $isHighlighted ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)';
+	const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
+	const listItemTransparentBorder = '1px solid transparent';
+
+	return {
+		color: listItemColor,
+		marginLeft: '4px',
+		marginRight: '4px',
+		paddingTop: 'var(--epods--space-inset-xs)',
+		paddingBottom: 'var(--epods--space-inset-xs)',
+		lineHeight: 'var(--epods--line-height-p)',
+		backgroundColor: $isHighlighted ? 'var(--epods--color-bg-active)' : 'none',
+		borderRadius: '4px',
+		border: listItemTransparentBorder,
+		':hover': {
+			border: listItemHoverBorder,
+			backgroundColor: 'transparent',
+		},
+	};
+};
+
+const RenderChildComponents = ({ items: itemsParameter }: { items: any }) => (
+	<StatefulMenu
+		size="compact"
+		items={itemsParameter}
+		overrides={{
+			List: parentListStyle,
+			Option: {
+				props: {
+					getItemLabel,
+					getChildMenu: (item: any) => {
+						return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+					},
+					overrides: {
+						ListItem: {
+							style: listItemStyle,
+						},
+					},
+				},
 			},
-			description: {
-				component: '',
-			}, */
+		}}
+	/>
+);
+
+const overridesSample = {
+	Option: {
+		props: {
+			getItemLabel,
+			getChildMenu: (item: any) => {
+				return item.subList ? <RenderChildComponents items={item.subList} /> : null;
+			},
+			overrides: {
+				ListItem: {
+					style: listItemStyle,
+				},
+			},
+		},
+	},
+};
+
+export const CustomLists = () => {
+
+	const items = [
+		{ label: 'Nested item One', custom: {caption: "Caption 001", icon: "home"} },
+		{ label: 'Nested item Two', custom: {caption: "Caption 002", icon: "home"} },
+		{ label: 'Nested item Three', custom: {caption: "Caption 003", icon: "home"}},
+		{ label: 'Nested item Four', custom: {caption: "Caption 004", icon: "home"} },
+	];
+
+	return (
+		<List
+			onItemSelect={(item: any) => {
+				console.log(item.item.label + ' ' + "selected");
+			}}
+			items={items}
+			styleListContainer={{
+				width: '300px',
+				backgroundColor: 'var(--epods--color-bg)',
+			}}
+			overrides={overridesSample}
+		/>
+	);
+};`
+			},
 			page: () => (
 				<div className="docstable">
 					<style>{playgroundStyles}</style>
@@ -60,14 +164,14 @@ const getItemLabel = (item: TItem) => {
 	const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
 	return (
-		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+		<div className="d-flex justify-content-between align-items-center">
 			<MIcon icon={item?.custom?.icon} size="large" title={item?.custom?.icon} />			
-			<div style={{ display: 'flex', flexDirection: "column", flexGrow: 1, marginLeft: 'var(--epods--space-inset-m)' }}>
+			<div className="d-flex flex-column flex-grow-1 ml-m">
 				<div>{item.label}</div>
 				<div><small>{item?.custom?.caption}</small></div>
 			</div>
 			{hasSubItems(item) && (
-				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+				<MIcon icon="navigate_next" size="small" title="navigate_next" />
 			)}
 		</div>
 	);

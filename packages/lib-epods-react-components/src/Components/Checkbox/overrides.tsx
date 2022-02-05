@@ -1,5 +1,4 @@
 import React from 'react';
-import { useStyletron } from '../../Themes';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
@@ -27,6 +26,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		children,
 		error,
 		positive,
+		size,
 		...rest
 	} = HTMLAttrs.rest;
 	return {
@@ -45,26 +45,26 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		},
 		Label: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxLabel($theme, $disabled, props);
+				return CheckboxLabel($theme, $disabled, size, props);
 			},
 		},
 		Checkmark: {
 			component: props.checkmarkIcon
 				? ({ $isFocused, $disabled, $checked }: any) => {
-						return (
-							//TODO: find a way of using:
-							// - theme.checkbox.tickIconFont
-							<CheckboxCustomIcon
-								isfocused={$isFocused.toString()}
-								disabled={$disabled}
-								className={'material-icons'}
-								checkmarkiconactive={props.checkmarkIconActive}
-								checked={$checked}
-							>
-								{props.checkmarkIcon}
-							</CheckboxCustomIcon>
-						);
-				  }
+					return (
+						//TODO: find a way of using:
+						// - theme.checkbox.tickIconFont
+						<CheckboxCustomIcon
+							isfocused={$isFocused.toString()}
+							disabled={$disabled}
+							className={'material-icons'}
+							checkmarkiconactive={props.checkmarkIconActive}
+							checked={$checked}
+						>
+							{props.checkmarkIcon}
+						</CheckboxCustomIcon>
+					);
+				}
 				: undefined,
 			style: ({ $theme, $isFocused, $isHovered, $isActive, $disabled, $checked, $isIndeterminate }: any) => {
 				return CheckboxCheckmark(
@@ -82,7 +82,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 				children: (
 					<MIcon
 						icon={props.checked ? 'check' : props.isIndeterminate ? 'remove' : undefined}
-						//color="var(--epods--color-text-button)" TODO: review v3.0 theorically not longer needed
+						color="var(--epods--color-text-inverted)"
 						size="small"
 						style={CheckboxIcon(theme)}
 					/>
@@ -90,8 +90,8 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			},
 		},
 		Input: {
-			style: ({ $theme }: any) => {
-				return CheckboxInput($theme);
+			style: ({ $theme, $disabled }: any) => {
+				return CheckboxInput($theme, $disabled);
 			},
 			props: {
 				...getFormCustomProps(props),

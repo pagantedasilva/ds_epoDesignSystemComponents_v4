@@ -1,19 +1,17 @@
 import { styled } from 'baseui';
-import { StyleObject } from 'styletron-react';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
-import { IDummyProps } from './types';
+import { IDummyProps, TSize } from './types';
 import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 
 export const CheckboxDescription = styled<any, 'div', any>('div', ({ $disabled, $theme, labelplacement }) => {
 	return {
 		marginLeft: labelplacement === 'left' ? $theme.checkbox.labelHPadding : $theme.checkbox.descriptionMargin,
-		marginBottom: $theme.checkbox.labelPadding, // TODO: create new variable
+		marginBottom: $theme.checkbox.labelPadding,
 		marginRight: labelplacement === 'left' ? '42px' : $theme.checkbox.labelHPadding,
-		//alignItems: 'center',
 		textAlign: labelplacement === 'left' ? 'right' : 'left',
 
-		lineHeight: $theme.checkbox.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: $theme.checkbox.descriptionHeight,
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.checkbox.descriptionSize,
 
@@ -59,7 +57,7 @@ export const CheckboxCustomIcon = styled<ICheckboxCustomIcon, 'i', any>(
 			fontSize: '22px',
 			lineHeight: 'var(--epods--line-height-h3)',
 			verticalAlign: '0',
-			cursor: 'pointer',
+			cursor: disabled ? 'not-allowed' : 'pointer',
 			textShadow: isfocused
 				? '0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 2px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus), 0 0 3px var(--epods--color-border-focus)'
 				: 'none',
@@ -77,7 +75,7 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	};
 };
 
-export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: IDummyProps) => {
+export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, size: TSize, props: IDummyProps) => {
 	return {
 		paddingLeft: props.children ? $theme.checkbox.labelPadding : '0',
 		alignItems: 'center',
@@ -85,17 +83,31 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: I
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: $theme.radio.labelSize,
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,
+		fontSize:
+			size === 'large'
+				? 'var(--epods--checkbox-label-large-font-size)'
+				: size === 'compact'
+					? 'var(--epods--checkbox-label-compact-font-size)'
+					: size === 'mini'
+						? 'var(--epods--checkbox-label-mini-font-size)'
+						: 'var(--epods--checkbox-label-default-font-size)',
+		lineHeight:
+			size === 'large'
+				? 'var(--epods--checkbox-label-large-line-height)'
+				: size === 'compact'
+					? 'var(--epods--checkbox-label-compact-line-height)'
+					: size === 'mini'
+						? 'var(--epods--checkbox-label-mini-line-height)'
+						: 'var(--epods--checkbox-label-default-line-height)',
 	};
 };
 
-export const CheckboxInput = ($theme: any) => {
+export const CheckboxInput = ($theme: any, $disabled: boolean) => {
 	return {
-		cursor: 'pointer',
+		cursor: $disabled ? 'not-allowed' : 'pointer',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
 	};
@@ -135,8 +147,8 @@ export const ALL_STYLES: any = {
 				justifyContent: 'center',
 			},
 			[PseudoState.DISABLED]: {
-				backgroundColor: 'var(--epods--checkbox-tickFillDisabled)',
-				...borderColor('var(--epods--checkbox-tickFillDisabled)'),
+				backgroundColor: 'var(--epods--color-bg-primary-disabled)',
+				...borderColor('var(--epods--color-border-light)'),
 				display: 'flex',
 				alignItems: 'center',
 				justifyContent: 'center',
@@ -168,29 +180,29 @@ export const ALL_STYLES: any = {
 			[PseudoState.DEFAULT]: {
 				backgroundColor: 'var(--epods--color-bluegrey-200)',
 				...borderColor('var(--epods--color-bluegrey-500)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.HOVER]: {
 				backgroundColor: 'var(--epods--color-bluegrey-100)',
 				...borderColor('var(--epods--color-bluegrey-500)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.DISABLED]: {
-				backgroundColor: 'var(--epods--color-bluegrey-50)',
-				...borderColor('var(--epods--color-bluegrey-100)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				backgroundColor: 'var(--epods--color-bg-inactive-boxes-disabled)',
+				...borderColor('var(--epods--color-border-light)'),
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 		},
 		[FormState.ERROR]: {
 			[PseudoState.DEFAULT]: {
 				backgroundColor: 'var(--epods--color-bluegrey-200)',
-				...borderColor('var(--epods--color-deeporange-800)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				...borderColor('var(--epods--color-bg-toggle-error)'),
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.HOVER]: {
 				backgroundColor: 'var(--epods--color-bluegrey-100)',
-				...borderColor('var(--epods--color-deeporange-800)'),
-				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2px inset',
+				...borderColor('var(--epods--color-bg-toggle-error)'),
+				boxShadow: 'var(--epods--color-bg) 0px 0px 0px 2.01px inset',
 			},
 			[PseudoState.DISABLED]: {
 				// Not on DS
@@ -215,7 +227,7 @@ export const CheckboxCheckmark = (
 	const styles = ALL_STYLES[state][formState][pseudoState];
 
 	return {
-		// override base web defaults
+		// override for base web defaults
 		...marginSize('0', '0', '0', '0'),
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
@@ -226,18 +238,18 @@ export const CheckboxCheckmark = (
 		// if it has an error, override focus ring color
 		...(props.error
 			? {
-					'--epods--color-bg-primary': 'var(--epods--color-deeporange-800)',
-			  }
+				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			}
 			: {}),
 		...($isFocused
 			? $checked || $isIndeterminate
 				? // if checked, add the focusring with gap, otherwise, merge inner box
-				  // shadow on the focusRingNGap
-				  focusRing
+				// shadow on the focusRingNGap
+				focusRing
 				: {
-						...focusRingNoGap,
-						boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
-				  }
+					...focusRingNoGap,
+					boxShadow: `${styles.boxShadow}, ${focusRingNoGap.boxShadow}`,
+				}
 			: {}),
 	};
 };

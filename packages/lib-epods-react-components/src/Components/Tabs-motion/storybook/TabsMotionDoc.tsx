@@ -1,6 +1,6 @@
 import React, { FC, ReactNode } from 'react';
 import { Tabs as BaseTabs } from '../index';
-import { ISmartCustomProps } from '../types';
+import { ISmartCustomProps, TSize } from '../types';
 
 export interface IPropTypes extends ISmartCustomProps {
 	/**
@@ -38,7 +38,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	/*
 	 * Tab elements within the tabs container
 	 */
-	items?: { content?: string; value: string; title: string; allowed?: boolean }[];
+	items?: { content?: string; value: string; title: string; allowed?: boolean; icon?: ReactNode }[];
 	/**
 	 * Shows arrows to move throught the tabs
 	 */
@@ -59,6 +59,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Sets the tab active onFocus
 	 */
 	activateOnFocus?: boolean;
+	/**
+	 * Sets the size of tabs
+	 */
+	size?: TSize;
 }
 
 export const Tabs: FC<IPropTypes> = props => {

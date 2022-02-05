@@ -27,6 +27,11 @@ export default {
 		onChange: { table: { category: 'Events' } },
 		renderAll: { table: { disable: true } },
 		id: { table: { category: 'Root item properties' } },
+		size: {
+			table: { category: 'Layout and content' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		...getStorybookBaseTableConfig,
 	},
 	parameters: {
@@ -48,9 +53,15 @@ export default {
 export const Info = (args: IPropTypes) => {
 	return (
 		<Tabs arrows>
-			<Tab title="First">Content 1</Tab>
-			<Tab title="Second">Content 2</Tab>
-			<Tab title="Third">Content 3</Tab>
+			<Tab key="0" title="First">
+				Content 1
+			</Tab>
+			<Tab key="1" title="Second">
+				Content 2
+			</Tab>
+			<Tab key="2" title="Third">
+				Content 3
+			</Tab>
 		</Tabs>
 	);
 };
@@ -67,6 +78,7 @@ export const Navigation = (args: IPropTypes) => {
 		</>
 	);
 };
+
 export const Icon = (args: IPropTypes) => {
 	return (
 		<Tabs>
@@ -102,7 +114,7 @@ export const HeaderColor = (args: IPropTypes) => {
 					},
 				]}
 			></Tabs>
-			text after
+			Content out of the tab content
 		</>
 	);
 };
@@ -184,13 +196,41 @@ export const fitTabs = () => {
 	);
 };
 
+export const SizingOnlyWithJsonDefinition = (args: IPropTypes) => {
+	return (
+		<Tabs
+			items={[
+				{
+					content: 'Content Tab 0',
+					value: '0',
+					title: 'First',
+					// icon: () => <MIcon icon="open_in_new" />,
+				},
+				{
+					content: 'Content Tab 1',
+					value: '1',
+					title: 'Second',
+					icon: () => <MIcon icon="open_in_new" />,
+				},
+				{
+					content: 'Content Tab 2',
+					value: '2',
+					title: 'Third',
+					icon: () => <MIcon icon="open_in_new" />,
+				},
+			]}
+			size="default"
+		></Tabs>
+	);
+};
+
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState<any>('');
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -236,8 +276,8 @@ export const RefOverrides = () => {
 					onClick={() => {
 						setValue(
 							'Check console log \n -------------------------\n ' +
-								'(Ref injected via overrides) \n -------------------------\n\n ' +
-								JSON.stringify(myRef, f, 4),
+							'(Ref injected via overrides) \n -------------------------\n\n ' +
+							JSON.stringify(myRef, f, 4),
 						);
 						console.log('myRef :: ', myRef);
 					}}

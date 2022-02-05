@@ -7,7 +7,7 @@ export interface IBadgeColors {
 	red: 'red';
 }
 
-export interface IBadgeProps extends BaseCustomProps {
+export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	/**
 	 * Defines the variant of the component
 	 */

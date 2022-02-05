@@ -12,11 +12,7 @@ export default {
 		isHovered: { table: { disable: true } },
 		variant: { table: { category: 'Theme and layout', disable: true } },
 		theme: { table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline'] },
-		kind: {
-			table: { category: 'Theme and layout', disable: false },
-			options: ['neutral', 'positive', 'warning', 'negative'],
-			control: { type: 'select' },
-		},
+		kind: { table: { disable: true } },
 		customColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		textColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		actionHoverColor: { table: { disable: true } },

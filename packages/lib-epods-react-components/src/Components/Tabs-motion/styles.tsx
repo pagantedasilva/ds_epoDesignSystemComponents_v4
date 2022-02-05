@@ -1,7 +1,26 @@
 import { styled } from 'baseui';
-import { IDummyProps } from './types';
+import { IDummyProps, TSize } from './types';
 import { StyleObject } from 'styletron-react';
 import { marginSize } from '../../Utilities/utils/Theming';
+
+export const tabsSizes: { [key: string]: { fontSize: string; lineHeight: string } } = {
+	large: {
+		fontSize: 'var(--epods--tabs-large-font-size)',
+		lineHeight: 'var(--epods--tabs-large-line-height)',
+	},
+	default: {
+		fontSize: 'var(--epods--tabs-default-font-size)',
+		lineHeight: 'var(--epods--tabs-default-line-height)',
+	},
+	compact: {
+		fontSize: 'var(--epods--tabs-compact-font-size)',
+		lineHeight: 'var(--epods--tabs-compact-line-height)',
+	},
+	mini: {
+		fontSize: 'var(--epods--tabs-mini-font-size)',
+		lineHeight: 'var(--epods--tabs-mini-line-height)',
+	},
+};
 
 export const tabWrapperStyles = (props: IDummyProps) => {
 	return {
@@ -10,12 +29,13 @@ export const tabWrapperStyles = (props: IDummyProps) => {
 	} as StyleObject;
 };
 
-export const tabRootStyles = (reverse: boolean, orientation: string) => {
+export const isPresetTabsSize = (size: TSize) => size && ['large', 'default', 'compact', 'mini'].includes(size);
+
+export const tabRootStyles = (reverse: boolean, orientation: string, size: TSize) => {
 	return {
 		flexDirection: reverse ? (orientation === 'horizontal' ? 'column-reverse' : 'row-reverse') : 'inherit',
 		display: !reverse && orientation !== 'vertical' ? 'block' : 'flex',
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: 'var(--epods--font-size-p)',
 	};
 };
 
@@ -121,4 +141,6 @@ export const iconContainerButton = {
 	height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 	width: '100%',
 	paddingLeft: '4px',
+	color: 'red',
+	fontSize: '30px',
 };

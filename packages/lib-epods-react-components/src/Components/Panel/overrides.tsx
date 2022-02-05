@@ -46,6 +46,7 @@ export const PanelOverrides = (props: IDummyProps) => {
 				'aria-controls': uniqueIdContent,
 				tabIndex: props.tabIndex || 0,
 				...props['header-props'],
+
 			},
 		},
 		ToggleIcon: {

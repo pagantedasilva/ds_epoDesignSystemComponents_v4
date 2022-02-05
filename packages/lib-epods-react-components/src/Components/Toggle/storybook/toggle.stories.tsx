@@ -42,9 +42,18 @@ export default {
 export const Default = (onChange, checked, args: IPropTypes) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
-		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
-			Toggle label
-		</Toggle>
+		<>
+			<div>
+				<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
+					Toggle label
+				</Toggle>
+			</div>
+			<div>
+				<Toggle checked={!isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
+					Toggle label
+				</Toggle>
+			</div>
+		</>
 	);
 };
 

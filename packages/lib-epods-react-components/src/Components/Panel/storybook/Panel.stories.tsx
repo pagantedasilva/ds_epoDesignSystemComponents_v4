@@ -21,7 +21,6 @@ export default {
 		onKeyDown: { table: { category: 'Events' } },
 		disabled: { table: { category: 'Control' }, control: { type: 'boolean' } },
 		expanded: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: true },
-		withoutContainer: { table: { category: 'Control' } },
 		renderPanelContent: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		id: { table: { category: 'Root item properties' } },
@@ -172,7 +171,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

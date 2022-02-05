@@ -54,13 +54,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const limit = 150 - (title ? title.length : 0) - (props.link ? props.link?.text?.length : 0);
 	let textToShow = props.text;
 	if (contentLength > 150) {
-		textToShow = props.text.substring(0, limit) + '';
+		textToShow = props.text.substring(0, limit) + '...';
 	}
 
 	const _overrides = overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)
 
 	return (
-		<span className={css(props.noShadow ? snackbarBaseStylesInline : snackbarBaseStyles)}>
+		<span className={css(props.displayBlock ? snackbarBaseStylesInline : snackbarBaseStyles)}>
 			<div className={props.className}>
 				<Toast
 					ref={ref}

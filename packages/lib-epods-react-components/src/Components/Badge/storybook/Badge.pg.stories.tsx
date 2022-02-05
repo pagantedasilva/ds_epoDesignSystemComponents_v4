@@ -8,8 +8,7 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' }, options: ['green', 'red', 'grey'] },
 		color: { table: { disable: true }, control: { type: 'color' } },
-		children: { table: { disable: true } },
-		textInside: { table: { category: 'Non-properties' }, defaultValue: '50', type: 'string' },
+		children: { table: { category: 'Content' }, defaultValue: "50", control: { type: 'text' } },
 		id: { table: { disable: true } },
 		className: { table: { disable: true } },
 		'root-ref': { table: { disable: true } },

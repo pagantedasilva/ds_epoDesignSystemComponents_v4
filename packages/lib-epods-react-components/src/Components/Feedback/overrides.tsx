@@ -12,7 +12,7 @@ export const overrides = (props: any) => {
 		Body: {
 			style: ({ $theme }: any) => {
 				return {
-					...snackbarBaseStyle(props.kind, $theme, props.noShadow),
+					...snackbarBaseStyle(props.kind, $theme, props.displayBlock),
 					width: '100%',
 				};
 			},

@@ -3,13 +3,15 @@
 .pi {
 	color: var(--epods--color-brand-blue);
 	font-family: '#{$icomoon-font-family}';
-	font-size: 18px;
-	height: 24px;
-	width: 18px;
+	font-size: var(--epods--icon-small);
+	height: var(--epods--icon-small);
+	width: var(--epods--icon-small);
 }
 
 .pi:before {
-	font-size: 18px;
+	font-size: var(--epods--icon-small);
+	height: var(--epods--icon-small);
+	width: var(--epods--icon-small);
 }
 
 .pi-bars:before {

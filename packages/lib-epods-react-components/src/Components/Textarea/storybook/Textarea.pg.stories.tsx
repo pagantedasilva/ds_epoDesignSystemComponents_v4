@@ -54,36 +54,36 @@ export default {
 			source: {
 				type: 'code',
 				code: `export const Example = ({ error, disabled, positive, ...args }: IExampleTypes) => {
-						const [value, setValue] = React.useState('');
-						const maxChars = 50;
-						return (
-							<div className="p-xs my-0">
-								<FormControl
-									error={error || value?.length > maxChars}
-									disabled={disabled}
-									positive={positive}
-									label={
-										<>
-											Textarea: <span className="regular">(optional)</span>
-										</>
-									}
-									caption={() => (
-										<>
-											Counter: {value?.length} / {maxChars}
-										</>
-									)}
-								>
-									<Textarea
-										{...args}
-										placeholder="Placeholder"
-										id="textarea"
-										value={value}
-										onChange={(e: any) => setValue(e.target.value)}
-									></Textarea>
-								</FormControl>
-							</div>
-						);
-					};`,
+	const [value, setValue] = React.useState('');
+	const maxChars = 50;
+	return (
+		<div className="p-xs my-0">
+			<FormControl
+				error={error || value?.length > maxChars}
+				disabled={disabled}
+				positive={positive}
+				label={
+					<>
+						Textarea: <span className="regular">(optional)</span>
+					</>
+				}
+				caption={() => (
+					<>
+						Counter: {value?.length} / {maxChars}
+					</>
+				)}
+			>
+				<Textarea
+					{...args}
+					placeholder="Placeholder"
+					id="textarea"
+					value={value}
+					onChange={(e: any) => setValue(e.target.value)}
+				></Textarea>
+			</FormControl>
+		</div>
+	);
+};`,
 			},
 			page: () => (
 				<div className="docstable">

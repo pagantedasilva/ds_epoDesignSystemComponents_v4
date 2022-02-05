@@ -43,17 +43,15 @@ export const getDisabledTextColor = (theme: string) => {
 export const tagDefaultStyles = (props: IDummyProps) => {
 	const { theme } = props;
 
-	const BG = props?.kind
-		? { backgroundColor: props.customColor }
-		: {
-				...borderWidth('0px'),
-				backgroundColor: props.disabled
-					? getDisabledBackgroundColor(theme)
-					: props.customColor || backgroundColors[theme],
-				':hover': {
-					boxShadow: 'none',
-				},
-		  };
+	const BG = {
+		...borderWidth('0px'),
+		backgroundColor: props.disabled
+			? getDisabledBackgroundColor(theme)
+			: props.customColor || backgroundColors[theme],
+		':hover': {
+			boxShadow: 'none',
+		},
+	};
 
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
@@ -82,24 +80,22 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme, $isFocused: boolean) => {
 	const { theme } = props; // theme variants
 
-	const BG = props?.kind
-		? {}
-		: {
-				backgroundColor: props.disabled
-					? getDisabledBackgroundColor(theme)
-					: props.customColor || backgroundColors[theme],
-				':hover': {
-					backgroundColor: props.disabled
-						? getDisabledBackgroundColor(theme)
-						: props.hoverColor || closableHoverColors[theme],
-					borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : getTextColor(theme),
-				},
-				':active': {
-					backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : closableClickColors[theme],
-					borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : getTextColor(theme),
-				},
-				':focus': focusRing,
-		  };
+	const BG = {
+		backgroundColor: props.disabled
+			? getDisabledBackgroundColor(theme)
+			: props.customColor || backgroundColors[theme],
+		':hover': {
+			backgroundColor: props.disabled
+				? getDisabledBackgroundColor(theme)
+				: props.hoverColor || closableHoverColors[theme],
+			borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : getTextColor(theme),
+		},
+		':active': {
+			backgroundColor: props.disabled ? getDisabledBackgroundColor(theme) : closableClickColors[theme],
+			borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : getTextColor(theme),
+		},
+		':focus': focusRing,
+	};
 	return {
 		width: '32px',
 		height: props.theme === 'outline' ? '22px' : '24px',

@@ -28,22 +28,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<>
 			<Tag
 				ref={ref}
+				//kind="custom"
 				title={props.title}
 				overrides={
 					overrides
 						? mergeOverrides(
-								customOverrides(
-									{
-										...props,
-										...defaultColors,
-									},
-									HTMLAttrs.dataProps,
-									HTMLAttrs.ariaProps,
-									theme,
-								) as any,
-								overrides as any,
-						  )
-						: (customOverrides(
+							customOverrides(
 								{
 									...props,
 									...defaultColors,
@@ -51,7 +41,18 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								HTMLAttrs.dataProps,
 								HTMLAttrs.ariaProps,
 								theme,
-						  ) as any)
+							) as any,
+							overrides as any,
+						)
+						: (customOverrides(
+							{
+								...props,
+								...defaultColors,
+							},
+							HTMLAttrs.dataProps,
+							HTMLAttrs.ariaProps,
+							theme,
+						) as any)
 				}
 				{...rest}
 			>
