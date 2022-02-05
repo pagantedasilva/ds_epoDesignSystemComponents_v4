@@ -1,4 +1,4 @@
-import { borderRadius, borderWidth, paddingSize, borderColor } from '../../Utilities/utils/Theming';
+import { borderRadius, borderWidth, paddingSize, marginSize, borderColor } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { focusRing } from '../..//Themes/base/focusRing';
@@ -8,6 +8,12 @@ const backgroundColors: { [key: string]: string } = {
 	cyan: 'var(--epods--color-bg-tag-cyan)',
 	'blue-grey': 'var(--epods--color-bg-tag-bluegrey)',
 	outline: 'var(--epods--color-bg-tag-outline)',
+};
+const borderColors: { [key: string]: string } = {
+	indigo: 'var(--epods--color-grey-0)',
+	cyan: 'var(--epods--color-grey-0)',
+	'blue-grey': 'var(--epods--color-grey-0)',
+	outline: 'var(--epods--color-grey-950)',
 };
 const closableHoverColors: { [key: string]: string } = {
 	indigo: 'var(--epods--color-bg-tag-indigo-hover)',
@@ -40,7 +46,7 @@ export const getDisabledTextColor = (theme: string) => {
 	return 'var(--epods--color-text-tag-disabled)';
 };
 
-export const tagDefaultStyles = (props: IDummyProps) => {
+export const tagDefaultStyles = (props: IDummyProps, size: string) => {
 	const { theme } = props;
 
 	const BG = {
@@ -55,7 +61,10 @@ export const tagDefaultStyles = (props: IDummyProps) => {
 
 	return {
 		...borderRadius('var(--epods--border-radius-tag)'),
-		height: '24px',
+		height:
+			size === 'default'
+				? 'var(--epods--tag-default-height)'
+				: 'var(--epods--tag-compact-height)',
 		paddingRight: props.closeable || props.closeable === undefined ? 0 : 'var(--epods--space-inset-s)',
 		...BG,
 	};
@@ -77,7 +86,7 @@ export const tagOutlinedStyles = (props: IDummyProps, $theme: typeof Theme) => {
 	};
 };
 
-export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme, $isFocused: boolean) => {
+export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: typeof Theme, $isFocused: boolean, size: string) => {
 	const { theme } = props; // theme variants
 
 	const BG = {
@@ -97,25 +106,41 @@ export const tagActionStyles = (props: IDummyProps, $variant: string, $theme: ty
 		':focus': focusRing,
 	};
 	return {
-		width: '32px',
-		height: props.theme === 'outline' ? '22px' : '24px',
+		width: 'var(--epods--tag-action-close-width)',
+		height:
+			size === 'default'
+				? 'var(--epods--tag-default-height)'
+				: 'var(--epods--tag-compact-height)',
 		display: 'flex',
 		justifyContent: 'center',
-		...paddingSize('0', '6px', '0', '2px'),
+		...paddingSize('0', 'var(--epods--tag-action-close-padding-right)', '0', 'var(--epods--tag-action-close-padding-left)'),
+		...marginSize('0', '0', '0', 'var(--epods--space-inset-xs2)'),
 		borderLeftWidth: props.theme === 'outline' ? '1px' : '0',
 		borderLeftStyle: props.theme === 'outline' ? 'solid' : 'unset',
 		borderLeftColor: props.disabled ? getDisabledBackgroundColor(theme) : backgroundColors[theme],
+		borderTopWidth: props.theme === 'outline' ? '1px' : '0',
+		borderTopStyle: props.theme === 'outline' ? 'solid' : 'unset',
+		borderTopColor: props.disabled ? getDisabledBackgroundColor(theme) : borderColors[theme],
+		borderBottomWidth: props.theme === 'outline' ? '1px' : '0',
+		borderBottomStyle: props.theme === 'outline' ? 'solid' : 'unset',
+		borderBottomColor: props.disabled ? getDisabledBackgroundColor(theme) : borderColors[theme],
 		...BG,
 		...($isFocused ? focusRing : {}),
 	};
 };
 
-export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme) => {
+export const tagTextStyles = (props: IDummyProps, $theme: typeof Theme, size: string) => {
 	const { theme } = props;
 
 	return {
-		lineHeight: 'var(--epods--line-height-p)',
-		fontSize: 'var(--epods--font-size-p)',
+		lineHeight:
+			size === 'default'
+				? 'var(--epods--tag-default-line-height)'
+				: 'var(--epods--tag-compact-line-height)',
+		fontSize:
+			size === 'default'
+				? 'var(--epods--tag-default-font-size)'
+				: 'var(--epods--tag-compact-font-size)',
 		color: props.disabled ? getDisabledTextColor(theme) : props.textColor || getTextColor(theme),
 	};
 };
