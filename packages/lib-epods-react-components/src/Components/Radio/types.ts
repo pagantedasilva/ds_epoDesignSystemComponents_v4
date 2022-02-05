@@ -6,7 +6,13 @@ import { BaseCustomFormProps } from '../../Utilities/types/SharedProps';
  * Dummy and Smart shared props
  * ----------------------------------
  */
-export interface ISharedOwnProps {}
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+export interface ISharedOwnProps {
+	/**
+	 * Sizes of the radio
+	 */
+	size?: TSize;
+}
 
 // External libraries props shared between smart and dummy
 type ISharedExternalProps = RadioProps;

@@ -26,18 +26,30 @@ export const RadioRoot = ($theme: any) => {
 };
 
 export const RadioLabel = ($theme: any, $disabled: boolean, props: ISmartProps) => {
-	const marginBottom = props.description ? {} : { marginBottom: $theme.radio.labelPadding };
 	return {
-		...marginBottom,
 		paddingLeft: $theme.radio.labelPadding,
 		alignItems: 'center',
 		overflow: 'hidden',
 		whiteSpace: 'nowrap' as 'nowrap',
 		textOverflow: 'ellipsis',
 
-		lineHeight: $theme.radio.labelHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight:
+			props.size === 'large'
+				? 'var(--epods--checkbox-label-large-line-height)'
+				: props.size === 'compact'
+					? 'var(--epods--checkbox-label-compact-line-height)'
+					: props.size === 'mini'
+						? 'var(--epods--checkbox-label-mini-line-height)'
+						: 'var(--epods--checkbox-label-default-line-height)',
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: $theme.radio.labelSize,
+		fontSize:
+			props.size === 'large'
+				? 'var(--epods--checkbox-label-large-font-size)'
+				: props.size === 'compact'
+					? 'var(--epods--checkbox-label-compact-font-size)'
+					: props.size === 'mini'
+						? 'var(--epods--checkbox-label-mini-font-size)'
+						: 'var(--epods--checkbox-label-default-font-size)',
 		marginRight: $theme.radio.labelHPadding,
 
 		color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
@@ -48,9 +60,9 @@ export const RadioDescription = ($theme: any) => {
 	return {
 		maxWidth: 'none',
 		marginLeft: $theme.radio.descriptionMargin,
-		marginBottom: $theme.radio.labelPadding, // TODO: create new variable
+		marginBottom: $theme.radio.labelPadding,
 		alignItems: 'center',
-		lineHeight: $theme.radio.descriptionHeight, // TODO: Need to review the CSS framework, it shod be 24px when fontsize is 16px
+		lineHeight: $theme.radio.descriptionHeight,
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: $theme.radio.descriptionSize,
 		color: $theme.radio.descriptionColor,
@@ -61,11 +73,11 @@ export const RadioInput = ($theme: any, props: ISmartProps) => {
 	const marginBottom = props.description
 		? {}
 		: {
-				marginTop: '0',
-				marginRight: '0',
-				marginBottom: $theme.radio.labelPadding,
-				marginLeft: '0',
-		  }; // TODO: create new variable
+			marginTop: '0',
+			marginRight: '0',
+			marginBottom: $theme.radio.labelPadding,
+			marginLeft: '0',
+		}; // TODO: create new variable
 	return {
 		cursor: !props.disabled ? 'pointer' : 'not-allowed',
 		height: $theme.checkbox.tickSize,
@@ -103,8 +115,8 @@ export const RadioCheckmark = (
 		...styles,
 		...(props.error
 			? {
-					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
-			  }
+				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			}
 			: {}),
 		...($isFocused ? focusRing : {}),
 	};

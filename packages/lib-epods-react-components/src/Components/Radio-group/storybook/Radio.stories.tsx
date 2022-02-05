@@ -17,6 +17,11 @@ export default {
 		children: { table: { category: 'Content' } },
 		items: { table: { category: 'Content' } },
 		value: { table: { category: 'Control' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		autoFocus: { table: { category: 'Control' } },
 		onBlur: { table: { category: 'Events' }, action: 'onBlur' },
 		onChange: { table: { category: 'Events' }, action: 'onChange' },
