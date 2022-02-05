@@ -14,6 +14,11 @@ export default {
 	argTypes: {
 		checked: { table: { category: 'Status' } },
 		disabled: { table: { category: 'Status' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default', 'large'],
+		},
 		error: { table: { category: 'Status' } },
 		isIndeterminate: { table: { category: 'Status' } },
 		checkmarkIcon: { table: { category: 'Theming and layout' } },

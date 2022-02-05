@@ -75,7 +75,7 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	};
 };
 
-export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, size: TSize, props: IDummyProps) => {
+export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: IDummyProps) => {
 	return {
 		paddingLeft: props.children ? $theme.checkbox.labelPadding : '0',
 		alignItems: 'center',
@@ -87,19 +87,19 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, size: TS
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,
 		fontSize:
-			size === 'large'
+			props.size === 'large'
 				? 'var(--epods--checkbox-label-large-font-size)'
-				: size === 'compact'
+				: props.size === 'compact'
 					? 'var(--epods--checkbox-label-compact-font-size)'
-					: size === 'mini'
+					: props.size === 'mini'
 						? 'var(--epods--checkbox-label-mini-font-size)'
 						: 'var(--epods--checkbox-label-default-font-size)',
 		lineHeight:
-			size === 'large'
+			props.size === 'large'
 				? 'var(--epods--checkbox-label-large-line-height)'
-				: size === 'compact'
+				: props.size === 'compact'
 					? 'var(--epods--checkbox-label-compact-line-height)'
-					: size === 'mini'
+					: props.size === 'mini'
 						? 'var(--epods--checkbox-label-mini-line-height)'
 						: 'var(--epods--checkbox-label-default-line-height)',
 	};
