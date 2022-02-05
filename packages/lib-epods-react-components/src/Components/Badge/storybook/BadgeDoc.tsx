@@ -13,6 +13,10 @@ export interface IPropTypes extends BaseCustomProps {
 	 */
 	children?: ReactNode;
 	/**
+	 * Defines the variant of the component
+	 */
+	disabled?: boolean;
+	/**
 	* Sizes of the badge
 	*/
 	size?: TSize;
