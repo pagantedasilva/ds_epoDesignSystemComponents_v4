@@ -1,6 +1,6 @@
-import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { IBadgeColors } from './types';
+import { IBadgeColors, TSize } from './types';
 
 const backgroundColors: { [key: string]: string } = {
 	red: 'var(--epods--color-bg-badge-red)',
@@ -28,28 +28,45 @@ const textColorsDisabled: { [key: string]: string } = {
 	default: 'var(--epods--color-text-badge-grey-disable)',
 };
 
-export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', disabled = false) => {
+export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', disabled = false, size: TSize) => {
 	const _greyBorder =
 		theme === 'grey'
 			? {
-					...borderStyle('solid'),
-					...borderWidth('var(--epods--border-width)'),
-					...borderColor(Theme.colors.blueGrey500),
-			  }
+				...borderStyle('solid'),
+				...borderWidth('var(--epods--border-width)'),
+				...borderColor(Theme.colors.blueGrey500),
+			}
 			: {};
 	return {
 		..._greyBorder,
 		color: disabled ? textColorsDisabled[theme] : textColors[theme],
 		borderRadius: 'var(--epods--border-radius)',
 		backgroundColor: disabled ? backgroundColorsDisabled[theme] : backgroundColors[theme],
-		display: 'inline-block',
 		textAlign: 'center' as const,
-		paddingRight: 'var(--epods--space-inset-s)',
-		paddingLeft: 'var(--epods--space-inset-s)',
-		height: '22px',
-		lineHeight: '20px',
-		minWidth: '22px',
-		fontSize: 'var(--epods--font-size-p)',
+		paddingRight:
+			size === 'default'
+				? 'var(--epods--badge-default-paddingX)'
+				: 'var(--epods--badge-compact-paddingX)',
+		paddingLeft:
+			size === 'default'
+				? 'var(--epods--badge-default-paddingX)'
+				: 'var(--epods--badge-compact-paddingX)',
+		height:
+			size === 'default'
+				? 'var(--epods--badge-default-height)'
+				: 'var(--epods--badge-compact-height)',
+		lineHeight:
+			size === 'default'
+				? 'var(--epods--badge-default-line-height)'
+				: 'var(--epods--badge-compact-line-height)',
+		minWidth:
+			size === 'default'
+				? 'var(--epods--badge-default-min-width)'
+				: 'var(--epods--badge-compact-min-width)',
+		fontSize:
+			size === 'default'
+				? 'var(--epods--badge-default-font-size)'
+				: 'var(--epods--badge-compact-font-size)',
 		fontFamily: 'var(--epods--font-base-semibold)',
 		[Theme.mediaQuery.large]: {
 			height: '24px',

@@ -8,6 +8,11 @@ export default {
 	argTypes: {
 		theme: { table: { category: 'Theme and layout' }, options: ['green', 'red', 'grey'] },
 		color: { table: { disable: true }, control: { type: 'color' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['default', 'compact'],
+		},
 		children: { table: { category: 'Content' }, defaultValue: "50", control: { type: 'text' } },
 		id: { table: { disable: true } },
 		className: { table: { disable: true } },
@@ -28,10 +33,10 @@ export default {
 		},
 	},
 };
-export const PlaygroundLite = ({ children = 50, theme, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ children = 50, theme, size, ...args }: IPropTypes) => {
 	return (
 		<div className="p-m">
-			<Badge theme={theme}>{children}</Badge>
+			<Badge theme={theme} size={size}>{children}</Badge>
 		</div>
 	);
 };

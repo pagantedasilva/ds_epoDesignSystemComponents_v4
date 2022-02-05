@@ -376,7 +376,7 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 						)}
 						{props.preset === 'multi' && (
 							<div>
-								<Badge className="ml-xs" theme="grey">
+								<Badge className="ml-xs" theme="grey" size={props.size}>
 									{props.value?.length ? props.value?.length : 0}
 								</Badge>
 							</div>
