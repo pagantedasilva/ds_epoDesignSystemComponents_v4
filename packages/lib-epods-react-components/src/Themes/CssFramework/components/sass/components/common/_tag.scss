@@ -1,0 +1,32 @@
+/* Tag */
+[data-epo='epo-tag-#{$version}'],
+:root ::part(epo-tag-#{$version}) {
+	--epods--tag-default-height: 22px;
+	--epods--tag-compact-height: 18px;
+	--epods--tag-default-line-height: 22px;
+	--epods--tag-compact-line-height: 18px;
+	--epods--tag-default-font-size: var(--epods--font-size-p);
+	--epods--tag-compact-font-size: var(--epods--font-size-h6);
+
+	--epods--tag-action-close-width: 29px;
+	--epods--tag-action-close-padding-left: 1px;
+	--epods--tag-action-close-padding-right: 4px;
+
+	@media screen and (min-width: $epo-laptop-xl2) {
+		--epods--tag-default-min-width: 24px;
+
+		--epods--tag-action-close-width: 30px;
+		--epods--tag-action-close-padding-right: 5px;
+	}
+
+	@media screen and (min-width: $epo-desktop-2017-xxl) {
+		--epods--tag-default-height: 26px;
+		--epods--tag-compact-height: 20px;
+		--epods--tag-default-line-height: 26px;
+		--epods--tag-compact-line-height: 20px;
+
+		--epods--tag-action-close-width: 32px;
+		--epods--tag-action-close-padding-left: 2px;
+		--epods--tag-action-close-padding-right: 6px;
+	}
+}

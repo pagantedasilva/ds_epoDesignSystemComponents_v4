@@ -25,6 +25,11 @@ export default {
 			options: ['neutral', 'positive', 'warning', 'negative'],
 			control: { type: 'select' },
 		},
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'select' },
+			options: ['default', 'compact'],
+		},
 		textColor: { table: { category: 'Theme and layout' } },
 		actionHoverColor: { table: { category: 'Theme and layout' } },
 		actionActiveColor: { table: { category: 'Theme and layout' } },
