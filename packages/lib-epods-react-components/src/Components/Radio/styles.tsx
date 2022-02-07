@@ -22,7 +22,7 @@ export const RadioRoot = ($theme: any) => {
 		alignItems: 'center',
 		...marginSize('0', '2px', '0', '2px'),
 		...paddingSize('0', '0', '0', '0'),
-		position: 'relative'
+		position: 'relative' as any
 	};
 };
 
