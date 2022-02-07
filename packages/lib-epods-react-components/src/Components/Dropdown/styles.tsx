@@ -241,12 +241,21 @@ export const tagOverrideDropdown = (props: any) => {
 
 	const _fontSize =
 		props.size === 'compact'
-			? 'min(var(--epods--dropdown-compact-font-size), 18px)'
+			? 'var(--epods--tag-compact-font-size)'
 			: props.size === 'large'
-				? 'min(var(--epods--dropdown-large-font-size), 18px)'
+				? 'var(--epods--tag-default-font-size)'
 				: props.size === 'mini'
-					? 'min(var(--epods--dropdown-mini-font-size), 18px)'
-					: 'min(var(--epods--dropdown-default-font-size), 18px)';
+					? 'var(--epods--tag-compact-font-size)'
+					: 'var(--epods--tag-default-font-size)';
+
+	const _height =
+		props.size === 'compact'
+			? 'var(--epods--tag-compact-height)'
+			: props.size === 'large'
+				? 'var(--epods--tag-default-height)'
+				: props.size === 'mini'
+					? 'var(--epods--tag-compact-height)'
+					: 'var(--epods--tag-default-height)';
 
 	return {
 		props: {
@@ -279,7 +288,7 @@ export const tagOverrideDropdown = (props: any) => {
 								//boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 								...focusRing
 							},
-							height: props.size === 'mini' || props.size === 'compact' ? '20px' : '22px', //'var(--epods--dropdown-multi-tag-height)',
+							height: _height,
 						};
 					},
 				},
@@ -320,17 +329,14 @@ export const tagOverrideDropdown = (props: any) => {
 									: 'var(--epods--color-bg-tag-indigo-active)',
 								...focusRing
 							},
-							height: '20px',
-							[$theme.mediaQuery.large]: {
-								height: '22px',
-							},
+							height: _height,
 						};
 					},
 				},
 				Text: {
 					style: {
 						fontFamily: 'var(--epods--font-base)',
-						lineHeight: '25px',
+						lineHeight: props.size === 'mini' || props.size === 'compact' ? 'var(--epods--tag-compact-line-height)' : 'var(--epods--tag-default-line-height)',
 						fontSize: _fontSize,
 					},
 				},
@@ -376,7 +382,7 @@ export const multiSumaryDropdown = (props: any, css: any) => {
 						)}
 						{props.preset === 'multi' && (
 							<div>
-								<Badge className="ml-xs" theme="grey">
+								<Badge className="ml-xs" theme="grey" size={props.size}>
 									{props.value?.length ? props.value?.length : 0}
 								</Badge>
 							</div>

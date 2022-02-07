@@ -1,4 +1,5 @@
 :root,
+[epo-theme='light'],
 .light {
 	/***/
 	/* Font Family Primary - Corporate theme */
@@ -37,6 +38,7 @@
 	/* Backgrounds */
 	--epods--color-bg-canvas: var(--epods--color-grey-100);
 	--epods--color-bg: var(--epods--color-grey-0);
+	--epods--color-bg-light: var(--epods--color-grey-50); //NEW TABLE STRIPPED
 	--epods--color-bg-transparent: transparent;
 	--epods--color-bg-first-elevation: var(--epods--color-grey-0);
 	--epods--color-bg-second-elevation: var(--epods--color-grey-0);
@@ -128,15 +130,21 @@
 	--epods--color-bg-badge-red: var(--epods--color-red-900);
 	--epods--color-bg-badge-grey: var(--epods--color-bluegrey-50);
 	--epods--color-bg-badge-green: var(--epods--color-lightgreen-800);
-	--epods--color-bg-badge-red-disable: var(--epods--color-red-100);
-	--epods--color-bg-badge-grey-disable: var(--epods--color-grey-100);
-	--epods--color-bg-badge-green-disable: var(--epods--color-lightgreen-50);
+	--epods--color-bg-badge-red-disabled: var(--epods--color-red-100);
+	--epods--color-bg-badge-grey-disabled: var(--epods--color-grey-100);
+	--epods--color-bg-badge-green-disabled: var(--epods--color-lightgreen-100);
 	--epods--color-text-badge-red: var(--epods--color-grey-0);
 	--epods--color-text-badge-grey: var(--epods--color-bluegrey-600);
 	--epods--color-text-badge-green: var(--epods--color-grey-0);
 	--epods--color-text-badge-red-disabled: var(--epods--color-grey-0);
 	--epods--color-text-badge-grey-disabled: var(--epods--color-bluegrey-200);
 	--epods--color-text-badge-green-disabled: var(--epods--color-grey-0);
+	--epods--color-border-badge-red: var(--epods--color-grey-0);
+	--epods--color-border-badge-grey: var(--epods--color-bluegrey-500);
+	--epods--color-border-badge-green: var(--epods--color-grey-0);
+	--epods--color-border-badge-red-disabled: var(--epods--color-grey-0);
+	--epods--color-border-badge-grey-disabled: var(--epods--color-bluegrey-100);
+	--epods--color-border-badge-green-disabled: var(--epods--color-grey-0);
 
 	/* Skeleton colors
 	bad name conventions 

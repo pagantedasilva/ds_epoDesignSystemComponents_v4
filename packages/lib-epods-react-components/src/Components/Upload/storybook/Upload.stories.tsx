@@ -4,7 +4,7 @@ import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProp
 import { Feedback } from '../../Feedback';
 import { Button } from '../../Button';
 import { FileUpload as _FileUpload } from '..';
-import { FileUpload as PFileUpload  } from 'primereact/fileupload';
+import { FileUpload as PFileUpload } from 'primereact/fileupload';
 
 export default {
 	title: 'Form/Upload',
@@ -57,32 +57,38 @@ export const LimitFiles = () => {
 
 	const onClearHandler = () => {
 		setHasFiles(0);
-		setSizeErrorMessage(undefined)
-		setSummaryErrorMessage(undefined)
-		setChooseButton({})
+		setSizeErrorMessage(undefined);
+		setSummaryErrorMessage(undefined);
+		setChooseButton({});
 	};
 
-	const onSelectHandler = (args) => {
-		console.log(myRefLimit.current)
+	const onSelectHandler = args => {
+		console.log(myRefLimit.current);
 		setHasFiles(1);
-		setSizeErrorMessage("")
-		setSummaryErrorMessage("You can only upload one file")
+		setSizeErrorMessage('');
+		setSummaryErrorMessage('You can only upload one file');
 		setChooseButton({
 			className: 'd-none',
-		})
-		return false
+		});
+		return false;
 	};
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
-			<_FileUpload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" multiple={false}
-    		onSelect={onSelectHandler}
-			onClear={onClearHandler}
-			maxFileSize={hasFiles}
-			chooseOptions={chooseButton}
-			invalidFileSizeMessageDetail={sizeErrorMessage}
-			invalidFileSizeMessageSummary={summaryErrorMessage}
-			ref={myRefLimit} />
+			<_FileUpload
+				name="defaultUpload"
+				onUpload={onUpload}
+				accept="image/*"
+				url="./upload.php"
+				multiple={false}
+				onSelect={onSelectHandler}
+				onClear={onClearHandler}
+				maxFileSize={hasFiles}
+				chooseOptions={chooseButton}
+				invalidFileSizeMessageDetail={sizeErrorMessage}
+				invalidFileSizeMessageSummary={summaryErrorMessage}
+				ref={myRefLimit}
+			/>
 			<div style={{ paddingTop: '18px' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
@@ -94,16 +100,22 @@ export const LimitFiles = () => {
 	);
 };
 
-
 export const BasicUpload = () => {
 	const myRefBasic: any = React.createRef();
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
-			<_FileUpload name="defaultUpload" accept="image/*" url="./upload.php" multiple={false}
-			mode="basic"
-			ref={myRefBasic} />
-			<Button className="ml-l" theme="tertiary-phantom" onClick={() => myRefBasic.current.clear()}>clear</Button>
+			<_FileUpload
+				name="defaultUpload"
+				accept="image/*"
+				url="./upload.php"
+				multiple={false}
+				mode="basic"
+				ref={myRefBasic}
+			/>
+			<Button className="ml-l" theme="tertiary-phantom" onClick={() => myRefBasic.current.clear()}>
+				clear
+			</Button>
 		</div>
 	);
 };

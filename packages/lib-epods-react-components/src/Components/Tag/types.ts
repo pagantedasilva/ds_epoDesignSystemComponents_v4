@@ -8,6 +8,8 @@ export interface Theme {
 	outline: 'outline';
 }
 
+export type TSize = 'mini' | 'compact' | 'default' | 'large' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -22,6 +24,10 @@ export interface ISharedOwnProps {
 	activeColor?: string;
 	actionActiveColor?: string;
 	className?: string;
+	/**
+	 * Sizes of the tag
+	 */
+	size?: TSize;
 }
 
 type ISharedExternalProps = Omit<TagProps, 'color'>; // External libraries props shared between smart and dummy

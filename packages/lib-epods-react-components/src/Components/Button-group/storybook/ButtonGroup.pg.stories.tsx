@@ -120,7 +120,7 @@ export default {
 					}}
 					items={items}
 				>
-					<Badge theme="green" className="ml-xs">
+					<Badge theme="green" className="ml-xs" size={args.size}>
 						{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
 					</Badge>
 				</DropdownButton>
@@ -216,7 +216,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 						}}
 						items={items}
 					>
-						<Badge theme="green" className="ml-xs">
+						<Badge theme="green" className="ml-xs" size={args.size}>
 							{items.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
 						</Badge>
 					</DropdownButton>

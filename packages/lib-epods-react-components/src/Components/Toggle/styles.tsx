@@ -15,6 +15,7 @@ export const ToggleBaseStyles = {
 	alignItems: 'center',
 	display: 'inline-flex',
 	marginBottom: 0,
+	position: 'relative' as any
 };
 
 export const ToggleTrackBaseStyles = {
@@ -118,38 +119,38 @@ export const ToggleTrack: any = (
 export const ToggleTrackInnerLabelStyles = ({ $theme, $checked }: any, props: ISmartCustomProps): StyleObject =>
 	props.innerLabels
 		? {
-				position: 'relative',
-				width: '54px',
-				'::before': {
-					position: 'absolute',
-					left: '10px',
-					top: '50%',
-					transform: 'translateY(-50%)',
-					// Note: what comes after "/" is the alternative text
-					content: props.innerLabels && '"' + props.innerLabels[0] + '"',
-					opacity: $checked ? 1 : 0,
-				},
-				'::after': {
-					position: 'absolute',
-					right: '10px',
-					top: '50%',
-					transform: 'translateY(-50%)',
-					// Note: what comes after "/" is the alternative text
-					content: props.innerLabels && '"' + props.innerLabels[1] + '"',
-					opacity: $checked ? 0 : 1,
-				},
-				'::before, ::after': {
-					color: 'var(--epods--color-text-inverted)',
-					transition: 'opacity 200ms ease-out',
-				},
-		  }
+			position: 'relative',
+			width: '54px',
+			'::before': {
+				position: 'absolute',
+				left: '10px',
+				top: '50%',
+				transform: 'translateY(-50%)',
+				// Note: what comes after "/" is the alternative text
+				content: props.innerLabels && '"' + props.innerLabels[0] + '"',
+				opacity: $checked ? 1 : 0,
+			},
+			'::after': {
+				position: 'absolute',
+				right: '10px',
+				top: '50%',
+				transform: 'translateY(-50%)',
+				// Note: what comes after "/" is the alternative text
+				content: props.innerLabels && '"' + props.innerLabels[1] + '"',
+				opacity: $checked ? 0 : 1,
+			},
+			'::before, ::after': {
+				color: 'var(--epods--color-text-inverted)',
+				transition: 'opacity 200ms ease-out',
+			},
+		}
 		: {};
 
 export const ToggleInnerLabelStyles = ({ $theme, $checked }: any, props: ISmartCustomProps): StyleObject =>
 	props.innerLabels
 		? {
-				transform: $checked ? 'translateX(calc(100% + 14px))' : 'translateX(0)',
-		  }
+			transform: $checked ? 'translateX(calc(100% + 14px))' : 'translateX(0)',
+		}
 		: {};
 
 export const ToggleLabelStyles = ({ $theme }: any): StyleObject => ({

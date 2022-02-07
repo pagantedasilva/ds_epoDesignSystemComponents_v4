@@ -44,7 +44,7 @@ export const BaseComponentStyling = (props: any, theme: typeof Theme) => {
 		},
 		Label: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxLabel($theme, $disabled, "default", props);
+				return CheckboxLabel($theme, $disabled, props);
 			},
 		},
 		Checkmark: {

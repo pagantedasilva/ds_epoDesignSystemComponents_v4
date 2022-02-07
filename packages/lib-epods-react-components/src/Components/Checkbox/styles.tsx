@@ -1,6 +1,6 @@
 import { styled } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
 import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 
@@ -70,12 +70,13 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	return {
 		alignItems: 'center',
 		...marginSize('0', $theme.checkbox.labelHPadding, '0', '2px'),
-		padding: '0',
+		...paddingSize('0', '0', '0', '0'),
 		...aligment,
+		position: 'relative' as any
 	};
 };
 
-export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, size: TSize, props: IDummyProps) => {
+export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, props: IDummyProps) => {
 	return {
 		paddingLeft: props.children ? $theme.checkbox.labelPadding : '0',
 		alignItems: 'center',
@@ -87,19 +88,19 @@ export const CheckboxLabel = ($theme: typeof Theme, $disabled: boolean, size: TS
 
 		color: $disabled ? $theme.checkbox.labelColorDisabled : $theme.checkbox.labelColor,
 		fontSize:
-			size === 'large'
+			props.size === 'large'
 				? 'var(--epods--checkbox-label-large-font-size)'
-				: size === 'compact'
+				: props.size === 'compact'
 					? 'var(--epods--checkbox-label-compact-font-size)'
-					: size === 'mini'
+					: props.size === 'mini'
 						? 'var(--epods--checkbox-label-mini-font-size)'
 						: 'var(--epods--checkbox-label-default-font-size)',
 		lineHeight:
-			size === 'large'
+			props.size === 'large'
 				? 'var(--epods--checkbox-label-large-line-height)'
-				: size === 'compact'
+				: props.size === 'compact'
 					? 'var(--epods--checkbox-label-compact-line-height)'
-					: size === 'mini'
+					: props.size === 'mini'
 						? 'var(--epods--checkbox-label-mini-line-height)'
 						: 'var(--epods--checkbox-label-default-line-height)',
 	};
@@ -110,6 +111,7 @@ export const CheckboxInput = ($theme: any, $disabled: boolean) => {
 		cursor: $disabled ? 'not-allowed' : 'pointer',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
+		zIndex: 2
 	};
 };
 

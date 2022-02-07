@@ -21,7 +21,7 @@ while read line; do
 		sed -i "s/##SVG##/$svg/g" ./$name/index.tsx || echo error: $name
 		echo "import { $name } from './$name'" >> Data.tsx
 
-		echo "{ data: { title: '$name', text: '$name', tag: <$name />, description: 'import { $name } from \'./$name\'', }, }," > Data.tmp
+		echo "{ data: { title: '$name', text: '$name', tag: <$name />, description: 'import { $name } from \'@epo/epods-react-components/lib/Icons/$name\'', }, }," > Data.tmp
 		echo "'src/Icons/$name/index.tsx'," >> rollup.barrel.icons.ts
 	fi
 

@@ -22,7 +22,6 @@ export default {
 			source: {
 				type: 'code',
 				code: `export const VerticalLayout = (args: any) => {
-	const [css, theme] = useStyletron();
 	const [value, setValue] = useState('');
 	const radioHandler = (e: any) => {
 		setValue(e.target.value);
@@ -77,7 +76,6 @@ export default {
 };
 
 export const Example = (args: any) => {
-	const [css, theme] = useStyletron();
 	const [value, setValue] = useState('');
 	const radioHandler = (e: any) => {
 		setValue(e.target.value);

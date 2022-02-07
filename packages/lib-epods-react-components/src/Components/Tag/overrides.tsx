@@ -1,6 +1,6 @@
 import React from 'react';
 import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
-import { IDummyProps } from './types';
+import { IDummyProps, TSize } from './types';
 import { getDisabledTextColor, getTextColor } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
@@ -9,16 +9,33 @@ import { paddingSize } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 import { MIcon } from '../Icon';
 
-export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any) => {
+export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, theme: any, size: TSize) => {
+	let determinatedSize: string;
+	switch (size) {
+		case 'mini':
+			determinatedSize = 'compact';
+			break;
+		case 'compact':
+			determinatedSize = 'compact';
+			break;
+		case 'default':
+			determinatedSize = 'default';
+			break;
+		case 'large':
+			determinatedSize = 'default';
+			break;
+		default:
+			determinatedSize = 'default';
+	}
 	return {
 		Root: {
 			style: ({ $theme }: any) => {
 				if (props.theme === 'outline') {
 					return {
-						...tagDefaultStyles(props),
+						...tagDefaultStyles(props, determinatedSize),
 						...tagOutlinedStyles(props, $theme),
 					};
-				} else return tagDefaultStyles(props);
+				} else return tagDefaultStyles(props, determinatedSize);
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -34,7 +51,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 		Action: {
 			style: ({ $variant, $theme, $isHovered, $isFocused }: any) => {
 				return {
-					...tagActionStyles(props, $variant, $theme, $isFocused),
+					...tagActionStyles(props, $variant, $theme, $isFocused, determinatedSize),
 				};
 			},
 			props: {
@@ -44,7 +61,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 				const [css] = useStyletron();
 				return (
 					<Tooltip content={props.disabled ? '' : 'Remove'}>
-						<div className={css(tagActionStyles(props, $variant, $theme, $isFocused) as any)}
+						<div className={css(tagActionStyles(props, $variant, $theme, $isFocused, determinatedSize) as any)}
 							{...{
 								'data-testid': 'tag-close-button',
 								role: "button",
@@ -104,7 +121,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 		Text: {
 			style: ({ $theme }: any) => {
 				return {
-					...tagTextStyles(props, $theme),
+					...tagTextStyles(props, $theme, determinatedSize),
 				};
 			},
 		},

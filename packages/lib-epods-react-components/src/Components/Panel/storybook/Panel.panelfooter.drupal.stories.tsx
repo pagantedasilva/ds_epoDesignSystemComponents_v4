@@ -77,7 +77,7 @@ export const Example = () => {
 	return (
 		<div
 			className="p-m my-0"
-			style={{ height: '300px', width: '500px' }}
+			style={{ height: '250px', width: '500px' }}
 		>
 			<Panel title="Panel header"
 				expanded={status}

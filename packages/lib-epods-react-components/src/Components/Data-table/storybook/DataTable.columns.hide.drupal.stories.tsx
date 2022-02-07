@@ -1,13 +1,14 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Column } from '../../Column';
 import { useStyletron } from '../../../Themes';
-import { DataTable } from '..';
+import { DataTable, DataTableProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary } from '@storybook/addon-docs/blocks';
+import { Dropdown } from '../../Dropdown';
 
 
 export default {
-	title: 'Information/DataTable/ColumnsResize',
+	title: 'Information/DataTable/ColumnsHide',
 	component: DataTable,
 	parameters: {
 		docs: {
@@ -52,7 +53,18 @@ export default {
 };
 
 export const Example = () => {
-	const [css] = useStyletron();
+	const [products, setProducts] = useState([]);
+	const [selectedColumns, setSelectedColumns] = React.useState([]);
+
+	const columns = [
+		{ field: 'brand', header: 'Brand' },
+		{ field: 'year', header: 'Year' },
+		{ field: 'color', header: 'Color' },
+	];
+
+	const initialColumns = [
+		{ field: 'brand', header: 'Brand' },
+	];
 
 	const dataCars = [
 		{ brand: 'VW', year: 2012, color: 'Orange', vin: 'dsad231ff' },
@@ -66,15 +78,61 @@ export const Example = () => {
 		{ brand: 'Ford', year: 2000, color: 'Black', vin: 'h54hw5' },
 		{ brand: 'Fiat', year: 2013, color: 'Red', vin: '245t2s' },
 	];
+	const [css] = useStyletron();
 
-	return (
-		<div style={{ width: '500px' }}>
-			<DataTable value={dataCars} resizableColumns={true} columnResizeMode="fit">
-				<Column field="vin" header="Vin" style={{ width: '20%' }} />
-				<Column field="year" header="Year" style={{ width: '40%' }} />
-				<Column field="brand" header="Brand" style={{ width: '20%' }} />
-				<Column field="color" header="Color" className={css({ width: 'auto !important' })} />
-			</DataTable>
+	const onColumnToggle = (event: any) => {
+		console.log("MAP :: ONCHANGE")
+		const selectedColumns = event.value;
+		const orderedSelectedColumns =
+			columns &&
+			columns.filter((col: any) =>
+				selectedColumns.some((sCol: any) => {
+					return sCol.id === col.field;
+				}),
+			);
+
+		setSelectedColumns(orderedSelectedColumns);
+	};
+
+	const headerContent = (
+		<div className={'p-m'}>
+			<div className={'border-bottom border-light'}>
+				<div className={'p-s ml-auto ' + css({ width: '320px' })}>
+					<Dropdown
+						size="compact"
+						icon="search"
+						multi
+						onChange={(e: any) => onColumnToggle(e)}
+						value={selectedColumns?.map(value => {
+							return { id: value.field, label: value.header };
+						})}
+						options={columns?.map(value => {
+							return { id: value.field, label: value.header };
+						})}
+					/>
+				</div>
+			</div>
 		</div>
 	);
-};
+
+
+	useEffect(() => {
+		setProducts(dataCars)
+		setSelectedColumns(initialColumns)
+	}, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+	const dynamicColumns = selectedColumns.map((col, i) => {
+		return <Column key={col.field} field={col.field} header={col.header} />;
+	});
+
+	return (
+		<div>
+			<div className="card">
+				<DataTable value={products} header={headerContent}>
+					<Column field="vin" header="Code" />
+					{dynamicColumns}
+				</DataTable>
+			</div>
+		</div>
+	);
+}

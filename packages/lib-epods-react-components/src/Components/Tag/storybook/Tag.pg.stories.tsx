@@ -13,6 +13,11 @@ export default {
 		variant: { table: { category: 'Theme and layout', disable: true } },
 		theme: { table: { category: 'Theme and layout' }, options: ['indigo', 'cyan', 'blue-grey', 'outline'] },
 		kind: { table: { disable: true } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'select' },
+			options: ['default', 'compact'],
+		},
 		customColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		textColor: { table: { category: 'Theme and layout' }, control: { type: 'color' } },
 		actionHoverColor: { table: { disable: true } },
@@ -56,7 +61,7 @@ export const PlaygroundLite = (args: TagProps) => {
 	return (
 		<div className="p-m">
 			{showTag && (
-				<Tag {...args} onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
+				<Tag {...args} size={args.size} onClick={() => console.log('onClick event')} onActionClick={() => setShowTag(false)}>
 					{'This is a tag'}
 				</Tag>
 			)}

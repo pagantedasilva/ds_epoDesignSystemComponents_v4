@@ -3,9 +3,11 @@ import React, { Fragment, useEffect } from 'react';
 import { Global, ThemeProvider, themes, createReset, convert, styled, useTheme } from '@storybook/theming';
 import { Provider as StyletronProvider } from 'styletron-react';
 import { Client as Styletron } from 'styletron-engine-atomic';
+import { useStyletron } from '../src/Themes';
 import { BaseProvider } from '../src/Themes/';
+import { Button } from '../src/Components/Button';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
-import addHeadWarning from './head-warning';
+import addHeadWarning from './head-warning'; // BUILD
 
 //* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
@@ -31,13 +33,11 @@ import './CSS/theme-dark.min.css'; // root
 import './CSS/fontface-neutral.min.css';
 import './CSS/fontface-epoicons.min.css';
 import './CSS/typography.min.css';
-import './CSS/iconography-essentials.min.css'; // ????
 import './CSS/iconography.min.css';
 import './CSS/components.min.css';
 import './CSS/grid.min.css';
 import './CSS/utilities.min.css';
 //*/
-
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 if (process.env.NODE_ENV === 'development') {
@@ -119,15 +119,29 @@ export const parameters = {
 };
 
 export const decorators = [
-	Story => (
+	(Story) => {
+		const [css, theme] = useStyletron();
+		return(
 		<StyletronProvider value={engine} style={{ height: '100%' }}>
 			<BaseProvider theme={Theme} style={{ height: '100%' }}>
-				<div className="wv-100" style={{ height: '100%' }}>
-					<ThemeSwitcher type="global" style={{ height: '100%' }}>
+				<div className="wv-100" style={{ height: '100%', backgroundColor: 'var(--epods--color-bg-canvas)' }}>
+					<div style={{
+						position: 'absolute', top: '126px', right: '26px',
+						minHeight: '32px !important', maxHeight: '32px !important', 
+						minWidth: '42px !important', maxWidth: '42px !important'
+					}}>
+						<Button $as="a" iconBefore="open_in_new"
+							aria-label="Open in new tab"
+							theme="tertiary-phantom"
+							className={" " + css({ minHeight: '32px !important', maxHeight: '32px !important', minWidth: '42px !important', maxWidth: '42px !important' })}
+							target="_blank"
+							href='#'></Button>
+					</div>
+					<ThemeSwitcher type="global" style={{ height: '100%' }} story={Story}>
 						<Story style={{ height: '100%' }} />
 					</ThemeSwitcher>
 				</div>
 			</BaseProvider>
 		</StyletronProvider>
-	),
+	)},
 ];

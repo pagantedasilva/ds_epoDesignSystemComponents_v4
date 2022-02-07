@@ -493,8 +493,8 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 			// backgroundColor: 'var(--epods--color-bg-secondary-hover)',
 		},
 		':active': {
-			color: 'var(--epods--color-progress-steps)',
-			fill: 'var(--epods--color-progress-steps)',
+			color: 'var(--epods--color-text-primary-action)',
+			fill: 'var(--epods--color-text-primary-action)',
 			backgroundColor: 'transparent',
 		},
 		':disabled': {

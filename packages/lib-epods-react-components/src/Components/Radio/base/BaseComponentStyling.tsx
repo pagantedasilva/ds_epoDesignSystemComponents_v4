@@ -34,9 +34,23 @@ export const BaseComponentStyling = (props: any) => ({
 				whiteSpace: 'nowrap',
 				textOverflow: 'ellipsis',
 
-				lineHeight: $theme.radio.labelHeight,
+				lineHeight:
+					props.size === 'large'
+						? 'var(--epods--checkbox-label-large-line-height)'
+						: props.size === 'compact'
+							? 'var(--epods--checkbox-label-compact-line-height)'
+							: props.size === 'mini'
+								? 'var(--epods--checkbox-label-mini-line-height)'
+								: 'var(--epods--checkbox-label-default-line-height)',
 				fontFamily: 'var(--epods--font-secondary)',
-				fontSize: $theme.radio.labelSize,
+				fontSize:
+					props.size === 'large'
+						? 'var(--epods--checkbox-label-large-font-size)'
+						: props.size === 'compact'
+							? 'var(--epods--checkbox-label-compact-font-size)'
+							: props.size === 'mini'
+								? 'var(--epods--checkbox-label-mini-font-size)'
+								: 'var(--epods--checkbox-label-default-font-size)',
 				marginRight: $theme.radio.labelHPadding,
 
 				color: $disabled ? 'var(--epods--color-text-disabled)' : $theme.radio.labelColor,
@@ -45,7 +59,7 @@ export const BaseComponentStyling = (props: any) => ({
 	},
 	Input: {
 		style: ({ $theme }: any) => {
-			const marginBottom = props.description ? {} : { 
+			const marginBottom = props.description ? {} : {
 				marginTop: '0',
 				marginRight: '0',
 				marginBottom: $theme.radio.labelPadding,
@@ -102,9 +116,9 @@ export const BaseComponentStyling = (props: any) => ({
 				...($isFocused
 					? styles.boxShadow
 						? // merge box shadow with focus ring
-						  {
-								boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-border-focus)`,
-						  }
+						{
+							boxShadow: `${styles.boxShadow}, 0 0 0 2px var(--epods--color-border-focus)`,
+						}
 						: focusRing
 					: {}),
 			};

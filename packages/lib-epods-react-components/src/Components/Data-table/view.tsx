@@ -4,7 +4,17 @@ import { DataTable } from 'primereact/datatable';
 import * as meta from '../../meta-data.json';
 
 export const View = (props: IDummyProps) => {
-	const { value = [], rootref, ...rest } = props;
+	const { value = [], rootref, stripped, bordered, size, ...rest } = props;
+	const _stripped = stripped ? 'p-datatable-striped ' : '';
+	const _bordered = bordered ? 'p-datatable-gridlines ' : '';
+	const _sizesMap = {
+		"mini": "p-datatable-xs ",
+		"compact": "p-datatable-sm ",
+		"default": "",
+		"large": "p-datatable-lg ",
+	}
+	const _size = _sizesMap[size || 'default'];
+
 	return (
 		<div
 			data-epo={`epo-data-table-${meta.version}`}
@@ -15,7 +25,7 @@ export const View = (props: IDummyProps) => {
 				ref={rootref}
 				value={value || []}
 				{...rest}
-				className={props.size == 'compact' ? 'p-datatable-sm' : ''}
+				className={`${props.className} ${_stripped} ${_bordered} ${_size}`}
 			></DataTable>
 		</div>
 	);

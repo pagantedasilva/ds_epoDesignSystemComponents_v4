@@ -13,10 +13,27 @@ import { DataTable } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, Wrapper, Story, PRIMARY_STORY, DocsStory, SourceContainer } from '@storybook/addon-docs/blocks';
 
+import { Provider as StyletronProvider } from 'styletron-react';
+import { Client as Styletron } from 'styletron-engine-atomic';
+import { BaseProvider, Theme } from '../../../Themes/';
+import { ThemeSwitcher } from '../../../../.storybook/ThemeSwitcher';
+const engine = new Styletron({ prefix: 'epo-gsb-' });
 
 export default {
 	title: 'Information/DataTable/SelectionBasic',
 	component: DataTable,
+	/* decorators: [
+		(Story) => {
+			const [css, theme] = useStyletron();
+			return (
+				<StyletronProvider value={engine} style={{ height: '100%' }}>
+					<BaseProvider theme={Theme} style={{ height: '100%' }}>
+						...
+					</BaseProvider>
+				</StyletronProvider>
+			)
+		},
+	], */
 	parameters: {
 		docs: {
 			page: () => (

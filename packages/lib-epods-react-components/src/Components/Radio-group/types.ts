@@ -8,6 +8,8 @@ export type IItemType = {
 	disabled?: boolean;
 };
 
+export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+
 /**
  * ---------------------------------
  * Dummy and Smart shared props
@@ -23,6 +25,10 @@ export interface ISharedOwnProps {
 	 */
 	align?: 'horizontal' | 'vertical' | undefined;
 	legend?: string;
+	/**
+	 * Sizes of the radios in the group
+	 */
+	size?: TSize;
 }
 
 // External libraries props shared between smart and dummy
