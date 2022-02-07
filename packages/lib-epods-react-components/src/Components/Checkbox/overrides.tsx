@@ -44,7 +44,7 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 		},
 		Label: {
 			style: ({ $theme, $disabled }: any) => {
-				return CheckboxLabel($theme, $disabled, size, props);
+				return CheckboxLabel($theme, $disabled, props);
 			},
 		},
 		Checkmark: {
