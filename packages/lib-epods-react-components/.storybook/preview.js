@@ -7,7 +7,7 @@ import { useStyletron } from '../src/Themes';
 import { BaseProvider } from '../src/Themes/';
 import { Button } from '../src/Components/Button';
 import { Theme } from '../src/Themes/themeProvider/ThemeProvider';
-import addHeadWarning from './head-warning';
+import addHeadWarning from './head-warning'; // BUILD
 
 //* SERVE
 import '../src/Themes/CssFramework/reset/sass/main.scss'; // reset + reboot (new one)
@@ -38,7 +38,6 @@ import './CSS/components.min.css';
 import './CSS/grid.min.css';
 import './CSS/utilities.min.css';
 //*/
-
 import { ThemeSwitcher } from './ThemeSwitcher';
 
 if (process.env.NODE_ENV === 'development') {

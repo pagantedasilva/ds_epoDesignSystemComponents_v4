@@ -12,7 +12,7 @@ const EmptyTemplate = ({ dragDropLabel }: any) => {
 	return (
 		<div className={'p-m-0 ' + useCss({ display: 'flex', alignItems: 'center' })}>
 			<MIcon icon="file_upload" color="rgb(159, 164, 170)" size="var(--epods--icon-small)" />
-			<span>{dragDropLabel}</span>
+			<span className={useCss({ textOverflow: 'ellipsis' })}>{dragDropLabel}</span>
 		</div>
 	);
 };
@@ -30,18 +30,27 @@ export const View = (props: IDummyProps) => {
 
 	const cancelOptions = {
 		label: props.cancelLabel || languageProvider.en.cancelLabel,
-		icon: <MIcon icon="delete_sweep" color="var(--epods--color-text-button-secondary)" size="small" />,
+		icon: <MIcon icon="mode_edit" color="var(--epods--color-text-button-secondary)" size="small" />,
 		className: `pi-delete-button ${useCss({ marginLeft: 'auto !important' })}`,
 	};
 
 	return (
-		<div data-testid={testId} data-epo={cssVersion} {...{ part: cssVersion, mode: props.mode }} className={cssVersion + ' ' + props.mode}>
+		<div
+			data-testid={testId}
+			data-epo={cssVersion}
+			{...{ part: cssVersion, mode: props.mode }}
+			className={cssVersion + ' ' + props.mode}
+		>
 			<FileUpload
 				ref={rootref}
 				{...rest}
-				chooseLabel={props.chooseLabel || props.mode == "basic" ? languageProvider.en.chooseLabel : languageProvider.en.chooseManyLabel}
-				uploadOptions={props.uploadOptions ? {...uploadOptions, ...props.uploadOptions} : uploadOptions}
-				cancelOptions={props.cancelOptions ? {...cancelOptions, ...props.cancelOptions} : cancelOptions}
+				chooseLabel={
+					props.chooseLabel || props.mode == 'basic'
+						? languageProvider.en.chooseLabel
+						: languageProvider.en.chooseManyLabel
+				}
+				uploadOptions={props.uploadOptions ? { ...uploadOptions, ...props.uploadOptions } : uploadOptions}
+				cancelOptions={props.cancelOptions ? { ...cancelOptions, ...props.cancelOptions } : cancelOptions}
 				emptyTemplate={() => (
 					<EmptyTemplate dragDropLabel={props.dragDropLabel || languageProvider.en.dragdropArea} />
 				)}

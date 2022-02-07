@@ -107,8 +107,7 @@
 	color: #495057;
 	border: 0 none;
 	border-radius: 3px;
-	box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14),
-		0 1px 10px 0 rgba(0, 0, 0, 0.12);
+	box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
 }
 .p-autocomplete-panel .p-autocomplete-items {
 	padding: 5px 0;
@@ -240,8 +239,7 @@
 	color: #495057;
 	border: 0 none;
 	border-radius: 3px;
-	box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14),
-		0 1px 10px 0 rgba(0, 0, 0, 0.12);
+	box-shadow: 0 2px 4px -1px rgba(0, 0, 0, 0.2), 0 4px 5px 0 rgba(0, 0, 0, 0.14), 0 1px 10px 0 rgba(0, 0, 0, 0.12);
 }
 .p-dropdown-panel .p-dropdown-header {
 	padding: 5px 10px;
@@ -682,8 +680,7 @@
 	background-color: #ffffff;
 }
 .p-button.p-button-raised {
-	box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14),
-		0 1px 5px 0 rgba(0, 0, 0, 0.12);
+	box-shadow: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
 }
 .p-button.p-button-rounded {
 	border-radius: 20px;
@@ -2172,7 +2169,7 @@
 
 					.pi {
 						&.pi-times-circle:before {
-							font-family: "EPO-DS-Custom-Icon-Font-V2";
+							font-family: 'EPO-DS-Custom-Icon-Font-V2';
 							content: 'error';
 							display: block;
 							font-size: 24px;
@@ -2187,6 +2184,10 @@
 					line-height: var(--epods--line-height-p);
 					font-family: var(--epods--font-base-semibold);
 					color: var(--epods--color-text-primary);
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					overflow: hidden;
+					max-width: 50%;
 				}
 
 				.p-message-detail {
@@ -2194,6 +2195,10 @@
 					font-size: var(--epods--font-size-p);
 					line-height: var(--epods--line-height-p);
 					color: var(--epods--color-text-primary);
+					text-overflow: ellipsis;
+					white-space: nowrap;
+					overflow: hidden;
+					max-width: 50%;
 				}
 
 				.p-message-close {
@@ -2217,7 +2222,7 @@
 				}
 
 				.pi.pi-times:before {
-					font-family: "EPO-DS-Custom-Icon-Font-V2";
+					font-family: 'EPO-DS-Custom-Icon-Font-V2';
 					content: 'clear';
 					font-size: 24px;
 					font-weight: 400;
@@ -2267,7 +2272,7 @@
 				line-height: 28px;
 				font-weight: 400;
 				font-size: var(--epods--font-size-p);
-				// color: var(--epods--color-text-secondary); - till we have a decision => It doesn;t look great on dark theme
+				color: var(--epods--color-text-secondary);
 			}
 		}
 
@@ -2295,7 +2300,7 @@
 
 			.pi {
 				&.pi-times:before {
-					font-family: "EPO-DS-Custom-Icon-Font-V2";
+					font-family: 'EPO-DS-Custom-Icon-Font-V2';
 					content: 'clear';
 					font-size: var(--epods--font-size-p);
 					display: block;
@@ -2331,9 +2336,8 @@
 		.p-fileupload-row:not(:last-child) {
 			padding-bottom: 14px;
 		}
-		
-		.p-button {
 
+		.p-button {
 			.p-fileupload-choose.p-focus {
 				outline: 0 none;
 				outline-offset: 0;
@@ -2396,11 +2400,11 @@
 			position: relative;
 			overflow: hidden;
 		}
-	
+
 		.p-button.p-fileupload-choose input[type='file'] {
 			display: none;
 		}
-	
+
 		.p-fileupload-choose.p-fileupload-choose-selected input[type='file'] {
 			display: none;
 		}
@@ -2524,7 +2528,7 @@
 				}
 			}
 
-			 .p-button {
+			.p-button {
 				&.p-fileupload-choose {
 					cursor: pointer;
 					margin-right: auto;
@@ -2579,7 +2583,7 @@
 		}
 
 		.pi.pi-plus:before {
-			font-family: "EPO-DS-Custom-Icon-Font-V2";
+			font-family: 'EPO-DS-Custom-Icon-Font-V2';
 			content: 'add';
 			font-size: var(--epods--icon-small);
 			//line-height: var(--epods--line-height-p);
@@ -2588,7 +2592,7 @@
 			height: var(--epods--icon-small);
 		}
 		.pi.pi-times:before {
-			font-family: "EPO-DS-Custom-Icon-Font-V2";
+			font-family: 'EPO-DS-Custom-Icon-Font-V2';
 			content: 'delete';
 			font-size: var(--epods--icon-small);
 			//line-height: var(--epods--line-height-p);
@@ -2598,7 +2602,7 @@
 		}
 
 		.pi.pi-upload:before {
-			font-family: "EPO-DS-Custom-Icon-Font-V2";
+			font-family: 'EPO-DS-Custom-Icon-Font-V2';
 			content: 'publish';
 			font-size: var(--epods--icon-small);
 			//line-height: var(--epods--line-height-p);
@@ -2606,7 +2610,6 @@
 			width: var(--epods--icon-small);
 			height: var(--epods--icon-small);
 		}
-
 	}
 
 	input[type='file']::-webkit-file-upload-button {
@@ -2865,7 +2868,7 @@
 	/* Step item for icon variant (icon setup) - START*/
 	.p-steps.content-icon.p-readonly .p-steps-item .p-menuitem-link .p-steps-number:before,
 	.p-steps.content-icon .p-steps-item.p-highlight .p-menuitem-link .p-steps-number:before {
-		font-family: "EPO-DS-Custom-Icon-Font-V2";
+		font-family: 'EPO-DS-Custom-Icon-Font-V2';
 		content: 'edit';
 		font-size: var(--epods--font-size-p);
 		display: inline-block;
@@ -2878,7 +2881,7 @@
 	}
 
 	.p-steps.content-icon .p-steps-item .p-menuitem-link .p-steps-number:before {
-		font-family: "EPO-DS-Custom-Icon-Font-V2";
+		font-family: 'EPO-DS-Custom-Icon-Font-V2';
 		content: 'edit';
 		font-size: var(--epods--font-size-p);
 		display: inline-block;
