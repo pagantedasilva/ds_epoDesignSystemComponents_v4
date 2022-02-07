@@ -1,4 +1,4 @@
-import { borderStyle, borderWidth } from '../../Utilities/utils/Theming';
+import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { IBadgeColors, TSize } from './types';
 
@@ -43,9 +43,9 @@ const borderColorsDisabled: { [key: string]: string } = {
 
 export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', disabled = false, size: TSize) => {
 	return {
-		...borderStyle('solid'),
+		borderStyle: 'solid',
 		...borderWidth('var(--epods--border-width)'),
-		borderColor: disabled ? borderColorsDisabled[theme] : borderColors[theme],
+		...borderColor(disabled ? borderColorsDisabled[theme] : borderColors[theme]),
 		color: disabled ? textColorsDisabled[theme] : textColors[theme],
 		borderRadius: 'var(--epods--border-radius)',
 		backgroundColor: disabled ? backgroundColorsDisabled[theme] : backgroundColors[theme],
