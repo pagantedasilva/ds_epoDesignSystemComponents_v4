@@ -11,10 +11,10 @@ export default {
 	title: 'Drupal/Forms/Radio-group',
 	component: RadioGroup,
 	argTypes: {
-		disabled: { table: { category: 'Theming and layout' } },
-		error: { table: { category: 'Theming and layout' } },
+		disabled: { table: { category: 'Status' } },
+		error: { table: { category: 'Status' } },
 		required: { table: { disable: true } },
-		align: { table: { category: 'Theming and layout' }, options: ['horizontal', 'vertical'] },
+		align: { table: { category: 'Status' }, options: ['horizontal', 'vertical'] },
 		children: { table: { disable: true } },
 		items: { table: { disable: true } },
 		value: { table: { disable: true } },

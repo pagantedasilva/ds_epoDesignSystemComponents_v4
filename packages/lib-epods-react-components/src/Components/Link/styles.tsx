@@ -100,7 +100,7 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 
 /** Icons */
 export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme) => ({
-	fontSize: getFontSize(size),
+	fontSize: size == "large" ? "large" : getFontSize(size),
 	lineHeight: getLineHeight(size),
 	verticalAlign: 'sub', // TODO: @manu review the aligment
 	color: disabled ? theme.link.linkDisabled : theme.colors.linkText,

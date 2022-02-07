@@ -20,23 +20,24 @@ import { StatefulTooltip, Tooltip } from '../Tooltip';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { kind = 'info', displayTitleOnTooltip, overrides, ...rest } = props;
+	const { kind = 'info', theme, displayTitleOnTooltip, overrides, ...rest } = props;
 
+	let _kind = theme || kind
 	const [css] = useStyletron();
 	let kindIcon = 'info';
 	let colorIcon = 'var(--epods--color-signal-info-icon)';
 
-	if (kind === 'positive') {
+	if (_kind === 'positive') {
 		kindIcon = 'check';
 		colorIcon = 'var(--epods--color-signal-success-icon)';
 	}
 
-	if (kind === 'warning') {
+	if (_kind === 'warning') {
 		kindIcon = kind;
 		colorIcon = 'var(--epods--color-signal-warning-icon)';
 	}
 
-	if (kind === 'negative') {
+	if (_kind === 'negative') {
 		kindIcon = 'error';
 		colorIcon = 'var(--epods--color-signal-error-icon)';
 	}
@@ -57,7 +58,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		textToShow = props.text.substring(0, limit) + '...';
 	}
 
-	const _overrides = overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)
+	const _overrides = overrides ? mergeOverrides(customOverrides({ ...props, kind: _kind }), overrides as any) : customOverrides({ ...props, kind: _kind })
 
 	return (
 		<span className={css(props.displayBlock ? snackbarBaseStylesInline : snackbarBaseStyles)}>

@@ -16,7 +16,7 @@ export default {
 	},
 };
 
-const boxShadow = '3px 0px 3px -3px gray'; 
+const boxShadow = '3px 0px 3px -3px gray';
 const sideBarContainerStyle = {
 	background: '#fafafa',
 	height: '600px',
@@ -366,6 +366,7 @@ type SidebarMenuItemProps = {
 	id: string;
 	subItems(props: { groupProps: React.ComponentProps<'nav'> }): React.ReactElement<SidebarGroupProps>;
 } & React.ComponentProps<typeof SidebarItem>;
+
 export const WithMenuItem = () => {
 	const [css] = useStyletron();
 	function SidebarMenuItem(props: SidebarMenuItemProps) {

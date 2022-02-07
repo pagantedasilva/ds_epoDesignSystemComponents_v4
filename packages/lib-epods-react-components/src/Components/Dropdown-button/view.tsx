@@ -37,11 +37,11 @@ export const View = (props: IDummyProps) => {
 	const [css] = useStyletron();
 
 	const onKeyDownHandler = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+		console.log("KEY PRESS : ", e.key)
 		switch (e.key) {
 			case 'ArrowDown':
 				e.preventDefault();
-				let element: HTMLElement = buttonRef?.current?.lastChild as HTMLElement;
-				element.click();
+				setOpen(true)
 				break;
 		}
 		onKeyDown && onKeyDown(e);

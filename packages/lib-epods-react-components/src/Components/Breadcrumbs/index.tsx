@@ -19,6 +19,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 		if (items) {
 			updateDisplayedItems(items);
 		}
+		return false; // prevent href
 	};
 
 	const items =
@@ -86,7 +87,7 @@ export const Breadcrumbs = React.forwardRef((props: ISmartProps, ref: any) => {
 						</Link>
 					);
 				}
-				return <span key={key}>{item.label}</span>;
+				return <Link key={key} href="#">{item.label}</Link>;
 			})}
 		</View>
 	);
