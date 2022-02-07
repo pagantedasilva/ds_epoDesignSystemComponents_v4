@@ -3,9 +3,10 @@ import { marginSize } from '../../Utilities/utils/Theming';
 
 export const BreadcrumbsStylesListItems = (theme: typeof Theme) => {
 	return {
-		fontSize: theme.breadcrumbs.baseFontSize,
-		color: theme.colors.breadcrumbsText,
-		lineHeight: theme.breadcrumbs.baseFontHeight,
+		fontSize: 'var(--epods--font-size-p)',
+		color: 'var(--epods--color-text-primary)',
+		lineHeight: 'var(--epods--line-height-p)',
+		fontFamily: 'var(--epods--font-base)',
 		display: 'flex',
 		alignItems: 'center',
 	};
@@ -25,12 +26,13 @@ export const breadcrumbsBaseStyle = (theme: typeof Theme) => {
 	return {
 		...marginSize('0', '0', '0', '0'),
 		display: 'flex',
-		fontFamily: theme.breadcrumbs.baseFont,
+		fontSize: 'var(--epods--font-size-p)',
+		color: 'var(--epods--color-text-primary)',
+		lineHeight: 'var(--epods--line-height-p)',
+		fontFamily: 'var(--epods--font-base)',
 		border: 'none',
 		listStyleType: 'none',
-		lineHeight: theme.breadcrumbs.baseFontHeight,
 		alignItems: 'last baseline',
-		color: theme.colors.breadcrumbsText,
 		flex: '0 1 auto',
 		minWidth: '0',
 	};
@@ -41,6 +43,7 @@ export const breadcrumbsSeparatorStyle = (theme: typeof Theme) => {
 		color: theme.breadcrumbs.separatorColor,
 		marginLeft: theme.breadcrumbs.separatorMargin,
 		marginRight: theme.breadcrumbs.separatorMargin,
+		display: 'inline-flex'
 	};
 };
 

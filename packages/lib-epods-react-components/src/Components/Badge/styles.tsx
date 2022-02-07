@@ -50,6 +50,8 @@ export const BadgeStyles = (theme: keyof IBadgeColors | 'default' = 'default', d
 		borderRadius: 'var(--epods--border-radius)',
 		backgroundColor: disabled ? backgroundColorsDisabled[theme] : backgroundColors[theme],
 		textAlign: 'center' as const,
+		display: 'inline-flex',
+		alignItems: 'center',
 		paddingRight:
 			size === 'default'
 				? 'var(--epods--badge-default-paddingX)'

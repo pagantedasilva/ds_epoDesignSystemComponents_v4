@@ -28,19 +28,20 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			size={size}
 			className={`${css(wrapperStyle())} ${props.className}`}
 		>
-			{props.iconBefore && (
+			{(props.iconBefore && typeof props.iconBefore == "string") && (
 				<MIcon
-					icon={props.iconBefore}
+					icon={props.iconBefore as string}
 					size={size}
 					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
 					aria-hidden="true"
 					focusable={false}
 				/>
 			)}
+			{(props.iconBefore && typeof props.iconBefore !== "string") && props.iconBefore}
 			{props.children}
-			{props.iconAfter && (
+			{(props.iconAfter && typeof props.iconAfter === "string") && (
 				<MIcon
-					icon={props.iconAfter} //TODO: review v3.0 :: check disabled icons (before and after)
+					icon={props.iconAfter as string} //TODO: review v3.0 :: check disabled icons (before and after)
 					size={size}
 					className={css({
 						...iconAfterStyles(props, theme),
@@ -50,6 +51,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 					focusable={false}
 				/>
 			)}
+			{(props.iconAfter && typeof props.iconAfter !== "string") && props.iconAfter}
 		</Component>
 	);
 };

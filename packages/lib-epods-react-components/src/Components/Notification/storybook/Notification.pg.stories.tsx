@@ -8,7 +8,7 @@ export default {
 	title: 'Drupal/Overlays/Notification',
 	component: Notification,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' } },
+		theme: { table: { category: 'Theming and layout' }, type: 'radio', options: ['positive', 'info', 'warning', 'negative'] },
 		closeable: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		autoHideDuration: {
 			table: { category: 'Theming and layout' },
