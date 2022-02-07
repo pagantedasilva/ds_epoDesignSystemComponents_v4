@@ -15,7 +15,7 @@ export const ToggleBaseStyles = {
 	alignItems: 'center',
 	display: 'inline-flex',
 	marginBottom: 0,
-	position: 'relative'
+	position: 'relative' as any
 };
 
 export const ToggleTrackBaseStyles = {
