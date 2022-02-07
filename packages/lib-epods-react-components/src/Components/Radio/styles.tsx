@@ -22,6 +22,7 @@ export const RadioRoot = ($theme: any) => {
 		alignItems: 'center',
 		...marginSize('0', '2px', '0', '2px'),
 		...paddingSize('0', '0', '0', '0'),
+		position: 'relative'
 	};
 };
 
@@ -61,11 +62,11 @@ export const RadioInput = ($theme: any, props: ISmartProps) => {
 	const marginBottom = props.description
 		? {}
 		: {
-				marginTop: '0',
-				marginRight: '0',
-				marginBottom: $theme.radio.labelPadding,
-				marginLeft: '0',
-		  }; // TODO: create new variable
+			marginTop: '0',
+			marginRight: '0',
+			marginBottom: $theme.radio.labelPadding,
+			marginLeft: '0',
+		}; // TODO: create new variable
 	return {
 		cursor: !props.disabled ? 'pointer' : 'not-allowed',
 		height: $theme.checkbox.tickSize,
@@ -103,8 +104,8 @@ export const RadioCheckmark = (
 		...styles,
 		...(props.error
 			? {
-					'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
-			  }
+				'--epods--color-bg-primary': 'var(--epods--color-bg-toggle-error)',
+			}
 			: {}),
 		...($isFocused ? focusRing : {}),
 	};

@@ -1,6 +1,6 @@
 import { styled } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
-import { borderColor, borderStyle, borderWidth, marginSize } from '../../Utilities/utils/Theming';
+import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
 import { focusRing, focusRingNoGap } from '../../Themes/base/focusRing';
 
@@ -70,8 +70,9 @@ export const CheckboxRoot = ($theme: any, props: any) => {
 	return {
 		alignItems: 'center',
 		...marginSize('0', $theme.checkbox.labelHPadding, '0', '2px'),
-		padding: '0',
+		...paddingSize('0', '0', '0', '0'),
 		...aligment,
+		position: 'relative' as any
 	};
 };
 
@@ -110,6 +111,7 @@ export const CheckboxInput = ($theme: any, $disabled: boolean) => {
 		cursor: $disabled ? 'not-allowed' : 'pointer',
 		height: $theme.checkbox.tickSize,
 		width: $theme.checkbox.tickSize,
+		zIndex: 2
 	};
 };
 

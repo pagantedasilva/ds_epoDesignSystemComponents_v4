@@ -15,7 +15,7 @@ import { Title, Subtitle, Description, Primary, ArgsTable, Stories, Wrapper, Sto
 
 
 export default {
-	title: 'Information/DataTable/Selection2',
+	title: 'Information/DataTable/Selection',
 	component: DataTable,
 	parameters: {
 		docs: {
@@ -24,12 +24,21 @@ export default {
 					<style>{playgroundStyles}</style>
 					<h3>Basic selection</h3>
 					<DocsStory withToolbar id="information-datatable-selectionbasic--example" />
-					<h3>Selection with radio buttons</h3>
-					<DocsStory withToolbar id="information-datatable-selectionradio--example" />
-					<h3>Selection with checkboxes</h3>
-					<DocsStory withToolbar id="information-datatable-selectioncheckbox--example" />
-					<h3>Multiple selection</h3>
-					<DocsStory withToolbar id="information-datatable-selectionmultiple--example" />
+
+					<div className="seconday-story">
+						<h3>Selection with radio buttons</h3>
+						<DocsStory withToolbar id="information-datatable-selectionradio--example" />
+					</div>
+
+					<div className="seconday-story">
+						<h3>Selection with checkboxes</h3>
+						<DocsStory withToolbar id="information-datatable-selectioncheckbox--example" />
+					</div>
+
+					<div className="seconday-story">
+						<h3>Multiple selection</h3>
+						<DocsStory withToolbar id="information-datatable-selectionmultiple--example" />
+					</div>
 				</div>
 			),
 			source: {

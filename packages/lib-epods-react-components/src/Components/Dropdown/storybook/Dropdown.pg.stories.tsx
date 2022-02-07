@@ -64,24 +64,9 @@ export default {
 		controlRef: { table: { disable: true } },
 		PopoverProps: { table: { disable: true } },
 		PopoverBodyProps: { table: { disable: true } },
-		ControlContainerStyle: {
-			table: { category: 'Theming and layout' },
-			defaultValue: {
-				width: '200px',
-			},
-		},
-		DropdownContainerStyle: {
-			table: { category: 'Theming and layout' },
-			defaultValue: {
-				width: '200px',
-			},
-		},
-		DropdownStyle: {
-			table: { category: 'Theming and layout' },
-			defaultValue: {
-				width: '200px',
-			},
-		},
+		ControlContainerStyle: { table: { disable: true } },
+		DropdownContainerStyle: { table: { disable: true } },
+		DropdownStyle: { table: { disable: true } },
 		IconsContainerStyle: { table: { disable: true } },
 		dropdownTopElement: { table: { disable: true } },
 		dropdownBottomElement: { table: { disable: true } },

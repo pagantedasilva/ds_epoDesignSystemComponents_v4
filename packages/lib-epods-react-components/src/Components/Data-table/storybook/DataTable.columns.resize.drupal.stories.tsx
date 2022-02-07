@@ -30,7 +30,7 @@ export default {
 				code: `export const Example = () => {
 	const [css] = useStyletron();
 	return (
-		<div style={{ width: '500px' }}>
+		<div>
 			<DataTable value={dataCars} resizableColumns={true} columnResizeMode="fit">
 				<Column field="vin" header="Vin" style={{ width: '20%' }} />
 				<Column field="year" header="Year" style={{ width: '40%' }} />
@@ -62,7 +62,7 @@ export const Example = () => {
 	];
 
 	return (
-		<div style={{ width: '500px' }}>
+		<div>
 			<DataTable value={dataCars} resizableColumns={true} columnResizeMode="fit">
 				<Column field="vin" header="Vin" style={{ width: '20%' }} />
 				<Column field="year" header="Year" style={{ width: '40%' }} />

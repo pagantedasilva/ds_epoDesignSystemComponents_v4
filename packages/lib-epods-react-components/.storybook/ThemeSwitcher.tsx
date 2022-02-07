@@ -1,59 +1,64 @@
 import React, { useState } from 'react';
+import { isConstructorDeclaration } from 'typescript';
 import { Button } from '../src/Components/Button';
+import { useStyletron } from '../src/Themes';
 
-export const ThemeSwitcher = ({ children }: any) => {
+export const ThemeSwitcher = ({ children, story }: any) => {
 	const [value, setValue] = useState(false);
+	const [css]: any = useStyletron();
 
 	React.useEffect(() => {
-		const rootElement = document.querySelector('#root');
-		const docRootElement = document.querySelector('.docs-story');
-		const rootClasses = rootElement.getAttribute('class');
-		const docRootClasses = docRootElement ? docRootElement.getAttribute('class') : null;
-
-		let themeClass;
-		if (rootClasses === null || value === false) {
-			themeClass = 'light';
-		} else {
-			const classesWithSwitchedThemeValue = rootClasses.includes('light')
-				? rootClasses.replace('light', 'dark')
-				: rootClasses.replace('dark', 'light');
-			themeClass = classesWithSwitchedThemeValue;
-		}
-
-		let themedocClass;
-		if (docRootClasses === null || value === false) {
-			themedocClass = ' docs-story light';
-		} else {
-			const classesWithSwitchedThemeValue = docRootClasses.includes('light')
-				? docRootClasses.replace('light', 'dark')
-				: docRootClasses.replace('dark', 'light');
-			themedocClass = classesWithSwitchedThemeValue;
-		}
-
-		rootElement && rootElement.setAttribute('class', themeClass);
-		docRootElement && docRootElement.setAttribute('class', themedocClass);
+		console.log("story :: ", story.name.toString())
+		const themeSwitcherControls = document.querySelectorAll('#theme-switcher-control');
+		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+			let targetClass = "";
+			targetClass = (event.matches) ? "dark" : "light";
+			themeSwitcherControls.forEach(function (_target) {
+				_target.setAttribute('class', targetClass);
+			});
+			setValue(event.matches);
+		})
 	});
 
-	const handleChange = (newStatus: boolean) => {
+	const handleChange = (newStatus: boolean, e: any) => {
+		const target = e.target.closest('#theme-switcher-control');
+		const targetClasses = target.getAttribute('class');
+		let targetClass;
+		if (targetClasses === null || value === false) {
+			targetClass = 'dark';
+		} else {
+			const classesWithSwitchedThemeValue = targetClasses.includes('light')
+				? targetClasses.replace('light', 'dark')
+				: targetClasses.replace('dark', 'light');
+			targetClass = classesWithSwitchedThemeValue;
+		}
+		target && target.setAttribute('class', targetClass);
 		setValue(newStatus);
 	};
 
 	return (
-		<div className={'p-m bg-body text-body position-relative'} style={{ height: '100%', padding: '16px 16px 48px !important' }}>
-			<div className="float-right position-absolute" style={{ top: '24px', right: '24px', zIndex: 999999999999 }}>
-				<Button
-					aria-label="theme switcher"
-					theme="secondary"
-					//shape="pill"
-					className="bg-transparent"
-					iconBefore={value ? 'wb_incandescent' : 'wb_sunny'}
-					onClick={() => {
-						handleChange(!value);
-					}}
-				/>
+		<div id="theme-switcher-control">
+			{/*
+			TO TEST:
+			<div className={'bg-body text-body position-relative ' + css({ height: '100%', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' })}>
+				<div className={"float-right position-absolute light " + css({ top: '24px', right: '-60px', zIndex: 9 })} ></div>
+			*/}
+			<div className={'bg-body text-body position-relative'} style={{ height: '100%', minHeight: '160px', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' }}>
+				<div className="float-right position-absolute light" style={{ top: '24px', right: '-60px', zIndex: 9 }}>
+					<Button
+						aria-label="theme switcher"
+						theme="secondary"
+						//shape="pill"
+						className={"bg " + css({ minHeight: '32px !important', maxHeight: '32px !important', minWidth: '42px !important', maxWidth: '42px !important' })}
+						iconBefore={value ? 'wb_incandescent' : 'wb_sunny'}
+						onClick={(e) => {
+							handleChange(!value, e);
+						}}
+					/>
+				</div>
+				<div className="clearfix"></div>
+				{children}
 			</div>
-			<div className="clearfix"></div>
-			{children}
 		</div>
 	);
 };

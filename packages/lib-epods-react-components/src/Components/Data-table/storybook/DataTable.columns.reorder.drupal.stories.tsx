@@ -46,7 +46,7 @@ export default {
 };
 
 
-const DragAndDropDemo = (props: any) => {
+const Example = (props: any) => {
 	const [items, setItems] = useState(props.value);
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);
@@ -57,27 +57,10 @@ const DragAndDropDemo = (props: any) => {
 		setItems(props.value);
 	}, [props.value]);
 
-	const header = (
-		<>
-			<div className="p-datatable-title p-datatable-divider">
-				<h3 style={{ fontWeight: 'bold' }}>Simple table</h3>
-				<div style={{ width: '400px', marginLeft: '40px' }}>
-					<Input
-						placeholder="Global Search"
-						iconBefore="search"
-						onChange={(e: any) => setGlobalFilter((e.target as HTMLInputElement).value)}
-					/>
-				</div>
-			</div>
-		</>
-	);
 	const onColReorder = () => {
 		toast.current.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
 	};
 
-	const onRowReorder = (e: any) => {
-		setItems(e.value);
-	};
 	const actionTemplate = () => {
 		return (
 			<div>
@@ -85,6 +68,7 @@ const DragAndDropDemo = (props: any) => {
 			</div>
 		);
 	};
+
 	const tagTemplate = (rowData: any) => {
 		return (
 			<Tag closeable={false} variant={'solid'} kind="neutral">
@@ -98,33 +82,23 @@ const DragAndDropDemo = (props: any) => {
 				<DataTable
 					forwardedRef={dt}
 					value={items}
-					header={header}
-					globalFilter={globalFilter}
+					//globalFilter={globalFilter}
 					emptyMessage="No records found"
 					className="p-datatable-responsive-demo"
-					onSelectionChange={(e: any) => setSelectedRows(e.value)}
+					//onSelectionChange={(e: any) => setSelectedRows(e.value)}
 					reorderableColumns
 					onColReorder={onColReorder}
 				>
-					<Column field="name" header="Name" sortable={true} style={{ borderLeft: 'none' }} />
-					<Column field="country" header="Country" sortable={true} />
-					<Column field="representative" header="Representative" sortable={true} />
-					<Column field="date" header="Date" sortable={true} />
-					<Column field="status" header="Status" body={tagTemplate} sortable={true} />
-					<Column field="phone" header="Phone" sortable={true} />
-					<Column
-						body={actionTemplate}
-						style={{ textAlign: 'center', width: '8em' }}
-						header={
-							<div style={{ display: 'inline-block' }}>
-								<Button iconBefore="settings" theme="minimal"></Button>
-							</div>
-						}
-					/>
+					<Column field="name" header="Name" />
+					<Column field="country" header="Country" />
+					<Column field="representative" header="Representative" />
+					<Column field="date" header="Date" />
+					<Column field="status" header="Status" />
+					<Column field="phone" header="Phone" />
 				</DataTable>
 			</div>
 		</div>
 	);
 };
 
-export const DragAndDrop = () => <DragAndDropDemo value={leads} />;
+export const DragAndDrop = () => <Example value={leads} />;

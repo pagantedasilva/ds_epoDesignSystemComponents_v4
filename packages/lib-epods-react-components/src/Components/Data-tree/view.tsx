@@ -5,7 +5,16 @@ import { IDummyProps } from './types';
 import * as meta from '../../meta-data.json';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { rootref, testId = 'epo-data-tree', ...rest } = props;
+	const { rootref, testId = 'epo-data-tree', stripped, bordered, size, ...rest } = props;
+	const _stripped = stripped ? 'p-treetable-striped ' : '';
+	const _bordered = bordered ? 'p-treetable-gridlines ' : '';
+	const _sizesMap = {
+		"mini": "p-treetable-xs ",
+		"compact": "p-treetable-sm ",
+		"default": "",
+		"large": "p-treetable-lg ",
+	}
+	const _size = _sizesMap[size || 'default'];
 	return (
 		<div
 			data-testid={testId}
@@ -13,7 +22,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			{...{ part: `epo-data-tree-${meta.version}` }}
 			className={`epo-data-tree-${meta.version}`}
 		>
-			<TreeTable ref={rootref} {...rest}></TreeTable>
+			<TreeTable ref={rootref} {...rest}
+				className={`${props.className} ${_stripped} ${_bordered} ${_size}`}
+			></TreeTable>
 		</div>
 	);
 });

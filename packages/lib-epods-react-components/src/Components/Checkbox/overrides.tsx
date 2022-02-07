@@ -37,7 +37,6 @@ export const overrides = (props: any, dataAria: any, dataProps: any, theme: type
 			props: {
 				...getBaseCustomProps(props),
 				...HTMLAttrs.dataProps,
-				className: props.className,
 				'data-epo': `epo-checkbox-${meta.version}`,
 				part: `epo-checkbox-${meta.version}`,
 				key: props.key,

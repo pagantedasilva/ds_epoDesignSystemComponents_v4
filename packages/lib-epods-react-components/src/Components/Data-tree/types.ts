@@ -96,7 +96,11 @@ interface ColReorderParams {
 }
 
 // // Dummy and Smart shared props
-export interface ISharedOwnProps {}
+export interface ISharedOwnProps {
+	stripped?: boolean;
+	bordered?: boolean;
+	size?: 'mini' | 'compact' | 'default' | 'large';
+}
 
 export interface ISharedExternalProps {
 	/**

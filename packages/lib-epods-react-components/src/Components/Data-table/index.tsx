@@ -7,6 +7,7 @@ import { Row } from '../Row';
 import { ColumnGroup } from '../Column-group';
 import { Paginator } from '../Paginator';
 import { PaginatorTemplate } from '../Paginator/types';
+import { useStyletron } from '../../Themes';
 
 export { Column, Row, ColumnGroup };
 
@@ -31,6 +32,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	const [currentPage, setCurrentPage] = useState<number | undefined>(1);
 	const [data, setData] = useState<any[]>([]);
 	const [totalFilteredRecords, setFilteredTotalRecords] = useState<number>();
+	const [css] = useStyletron();
 
 	const onColumnToggle = (event: any) => {
 		const selectedColumns = event.value;
@@ -44,8 +46,8 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 
 		setSelectedColumns(orderedSelectedColumns);
 	};
-	
-	
+
+
 	const handleChangeCurrentPage = (page: any) => {
 		const getPageNumber = (inputNumber: any, totalPages: any) => {
 			if (isNaN(parseInt(inputNumber))) return;
@@ -70,17 +72,40 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	}, [data, totalFilteredRecords]);
 
 	const headerContent = (
-		<div style={{ textAlign: 'left', width: '20em' }}>
-			<Dropdown
-				preset="multi"
-				onChange={(e: any) => onColumnToggle(e)}
-				value={selectedColumns?.map(value => {
-					return { id: value.field, label: value.header };
-				})}
-				options={columns?.map(value => {
-					return { id: value.field, label: value.header };
-				})}
-			/>
+		<div className={'border-bottom border-light ' + css({ padding: 'var(--epods--space-inset-s)' })}>
+			<div>{props.header}</div>
+			<div style={{ textAlign: 'left', width: '320px', marginLeft: 'auto', padding: 'var(--epods--space-inset-s)' }}>
+				<Dropdown
+					size="compact"
+					icon="search"
+					multi
+					onChange={(e: any) => onColumnToggle(e)}
+					value={selectedColumns?.map(value => {
+						return { id: value.field, label: value.header };
+					})}
+					options={columns?.map(value => {
+						return { id: value.field, label: value.header };
+					})}
+				/>
+			</div>
+		</div>
+	);
+
+	const footerContent = (
+		<div className={css({ padding: 'var(--epods--space-inset-s)' })}>
+			<div>{props.footer}</div>
+			<div style={{ textAlign: 'left', width: '200px' }}>
+				<Dropdown
+					preset="multi"
+					onChange={(e: any) => onColumnToggle(e)}
+					value={selectedColumns?.map(value => {
+						return { id: value.field, label: value.header };
+					})}
+					options={columns?.map(value => {
+						return { id: value.field, label: value.header };
+					})}
+				/>
+			</div>
 		</div>
 	);
 
@@ -91,7 +116,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 	}
 
 	if (hideColumns === 'footer') {
-		newProps = { ...rest, footer: headerContent };
+		newProps = { ...rest, footer: footerContent };
 	}
 
 	const columnComponents =
@@ -104,8 +129,8 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 		setData(
 			value && value.length
 				? value.map(item => {
-						return { ...item, toEdit: false };
-				  })
+					return { ...item, toEdit: false };
+				})
 				: [],
 		);
 	}, [value]);
@@ -119,7 +144,7 @@ export const DataTable = React.forwardRef((props: ISmartProps, ref: any) => {
 				rootref={ref}
 				value={value}
 				rows={paginator ? customRows : undefined}
-				onPage={() => {}}
+				onPage={() => { }}
 				first={firstPage}
 				onValueChange={(tableItems: any[]) => {
 					setFilteredTotalRecords(tableItems?.length);

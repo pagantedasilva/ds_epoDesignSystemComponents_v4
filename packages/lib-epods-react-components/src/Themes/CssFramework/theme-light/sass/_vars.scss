@@ -1,4 +1,5 @@
 :root,
+[epo-theme='light'],
 .light {
 	/***/
 	/* Font Family Primary - Corporate theme */
@@ -37,6 +38,7 @@
 	/* Backgrounds */
 	--epods--color-bg-canvas: var(--epods--color-grey-100);
 	--epods--color-bg: var(--epods--color-grey-0);
+	--epods--color-bg-light: var(--epods--color-grey-50); //NEW TABLE STRIPPED
 	--epods--color-bg-transparent: transparent;
 	--epods--color-bg-first-elevation: var(--epods--color-grey-0);
 	--epods--color-bg-second-elevation: var(--epods--color-grey-0);
