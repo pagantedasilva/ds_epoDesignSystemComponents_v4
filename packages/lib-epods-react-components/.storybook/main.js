@@ -53,6 +53,7 @@ module.exports = {
 		'../src/Components/Dropdown-button/**/*.stories.@(tsx|mdx)',
 		'../src/Lib/FocusManager/**/*.stories.@(tsx|mdx)',
 		'../src/Lib/KeyboardShortcuts/**/*.stories.@(tsx|mdx)',
+		'../src/Lib/SettingsMenu/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Application-number/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Filter/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dropdown-button/**/*.stories.@(tsx|mdx)',
