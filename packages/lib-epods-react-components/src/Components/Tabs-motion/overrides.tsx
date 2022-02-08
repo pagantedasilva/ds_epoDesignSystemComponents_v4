@@ -1,6 +1,6 @@
 import { StyleObject } from 'styletron-react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
-import { tabHighlightStyles, tabBorderStyles, tabRootStyles, isPresetTabsSize, tabsSizes } from './styles';
+import { tabHighlightStyles, tabBorderStyles, tabRootStyles, isPresetTabsSize, tabsSizes, tabListStyles } from './styles';
 import * as meta from '../../meta-data.json';
 import { TItem, TSize } from './types';
 
@@ -47,7 +47,7 @@ export const overrides = (props: any, orientation: any) => {
 		TabList: {
 			style: () => {
 				return {
-					// ...tabListStyles(props),
+					...tabListStyles(props),
 				};
 			},
 		},
