@@ -1,11 +1,11 @@
 import {
-	DatepickerMothSelectorOption,
+	DatepickerMonthSelectorOption,
 	DatepickerSpacingGlobal,
 	DatepickerSpacingMonthSelector,
 	DatepickerSpacingWeek,
 	DayStyles,
 	WeekdayHeaderStyles,
-} from '../styles';
+} from '../../Calendar-base/styles';
 import * as meta from '../../../meta-data.json';
 import React from 'react';
 import { borderRadius } from '../../../Utilities/utils/Theming';
@@ -64,7 +64,7 @@ export const BaseComponentStyling = (props: any) => ({
 					}),
 				},
 				Option: {
-					style: () => DatepickerMothSelectorOption,
+					style: () => DatepickerMonthSelectorOption,
 				},
 			},
 		},
