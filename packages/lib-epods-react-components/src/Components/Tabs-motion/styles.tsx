@@ -87,8 +87,8 @@ export const tabBorderStyles = (props: IDummyProps) => {
 			props?.orientation === 'vertical' && !props?.fitTabs
 				? 'inherit'
 				: props?.orientation !== 'vertical' && props?.fitTabs
-				? '0px'
-				: '1px',
+					? '0px'
+					: '1px',
 		width: props?.orientation === 'vertical' ? '1px' : 'inherit',
 	};
 };
@@ -103,7 +103,7 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 		paddingBottom: '0px',
 		paddingRight: '0px',
 		display: fitTabs ? 'inline-flex' : 'flex',
-		borderBottom: fitTabs ? '1px solid rgb(226, 226, 226)' : 'inherit',
+		borderBottom: fitTabs ? '1px solid rgb(226, 226, 226)' : 'inherit'
 	};
 	if (headerColor) {
 		return { ...base, backgroundColor: 'var(--epods--color-bg-heading)' };
@@ -114,7 +114,7 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 
 export const IconContainerF = (props: any, pos: string) => {
 	return styled('div', ({ $theme }: any) => {
-		const posX = pos == 'left' ? { left: 0 } : { right: 0 };
+		const posX = pos === 'left' ? { left: 0 } : { right: 0 };
 		const posY = props.reverse ? { bottom: 0 } : { top: 0 };
 		return {
 			...{
