@@ -92,9 +92,12 @@
 	/***/
 	/* Spacing - NEGATIVE Inset :: CSS checker have issues with minimized css and calc() operations */
 	/* ------------------------- */
+	--epods--space-inset-negative-xxxs: -2px;
 	--epods--space-inset-negative-xxs: -2px;
 	--epods--space-inset-negative-xs: -3px;
+	--epods--space-inset-negative-xs: -4px;
 	--epods--space-inset-negative-s: -7px;
+	--epods--space-inset-negative-s2: -11px;
 	--epods--space-inset-negative-m: -14px;
 	--epods--space-inset-negative-l: -28px;
 	--epods--space-inset-negative-xl: -56px;
@@ -102,22 +105,35 @@
 	/***/
 	/* Spacing - Stack */
 	/* ------------------------- */
-	--epods--space-stack-xxs: 0 0 var(--epods--space-inset-xxs) 0;
-	--epods--space-stack-xs: 0 0 var(--epods--space-inset-xs) 0;
-	--epods--space-stack-s: 0 0 var(--epods--space-inset-s) 0;
-	--epods--space-stack-m: 0 0 var(--epods--space-inset-m) 0;
-	--epods--space-stack-l: 0 0 var(--epods--space-inset-l) 0;
-	--epods--space-stack-xl: 0 0 var(--epods--space-inset-xl) 0;
+	--epods--space-stack-xxs: 0 0 2px 0;
+	--epods--space-stack-xs: 0 0 4px 0;
+	--epods--space-stack-s: 0 0 8px 0;
+	--epods--space-stack-m: 0 0 16px 0;
+	--epods--space-stack-l: 0 0 32px 0;
+	--epods--space-stack-xl: 0 0 64px 0;
 
 	/***/
 	/* Spacing - Inline */
 	/* ------------------------- */
-	--epods--space-inline-xxs: 0 var(--epods--space-inset-xxs) 0 0;
-	--epods--space-inline-xs: 0 var(--epods--space-inset-xs) 0 0;
-	--epods--space-inline-s: 0 var(--epods--space-inset-s) 0 0;
-	--epods--space-inline-m: 0 var(--epods--space-inset-m) 0 0;
-	--epods--space-inline-l: 0 var(--epods--space-inset-l) 0 0;
-	--epods--space-inline-xl: 0 var(--epods--space-inset-xl) 0 0;
+	--epods--space-inline-xxs: 0 2px 0 0;
+	--epods--space-inline-xs: 0 4px 0 0;
+	--epods--space-inline-s: 0 8px 0 0;
+	--epods--space-inline-m: 0 16px 0 0;
+	--epods--space-inline-l: 0 32px 0 0;
+	--epods--space-inline-xl: 0 64px 0 0;
+
+	/***/
+	/* Spacing - Inset Squish */
+	/* ------------------------- */
+	--epods--space-inline-s: 4px 8px;
+	--epods--space-inline-m: 8px 16px;
+	--epods--space-inline-l: 16px 32px;
+
+	/***/
+	/* Spacing - Inset Strech */
+	/* ------------------------- */
+	--epods--space-inline-s: 12px 8px;
+	--epods--space-inline-m: 24px 16px;
 
 	/***/
 	/* Icon sizes */

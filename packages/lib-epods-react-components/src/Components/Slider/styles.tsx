@@ -10,6 +10,7 @@ export const sliderRootStyles = (props: IDummyProps) => {
 			return {
 				fontFamily: 'var(--epods--font-base)',
 				opacity: props.disabled ? 0.6 : 1,
+				paddingTop: 'var(--epods--space-inset-m)'
 			};
 		},
 	};
@@ -111,7 +112,7 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				};
 			}
 			return {
-				fontFamily: "var(--epods--font-base)", 
+				fontFamily: "var(--epods--font-base)",
 				color: "var(--epods--color-text-primary)",
 				fontSize: "var(--epods--font-size-p)",
 				lineHeight: "var(--epods--line-height-p)",

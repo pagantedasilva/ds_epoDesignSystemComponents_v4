@@ -48,7 +48,7 @@ export const ContextMenuListView = (props: any) => {
 	const { children, items } = props;
 	return (
 		<ContextMenu {...props}>
-			{items && <List {...props} />}
+			{items && <List /* hideFocusRing */ {...props} />}
 			{children}
 		</ContextMenu>
 	);
