@@ -39,7 +39,7 @@ module.exports = {
 		'../src/Components/Skeleton/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Slider/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Spinner/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Tabs-motion/**/*.stories.@(tsx|mdx)',
+		'../src/Components/Tabs/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Tag/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Textarea/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Toggle/**/*.stories.@(tsx|mdx)',

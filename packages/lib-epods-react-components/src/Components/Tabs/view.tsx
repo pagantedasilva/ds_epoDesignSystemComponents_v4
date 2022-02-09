@@ -3,7 +3,7 @@ import { Tabs, Tab } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-// import { Tab } from '../Tab-motion';
+// import { Tab } from '../Tab';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { MIcon } from '../Icon';
 import { customTabOverrides, overrides as customOverrides } from './overrides';
