@@ -36,7 +36,7 @@ export { Badge } from './Badge';
 export { Card } from './Card';
 export { Column } from './Column';
 export { ColumnGroup } from './Column-group';
-export { ContextMenu } from './Context-menu';
+//export { ContextMenu } from './Context-menu';
 export { Row } from './Row';
 export { DataTable } from './Data-table';
 export { DataTree } from './Data-tree';
