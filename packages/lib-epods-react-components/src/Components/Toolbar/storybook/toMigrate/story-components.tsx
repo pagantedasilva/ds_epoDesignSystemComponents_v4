@@ -13,7 +13,7 @@ export const Demo = () => {
 				selected={selected}
 				onClick={(_event: any, index: number) => {
 					setSelected(index as any);
-					console.log(index as any, index);
+					//console.log(index as any, index);
 				}}
 			>
 				<Button iconBefore="mode_edit"></Button>

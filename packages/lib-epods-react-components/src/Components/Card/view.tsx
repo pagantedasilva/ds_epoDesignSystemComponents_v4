@@ -8,7 +8,7 @@ import { overrides as customOverrides } from './overrides';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
-	const { headerEllipsis, overrides, hideHeader, expanded, headerBackground, hideSeparator, ...rest } = props;
+	const { headerEllipsis, overrides, hideHeader, expanded, headerBackground, hideSeparator, contentStyles, contentProps, ...rest } = props;
 	return (
 		<Card
 			{...rest}

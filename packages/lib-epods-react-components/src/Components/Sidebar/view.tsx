@@ -197,7 +197,6 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
 
 	const overShadow = () => {
-		console.log(isCollapsed)
 		return isContentPushed
 			? 'none'
 			: asOverlay && !isCollapsed

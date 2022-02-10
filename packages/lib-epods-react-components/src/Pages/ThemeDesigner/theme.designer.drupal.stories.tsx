@@ -6,13 +6,14 @@ import { playgroundStyles } from '../../Utilities/utils/Storybook/Customs';
 import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { focusRing } from '../../Themes/base/focusRing';
 import { useStyletron } from '../../Themes';
-import { _variables, _variablesState } from './theme.designer.utils';
+import { _colorOptions, _colorOptionsCtrl, _variables, _variablesDropdown, _variablesState } from './theme.designer.utils';
 import { Button } from '../../Components/Button';
 import { Badge } from '../../Components/Badge';
 import { Input } from '../../Components/Input';
 import { Notification } from '../../Components/Notification';
 import { Toggle } from '../../Components/Toggle';
 import { Checkbox } from '../../Components/Checkbox';
+import { Undo } from '../../Icons/Undo';
 import { RadioGroup } from '../../Components/Radio-group';
 import { Radio } from '../../Components/Radio';
 import { StatefulButtonGroup } from '../../Components/Button-group';
@@ -35,6 +36,7 @@ import { PlaygroundLite as ProgressBarExample } from '../../Components/Progress-
 
 import { FormControl } from '../../Components/Form-control';
 import Fuse from 'fuse.js';
+import { Dropdown } from '../../Components/Dropdown';
 export default {
     title: 'ThemeDesigner',
     component: Avatar,
@@ -47,25 +49,29 @@ export default {
 export const Example = () => {
     const [css] = useStyletron();
     const [variables, setVariables] = useState<any>({});
+    const [colorOptions, setColorOptions] = useState<any>({});
+    // const [valueColor, setValueColor] = useState<any>([]);
 
     useEffect(() => {
         setVariables(_variables)
+        setColorOptions(_variablesDropdown)
     }, []);
 
     const buildStyles = () => {
         let _returnString = ""
-        Object.keys(variables).forEach((_val, _key) => {
+        Object.keys(colorOptions).forEach((_val, _key) => {
             _returnString += `
-    ${_val}: ${variables[_val]};`
+    ${_val}: ${colorOptions[_val][0].id};`
+            console.log("_returnString", colorOptions[_val][0].id)
         })
-        console.log(_returnString)
         return _returnString
     }
 
     const handleVariables = (newValue, key) => {
+        console.log(key, newValue)
         let _new = {};
         _new[key] = newValue;
-        setVariables({ ...variables, ..._new })
+        setColorOptions({ ...colorOptions, ..._new })
     }
 
 
@@ -92,8 +98,33 @@ export const Example = () => {
         }
     }
 
+    const customValueLabel = ({ option }: any) => {
+        const styles = (color: string) => {
+            return {
+                marginRight: '8px',
+                height: '16px',
+                width: '16px',
+                borderRadius: '4px',
+                display: 'inline-block',
+                backgroundColor: color,
+                border: '1px solid var(--epods--color-border)',
+            };
+        };
+        return (
+            <React.Fragment>
+                <div style={{ display: 'flex', alignItems: 'center' }}>
+                    <span style={styles(option.id)}></span> <span style={{ flex: '1 1 auto' }}>{option.label}</span>
+                </div>
+            </React.Fragment>
+        );
+    };
+
+    const capitalizeFirstLetter = (string) => {
+        return string.charAt(0).toUpperCase() + string.slice(1);
+    }
+
     return (
-        <div className="container custom-theme border" style={_variablesState(variables)}>
+        <div className="container custom-theme border" style={_variablesState(colorOptions)} >
             <div className="row h-100">
                 <div className="col border-right bg-light  h-100 scrollable-y">
                     <div className="bg my-m p-m border border-light">
@@ -307,32 +338,56 @@ export const Example = () => {
                         </pre>
                     </div>
                 </div>
-                <div className="col-xs-3 h-100 scrollable-y">
-                    <div className="bg my-m p-m">
-                        <Input
-                            placeholder="Search"
-                            aria-label="Search input"
-                            onChange={handleOnSearch}
-                            iconBefore="search"
-                            clearable
-                            value={query}
-                            className="mb-m"
-                        />
-                        <hr />
-                        {
-                            variablesResults.map((_val, _key) => {
-                                return (<FormControl label={_val.replace('--epods--', '')} key={+(_key + '0')}
-                                    caption={<Button theme="tertiary-phantom" size="mini"
-                                        onClick={() => { handleVariables(_variables[_val], _val); }}>
-                                        Reset
-                                    </Button>}>
-                                    <Input value={variables[_val]} key={+(_key + '1')}
+                <div className="col-xs-6 col-md-4 col-xl2-6  col-xxxl-8 col-xxxl2-4 h-100">
+                    <div className="bg my-m p-m  h-100 d-flex flex-column ">
+                        <div style={{}} className="border-bottom border-light">
+                            <Input
+                                placeholder="Search"
+                                aria-label="Search input"
+                                onChange={handleOnSearch}
+                                iconBefore="search"
+                                clearable
+                                value={query}
+                                className="mb-m"
+                            />
+                        </div>
+                        <div className="flex-grow-1 scrollable-y pr-m" style={{}}>
+                            {
+                                variablesResults.map((_val, _key) => {
+                                    return (<div className="d-flex justify-content-start">
+                                        <FormControl label={capitalizeFirstLetter(_val.replace('--epods--', '').split('-').join(' '))} key={+(_key + '0000')} className="col">
+                                            {/* <Input value={variables[_val]} key={+(_key + '0001')}
                                         onChange={(e: any) => {
                                             handleVariables(e.target.value, _val);
-                                        }} />
-                                </FormControl>)
-                            })
-                        }
+                                        }} /> */}
+
+                                            <div style={{ maxWidth: '280px' }}>
+                                                <Dropdown
+                                                    options={_colorOptions}
+                                                    labelKey="label"
+                                                    key={+(_key + '0002')}
+                                                    valueKey="id"
+                                                    searchable
+                                                    clearable={false}
+                                                    getValueLabel={customValueLabel}
+                                                    maxDropdownHeight="400px"
+                                                    creatable
+                                                    //value={_colorOptionsCtrl[variables[_val].replace('var(', '').replace(')', '')]}
+                                                    value={colorOptions[_val]}
+                                                    onChange={params => { handleVariables(params.value, _val); }}
+                                                />
+                                            </div>
+                                        </FormControl>
+                                        <FormControl label="" className={css({ width: '50px' })}>
+                                            <Button theme="secondary" className="" startEnhancer={<Undo size="small" />}
+                                                onClick={() => {
+                                                    handleVariables(_variablesDropdown[_val], _val);
+                                                }} />
+                                        </FormControl>
+                                    </div>)
+                                })
+                            }
+                        </div>
                     </div>
                 </div>
             </div>
