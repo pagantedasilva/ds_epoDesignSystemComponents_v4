@@ -6,10 +6,10 @@ import {
 	DayStyles,
 	DatepickerSpacingGlobal,
 	DatepickerSpacingWeek,
-	DatepickerMothSelectorOption,
+	DatepickerMonthSelectorOption,
 	DatepickerSpacingMonthSelector,
 } from './styles';
-import { getBaseCustomProps, getFormCustomProps } from '../../Utilities/types/SharedProps';
+import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { useStyletron } from '../../Themes';
 import { Button } from '../Button';
 import { borderRadius } from '../../Utilities/utils/Theming';
@@ -75,7 +75,7 @@ export const overridesShared = (props: any, dataProps: any, dataAria: any, props
 						}),
 					},
 					Option: {
-						style: () => DatepickerMothSelectorOption,
+						style: () => DatepickerMonthSelectorOption,
 					},
 				},
 			},
