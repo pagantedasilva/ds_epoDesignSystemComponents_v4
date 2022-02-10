@@ -12,7 +12,7 @@ export const barrel = {
 				'src/base/input/index.tsx',
 				'src/base/textarea/index.tsx',
 				'src/base/dialog/index.tsx',
-				//'src/index.tsx',
+				'src/index.tsx',
 				'src/Themes/index.tsx',
 				'src/Utilities/hoc/index.tsx',
 				'src/Components/Accordion/index.tsx',
