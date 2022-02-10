@@ -30,7 +30,7 @@
 		"react-use-uuid": "2.0.1",
 		"primeicons": "4.0.0",
 		"primereact": "6.3.0",
-		"react-contextmenu": "2.11.0",
+		"@tomxpcvx/react-contextmenu": "2.11.0",
 		"react-transition-group": "^4.4.2"
 	},
 	"peerDependencies": {
