@@ -47,10 +47,8 @@ module.exports = {
 		'!src/Components/**/features/**',
 		'!src/Components/**/__test__/**',
 		'!src/Components/**/storybook/**',
-		'!src/Components/**/base/**/*',
-		'!src/Components/**/base/*',
-		'!src/base/**/*',
-		'!src/base/*',
+		'!src/Components/**/base/**',
+		'!src/base/**',
 		'!src/Components/**/exampleData.tsx',
 	],
 	// coverageThreshold: {
