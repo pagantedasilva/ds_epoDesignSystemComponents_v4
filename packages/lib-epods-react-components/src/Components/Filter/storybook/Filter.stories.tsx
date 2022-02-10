@@ -44,6 +44,11 @@ export default {
 export const FilterOnOverlayDialog = ({ ...args }: CardProps) => {
 	const [checkedCars, setCheckedCars] = useState(cars);
 	const [query, setQuery] = useState('');
+	const [expanded, setExpanded] = useState(false);
+
+	const handleClick = (_e: any) => {
+		setExpanded(!expanded);
+	};
 
 	const options = {
 		includeScore: true,
@@ -60,87 +65,85 @@ export const FilterOnOverlayDialog = ({ ...args }: CardProps) => {
 		setQuery(value);
 	}
 
+	const handleUpdate = (id: number) => {
+		const item = checkedCars.find(item => item.id === id);
+		item.checked = !item.checked;
+
+		setCheckedCars([...checkedCars]);
+	};
+
 	return (
-		<div
-			style={{
-				width: '600px',
-				margin: '0 auto',
-				padding: '16px',
-			}}
-		>
-			<Card>
-				<Input
-					placeholder="Search"
-					aria-label="Search input"
-					onChange={handleOnSearch}
-					iconBefore="search"
-					clearable
-					value={query}
-					className="mb-m"
-				/>
-				<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
-					<div className="h4">Pre-defined filters</div>
-					<Badge className="ml-s" theme="grey">
-						{carResults.length}
-					</Badge>
-				</div>
-				<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
-					{carResults.map((car, index) => {
-						const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
-						return (
-							<div key={index}>
-								<Checkbox
-									aria-label="Checkbox label"
-									data-attr="custom attr"
-									className={`test-class mb-m`}
-									id={`test-id-${index}`}
-									name={`test-name-${index}`}
-									checked={car.checked}
-									onChange={(e: any) => {
-										const target = e.target as HTMLInputElement;
-										const newArr = [
-											...checkedCars.slice(0, index),
-											target.checked,
-											...checkedCars.slice(index + 1),
-										];
-										setCheckedCars(newArr);
-									}}
-								>
-									<div>
-										<Highlighter
-											highlightClassName="font-weight-bolder bg-transparent pr-0"
-											searchWords={[query]}
-											autoEscape
-											textToHighlight={concatCarString}
-										/>
-									</div>
-								</Checkbox>
-							</div>
-						);
-					})}
-				</div>
-				<CardFooter className="border-top py-m">
-					<Link onClick={() => setQuery('')}>Clear all</Link>
-					<div>
-						<Button theme="secondary" className="mr-s">
-							Cancel
-						</Button>
-						<Button theme="primary">Apply</Button>
+		<>
+			<Button
+				theme="tertiary"
+				iconBefore="filter_funnel_outline"
+				iconAfter="keyboard_arrow_down"
+				onClick={(e: any) => handleClick(e)}
+			>
+				<Badge theme="green" className="ml-xs">
+					{checkedCars.reduce((acc: number, item: TItem) => (item.checked ? ++acc : acc), 0)}
+				</Badge>
+			</Button>
+			<div style={{ width: '400px', marginTop: '25px' }}>
+				<DropdownPanel expanded={expanded}>
+					<Input
+						placeholder="Search"
+						aria-label="Search input"
+						onChange={handleOnSearch}
+						iconBefore="search"
+						clearable
+						value={query}
+						className="mb-m"
+					/>
+					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
+						<div className="h4">Pre-defined filters</div>
+						<Badge className="ml-s" theme="grey">
+							{carResults.length}
+						</Badge>
 					</div>
-				</CardFooter>
-			</Card>
-		</div>
+					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
+						{carResults.map((car, index) => {
+							const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
+							return (
+								<div key={index}>
+									<Checkbox
+										aria-label="Checkbox label"
+										data-attr="custom attr"
+										className={`test-class mb-m`}
+										id={`test-id-${index}`}
+										name={`test-name-${index}`}
+										checked={car.checked}
+										onChange={() => {
+											handleUpdate(car.id);
+										}}
+									>
+										<div>
+											<Highlighter
+												highlightClassName="font-weight-bolder bg-transparent pr-0"
+												searchWords={[query]}
+												autoEscape
+												textToHighlight={concatCarString}
+											/>
+										</div>
+									</Checkbox>
+								</div>
+							);
+						})}
+					</div>
+					<CardFooter className="border-top py-m">
+						<Link onClick={() => setQuery('')}>Clear all</Link>
+						<div>
+							<Button theme="secondary" className="mr-s">
+								Cancel
+							</Button>
+							<Button theme="primary">Apply</Button>
+						</div>
+					</CardFooter>
+				</DropdownPanel>
+			</div>
+		</>
 	);
 };
-
-const CustomCardTitle = (
-	<div style={{ display: 'flex' }}>
-		<div>Card title</div>
-		<Badge className="ml-s" theme="grey">
-			1
-		</Badge>
-	</div>
-);
 
 export const FiltersOnCard = ({ ...args }: CardProps) => {
 	const no = 6;
@@ -158,10 +161,10 @@ export const FiltersOnCard = ({ ...args }: CardProps) => {
 				</Badge>
 			</div>
 			<Tag onClick={() => setIsPizzaHighlighted(true)} onActionClick={() => setIsPizzaHighlighted(false)}>
-				Highlight checkbox
+				Checkbox
 			</Tag>
 			<Tag onClick={() => setIsBurgerHighlighted(true)} onActionClick={() => setIsBurgerHighlighted(false)}>
-				Highlight new checkbox
+				New checkbox
 			</Tag>
 			<div
 				style={{
@@ -173,7 +176,22 @@ export const FiltersOnCard = ({ ...args }: CardProps) => {
 			>
 				<Card
 					expanded
-					header={CustomCardTitle}
+					header={<div style={{ display: 'flex' }}>
+						<div>Card title</div>
+						<Badge className="ml-s" theme="grey">
+							{isPizzaHighlighted ? (
+								isBurgerHighlighted ? (
+									<span>{valueCheckbox.length + valueNewCheckbox.length}</span>
+								) : (
+									<span>{valueCheckbox.length}</span>
+								)
+							) : isBurgerHighlighted ? (
+								<span>{valueNewCheckbox.length}</span>
+							) : (
+								'0'
+							)}
+						</Badge>
+					</div>}
 					icon={<MIcon className="mr-s" aria-hidden="true" icon="edit"></MIcon>}
 				>
 					<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
