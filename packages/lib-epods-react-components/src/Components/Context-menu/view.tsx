@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from 'react-contextmenu';
+import { ContextMenu, ContextMenuTrigger, SubMenu, MenuItem } from '@tomxpcvx/react-contextmenu';
 import { CirclePicker, SketchPicker } from 'react-color';
 import { useStyletron } from '../../Themes';
 import { List } from '../List';
