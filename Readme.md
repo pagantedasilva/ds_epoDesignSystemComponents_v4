@@ -30,12 +30,10 @@ Make sure you have NodeJs version v12 or v14 installed.
 ### Start the app
 
 Initial step:
-
-* Run _npm run lib-css:build-prod_
-* Run _npm run lib-css-fonts:build-prod_
+* run _npm run lib-react-ui:build-prod_
+* Delete .cache folder in "..\packages\lib-epods-react-components\node_modules"
   
 Development: 
-
 * Run _npm run lib-react-ui:storybook_
 
 ## Testing
