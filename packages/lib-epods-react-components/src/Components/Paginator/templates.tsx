@@ -4,6 +4,7 @@ import { Input } from '../Input';
 import { Ripple } from 'primereact/ripple';
 import { PaginatorTemplateOptions } from './types';
 import { Dropdown as DSDropdown } from '../Dropdown';
+import { Dropdown } from 'primereact/dropdown';
 import { OnChangeParams } from '../Dropdown/types';
 import { borderColor, marginSize } from '../../Utilities/utils/Theming';
 
@@ -162,7 +163,13 @@ const LastPageLinkWithBorder = (options: any) => {
 const RowsPerPageDropdownDropdownTemplate = (options: any) => {
 	return (
 		<span>
-			<PaginatorDropdown options={options} />
+			{/* <PaginatorDropdown options={options} /> */}
+			<Dropdown
+				value={options.value}
+				options={dropdownOptions}
+				onChange={options.onChange}
+				appendTo={document.body}
+			/>
 		</span>
 	);
 };
@@ -172,7 +179,13 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 		<>
 			<span style={{ userSelect: 'none', marginRight: '12px' }}>Items per page </span>
 			<span>
-				<PaginatorDropdown options={options} />
+				{/* <PaginatorDropdown options={options} /> */}
+				<Dropdown
+					value={options.value}
+					options={dropdownOptions}
+					onChange={options.onChange}
+					appendTo={document.body}
+				/>
 			</span>
 		</>
 	);
