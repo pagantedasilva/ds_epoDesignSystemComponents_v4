@@ -218,7 +218,7 @@ export const SizingOnlyWithJsonDefinition = (args: IPropTypes) => {
 					icon: () => <MIcon icon="open_in_new" />,
 				},
 			]}
-			size="large"
+			size="default"
 		></Tabs>
 	);
 };

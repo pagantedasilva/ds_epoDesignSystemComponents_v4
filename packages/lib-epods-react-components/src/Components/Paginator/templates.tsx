@@ -21,41 +21,6 @@ const dropdownOptions = [
 	{ label: 50, value: 50 },
 ];
 
-const PaginatorDropdown = (props: any) => {
-	return (
-		<DSDropdown
-			value={props.options.value}
-			options={dropdownOptions}
-			onChange={props.options.onChange}
-			searchable={false}
-			id="epo-dropdown-97586"
-			name="epo-dropdown-97586"
-			ControlContainerStyle={{
-				minWidth: '56px',
-				maxWidth: '70px',
-				...borderColor('var(--epods--color-border)'),
-			}}
-			preset="select"
-			placeholder=" "
-			noResultsMsg=" "
-			aria-label="paginator-dropdown"
-			maxDropdownHeight="200px"
-			DropdownContainerStyle={{ maxWidth: '100px' }}
-			overrides={{
-				Root: {
-					style: ({ $isFocused }: any) => {
-						const isFocused = $isFocused ? { zIndex: 1 } : { zIndex: 0 };
-						return {
-							...isFocused,
-							position: 'relative',
-						};
-					},
-				},
-			}}
-		/>
-	);
-};
-
 const FirstPageLink = (options: any) => {
 	return (
 		<Button
@@ -179,7 +144,6 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 		<>
 			<span style={{ userSelect: 'none', marginRight: '12px' }}>Items per page </span>
 			<span>
-				{/* <PaginatorDropdown options={options} /> */}
 				<Dropdown
 					value={options.value}
 					options={dropdownOptions}
