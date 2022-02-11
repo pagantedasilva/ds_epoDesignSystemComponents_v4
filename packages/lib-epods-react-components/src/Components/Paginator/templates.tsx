@@ -128,7 +128,6 @@ const LastPageLinkWithBorder = (options: any) => {
 const RowsPerPageDropdownDropdownTemplate = (options: any) => {
 	return (
 		<span>
-			{/* <PaginatorDropdown options={options} /> */}
 			<Dropdown
 				value={options.value}
 				options={dropdownOptions}
