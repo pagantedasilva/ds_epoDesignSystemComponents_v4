@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Tabs, IPropTypes } from './TabsMotionDoc';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
-import { View as Tab } from '../../Tab-motion/view';
+import { View as Tab } from '../../Tab/view';
 import { MIcon } from '../../Icon';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Textarea } from '../../Textarea';

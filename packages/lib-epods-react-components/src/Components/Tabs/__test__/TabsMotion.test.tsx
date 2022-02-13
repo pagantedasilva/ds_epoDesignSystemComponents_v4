@@ -3,8 +3,8 @@ import { fireEvent, getByText, render, screen, cleanup } from '@testing-library/
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
-import { Tabs } from '../';
-import { Tab } from '../../Tab-motion';
+import { Tabs } from '..';
+import { Tab } from '../../Tab';
 import { MIcon } from '../../Icon';
 
 describe('Tabs-motion component', () => {

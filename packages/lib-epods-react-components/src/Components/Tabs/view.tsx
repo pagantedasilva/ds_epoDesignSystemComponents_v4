@@ -3,7 +3,7 @@ import { Tabs, Tab } from 'baseui/tabs-motion';
 import { mergeOverrides, useStyletron } from 'baseui';
 import { IDummyProps } from './types';
 import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
-// import { Tab } from '../Tab-motion';
+// import { Tab } from '../Tab';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { MIcon } from '../Icon';
 import { customTabOverrides, overrides as customOverrides } from './overrides';
@@ -24,10 +24,11 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 		activateOnFocus = false,
 		overrides,
 		size = "default",
+		arrows,
 		...rest
 	} = props;
-	const IconRight = IconContainerF(props, 'right');
-	const IconLeft = IconContainerF(props, 'left');
+	const IconRight = IconContainerF({ reverse: reverse }, 'right');
+	const IconLeft = IconContainerF({ reverse: reverse }, 'left');
 	const [css] = useStyletron();
 
 	// TODO: move to index.tsx, and review the types if they are in the correct interface
@@ -112,7 +113,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			{orientation === 'vertical'
 				? null
 				: props.arrows && (
-					<IconRight reverse>
+					<IconRight reverse={reverse?.toString()}>
 						<button
 							aria-label={'Scroll right'}
 							tabIndex={0}

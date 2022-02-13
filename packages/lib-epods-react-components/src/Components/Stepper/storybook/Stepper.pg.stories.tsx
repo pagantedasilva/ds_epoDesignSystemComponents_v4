@@ -11,9 +11,9 @@ export default {
 	component: Stepper,
 	argTypes: {
 		id: { table: { disable: true } },
-		activeIndex: { table: { category: 'Content' } },
+		activeIndex: { table: { disable: true } },
 		model: { table: { disable: true } },
-		readOnly: { table: { category: 'Content' } },
+		readOnly: { table: { category: 'Content' }, defaultValue: false },
 		style: { table: { disable: true } },
 		className: { table: { disable: true } },
 		onSelect: { table: { disable: true } },
@@ -34,8 +34,9 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ activeIndex, model, variant, ...args }: ISmartProps) => {
-	// const [activeIndex] = React.useState(1);
+export const PlaygroundLite = ({ activeIndex, model, variant, readOnly, ...args }: ISmartProps) => {
+	//const [activeIndex] = React.useState(1);
+	const [_activeIndex, _setActiveIndex] = React.useState(1);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
 
 	return (
@@ -46,7 +47,14 @@ export const PlaygroundLite = ({ activeIndex, model, variant, ...args }: ISmartP
 				height: '250px',
 			}}
 		>
-			<Stepper model={items} activeIndex={activeIndex} variant={variant} {...args} />
+			<Stepper model={items}
+				onSelect={(event: any) => {
+					console.log(event.index);
+					_setActiveIndex(event.index);
+				}}
+				activeIndex={_activeIndex}
+				variant={variant}
+				readOnly={readOnly} {...args} />
 		</div>
 	);
 };

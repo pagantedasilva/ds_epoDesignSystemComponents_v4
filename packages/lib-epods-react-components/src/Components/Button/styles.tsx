@@ -465,42 +465,43 @@ const buttonThemePhantomToggle = (props: any, isSelected: boolean) => {
 
 const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 	return {
-		backgroundColor: 'transparent',
-		color:
-			props.isSelected || isSelected
-				? 'var(--epods--color-text-button-tertiary-active)'
-				: 'var(--epods--color-text-button-tertiary)',
-		fill:
-			props.isSelected || isSelected
-				? 'var(--epods--color-text-button-tertiary-active)'
-				: 'var(--epods--color-text-button-tertiary)',
+		backgroundColor:
+			props.isSelected || isSelected ? 'var(--epods--color-bg-visited)' : 'transparent',
+		color: 'inherit',
+		/* props.isSelected || isSelected
+			? 'var(--epods--color-text-button-tertiary-active)'
+			: 'var(--epods--color-text-button-tertiary)', */
+		fill: 'inherit',
+		/* props.isSelected || isSelected
+			? 'var(--epods--color-text-button-tertiary-active)'
+			: 'var(--epods--color-text-button-tertiary)', */
 
 		':hover': {
 			color: props.disabled
-				? 'var(--epods--color-text-button-tertiary-disabled)'
-				: 'var(--epods--color-text-button-tertiary-hover)',
+				? 'var(--epods--color-text-disabled)'
+				: 'var(--epods--color-text-brand-dark)',
 			fill: props.disabled
-				? 'var(--epods--color-text-button-tertiary-disabled)'
-				: 'var(--epods--color-text-button-tertiary-hover)',
+				? 'var(--epods--color-text-disabled)'
+				: 'var(--epods--color-text-brand-dark)',
 			backgroundColor: props.disabled
-				? 'var(--epods--color-bg-tertiary-disabled)'
+				? 'transparent'
 				: props.isSelected
-					? 'var(--epods--color-bg-tertiary-active)'
-					: 'var(--epods--color-bg-tertiary-hover)',
+					? 'var(--epods--color-bg-visited)'
+					: 'transparent',
 			textDecoration: 'none !important',
 			// color: 'var(--epods--color-progress-steps)',
 			// fill: 'var(--epods--color-progress-steps)',
 			// backgroundColor: 'var(--epods--color-bg-secondary-hover)',
 		},
 		':active': {
-			color: 'var(--epods--color-text-primary-action)',
-			fill: 'var(--epods--color-text-primary-action)',
-			backgroundColor: 'transparent',
+			color: 'inherit',
+			fill: 'inherit',
+			backgroundColor: 'var(--epods--color-bg-visited)',
 		},
 		':disabled': {
 			cursor: 'default',
-			color: 'var(--epods--color-btn-link-disabled)',
-			fill: 'var(--epods--color-btn-link-disabled)',
+			color: 'var(--epods--color-text-disabled)',
+			fill: 'var(--epods--color-text-disabled)',
 			backgroundColor: 'transparent',
 		},
 		':focus': focusRing,

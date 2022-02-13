@@ -2,7 +2,9 @@
 [data-epo='epo-list-#{$version}'],
 :root ::part(epo-list-#{$version}),
 [data-epo='epo-dropdown-#{$version}'],
-:root ::part(epo-dropdown-#{$version}) {
+:root ::part(epo-dropdown-#{$version}),
+[data-epo='epo-item-#{$version}'],
+:root ::part(epo-item-#{$version}) {
 
 	--epods--list-item-large-height: 36px;
 	--epods--list-item-default-height: 30px;

@@ -115,7 +115,7 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 export const IconContainerF = (props: any, pos: string) => {
 	return styled('div', ({ $theme }: any) => {
 		const posX = pos === 'left' ? { left: 0 } : { right: 0 };
-		const posY = props.reverse ? { bottom: 0 } : { top: 0 };
+		const posY = props.reverse == "true" ? { bottom: 0 } : { top: 0 };
 		return {
 			...{
 				position: $theme?.tab?.icon?.position || 'absolute',
