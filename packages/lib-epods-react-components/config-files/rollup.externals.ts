@@ -115,7 +115,7 @@ export const externals = [
 	'locate-path',
 	'micromatch',
 	'mime',
-	'mini-css-extract-plugin',
+	//'mini-css-extract-plugin',
 	'ms',
 	'node-notifier',
 	'normalize-path',

@@ -2,3 +2,6 @@ TEMP REPLACEMENT FOR CONTEXT MENU
 https://github.com/tomxpcvx/react-contextmenu
 
 NEED TO LOOK FOR A REAL ALTERNATIVE
+
+
+		"rollup-plugin-generate-declarations": "1.1.0",
