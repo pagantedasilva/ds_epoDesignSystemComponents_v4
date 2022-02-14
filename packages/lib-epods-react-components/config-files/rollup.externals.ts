@@ -223,7 +223,6 @@ export const _externals = [
 	'baseui/breadcrumbs',
 	'styletron-react',
 	'baseui/card',
-	'react-contextmenu',
 	'baseui/checkbox',
 	'baseui/datepicker',
 	'baseui/modal',
