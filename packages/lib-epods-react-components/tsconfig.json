@@ -24,7 +24,8 @@
 		// "noImplicitAny": false,
 		// extra configuration when using TypeScript in the project
 		"baseUrl": "./",
-    	"types": ["cypress", "cypress-axe", "node", "jest", "@testing-library/jest-dom", "@tomxpcvx/react-contextmenu"]
+		// "types": ["cypress", "cypress-axe", "node", "jest", "@testing-library/jest-dom", "@tomxpcvx/react-contextmenu"]
+		"types": ["cypress", "cypress-axe", "node", "jest", "@testing-library/jest-dom"]
 	},
 	"include": ["src/**/*"],
 	// "include": ["."],
