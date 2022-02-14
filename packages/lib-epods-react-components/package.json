@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-beta",
-	"version": "3.0.5",
+	"version": "3.0.6",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -33,6 +33,9 @@
 		"react-use-uuid": "2.0.1"
 	},
 	"peerDependencies": {
+		"react": "17.0.2",
+		"react-dom": "17.0.2",
+		"flexlayout-react": "0.5.6",
 		"styletron-engine-atomic": "1.4.8",
 		"styletron-react": "6.0.2"
 	},
