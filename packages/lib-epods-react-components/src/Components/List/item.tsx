@@ -322,7 +322,7 @@ export const SubListItemOption = (item: TItem) => {
 				</div>
 			</div>
 			<MIcon icon="navigate_next" size="small" title="navigate_next"
-				className={css({ marginLeft: "var(--epods--space-inset-s)", marginRight: "var(--epods--space-inset-s)" })} />
+				className={css({ marginLeft: "var(--epods--space-inset-s)", marginRight: "var(--epods--space-inset-s)", paddingRight: "var(--epods--space-inset-xs)" })} />
 		</div >
 	);
 };

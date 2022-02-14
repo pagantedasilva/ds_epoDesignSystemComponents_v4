@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-beta",
-	"version": "3.0.2",
+	"version": "3.0.3",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -24,7 +24,6 @@
 		"primeicons": "4.0.0",
 		"primereact": "6.3.0",
 		"react-color": "2.19.3",
-		"react-contextmenu": "^2.14.0",
 		"react-draggable": "4.4.3",
 		"react-hotkeys-hook": "3.3.2",
 		"react-speech-recognition": "3.8.2",
