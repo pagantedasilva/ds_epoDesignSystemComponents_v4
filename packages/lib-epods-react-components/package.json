@@ -1,6 +1,6 @@
 {
 	"name": "@epo/epods-react-components-beta",
-	"version": "3.0.11",
+	"version": "3.0.12",
 	"private": false,
 	"main": "lib/index.js",
 	"files": [
@@ -17,7 +17,6 @@
 		"@rollup/plugin-json": "4.1.0",
 		"baseui": "10.3.0",
 		"element-is-visible": "1.0.0",
-		"flexlayout-react": "0.5.8",
 		"fuse.js": "6.4.6",
 		"keycode": "2.2.0",
 		"nanoid": "3.1.23",
@@ -137,6 +136,7 @@
 		"styletron-react": "6.0.2",
 		"true-case-path": "*",
 		"ts-jest": "27.0.1",
-		"typescript": "^3.7.5"
+		"typescript": "^3.7.5",
+		"flexlayout-react": "0.5.8"
 	}
 }
