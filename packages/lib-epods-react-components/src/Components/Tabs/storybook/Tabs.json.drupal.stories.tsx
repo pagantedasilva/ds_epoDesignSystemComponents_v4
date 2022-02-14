@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Tabs } from '..';
 import { useStyletron } from '../../../Themes';
 import { FormControl } from '../../Form-control';
-import { Tab } from '../../Tab-motion';
+import { Tab } from '../../Tab';
 import { OpenInNew } from '../../../Icons/OpenInNew';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';

@@ -113,7 +113,7 @@ export function ListComponent(props: { id: string }) {
 	return (
 		<List
 			onItemSelect={({ item }: { item: any }) => {
-				console.log(`${item.label} selected`);
+				//console.log(`${item.label} selected`);
 			}}
 			items={items}
 			styleListContainer={{

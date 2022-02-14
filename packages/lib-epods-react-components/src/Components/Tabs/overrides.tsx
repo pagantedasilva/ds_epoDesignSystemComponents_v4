@@ -18,6 +18,7 @@ export const overrides = (props: any, orientation: any) => {
 		noUnderline,
 		fitTabs,
 		size,
+		arrows,
 		...rest
 	} = props;
 	return {
