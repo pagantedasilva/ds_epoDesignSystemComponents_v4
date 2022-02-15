@@ -7,7 +7,7 @@ import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { iconContainerButton, IconContainerF, tabWrapperStyles } from './styles';
 import { MIcon } from '../Icon';
 import { customTabOverrides, overrides as customOverrides } from './overrides';
-
+import * as meta from '../../meta-data.json';
 type EpoType = IDummyProps & withPermissionsProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
@@ -76,7 +76,15 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 	};
 
 	return (
-		<div className={`${css(tabWrapperStyles(props))} ${props.className}`} ref={ref}>
+		<div
+			{...{
+				'data-epo': `epo-tabs-${meta.version}`,
+				part: `epo-tabs-${meta.version}`,
+			}}
+			style={{
+				'--epods--tab-font-size': 'var(--epods--tabs-' + size + '-font-size)'
+			} as any}
+			className={`${css(tabWrapperStyles(props))} ${props.className}`} ref={ref}>
 			{orientation === 'vertical'
 				? null
 				: props.arrows && (
