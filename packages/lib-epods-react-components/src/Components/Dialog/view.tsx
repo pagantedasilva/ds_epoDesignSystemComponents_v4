@@ -6,7 +6,6 @@ import { styled, useStyletron } from '../../Themes';
 import { MIcon } from '../Icon';
 import { dialogHeaderIconStyles, dialogHeaderTextStyles } from './styles';
 import { mergeOverrides } from 'baseui';
-import { driver } from 'styletron-standard';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { kind = 'neutral', icon = 'chat', unstable_ModalBackdropScroll, overrides, size, layout, ...rest } = props;
