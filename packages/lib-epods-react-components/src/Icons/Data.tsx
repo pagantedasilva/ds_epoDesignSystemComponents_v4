@@ -1,5 +1,4 @@
 import React from 'react'
-import {  } from './'
 import { ZoomOutMap } from './ZoomOutMap'
 import { ZoomOut } from './ZoomOut'
 import { ZoomIn } from './ZoomIn'
