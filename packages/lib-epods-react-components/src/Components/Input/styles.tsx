@@ -8,7 +8,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 		...borderColor($theme.colors.inputBorder),
 		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
-		...marginSize('2px', '2px', '2px', '2px'),
+		//...marginSize('2px', '2px', '2px', '2px'),
 		':hover': {
 			...borderColor($theme.input.inputHoverBorder),
 		},
@@ -21,7 +21,7 @@ export const InputBaseStyle = ($theme: any, _props: IDummyProps, _isFocused: boo
 				? 'var(--epods--input-mini-height)'
 				: 'var(--epods--input-default-height)',
 		alignItems: 'center',
-		backgroundColor: $theme.colors.inputFill,
+		backgroundColor: 'var(--epods--color-bg-input)',
 	};
 };
 

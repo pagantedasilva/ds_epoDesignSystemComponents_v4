@@ -340,7 +340,7 @@ export const ItemsLabel: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
+			<span style={{ userSelect: 'none', margin: '0 var(--epods--paginator--page-link-margin)', textAlign: 'center' }}>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -354,7 +354,7 @@ export const ItemsLabelBorder: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
+			<span style={{ userSelect: 'none', margin: '0 var(--epods--paginator--page-link-margin)', textAlign: 'center' }}>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -396,7 +396,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 				aria-label="Prev"
 				iconAfter="navigate_before"
 				theme="tertiary"
-				style={{ ...marginSize('4px', '4px', '4px', '4px') }}
+				style={{ ...marginSize('0px', '4px', '0px', '4px') }}
 				onClick={options.onClick}
 				disabled={options.disabled}
 			></Button>

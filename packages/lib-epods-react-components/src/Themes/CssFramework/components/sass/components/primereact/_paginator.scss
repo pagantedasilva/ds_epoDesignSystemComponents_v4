@@ -1,5 +1,6 @@
 [data-epo='epo-paginator-#{$version}'],
-:root ::part(epo-paginator-#{$version}) {
+:root ::part(epo-paginator-#{$version}),
+.p-dropdown-panel {
 	--epods--paginator-background-color-hover: var(--epods--color-bluegrey-800);
 	--epods--paginator--page-link-width: 30px;
 	--epods--paginator--page-link-max-width: 30px;

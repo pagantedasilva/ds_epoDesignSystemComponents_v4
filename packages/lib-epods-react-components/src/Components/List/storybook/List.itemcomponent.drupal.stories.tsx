@@ -132,81 +132,24 @@ export default {
 
 export const Example = () => {
 
-	const [toast, setToast] = useState<any>("");
-
 	return (
 		<div style={{ height: '450px' }}>
-			<p><b>Selected item: </b> {toast} </p>
-
-			<FocusManager direction={ArrowDirection.UpDown}>
 				<div style={{ width: '250px' }}>
-					<label className="text-semibold m-xs">Default</label>
+					<label className="text-semibold mx-s d-block mt-s">BasicItem</label>
 					<BasicItem
-						icon={<FilterList size="small" className="mr-s" />}
-						label="Individual item 01"
-						onClick={(e) => { setToast("Individual item 01"); }}
-						onKeyPress={(e) => { setToast("Individual item 01"); }}
-					/>
-					<SplitItem
-						icon={"mode_edit"}
-						label="Individual item 03"
-						onClick={() => { setToast("Individual item 03") }}
-						onKeyPress={() => { setToast("Individual item 03") }}
-						subItemContent={<PlaceholderComponent className="m-m w-auto" />}
-						subItemPosition="rightTop" />
-					<SubListItem
-						icon={false}
-						label="Individual item 03"
-						onClick={() => { setToast("Individual item 03") }}
-						onKeyPress={() => { setToast("Individual item 03") }}
-						subListItemContent={<PlaceholderComponent className="m-m w-auto" />}
-						subListItemPosition="rightTop" />
-
-					<label className="text-semibold m-xs">Disabled</label>
-					<BasicItem
-						icon={false}
-						disabled
 						label="Individual item 01"
 					/>
+					<label className="text-semibold mx-s d-block mt-l">SplitItem</label>
 					<SplitItem
-						icon={<FilterList size="small" className="mr-s" />}
-						disabled
 						label="Individual item 03"
 						subItemContent={<PlaceholderComponent className="m-m w-auto" />}
 						subItemPosition="rightTop" />
+					<label className="text-semibold mx-s d-block mt-l">SubListItem</label>
 					<SubListItem
-						icon={"mode_edit"}
-						disabled
 						label="Individual item 03"
-						subListItemContent={<PlaceholderComponent className="m-m w-auto" />}
-						subListItemPosition="rightTop" />
-
-					<label className="text-semibold m-xs">Selected</label>
-					<BasicItem
-						icon={"mode_edit"}
-						selected
-						label="Individual item 01"
-						onClick={(e) => { setToast("Individual item 01"); }}
-						onKeyPress={(e) => { setToast("Individual item 01"); }}
-					/>
-					<SplitItem
-						icon={false}
-						selected
-						label="Individual item 03"
-						onClick={() => { setToast("Individual item 03") }}
-						onKeyPress={() => { setToast("Individual item 03") }}
-						subItemContent={<PlaceholderComponent className="m-m w-auto" />}
-						subItemPosition="rightTop" />
-					<SubListItem
-						icon={<FilterList size="small" className="mr-s" />}
-						selected
-						label="Individual item 03"
-						onClick={() => { setToast("Individual item 03") }}
-						onKeyPress={() => { setToast("Individual item 03") }}
 						subListItemContent={<PlaceholderComponent className="m-m w-auto" />}
 						subListItemPosition="rightTop" />
 				</div>
-			</FocusManager>
 		</div>
 	);
 }
