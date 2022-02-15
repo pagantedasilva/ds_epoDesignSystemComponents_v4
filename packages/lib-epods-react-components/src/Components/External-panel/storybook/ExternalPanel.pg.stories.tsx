@@ -34,6 +34,8 @@ export default {
 	},
 };
 
+// a11y-todo: add aria-attributes for trigger-button, see https://batavia.internal.epo.org/designsystemmaster/assets/information/external-panel
+
 export const PlaygroundLite = ({ expanded, ...args }: ExternalPanelProps) => {
 	const [_expanded, setExpanded] = React.useState(expanded);
 

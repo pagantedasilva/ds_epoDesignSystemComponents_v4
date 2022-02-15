@@ -96,7 +96,7 @@ export const Info = (args: IPropTypes) => {
 			<Button shape="first">Primary</Button>
 			<Button iconBefore="mode_edit">Primary</Button>
 			<Button iconAfter="mode_edit">Primary</Button>
-			<Button iconBefore="mode_edit"></Button>
+			<Button iconBefore="mode_edit" aria-label="edit"></Button>
 			<Button>Primary</Button>
 			<Button>Primary</Button>
 			<Button disabled>Primary</Button>
@@ -134,7 +134,7 @@ export const Variants = (args: IPropTypes) => {
 				<Button>Secondary</Button>
 				<Button iconBefore="mode_edit">Secondary</Button>
 				<Button iconAfter="mode_edit">Secondary</Button>
-				<Button aria-hidden="true" iconBefore="mode_edit"></Button>
+				<Button iconBefore="mode_edit" aria-label="edit"></Button>
 				<Button>Secondary</Button>
 				<Button>Secondary</Button>
 				<Button disabled>Secondary</Button>
