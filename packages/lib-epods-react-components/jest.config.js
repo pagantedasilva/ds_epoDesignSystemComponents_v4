@@ -44,6 +44,8 @@ module.exports = {
 		'!src/Components/Shell/**',
 		'!src/Components/Step/**',
 		'!src/Components/Toolbar/**',
+		'!src/Components/Context-menu/**',
+		'!src/Components/Contextmenu-next/**',
 		'!src/Components/**/features/**',
 		'!src/Components/**/__test__/**',
 		'!src/Components/**/storybook/**',

@@ -9,10 +9,6 @@ import { data } from './Data';
 export default {
 	title: 'Iconography/Icons',
 	component: Verified,
-	argTypes: {
-		fontSize: { table: { category: 'Theming and layout' }, options: ['x-small', 'small', 'medium', 'large', 'x-large'], control: { type: 'select' } },
-		htmlColor: { table: { category: 'Theming and layout' }, control: { type: 'text' } },
-	},
 	parameters: {
 		docs: {
 			page: () => (
@@ -47,8 +43,8 @@ export const BaseWithToolbarPaginator = () => {
 
 	const header = (
 		<>
-			<div className="p-datatable-title p-datatable-divider">
-				<h3>Iconography</h3>
+			<div className="p-datatable-title p-datatable-divider d-flex justify-content-between">
+				<h3 className="m-0">Iconography</h3>
 				<div className="p-datatable-search">
 					<Input
 						type="search"
@@ -78,7 +74,7 @@ export const BaseWithToolbarPaginator = () => {
 	};
 
 	const descriptionBodyTemplate = value => {
-		return <b>{value.data.description}</b>;
+		return <code>{value.data.description}</code>;
 	};
 
 	const placeholder = 'Placeholder';
@@ -97,17 +93,8 @@ export const BaseWithToolbarPaginator = () => {
 			paginator
 			onRowReorder={onRowReorder}
 			onColReorder={onColReorder}
-			paginatorTemplate="Toolbar"
+			paginatorTemplate="Label"
 		>
-			<Column
-				field="text"
-				header="Component name"
-				body={textBodyTemplate}
-				sortable
-				filterMatchMode="contains"
-				filterField="data.text"
-				sortField="data.text"
-			/>
 			<Column
 				field="tag"
 				header="Icon"
@@ -116,6 +103,17 @@ export const BaseWithToolbarPaginator = () => {
 				filterMatchMode="contains"
 				filterField="data.tag"
 				sortField="data.tag"
+				style={{width: '100px'}}
+			/>
+			<Column
+				field="text"
+				header="Component name"
+				body={textBodyTemplate}
+				sortable
+				filterMatchMode="contains"
+				filterField="data.text"
+				sortField="data.text"
+				style={{width: '300px'}}
 			/>
 			<Column
 				field="description"

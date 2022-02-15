@@ -69,8 +69,8 @@ export const Info = (args: IPropTypes) => {
 export const Navigation = (args: IPropTypes) => {
 	return (
 		<>
-			<Tabs arrows headerColor>
-				<Tab title="First" />
+			<Tabs arrows headerColor {...args}>
+				<Tab title="First" artwork="warning" />
 				<Tab title="Second" />
 				<Tab title="Third" />
 			</Tabs>
@@ -204,7 +204,6 @@ export const SizingOnlyWithJsonDefinition = (args: IPropTypes) => {
 					content: 'Content Tab 0',
 					value: '0',
 					title: 'First',
-					// icon: () => <MIcon icon="open_in_new" />,
 				},
 				{
 					content: 'Content Tab 1',

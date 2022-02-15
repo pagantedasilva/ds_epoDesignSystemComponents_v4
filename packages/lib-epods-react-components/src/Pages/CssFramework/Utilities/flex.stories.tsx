@@ -572,8 +572,8 @@ export const Flex = () => {
 			</p>
 			<div className="bd-example border">
 				<div className="d-flex bg-secondary">
-					<div className="p-s w-100 gb-primary text-body-inverted">Flex item</div>
-					<div className="p-s flex-shrink-1 gb-primary text-body-inverted">Flex item</div>
+					<div className="p-s w-100 bg-primary text-body-inverted">Flex item</div>
+					<div className="p-s flex-shrink-1 bg-primary text-body-inverted">Flex item</div>
 				</div>
 			</div>
 

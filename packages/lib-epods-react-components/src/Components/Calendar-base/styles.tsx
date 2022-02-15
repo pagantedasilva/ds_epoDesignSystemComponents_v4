@@ -13,11 +13,11 @@ export const WeekdayHeaderStyles = ($theme: typeof Theme) => {
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-base)',
 		width: $theme.calendar.dayWidth,
-		height: 'var(--epods--font-height-p)',
+		height: 'var(--epods--line-height-p)',
 		marginBottom: $theme.calendar.weekPaddingBottom,
 		paddingTop: '0',
 		paddingBottom: '0',
-		lineHeight: 'var(--epods--font-height-p)',
+		lineHeight: 'var(--epods--line-height-p)',
 		backgroundColor: 'var(--epods--color-bg-heading)',
 	};
 };

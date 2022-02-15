@@ -64,9 +64,9 @@ export const Example = () => {
 };
 
 const CustomHeader = (
-	<div className="d-flex justify-content-center align-items-center position-relative">
+	<div className="d-flex align-items-center position-relative">
 		<MIcon icon="school" size="large" />
-		<div style={{ paddingLeft: 32, paddingRight: 8 }}>
+		<div style={{ paddingLeft: '16px', paddingRight: '8px' }}>
 			<h2 className="my-xs">Training & Development</h2>
 			<small className="text-bold">
 				Upskill yourself with our e-learnings

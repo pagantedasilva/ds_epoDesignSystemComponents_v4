@@ -55,17 +55,17 @@ export const Example = () => {
 				<Button $as="a" href={'javascript:void(0)'}
 					endEnhancer={<OpenInNew />}
 					className="mr-s">
-					Primary Anchor
+					Primary link
 				</Button>
 				<Button $as="a" href={'javascript:void(0)'}
 					theme="secondary" endEnhancer={<OpenInNew />}
 					className="mr-s">
-					Secondary Anchor
+					Secondary link
 				</Button>
 				<Button $as="a" href={'javascript:void(0)'}
 					theme="tertiary" endEnhancer={<OpenInNew />}
 					className="mr-s">
-					Tertiary Anchor
+					Tertiary link
 				</Button>
 			</div>
 		</>

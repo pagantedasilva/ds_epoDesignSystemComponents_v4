@@ -56,7 +56,7 @@ export const Colors = () => {
 				</b>
 			</p>
 			<div className="bd-callout bd-callout-info">
-				<h4 id="dealing-with-specificity">Dealing with specificity</h4>
+				<h2 className="h4" id="dealing-with-specificity">Dealing with specificity</h2>
 				<p>
 					Sometimes contextual classes cannot be applied due to the specificity of another selector. In some
 					cases, a sufficient workaround is to wrap your element’s content in a{' '}
@@ -64,9 +64,9 @@ export const Colors = () => {
 				</p>
 			</div>
 			<div className="bd-callout bd-callout-warning">
-				<h5 id="conveying-meaning-to-assistive-technologies">Conveying meaning to assistive technologies</h5>
+				<h3 className="h5" id="conveying-meaning-to-assistive-technologies">Conveying meaning to assistive technologies</h3>
 				<p>
-					Using color to add meaning only provides a visual indication, which will not be conveyed to users of
+					Using color to ad d meaning only provides a visual indication, which will not be conveyed to users of
 					assistive technologies – such as screen readers. Ensure that information denoted by the color is
 					either obvious from the content itself (e.g. the visible text), or is included through alternative
 					means, such as additional text hidden with the <code className="highlighter-rouge">.sr-only</code>{' '}
