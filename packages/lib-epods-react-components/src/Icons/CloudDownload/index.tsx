@@ -1,8 +1,6 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
-
-
 export const CloudDownload = React.memo(React.forwardRef((props: any, ref: any) => {
   return <SvgIcon data-testid={`${'CloudDownload'}Icon`} ref={ref} {...props}>
     <path transform="scale(1,1)" d="M726 470h-128v170h-172v-170h-128l214-214zM826 596c110-8 198-100 198-212 0-118-96-214-214-214h-554c-142 0-256 114-256 256 0 132 100 240 228 254 54 102 160 174 284 174 156 0 284-110 314-258z" />,
