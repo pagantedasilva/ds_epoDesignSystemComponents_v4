@@ -1,3 +1,14 @@
+/**
+ The paginator dropdown is open outside of .epo-paginator-#{$version} 
+ The css variables won't work. 
+ Impact:
+ - dropdown hover item
+ - dropdown highlight item 
+*/
+.p-dropdown-panel {
+	background-color: var(--epods--color-bg);
+}
+
 .epo-paginator-#{$version} {
 	width: 100%;
 
@@ -44,12 +55,15 @@
 	.p-paginator {
 		span.p-paginator-pages {
 			button.p-highlight {
-				border: 1px solid var(--epods--color-bluegrey-100);
-				background-color: var(--epods--color-blue-50);
-				color: var(--epods--color-blue-a-700);
+				border: 1px solid var(--epods--color-border);
+				background-color: var(--epods--color-bg-paginator-toggle);
 				margin-right: 4px;
 				box-sizing: border-box;
 				border-radius: 4px;
+			}
+
+			button.p-highlight:hover {
+				background-color: var(--epods--color-bg-toggle-hover);
 			}
 
 			button.p-page-btn {
@@ -66,6 +80,8 @@
 		.p-dropdown {
 			height: var(--epods--paginator--rows-dropdown-height);
 			width: var(--epods--paginator--rows-dropdown-width);
+			background-color: var(--epods--color-bg);
+			border: 1px solid var(--epods--color-border);
 
 			.p-dropdown-label {
 				line-height: 24px;
@@ -74,36 +90,35 @@
 				font-size: var(--epods--font-size-p);
 				text-align: center;
 				font-family: var(--epods--font-secondary);
+				color: var(--epods--color-text-primary);
 			}
-			// <<<<<<< HEAD
-			// =======
+			.p-dropdown-trigger > .pi-chevron-down {
+				margin-top: 4px;
+				color: var(--epods--color-text-primary);
+			}
+		}
 
-			// 			.p-dropdown-trigger > .pi-chevron-down {
-			// 				margin-top: 4px;
-			// 				color: var(--epods--color-grey-950);
-			// 			}
-			// 		}
+		.p-dropdown:not(.p-disabled):hover {
+			border-color: var(--epods--paginator-background-color-hover);
+			border: 1px solid var(--epods--color-text-primary);
+		}
 
-			// 		.p-dropdown:not(.p-disabled):hover {
-			// 			border-color: var(--epods--paginator-background-color-hover);
-			// 		}
+		.p-dropdown:not(.p-disabled).p-focus {
+			outline-color: var(--epods--color-border-focus);
+			outline-offset: -0.1px;
+			outline-style: solid;
+			outline-width: 2px;
+		}
 
-			// 		.p-dropdown:not(.p-disabled).p-focus {
-			// 			outline-color: var(--epods--color-border-focus);
-			// 			outline-offset: -.10px;
-			// 			outline-style: solid;
-			// 			outline-width: 2px;
-			// 		}
-
-			// 		.p-dropdown:focus {
-			// 			box-shadow: 0 0 0 2px var(--epods--color-border-focus);
-			// >>>>>>> develop
+		.p-dropdown:focus {
+			box-shadow: 0 0 0 2px var(--epods--color-border-focus);
 		}
 
 		.first-page-link {
 			max-width: var(--epods--paginator--page-link-max-width);
 			height: var(--epods--paginator--page-link-height);
 			width: var(--epods--paginator--page-link-width);
+			border: 1px solid var(--epods--color-border);
 		}
 
 		.prev-page-link {
@@ -111,6 +126,7 @@
 			height: var(--epods--paginator--page-link-height);
 			width: var(--epods--paginator--page-link-width);
 			margin: var(--epods--paginator--page-link-margin);
+			border: 1px solid var(--epods--color-border);
 		}
 
 		.next-page-link {
@@ -118,12 +134,14 @@
 			height: var(--epods--paginator--page-link-height);
 			width: var(--epods--paginator--page-link-width);
 			margin: var(--epods--paginator--page-link-margin);
+			border: 1px solid var(--epods--color-border);
 		}
 
 		.last-page-link {
 			max-width: var(--epods--paginator--page-link-max-width);
 			height: var(--epods--paginator--page-link-height);
 			width: var(--epods--paginator--page-link-width);
+			border: 1px solid var(--epods--color-border);
 		}
 
 		.first-page-link-border {

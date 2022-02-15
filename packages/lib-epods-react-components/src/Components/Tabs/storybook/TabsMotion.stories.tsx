@@ -204,7 +204,6 @@ export const SizingOnlyWithJsonDefinition = (args: IPropTypes) => {
 					content: 'Content Tab 0',
 					value: '0',
 					title: 'First',
-					// icon: () => <MIcon icon="open_in_new" />,
 				},
 				{
 					content: 'Content Tab 1',
