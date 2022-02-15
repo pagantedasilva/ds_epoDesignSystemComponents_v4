@@ -54,7 +54,7 @@ export const PlaygroundLite = ({ activeIndex, model, variant, readOnly, ...args 
 				}}
 				activeIndex={_activeIndex}
 				variant={variant}
-				readOnly={readOnly} {...args} />
+				readOnly={readOnly} />
 		</div>
 	);
 };

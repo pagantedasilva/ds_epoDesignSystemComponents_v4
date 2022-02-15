@@ -20,6 +20,7 @@ export default {
 		arrows: { table: { category: 'Theme and layout' } },
 		fitTabs: { table: { category: 'Theme and layout' } },
 		noUnderline: { table: { category: 'Theme and layout' } },
+		size: { table: { category: 'Theme and layout' }, control: { type: 'select' }, options: ['mini', 'compact', 'default', 'large'] },
 		children: { table: { disable: true } },
 		items: { table: { disable: true } },
 		activeKey: { table: { disable: true } },
@@ -62,6 +63,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 				reverse={args.reverse}
 				headerColor={args.headerColor}
 				fill={args.fill}
+				size={args.size}
 				orientation={args.orientation}
 				arrows={args.arrows}
 				fitTabs={args.fitTabs}

@@ -69,8 +69,8 @@ export const Info = (args: IPropTypes) => {
 export const Navigation = (args: IPropTypes) => {
 	return (
 		<>
-			<Tabs arrows headerColor>
-				<Tab title="First" />
+			<Tabs arrows headerColor {...args}>
+				<Tab title="First" artwork="warning" />
 				<Tab title="Second" />
 				<Tab title="Third" />
 			</Tabs>
