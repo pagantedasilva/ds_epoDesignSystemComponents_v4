@@ -143,10 +143,10 @@ export const Sizes = ({ children = 'Button', ...args }: IPropTypes) => {
 				</Button>
 			</div>
 			<div className="mb-s">
-				<Button {...args} iconBefore="mode_edit" size="large" className="mr-s" />
-				<Button {...args} iconBefore="mode_edit" className="mr-s" />
-				<Button {...args} iconBefore="mode_edit" className="mr-s" size="compact" />
-				<Button {...args} iconBefore="mode_edit" className="mr-s" size="mini" />
+				<Button {...args} iconBefore="mode_edit" size="large" className="mr-s" aria-label="Edit" />
+				<Button {...args} iconBefore="mode_edit" className="mr-s" aria-label="Edit" />
+				<Button {...args} iconBefore="mode_edit" className="mr-s" size="compact" aria-label="Edit" />
+				<Button {...args} iconBefore="mode_edit" className="mr-s" size="mini" aria-label="Edit" />
 			</div>
 		</>
 	);

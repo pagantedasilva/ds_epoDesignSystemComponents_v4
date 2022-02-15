@@ -77,33 +77,33 @@ loglevel=notice`}
 
 		<h3>Recommended browser extensions</h3>
 
-		<p aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+		<p >
 			Please install the following Chrome&nbsp;extensions for accessibility testing:&nbsp;
 		</p>
 
 		<ul>
-			<li aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+			<li >
 				<a href="https://www.deque.com/axe/browser-extensions/">
 					axe <sup>TM</sup> Accessibility Browser Extensions
 				</a>
 				. Some more information in <a href="https://dequeuniversity.com/guide/">Deque official documentation</a>
 			</li>
-			<li aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+			<li >
 				<a href="https://khan.github.io/tota11y/">tota11y</a> (Bookmarklet documentation page)
 			</li>
 		</ul>
-		<p aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+		<p >
 			Optionally you can also install:
 		</p>
 
 		<ul>
-			<li aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+			<li >
 				<a href="https://chrome.google.com/webstore/detail/chromelens/idikgljglpfilbhaboonnpnnincjhjkd">
 					ChromeLens
 				</a>{' '}
 				(Chrome web store)
 			</li>
-			<li aria-level="1" paraeid="{f6c5269f-1e59-447f-83ee-ef0a674a4e24}{61}" paraid="686013195" role="heading">
+			<li >
 				<a href="https://chrispederick.com/work/web-developer/">Web Developer</a> (extension webpage)
 			</li>
 		</ul>
@@ -153,6 +153,7 @@ loglevel=notice`}
 		<div
 			className="highlight border-bottom border-left border-right"
 			style={{ height: '300px', overflowY: 'auto' }}
+			tabIndex="0"
 		>
 			<pre>
 				<code className="language-bash hljs " style={{ overflowX: 'auto' }}>
