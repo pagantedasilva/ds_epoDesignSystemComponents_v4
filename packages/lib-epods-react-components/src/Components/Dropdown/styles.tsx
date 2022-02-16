@@ -60,10 +60,10 @@ export const dropdownStatusStyle = (
 
 	const defaultCrtl = {
 		backgroundColor: 'var(--epods--color-bg-input)',
-		...borderColor('var(--epods--color-border)'),
+		...borderColor($disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border)'),
 		':hover': {
 			...borderColor(
-				$disabled ? 'var(--epods--color-border)' : 'var(--epods--color-border-active)',
+				$disabled ? 'var(--epods--color-border-light)' : 'var(--epods--color-border-active)',
 			),
 		},
 	};
@@ -261,6 +261,9 @@ export const tagOverrideDropdown = (props: any) => {
 		props: {
 			overrides: {
 				Root: {
+					props: {
+						tabIndex: -1
+					},
 					style: ({ $theme, $disabled }: any) => {
 						return {
 							paddingRight: $disabled ? '8px' : '0',
@@ -296,6 +299,7 @@ export const tagOverrideDropdown = (props: any) => {
 					props: {
 						role: "button",
 						tabIndex: 0,
+						onKeyPress: (e: any) => { e.target.click() }
 					},
 					style: ({ $theme, $disabled }: any) => {
 						return {

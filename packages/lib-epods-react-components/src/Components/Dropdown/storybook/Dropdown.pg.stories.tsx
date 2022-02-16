@@ -5,6 +5,7 @@ import { useStyletron } from '../../../Themes';
 import { Value } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Link } from '../../Link';
 
 export default {
 	title: 'Drupal/Forms/Dropdown',
@@ -133,6 +134,7 @@ export const PlaygroundLite = ({ positive, error, disabled, size, ...args }: IPr
 					value={value}
 					onChange={params => setValue(params.value)}
 					options={options}
+					itemAfter={<div className={css({ textAlign: 'center' })}><Link href="#">See all results</Link></div>}
 				></Dropdown>
 			</FormControl>
 		</div>
