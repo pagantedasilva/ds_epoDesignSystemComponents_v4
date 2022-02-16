@@ -512,7 +512,7 @@ export const SidebarSizing = () => {
 				})}
 			>
 				<Sidebar
-					size="mini"
+					size="compact"
 					bottomGroup={
 						<SidebarGroup aria-label="Actions">
 							<SidebarItem icon="account_balance" href="javascript:void(0)">
