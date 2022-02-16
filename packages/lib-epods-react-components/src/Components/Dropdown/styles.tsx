@@ -262,7 +262,8 @@ export const tagOverrideDropdown = (props: any) => {
 			overrides: {
 				Root: {
 					props: {
-						tabIndex: -1
+						tabIndex: -1,
+						"aria-label": "",
 					},
 					style: ({ $theme, $disabled }: any) => {
 						return {
@@ -299,7 +300,9 @@ export const tagOverrideDropdown = (props: any) => {
 					props: {
 						role: "button",
 						tabIndex: 0,
-						onKeyPress: (e: any) => { e.target.click() }
+						onKeyPress: (e: any) => { e.target.click() },
+						"aria-hidden": "false",
+						"aria-label": "Remove"
 					},
 					style: ({ $theme, $disabled }: any) => {
 						return {
