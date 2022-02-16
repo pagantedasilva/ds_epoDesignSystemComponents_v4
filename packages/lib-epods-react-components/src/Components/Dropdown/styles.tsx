@@ -299,7 +299,7 @@ export const tagOverrideDropdown = (props: any) => {
 					props: {
 						role: "button",
 						tabIndex: 0,
-						onKeyPress: (e) => {e.target.click()}
+						onKeyPress: (e:any) => {e.target.click()}
 					},
 					style: ({ $theme, $disabled }: any) => {
 						return {

@@ -140,8 +140,8 @@ export const overrides = (
 				$adjoined,
 				...args
 			}: any) => {
-				const onKeyPress = () => {
-					selectRef.current.click;
+				const onKeyPress = (e:any) => {
+					e.target.click();
 					selectRef.current.focus();
 				};
 
