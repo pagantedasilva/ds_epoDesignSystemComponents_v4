@@ -6,7 +6,7 @@ export const modalContainer = () => {
 		backgroundColor: 'transparent',
 		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
-		marginLeft: 'var(--epods--space-inset-xxs)',
+		//marginLeft: 'var(--epods--space-inset-xxs)',
 	} as StyleObject;
 };
 

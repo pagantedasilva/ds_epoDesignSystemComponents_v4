@@ -5,6 +5,8 @@ import { DossierInput, DossierInputProps } from '..';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { FormControl } from '../../Form-control';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Link } from '../../Link';
+import { useStyletron } from '../../../Themes';
 
 export default {
 	title: 'Drupal/Forms/DossierInput1',
@@ -66,6 +68,7 @@ export default {
 
 export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, ...args }: DossierInputProps) => {
 	const [value, setValue] = React.useState();
+	const [css] = useStyletron();
 	return (
 		<div style={{ height: '360px' }}>
 			<FormControl label="Dossier input">

@@ -140,7 +140,7 @@ export const overrides = (
 				$adjoined,
 				...args
 			}: any) => {
-				const onKeyPress = (e:any) => {
+				const onKeyPress = (e: any) => {
 					e.target.click();
 					selectRef.current.focus();
 				};
@@ -192,6 +192,19 @@ export const overrides = (
 							'data-epo': `epo-dropdown-${meta.version}`,
 							part: `epo-dropdown-${meta.version}`,
 						},
+						/* component: (bodyProps: any) => { TODO: test after v3.0
+							return (<div style={{
+								...popOverBodyStyle(),
+							}} {...{
+								...props.PopoverBodyProps,
+								'data-epo': `epo-dropdown-${meta.version}`,
+								part: `epo-dropdown-${meta.version}`,
+							}}>
+								<div>{props.beforeList}</div>
+								<div {...bodyProps}></div>
+								<div>{props.afterList}</div>
+							</div>)
+						} */
 					},
 				},
 			},
