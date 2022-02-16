@@ -261,6 +261,9 @@ export const tagOverrideDropdown = (props: any) => {
 		props: {
 			overrides: {
 				Root: {
+					props: {
+						tabIndex: -1
+					},
 					style: ({ $theme, $disabled }: any) => {
 						return {
 							paddingRight: $disabled ? '8px' : '0',
@@ -296,6 +299,7 @@ export const tagOverrideDropdown = (props: any) => {
 					props: {
 						role: "button",
 						tabIndex: 0,
+						onKeyPress: (e) => {e.target.click()}
 					},
 					style: ({ $theme, $disabled }: any) => {
 						return {

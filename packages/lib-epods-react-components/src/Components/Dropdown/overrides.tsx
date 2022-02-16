@@ -141,7 +141,7 @@ export const overrides = (
 				...args
 			}: any) => {
 				const onKeyPress = () => {
-					selectRef.current.popValue();
+					selectRef.current.click;
 					selectRef.current.focus();
 				};
 
