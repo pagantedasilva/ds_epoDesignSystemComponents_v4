@@ -23,6 +23,7 @@ export const blueContainer = () => {
 		display: 'flex',
 		flexDirection: 'column',
 		padding: 'var(--epods--space-inset-m)',
+		marginTop: 'var(--epods--space-inset-s)',
 	} as StyleObject;
 };
 
