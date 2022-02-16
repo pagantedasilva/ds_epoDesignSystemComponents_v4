@@ -1,4 +1,3 @@
-
 @import '../../abstracts/iconography/variables';
 
 [class^='icon-'],
@@ -27,14 +26,704 @@
 	-moz-osx-font-smoothing: grayscale;
 }
 
-/* .icon-settings_input_component {
+.icon-dashboard {
 	&:before {
-		content: $icon-settings_input_component;
+		content: $icon-dashboard;
 	}
-} */
+}
+.icon-file_clock_outline {
+	&:before {
+		content: $icon-file_clock_outline;
+	}
+}
+.icon-account_multiple_plus_outline {
+	&:before {
+		content: $icon-account_multiple_plus_outline;
+	}
+}
+.icon-switch_account {
+	&:before {
+		content: $icon-switch_account;
+	}
+}
+.icon-chart_multiple {
+	&:before {
+		content: $icon-chart_multiple;
+	}
+}
+.icon-book_account_outline {
+	&:before {
+		content: $icon-book_account_outline;
+	}
+}
+.icon-account_supervisor_outline {
+	&:before {
+		content: $icon-account_supervisor_outline;
+	}
+}
+.icon-account_arrow_right {
+	&:before {
+		content: $icon-account_arrow_right;
+	}
+}
+.icon-feature_search {
+	&:before {
+		content: $icon-feature_search;
+	}
+}
+.icon-medal_outline {
+	&:before {
+		content: $icon-medal_outline;
+	}
+}
+.icon-account_cash_outline {
+	&:before {
+		content: $icon-account_cash_outline;
+	}
+}
+.icon-account_reactivate {
+	&:before {
+		content: $icon-account_reactivate;
+	}
+}
+.icon-chart_bar {
+	&:before {
+		content: $icon-chart_bar;
+	}
+}
+.icon-sitemap {
+	&:before {
+		content: $icon-sitemap;
+	}
+}
+.icon-card_account_details_outline {
+	&:before {
+		content: $icon-card_account_details_outline;
+	}
+}
+.icon-account_star_outline {
+	&:before {
+		content: $icon-account_star_outline;
+	}
+}
+.icon-account_star {
+	&:before {
+		content: $icon-account_star;
+	}
+}
+.icon-account_lock_outline {
+	&:before {
+		content: $icon-account_lock_outline;
+	}
+}
+.icon-bullhorn_outline {
+	&:before {
+		content: $icon-bullhorn_outline;
+	}
+}
+.icon-city_variant {
+	&:before {
+		content: $icon-city_variant;
+	}
+}
+.icon-food_fork_drink {
+	&:before {
+		content: $icon-food_fork_drink;
+	}
+}
+.icon-auto_stories_black {
+	&:before {
+		content: $icon-auto_stories_black;
+	}
+}
+.icon-auto_stories {
+	&:before {
+		content: $icon-auto_stories;
+	}
+}
+.icon-manage_accounts {
+	&:before {
+		content: $icon-manage_accounts;
+	}
+}
+.icon-cash_check {
+	&:before {
+		content: $icon-cash_check;
+	}
+}
+.icon-monitor_shimmer {
+	&:before {
+		content: $icon-monitor_shimmer;
+	}
+}
+.icon-account_convert {
+	&:before {
+		content: $icon-account_convert;
+	}
+}
+.icon-account_convert_outline {
+	&:before {
+		content: $icon-account_convert_outline;
+	}
+}
+.icon-folder_search {
+	&:before {
+		content: $icon-folder_search;
+	}
+}
+.icon-folder_alert {
+	&:before {
+		content: $icon-folder_alert;
+	}
+}
+.icon-message_text_lock {
+	&:before {
+		content: $icon-message_text_lock;
+	}
+}
+.icon-google_classroom {
+	&:before {
+		content: $icon-google_classroom;
+	}
+}
+.icon-account_details {
+	&:before {
+		content: $icon-account_details;
+	}
+}
+.icon-archive_variant {
+	&:before {
+		content: $icon-archive_variant;
+	}
+}
+.icon-key_plus {
+	&:before {
+		content: $icon-key_plus;
+	}
+}
+.icon-pencil_box_multiple {
+	&:before {
+		content: $icon-pencil_box_multiple;
+	}
+}
+.icon-application_cog {
+	&:before {
+		content: $icon-application_cog;
+	}
+}
+.icon-application {
+	&:before {
+		content: $icon-application;
+	}
+}
+.icon-file_question_outline {
+	&:before {
+		content: $icon-file_question_outline;
+	}
+}
+.icon-face_agent {
+	&:before {
+		content: $icon-face_agent;
+	}
+}
+.icon-folder_cog_outline {
+	&:before {
+		content: $icon-folder_cog_outline;
+	}
+}
+.icon-certificate_outline {
+	&:before {
+		content: $icon-certificate_outline;
+	}
+}
+.icon-mailbox_open_outline {
+	&:before {
+		content: $icon-mailbox_open_outline;
+	}
+}
+.icon-house_circle_outline {
+	&:before {
+		content: $icon-house_circle_outline;
+	}
+}
+.icon-office_building_outline {
+	&:before {
+		content: $icon-office_building_outline;
+	}
+}
+.icon-sofa_outline {
+	&:before {
+		content: $icon-sofa_outline;
+	}
+}
+.icon-mother_nurse {
+	&:before {
+		content: $icon-mother_nurse;
+	}
+}
+.icon-floor_plan {
+	&:before {
+		content: $icon-floor_plan;
+	}
+}
+.icon-car_brake_parking {
+	&:before {
+		content: $icon-car_brake_parking;
+	}
+}
+.icon-key_chain_variant {
+	&:before {
+		content: $icon-key_chain_variant;
+	}
+}
+.icon-pen {
+	&:before {
+		content: $icon-pen;
+	}
+}
+.icon-human_male_board {
+	&:before {
+		content: $icon-human_male_board;
+	}
+}
+.icon-email_newsletter1 {
+	&:before {
+		content: $icon-email_newsletter1;
+	}
+}
+.icon-file_document_edit_outline {
+	&:before {
+		content: $icon-file_document_edit_outline;
+	}
+}
+.icon-head_snowflake {
+	&:before {
+		content: $icon-head_snowflake;
+	}
+}
+.icon-book_edit {
+	&:before {
+		content: $icon-book_edit;
+	}
+}
+.icon-alphabetical {
+	&:before {
+		content: $icon-alphabetical;
+	}
+}
+.icon-braille {
+	&:before {
+		content: $icon-braille;
+	}
+}
+.icon-alert_rhombus {
+	&:before {
+		content: $icon-alert_rhombus;
+	}
+}
+.icon-fire_alert {
+	&:before {
+		content: $icon-fire_alert;
+	}
+}
+.icon-exit_run {
+	&:before {
+		content: $icon-exit_run;
+	}
+}
+.icon-calendar_month {
+	&:before {
+		content: $icon-calendar_month;
+	}
+}
+.icon-cash_multiple {
+	&:before {
+		content: $icon-cash_multiple;
+	}
+}
+.icon-luggage {
+	&:before {
+		content: $icon-luggage;
+	}
+}
+.icon-commute {
+	&:before {
+		content: $icon-commute;
+	}
+}
+.icon-passport {
+	&:before {
+		content: $icon-passport;
+	}
+}
+.icon-calendar_cursor {
+	&:before {
+		content: $icon-calendar_cursor;
+	}
+}
+.icon-archive_lock {
+	&:before {
+		content: $icon-archive_lock;
+	}
+}
+.icon-folder_information {
+	&:before {
+		content: $icon-folder_information;
+	}
+}
+.icon-account_check {
+	&:before {
+		content: $icon-account_check;
+	}
+}
+.icon-file_cog_outline {
+	&:before {
+		content: $icon-file_cog_outline;
+	}
+}
+.icon-file_chart {
+	&:before {
+		content: $icon-file_chart;
+	}
+}
+.icon-account_cash {
+	&:before {
+		content: $icon-account_cash;
+	}
+}
+.icon-lightbulb_on {
+	&:before {
+		content: $icon-lightbulb_on;
+	}
+}
+.icon-cast_for_education {
+	&:before {
+		content: $icon-cast_for_education;
+	}
+}
+.icon-license {
+	&:before {
+		content: $icon-license;
+	}
+}
+.icon-handshake_outline {
+	&:before {
+		content: $icon-handshake_outline;
+	}
+}
+.icon-psychology {
+	&:before {
+		content: $icon-psychology;
+	}
+}
+.icon-notebook_multiple {
+	&:before {
+		content: $icon-notebook_multiple;
+	}
+}
+.icon-head {
+	&:before {
+		content: $icon-head;
+	}
+}
+.icon-handshake {
+	&:before {
+		content: $icon-handshake;
+	}
+}
+.icon-cross {
+	&:before {
+		content: $icon-cross;
+	}
+}
+.icon-account_tie_outline {
+	&:before {
+		content: $icon-account_tie_outline;
+	}
+}
+.icon-volunteer_activism {
+	&:before {
+		content: $icon-volunteer_activism;
+	}
+}
+.icon-elderly {
+	&:before {
+		content: $icon-elderly;
+	}
+}
+.icon-chair_school {
+	&:before {
+		content: $icon-chair_school;
+	}
+}
+.icon-calendar_clock {
+	&:before {
+		content: $icon-calendar_clock;
+	}
+}
+.icon-account_tie {
+	&:before {
+		content: $icon-account_tie;
+	}
+}
+.icon-supervised_user_circle {
+	&:before {
+		content: $icon-supervised_user_circle;
+	}
+}
+.icon-home_heart {
+	&:before {
+		content: $icon-home_heart;
+	}
+}
+.icon-briefcase_check_outline {
+	&:before {
+		content: $icon-briefcase_check_outline;
+	}
+}
+.icon-human_handsup {
+	&:before {
+		content: $icon-human_handsup;
+	}
+}
+.icon-notebook_edit {
+	&:before {
+		content: $icon-notebook_edit;
+	}
+}
+.icon-account_child {
+	&:before {
+		content: $icon-account_child;
+	}
+}
+.icon-account_lock {
+	&:before {
+		content: $icon-account_lock;
+	}
+}
+.icon-wheelchair_pickup {
+	&:before {
+		content: $icon-wheelchair_pickup;
+	}
+}
+.icon-airport {
+	&:before {
+		content: $icon-airport;
+	}
+}
+.icon-weight_lifter {
+	&:before {
+		content: $icon-weight_lifter;
+	}
+}
+.icon-wheelchair_accessibility {
+	&:before {
+		content: $icon-wheelchair_accessibility;
+	}
+}
+.icon-healing1 {
+	&:before {
+		content: $icon-healing1;
+	}
+}
+.icon-needle {
+	&:before {
+		content: $icon-needle;
+	}
+}
+.icon-briefcase_account {
+	&:before {
+		content: $icon-briefcase_account;
+	}
+}
+.icon-briefcase_account_outline {
+	&:before {
+		content: $icon-briefcase_account_outline;
+	}
+}
+.icon-person_search_outline {
+	&:before {
+		content: $icon-person_search_outline;
+	}
+}
+.icon-person_search {
+	&:before {
+		content: $icon-person_search;
+	}
+}
+.icon-phone_dial {
+	&:before {
+		content: $icon-phone_dial;
+	}
+}
+.icon-medical_bag {
+	&:before {
+		content: $icon-medical_bag;
+	}
+}
+.icon-car_emergency {
+	&:before {
+		content: $icon-car_emergency;
+	}
+}
+.icon-shield_lock {
+	&:before {
+		content: $icon-shield_lock;
+	}
+}
+.icon-office_building {
+	&:before {
+		content: $icon-office_building;
+	}
+}
+.icon-monitor_dashboard {
+	&:before {
+		content: $icon-monitor_dashboard;
+	}
+}
+.icon-email_newsletter {
+	&:before {
+		content: $icon-email_newsletter;
+	}
+}
+.icon-commnets_dots_fill {
+	&:before {
+		content: $icon-commnets_dots_fill;
+	}
+}
+.icon-comment_account {
+	&:before {
+		content: $icon-comment_account;
+	}
+}
+.icon-bookshelf {
+	&:before {
+		content: $icon-bookshelf;
+	}
+}
+.icon-finance_graph {
+	&:before {
+		content: $icon-finance_graph;
+	}
+}
+.icon-desk {
+	&:before {
+		content: $icon-desk;
+	}
+}
+.icon-database_lock_outline {
+	&:before {
+		content: $icon-database_lock_outline;
+	}
+}
+.icon-chair {
+	&:before {
+		content: $icon-chair;
+	}
+}
+.icon-account_question {
+	&:before {
+		content: $icon-account_question;
+	}
+}
+.icon-sports_basketball {
+	&:before {
+		content: $icon-sports_basketball;
+	}
+}
+.icon-text_box_plus {
+	&:before {
+		content: $icon-text_box_plus;
+	}
+}
+.icon-phone_log {
+	&:before {
+		content: $icon-phone_log;
+	}
+}
+.icon-newspaper_variant {
+	&:before {
+		content: $icon-newspaper_variant;
+	}
+}
+.icon-newspaper_variant_outline {
+	&:before {
+		content: $icon-newspaper_variant_outline;
+	}
+}
+.icon-link_variant {
+	&:before {
+		content: $icon-link_variant;
+	}
+}
+.icon-link_variant_plus {
+	&:before {
+		content: $icon-link_variant_plus;
+	}
+}
+.icon-event_date {
+	&:before {
+		content: $icon-event_date;
+	}
+}
+.icon-dock_right {
+	&:before {
+		content: $icon-dock_right;
+	}
+}
+.icon-comment_text_outline {
+	&:before {
+		content: $icon-comment_text_outline;
+	}
+}
+.icon-cloud_search {
+	&:before {
+		content: $icon-cloud_search;
+	}
+}
+.icon-business {
+	&:before {
+		content: $icon-business;
+	}
+}
+.icon-bullhorn {
+	&:before {
+		content: $icon-bullhorn;
+	}
+}
+.icon-emoticon_sick_outline {
+	&:before {
+		content: $icon-emoticon_sick_outline;
+	}
+}
+.icon-emoticon_sick {
+	&:before {
+		content: $icon-emoticon_sick;
+	}
+}
+.icon-cash {
+	&:before {
+		content: $icon-cash;
+	}
+}
+.icon-arrow_expand_right {
+	&:before {
+		content: $icon-arrow_expand_right;
+	}
+}
 .icon-history_toggle_off {
 	&:before {
 		content: $icon-history_toggle_off;
+	}
+}
+.icon-file_download {
+	&:before {
+		content: $icon-file_download;
+	}
+}
+.icon-get_app {
+	&:before {
+		content: $icon-get_app;
 	}
 }
 .icon-d_rotation {
@@ -167,11 +856,11 @@
 		content: $icon-airline_seat_flat_angled;
 	}
 }
-/* .icon--airline_seat_individual_suite {
+.icon-airline_seat_individual_suite {
 	&:before {
-		content: $icon--airline_seat_individual_suite;
+		content: $icon-airline_seat_individual_suite;
 	}
-} */
+}
 .icon-airline_seat_legroom_extra {
 	&:before {
 		content: $icon-airline_seat_legroom_extra;
@@ -607,9 +1296,9 @@
 		content: $icon-bug_report;
 	}
 }
-.icon-build {
+.icon-wrench {
 	&:before {
-		content: $icon-build;
+		content: $icon-wrench;
 	}
 }
 .icon-burst_mode {
@@ -1027,11 +1716,6 @@
 		content: $icon-crop_square;
 	}
 }
-.icon-dashboard {
-	&:before {
-		content: $icon-dashboard;
-	}
-}
 .icon-data_usage {
 	&:before {
 		content: $icon-data_usage;
@@ -1282,11 +1966,11 @@
 		content: $icon-ev_station;
 	}
 }
-/* .icon-insert_invitation {
+.icon-insert_invitation1 {
 	&:before {
-		content: $icon-insert_invitation;
+		content: $icon-insert_invitation1;
 	}
-} */
+}
 .icon-event_available {
 	&:before {
 		content: $icon-event_available;
@@ -1430,11 +2114,6 @@
 .icon-fiber_smart_record {
 	&:before {
 		content: $icon-fiber_smart_record;
-	}
-}
-.icon-file_download {
-	&:before {
-		content: $icon-file_download;
 	}
 }
 .icon-file_upload {
@@ -3142,6 +3821,11 @@
 		content: $icon-record_voice_over;
 	}
 }
+.icon-account_tie_voice {
+	&:before {
+		content: $icon-account_tie_voice;
+	}
+}
 .icon-redo {
 	&:before {
 		content: $icon-redo;
@@ -4302,11 +4986,6 @@
 		content: $icon-expand;
 	}
 }
-.icon-settings_wheel {
-	&:before {
-		content: $icon-settings_wheel;
-	}
-}
 .icon-filter_funnel {
 	&:before {
 		content: $icon-filter_funnel;
@@ -4417,9 +5096,9 @@
 		content: $icon-cited_documents;
 	}
 }
-.icon-dossier-phase-change {
+.icon-dossier_phase_change {
 	&:before {
-		content: $icon-dossier-phase-change;
+		content: $icon-dossier_phase_change;
 	}
 }
 .icon-legal_texts {
@@ -4462,16 +5141,16 @@
 		content: $icon-chairman_fill;
 	}
 }
-/* .icon-1_examiner {
+.icon-examiner_1 {
 	&:before {
-		content: $icon-1_examiner;
+		content: $icon-examiner_1;
 	}
 }
-.icon-2_examiner {
+.icon-examiner_2 {
 	&:before {
-		content: $icon-2_examiner;
+		content: $icon-examiner_2;
 	}
-} */
+}
 .icon-team_manager {
 	&:before {
 		content: $icon-team_manager;
@@ -4527,16 +5206,16 @@
 		content: $icon-internal_bullet;
 	}
 }
-/* .icon-description_fill {
+.icon-text_snippet {
 	&:before {
-		content: $icon-description_fill;
+		content: $icon-text_snippet;
 	}
 }
 .icon-description_outline {
 	&:before {
 		content: $icon-description_outline;
 	}
-} */
+}
 .icon-notes {
 	&:before {
 		content: $icon-notes;
@@ -4727,16 +5406,16 @@
 		content: $icon-insert_chart_outline;
 	}
 }
-/* .icon-1_examiner_fill {
+.icon-examiner_1_fill {
 	&:before {
-		content: $icon-1_examiner_fill;
+		content: $icon-examiner_1_fill;
 	}
 }
-.icon-2_examiner_fill {
+.icon-examiner_2_fill {
 	&:before {
-		content: $icon-2_examiner_fill;
+		content: $icon-examiner_2_fill;
 	}
-} */
+}
 .icon-account_supervisor_circle_outline {
 	&:before {
 		content: $icon-account_supervisor_circle_outline;
@@ -4952,21 +5631,6 @@
 		content: $icon-settings_outline;
 	}
 }
-.icon-zip_outline {
-	&:before {
-		content: $icon-zip_outline;
-	}
-}
-.icon-zip {
-	&:before {
-		content: $icon-zip;
-	}
-}
-.icon-insert_drive_file_outline {
-	&:before {
-		content: $icon-insert_drive_file_outline;
-	}
-}
 .icon-forum_outline {
 	&:before {
 		content: $icon-forum_outline;
@@ -5000,26 +5664,6 @@
 .icon-cpc {
 	&:before {
 		content: $icon-cpc;
-	}
-}
-.icon-document_scann {
-	&:before {
-		content: $icon-document_scann;
-	}
-}
-.icon-ocr {
-	&:before {
-		content: $icon-ocr;
-	}
-}
-.icon-document_scann_outline {
-	&:before {
-		content: $icon-document_scann_outline;
-	}
-}
-.icon-ocr_outline {
-	&:before {
-		content: $icon-ocr_outline;
 	}
 }
 .icon-window_expand {
@@ -5082,6 +5726,46 @@
 		content: $icon-ecp;
 	}
 }
+.icon-doc_group {
+	&:before {
+		content: $icon-doc_group;
+	}
+}
+.icon-insert_drive_file_outline {
+	&:before {
+		content: $icon-insert_drive_file_outline;
+	}
+}
+.icon-document_scann {
+	&:before {
+		content: $icon-document_scann;
+	}
+}
+.icon-ocr {
+	&:before {
+		content: $icon-ocr;
+	}
+}
+.icon-document_scann_outline {
+	&:before {
+		content: $icon-document_scann_outline;
+	}
+}
+.icon-ocr_outline {
+	&:before {
+		content: $icon-ocr_outline;
+	}
+}
+.icon-zip_outline {
+	&:before {
+		content: $icon-zip_outline;
+	}
+}
+.icon-zip {
+	&:before {
+		content: $icon-zip;
+	}
+}
 .icon-original_doc {
 	&:before {
 		content: $icon-original_doc;
@@ -5102,13 +5786,126 @@
 		content: $icon-pdf_doc;
 	}
 }
-.icon-doc_group {
+.icon-powerpoint_doc {
 	&:before {
-		content: $icon-doc_group;
+		content: $icon-powerpoint_doc;
+		color: #0b0c0c;
+	}
+}
+.icon-excel_doc {
+	&:before {
+		content: $icon-excel_doc;
+		color: #000;
+	}
+}
+.icon-word_doc {
+	&:before {
+		content: $icon-word_doc;
+		color: #0b0c0c;
+	}
+}
+.icon-csv_doc {
+	&:before {
+		content: $icon-csv_doc;
 	}
 }
 .icon-email_info {
 	&:before {
 		content: $icon-email_info;
+	}
+}
+.icon-post_add_outline {
+	&:before {
+		content: $icon-post_add_outline;
+	}
+}
+.icon-user_subscribed {
+	&:before {
+		content: $icon-user_subscribed;
+	}
+}
+.icon-cube_concept {
+	&:before {
+		content: $icon-cube_concept;
+	}
+}
+.icon-menu_pinned {
+	&:before {
+		content: $icon-menu_pinned;
+	}
+}
+.icon-menu_pinned_outline {
+	&:before {
+		content: $icon-menu_pinned_outline;
+	}
+}
+.icon-connect_without_contact {
+	&:before {
+		content: $icon-connect_without_contact;
+	}
+}
+.icon-patlib {
+	&:before {
+		content: $icon-patlib;
+	}
+}
+.icon-cpc_browser {
+	&:before {
+		content: $icon-cpc_browser;
+	}
+}
+.icon-dfr {
+	&:before {
+		content: $icon-dfr;
+	}
+}
+.icon-date_committed {
+	&:before {
+		content: $icon-date_committed;
+	}
+}
+.icon-date_legal {
+	&:before {
+		content: $icon-date_legal;
+	}
+}
+.icon-date_internal {
+	&:before {
+		content: $icon-date_internal;
+	}
+}
+.icon-gripper {
+	&:before {
+		content: $icon-gripper;
+	}
+}
+.icon-division_team_not_user {
+	&:before {
+		content: $icon-division_team_not_user;
+	}
+}
+.icon-division_team_user {
+	&:before {
+		content: $icon-division_team_user;
+	}
+}
+.icon-sticky_note {
+	&:before {
+		content: $icon-sticky_note;
+	}
+}
+.icon-add_sticky_note {
+	&:before {
+		content: $icon-add_sticky_note;
+	}
+}
+.icon-warning_outline {
+	&:before {
+		content: $icon-warning_outline;
+	}
+}
+.icon-warning_amber {
+	&:before {
+		content: $icon-warning_amber;
 	}
 }
