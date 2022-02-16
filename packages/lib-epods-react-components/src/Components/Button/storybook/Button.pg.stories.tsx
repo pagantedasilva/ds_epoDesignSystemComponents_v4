@@ -21,7 +21,7 @@ export default {
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
 		type: { table: { disable: true } },
-		isLoading: { table: { category: 'Theming and layout' } },
+		isLoading: { table: { disable: true, category: 'Theming and layout' } },
 		text: { table: { disable: true } },
 		children: { table: { disable: true } },
 		iconBefore: { table: { category: 'Content' } },

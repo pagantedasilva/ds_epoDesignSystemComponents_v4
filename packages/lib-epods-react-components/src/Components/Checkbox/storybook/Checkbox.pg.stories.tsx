@@ -17,7 +17,7 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default'],
+			options: ['mini', 'compact (default)'],
 		},
 		checkmarkIcon: { table: { disable: true } },
 		checkmarkIconActive: { table: { disable: true } },
