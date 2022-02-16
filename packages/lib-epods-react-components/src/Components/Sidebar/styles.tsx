@@ -4,7 +4,7 @@ import { focusRingOutline } from '../../Themes/base/focusRing';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TSize } from './types';
 
-const isPresetSidebarSize = (size: TSize) => size ? ['large', 'default', 'compact', 'mini'].includes(size) : false;
+const isPresetSidebarSize = (size: TSize) => size ? ['default', 'compact', 'mini'].includes(size) : false;
 
 const SidebarSizes: { [key: string]: { fontSize: string; lineHeight: string; iconSize: string; paddingTop: string, paddingBottom: string } } = {
 	large: {
