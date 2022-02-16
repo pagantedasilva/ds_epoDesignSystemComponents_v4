@@ -21,7 +21,7 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		autoFocus: { table: { disable: true } },
 		onBlur: { table: { disable: true } },

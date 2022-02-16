@@ -18,7 +18,7 @@ export default {
 		size: {
 			table: { category: 'Theming and layout' },
 			defaultValue: 'default',
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 			control: { type: 'select' }
 		},
 		triggerType: {

@@ -29,7 +29,7 @@ export default {
 		size: {
 			table: { category: 'Theming and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		children: { table: { disable: true } },
 		mode: { table: { category: 'Managed properties' }, control: { type: 'radio' }, options: ['radio', 'checkbox'] },
