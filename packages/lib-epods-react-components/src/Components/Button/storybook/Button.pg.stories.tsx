@@ -12,7 +12,7 @@ export default {
 			table: { category: 'Theming and layout' },
 			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
 		},
-		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default', 'large'] },
+		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default'] },
 		shape: {
 			table: { category: 'Theming and layout' },
 			options: ['default', 'pill', 'round', 'square', 'first', 'last'],

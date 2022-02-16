@@ -23,7 +23,7 @@ export default {
 		size: {
 			table: { category: 'Theming and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		itemBefore: { table: { disable: true } },
 		itemAfter: { table: { disable: true } },

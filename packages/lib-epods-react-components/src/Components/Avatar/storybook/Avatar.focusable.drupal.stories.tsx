@@ -25,19 +25,16 @@ export default {
 				code: `export const Example = () => {
 	const [css] = useStyletron();
 	return (
-		<span
-			tabIndex={0} role='button'
+		<Button
+			//tabIndex={0} role='button'
+			theme="minimal"
 			onClick={() => console.log("onclick event")}
-			onKeyPress={() => console.log("onclick event")}
-			className={\`d-inline-flex align-items-center rounded-sm \${css({
-				cursor: 'pointer',
-				':hover': { ...focusRing },
-				':focus': { ...focusRing }
-			})}\`
+			//onKeyPress={() => console.log("onclick event")}
+			className={`d-inline-flex align-items-center`
 			}>
 			<Avatar name={'Florinel Maierean'}></Avatar>
 			<span className="ml-s">{'Florinel Maierean'}</span>
-		</span >
+		</Button >
 	);
 };`
 			},

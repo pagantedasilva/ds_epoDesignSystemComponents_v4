@@ -7,7 +7,7 @@ import { Primary } from '@storybook/addon-docs/blocks';
 import { Verified } from './Verified'
 import { data } from './Data';
 export default {
-	title: 'Iconography/Icons',
+	title: 'Drupal/Iconography/Icons',
 	component: Verified,
 	parameters: {
 		docs: {
@@ -20,7 +20,7 @@ export default {
 	},
 };
 
-export const Icon = (args: any) => {
+/* export const Icon = (args: any) => {
 
 	return (
 		<p className="text-primary">
@@ -28,9 +28,9 @@ export const Icon = (args: any) => {
 		</p>
 	);
 };
+ */
 
-
-export const BaseWithToolbarPaginator = () => {
+export const Example = () => {
 	const [items, setItems] = useState([]);
 	const [selectedRows, setSelectedRows] = useState(null);
 	const [globalFilter, setGlobalFilter] = useState<any>(null);

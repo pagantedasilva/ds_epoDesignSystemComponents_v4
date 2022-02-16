@@ -30,7 +30,7 @@ export default {
 		size: {
 			table: { category: 'Layout and content' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		...getStorybookBaseTableConfig,
 	},

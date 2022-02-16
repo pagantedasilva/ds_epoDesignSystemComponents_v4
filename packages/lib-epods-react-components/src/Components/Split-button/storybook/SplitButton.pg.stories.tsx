@@ -15,7 +15,7 @@ export default {
 		size: {
 			table: { category: 'Control and layout' },
 			control: { type: 'select' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		labeledBy: {
 			table: { category: 'Control and layout' },

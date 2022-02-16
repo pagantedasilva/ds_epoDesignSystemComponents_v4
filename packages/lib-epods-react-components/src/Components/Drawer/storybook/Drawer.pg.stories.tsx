@@ -77,6 +77,7 @@ export const PlaygroundLite = ({
 	const [openDrawer3, setOpenDrawer3] = useState(false);
 	const [openDrawer4, setOpenDrawer4] = useState(false);
 	const [detail, showDetail] = useState(false);
+	const spanRef = React.useRef(null);
 	return (
 		<div className="p-m" style={{ height: '400px', zIndex: 2 }}>
 			<Button
@@ -89,6 +90,7 @@ export const PlaygroundLite = ({
 			>Anchor top</Button>
 			<Drawer
 				{...args}
+				mountNode={spanRef.current}
 				maintitle={maintitle}
 				subtitle={subtitle}
 				showBackdrop={showBackdrop}
@@ -113,6 +115,7 @@ export const PlaygroundLite = ({
 			>Anchor left</Button>
 			<Drawer
 				{...args}
+				mountNode={spanRef.current}
 				maintitle={maintitle}
 				subtitle={subtitle}
 				showBackdrop={showBackdrop}
@@ -137,6 +140,7 @@ export const PlaygroundLite = ({
 			>Anchor right</Button>
 			<Drawer
 				{...args}
+				mountNode={spanRef.current}
 				maintitle={maintitle}
 				subtitle={subtitle}
 				showBackdrop={showBackdrop}
@@ -161,6 +165,7 @@ export const PlaygroundLite = ({
 			>Anchor bottom</Button>
 			<Drawer
 				{...args}
+				mountNode={spanRef.current}
 				maintitle={maintitle}
 				subtitle={subtitle}
 				showBackdrop={showBackdrop}
@@ -175,6 +180,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer4(false);
 				}}>Got it</Button>
 			</Drawer>
+			<div ref={spanRef}></div>
 		</div>
 	);
 };

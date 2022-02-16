@@ -20,7 +20,7 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		autoFocus: { table: { category: 'Control' } },
 		onBlur: { table: { category: 'Events' }, action: 'onBlur' },

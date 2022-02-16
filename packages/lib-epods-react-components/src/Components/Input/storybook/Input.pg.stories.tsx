@@ -19,7 +19,7 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		type: { table: { category: 'Theme and layout' }, options: ['text', 'number', 'password', 'color'] },
 		value: { table: { disable: true } },
