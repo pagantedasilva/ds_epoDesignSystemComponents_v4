@@ -126,9 +126,9 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const options = firstUser
 		? []
 		: {
-				Recent: recentDossiers,
-				Search: searchResult,
-		  };
+			Recent: recentDossiers,
+			Search: searchResult,
+		};
 
 	const localOverrides = customOverrides(props, isExpanded, css) as any;
 

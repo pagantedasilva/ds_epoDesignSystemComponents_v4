@@ -6,7 +6,7 @@ import { MIcon } from '../Icon';
 import { StyletronComponent } from 'styletron-react';
 import { ComponentWithAs } from '../../Utilities/types/As';
 import { SidebarGroupProps, SidebarItemProps } from '.';
-import { STYLES, itemStyles } from './styles';
+import { STYLES, itemStyles, SidebarSizes } from './styles';
 import { IDummyProps } from './types';
 import { StatefulTooltip } from '../Tooltip';
 import { ArrowDirection, FocusManager } from '../../Lib/FocusManager';
@@ -46,7 +46,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	icon,
 	isactive,
 	children,
-	size,
+	size = "default",
 	...rest
 }) => {
 	const [css] = useStyletron();
@@ -78,6 +78,8 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 					size={'small'}
 					className={css({
 						...STYLES.ICON,
+						height: `${SidebarSizes[size || 'default'].lineHeight} !important` || 'var(--epods--line-height-h5)',
+						lineHeight: SidebarSizes[size || 'default'].lineHeight || 'var(--epods--line-height-h5)',
 						...(isCollapsed ? {} : STYLES.ICON_WITH_TEXT),
 					})}
 				/>
@@ -194,11 +196,11 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 	 * To create space for Pin button
 	 */
 	const sidebarContainerHeight = {
-		height: asOverlay ? 'calc(100% - 33px)' : '100%'
+		height: asOverlay ? 'var(--epods--sidebar-overlay-saveheight)' : '100%'
 	};
 	const parentClassName = isContentPushed
 		? css(sidebarContainerHeight)
-		: css({ position: 'relative', width: '52px', ...sidebarContainerHeight });
+		: css({ position: 'relative', width: 'var(--epods--sidebar-overlay-collapsed-width)', ...sidebarContainerHeight });
 
 	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
 
