@@ -32,8 +32,10 @@ export default {
 			options: ['mini', 'compact', 'default'],
 		},
 		children: { table: { disable: true } },
-		mode: { table: { category: 'Managed properties' }, control: { type: 'radio' }, options: ['radio', 'checkbox'] },
+		disableKeyboardSupport: { table: { category: 'Theming and layout' }, control: { type: 'boolean' } },
+		mode: { table: { disable: true, category: 'Managed properties' }, control: { type: 'radio' }, options: ['radio', 'checkbox'] },
 		selected: { table: { disable: true } },
+		initialState: { table: { disable: true } },
 		columnGap: { table: { disable: true } },
 		onClick: { table: { disable: true } },
 		ariaLabel: { table: { disable: true } },
@@ -169,16 +171,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 
 	const onClickHandle = (_event, index) => {
 		if (index >= 0) {
-			console.log(index);
-			if (args.mode === 'checkbox') {
-				if (!selected.includes(index)) {
-					setSelected([...selected, index]);
-				} else {
-					setSelected(selected.filter(value => value !== index));
-				}
-			} else {
-				setSelected(index);
-			}
+			setSelected(index);
 		}
 	};
 
