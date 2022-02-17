@@ -55,12 +55,22 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ header = 'Dialog title', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ header = 'Dialog title', size, closeable, layout, kind, hideHeader, headerEllipsis, icon }: IPropTypes) => {
 	const [isOpen, setIsOpen] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
 			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog
+				header={header}
+				kind={kind}
+				icon={icon}
+				isOpen={isOpen}
+				closeable={closeable}
+				size={size}
+				layout={layout}
+				hideHeader={hideHeader}
+				headerEllipsis={headerEllipsis}
+				onClose={() => setIsOpen(false)}>
 				<PlaceholderComponent />
 			</Dialog>
 		</div>

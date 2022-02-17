@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { StatefulPopover, PLACEMENT } from 'baseui/popover';
+import { PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
 import { overrides as customOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
-import { popoverArrow, popoverInnerStyle } from './styles';
+import { popoverArrow, popoverStyle, popoverInnerStyle } from './styles';
 import { popOverBodyStyle } from '../Dropdown/styles';
 import * as meta from '../../meta-data.json';
 
@@ -51,7 +51,7 @@ export const View = (props: IDummyProps) => {
 	const [isOpen, setOpen] = useState(false);
 
 	return (
-		<div ref={buttonRef} className={css({ marginLeft: '1px' })} {...props.rootProps} {...{
+		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
 			'data-epo': `epo-dropdownpanel-${meta.version}`,
 			part: `epo-dropdownpanel-${meta.version}`,
 		}}>
@@ -90,6 +90,7 @@ export const View = (props: IDummyProps) => {
 					Body: {
 						style: () => ({
 							...popOverBodyStyle(),
+							...popoverStyle(),
 						}),
 						/* props: {
 							'data-epo': `epo-dropdown-${meta.version}`,
@@ -114,11 +115,11 @@ export const View = (props: IDummyProps) => {
 			>
 				<Button
 					disabled={disabled}
-					className={className}
 					iconAfter="keyboard_arrow_down"
 					{..._icon}
 					{...rest}
 					size={size}
+					isSelected={isOpen}
 					shape={buttongroupShape || shape}
 					onKeyDown={onKeyDownHandler}
 				>
