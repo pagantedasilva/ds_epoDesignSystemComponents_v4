@@ -6,7 +6,7 @@ import { TSize } from './types';
 
 const isPresetSidebarSize = (size: TSize) => size ? ['large', 'default', 'compact', 'mini'].includes(size) : false;
 
-const SidebarSizes: { [key: string]: { fontSize: string; lineHeight: string; iconSize: string; paddingTop: string, paddingBottom: string } } = {
+export const SidebarSizes: { [key: string]: { fontSize: string; lineHeight: string; iconSize: string; paddingTop: string, paddingBottom: string } } = {
 	large: {
 		fontSize: 'var(--epods--sidebar-large-font-size)',
 		lineHeight: 'var(--epods--sidebar-large-line-height-size)',
@@ -118,15 +118,15 @@ export const STYLES: Record<string, StyleObject> = {
 		marginTop: 'auto',
 	},
 	ICON: {
-		width: Theme.sizing.scale650,
-		height: Theme.sizing.scale650,
+		width: 'var(--epods--icon-small)',
+
 		display: 'flex',
 		alignItems: 'center',
 		justifyContent: 'center',
 		color: 'inherit',
 	},
 	ICON_WITH_TEXT: {
-		marginRight: Theme.sizing.scale300,
+		marginRight: 'var(--epods--space-inset-s)',
 	},
 	LABEL: {
 		// text overflow ellipsis

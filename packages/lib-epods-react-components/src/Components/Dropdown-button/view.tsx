@@ -51,7 +51,7 @@ export const View = (props: IDummyProps) => {
 	const [isOpen, setOpen] = useState(false);
 
 	return (
-		<div ref={buttonRef} className={css({ marginLeft: '1px' })} {...props.rootProps} {...{
+		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
 			'data-epo': `epo-dropdownpanel-${meta.version}`,
 			part: `epo-dropdownpanel-${meta.version}`,
 		}}>
@@ -114,11 +114,11 @@ export const View = (props: IDummyProps) => {
 			>
 				<Button
 					disabled={disabled}
-					className={className}
 					iconAfter="keyboard_arrow_down"
 					{..._icon}
 					{...rest}
 					size={size}
+					isSelected={isOpen}
 					shape={buttongroupShape || shape}
 					onKeyDown={onKeyDownHandler}
 				>

@@ -73,12 +73,24 @@ export default {
 			}
 		}
 	};
-	
+
 	const WithPopover = ({ ...args }: any) => {
+		const [isOpenPopover, setIsOpenPopover] = React.useState<boolean>(false);
+		const spanRefPopover = React.useRef<any>(null);
 		return (
-			<StatefulPopover content={<PlaceholderComponent />} placement="top">
-				<Button {...args}></Button>
-			</StatefulPopover>
+			<>
+				<Popover
+					isOpen={isOpenPopover}
+					content={<PlaceholderComponent />}
+					placement="top"
+					onClickOutside={() => setIsOpenPopover(false)}
+					onClick={() => setIsOpenPopover(true)}
+					onEsc={() => setIsOpenPopover(false)}
+					mountNode={spanRefPopover.current}>
+					<Button {...args}></Button>
+				</Popover>
+				<span ref={spanRefPopover}></span>
+			</>
 		);
 	};
 
@@ -171,10 +183,22 @@ export const PlaygroundLite = (args: IPropTypes) => {
 	};
 
 	const WithPopover = ({ ...args }: any) => {
+		const [isOpenPopover, setIsOpenPopover] = React.useState<boolean>(false);
+		const spanRefPopover = React.useRef<any>(null);
 		return (
-			<StatefulPopover content={<PlaceholderComponent />} placement="top">
-				<Button {...args}></Button>
-			</StatefulPopover>
+			<>
+				<Popover
+					isOpen={isOpenPopover}
+					content={<PlaceholderComponent />}
+					placement="top"
+					onClickOutside={() => setIsOpenPopover(false)}
+					onClick={() => setIsOpenPopover(true)}
+					onEsc={() => setIsOpenPopover(false)}
+					mountNode={spanRefPopover.current}>
+					<Button {...args}></Button>
+				</Popover>
+				<span ref={spanRefPopover}></span>
+			</>
 		);
 	};
 
