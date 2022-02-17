@@ -9,7 +9,7 @@ import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 
 export default {
-	title: 'Drupal/Information/Panel/Customeader',
+	title: 'Drupal/Information/Panel/Customheader',
 	component: Panel,
 
 	parameters: {

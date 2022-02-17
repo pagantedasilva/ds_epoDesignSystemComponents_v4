@@ -11,6 +11,7 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': `epo-progressbar-${meta.version}`,
+				'role': `progressbar`,
 				part: `epo-progressbar-${meta.version}`,
 			},
 		},
