@@ -45,7 +45,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		if (labeledBy) {
 			setButtonLabel(props?.items[0] || {});
 		}
-	}, []);
+	}, [labeledBy, props]);
 
 	const _iconB: any =
 		labeledBy === 'icon' || labeledBy === 'icon-label'
@@ -61,7 +61,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		<ButtonGroup {...rest} aria-label="button-group" ref={ref} theme={theme} size={size}
 			selected={selected ? [0] : []}
 			onClick={(item, index) => {
-				if (index == 0) {
+				if (index === 0) {
 					toogleActionButton && setSelected(!selected);
 					onClickActionButton && onClickActionButton(selected);
 				}
