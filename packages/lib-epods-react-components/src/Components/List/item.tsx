@@ -165,6 +165,7 @@ export const SplitItemOption = (item: TItem) => {
 	} : {}
 
 	const _focusR = (item.size == "compact" || item.size == "mini") ? focusRingInset : focusRingNoGap
+	const spanRef = React.useRef<any>(null);
 
 	return (
 		<div id={String(item?.id)} className={css({
@@ -201,12 +202,18 @@ export const SplitItemOption = (item: TItem) => {
 			</div>
 
 			<div onClick={(e) => { e.stopPropagation() }}>
-				<Popover isOpen={isOpen} inverted content={item.subItemContent} placement={item.subItemPosition} showArrow={false}
+				<Popover
+					isOpen={isOpen}
+					inverted
+					content={item.subItemContent}
+					placement={item.subItemPosition}
+					showArrow={false}
 					className={'epo-item-option ' + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } })}
 					onClick={() => setIsOpen(!isOpen)}
 					autoFocus
 					onClickOutside={() => setIsOpen(false)}
 					onEsc={() => setIsOpen(false)}
+					mountNode={spanRef.current}
 					overrides={{
 						Body: {
 							style: {
@@ -224,12 +231,16 @@ export const SplitItemOption = (item: TItem) => {
 							disabled={item?.disabled}
 							className={css({
 								borderLeft: "1px solid var(--epods--color-border-light) !important",
+								paddingLeft: "var(--epods--space-inset-s) !important",
+								paddingRight: "var(--epods--space-inset-s) !important",
+								minWidth: "auto !important",
 								':focus': {
 									..._focusR
 								}
 							})} />
 					</span>
 				</Popover>
+				<span ref={spanRef}></span>
 			</div>
 		</div >
 	);
@@ -322,7 +333,7 @@ export const SubListItemOption = (item: TItem) => {
 				</div>
 			</div>
 			<MIcon icon="navigate_next" size="small" title="navigate_next"
-				className={css({ marginLeft: "var(--epods--space-inset-s)", marginRight: "var(--epods--space-inset-s)", paddingRight: "var(--epods--space-inset-xs)" })} />
+				className={css({ marginLeft: "var(--epods--space-inset-s)", marginRight: "var(--epods--space-inset-s)" })} />
 		</div >
 	);
 };
@@ -351,6 +362,7 @@ export const SubListItem = (props: any) => {
 	const [ariaSelected, setAriaSelected] = useState<any>("false");
 	const [_visited, setVisited] = useState<any>(false);
 	const _role = disabled ? {} : { role: "button", tabIndex: 0 }
+	const spanRef = React.useRef<any>(null);
 	return (
 		<>
 			{disabled
@@ -379,12 +391,17 @@ export const SubListItem = (props: any) => {
 						subItemPosition={subItemPosition} />
 				</div>
 				:
-				<StatefulPopover inverted content={subListItemContent} placement={subListItemPosition} showArrow={false}
-					className={'epo-item-option ' + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } })}
+				<StatefulPopover
+					inverted
+					content={subListItemContent}
+					placement={subListItemPosition}
+					showArrow={false}
+					className={'epo-item-option ' /* + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } }) */}
 					autoFocus
 					triggerType="hover"
 					onOpen={() => setVisited(true)}
 					onClose={() => setVisited(false)}
+					mountNode={spanRef.current}
 					overrides={{
 						Inner: {
 							props: {
@@ -418,6 +435,7 @@ export const SubListItem = (props: any) => {
 					</div>
 				</StatefulPopover>
 			}
+			<span ref={spanRef}></span>
 		</>
 	)
 }

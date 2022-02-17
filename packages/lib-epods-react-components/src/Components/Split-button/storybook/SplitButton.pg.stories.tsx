@@ -28,6 +28,9 @@ export default {
 		toogleActionButton: {
 			table: { category: 'Control and layout' },
 		},
+		hideSelected: {
+			table: { category: 'Control and layout' },
+		},
 		label: {
 			table: { category: 'Control and layout' },
 		},
@@ -58,8 +61,8 @@ export const PlaygroundLite = ({
 	label,
 	items = [
 		{ id: "001-id", label: 'Send', icon: 'send' },
-		{ label: 'Preview', icon: false },
-		{ label: 'Save', icon: false },
+		{ id: "002-id", label: 'Preview', icon: false },
+		{ id: "003-id", label: 'Save', icon: false },
 	],
 	...args
 }) => {

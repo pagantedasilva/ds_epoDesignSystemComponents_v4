@@ -151,6 +151,7 @@ const ColorSelectorOption = React.memo(({ onSave, ..._aprops }: any) => {
 
 	return (
 		<ContextMenu {..._aprops.menuProps} closeOnClick>
+			<div style={{ width: '200px' }}></div>
 			<FocusManager direction={ArrowDirection.UpDown}>
 				<ContextMenuItem>
 					<SplitItem
