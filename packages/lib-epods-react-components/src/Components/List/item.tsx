@@ -391,8 +391,12 @@ export const SubListItem = (props: any) => {
 						subItemPosition={subItemPosition} />
 				</div>
 				:
-				<StatefulPopover inverted content={subListItemContent} placement={subListItemPosition} showArrow={false}
-					className={'epo-item-option ' + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } })}
+				<StatefulPopover
+					inverted
+					content={subListItemContent}
+					placement={subListItemPosition}
+					showArrow={false}
+					className={'epo-item-option ' /* + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } }) */}
 					autoFocus
 					triggerType="hover"
 					onOpen={() => setVisited(true)}
