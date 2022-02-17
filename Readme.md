@@ -50,6 +50,7 @@ Execute image: docker run -p 3000:80 -e REACT_APP_API_HOST=https://URL_API_MANAG
 
 
 ## Learn More
+Further additional and essential developer documentation incl. accessibility requirements can be found in the EPO Design System Documentation. Developers, please start here: https://batavia.internal.epo.org/designsystemmaster/getting-started/developers
 
 You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
 
