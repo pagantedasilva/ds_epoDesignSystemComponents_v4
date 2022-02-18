@@ -9,7 +9,7 @@ import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 
 export default {
-	title: 'Drupal/Information/Panel/Customheader',
+	title: 'Drupal/Information/Panel/CustomHeader',
 	component: Panel,
 
 	parameters: {
@@ -65,6 +65,17 @@ export default {
 export const Example = () => {
 	const [status, setStatus] = React.useState(false);
 
+	const handleClick = (e: Event & KeyboardEvent) => {
+		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
+		if (e.type === 'keydown') {
+			if (code === ' ' || code == 'Enter') {
+				setStatus(!status);
+			}
+		} else {
+			setStatus(!status);
+		}
+	};
+
 	return (
 		<div
 			className="p-m my-0"
@@ -73,6 +84,7 @@ export const Example = () => {
 			<Panel
 				expanded={status}
 				onClick={(e: any) => setStatus(!status)}
+				onKeyDown={(e: any) => handleClick(e)}
 				title={
 					<div
 						className={
