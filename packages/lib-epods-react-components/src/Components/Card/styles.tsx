@@ -35,12 +35,12 @@ export const CardGeneralStyles = {
 	cardTitleStyle: (props: IDummyProps, theme: any) => {
 		const withEllipsis = props.headerEllipsis
 			? {
-					textOverflow: 'ellipsis',
-					width: '100%',
-					overflow: 'hidden',
-					wordBreak: 'break-all',
-					whiteSpace: 'pre',
-			  }
+				textOverflow: 'ellipsis',
+				width: '100%',
+				overflow: 'hidden',
+				wordBreak: 'break-all',
+				whiteSpace: 'pre',
+			}
 			: {};
 
 		return {
@@ -73,7 +73,7 @@ export const CardGeneralStyles = {
 		return {
 			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
 			...marginSize('0', '0', '0', '0'),
-			overflowY: 'auto',
+			overflowY: 'hidden',
 			flex: '1 1',
 			position: 'relative',
 			color: 'var(--epods--color-text-primary)',
