@@ -75,6 +75,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 				text={_label}
 			/>
 			<DropdownButton
+				aria-label='Optional actions'
 				buttongroupShape="last"
 				styleListContainer={{
 					width: '110px',
