@@ -67,8 +67,8 @@ export const Example = () => {
 
 	const handleClick = (e: Event & KeyboardEvent) => {
 		var code = e.key !== undefined ? e.key : e.keyCode !== undefined ? e.keyCode : undefined;
-		if (e.type == 'keydown') {
-			if (code == ' ' || code == 'Enter') {
+		if (e.type === 'keydown') {
+			if (code === ' ' || code == 'Enter') {
 				setStatus(!status);
 			}
 		} else {

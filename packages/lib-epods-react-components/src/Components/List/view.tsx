@@ -1,7 +1,7 @@
 import React from 'react';
 import { StatefulMenu, NestedMenus } from 'baseui/menu';
 import { mergeOverrides } from 'baseui';
-import { IDummyProps, TItem } from './types';
+import { IDummyProps } from './types';
 
 import { overrides } from './overrides';
 
