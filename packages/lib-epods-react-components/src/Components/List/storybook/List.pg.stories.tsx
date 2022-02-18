@@ -1,13 +1,9 @@
 import * as React from 'react';
 
-import { StatefulMenu } from 'baseui/menu';
 import { List } from '../';
-import { ISmartProps, TItem } from '../types';
-import { MIcon } from '../../Icon';
-import {Feedback} from '../../Feedback';
+import { ISmartProps } from '../types';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { useStyletron } from '../../../Themes';
 
 
 export default {
@@ -19,7 +15,7 @@ export default {
 			control: {
 				type: 'select',
 			},
-			name:"Examples",
+			name: "Examples",
 			options: [
 				'Basic list',
 				'Disabled items',
@@ -30,13 +26,13 @@ export default {
 				'Nested',
 			],
 		},
-		multiselect: {table: { category: 'Control' }, control: {type: "boolean"}},
-		disabled: {table: { disable: true }, control: {type: "boolean"}},
-		theme: {table: { disable: true }, control: {type: "boolean"}},
-		onItemSelect: {table: { disable: true }, control: {type: "boolean"}},
-		items: {table: { disable: true }, control: {type: "boolean"}},
-		renderAll: {table: { disable: true }, control: {type: "boolean"}},
-		styleListContainer: {table: { disable: true }, control: {type: "boolean"}},
+		multiselect: { table: { category: 'Control' }, control: { type: "boolean" } },
+		disabled: { table: { disable: true }, control: { type: "boolean" } },
+		theme: { table: { disable: true }, control: { type: "boolean" } },
+		onItemSelect: { table: { disable: true }, control: { type: "boolean" } },
+		items: { table: { disable: true }, control: { type: "boolean" } },
+		renderAll: { table: { disable: true }, control: { type: "boolean" } },
+		styleListContainer: { table: { disable: true }, control: { type: "boolean" } },
 	},
 	parameters: {
 		docs: {
@@ -58,13 +54,13 @@ export default {
 };
 
 export const PlaygroundLite = ({
-	items, 
-	exampleItems = 'Basic list', 
-	multiselect, 
+	items,
+	exampleItems = 'Basic list',
+	multiselect,
 	onItemSelect,
 	...args
-}: ISmartProps & {exampleItems: string}) => {
-	const basicItems = [{ label: 'Item one' }, { label: 'Item two' }, { label: 'Item three' }, { label: 'Item four' }];
+}: ISmartProps & { exampleItems: string }) => {
+	const basicItems = [{ label: 'Item one 1' }, { id: 12, label: 'Item two' }, { id: 13, label: 'Item three' }, { id: 14, label: 'Item four' }];
 	const iconItems = [
 		{ label: 'Item one', icon: 'home' },
 		{ label: 'Item two', icon: 'home' },
@@ -122,12 +118,12 @@ export const PlaygroundLite = ({
 	];
 
 	let _items: any = basicItems;
-	_items = exampleItems == 'Icons' ? iconItems : _items;
-	_items = exampleItems == 'Disabled items' ? disabledItems : _items;
-	_items = exampleItems == 'Some icons' ? someIconItems : _items;
-	_items = exampleItems == 'Checkboxes (works with multiselect property)' ? checkboxItems : _items;
-	_items = exampleItems == 'Grouped' ? groupedItems : _items;
-	_items = exampleItems == 'Nested' ? nestedItems : _items;
+	_items = exampleItems === 'Icons' ? iconItems : _items;
+	_items = exampleItems === 'Disabled items' ? disabledItems : _items;
+	_items = exampleItems === 'Some icons' ? someIconItems : _items;
+	_items = exampleItems === 'Checkboxes (works with multiselect property)' ? checkboxItems : _items;
+	_items = exampleItems === 'Grouped' ? groupedItems : _items;
+	_items = exampleItems === 'Nested' ? nestedItems : _items;
 
 	const [loadItems, setItems] = React.useState(_items);
 
@@ -148,23 +144,23 @@ export const PlaygroundLite = ({
 
 		setItems(newArrayState);
 	};
-	
+
 	const [toastKey, setToastKey] = React.useState<any>("");
-	const [css] = useStyletron();
 
 	return (
 		<>
-		<List
-			items={loadItems}
-			multiselect={multiselect}
-			onItemSelect={(item: any) => {
-				multiselect 
-				? handleSelect(item)
-				: setToastKey(item.item.label)}}
-			{...args}
-		/>
-		<hr />
-		<p><b>Selected item: </b> {toastKey} </p>		
+			<List
+				items={loadItems}
+				multiselect={multiselect}
+				onItemSelect={(item: any) => {
+					multiselect
+						? handleSelect(item)
+						: setToastKey(item.item.label)
+				}}
+			// {...args}
+			/>
+			<hr />
+			<p><b>Selected item: </b> {toastKey} </p>
 		</>
 	);
 };
