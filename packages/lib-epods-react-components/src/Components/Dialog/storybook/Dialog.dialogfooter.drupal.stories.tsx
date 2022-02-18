@@ -42,17 +42,17 @@ export default {
 };
 
 export const Example = () => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [isOpenFooter, setIsOpenFooter] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
-			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog header="Dialog header title" isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Button onClick={() => setIsOpenFooter(true)}>Open dialog</Button>
+			<Dialog header="Dialog header title" isOpen={isOpenFooter} onClose={() => setIsOpenFooter(false)}>
 				<PlaceholderComponent />
 				<DialogFooter>
-					<Link as="button" onClick={() => setIsOpen(false)} className="mr-auto">
+					<Link as="button" onClick={() => setIsOpenFooter(false)} className="mr-auto">
 						Read more
 					</Link>
-					<Button onClick={() => setIsOpen(false)}>Next</Button>
+					<Button onClick={() => setIsOpenFooter(false)}>Next</Button>
 				</DialogFooter>
 			</Dialog>
 		</div>

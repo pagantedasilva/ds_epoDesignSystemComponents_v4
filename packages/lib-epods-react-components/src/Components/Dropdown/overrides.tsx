@@ -192,7 +192,7 @@ export const overrides = (
 							'data-epo': `epo-dropdown-${meta.version}`,
 							part: `epo-dropdown-${meta.version}`,
 						},
-						/* component: (bodyProps: any) => { TODO: test after v3.0
+						/* component: (bodyProps: any) => {///TODO: test after v3.0
 							return (<div style={{
 								...popOverBodyStyle(),
 							}} {...{
@@ -200,9 +200,9 @@ export const overrides = (
 								'data-epo': `epo-dropdown-${meta.version}`,
 								part: `epo-dropdown-${meta.version}`,
 							}}>
-								<div>{props.beforeList}</div>
+								<div>{props.beforeList}asdf asdf</div>
 								<div {...bodyProps}></div>
-								<div>{props.afterList}</div>
+								<div>{props.afterList}asdf asdf </div>
 							</div>)
 						} */
 					},

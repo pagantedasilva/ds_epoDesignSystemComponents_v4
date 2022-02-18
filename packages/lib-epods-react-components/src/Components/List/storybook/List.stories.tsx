@@ -21,11 +21,35 @@ export default {
 	},
 };
 
+const ITEMS = {
+	__ungrouped: [{ label: 'Black', color: '#000000' }],
+	Blueish: [
+		{ label: 'AliceBlue', color: '#F0F8FF' },
+		{ label: 'Aqua', color: '#00FFFF' },
+		{ label: 'Aquamarine', color: '#7FFFD4' },
+	],
+	Whiteish: [
+		{ label: 'AntiqueWhite', color: '#FAEBD7' },
+		{ label: 'Azure', color: '#F0FFFF' },
+		{ label: 'Beige', color: '#F5F5DC' },
+	],
+};
+
 export const ListBase = () => {
 	return (
 		<>
 			<List
 				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
+			/>
+		</>
+	);
+};
+
+export const GroupedList = () => {
+	return (
+		<>
+			<List
+				items={ITEMS}
 			/>
 		</>
 	);
