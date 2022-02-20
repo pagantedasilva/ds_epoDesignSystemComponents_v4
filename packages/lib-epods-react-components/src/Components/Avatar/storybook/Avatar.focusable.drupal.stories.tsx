@@ -30,7 +30,7 @@ export default {
 			theme="minimal"
 			onClick={() => console.log("onclick event")}
 			//onKeyPress={() => console.log("onclick event")}
-			className={`d-inline-flex align-items-center`
+			className={\`d-inline-flex align-items-center\`
 			}>
 			<Avatar name={'Florinel Maierean'}></Avatar>
 			<span className="ml-s">{'Florinel Maierean'}</span>
