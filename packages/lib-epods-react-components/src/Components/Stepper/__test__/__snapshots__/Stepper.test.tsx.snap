@@ -7,7 +7,7 @@ exports[`Stepper component is rendered 1`] = `
   data-testid="epo-step"
 >
   <div
-    class="p-steps p-component circle no-content "
+    class="p-steps p-component epo-stepper-variant-dot circle no-content "
   >
     <ul
       role="tablist"

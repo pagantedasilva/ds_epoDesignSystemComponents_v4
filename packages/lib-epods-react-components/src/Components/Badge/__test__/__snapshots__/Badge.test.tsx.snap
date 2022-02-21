@@ -4,6 +4,7 @@ exports[`Badge Component Tests has snapshot render successfully 1`] = `
 <div>
   <span
     class=""
+    data-epo="epo-badge-30x"
   >
     <div>
       This is a div to test snapshots of the Badge component.

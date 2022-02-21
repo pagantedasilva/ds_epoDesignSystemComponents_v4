@@ -2,23 +2,23 @@
 
 exports[`Slider component is rendered and disabled 1`] = `
 <div
-  class="epo_ae epo_af epo_ag epo_c5"
+  class="epo_ae epo_af epo_ag epo_c5 epo_ai"
   data-baseweb="slider"
   data-epo="epo-slider-30x"
   data-testid="epo-slider-disabled"
 >
   <div
-    class="epo_ai epo_aj epo_ak epo_al epo_am epo_c6 epo_ao"
+    class="epo_aj epo_ak epo_al epo_am epo_an epo_c6 epo_ap"
   >
     <div
-      class="epo_ap epo_aq epo_ar epo_as epo_c7 epo_au epo_af epo_av epo_c6 epo_ax"
+      class="epo_aq epo_ar epo_as epo_at epo_au epo_av epo_af epo_aw epo_c6"
     >
       <div
         aria-label="slider-thumb"
         aria-valuemax="100"
         aria-valuemin="0"
         aria-valuenow="15"
-        class="epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_am epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_c6 epo_b9 epo_ba epo_bb epo_bc"
+        class="epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_an epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_c6 epo_b9 epo_ba epo_bb epo_bc"
         disabled=""
         draggable="false"
         role="slider"
@@ -38,7 +38,7 @@ exports[`Slider component is rendered and disabled 1`] = `
     </div>
   </div>
   <div
-    class="epo_am epo_c2 epo_b5 epo_ak epo_al epo_c3"
+    class="epo_an epo_c2 epo_b5 epo_al epo_am epo_c3"
   >
     <div
       class="epo_ag epo_bj epo_bk epo_c4 epo_bn"
