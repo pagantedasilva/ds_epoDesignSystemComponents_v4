@@ -305,8 +305,8 @@ export const ColorPalette = {
 	brown900: 'var(--epods--color-brown-900)',
 
 	//Corporate colors
-	brandRed: 'var(--epods--color-red-900)',
-	brandBlue: 'var(--epods--color-text-brand-blue)',
+	epodsRed: 'var(--epods--color-red-900)',
+	epodsBlue: 'var(--epods--color-text-ds-blue)',
 	focus: 'var(--epods--color-border-focus)',
 	textPrimary: 'var(--epods--color-text-primary)',
 	textSecondary: 'var(--epods--color-text-secondary)',
@@ -315,5 +315,5 @@ export const ColorPalette = {
 	rating200: '#FFE3AC',
 	rating400: '#FFC043',
 
-	primaryFontFamily: 'var(--epods--color-brand-grey)',
+	primaryFontFamily: 'var(--epods--font-base)',
 };

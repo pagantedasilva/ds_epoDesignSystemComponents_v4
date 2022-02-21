@@ -15,7 +15,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		positive: "var(--epods--color-signal-success-icon)",
 		warning: "var(--epods--color-signal-warning-icon)",
 		negative: "var(--epods--color-signal-error-icon)",
-		neutral: "var(--epods--color-text-brand-blue)",
+		neutral: "var(--epods--color-text-ds-blue)",
 	};
 	const _icon: any = {
 		negative: "error",

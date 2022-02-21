@@ -25,8 +25,8 @@
 	--epods--color-text-disabled: var(--epods--color-grey-600);
 	--epods--color-text-primary-action: var(--epods--color-blue-a-700);
 	--epods--color-text-inverted: var(--epods--color-grey-0);
-	--epods--color-text-brand-blue: var(--epods--color-bluegrey-500);
-	--epods--color-text-brand-dark: var(--epods--color-bluegrey-800);
+	--epods--color-text-ds-blue: var(--epods--color-bluegrey-500);
+	--epods--color-text-ds-dark: var(--epods--color-bluegrey-800);
 
 	/* Borders */
 	--epods--color-border: var(--epods--color-bluegrey-500);
@@ -58,7 +58,7 @@
 	--epods--color-bg-input-readonly: var(--epods--color-bluegrey-50);
 	--epods--color-bg-backdrop: rgba(11, 12, 12, 0.85);
 	--epods--color-bg-info: var(--epods--color-blue-50);
-	--epods--color-bg-brand: var(--epods--color-bluegrey-500); // NOT IN FIGMA?
+	--epods--color-bg-ds: var(--epods--color-bluegrey-500); // NOT IN FIGMA?
 	--epods--color-bg-autofill: var(--epods--color-yellow-100); // NEW ARE THE COMPONENTS USING IT?
 
 	/* Hover */
@@ -271,7 +271,7 @@
 	/**
 	sidebar legacy
 	*/
-	--epods--color-brand-dark: var(--epods--color-bluegrey-500);
+	--epods--color-ds-dark: var(--epods--color-bluegrey-500);
 	--epods--color-white: var(--epods--color-grey-0);
 	--epods--color-background-btn-primary-active: var(--epods--color-bg-primary-active);
 	--epods--color-btn-primary-disabled: var(--epods--color-bg-primary-disabled);

@@ -4,7 +4,7 @@ import { ColorPalette } from '../../base/colorPalette';
 export const Buttons = {
 	buttonPrimaryFill: ThemeColors.primary,
 	buttonPrimaryText: 'var(--epods--color-text-button)',
-	buttonPrimaryHover: 'var(--epods--color-bg-primary-hover)', 
+	buttonPrimaryHover: 'var(--epods--color-bg-primary-hover)',
 	buttonPrimaryActive: 'var(--epods--color-bg-primary-active)',
 	buttonPrimarySelectedFill: 'var(--epods--color-bg-primary-active)',
 	buttonPrimarySelectedText: 'var(--epods--color-text-button)',
@@ -26,7 +26,7 @@ export const Buttons = {
 	buttonOutlineDisabledFill: 'var(--epods--color-border-light)',
 
 	buttonTertiaryFill: 'transparent',
-	buttonTertiaryText: 'var(--epods--color-text-brand-blue)',
+	buttonTertiaryText: 'var(--epods--color-text-ds-blue)',
 	buttonTertiaryHover: 'transparent',
 	buttonTertiaryActive: '#EEEEEE',
 	buttonTertiarySelectedFill: 'transparent',

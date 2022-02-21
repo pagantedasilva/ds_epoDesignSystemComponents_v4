@@ -1,5 +1,5 @@
 import React from 'react';
-import { StatefulPopover, StatefulPopoverProps, Popover } from '../';
+import { StatefulPopover, StatefulPopoverProps, Popover, PopoverProps } from '../';
 import { Button } from '../../Button';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
@@ -9,6 +9,7 @@ export default {
 	argTypes: {
 		accessibilityType: {
 			table: {
+				disable: true,
 				type: {
 					summary: "'tooltip' | 'menu' | 'none'",
 					//detail: 'something really really long',
@@ -17,7 +18,6 @@ export default {
 				},
 				defaultValue: 'none',
 				category: 'Theming and layout',
-				disable: false
 			},
 			defaultValue: 'none',
 			options: ['tooltip', 'menu', 'none'],
@@ -27,14 +27,14 @@ export default {
 		},
 		focusLock: {
 			table: { category: 'Theming and layout', disable: false },
-			defaultValue: false,
+			defaultValue: true,
 			//options: ['top', 'bottom', 'left', 'right', 'auto'],
 			description: 'If true, focus will be locked to the popover contents',
 			control: { type: 'boolean' }
 		},
 		autoFocus: {
 			table: { category: 'Theming and layout', disable: false },
-			defaultValue: false,
+			defaultValue: true,
 			//options: ['top', 'bottom', 'left', 'right', 'auto'],
 			description: 'If true, focus will shift to the first interactive element within the popover',
 			control: { type: 'boolean' }
@@ -69,7 +69,7 @@ export default {
 		},
 		placement: {
 			table: { category: 'Theming and layout', disable: false },
-			defaultValue: 'auto',
+			defaultValue: 'right',
 			options: ['top', 'bottom', 'left', 'right', 'auto'],
 			description: 'Controls how to position the popover relative to the target.',
 			control: { type: 'select' }
@@ -117,14 +117,14 @@ export default {
 			//control: { type: 'select' }
 		},
 		dismissOnClickOutside: {
-			table: { category: 'Theming and layout', disable: false },
+			table: { disable: true, category: 'Theming and layout' },
 			defaultValue: true,
 			//options: ['top', 'bottom', 'left', 'right', 'auto'],
 			description: 'Dismiss the popover when click outside of the popover itself',
 			control: { type: 'boolean' }
 		},
 		dismissOnEsc: {
-			table: { category: 'Theming and layout', disable: false },
+			table: { disable: true, category: 'Theming and layout' },
 			defaultValue: true,
 			//options: ['top', 'bottom', 'left', 'right', 'auto'],
 			description: 'Dismiss the popover when click the escape key on a keyboard',
@@ -181,6 +181,7 @@ export default {
 		},
 		// --------------------------------
 		showArrow: { table: { disable: true }, defaultValue: true },
+		inverted: { table: { disable: true } },
 		BgColor: { table: { disable: true } },
 		triggerType: { table: { disable: true } },
 		stateReducer: { table: { disable: true } },
@@ -213,32 +214,80 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({
+/* export const PlaygroundLite = ({
 	placement = 'left',
-	initialState = { isOpen: true },
-	dismissOnEsc = true,
-	dismissOnClickOutside = true,
 	ignoreBoundary = true,
 	...args
-}: StatefulPopoverProps) => (
-	<div className="d-flex" style={{ height: '200px', width: '100%', alignItems: 'center', justifyContent: 'center' }}>
-		<StatefulPopover
-			{...args}
-			placement={placement}
-			initialState={initialState}
-			dismissOnEsc={dismissOnEsc}
-			dismissOnClickOutside={dismissOnClickOutside}
-			ignoreBoundary={ignoreBoundary}
-			content={({ close }) => (
-				<div style={{ maxWidth: '350px' }}>
-					<p>Check the following link for more information:</p>
-					<Button theme="tertiary" onClick={close} iconBefore="open_in_new">
-						Open all notifications
-					</Button>
-				</div>
-			)}
-		>
-			<Button iconBefore="info" theme="tertiary-phantom"></Button>
-		</StatefulPopover>
-	</div>
-);
+}: PopoverProps) => {
+	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
+	const spanRefPPG = React.useRef(null);
+	return (
+		<div className="d-flex" style={{ height: '220px', width: '100%', alignItems: 'center', justifyContent: 'center' }}>
+			<Popover
+				isOpen={isOpenPPG}
+				placement={placement}
+				ignoreBoundary={ignoreBoundary}
+				onClickOutside={() => setIsOpenPPG(false)}
+				//mountNode={spanRefPPG.current}
+				onClick={() => setIsOpenPPG(true)}
+				onEsc={() => setIsOpenPPG(false)}
+				content={({ close }) => (
+					<div style={{ maxWidth: '350px' }}>
+						<p>Check the following link for more information:</p>
+						<Button theme="tertiary" onClick={close} iconBefore="open_in_new">
+							Open all notifications
+						</Button>
+					</div>
+				)}
+			>
+				<Button iconBefore="info" theme="tertiary-phantom"></Button>
+			</Popover>
+			<small ref={spanRefPPG} className="">
+			</small>
+		</div>
+	)
+}; */
+
+
+
+export const PlaygroundLite = ({
+	placement = 'right',
+	returnFocus,
+	autoFocus,
+	focusLock,
+	ignoreBoundary = true,
+	...args
+}: PopoverProps) => {
+	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(true);
+	const spanRefPPG = React.useRef(null);
+	return (
+		<div className="d-flex" style={{ height: '260px', width: '100%', alignItems: 'center', justifyContent: 'center' }}>
+			<Popover
+				{...args}
+				isOpen={isOpenPPG}
+				returnFocus={returnFocus}
+				autoFocus={autoFocus}
+				focusLock={focusLock}
+				placement={placement}
+				onClickOutside={() => setIsOpenPPG(false)}
+				onClick={() => setIsOpenPPG(!isOpenPPG)}
+				onEsc={() => setIsOpenPPG(false)}
+				mountNode={spanRefPPG.current}
+				ignoreBoundary={ignoreBoundary}
+				content={
+					<div style={{ maxWidth: '350px' }}>
+						<p>Check the following link for more information:</p>
+						<Button theme="tertiary" onClick={() => setIsOpenPPG(false)} iconBefore="open_in_new">
+							Open all notifications
+						</Button>
+					</div>
+				}
+			>
+				<Button iconBefore="info" theme="tertiary-phantom" aria-label="Popover info button"></Button>
+			</Popover>
+			<br />
+			<small ref={spanRefPPG} className="">
+			</small>
+		</div>
+	);
+};

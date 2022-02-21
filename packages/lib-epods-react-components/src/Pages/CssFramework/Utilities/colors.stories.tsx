@@ -216,12 +216,12 @@ export const Colors = () => {
 					.bg-transparent
 					<small className="float-right">(Theme provider var: --epods--color-primary)</small>
 				</p>
-				<p className="p-s mb-xs bg-brand-dark text-white">
-					.bg-brand-dark
+				<p className="p-s mb-xs bg-ds-dark text-white">
+					.bg-ds-dark
 					<small className="text-white float-right">(Theme provider var: --epods--color-primary)</small>
 				</p>
-				<p className="p-s mb-xs bg-brand-light">
-					.bg-brand-light
+				<p className="p-s mb-xs bg-ds-light">
+					.bg-ds-light
 					<small className="float-right">(Theme provider var: --epods--color-primary)</small>
 				</p>
 			</div>
@@ -248,9 +248,9 @@ export const Colors = () => {
 						<br />
 						&lt;p class="p-s mb-xs bg-transparent"&gt;.bg-transparent&lt;/p&gt;
 						<br />
-						&lt;p class="p-s mb-xs bg-brand-dark text-white"&gt;.bg-brand-dark&lt;/p&gt;
+						&lt;p class="p-s mb-xs bg-ds-dark text-white"&gt;.bg-ds-dark&lt;/p&gt;
 						<br />
-						&lt;p class="p-s mb-xs bg-brand-light"&gt;.bg-brand-light&lt;/p&gt;
+						&lt;p class="p-s mb-xs bg-ds-light"&gt;.bg-ds-light&lt;/p&gt;
 						<br />
 					</code>
 				</pre>

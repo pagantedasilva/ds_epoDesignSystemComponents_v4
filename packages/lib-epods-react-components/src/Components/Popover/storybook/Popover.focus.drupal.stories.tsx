@@ -48,7 +48,7 @@ export default {
 				</Button>
 			</Popover>
 			<br />
-			<small ref={spanRef} className="brand-blue-color">
+			<small ref={spanRef} className="">
 				(Mount node for the popover)
 			</small>
 			<div className="mt-m">
@@ -97,7 +97,7 @@ export const Example = (args: PopoverProps) => {
 				</Button>
 			</Popover>
 			<br />
-			<small ref={spanRef} className="brand-blue-color">
+			<small ref={spanRef} className="">
 				(Mount node for the popover)
 			</small>
 			<div className="mt-m">

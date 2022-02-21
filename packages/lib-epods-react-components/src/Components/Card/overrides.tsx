@@ -36,7 +36,7 @@ export const overrides = (props: any, ref: any) => {
 					{props.icon && typeof props.icon == 'string' && (
 						<MIcon
 							icon={props.icon || 'home'}
-							color={props.color || "var(--epods--color-text-brand-blue)"} //theme.card.iconColor}
+							color={props.color || "var(--epods--color-text-ds-blue)"} //theme.card.iconColor}
 							size={"medium"} //theme.card.iconSize}
 							className={css({ marginRight: theme.card.iconMargin, alignSelf: 'center' })}
 						/>
@@ -61,11 +61,11 @@ export const overrides = (props: any, ref: any) => {
 					</div>
 				</div>
 				<div
-					style={{
+					className={css({
 						...marginSize('0px', 'var(--epods--space-inset-m)', '0px', 'var(--epods--space-inset-m)'),
 						height: '1px',
-						backgroundColor: !props.hideSeparator ? 'var(--epods--color-border)' : 'transparent',
-					}}
+						backgroundColor: !props.hideSeparator ? 'var(--epods--color-border-light)' : 'transparent',
+					})}
 				/>
 			</>
 		);

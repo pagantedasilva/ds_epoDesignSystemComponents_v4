@@ -9,7 +9,7 @@ export const PanelContainerStyles = () => {
 			return {
 				//TODO: Change hex/rgba colors for color palette variables
 				boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
-				...borderColor($theme.panel.panelBorderColor),
+				...borderColor('var(--epods--color-border-light)'),
 				...borderStyle('solid'),
 				...borderWidth('1px'),
 			} as StyleObject;
@@ -34,14 +34,14 @@ export const contentStyles = (props: IDummyProps, $theme: any) => {
 	return {
 		...marginSize('0', $theme.panel.panelPadding, $theme.panel.panelPadding, $theme.panel.panelPadding),
 		...paddingSize($theme.panel.panelPadding, '0', '0', '0'),
-		borderTopColor: $theme.panel.panelBorderColor,
+		borderTopColor: 'var(--epods--color-border)',
 		borderTopStyle: 'solid',
 		borderTopWidth: '1px',
-		color: $theme.panel.panelTextColor,
+		color: 'var(--epods--color-primary)',
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: 'var(--epods--panel-content_text-size)',
+		fontSize: 'var(--epods--font-size-p)',
 		fontWeight: 'normal', // reset
-		lineHeight: $theme.panel.panelContentTextHeight,
+		lineHeight: 'var(--epods--line-height-p)',
 	} as StyleObject;
 };
 

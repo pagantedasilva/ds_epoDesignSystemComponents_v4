@@ -99,7 +99,7 @@ export const Example = ({ ...args }: CardProps) => {
 							{carResults.length}
 						</Badge>
 					</div>
-					<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
+					<div style={{ backgroundColor: 'var(--epods--color-canvas)', padding: '16px' }}>
 						{carResults.map((car, index) => {
 							const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
 							return (

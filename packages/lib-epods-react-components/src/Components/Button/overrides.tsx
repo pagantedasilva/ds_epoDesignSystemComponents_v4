@@ -1,6 +1,7 @@
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { buttonBaseStyle, buttonSizes, buttonKinds, shapes } from './styles';
 import * as meta from '../../meta-data.json';
+import { paddingSize } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, newProps: any, childrenText: any, ariaChecked: any) => {
 	const {
@@ -13,6 +14,7 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 		groupPosition,
 		parentTheme,
 		buttongroupShape,
+		ellipsis,
 		...rest
 	} = props;
 
@@ -28,15 +30,19 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 	return {
 		BaseButton: {
 			style: ({ isSelected, $theme }: any) => {
+				const _ellipsis = ellipsis ? {
+					overflow: 'hidden',
+					whiteSpace: 'nowrap',
+					textOverflow: 'ellipsis',
+					display: 'inline-block !important'
+				} : {}
 				return {
 					...buttonBaseStyle(props),
 					...buttonSizes(props, props, childrenText),
 					...buttonKinds(newProps, isSelected, props.navigationStyle),
 					...shapes(props),
 					position: 'relative',
-					textOverflow: 'ellipsis',
-					overflow: 'hidden',
-					whiteSpace: 'nowrap',
+					..._ellipsis,
 					maxWidth: '100%',
 				};
 			},

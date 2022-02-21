@@ -7,7 +7,7 @@ export const Tab = {
 };
 
 export const CustomTab = {
-	tabColorUnselected: ColorPalette.brandBlue,
+	tabColorUnselected: ColorPalette.epodsBlue,
 	tabColorHover: ColorPalette.blueGrey700,
 	tabColorSelected: ThemeColors.primary,
 	tabColorDisabled: ColorPalette.grey500,
