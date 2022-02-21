@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, fireEvent, getByRole, getByText, cleanup } from '@testing-library/react';
+import { render, fireEvent, getByRole, getByText, cleanup, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { Slider } from '..';
@@ -62,17 +62,98 @@ describe('Slider component', () => {
 		expect(getByText(sliderRange, '100')).toBeInTheDocument();
 	});
 
-	xtest('is rendered and cursor moved', () => {
+	function isElement(obj: any) {
+		if (typeof obj !== 'object') {
+			return false
+		}
+		let prototypeStr, prototype
+		do {
+			prototype = Object.getPrototypeOf(obj)
+			// to work in iframe
+			prototypeStr = Object.prototype.toString.call(prototype)
+			// '[object Document]' is used to detect document
+			if (
+				prototypeStr === '[object Element]' ||
+				prototypeStr === '[object Document]'
+			) {
+				return true
+			}
+			obj = prototype
+			// null is the terminal of object
+		} while (prototype !== null)
+		return false
+	}
+
+	function getElementClientCenter(element: HTMLElement) {
+		const { left, top, width, height } = element.getBoundingClientRect()
+		return {
+			x: left + width / 2,
+			y: top + height / 2,
+		}
+	}
+
+	const getCoords = (charlie: HTMLElement) =>
+		isElement(charlie) ? getElementClientCenter(charlie) : charlie
+
+	const sleep = (ms: number) =>
+		new Promise(resolve => {
+			setTimeout(resolve, ms)
+		})
+
+	async function drag(
+		element: any,
+		{ to: inTo, delta, steps = 20, duration = 500 }: any,
+	) {
+		const from = getElementClientCenter(element)
+		const to = delta
+			? {
+				x: from.x + delta.x,
+				y: from.y + delta.y,
+			}
+			: getCoords(inTo)
+
+		const step = {
+			x: (to.x - from.x) / steps,
+			y: (to.y - from.y) / steps,
+		}
+
+		const current = {
+			clientX: from.x,
+			clientY: from.y,
+		}
+
+		fireEvent.mouseEnter(element, current)
+		fireEvent.mouseOver(element, current)
+		fireEvent.mouseMove(element, current)
+		fireEvent.mouseDown(element, current)
+		for (let i = 0; i < steps; i++) {
+			current.clientX += step.x
+			current.clientY += step.y
+			await sleep(duration / steps)
+			fireEvent.mouseMove(element, current)
+		}
+		fireEvent.mouseUp(element, current)
+	}
+
+	test('is rendered and cursor moved', async () => {
 		// TODO
 		const SliderWithTheme = wrappedWithTheme(<DefaultSliderChange data-testid="epo-slider-range" />);
 		const { getByTestId } = render(<SliderWithTheme />);
 		const sliderId = getByTestId('epo-slider-range');
+		// const sliderId = container.querySelector('[data-baseweb]>div>div')
 
 		expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '15');
 		expect(getByText(sliderId, '15')).toBeInTheDocument();
-		fireEvent.change(getByRole(sliderId, 'slider'), {
-			target: { value: 50 },
+
+		// await fireEvent.change(container.querySelector('[data-baseweb]>div>div'), {
+		// 	target: { value: 50 },
+		// });
+
+		await drag(sliderId, {
+			delta: { x: 10, y: 0 },
 		});
+
+		screen.debug()
 		expect(getByRole(sliderId, 'slider')).toHaveAttribute('value', '[50]');
 	});
 });

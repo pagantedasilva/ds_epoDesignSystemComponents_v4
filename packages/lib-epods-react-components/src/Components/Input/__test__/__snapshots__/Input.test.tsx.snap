@@ -2,7 +2,7 @@
 
 exports[`Input component is rendered 1`] = `
 <div
-  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg"
   data-baseweb="input"
   data-epo="epo-input-30x"
   data-test="test"
@@ -10,7 +10,7 @@ exports[`Input component is rendered 1`] = `
   part="epo-input-30x"
 >
   <div
-    class="epo_af epo_ah epo_bl epo_ar epo_as epo_ax epo_bm epo_az epo_bn epo_bo epo_bp epo_b8 epo_bq epo_br epo_bs epo_bt epo_bu"
+    class="epo_af epo_ah epo_bh epo_ar epo_as epo_ax epo_bi epo_az epo_bj epo_bk epo_bl epo_b8 epo_bm epo_bn epo_bo epo_bp epo_bq"
     data-baseweb="base-input"
   >
     <input
@@ -18,7 +18,7 @@ exports[`Input component is rendered 1`] = `
       aria-label="Real label"
       aria-required="false"
       autocomplete="off"
-      class="epo_ae epo_bp epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_ah epo_b9 epo_b8 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ax epo_ay epo_az epo_b0 epo_bo epo_ca epo_cb"
+      class="epo_ae epo_bl epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_ah epo_b9 epo_b8 epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_ax epo_ay epo_az epo_b0 epo_bk epo_c6 epo_c7"
       id="id-input"
       inputmode="text"
       name="name"
@@ -33,23 +33,23 @@ exports[`Input component is rendered 1`] = `
 
 exports[`Input component is rendered as number 1`] = `
 <div
-  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_cc epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk"
+  class="w-8-24 epo_ae epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0 epo_b1 epo_b2 epo_b3 epo_b4 epo_b5 epo_c8 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo_bd epo_be epo_bf epo_bg"
   data-baseweb="input"
   data-epo="epo-input-30x"
   data-testid="epo-input"
   part="epo-input-30x"
 >
   <div
-    class="epo_af epo_bk epo_cd epo_ce epo_ar epo_as epo_ax epo_bm epo_az epo_bn epo_cf epo_cg epo_ch epo_bp"
+    class="epo_af epo_bg epo_c9 epo_ca epo_ar epo_as epo_ax epo_bi epo_az epo_bj epo_cb epo_cc epo_cd epo_bl"
   >
     <i
       aria-hidden="true"
-      class="undefined epo_ci epo_cj epo_ck epo_cl epo_cm epo_cn epo_co epo_cp epo_ba epo_cq epo-icons icon-search"
+      class="undefined epo_ce epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_ba epo_cm epo-icons icon-search"
       focusable="false"
     />
   </div>
   <div
-    class="epo_af epo_ah epo_bl epo_ar epo_as epo_ax epo_bm epo_az epo_bn epo_bo epo_bp epo_b8 epo_bq epo_br epo_bs epo_bt epo_bu"
+    class="epo_af epo_ah epo_bh epo_ar epo_as epo_ax epo_bi epo_az epo_bj epo_bk epo_bl epo_b8 epo_bm epo_bn epo_bo epo_bp epo_bq"
     data-baseweb="base-input"
   >
     <input
@@ -57,7 +57,7 @@ exports[`Input component is rendered as number 1`] = `
       aria-label="Real label"
       aria-required="false"
       autocomplete="off"
-      class="epo_ae epo_bp epo_bv epo_bw epo_bx epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_ah epo_b9 epo_b8 epo_c4 epo_c5 epo_c6 epo_c7 epo_cr epo_c9 epo_ax epo_ay epo_az epo_b0 epo_bo epo_ca epo_cb"
+      class="epo_ae epo_bl epo_br epo_bs epo_bt epo_bu epo_bv epo_bw epo_bx epo_by epo_bz epo_ah epo_b9 epo_b8 epo_c0 epo_c1 epo_c2 epo_c3 epo_cn epo_c5 epo_ax epo_ay epo_az epo_b0 epo_bk epo_c6 epo_c7"
       inputmode="numeric"
       placeholder="Placeholder"
       tabindex="0"
