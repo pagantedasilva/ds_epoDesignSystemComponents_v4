@@ -25,7 +25,6 @@ export default {
 				type: 'code',
 				code: `const CheckboxNestedGroup = (props, args: IPropTypes) => {
 					const { checkedItems, checkItemA1, checkItemA2, checkItemB1, checkItemB2 } = props;
-					console.log('checkedItems: ', checkedItems);
 				
 					const placement = () => {
 						return args.labelPlacement === 'left'
@@ -233,7 +232,6 @@ export default {
 
 const CheckboxNestedGroup = (props, args: IPropTypes) => {
 	const { checkedItems, checkItemA1, checkItemA2, checkItemB1, checkItemB2 } = props;
-	console.log('checkedItems: ', checkedItems);
 
 	const placement = () => {
 		return args.labelPlacement === 'left'

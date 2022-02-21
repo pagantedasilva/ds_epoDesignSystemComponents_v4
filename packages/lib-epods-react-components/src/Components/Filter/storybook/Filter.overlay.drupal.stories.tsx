@@ -112,7 +112,7 @@ export default {
 					const [isOpen, setIsOpen] = useState(false);
 				
 					const handleUpdateCars = (count: number) => {
-						console.log('count cars: ', count);
+						console.log('cars count: ', count);
 					};
 				
 					return (
@@ -234,7 +234,7 @@ export const Example = () => {
 	const [isOpen, setIsOpen] = useState(false);
 
 	const handleUpdateCars = (count: number) => {
-		console.log('count cars: ', count);
+		console.log('cars count: ', count);
 	};
 
 	return (
