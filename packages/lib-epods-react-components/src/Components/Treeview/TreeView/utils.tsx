@@ -167,11 +167,11 @@ export const getAccessibleRange = ({ data, expandedIds, from, to }: any) => {
 	return range;
 };
 
-export const flattenTree = function(tree: any) {
+export const flattenTree = function (tree: any) {
 	let count = 0;
 	const flattenedTree: any[] = [];
 
-	const flattenTreeHelper = function(tree: any, parent: any) {
+	const flattenTreeHelper = function (tree: any, parent: any) {
 		tree.id = count;
 		tree.parent = parent;
 		flattenedTree[count] = tree;
