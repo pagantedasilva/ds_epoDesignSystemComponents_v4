@@ -73,7 +73,7 @@ export const CardGeneralStyles = {
 		return {
 			...paddingSize(paddingValue, paddingValue, paddingValue, paddingValue),
 			...marginSize('0', '0', '0', '0'),
-			overflowY: 'auto',
+			overflowY: 'hidden',
 			flex: '1 1',
 			position: 'relative',
 			color: 'var(--epods--color-text-primary)',

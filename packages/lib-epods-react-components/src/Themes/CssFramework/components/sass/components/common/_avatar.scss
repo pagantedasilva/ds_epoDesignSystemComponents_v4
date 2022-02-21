@@ -1,7 +1,7 @@
 /* Panel */
 [data-epo='epo-avatar-#{$version}'],
 :root ::part(epo-avatar-#{$version}) {
-	--epods--avatar-background: var(--epods--color-text-ds-blue);
+	--epods--avatar-background: var(--epods--color-bg-avatar);
 	--epods--avartar-size: 30px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {

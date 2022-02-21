@@ -16,7 +16,7 @@ export type TItem = {
 	subItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
 	subListItemContent?: any;
 	subListItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
-	onClick?: (e: any) => any
+	onClick?: (e: any) => any;
 	selected?: boolean;
 	visited?: boolean;
 	size?: 'mini' | 'compact' | 'default' | 'large';
