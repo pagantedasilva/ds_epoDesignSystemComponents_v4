@@ -4,6 +4,7 @@ import { Input } from '../Input';
 import { Ripple } from 'primereact/ripple';
 import { PaginatorTemplateOptions } from './types';
 import { Dropdown as DSDropdown } from '../Dropdown';
+import { Dropdown } from 'primereact/dropdown';
 import { OnChangeParams } from '../Dropdown/types';
 import { borderColor, marginSize } from '../../Utilities/utils/Theming';
 
@@ -19,41 +20,6 @@ const dropdownOptions = [
 	{ label: 20, value: 20 },
 	{ label: 50, value: 50 },
 ];
-
-const PaginatorDropdown = (props: any) => {
-	return (
-		<DSDropdown
-			value={props.options.value}
-			options={dropdownOptions}
-			onChange={props.options.onChange}
-			searchable={false}
-			id="epo-dropdown-97586"
-			name="epo-dropdown-97586"
-			ControlContainerStyle={{
-				minWidth: '56px',
-				maxWidth: '70px',
-				...borderColor('var(--epods--color-border)'),
-			}}
-			preset="select"
-			placeholder=" "
-			noResultsMsg=" "
-			aria-label="paginator-dropdown"
-			maxDropdownHeight="200px"
-			DropdownContainerStyle={{ maxWidth: '100px' }}
-			overrides={{
-				Root: {
-					style: ({ $isFocused }: any) => {
-						const isFocused = $isFocused ? { zIndex: 1 } : { zIndex: 0 };
-						return {
-							...isFocused,
-							position: 'relative',
-						};
-					},
-				},
-			}}
-		/>
-	);
-};
 
 const FirstPageLink = (options: any) => {
 	return (
@@ -162,7 +128,12 @@ const LastPageLinkWithBorder = (options: any) => {
 const RowsPerPageDropdownDropdownTemplate = (options: any) => {
 	return (
 		<span>
-			<PaginatorDropdown options={options} />
+			<Dropdown
+				value={options.value}
+				options={dropdownOptions}
+				onChange={options.onChange}
+				appendTo={document.body}
+			/>
 		</span>
 	);
 };
@@ -172,7 +143,12 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 		<>
 			<span style={{ userSelect: 'none', marginRight: '12px' }}>Items per page </span>
 			<span>
-				<PaginatorDropdown options={options} />
+				<Dropdown
+					value={options.value}
+					options={dropdownOptions}
+					onChange={options.onChange}
+					appendTo={document.body}
+				/>
 			</span>
 		</>
 	);
@@ -364,7 +340,7 @@ export const ItemsLabel: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
+			<span style={{ userSelect: 'none', margin: '0 var(--epods--paginator--page-link-margin)', textAlign: 'center' }}>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -378,7 +354,7 @@ export const ItemsLabelBorder: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
+			<span style={{ userSelect: 'none', margin: '0 var(--epods--paginator--page-link-margin)', textAlign: 'center' }}>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -420,7 +396,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 				aria-label="Prev"
 				iconAfter="navigate_before"
 				theme="tertiary"
-				style={{ ...marginSize('4px', '4px', '4px', '4px') }}
+				style={{ ...marginSize('0px', '4px', '0px', '4px') }}
 				onClick={options.onClick}
 				disabled={options.disabled}
 			></Button>

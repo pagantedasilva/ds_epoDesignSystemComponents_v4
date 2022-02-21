@@ -5,24 +5,24 @@ export interface State {
 	isOpen: boolean;
 }
 
-export interface STATE_CHANGE_TYPE {
+export interface StateChangeType {
 	open: 'open';
 	close: 'close';
 }
 
 export type StateReducer = (
-	stateChangeType: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE],
+	stateChangeType: StateChangeType[keyof StateChangeType],
 	nextState: State,
 	currentState: State,
 ) => State;
 
-export interface ACCESSIBILITY_TYPE {
+export interface AccessibilityType {
 	none: 'none';
 	menu: 'menu';
 	tooltip: 'tooltip';
 }
 
-export interface TRIGGER_TYPE {
+export interface TriggerType {
 	click: 'click';
 	hover: 'hover';
 }

@@ -12,7 +12,7 @@ export default {
 			table: { category: 'Theming and layout' },
 			options: ['primary', 'secondary', 'tertiary', 'toggle', 'tertiary-phantom', 'toggle-phantom'],
 		},
-		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default', 'large'] },
+		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default'] },
 		shape: {
 			table: { category: 'Theming and layout' },
 			options: ['default', 'pill', 'round', 'square', 'first', 'last'],
@@ -21,7 +21,7 @@ export default {
 		isSelected: { table: { category: 'Theming and layout' } },
 		disabled: { table: { category: 'Theming and layout' } },
 		type: { table: { disable: true } },
-		isLoading: { table: { category: 'Theming and layout' } },
+		isLoading: { table: { disable: true, category: 'Theming and layout' } },
 		text: { table: { disable: true } },
 		children: { table: { disable: true } },
 		iconBefore: { table: { category: 'Content' } },

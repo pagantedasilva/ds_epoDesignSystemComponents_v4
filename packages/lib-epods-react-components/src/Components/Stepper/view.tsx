@@ -40,7 +40,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				ref={ref}
 				{...rest}
 				model={model}
-				className={`${stepShape} ${stepContent} ${stepAlignment}`}
+				className={`epo-stepper-variant-${variant} ${stepShape} ${stepContent} ${stepAlignment}`}
 				{...getBaseCustomProps(props)}
 			/>
 		</div>

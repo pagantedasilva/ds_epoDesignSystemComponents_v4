@@ -115,23 +115,23 @@ const AvoidRerenderingModalBody = ({ onSave }) => {
 };
 
 export const Example = () => {
-    const [isOpen, setIsOpen] = useState(true);
+    const [isOpenAvoid, setIsOpenAvoid] = useState(true);
 
     const onSave = data => {
         console.log('Saved data', data);
     };
 
-    const onClose = () => setIsOpen(false);
+    const onClose = () => setIsOpenAvoid(false);
 
     return (
         <div className="p-m" style={{ height: '350px' }}>
-            <Button onClick={() => setIsOpen(true)}>Open the dialog</Button>
+            <Button onClick={() => setIsOpenAvoid(true)}>Open the dialog</Button>
             <Dialog
                 icon="chat"
                 kind="neutral"
                 header="Dialog header title"
-                isOpen={isOpen}
-                onClose={() => setIsOpen(false)}
+                isOpen={isOpenAvoid}
+                onClose={() => setIsOpenAvoid(false)}
             >
                 <p>
                     Proin ut dui sed metus pharetra hend rerit vel non mi. Nulla ornare faucibus ex, non facilisis nisl.

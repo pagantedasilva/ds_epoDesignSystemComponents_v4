@@ -213,7 +213,7 @@ const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 		color: listItemColor,
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-secondary)',
-		height: 'var(--epods--font-height-p)',
+		height: 'var(--epods--line-height-p)',
 		marginLeft: 0,
 		paddingTop: 'var(--epods--space-inset-m)',
 		paddingBottom: 'var(--epods--space-inset-m)',

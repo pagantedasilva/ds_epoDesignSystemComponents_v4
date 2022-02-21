@@ -140,8 +140,8 @@ export const overrides = (
 				$adjoined,
 				...args
 			}: any) => {
-				const onKeyPress = () => {
-					selectRef.current.popValue();
+				const onKeyPress = (e: any) => {
+					e.target.click();
 					selectRef.current.focus();
 				};
 
@@ -153,7 +153,6 @@ export const overrides = (
 							lineHeight: 'var(--epods--font-size-p)',
 						}}
 						onKeyPress={onKeyPress}
-						{...args}
 						placement="left"
 					/>
 				);
@@ -170,7 +169,7 @@ export const overrides = (
 		SearchIcon: {
 			component: () => {
 				const _iconSize =
-					props.size == 'large'
+					props.size === 'large'
 						? 'var(--epods--dropdown-large-icon-size)'
 						: 'var(--epods--dropdown-default-icon-size)';
 				return <MIcon icon={icon} size={_iconSize} color={'var(--epods--color-text-primary)'} />;
@@ -192,6 +191,19 @@ export const overrides = (
 							'data-epo': `epo-dropdown-${meta.version}`,
 							part: `epo-dropdown-${meta.version}`,
 						},
+						/* component: (bodyProps: any) => {///TODO: test after v3.0
+							return (<div style={{
+								...popOverBodyStyle(),
+							}} {...{
+								...props.PopoverBodyProps,
+								'data-epo': `epo-dropdown-${meta.version}`,
+								part: `epo-dropdown-${meta.version}`,
+							}}>
+								<div>{props.beforeList}asdf asdf</div>
+								<div {...bodyProps}></div>
+								<div>{props.afterList}asdf asdf </div>
+							</div>)
+						} */
 					},
 				},
 			},
@@ -202,7 +214,7 @@ export const overrides = (
 			},
 		},
 		DropdownListItem: {
-			style: ({ $selected, $isHighlighted, $theme }: any) => {
+			style: () => {
 				return {
 					...marginSize('0', '0', '0', '0'),
 					...paddingSize('0', '0', '0', '0'),

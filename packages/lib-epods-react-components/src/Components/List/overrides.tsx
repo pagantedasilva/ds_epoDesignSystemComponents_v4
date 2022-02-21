@@ -7,8 +7,11 @@ import { IDummyProps, TItem } from './types';
 import { MIcon, NoIcon } from '../Icon';
 import * as meta from '../../meta-data.json';
 import { focusRing } from '../../Themes/base/focusRing';
+import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
+import { Button } from '../Button';
+import { StatefulPopover } from '../Popover';
 
-const hasSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
+const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
 export const RenderBasicItemsList = (item: TItem) => {
 	const [css] = useStyletron();
@@ -26,8 +29,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				})}
 			/>
 		);
-	}
-	if (typeof item.icon == 'boolean' && item.icon === false) {
+	} else if (typeof item.icon == 'boolean' && item.icon === false) {
 		enhancer = (
 			<NoIcon
 				className={css({
@@ -35,7 +37,17 @@ export const RenderBasicItemsList = (item: TItem) => {
 				})}
 			/>
 		);
+	} else {
+		{ item.icon }
 	}
+
+	if (!item.id) {
+		console.warn(
+			"DS components - The list has items without ids. It is recommended to add id on each item.",
+		);
+	}
+
+	const itemId = item.id ? String(item?.id) : '';
 
 	return (
 		<div
@@ -45,7 +57,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				alignItems: 'center',
 				width: '100%',
 			}}
-			id={String(item?.id)}
+			id={itemId}
 		>
 			<div
 				style={{
@@ -56,19 +68,33 @@ export const RenderBasicItemsList = (item: TItem) => {
 			>
 				{enhancer}
 				<div
-					style={{
-						textOverflow: 'ellipsis',
-						overflow: 'hidden',
-						whiteSpace: 'nowrap',
-					}}
+					style={(typeof item.label === 'string')
+						? {
+							textOverflow: 'ellipsis',
+							overflow: 'hidden',
+							whiteSpace: 'nowrap',
+						} : {}}
 				>
 					{item.label}
 				</div>
 			</div>
-			{hasSubItems(item) && (
-				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
-			)}
-		</div>
+			{
+				hasListSubItems(item) && (
+					<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+				)
+			}
+			{
+				item.subItemContent && (
+					<div onClick={(e) => {
+						e.stopPropagation()
+					}}>
+						<StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
+							<Button />
+						</StatefulPopover>
+					</div>
+				)
+			}
+		</div >
 	);
 };
 
@@ -107,6 +133,10 @@ export const RenderChildComponents = ({
 				List: {
 					style: {
 						boxShadow: '0 0 0 transparent',
+						...borderRadius('var(--epods--border-radius)'),
+						...borderColor('var(--epods--color-border-light)'),
+						borderStyle: 'solid',
+						...borderWidth('var(--epods--border-width)'),
 						...styleListContainer,
 					},
 					props: {
@@ -154,8 +184,6 @@ export const overrides = (props: IDummyProps) => {
 	const {
 		styleListContainer = {
 			width: '300px',
-			paddingTop: "0",
-			paddingBottom: "0",
 		},
 		size = 'default',
 		hideFocusRing = false,
@@ -173,6 +201,7 @@ export const overrides = (props: IDummyProps) => {
 				..._focus,
 				paddingTop: "0",
 				paddingBottom: "0",
+				...borderRadius('var(--epods--border-radius)'),
 
 			},
 			props: {
@@ -208,6 +237,11 @@ export const overrides = (props: IDummyProps) => {
 							return ListItemStyle({ $theme, $selected, $isHighlighted, $disabled, size });
 						},
 					},
+					ChildMenuPopover: {
+						style: {
+							boxShadow: 'none'
+						},
+					}
 				},
 			},
 		},

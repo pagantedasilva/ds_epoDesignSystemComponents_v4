@@ -3,13 +3,14 @@ import { Overrides } from 'baseui/overrides';
 import { dropdownStyle, pointerCursor, popoverStyle } from './styles';
 import { MIcon } from '../Icon';
 import React from 'react';
+import { borderRadius } from '../../Utilities/utils/Theming';
 
 export const overrides = (props: any, isExpanded: boolean, css: any) => {
 	return {
 		Dropdown: {
 			style: {
 				...dropdownStyle(),
-				borderRadius: '3px'
+				...borderRadius('3px')
 			},
 			props: {
 				'data-epo': 'epo-dossier-input',
@@ -31,8 +32,8 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		ValueContainer: {
 			style: {
 				':before': {
-					color: props.disabled ? 'var(--epods--color-blue-200)' : 'var(--epods--color-text-primary-action)',
-					content: "'folder-outline' !important",
+					color: props.disabled ? 'var(--epods--color-bg-primary-disabled)' : 'var(--epods--color-text-primary-action)',
+					content: "'epo_dossier_outline' !important",
 					display: 'inline-block',
 					fontFamily: "EPO-DS-Custom-Icon-Font-V2",
 					fontSize: '18px',
@@ -78,7 +79,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 					},
 					Inner: {
 						style: {
-							borderRadius: '3px'
+							...borderRadius('3px')
 						},
 					}
 				},

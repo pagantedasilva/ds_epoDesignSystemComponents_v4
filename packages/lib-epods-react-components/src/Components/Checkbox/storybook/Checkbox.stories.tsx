@@ -17,7 +17,7 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		error: { table: { category: 'Status' } },
 		isIndeterminate: { table: { category: 'Status' } },

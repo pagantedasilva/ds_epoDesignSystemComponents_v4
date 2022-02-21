@@ -79,12 +79,14 @@ export const Example = () => {
 				</div>
 			</Card>
 			<Card header="Card header" expanded className="m-s" contentStyles={{ height: '300px' }}>
-				<PlaceholderComponent className="mt-0" />
-				<PlaceholderComponent />
-				<PlaceholderComponent />
-				<PlaceholderComponent />
-				<PlaceholderComponent />
-				<PlaceholderComponent className="mb-0" />
+				<div className="d-flex flex-column h-100" tabIndex="0" style={{ overflowY: 'auto' }}>
+					<PlaceholderComponent className="mt-0" />
+					<PlaceholderComponent />
+					<PlaceholderComponent />
+					<PlaceholderComponent />
+					<PlaceholderComponent />
+					<PlaceholderComponent className="mb-0" />
+				</div>
 			</Card>
 		</div>
 

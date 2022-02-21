@@ -44,20 +44,20 @@ export default {
 };
 
 export const Example = ({ header = 'Dialog title', ...args }: IPropTypes) => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [isOpenRenderer, setIsOpenRenderer] = useState(false);
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
-			<Button onClick={() => setIsOpen(true)}>Open dialog</Button>
-			<Dialog {...args} header={header} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Button onClick={() => setIsOpenRenderer(true)}>Open dialog</Button>
+			<Dialog header={header} isOpen={isOpenRenderer} onClose={() => setIsOpenRenderer(false)}>
 				<PlaceholderComponent />
 				<DialogFooter>
 					<Button theme="tertiary" className="mr-auto">
 						More info...
 					</Button>
-					<Button onClick={() => setIsOpen(false)} theme="secondary" className="mr-s">
+					<Button onClick={() => setIsOpenRenderer(false)} theme="secondary" className="mr-s">
 						Cancel
 					</Button>
-					<Button onClick={() => setIsOpen(false)}>Accept</Button>
+					<Button onClick={() => setIsOpenRenderer(false)}>Accept</Button>
 				</DialogFooter>
 			</Dialog>
 		</div>

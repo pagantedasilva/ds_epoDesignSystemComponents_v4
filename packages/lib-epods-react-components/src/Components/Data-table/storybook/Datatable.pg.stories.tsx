@@ -126,9 +126,9 @@ export default {
 		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
 		paginatorTemplate: { table: { category: 'Pagination' }, type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' },
-		size: { table: { category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default', 'large'], defaultValue: 'default' },
-		stripped: { table: { category: 'Experimental (non-validated)' }, type: 'boolean' },
-		bordered: { table: { category: 'Experimental (non-validated)' }, type: 'boolean' },
+		size: { table: { disable: true,category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
+		stripped: { table: { disable: true,category: 'Experimental (non-validated)' }, type: 'boolean' },
+		bordered: { table: { disable: true,category: 'Experimental (non-validated)' }, type: 'boolean' },
 	},
 	parameters: {
 		docs: {

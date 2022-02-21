@@ -15,8 +15,9 @@ export interface IPropTypes {
 	icon?: React.ReactNode;
 	disabled?: boolean;
 	onItemSelect?: (item: any) => void;
-	onClickActionButton?: (selected: boolean) => void;
-	items: { id?: string; label?: string; icon?: React.ReactNode | boolean }[];
+	onClickActionButton?: (selected: boolean, actionButton: { id?: string; label?: string; icon?: React.ReactNode | boolean; }) => void;
+	items: { id?: string; label?: string; icon?: React.ReactNode | boolean; }[];
+	hideSelected?: boolean;
 }
 
 export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
@@ -28,6 +29,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		theme = 'primary',
 		labelFromOptions = false,
 		toogleActionButton = false,
+		hideSelected = false,
 		onItemSelect,
 		onClickActionButton,
 		items,
@@ -45,7 +47,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		if (labeledBy) {
 			setButtonLabel(props?.items[0] || {});
 		}
-	}, []);
+	}, [labeledBy, props]);
 
 	const _iconB: any =
 		labeledBy === 'icon' || labeledBy === 'icon-label'
@@ -61,9 +63,9 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 		<ButtonGroup {...rest} aria-label="button-group" ref={ref} theme={theme} size={size}
 			selected={selected ? [0] : []}
 			onClick={(item, index) => {
-				if (index == 0) {
+				if (index === 0) {
 					toogleActionButton && setSelected(!selected);
-					onClickActionButton && onClickActionButton(selected);
+					onClickActionButton && onClickActionButton(selected, buttonLabel);
 				}
 			}}>
 			<Button
@@ -73,6 +75,7 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 				text={_label}
 			/>
 			<DropdownButton
+				aria-label='Optional actions'
 				buttongroupShape="last"
 				styleListContainer={{
 					width: '110px',
@@ -83,7 +86,13 @@ export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
 					labelFromOptions && setButtonLabel(item);
 					onItemSelect && onItemSelect(item);
 				}}
-				items={items as any}
+				items={items.filter((val) => {
+					if (props.hideSelected && val.id == buttonLabel.id) {
+						return false
+					}
+					return true
+				}) as any}
+
 			/>
 		</ButtonGroup>
 	);

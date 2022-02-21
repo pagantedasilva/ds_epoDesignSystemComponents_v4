@@ -2,14 +2,24 @@ import { MenuProps } from 'baseui/menu';
 import { String } from 'lodash';
 import React from 'react';
 import { StandardEngine } from 'styletron-react';
+import { TETHER_PLACEMENT } from '../Popover';
 
 export type TItem = {
 	id?: number | string;
-	label: string;
+	label: React.ReactNode | string;
 	disabled?: boolean;
-	icon?: React.ReactNode | boolean;
+	icon?: React.ReactNode | string | boolean;
 	checked?: boolean;
 	custom?: any; // forced to any
+	subList?: any;
+	subItemContent?: any;
+	subItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	subListItemContent?: any;
+	subListItemPosition?: TETHER_PLACEMENT[keyof TETHER_PLACEMENT];
+	onClick?: (e: any) => any;
+	selected?: boolean;
+	visited?: boolean;
+	size?: 'mini' | 'compact' | 'default' | 'large';
 };
 
 export type ItemT = TItem;

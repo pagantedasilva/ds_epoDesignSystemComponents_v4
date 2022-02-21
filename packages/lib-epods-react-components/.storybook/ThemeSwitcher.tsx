@@ -8,7 +8,7 @@ export const ThemeSwitcher = ({ children, story }: any) => {
 	const [css]: any = useStyletron();
 
 	React.useEffect(() => {
-		console.log("story :: ", story.name.toString())
+		//("story :: ", story.name.toString())
 		const themeSwitcherControls = document.querySelectorAll('#theme-switcher-control');
 		window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
 			let targetClass = "";

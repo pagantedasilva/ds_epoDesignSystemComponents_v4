@@ -70,8 +70,8 @@ describe('Sidebar component', () => {
 		).toBeInTheDocument();
 
 		expect(container.querySelector('.icon-account_balance')).toBeInTheDocument();
-		expect(container.querySelector('.icon-navigate_next')).toBeInTheDocument();
+		expect(container.querySelector('.icon-expand_area')).toBeInTheDocument();
 		await fireEvent.click(screen.getByText('Expand'));
-		expect(container.querySelector('.icon-navigate_before')).toBeInTheDocument();
+		expect(container.querySelector('.icon-collapsed_area')).toBeInTheDocument();
 	});
 });

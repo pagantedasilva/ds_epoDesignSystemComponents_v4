@@ -1,8 +1,6 @@
 import React from 'react';
 import { SvgIcon } from '../SvgIcon';
 
-
-
 export const Landscape = React.memo(React.forwardRef((props: any, ref: any) => {
   return <SvgIcon data-testid={`${'Landscape'}Icon`} ref={ref} {...props}>
     <path transform="scale(1,1)" d="M598 768l384-512h-940l256 342 192-256 68 50-120 162z" />,

@@ -1,7 +1,7 @@
 [data-epo='epo-drawer-#{$version}'],
 :root ::part(epo-drawer-#{$version}) {
 	--epods--drawer-text-size: var(--epods--font-size-p);
-	--epods--drawer-text-height: var(--epods--font-height-p);
+	--epods--drawer-text-height: var(--epods--line-height-p);
 	--epods--drawer-text-color: var(--epods--color-text-primary);
 
 	--epods--drawer-base-spacing-top: 14px;

@@ -39,7 +39,7 @@ export const overrides = (props: any) => {
 				boxShadow: "none",
 				...borderColor(props.inverted ? "var(--epods--color-border-light)" : "none"),
 				...borderWidth(props.inverted ? "var(--epods--border-width)" : "0px"),
-				borderStyle: "solid", //...borderStyle(props.inverted ? "solid" : "none"),
+				borderStyle: 'solid', //...borderStyle(props.inverted ? "solid" : "none"),
 			},
 			props: {
 				'data-epo': `epo-popover-${meta.version}`,

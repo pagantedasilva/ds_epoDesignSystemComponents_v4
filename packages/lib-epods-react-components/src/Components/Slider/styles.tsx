@@ -10,6 +10,7 @@ export const sliderRootStyles = (props: IDummyProps) => {
 			return {
 				fontFamily: 'var(--epods--font-base)',
 				opacity: props.disabled ? 0.6 : 1,
+				paddingTop: 'var(--epods--space-inset-m)'
 			};
 		},
 	};
@@ -35,7 +36,7 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 	return {
 		style: ({ $theme }: any) => {
 			return {
-				backgroundColor:
+				background:
 					thumbsNumber > 1
 						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
 						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`,
@@ -111,7 +112,7 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				};
 			}
 			return {
-				fontFamily: "var(--epods--font-base)", 
+				fontFamily: "var(--epods--font-base)",
 				color: "var(--epods--color-text-primary)",
 				fontSize: "var(--epods--font-size-p)",
 				lineHeight: "var(--epods--line-height-p)",

@@ -9,15 +9,16 @@ export default {
 	title: 'Drupal/Navigation/Sidebar',
 	component: Sidebar,
 	argTypes: {
-		widthExpanded: { table: { category: 'Control' }, defaultValue: '300px' },
-		defaultIsCollapsed: { table: { category: 'Control' }, defaultValue: false },
-		collapseButtonPlacement: { table: { category: 'Control' }, options: ['top', 'bottom'], defaultValue: 'top' },
+		widthExpanded: { table: { category: 'Theming and layout' }, defaultValue: '300px' },
+		defaultIsCollapsed: { table: { category: 'Theming and layout' }, defaultValue: false },
+		collapseButtonPlacement: { table: { category: 'Theming and layout' }, options: ['top', 'bottom'], defaultValue: 'top' },
 		fit: { table: { disable: true } },
 		items: { table: { disable: true } },
 		bottomGroup: { table: { disable: true } },
 		onIsCollapsedChange: { table: { disable: true } },
-		hideCollapseButton: { table: { category: 'Control' }, defaultValue: false },
-		asOverlay: { table: { category: 'Control' }, defaultValue: false },
+		hideCollapseButton: { table: { category: 'Theming and layout' }, defaultValue: false },
+		asOverlay: { table: { category: 'Theming and layout' }, defaultValue: false },
+		size: { table: { category: 'Theming and layout' }, options: ['mini', 'compact', 'default'], defaultValue: 'default' },
 		// -----------------------------------
 		/* id: { table: { disable: true } },
 		key: { table: { disable: true } },
@@ -66,7 +67,7 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 					widthExpanded={widthExpanded}
 					defaultIsCollapsed={defaultIsCollapsed}
 					bottomGroup={
-						<SidebarGroup aria-label="Actions" className="border-top border-light">
+						<SidebarGroup aria-label="Actions" className={`${args.collapseButtonPlacement == "bottom" && "border-bottom"} border-top border-light`}>
 							<SidebarItem icon="mode_edit" href="javascript:void(0)">
 								Menu item
 							</SidebarItem>
@@ -82,7 +83,7 @@ export const PlaygroundLite = ({ widthExpanded = '300px', defaultIsCollapsed = f
 						</SidebarGroup>
 					}
 				>
-					<SidebarGroup aria-label="Primary" className="border-top border-bottom border-light">
+					<SidebarGroup aria-label="Primary" className={`${args.collapseButtonPlacement == "top" && "border-top"} border-bottom border-light`}>
 						<SidebarItem icon="mode_edit" href="javascript:void(0)">
 							Menu item
 						</SidebarItem>

@@ -41,7 +41,7 @@ export const overrides = (props: any, disabled: any) => {
 				borderBottomWidth: '0',
 				borderLeftWidth: '0',
 				backgroundColor: 'transparent',
-				...marginSize('2px', '2px', '2px', '2px'),
+				...marginSize('0', '0', '0', '0'),
 				...paddingSize('0', '0', '0', '0'),
 				overflow: 'visible',
 			},

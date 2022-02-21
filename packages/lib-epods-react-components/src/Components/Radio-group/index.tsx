@@ -7,7 +7,6 @@ export type RadioGroupProps = ISmartProps;
 
 export const RadioGroup = React.forwardRef((props: ISmartProps, ref: any) => {
 	const { items, ...rest } = props;
-	console.log('radio group props: ', props);
 	return (
 		<View {...rest} ref={ref}>
 			{items &&
