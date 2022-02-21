@@ -153,7 +153,6 @@ export const overrides = (
 							lineHeight: 'var(--epods--font-size-p)',
 						}}
 						onKeyPress={onKeyPress}
-						{...args}
 						placement="left"
 					/>
 				);
@@ -170,7 +169,7 @@ export const overrides = (
 		SearchIcon: {
 			component: () => {
 				const _iconSize =
-					props.size == 'large'
+					props.size === 'large'
 						? 'var(--epods--dropdown-large-icon-size)'
 						: 'var(--epods--dropdown-default-icon-size)';
 				return <MIcon icon={icon} size={_iconSize} color={'var(--epods--color-text-primary)'} />;
@@ -215,7 +214,7 @@ export const overrides = (
 			},
 		},
 		DropdownListItem: {
-			style: ({ $selected, $isHighlighted, $theme }: any) => {
+			style: () => {
 				return {
 					...marginSize('0', '0', '0', '0'),
 					...paddingSize('0', '0', '0', '0'),
