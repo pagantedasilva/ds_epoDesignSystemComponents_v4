@@ -45,3 +45,4 @@ node_modules
 # BackstopJS exceptions
 .DS_Store
 node_modules/
+packages/lib-epods-react-components/package-lock.json

@@ -5,7 +5,7 @@ export const PlaceholderComponent = ({ className, number }: any) => {
     const [css] = useStyletron();
     return (
         <div
-            className={`w-100 w100 my-m p-m border rounded text-muted border-dashed ${className} ${css({
+            className={`w-100 w100 my-m p-m border rounded border-dashed ${className} ${css({
                 borderColor: 'var(--epods--color-border) !important',
                 backgroundColor: 'var(--epods--color-bg-canvas) !important',
             })}`}

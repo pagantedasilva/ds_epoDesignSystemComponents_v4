@@ -41,6 +41,10 @@
 		position: relative;
 	}
 
+	.p-paginator-current {
+		color: var(--epods--color-text-primary);
+	}
+
 	.p-paginator {
 		span.p-paginator-pages {
 			button.p-highlight {
