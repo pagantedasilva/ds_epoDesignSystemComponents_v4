@@ -7,7 +7,7 @@ import { Checkbox } from '../../Checkbox';
 import { MIcon } from '../../Icon';
 import { Tag } from '../../Tag';
 import { Primary } from '@storybook/addon-docs/blocks';
-import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'MasterComponents/Filters/FilterOnCard',
