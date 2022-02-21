@@ -9,7 +9,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
 import * as meta from '../../meta-data.json';
 
-export type LinkProps = ISmartProps & any;
+export type LinkProps = ISmartProps;
 
 const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
@@ -39,9 +39,10 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			)}
 			{(props.iconBefore && typeof props.iconBefore !== "string") && props.iconBefore}
 			{props.children}
+			{/* {TODO: review v3.0 :: check disabled icons (before and after)} */}
 			{(props.iconAfter && typeof props.iconAfter === "string") && (
 				<MIcon
-					icon={props.iconAfter as string} //TODO: review v3.0 :: check disabled icons (before and after)
+					icon={props.iconAfter}
 					size={size}
 					className={css({
 						...iconAfterStyles(props, theme),

@@ -1,5 +1,48 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
+exports[`Link component is rendered as a button 1`] = `
+<button
+  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_bf epo_bg epo_bh epo_bi epo_bj epo_bk epo_al epo_bl epo_bm epo_bn epo_am epo_an epo_bo epo_ao epo_ae epo_ap epo_bp epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0"
+  data-epo="epo-link-30x"
+  data-testid="epo-link"
+  part="epo-link-30x"
+>
+  Link as Button
+</button>
+`;
+
+exports[`Link component is rendered with icon after 1`] = `
+<a
+  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0"
+  data-epo="epo-link-30x"
+  data-testid="epo-link"
+  part="epo-link-30x"
+>
+  Icon After link
+  <i
+    aria-hidden="true"
+    class="epo_be epo_ai epo_aj epo_b2 epo_ao epo_aq epo_at epo_av epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo-icons icon-edit"
+    focusable="false"
+  />
+</a>
+`;
+
+exports[`Link component is rendered with icon before 1`] = `
+<a
+  class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0"
+  data-epo="epo-link-30x"
+  data-testid="epo-link"
+  part="epo-link-30x"
+>
+  <i
+    aria-hidden="true"
+    class="epo_bd epo_ai epo_aj epo_b2 epo_ao epo_aq epo_at epo_av epo_b3 epo_b4 epo_b5 epo_b6 epo_b7 epo_b8 epo_b9 epo_ba epo_bb epo_bc epo-icons icon-edit"
+    focusable="false"
+  />
+  Icon Before link
+</a>
+`;
+
 exports[`Link component is rendered without icon 1`] = `
 <a
   class="epo_ae undefined epo_af epo_ag epo_ah epo_ai epo_aj epo_ak epo_al epo_am epo_an epo_ao epo_ap epo_aq epo_ar epo_as epo_at epo_au epo_av epo_aw epo_ax epo_ay epo_az epo_b0"

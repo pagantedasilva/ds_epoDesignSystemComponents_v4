@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, cleanup } from '@testing-library/react';
+import { render, cleanup, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -28,5 +28,26 @@ describe('Link component', () => {
 
 		expect(container.querySelector('.icon-open_in_new')).toBeInTheDocument();
 		expect(container.querySelector('.icon-open_in_old')).not.toBeInTheDocument();
+	});
+
+	test('is rendered with icon before', () => {
+		const LinkWithIconBefore = wrappedWithTheme(<Link data-testid="epo-link" iconBefore="edit">Icon Before link</Link>);
+
+		const { getByTestId } = render(<LinkWithIconBefore />);
+		expect(getByTestId('epo-link')).toMatchSnapshot();
+	});
+
+	test('is rendered with icon after', () => {
+		const LinkWithIconAfter = wrappedWithTheme(<Link data-testid="epo-link" iconAfter="edit">Icon After link</Link>);
+
+		const { getByTestId } = render(<LinkWithIconAfter />);
+		expect(getByTestId('epo-link')).toMatchSnapshot();
+	});
+
+	test('is rendered as a button', () => {
+		const LinkAsButton = wrappedWithTheme(<Link data-testid="epo-link" as="button">Link as Button</Link>);
+
+		const { getByTestId } = render(<LinkAsButton />);
+		expect(getByTestId('epo-link')).toMatchSnapshot();
 	});
 });
