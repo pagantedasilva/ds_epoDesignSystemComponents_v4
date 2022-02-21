@@ -1,14 +1,14 @@
 import React, { FC } from 'react';
 import { StatefulPopover as BaseStatefulPopover } from '../index';
 import { StatefulPopoverProps } from 'baseui/popover';
-import { ACCESSIBILITY_TYPE, State, StateReducer, TETHER_PLACEMENT } from '../typesStateful';
+import { AccessibilityType, State, StateReducer, TETHER_PLACEMENT } from '../typesStateful';
 import type { TSize } from '../typesStateful'
 
 export interface IPropTypes extends StatefulPopoverProps {
 	/**
 	 * Controls how this popover behaves for screen readers and other assistive devices
 	 */
-	accessibilityType?: ACCESSIBILITY_TYPE[keyof ACCESSIBILITY_TYPE];
+	accessibilityType?: AccessibilityType[keyof AccessibilityType];
 	/**
 	 * If true, focus will be locked to the popover contents
 	 */

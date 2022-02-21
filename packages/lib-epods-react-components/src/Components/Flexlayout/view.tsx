@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import 'flexlayout-react/style/light.css';
-import { Layout, Model, TabNode, Action } from 'flexlayout-react';
+import { Layout, Model, TabNode, Action, IJsonModel } from 'flexlayout-react';
 
 import { analyseModel, stackZAxis, IAnalyzedModel, stackYAxis, migrateModel, cloneModel } from './utils/FlexModelUtils';
 import useMedia from './utils//hooks/useMediaQuery';
 import { Container, Outer, Inner } from './styles';
 import { IDummyProps } from './types';
 
-var json = {
+var json: IJsonModel = {
 	global: {
+		//@ts-ignore
 		rootOrientationVertical: false,
 	}, // {tabSetEnableTabStrip:false}, // to have just splitters
 	layout: {

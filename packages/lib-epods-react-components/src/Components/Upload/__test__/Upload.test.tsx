@@ -31,7 +31,7 @@ const UploadComponent = (props: any) => {
 					</Feedback>
 				)}
 			</div>
-			<button data-testid="delete-all" onClick={() => myRef.current.clear()}></button>
+			<button data-testid="delete-all" onClick={() => myRef.current.clear()}>Delete all</button>
 		</div>
 	);
 };
