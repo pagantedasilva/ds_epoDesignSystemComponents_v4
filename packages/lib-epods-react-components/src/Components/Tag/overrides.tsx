@@ -1,7 +1,6 @@
 import React from 'react';
-import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
+import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles, getDisabledTextColor, getTextColor } from './styles';
 import { IDummyProps, TSize } from './types';
-import { getDisabledTextColor, getTextColor } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
