@@ -1,7 +1,6 @@
 import React from 'react';
-import { ISmartProps } from './types';
+import { ISmartProps, KIND as _KIND } from './types';
 import { View } from './view';
-import { KIND as _KIND } from './types';
 
 export type KIND = _KIND;
 

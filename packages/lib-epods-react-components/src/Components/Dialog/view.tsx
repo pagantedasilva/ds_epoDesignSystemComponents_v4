@@ -27,13 +27,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		neutral: "chat_bubble",
 		default: "chat_bubble"
 	}
-	/* const __icon: any = {
-		error: <Error color={iconColor[kind]} size={'var(--epods--dialog-header-icon-size)'} />,
-		positive: <CheckCircle color={iconColor[kind]} size={'var(--epods--dialog-header-icon-size)'} />,
-		warning: <Warning color={iconColor[kind]} size={'var(--epods--dialog-header-icon-size)'} />,
-		info: <Info color={iconColor[kind]} size={'var(--epods--dialog-header-icon-size)'} />,
-		neutral: <Chat color={iconColor[kind]} size={'var(--epods--dialog-header-icon-size)'} />
-	} */
+
 	const myRef = React.useRef<any>();
 
 	const DialogComponent = () => {
