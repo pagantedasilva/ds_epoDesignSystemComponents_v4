@@ -132,7 +132,6 @@ export const BasicItem = (props: any) => {
 			className={utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css })}
 			onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 			onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
-			aria-selected={ariaSelected}
 			aria-disabled={disabled ? "true" : "false"}
 			data-epo={`epo-item-${meta.version}`}
 			part={`epo-item-${meta.version}`}
@@ -171,8 +170,6 @@ export const SplitItemOption = (item: TItem) => {
 		...borderRadius('var(--epods--border-radius)'),
 	} : {}
 
-	const _focusR = (item.size == "compact" || item.size == "mini") ? focusRingInset : focusRingNoGap
-	const spanRef = React.useRef<any>(null);
 
 	return (
 		<div id={String(item?.id)} className={css({
@@ -194,6 +191,7 @@ export const SplitItemOption = (item: TItem) => {
 					backgroundColor: item?.selected && !!!item?.disabled ? 'var(--epods--color-bg-active)' : 'inherit',
 					width: '100%',
 					display: 'flex',
+					marginRight: 'var(--epods--space-inset-l)'
 				})}>
 					{enhancer}
 					<div className={css((typeof item.label === 'string')
@@ -206,48 +204,6 @@ export const SplitItemOption = (item: TItem) => {
 						{item.label}
 					</div>
 				</div>
-			</div>
-
-			<div onClick={(e) => { e.stopPropagation() }}>
-				<Popover
-					isOpen={isOpen}
-					inverted
-					content={item.subItemContent}
-					placement={item.subItemPosition}
-					showArrow={false}
-					className={'epo-item-option ' + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } })}
-					onClick={() => setIsOpen(!isOpen)}
-					autoFocus
-					onClickOutside={() => setIsOpen(false)}
-					onEsc={() => setIsOpen(false)}
-					mountNode={spanRef.current}
-					overrides={{
-						Body: {
-							style: {
-								marginLeft: 'var(--epods--space-inset-m)'
-							}
-						},
-						Inner: {
-							props: {
-								onClick: (e: any) => e.stopPropagation()
-							}
-						}
-					}} >
-					<span>
-						<Button iconBefore="navigate_next" theme="minimal" size={item.size === "large" ? "compact" : "mini"} shape='last' isSelected={isOpen}
-							disabled={item?.disabled}
-							className={css({
-								borderLeft: "1px solid var(--epods--color-border-light) !important",
-								paddingLeft: "var(--epods--space-inset-s) !important",
-								paddingRight: "var(--epods--space-inset-s) !important",
-								minWidth: "auto !important",
-								':focus': {
-									..._focusR
-								}
-							})} />
-					</span>
-				</Popover>
-				<span ref={spanRef}></span>
 			</div>
 		</div >
 	);
@@ -276,36 +232,93 @@ export const SplitItem = (props: any) => {
 	const [css] = useStyletron();
 	const [ariaSelected, setAriaSelected] = useState<any>("false");
 	const _role = disabled ? {} : { role: "button", tabIndex: 0 };
+	const [isOpen, setIsOpen] = useState<boolean>(false);
+	const _focusR = (size == "compact" || size == "mini") ? focusRingInset : focusRingNoGap
+	const spanRef = React.useRef<any>(null);
 	return (
-		<div {..._role}
-			className={utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css }) + ' ' +
-				css({
-					paddingTop: 'var(--epods--space-inset-xxs)',
-					paddingBottom: 'var(--epods--space-inset-xxs)',
-					overflow: 'hidden'
-				})}
-			onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
-			onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
-			aria-selected={ariaSelected}
-			aria-disabled={disabled ? "true" : "false"}
-			data-epo={`epo-item-${meta.version}`}
-			part={`epo-item-${meta.version}`}
-			{...rest}
-		>
+		<div className={css({ position: 'relative' })}
+			{...{
+				'data-epo': `epo-item-${meta.version}`,
+				part: `epo-item-${meta.version}`
+			}}>
+			<div {..._role}
+				className={utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css }) + ' ' +
+					css({
+						paddingTop: 'var(--epods--space-inset-xxs)',
+						paddingBottom: 'var(--epods--space-inset-xxs)',
+						overflow: 'hidden'
+					})}
+				onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
+				onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
+				aria-disabled={disabled ? "true" : "false"}
+				{...rest}
+			>
 
-			<SplitItemOption
-				label={label}
-				icon={icon}
-				id={id}
-				disabled={disabled}
-				selected={selected}
-				size={size}
-				checked={checked}
-				custom={custom}
-				//onClick={(e: any) => { onClick && onClick(e); }}
-				subItemContent={subItemContent}
-				subItemPosition={subItemPosition} />
-		</div>
+				<SplitItemOption
+					label={label}
+					icon={icon}
+					id={id}
+					disabled={disabled}
+					selected={selected}
+					size={size}
+					checked={checked}
+					custom={custom}
+					//onClick={(e: any) => { onClick && onClick(e); }}
+					subItemContent={subItemContent}
+					subItemPosition={subItemPosition} />
+			</div>
+
+			<div onClick={(e) => { e.stopPropagation() }}
+				className={css({
+					position: 'absolute',
+					top: '0',
+					right: 'calc(var(--epods--space-inset-xs) + var(--epods--space-inset-s))',
+					height: `var(--epods--list-item-${size || "default"}-height)`,
+					display: 'flex',
+					alignItems: 'center',
+				})}>
+				<Popover
+					isOpen={isOpen}
+					inverted
+					content={subItemContent}
+					placement={subItemPosition}
+					showArrow={false}
+					className={'epo-item-option ' + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } })}
+					onClick={() => setIsOpen(!isOpen)}
+					autoFocus
+					onClickOutside={() => setIsOpen(false)}
+					onEsc={() => setIsOpen(false)}
+					mountNode={spanRef.current}
+					overrides={{
+						Body: {
+							style: {
+								marginLeft: 'var(--epods--space-inset-m)'
+							}
+						},
+						Inner: {
+							props: {
+								onClick: (e: any) => e.stopPropagation()
+							}
+						}
+					}} >
+					<span>
+						<Button iconBefore="navigate_next" theme="minimal" size={size == "large" ? "compact" : "mini"} shape='last' isSelected={isOpen}
+							aria-label="Open subpanel"
+							disabled={disabled}
+							className={css({
+								borderLeft: "1px solid var(--epods--color-border-light) !important",
+								paddingLeft: "var(--epods--space-inset-s) !important",
+								paddingRight: "var(--epods--space-inset-s) !important",
+								minWidth: "auto !important",
+								':focus': {
+									..._focusR
+								}
+							})} />
+					</span>
+				</Popover>
+				<span ref={spanRef}></span>
+			</div>
+		</div >
 	)
 }
 
@@ -378,7 +391,6 @@ export const SubListItem = (props: any) => {
 					className={utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size, css })}
 					onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 					onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
-					aria-selected={ariaSelected}
 					aria-disabled={disabled ? "true" : "false"}
 					data-epo={`epo-item-${meta.version}`}
 					part={`epo-item-${meta.version}`}
@@ -421,7 +433,6 @@ export const SubListItem = (props: any) => {
 						className={utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size, css })}
 						onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 						onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
-						aria-selected={ariaSelected}
 						aria-disabled={disabled ? "true" : "false"}
 						data-epo={`epo-item-${meta.version}`}
 						part={`epo-item-${meta.version}`}

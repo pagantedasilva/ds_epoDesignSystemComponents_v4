@@ -34,8 +34,10 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			stepContent = 'no-content';
 	}
 
+	const _icon = props.icon ? { '--epods--stepper-icon': props.icon } : {};
+
 	return (
-		<div data-testid={testId} data-epo={cssVersion} className={cssVersion}>
+		<div data-testid={testId} data-epo={cssVersion} className={cssVersion} style={_icon as any}>
 			<Steps
 				ref={ref}
 				{...rest}

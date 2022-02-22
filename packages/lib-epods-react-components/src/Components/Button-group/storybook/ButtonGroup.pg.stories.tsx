@@ -81,17 +81,18 @@ export default {
 		const spanRefPopover = React.useRef<any>(null);
 		return (
 			<>
-				<Popover
-					isOpen={isOpenPopover}
-					content={<PlaceholderComponent />}
-					placement="top"
-					onClickOutside={() => setIsOpenPopover(false)}
-					onClick={() => setIsOpenPopover(true)}
-					onEsc={() => setIsOpenPopover(false)}
-					mountNode={spanRefPopover.current}>
-					<Button {...args}></Button>
-				</Popover>
-				<span ref={spanRefPopover}></span>
+				<span ref={spanRefPopover}>
+					<Popover
+						isOpen={isOpenPopover}
+						content={<PlaceholderComponent />}
+						placement="top"
+						onClickOutside={() => setIsOpenPopover(false)}
+						onClick={() => setIsOpenPopover(true)}
+						onEsc={() => setIsOpenPopover(false)}
+						mountNode={spanRefPopover.current}>
+						<Button {...args}></Button>
+					</Popover>
+				</span>
 			</>
 		);
 	};
@@ -108,7 +109,7 @@ export default {
 					aria-label="Apps"
 				></TButton>
 				<Button>Manager</Button>
-				<Button iconBefore="star">Favorites</Button>
+				<Button iconBefore="pin">Favorites</Button>
 				<DropdownButton
 					icon="create"
 					buttongroupShape="square"
@@ -180,17 +181,18 @@ export const PlaygroundLite = (args: IPropTypes) => {
 		const spanRefPopover = React.useRef<any>(null);
 		return (
 			<>
-				<Popover
-					isOpen={isOpenPopover}
-					content={<PlaceholderComponent />}
-					placement="top"
-					onClickOutside={() => setIsOpenPopover(false)}
-					onClick={() => setIsOpenPopover(true)}
-					onEsc={() => setIsOpenPopover(false)}
-					mountNode={spanRefPopover.current}>
-					<Button {...args}></Button>
-				</Popover>
-				<span ref={spanRefPopover}></span>
+				<span ref={spanRefPopover}>
+					<Popover
+						isOpen={isOpenPopover}
+						content={<PlaceholderComponent />}
+						placement="top"
+						onClickOutside={() => setIsOpenPopover(false)}
+						onClick={() => setIsOpenPopover(true)}
+						onEsc={() => setIsOpenPopover(false)}
+						mountNode={spanRefPopover.current}>
+						<Button {...args}></Button>
+					</Popover>
+				</span>
 			</>
 		);
 	};
@@ -208,7 +210,7 @@ export const PlaygroundLite = (args: IPropTypes) => {
 						aria-label="Apps"
 					></TButton>
 					<Button>Manager</Button>
-					<Button iconBefore="star">Favorites</Button>
+					<Button iconBefore="pin">Favorites</Button>
 					<DropdownButton
 						icon="mode_edit"
 						multiselect

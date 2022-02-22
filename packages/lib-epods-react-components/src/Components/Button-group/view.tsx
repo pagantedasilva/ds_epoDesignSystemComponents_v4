@@ -12,7 +12,7 @@ export const ToolbarButton = (props: any) => {
 
 	const focusNextElement = (e: any, dataKey: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
-			const limitParents = 2;
+			const limitParents = 3;
 			if (loop <= limitParents) {
 				if (target.parentElement.getAttribute('data-epo') == `epo-buttongroup-${meta.version}`) {
 					return target.parentElement;
@@ -41,6 +41,7 @@ export const ToolbarButton = (props: any) => {
 					break;
 				case 'Tab':
 					newPosition = _buttongroupTarget.childNodes.length - 1;
+					console.log("_buttongroupTarget.childNodes.length", _buttongroupTarget.childNodes.length)
 					focussableElements = '[data-key="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;
@@ -55,18 +56,18 @@ export const ToolbarButton = (props: any) => {
 
 	const propsElement = disableKeyboardSupport
 		? {
-				...childrenProps,
-				...item?.props,
-				'data-key': dataKey,
-				...rest,
-		  }
+			...childrenProps,
+			...item?.props,
+			'data-key': dataKey,
+			...rest,
+		}
 		: {
-				...childrenProps,
-				...item?.props,
-				'data-key': dataKey,
-				onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
-				...rest,
-		  };
+			...childrenProps,
+			...item?.props,
+			'data-key': dataKey,
+			onKeyDownCapture: (e: any) => focusNextElement(e, dataKey),
+			...rest,
+		};
 
 	return React.cloneElement(item, propsElement);
 };
@@ -96,7 +97,7 @@ export const View = (props: IDummyProps) => {
 						shape = item.props.shape || props.shape || 'last';
 					}
 				}
-				
+
 				return (
 					<ToolbarButton
 						item={item}
@@ -107,7 +108,8 @@ export const View = (props: IDummyProps) => {
 						size={props.size}
 						tabIndex="0" // TODO - ask Joao
 						buttongroupShape={shape}
-						className={ `${item?.props?.className} ${css({ ...buttonClassName  })}` }
+						rrole={props.mode == 'radio' ? 'radio' : 'button'}
+						className={`${item?.props?.className} ${css({ ...buttonClassName })}`}
 						disableKeyboardSupport={disableKeyboardSupport}
 					/>
 				);

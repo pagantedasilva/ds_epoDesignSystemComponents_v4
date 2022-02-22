@@ -5,6 +5,7 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
 import { Link } from '../../Link';
+import { Star } from '../../../Icons/Star';
 
 export default {
 	title: 'Drupal/Basics/Button/Phantom',
@@ -24,7 +25,7 @@ export default {
 	return (
 		<>
 			<div className="mb-m">
-				<Button theme="tertiary-phantom" iconBefore="star">
+				<Button theme="tertiary-phantom" startEnhancer={<Star size="small" />}>
 					Favourites
 				</Button>
 			</div>
@@ -50,7 +51,7 @@ export const Example = () => {
 	return (
 		<>
 			<div className="mb-m">
-				<Button theme="tertiary-phantom" iconBefore="star">
+				<Button theme="tertiary-phantom" startEnhancer={<Star size="small" />}>
 					Favourites
 				</Button>
 			</div>

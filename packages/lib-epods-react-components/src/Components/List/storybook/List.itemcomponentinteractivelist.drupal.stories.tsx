@@ -134,18 +134,21 @@ export const Example = () => {
 			<FocusManager direction={ArrowDirection.UpDown}>
 				<div className="border border-light" style={{ width: '250px' }}>
 					<BasicItem
+						id="item01"
 						autoFocus
 						label="Individual item 01"
 						onClick={(e) => { setToast("Individual item 01"); }}
 						onKeyPress={(e) => { setToast("Individual item 01"); }}
 					/>
 					<SplitItem
-						label="Individual item 03"
+						id="item02"
+						label="Individual item 02"
 						onClick={() => { setToast("Individual item 02") }}
 						onKeyPress={() => { setToast("Individual item 02") }}
 						subItemContent={<PlaceholderComponent className="m-m w-auto" />}
 						subItemPosition="rightTop" />
 					<SubListItem
+						id="item03"
 						label="Individual item 03"
 						onClick={() => { setToast("Individual item 03") }}
 						onKeyPress={() => { setToast("Individual item 03") }}
@@ -154,7 +157,8 @@ export const Example = () => {
 
 					<label className="text-semibold mx-s d-block mt-m">Separator</label>
 					<SplitItem
-						label="Individual item 03"
+						id="item04"
+						label="Individual item 04"
 						onClick={() => { setToast("Individual item 05") }}
 						onKeyPress={() => { setToast("Individual item 05") }}
 						subItemContent={<PlaceholderComponent className="m-m w-auto" />}

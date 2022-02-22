@@ -14,6 +14,7 @@ export default {
 		activeIndex: { table: { disable: true } },
 		model: { table: { disable: true } },
 		readOnly: { table: { category: 'Content' }, defaultValue: false },
+		icon: { table: { category: 'Content' }, control: { type: 'text' }, defaultValue: "'mode_edit'" },
 		style: { table: { disable: true } },
 		className: { table: { disable: true } },
 		onSelect: { table: { disable: true } },
@@ -34,7 +35,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ activeIndex, model, variant, readOnly, ...args }: ISmartProps) => {
+export const PlaygroundLite = ({ activeIndex, model, variant, readOnly, icon, ...args }: ISmartProps) => {
 	//const [activeIndex] = React.useState(1);
 	const [_activeIndex, _setActiveIndex] = React.useState(1);
 	const items = [{ label: 'Personal' }, { label: 'Seat' }, { label: 'Payment' }, { label: 'Confirmation' }];
@@ -54,6 +55,7 @@ export const PlaygroundLite = ({ activeIndex, model, variant, readOnly, ...args 
 				}}
 				activeIndex={_activeIndex}
 				variant={variant}
+				icon={icon}
 				readOnly={readOnly} />
 		</div>
 	);

@@ -18,8 +18,8 @@ import '../src/Themes/CssFramework/theme-dark/sass/main.scss'; // baseDark
 import '../src/Themes/CssFramework/fontface-neutral/sass/main.scss';
 import '../src/Themes/CssFramework/fontface-epoicons/sass/_epoiconsfull.scss';
 import '../src/Themes/CssFramework/typography/sass/main.scss';
-import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
-// import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
+// import '../src/Themes/CssFramework/iconography/sass/_epoiconsfull.scss';
+import '../src/Themes/CssFramework/iconography/sass/_epoicons.scss';
 import '../src/Themes/CssFramework/components/sass/components/common';
 import '../src/Themes/CssFramework/components/sass/components/primereact';
 import '../src/Themes/CssFramework/grid/sass/main.scss'; //layout
@@ -31,9 +31,9 @@ import './CSS/color-palette.min.css'; // root
 import './CSS/theme-light.min.css'; // root
 import './CSS/theme-dark.min.css'; // root
 import './CSS/fontface-neutral.min.css';
-import './CSS/fontface-epoicons-full.min.css';
+import './CSS/fontface-epoicons.min.css';
 import './CSS/typography.min.css';
-import './CSS/iconography-full.min.css';
+import './CSS/iconography.min.css';
 import './CSS/components.min.css';
 import './CSS/grid.min.css';
 import './CSS/utilities.min.css';

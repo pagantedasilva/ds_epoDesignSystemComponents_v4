@@ -458,10 +458,10 @@ const buttonThemeMinimal = (props: any, isSelected: boolean) => {
 		':hover': {
 			color: props.disabled
 				? 'var(--epods--color-text-disabled)'
-				: 'var(--epods--color-text-brand-dark)',
+				: 'var(--epods--color-text-ds-dark)',
 			fill: props.disabled
 				? 'var(--epods--color-text-disabled)'
-				: 'var(--epods--color-text-brand-dark)',
+				: 'var(--epods--color-text-ds-dark)',
 			backgroundColor: props.disabled
 				? 'transparent'
 				: props.isSelected

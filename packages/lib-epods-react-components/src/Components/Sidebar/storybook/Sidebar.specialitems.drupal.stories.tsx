@@ -29,7 +29,7 @@ export default {
 	}
 
 	return (
-		<Link iconBefore="account_balance" as={FakeLink}  {...{to:"/foo"}}>
+		<Link iconBefore="mode_edit" as={FakeLink}  {...{to:"/foo"}}>
 			Menu Item
 		</Link>
 	);
@@ -56,10 +56,10 @@ export const Example = () => {
 			>
 				<Sidebar>
 					<SidebarGroup aria-label="Primary">
-						<SidebarItem icon="account_balance" as="button">
+						<SidebarItem icon="mode_edit" as="button">
 							Button item
 						</SidebarItem>
-						<SidebarItem icon="account_balance" as={FakeLink} to="#">
+						<SidebarItem icon="mode_edit" as={FakeLink} to="#">
 							Router link item
 						</SidebarItem>
 					</SidebarGroup>

@@ -29,7 +29,7 @@ export const DayStyles = ({ $theme, $isHighlighted, $selected, $isHovered, $outs
 	// Note: highlighted === isHovered
 	const bgColor = $selected
 		? {
-			backgroundColor: 'var(--epods--color-bg-brand)',
+			backgroundColor: 'var(--epods--color-bg-ds)',
 			borderTopWidth: '1px',
 			borderRightWidth: '1px',
 			borderBottomWidth: '1px',
