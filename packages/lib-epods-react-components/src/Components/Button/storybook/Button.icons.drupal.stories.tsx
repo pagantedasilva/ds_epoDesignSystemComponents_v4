@@ -6,6 +6,7 @@ import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { TButton } from '..';
 import { Fullscreen } from '../../../Icons/Fullscreen';
 import { FileDownload } from '../../../Icons/FileDownload';
+import { Send } from '../../../Icons/Send';
 
 export default {
 	title: 'Drupal/Basics/Button/Icons',
@@ -37,7 +38,7 @@ export default {
 			<TButton tooltip={{
 				content: 'Send',
 				placement: 'bottomLeft',
-			}} className="mr-s" iconAfter="send" aria-label="action_name" />
+			}} className="mr-s" endEnhancer={<Send />} aria-label="action_name" />
 		</div>
 	);
 };`
@@ -49,10 +50,10 @@ export default {
 export const Example = () => {
 	return (
 		<div style={{ height: '80px' }}>
-			<Button className="mr-s" endEnhancer={<FileDownload />} theme="toggle">
+			<Button className="mr-s" endEnhancer={<FileDownload size="small" />} theme="toggle">
 				Download
 			</Button>
-			<Button className="mr-s" startEnhancer={<Fullscreen />} theme="toggle" isSelected>
+			<Button className="mr-s" startEnhancer={<Fullscreen size="small" />} theme="toggle" isSelected>
 				Full screen
 			</Button>
 			<TButton tooltip={{
@@ -62,7 +63,7 @@ export const Example = () => {
 			<TButton tooltip={{
 				content: 'Send',
 				placement: 'bottomLeft',
-			}} className="mr-s" iconAfter="send" aria-label="action_name" />
+			}} className="mr-s" endEnhancer={<Send size="small" />} aria-label="action_name" />
 		</div>
 	);
 };

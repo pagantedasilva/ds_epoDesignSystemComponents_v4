@@ -87,12 +87,12 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 
 			<span
 				// a11y-todo: ...if isCollapsed then add class "sr-only")
-				className={css({
+				className={`${isCollapsed && 'sr-only'} ${css({
 					...STYLES.LABEL,
 					color: 'inherit',
 					// isactive === 'true' ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
-				})}
-				hidden={isCollapsible ? isCollapsed : false}
+				})}`}
+			//hidden={isCollapsible ? isCollapsed : false}
 			>
 				{children}
 			</span>

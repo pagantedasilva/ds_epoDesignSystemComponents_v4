@@ -47,7 +47,7 @@ export default {
 			control: { type: 'boolean' }
 		},
 		ignoreBoundary: {
-			table: { category: 'Theming and layout', disable: true },
+			table: { category: 'Theming and layout' },
 			defaultValue: false,
 			//options: ['top', 'bottom', 'left', 'right', 'auto'],
 			description: 'If true, popover element will not avoid element boundaries',

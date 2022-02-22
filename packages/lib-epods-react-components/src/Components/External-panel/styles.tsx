@@ -41,7 +41,8 @@ export const externalPanelContentStyles = (props: any) => {
 			paddingLeft: props.expanded ? 'var(--epods--space-inset-m)' : '0',
 			transitionDuration: '0s',
 			display: props.expanded ? 'block' : 'none',
-			borderTopWidth: '1px',
+			border: '1px solid var(--epods--color-border-light)',
+			/* borderTopWidth: '1px',
 			borderRightWidth: '1px',
 			borderBottomWidth: '1px',
 			borderLeftWidth: '1px',
@@ -49,7 +50,7 @@ export const externalPanelContentStyles = (props: any) => {
 			borderTopColor: 'var(--epods--color-border-light)',
 			borderRightColor: 'var(--epods--color-border-light)',
 			borderBottomColor: 'var(--epods--color-border-light)',
-			borderLeftColor: 'var(--epods--color-border-light)',
+			borderLeftColor: 'var(--epods--color-border-light)', */
 			borderRadius: 'var(--epods--border-radius)',
 		},
 	};

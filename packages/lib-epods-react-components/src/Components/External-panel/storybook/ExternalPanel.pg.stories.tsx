@@ -45,13 +45,13 @@ export const PlaygroundLite = ({ expanded, ...args }: ExternalPanelProps) => {
 
 	return (
 		<div style={{ height: '220px' }}>
-			<Button onClick={(e: any) => handleClick(e)}>Trigger element</Button>
+			<Button onClick={(e: any) => handleClick(e)} aria-controls="panel-example-id">Trigger element</Button>
 			<p>
 				Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et
 				dolore magna aliqua.
 			</p>
 			<div style={{ width: '400px', position: "relative" }}>
-				<ExternalPanel expanded={_expanded} {...args}>
+				<ExternalPanel expanded={_expanded} id="panel-example-id" {...args}>
 					<PlaceholderComponent />
 				</ExternalPanel>
 			</div>

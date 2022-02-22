@@ -22,7 +22,7 @@ export interface ISharedOwnProps {
 
 export type ISharedExternalProps = {} // External libraries props shared between smart and dummy
 
-type ISharedProps = ISharedOwnProps & BaseCustomProps;
+type ISharedProps = ISharedOwnProps & BaseCustomProps & React.ComponentPropsWithRef<'span'>;
 
 /**
  * ---------------------------------
