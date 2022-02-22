@@ -1,232 +1,2308 @@
-<html><head><meta charset="utf-8"/><title>Jest Unit Tests Report</title><style type="text/css">html,
-body {
-  font-family: Arial, Helvetica, sans-serif;
-  font-size: 1rem;
-  margin: 0;
-  padding: 0;
-  color: #333;
-}
-body {
-  padding: 2rem 1rem;
-  font-size: 0.85rem;
-}
-#jesthtml-content {
-  margin: 0 auto;
-  max-width: 70rem;
-}
-header {
-  display: flex;
-  align-items: center;
-}
-#title {
-  margin: 0;
-  flex-grow: 1;
-}
-#logo {
-  height: 4rem;
-}
-#timestamp {
-  color: #777;
-  margin-top: 0.5rem;
-}
+<html>
 
-/** SUMMARY */
-#summary {
-  color: #333;
-  margin: 2rem 0;
-  display: flex;
-  font-family: monospace;
-  font-size: 1rem;
-}
-#summary > div {
-  margin-right: 2rem;
-  background: #eee;
-  padding: 1rem;
-  min-width: 15rem;
-}
-#summary > div:last-child {
-  margin-right: 0;
-}
-@media only screen and (max-width: 720px) {
-  #summary {
-    flex-direction: column;
-  }
-  #summary > div {
-    margin-right: 0;
-    margin-top: 2rem;
-  }
-  #summary > div:first-child {
-    margin-top: 0;
-  }
-}
+<head>
+  <meta charset="utf-8" />
+  <title>Jest Unit Tests Report</title>
+  <style type="text/css">
+    html,
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      margin: 0;
+      padding: 0;
+      color: #333;
+    }
 
-.summary-total {
-  font-weight: bold;
-  margin-bottom: 0.5rem;
-}
-.summary-passed {
-  color: #4f8a10;
-  border-left: 0.4rem solid #4f8a10;
-  padding-left: 0.5rem;
-}
-.summary-failed,
-.summary-obsolete-snapshots {
-  color: #d8000c;
-  border-left: 0.4rem solid #d8000c;
-  padding-left: 0.5rem;
-}
-.summary-pending {
-  color: #9f6000;
-  border-left: 0.4rem solid #9f6000;
-  padding-left: 0.5rem;
-}
-.summary-empty {
-  color: #999;
-  border-left: 0.4rem solid #999;
-}
+    body {
+      padding: 2rem 1rem;
+      font-size: 0.85rem;
+    }
 
-.test-result {
-  padding: 1rem;
-  margin-bottom: 0.25rem;
-}
-.test-result:last-child {
-  border: 0;
-}
-.test-result.passed {
-  background-color: #dff2bf;
-  color: #4f8a10;
-}
-.test-result.failed {
-  background-color: #ffbaba;
-  color: #d8000c;
-}
-.test-result.pending {
-  background-color: #ffdf61;
-  color: #9f6000;
-}
+    #jesthtml-content {
+      margin: 0 auto;
+      max-width: 70rem;
+    }
 
-.test-info {
-  display: flex;
-  justify-content: space-between;
-}
-.test-suitename {
-  width: 20%;
-  text-align: left;
-  font-weight: bold;
-  word-break: break-word;
-}
-.test-title {
-  width: 40%;
-  text-align: left;
-  font-style: italic;
-}
-.test-status {
-  width: 20%;
-  text-align: right;
-}
-.test-duration {
-  width: 10%;
-  text-align: right;
-  font-size: 0.75rem;
-}
+    header {
+      display: flex;
+      align-items: center;
+    }
 
-.failureMessages {
-  padding: 0 1rem;
-  margin-top: 1rem;
-  border-top: 1px dashed #d8000c;
-}
-.failureMessages.suiteFailure {
-  border-top: none;
-}
-.failureMsg {
-  white-space: pre-wrap;
-  white-space: -moz-pre-wrap;
-  white-space: -pre-wrap;
-  white-space: -o-pre-wrap;
-  word-wrap: break-word;
-}
+    #title {
+      margin: 0;
+      flex-grow: 1;
+    }
 
-.suite-container {
-  margin-bottom: 2rem;
-}
-.suite-info {
-  padding: 1rem;
-  background-color: #eee;
-  color: #777;
-  display: flex;
-  align-items: center;
-  margin-bottom: 0.25rem;
-}
-.suite-info .suite-path {
-  word-break: break-all;
-  flex-grow: 1;
-  font-family: monospace;
-  font-size: 1rem;
-}
-.suite-info .suite-time {
-  margin-left: 0.5rem;
-  padding: 0.2rem 0.3rem;
-  font-size: 0.75rem;
-}
-.suite-info .suite-time.warn {
-  background-color: #d8000c;
-  color: #fff;
-}
+    #logo {
+      height: 4rem;
+    }
 
-/* CONSOLE LOGS */
-.suite-consolelog {
-  margin-bottom: 0.25rem;
-  padding: 1rem;
-  background-color: #efefef;
-}
-.suite-consolelog-header {
-  font-weight: bold;
-}
-.suite-consolelog-item {
-  padding: 0.5rem;
-}
-.suite-consolelog-item pre {
-  margin: 0.5rem 0;
-  white-space: pre-wrap;
-  white-space: -moz-pre-wrap;
-  white-space: -pre-wrap;
-  white-space: -o-pre-wrap;
-  word-wrap: break-word;
-}
-.suite-consolelog-item-origin {
-  color: #777;
-  font-weight: bold;
-}
-.suite-consolelog-item-message {
-  color: #000;
-  font-size: 1rem;
-  padding: 0 0.5rem;
-}
+    #timestamp {
+      color: #777;
+      margin-top: 0.5rem;
+    }
 
-/* OBSOLETE SNAPSHOTS */
-.suite-obsolete-snapshots {
-  margin-bottom: 0.25rem;
-  padding: 1rem;
-  background-color: #ffbaba;
-  color: #d8000c;
-}
-.suite-obsolete-snapshots-header {
-  font-weight: bold;
-}
-.suite-obsolete-snapshots-item {
-  padding: 0.5rem;
-}
-.suite-obsolete-snapshots-item pre {
-  margin: 0.5rem 0;
-  white-space: pre-wrap;
-  white-space: -moz-pre-wrap;
-  white-space: -pre-wrap;
-  white-space: -o-pre-wrap;
-  word-wrap: break-word;
-}
-.suite-obsolete-snapshots-item-message {
-  color: #000;
-  font-size: 1rem;
-  padding: 0 0.5rem;
-}
-</style></head><body><div id="jesthtml-content"><header><h1 id="title">Jest Unit Tests Report</h1></header><div id="metadata-container"><div id="timestamp">Started: 22-02-2022 09:28:08</div><div id="summary"><div id="suite-summary"><div class="summary-total">Suites (42)</div><div class="summary-passed">42 passed</div><div class="summary-failed summary-empty">0 failed</div><div class="summary-pending summary-empty">0 pending</div></div><div id="test-summary"><div class="summary-total">Tests (198)</div><div class="summary-passed">180 passed</div><div class="summary-failed summary-empty">0 failed</div><div class="summary-pending">18 pending</div></div></div></div><div id="suite-1" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Application-number/__test__/ApplicationNumber.test.tsx</div><div class="suite-time">3.514s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">ApplicationNumber component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.678s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ApplicationNumber component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.082s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ApplicationNumber component</div><div class="test-title">is rendered from appeal phase</div><div class="test-status">passed</div><div class="test-duration">0.062s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">ApplicationNumber component</div><div class="test-title">is rendered without phase</div><div class="test-status">passed</div><div class="test-duration">0.067s</div></div></div></div></div><div id="suite-2" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Avatar/__test__/Avatar.test.tsx</div><div class="suite-time">1.581s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Avatar component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.021s</div></div></div></div></div><div id="suite-3" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Badge/__test__/Badge.test.tsx</div><div class="suite-time">2.948s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Badge Component Tests</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.14s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Badge Component Tests</div><div class="test-title">has snapshot render successfully</div><div class="test-status">passed</div><div class="test-duration">0.159s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Badge Component Tests</div><div class="test-title">is rendered with themes</div><div class="test-status">passed</div><div class="test-duration">0.026s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Badge Component Tests</div><div class="test-title">it has correct color</div><div class="test-status">passed</div><div class="test-duration">0.019s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Badge Component Tests</div><div class="test-title">it has text</div><div class="test-status">passed</div><div class="test-duration">0.021s</div></div></div></div></div><div id="suite-4" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Badge/__test__/BadgeStories.test.tsx</div><div class="suite-time">1.96s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Badge component story tests</div><div class="test-title">Snapshot render Info successfully</div><div class="test-status">passed</div><div class="test-duration">0.014s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Badge component story tests</div><div class="test-title">Snapshot render Themes successfully</div><div class="test-status">passed</div><div class="test-duration">0.009s</div></div></div></div></div><div id="suite-5" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Breadcrumbs/__test__/Breadcrumbs.test.tsx</div><div class="suite-time warn">7.42s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Breadcrumbs component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">2.372s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Breadcrumbs component</div><div class="test-title">is collapsed</div><div class="test-status">passed</div><div class="test-duration">0.395s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Breadcrumbs component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.105s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Breadcrumbs component</div><div class="test-title">is rendered with icons</div><div class="test-status">passed</div><div class="test-duration">0.404s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Breadcrumbs component</div><div class="test-title">it rendered from children and is collapsed</div><div class="test-status">passed</div><div class="test-duration">0.246s</div></div></div></div></div><div id="suite-6" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Button-group/__test__/ButtonGroup.test.tsx</div><div class="suite-time warn">43.99s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Button-group component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button-group component</div><div class="test-title">is rendered with buttons and icons</div><div class="test-status">passed</div><div class="test-duration">0.557s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button-group component</div><div class="test-title">is rendered with checkbox buttons</div><div class="test-status">passed</div><div class="test-duration">0.476s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button-group component</div><div class="test-title">is rendered with disabled state</div><div class="test-status">passed</div><div class="test-duration">0.072s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button-group component</div><div class="test-title">is rendered with dropdown buttons</div><div class="test-status">passed</div><div class="test-duration">1.589s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button-group component</div><div class="test-title">is rendered with radio buttons</div><div class="test-status">passed</div><div class="test-duration">0.04s</div></div></div><div class="test-result pending"><div class="test-info"><div class="test-suitename">Button-group component</div><div class="test-title">is rendered with tooltip</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div></div></div><div id="suite-7" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Button/__test__/Button.test.tsx</div><div class="suite-time">1.688s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Button component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button component</div><div class="test-title">is rendered in checkbox mode and is selected</div><div class="test-status">passed</div><div class="test-duration">0.004s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button component</div><div class="test-title">is rendered in radio mode</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button component</div><div class="test-title">is rendered with secondary theme and icon before</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button component</div><div class="test-title">is rendered with shape</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button component</div><div class="test-title">is rendered with tertiary theme and icon after</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Button component</div><div class="test-title">is rendered with text</div><div class="test-status">passed</div><div class="test-duration">0.023s</div></div></div></div></div><div id="suite-8" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Card/__test__/Card.test.tsx</div><div class="suite-time">3.067s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Card component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.233s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Card component</div><div class="test-title">is rendered with icon</div><div class="test-status">passed</div><div class="test-duration">0.019s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Card component</div><div class="test-title">is rendered with react node body</div><div class="test-status">passed</div><div class="test-duration">0.02s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Card component</div><div class="test-title">is rendered with thumbnail</div><div class="test-status">passed</div><div class="test-duration">0.039s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Card component</div><div class="test-title">is rendered without icon</div><div class="test-status">passed</div><div class="test-duration">0.051s</div></div></div></div></div><div id="suite-9" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Checkbox/__test__/Checkbox.test.tsx</div><div class="suite-time">3.326s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Checkbox component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.497s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Checkbox component</div><div class="test-title">is checked</div><div class="test-status">passed</div><div class="test-duration">0.012s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Checkbox component</div><div class="test-title">is disabled</div><div class="test-status">passed</div><div class="test-duration">0.067s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Checkbox component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.059s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Checkbox component</div><div class="test-title">is rendered with base checked icon</div><div class="test-status">passed</div><div class="test-duration">0.076s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Checkbox component</div><div class="test-title">is rendered with base remove icon</div><div class="test-status">passed</div><div class="test-duration">0.045s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Checkbox component</div><div class="test-title">is rendered with icons</div><div class="test-status">passed</div><div class="test-duration">0.037s</div></div></div></div></div><div id="suite-10" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Data-table/__test__/Datatable.test.tsx</div><div class="suite-time warn">7.066s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Datatable component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datatable component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">1.283s</div></div></div></div></div><div id="suite-11" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Data-tree/__test__/DataTree.test.tsx</div><div class="suite-time">4.493s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">DataTree component</div><div class="test-title">filters the data</div><div class="test-status">passed</div><div class="test-duration">0.133s</div></div></div><div class="test-result pending"><div class="test-info"><div class="test-suitename">DataTree component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DataTree component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.141s</div></div></div></div></div><div id="suite-12" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Datepicker/__test__/Datepicker.test.tsx</div><div class="suite-time warn">51.023s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.332s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">is rendered in disabled mode</div><div class="test-status">passed</div><div class="test-duration">0.131s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">is rendered in error mode</div><div class="test-status">passed</div><div class="test-duration">0.171s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">is rendered in positive mode</div><div class="test-status">passed</div><div class="test-duration">0.027s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">is rendered in range mode</div><div class="test-status">passed</div><div class="test-duration">1.295s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.944s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">is rendered with excluded dates</div><div class="test-status">passed</div><div class="test-duration">0.829s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">is rendered with min max dates</div><div class="test-status">passed</div><div class="test-duration">2.023s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">lets the user navigates using back/forward buttons</div><div class="test-status">passed</div><div class="test-duration">0.927s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">lets the user to change the month</div><div class="test-status">passed</div><div class="test-duration">3.767s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Datepicker component</div><div class="test-title">lets the user to select a date</div><div class="test-status">passed</div><div class="test-duration">1.111s</div></div></div></div></div><div id="suite-13" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Dialog/__test__/Dialog.test.tsx</div><div class="suite-time warn">5.02s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Dialog component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dialog component</div><div class="test-title">is opened</div><div class="test-status">passed</div><div class="test-duration">0.477s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dialog component</div><div class="test-title">is rendered with clear base icon</div><div class="test-status">passed</div><div class="test-duration">0.436s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dialog component</div><div class="test-title">is rendered with positive</div><div class="test-status">passed</div><div class="test-duration">0.686s</div></div></div></div></div><div id="suite-14" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Dossier-input/__test__/DossierInput.test.tsx</div><div class="suite-time warn">8.131s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dossier-input component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">1.129s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dossier-input component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.112s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dossier-input component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.371s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dossier-input component</div><div class="test-title">opens the modal when the expand icon is clicked</div><div class="test-status">passed</div><div class="test-duration">0.796s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dossier-input component</div><div class="test-title">opens the modal when typing in the input</div><div class="test-status">passed</div><div class="test-duration">0.667s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dossier-input component</div><div class="test-title">opens the modal with no results</div><div class="test-status">passed</div><div class="test-duration">0.356s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dossier-input component</div><div class="test-title">opens the modal with the first user text</div><div class="test-status">passed</div><div class="test-duration">0.526s</div></div></div></div></div><div id="suite-15" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Drawer/__test__/Drawer.test.tsx</div><div class="suite-time warn">8.824s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Drawer component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">3.061s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Drawer component</div><div class="test-title">is closed when user clicks on close button </div><div class="test-status">passed</div><div class="test-duration">0.354s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Drawer component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.791s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Drawer component</div><div class="test-title">is rendered with clear base icons</div><div class="test-status">passed</div><div class="test-duration">0.272s</div></div></div></div></div><div id="suite-16" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Dropdown-button/__test__/DropdownButton.test.tsx</div><div class="suite-time warn">5.044s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Dropdown button component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dropdown button component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.193s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dropdown button component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.017s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dropdown button component</div><div class="test-title">opens the list</div><div class="test-status">passed</div><div class="test-duration">0.606s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Dropdown button component</div><div class="test-title">selects an item from the list</div><div class="test-status">passed</div><div class="test-duration">0.304s</div></div></div></div></div><div id="suite-17" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Dropdown/__test__/Dropdown.test.tsx</div><div class="suite-time warn">44.747s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">2.265s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">in multi select mode</div><div class="test-status">passed</div><div class="test-duration">0.559s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">in multi select mode with tags</div><div class="test-status">passed</div><div class="test-duration">0.602s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.109s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.164s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">is rendered with search base icon</div><div class="test-status">passed</div><div class="test-duration">0.042s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">lets the user to select a value</div><div class="test-status">passed</div><div class="test-duration">0.476s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">renders the list of items</div><div class="test-status">passed</div><div class="test-duration">0.478s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">with item after</div><div class="test-status">passed</div><div class="test-duration">0.358s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">DropDown component</div><div class="test-title">with status check before</div><div class="test-status">passed</div><div class="test-duration">0.359s</div></div></div></div></div><div id="suite-18" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Feedback/__test__/Feedback.test.tsx</div><div class="suite-time warn">44.772s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Feedback component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">3.208s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Feedback component</div><div class="test-title">is autohide</div><div class="test-status">passed</div><div class="test-duration">1.019s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Feedback component</div><div class="test-title">is kind of info</div><div class="test-status">passed</div><div class="test-duration">0.023s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Feedback component</div><div class="test-title">is kind of negative</div><div class="test-status">passed</div><div class="test-duration">0.153s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Feedback component</div><div class="test-title">is kind of positive</div><div class="test-status">passed</div><div class="test-duration">0.017s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Feedback component</div><div class="test-title">is kind of warning</div><div class="test-status">passed</div><div class="test-duration">0.054s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Feedback component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.024s</div></div></div></div></div><div id="suite-19" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Header/__test__/Header.test.tsx</div><div class="suite-time">2.825s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.607s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Header component</div><div class="test-title">is rendered with apps base icon</div><div class="test-status">passed</div><div class="test-duration">0.032s</div></div></div></div></div><div id="suite-20" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Icon/__test__/Icon.test.tsx</div><div class="suite-time">2.387s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Icon component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.178s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Icon component</div><div class="test-title">is rendered </div><div class="test-status">passed</div><div class="test-duration">0.012s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Icon component</div><div class="test-title">is rendered with alternative text</div><div class="test-status">passed</div><div class="test-duration">0.006s</div></div></div><div class="test-result pending"><div class="test-info"><div class="test-suitename">Icon component</div><div class="test-title">is rendered with tooltip</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div></div></div><div id="suite-21" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Input/__test__/Input.test.tsx</div><div class="suite-time">2.787s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Input component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.214s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Input component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.021s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Input component</div><div class="test-title">is rendered as number</div><div class="test-status">passed</div><div class="test-duration">0.066s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Input component</div><div class="test-title">is rendered as password</div><div class="test-status">passed</div><div class="test-duration">0.045s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Input component</div><div class="test-title">is rendered with icons</div><div class="test-status">passed</div><div class="test-duration">0.022s</div></div></div></div></div><div id="suite-22" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Link/__test__/Link.test.tsx</div><div class="suite-time warn">40.043s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Link component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.569s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Link component</div><div class="test-title">is rendered with icon</div><div class="test-status">passed</div><div class="test-duration">0.063s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Link component</div><div class="test-title">is rendered without icon</div><div class="test-status">passed</div><div class="test-duration">0.096s</div></div></div></div></div><div id="suite-23" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/List/__test__/List.test.tsx</div><div class="suite-time">2.732s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">List component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">List component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.087s</div></div></div></div></div><div id="suite-24" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Notification/__test__/Notification.test.tsx</div><div class="suite-time warn">8.104s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Notification component</div><div class="test-title">has autohide</div><div class="test-status">passed</div><div class="test-duration">1.09s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Notification component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">3.281s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Notification component</div><div class="test-title">has text max length of 200 characters</div><div class="test-status">passed</div><div class="test-duration">0.035s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Notification component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.084s</div></div></div></div></div><div id="suite-25" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Paginator/__test__/Paginator.test.tsx</div><div class="suite-time warn">43.387s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">2.408s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.016s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the ButtonsItemsGoTo template</div><div class="test-status">passed</div><div class="test-duration">0.169s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the ButtonsItemsGoToBorder template</div><div class="test-status">passed</div><div class="test-duration">0.107s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the GoTo template</div><div class="test-status">passed</div><div class="test-duration">0.054s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the GoToBorder template</div><div class="test-status">passed</div><div class="test-duration">0.199s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the GoToLabel template</div><div class="test-status">passed</div><div class="test-duration">0.026s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the GoToLabelBorder template</div><div class="test-status">passed</div><div class="test-duration">0.114s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the ItemsLabel template</div><div class="test-status">passed</div><div class="test-duration">0.058s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the ItemsLabelBorder template</div><div class="test-status">passed</div><div class="test-duration">0.143s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the Label template</div><div class="test-status">passed</div><div class="test-duration">0.021s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Paginator component</div><div class="test-title">should display the Paginator with the LabelBorder template</div><div class="test-status">passed</div><div class="test-duration">0.02s</div></div></div></div></div><div id="suite-26" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Panel/__test__/Panel.test.tsx</div><div class="suite-time">3.232s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Panel component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.432s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Panel component</div><div class="test-title">is closed when clicked on the panel</div><div class="test-status">passed</div><div class="test-duration">0.052s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Panel component</div><div class="test-title">is opened</div><div class="test-status">passed</div><div class="test-duration">0.035s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Panel component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.026s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Panel component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.024s</div></div></div></div></div><div id="suite-27" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Popover/__test__/Popover.test.tsx</div><div class="suite-time">3.168s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Popover component</div><div class="test-title">displays the content message</div><div class="test-status">passed</div><div class="test-duration">0.248s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Popover component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.347s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Popover component</div><div class="test-title">is closed when onClose event is called</div><div class="test-status">passed</div><div class="test-duration">0.205s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Popover component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.016s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Stateless component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.097s</div></div></div></div></div><div id="suite-28" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Progress-bar/__test__/ProgressBar.test.tsx</div><div class="suite-time">2.401s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Progress bar component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Progress bar component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.014s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Progress bar component</div><div class="test-title">is rendered with custom label</div><div class="test-status">passed</div><div class="test-duration">0.009s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Progress bar component</div><div class="test-title">is rendered with label</div><div class="test-status">passed</div><div class="test-duration">0.009s</div></div></div></div></div><div id="suite-29" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Radio-group/__test__/Radio-group.test.tsx</div><div class="suite-time">4.466s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Radio-group component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">1.314s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Radio-group component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.076s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Radio-group component</div><div class="test-title">is rendered with custom descriptions</div><div class="test-status">passed</div><div class="test-duration">0.041s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Radio-group component</div><div class="test-title">is rendered with horizontal alignment</div><div class="test-status">passed</div><div class="test-duration">0.23s</div></div></div></div></div><div id="suite-30" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Radio/__test__/Radio.test.tsx</div><div class="suite-time">2.264s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Radio component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Radio component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.042s</div></div></div></div></div><div id="suite-31" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Sidebar/__test__/Sidebar.test.tsx</div><div class="suite-time warn">5.45s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Sidebar component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Sidebar component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">1.174s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Sidebar component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.461s</div></div></div></div></div><div id="suite-32" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Skeleton/__test__/Skeleton.test.tsx</div><div class="suite-time">2.223s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Skeleton component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.169s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Skeleton component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.031s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Skeleton component</div><div class="test-title">is rendered with 3 rows</div><div class="test-status">passed</div><div class="test-duration">0.016s</div></div></div></div></div><div id="suite-33" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Slider/__test__/Slider.test.tsx</div><div class="suite-time warn">5.832s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Slider component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.552s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Slider component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.24s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Slider component</div><div class="test-title">is rendered and cursor moved</div><div class="test-status">passed</div><div class="test-duration">0.785s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Slider component</div><div class="test-title">is rendered and disabled</div><div class="test-status">passed</div><div class="test-duration">0.096s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Slider component</div><div class="test-title">is rendered with range</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div></div></div><div id="suite-34" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Spinner/__test__/Spinner.test.tsx</div><div class="suite-time">2.4s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Spinner component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Spinner component</div><div class="test-title">is rendered with default theme</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Spinner component</div><div class="test-title">is rendered with error theme</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Spinner component</div><div class="test-title">is rendered with success theme</div><div class="test-status">passed</div><div class="test-duration">0.01s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Spinner component</div><div class="test-title">is rendered with warning theme</div><div class="test-status">passed</div><div class="test-duration">0.005s</div></div></div></div></div><div id="suite-35" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Stepper/__test__/Stepper.test.tsx</div><div class="suite-time">1.486s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Stepper component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Stepper component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.028s</div></div></div></div></div><div id="suite-36" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Tabs/__test__/TabsMotion.test.tsx</div><div class="suite-time">3.109s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tabs-motion component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.477s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tabs-motion component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.124s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tabs-motion component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.052s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tabs-motion component</div><div class="test-title">is rendered with icons</div><div class="test-status">passed</div><div class="test-duration">0.166s</div></div></div><div class="test-result pending"><div class="test-info"><div class="test-suitename">Tabs-motion component</div><div class="test-title">while the user navigates through tabs and checks active tab</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div></div></div><div id="suite-37" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Tag/__test__/Tag.test.tsx</div><div class="suite-time warn">39.855s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Tag component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tag component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.294s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tag component</div><div class="test-title">is rendered in disabled mode</div><div class="test-status">passed</div><div class="test-duration">0.027s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tag component</div><div class="test-title">is rendered with closed button and onClick event</div><div class="test-status">passed</div><div class="test-duration">0.118s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tag component</div><div class="test-title">is rendered without closed button</div><div class="test-status">passed</div><div class="test-duration">0.008s</div></div></div></div></div><div id="suite-38" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Textarea/__test__/Textarea.test.tsx</div><div class="suite-time">2.859s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Textarea component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.298s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Textarea component</div><div class="test-title">is rendered in disabled mode</div><div class="test-status">passed</div><div class="test-duration">0.023s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Textarea component</div><div class="test-title">is rendered in error mode</div><div class="test-status">passed</div><div class="test-duration">0.019s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Textarea component</div><div class="test-title">is rendered in read mode</div><div class="test-status">passed</div><div class="test-duration">0.041s</div></div></div></div></div><div id="suite-39" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Toggle/__test__/Toggle.test.tsx</div><div class="suite-time">3.043s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Toggle component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.445s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Toggle component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.015s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Toggle component</div><div class="test-title">is rendered in disabled mode</div><div class="test-status">passed</div><div class="test-duration">0.015s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Toggle component</div><div class="test-title">is rendered with default state (off) then user clicks and check the state (on)</div><div class="test-status">passed</div><div class="test-duration">0.025s</div></div></div></div></div><div id="suite-40" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Tooltip/__test__/Tooltip.test.tsx</div><div class="suite-time">2.775s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tooltip component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">0.185s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tooltip component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.016s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Tooltip component</div><div class="test-title">is rendered when the user hovers the link</div><div class="test-status">passed</div><div class="test-duration">0.152s</div></div></div></div></div><div id="suite-41" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Treeview/__test__/Treeview.test.tsx</div><div class="suite-time warn">10.053s</div></div><div class="suite-tests"><div class="test-result passed"><div class="test-info"><div class="test-suitename">Treeview component</div><div class="test-title">expands the content when users clicks on tree item</div><div class="test-status">passed</div><div class="test-duration">0.147s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Treeview component</div><div class="test-title">expands the content when users clicks on tree item</div><div class="test-status">passed</div><div class="test-duration">0.159s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Treeview component</div><div class="test-title">has no a11y errors</div><div class="test-status">passed</div><div class="test-duration">2.324s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Treeview component</div><div class="test-title">has the functionality of disabling the item tree</div><div class="test-status">passed</div><div class="test-duration">0.388s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Treeview component</div><div class="test-title">is rendered in basic mode</div><div class="test-status">passed</div><div class="test-duration">0.064s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Treeview component</div><div class="test-title">is rendered with base icons</div><div class="test-status">passed</div><div class="test-duration">0.05s</div></div></div></div></div><div id="suite-42" class="suite-container"><div class="suite-info"><div class="suite-path">/Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Upload/__test__/Upload.test.tsx</div><div class="suite-time">2.864s</div></div><div class="suite-tests"><div class="test-result pending"><div class="test-info"><div class="test-suitename">Upload component</div><div class="test-title">has no a11y errors</div><div class="test-status">pending</div><div class="test-duration">0s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Upload component</div><div class="test-title">is rendered</div><div class="test-status">passed</div><div class="test-duration">0.033s</div></div></div><div class="test-result passed"><div class="test-info"><div class="test-suitename">Upload component</div><div class="test-title">upload list Delete All button is pressed</div><div class="test-status">passed</div><div class="test-duration">0.207s</div></div></div></div></div></div></body></html>
+    /** SUMMARY */
+    #summary {
+      color: #333;
+      margin: 2rem 0;
+      display: flex;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+
+    #summary>div {
+      margin-right: 2rem;
+      background: #eee;
+      padding: 1rem;
+      min-width: 15rem;
+    }
+
+    #summary>div:last-child {
+      margin-right: 0;
+    }
+
+    @media only screen and (max-width: 720px) {
+      #summary {
+        flex-direction: column;
+      }
+
+      #summary>div {
+        margin-right: 0;
+        margin-top: 2rem;
+      }
+
+      #summary>div:first-child {
+        margin-top: 0;
+      }
+    }
+
+    .summary-total {
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-passed {
+      color: #4f8a10;
+      border-left: 0.4rem solid #4f8a10;
+      padding-left: 0.5rem;
+    }
+
+    .summary-failed,
+    .summary-obsolete-snapshots {
+      color: #d8000c;
+      border-left: 0.4rem solid #d8000c;
+      padding-left: 0.5rem;
+    }
+
+    .summary-pending {
+      color: #9f6000;
+      border-left: 0.4rem solid #9f6000;
+      padding-left: 0.5rem;
+    }
+
+    .summary-empty {
+      color: #999;
+      border-left: 0.4rem solid #999;
+    }
+
+    .test-result {
+      padding: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .test-result:last-child {
+      border: 0;
+    }
+
+    .test-result.passed {
+      background-color: #dff2bf;
+      color: #4f8a10;
+    }
+
+    .test-result.failed {
+      background-color: #ffbaba;
+      color: #d8000c;
+    }
+
+    .test-result.pending {
+      background-color: #ffdf61;
+      color: #9f6000;
+    }
+
+    .test-info {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .test-suitename {
+      width: 20%;
+      text-align: left;
+      font-weight: bold;
+      word-break: break-word;
+    }
+
+    .test-title {
+      width: 40%;
+      text-align: left;
+      font-style: italic;
+    }
+
+    .test-status {
+      width: 20%;
+      text-align: right;
+    }
+
+    .test-duration {
+      width: 10%;
+      text-align: right;
+      font-size: 0.75rem;
+    }
+
+    .failureMessages {
+      padding: 0 1rem;
+      margin-top: 1rem;
+      border-top: 1px dashed #d8000c;
+    }
+
+    .failureMessages.suiteFailure {
+      border-top: none;
+    }
+
+    .failureMsg {
+      white-space: pre-wrap;
+      white-space: -moz-pre-wrap;
+      white-space: -pre-wrap;
+      white-space: -o-pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .suite-container {
+      margin-bottom: 2rem;
+    }
+
+    .suite-info {
+      padding: 1rem;
+      background-color: #eee;
+      color: #777;
+      display: flex;
+      align-items: center;
+      margin-bottom: 0.25rem;
+    }
+
+    .suite-info .suite-path {
+      word-break: break-all;
+      flex-grow: 1;
+      font-family: monospace;
+      font-size: 1rem;
+    }
+
+    .suite-info .suite-time {
+      margin-left: 0.5rem;
+      padding: 0.2rem 0.3rem;
+      font-size: 0.75rem;
+    }
+
+    .suite-info .suite-time.warn {
+      background-color: #d8000c;
+      color: #fff;
+    }
+
+    /* CONSOLE LOGS */
+    .suite-consolelog {
+      margin-bottom: 0.25rem;
+      padding: 1rem;
+      background-color: #efefef;
+    }
+
+    .suite-consolelog-header {
+      font-weight: bold;
+    }
+
+    .suite-consolelog-item {
+      padding: 0.5rem;
+    }
+
+    .suite-consolelog-item pre {
+      margin: 0.5rem 0;
+      white-space: pre-wrap;
+      white-space: -moz-pre-wrap;
+      white-space: -pre-wrap;
+      white-space: -o-pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .suite-consolelog-item-origin {
+      color: #777;
+      font-weight: bold;
+    }
+
+    .suite-consolelog-item-message {
+      color: #000;
+      font-size: 1rem;
+      padding: 0 0.5rem;
+    }
+
+    /* OBSOLETE SNAPSHOTS */
+    .suite-obsolete-snapshots {
+      margin-bottom: 0.25rem;
+      padding: 1rem;
+      background-color: #ffbaba;
+      color: #d8000c;
+    }
+
+    .suite-obsolete-snapshots-header {
+      font-weight: bold;
+    }
+
+    .suite-obsolete-snapshots-item {
+      padding: 0.5rem;
+    }
+
+    .suite-obsolete-snapshots-item pre {
+      margin: 0.5rem 0;
+      white-space: pre-wrap;
+      white-space: -moz-pre-wrap;
+      white-space: -pre-wrap;
+      white-space: -o-pre-wrap;
+      word-wrap: break-word;
+    }
+
+    .suite-obsolete-snapshots-item-message {
+      color: #000;
+      font-size: 1rem;
+      padding: 0 0.5rem;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="jesthtml-content">
+    <header>
+      <h1 id="title">Jest Unit Tests Report</h1>
+    </header>
+    <div id="metadata-container">
+      <div id="timestamp">Started: 22-02-2022 09:28:08</div>
+      <div id="summary">
+        <div id="suite-summary">
+          <div class="summary-total">Suites (42)</div>
+          <div class="summary-passed">42 passed</div>
+          <div class="summary-failed summary-empty">0 failed</div>
+          <div class="summary-pending summary-empty">0 pending</div>
+        </div>
+        <div id="test-summary">
+          <div class="summary-total">Tests (198)</div>
+          <div class="summary-passed">180 passed</div>
+          <div class="summary-failed summary-empty">0 failed</div>
+          <div class="summary-pending">18 pending</div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-1" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Application-number/__test__/ApplicationNumber.test.tsx
+        </div>
+        <div class="suite-time">3.514s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">ApplicationNumber component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.678s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">ApplicationNumber component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.082s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">ApplicationNumber component</div>
+            <div class="test-title">is rendered from appeal phase</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.062s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">ApplicationNumber component</div>
+            <div class="test-title">is rendered without phase</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.067s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-2" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Avatar/__test__/Avatar.test.tsx
+        </div>
+        <div class="suite-time">1.581s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Avatar component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.021s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-3" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Badge/__test__/Badge.test.tsx
+        </div>
+        <div class="suite-time">2.948s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Badge Component Tests</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.14s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Badge Component Tests</div>
+            <div class="test-title">has snapshot render successfully</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.159s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Badge Component Tests</div>
+            <div class="test-title">is rendered with themes</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.026s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Badge Component Tests</div>
+            <div class="test-title">it has correct color</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.019s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Badge Component Tests</div>
+            <div class="test-title">it has text</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.021s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-4" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Badge/__test__/BadgeStories.test.tsx
+        </div>
+        <div class="suite-time">1.96s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Badge component story tests</div>
+            <div class="test-title">Snapshot render Info successfully</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.014s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Badge component story tests</div>
+            <div class="test-title">Snapshot render Themes successfully</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.009s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-5" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Breadcrumbs/__test__/Breadcrumbs.test.tsx
+        </div>
+        <div class="suite-time warn">7.42s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Breadcrumbs component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">2.372s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Breadcrumbs component</div>
+            <div class="test-title">is collapsed</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.395s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Breadcrumbs component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.105s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Breadcrumbs component</div>
+            <div class="test-title">is rendered with icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.404s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Breadcrumbs component</div>
+            <div class="test-title">it rendered from children and is collapsed</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.246s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-6" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Button-group/__test__/ButtonGroup.test.tsx
+        </div>
+        <div class="suite-time warn">43.99s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Button-group component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button-group component</div>
+            <div class="test-title">is rendered with buttons and icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.557s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button-group component</div>
+            <div class="test-title">is rendered with checkbox buttons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.476s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button-group component</div>
+            <div class="test-title">is rendered with disabled state</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.072s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button-group component</div>
+            <div class="test-title">is rendered with dropdown buttons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.589s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button-group component</div>
+            <div class="test-title">is rendered with radio buttons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.04s</div>
+          </div>
+        </div>
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Button-group component</div>
+            <div class="test-title">is rendered with tooltip</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-7" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Button/__test__/Button.test.tsx
+        </div>
+        <div class="suite-time">1.688s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Button component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.01s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button component</div>
+            <div class="test-title">is rendered in checkbox mode and is selected</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.004s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button component</div>
+            <div class="test-title">is rendered in radio mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.005s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button component</div>
+            <div class="test-title">is rendered with secondary theme and icon before</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.01s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button component</div>
+            <div class="test-title">is rendered with shape</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.005s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button component</div>
+            <div class="test-title">is rendered with tertiary theme and icon after</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.005s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Button component</div>
+            <div class="test-title">is rendered with text</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.023s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-8" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Card/__test__/Card.test.tsx
+        </div>
+        <div class="suite-time">3.067s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Card component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.233s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Card component</div>
+            <div class="test-title">is rendered with icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.019s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Card component</div>
+            <div class="test-title">is rendered with react node body</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.02s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Card component</div>
+            <div class="test-title">is rendered with thumbnail</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.039s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Card component</div>
+            <div class="test-title">is rendered without icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.051s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-9" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Checkbox/__test__/Checkbox.test.tsx
+        </div>
+        <div class="suite-time">3.326s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Checkbox component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.497s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Checkbox component</div>
+            <div class="test-title">is checked</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.012s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Checkbox component</div>
+            <div class="test-title">is disabled</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.067s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Checkbox component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.059s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Checkbox component</div>
+            <div class="test-title">is rendered with base checked icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.076s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Checkbox component</div>
+            <div class="test-title">is rendered with base remove icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.045s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Checkbox component</div>
+            <div class="test-title">is rendered with icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.037s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-10" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Data-table/__test__/Datatable.test.tsx
+        </div>
+        <div class="suite-time warn">7.066s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Datatable component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datatable component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.283s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-11" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Data-tree/__test__/DataTree.test.tsx
+        </div>
+        <div class="suite-time">4.493s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DataTree component</div>
+            <div class="test-title">filters the data</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.133s</div>
+          </div>
+        </div>
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">DataTree component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DataTree component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.141s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-12" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Datepicker/__test__/Datepicker.test.tsx
+        </div>
+        <div class="suite-time warn">51.023s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.332s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">is rendered in disabled mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.131s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">is rendered in error mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.171s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">is rendered in positive mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.027s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">is rendered in range mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.295s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.944s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">is rendered with excluded dates</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.829s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">is rendered with min max dates</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">2.023s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">lets the user navigates using back/forward buttons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.927s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">lets the user to change the month</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">3.767s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Datepicker component</div>
+            <div class="test-title">lets the user to select a date</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.111s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-13" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Dialog/__test__/Dialog.test.tsx
+        </div>
+        <div class="suite-time warn">5.02s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Dialog component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dialog component</div>
+            <div class="test-title">is opened</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.477s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dialog component</div>
+            <div class="test-title">is rendered with clear base icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.436s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dialog component</div>
+            <div class="test-title">is rendered with positive</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.686s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-14" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Dossier-input/__test__/DossierInput.test.tsx
+        </div>
+        <div class="suite-time warn">8.131s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dossier-input component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.129s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dossier-input component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.112s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dossier-input component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.371s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dossier-input component</div>
+            <div class="test-title">opens the modal when the expand icon is clicked</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.796s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dossier-input component</div>
+            <div class="test-title">opens the modal when typing in the input</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.667s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dossier-input component</div>
+            <div class="test-title">opens the modal with no results</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.356s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dossier-input component</div>
+            <div class="test-title">opens the modal with the first user text</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.526s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-15" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Drawer/__test__/Drawer.test.tsx
+        </div>
+        <div class="suite-time warn">8.824s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Drawer component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">3.061s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Drawer component</div>
+            <div class="test-title">is closed when user clicks on close button </div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.354s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Drawer component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.791s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Drawer component</div>
+            <div class="test-title">is rendered with clear base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.272s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-16" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Dropdown-button/__test__/DropdownButton.test.tsx
+        </div>
+        <div class="suite-time warn">5.044s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Dropdown button component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dropdown button component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.193s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dropdown button component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.017s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dropdown button component</div>
+            <div class="test-title">opens the list</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.606s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Dropdown button component</div>
+            <div class="test-title">selects an item from the list</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.304s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-17" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Dropdown/__test__/Dropdown.test.tsx
+        </div>
+        <div class="suite-time warn">44.747s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">2.265s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">in multi select mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.559s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">in multi select mode with tags</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.602s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.109s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.164s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">is rendered with search base icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.042s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">lets the user to select a value</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.476s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">renders the list of items</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.478s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">with item after</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.358s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">DropDown component</div>
+            <div class="test-title">with status check before</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.359s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-18" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Feedback/__test__/Feedback.test.tsx
+        </div>
+        <div class="suite-time warn">44.772s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Feedback component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">3.208s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Feedback component</div>
+            <div class="test-title">is autohide</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.019s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Feedback component</div>
+            <div class="test-title">is kind of info</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.023s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Feedback component</div>
+            <div class="test-title">is kind of negative</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.153s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Feedback component</div>
+            <div class="test-title">is kind of positive</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.017s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Feedback component</div>
+            <div class="test-title">is kind of warning</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.054s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Feedback component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.024s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-19" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Header/__test__/Header.test.tsx
+        </div>
+        <div class="suite-time">2.825s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Header component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.607s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Header component</div>
+            <div class="test-title">is rendered with apps base icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.032s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-20" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Icon/__test__/Icon.test.tsx
+        </div>
+        <div class="suite-time">2.387s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Icon component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.178s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Icon component</div>
+            <div class="test-title">is rendered </div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.012s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Icon component</div>
+            <div class="test-title">is rendered with alternative text</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.006s</div>
+          </div>
+        </div>
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Icon component</div>
+            <div class="test-title">is rendered with tooltip</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-21" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Input/__test__/Input.test.tsx
+        </div>
+        <div class="suite-time">2.787s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Input component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.214s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Input component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.021s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Input component</div>
+            <div class="test-title">is rendered as number</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.066s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Input component</div>
+            <div class="test-title">is rendered as password</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.045s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Input component</div>
+            <div class="test-title">is rendered with icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.022s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-22" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Link/__test__/Link.test.tsx
+        </div>
+        <div class="suite-time warn">40.043s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Link component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.569s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Link component</div>
+            <div class="test-title">is rendered with icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.063s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Link component</div>
+            <div class="test-title">is rendered without icon</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.096s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-23" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/List/__test__/List.test.tsx
+        </div>
+        <div class="suite-time">2.732s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">List component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">List component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.087s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-24" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Notification/__test__/Notification.test.tsx
+        </div>
+        <div class="suite-time warn">8.104s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Notification component</div>
+            <div class="test-title">has autohide</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.09s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Notification component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">3.281s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Notification component</div>
+            <div class="test-title">has text max length of 200 characters</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.035s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Notification component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.084s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-25" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Paginator/__test__/Paginator.test.tsx
+        </div>
+        <div class="suite-time warn">43.387s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">2.408s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.016s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the ButtonsItemsGoTo template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.169s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the ButtonsItemsGoToBorder template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.107s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the GoTo template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.054s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the GoToBorder template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.199s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the GoToLabel template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.026s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the GoToLabelBorder template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.114s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the ItemsLabel template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.058s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the ItemsLabelBorder template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.143s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the Label template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.021s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Paginator component</div>
+            <div class="test-title">should display the Paginator with the LabelBorder template</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.02s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-26" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Panel/__test__/Panel.test.tsx
+        </div>
+        <div class="suite-time">3.232s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Panel component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.432s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Panel component</div>
+            <div class="test-title">is closed when clicked on the panel</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.052s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Panel component</div>
+            <div class="test-title">is opened</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.035s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Panel component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.026s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Panel component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.024s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-27" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Popover/__test__/Popover.test.tsx
+        </div>
+        <div class="suite-time">3.168s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Popover component</div>
+            <div class="test-title">displays the content message</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.248s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Popover component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.347s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Popover component</div>
+            <div class="test-title">is closed when onClose event is called</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.205s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Popover component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.016s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Stateless component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.097s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-28" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Progress-bar/__test__/ProgressBar.test.tsx
+        </div>
+        <div class="suite-time">2.401s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Progress bar component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Progress bar component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.014s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Progress bar component</div>
+            <div class="test-title">is rendered with custom label</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.009s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Progress bar component</div>
+            <div class="test-title">is rendered with label</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.009s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-29" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Radio-group/__test__/Radio-group.test.tsx
+        </div>
+        <div class="suite-time">4.466s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Radio-group component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.314s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Radio-group component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.076s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Radio-group component</div>
+            <div class="test-title">is rendered with custom descriptions</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.041s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Radio-group component</div>
+            <div class="test-title">is rendered with horizontal alignment</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.23s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-30" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Radio/__test__/Radio.test.tsx
+        </div>
+        <div class="suite-time">2.264s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Radio component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Radio component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.042s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-31" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Sidebar/__test__/Sidebar.test.tsx
+        </div>
+        <div class="suite-time warn">5.45s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Sidebar component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Sidebar component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">1.174s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Sidebar component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.461s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-32" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Skeleton/__test__/Skeleton.test.tsx
+        </div>
+        <div class="suite-time">2.223s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Skeleton component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.169s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Skeleton component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.031s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Skeleton component</div>
+            <div class="test-title">is rendered with 3 rows</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.016s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-33" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Slider/__test__/Slider.test.tsx
+        </div>
+        <div class="suite-time warn">5.832s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Slider component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.552s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Slider component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.24s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Slider component</div>
+            <div class="test-title">is rendered and cursor moved</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.785s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Slider component</div>
+            <div class="test-title">is rendered and disabled</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.096s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Slider component</div>
+            <div class="test-title">is rendered with range</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.025s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-34" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Spinner/__test__/Spinner.test.tsx
+        </div>
+        <div class="suite-time">2.4s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Spinner component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Spinner component</div>
+            <div class="test-title">is rendered with default theme</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.025s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Spinner component</div>
+            <div class="test-title">is rendered with error theme</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.005s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Spinner component</div>
+            <div class="test-title">is rendered with success theme</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.01s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Spinner component</div>
+            <div class="test-title">is rendered with warning theme</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.005s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-35" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Stepper/__test__/Stepper.test.tsx
+        </div>
+        <div class="suite-time">1.486s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Stepper component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Stepper component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.028s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-36" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Tabs/__test__/TabsMotion.test.tsx
+        </div>
+        <div class="suite-time">3.109s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tabs-motion component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.477s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tabs-motion component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.124s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tabs-motion component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.052s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tabs-motion component</div>
+            <div class="test-title">is rendered with icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.166s</div>
+          </div>
+        </div>
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Tabs-motion component</div>
+            <div class="test-title">while the user navigates through tabs and checks active tab</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-37" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Tag/__test__/Tag.test.tsx
+        </div>
+        <div class="suite-time warn">39.855s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Tag component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tag component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.294s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tag component</div>
+            <div class="test-title">is rendered in disabled mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.027s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tag component</div>
+            <div class="test-title">is rendered with closed button and onClick event</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.118s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tag component</div>
+            <div class="test-title">is rendered without closed button</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.008s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-38" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Textarea/__test__/Textarea.test.tsx
+        </div>
+        <div class="suite-time">2.859s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Textarea component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.298s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Textarea component</div>
+            <div class="test-title">is rendered in disabled mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.023s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Textarea component</div>
+            <div class="test-title">is rendered in error mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.019s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Textarea component</div>
+            <div class="test-title">is rendered in read mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.041s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-39" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Toggle/__test__/Toggle.test.tsx
+        </div>
+        <div class="suite-time">3.043s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Toggle component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.445s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Toggle component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.015s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Toggle component</div>
+            <div class="test-title">is rendered in disabled mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.015s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Toggle component</div>
+            <div class="test-title">is rendered with default state (off) then user clicks and check the state (on)</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.025s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-40" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Tooltip/__test__/Tooltip.test.tsx
+        </div>
+        <div class="suite-time">2.775s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tooltip component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.185s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tooltip component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.016s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Tooltip component</div>
+            <div class="test-title">is rendered when the user hovers the link</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.152s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-41" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Treeview/__test__/Treeview.test.tsx
+        </div>
+        <div class="suite-time warn">10.053s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Treeview component</div>
+            <div class="test-title">expands the content when users clicks on tree item</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.147s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Treeview component</div>
+            <div class="test-title">expands the content when users clicks on tree item</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.159s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Treeview component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">2.324s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Treeview component</div>
+            <div class="test-title">has the functionality of disabling the item tree</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.388s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Treeview component</div>
+            <div class="test-title">is rendered in basic mode</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.064s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Treeview component</div>
+            <div class="test-title">is rendered with base icons</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.05s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="suite-42" class="suite-container">
+      <div class="suite-info">
+        <div class="suite-path">
+          /Users/ionutpistol/work/epo/ds-develop-v3/packages/lib-epods-react-components/src/Components/Upload/__test__/Upload.test.tsx
+        </div>
+        <div class="suite-time">2.864s</div>
+      </div>
+      <div class="suite-tests">
+        <div class="test-result pending">
+          <div class="test-info">
+            <div class="test-suitename">Upload component</div>
+            <div class="test-title">has no a11y errors</div>
+            <div class="test-status">pending</div>
+            <div class="test-duration">0s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Upload component</div>
+            <div class="test-title">is rendered</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.033s</div>
+          </div>
+        </div>
+        <div class="test-result passed">
+          <div class="test-info">
+            <div class="test-suitename">Upload component</div>
+            <div class="test-title">upload list Delete All button is pressed</div>
+            <div class="test-status">passed</div>
+            <div class="test-duration">0.207s</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

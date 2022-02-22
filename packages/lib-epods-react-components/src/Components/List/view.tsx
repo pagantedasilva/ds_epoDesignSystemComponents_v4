@@ -5,7 +5,6 @@ import { IDummyProps } from './types';
 
 import { overrides } from './overrides';
 
-//TODO: create two components, NestedMenus and StatefulMenu, like baseUI
 export const View = (props: IDummyProps) => {
 	const { items = [], onItemSelect, styleListContainer, overrides: clientOverrides, hideFocusRing, ...rest } = props;
 
