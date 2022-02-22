@@ -71,17 +71,17 @@ export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
 export type ISmartCustomProps = ISharedProps;
 
 // Props to pass and be only used by smart component
-// Sonar cube recommend us to remove interfaces with empty members
+// Sonar cube recommends us to remove interfaces with empty members
 // export interface ISmartOwnProps { }
 
 // export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-// Sonar cube recommend us to remove interfaces with empty members
+// Sonar cube recommends us to remove interfaces with empty members
 // interface ISmartOwnState { }
 
 // Smart state to be passed to dummy through its props
-// Sonar cube recommend us to remove interfaces with empty members
+// Sonar cube recommends us to remove interfaces with empty members
 // export interface ISmartOwnStateToDummyProps { }
 
 /**
@@ -92,7 +92,7 @@ export type ISmartCustomProps = ISharedProps;
 export type IDummyProps = ISharedProps & ISharedExternalProps;
 
 // Props needed only by the dummy component
-// Sonar cube recommend us to remove interfaces with empty members
+// Sonar cube recommends us to remove interfaces with empty members
 // export interface IDummyOwnProps { }
 
 /**
@@ -100,7 +100,7 @@ export type IDummyProps = ISharedProps & ISharedExternalProps;
  * Types for event handlings
  * ----------------------------------
  */
-// Sonar cube recommend us to remove interfaces with empty members
+// Sonar cube recommends us to remove interfaces with empty members
 // export interface IHandlers {
 	// onChangeHandler: SelectProps['onChange'];
 // }
