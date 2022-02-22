@@ -1,6 +1,7 @@
 import React, { useRef, useEffect, useState, createRef } from 'react';
 import { Column } from '../../Column';
 import { Button } from '../../Button';
+import { Tag } from '../../Tag';
 import { Badge } from '../../Badge';
 import { data2 as data } from '../../Data-tree/exampleData';
 import { DataTable, DataTableProps } from '..';
@@ -121,14 +122,15 @@ export default {
 		selectionMode: { table: { disable: true } },
 		sortable: { table: { category: 'Column properties' }, type: 'boolean' },
 		filter: { table: { category: 'Column properties' }, type: 'boolean' },
-		reordenable: { table: { category: 'Column properties' }, type: 'boolean' },
+		reordenable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
+		selectable: { table: { disable: true, category: 'Column properties' }, type: 'boolean' },
 		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
 		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
 		paginatorTemplate: { table: { category: 'Pagination' }, type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' },
-		size: { table: { disable: true,category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
-		stripped: { table: { disable: true,category: 'Experimental (non-validated)' }, type: 'boolean' },
-		bordered: { table: { disable: true,category: 'Experimental (non-validated)' }, type: 'boolean' },
+		size: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
+		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
+		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 	},
 	parameters: {
 		docs: {
@@ -282,6 +284,7 @@ export const PlagroundLite = ({
 	bordered,
 	stripped,
 	filter,
+	selectable,
 	size,
 	paginatorTemplate,
 	rowsPerPage,
@@ -293,30 +296,60 @@ export const PlagroundLite = ({
 	const toast = useRef<any>(null);
 	const dt = createRef();
 
+	const [selectedCars3, setSelectedCars3] = useState(null);
+	const [_selectable, _setSelectable] = useState(true);
+
 	useEffect(() => {
 		setItems(data);
 	}, []);
 
 	const headerBar = (
 		<>
-			<div className="d-flex align-items-center justify-content-between border-bottom border-light">
-				<h3 className="my-m">Table title</h3>
-				<div className="p-datatable-search">
-					<Input
-						type="search"
-						onChange={(e: any) => {
-							setGlobalFilter((e.target as HTMLInputElement).value);
-						}}
-						placeholder="Global Search"
-						aria-label="Real label"
-						iconBefore="search"
-					/>
+			<div>
+				<div className="d-flex align-items-center justify-content-between border-bottom border-light">
+					<h3 className="my-m">Table title</h3>
+					<div className="p-datatable-search">
+						<Input
+							type="search"
+							onChange={(e: any) => {
+								setGlobalFilter((e.target as HTMLInputElement).value);
+							}}
+							placeholder="Global Search"
+							aria-label="Real label"
+							iconBefore="search"
+						/>
+					</div>
 				</div>
+				<div className="py-s  border-bottom border-light">
+					<b>{selectedCars3?.length || 0} Selected </b>
+					<Button size="compact" className="ml-m" shape="first" disabled={!_selectable} theme="secondary">Bulk action</Button>
+					<Button size="compact" shape="last" disabled={!_selectable} theme="secondary">Bulk action</Button>
+					<Button size="compact" className="ml-m" theme="toggle" isSelected={!_selectable} onClick={() => { _setSelectable(!_selectable) }}>Reordenable</Button></div>
 			</div>
 		</>
 	);
 
-	const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
+	const displaySelection = (data: any) => {
+		if (!data || data.length === 0) {
+			return <div style={{ textAlign: 'left' }}>No Selection</div>;
+		} else {
+			if (data instanceof Array) {
+				return (
+					<>
+						{data.map((car, _i) => (
+							<Tag closeable={false}>{car?.data?.tag}</Tag>
+						))}
+					</>
+				);
+			} else {
+				return (
+					<Tag closeable={false}>{data?.data?.tag}</Tag>
+				);
+			}
+		}
+	};
+
+	const footerBar = <h6 className="my-s">{displaySelection(selectedCars3)}</h6>;
 
 	const onColReorder = () => {
 		toast.current.show({ severity: 'success', summary: 'Column Reordered', life: 3000 });
@@ -367,8 +400,11 @@ export const PlagroundLite = ({
 				onColReorder={onColReorder}
 				globalFilter={globalFilterValue}
 				onRowReorder={onRowReorder}
+				selection={selectedCars3}
+				onSelectionChange={(e: any) => setSelectedCars3(e.value)}
 			>
-				{reordenable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+				{!_selectable && <Column rowReorder style={{ width: '0em', paddingRight: '0' }} />}
+				{_selectable && <Column selectionMode="multiple" style={{ width: '3em' }} />}
 
 				<Column
 					field="text"

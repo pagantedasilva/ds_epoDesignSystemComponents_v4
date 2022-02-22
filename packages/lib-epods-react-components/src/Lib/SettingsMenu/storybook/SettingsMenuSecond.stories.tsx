@@ -6,7 +6,7 @@ import { Drawer, DrawerTitle } from '../../../Components/Drawer';
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
 
-import { SettingsWheel } from '../../../Icons/SettingsWheel';
+import { Settings } from '../../../Icons/Settings';
 import useSettingsMenu from '../hooks/useSettingsMenu';
 import { shortcuts } from '../keyboardShortcuts';
 

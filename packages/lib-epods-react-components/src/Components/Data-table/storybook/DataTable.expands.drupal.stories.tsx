@@ -2,6 +2,7 @@ import React, { useRef, useEffect, useState } from 'react';
 import { Column } from '../../Column';
 import { dataCars, data, leads, sales, scrollData } from '../exampleData';
 import { DataTable } from '..';
+import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
 export default {
 	title: 'Information/DataTable/Expands',
@@ -108,13 +109,7 @@ export const Expand = () => {
 	const rowExpansionTemplate = () => {
 		return (
 			<div style={{ margin: 'var(--epods--space-inset-xs)' }}>
-				<DataTable value={dataCars}>
-					<Column style={{ width: '3em' }} />
-					<Column field="vin" />
-					<Column field="year" />
-					<Column field="brand" />
-					<Column field="color" />
-				</DataTable>
+				<PlaceholderComponent />
 			</div>
 		);
 	};
