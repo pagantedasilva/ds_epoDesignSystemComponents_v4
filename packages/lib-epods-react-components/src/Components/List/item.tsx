@@ -9,13 +9,20 @@ import { ISmartProps, TItem } from './types';
 import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
 import * as meta from '../../meta-data.json';
 
+type TUtilClassname = {
+	className: any;
+	props: any;
+	disabled: any;
+	isHighlighted: any;
+	subItemContent: any;
+	selected: any;
+	theme: any;
+	size: any;
+	css: any;
+}
 
-
-
-
-const utilClassName = (className: any, props: any, disabled: any, isHighlighted: any, subItemContent: any, selected: any, theme: any, size: any) => {
+const utilClassName = ({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css }: TUtilClassname) => {
 	const _hoverDisabled = disabled ? { borderColor: "transparent" } : {}
-	const [css] = useStyletron();
 
 	return `${className} ${css({
 		...ListItemStyle({
@@ -38,8 +45,7 @@ const utilClassName = (className: any, props: any, disabled: any, isHighlighted:
 	})}`
 }
 
-const utilEnhancer = (item: any) => {
-	const [css] = useStyletron();
+const utilEnhancer = (item: any, css: any) => {
 	if (typeof item.icon == 'string') {
 		return (
 			<MIcon
@@ -67,7 +73,7 @@ const utilEnhancer = (item: any) => {
 
 export const BasicItemOption = (item: TItem) => {
 	const [css] = useStyletron();
-	const enhancer = utilEnhancer(item);
+	const enhancer = utilEnhancer(item, css);
 
 	return (
 		<div id={String(item?.id)} className={css({
@@ -117,12 +123,13 @@ export const BasicItem = (props: any) => {
 		onFocus,
 		onBlur,
 		...rest } = props;
+
 	const [css] = useStyletron();
 	const [ariaSelected, setAriaSelected] = useState<any>("false");
 	const _role = disabled ? {} : { role: "button", tabIndex: 0 }
 	return (
 		<div {..._role}
-			className={utilClassName(className, props, disabled, isHighlighted, subItemContent, selected, theme, size)}
+			className={utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css })}
 			onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 			onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
 			aria-selected={ariaSelected}
@@ -150,7 +157,7 @@ export const BasicItem = (props: any) => {
 
 export const SplitItemOption = (item: TItem) => {
 	const [css] = useStyletron();
-	const enhancer = utilEnhancer(item);
+	const enhancer = utilEnhancer(item, css);
 	const [isOpen, setIsOpen] = useState<boolean>(false);
 	const _selectedBg = item.subItemContent && item?.selected ? {
 		marginTop: 'var(--epods--space-inset-negative-xs)',
@@ -227,7 +234,7 @@ export const SplitItemOption = (item: TItem) => {
 						}
 					}} >
 					<span>
-						<Button iconBefore="navigate_next" theme="minimal" size={item.size == "large" ? "compact" : "mini"} shape='last' isSelected={isOpen}
+						<Button iconBefore="navigate_next" theme="minimal" size={item.size === "large" ? "compact" : "mini"} shape='last' isSelected={isOpen}
 							disabled={item?.disabled}
 							className={css({
 								borderLeft: "1px solid var(--epods--color-border-light) !important",
@@ -271,7 +278,7 @@ export const SplitItem = (props: any) => {
 	const _role = disabled ? {} : { role: "button", tabIndex: 0 };
 	return (
 		<div {..._role}
-			className={utilClassName(className, props, disabled, isHighlighted, subItemContent, selected, theme, size) + ' ' +
+			className={utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css }) + ' ' +
 				css({
 					paddingTop: 'var(--epods--space-inset-xxs)',
 					paddingBottom: 'var(--epods--space-inset-xxs)',
@@ -304,7 +311,7 @@ export const SplitItem = (props: any) => {
 
 export const SubListItemOption = (item: TItem) => {
 	const [css] = useStyletron();
-	const enhancer = utilEnhancer(item);
+	const enhancer = utilEnhancer(item, css);
 
 	return (
 		<div id={String(item?.id)} className={css({
@@ -368,7 +375,7 @@ export const SubListItem = (props: any) => {
 			{disabled
 				?
 				<div {..._role}
-					className={utilClassName(className, props, disabled, _visited, subItemContent, selected, theme, size)}
+					className={utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size, css })}
 					onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 					onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
 					aria-selected={ariaSelected}
@@ -411,7 +418,7 @@ export const SubListItem = (props: any) => {
 					}}
 				>
 					<div {..._role}
-						className={utilClassName(className, props, disabled, _visited, subItemContent, selected, theme, size)}
+						className={utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size, css })}
 						onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 						onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
 						aria-selected={ariaSelected}
