@@ -258,7 +258,7 @@ exports[`DataTree component filters the data 1`] = `
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
                 role="button"
-                tabindex="1"
+                tabindex="0"
               >
                 <span
                   class="epo_ag epo_e8 epo_e7 epo_fe epo_ff epo_fg epo_fh epo_fi"
@@ -328,7 +328,7 @@ exports[`DataTree component filters the data 1`] = `
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
                 role="button"
-                tabindex="1"
+                tabindex="0"
               >
                 <span
                   class="epo_ag epo_e8 epo_e7 epo_fe epo_ff epo_fg epo_fh epo_fi"
@@ -401,7 +401,7 @@ exports[`DataTree component filters the data 1`] = `
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
                 role="button"
-                tabindex="1"
+                tabindex="0"
               >
                 <span
                   class="epo_ag epo_e8 epo_e7 epo_fe epo_ff epo_fg epo_fh epo_fi"
@@ -474,7 +474,7 @@ exports[`DataTree component filters the data 1`] = `
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
                 role="button"
-                tabindex="1"
+                tabindex="0"
               >
                 <span
                   class="epo_ag epo_e8 epo_e7 epo_fe epo_ff epo_fg epo_fh epo_fi"
@@ -792,7 +792,7 @@ exports[`DataTree component is rendered 1`] = `
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
                 role="button"
-                tabindex="1"
+                tabindex="0"
               >
                 <span
                   class="epo_ag epo_e8 epo_e7 epo_fe epo_ff epo_fg epo_fh epo_fi"
@@ -862,7 +862,7 @@ exports[`DataTree component is rendered 1`] = `
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
                 role="button"
-                tabindex="1"
+                tabindex="0"
               >
                 <span
                   class="epo_ag epo_e8 epo_e7 epo_fe epo_ff epo_fg epo_fh epo_fi"
@@ -935,7 +935,7 @@ exports[`DataTree component is rendered 1`] = `
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
                 role="button"
-                tabindex="1"
+                tabindex="0"
               >
                 <span
                   class="epo_ag epo_e8 epo_e7 epo_fe epo_ff epo_fg epo_fh epo_fi"
@@ -1008,7 +1008,7 @@ exports[`DataTree component is rendered 1`] = `
                 data-epo="epo-tag-30x"
                 part="epo-tag-30x"
                 role="button"
-                tabindex="1"
+                tabindex="0"
               >
                 <span
                   class="epo_ag epo_e8 epo_e7 epo_fe epo_ff epo_fg epo_fh epo_fi"
