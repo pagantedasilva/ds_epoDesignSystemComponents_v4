@@ -9,7 +9,7 @@ import * as meta from '../../meta-data.json';
 import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderWidth } from '../../Utilities/utils/Theming';
 import { Button } from '../Button';
-import { Popover, StatefulPopover } from '../Popover';
+import { StatefulPopover } from '../Popover';
 
 const hasListSubItems = (item: any) => Array.isArray(item.subList) && item.subList.length > 0;
 
@@ -41,6 +41,14 @@ export const RenderBasicItemsList = (item: TItem) => {
 		{ item.icon }
 	}
 
+	if (!item.id) {
+		console.warn(
+			"DS components - The list has items without ids. It is recommended to add id on each item.",
+		);
+	}
+
+	const itemId = item.id ? String(item?.id) : '';
+
 	return (
 		<div
 			style={{
@@ -49,7 +57,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 				alignItems: 'center',
 				width: '100%',
 			}}
-			id={String(item?.id)}
+			id={itemId}
 		>
 			<div
 				style={{
@@ -70,19 +78,23 @@ export const RenderBasicItemsList = (item: TItem) => {
 					{item.label}
 				</div>
 			</div>
-			{hasListSubItems(item) && (
-				<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
-			)}
-			{item.subItemContent && (
-				<div onClick={(e) => {
-					e.stopPropagation()
-				}}>
-					<StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
-						<Button />
-					</StatefulPopover>
-				</div>
-			)}
-		</div>
+			{
+				hasListSubItems(item) && (
+					<MIcon icon="navigate_next" size="var(--epods--icon-size-small)" title="navigate_next" />
+				)
+			}
+			{
+				item.subItemContent && (
+					<div onClick={(e) => {
+						e.stopPropagation()
+					}}>
+						<StatefulPopover inverted content={item.subItemContent} placement={item.subItemPosition}>
+							<Button />
+						</StatefulPopover>
+					</div>
+				)
+			}
+		</div >
 	);
 };
 

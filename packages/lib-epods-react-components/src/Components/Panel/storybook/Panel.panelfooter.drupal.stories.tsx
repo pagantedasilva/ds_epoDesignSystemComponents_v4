@@ -85,7 +85,7 @@ export const Example = () => {
 				onKeyDown={(e: any) => handleClick(e)}>
 				<PlaceholderComponent className="mt-0 mb-0" />
 				<PanelFooter>
-					<Link as="button" onClick={() => null} disabled>
+					<Link as="button" onClick={() => null}>
 						Link as button
 					</Link>
 					<div>

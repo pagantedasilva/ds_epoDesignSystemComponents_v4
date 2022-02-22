@@ -27,5 +27,5 @@ export const View = React.forwardRef(({ size = "small", theme = "default", custo
       }
     }
   } as any);
-  return <SlideIn {...rest} ref={ref} {...{ theme: theme }} />;
+  return <SlideIn {...rest} ref={ref} {...{ theme: theme }} role="alert" />;
 });

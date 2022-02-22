@@ -59,7 +59,7 @@ export const Example = () => {
 				mode={'radio'}
 				initialState={{ selected: 1 }} >
 				<TButton tooltip={{
-					content: 'TButton component',
+					content: 'TButton component of radiogroup',
 					placement: 'bottomLeft',
 				}}>Label</TButton>
 				<Button>Label</Button>

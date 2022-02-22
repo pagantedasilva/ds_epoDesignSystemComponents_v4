@@ -44,7 +44,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 				part: `epo-tag-${meta.version}`,
 				className: `tag ${props.className}`,
 				role: 'button',
-				tabIndex: 1,
+				tabIndex: 0,
 			},
 		},
 		Action: {
@@ -85,7 +85,7 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 							theme="minimal"
 							aria-label="Remove"
 							disabled={props.disabled}
-							tabIndex={1}
+							tabIndex={0}
 							overrides={{
 								BaseButton: {
 									style: {
