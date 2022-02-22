@@ -9,7 +9,7 @@ exports[`Tag component is rendered 1`] = `
   data-testid="epo-tag"
   part="epo-tag-30x"
   role="button"
-  tabindex="1"
+  tabindex="0"
 >
   <span
     class="epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo"
@@ -32,7 +32,7 @@ exports[`Tag component is rendered 1`] = `
         data-epo="epo-button-30x"
         overrides="[object Object]"
         part="epo-button-30x"
-        tabindex="1"
+        tabindex="0"
         theme="minimal"
       >
         <i
@@ -56,7 +56,7 @@ exports[`Tag component is rendered in disabled mode 1`] = `
   data-testid="epo-tag-disabled"
   part="epo-tag-30x"
   role="button"
-  tabindex="1"
+  tabindex="0"
 >
   <span
     class="epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_e9"
@@ -80,7 +80,7 @@ exports[`Tag component is rendered in disabled mode 1`] = `
         disabled=""
         overrides="[object Object]"
         part="epo-button-30x"
-        tabindex="1"
+        tabindex="0"
         theme="minimal"
       >
         <i
@@ -107,7 +107,7 @@ exports[`Tag component is rendered with closed button and onClick event 1`] = `
     data-testid="epo-tag-click"
     part="epo-tag-30x"
     role="button"
-    tabindex="1"
+    tabindex="0"
   >
     <span
       class="epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo"
@@ -133,7 +133,7 @@ exports[`Tag component is rendered with closed button and onClick event 1`] = `
           data-epo="epo-button-30x"
           overrides="[object Object]"
           part="epo-button-30x"
-          tabindex="1"
+          tabindex="0"
           theme="minimal"
         >
           <i
@@ -157,7 +157,7 @@ exports[`Tag component is rendered without closed button 1`] = `
   data-testid="epo-tag-closeable"
   part="epo-tag-30x"
   role="button"
-  tabindex="1"
+  tabindex="0"
 >
   <span
     class="epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo"
