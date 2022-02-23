@@ -71,6 +71,23 @@ describe('Button-group component', () => {
 		expect(getByTestId('epo-buttongroup-radio')).toMatchSnapshot();
 	});
 
+	test('move with arrows', () => {
+		// THIS TEST IS NOT CORRECT
+		const ButtonGroupWithTheme = wrappedWithTheme(
+			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
+		);
+		const { container } = render(<ButtonGroupWithTheme />);
+		fireEvent.focus(screen.getByLabelText('button group').getElementsByClassName('icon-library_books')[0]);
+		expect(container.querySelector('.btn01')).toHaveAttribute('aria-expanded', 'false');
+		fireEvent.keyDown(container, {
+			key: "ArrowRight",
+			code: "ArrowRight",
+			keyCode: 39,
+			charCode: 39
+		})
+		expect(container.querySelector('.btn01')).toHaveAttribute('aria-expanded', 'false');
+	});
+
 	test('is rendered with checkbox buttons', () => {
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Checkbox data-testid="epo-buttongroup-checkbox">Checkbox</Checkbox>,
