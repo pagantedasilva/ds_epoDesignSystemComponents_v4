@@ -16,6 +16,7 @@ export default {
 		positive: { table: { category: 'Theme and layout' } },
 		error: { table: { category: 'Theme and layout' } },
 		warning: { table: { category: 'Theme and layout' } },
+		clearable: { table: { category: 'Theme and layout' } },
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
@@ -60,7 +61,7 @@ export default {
 		docs: {
 			source: {
 				type: 'code',
-				code: `export const Example = ({ error, positive, disabled, ...args }: IExampleTypes) => {
+				code: `export const Example = ({ error, positive, disabled, warning, ...args }: IExampleTypes) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef();
 	return (
@@ -74,6 +75,7 @@ export default {
 				caption="Optional help text	"
 				error={error}
 				positive={positive}
+				warning={warning}
 				disabled={disabled}
 				label={
 					<>
@@ -90,6 +92,8 @@ export default {
 					data-test="test"
 					value={value}
 					aria-label="Real label"
+					warning={warning}
+					disabled={disabled}
 					onChange={(e: any) => {
 						setValue(e.target.value);
 						console.log(myRef);
@@ -111,7 +115,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, positive, disabled, size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, positive, disabled, size, warning, ...args }: IPropTypes) => {
 	const [value, setValue] = useState('Default');
 	const myRef = React.createRef();
 	return (
@@ -122,10 +126,11 @@ export const PlaygroundLite = ({ error, positive, disabled, size, ...args }: IPr
 			}}
 		>
 			<FormControl
-				caption="Optional help text	"
+				caption="Optional help text"
 				error={error}
 				positive={positive}
 				disabled={disabled}
+				warning={warning}
 				size={size}
 				label={
 					<>
@@ -143,6 +148,8 @@ export const PlaygroundLite = ({ error, positive, disabled, size, ...args }: IPr
 					value={value}
 					size={size}
 					aria-label="Real label"
+					warning={warning}
+					disabled={disabled}
 					onChange={(e: any) => {
 						setValue(e.target.value);
 						console.log(myRef);
