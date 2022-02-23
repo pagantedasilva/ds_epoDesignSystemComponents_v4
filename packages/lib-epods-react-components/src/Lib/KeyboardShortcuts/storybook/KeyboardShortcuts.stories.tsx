@@ -7,6 +7,7 @@ import { StatefulTooltip } from '../../../Components/Tooltip/viewStateful';
 import { focusRing } from '../../../Themes/base/focusRing';
 import { useKeyboardShortcut } from '../hooks/useKeyboardShortcut';
 import { KeyboardShortcutsProvider } from '../KeyboardShortcutsProvider';
+import { Story } from '@storybook/addon-docs/blocks';
 
 export default {
 	title: 'Experimental/KeyboardShortcuts',
@@ -63,59 +64,78 @@ const withProvider = Story => (
 				isOverridable: false,
 			},
 			{
-				id: 'M1',
+				id: 'W1',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 1',
 				initialKeys: 'meta+1',
 			},
 			{
-				id: 'M2',
+				id: 'W2',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 2',
 				initialKeys: 'meta+2',
 			},
 			{
-				id: 'M3',
+				id: 'W3',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 3',
 				initialKeys: 'meta+3',
 			},
 			{
-				id: 'M4',
+				id: 'W4',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 4',
 				initialKeys: 'meta+4',
 			},
 			{
-				id: 'M5',
+				id: 'W5',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 5',
 				initialKeys: 'meta+5',
 			},
 			{
-				id: 'M6',
+				id: 'W6',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 6',
 				initialKeys: 'meta+6',
 			},
 			{
-				id: 'M7',
+				id: 'W7',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 7',
 				initialKeys: 'meta+7',
 			},
 			{
-				id: 'M8',
+				id: 'W8',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 8',
 				initialKeys: 'meta+8',
 			},
 			{
-				id: 'M9',
+				id: 'W9',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 9',
 				initialKeys: 'meta+9',
 			},
+			{
+				id: 'Wundefined',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 12',
+				initialKeys: 'meta+C',
+			},
+			{
+				id: 'widget-collapse',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 10',
+				initialKeys: 'meta+A',
+			},
+			{
+				id: 'widget-expand',
+				group: 'Miscellaneous',
+				name: 'Shortcut title 11',
+				initialKeys: 'meta+B',
+			},
+
 		]}
 	>
 		<Story />
@@ -165,7 +185,7 @@ const WidgetBase = styled('div', {
 export const Widget: React.FC<React.ComponentProps<'div'> & {
 	id: number;
 	title: string;
-}> = ({ id, title, children, ...rest }) => {
+}> & any = ({ id, title, children, ...rest }) => {
 	const ref = React.useRef<HTMLDivElement>();
 	const [isCollapsed, setIsCollapsed] = React.useState(false);
 
@@ -216,6 +236,7 @@ export const Widget: React.FC<React.ComponentProps<'div'> & {
 		</div>
 	);
 };
+Widget.decorators = [withProvider];
 
 export const MFE = () => {
 	const root = useKeyboardShortcut({
