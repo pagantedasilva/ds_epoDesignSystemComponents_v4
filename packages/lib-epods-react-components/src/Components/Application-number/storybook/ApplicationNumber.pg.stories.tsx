@@ -14,6 +14,7 @@ export default {
 		number: { table: { category: 'Layout' } },
 		dossierNumber: { table: { category: 'Layout' } },
 		contextMenu: { table: { disable: true } },
+		procedureType: { table: { category: 'Layout' }, control: { type: 'select' }, options: ['a', 'b'] },
 	},
 	parameters: {
 		docs: {

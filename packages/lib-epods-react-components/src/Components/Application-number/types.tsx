@@ -107,6 +107,6 @@ export interface ISharedOwnProps {
 type ISharedExternalProps = {};
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+interface ISmartOwnStateToDummyProps { }
 
 export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;
