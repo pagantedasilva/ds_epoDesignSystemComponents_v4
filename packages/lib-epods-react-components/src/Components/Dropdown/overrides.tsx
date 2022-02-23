@@ -141,7 +141,7 @@ export const overrides = (
 				...args
 			}: any) => {
 				const onKeyPress = (e: any) => {
-					e.target.click();
+					e.target?.click();
 					selectRef.current.focus();
 				};
 
@@ -154,6 +154,7 @@ export const overrides = (
 						}}
 						onKeyPress={onKeyPress}
 						placement="left"
+						{...args}
 					/>
 				);
 			},

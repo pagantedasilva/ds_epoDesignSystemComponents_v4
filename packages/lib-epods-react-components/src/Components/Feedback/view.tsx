@@ -1,6 +1,6 @@
 import React from 'react';
 import { useStyletron } from 'baseui';
-import { Toast, ToastOverrides } from 'baseui/toast';
+import { Toast } from 'baseui/toast';
 import { Link } from '../Link';
 import { MIcon } from '../Icon';
 import {
@@ -16,7 +16,7 @@ import {
 } from './styles';
 import { IDummyProps } from './types';
 import { overrides as customOverrides } from './overrides';
-import { StatefulTooltip, Tooltip } from '../Tooltip';
+import { StatefulTooltip } from '../Tooltip';
 import { mergeOverrides } from 'baseui';
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
@@ -80,7 +80,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								<StatefulTooltip
 									placement={'bottom'}
 									ignoreBoundary
-									content={props.title || automaticTitles[kind]} // TODO: review v.3 confirm the tooltip is above of the feedback box
+									content={props.title || automaticTitles[kind]}
 								>
 									<MIcon tabindex="0" icon={kindIcon} color={colorIcon} size={'24px'}></MIcon>
 								</StatefulTooltip>
