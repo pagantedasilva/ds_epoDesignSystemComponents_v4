@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, cleanup, getByTestId } from '@testing-library/react';
+import { render, cleanup, getByTestId, screen } from '@testing-library/react';
 
 import { Badge } from '../index';
 import { Themes } from '../storybook/Badge.stories';
@@ -57,5 +57,21 @@ describe('Badge Component Tests', () => {
 		expect(style.color).toBe('white');
 		style.color = 'red';
 		expect(style.color).toBe('red');
+	});
+
+	test('render mini size', () => {
+		const TestComponent = withStyletronProvider(
+			withThemeProvider(() => <Badge data-testid="test-badge-color" size="mni"></Badge>),
+		);
+		const { container } = render(<TestComponent />);
+		const viewportTestId = getByTestId(container, 'test-badge-color');
+		const style = getComputedStyle(viewportTestId);
+
+		screen.debug();
+
+		style.color = 'white';
+		expect(style.color).toBe('white2');
+		// style.color = 'red';
+		// expect(style.color).toBe('red');
 	});
 });
