@@ -6,7 +6,7 @@ export interface IBadgeColors {
 	grey: 'grey';
 	red: 'red';
 }
-export type TSize = 'mini' | 'compact' | 'default' | 'large';
+export type TSize = 'mini' | 'compact' | 'default' | 'large' | string;
 
 export interface IBadgeProps extends React.ComponentPropsWithRef<'span'> {
 	/**
