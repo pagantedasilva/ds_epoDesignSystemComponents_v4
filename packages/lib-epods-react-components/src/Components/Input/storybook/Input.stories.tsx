@@ -205,7 +205,7 @@ export const Number = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} caption={() => 'Input number'}>
+				<FormControl label={'Warning'} warning caption={() => 'Input number'}>
 					<Input
 						type="number"
 						placeholder="Placeholder"
@@ -281,7 +281,7 @@ export const Password = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} caption={() => 'Input password'}>
+				<FormControl label={'Warning'} warning caption={() => 'Input password'}>
 					<Input
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
@@ -324,7 +324,7 @@ export const Colour = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} caption={() => 'Input color'}>
+				<FormControl label={'Warning'} warning caption={() => 'Input color'}>
 					<Input type="color" placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
