@@ -1,6 +1,5 @@
 import React from 'react';
-import { styled } from 'baseui';
-import { useStyletron } from 'baseui';
+import { styled, useStyletron } from 'baseui';
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { MIcon } from '../Icon';
 import { StyletronComponent } from 'styletron-react';
@@ -39,6 +38,10 @@ export const SidebarGroup: React.FC<SidebarGroupProps> = ({ children, size, ...r
 const StyledSidebarItem = styled<SidebarItemProps, 'a', typeof Theme>('a', itemStyles);
 const StyledSidebarItemAsButton = styled<SidebarItemProps, 'button', typeof Theme>('button', itemStyles);
 
+const renderAsButtonOrNot = (as: string | React.ComponentClass<any, any> | React.FunctionComponent<any>) => as === 'button'
+	? StyledSidebarItemAsButton
+	: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
+
 export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	as = 'a',
 	hasTooltip = true,
@@ -54,9 +57,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 	const Component: StyletronComponent<any> =
 		as === 'a'
 			? StyledSidebarItem
-			: as === 'button'
-				? StyledSidebarItemAsButton
-				: styled<SidebarItemProps, any, typeof Theme>(as, itemStyles);
+			: renderAsButtonOrNot(as)
 
 	const Item: React.FC = props => (
 		<Component
@@ -67,8 +68,8 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 			icononly={isCollapsible ? isCollapsible?.toString() : 'false'}
 			{...(isactive === 'true' ? { 'aria-current': 'location' } : {})}
 			data-epo="epo-sidebar-item"
-			// // TODO: we should be using a tooltip, but meanwhile, this
-			// // provides some help for mouse users.
+			// TODO: we should be using a tooltip, but meanwhile, this
+			// provides some help for mouse users.
 			{...props} // {...(isCollapsed ? { title: children } : {})}
 			{...rest}
 		>
@@ -90,9 +91,7 @@ export const SidebarItem: ComponentWithAs<any, SidebarItemProps> = ({
 				className={`${isCollapsed && 'sr-only'} ${css({
 					...STYLES.LABEL,
 					color: 'inherit',
-					// isactive === 'true' ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
 				})}`}
-			//hidden={isCollapsible ? isCollapsed : false}
 			>
 				{children}
 			</span>
@@ -205,12 +204,14 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	const OverlayButton: StyletronComponent<any> = StyledSidebarItemAsButton;
 
+	const contentShadow = asOverlay && !isCollapsed
+		? 'var(--epods--box-shadow-fifth-right)'
+		: 'none'
+
 	const overShadow = () => {
 		return isContentPushed
 			? 'none'
-			: asOverlay && !isCollapsed
-				? 'var(--epods--box-shadow-fifth-right)'
-				: 'none';
+			: contentShadow;
 	}
 
 	const cssVersion = `epo-sidebar-${meta.version}`;
@@ -224,6 +225,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 
 	const iconNavigation = isCollapsed || isHoverActive ? 'expand_area' : 'collapsed_area';
 	const navigationLabel = isCollapsed ? 'Expand' : 'Collapse';
+	const iconType = isContentPushed ? 'collapsed_area' : 'expand_area';
 
 	return (
 		<SidebarContext.Provider
@@ -299,7 +301,7 @@ export const CustomSidebar: React.FC<IDummyProps> = ({
 						onMouseLeave={onMouseLeave}
 					>
 						<MIcon
-							icon={isContentPushed ? 'collapsed_area' : 'expand_area'}
+							icon={iconType}
 							color="var(--epods--color-text-primary)"
 							size="small"
 						/>
