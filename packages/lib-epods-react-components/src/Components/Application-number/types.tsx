@@ -61,7 +61,7 @@ export type TContextMenuItems = {
 };
 
 export type TProcedureTypes =
-	| 'pct'
+	| 'PCT'
 	| 'EP'
 	| 'NS_BO'
 	| 'NS_FA'
