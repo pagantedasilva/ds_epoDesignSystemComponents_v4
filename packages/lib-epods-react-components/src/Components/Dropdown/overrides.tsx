@@ -155,6 +155,7 @@ export const overrides = (
 						onKeyPress={onKeyPress}
 						placement="left"
 						{...args}
+						aria-label={undefined}
 					/>
 				);
 			},
