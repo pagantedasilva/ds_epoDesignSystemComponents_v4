@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, cleanup, getByTestId, screen } from '@testing-library/react';
+import { render, cleanup, getByTestId } from '@testing-library/react';
 
 import { Badge } from '../index';
 import { Themes } from '../storybook/Badge.stories';
