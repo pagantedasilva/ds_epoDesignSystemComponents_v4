@@ -20,7 +20,7 @@ export interface IPropTypes {
 	hideSelected?: boolean;
 }
 
-export const SplitButton = React.forwardRef((props: IPropTypes, ref: any) => {
+export const SplitButton = React.forwardRef((props: IPropTypes & React.ComponentPropsWithRef<'span'>, ref: any) => {
 	const {
 		labeledBy = 'label',
 		label,
