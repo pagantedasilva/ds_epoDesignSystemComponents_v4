@@ -9,11 +9,13 @@ export default {
 	title: 'Drupal/Information/ApplicationNumber',
 	component: ApplicationNumber,
 	argTypes: {
-		language: { table: { category: 'Layout' } },
-		phase: { table: { category: 'Layout' } },
-		number: { table: { category: 'Layout' } },
+		language: { table: { category: 'Layout' }, defaultValue: "EN" },
+		phase: { table: { category: 'Layout' }, defaultValue: "search" },
+		procedureType: { table: { category: 'Layout' }, defaultValue: "PCT" },
+		number: { table: { category: 'Layout' }, defaultValue: "1234 567 89" },
 		dossierNumber: { table: { category: 'Layout' } },
 		contextMenu: { table: { disable: true } },
+		procedureType: { table: { category: 'Layout' }, control: { type: 'select' }, options: ['a', 'b'] },
 	},
 	parameters: {
 		docs: {
@@ -30,8 +32,8 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ phase = 'search', number = 'PCT 1234 567 89', ...args }: IDummyProps) => (
+export const PlaygroundLite = ({ phase, number, language, dossierNumber, procedureType }: IDummyProps) => (
 	<div className="p-m">
-		<ApplicationNumber {...args} number={number} phase={phase} />
+		<ApplicationNumber procedureType={procedureType} number={number} phase={phase} language={language} dossierNumber={dossierNumber} />
 	</div>
 );

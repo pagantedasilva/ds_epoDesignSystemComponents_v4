@@ -3,6 +3,14 @@ import { Drawer, IPropTypes } from './DrawerDoc';
 import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
+import { ArrowUpward } from '../../../Icons/ArrowUpward'
+import { ArrowBack } from '../../../Icons/ArrowBack'
+import { ArrowForward } from '../../../Icons/ArrowForward'
+import { ArrowDownward } from '../../../Icons/ArrowDownward'
+
+
+
 export default {
 	title: 'Drupal/Overlays/Drawer',
 	component: Drawer,
@@ -86,7 +94,7 @@ export const PlaygroundLite = ({
 				onClick={() => {
 					setOpenDrawer1(true);
 				}}
-				iconBefore="arrow_upward"
+				startEnhancer={<ArrowUpward size="small" />}
 			>From top</Button>
 			<Drawer
 				{...args}
@@ -111,7 +119,7 @@ export const PlaygroundLite = ({
 				onClick={() => {
 					setOpenDrawer2(true);
 				}}
-				iconBefore="arrow_back"
+				startEnhancer={<ArrowBack size="small" />}
 			>From left</Button>
 			<Drawer
 				{...args}
@@ -136,7 +144,7 @@ export const PlaygroundLite = ({
 				onClick={() => {
 					setOpenDrawer3(true);
 				}}
-				iconBefore="arrow_forward"
+				startEnhancer={<ArrowForward size="small" />}
 			>From right</Button>
 			<Drawer
 				{...args}
@@ -161,7 +169,7 @@ export const PlaygroundLite = ({
 				onClick={() => {
 					setOpenDrawer4(true);
 				}}
-				iconBefore="arrow_downward"
+				startEnhancer={<ArrowDownward size="small" />}
 			>From bottom</Button>
 			<Drawer
 				{...args}

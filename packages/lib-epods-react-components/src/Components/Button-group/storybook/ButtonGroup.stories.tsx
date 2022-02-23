@@ -224,12 +224,12 @@ export const Tooltips = (args: IPropTypes) => {
 	return (
 		<ButtonGroup theme="toggle">
 			<StatefulTooltip content={'Tooltip for left button'}>
-				<span>
-					<Button iconBefore="library_books" shape="first" />
+				<span className="btn01">
+					<Button iconBefore="library_books" shape="first" className="btn01-focus" />
 				</span>
 			</StatefulTooltip>
 			<StatefulTooltip content={'Tooltip for right button'}>
-				<span>
+				<span className="btn02">
 					<Button iconBefore="collections_bookmark" shape="last" />
 				</span>
 			</StatefulTooltip>
