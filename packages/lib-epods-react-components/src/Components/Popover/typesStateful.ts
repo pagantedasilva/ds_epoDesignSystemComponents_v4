@@ -29,7 +29,7 @@ export interface TriggerType {
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
 
-export interface TETHER_PLACEMENT {
+export interface TetherPlacement {
 	auto: 'auto';
 	topLeft: 'topLeft';
 	top: 'top';
@@ -68,33 +68,37 @@ type ISharedProps = ISharedOwnProps & BaseCustomProps;
  * ---------------------------------
  */
 export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
-export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+export type ISmartCustomProps = ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
+// Sonar cube recommends us to remove interfaces with empty members
+// export interface ISmartOwnProps {}
 
-export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+// Sonar cube recommends us to remove interfaces with empty members
+// export type ISmartState = ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+// Sonar cube recommends us to remove interfaces with empty members
+// interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-export interface ISmartOwnStateToDummyProps {}
+// Sonar cube recommends us to remove interfaces with empty members
+// export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
  * Dummy Component types
  * ----------------------------------
  */
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+export type IDummyProps = ISharedProps & ISharedExternalProps;
 
-export interface IDummyOwnProps {}
+// export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------
  * Types for event handlings
  * ----------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+// export interface IHandlers {
+// 	// onChangeHandler: SelectProps['onChange'];
+// }

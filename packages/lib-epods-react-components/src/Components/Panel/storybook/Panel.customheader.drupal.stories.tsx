@@ -46,7 +46,7 @@ export default {
 								e.stopPropagation();
 							}}
 						>
-							<small className="mr-s my-0 brand-grey-color">{status ? '' : ' Some summary '}</small>
+							<small className="mr-s my-0 text-ds-dark">{status ? '' : ' Some summary '}</small>
 							<Button theme="tertiary" size="mini">Action</Button>
 						</div>
 					</div>
@@ -98,7 +98,7 @@ export const Example = () => {
 								e.stopPropagation();
 							}}
 						>
-							<small className="mr-s my-0 brand-grey-color">{status ? '' : ' Some summary '}</small>
+							<small className="mr-s my-0 text-ds-dark">{status ? '' : ' Some summary '}</small>
 							<Button theme="tertiary" size="mini">Action</Button>
 						</div>
 					</div>

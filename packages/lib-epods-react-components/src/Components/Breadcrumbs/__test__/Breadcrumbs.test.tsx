@@ -41,7 +41,7 @@ describe('Breadcrumbs component', () => {
 	test('is rendered with icons', () => {
 		const BreadcrumbsWithTheme = wrappedWithTheme(
 			<Breadcrumbs data-testid="epo-breadcrumbs">
-				<Link href="#parent" iconBefore="home" data-testid="epo-link" className="icon-small text-brand-light" />
+				<Link href="#parent" iconBefore="home" data-testid="epo-link" className="icon-small" />
 				<Link href="#parent">Link 1</Link>
 				<Link href="#parent">Link 2</Link>
 				<span>current</span>

@@ -96,7 +96,7 @@ export const Variants = (args: IPropTypes) => {
 								e.stopPropagation();
 							}}
 						>
-							<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some summary '}</p>
+							<p className="mr-s my-0 text-ds-dark">{value ? '' : ' Some summary '}</p>
 							<Button theme="tertiary">Action</Button>
 						</div>
 					</div>

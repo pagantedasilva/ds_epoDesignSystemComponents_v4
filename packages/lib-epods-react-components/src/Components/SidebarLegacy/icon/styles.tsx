@@ -133,7 +133,7 @@ export const svgStyles = (props: any) => {
 		case 'dialog':
 			iconStyles = dialogIconStyle;
 			iconSize = 'var(--epods--icon-large)';
-			iconColor = 'var(--epods--color-brand-grey)';
+			iconColor = 'var(--epods--color-text-ds-dark)';
 			break;
 
 		case 'sideBar':

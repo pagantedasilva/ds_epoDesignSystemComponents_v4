@@ -29,13 +29,14 @@ module.exports = {
 		'!src/Components/**/*.stories.{js,jsx,ts,tsx}',
 		'!src/Components/**/styles.{js,jsx,ts,tsx}',
 		'!src/Components/**/utils.{js,jsx,ts,tsx}',
-		'!src/Components/**/exampleData.tsx',
 		'!src/Components/Patterns/**',
 		'!src/Components/Accordion/**',
 		'!src/Components/SidebarLegacy/**',
 		'!src/Components/Calendar-base/**',
 		'!src/Components/Column/**',
 		'!src/Components/Column-group/**',
+		'!src/Components/Flexlayout/**',
+		'!src/Components/Filter/**',
 		'!src/Components/Row/**',
 		'!src/Components/Dropdown-panel/**',
 		'!src/Components/External-panel/**',
@@ -49,9 +50,10 @@ module.exports = {
 		'!src/Components/**/features/**',
 		'!src/Components/**/__test__/**',
 		'!src/Components/**/storybook/**',
-		'!src/Components/**/base/**',
-		'!src/base/**',
+		'!src/Components/**/base/*.{js,jsx,ts,tsx}',
+		'!src/base/*.{js,jsx,ts,tsx}',
 		'!src/Components/**/exampleData.tsx',
+		'!src/Components/Data-tree/exampleData.tsx'
 	],
 	// coverageThreshold: {
 	// 	global: {

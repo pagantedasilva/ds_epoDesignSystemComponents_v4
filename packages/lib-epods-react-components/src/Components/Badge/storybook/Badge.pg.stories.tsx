@@ -1,5 +1,5 @@
 import React from 'react';
-import { Badge, IPropTypes } from './BadgeDoc';
+import { Badge, BadgeProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
@@ -10,13 +10,13 @@ export default {
 		color: { table: { disable: true }, control: { type: 'color' } },
 		size: {
 			table: { category: 'Theming and layout' },
-			control: { type: 'radio' },
+			control: { type: 'select' },
 			options: ['default', 'compact'],
 		},
 		disabled: {
 			table: { category: 'Theming and layout' },
-			control: { type: 'radio' },
 			options: [true, false],
+			control: { type: 'radio' },
 		},
 		children: { table: { category: 'Content' }, defaultValue: "50", control: { type: 'text' } },
 		id: { table: { disable: true } },
@@ -38,7 +38,7 @@ export default {
 		},
 	},
 };
-export const PlaygroundLite = ({ children = 50, theme, disabled, size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ children = 50, theme, disabled, size, ...args }: BadgeProps) => {
 	return (
 		<div className="p-m">
 			<Badge theme={theme} disabled={disabled} size={size}>{children}</Badge>

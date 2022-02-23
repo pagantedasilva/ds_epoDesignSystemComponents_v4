@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';
@@ -61,6 +61,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 				backgroundColor: 'transparent',
 				marginLeft: 'var(--epods--header-menu-margin-left)',
 				padding: '0',
+				display: 'inline-flex',
 			})}
 		>
 			<MIcon icon="apps" color="var(--epods--header-menu-color)" />

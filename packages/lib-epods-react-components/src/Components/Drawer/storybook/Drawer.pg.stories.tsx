@@ -87,7 +87,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer1(true);
 				}}
 				iconBefore="arrow_upward"
-			>Anchor top</Button>
+			>From top</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -112,7 +112,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer2(true);
 				}}
 				iconBefore="arrow_back"
-			>Anchor left</Button>
+			>From left</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -137,7 +137,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer3(true);
 				}}
 				iconBefore="arrow_forward"
-			>Anchor right</Button>
+			>From right</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}
@@ -162,7 +162,7 @@ export const PlaygroundLite = ({
 					setOpenDrawer4(true);
 				}}
 				iconBefore="arrow_downward"
-			>Anchor bottom</Button>
+			>From bottom</Button>
 			<Drawer
 				{...args}
 				mountNode={spanRef.current}

@@ -16,7 +16,7 @@ export const cardRootStyle = (props: IDummyProps) => {
 		...borderRadius('var(--epods--border-radius)'),
 		...borderWidth('1px'),
 		...borderStyle('solid'),
-		...borderColor('var(--epods--color-border)'),
+		...borderColor('var(--epods--color-border-light)'),
 		boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
 		backgroundColor: 'var(--epods--color-bg)',
 		overflow: 'hidden',
@@ -27,7 +27,7 @@ export const CardGeneralStyles = {
 	cardTitleContiner: () => {
 		return {
 			paddingBottom: 'var(--epods--space-inset-m)',
-			borderBottom: 'solid 1px var(--epods--color-border)',
+			borderBottom: 'solid 1px var(--epods--color-border-light)',
 			display: 'flex',
 			alignItems: 'flex-end',
 		} as StyleObject;

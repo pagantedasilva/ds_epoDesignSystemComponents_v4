@@ -40,7 +40,7 @@ export const TreeItemElement = styled<any, 'div', typeof Theme>('div', ({ $theme
 });
 
 export const LabelIcon = ({ icon }: any) => {
-	return <MIcon icon={icon} size="24px" color="var(--epods--color-text-brand-blue)" className="mr-s"></MIcon>;
+	return <MIcon icon={icon} size="24px" color="var(--epods--color-text-ds-blue)" className="mr-s"></MIcon>;
 };
 
 export const LabelContainer = (props: any) => {
@@ -112,23 +112,23 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 	}
 	const clickProps = onClick
 		? {
-				onClick: (e: any) => {
-					e.stopPropagation();
-					onClick(e);
-				},
-				tabIndex: 0,
-				role: 'button',
-				onKeyDown: (e: any) => {
-					e.stopPropagation();
-					onClick(e);
-				},
-		  }
+			onClick: (e: any) => {
+				e.stopPropagation();
+				onClick(e);
+			},
+			tabIndex: 0,
+			role: 'button',
+			onKeyDown: (e: any) => {
+				e.stopPropagation();
+				onClick(e);
+			},
+		}
 		: {};
 	return isOpen ? (
 		<MIcon
 			icon="keyboard_arrow_down"
 			size="18px"
-			color="var(--epods--color-text-brand-blue)"
+			color="var(--epods--color-text-ds-blue)"
 			className={
 				'mr-s ' + onClick &&
 				css({
@@ -142,7 +142,7 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 		<MIcon
 			icon="keyboard_arrow_right"
 			size="18px"
-			color="var(--epods--color-text-brand-blue)"
+			color="var(--epods--color-text-ds-blue)"
 			className={
 				'mr-s ' + onClick &&
 				css({

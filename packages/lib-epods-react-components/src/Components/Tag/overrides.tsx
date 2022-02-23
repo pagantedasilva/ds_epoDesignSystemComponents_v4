@@ -1,7 +1,6 @@
 import React from 'react';
-import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles } from './styles';
+import { tagDefaultStyles, tagActionStyles, tagOutlinedStyles, tagTextStyles, getDisabledTextColor, getTextColor } from './styles';
 import { IDummyProps, TSize } from './types';
-import { getDisabledTextColor, getTextColor } from './styles';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { Tooltip } from '../Tooltip';
 import { Button } from '../Button';
@@ -56,65 +55,45 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, the
 			},
 			props: {
 				'data-testid': 'tag-close-button',
+				'aria-hidden': undefined,
+				role: undefined
 			},
-			/* component: ({ $variant, $theme, $isHovered, $isFocused, ...rest }: any) => {
-				const [css] = useStyletron();
-				return (
-					<Tooltip content={props.disabled ? '' : 'Remove'}>
-						<div className={css(tagActionStyles(props, $variant, $theme, $isFocused, determinatedSize) as any)}
-							{...{
-								'data-testid': 'tag-close-button',
-								role: "button",
-								'aria-label': "Remove",
-								tabIndex: 0,
-							}}>
-							<MIcon
-								icon="close"
-								size={props.size === 'mini' ? '15px' : props.size === 'compact' ? '16px' : 'small'}
-								color="var(--epods--color-text-primary)"
-							/>
-						</div>
-					</Tooltip>
-				)
-			} */
 		},
 		ActionIcon: {
 			component: () => (
 				<Tooltip content={props.disabled ? '' : 'Remove'}>
-					<span>
-						<Button
-							theme="minimal"
-							aria-label="Remove"
-							disabled={props.disabled}
-							tabIndex={0}
-							overrides={{
-								BaseButton: {
-									style: {
-										...paddingSize('0', '0', '0', '0'),
+					<Button
+						theme="minimal"
+						aria-label="Remove"
+						disabled={props.disabled}
+						tabIndex={0}
+						overrides={{
+							BaseButton: {
+								style: {
+									...paddingSize('0', '0', '0', '0'),
+									backgroundColor: 'transparent',
+									height: '18px',
+									cursor: props.disabled ? 'not-allowed' : 'pointer',
+									':hover': {
 										backgroundColor: 'transparent',
-										height: '18px',
-										cursor: props.disabled ? 'not-allowed' : 'pointer',
-										':hover': {
-											backgroundColor: 'transparent',
-										},
 									},
 								},
+							},
+						}}
+					>
+						<MIcon
+							icon="close"
+							aria-hidden="true"
+							style={{
+								cursor: props.disabled ? 'not-allowed' : 'pointer',
+								color: props.disabled
+									? getDisabledTextColor(props.theme)
+									: props.actionIconColor || getTextColor(props.theme),
 							}}
-						>
-							<MIcon
-								icon="close"
-								aria-hidden="true"
-								style={{
-									cursor: props.disabled ? 'not-allowed' : 'pointer',
-									color: props.disabled
-										? getDisabledTextColor(props.theme)
-										: props.actionIconColor || getTextColor(props.theme),
-								}}
-								size="var(--epods--icon-small)"
-							// }
-							/>
-						</Button>
-					</span>
+							size="var(--epods--icon-small)"
+						// }
+						/>
+					</Button>
 				</Tooltip>
 			),
 		},

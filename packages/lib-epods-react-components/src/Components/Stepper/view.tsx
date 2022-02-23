@@ -19,9 +19,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		case 'circle-number':
 			stepShape = 'circle';
 			break;
-		case 'square-number':
-			stepContent = '';
-			break;
 		case 'square-icon':
 			stepContent = 'content-icon';
 			break;
@@ -30,12 +27,13 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			stepAlignment = 'alignment-center';
 			break;
 		default:
-			stepShape = '';
 			stepContent = 'no-content';
 	}
 
+	const _icon = props.icon ? { '--epods--stepper-icon': props.icon } : {};
+
 	return (
-		<div data-testid={testId} data-epo={cssVersion} className={cssVersion}>
+		<div data-testid={testId} data-epo={cssVersion} className={cssVersion} style={_icon as any}>
 			<Steps
 				ref={ref}
 				{...rest}

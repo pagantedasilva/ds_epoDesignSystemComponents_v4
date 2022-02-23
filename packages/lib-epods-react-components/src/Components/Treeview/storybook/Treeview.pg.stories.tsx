@@ -1,17 +1,13 @@
-import React, { useRef } from 'react';
+import React from 'react';
 
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
+import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '../';
 import { TreeView } from '../TreeView';
-import { MIcon } from '../../Icon';
 import { Card } from '../../Card';
-import { Button } from '../../Button';
-import { StatefulPopover } from '../../Popover';
 import { Badge } from '../../Badge';
-import { styled, useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../Themes';
 import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Navigation/Treeview',
 	component: TreeView,
@@ -103,7 +99,7 @@ export default {
 
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
 		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
@@ -259,7 +255,7 @@ export const PlaygroundLite = (args: any) => {
 
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
 		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>

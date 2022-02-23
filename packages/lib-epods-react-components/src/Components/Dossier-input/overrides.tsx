@@ -76,6 +76,19 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 						props: {
 							'data-epo': 'epo-dossier-input',
 						},
+						/* component: (bodyProps: any) => {///TODO: test after v3.0
+							return (<div style={{
+								...popOverBodyStyle(),
+							}} {...{
+								...props.PopoverBodyProps,
+								'data-epo': `epo-dropdown-${meta.version}`,
+								part: `epo-dropdown-${meta.version}`,
+							}}>
+								<div>{props.beforeList}asdf asdf</div>
+								<div {...bodyProps}></div>
+								<div>{props.afterList}asdf asdf </div>
+							</div>)
+						} */
 					},
 					Inner: {
 						style: {

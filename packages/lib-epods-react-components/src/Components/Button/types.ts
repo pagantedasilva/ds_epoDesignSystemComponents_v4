@@ -60,6 +60,7 @@ export interface ISharedOwnProps {
 	 * Internal property for managin the shapes of the elements within a buttongroup
 	 */
 	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	ellipsis?: boolean;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

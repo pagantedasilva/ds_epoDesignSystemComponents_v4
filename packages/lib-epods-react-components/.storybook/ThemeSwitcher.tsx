@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { isConstructorDeclaration } from 'typescript';
 import { Button } from '../src/Components/Button';
 import { useStyletron } from '../src/Themes';
+import { WbIncandescent } from '../src/Icons/WbIncandescent';
+import { WbSunny } from '../src/Icons/WbSunny';
 
 export const ThemeSwitcher = ({ children, story }: any) => {
 	const [value, setValue] = useState(false);
@@ -44,14 +46,14 @@ export const ThemeSwitcher = ({ children, story }: any) => {
 			<div className={'bg-body text-primary position-relative ' + css({ height: '100%', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' })}>
 				<div className={"float-right position-absolute light " + css({ top: '24px', right: '-60px', zIndex: 9 })} ></div>
 			*/}
-			<div className={'bg-body text-body position-relative'} style={{ height: '100%', minHeight: '160px', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' }}>
+			<div className={'bg-body text-primary position-relative'} style={{ height: '100%', minHeight: '160px', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' }}>
 				<div className="float-right position-absolute light" style={{ top: '24px', right: '-60px', zIndex: 9 }}>
 					<Button
 						aria-label="theme switcher"
 						theme="secondary"
 						//shape="pill"
 						className={"bg " + css({ minHeight: '32px !important', maxHeight: '32px !important', minWidth: '42px !important', maxWidth: '42px !important' })}
-						iconBefore={value ? 'wb_incandescent' : 'wb_sunny'}
+						startEnhancer={value ? <WbIncandescent size="small" /> : <WbSunny size="small" />}
 						onClick={(e) => {
 							handleChange(!value, e);
 						}}

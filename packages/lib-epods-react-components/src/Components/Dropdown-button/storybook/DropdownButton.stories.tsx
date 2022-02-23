@@ -234,7 +234,7 @@ const getItemLabel = (item: TItem) => {
 	return (
 		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 			<div style={{ display: 'flex', alignItems: 'center' }}>
-				<MIcon icon={item.icon} size="32px" className="mr-s" color="var(--epods--color-brand-blue)" />
+				<MIcon icon={item.icon as string} size="32px" className="mr-s" color="var(--epods--color-text-ds-blue)" />
 				<div>
 					<b>{item.label}</b>
 					<br />

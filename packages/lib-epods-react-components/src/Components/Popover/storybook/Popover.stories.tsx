@@ -215,7 +215,7 @@ export const FocusControl = (args: ISmartProps) => {
 				</span>
 			</StatefulPopover>
 			<br />
-			<small ref={myRef} className="brand-blue-color">
+			<small ref={myRef} className="">
 				(Mount node for the popover)
 			</small>
 			<div className="mt-m">
