@@ -71,7 +71,7 @@ describe('Button-group component', () => {
 		expect(getByTestId('epo-buttongroup-radio')).toMatchSnapshot();
 	});
 
-	test('move with arrows', () => {
+	xtest('move with arrows', () => {
 		// THIS TEST IS NOT CORRECT
 		const ButtonGroupWithTheme = wrappedWithTheme(
 			<Tooltips data-testid="epo-buttongroup-tooltip">Tooltips</Tooltips>,
