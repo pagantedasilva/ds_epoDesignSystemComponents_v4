@@ -2,7 +2,6 @@ import { Toast as ToastBW } from 'baseui/toast';
 import { IDummyProps } from './types';
 import { Link } from '../Link';
 import { notificationActionStyle, notificationExternalLinkStyle, notificationTextStyle } from './styles';
-import { withPermissionsProps } from '../../Utilities/hoc/withPermissions';
 import { overrides as customOverrides } from './overrides';
 import { Button } from '../Button';
 import { styled, useStyletron } from '../../Themes';
@@ -36,7 +35,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			)}
 			<span style={notificationTextStyle}>{textToShow}</span>
 			{props.children}
-			{props.externalLink || props.link ? (
+			{(props.externalLink || props.link) && (
 				<div style={notificationActionStyle}>
 					{props.externalLink &&
 						<Button
@@ -57,7 +56,7 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 						</Link>
 					}
 				</div>
-			) : null}
+			)}
 		</ToastBW>
 	);
 });

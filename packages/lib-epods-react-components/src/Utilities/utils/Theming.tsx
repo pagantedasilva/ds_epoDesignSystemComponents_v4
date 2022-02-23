@@ -15,7 +15,7 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 			icon="close"
 			size="18px"
 			color="var(--epods--color-text-primary)"
-			className={css({...style})}
+			className={css({ ...style })}
 		/>
 	);
 };
@@ -77,11 +77,12 @@ export const CloseIconComponent = ({
 					onClick={onClick}
 					onKeyPress={onKeyPressLocal}
 					aria-label="Close"
-					className={css({ 
-						display: 'flex', 
+					className={css({
+						display: 'flex',
 						cursor: 'pointer',
 						borderRadius: '2px',
-						':focus': focusRing, })}
+						':focus': focusRing,
+					})}
 				>
 					<CloseIcon {...args} />
 				</span>
@@ -93,7 +94,8 @@ export const CloseIconComponent = ({
 /**
  * Used in Feedback and Notification components
  */
-export const CloseButtonComponent = ({ onClick, color }: any) => {
+export const CloseButtonComponent = ({ onClick, color, style = {} }: any) => {
+	const [css] = useStyletron();
 	const onKeyPress = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -104,25 +106,27 @@ export const CloseButtonComponent = ({ onClick, color }: any) => {
 	};
 
 	return (
-		<Tooltip content="Close">
-			<Button
-				onKeyPress={onKeyPress}
-				onClick={onClick}
-				theme="minimal"
-				aria-label="Close"
-				overrides={{
-					BaseButton: {
-						style: {
-							...paddingSize('0', '0', '0', '0'),
-							':hover': { backgroundColor: 'transparent' },
-							color: color || 'var(--epods--color-text-primary)',
+		<div className={css(style)}>
+			<Tooltip content="Close">
+				<Button
+					onKeyPress={onKeyPress}
+					onClick={onClick}
+					theme="minimal"
+					aria-label="Close"
+					overrides={{
+						BaseButton: {
+							style: {
+								...paddingSize('0', '0', '0', '0'),
+								':hover': { backgroundColor: 'transparent' },
+								color: color || 'var(--epods--color-text-primary)',
+							},
 						},
-					},
-				}}
-			>
-				<Delete aria-hidden="true" />
-			</Button>
-		</Tooltip>
+					}}
+				>
+					<Delete aria-hidden="true" />
+				</Button>
+			</Tooltip>
+		</div>
 	);
 };
 

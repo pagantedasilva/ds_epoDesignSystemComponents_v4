@@ -3,12 +3,12 @@ import React from 'react';
 import { Notification, NotificationProps } from '..';
 
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { playgroundStyles, PlaceholderComponent } from '../../../Utilities/utils/Storybook/Customs';
+import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Overlays/Notification',
 	component: Notification,
 	argTypes: {
-		theme: { table: { category: 'Theming and layout' }, type: 'radio', options: ['positive', 'info', 'warning', 'negative'] },
+		theme: { table: { category: 'Theming and layout' }, options: ['positive', 'info', 'warning', 'negative', 'neutral'] },
 		closeable: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		autoHideDuration: {
 			table: { category: 'Theming and layout' },
@@ -19,6 +19,7 @@ export default {
 				</>
 			),
 		},
+		shadow: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		title: { table: { disable: true } },
 		text: {
 			table: { category: 'Content' },

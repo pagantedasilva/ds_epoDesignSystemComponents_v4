@@ -1,5 +1,5 @@
 import React from 'react';
-import { notificationBaseStyle } from './styles';
+import { notificationBaseStyle, notificationCloseStyle } from './styles';
 import { ISmartProps } from './types';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
@@ -9,11 +9,12 @@ import * as meta from '../../meta-data.json';
 export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	const kindNotification = props.theme;
+	const { shadow } = props;
 	return {
 		Body: {
 			style: ({ $theme }: any) => {
 				return {
-					...notificationBaseStyle(kindNotification, $theme),
+					...notificationBaseStyle(kindNotification, shadow, $theme),
 				};
 			},
 			props: {
@@ -34,7 +35,7 @@ export const overrides = (props: ISmartProps) => {
 			},
 		},
 		CloseIcon: {
-			component: (restProps: any) => <CloseButtonComponent {...restProps} />,
+			component: (restProps: any) => <CloseButtonComponent style={notificationCloseStyle} {...restProps} />,
 		},
 	};
 };
