@@ -36,8 +36,8 @@ export const overrides = (props: any, ref: any) => {
 					{props.icon && typeof props.icon == 'string' && (
 						<MIcon
 							icon={props.icon || 'home'}
-							color={props.color || "var(--epods--color-text-ds-blue)"} //theme.card.iconColor}
-							size={"medium"} //theme.card.iconSize}
+							color={props.color || "var(--epods--color-text-ds-blue)"}
+							size={"medium"}
 							className={css({ marginRight: theme.card.iconMargin, alignSelf: 'center' })}
 						/>
 					)}

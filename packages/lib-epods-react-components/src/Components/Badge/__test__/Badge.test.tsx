@@ -8,13 +8,13 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { withStyletronProvider, withThemeProvider, wrappedWithTheme } from '../../../Utilities/test/test-utils';
 
 describe('Badge Component Tests', () => {
-	const BadgeWithThemeThemes = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
+	const BadgeWithTheme = wrappedWithTheme(<Themes data-testid="epo-badge-themes" />);
 
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
 	test('has no a11y errors', async () => {
-		const { container } = render(<BadgeWithThemeThemes />);
+		const { container } = render(<BadgeWithTheme />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
 	});
@@ -38,7 +38,7 @@ describe('Badge Component Tests', () => {
 	});
 
 	test('is rendered with themes', () => {
-		const { getByText } = render(<BadgeWithThemeThemes />);
+		const { getByText } = render(<BadgeWithTheme />);
 
 		expect(getByText('5')).toBeInTheDocument();
 		expect(getByText('20')).toBeInTheDocument();
@@ -57,5 +57,32 @@ describe('Badge Component Tests', () => {
 		expect(style.color).toBe('white');
 		style.color = 'red';
 		expect(style.color).toBe('red');
+	});
+
+	test('render mini size', () => {
+		const badge = render(
+			<Badge theme="red" size="mini">
+				<div>This is a div to test snapshots of the Badge component.</div>
+			</Badge>,
+		);
+		expect(badge.container).toMatchSnapshot();
+	});
+
+	test('render compact size', () => {
+		const badge = render(
+			<Badge theme="red" size="compact">
+				<div>This is a div to test snapshots of the Badge component.</div>
+			</Badge>,
+		);
+		expect(badge.container).toMatchSnapshot();
+	});
+
+	test('render large size', () => {
+		const badge = render(
+			<Badge theme="red" size="large">
+				<div>This is a div to test snapshots of the Badge component.</div>
+			</Badge>,
+		);
+		expect(badge.container).toMatchSnapshot();
 	});
 });

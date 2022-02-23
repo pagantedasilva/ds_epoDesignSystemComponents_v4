@@ -10,7 +10,7 @@ import { MIcon } from '../../Icon';
 import { Badge } from '../../Badge';
 
 export default {
-	title: 'Drupal/Information/Card/Customeader',
+	title: 'Drupal/Information/Card/CustomHeader',
 	component: Card,
 
 	parameters: {
