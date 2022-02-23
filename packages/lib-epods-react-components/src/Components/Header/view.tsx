@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';

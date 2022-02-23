@@ -9,7 +9,7 @@ import { styled, useStyletron } from '../../Themes';
 import { mergeOverrides } from 'baseui';
 import React from 'react';
 
-type EpoType = IDummyProps & withPermissionsProps;
+type EpoType = IDummyProps;
 
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const [css] = useStyletron();
@@ -39,27 +39,23 @@ export const View = React.forwardRef((props: EpoType, ref: any) => {
 			{props.externalLink || props.link ? (
 				<div style={notificationActionStyle}>
 					{props.externalLink &&
-						(props.displayMode === 2 && props.allowed === false ? null : (
-							<Button
-								className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
-								theme="tertiary"
-								onClick={props.externalLink.action ? props.externalLink.action : undefined}
-								disabled={props.allowed === false} // TODO: use withPermission HOC
-							>
-								{props.externalLink.text}
-							</Button>
-						))}
+						<Button
+							className={css(props.link ? (notificationExternalLinkStyle as any) : undefined)}
+							theme="tertiary"
+							onClick={props.externalLink.action ? props.externalLink.action : undefined}
+						>
+							{props.externalLink.text}
+						</Button>
+					}
 					{props.link &&
-						(props.displayMode === 2 && props.allowed === false ? null : (
-							<Link
-								href={props.link.url ? props.link.url : undefined}
-								onClick={props.link.action ? props.link.action : undefined}
-								disabled={props.allowed === false}
-								tabIndex={0}
-							>
-								{props.link.text}
-							</Link>
-						))}
+						<Link
+							href={props.link.url ? props.link.url : undefined}
+							onClick={props.link.action ? props.link.action : undefined}
+							tabIndex={0}
+						>
+							{props.link.text}
+						</Link>
+					}
 				</div>
 			) : null}
 		</ToastBW>

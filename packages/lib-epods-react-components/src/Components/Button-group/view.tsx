@@ -10,14 +10,14 @@ import * as meta from '../../meta-data.json';
 export const ToolbarButton = (props: any) => {
 	const { item, childrenProps, disableKeyboardSupport = false, dataKey, ...rest } = props;
 
-	const focusNextElement = (e: any, dataKey: any) => {
+	const focusNextElement = (e: any, _dataKey: any) => {
 		const findButtonGroup: any = (target: any, loop: number) => {
 			const limitParents = 3;
 			if (loop <= limitParents) {
 				if (target.parentElement.getAttribute('data-epo') == `epo-buttongroup-${meta.version}`) {
 					return target.parentElement;
 				} else {
-					return findButtonGroup(target.parentElement, loop++);
+					return findButtonGroup(target.parentElement, loop + 1);
 				}
 			}
 			return null;
@@ -30,12 +30,12 @@ export const ToolbarButton = (props: any) => {
 			let focussableElements;
 			switch (e.key) {
 				case 'ArrowRight':
-					newPosition = (+dataKey + 1) % _buttongroupTarget.childNodes.length;
+					newPosition = (+_dataKey + 1) % _buttongroupTarget.childNodes.length;
 					focussableElements = '[data-key="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;
 				case 'ArrowLeft':
-					newPosition = dataKey == 0 ? _buttongroupTarget.childNodes.length - 1 : +dataKey - 1;
+					newPosition = _dataKey == 0 ? _buttongroupTarget.childNodes.length - 1 : +_dataKey - 1;
 					focussableElements = '[data-key="' + newPosition + '"]';
 					_buttongroupTarget.querySelector(focussableElements).focus();
 					break;
@@ -81,7 +81,6 @@ export const View = (props: IDummyProps) => {
 	return (
 		<ButtonGroup
 			{...rest}
-			//ref={ref} //TODO: check with future versions
 			overrides={overrides ? mergeOverrides(customOverrides(props), overrides as any) : customOverrides(props)}
 		>
 			{React.Children.map(children, (item, index) => {
@@ -106,7 +105,7 @@ export const View = (props: IDummyProps) => {
 						childrenProps={children.props}
 						theme={props.theme}
 						size={props.size}
-						tabIndex="0" // TODO - ask Joao
+						tabIndex="0"
 						buttongroupShape={shape}
 						rrole={props.mode == 'radio' ? 'radio' : 'button'}
 						className={`${item?.props?.className} ${css({ ...buttonClassName })}`}

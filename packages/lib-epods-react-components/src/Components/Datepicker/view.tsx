@@ -11,15 +11,15 @@ type EpoType = IDummyProps & withPermissionsProps;
 export const View = React.forwardRef((props: EpoType, ref: any) => {
 	const { overrides, ...rest } = props;
 	const HTMLAttrs = getHTMLAttributes(props);
-	const InputOverrides = { ...overrides?.Input };
-	delete overrides?.Input;
+	const inputOverrides = overrides?.Input ? overrides?.Input : {};
+	// const { Input = {}, ...restOverrides } = overrides;
 
 	const customOverridesResults = customOverrides(
 		props,
 		HTMLAttrs.dataProps,
 		HTMLAttrs.ariaProps,
 		HTMLAttrs.rest,
-		InputOverrides,
+		inputOverrides,
 	);
 
 	return (

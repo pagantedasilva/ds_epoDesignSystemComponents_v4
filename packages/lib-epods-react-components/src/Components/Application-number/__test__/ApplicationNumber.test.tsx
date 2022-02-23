@@ -4,6 +4,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { ApplicationNumber } from '../';
+import { isPhaseValid, phaseChar } from '../utils';
 
 describe('ApplicationNumber component', () => {
 	const ApplicationNumberWithThemeDefault = wrappedWithTheme(
@@ -63,5 +64,15 @@ describe('ApplicationNumber component', () => {
 		expect(screen.queryByText('A')).not.toBeInTheDocument();
 		expect(screen.getByText('PCT FA 1234 567 89')).toBeInTheDocument();
 		expect(screen.getByText('FR')).toBeInTheDocument();
+	});
+
+	test('determines if a phase is valid', () => {
+		expect(isPhaseValid('search')).toBe(true);
+		expect(isPhaseValid('something else')).toBe(false);
+	});
+
+	test('determines phase char', () => {
+		expect(phaseChar('search')).toBe('S');
+		expect(phaseChar('something else')).toBe('D');
 	});
 });

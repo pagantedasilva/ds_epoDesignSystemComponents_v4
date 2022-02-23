@@ -75,14 +75,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [combinedRef]);
 
-	const elementBefore = (props: any, option: any, item: any) => {
-		if (props.itemBefore) {
-			if (props.preset == 'multi') {
+	const elementBefore = (_props: any, option: any, item: any) => {
+		if (_props.itemBefore) {
+			if (_props.preset == 'multi') {
 				return item == 'selected'
 					? presets(option).multi.itemBefore.selected
 					: presets(option).multi.itemBefore.default;
 			}
-			return item == 'selected' ? props.itemBefore.selected : props.itemBefore.default;
+			return item == 'selected' ? _props.itemBefore.selected : _props.itemBefore.default;
 		}
 	};
 
