@@ -68,7 +68,7 @@ export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: type
 		alignItems: 'center',
 		backgroundColor: isactive === 'true' ? 'var(--epods--color-bg-toggle-active)' : 'var(--epods--color-bg-tertiary)',
 		boxShadow: isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
-		color: isactive === 'true' ? 'var(--epods--color-text-primary-action)' : 'var(--epods--color-text-button-tertiary)',
+		color: isactive === 'true' ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-button-tertiary)',
 		fontFamily: 'var(--epods--font-base-semibold)',
 		fontWeight: 'normal',
 		textDecoration: 'none',
