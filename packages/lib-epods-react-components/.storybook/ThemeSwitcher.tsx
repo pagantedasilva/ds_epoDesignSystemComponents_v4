@@ -39,14 +39,14 @@ export const ThemeSwitcher = ({ children, story }: any) => {
 	};
 
 	return (
-		// <div id="theme-switcher-control">
-		<div className="dark">
+		<div id="theme-switcher-control">
+			{/* dark theme only: <div className="dark"> + replace text-body with text-primary below */}
 			{/*
 			TO TEST:
 			<div className={'bg-body text-primary position-relative ' + css({ height: '100%', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' })}>
 				<div className={"float-right position-absolute light " + css({ top: '24px', right: '-60px', zIndex: 9 })} ></div>
 			*/}
-			<div className={'bg-body text-primary position-relative'} style={{ height: '100%', minHeight: '160px', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' }}>
+			<div className={'bg-body text-body position-relative'} style={{ height: '100%', minHeight: '160px', padding: '16px', marginRight: '75px', borderRight: '1px solid var(--epods--color-border-light)' }}>
 				<div className="float-right position-absolute light" style={{ top: '24px', right: '-60px', zIndex: 9 }}>
 					<Button
 						aria-label="theme switcher"
