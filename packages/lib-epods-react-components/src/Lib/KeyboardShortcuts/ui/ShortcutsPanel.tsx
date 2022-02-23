@@ -422,7 +422,7 @@ export const ShortcutsPanel: React.FC<{
 															</p>
 														) : null}
 														{savedNotificationId === id ? (
-															// TODO: change to dialoog which already has a backdrop
+															// TODO: change to dialog which already has a backdrop
 															<Notification
 																text={'Shortcut updated'}
 																theme="positive"
@@ -445,7 +445,7 @@ export const ShortcutsPanel: React.FC<{
 					)}
 					{results.length === 0 ? (
 						<p>
-							No shortcuts found for <em>"{inputProps.value}"</em>asdaklsjd.
+							No shortcuts found with label <em>"{inputProps.value}"</em>.
 						</p>
 					) : null}
 				</ShortcutsScrollableContainer>

@@ -3,7 +3,7 @@ import { KeyboardShortcutDefinition } from './redux/types';
 export const SHORTCUT_PANEL_SHORTCUT: KeyboardShortcutDefinition = {
 	id: 'TOGGLE_SHORTCUTS_PANEL',
 	name: 'Open keyboard shortcuts panel',
-	initialKeys: 'ctrl+h',
+	initialKeys: 'alt+h',
 	triggersInInputs: true,
 	triggersInTextareas: true,
 	isDesactivatable: false,

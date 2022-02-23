@@ -47,7 +47,7 @@ const View = (args: any) => {
 				Open Drawer
 			</Button>
 		);
-	}, []);
+	}, [ref, setOpenDrawer]);
 
 	const SettingsMenuBreadcrumb = () => {
 		if (!menuState || menuState != 'default') {
@@ -98,6 +98,7 @@ const View = (args: any) => {
 
 export const SettingsMenu = (arg: any) => {
 	return (
+		// <KeyboardShortcutsProvider allShortcuts={shortcuts} disableManagement disableSpotlight>
 		<KeyboardShortcutsProvider allShortcuts={shortcuts}>
 			<View />
 		</KeyboardShortcutsProvider>
