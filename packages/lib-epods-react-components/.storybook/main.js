@@ -14,7 +14,7 @@ module.exports = {
 		'../src/Components/Split-button/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Card/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Checkbox/**/*.stories.@(tsx|mdx)',
-		'../src/Components/Context-menu/**/*.stories.@(tsx|mdx)',
+		//'../src/Components/Context-menu/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Data-table/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Datepicker/**/*.stories.@(tsx|mdx)',
 		'../src/Components/Dialog/**/*.stories.@(tsx|mdx)',
