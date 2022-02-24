@@ -9,7 +9,6 @@ export const sliderRootStyles = (props: IDummyProps) => {
 		style: () => {
 			return {
 				fontFamily: 'var(--epods--font-base)',
-				opacity: props.disabled ? 0.6 : 1,
 				paddingTop: 'var(--epods--space-inset-m)'
 			};
 		},
@@ -33,13 +32,17 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 	const percent1 = ((props.value[1] - minP) / (maxP - minP)) * 100;
 
 	const thumbsNumber = props.value.length;
+
 	return {
 		style: ({ $theme }: any) => {
+			const trackActiveBackground = props.disabled ? 'var(--epods--color-bg-primary-disabled)' : $theme.slider.trackActiveBackground;
+			const trackBackground = props.disabled ? 'var(--epods--color-bg-inactive)' : $theme.slider.trackBackground;
+
 			return {
 				background:
 					thumbsNumber > 1
-						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
-						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`,
+						? `linear-gradient(to right, ${trackBackground} 0%, ${trackBackground} ${percent0}%, ${trackActiveBackground} ${percent0}%, ${trackActiveBackground} ${percent1}%, ${trackBackground} ${percent1}%, ${trackBackground} 100%)`
+						: `linear-gradient(to right, ${trackActiveBackground} 0%, ${trackActiveBackground} ${percent0}%, ${trackBackground} ${percent0}%, ${trackBackground} 100%)`,
 				height: $theme.slider.trackHeight,
 			};
 		},
