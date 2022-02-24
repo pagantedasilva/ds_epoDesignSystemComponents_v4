@@ -38,7 +38,7 @@ export const RenderBasicItemsList = (item: TItem) => {
 			/>
 		);
 	} else {
-		{ item.icon }
+		enhancer = item.icon;
 	}
 
 	if (!item.id) {

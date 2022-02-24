@@ -12,7 +12,7 @@ describe('ApplicationNumber component', () => {
 			phase="search"
 			data-epo="epo-application-number"
 			number="PCT 123 456 78"
-			procedureType="pct"
+			procedureType="PCT"
 		/>,
 	);
 
@@ -40,7 +40,7 @@ describe('ApplicationNumber component', () => {
 				data-epo="epo-application-number"
 				number="FA 1234 567 89"
 				language="FR"
-				procedureType="pct"
+				procedureType="PCT"
 			/>,
 		);
 		render(<ApplicationNumberWithTheme />);
@@ -56,7 +56,7 @@ describe('ApplicationNumber component', () => {
 				data-epo="epo-application-number"
 				number="FA 1234 567 89"
 				language="FR"
-				procedureType="pct"
+				procedureType="PCT"
 			/>,
 		);
 		render(<ApplicationNumberWithTheme />);

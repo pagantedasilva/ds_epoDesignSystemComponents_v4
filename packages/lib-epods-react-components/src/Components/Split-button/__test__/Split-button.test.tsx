@@ -1,0 +1,121 @@
+import React from 'react';
+import { render, screen, cleanup } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
+
+import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
+import { SplitButton } from '..';
+
+const items = [
+	{ id: "001-id", label: 'Send', icon: 'send' },
+	{ id: "002-id", label: 'Preview', icon: false },
+	{ id: "003-id", label: 'Save', icon: false },
+]
+
+describe('Basic component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton className="split-base" items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.split-base')).toBeInTheDocument();
+	});
+});
+
+
+describe('labeled component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton className="split-labeled" label="choose" icon="mode_edit"
+			labeledBy="icon-label" items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.split-labeled')).toBeInTheDocument();
+	});
+
+	test('is rendered with icons', async () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.icon-mode_edit')).toBeInTheDocument();
+	});
+
+	test('is rendered with icons', async () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.icon-mode_edit')).toBeInTheDocument();
+	});
+
+	test('is rendered with label', async () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(screen.getByText('choose')).toBeInTheDocument();
+	});
+
+});
+
+
+describe('disabled component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton className="split-disabled" disabled items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	xtest('has no a11y errors', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.split-disabled')).toBeInTheDocument();
+	});
+
+	xtest('is disabled', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.split-disabled')).toBeInTheDocument();
+	});
+});
+
+describe('sizes component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton size="compact" className="split-size" items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.split-size')).toBeInTheDocument();
+	});
+
+	xtest('is compact', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('.split-size')).toBeInTheDocument();
+	});
+});

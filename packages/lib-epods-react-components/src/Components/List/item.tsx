@@ -5,7 +5,7 @@ import { Button } from '../Button';
 import { MIcon, NoIcon } from '../Icon';
 import { Popover, StatefulPopover } from '../Popover';
 import { ListItemStyle } from './styles';
-import { ISmartProps, TItem } from './types';
+import { TItem } from './types';
 import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
 import * as meta from '../../meta-data.json';
 

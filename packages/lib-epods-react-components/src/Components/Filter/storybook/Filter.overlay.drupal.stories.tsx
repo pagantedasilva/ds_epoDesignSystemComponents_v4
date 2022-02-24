@@ -238,7 +238,7 @@ export const Example = () => {
 	};
 
 	return (
-		<div className="p-m" style={{ height: '250px' }}>
+		<div className="p-m" style={{ height: isOpen ? '800px' : '150px' }}>
 			<Button
 				theme="tertiary"
 				iconBefore="filter_funnel_outline"

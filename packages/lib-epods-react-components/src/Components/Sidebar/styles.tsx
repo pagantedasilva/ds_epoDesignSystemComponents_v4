@@ -79,7 +79,6 @@ export function itemStyles({ isactive, size }: SidebarItemProps & { $theme: type
 			textDecoration: 'none',
 			color: isactive === 'true' ? 'var(--epods--color-text-button-tertiary)' : 'var(--epods--color-text-button-tertiary-hover)',
 			boxShadow: isactive === 'true' ? '-5px 0px 0px 0px var(--epods--color-bg-primary) inset' : 'none',
-			//borderRightColor: isactive === 'true' ? 'var(--epods--color-bg-primary)' : 'var(--epods--color-bg-toggle-hover)',
 			backgroundColor: 'var(--epods--color-bg-toggle-hover)',
 		},
 		':focus': {

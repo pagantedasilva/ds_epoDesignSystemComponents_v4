@@ -9,20 +9,20 @@ export const validPhases = [
 ];
 
 export const validProcedureTypes = [
-    'pct',
-    'ep',
-    'ns_bo',
-    'ns_fa',
-    'ns_fs',
-    'ns_go',
-    'ns_ro',
-    'ns_co',
-    'ns_io',
-    'ns_mo',
-    'ns_sn',
-    'ns_lt',
-    'ns_no',
-    'ns_to',
+    'PCT',
+    'EP',
+    'NS_BO',
+    'NS_FA',
+    'NS_FS',
+    'NS_GO',
+    'NS_RO',
+    'NS_CO',
+    'NS_IO',
+    'NS_MO',
+    'NS_SN',
+    'NS_LT',
+    'NS_NO',
+    'NS_TO',
 ];
 
 export const procedureTypes: { [key: string]: { label: string; code: string } } = {
