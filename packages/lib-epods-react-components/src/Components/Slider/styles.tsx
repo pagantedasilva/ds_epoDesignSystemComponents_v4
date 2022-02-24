@@ -112,7 +112,7 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				return {
 					top: 'unset',
 					fontFamily: "var(--epods--font-base)",
-					color: "var(--epods--color-text-primary)",
+					color: 'var(--epods--color-grey-950)',
 					outline: 'none',
 					backgroundColor: 'none',
 				};
