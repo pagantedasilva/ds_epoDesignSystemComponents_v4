@@ -1,4 +1,3 @@
-import { focusRing } from '../../Themes/base/focusRing';
 import { borderColor, borderRadius, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 
 export const snackbarBaseStyles = {
@@ -14,38 +13,22 @@ export const snackbarBaseStylesInline = {
 export const snackbarColor = (kind: 'info' | 'positive' | 'warning' | 'negative' | undefined, $theme: any) => {
 	if (kind === 'positive') {
 		return {
-			color: $theme.feedback.toastPositiveBackground,
 			backgroundColor: $theme.colors.toastPositiveBackground,
-			...borderWidth('var(--epods--border-width)'),
-			'--epods--color-bg': $theme.colors.toastPositiveBackground, // TODO : confirm with Joao
-			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorPositive),
 		};
 	} else if (kind === 'warning') {
 		return {
-			color: $theme.feedback.toastWarningBackground,
 			backgroundColor: $theme.colors.toastWarningBackground,
-			...borderWidth('var(--epods--border-width)'),
-			'--epods--color-bg': $theme.colors.toastWarningBackground, // TODO : confirm with Joao
-			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorWarning),
 		};
 	} else if (kind === 'negative') {
 		return {
-			color: $theme.feedback.toastNegativeBackground,
 			backgroundColor: $theme.colors.toastNegativeBackground,
-			'--epods--color-bg': $theme.colors.toastNegativeBackground, // TODO : confirm with Joao
-			borderStyle: 'solid',
-			...borderWidth('var(--epods--border-width)'),
 			...borderColor($theme.feedback.borderColorNegative),
 		};
 	} else {
 		return {
-			color: $theme.feedback.toastInfoBackground,
 			backgroundColor: $theme.colors.toastInfoBackground,
-			...borderWidth('var(--epods--border-width)'),
-			'--epods--color-bg': $theme.colors.toastInfoBackground,  // TODO : confirm with Joao
-			borderStyle: 'solid',
 			...borderColor($theme.feedback.borderColorInfo),
 		};
 	}
@@ -57,13 +40,14 @@ export const snackbarBaseStyle = (
 	displayBlock: boolean,
 ) => {
 	return {
-		//width: 'fit-content',
 		maxWidth: '100%',
 		height: 'auto',
 		flex: '1',
-		...borderRadius('var(--epods--space-inset-xs)'),
-		//TODO: Change rgba color for color palette variables
-		boxShadow: displayBlock ? 'none' : 'var(--epods--box-shadow-fifth-bottom)',
+		...borderRadius('var(--epods--border-radius)'),
+		...borderWidth('var(--epods--border-width)'),
+		borderStyle: 'solid',
+
+		boxShadow: displayBlock ? 'none' : 'var(--epods--box-shadow-forth-bottom)',
 		alignItems: 'center',
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--feedback-text-font-size)',
@@ -91,7 +75,7 @@ export const snackbarTitleStyle = {
 
 export const snackbarIconStyle = {
 	flexShrink: 0,
-	paddingRight: 'var(--epods--feedback-icon-padding-right)',
+	marginRight: '10px',
 	color: 'var(--epods--color-text-primary)',
 	display: 'flex',
 	alighItems: 'center',
@@ -129,17 +113,4 @@ export const snackbarLinkStyle = {
 	paddingLeft: 'var(--epods--feedback-link-padding)',
 	paddingRight: 'var(--epods--feedback-link-padding)',
 	flexShrink: 0,
-};
-
-export const snackbarCloseStyle = {
-	cursor: 'pointer',
-};
-
-export const feedbackCloseStyle = {
-	marginLeft: 'var(--epods--feedback-icons-margin)',
-	cursor: 'pointer',
-	color: 'var(--epods--color-text-primary)',
-	display: 'flex',
-	alighItems: 'center',
-	':focus': focusRing,
 };

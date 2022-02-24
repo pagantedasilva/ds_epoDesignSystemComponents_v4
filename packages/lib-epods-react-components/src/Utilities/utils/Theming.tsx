@@ -13,7 +13,7 @@ export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }
 		<MIcon
 			{...args}
 			icon="close"
-			size="18px"
+			size="24px"
 			color="var(--epods--color-text-primary)"
 			className={css({ ...style })}
 		/>
@@ -123,7 +123,8 @@ export const CloseButtonComponent = ({ onClick, color, style = {} }: any) => {
 						},
 					}}
 				>
-					<Delete aria-hidden="true" />
+					{/* <Delete aria-hidden="true" /> */}
+					<CloseIcon />
 				</Button>
 			</Tooltip>
 		</div>
