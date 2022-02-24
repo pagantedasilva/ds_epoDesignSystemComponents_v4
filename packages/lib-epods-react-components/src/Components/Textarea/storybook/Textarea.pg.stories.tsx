@@ -62,6 +62,7 @@ export default {
 				error={error || value?.length > maxChars}
 				disabled={disabled}
 				positive={positive}
+				warning={warning}
 				label={
 					<>
 						Textarea: <span className="regular">(optional)</span>
@@ -78,6 +79,7 @@ export default {
 					placeholder="Placeholder"
 					id="textarea"
 					value={value}
+					warning={warning}
 					onChange={(e: any) => setValue(e.target.value)}
 				></Textarea>
 			</FormControl>
@@ -96,7 +98,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, disabled, positive, size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, disabled, positive, size, warning, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState('');
 	const maxChars = 50;
 	return (
@@ -105,6 +107,7 @@ export const PlaygroundLite = ({ error, disabled, positive, size, ...args }: IPr
 				error={error || value?.length > maxChars}
 				disabled={disabled}
 				positive={positive}
+				warning={warning}
 				size={size}
 				label={
 					<>
@@ -121,6 +124,7 @@ export const PlaygroundLite = ({ error, disabled, positive, size, ...args }: IPr
 					{...args}
 					size={size}
 					disabled={disabled}
+					warning={warning}
 					placeholder="Placeholder"
 					id="textarea"
 					value={value}

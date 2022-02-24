@@ -31,12 +31,13 @@ export const LabelBase = ($theme: any, $disabled: boolean, $error: boolean, $pos
 	};
 };
 
-export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean, size: string) => {
+export const CaptionBase = ($theme: any, $disabled: boolean, $error: boolean, $positive: boolean, size: string, warning: boolean) => {
 	const statusColor = $error
 		? 'var(--epods--color-signal-error-text)'
 		: $positive
-		? 'var(--epods--color-signal-success-text)'
-		: 'var(--epods--color-text-primary)';
+			? 'var(--epods--color-signal-success-text)'
+			: warning ? 'var(--epods--color-signal-warning-text)'
+				: 'var(--epods--color-text-rprimary) ';
 	const _size = size || 'default';
 	const fontDef = {
 		fontSize: 'var(--epods--fcontrol-' + _size + '-caption-font-size)',
