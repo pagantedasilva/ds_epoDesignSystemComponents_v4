@@ -13,14 +13,18 @@ export interface ISharedOwnProps {
 	/**
 	 * Theme attribute.
 	 */
-	theme?: 'default' | 'warning' | 'success' | 'error';
+	theme?: 'default' | 'warning' | 'success' | 'error' | 'inherit';
 	customSize?: string;
 	customWidth?: string;
 	customTrackColor?: string;
 	customActiveColor?: string;
+	/**
+	 * Show/hide loading label text.
+	 */
+	loadingText?: boolean;
 }
 
-export type ISharedExternalProps = {} // External libraries props shared between smart and dummy
+export type ISharedExternalProps = {}; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps & BaseCustomProps & React.ComponentPropsWithRef<'span'>;
 

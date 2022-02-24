@@ -1,19 +1,18 @@
 import React from 'react';
-import { Delete } from 'baseui/icon';
 import { MIcon } from '../../Components/Icon';
 import { StatefulTooltip, Tooltip } from '../../Components/Tooltip';
 import { Button } from '../../Components/Button';
 import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
-export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }: any) => {
+export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size, ...args }: any) => {
 	const [css]: any = useStyletron();
 
 	return (
 		<MIcon
 			{...args}
 			icon="close"
-			size="24px"
+			size={size === 'large' ? '24px' : '18px'}
 			color="var(--epods--color-text-primary)"
 			className={css({ ...style })}
 		/>
@@ -123,8 +122,7 @@ export const CloseButtonComponent = ({ onClick, color, style = {} }: any) => {
 						},
 					}}
 				>
-					{/* <Delete aria-hidden="true" /> */}
-					<CloseIcon />
+					<CloseIcon size="large" />
 				</Button>
 			</Tooltip>
 		</div>
