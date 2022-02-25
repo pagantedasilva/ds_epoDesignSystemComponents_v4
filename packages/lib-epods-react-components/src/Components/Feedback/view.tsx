@@ -28,12 +28,12 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	let colorIcon = 'var(--epods--color-signal-info-icon)';
 
 	if (_kind === 'positive') {
-		kindIcon = 'check';
+		kindIcon = 'check_circle';
 		colorIcon = 'var(--epods--color-signal-success-icon)';
 	}
 
 	if (_kind === 'warning') {
-		kindIcon = kind;
+		kindIcon = 'warning';
 		colorIcon = 'var(--epods--color-signal-warning-icon)';
 	}
 

@@ -8,7 +8,8 @@ export default {
 	component: Spinner,
 	argTypes: {
 		size: { table: { category: 'Theming and size' }, options: ['small', 'medium', 'large'] },
-		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'warning'] },
+		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'warning', 'inherit'] },
+		loadingText: { table: { category: 'Theming and size' }, control: { type: 'boolean' } },
 		customSize: { table: { disable: true } },
 		customWidth: { table: { disable: true } },
 		customTrackColor: { table: { disable: true } },
