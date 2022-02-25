@@ -123,32 +123,36 @@ export const DatepickerSpacingWeek = (theme: typeof Theme) => {
 	};
 };
 
-export const DatepickerMonthSelectorOption = {
-	...borderWidth('1px'),
-	...borderColor('transparent'),
-	...borderStyle('solid'),
-	...borderRadius('var(--epods--border-radius)'),
-	marginLeft: '4px',
-	marginRight: '4px',
-	color: 'var(--epods--color-text-primary)',
-	fontFamily: 'var(--epods--font-base)',
-	fontSize: '16px',
-	lineHeight: '24px',
-	paddingTop: '5px',
-	paddingBottom: '5px',
-	backgroundColor: 'var(--epods--color-bg-third-elevation)',
-	fontWeiht: '100',
-	':hover': {
-		borderTopWidth: '1px',
-		borderRightWidth: '1px',
-		borderBottomWidth: '1px',
-		borderLeftWidth: '1px',
+export const DatepickerMonthSelectorOption = ({ $isHighlighted }: any) => {
+	const valueBorderColor = $isHighlighted ? 'var(--epods--color-text-primary)' : 'transparent';
+
+	return {
+		...borderWidth('1px'),
+		...borderColor(valueBorderColor),
 		...borderStyle('solid'),
-		borderTopColor: 'var(--epods--color-text-primary)',
-		borderRightColor: 'var(--epods--color-text-primary)',
-		borderBottomColor: 'var(--epods--color-text-primary)',
-		borderLeftColor: 'var(--epods--color-text-primary)',
-		backgroundColor: 'var(--epods--color-bg-third-elevation)',
+		...borderRadius('var(--epods--border-radius)'),
+		marginLeft: '4px',
+		marginRight: '4px',
 		color: 'var(--epods--color-text-primary)',
-	},
+		fontFamily: 'var(--epods--font-base)',
+		fontSize: '16px',
+		lineHeight: '24px',
+		paddingTop: '5px',
+		paddingBottom: '5px',
+		backgroundColor: 'var(--epods--color-bg-third-elevation)',
+		fontWeight: '100',
+		':hover': {
+			borderTopWidth: '1px',
+			borderRightWidth: '1px',
+			borderBottomWidth: '1px',
+			borderLeftWidth: '1px',
+			...borderStyle('solid'),
+			borderTopColor: 'var(--epods--color-text-primary)',
+			borderRightColor: 'var(--epods--color-text-primary)',
+			borderBottomColor: 'var(--epods--color-text-primary)',
+			borderLeftColor: 'var(--epods--color-text-primary)',
+			backgroundColor: 'var(--epods--color-bg-third-elevation) ',
+			color: 'var(--epods--color-text-primary)',
+		},
+	}
 };
