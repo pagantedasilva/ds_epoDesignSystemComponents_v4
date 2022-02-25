@@ -145,7 +145,7 @@
 }
 .p-checkbox .p-checkbox-box .p-checkbox-icon {
 	transition-duration: 0.2s;
-	color: #ffffff;
+	color: var(--epods--color-text-inverted);
 	font-size: 14px;
 }
 .p-checkbox .p-checkbox-box.p-highlight {
@@ -235,6 +235,19 @@
 }
 
 .p-dropdown-panel {
+	margin-bottom: var(--epods--space-inset-xs);
+}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item {
+	border: 1px solid transparent !important;
+	margin: var(--epods--space-inset-xs) !important;
+}
+.p-dropdown-panel .p-dropdown-items .p-dropdown-item:hover {
+	border: 1px solid var(--epods--color-border-active) !important;
+	margin: var(--epods--space-inset-xs) !important;
+	border-radius: var(--epods--border-radius);
+}
+
+/* .p-dropdown-panel {
 	background: #ffffff;
 	color: #495057;
 	border: 0 none;
@@ -281,7 +294,7 @@
 	padding: 5px 10px;
 	color: #495057;
 	background: transparent;
-}
+} */
 
 .p-input-filled .p-dropdown {
 	background: #f8f9fa;
@@ -582,7 +595,7 @@
 	border-color: #f44336;
 }
 
-.p-button {
+/* .p-button {
 	color: #ffffff;
 	background: #2196f3;
 	border: 1px solid #2196f3;
@@ -1101,7 +1114,7 @@
 	background: transparent;
 	color: #0b7ad1;
 	border-color: transparent;
-}
+} */
 
 .p-paginator {
 	background: var(--epods--color-bg);
@@ -1400,7 +1413,7 @@
 	}
 
 	.p-treetable {
-		border: 1px solid var(--epods--color-border);
+		border: 1px solid var(--epods--color-border-light);
 		.p-treetable {
 			&-header {
 				background: var(--epods--color-bg-heading);
@@ -1438,7 +1451,7 @@
 				padding: 9px 36px 10px;
 			}
 			&-thead {
-				border-bottom: 1px solid var(--epods--color-border);
+				border-bottom: 1px solid var(--epods--color-border-light);
 
 				& > tr > th {
 					border: none;
@@ -1940,7 +1953,7 @@
 	}
 
 	.p-datatable {
-		border: 1px solid var(--epods--color-border);
+		border: 1px solid var(--epods--color-border-light);
 		.p-datatable {
 			&-header {
 				background: var(--epods--color-bg-heading);
@@ -1978,7 +1991,7 @@
 				padding: 9px 36px 10px;
 			}
 			&-thead {
-				border-bottom: 1px solid var(--epods--color-border);
+				border-bottom: 1px solid var(--epods--color-border-light);
 
 				& > tr > th {
 					border: none;
