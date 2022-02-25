@@ -128,6 +128,7 @@ export const Error = (args: IPropTypes) => (
 
 export const Warning = (args: IPropTypes) => (
 	<FormControl
+		warning
 		label={
 			<>
 				Textarea: <span className="regular">(optional)</span>
@@ -246,7 +247,7 @@ export const RefOverrides = () => {
 
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

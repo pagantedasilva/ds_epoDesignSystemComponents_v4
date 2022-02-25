@@ -9,8 +9,7 @@ export default {
 	title: 'Drupal/Overlays/Feedback',
 	component: Feedback,
 	argTypes: {
-		//kind: { table: { category: 'Theming and layout' }, type: 'radio', options: ['positive', 'info', 'warning', 'negative'] },
-		theme: { table: { category: 'Theming and layout' }, type: 'radio', options: ['positive', 'info', 'warning', 'negative'] },
+		theme: { table: { category: 'Theming and layout' }, control: { type: 'select' }, options: ['positive', 'info', 'warning', 'negative'] },
 		closeable: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		displayBlock: { table: { category: 'Theming and layout' }, type: 'boolean' },
 		displayTitleOnTooltip: { table: { category: 'Theming and layout' } },

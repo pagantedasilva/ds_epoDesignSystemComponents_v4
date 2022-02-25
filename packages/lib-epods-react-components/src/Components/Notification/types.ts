@@ -1,5 +1,4 @@
 import { ToastProps } from 'baseui/toast';
-import { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export interface KIND {
@@ -43,6 +42,10 @@ export interface ISharedOwnProps {
 		text: string;
 		action?: (e?: any) => void;
 	};
+	/**
+	 * Notification box shadow
+	 */
+	shadow?: boolean;
 }
 
 // External libraries props shared between smart and dummy

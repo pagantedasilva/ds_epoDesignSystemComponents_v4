@@ -37,7 +37,7 @@
 	/* Backgrounds */
 	--epods--color-bg-canvas: var(--epods--color-grey-100);
 	--epods--color-bg: var(--epods--color-grey-0);
-	--epods--color-bg-transparent : transparent;
+	--epods--color-bg-transparent: transparent;
 	--epods--color-bg-first-elevation: var(--epods--color-grey-0);
 	--epods--color-bg-second-elevation: var(--epods--color-grey-0);
 	--epods--color-bg-third-elevation: var(--epods--color-grey-0);
@@ -56,7 +56,7 @@
 	--epods--color-bg-input-readonly: var(--epods--color-bluegrey-50);
 	--epods--color-bg-backdrop: rgba(11, 12, 12, 0.85);
 	--epods--color-bg-ds: var(--epods--color-bluegrey-500); // NOT IN FIGMA?
-	--epods--color-bg-autofill: var(--epods--color-yellow-100);  // NEW ARE THE COMPONENTS USING IT?
+	--epods--color-bg-autofill: var(--epods--color-yellow-100); // NEW ARE THE COMPONENTS USING IT?
 
 	/* Hover */
 	--epods--color-bg-hover: var(--epods--color-bluegrey-50);
@@ -87,26 +87,28 @@
 	--epods--color-signal-success-border: var(--epods--color-lightgreen-800);
 	--epods--color-signal-success-text: var(--epods--color-lightgreen-900);
 	--epods--color-signal-success-icon: var(--epods--color-lightgreen-900);
-	
+
 	/* Signals warning */
 	--epods--color-signal-warning-bg: var(--epods--color-orange-50);
 	--epods--color-signal-warning-border: var(--epods--color-orange-800);
 	--epods--color-signal-warning-text: var(--epods--color-orange-900);
 	--epods--color-signal-warning-icon: var(--epods--color-orange-900);
-	
+
 	/* Signals error */
 	--epods--color-signal-error-bg: var(--epods--color-deeporange-50);
 	--epods--color-signal-error-border: var(--epods--color-deeporange-800);
 	--epods--color-signal-error-text: var(--epods--color-deeporange-900);
 	--epods--color-signal-error-icon: var(--epods--color-deeporange-900);
-	
+
 	/* Signals info */
 	--epods--color-signal-info-bg: var(--epods--color-blue-50);
 	--epods--color-signal-info-border: var(--epods--color-blue-800);
 	--epods--color-signal-info-text: var(--epods--color-blue-900);
 	--epods--color-signal-info-icon: var(--epods--color-blue-900);
 
-	--epods--color-signal-neutral-border: var(--epods--color-border); // replace in code: --epods--color-signal-neutral-border by --epods--color-border and remove this var
+	--epods--color-signal-neutral-border: var(
+		--epods--color-border
+	); // replace in code: --epods--color-signal-neutral-border by --epods--color-border and remove this var
 
 	/* Button text */
 	--epods--color-text-button: var(--epods--color-grey-0);
@@ -191,19 +193,6 @@
 	--epods--color-text-tag-outline-disabled: var(--epods--color-grey-600);
 
 	/**
-	- SPINNER
-	- MISSING TO BE ADDED
-	*/
-	--epods--color-bg-spinner:  var(--epods--color-bg-primary);
-	--epods--color-bg-spinner-warning: var(--epods--color-signal-warning-icon);
-	--epods--color-bg-spinner-validated: var(--epods--color-signal-success-icon);
-	--epods--color-bg-spinner-error: var(--epods--color-signal-error-icon);	
-	--epods--color-bg-spinner-track:  var(--epods--color-grey-200);
-	--epods--color-bg-spinner-track-warning: var(--epods--color-signal-warning-bg);
-	--epods--color-bg-spinner-track-validated: var(--epods--color-signal-success-bg);
-	--epods--color-bg-spinner-track-error: var(--epods--color-signal-error-bg);
-
-	/**
 	- TOGGLE
 	- MISSING TO BE ADDED
 	*/
@@ -212,7 +201,6 @@
 	--epods--color-bg-toggle-off-disabled: var(--epods--color-grey-300);
 	--epods--color-bg-toggle-error: var(--epods--color-deeporange-700);
 	--epods--color-bg-toggle-error-hover: var(--epods--color-deeporange-600);
-
 
 	/**
 	Elevation levels
@@ -244,9 +232,6 @@
 	--epods--box-shadow-fifth-right: 16px 0px 32px rgba(69, 90, 100, 0.3);
 	--epods--box-shadow-fifth-left: -16px 0px 32px rgba(69, 90, 100, 0.3);
 
-
-
-
 	/*
 	OLD VARIABLES
 	----------------------------------------------------------------------------------------------
@@ -261,6 +246,4 @@
 	--epods--color-btn-primary-disabled: var(--epods--color-bg-primary-disabled);
 	--epods--color-background-btn-outline-hover: #38576e;
 	--epods--item-hover: var(--epods--color-bluegrey-50);
-
-
 }
