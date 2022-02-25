@@ -75,7 +75,9 @@ export const overridesShared = (props: any, dataProps: any, dataAria: any, props
 						}),
 					},
 					Option: {
-						style: () => DatepickerMonthSelectorOption,
+						style: (data: any) => {
+							return DatepickerMonthSelectorOption(data)
+						},
 					},
 				},
 			},
