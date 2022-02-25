@@ -48,6 +48,10 @@ export const overrides = (props: any, newProps: any, childrenText: any, ariaChec
 			},
 			props: {
 				...getBaseCustomProps(props),
+				'data-disabled': props.disabled,
+				'data-active': props.isSelected,
+				'data-theme': props.theme,
+				'data-size': props.size,
 				...rest,
 				'data-epo': `epo-button-${meta.version}`,
 				part: `epo-button-${meta.version}`, //TODO suffix the global version for MFE with different versions

@@ -249,7 +249,7 @@ export const Example = () => {
 					OPEN
 				</Badge>
 			</Button>
-			<Dialog header={<div>Filter</div>} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog icon="filter_funnel_outline" header={"Filter"} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<DialogLogicBody updateCarsCount={data => {
 					handleUpdateCars(data);
 				}} />

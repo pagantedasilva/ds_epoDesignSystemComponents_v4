@@ -18,6 +18,8 @@ export interface IPropTypes {
 	onClickActionButton?: (selected: boolean, actionButton: { id?: string; label?: string; icon?: React.ReactNode | boolean; }) => void;
 	items: { id?: string; label?: string; icon?: React.ReactNode | boolean; }[];
 	hideSelected?: boolean;
+	actionButtonProps?: any;
+	optionsButtonProps?: any;
 }
 
 export const SplitButton = React.forwardRef((props: IPropTypes & React.ComponentPropsWithRef<'span'>, ref: any) => {
@@ -33,6 +35,8 @@ export const SplitButton = React.forwardRef((props: IPropTypes & React.Component
 		onItemSelect,
 		onClickActionButton,
 		items,
+		actionButtonProps,
+		optionsButtonProps,
 		...rest
 	} = props;
 
@@ -67,14 +71,25 @@ export const SplitButton = React.forwardRef((props: IPropTypes & React.Component
 					toogleActionButton && setSelected(!selected);
 					onClickActionButton && onClickActionButton(selected, buttonLabel);
 				}
-			}}>
+			}}
+			data-disabled={props?.disabled?.toString() || 'false'}
+			data-labeledby={props.labeledBy}
+			data-hideselected={props?.hideSelected?.toString() || 'false'}
+			data-labelfromoptions={props?.labelFromOptions?.toString() || 'false'}
+			data-toogleactionbutton={props?.toogleActionButton?.toString() || 'false'}
+			data-theme={props.theme}
+			data-size={props.size}
+		>
 			<Button
+				{...actionButtonProps}
 				isSelected={selected}
 				shape="first"
 				{..._iconB}
 				text={_label}
+				aria-label={labeledBy == 'icon' ? _label : undefined}
 			/>
 			<DropdownButton
+				{...optionsButtonProps}
 				aria-label='Optional actions'
 				buttongroupShape="last"
 				styleListContainer={{

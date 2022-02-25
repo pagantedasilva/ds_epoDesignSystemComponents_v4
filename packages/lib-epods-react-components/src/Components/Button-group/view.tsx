@@ -107,7 +107,7 @@ export const View = (props: IDummyProps) => {
 						size={props.size}
 						tabIndex="0"
 						buttongroupShape={shape}
-						rrole={props.mode == 'radio' ? 'radio' : 'button'}
+						role={props.mode == 'radio' ? 'radio' : 'button'}
 						className={`${item?.props?.className} ${css({ ...buttonClassName })}`}
 						disableKeyboardSupport={disableKeyboardSupport}
 					/>

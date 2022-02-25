@@ -34,7 +34,7 @@ export const contentStyles = (props: IDummyProps, $theme: any) => {
 	return {
 		...marginSize('0', $theme.panel.panelPadding, $theme.panel.panelPadding, $theme.panel.panelPadding),
 		...paddingSize($theme.panel.panelPadding, '0', '0', '0'),
-		borderTopColor: 'var(--epods--color-border)',
+		borderTopColor: 'var(--epods--color-border-light)',
 		borderTopStyle: 'solid',
 		borderTopWidth: '1px',
 		color: 'var(--epods--color-primary)',
