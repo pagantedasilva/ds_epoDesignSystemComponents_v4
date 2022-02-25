@@ -277,7 +277,7 @@ export const PlaygroundLite = ({
 				content={
 					<div style={{ maxWidth: '350px' }}>
 						<p>Check the following link for more information:</p>
-						<Button theme="tertiary" onClick={() => setIsOpenPPG(false)} iconBefore="open_in_new">
+						<Button size={args.size as any} theme="tertiary" onClick={() => setIsOpenPPG(false)} iconBefore="open_in_new">
 							Open all notifications
 						</Button>
 					</div>

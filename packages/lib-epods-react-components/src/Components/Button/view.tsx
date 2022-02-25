@@ -8,13 +8,13 @@ import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
 
 
-const withEnhance = (IconComponent: any) => {
+/* const withEnhance = (IconComponent: any) => {
 	return class WithAuth<P> extends React.Component<P & { size: string }> {
 		render() {
 			return <IconComponent {...this.props} />;
 		}
 	};
-};
+}; */
 
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { ...newProps } = { ...props, kind: props.theme };
