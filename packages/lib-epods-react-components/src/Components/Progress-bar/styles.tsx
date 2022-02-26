@@ -8,24 +8,14 @@ const barLargeStyle = () => {
 
 const barSmallStyle = () => {
 	return {
-		//height: 'var(--epods--progressbar-size-small-height)', // TODO: small is the new default, medium desapears, (for the moment)
-		height: 'var(--epods--progressbar-size-default-height)',
+		height: 'var(--epods--progressbar-size-small-height)',
 	};
 };
 
-const barDefaultStyle = () => {
-	return {
-		height: 'var(--epods--progressbar-size-default-height)',
-	};
-};
-
-export const barStyle = (props: any, $theme: any) => {
-	let sizeBar = barDefaultStyle();
+export const barStyle = (props: any) => {
+	let sizeBar = barSmallStyle();
 	if (props.size === 'large') {
 		sizeBar = barLargeStyle();
-	}
-	if (props.size === 'small') {
-		sizeBar = barSmallStyle();
 	}
 	return {
 		backgroundColor: 'var(--epods--progressbar-trackbar-bg)',
@@ -33,23 +23,22 @@ export const barStyle = (props: any, $theme: any) => {
 	};
 };
 
-export const barContainerStyle = ($theme: any) => {
+export const barContainerStyle = () => {
 	return {
 		...marginSize('0', '0', 'var(--epods--progressbar-margin-bottom)', '0'),
 	};
 };
 
-export const barLabelStyle = ($theme: any) => {
+export const barLabelStyle = () => {
 	return {
 		fontFamily: 'var(--epods--font-base)',
 		fontSize: 'var(--epods--progressbar-label-size)',
 		lineHeight: 'var(--epods--progressbar-label-height)',
-		fontWeight: 400,
 		color: 'var(--epods--progressbar-label-color)',
 	};
 };
 
-export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined, $theme: any) => {
+export const barProgressLargeStyle = (value: any, showLabel: boolean | undefined) => {
 	return {
 		color: 'var(--epods--progressbar-large-label-color)',
 		position: 'relative',
