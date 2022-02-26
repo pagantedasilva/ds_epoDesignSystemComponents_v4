@@ -53,6 +53,7 @@ describe('Item base component', () => {
 			id="individual-item-01"
 			label="Individual item 01"
 			icon={"mode_edit"}
+			disabled
 		/>,
 	);
 
@@ -83,6 +84,7 @@ describe('Item subitem component', () => {
 			label="Individual item 03"
 			subListItemContent={"Hello"}
 			subListItemPosition="rightTop"
+			selected
 			icon={"mode_edit"} />,
 	);
 
@@ -113,6 +115,7 @@ describe('Item split component', () => {
 			label="Individual item 03"
 			subItemContent={"Hello"}
 			subItemPosition="rightTop"
+			size="compact"
 			icon={"mode_edit"} />,
 	);
 

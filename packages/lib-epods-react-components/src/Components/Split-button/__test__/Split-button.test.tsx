@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen, cleanup, getByLabelText, fireEvent } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
@@ -28,6 +28,107 @@ describe('Basic component', () => {
 	test('is rendered', () => {
 		const { container } = render(<DPComponentDefault />);
 		expect(container.querySelector('.split-base')).toBeInTheDocument();
+	});
+});
+
+describe('Themed component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton theme="secondary" className="split-base" items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors on secondary', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('[data-theme="secondary"]')).toBeInTheDocument();
+	});
+});
+
+describe('Sized component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton size="compact" className="split-base" items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors on compact', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('[data-size="compact"]')).toBeInTheDocument();
+	});
+});
+
+describe('HideSelected component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton hideSelected className="split-base" items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('is rendered', () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(container.querySelector('[data-hideselected="true"]')).toBeInTheDocument();
+	});
+});
+
+describe('ToogleActionButton component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton
+			actionButtonProps={{ 'data-testid': "epo-toggle-state", 'aria-label': 'Send' }}
+			hideSelected
+			className="split-base"
+			items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	xtest('is rendered', () => {
+		const { container, getByTestId } = render(<DPComponentDefault />);
+		const actionBtn = getByTestId('epo-toggle-state');
+		expect(container.querySelector('[data-testid="epo-toggle-state"]')).toHaveAttribute('data-active', 'false');
+		fireEvent.click(actionBtn);
+		expect(container.querySelector('[data-testid="epo-toggle-state"]')).toHaveAttribute('data-active', 'true');
+	});
+});
+
+describe('LabelFromOptions component', () => {
+	const DPComponentDefault = wrappedWithTheme(
+		<SplitButton className="split-base" items={items} />,
+	);
+
+	afterEach(cleanup);
+	expect.extend(toHaveNoViolations);
+
+	test('has no a11y errors', async () => {
+		const { container } = render(<DPComponentDefault />);
+		const results = await axe(container);
+		expect(results).toHaveNoViolations();
+	});
+
+	test('is rendered with label', async () => {
+		const { container } = render(<DPComponentDefault />);
+		expect(screen.getByText('Send')).toBeInTheDocument();
 	});
 });
 

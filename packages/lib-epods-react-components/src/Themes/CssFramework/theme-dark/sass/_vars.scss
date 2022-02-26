@@ -51,7 +51,7 @@
 	--epods--color-bg-forth-elevation: #3a444a;
 	--epods--color-bg-fifth-elevation: #404b50;
 	--epods--color-bg-primary: var(--epods--color-lightblue-100);
-	--epods--color-bg-secondary: var(--epods--color-grey-600);
+	--epods--color-bg-secondary: var(--epods--color-grey-500);
 	--epods--color-bg-tertiary: var(--epods--color-bluegrey-900);
 	--epods--color-bg-toggle: var(--epods--color-bluegrey-900);
 	--epods--color-bg-heading: #404b50;
@@ -62,10 +62,7 @@
 	--epods--color-bg-input: var(--epods--color-bluegrey-900);
 	--epods--color-bg-input-readonly: var(--epods--color-bluegrey-700);
 	--epods--color-bg-backdrop: var(--epods--color-grey-950);
-
-	--epods--color-bg-ds: var(--epods--color-grey-0);
 	--epods--color-bg-info: var(--epods--color-bluegrey-700);
-
 	--epods--color-bg-ds: var(--epods--color-grey-0); // NOT IN FIGMA?
 	--epods--color-bg-autofill: #696b58; // NEW ARE THE COMPONENTS USING IT?
 
@@ -134,17 +131,19 @@
 
 	/* Badge colors */
 	--epods--color-bg-badge-red: var(--epods--color-red-900);
-	--epods--color-bg-badge-grey: var(--epods--color-bluegrey-500);
+	--epods--color-bg-badge-grey: var(--epods--color-bluegrey-600);
 	--epods--color-bg-badge-green: var(--epods--color-lightgreen-700);
 	--epods--color-bg-badge-red-disabled: #77251f;
 	--epods--color-bg-badge-grey-disabled: #4b5e6b;
 	--epods--color-bg-badge-green-disabled: #55713f;
+
 	--epods--color-text-badge-red: var(--epods--color-grey-0);
 	--epods--color-text-badge-grey: var(--epods--color-grey-0);
 	--epods--color-text-badge-green: var(--epods--color-grey-0);
 	--epods--color-text-badge-red-disabled: var(--epods--color-grey-400);
 	--epods--color-text-badge-grey-disabled: var(--epods--color-grey-400);
 	--epods--color-text-badge-green-disabled: var(--epods--color-grey-400);
+	
 	--epods--color-border-badge-red: var(--epods--color-bluegrey-900);
 	--epods--color-border-badge-grey: var(--epods--color-bluegrey-200);
 	--epods--color-border-badge-green: var(--epods--color-bluegrey-900);

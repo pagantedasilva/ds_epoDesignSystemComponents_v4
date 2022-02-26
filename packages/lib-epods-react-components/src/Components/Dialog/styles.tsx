@@ -151,7 +151,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
 			backgroundColor: "var(--epods--color-bg-fifth-elevation)",
 			'--epods--color-bg': "var(--epods--color-bg-fifth-elevation)",
 			...borderSetup,
-			...borderColor("var(--epods--color-border)"),
+			...borderColor("var(--epods--color-border-light)"),
 			...commonSetup,
 		};
 	}

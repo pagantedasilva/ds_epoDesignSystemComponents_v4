@@ -9,7 +9,6 @@ export const sliderRootStyles = (props: IDummyProps) => {
 		style: () => {
 			return {
 				fontFamily: 'var(--epods--font-base)',
-				opacity: props.disabled ? 0.6 : 1,
 				paddingTop: 'var(--epods--space-inset-m)'
 			};
 		},
@@ -33,13 +32,17 @@ export const sliderInnerTrackStyles = (props: IDummyProps) => {
 	const percent1 = ((props.value[1] - minP) / (maxP - minP)) * 100;
 
 	const thumbsNumber = props.value.length;
+
 	return {
 		style: ({ $theme }: any) => {
+			const trackActiveBackground = props.disabled ? 'var(--epods--color-bg-primary-disabled)' : $theme.slider.trackActiveBackground;
+			const trackBackground = props.disabled ? 'var(--epods--color-bg-inactive)' : $theme.slider.trackBackground;
+
 			return {
 				background:
 					thumbsNumber > 1
-						? `linear-gradient(to right, ${$theme.slider.trackBackground} 0%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackActiveBackground} ${percent1}%, ${$theme.slider.trackBackground} ${percent1}%, ${$theme.slider.trackBackground} 100%)`
-						: `linear-gradient(to right, ${$theme.slider.trackActiveBackground} 0%, ${$theme.slider.trackActiveBackground} ${percent0}%, ${$theme.slider.trackBackground} ${percent0}%, ${$theme.slider.trackBackground} 100%)`,
+						? `linear-gradient(to right, ${trackBackground} 0%, ${trackBackground} ${percent0}%, ${trackActiveBackground} ${percent0}%, ${trackActiveBackground} ${percent1}%, ${trackBackground} ${percent1}%, ${trackBackground} 100%)`
+						: `linear-gradient(to right, ${trackActiveBackground} 0%, ${trackActiveBackground} ${percent0}%, ${trackBackground} ${percent0}%, ${trackBackground} 100%)`,
 				height: $theme.slider.trackHeight,
 			};
 		},
@@ -57,7 +60,8 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 					alignItems: 'center',
 					justifyContent: 'center',
 					...borderRadius('50%'),
-					...borderWidth('0'),
+					...borderWidth('1'),
+					borderColor: 'var(--epods--color-border)',
 					borderStyle: 'solid',
 					textAlign: 'center' as 'center',
 					backgroundColor: $theme.slider.thumbBackground,
@@ -70,8 +74,10 @@ export const sliderThumbStyles = (props: IDummyProps) => {
 			return {
 				height: $theme.slider.thumbHeight,
 				width: $theme.slider.thumbWidth,
-				...borderRadius('5px'),
-				...borderWidth('0'),
+				...borderRadius('2.5px'),
+				...borderWidth('1'),
+				borderColor: 'var(--epods--color-border)',
+				borderStyle: 'solid',
 				backgroundColor: $theme.slider.thumbBackground,
 				boxShadow: '0px 4px 8px rgba(94, 124, 143, 0.3)',
 				':focus': props.disabled ? null : focusRing,
@@ -92,7 +98,7 @@ export const sliderInnerThumbStyles = (kind: KIND[keyof KIND] | undefined) => {
 				width: $theme.slider.thumbTickWidth,
 				height: $theme.slider.thumbTickHeight,
 				position: 'absolute',
-				top: '7px',
+				top: '6px',
 				backgroundColor: 'var(--epods--color-bluegrey-600)',
 			};
 		},
@@ -106,7 +112,7 @@ export const sliderThumbValueStyles = (kind: KIND[keyof KIND] | undefined) => {
 				return {
 					top: 'unset',
 					fontFamily: "var(--epods--font-base)",
-					color: "var(--epods--color-text-primary)",
+					color: 'var(--epods--color-grey-950)',
 					outline: 'none',
 					backgroundColor: 'none',
 				};
