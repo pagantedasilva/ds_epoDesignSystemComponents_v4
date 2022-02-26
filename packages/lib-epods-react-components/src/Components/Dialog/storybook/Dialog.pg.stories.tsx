@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { Dialog, IPropTypes } from './DialogDoc';
 import { Button } from '../../Button';
-import { DialogFooter } from '../';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
@@ -20,7 +19,7 @@ export default {
 		kind: { table: { category: 'Content' } },
 		children: { table: { disable: true } },
 		closeable: { table: { category: 'Content' } },
-		size: { table: { category: 'Content' }, control: { type: 'select' }, defaultValue: "default", options: ['mini', 'compact', 'defaul', 'large'], },
+		size: { table: { category: 'Content' }, control: { type: 'select' }, defaultValue: "default", options: ['mini', 'compact', 'defaul'], },
 		layout: { table: { category: 'Content' }, control: { type: 'select' }, defaultValue: "default", options: ['default', 'full', 'auto'], },
 		isOpen: { table: { disable: true } },
 		mountNode: { table: { disable: true } },

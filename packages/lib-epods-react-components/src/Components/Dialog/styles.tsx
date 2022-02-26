@@ -4,19 +4,12 @@ import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from
 import { IDummyProps, TSize } from './types';
 
 const ModalSizes: { [key: string]: string } = {
-	large: 'var(--epods--dialog-large-size)',
 	default: 'var(--epods--dialog-default-size)',
 	compact: 'var(--epods--dialog-compact-size)',
 	mini: 'var(--epods--dialog-mini-size)',
 };
 
 const PaddingSizes: { [key: string]: { top: string; right: string; bottom: string; left: string } } = {
-	large: {
-		top: 'var(--epods--dialog-large-top-padding)',
-		right: 'var(--epods--dialog-large-right-padding)',
-		bottom: 'var(--epods--dialog-large-bottom-padding)',
-		left: 'var(--epods--dialog-large-left-padding)',
-	},
 	default: {
 		top: 'var(--epods--dialog-default-top-padding)',
 		right: 'var(--epods--dialog-default-right-padding)',
@@ -49,7 +42,7 @@ export const dialogRootStyles = () => {
 
 export const dialogDialogStyles = (props: IDummyProps) => {
 	const { size = 'default' } = props;
-	const isPresetDialogSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	const isPresetDialogSize = ['default', 'compact', 'mini'].includes(size);
 	const width = isPresetDialogSize ? ModalSizes[size] : size;
 
 	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
@@ -99,7 +92,7 @@ export const dialogHeaderIconStyles = () => {
 };
 
 export const dialogCloseIconStyle = (size = 'default') => {
-	const isPresetDialogSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	const isPresetDialogSize = ['default', 'compact', 'mini'].includes(size);
 	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
 	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
 
