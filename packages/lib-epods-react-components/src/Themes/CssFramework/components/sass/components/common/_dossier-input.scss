@@ -1,22 +1,19 @@
 /* Dossier input */
 [data-epo='epo-dossier-input'] {
 	--epods--dossier-input-width: 288px;
-	--epods--dossier-input-modal-height: 282px;
 	--epods--dossier-input-modal-footer-height: 42px;
-	--epods--dossier-input-modal-body-height: 240px;
+	--epods--dossier-input-modal-body-height: 320px;
 
 	@media screen and (min-width: $epo-laptop-xl2) {
-		--epods--dossier-input-modal-height: 288px;
 		--epods--dossier-input-width: 324px;
 		--epods--dossier-input-modal-footer-height: 47px;
-		--epods--dossier-input-modal-body-height: 241px;
+		--epods--dossier-input-modal-body-height: 324px;
 	}
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
-		--epods--dossier-input-modal-height: 324px;
 		--epods--dossier-input-width: 329px;
 		--epods--dossier-input-modal-footer-height: 47px;
-		--epods--dossier-input-modal-body-height: 277px;
+		--epods--dossier-input-modal-body-height: 366ppx;
 	}
 }
 

@@ -4,9 +4,7 @@ import { StyleObject } from 'styletron-standard';
 export const modalContainer = () => {
 	return {
 		backgroundColor: 'transparent',
-		maxHeight: 'var(--epods--dossier-input-modal-height)',
 		width: 'var(--epods--dossier-input-width)',
-		//marginLeft: 'var(--epods--space-inset-xxs)',
 	} as StyleObject;
 };
 
@@ -22,23 +20,22 @@ export const blueContainer = () => {
 		color: 'var(--epods--color-text-primary)',
 		display: 'flex',
 		flexDirection: 'column',
-		padding: 'var(--epods--space-inset-m)',
-		marginTop: 'var(--epods--space-inset-s)',
+		padding: '16px',
+		marginTop: 'var(--epods--space-inset-m)',
 	} as StyleObject;
 };
 
-export const boldSubtitle = () => {
+export const subtitleContainer = () => {
 	return {
-		fontFamily: 'var(--epods--font-secondary-bold)',
-		color: 'var(--epods--color-text-primary)',
 		display: 'flex',
-		alignItems: 'center',
+		alignItems: 'flex-start',
 	} as StyleObject;
 };
 
-export const noResultsBoldText = () => {
+export const boldText = () => {
 	return {
 		color: 'var(--epods--color-text-primary)',
+		fontFamily: 'var(--epods--font-secondary-bold)',
 		marginLeft: 'var(--epods--space-inset-m)',
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
@@ -50,28 +47,30 @@ export const noResultsBoldText = () => {
 export const modalHeaderText = () => {
 	return {
 		color: 'var(--epods--color-text-primary)',
-		paddingLeft: 'var(--epods--space-inset-s)',
-		paddingBottom: 'var(--epods--space-inset-s)',
 		textAlign: 'left',
+		marginTop: 'var(--epods--space-inset-s)',
 	} as StyleObject;
 };
 
 export const externalLinkCenter = () => {
 	return {
 		alignSelf: 'center',
+		marginTop: '16px',
 	} as StyleObject;
 };
 
 export const externalLinkLeft = () => {
 	return {
 		alignSelf: 'flex-start',
-		marginTop: 'var(--epods--space-inset-s)',
+		marginTop: '16px',
 	} as StyleObject;
 };
 
-export const firstUserExamples = () => {
+export const firstUsageExamples = () => {
 	return {
 		marginTop: 'var(--epods--space-inset-s)',
+		marginLeft: 'var(--epods--space-inset-m)',
+		paddingLeft: '48px',
 		textAlign: 'left',
 	} as StyleObject;
 };
@@ -90,5 +89,6 @@ export const popoverStyle = () => {
 		...borderWidth("var(--epods--border-width)"),
 		...borderColor("var(--epods--color-border-light)"),
 		backgroundColor: 'transparent',
+		paddingBottom: '2px',
 	} as StyleObject;
 };

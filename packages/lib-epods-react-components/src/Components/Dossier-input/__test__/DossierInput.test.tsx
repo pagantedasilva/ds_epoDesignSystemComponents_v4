@@ -70,7 +70,7 @@ describe.only('Dossier-input component', () => {
 				onSearchTrigger={value => console.log('searching...', value)}
 				onSelectDossier={value => console.log('Dossier selected: ', value)}
 				data-testid="epo-dossier-input"
-				firstUser
+				firstUsage
 			/>,
 		);
 		render(<DossierInputWithTheme />);

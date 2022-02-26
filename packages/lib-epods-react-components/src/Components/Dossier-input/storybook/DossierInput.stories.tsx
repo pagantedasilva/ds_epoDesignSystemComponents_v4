@@ -13,7 +13,7 @@ export default {
 		error: { table: { category: 'Options' } },
 		disabled: { table: { category: 'Options' } },
 		positive: { table: { category: 'Options' } },
-		firstUser: { table: { category: 'Options' } },
+		firstUsage: { table: { category: 'Options' } },
 		searchValue: { table: { category: 'Options' } },
 		externalLink: { table: { category: 'Options' } },
 		externalLinkLabel: { table: { category: 'Options' } },
@@ -109,8 +109,8 @@ export const NoResults = (args: DossierInputProps) => {
 	);
 };
 
-export const FirstUser = (args: DossierInputProps) => {
+export const firstUsage = (args: DossierInputProps) => {
 	return (
-		<DossierInput searchResult={[]} firstUser onSelectDossier={value => console.log('Dossier selected: ', value)} />
+		<DossierInput searchResult={[]} firstUsage onSelectDossier={value => console.log('Dossier selected: ', value)} />
 	);
 };

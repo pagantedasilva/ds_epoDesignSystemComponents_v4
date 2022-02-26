@@ -10,13 +10,13 @@ import { Link } from '../Link';
 import { DossierOption, IDummyProps } from './types';
 import {
 	blueContainer,
-	boldSubtitle,
+	subtitleContainer,
 	modalContainer,
-	noResultsBoldText,
+	boldText,
 	modalHeaderText,
 	externalLinkCenter,
 	externalLinkLeft,
-	firstUserExamples,
+	firstUsageExamples,
 } from './styles';
 
 import {
@@ -24,6 +24,7 @@ import {
 	EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE,
 	NO_RESULTS_FROUND_MESSAGE,
 	NUMBER_OF_RECENT_DOSSIERS_DISPLAYED,
+	FIRST_TIME_USAGE,
 } from './const';
 
 // TODO: GENERAL REFACTOR :: MOVE LOGIC TO index.tsx
@@ -35,10 +36,9 @@ const NoResultsModalContent = ({ value = '', externalLinkLabel = 'Go to Ansera',
 		<>
 			<div className={css(modalHeaderText())}>{NO_RESULTS_FROUND_MESSAGE}</div>
 			<div className={css(blueContainer())}>
-				<div className={css(boldSubtitle())}>
+				<div className={css(subtitleContainer())}>
 					<MIcon size="48px" icon="search" color={'var(--epods--color-text-primary-action)'} />
-
-					<div className={css(noResultsBoldText())}>{`Do you want to do a search for "${value}"?`}</div>
+					<div className={css(boldText())}>{`Do you want to do a search for "${value}"?`}</div>
 				</div>
 
 				<div className={css(externalLinkCenter())}>
@@ -51,22 +51,28 @@ const NoResultsModalContent = ({ value = '', externalLinkLabel = 'Go to Ansera',
 	);
 };
 
-const FirstUserModalContent = ({ externalLink }: any) => {
+const FirstUsageModalContent = ({ externalLink }: any) => {
 	const [css] = useStyletron();
 
 	return (
-		<div className={css(blueContainer())}>
-			<div className={css(boldSubtitle())}>{EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE}</div>
+		<>
+			<div className={css(modalHeaderText())}>{FIRST_TIME_USAGE}</div>
+			<div className={css(blueContainer())}>
+				<div className={css(subtitleContainer())}>
+					<MIcon size="48px" icon="search" color={'var(--epods--color-text-primary-action)'} />
+					<div className={css(boldText())}>{EXAMPLE_OF_DOSSIER_FORMATS_MESSAGE}</div>
+				</div>
 
-			<div className={css(firstUserExamples())}>
-				EX1612402, CN.201010135852.A, US2006000447A1, JP20090214944, PD=2002 AND IA=FIAT, TI ALL “green, energy”
+				<div className={css(firstUsageExamples())}>
+					EX1612402, CN.201010135852.A, US2006000447A1, JP20090214944, PD=2002 AND IA=FIAT, TI ALL “green, energy”
+				</div>
+				<div className={css(externalLinkLeft())}>
+					<Link tabIndex={0} aria-label="Link to nowhere" href={externalLink}>
+						Learn more
+					</Link>
+				</div>
 			</div>
-			<div className={css(externalLinkLeft())}>
-				<Link tabIndex={0} aria-label="Link to nowhere" href={externalLink}>
-					Learn more
-				</Link>
-			</div>
-		</div>
+		</>
 	);
 };
 
@@ -78,7 +84,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		onSearchTrigger,
 		onSelectDossier,
 		initialValue,
-		firstUser,
+		firstUsage,
 		positive,
 		error,
 		readOnly,
@@ -123,7 +129,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	const getLabel = ({ option }: DossierOption) => option.label;
 
-	const options = firstUser
+	const options = firstUsage
 		? []
 		: {
 			Recent: recentDossiers,
@@ -134,7 +140,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 	return (
 		<div className={css(modalContainer())} data-epo="epo-dossier-input" ref={ref}>
-			{/* TODO: what is this div modalContainer? */}
 			<Dropdown
 				clearable
 				backspaceRemoves
@@ -161,8 +166,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 				positive={positive}
 				readOnly={readOnly}
 				noResultsMsg={
-					firstUser ? (
-						<FirstUserModalContent externalLink={externalLink} />
+					firstUsage ? (
+						<FirstUsageModalContent externalLink={externalLink} />
 					) : (
 						<NoResultsModalContent
 							value={inputValue}
