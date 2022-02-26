@@ -1,13 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Tabs, IPropTypes } from './TabsMotionDoc';
-import { useStyletron } from '../../../Themes';
-import { FormControl } from '../../Form-control';
 import { Tab } from '../../Tab';
 import { OpenInNew } from '../../../Icons/OpenInNew';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Navigation/Tabs',
 	component: Tabs,
@@ -55,7 +52,6 @@ export default {
 };
 
 export const PlaygroundLite = (args: IPropTypes) => {
-	const [value, setValue] = useState(true);
 	return (
 		<div className="p-m">
 			<Tabs
