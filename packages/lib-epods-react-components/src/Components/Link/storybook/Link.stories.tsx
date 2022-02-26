@@ -45,7 +45,7 @@ export const Info = (args: LinkProps) => {
 				tabIndex={0}
 				aria-label="Open document"
 				href={'javascript:void(0)'}
-				size="large"
+				size="default"
 			>
 				Open document
 			</Link>
@@ -76,21 +76,7 @@ export const Sizes = (args: LinkProps) => {
 					tabIndex={0}
 					aria-label="Open document"
 					href={'javascript:void(0)'}
-					size="compact"
-				>
-					Large link
-				</Link>
-			</div>
-			<div>
-				<Link
-					{...args}
-					onMouseOver={() => console.log('Info story ref', myRef)}
-					root-ref={myRef}
-					data-attr="test-attr"
-					tabIndex={0}
-					aria-label="Open document"
-					href={'javascript:void(0)'}
-					size="compact"
+					size="default"
 				>
 					Default link
 				</Link>
@@ -160,7 +146,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
