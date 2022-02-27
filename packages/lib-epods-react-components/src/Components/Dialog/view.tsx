@@ -48,7 +48,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					{!props.hideHeader && (
 						<DialogHeader>
 							{props.icon && (
-								<div className={css(dialogHeaderIconStyles())}>
+								<div className={css(dialogHeaderIconStyles(size))}>
 									{typeof icon == 'string' ? (
 										<MIcon
 											icon={_icon[kind]}
