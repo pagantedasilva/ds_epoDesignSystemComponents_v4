@@ -10,7 +10,7 @@ import { Input } from '../../Input';
 import { Dialog } from '../../Dialog/storybook/DialogDoc';
 import { DialogFooter } from '../../Dialog';
 import { useStyletron } from '../../../Themes';
-import cars from './testData.json';
+import items from './testData.json';
 import { Primary } from '@storybook/addon-docs/blocks';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
@@ -27,20 +27,20 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `const DialogLogicBody = ({ updateCarsCount }) => {
-					const [checkedCars, setCheckedCars] = useState(cars);
+				code: `const DialogLogicBody = ({ updateItemsCount }) => {
+					const [checkedItems, setCheckedItems] = useState(items);
 					const [query, setQuery] = useState('');
 					const [css] = useStyletron();
 				
 					const options = {
 						includeScore: true,
-						keys: ['brand', 'model', 'type', 'year'],
+						keys: ['brand', 'type', 'year'],
 					};
 				
-					const fuse = new Fuse(cars, options);
+					const fuse = new Fuse(items, options);
 				
 					const results = fuse.search(query);
-					const carResults = query ? results.map(result => result.item) : cars;
+					const itemResults = query ? results.map(result => result.item) : items;
 				
 					function handleOnSearch({ currentTarget = {} }: any) {
 						const { value } = currentTarget;
@@ -48,14 +48,14 @@ export default {
 					}
 				
 					const handleUpdate = (id: number) => {
-						const item = checkedCars.find(item => item.id === id);
+						const item = checkedItems.find(item => item.id === id);
 						item.checked = !item.checked;
 				
-						setCheckedCars([...checkedCars]);
+						setCheckedItems([...checkedItems]);
 				
-						const checked = checkedCars.map(({ checked }) => checked);
+						const checked = checkedItems.map(({ checked }) => checked);
 						const numberOfChecked = checked.filter(Boolean).length;
-						updateCarsCount(numberOfChecked);
+						updateItemsCount(numberOfChecked);
 					};
 				
 					return (
@@ -72,12 +72,12 @@ export default {
 							<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 								<div className="h4">Pre-defined filters</div>
 								<Badge className="ml-s" theme="grey">
-									{carResults.length}
+									{itemResults.length}
 								</Badge>
 							</div>
 							<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
-								{carResults.map((car, index) => {
-									const concatCarString = \`\${car.brand} \${car.model} \${car.type} \${car.year}\`;
+								{itemResults.map((item, index) => {
+									const concatItemString = \`\${item.brand} \${item.type} \${item.year}\`;
 									return (
 										<div key={index}>
 											<Checkbox
@@ -86,9 +86,9 @@ export default {
 												className={\`test-class mb-m\`}
 												id={\`test-id-\${index}\`}
 												name={\`test-name-\${index}\`}
-												checked={car.checked}
+												checked={item.checked}
 												onChange={() => {
-													handleUpdate(car.id);
+													handleUpdate(item.id);
 												}}
 											>
 												<div>
@@ -96,7 +96,7 @@ export default {
 													highlightClassName={css({ color: \`var(--epods--color-text-primary)\`, fontFamily: \`var(--epods--font-base-bold)\`, background: 'transparent' })}
 														searchWords={[query]}
 														autoEscape
-														textToHighlight={concatCarString}
+														textToHighlight={concatItemString}
 													/>
 												</div>
 											</Checkbox>
@@ -111,8 +111,8 @@ export default {
 				export const Example = () => {
 					const [isOpen, setIsOpen] = useState(false);
 				
-					const handleUpdateCars = (count: number) => {
-						console.log('cars count: ', count);
+					const handleUpdateItems = (count: number) => {
+						console.log('items count: ', count);
 					};
 				
 					return (
@@ -128,8 +128,8 @@ export default {
 								</Badge>
 							</Button>
 							<Dialog header={<div>Filter</div>} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-								<DialogLogicBody updateCarsCount={data => {
-									handleUpdateCars(data);
+								<DialogLogicBody updateItemsCount={data => {
+									handleUpdateItems(data);
 								}} />
 								<DialogFooter className="border-top py-m justify-content-between">
 									<Link onClick={() => console.log('Clear')}>Clear all</Link>
@@ -149,20 +149,20 @@ export default {
 	},
 };
 
-const DialogLogicBody = ({ updateCarsCount }) => {
-	const [checkedCars, setCheckedCars] = useState(cars);
+const DialogLogicBody = ({ updateItemsCount }) => {
+	const [checkedItems, setCheckedItems] = useState(items);
 	const [query, setQuery] = useState('');
 	const [css] = useStyletron();
 
 	const options = {
 		includeScore: true,
-		keys: ['brand', 'model', 'type', 'year'],
+		keys: ['brand', 'type', 'year'],
 	};
 
-	const fuse = new Fuse(cars, options);
+	const fuse = new Fuse(items, options);
 
 	const results = fuse.search(query);
-	const carResults = query ? results.map(result => result.item) : cars;
+	const itemResults = query ? results.map(result => result.item) : items;
 
 	function handleOnSearch({ currentTarget = {} }: any) {
 		const { value } = currentTarget;
@@ -170,14 +170,14 @@ const DialogLogicBody = ({ updateCarsCount }) => {
 	}
 
 	const handleUpdate = (id: number) => {
-		const item = checkedCars.find(item => item.id === id);
+		const item = checkedItems.find(item => item.id === id);
 		item.checked = !item.checked;
 
-		setCheckedCars([...checkedCars]);
+		setCheckedItems([...checkedItems]);
 
-		const checked = checkedCars.map(({ checked }) => checked);
+		const checked = checkedItems.map(({ checked }) => checked);
 		const numberOfChecked = checked.filter(Boolean).length;
-		updateCarsCount(numberOfChecked);
+		updateItemsCount(numberOfChecked);
 	};
 
 	return (
@@ -194,12 +194,12 @@ const DialogLogicBody = ({ updateCarsCount }) => {
 			<div style={{ display: 'flex', padding: '8px' }} className="mb-s">
 				<div className="h4">Pre-defined filters</div>
 				<Badge className="ml-s" theme="grey">
-					{carResults.length}
+					{itemResults.length}
 				</Badge>
 			</div>
 			<div style={{ backgroundColor: 'var(--epods--color-brand-grey)', padding: '16px' }}>
-				{carResults.map((car, index) => {
-					const concatCarString = `${car.brand} ${car.model} ${car.type} ${car.year}`;
+				{itemResults.map((item, index) => {
+					const concatItemString = `${item.brand} ${item.type} ${item.year}`;
 					return (
 						<div key={index}>
 							<Checkbox
@@ -208,9 +208,9 @@ const DialogLogicBody = ({ updateCarsCount }) => {
 								className={`test-class mb-m`}
 								id={`test-id-${index}`}
 								name={`test-name-${index}`}
-								checked={car.checked}
+								checked={item.checked}
 								onChange={() => {
-									handleUpdate(car.id);
+									handleUpdate(item.id);
 								}}
 							>
 								<div>
@@ -218,7 +218,7 @@ const DialogLogicBody = ({ updateCarsCount }) => {
 										highlightClassName={css({ color: `var(--epods--color-text-primary)`, fontFamily: `var(--epods--font-base-bold)`, background: 'transparent' })}
 										searchWords={[query]}
 										autoEscape
-										textToHighlight={concatCarString}
+										textToHighlight={concatItemString}
 									/>
 								</div>
 							</Checkbox>
@@ -233,8 +233,8 @@ const DialogLogicBody = ({ updateCarsCount }) => {
 export const Example = () => {
 	const [isOpen, setIsOpen] = useState(false);
 
-	const handleUpdateCars = (count: number) => {
-		console.log('cars count: ', count);
+	const handleUpdateItems = (count: number) => {
+		console.log('items count: ', count);
 	};
 
 	return (
@@ -250,8 +250,8 @@ export const Example = () => {
 				</Badge>
 			</Button>
 			<Dialog icon="filter_funnel_outline" header={"Filter"} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-				<DialogLogicBody updateCarsCount={data => {
-					handleUpdateCars(data);
+				<DialogLogicBody updateItemsCount={data => {
+					handleUpdateItems(data);
 				}} />
 				<DialogFooter className="border-top py-m justify-content-between">
 					<Link onClick={() => console.log('Clear')}>Clear all</Link>
