@@ -25,7 +25,7 @@ import {
 	NO_RESULTS_FROUND_MESSAGE,
 	NUMBER_OF_RECENT_DOSSIERS_DISPLAYED,
 	FIRST_TIME_USAGE,
-} from './const';
+} from './constants';
 
 // TODO: GENERAL REFACTOR :: MOVE LOGIC TO index.tsx
 

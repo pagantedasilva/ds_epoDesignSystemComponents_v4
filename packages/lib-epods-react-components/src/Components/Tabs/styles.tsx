@@ -4,6 +4,10 @@ import { StyleObject } from 'styletron-react';
 import { marginSize } from '../../Utilities/utils/Theming';
 
 export const tabsSizes: { [key: string]: { fontSize: string; lineHeight: string } } = {
+	large: {
+		fontSize: 'var(--epods--tabs-large-font-size)',
+		lineHeight: 'var(--epods--tabs-large-line-height)',
+	},
 	default: {
 		fontSize: 'var(--epods--tabs-default-font-size)',
 		lineHeight: 'var(--epods--tabs-default-line-height)',
