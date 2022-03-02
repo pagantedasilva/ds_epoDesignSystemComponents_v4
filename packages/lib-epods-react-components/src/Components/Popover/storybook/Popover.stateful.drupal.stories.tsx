@@ -19,7 +19,7 @@ export default {
 				type: 'code',
 				code: `export const Example = ({
 	placement = 'right',
-	initialState = { isOpen: true },
+	initialState = { isOpen: false },
 	dismissOnEsc = true,
 	dismissOnClickOutside = true,
 	ignoreBoundary = true,
@@ -48,7 +48,7 @@ export default {
 
 export const Example = ({
 	placement = 'right',
-	initialState = { isOpen: true },
+	initialState = { isOpen: false },
 	dismissOnEsc = true,
 	dismissOnClickOutside = true,
 	ignoreBoundary = true,
@@ -66,7 +66,7 @@ export const Example = ({
 						<PlaceholderComponent />
 						<div className="text-right">
 							<Button theme="tertiary" onClick={close} iconBefore="close">
-								close
+								Close
 							</Button>
 						</div>
 					</>
