@@ -49,15 +49,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 						<DialogHeader>
 							{props.icon && (
 								<div className={css(dialogHeaderIconStyles())}>
-									{typeof icon == 'string' ? (
+									{icon && typeof icon == 'string' ? (
 										<MIcon
-											icon={_icon[kind]}
+											icon={icon}
 											size={'var(--epods--dialog-header-icon-size)'}
 											color={iconColor[kind]}
 										/>
 									) : (
 										icon
 									)}
+									{!icon && <MIcon
+										icon={_icon[kind]}
+										size={'var(--epods--dialog-header-icon-size)'}
+										color={iconColor[kind]}
+									/>}
 								</div>
 							)}
 							<div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>
