@@ -131,6 +131,8 @@ export const Example = () => {
                 kind="neutral"
                 header="Dialog header title"
                 isOpen={isOpenAvoid}
+                autofocus={false}
+                focusLock={false}
                 onClose={() => setIsOpenAvoid(false)}
             >
                 <p>
