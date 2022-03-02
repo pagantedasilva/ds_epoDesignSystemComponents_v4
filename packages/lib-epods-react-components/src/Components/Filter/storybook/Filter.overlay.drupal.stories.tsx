@@ -241,7 +241,7 @@ export const Example = () => {
 		<div className="p-m" style={{ height: isOpen ? '800px' : '150px' }}>
 			<Button
 				theme="tertiary"
-				iconBefore="filter_funnel_outline"
+				iconBefore="filter_funnel"
 				iconAfter="keyboard_arrow_down"
 				onClick={() => setIsOpen(true)}
 			>
@@ -249,7 +249,7 @@ export const Example = () => {
 					OPEN
 				</Badge>
 			</Button>
-			<Dialog icon="filter_funnel_outline" header={"Filter"} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Dialog icon="filter_funnel" header={"Filter"} isOpen={isOpen} onClose={() => setIsOpen(false)}>
 				<DialogLogicBody updateCarsCount={data => {
 					handleUpdateCars(data);
 				}} />
