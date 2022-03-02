@@ -27,7 +27,7 @@ export default {
 			),
 			source: {
 				type: 'code',
-				code: `const DialogLogicBody = ({ updateItemsCount }) => {
+				code: `const DialogLogicBody = ({ updateItemsCount, handleClose }) => {
 					const [checkedItems, setCheckedItems] = useState(items);
 					const [query, setQuery] = useState('');
 					const [css] = useStyletron();
@@ -56,6 +56,11 @@ export default {
 						const checked = checkedItems.map(({ checked }) => checked);
 						const numberOfChecked = checked.filter(Boolean).length;
 						updateItemsCount(numberOfChecked);
+					};
+				
+					const deselectAllCheckboxes = () => {
+						checkedItems.forEach(item => item.checked = false);
+						setCheckedItems([...checkedItems]);
 					};
 				
 					return (
@@ -93,7 +98,7 @@ export default {
 											>
 												<div>
 													<Highlighter
-													highlightClassName={css({ color: \`var(--epods--color-text-primary)\`, fontFamily: \`var(--epods--font-base-bold)\`, background: 'transparent' })}
+														highlightClassName={css({ color: \`var(--epods--color-text-primary)\`, fontFamily: \`var(--epods--font-base-bold)\`, background: 'transparent' })}
 														searchWords={[query]}
 														autoEscape
 														textToHighlight={concatItemString}
@@ -104,6 +109,15 @@ export default {
 									);
 								})}
 							</div>
+							<DialogFooter className="border-top py-m justify-content-between">
+								<Link onClick={() => deselectAllCheckboxes()}>Clear all</Link>
+								<div>
+									<Button theme="secondary" className="mr-s" onClick={() => handleClose()}>
+										Cancel
+									</Button>
+									<Button theme="primary" onClick={() => handleClose()}>Apply</Button>
+								</div>
+							</DialogFooter>
 						</>
 					);
 				};
@@ -115,8 +129,12 @@ export default {
 						console.log('items count: ', count);
 					};
 				
+					const handleClose = () => {
+						setIsOpen(false);
+					};
+				
 					return (
-						<div className="p-m" style={{ height: '250px' }}>
+						<div className="p-m" style={{ height: isOpen ? '800px' : '150px' }}>
 							<Button
 								theme="tertiary"
 								iconBefore="filter_funnel_outline"
@@ -127,19 +145,10 @@ export default {
 									OPEN
 								</Badge>
 							</Button>
-							<Dialog header={<div>Filter</div>} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-								<DialogLogicBody updateItemsCount={data => {
+							<Dialog icon="filter_funnel_outline" header={"Filter"} isOpen={isOpen} onClose={() => setIsOpen(false)}>
+								<DialogLogicBody updateItemsCount={(data: number) => {
 									handleUpdateItems(data);
-								}} />
-								<DialogFooter className="border-top py-m justify-content-between">
-									<Link onClick={() => console.log('Clear')}>Clear all</Link>
-									<div>
-										<Button theme="secondary" className="mr-s">
-											Cancel
-										</Button>
-										<Button theme="primary">Apply</Button>
-									</div>
-								</DialogFooter>
+								}} handleClose={handleClose} />
 							</Dialog>
 						</div>
 					);
@@ -149,7 +158,7 @@ export default {
 	},
 };
 
-const DialogLogicBody = ({ updateItemsCount }) => {
+const DialogLogicBody = ({ updateItemsCount, handleClose }) => {
 	const [checkedItems, setCheckedItems] = useState(items);
 	const [query, setQuery] = useState('');
 	const [css] = useStyletron();
@@ -178,6 +187,11 @@ const DialogLogicBody = ({ updateItemsCount }) => {
 		const checked = checkedItems.map(({ checked }) => checked);
 		const numberOfChecked = checked.filter(Boolean).length;
 		updateItemsCount(numberOfChecked);
+	};
+
+	const deselectAllCheckboxes = () => {
+		checkedItems.forEach(item => item.checked = false);
+		setCheckedItems([...checkedItems]);
 	};
 
 	return (
@@ -226,6 +240,15 @@ const DialogLogicBody = ({ updateItemsCount }) => {
 					);
 				})}
 			</div>
+			<DialogFooter className="border-top py-m justify-content-between">
+				<Link onClick={() => deselectAllCheckboxes()}>Clear all</Link>
+				<div>
+					<Button theme="secondary" className="mr-s" onClick={() => handleClose()}>
+						Cancel
+					</Button>
+					<Button theme="primary" onClick={() => handleClose()}>Apply</Button>
+				</div>
+			</DialogFooter>
 		</>
 	);
 };
@@ -235,6 +258,10 @@ export const Example = () => {
 
 	const handleUpdateItems = (count: number) => {
 		console.log('items count: ', count);
+	};
+
+	const handleClose = () => {
+		setIsOpen(false);
 	};
 
 	return (
@@ -250,18 +277,9 @@ export const Example = () => {
 				</Badge>
 			</Button>
 			<Dialog icon="filter_funnel_outline" header={"Filter"} isOpen={isOpen} onClose={() => setIsOpen(false)}>
-				<DialogLogicBody updateItemsCount={data => {
+				<DialogLogicBody updateItemsCount={(data: number) => {
 					handleUpdateItems(data);
-				}} />
-				<DialogFooter className="border-top py-m justify-content-between">
-					<Link onClick={() => console.log('Clear')}>Clear all</Link>
-					<div>
-						<Button theme="secondary" className="mr-s">
-							Cancel
-						</Button>
-						<Button theme="primary">Apply</Button>
-					</div>
-				</DialogFooter>
+				}} handleClose={handleClose} />
 			</Dialog>
 		</div>
 	);
