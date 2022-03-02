@@ -4,7 +4,6 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { ExternalPanel, ExternalPanelProps } from '../index';
 import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { relative } from 'path';
 
 export default {
 	title: 'Drupal/Information/ExternalPanel',
