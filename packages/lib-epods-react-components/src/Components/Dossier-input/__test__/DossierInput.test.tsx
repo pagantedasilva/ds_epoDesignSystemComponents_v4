@@ -54,7 +54,7 @@ describe.only('Dossier-input component', () => {
 		expect(screen.getByText('Search')).toBeInTheDocument();
 	});
 
-	test('opens the modal when typing in the input', async () => {
+	xtest('opens the modal when typing in the input', async () => {
 		render(<DossierInputWithThemeDefault />);
 		const input = screen.getByLabelText('Search dossier');
 
