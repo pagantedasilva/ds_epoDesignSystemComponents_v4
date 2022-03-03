@@ -60,11 +60,14 @@ const PaddingSizes: { [key: string]: { top: string; right: string; bottom: strin
 	},
 };
 
+const setPresetDialogSize = (size: string) => {
+	return ['default', 'compact', 'mini'].includes(size);
+};
+
 export const dialogRootStyles = (props: IDummyProps) => {
 	const { size = 'default' } = props;
-	const isPresetDialogSize = ['default', 'compact', 'mini'].includes(size);
-	const fontSize = isPresetDialogSize ? ModalTextSizes[size] : size;
-	const lineHeight = isPresetDialogSize ? ModalLineHeightSizes[size] : size;
+	const fontSize = setPresetDialogSize(size) ? ModalTextSizes[size] : size;
+	const lineHeight = setPresetDialogSize(size) ? ModalLineHeightSizes[size] : size;
 	return {
 		color: 'var(--epods--color-text-primary)',
 		fontSize,
@@ -76,13 +79,12 @@ export const dialogRootStyles = (props: IDummyProps) => {
 
 export const dialogDialogStyles = (props: IDummyProps) => {
 	const { size = 'default' } = props;
-	const isPresetDialogSize = ['default', 'compact', 'mini'].includes(size);
-	const width = isPresetDialogSize ? ModalSizes[size] : size;
+	const width = setPresetDialogSize(size) ? ModalSizes[size] : size;
 
-	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
-	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
-	const bottomPadding = isPresetDialogSize ? PaddingSizes[size].bottom : size;
-	const leftPadding = isPresetDialogSize ? PaddingSizes[size].left : size;
+	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
+	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
+	const bottomPadding = setPresetDialogSize(size) ? PaddingSizes[size].bottom : size;
+	const leftPadding = setPresetDialogSize(size) ? PaddingSizes[size].left : size;
 
 	return {
 		position: 'relative',
@@ -102,9 +104,8 @@ export const dialogBackdropStyles = {
 
 export const dialogHeaderTextStyles = (props: IDummyProps) => {
 	const { size = 'default' } = props;
-	const isPresetDialogSize = ['default', 'compact', 'mini'].includes(size);
-	const fontSize = isPresetDialogSize ? ModalHeadingTextSizes[size] : size;
-	const lineHeight = isPresetDialogSize ? ModalHeadingLineHeightSizes[size] : size;
+	const fontSize = setPresetDialogSize(size) ? ModalHeadingTextSizes[size] : size;
+	const lineHeight = setPresetDialogSize(size) ? ModalHeadingLineHeightSizes[size] : size;
 	const withEllipsis = props.headerEllipsis
 		? {
 			textOverflow: 'ellipsis',
@@ -126,8 +127,7 @@ export const dialogHeaderTextStyles = (props: IDummyProps) => {
 };
 
 export const dialogHeaderIconStyles = (size = 'default') => {
-	const isPresetDialogSize = ['default', 'compact', 'mini'].includes(size);
-	const height = isPresetDialogSize ? ModalHeadingIconSizes[size] : size;
+	const height = setPresetDialogSize(size) ? ModalHeadingIconSizes[size] : size;
 
 	return {
 		display: 'flex',
@@ -138,9 +138,8 @@ export const dialogHeaderIconStyles = (size = 'default') => {
 };
 
 export const dialogCloseIconStyle = (size = 'default') => {
-	const isPresetDialogSize = ['default', 'compact', 'mini'].includes(size);
-	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
-	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
+	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
+	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
 
 	return {
 		cursor: 'pointer',
