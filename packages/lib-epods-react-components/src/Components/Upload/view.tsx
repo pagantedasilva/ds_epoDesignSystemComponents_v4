@@ -30,7 +30,7 @@ export const View = (props: IDummyProps) => {
 
 	const cancelOptions = {
 		label: props.cancelLabel || languageProvider.en.cancelLabel,
-		icon: <MIcon icon="mode_edit" color="var(--epods--color-text-button-secondary)" size="small" />,
+		icon: <MIcon icon="delete_sweep" color="var(--epods--color-text-button-secondary)" size="small" />,
 		className: `pi-delete-button ${useCss({ marginLeft: 'auto !important' })}`,
 	};
 
