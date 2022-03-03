@@ -62,13 +62,13 @@ export const Example = () => {
         Object.keys(colorOptions).forEach((_val, _key) => {
             _returnString += `
     ${_val}: ${colorOptions[_val][0].id};`
-            console.log("_returnString", colorOptions[_val][0].id)
+            //console.log("_returnString", colorOptions[_val][0].id)
         })
         return _returnString
     }
 
     const handleVariables = (newValue, key) => {
-        console.log(key, newValue)
+        // console.log(key, newValue)
         let _new = {};
         _new[key] = newValue;
         setColorOptions({ ...colorOptions, ..._new })

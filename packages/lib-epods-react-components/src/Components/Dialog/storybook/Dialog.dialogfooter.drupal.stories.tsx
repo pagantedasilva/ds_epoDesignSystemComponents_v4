@@ -46,7 +46,9 @@ export const Example = () => {
 	return (
 		<div className="p-m" style={{ height: '250px' }}>
 			<Button onClick={() => setIsOpenFooter(true)}>Open dialog</Button>
-			<Dialog header="Dialog header title" isOpen={isOpenFooter} onClose={() => setIsOpenFooter(false)}>
+			<Dialog header="Dialog header title" isOpen={isOpenFooter} onClose={() => setIsOpenFooter(false)}
+				autofocus={false}
+				focusLock={false}>
 				<PlaceholderComponent />
 				<DialogFooter>
 					<Link as="button" onClick={() => setIsOpenFooter(false)} className="mr-auto">

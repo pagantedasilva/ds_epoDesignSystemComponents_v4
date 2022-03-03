@@ -6,6 +6,7 @@ import { DataTable } from '../Components/Data-table';
 import { Primary } from '@storybook/addon-docs/blocks';
 import { Verified } from './Verified'
 import { data } from './Data';
+import { playgroundStyles } from '../Utilities/utils/Storybook/Customs';
 export default {
 	title: 'Drupal/Iconography/Icons',
 	component: Verified,
@@ -13,6 +14,7 @@ export default {
 		docs: {
 			page: () => (
 				<div className="docstable">
+					<style>{playgroundStyles}</style>
 					<Primary />
 				</div>
 			),
@@ -103,7 +105,7 @@ export const Example = () => {
 				filterMatchMode="contains"
 				filterField="data.tag"
 				sortField="data.tag"
-				style={{width: '100px'}}
+				style={{ width: '100px' }}
 			/>
 			<Column
 				field="text"
@@ -113,7 +115,7 @@ export const Example = () => {
 				filterMatchMode="contains"
 				filterField="data.text"
 				sortField="data.text"
-				style={{width: '300px'}}
+				style={{ width: '300px' }}
 			/>
 			<Column
 				field="description"

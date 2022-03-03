@@ -1,6 +1,6 @@
 import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { TPhaseColors, TProcedureLanguageColors } from './types';
-import { focusRing } from '../../Themes/base/focusRing';
+import { focusRing, focusRingOutline } from '../../Themes/base/focusRing';
 import { borderColor, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 
 export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => {
@@ -19,6 +19,7 @@ export const applicationPhaseStyle = (phase: string, theme: typeof Theme) => {
 		fontSize: theme.applicationNumber.fontSize,
 		fontFamily: 'var(--epods--font-secondary)',
 		lineHeight: theme.applicationNumber.lineHeight,
+		':focus': focusRing,
 		...rest,
 	};
 };
@@ -145,10 +146,10 @@ const cssDefaultPhaseStyling = (theme: typeof Theme) => ({
 });
 
 export const cssApplicationNumberContainer = (theme: typeof Theme) => ({
-	borderTopWidth: '1px',
-	borderRightWidth: '1px',
-	borderBottomWidth: '1px',
-	borderLeftWidth: '1px',
+	borderTopWidth: '0px',
+	borderRightWidth: '0px',
+	borderBottomWidth: '0px',
+	borderLeftWidth: '0px',
 	borderTopStyle: 'solid',
 	borderRightStyle: 'solid',
 	borderBottomStyle: 'solid',
@@ -157,6 +158,7 @@ export const cssApplicationNumberContainer = (theme: typeof Theme) => ({
 	borderRightColor: 'var(--epods--color-grey-0)',
 	borderBottomColor: 'var(--epods--color-grey-0)',
 	borderLeftColor: 'var(--epods--color-grey-0)',
+	backgroundColor: 'var(--epods--color-grey-0)',
 	display: 'flex',
 	borderRadius: theme.applicationNumber.phaseBorderTopLeftRadius,
 });

@@ -66,6 +66,8 @@ export const PlaygroundLite = ({ header = 'Dialog title', size, closeable, layou
 				isOpen={isOpen}
 				closeable={closeable}
 				size={size}
+				autofocus={false}
+				focusLock={false}
 				layout={layout}
 				hideHeader={hideHeader}
 				headerEllipsis={headerEllipsis}

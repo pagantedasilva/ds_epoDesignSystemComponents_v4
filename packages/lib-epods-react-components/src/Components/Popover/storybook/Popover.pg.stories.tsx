@@ -34,7 +34,7 @@ export default {
 		},
 		autoFocus: {
 			table: { category: 'Theming and layout', disable: false },
-			defaultValue: true,
+			defaultValue: false,
 			//options: ['top', 'bottom', 'left', 'right', 'auto'],
 			description: 'If true, focus will shift to the first interactive element within the popover',
 			control: { type: 'boolean' }
@@ -258,7 +258,7 @@ export const PlaygroundLite = ({
 	ignoreBoundary = true,
 	...args
 }: PopoverProps) => {
-	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(true);
+	const [isOpenPPG, setIsOpenPPG] = React.useState<boolean>(false);
 	const spanRefPPG = React.useRef(null);
 	return (
 		<div className="d-flex" style={{ height: '260px', width: '100%', alignItems: 'center', justifyContent: 'center' }}>
