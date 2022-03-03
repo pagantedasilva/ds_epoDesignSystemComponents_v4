@@ -59,7 +59,7 @@ describe.only('Dossier-input component', () => {
 		const input = screen.getByLabelText('Search dossier');
 
 		await fireEvent.change(input, { target: { value: 'aa' } });
-		expect(screen.getByText('No results found')).toBeInTheDocument();
+		expect(screen.getByText('No search results')).toBeInTheDocument();
 	});
 
 	test('opens the modal with the first user text', async () => {
