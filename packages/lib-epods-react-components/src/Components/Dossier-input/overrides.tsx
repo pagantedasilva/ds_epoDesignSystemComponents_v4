@@ -10,16 +10,13 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		Dropdown: {
 			style: {
 				...dropdownStyle(),
-				...borderRadius('3px')
+				...borderRadius('var(--epods--border-radius)')
 			},
 			props: {
 				'data-epo': 'epo-dossier-input',
 			},
 		},
 		OptionContent: {
-			style: {
-				//paddingLeft: 'var(--epods--space-inset-xs)',
-			},
 			props: {
 				'data-epo': 'epo-dossier-input',
 			},
@@ -63,7 +60,7 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 		},
 		DropdownContainer: {
 			style: {
-				borderRadius: '3px'
+				borderRadius: 'var(--epods--border-radius)'
 			},
 		},
 		Popover: {
@@ -76,23 +73,10 @@ export const overrides = (props: any, isExpanded: boolean, css: any) => {
 						props: {
 							'data-epo': 'epo-dossier-input',
 						},
-						/* component: (bodyProps: any) => {///TODO: test after v3.0
-							return (<div style={{
-								...popOverBodyStyle(),
-							}} {...{
-								...props.PopoverBodyProps,
-								'data-epo': `epo-dropdown-${meta.version}`,
-								part: `epo-dropdown-${meta.version}`,
-							}}>
-								<div>{props.beforeList}asdf asdf</div>
-								<div {...bodyProps}></div>
-								<div>{props.afterList}asdf asdf </div>
-							</div>)
-						} */
 					},
 					Inner: {
 						style: {
-							...borderRadius('3px')
+							...borderRadius('var(--epods--border-radius)'),
 						},
 					}
 				},

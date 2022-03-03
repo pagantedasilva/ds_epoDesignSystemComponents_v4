@@ -8,6 +8,7 @@ import { ListItemStyle } from './styles';
 import { TItem } from './types';
 import { focusRingInset, focusRingNoGap } from '../../Themes/base/focusRing';
 import * as meta from '../../meta-data.json';
+import { UncontrolledPopover } from '../Popover/view';
 
 type TUtilClassname = {
 	className: any;
@@ -18,13 +19,13 @@ type TUtilClassname = {
 	selected: any;
 	theme: any;
 	size: any;
-	css: any;
+	css?: any;
 }
 
-const utilClassName = ({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css }: TUtilClassname) => {
+const utilClassName = ({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }: TUtilClassname) => {
 	const _hoverDisabled = disabled ? { borderColor: "transparent" } : {}
 
-	return `${className} ${css({
+	return {
 		...ListItemStyle({
 			...props,
 			...{
@@ -42,7 +43,7 @@ const utilClassName = ({ className, props, disabled, isHighlighted, subItemConte
 			backgroundColor: 'transparent',
 			outline: 'none',
 		}
-	})}`
+	}
 }
 
 const utilEnhancer = (item: any, css: any) => {
@@ -129,7 +130,7 @@ export const BasicItem = (props: any) => {
 	const _role = disabled ? {} : { role: "button", tabIndex: 0 }
 	return (
 		<div {..._role}
-			className={utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css })}
+			className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }))}`}
 			onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 			onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
 			aria-disabled={disabled ? "true" : "false"}
@@ -242,12 +243,11 @@ export const SplitItem = (props: any) => {
 				part: `epo-item-${meta.version}`
 			}}>
 			<div {..._role}
-				className={utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size, css }) + ' ' +
-					css({
-						paddingTop: 'var(--epods--space-inset-xxs)',
-						paddingBottom: 'var(--epods--space-inset-xxs)',
-						overflow: 'hidden'
-					})}
+				className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted, subItemContent, selected, theme, size }))} ${css({
+					paddingTop: 'var(--epods--space-inset-xxs)',
+					paddingBottom: 'var(--epods--space-inset-xxs)',
+					overflow: 'hidden'
+				})}`}
 				onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 				onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
 				aria-disabled={disabled ? "true" : "false"}
@@ -388,7 +388,7 @@ export const SubListItem = (props: any) => {
 			{disabled
 				?
 				<div {..._role}
-					className={utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size, css })}
+					className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size }))}`}
 					onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 					onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
 					aria-disabled={disabled ? "true" : "false"}
@@ -410,17 +410,16 @@ export const SubListItem = (props: any) => {
 						subItemPosition={subItemPosition} />
 				</div>
 				:
-				<StatefulPopover
+				<UncontrolledPopover
 					inverted
 					content={subListItemContent}
 					placement={subListItemPosition}
 					showArrow={false}
-					className={'epo-item-option ' /* + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } }) */}
+					//className={'epo-item-option ' /* + css({ '[aria-expanded="true"]': { backgroundColor: 'red' } }) */}
 					autoFocus
 					triggerType="hover"
-					onOpen={() => setVisited(true)}
-					onClose={() => setVisited(false)}
-					mountNode={spanRef.current}
+					onChange={(a: boolean) => setVisited(a)}
+					//mountNode={spanRef.current}
 					overrides={{
 						Inner: {
 							props: {
@@ -430,7 +429,7 @@ export const SubListItem = (props: any) => {
 					}}
 				>
 					<div {..._role}
-						className={utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size, css })}
+						className={`${className} ${css(utilClassName({ className, props, disabled, isHighlighted: _visited, subItemContent, selected, theme, size, css }))}`}
 						onFocus={(e) => { setAriaSelected(true); onFocus && onFocus(e) }}
 						onBlur={(e) => { setAriaSelected(false); onBlur && onBlur(e) }}
 						aria-disabled={disabled ? "true" : "false"}
@@ -451,9 +450,9 @@ export const SubListItem = (props: any) => {
 							visited={_visited}
 							subItemPosition={subItemPosition} />
 					</div>
-				</StatefulPopover>
+				</UncontrolledPopover>
 			}
-			<span ref={spanRef}></span>
+			{/* <span ref={spanRef}></span> */}
 		</>
 	)
 }

@@ -3,7 +3,7 @@
 :root ::part(epo-link-#{$version}) {
 	--epods--link-text: var(--epods--color-text-primary-action);
 	--epods--link-visited: var(--epods--color-link-text-visited);
-	--epods--link-hover: var(--epods--color-link-text-hover); // TODO: not existing
+	--epods--link-hover: var(--epods--color-link-text-hover);
 	--epods--link-active: var(--epods--color-link-text-active);
 	--epods--link-disabled: var(--epods--color-link-text-disabled);
 	--epods--link-icon-margin: 4px;
@@ -12,7 +12,6 @@
 	/**
 	FONT SIZE
 	*/
-	--epods--link-large-font-size: 18px;
 	--epods--link-default-font-size: 16px;
 	--epods--link-compact-font-size: 16px;
 	--epods--link-mini-font-size: 14px;
@@ -20,28 +19,9 @@
 	/**
 	LINE HEIGHT SIZE
 	*/
-	--epods--link-large-line-height: 22px;
-	--epods--link-default-line-height: 22px;
-	--epods--link-compact-line-height: 22px;
-	--epods--link-mini-line-height: 22px;
-
-	@media screen and (min-width: $epo-laptop-xl2) {
-		/**
-		FONT SIZE
-		*/
-		--epods--link-large-font-size: 18px;
-		--epods--link-default-font-size: 16px;
-		--epods--link-compact-font-size: 16px;
-		--epods--link-mini-font-size: 14px;
-
-		/**
-		LINE HEIGHT SIZE
-		*/
-		--epods--link-large-line-height: 22px;
-		--epods--link-default-line-height: 22px;
-		--epods--link-compact-line-height: 22px;
-		--epods--link-mini-line-height: 22px;
-	}
+	--epods--link-default-line-height: 24px;
+	--epods--link-compact-line-height: 24px;
+	--epods--link-mini-line-height: 18px;
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--link-icon-margin: 5px;
@@ -50,7 +30,6 @@
 		/**
 		FONT SIZE
 		*/
-		--epods--link-large-font-size: 20px;
 		--epods--link-default-font-size: 18px;
 		--epods--link-compact-font-size: 18px;
 		--epods--link-mini-font-size: 15px;
@@ -58,9 +37,8 @@
 		/**
 		LINE HEIGHT SIZE
 		*/
-		--epods--link-large-line-height: 25px;
 		--epods--link-default-line-height: 25px;
 		--epods--link-compact-line-height: 25px;
-		--epods--link-mini-line-height: 25px;
+		--epods--link-mini-line-height: 20px;
 	}
 }

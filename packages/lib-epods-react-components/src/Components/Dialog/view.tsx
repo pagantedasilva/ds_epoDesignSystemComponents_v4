@@ -48,16 +48,21 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 					{!props.hideHeader && (
 						<DialogHeader>
 							{props.icon && (
-								<div className={css(dialogHeaderIconStyles())}>
-									{typeof icon == 'string' ? (
+								<div className={css(dialogHeaderIconStyles(size))}>
+									{icon && typeof icon == 'string' ? (
 										<MIcon
-											icon={_icon[kind]}
+											icon={icon}
 											size={'var(--epods--dialog-header-icon-size)'}
 											color={iconColor[kind]}
 										/>
 									) : (
 										icon
 									)}
+									{!icon && <MIcon
+										icon={_icon[kind]}
+										size={'var(--epods--dialog-header-icon-size)'}
+										color={iconColor[kind]}
+									/>}
 								</div>
 							)}
 							<div className={css(dialogHeaderTextStyles(props))}>{props.header}</div>

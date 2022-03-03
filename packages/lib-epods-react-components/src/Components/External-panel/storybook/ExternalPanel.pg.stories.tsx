@@ -4,7 +4,6 @@ import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks'
 import { ExternalPanel, ExternalPanelProps } from '../index';
 import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { relative } from 'path';
 
 export default {
 	title: 'Drupal/Information/ExternalPanel',
@@ -34,8 +33,6 @@ export default {
 	},
 };
 
-// a11y-todo: add aria-attributes for trigger-button, see https://batavia.internal.epo.org/designsystemmaster/assets/information/external-panel
-
 export const PlaygroundLite = ({ expanded, ...args }: ExternalPanelProps) => {
 	const [_expanded, setExpanded] = React.useState(expanded);
 
@@ -44,7 +41,7 @@ export const PlaygroundLite = ({ expanded, ...args }: ExternalPanelProps) => {
 	};
 
 	return (
-		<div style={{ height: '220px' }}>
+		<div style={{ height: _expanded && !args.cover ? '300px' : '220px' }}>
 			<Button onClick={(e: any) => handleClick(e)} aria-controls="panel-example-id">Trigger element</Button>
 			<p>
 				Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et

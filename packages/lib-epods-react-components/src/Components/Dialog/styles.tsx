@@ -1,22 +1,45 @@
 import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
-import { IDummyProps, TSize } from './types';
+import { IDummyProps } from './types';
 
 const ModalSizes: { [key: string]: string } = {
-	large: 'var(--epods--dialog-large-size)',
 	default: 'var(--epods--dialog-default-size)',
 	compact: 'var(--epods--dialog-compact-size)',
 	mini: 'var(--epods--dialog-mini-size)',
 };
 
+const ModalHeadingTextSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-heading-default-font-size)',
+	compact: 'var(--epods--dialog-heading-compact-font-size)',
+	mini: 'var(--epods--dialog-heading-mini-font-size)',
+};
+
+const ModalHeadingLineHeightSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-heading-default-line-height)',
+	compact: 'var(--epods--dialog-heading-compact-line-height)',
+	mini: 'var(--epods--dialog-heading-mini-line-height)',
+};
+
+const ModalHeadingIconSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-header-default-icon-size)',
+	compact: 'var(--epods--dialog-header-compact-icon-size)',
+	mini: 'var(--epods--dialog-header-mini-icon-size)',
+};
+
+const ModalTextSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-default-font-size)',
+	compact: 'var(--epods--dialog-compact-font-size)',
+	mini: 'var(--epods--dialog-mini-font-size)',
+};
+
+const ModalLineHeightSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-default-line-height)',
+	compact: 'var(--epods--dialog-compact-line-height)',
+	mini: 'var(--epods--dialog-mini-line-height)',
+};
+
 const PaddingSizes: { [key: string]: { top: string; right: string; bottom: string; left: string } } = {
-	large: {
-		top: 'var(--epods--dialog-large-top-padding)',
-		right: 'var(--epods--dialog-large-right-padding)',
-		bottom: 'var(--epods--dialog-large-bottom-padding)',
-		left: 'var(--epods--dialog-large-left-padding)',
-	},
 	default: {
 		top: 'var(--epods--dialog-default-top-padding)',
 		right: 'var(--epods--dialog-default-right-padding)',
@@ -37,11 +60,18 @@ const PaddingSizes: { [key: string]: { top: string; right: string; bottom: strin
 	},
 };
 
-export const dialogRootStyles = () => {
+const setPresetDialogSize = (size: string) => {
+	return ['default', 'compact', 'mini'].includes(size);
+};
+
+export const dialogRootStyles = (props: IDummyProps) => {
+	const { size = 'default' } = props;
+	const fontSize = setPresetDialogSize(size) ? ModalTextSizes[size] : size;
+	const lineHeight = setPresetDialogSize(size) ? ModalLineHeightSizes[size] : size;
 	return {
 		color: 'var(--epods--color-text-primary)',
-		fontSize: 'var(--epods--font-size-p)',
-		fontHeight: 'var(--epods--line-height-p)',
+		fontSize,
+		lineHeight,
 		fontFamily: 'var(--epods--font-base)',
 		zIndex: 'var(--epods--zindex-dialog)' as any,
 	};
@@ -49,13 +79,12 @@ export const dialogRootStyles = () => {
 
 export const dialogDialogStyles = (props: IDummyProps) => {
 	const { size = 'default' } = props;
-	const isPresetDialogSize = ['large', 'default', 'compact', 'mini'].includes(size);
-	const width = isPresetDialogSize ? ModalSizes[size] : size;
+	const width = setPresetDialogSize(size) ? ModalSizes[size] : size;
 
-	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
-	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
-	const bottomPadding = isPresetDialogSize ? PaddingSizes[size].bottom : size;
-	const leftPadding = isPresetDialogSize ? PaddingSizes[size].left : size;
+	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
+	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
+	const bottomPadding = setPresetDialogSize(size) ? PaddingSizes[size].bottom : size;
+	const leftPadding = setPresetDialogSize(size) ? PaddingSizes[size].left : size;
 
 	return {
 		position: 'relative',
@@ -74,6 +103,9 @@ export const dialogBackdropStyles = {
 };
 
 export const dialogHeaderTextStyles = (props: IDummyProps) => {
+	const { size = 'default' } = props;
+	const fontSize = setPresetDialogSize(size) ? ModalHeadingTextSizes[size] : size;
+	const lineHeight = setPresetDialogSize(size) ? ModalHeadingLineHeightSizes[size] : size;
 	const withEllipsis = props.headerEllipsis
 		? {
 			textOverflow: 'ellipsis',
@@ -84,8 +116,8 @@ export const dialogHeaderTextStyles = (props: IDummyProps) => {
 		}
 		: {};
 	return {
-		fontSize: 'var(--epods--font-size-h5)',
-		lineHeight: 'var(--epods--line-height-h5)',
+		fontSize,
+		lineHeight,
 		fontFamily: 'var(--epods--font-base-semibold)',
 		//paddingRight: '45px',
 		flexGrow: 1,
@@ -94,19 +126,25 @@ export const dialogHeaderTextStyles = (props: IDummyProps) => {
 	};
 };
 
-export const dialogHeaderIconStyles = () => {
-	return { marginRight: 'var(--epods--dialog-header-icon-margin)', height: "var(--epods--dialog-header-icon-size)" };
+export const dialogHeaderIconStyles = (size = 'default') => {
+	const height = setPresetDialogSize(size) ? ModalHeadingIconSizes[size] : size;
+
+	return {
+		display: 'flex',
+		alignItems: 'center',
+		marginRight: 'var(--epods--dialog-header-icon-margin)',
+		height
+	};
 };
 
 export const dialogCloseIconStyle = (size = 'default') => {
-	const isPresetDialogSize = ['large', 'default', 'compact', 'mini'].includes(size);
-	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
-	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
+	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
+	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
 
 	return {
 		cursor: 'pointer',
 		position: 'absolute',
-		top: 'var(--epods--dialog-header-closeicon-top)' || topPadding,
+		top: topPadding,
 		right: rightPadding,
 	} as StyleObject;
 };
@@ -158,7 +196,7 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
 			backgroundColor: "var(--epods--color-bg-fifth-elevation)",
 			'--epods--color-bg': "var(--epods--color-bg-fifth-elevation)",
 			...borderSetup,
-			...borderColor("var(--epods--color-border-light)"),
+			...borderColor("var(--epods--color-border)"),
 			...commonSetup,
 		};
 	}

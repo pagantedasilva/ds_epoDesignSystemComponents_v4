@@ -31,7 +31,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Renders component as a first user
 	 */
-	firstUser?: boolean;
+	firstUsage?: boolean;
 	/**
 	 * Input default value
 	 */

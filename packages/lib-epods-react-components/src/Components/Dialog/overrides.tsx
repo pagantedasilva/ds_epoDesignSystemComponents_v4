@@ -13,7 +13,7 @@ export const overrides = (props: ISmartProps) => {
 		Root: {
 			style: () => {
 				return {
-					...dialogRootStyles(),
+					...dialogRootStyles(props),
 				};
 			},
 			props: {
@@ -42,7 +42,7 @@ export const overrides = (props: ISmartProps) => {
 			props: {},
 			component: ({ onClick }: any) => {
 				return !props.hideHeader ? (
-					<CloseIconComponent onClick={onClick} style={dialogCloseIconStyle(props.size)} />
+					<CloseIconComponent size="large" onClick={onClick} style={dialogCloseIconStyle(props.size)} />
 				) : null;
 			},
 		},

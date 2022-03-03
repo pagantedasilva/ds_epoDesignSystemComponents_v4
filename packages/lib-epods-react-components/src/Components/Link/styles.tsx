@@ -5,26 +5,24 @@ import { borderRadius } from '../../Utilities/utils/Theming';
 import { IDummyProps, TSize } from './types';
 
 const LinkFontSizes: { [key: string]: string } = {
-	large: 'var(--epods--link-large-font-size)',
 	default: 'var(--epods--link-default-font-size)',
 	compact: 'var(--epods--link-compact-font-size)',
 	mini: 'var(--epods--link-mini-font-size)',
 };
 
 const LinkLineHeightSizes: { [key: string]: string } = {
-	large: 'var(--epods--link-large-line-height)',
 	default: 'var(--epods--link-default-line-height)',
 	compact: 'var(--epods--link-compact-line-height)',
 	mini: 'var(--epods--link-mini-line-height)',
 };
 
 const getFontSize = (size: TSize) => {
-	const isPresetFontSize = ['large', 'default', 'compact', 'mini'].includes(size);
+	const isPresetFontSize = ['default', 'compact', 'mini'].includes(size);
 	return isPresetFontSize ? LinkFontSizes[size] : size;
 };
 
 const getLineHeight = (size: TSize) => {
-	const isPresetLineHeight = ['large', 'default', 'compact', 'mini'].includes(size);
+	const isPresetLineHeight = ['default', 'compact', 'mini'].includes(size);
 	return isPresetLineHeight ? LinkLineHeightSizes[size] : size;
 };
 
@@ -100,9 +98,9 @@ export const StyledLink = styled<IDummyProps, 'a', typeof Theme>('a', ({ disable
 
 /** Icons */
 export const iconStyles = ({ disabled, size = 'default' }: IDummyProps, theme: typeof Theme) => ({
-	fontSize: size == "large" ? "large" : getFontSize(size),
+	fontSize: getFontSize(size),
 	lineHeight: getLineHeight(size),
-	verticalAlign: 'sub', // TODO: @manu review the aligment
+	verticalAlign: 'sub',
 	color: disabled ? theme.link.linkDisabled : theme.colors.linkText,
 	':hover': {
 		color: disabled ? theme.link.linkDisabled : theme.colors.linkHover,

@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Link, LinkProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Navigation/Link',
 	component: Link,
@@ -42,11 +42,10 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: LinkProps) => {
-	const myRef = React.createRef();
 	return (
 		<p className="p-m my-0 ">
 			Go to{' '}
-			<Link href={'javascript:void(0)'} {...args}>
+			<Link href={""} {...args}>
 				Patent Workbench (PWB)
 			</Link>
 		</p>

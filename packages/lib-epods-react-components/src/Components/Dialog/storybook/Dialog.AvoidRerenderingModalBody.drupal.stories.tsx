@@ -115,7 +115,7 @@ const AvoidRerenderingModalBody = ({ onSave }) => {
 };
 
 export const Example = () => {
-    const [isOpenAvoid, setIsOpenAvoid] = useState(true);
+    const [isOpenAvoid, setIsOpenAvoid] = useState(false);
 
     const onSave = data => {
         console.log('Saved data', data);
@@ -131,6 +131,8 @@ export const Example = () => {
                 kind="neutral"
                 header="Dialog header title"
                 isOpen={isOpenAvoid}
+                autofocus={false}
+                focusLock={false}
                 onClose={() => setIsOpenAvoid(false)}
             >
                 <p>

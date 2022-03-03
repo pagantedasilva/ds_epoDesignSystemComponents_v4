@@ -29,7 +29,7 @@ export const tabWrapperStyles = (props: IDummyProps) => {
 	} as StyleObject;
 };
 
-export const isPresetTabsSize = (size: TSize) => size && ['large', 'default', 'compact', 'mini'].includes(size);
+export const isPresetTabsSize = (size: TSize) => size && ['default', 'compact', 'mini'].includes(size);
 
 export const tabRootStyles = (reverse: boolean, orientation: string, size: TSize) => {
 	return {
@@ -115,7 +115,7 @@ export const tabListStyles = ({ arrows, headerColor, fitTabs }: IDummyProps) => 
 export const IconContainerF = (props: any, pos: string) => {
 	return styled('div', ({ $theme }: any) => {
 		const posX = pos === 'left' ? { left: 0 } : { right: 0 };
-		const posY = props.reverse == "true" ? { bottom: 0 } : { top: 0 };
+		const posY = props.reverse ? { bottom: 0 } : { top: 0 };
 		return {
 			...{
 				position: $theme?.tab?.icon?.position || 'absolute',
@@ -141,6 +141,5 @@ export const iconContainerButton = {
 	height: 'calc(var(--epods--line-height-p) + var(--epods--space-inset-s) + var(--epods--space-inset-s) - 2px)',
 	width: '100%',
 	paddingLeft: '4px',
-	color: 'red',
 	fontSize: '30px',
 };

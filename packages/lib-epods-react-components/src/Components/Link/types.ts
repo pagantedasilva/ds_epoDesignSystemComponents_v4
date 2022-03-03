@@ -2,7 +2,7 @@ import { StandardEngine, Styletron } from 'styletron-react';
 import React, { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+export type TSize = 'default' | 'compact' | 'mini' | string;
 export interface ISharedOwnProps {
 	//collapsed?: boolean;
 	/**
