@@ -2400,6 +2400,8 @@
 		.p-fileupload-choose:not(.p-disabled) {
 			background: var(--epods--color-bg);
 			border-color: var(--epods--color-border);
+            border-width: 1px;
+            border-style: solid;
 
 			.p-button-label,
 			.p-button-icon {
