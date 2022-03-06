@@ -66,6 +66,6 @@ describe('Tag component', () => {
 		const TagWithTheme = wrappedWithTheme(<Tag data-testid="epo-tag" tagSize="compact" />);
 		const { getByTestId } = render(<TagWithTheme />);
 
-		expect(tagOff).not.toHaveTextContent('This is a tag');
+		expect(getByTestId('epo-tag')).toMatchSnapshot();
 	});
 });
