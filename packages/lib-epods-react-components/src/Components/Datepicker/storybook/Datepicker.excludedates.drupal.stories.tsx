@@ -1,9 +1,8 @@
 import React from 'react';
 import { FormControl } from '../../Form-control';
 import { Datepicker } from '../..';
-import { IPropTypes } from './DatepickerDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
 	title: 'Drupal/Forms/Datepicker/ExcludeDates',
@@ -47,6 +46,7 @@ export default {
 
 export const Example = () => {
 	const [value, setValue] = React.useState([]);
+	const ref = React.useRef();
 
 	const getNDaysFromNow = (n: number = 1): Date => {
 		var nDaysFromNow = new Date(new Date().valueOf());
@@ -54,6 +54,10 @@ export const Example = () => {
 		return nDaysFromNow;
 	};
 	const excludeDates = [getNDaysFromNow(1), getNDaysFromNow(2), getNDaysFromNow(-1), getNDaysFromNow(-2)];
+
+	React.useEffect(() => {
+		setValue([new Date()]);
+	}, [])
 
 	return (
 		<div
@@ -68,8 +72,10 @@ export const Example = () => {
 					excludeDates={excludeDates}
 					value={value}
 					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+					mountNode={ref.current}
 				/>
 			</FormControl>
+			<span ref={ref}></span>
 		</div>
 	);
 };

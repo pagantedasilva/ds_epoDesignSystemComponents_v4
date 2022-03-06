@@ -79,7 +79,12 @@ export default {
 
 export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
-	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
+	const ref = React.useRef();
+
+	React.useEffect(() => {
+		setValue([new Date()]);
+	}, [])
+
 	const maxDate = new Date(new Date().getFullYear(), +new Date().getMonth() + 1, new Date().getDay());
 	return (
 		<div
@@ -113,8 +118,10 @@ export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 						setValue(Array.isArray(date) ? date : [date]);
 						console.log('changed');
 					}}
+					mountNode={ref.current}
 				/>
 			</FormControl>
+			<span ref={ref}></span>
 		</div>
 	);
 };

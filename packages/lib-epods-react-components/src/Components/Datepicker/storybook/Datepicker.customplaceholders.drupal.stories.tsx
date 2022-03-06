@@ -1,9 +1,8 @@
 import React from 'react';
 import { FormControl } from '../../Form-control';
 import { Datepicker } from '../..';
-import { IPropTypes } from './DatepickerDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
 	title: 'Drupal/Forms/Datepicker/CustomPlaceholders',
@@ -43,7 +42,12 @@ export default {
 };
 
 export const Example = () => {
-	const [value, setValue] = React.useState([new Date()]);
+	const [value, setValue] = React.useState([]);
+	const ref = React.useRef();
+
+	React.useEffect(() => {
+		setValue([new Date()]);
+	}, [])
 
 	const myOnChange = ({ date }: any) => {
 		setValue(Array.isArray(date) ? date : [date]);
@@ -58,6 +62,7 @@ export const Example = () => {
 		>
 			<FormControl label={'label'} caption={() => 'caption'}>
 				<Datepicker range monthsShown={2} onChange={myOnChange} value={value}
+					mountNode={ref.current}
 					overrides={{
 						Input: {
 							props: {
@@ -66,6 +71,7 @@ export const Example = () => {
 						}
 					}} />
 			</FormControl>
+			<span ref={ref}></span>
 		</div>
 	);
 };
