@@ -27,11 +27,11 @@ pipelineBuildNpmModule {
 
   ]
 
-  // integrationTests = [
-  //   // htmlReport: [
-  //   //   name: "Test_Report",
-  //   //   reportDir: "integration-test-report"
-  //   // ],
+  integrationTests = [
+    htmlReport: [
+      name: "Test_Report",
+      reportDir: "integration-test-report"
+    ],
   //   dir : ".",
   //   testCmds: "npm install cypress && npm run cy:dashboard",
   //   // testReportCmds: "npm run test:report"
