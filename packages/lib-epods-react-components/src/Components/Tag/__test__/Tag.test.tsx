@@ -61,4 +61,11 @@ describe('Tag component', () => {
 		fireEvent.click(getByTestId('tag-close-button'));
 		expect(tagOff).not.toHaveTextContent('This is a tag');
 	});
+
+	xtest('is rendered compact size', () => {
+		const TagWithTheme = wrappedWithTheme(<Tag data-testid="epo-tag" tagSize="compact" />);
+		const { getByTestId } = render(<TagWithTheme />);
+
+		expect(tagOff).not.toHaveTextContent('This is a tag');
+	});
 });

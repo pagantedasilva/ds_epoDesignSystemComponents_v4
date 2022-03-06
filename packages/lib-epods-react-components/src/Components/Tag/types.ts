@@ -27,7 +27,7 @@ export interface ISharedOwnProps {
 	/**
 	 * Sizes of the tag
 	 */
-	size?: TSize;
+	tagSize?: TSize;
 }
 
 type ISharedExternalProps = Omit<TagProps, 'color'>; // External libraries props shared between smart and dummy

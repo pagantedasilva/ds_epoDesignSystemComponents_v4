@@ -15,34 +15,30 @@ exports[`Tag component is rendered 1`] = `
     class="epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_bo"
   />
   <span
-    aria-hidden="true"
     class="epo_ai epo_bp epo_bq epo_br epo_bs epo_bt epo_be epo_bu epo_bv epo_bw epo_bx epo_b4 epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_ak epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm"
     data-testid="tag-close-button"
-    role="presentation"
   >
-    <span
+    <button
       aria-expanded="false"
       aria-haspopup="true"
+      aria-label="Remove"
+      class="epo_b3 epo_cn epo_ai epo_by epo_c6 epo_c9 epo_co epo_cc epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_br epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_c3 epo_c5 epo_c4 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_bz epo_c0 epo_dc epo_bd epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_cj epo_ck epo_cl epo_cm"
+      data-baseweb="button"
+      data-epo="epo-button-30x"
+      data-theme="minimal"
       id="bui1__anchor"
+      overrides="[object Object]"
+      part="epo-button-30x"
+      tabindex="0"
+      theme="minimal"
     >
-      <button
-        aria-label="Remove"
-        class="epo_b3 epo_cn epo_ai epo_by epo_c6 epo_c9 epo_co epo_cc epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_br epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_c3 epo_c5 epo_c4 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_bz epo_c0 epo_dc epo_bd epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_cj epo_ck epo_cl epo_cm epo_bj epo_bh epo_bi"
-        data-baseweb="button"
-        data-epo="epo-button-30x"
-        overrides="[object Object]"
-        part="epo-button-30x"
-        tabindex="0"
-        theme="minimal"
-      >
-        <i
-          aria-hidden="true"
-          class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_dd epo_e1 epo-icons icon-close"
-          style="cursor: pointer;"
-        />
-         
-      </button>
-    </span>
+      <i
+        aria-hidden="true"
+        class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_dd epo_e1 epo-icons icon-close"
+        style="cursor: pointer;"
+      />
+       
+    </button>
   </span>
 </span>
 `;
@@ -62,35 +58,32 @@ exports[`Tag component is rendered in disabled mode 1`] = `
     class="epo_bh epo_bi epo_bj epo_bk epo_bl epo_bm epo_bn epo_e9"
   />
   <span
-    aria-hidden="true"
     class="epo_ai epo_bp epo_bq epo_e8 epo_bs epo_bt epo_be epo_bu epo_bv epo_bw epo_bx epo_b4 epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_ea epo_c9 epo_ca epo_eb epo_cc epo_cd epo_ec epo_e3 epo_ed epo_ee epo_ef epo_eg epo_cj epo_ck epo_cl epo_cm"
     data-testid="tag-close-button"
-    role="presentation"
   >
-    <span
+    <button
       aria-expanded="false"
       aria-haspopup="true"
+      aria-label="Remove"
+      class="epo_b3 epo_cn epo_ai epo_by epo_c6 epo_c9 epo_co epo_cc epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_e8 epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_c3 epo_c5 epo_c4 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_bz epo_c0 epo_dc epo_bd epo_dm epo_dn epo_do epo_eh epo_ei epo_df epo_di epo_dp epo_dq epo_dr epo_de epo_dd epo_ds epo_dk epo_dl epo_dj epo_cj epo_ck epo_cl epo_cm"
+      data-baseweb="button"
+      data-disabled="true"
+      data-epo="epo-button-30x"
+      data-theme="minimal"
+      disabled=""
       id="bui1__anchor"
+      overrides="[object Object]"
+      part="epo-button-30x"
+      tabindex="0"
+      theme="minimal"
     >
-      <button
-        aria-label="Remove"
-        class="epo_b3 epo_cn epo_ai epo_by epo_c6 epo_c9 epo_co epo_cc epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_e8 epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_c3 epo_c5 epo_c4 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_bz epo_c0 epo_dc epo_bd epo_dm epo_dn epo_do epo_eh epo_ei epo_df epo_di epo_dp epo_dq epo_dr epo_de epo_dd epo_ds epo_dk epo_dl epo_dj epo_cj epo_ck epo_cl epo_cm epo_bj epo_bh epo_bi"
-        data-baseweb="button"
-        data-epo="epo-button-30x"
-        disabled=""
-        overrides="[object Object]"
-        part="epo-button-30x"
-        tabindex="0"
-        theme="minimal"
-      >
-        <i
-          aria-hidden="true"
-          class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_dd epo_e1 epo-icons icon-close"
-          style="cursor: not-allowed;"
-        />
-         
-      </button>
-    </span>
+      <i
+        aria-hidden="true"
+        class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_dd epo_e1 epo-icons icon-close"
+        style="cursor: not-allowed;"
+      />
+       
+    </button>
   </span>
 </span>
 `;
@@ -116,34 +109,30 @@ exports[`Tag component is rendered with closed button and onClick event 1`] = `
       This is a tag
     </span>
     <span
-      aria-hidden="true"
       class="epo_ai epo_bp epo_bq epo_br epo_bs epo_bt epo_be epo_bu epo_bv epo_bw epo_bx epo_b4 epo_by epo_bz epo_c0 epo_c1 epo_c2 epo_c3 epo_c4 epo_c5 epo_c6 epo_c7 epo_c8 epo_c9 epo_ca epo_cb epo_cc epo_cd epo_ce epo_ak epo_cf epo_cg epo_ch epo_ci epo_cj epo_ck epo_cl epo_cm"
       data-testid="tag-close-button"
-      role="presentation"
     >
-      <span
+      <button
         aria-expanded="false"
         aria-haspopup="true"
+        aria-label="Remove"
+        class="epo_b3 epo_cn epo_ai epo_by epo_c6 epo_c9 epo_co epo_cc epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_br epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_c3 epo_c5 epo_c4 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_bz epo_c0 epo_dc epo_bd epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_cj epo_ck epo_cl epo_cm"
+        data-baseweb="button"
+        data-epo="epo-button-30x"
+        data-theme="minimal"
         id="bui1__anchor"
+        overrides="[object Object]"
+        part="epo-button-30x"
+        tabindex="0"
+        theme="minimal"
       >
-        <button
-          aria-label="Remove"
-          class="epo_b3 epo_cn epo_ai epo_by epo_c6 epo_c9 epo_co epo_cc epo_cp epo_cq epo_cr epo_cs epo_be epo_ct epo_cu epo_cv epo_cw epo_cx epo_cy epo_br epo_cz epo_d0 epo_d1 epo_d2 epo_d3 epo_c3 epo_c5 epo_c4 epo_d4 epo_d5 epo_d6 epo_d7 epo_d8 epo_d9 epo_da epo_db epo_bz epo_c0 epo_dc epo_bd epo_dd epo_de epo_df epo_dg epo_dh epo_di epo_dj epo_dk epo_dl epo_dm epo_dn epo_do epo_dp epo_dq epo_dr epo_ds epo_cj epo_ck epo_cl epo_cm epo_bj epo_bh epo_bi"
-          data-baseweb="button"
-          data-epo="epo-button-30x"
-          overrides="[object Object]"
-          part="epo-button-30x"
-          tabindex="0"
-          theme="minimal"
-        >
-          <i
-            aria-hidden="true"
-            class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_dd epo_e1 epo-icons icon-close"
-            style="cursor: pointer;"
-          />
-           
-        </button>
-      </span>
+        <i
+          aria-hidden="true"
+          class="undefined epo_dt epo_du epo_dv epo_dw epo_dx epo_dy epo_dz epo_e0 epo_dd epo_e1 epo-icons icon-close"
+          style="cursor: pointer;"
+        />
+         
+      </button>
     </span>
   </span>
 </div>

@@ -122,7 +122,6 @@ export const Themes = () => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-
 				disabled
 				theme="blue-grey"
 			>
@@ -187,7 +186,6 @@ export const NonCloseable = () => {
 export const RefOverrides = () => {
 	const myRef = React.createRef();
 	const [value, setValue] = React.useState<any>('');
-	const [svalue, setSValue] = React.useState([20]);
 
 	const [css] = useStyletron();
 
@@ -205,6 +203,7 @@ export const RefOverrides = () => {
 			>
 				<_Tag
 					ref={myRef}
+					tagSize="compact"
 					overrides={{
 						Root: {
 							style: {
