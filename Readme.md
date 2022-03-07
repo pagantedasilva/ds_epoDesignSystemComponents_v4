@@ -33,7 +33,7 @@ Initial step:
 * run _npm run lib-react-ui:build-prod_
 * Delete .cache folder in "..\packages\lib-epods-react-components\node_modules"
 * 
-* Optionally if above fails ...
+* Optionally if above fails or you want to build faster ...
 * change in "packages\lib-epods-react-components\config-files\rollup.config.js" line 49 ""//*" into "/*" - remove one "/"
 * run _npm run lib-react-ui:build-prod_ again
 * revert the change in "packages\lib-epods-react-components\config-files\rollup.config.js" line 49

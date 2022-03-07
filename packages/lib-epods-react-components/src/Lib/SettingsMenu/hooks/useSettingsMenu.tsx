@@ -65,7 +65,7 @@ const useSettingsMenu = () => {
 
 	useEffect(() => {
 		!openDrawer && ref.current.focus();
-	}, []);
+	}, [openDrawer]);
 
 	const menuSettings = useMemo(
 		() => [
@@ -137,6 +137,7 @@ const useSettingsMenu = () => {
 		id: 'A0',
 		handler: () => {
 			setMenuState('default');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -144,12 +145,14 @@ const useSettingsMenu = () => {
 		id: 'A1',
 		handler: () => {
 			setMenuState('Styling');
+			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A2',
 		handler: () => {
 			setMenuState('Keyboard shortcuts');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -157,6 +160,7 @@ const useSettingsMenu = () => {
 		id: 'A3',
 		handler: () => {
 			setMenuState('Localisation and language');
+			setOpenDrawer(true);
 		},
 	});
 
@@ -164,12 +168,14 @@ const useSettingsMenu = () => {
 		id: 'A4',
 		handler: () => {
 			setMenuState('Customisation');
+			setOpenDrawer(true);
 		},
 	});
 	useKeyboardShortcut({
 		id: 'A5',
 		handler: () => {
 			setMenuState('Search');
+			setOpenDrawer(true);
 		},
 	});
 
