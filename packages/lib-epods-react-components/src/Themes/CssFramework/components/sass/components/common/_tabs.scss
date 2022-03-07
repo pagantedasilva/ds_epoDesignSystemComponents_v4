@@ -2,10 +2,10 @@
 [data-epo='epo-tabs-#{$version}'],
 :root ::part(epo-tabs-#{$version}) {
 	/* Colors */
-	--epods--tab-color-default: var(--epods--color-brand-dark);
-	--epods--tab-color-active: var(--epods--color-bg-primary);
-	--epods--tab-color-disabled: var(--epods--color-text-disabled);
-	--epods--tab-color-hover: var(--epods--color-grey-700);
+	--epods--tab-color-default: var(--epods--color-text-tab);
+	--epods--tab-color-active: var(--epods--color-text-primary-action);
+	--epods--tab-color-disabled: var(--epods--color-text-tab-disabled);
+	--epods--tab-color-hover: var(--epods--color-text-tab-hover);
 
 	/* Highlight bar */
 	--epods--tab-selected-clue-height: 2px;
@@ -13,20 +13,47 @@
 	/* Measurements */
 	--epods--tab-height: 22px;
 	--epods--tab-padding: calc(4px + var(--epods--tab-selected-clue-height)) calc(28px / 2);
-	--epods--tab-icon-size: 18px;
+	--epods--tab-icon-size: 25px;
 	--epods--tab-icon-margin: 4px;
-	--epods--tab-font-size: 16px;
+
+	/*
+	Sizing
+	*/
+	--epods--tabs-mini-font-size: 14px;
+	--epods--tabs-mini-line-height: 18px;
+
+	--epods--tabs-compact-font-size: 14px;
+	--epods--tabs-compact-line-height: 18px;
+
+	--epods--tabs-default-font-size: 16px;
+	--epods--tabs-default-line-height: 22px;
+
+	--epods--tabs-large-font-size: 18px;
+	--epods--tabs-large-line-height: 26px;
 
 	/* Responsive */
 	@media screen and (min-width: $epo-laptop-xl2) {
 		--epods--tab-height: 22px;
 		--epods--tab-padding: calc(4px + var(--epods--tab-selected-clue-height)) calc(32px / 2);
 	}
+
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--tab-height: 25px;
 		--epods--tab-padding: calc(5px + var(--epods--tab-selected-clue-height)) calc(36px / 2);
 		--epods--tab-icon-size: 20px;
 		--epods--tab-icon-margin: 5px;
 		--epods--tab-font-size: 18px;
+
+		/*
+		Sizing
+		*/
+		--epods--tabs-mini-font-size: 15px;
+		--epods--tabs-mini-line-height: 20px;
+
+		--epods--tabs-compact-font-size: 18px;
+		--epods--tabs-compact-line-height: 26px;
+
+		--epods--tabs-default-font-size: 18px;
+		--epods--tabs-default-line-height: 26px;
 	}
 }

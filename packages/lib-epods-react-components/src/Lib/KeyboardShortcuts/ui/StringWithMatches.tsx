@@ -6,7 +6,7 @@ const DefaultHighlighted = styled('span', {
 	lineHeight: 'var(--epods--line-height-p)',
 	fontFamily: 'var(--epods--font-secondary)',
 	// Note: this is var(--epods--color-deeppurple-a-100) with 0.2 opacity
-	background: '#ecdfff',
+	backgroundColor: '#ecdfff',
 });
 
 // @ts-ignore

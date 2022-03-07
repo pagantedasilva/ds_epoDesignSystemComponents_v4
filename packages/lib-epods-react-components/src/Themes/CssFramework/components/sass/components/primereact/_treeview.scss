@@ -3,8 +3,9 @@
 	--epods--treeview-item-padding-v: 16px;
 	--epods--treeview-item-padding-h: 14px;
 	--epods--treeview-chevron-size: 18px;
+	--epods--treeview-chevron-color: 'var(--epods--color-text-primary)';
 	--epods--treeview-border-color: transparent;
-	--epods--treeview-border-color-selected: 'var(--epods--item-selected)';
+	--epods--treeview-border-color-selected: 'var(--epods--color-bg-active)';
 	--epods--treeview-border-style: solid;
 	--epods--treeview-border-width: 5px;
 	--epods--treeview-children-ul-margin: 23px; //var(--epods--treeview-item-padding-h) + (var(--epods--treeview-chevron-size) / 2)

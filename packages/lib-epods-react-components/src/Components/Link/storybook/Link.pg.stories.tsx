@@ -2,7 +2,7 @@ import React from 'react';
 
 import { Link, LinkProps } from '../';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Navigation/Link',
 	component: Link,
@@ -11,6 +11,7 @@ export default {
 		iconBefore: { table: { category: 'Theme and layout' } },
 		iconAfter: { table: { category: 'Theme and layout' }, defaultValue: 'open_in_new' },
 		children: { table: { disable: true } },
+		size: { table: { category: 'Theme and layout' }, control: { type: 'select' }, options: ['mini', 'compact', 'default'] },
 		as: { table: { disable: true } },
 		// -----------------------------------
 		id: { table: { disable: true } },
@@ -41,11 +42,10 @@ export default {
 };
 
 export const PlaygroundLite = ({ ...args }: LinkProps) => {
-	const myRef = React.createRef();
 	return (
 		<p className="p-m my-0 ">
 			Go to{' '}
-			<Link href={'javascript:void(0)'} {...args}>
+			<Link href={""} {...args}>
 				Patent Workbench (PWB)
 			</Link>
 		</p>

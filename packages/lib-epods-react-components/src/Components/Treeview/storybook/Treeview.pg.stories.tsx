@@ -1,17 +1,13 @@
-import React, { useRef } from 'react';
+import React from 'react';
 
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
-import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, TreeItemElement, LabelIcon } from '../';
+import { flattenTree, LabelCheckBox, LabelArrow, TreeItem, LabelIcon } from '../';
 import { TreeView } from '../TreeView';
-import { MIcon } from '../../Icon';
 import { Card } from '../../Card';
-import { Button } from '../../Button';
-import { StatefulPopover } from '../../Popover';
 import { Badge } from '../../Badge';
-import { styled, useStyletron } from '../../../Themes';
+import { useStyletron } from '../../../Themes';
 import { Label, LabelActions, LabelContainer } from '../TreeView/viewTreeItem';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Navigation/Treeview',
 	component: TreeView,
@@ -63,26 +59,26 @@ export default {
 				icon: 'folder', name: 'Fruits',
 				extra: 'extra',
 				children: [
-					{ icon: 'bookmark', name: 'Avocados', id: 'Avocados' },
-					{ icon: 'bookmark', name: 'Bananas' },
-					{ icon: 'bookmark', name: 'Berries' },
-					{ icon: 'bookmark', name: 'Oranges' },
-					{ icon: 'bookmark', name: 'Pears' },
+					{ icon: 'mode_edit', name: 'Avocados', id: 'Avocados' },
+					{ icon: 'mode_edit', name: 'Bananas' },
+					{ icon: 'mode_edit', name: 'Berries' },
+					{ icon: 'mode_edit', name: 'Oranges' },
+					{ icon: 'mode_edit', name: 'Pears' },
 				],
 			},
 			{
 				icon: 'folder', name: 'Drinks',
 				children: [
-					{ icon: 'bookmark', name: 'Apple Juice' },
-					{ icon: 'bookmark', name: 'Chocolate' },
-					{ icon: 'bookmark', name: 'Coffee' },
+					{ icon: 'mode_edit', name: 'Apple Juice' },
+					{ icon: 'mode_edit', name: 'Chocolate' },
+					{ icon: 'mode_edit', name: 'Coffee' },
 					{
 						icon: 'folder', name: 'Tea',
 						children: [
-							{ icon: 'bookmark', name: 'Black Tea' },
-							{ icon: 'bookmark', name: 'Green Tea' },
-							{ icon: 'bookmark', name: 'Red Tea' },
-							{ icon: 'bookmark', name: 'Matcha' },
+							{ icon: 'mode_edit', name: 'Black Tea' },
+							{ icon: 'mode_edit', name: 'Green Tea' },
+							{ icon: 'mode_edit', name: 'Red Tea' },
+							{ icon: 'mode_edit', name: 'Matcha' },
 						],
 					},
 				],
@@ -90,11 +86,11 @@ export default {
 			{
 				icon: 'folder', name: 'Vegetables',
 				children: [
-					{ icon: 'bookmark', name: 'Beets' },
-					{ icon: 'bookmark', name: 'Carrots' },
-					{ icon: 'bookmark', name: 'Celery' },
-					{ icon: 'bookmark', name: 'Lettuce' },
-					{ icon: 'bookmark', name: 'Onions' },
+					{ icon: 'mode_edit', name: 'Beets' },
+					{ icon: 'mode_edit', name: 'Carrots' },
+					{ icon: 'mode_edit', name: 'Celery' },
+					{ icon: 'mode_edit', name: 'Lettuce' },
+					{ icon: 'mode_edit', name: 'Onions' },
 				],
 			},
 		],
@@ -103,7 +99,7 @@ export default {
 
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
 		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
@@ -219,26 +215,26 @@ export const PlaygroundLite = (args: any) => {
 				icon: 'folder', name: 'Fruits',
 				extra: 'extra',
 				children: [
-					{ icon: 'bookmark', name: 'Avocados', id: 'Avocados' },
-					{ icon: 'bookmark', name: 'Bananas' },
-					{ icon: 'bookmark', name: 'Berries' },
-					{ icon: 'bookmark', name: 'Oranges' },
-					{ icon: 'bookmark', name: 'Pears' },
+					{ icon: 'mode_edit', name: 'Avocados', id: 'Avocados' },
+					{ icon: 'mode_edit', name: 'Bananas' },
+					{ icon: 'mode_edit', name: 'Berries' },
+					{ icon: 'mode_edit', name: 'Oranges' },
+					{ icon: 'mode_edit', name: 'Pears' },
 				],
 			},
 			{
 				icon: 'folder', name: 'Drinks',
 				children: [
-					{ icon: 'bookmark', name: 'Apple Juice' },
-					{ icon: 'bookmark', name: 'Chocolate' },
-					{ icon: 'bookmark', name: 'Coffee' },
+					{ icon: 'mode_edit', name: 'Apple Juice' },
+					{ icon: 'mode_edit', name: 'Chocolate' },
+					{ icon: 'mode_edit', name: 'Coffee' },
 					{
 						icon: 'folder', name: 'Tea',
 						children: [
-							{ icon: 'bookmark', name: 'Black Tea' },
-							{ icon: 'bookmark', name: 'Green Tea' },
-							{ icon: 'bookmark', name: 'Red Tea' },
-							{ icon: 'bookmark', name: 'Matcha' },
+							{ icon: 'mode_edit', name: 'Black Tea' },
+							{ icon: 'mode_edit', name: 'Green Tea' },
+							{ icon: 'mode_edit', name: 'Red Tea' },
+							{ icon: 'mode_edit', name: 'Matcha' },
 						],
 					},
 				],
@@ -246,11 +242,11 @@ export const PlaygroundLite = (args: any) => {
 			{
 				icon: 'folder', name: 'Vegetables',
 				children: [
-					{ icon: 'bookmark', name: 'Beets' },
-					{ icon: 'bookmark', name: 'Carrots' },
-					{ icon: 'bookmark', name: 'Celery' },
-					{ icon: 'bookmark', name: 'Lettuce' },
-					{ icon: 'bookmark', name: 'Onions' },
+					{ icon: 'mode_edit', name: 'Beets' },
+					{ icon: 'mode_edit', name: 'Carrots' },
+					{ icon: 'mode_edit', name: 'Celery' },
+					{ icon: 'mode_edit', name: 'Lettuce' },
+					{ icon: 'mode_edit', name: 'Onions' },
 				],
 			},
 		],
@@ -259,17 +255,17 @@ export const PlaygroundLite = (args: any) => {
 
 	const [text, setText] = React.useState('');
 	const [selected, setSelected] = React.useState<any>(null);
-	const [css, theme] = useStyletron();
+	const [css] = useStyletron();
 	const tifOptions = selected && Array.from(selected).map((value, key) => <p>{data[value as any].name}</p>);
 	return (
-		<div style={{ background: '#f2f2f2', height: '500px', display: 'flex' }}>
+		<div style={{ background: 'var(--epods--color-bg-canvas)', height: '500px', display: 'flex' }}>
 			<div
 				style={{
 					width: '350px',
 					padding: '2px',
 					margin: '-2px',
 					background: 'var(--epods--color-bg)',
-					boxShadow: '3px 0px 3px -3px gray',
+					boxShadow: 'var(--epods--box-shadow-second-right)',
 					height: '100%',
 					overflowX: 'hidden',
 					overflowY: 'auto',

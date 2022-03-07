@@ -40,8 +40,16 @@ node_modules
 .idea
 
 
-!packages/lib-epods-react-components/src/Lib
-
 # BackstopJS exceptions
 .DS_Store
 node_modules/
+
+
+# MOVE TESTING TO DEVELOP
+# !packages/lib-epods-react-components/src/Lib/FlexLayout
+# !packages/lib-epods-react-components/src/base
+# !packages/lib-epods-react-components/src/Components/*/base
+
+# DEVS
+package-lock.json
+packages/lib-epods-react-components/package-lock.json

@@ -14,6 +14,11 @@ export default {
 	argTypes: {
 		checked: { table: { category: 'Status' } },
 		disabled: { table: { category: 'Status' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact', 'default'],
+		},
 		error: { table: { category: 'Status' } },
 		isIndeterminate: { table: { category: 'Status' } },
 		checkmarkIcon: { table: { category: 'Theming and layout' } },
@@ -519,7 +524,7 @@ export const RefOverrides = () => {
 	const [value, setValue] = React.useState('');
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

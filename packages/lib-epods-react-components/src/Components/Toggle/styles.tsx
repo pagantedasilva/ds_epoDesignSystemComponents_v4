@@ -1,4 +1,3 @@
-
 import { StyleObject } from 'styletron-standard';
 import {
 	borderColor,
@@ -16,33 +15,41 @@ export const ToggleBaseStyles = {
 	alignItems: 'center',
 	display: 'inline-flex',
 	marginBottom: 0,
+	position: 'relative' as any
 };
 
 export const ToggleTrackBaseStyles = {
 	minHeight: '22px',
 	...borderRadius('13px'),
-	paddingLeft: '2px',
+	paddingLeft: '3px',
 };
 
-export const ToggleCircleStyles = ({ $theme, $error, $checked, $isFocused }: any) => {
+export const ToggleCircleStyles = ({ $theme, $error, $checked, $isHovered, $isFocused }: any) => {
 	return {
-		width: '18px',
-		height: '18px',
+		width: '16px',
+		height: '16px',
 		backgroundColor: $theme.toggle.toggleCircleBackground,
 		...borderWidth($error && !$checked ? '1px' : '0'),
-		borderStyle: 'solid',
-		...borderColor($theme.toggle.toggleTrackErrorBorder),
+		...borderStyle('solid'),
+		...borderColor($isHovered ? $theme.toggle.toggleTrackErrorHoverBorder : $theme.toggle.toggleTrackErrorBorder),
 		...marginSize('0px !important', '0px !important', '0px !important', '0px !important'),
 		boxShadow: 'none',
 	};
 };
 
 // Toggle track default styles
-export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $checked: any, $disabled: any, $isFocused: boolean) => {
+export const ToggleTrack: any = (
+	$theme: any,
+	$isHovered: any,
+	$error: any,
+	$checked: any,
+	$disabled: any,
+	$isFocused: boolean,
+) => {
 	// Default
 	let result: any = {
 		backgroundColor: $theme.colors.toggleTrackFill,
-		...borderWidth('0px'),
+		...borderWidth('1px'),
 		...($isFocused ? focusRing : {}),
 	};
 	if ($isHovered) {
@@ -51,9 +58,9 @@ export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $che
 
 	// Checked
 	if ($checked) {
-		result = { ...result, backgroundColor: $theme.colors.primary };
+		result = { ...result, backgroundColor: 'var(--epods--color-bg-primary)' };
 		if ($isHovered) {
-			result = { ...result, backgroundColor: $theme.toggle.toggleTrackCheckedHover };
+			result = { ...result, backgroundColor: 'var(--epods--color-bg-primary-hover)' };
 		}
 	}
 
@@ -72,12 +79,12 @@ export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $che
 			result = {
 				...result,
 				backgroundColor: $theme.toggle.toggleTrackErrorHover,
+				...borderColor($theme.toggle.toggleTrackErrorHoverBorder),
 			};
 		}
 		if ($checked) {
 			result = {
 				...result,
-				...borderWidth('0px'),
 				...borderStyle('solid'),
 				backgroundColor: $theme.toggle.toggleTrackErrorChecked,
 			};
@@ -86,6 +93,7 @@ export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $che
 				result = {
 					...result,
 					backgroundColor: $theme.toggle.toggleTrackErrorCheckedHover,
+					...borderColor($theme.toggle.toggleTrackErrorCheckedHover),
 				};
 			}
 		}
@@ -111,38 +119,38 @@ export const ToggleTrack: any = ($theme: any, $isHovered: any, $error: any, $che
 export const ToggleTrackInnerLabelStyles = ({ $theme, $checked }: any, props: ISmartCustomProps): StyleObject =>
 	props.innerLabels
 		? {
-				position: 'relative',
-				width: '54px',
-				'::before': {
-					position: 'absolute',
-					left: '10px',
-					top: '50%',
-					transform: 'translateY(-50%)',
-					// Note: what comes after "/" is the alternative text
-					content: props.innerLabels && '"' + props.innerLabels[0] + '"',
-					opacity: $checked ? 1 : 0,
-				},
-				'::after': {
-					position: 'absolute',
-					right: '10px',
-					top: '50%',
-					transform: 'translateY(-50%)',
-					// Note: what comes after "/" is the alternative text
-					content: props.innerLabels && '"' + props.innerLabels[1] + '"',
-					opacity: $checked ? 0 : 1,
-				},
-				'::before, ::after': {
-					color: $theme.colors.white,
-					transition: 'opacity 200ms ease-out',
-				},
-		  }
+			position: 'relative',
+			width: '54px',
+			'::before': {
+				position: 'absolute',
+				left: '10px',
+				top: '50%',
+				transform: 'translateY(-50%)',
+				// Note: what comes after "/" is the alternative text
+				content: props.innerLabels && '"' + props.innerLabels[0] + '"',
+				opacity: $checked ? 1 : 0,
+			},
+			'::after': {
+				position: 'absolute',
+				right: '10px',
+				top: '50%',
+				transform: 'translateY(-50%)',
+				// Note: what comes after "/" is the alternative text
+				content: props.innerLabels && '"' + props.innerLabels[1] + '"',
+				opacity: $checked ? 0 : 1,
+			},
+			'::before, ::after': {
+				color: 'var(--epods--color-text-inverted)',
+				transition: 'opacity 200ms ease-out',
+			},
+		}
 		: {};
 
 export const ToggleInnerLabelStyles = ({ $theme, $checked }: any, props: ISmartCustomProps): StyleObject =>
 	props.innerLabels
 		? {
-				transform: $checked ? 'translateX(calc(100% + 14px))' : 'translateX(0)',
-		  }
+			transform: $checked ? 'translateX(calc(100% + 14px))' : 'translateX(0)',
+		}
 		: {};
 
 export const ToggleLabelStyles = ({ $theme }: any): StyleObject => ({

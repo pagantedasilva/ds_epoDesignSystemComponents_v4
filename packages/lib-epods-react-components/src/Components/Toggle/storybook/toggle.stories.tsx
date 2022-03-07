@@ -42,23 +42,32 @@ export default {
 export const Default = (onChange, checked, args: IPropTypes) => {
 	const [isChecked, setChecked] = React.useState(false);
 	return (
-		<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
-			Toggle label
-		</Toggle>
+		<>
+			<div>
+				<Toggle checked={isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
+					Toggle label
+				</Toggle>
+			</div>
+			<div>
+				<Toggle checked={!isChecked} onChange={(e: any) => setChecked(e.target.checked)}>
+					Toggle label
+				</Toggle>
+			</div>
+		</>
 	);
 };
 
 export const Error = ({ error = true, ...args }: any) => {
 	return (
 		<>
-			<p>
+			<div>
 				<Toggle error>Toggle label</Toggle>
-			</p>
-			<p>
+			</div>
+			<div>
 				<Toggle error checked>
 					Toggle label
 				</Toggle>
-			</p>
+			</div>
 		</>
 	);
 };
@@ -66,14 +75,14 @@ export const Error = ({ error = true, ...args }: any) => {
 export const Disabled = (args: IPropTypes) => {
 	return (
 		<>
-			<p>
+			<div>
 				<Toggle disabled>Toggle large label</Toggle>
-			</p>
-			<p>
+			</div>
+			<div>
 				<Toggle checked disabled>
 					Toggle label
 				</Toggle>
-			</p>
+			</div>
 		</>
 	);
 };

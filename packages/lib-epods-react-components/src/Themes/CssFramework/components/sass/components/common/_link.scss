@@ -12,7 +12,6 @@
 	/**
 	FONT SIZE
 	*/
-	--epods--link-large-font-size: 18px;
 	--epods--link-default-font-size: 16px;
 	--epods--link-compact-font-size: 16px;
 	--epods--link-mini-font-size: 14px;
@@ -20,28 +19,9 @@
 	/**
 	LINE HEIGHT SIZE
 	*/
-	--epods--link-large-line-height: 22px;
-	--epods--link-default-line-height: 22px;
-	--epods--link-compact-line-height: 22px;
-	--epods--link-mini-line-height: 22px;
-
-	@media screen and (min-width: $epo-laptop-xl2) {
-		/**
-		FONT SIZE
-		*/
-		--epods--link-large-font-size: 18px;
-		--epods--link-default-font-size: 16px;
-		--epods--link-compact-font-size: 16px;
-		--epods--link-mini-font-size: 14px;
-
-		/**
-		LINE HEIGHT SIZE
-		*/
-		--epods--link-large-line-height: 22px;
-		--epods--link-default-line-height: 22px;
-		--epods--link-compact-line-height: 22px;
-		--epods--link-mini-line-height: 22px;
-	}
+	--epods--link-default-line-height: 24px;
+	--epods--link-compact-line-height: 24px;
+	--epods--link-mini-line-height: 18px;
 
 	@media screen and (min-width: $epo-desktop-2017-xxl) {
 		--epods--link-icon-margin: 5px;
@@ -50,7 +30,6 @@
 		/**
 		FONT SIZE
 		*/
-		--epods--link-large-font-size: 20px;
 		--epods--link-default-font-size: 18px;
 		--epods--link-compact-font-size: 18px;
 		--epods--link-mini-font-size: 15px;
@@ -58,9 +37,8 @@
 		/**
 		LINE HEIGHT SIZE
 		*/
-		--epods--link-large-line-height: 25px;
 		--epods--link-default-line-height: 25px;
 		--epods--link-compact-line-height: 25px;
-		--epods--link-mini-line-height: 25px;
+		--epods--link-mini-line-height: 20px;
 	}
 }

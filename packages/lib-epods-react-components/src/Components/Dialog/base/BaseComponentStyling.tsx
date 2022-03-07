@@ -1,9 +1,8 @@
-import { IDummyProps, ISmartProps } from '../types';
+import { IDummyProps } from '../types';
 import { getHTMLAttributes } from '../../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../../Utilities/types/SharedProps';
 import { StyleObject } from 'styletron-react';
-import { dialogBackdropStyles, dialogCloseIconStyle, dialogDialogStyles, dialogRootStyles } from '../styles';
-import React from 'react';
+import { dialogBackdropStyles, dialogDialogStyles, dialogRootStyles } from '../styles';
 import * as meta from '../../../meta-data.json';
 import { ModalProps as BaseUIDialogProps } from 'baseui/modal';
 
@@ -11,9 +10,9 @@ export const BaseComponentStyling = (props: BaseUIDialogProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...dialogRootStyles($theme),
+					...dialogRootStyles(props),
 				};
 			},
 			props: {
@@ -22,8 +21,8 @@ export const BaseComponentStyling = (props: BaseUIDialogProps) => {
 			},
 		},
 		Dialog: {
-			style: ({ $theme }: any) => {
-				return dialogDialogStyles(props as IDummyProps, $theme) as StyleObject;
+			style: () => {
+				return dialogDialogStyles(props as IDummyProps) as StyleObject;
 			},
 			props: {
 				...getBaseCustomProps(props),

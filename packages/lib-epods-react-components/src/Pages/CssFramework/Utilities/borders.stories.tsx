@@ -50,7 +50,7 @@ export const Borders = () => {
 				line-height: var(--epods--line-height-base-p);
                 padding: 10px;
                 margin-bottom: 10px;
-                background-color: var(--epods--color-brand-light);;
+                background-color: var(--epods--color-bg-inactive);;
                 -ms-overflow-style: -ms-autohiding-scrollbar;
             }
             .highlighter-rouge {
@@ -88,7 +88,7 @@ export const Borders = () => {
 				<span className="border-bottom"></span>
 				<span className="border-left"></span>
 				<br />
-				<small className="float-right pb-s">(Theme provider var: --epods--border-color)</small>
+				<small className="float-right pb-s">(Theme provider var: --epods--color-border)</small>
 			</div>
 			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">
@@ -116,7 +116,7 @@ export const Borders = () => {
 				<span className="border-bottom-0"></span>
 				<span className="border-left-0"></span>
 				<br />
-				<small className="float-right pb-s">(Theme provider var: --epods--border-color)</small>
+				<small className="float-right pb-s">(Theme provider var: --epods--color-border)</small>
 			</div>
 			<div className="highlight border-bottom border-left border-right">
 				<pre className="chroma">

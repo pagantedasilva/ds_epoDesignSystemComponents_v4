@@ -5,6 +5,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { Datepicker } from '../';
 import { wrappedWithTheme } from '../../../Utilities/test/test-utils';
 import { FormControl } from '../../Form-control';
+import { debug } from 'console';
 
 describe('Datepicker component', () => {
 	const onChange = jest.fn();
@@ -22,9 +23,11 @@ describe('Datepicker component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
+	// There is a "bui1" id for p and div in the same time
 	xtest('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
+
 		expect(results).toHaveNoViolations();
 	});
 

@@ -82,7 +82,7 @@ export const RefOverrides = () => {
 		setRValue(e.target.value);
 	};
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -116,7 +116,7 @@ export const RefOverrides = () => {
 							},
 							Label: {
 								props: {
-									className: 'bg-brand-light text-white p-xs ml-s rounded',
+									className: 'bg-ds-light text-white p-xs ml-s rounded',
 								},
 								style: {
 									marginLeft: '8px',
@@ -151,7 +151,7 @@ export const RefOverrides = () => {
 							},
 							Label: {
 								props: {
-									className: 'bg-brand-light text-white p-xs ml-s rounded',
+									className: 'bg-ds-light text-white p-xs ml-s rounded',
 								},
 								style: {
 									marginLeft: '8px',
@@ -176,9 +176,9 @@ export const RefOverrides = () => {
 					onClick={() => {
 						setValue(
 							'Check console log \n -------------------------\n' +
-								JSON.stringify(myRef, f, 4) +
-								'\n\nRadio group ref \n -------------------------\n' +
-								JSON.stringify(myGRef, f, 4),
+							JSON.stringify(myRef, f, 4) +
+							'\n\nRadio group ref \n -------------------------\n' +
+							JSON.stringify(myGRef, f, 4),
 						);
 						console.log('myRef :: ', myRef);
 						console.log('myGRef :: ', myGRef);
@@ -216,7 +216,7 @@ export const RefOverrides = () => {
 								},
 								Label: {
 									props: {
-										className: 'bg-brand-light text-white p-xs ml-s rounded',
+										className: 'bg-ds-light text-white p-xs ml-s rounded',
 									},
 									style: {
 										marginLeft: '8px',

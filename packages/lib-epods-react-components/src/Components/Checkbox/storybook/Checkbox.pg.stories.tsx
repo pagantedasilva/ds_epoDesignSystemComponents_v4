@@ -14,6 +14,11 @@ export default {
 		disabled: { table: { category: 'Status' } },
 		error: { table: { category: 'Status' } },
 		isIndeterminate: { table: { category: 'Status' } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact (default)'],
+		},
 		checkmarkIcon: { table: { disable: true } },
 		checkmarkIconActive: { table: { disable: true } },
 		labelPlacement: { table: { disable: true } },
@@ -58,7 +63,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Optional text', ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Optional text', size, ...args }: IPropTypes) => {
 	const [value, setValue] = useState(false);
 	return (
 		<div
@@ -73,6 +78,7 @@ export const PlaygroundLite = ({ children = 'Checkbox label', description = 'Opt
 				data-attr="custom attr"
 				description={description}
 				checked={value}
+				size={size}
 				onChange={(e: any) => {
 					setValue(e.target.checked);
 					args.onChange && args.onChange(e);

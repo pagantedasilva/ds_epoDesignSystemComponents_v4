@@ -48,8 +48,16 @@ function createCSS(path, item, cls = false) {
 export default [
 	//*
 	{
-		input: [...barrel.input, ...iconsBarrel.input],
+		input: [...barrel.input,  ...iconsBarrel.input],  // comented for UMD
+		//input: 'src/index.tsx', // un-comented for UMD
 		output: [
+			// {
+			// 	file: 'dist/bundle.js',
+			// 	format: 'umd',
+			// 	name: 'MyModuleName',
+			// 	inlineDynamicImports: true
+
+			// },
 			{
 				dir: distFolder,
 				format: 'cjs',
@@ -63,8 +71,8 @@ export default [
 			// 	sourcemap: true,
 			// },
 		],
-		external: external(),
-		preserveModules: true, // Important if we want to code split
+		external: external(), // comented for UMD
+		preserveModules: true, // Important if we want to code split  // comented for UMD
 		plugins: [
 			peerDepsExternal(),
 			postcss({
@@ -99,9 +107,10 @@ export default [
 			// }),
 		],
 	},
-	// */
-	//*
 	{...createCSS('reset/index.js', 'reset')},
+	/*/
+	{...createCSS('reset/index.js', 'reset', true)},
+	//*/
 	{...createCSS('reboot/index.js', 'reboot')},
 	{...createCSS('typography/index.js', 'typography')},
 	{...createCSS('color-palette/index.js', 'color-palette')},
@@ -115,10 +124,11 @@ export default [
 	{...createCSS('fontface-neutral/index.js', 'fontface-neutral')},
 	{...createCSS('fontface-corporate/index.js', 'fontface-corporate')},
 	{...createCSS('fontface-epoicons/index.js', 'fontface-epoicons')},
+	{...createCSS('fontface-epoicons/sass/mainfull.scss', 'fontface-epoicons-full')},
 	{...createCSS('utilities/index.js', 'utilities')},
 	{...createCSS('components/sass/components/common/index.js', 'components-baseui')},
 	{...createCSS('components/sass/components/primereact/index.js', 'components-primereact')},
-	{...createCSS('iconography/sass/essentials.scss', 'iconography-essentials')},
+	{...createCSS('iconography/sass/mainfull.scss', 'iconography-full')},
 	{...createCSS('iconography/index.js', 'iconography')},
 	{...createCSS('base-host.scss', 'base-host')},
 	{...createCSS('base-guest.scss', 'base-guest')},

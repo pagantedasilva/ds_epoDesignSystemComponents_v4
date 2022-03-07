@@ -7,13 +7,13 @@ import React from 'react';
 import { CloseIconComponent } from '../../Utilities/utils/Theming';
 import * as meta from '../../meta-data.json';
 
-export const overrides = (props: ISmartProps, theme: any) => {
+export const overrides = (props: ISmartProps) => {
 	const HTMLAttrs = getHTMLAttributes(props);
 	return {
 		Root: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...dialogRootStyles($theme),
+					...dialogRootStyles(props),
 				};
 			},
 			props: {
@@ -24,8 +24,8 @@ export const overrides = (props: ISmartProps, theme: any) => {
 			},
 		},
 		Dialog: {
-			style: ({ $theme }: any) => {
-				return dialogDialogStyles(props, $theme) as StyleObject;
+			style: () => {
+				return dialogDialogStyles(props) as StyleObject;
 			},
 			props: {
 				...getBaseCustomProps(props),
@@ -42,7 +42,7 @@ export const overrides = (props: ISmartProps, theme: any) => {
 			props: {},
 			component: ({ onClick }: any) => {
 				return !props.hideHeader ? (
-					<CloseIconComponent onClick={onClick} style={dialogCloseIconStyle(theme, props.size)} />
+					<CloseIconComponent size="large" onClick={onClick} style={dialogCloseIconStyle(props.size)} />
 				) : null;
 			},
 		},

@@ -1,12 +1,12 @@
 import React from 'react';
 import { Button } from '../Button';
-import { Dropdown } from 'primereact/dropdown';
 import { Input } from '../Input';
 import { Ripple } from 'primereact/ripple';
 import { PaginatorTemplateOptions } from './types';
 import { Dropdown as DSDropdown } from '../Dropdown';
+import { Dropdown } from 'primereact/dropdown';
 import { OnChangeParams } from '../Dropdown/types';
-import { borderColor } from '../../Utilities/utils/Theming';
+import { borderColor, marginSize } from '../../Utilities/utils/Theming';
 
 const layoutSimple = 'FirstPageLink PrevPageLink CurrentPageReport NextPageLink LastPageLink';
 const layoutWithPageLinks =
@@ -127,14 +127,14 @@ const LastPageLinkWithBorder = (options: any) => {
 
 const RowsPerPageDropdownDropdownTemplate = (options: any) => {
 	return (
-		<>
+		<span>
 			<Dropdown
 				value={options.value}
 				options={dropdownOptions}
 				onChange={options.onChange}
 				appendTo={document.body}
 			/>
-		</>
+		</span>
 	);
 };
 
@@ -142,12 +142,14 @@ const RowsPerPageDropdownDropdownTemplateWithLabel = (options: any) => {
 	return (
 		<>
 			<span style={{ userSelect: 'none', marginRight: '12px' }}>Items per page </span>
-			<Dropdown
-				value={options.value}
-				options={dropdownOptions}
-				onChange={options.onChange}
-				appendTo={document.body}
-			/>
+			<span>
+				<Dropdown
+					value={options.value}
+					options={dropdownOptions}
+					onChange={options.onChange}
+					appendTo={document.body}
+				/>
+			</span>
 		</>
 	);
 };
@@ -338,7 +340,7 @@ export const ItemsLabel: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
+			<span style={{ userSelect: 'none', margin: '0 var(--epods--paginator--page-link-margin)', textAlign: 'center' }}>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -352,7 +354,7 @@ export const ItemsLabelBorder: PaginatorTemplateOptions = {
 	RowsPerPageDropdown: RowsPerPageDropdownDropdownTemplateWithLabel,
 	CurrentPageReport: (options: any) => {
 		return (
-			<span style={{ userSelect: 'none', width: '100px', textAlign: 'center' }}>
+			<span style={{ userSelect: 'none', margin: '0 var(--epods--paginator--page-link-margin)', textAlign: 'center' }}>
 				{options.first} - {options.last} of {options.totalRecords}
 			</span>
 		);
@@ -394,7 +396,7 @@ export const ButtonsItemsGoToBorder: PaginatorTemplateOptions = {
 				aria-label="Prev"
 				iconAfter="navigate_before"
 				theme="tertiary"
-				style={{ margin: '4px' }}
+				style={{ ...marginSize('0px', '4px', '0px', '4px') }}
 				onClick={options.onClick}
 				disabled={options.disabled}
 			></Button>

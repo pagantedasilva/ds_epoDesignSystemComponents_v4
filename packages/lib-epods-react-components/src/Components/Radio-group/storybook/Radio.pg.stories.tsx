@@ -11,13 +11,18 @@ export default {
 	title: 'Drupal/Forms/Radio-group',
 	component: RadioGroup,
 	argTypes: {
-		disabled: { table: { category: 'Theming and layout' } },
-		error: { table: { category: 'Theming and layout' } },
+		disabled: { table: { category: 'Status' } },
+		error: { table: { category: 'Status' } },
 		required: { table: { disable: true } },
-		align: { table: { category: 'Theming and layout' }, options: ['horizontal', 'vertical']  },
+		align: { table: { category: 'Status' }, options: ['horizontal', 'vertical'] },
 		children: { table: { disable: true } },
 		items: { table: { disable: true } },
 		value: { table: { disable: true } },
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'radio' },
+			options: ['mini', 'compact (default)'],
+		},
 		autoFocus: { table: { disable: true } },
 		onBlur: { table: { disable: true } },
 		onChange: { table: { disable: true } },
@@ -51,7 +56,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 	const [value, setValue] = useState('1');
 	const radioHandler = (e: any) => {
 		setValue(e.target.value);
@@ -79,6 +84,7 @@ export const PlaygroundLite = ({ ...args }: IPropTypes) => {
 						},
 					]}
 					value={args.value || value}
+					size={size}
 					onChange={radioHandler}
 				></RadioGroup>
 			</div>

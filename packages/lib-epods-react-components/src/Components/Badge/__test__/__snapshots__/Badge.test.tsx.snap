@@ -4,7 +4,46 @@ exports[`Badge Component Tests has snapshot render successfully 1`] = `
 <div>
   <span
     class=""
-    theme="red"
+    data-epo="epo-badge-30x"
+  >
+    <div>
+      This is a div to test snapshots of the Badge component.
+    </div>
+  </span>
+</div>
+`;
+
+exports[`Badge Component Tests render compact size 1`] = `
+<div>
+  <span
+    class=""
+    data-epo="epo-badge-30x"
+  >
+    <div>
+      This is a div to test snapshots of the Badge component.
+    </div>
+  </span>
+</div>
+`;
+
+exports[`Badge Component Tests render large size 1`] = `
+<div>
+  <span
+    class=""
+    data-epo="epo-badge-30x"
+  >
+    <div>
+      This is a div to test snapshots of the Badge component.
+    </div>
+  </span>
+</div>
+`;
+
+exports[`Badge Component Tests render mini size 1`] = `
+<div>
+  <span
+    class=""
+    data-epo="epo-badge-30x"
   >
     <div>
       This is a div to test snapshots of the Badge component.

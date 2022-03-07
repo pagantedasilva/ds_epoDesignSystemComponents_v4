@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import { Column } from '../../Column';
 import { Input } from '../../Input';
 import { Link } from '../../Link';
-import { data } from '../exampleData';
-import { Primary } from '@storybook/addon-docs/blocks';
+import { data2 as data } from '../exampleData';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 import { DataTree, DataTreeProps } from '..';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 export default {
@@ -13,16 +13,14 @@ export default {
 		id: { table: { disable: true } },
 		testId: { table: { disable: true } },
 		value: { table: { disable: true } },
-		header: { table: { disable: true } },
-		footer: { table: { disable: true } },
 		style: { table: { disable: true } },
 		className: { table: { disable: true } },
 		tableStyle: { table: { disable: true } },
 		tableClassName: { table: { disable: true } },
-		paginator: { table: { disable: false } },
+		//paginator: { table: { disable: false } },
 		paginatorPosition: { table: { disable: true } },
-		alwaysShowPaginator: { table: { disable: false } },
-		paginatorTemplate: { table: { disable: false } },
+		//alwaysShowPaginator: { table: { disable: false } },
+		//paginatorTemplate: { table: { disable: false } },
 		paginatorLeft: { table: { disable: true } },
 		paginatorRight: { table: { disable: true } },
 		pageLinkSize: { table: { disable: true } },
@@ -39,7 +37,7 @@ export default {
 		defaultSortOrder: { table: { disable: true } },
 		removableSort: { table: { disable: true } },
 		emptyMessage: { table: { disable: true } },
-		selectionMode: { table: { disable: true } },
+		//selectionMode: { table: { disable: true } },
 		selection: { table: { disable: true } },
 		contextMenuSelection: { table: { disable: true } },
 		compareSelectionBy: { table: { disable: true } },
@@ -120,34 +118,31 @@ export default {
 		onStateSave: { table: { disable: true } },
 		onStateRestore: { table: { disable: true } },
 		forwardedRef: { table: { disable: true } },
-		stripped: { table: { disable: true } },
 		greyHeader: { table: { disable: true } },
 		columns: { table: { disable: true } },
 		hideColumns: { table: { disable: true } },
 		justifyCenterHeader: { table: { disable: true } },
+		filterMode: { table: { disable: true } },
+		selectionKeys: { table: { disable: true } },
+		header: { table: { category: 'Layout properties' }, type: 'boolean' },
+		footer: { table: { category: 'Layout properties' }, type: 'boolean' },
+		selectionMode: { table: { disable: true } },
+		sortable: { table: { category: 'Column properties' }, type: 'boolean' },
+		filter: { table: { category: 'Column properties' }, type: 'boolean' },
+		//reordenable: { table: { category: 'Column properties' }, type: 'boolean' },
+		paginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: false },
+		alwaysShowPaginator: { table: { category: 'Pagination' }, type: 'boolean', defaultValue: true },
+		rowsPerPage: { table: { category: 'Pagination' }, type: 'number', defaultValue: 5 },
+		paginatorTemplate: { table: { category: 'Pagination' }, type: 'select', options: ['Label', 'LabelBorder', 'GoTo', 'GoToBorder', 'GoToLabel', 'GoToLabelBorder'], defaultValue: 'Label' },
+		size: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'select', options: ['mini', 'compact', 'default'], defaultValue: 'default' },
+		stripped: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
+		bordered: { table: { disable: true, category: 'Experimental (non-validated)' }, type: 'boolean' },
 	},
 	parameters: {
 		docs: {
 			source: {
-				// TODO: need to make a decission abou this
-				type: 'code', // It shows all code of story not only the button definition
-			},
-			page: () => (
-				<div className="docstable">
-					<style>{playgroundStyles}</style>
-					{/* <Title />
-			<Subtitle />
-			<Description /> */}
-					<Primary />
-					{/* <ArgsTable story={PRIMARY_STORY} /> */}
-					{/* <Stories /> */}
-				</div>
-			),
-		},
-	},
-};
-
-export const PlaygroundLite = (args: DataTreeProps) => {
+				type: 'code',
+				code: `export const PlaygroundLite = ({ header, footer, ...args }: any) => {
 	const [globalFilter1, setGlobalFilter1] = useState(null);
 	const [selectedNodeKeys1, setSelectedNodeKeys1] = useState<any>(null);
 
@@ -158,8 +153,134 @@ export const PlaygroundLite = (args: DataTreeProps) => {
 	const getHeader = globalFilterKey => {
 		return (
 			<>
-				<div className="p-treetable-title p-treetable-divider">
-					<h3>Data tree title</h3>
+				<div className="d-flex align-items-center justify-content-between border-bottom border-light">
+					<h3 className="my-m">Data tree title</h3>
+					<div className="p-treetable-search">
+						<Input
+							type="search"
+							onChange={e => treeTableFuncMap[\`\${globalFilterKey}\`](e.target.value)}
+							placeholder="Global Search"
+							aria-label="Real label"
+							iconBefore="search"
+						/>
+					</div>
+				</div>
+			</>
+		);
+	};
+
+	let header1 = getHeader('globalFilter1');
+
+	const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
+
+	const placeholder = 'Placeholder';
+
+	const textBodyTemplate = value => {
+		return <p>{value.data.text}</p>;
+	};
+
+	const contactBodyTemplate = value => {
+		return <p>{value.data.name}: {value.data.email}</p>;
+	};
+
+	const linkBodyTemplate = value => {
+		return <Link>{value.data.link}</Link>;
+	};
+
+
+	return (
+		<DataTree
+			{...args}
+			value={data}
+			data-epo="epo-data-tree"
+			selectionKeys={selectedNodeKeys1}
+			globalFilter={globalFilter1}
+			header={header && header1}
+			footer={footer && footerBar}
+			/* data-epo="epo-table" */
+			/* selectionMode="checkbox" */
+			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
+		>
+			<Column
+				field="title"
+				header="Product name"
+				filter={filter}
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				filterField="data.title"
+				sortable={sortable}
+				expander
+				style={{ width: '15%' }}>
+			</Column>
+			<Column
+				field="text"
+				header="Description"
+				filter={filter}
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				filterField="data.text"
+				sortable={sortable}
+				body={textBodyTemplate}>
+			</Column>
+			<Column
+				field="link"
+				header="More info"
+				filter={filter}
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				filterField="data.link"
+				sortable={sortable}
+				body={linkBodyTemplate}
+				style={{ width: '150px' }}>
+			</Column>
+			<Column
+				field="name"
+				header="Contact"
+				filter={filter}
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				filterField="data.name"
+				sortable={sortable}
+				body={contactBodyTemplate}>
+			</Column>
+		</DataTree>
+	);
+};`,
+			},
+			page: () => (
+				<div className="docstable">
+					<style>{playgroundStyles}</style>
+					<Primary />
+					<ArgsTable story={PRIMARY_STORY} />
+				</div>
+			),
+		},
+	},
+};
+
+export const PlaygroundLite = ({
+	header,
+	footer,
+	sortable,
+	bordered,
+	stripped,
+	filter,
+	size,
+	paginatorTemplate,
+	rowsPerPage,
+	alwaysShowPaginator,
+	paginator }: any) => {
+	const [globalFilter1, setGlobalFilter1] = useState(null);
+
+	const treeTableFuncMap = {
+		globalFilter1: setGlobalFilter1,
+	};
+
+	const getHeader = globalFilterKey => {
+		return (
+			<>
+				<div className="d-flex align-items-center justify-content-between border-bottom border-light">
+					<h3 className="my-m">Data tree title</h3>
 					<div className="p-treetable-search">
 						<Input
 							type="search"
@@ -174,9 +295,9 @@ export const PlaygroundLite = (args: DataTreeProps) => {
 		);
 	};
 
-	let header1 = getHeader('globalFilter1');
+	let headerBar = getHeader('globalFilter1');
 
-	const footerBar = <h6>Showing 4 items</h6>;
+	const footerBar = <h6 className="my-s">Showing {rowsPerPage} items</h6>;
 
 	const placeholder = 'Placeholder';
 
@@ -184,26 +305,72 @@ export const PlaygroundLite = (args: DataTreeProps) => {
 		return <p>{value.data.text}</p>;
 	};
 
+	const contactBodyTemplate = value => {
+		return <p>{value.data.name}: {value.data.email}</p>;
+	};
+
 	const linkBodyTemplate = value => {
 		return <Link>{value.data.link}</Link>;
 	};
+
 
 	return (
 		<DataTree
 			value={data}
 			data-epo="epo-data-tree"
-			selectionKeys={selectedNodeKeys1}
 			globalFilter={globalFilter1}
-			header={header1}
-			footer={footerBar}
-			/* data-epo="epo-table" */
-			selectionMode="checkbox"
-			onSelectionChange={(e: any) => setSelectedNodeKeys1(e.value)}
-			{...args}
+			paginatorTemplate={paginatorTemplate}
+			rowsPerPage={rowsPerPage}
+			alwaysShowPaginator={alwaysShowPaginator}
+			paginator={paginator}
+			header={header && headerBar}
+			footer={footer && footerBar}
+			bordered={bordered}
+			stripped={stripped}
+			size={size}
 		>
-			<Column field="title" header="title" expander filterMatchMode="contains" sortable></Column>
-			<Column field="text" header="Subtitle" body={textBodyTemplate} sortable></Column>
-			<Column field="link" header="Subtitle" body={linkBodyTemplate} sortable></Column>
+			<Column
+				field="title"
+				header="Product name"
+				filter={filter}
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				filterField="data.title"
+				sortable={sortable}
+				expander
+				style={{ width: '15%' }}>
+			</Column>
+			<Column
+				field="text"
+				header="Description"
+				filter={filter}
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				filterField="data.text"
+				sortable={sortable}
+				body={textBodyTemplate}>
+			</Column>
+			<Column
+				field="link"
+				header="More info"
+				filter={filter}
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				filterField="data.link"
+				sortable={sortable}
+				body={linkBodyTemplate}
+				style={{ width: '150px' }}>
+			</Column>
+			<Column
+				field="name"
+				header="Contact"
+				filter={filter}
+				filterPlaceholder={placeholder}
+				filterMatchMode="contains"
+				filterField="data.name"
+				sortable={sortable}
+				body={contactBodyTemplate}>
+			</Column>
 		</DataTree>
 	);
 };

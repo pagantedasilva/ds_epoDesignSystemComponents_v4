@@ -2,11 +2,11 @@ import { ButtonProps } from 'baseui/button';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
 export const SIZE = {
-			default: 'default',
-			mini: 'mini',
-			compact: 'compact',
-			large: 'large',
-		};
+	default: 'default',
+	mini: 'mini',
+	compact: 'compact',
+	large: 'large',
+};
 
 // Dummy and Smart shared props
 export interface ISharedOwnProps {
@@ -18,7 +18,6 @@ export interface ISharedOwnProps {
 		| 'secondary'
 		| 'tertiary'
 		| 'minimal'
-		| 'bluebrand'
 		| 'tab'
 		| 'toggle'
 		| 'outline'
@@ -61,6 +60,7 @@ export interface ISharedOwnProps {
 	 * Internal property for managin the shapes of the elements within a buttongroup
 	 */
 	buttongroupShape?: 'default' | 'pill' | 'round' | 'square' | 'first' | 'last';
+	ellipsis?: boolean;
 }
 
 type ISharedExternalProps = Omit<ButtonProps, 'shape'>; // External libraries props shared between smart and dummy

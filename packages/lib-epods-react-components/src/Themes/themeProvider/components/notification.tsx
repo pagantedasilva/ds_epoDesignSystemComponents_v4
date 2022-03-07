@@ -1,6 +1,3 @@
-import { ThemeColors } from '../theme-colors';
-import { ColorPalette } from '../../base/colorPalette';
-
 export const CustomNotification = {
 	notificationInfoBackground: 'var(--epods--color-signal-info-bg)',
 	notificationInfoText: 'var(--epods--color-signal-info-text)',
@@ -19,9 +16,9 @@ export const CustomNotification = {
 	borderColorWarning: 'var(--epods--color-signal-warning-border)',
 	borderColorPositive: 'var(--epods--color-signal-success-border)',
 
-	notificationNeutralBackground: 'var(--epods--panels-color-bg)',
+	notificationNeutralBackground: 'var(--epods--color-bg-forth-elevation)',
 	notificationNeutralText: 'var(--epods--color-text-primary)',
-	borderColorNeutral: 'var(--epods--color-border)',
+	borderColorNeutral: 'var(--epods--color-border-light)',
 
 	notificationBodyPaddingTopBottom: 'var(--epods--notification-body-padding-topBottom)',
 	notificationBodyPaddingRight: 'var(--epods--notification-body-padding-right)',

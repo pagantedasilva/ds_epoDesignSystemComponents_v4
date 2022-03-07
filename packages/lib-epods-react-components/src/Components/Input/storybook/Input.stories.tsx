@@ -163,7 +163,7 @@ export const Icons = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} caption={() => 'With icon'}>
+				<FormControl label={'Warning'} warning caption={() => 'With icon'}>
 					<Input iconBefore="search" placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
@@ -205,7 +205,7 @@ export const Number = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} caption={() => 'Input number'}>
+				<FormControl label={'Warning'} warning caption={() => 'Input number'}>
 					<Input
 						type="number"
 						placeholder="Placeholder"
@@ -281,7 +281,7 @@ export const Password = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} caption={() => 'Input password'}>
+				<FormControl label={'Warning'} warning caption={() => 'Input password'}>
 					<Input
 						// we need an unique id for password input for FormControl to
 						// correctly associate the label
@@ -324,7 +324,7 @@ export const Colour = (args: IPropTypes) => {
 				</FormControl>
 			</div>
 			<div className="w-6-24 pr-m">
-				<FormControl label={'Warning'} caption={() => 'Input color'}>
+				<FormControl label={'Warning'} warning caption={() => 'Input color'}>
 					<Input type="color" placeholder="Placeholder" aria-label="Real label" warning />
 				</FormControl>
 			</div>
@@ -389,7 +389,7 @@ export const RefOverrides = () => {
 
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -431,9 +431,9 @@ export const RefOverrides = () => {
 					onClick={() => {
 						setValue(
 							'Check console log \n -------------------------\n\n ' +
-								JSON.stringify(myRef, f, 4) +
-								'\n inputRef \n -------------------------\n\n ' +
-								JSON.stringify(myIRef, f, 4),
+							JSON.stringify(myRef, f, 4) +
+							'\n inputRef \n -------------------------\n\n ' +
+							JSON.stringify(myIRef, f, 4),
 						);
 						console.log('myRef :: ', myRef);
 						console.log('myIRef :: ', myIRef);

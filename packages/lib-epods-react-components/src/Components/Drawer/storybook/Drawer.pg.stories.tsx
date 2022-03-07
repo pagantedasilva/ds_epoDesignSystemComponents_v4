@@ -3,14 +3,22 @@ import { Drawer, IPropTypes } from './DrawerDoc';
 import { Button } from '../../Button';
 import { PlaceholderComponent, playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
+import { ArrowUpward } from '../../../Icons/ArrowUpward'
+import { ArrowBack } from '../../../Icons/ArrowBack'
+import { ArrowForward } from '../../../Icons/ArrowForward'
+import { ArrowDownward } from '../../../Icons/ArrowDownward'
+
+
+
 export default {
 	title: 'Drupal/Overlays/Drawer',
 	component: Drawer,
 	argTypes: {
 		isOpen: { table: { disable: true } },
 		anchor: { table: { disable: true } },
-		closeable: { table: { category: 'Control' }, defaultValue: false },
-		size: { table: { category: 'Control' }, control: {   type: 'select'   }, options: ['default', 'full', 'auto'] },
+		closeable: { table: { category: 'Control' }, defaultValue: true },
+		size: { table: { category: 'Control' }, control: { type: 'select' }, options: ['default', 'full', 'auto'], defaultValue: 'auto' },
 		offset: {
 			table: {
 				category: 'Control',
@@ -29,6 +37,7 @@ export default {
 		onBackdropClick: { table: { disable: true } },
 		onClose: { table: { disable: true } },
 		onEscapeKeyDown: { table: { disable: true } },
+		noLateralMargins: { table: { disable: true } },
 		// -----------------------------------
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
@@ -49,7 +58,7 @@ export default {
 						{`
 						table.docblock-argstable {
 							position: relative;
-							z-index: 9999999999999;
+							z-index: 1;
 							box-shadow: 0 100px 0px 130px white;
 						}
 						.docblock-argstable-head {
@@ -76,17 +85,20 @@ export const PlaygroundLite = ({
 	const [openDrawer3, setOpenDrawer3] = useState(false);
 	const [openDrawer4, setOpenDrawer4] = useState(false);
 	const [detail, showDetail] = useState(false);
+	const spanRef = React.useRef(null);
 	return (
-		<div className="p-m" style={{ height: '400px' }}>
+		<div className="p-m" style={{ height: '400px', zIndex: 2 }}>
 			<Button
+				aria-label="anchor top"
 				className="m-s"
 				onClick={() => {
 					setOpenDrawer1(true);
 				}}
-				iconBefore="arrow_upward"
-			></Button>
+				startEnhancer={<ArrowUpward size="small" />}
+			>From top</Button>
 			<Drawer
 				{...args}
+				mountNode={spanRef.current}
 				maintitle={maintitle}
 				subtitle={subtitle}
 				showBackdrop={showBackdrop}
@@ -97,16 +109,21 @@ export const PlaygroundLite = ({
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m" onClick={() => {
+					setOpenDrawer1(false);
+				}}>Got it</Button>
 			</Drawer>
 			<Button
+				aria-label="anchor left"
 				className="m-s"
 				onClick={() => {
 					setOpenDrawer2(true);
 				}}
-				iconBefore="arrow_back"
-			></Button>
+				startEnhancer={<ArrowBack size="small" />}
+			>From left</Button>
 			<Drawer
 				{...args}
+				mountNode={spanRef.current}
 				maintitle={maintitle}
 				subtitle={subtitle}
 				showBackdrop={showBackdrop}
@@ -117,16 +134,21 @@ export const PlaygroundLite = ({
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m" onClick={() => {
+					setOpenDrawer2(false);
+				}}>Got it</Button>
 			</Drawer>
 			<Button
+				aria-label="anchor right"
 				className="m-s"
 				onClick={() => {
 					setOpenDrawer3(true);
 				}}
-				iconBefore="arrow_forward"
-			></Button>
+				startEnhancer={<ArrowForward size="small" />}
+			>From right</Button>
 			<Drawer
 				{...args}
+				mountNode={spanRef.current}
 				maintitle={maintitle}
 				subtitle={subtitle}
 				showBackdrop={showBackdrop}
@@ -137,16 +159,21 @@ export const PlaygroundLite = ({
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m" onClick={() => {
+					setOpenDrawer3(false);
+				}}>Got it</Button>
 			</Drawer>
 			<Button
+				aria-label="anchor bottom"
 				className="m-s"
 				onClick={() => {
 					setOpenDrawer4(true);
 				}}
-				iconBefore="arrow_downward"
-			></Button>
+				startEnhancer={<ArrowDownward size="small" />}
+			>From bottom</Button>
 			<Drawer
 				{...args}
+				mountNode={spanRef.current}
 				maintitle={maintitle}
 				subtitle={subtitle}
 				showBackdrop={showBackdrop}
@@ -157,7 +184,11 @@ export const PlaygroundLite = ({
 				}}
 			>
 				<PlaceholderComponent />
+				<Button className="m-m" onClick={() => {
+					setOpenDrawer4(false);
+				}}>Got it</Button>
 			</Drawer>
+			<div ref={spanRef}></div>
 		</div>
 	);
 };

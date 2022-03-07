@@ -1,8 +1,8 @@
 import { StandardEngine, Styletron } from 'styletron-react';
-import { ReactNode } from 'react';
+import React, { ReactNode } from 'react';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
-export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
+export type TSize = 'default' | 'compact' | 'mini' | string;
 export interface ISharedOwnProps {
 	//collapsed?: boolean;
 	/**
@@ -12,11 +12,11 @@ export interface ISharedOwnProps {
 	/**
 	 * An icon rendered at the start of the input
 	 */
-	iconBefore?: string;
+	iconBefore?: React.ReactNode;
 	/**
 	 * An icon rendered at the end of the input
 	 */
-	iconAfter?: string;
+	iconAfter?: React.ReactNode;
 	/**
 	 * Text within the link
 	 */

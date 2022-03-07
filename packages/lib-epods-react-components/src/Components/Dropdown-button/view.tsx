@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
-import { StatefulPopover, PLACEMENT } from 'baseui/popover';
+import { PLACEMENT } from 'baseui/popover';
 import { IDummyProps } from './types';
 import { Button } from '../Button';
 import { overrides as customOverrides } from './overrides';
 import { List } from '../List';
 import { useStyletron } from 'baseui';
 import { Popover } from '../Popover';
-import { popoverArrow, popoverInnerStyle } from './styles';
+import { popoverArrow, popoverStyle, popoverInnerStyle } from './styles';
+import { popOverBodyStyle } from '../Dropdown/styles';
+import * as meta from '../../meta-data.json';
 
 export const View = (props: IDummyProps) => {
 	const {
@@ -30,7 +32,7 @@ export const View = (props: IDummyProps) => {
 		...rest
 	} = props;
 
-	const _icon: { iconBefore?: string } = icon ? { iconBefore: icon } : {};
+	const _icon: { iconBefore?: any } = icon ? { iconBefore: icon } : {}; //TODO: review types
 	const buttonRef = React.createRef<HTMLDivElement>();
 	const [css] = useStyletron();
 
@@ -38,8 +40,7 @@ export const View = (props: IDummyProps) => {
 		switch (e.key) {
 			case 'ArrowDown':
 				e.preventDefault();
-				let element: HTMLElement = buttonRef?.current?.lastChild as HTMLElement;
-				element.click();
+				setOpen(true)
 				break;
 		}
 		onKeyDown && onKeyDown(e);
@@ -50,7 +51,10 @@ export const View = (props: IDummyProps) => {
 	const [isOpen, setOpen] = useState(false);
 
 	return (
-		<div ref={buttonRef} className={css({ marginLeft: '1px' })} {...props.rootProps}>
+		<div ref={buttonRef} className={`${props.className} ${css({ display: 'inline-flex' })}`} {...props.rootProps} {...{
+			'data-epo': `epo-dropdownpanel-${meta.version}`,
+			part: `epo-dropdownpanel-${meta.version}`,
+		}}>
 			<Popover
 				focusLock
 				placement={popoverPlacement}
@@ -62,6 +66,7 @@ export const View = (props: IDummyProps) => {
 				content={() =>
 					!props.nestedComponent ? (
 						<List
+							hideFocusRing
 							size={props.size}
 							multiselect={multiselect}
 							items={items}
@@ -82,6 +87,16 @@ export const View = (props: IDummyProps) => {
 					)
 				}
 				overrides={{
+					Body: {
+						style: () => ({
+							...popOverBodyStyle(),
+							...popoverStyle(),
+						}),
+						/* props: {
+							'data-epo': `epo-dropdown-${meta.version}`,
+							part: `epo-dropdown-${meta.version}`,
+						}, */
+					},
 					Arrow: {
 						style: ({ $theme }: any) => {
 							return {
@@ -100,11 +115,11 @@ export const View = (props: IDummyProps) => {
 			>
 				<Button
 					disabled={disabled}
-					className={className}
 					iconAfter="keyboard_arrow_down"
 					{..._icon}
 					{...rest}
 					size={size}
+					isSelected={isOpen}
 					shape={buttongroupShape || shape}
 					onKeyDown={onKeyDownHandler}
 				>

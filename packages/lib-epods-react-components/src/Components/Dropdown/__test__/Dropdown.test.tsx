@@ -30,7 +30,7 @@ describe('DropDown component', () => {
 	afterEach(cleanup);
 	expect.extend(toHaveNoViolations);
 
-	xtest('has no a11y errors', async () => {
+	test('has no a11y errors', async () => {
 		const { container } = render(<DPComponentDefault />);
 		const results = await axe(container);
 		expect(results).toHaveNoViolations();
@@ -40,7 +40,6 @@ describe('DropDown component', () => {
 		render(<DPComponentDefault />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(screen.getByTitle('Clear value')).toBeInTheDocument();
 	});
 
 	test('renders the list of items', async () => {
@@ -99,7 +98,7 @@ describe('DropDown component', () => {
 		const { container } = render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		expect(container.querySelector('.icon-clear')).toBeInTheDocument();
+		expect(container.querySelector('.icon-close')).toBeInTheDocument();
 
 		await fireEvent.click(screen.getByTestId('epo-dropdown').getElementsByClassName('icon-keyboard_arrow_down')[0]);
 		expect(screen.getByText('Aqua')).toBeInTheDocument();
@@ -116,7 +115,7 @@ describe('DropDown component', () => {
 				</span>
 			),
 			selected: (
-				<span style={{ paddingRight: '8pxremrem' }}>
+				<span style={{ paddingRight: '8px' }}>
 					{/* <MIcon icon="check" color="var(--epods--color-primary)" /> */}
 					<MIcon icon="check" color="var(--epods--color-text-primary-action)" />
 				</span>
@@ -256,7 +255,6 @@ describe('DropDown component', () => {
 		const { container } = render(<DPComponent />);
 
 		expect(screen.getByText('Azure')).toBeInTheDocument();
-		//expect(screen.getByText('#F0FFFF')).toBeInTheDocument();
 		expect(container.querySelector('.icon-search')).toBeInTheDocument();
 	});
 });

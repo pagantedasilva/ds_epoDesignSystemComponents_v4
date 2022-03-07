@@ -1,8 +1,9 @@
 .react-contextmenu {
-	background-color: var(--epods--dropdown-panels-color-bg);
+	background-color: var(--epods--color-bg-third-elevation);
 	background-clip: padding-box;
-	border: none;
+	border-width: var(--epods--border-width);
 	border-radius: var(--epods--border-radius);
+	border-color: var(--epods--color-border);
 	color: var(--epods--color-text-primary);
 	min-width: 228px;
 	max-width: 228px;
@@ -13,7 +14,7 @@
 	pointer-events: none;
 	text-align: left;
 	transition: opacity 250ms ease;
-	box-shadow: var(--epods--box-shadow-forth-dark-elevation); // TODO: review why this CSS var
+	box-shadow: var(--epods--box-shadow-third-bottom); // TODO: review why this CSS var
 
 	@media screen and (min-width: $epo-laptop-xl2) {
 		max-height: 393px;
@@ -36,7 +37,7 @@
 	background: 0 0;
 	border: 1px solid transparent;
 	border-radius: var(--epods--border-radius);
-	color: var(--epods--item-text);
+	color: var(--epods--color-text-primary);
 	cursor: pointer;
 	display: flex;
 	flex-direction: column;
@@ -78,8 +79,8 @@
 .react-contextmenu-item.react-contextmenu-item--selected {
 	line-height: 1.5;
 	text-decoration: none;
-	border-color: var(--epods--item-selected-text);
-	color: var(--epods--item-selected-text);
+	border-color: var(--epods--color-text-primary);
+	color: var(--epods--color-text-primary);
 
 	&:focus {
 		box-shadow: 0 0 0 2px var(--epods--color-cyan-a-400);
@@ -113,7 +114,7 @@
 }
 
 .react-contextmenu-item.react-contextmenu-submenu > .react-contextmenu-item--active {
-	background-color: var(--epods--item-hover);
+	background-color: var(--epods--color-bg-hover);
 	border-color: transparent;
 }
 
@@ -180,13 +181,12 @@
 
 		.createTagContainer {
 			margin-top: auto;
-			margin-bottom: 30px;
 			margin-left: -4px;
 			margin-right: -4px;
-			background-color: var(--epods--dropdown-panels-color-bg);
+			background-color: var(--epods--color-bg-third-elevation);
 			padding-top: var(--epods--space-inset-s);
 			padding-bottom: var(--epods--space-inset-m);
-			border-top: 1px solid var(--epods--border-color-separator);
+			border-top: 1px solid var(--epods--color-border-light);
 			height: fit-content;
 
 			.createFromMarkerLabel {

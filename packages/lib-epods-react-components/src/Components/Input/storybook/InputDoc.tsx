@@ -36,6 +36,10 @@ export interface IPropTypes extends ISmartCustomProps {
 	 */
 	error?: boolean;
 	/**
+	 * Renders component in warning state
+	 */
+	warning?: boolean;
+	/**
 	 * Sets the type attribute
 	 */
 	type?: 'text' | 'number' | 'password' | 'color';

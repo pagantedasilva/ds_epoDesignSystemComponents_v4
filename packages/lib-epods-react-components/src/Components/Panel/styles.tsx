@@ -1,3 +1,4 @@
+import { focusRingOutline } from '../../Themes/base/focusRing';
 import { StyleObject } from 'styletron-react';
 import { borderColor, borderStyle, borderWidth, marginSize, paddingSize } from '../../Utilities/utils/Theming';
 import { IDummyProps } from './types';
@@ -8,7 +9,7 @@ export const PanelContainerStyles = () => {
 			return {
 				//TODO: Change hex/rgba colors for color palette variables
 				boxShadow: '0px 2px 4px rgba(94, 124, 143, 0.15)',
-				...borderColor($theme.panel.panelBorderColor),
+				...borderColor('var(--epods--color-border-light)'),
 				...borderStyle('solid'),
 				...borderWidth('1px'),
 			} as StyleObject;
@@ -22,7 +23,7 @@ export const panelContentStyles = () => {
 			return {
 				...paddingSize('0', '0', '0', '0'),
 				transitionDuration: '0s',
-				backgroundColor: 'var(--epods--panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-second-elevation)',
 				color: $theme.panel.panelTextColor,
 			} as StyleObject;
 		},
@@ -33,14 +34,14 @@ export const contentStyles = (props: IDummyProps, $theme: any) => {
 	return {
 		...marginSize('0', $theme.panel.panelPadding, $theme.panel.panelPadding, $theme.panel.panelPadding),
 		...paddingSize($theme.panel.panelPadding, '0', '0', '0'),
-		borderTopColor: $theme.panel.panelBorderColor,
+		borderTopColor: 'var(--epods--color-border-light)',
 		borderTopStyle: 'solid',
 		borderTopWidth: '1px',
-		color: $theme.panel.panelTextColor,
+		color: 'var(--epods--color-primary)',
 		fontFamily: 'var(--epods--font-base)',
-		fontSize: 'var(--epods--panel-content_text-size)',
+		fontSize: 'var(--epods--font-size-p)',
 		fontWeight: 'normal', // reset
-		lineHeight: $theme.panel.panelContentTextHeight,
+		lineHeight: 'var(--epods--line-height-p)',
 	} as StyleObject;
 };
 
@@ -61,7 +62,7 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				outline: $isFocused ? '2px solid ' + $theme.colors.focus : undefined,
 				outlineOffset: '0',
 				//...ellipsis, //TODO: to implement like card, need layout
-				backgroundColor: 'var(--epods--panels-color-bg)',
+				backgroundColor: 'var(--epods--color-bg-second-elevation)',
 				...paddingSize(
 					$theme.panel.panelPadding,
 					$theme.panel.panelPadding,
@@ -71,6 +72,9 @@ export const panelHeaderStyles = (props: any, HTMLAttrs: any) => {
 				':hover': {
 					color: $theme.panel.panelTextColor,
 				},
+				':focus': {
+					...focusRingOutline
+				}
 			} as StyleObject;
 		},
 	};

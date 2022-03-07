@@ -1,30 +1,25 @@
 import React from 'react';
 
-import { Spinner as _Spinner, IPropTypes } from './SpinnerDoc';
 import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
-import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
+import { Spinner, SpinnerProps } from '..';
 export default {
 	title: 'Drupal/Information/Spinner',
-	component: _Spinner,
+	component: Spinner,
 	argTypes: {
-		presetSize: { table: { category: 'Theming and size' }, options: ['small', 'medium', 'large'] },
-		size: {
-			table: { category: 'Theming and size' },
-			type: 'number',
-			name: (
-				<>
-					{'size'} <small style={{ color: '#666' }}>{'(e.g.: 32px)'}</small>
-				</>
-			),
-		},
-		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'success', 'warning'] },
-		...getStorybookBaseTableConfig,
-		id: { table: { disable: true, category: 'Root item properties' } },
-		'root-ref': { table: { disable: true, category: 'Root item properties' } },
-		'root-role': { table: { disable: true, category: 'Root item properties' } },
-		'root-tabindex': { table: { disable: true, category: 'Root item properties' } },
-		'root-props': { table: { disable: true, category: 'Root item properties' } },
+		size: { table: { category: 'Theming and size' }, options: ['small', 'medium', 'large'] },
+		theme: { table: { category: 'Theming and size' }, options: ['default', 'error', 'warning', 'inherit'] },
+		loadingText: { table: { category: 'Theming and size' }, control: { type: 'boolean' } },
+		customSize: { table: { disable: true } },
+		customWidth: { table: { disable: true } },
+		customTrackColor: { table: { disable: true } },
+		customActiveColor: { table: { disable: true } },
+		id: { table: { disable: true } },
+		'root-ref': { table: { disable: true } },
+		className: { table: { disable: true } },
+		'root-role': { table: { disable: true } },
+		'root-tabindex': { table: { disable: true } },
+		'root-props': { table: { disable: true } },
 	},
 	parameters: {
 		docs: {
@@ -39,8 +34,8 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ ...args }: IPropTypes) => (
+export const PlaygroundLite = ({ ...args }: SpinnerProps) => (
 	<div className="p-m">
-		<_Spinner {...args}></_Spinner>
+		<Spinner {...args} />
 	</div>
 );

@@ -153,7 +153,7 @@ export const RefOverrides = () => {
 
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -176,9 +176,9 @@ export const RefOverrides = () => {
 								backgroundColor: 'var(--epods--color-lime-200)',
 							},
 						},
-							CloseIcon : {
-								component: ({...rest}) => <MIcon icon="warning" />
-							}
+						CloseIcon: {
+							component: ({ ...rest }) => <MIcon icon="warning" />
+						}
 					}}
 				/>
 			</div>

@@ -486,7 +486,7 @@ export const ShortcutsPanel: React.FC<{
 						overrides={{
 							Inner: {
 								style: {
-									background: 'var(--epods--color-white)',
+									backgroundColor: 'var(--epods--color-bg)',
 								},
 							},
 						}}
@@ -534,7 +534,7 @@ export const ShortcutsPanel: React.FC<{
 											fontSize: 'var(--epods--font-size-h3)',
 											fontFamily: 'var(--epods--font-secondary)',
 											fontWeight: 'normal',
-											background: 'var(--epods--color-white) !important',
+											backgroundColor: 'var(--epods--color-bg) !important',
 											color: 'var(--epods--color-text-primary)',
 											boxShadow: $isHighlighted ? '0px 0px 1px 1px currentColor' : 'none',
 											position: $isHighlighted ? 'relative' : 'static',

@@ -1,6 +1,6 @@
 import { Badge as BaseBadge } from '../index';
 import React, { FC, ReactNode } from 'react';
-import { IBadgeColors } from '../types';
+import { IBadgeColors, TSize } from '../types';
 import { BaseCustomProps } from '../../../Utilities/types/SharedProps';
 
 export interface IPropTypes extends BaseCustomProps {
@@ -12,6 +12,14 @@ export interface IPropTypes extends BaseCustomProps {
 	 * Content of the badge
 	 */
 	children?: ReactNode;
+	/**
+	 * Defines the variant of the component
+	 */
+	disabled?: boolean;
+	/**
+	* Sizes of the badge
+	*/
+	size?: TSize;
 }
 
 export const Badge: FC<IPropTypes> = props => {

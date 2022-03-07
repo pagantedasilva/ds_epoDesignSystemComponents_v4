@@ -9,7 +9,7 @@ import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { StyledLinkAsButton, StyledElementWithCustomStyle } from './view';
 import * as meta from '../../meta-data.json';
 
-export type LinkProps = ISmartProps & any;
+export type LinkProps = ISmartProps;
 
 const _Link: ComponentWithAs<any, ISmartProps> = props => {
 	const { iconAfter, iconBefore, tabIndex = 0, as = 'a', size = 'default', ...rest } = props;
@@ -28,19 +28,21 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 			size={size}
 			className={`${css(wrapperStyle())} ${props.className}`}
 		>
-			{props.iconBefore && (
+			{(props.iconBefore && typeof props.iconBefore == "string") && (
 				<MIcon
-					icon={props.iconBefore}
+					icon={props.iconBefore as string}
 					size={size}
 					className={css({ ...iconBeforeStyles(props, theme), ...iconStyles(props, theme) })}
 					aria-hidden="true"
 					focusable={false}
 				/>
 			)}
+			{(props.iconBefore && typeof props.iconBefore !== "string") && props.iconBefore}
 			{props.children}
-			{props.iconAfter && (
+			{/* {TODO: review v3.0 :: check disabled icons (before and after)} */}
+			{(props.iconAfter && typeof props.iconAfter === "string") && (
 				<MIcon
-					icon={props.iconAfter} //TODO: review v3.0 :: check disabled icons (before and after)
+					icon={props.iconAfter}
 					size={size}
 					className={css({
 						...iconAfterStyles(props, theme),
@@ -50,6 +52,7 @@ const _Link: ComponentWithAs<any, ISmartProps> = props => {
 					focusable={false}
 				/>
 			)}
+			{(props.iconAfter && typeof props.iconAfter !== "string") && props.iconAfter}
 		</Component>
 	);
 };

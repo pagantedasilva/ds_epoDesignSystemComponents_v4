@@ -11,13 +11,14 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 				...getBaseCustomProps(props),
 				...rest,
 				'data-epo': `epo-progressbar-${meta.version}`,
+				'role': `progressbar`,
 				part: `epo-progressbar-${meta.version}`,
 			},
 		},
 		BarContainer: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...barContainerStyle($theme),
+					...barContainerStyle(),
 				};
 			},
 		},
@@ -27,7 +28,7 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 					? { backgroundColor: props.barcolor }
 					: { backgroundColor: $theme.colors.primary };
 
-				let barSize = props.size === 'large' ? barProgressLargeStyle(props.value, props.showLabel, $theme) : {};
+				let barSize = props.size === 'large' ? barProgressLargeStyle(props.value, props.showLabel) : {};
 
 				return {
 					...barColor,
@@ -36,16 +37,16 @@ export const overrides = (props: ISmartProps, HTMLAttrs: any) => {
 			},
 		},
 		Bar: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...barStyle(props, $theme),
+					...barStyle(props),
 				};
 			},
 		},
 		Label: {
-			style: ({ $theme }: any) => {
+			style: () => {
 				return {
-					...barLabelStyle($theme),
+					...barLabelStyle(),
 				};
 			},
 		},

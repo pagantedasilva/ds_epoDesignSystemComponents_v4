@@ -21,7 +21,6 @@ export default {
 		onKeyDown: { table: { category: 'Events' } },
 		disabled: { table: { category: 'Control' }, control: { type: 'boolean' } },
 		expanded: { table: { category: 'Control' }, control: { type: 'boolean' }, defaultValue: true },
-		withoutContainer: { table: { category: 'Control' } },
 		renderPanelContent: { table: { disable: true } },
 		renderAll: { table: { disable: true } },
 		id: { table: { category: 'Root item properties' } },
@@ -32,7 +31,7 @@ export default {
 	parameters: {
 		docs: {
 			source: {
-				type: 'code', // It shows all code of story not only the button definition
+				//type: 'code', // It shows all code of story not only the button definition
 			},
 			description: {
 				component: '',
@@ -58,7 +57,7 @@ export const ActionButton = ({ ...args }: IPropTypes) => {
 	const [expanded, setExpanded] = useState(false);
 	return (
 		<div style={{ width: '500px' }}>
-			<Panel title={'Panel header '} expanded={expanded} onChange={() => setExpanded(!expanded)}>
+			<Panel renderAll title={'Panel header '} expanded={expanded} onChange={() => setExpanded(!expanded)}>
 				Praesent condimentum ante ac ipsum aliquam, acscelerisque velit sagittis. Ut sit amet libero
 				scelerisque, accumsan ante vitae, hendrerit tellus. Nullam metus est, vehicula a aliquet id, lobortis in
 				mauris.
@@ -97,7 +96,7 @@ export const Variants = (args: IPropTypes) => {
 								e.stopPropagation();
 							}}
 						>
-							<p className="mr-s my-0 brand-grey-color">{value ? '' : ' Some summary '}</p>
+							<p className="mr-s my-0 text-ds-dark">{value ? '' : ' Some summary '}</p>
 							<Button theme="tertiary">Action</Button>
 						</div>
 					</div>
@@ -172,7 +171,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

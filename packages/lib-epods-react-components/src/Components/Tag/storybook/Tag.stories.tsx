@@ -25,6 +25,11 @@ export default {
 			options: ['neutral', 'positive', 'warning', 'negative'],
 			control: { type: 'select' },
 		},
+		size: {
+			table: { category: 'Theme and layout' },
+			control: { type: 'select' },
+			options: ['default', 'compact'],
+		},
 		textColor: { table: { category: 'Theme and layout' } },
 		actionHoverColor: { table: { category: 'Theme and layout' } },
 		actionActiveColor: { table: { category: 'Theme and layout' } },
@@ -66,13 +71,12 @@ export const Base = (args: IPropTypes) => {
 	);
 };
 
-export const Themes = (args: IPropTypes) => {
+export const Themes = () => {
 	return (
 		<>
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-				{...args}
 				theme="indigo"
 			>
 				{'indigo'}
@@ -80,7 +84,6 @@ export const Themes = (args: IPropTypes) => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-				{...args}
 				theme="cyan"
 			>
 				{'cyan'}
@@ -88,7 +91,6 @@ export const Themes = (args: IPropTypes) => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-				{...args}
 				theme="blue-grey"
 			>
 				{'blue-grey'}
@@ -96,7 +98,6 @@ export const Themes = (args: IPropTypes) => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-				{...args}
 				theme="outline"
 			>
 				{'outline'}
@@ -104,7 +105,6 @@ export const Themes = (args: IPropTypes) => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-				{...args}
 				disabled
 				theme="indigo"
 			>
@@ -113,7 +113,7 @@ export const Themes = (args: IPropTypes) => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-				{...args}
+
 				disabled
 				theme="cyan"
 			>
@@ -122,7 +122,7 @@ export const Themes = (args: IPropTypes) => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-				{...args}
+
 				disabled
 				theme="blue-grey"
 			>
@@ -131,7 +131,7 @@ export const Themes = (args: IPropTypes) => {
 			<Tag
 				onClick={() => console.log('onClick event')}
 				onActionClick={() => console.log('onActionClick event')}
-				{...args}
+
 				disabled
 				theme="outline"
 			>
@@ -191,7 +191,7 @@ export const RefOverrides = () => {
 
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

@@ -16,6 +16,7 @@ export default {
 		'aria-describedby': { table: { disable: true } },
 		'aria-labelledby': { table: { disable: true } },
 		error: { table: { category: 'Theme and layout' } },
+		warning: { table: { category: 'Theme and layout' } },
 		positive: { table: { category: 'Theme and layout' } },
 		placeholder: { table: { category: 'Theme and layout' } },
 		clearable: { table: { category: 'Theme and layout' } },
@@ -116,6 +117,26 @@ export const Error = (args: IPropTypes) => (
 		}
 	>
 		<Textarea
+			placeholder="Placeholder"
+			// we need an unique id for texarea for FormControl to
+			// correctly associate the label
+			id="textarea-e"
+			value="Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+		></Textarea>
+	</FormControl>
+);
+
+export const Warning = (args: IPropTypes) => (
+	<FormControl
+		warning
+		label={
+			<>
+				Textarea: <span className="regular">(optional)</span>
+			</>
+		}
+	>
+		<Textarea
+			warning
 			placeholder="Placeholder"
 			// we need an unique id for texarea for FormControl to
 			// correctly associate the label
@@ -226,7 +247,7 @@ export const RefOverrides = () => {
 
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

@@ -1,27 +1,20 @@
 import React from 'react';
-import { Delete } from 'baseui/icon';
 import { MIcon } from '../../Components/Icon';
 import { StatefulTooltip, Tooltip } from '../../Components/Tooltip';
 import { Button } from '../../Components/Button';
 import { useStyletron } from '../../Themes';
 import { focusRing } from '../../Themes/base/focusRing';
 
-export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, ...args }: any) => {
+export const CloseIcon = ({ style = {}, role = 'button', tabIndex = 0, size, ...args }: any) => {
 	const [css]: any = useStyletron();
 
 	return (
 		<MIcon
 			{...args}
 			icon="close"
-			size="18px"
-			role={role}
-			tabIndex={tabIndex}
+			size={size === 'large' ? '24px' : '18px'}
 			color="var(--epods--color-text-primary)"
-			className={css({
-				cursor: 'pointer',
-				':focus': focusRing,
-				...style,
-			})}
+			className={css({ ...style })}
 		/>
 	);
 };
@@ -31,7 +24,26 @@ export const CloseIconComponent = ({
 	onKeyPress,
 	style = {},
 	role = 'button',
+	placement = "bottom",
 	tabIndex = 0,
+	$clearable,
+	$creatable,
+	$isLoading,
+	$isOpen,
+	$isPseudoFocused,
+	$multi,
+	$searchable,
+	$isEmpty,
+	$type,
+	clearable,
+	creatable,
+	isLoading,
+	isOpen,
+	isPseudoFocused,
+	multi,
+	searchable,
+	isEmpty,
+	type,
 	...args
 }: any) => {
 	const onKeyPressLocal = (e: any) => {
@@ -55,7 +67,8 @@ export const CloseIconComponent = ({
 				content="Close"
 				// @ts-ignore
 				mountNode={mountNode.current}
-				placement="bottom"
+				placement={placement}
+				ignoreBoundary
 			>
 				<span
 					role="button"
@@ -63,7 +76,12 @@ export const CloseIconComponent = ({
 					onClick={onClick}
 					onKeyPress={onKeyPressLocal}
 					aria-label="Close"
-					className={css({ display: 'flex' })}
+					className={css({
+						display: 'flex',
+						cursor: 'pointer',
+						borderRadius: '2px',
+						':focus': focusRing,
+					})}
 				>
 					<CloseIcon {...args} />
 				</span>
@@ -75,7 +93,8 @@ export const CloseIconComponent = ({
 /**
  * Used in Feedback and Notification components
  */
-export const CloseButtonComponent = ({ onClick, color }: any) => {
+export const CloseButtonComponent = ({ onClick, color, style = {} }: any) => {
+	const [css] = useStyletron();
 	const onKeyPress = (e: any) => {
 		const enterOrSpace =
 			e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar' || e.which === 13 || e.which === 32;
@@ -86,25 +105,27 @@ export const CloseButtonComponent = ({ onClick, color }: any) => {
 	};
 
 	return (
-		<Tooltip content="Close">
-			<Button
-				onKeyPress={onKeyPress}
-				onClick={onClick}
-				theme="minimal"
-				aria-label="Close"
-				overrides={{
-					BaseButton: {
-						style: {
-							...paddingSize('0', '0', '0', '0'),
-							':hover': { background: 'transparent' },
-							color: color || 'var(--epods--color-text-primary)',
+		<div className={css(style)}>
+			<Tooltip content="Close">
+				<Button
+					onKeyPress={onKeyPress}
+					onClick={onClick}
+					theme="minimal"
+					aria-label="Close"
+					overrides={{
+						BaseButton: {
+							style: {
+								...paddingSize('0', '0', '0', '0'),
+								':hover': { backgroundColor: 'transparent' },
+								color: color || 'var(--epods--color-text-primary)',
+							},
 						},
-					},
-				}}
-			>
-				<Delete aria-hidden="true" />
-			</Button>
-		</Tooltip>
+					}}
+				>
+					<CloseIcon size="large" />
+				</Button>
+			</Tooltip>
+		</div>
 	);
 };
 

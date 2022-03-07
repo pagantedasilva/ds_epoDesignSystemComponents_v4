@@ -21,11 +21,35 @@ export default {
 	},
 };
 
+const ITEMS = {
+	__ungrouped: [{ label: 'Black', color: '#000000' }],
+	Blueish: [
+		{ label: 'AliceBlue', color: '#F0F8FF' },
+		{ label: 'Aqua', color: '#00FFFF' },
+		{ label: 'Aquamarine', color: '#7FFFD4' },
+	],
+	Whiteish: [
+		{ label: 'AntiqueWhite', color: '#FAEBD7' },
+		{ label: 'Azure', color: '#F0FFFF' },
+		{ label: 'Beige', color: '#F5F5DC' },
+	],
+};
+
 export const ListBase = () => {
 	return (
 		<>
 			<List
 				items={[{ label: 'Item One' }, { label: 'Item Two' }, { label: 'Item Three' }, { label: 'Item Four' }]}
+			/>
+		</>
+	);
+};
+
+export const GroupedList = () => {
+	return (
+		<>
+			<List
+				items={ITEMS}
 			/>
 		</>
 	);
@@ -146,8 +170,8 @@ const parentListStyle = {
 };
 
 const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
-	const listItemColor = $isHighlighted ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)';
-	const listItemHoverBorder = '1px solid var(--epods--item-text)';
+	const listItemColor = $isHighlighted ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)';
+	const listItemHoverBorder = '1px solid var(--epods--color-text-primary)';
 	const listItemTransparentBorder = '1px solid transparent';
 
 	return {
@@ -157,7 +181,7 @@ const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 		paddingTop: 'var(--epods--space-inset-xs)',
 		paddingBottom: 'var(--epods--space-inset-xs)',
 		lineHeight: 'var(--epods--line-height-p)',
-		backgroundColor: $isHighlighted ? 'var(--epods--item-selected)' : 'none',
+		backgroundColor: $isHighlighted ? 'var(--epods--color-bg-active)' : 'none',
 		borderRadius: '4px',
 		border: listItemTransparentBorder,
 		':hover': {

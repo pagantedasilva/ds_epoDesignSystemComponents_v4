@@ -14,7 +14,7 @@ export default {
 		error: { table: { category: 'Options' } },
 		disabled: { table: { category: 'Options' } },
 		positive: { table: { category: 'Options' } },
-		firstUser: { table: { category: 'Options' } },
+		firstUsage: { table: { category: 'Options' } },
 		overrides: { table: { disable: true } },
 		searchValue: { table: { disable: true } },
 		externalLink: { table: { disable: true } },
@@ -39,7 +39,6 @@ export default {
 		onSearchTrigger: { table: { disable: true } },
 		onSelectDossier: { table: { disable: true } },
 		initialValue: { table: { disable: true } },
-		// -----------------------------------
 		id: { table: { disable: true } },
 		ref: { table: { disable: true } },
 		className: { table: { disable: true } },
@@ -65,14 +64,13 @@ export default {
 };
 
 export const PlaygroundLite = ({ searchResult, recentOpenedDossiers, ...args }: DossierInputProps) => {
-	const [value, setValue] = React.useState();
 	return (
 		<div style={{ height: '360px' }}>
 			<FormControl label="Dossier input">
 				<DossierInput
 					{...args}
 					searchResult={searchResult}
-					//recentOpenedDossiers={recentOpenedDossiers}
+					recentOpenedDossiers={recentOpenedDossiers}
 					onSelectDossier={value => console.log('Dossier selected: ', value)}
 				/>
 			</FormControl>

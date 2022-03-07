@@ -21,14 +21,20 @@
 		font-size: '16px';
 	}
 
+	.os-content pre {
+		background: var(--epods--color-bg-overlays) !important;
+		/* margin-left: -6px; */
+	}
+
 	svg.sidebar-svg-icon {
 		width: 16px;
 		height: 16px;
 		color: #444;
 	}
 
-	a.sidebar-item {
-		font-size: 16px;
+	a.sidebar-item,
+	button.sidebar-item {
+		font-size: 18px;
 		font-family: 'sourcesanspro-regular', 'Source Sans Pro', 'source sans pro', -apple-system, BlinkMacSystemFont,
 			'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
 		line-height: 22px;
@@ -36,7 +42,12 @@
 		padding-bottom: 8px;
 	}
 
-	a.sidebar-item * {
+	button.sidebar-item {
+		font-weight: bold;
+	}
+
+	a.sidebar-item *,
+	button.sidebar-item * {
 		font-size: 16px;
 		font-family: 'sourcesanspro-regular', 'Source Sans Pro', 'source sans pro', -apple-system, BlinkMacSystemFont,
 			'Roboto', 'Segoe UI', Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';

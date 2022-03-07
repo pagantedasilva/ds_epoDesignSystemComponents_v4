@@ -1,11 +1,10 @@
 import React from 'react';
 import { FormControl } from '../../Form-control';
 import { Datepicker } from '../..';
-import { Datepicker as _Datepicker, IPropTypes } from './DatepickerDoc';
-import nl from 'date-fns/locale/nl';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
+import { IPropTypes } from './DatepickerDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+
 export default {
 	title: 'Drupal/Forms/Datepicker',
 	component: Datepicker,
@@ -21,7 +20,7 @@ export default {
 		size: {
 			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		range: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		clearable: { table: { category: 'Theme and layout' } },
@@ -81,7 +80,7 @@ export default {
 export const PlaygroundLite = ({ size, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
-	const maxDate = new Date(new Date().getFullYear(), +(new Date().getMonth()) + 1, new Date().getDay());
+	const maxDate = new Date(new Date().getFullYear(), +new Date().getMonth() + 1, new Date().getDay());
 	return (
 		<div
 			className="p-xs my-0"

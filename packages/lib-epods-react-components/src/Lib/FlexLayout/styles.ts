@@ -63,7 +63,7 @@ export const WidgetContainer: StyletronComponent<any> = styled('div', {
 	width: '100%',
 	height: '100%',
 	padding: '18px',
-	backgroundColor: 'var(--epods--color-white)',
+	backgroundColor: 'var(--epods--color-bg)',
 	fontFamily: 'var(--epods--font-secondary)',
 	fontSize: 'var(--epods--font-size-base-p)',
 	color: 'var(--epods--color-bluegrey-500)',

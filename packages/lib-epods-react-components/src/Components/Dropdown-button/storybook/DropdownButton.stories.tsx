@@ -213,7 +213,7 @@ const listItemStyle = ({ $isHighlighted }: { $isHighlighted: boolean }) => {
 		color: listItemColor,
 		fontSize: 'var(--epods--font-size-p)',
 		fontFamily: 'var(--epods--font-secondary)',
-		height: 'var(--epods--font-height-p)',
+		height: 'var(--epods--line-height-p)',
 		marginLeft: 0,
 		paddingTop: 'var(--epods--space-inset-m)',
 		paddingBottom: 'var(--epods--space-inset-m)',
@@ -234,7 +234,7 @@ const getItemLabel = (item: TItem) => {
 	return (
 		<div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
 			<div style={{ display: 'flex', alignItems: 'center' }}>
-				<MIcon icon={item.icon} size="32px" className="mr-s" color="var(--epods--color-brand-blue)" />
+				<MIcon icon={item.icon as string} size="32px" className="mr-s" color="var(--epods--color-text-ds-blue)" />
 				<div>
 					<b>{item.label}</b>
 					<br />

@@ -7,6 +7,15 @@ import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attr
 import { mergeOverrides } from 'baseui';
 import { Overrides } from 'baseui/overrides';
 
+
+/* const withEnhance = (IconComponent: any) => {
+	return class WithAuth<P> extends React.Component<P & { size: string }> {
+		render() {
+			return <IconComponent {...this.props} />;
+		}
+	};
+}; */
+
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const { ...newProps } = { ...props, kind: props.theme };
 	const {
@@ -15,6 +24,8 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		iconAfter = undefined,
 		iconBefore = undefined,
 		overrides,
+		groupPosition,
+		parentTheme,
 		buttongroupShape,
 		...rest
 	} = props;
@@ -24,11 +35,20 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			? { 'aria-checked': 'true' }
 			: {}
 		: props.mode === 'radio' || props.mode === 'checkbox'
-		? { 'aria-checked': 'false' }
-		: {};
+			? { 'aria-checked': 'false' }
+			: {};
 
 	const _iconSize =
 		props.size == 'large' ? 'var(--epods--button-large-icon-size)' : 'var(--epods--button-default-icon-size)';
+
+	/* const _iconBefore = () => {
+		if (props.iconBefore) {
+			return (<MIcon icon={props.iconBefore} size={_iconSize} />)
+		} else {
+			const _i = withEnhance(props.startEnhancer)
+			return (<_i {...props} />)
+		}
+	} */
 
 	return (
 		<Button
@@ -44,17 +64,17 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 			overrides={
 				overrides
 					? mergeOverrides(
-							customOverrides(
-								props,
-								newProps,
-								!!props.children || !!props.text,
-								ariaChecked,
-							) as Overrides<any>,
-							overrides as Overrides<any>,
-					  )
+						customOverrides(
+							props,
+							newProps,
+							!!props.children || !!props.text,
+							ariaChecked,
+						) as Overrides<any>,
+						overrides as Overrides<any>,
+					)
 					: (customOverrides(props, newProps, !!props.children || !!props.text, ariaChecked) as Overrides<
-							any
-					  >)
+						any
+					>)
 			}
 			ref={ref}
 		>

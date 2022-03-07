@@ -125,28 +125,18 @@ export const overrides = (props: IDummyProps, dataProps: any, dataAria: any, noD
 		},
 		MaskToggleShowIcon: {
 			component: (props: any) => (
-				<MIcon icon="visibility" size="1.rem" color="var(--epods--color-text-primary)" {...props} />
+				<MIcon icon="visibility" size="small" color="var(--epods--color-text-primary)" {...props} />
 			),
 		},
 		MaskToggleHideIcon: {
 			component: (props: any) => (
-				<MIcon icon="visibility" size="1.rem" color="var(--epods--color-text-primary)" {...props} />
+				<MIcon icon="visibility" size="small" color="var(--epods--color-text-primary)" {...props} />
 			),
 		},
 		ClearIconContainer: {
 			style: ({ $theme }: any) => {
 				return {
 					paddingRight: props.iconAfter ? '0' : '12px', // Trick to hide the original icon
-					/* ':before': {   // TODO: review v3.0 // TODO: use the same clear icon as other components
-						content: "'close' !important",
-						fontFamily: 'Material Icons',
-						display: 'block',
-						position: 'absolute' as any,
-						zIndex: 1,
-						//TODO: change hex colors for color palette variables
-						color: 'var(--epods--color-text-primary)',
-						fontSize: '18px',
-					}, */
 				};
 			},
 		},

@@ -1,23 +1,45 @@
 import { StyleObject } from 'styletron-react';
 import { KIND } from '.';
-import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { borderColor, borderRadius, borderStyle, borderWidth, paddingSize } from '../../Utilities/utils/Theming';
-import { IDummyProps, TSize } from './types';
+import { IDummyProps } from './types';
 
 const ModalSizes: { [key: string]: string } = {
-	large: 'var(--epods--dialog-large-size)',
 	default: 'var(--epods--dialog-default-size)',
 	compact: 'var(--epods--dialog-compact-size)',
 	mini: 'var(--epods--dialog-mini-size)',
 };
 
+const ModalHeadingTextSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-heading-default-font-size)',
+	compact: 'var(--epods--dialog-heading-compact-font-size)',
+	mini: 'var(--epods--dialog-heading-mini-font-size)',
+};
+
+const ModalHeadingLineHeightSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-heading-default-line-height)',
+	compact: 'var(--epods--dialog-heading-compact-line-height)',
+	mini: 'var(--epods--dialog-heading-mini-line-height)',
+};
+
+const ModalHeadingIconSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-header-default-icon-size)',
+	compact: 'var(--epods--dialog-header-compact-icon-size)',
+	mini: 'var(--epods--dialog-header-mini-icon-size)',
+};
+
+const ModalTextSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-default-font-size)',
+	compact: 'var(--epods--dialog-compact-font-size)',
+	mini: 'var(--epods--dialog-mini-font-size)',
+};
+
+const ModalLineHeightSizes: { [key: string]: string } = {
+	default: 'var(--epods--dialog-default-line-height)',
+	compact: 'var(--epods--dialog-compact-line-height)',
+	mini: 'var(--epods--dialog-mini-line-height)',
+};
+
 const PaddingSizes: { [key: string]: { top: string; right: string; bottom: string; left: string } } = {
-	large: {
-		top: 'var(--epods--dialog-large-top-padding)',
-		right: 'var(--epods--dialog-large-right-padding)',
-		bottom: 'var(--epods--dialog-large-bottom-padding)',
-		left: 'var(--epods--dialog-large-left-padding)',
-	},
 	default: {
 		top: 'var(--epods--dialog-default-top-padding)',
 		right: 'var(--epods--dialog-default-right-padding)',
@@ -38,32 +60,38 @@ const PaddingSizes: { [key: string]: { top: string; right: string; bottom: strin
 	},
 };
 
-export const dialogRootStyles = (theme: typeof Theme) => {
+const setPresetDialogSize = (size: string) => {
+	return ['default', 'compact', 'mini'].includes(size);
+};
+
+export const dialogRootStyles = (props: IDummyProps) => {
+	const { size = 'default' } = props;
+	const fontSize = setPresetDialogSize(size) ? ModalTextSizes[size] : size;
+	const lineHeight = setPresetDialogSize(size) ? ModalLineHeightSizes[size] : size;
 	return {
-		color: 'var(--epods--color-grey-950)',
-		fontSize: 'var(--epods--font-size-p)',
-		fontHeight: 'var(--epods--line-height-p)',
+		color: 'var(--epods--color-text-primary)',
+		fontSize,
+		lineHeight,
 		fontFamily: 'var(--epods--font-base)',
-		zIndex: 'var(--epods--zindex-modal)' as any,
+		zIndex: 'var(--epods--zindex-dialog)' as any,
 	};
 };
 
-export const dialogDialogStyles = (props: IDummyProps, theme: typeof Theme) => {
+export const dialogDialogStyles = (props: IDummyProps) => {
 	const { size = 'default' } = props;
-	const isPresetDialogSize = ['large', 'default', 'compact', 'mini'].includes(size);
-	const width = isPresetDialogSize ? ModalSizes[size] : size;
+	const width = setPresetDialogSize(size) ? ModalSizes[size] : size;
 
-	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
-	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
-	const bottomPadding = isPresetDialogSize ? PaddingSizes[size].bottom : size;
-	const leftPadding = isPresetDialogSize ? PaddingSizes[size].left : size;
+	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
+	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
+	const bottomPadding = setPresetDialogSize(size) ? PaddingSizes[size].bottom : size;
+	const leftPadding = setPresetDialogSize(size) ? PaddingSizes[size].left : size;
 
 	return {
 		position: 'relative',
-		boxShadow: 'var(--epods--box-shadow-fifth-elevation)',
+		boxShadow: 'var(--epods--box-shadow-fifth-bottom)',
 		zIndex: 'var(--epods--zindex-dialog)' as any,
 		...paddingSize(topPadding, rightPadding, bottomPadding, leftPadding),
-		...dialogDialogColor(props.kind, theme),
+		...dialogDialogColor(props.kind),
 		width,
 	};
 };
@@ -74,45 +102,54 @@ export const dialogBackdropStyles = {
 	zIndex: 'var(--epods--zindex-modal-backdrop)' as any,
 };
 
-export const dialogHeaderTextStyles = (theme: typeof Theme, props: IDummyProps) => {
+export const dialogHeaderTextStyles = (props: IDummyProps) => {
+	const { size = 'default' } = props;
+	const fontSize = setPresetDialogSize(size) ? ModalHeadingTextSizes[size] : size;
+	const lineHeight = setPresetDialogSize(size) ? ModalHeadingLineHeightSizes[size] : size;
 	const withEllipsis = props.headerEllipsis
 		? {
-				textOverflow: 'ellipsis',
-				width: '100%',
-				overflow: 'hidden',
-				wordBreak: 'break-all',
-				whiteSpace: 'pre',
-		  }
+			textOverflow: 'ellipsis',
+			width: '100%',
+			overflow: 'hidden',
+			wordBreak: 'break-all',
+			whiteSpace: 'pre',
+		}
 		: {};
 	return {
-		fontSize: theme.dialog.headerTextSize,
-		fontHeight: theme.dialog.headerTextHeight,
-		fontFamily: theme.dialog.headerTextFont,
-		paddingRight: '45px',
+		fontSize,
+		lineHeight,
+		fontFamily: 'var(--epods--font-base-semibold)',
+		//paddingRight: '45px',
 		flexGrow: 1,
 		color: 'var(--epods--color-text-primary)',
 		...withEllipsis,
 	};
 };
 
-export const dialogHeaderIconStyles = (theme: typeof Theme) => {
-	return { marginRight: theme.dialog.iconMargin };
+export const dialogHeaderIconStyles = (size = 'default') => {
+	const height = setPresetDialogSize(size) ? ModalHeadingIconSizes[size] : size;
+
+	return {
+		display: 'flex',
+		alignItems: 'center',
+		marginRight: 'var(--epods--dialog-header-icon-margin)',
+		height
+	};
 };
 
-export const dialogCloseIconStyle = (theme: typeof Theme = {}, size = 'default') => {
-	const isPresetDialogSize = ['large', 'default', 'compact', 'mini'].includes(size);
-	const topPadding = isPresetDialogSize ? PaddingSizes[size].top : size;
-	const rightPadding = isPresetDialogSize ? PaddingSizes[size].right : size;
+export const dialogCloseIconStyle = (size = 'default') => {
+	const topPadding = setPresetDialogSize(size) ? PaddingSizes[size].top : size;
+	const rightPadding = setPresetDialogSize(size) ? PaddingSizes[size].right : size;
 
 	return {
 		cursor: 'pointer',
 		position: 'absolute',
-		top: theme?.dialog?.closeIconTop || topPadding,
+		top: topPadding,
 		right: rightPadding,
 	} as StyleObject;
 };
 
-const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Theme) => {
+const dialogDialogColor = (kind: KIND[keyof KIND] | undefined) => {
 	const borderSetup = {
 		...borderRadius('var(--epods--border-radius)'),
 		...borderStyle('solid'),
@@ -120,46 +157,46 @@ const dialogDialogColor = (kind: KIND[keyof KIND] | undefined, $theme: typeof Th
 	};
 	const commonSetup = {
 		color: 'var(--epods--color-text-primary)',
-		fontFamily: 'var(--epods-font-secondary-semibold)',
+		fontFamily: 'var(--epods--font-base-semibold)',
 	};
-	if (kind === 'positive') {
+	if (kind === 'positive' || kind === 'success') {
 		return {
-			backgroundColor: $theme.dialog.dialogPositiveBackground,
-			'--epods--color-bg': $theme.dialog.dialogPositiveBackground,
+			backgroundColor: "var(--epods--color-signal-success-bg)",
+			'--epods--color-bg': "var(--epods--color-signal-success-bg)",
 			...borderSetup,
-			...borderColor($theme.dialog.borderColorPositive),
+			...borderColor("var(--epods--color-signal-success-border)"),
 			...commonSetup,
 		};
 	} else if (kind === 'warning') {
 		return {
-			backgroundColor: $theme.dialog.dialogWarningBackground,
-			'--epods--color-bg': $theme.dialog.dialogWarningBackground,
+			backgroundColor: "var(--epods--color-signal-warning-bg)",
+			'--epods--color-bg': "var(--epods--color-signal-warning-bg)",
 			...borderSetup,
-			...borderColor($theme.dialog.borderColorWarning),
+			...borderColor("var(--epods--color-signal-warning-border)"),
 			...commonSetup,
 		};
-	} else if (kind === 'negative') {
+	} else if (kind === 'negative' || kind === 'error') {
 		return {
-			backgroundColor: $theme.dialog.dialogNegativeBackground,
-			'--epods--color-bg': $theme.dialog.dialogNegativeBackground,
+			backgroundColor: "var(--epods--color-signal-error-bg)",
+			'--epods--color-bg': "var(--epods--color-signal-error-bg)",
 			...borderSetup,
-			...borderColor($theme.dialog.borderColorNegative),
+			...borderColor("var(--epods--color-signal-error-border)"),
 			...commonSetup,
 		};
 	} else if (kind === 'info') {
 		return {
-			backgroundColor: $theme.dialog.dialogInfoBackground,
-			'--epods--color-bg': $theme.dialog.dialogInfoBackground,
+			backgroundColor: "var(--epods--color-signal-info-bg)",
+			'--epods--color-bg': "var(--epods--color-signal-info-bg)",
 			...borderSetup,
-			...borderColor($theme.dialog.borderColorInfo),
+			...borderColor("var(--epods--color-signal-info-border)"),
 			...commonSetup,
 		};
 	} else {
 		return {
-			backgroundColor: $theme.dialog.dialogNeutralBackground,
-			'--epods--color-bg': $theme.dialog.dialogNeutralBackground,
+			backgroundColor: "var(--epods--color-bg-fifth-elevation)",
+			'--epods--color-bg': "var(--epods--color-bg-fifth-elevation)",
 			...borderSetup,
-			...borderColor($theme.dialog.borderColorNeutral),
+			...borderColor("var(--epods--color-border)"),
 			...commonSetup,
 		};
 	}

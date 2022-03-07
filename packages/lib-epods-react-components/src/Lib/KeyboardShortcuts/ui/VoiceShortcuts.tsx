@@ -95,7 +95,7 @@ export const VoiceShortcuts: React.FC = () => {
 				>
 					<div
 						style={{
-							background: '#eee',
+							backgroundColor: '#eee',
 							padding: 15,
 							cursor: 'move',
 							width: '300px',

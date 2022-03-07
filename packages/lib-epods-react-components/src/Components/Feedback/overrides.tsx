@@ -1,6 +1,5 @@
-import { Delete } from 'baseui/icon';
 import React from 'react';
-import { snackbarBaseStyle, snackbarCloseStyle, feedbackCloseStyle } from './styles';
+import { snackbarBaseStyle } from './styles';
 import { getHTMLAttributes } from '../../Utilities/utils/Funtions/data-aria-attrs';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { CloseButtonComponent } from '../../Utilities/utils/Theming';
@@ -12,7 +11,7 @@ export const overrides = (props: any) => {
 		Body: {
 			style: ({ $theme }: any) => {
 				return {
-					...snackbarBaseStyle(props.kind, $theme, props.noShadow),
+					...snackbarBaseStyle(props.kind, $theme, props.displayBlock),
 					width: '100%',
 				};
 			},
@@ -27,7 +26,6 @@ export const overrides = (props: any) => {
 			},
 		},
 		CloseIcon: {
-			style: snackbarCloseStyle,
 			component: (restProps: any) => <CloseButtonComponent {...restProps} />,
 		},
 		InnerContainer: {

@@ -17,10 +17,6 @@ export interface ISharedOwnProps {
 	 */
 	expanded?: boolean;
 	/**
-	 * Allows to remove the UL container
-	 */
-	withoutContainer?: boolean;
-	/**
 	 * Sets the tabindex attribute of the header element
 	 */
 	tabIndex?: any;

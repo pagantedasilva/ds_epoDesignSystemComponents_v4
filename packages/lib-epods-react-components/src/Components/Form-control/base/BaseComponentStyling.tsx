@@ -23,9 +23,9 @@ export const BaseComponentStyling = (props: any) => {
 		Caption: {
 			style: ({ $theme, $disabled, $error, $positive }: any) => {
 				return {
-					...CaptionBase($theme, $disabled, $error, $positive, props.size),
+					...CaptionBase($theme, $disabled, $error, $positive, props.size, props.warning),
 					marginTop: '5px',
-					background: 'red',
+					backgroundColor: 'red',
 				};
 			},
 			props: {

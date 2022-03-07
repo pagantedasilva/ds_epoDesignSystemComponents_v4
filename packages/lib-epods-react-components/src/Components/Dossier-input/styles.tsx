@@ -1,11 +1,10 @@
+import { borderColor, borderRadius, borderStyle, borderWidth } from '../../Utilities/utils/Theming';
 import { StyleObject } from 'styletron-standard';
 
 export const modalContainer = () => {
 	return {
-		background: 'var(--epods--color-bg-input)',
-		maxHeight: 'var(--epods--dossier-input-modal-height)',
+		backgroundColor: 'transparent',
 		width: 'var(--epods--dossier-input-width)',
-		marginLeft: 'var(--epods--space-inset-xxs)',
 	} as StyleObject;
 };
 
@@ -17,24 +16,26 @@ export const dropdownStyle = () => {
 
 export const blueContainer = () => {
 	return {
-		background: 'var(--epods--color-bg-active)',
+		backgroundColor: 'var(--epods--color-bg-info)',
 		color: 'var(--epods--color-text-primary)',
 		display: 'flex',
 		flexDirection: 'column',
-		padding: 'var(--epods--space-inset-m)',
+		padding: '16px',
+		marginTop: 'var(--epods--space-inset-m)',
 	} as StyleObject;
 };
 
-export const boldSubtitle = () => {
+export const subtitleContainer = () => {
 	return {
-		fontFamily: 'var(--epods--font-secondary-bold)',
 		display: 'flex',
-		alignItems: 'center',
+		alignItems: 'flex-start',
 	} as StyleObject;
 };
 
-export const noResultsBoldText = () => {
+export const boldText = () => {
 	return {
+		color: 'var(--epods--color-text-primary)',
+		fontFamily: 'var(--epods--font-secondary-bold)',
 		marginLeft: 'var(--epods--space-inset-m)',
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
@@ -46,28 +47,30 @@ export const noResultsBoldText = () => {
 export const modalHeaderText = () => {
 	return {
 		color: 'var(--epods--color-text-primary)',
-		paddingLeft: 'var(--epods--space-inset-s)',
-		paddingBottom: 'var(--epods--space-inset-s)',
 		textAlign: 'left',
+		marginTop: 'var(--epods--space-inset-s)',
 	} as StyleObject;
 };
 
 export const externalLinkCenter = () => {
 	return {
 		alignSelf: 'center',
+		marginTop: '16px',
 	} as StyleObject;
 };
 
 export const externalLinkLeft = () => {
 	return {
 		alignSelf: 'flex-start',
-		marginTop: 'var(--epods--space-inset-s)',
+		marginTop: '16px',
 	} as StyleObject;
 };
 
-export const firstUserExamples = () => {
+export const firstUsageExamples = () => {
 	return {
 		marginTop: 'var(--epods--space-inset-s)',
+		marginLeft: 'var(--epods--space-inset-m)',
+		paddingLeft: '48px',
 		textAlign: 'left',
 	} as StyleObject;
 };
@@ -75,4 +78,17 @@ export const firstUserExamples = () => {
 export const pointerCursor = (props: any) => {
 	const { disabled, readOnly } = props;
 	return { cursor: disabled || readOnly ? 'not-allowed' : 'pointer' } as StyleObject;
+};
+
+export const popoverStyle = () => {
+	return {
+		marginTop: 'var(--epods--space-inset-s)',
+		boxShadow: 'var(--epods--box-shadow-third-bottom)',
+		...borderRadius('var(--epods--border-radius)'),
+		...borderStyle("solid"),
+		...borderWidth("var(--epods--border-width)"),
+		...borderColor("var(--epods--color-border-light)"),
+		backgroundColor: 'transparent',
+		paddingBottom: '2px',
+	} as StyleObject;
 };

@@ -10,7 +10,6 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		<Slider
 			{...rest}
 			persistentThumb
-			// ref={ref}  // TODO : not accepted review on the next version
 			overrides={
 				overrides
 					? mergeOverrides(customOverrides(props, ref) as any, overrides as any)

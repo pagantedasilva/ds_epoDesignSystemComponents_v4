@@ -57,7 +57,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	React.useEffect(() => {
 		const localRef: any = combinedRef.current;
 		if (localRef) {
-			localRef.handleClickOutside = function(event: MouseEvent) {
+			localRef.handleClickOutside = function (event: MouseEvent) {
 				const target = event.composedPath()[0];
 				if (localRef.justSelected) {
 					localRef.justSelected = false;
@@ -75,14 +75,14 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 		}
 	}, [combinedRef]);
 
-	const elementBefore = (props: any, option: any, item: any) => {
-		if (props.itemBefore) {
-			if (props.preset == 'multi') {
+	const elementBefore = (_props: any, option: any, item: any) => {
+		if (_props.itemBefore) {
+			if (_props.preset == 'multi') {
 				return item == 'selected'
 					? presets(option).multi.itemBefore.selected
 					: presets(option).multi.itemBefore.default;
 			}
-			return item == 'selected' ? props.itemBefore.selected : props.itemBefore.default;
+			return item == 'selected' ? _props.itemBefore.selected : _props.itemBefore.default;
 		}
 	};
 
@@ -96,7 +96,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 
 		return (
 			<React.Fragment>
-				<div style={{ display: 'flex', alignItems: 'center' }}>
+				<div style={{ display: 'flex', alignItems: 'center', width: '100%' }}>
 					{itemBefore}
 					<span>{option.before}</span>
 					{/* Note: we need font-family inherit as the selected one

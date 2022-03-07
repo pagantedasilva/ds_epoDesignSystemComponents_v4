@@ -16,10 +16,11 @@ export const overrides = (props: TooltipProps) => {
 				...HTMLAttrs.ariaProps,
 				...getBaseCustomProps(props),
 				id: props.id,
+				onHover: (e: any) => { e.stopPropagation() }
 			},
 			style: ({ $theme }: any) => {
 				return {
-					...tooltipBaseStyle($theme),
+					...tooltipBaseStyle($theme, props),
 				};
 			},
 		},

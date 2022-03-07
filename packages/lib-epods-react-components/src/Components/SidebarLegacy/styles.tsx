@@ -83,14 +83,14 @@ export const sidebarItemSelected = (collapsed: boolean | undefined) => {
 };
 
 export const title = {
-	color: 'var(--epods--color-text-brand-dark)',
+	color: 'var(--epods--color-text-ds-dark)',
 	margin: 'var(--epods--space-inset-m) var(--epods--space-inset-m)',
 } as StyleObject;
 
 export const separator = (collapsed: boolean | undefined) =>
-	({
-		width: collapsed ? '100%' : 'calc(100% - 2 * var(--epods--space-inset-s))',
-		border: 'solid 1px #9daab1',
-		margin: collapsed ? '0px 0px' : '0px 0px 0px calc(var(--epods--space-inset-s))',
-		borderWidth: '1px 0 0 0',
-	} as StyleObject);
+({
+	width: collapsed ? '100%' : 'calc(100% - 2 * var(--epods--space-inset-s))',
+	border: 'solid 1px #9daab1',
+	margin: collapsed ? '0px 0px' : '0px 0px 0px calc(var(--epods--space-inset-s))',
+	borderWidth: '1px 0 0 0',
+} as StyleObject);

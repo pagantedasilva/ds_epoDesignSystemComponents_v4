@@ -1,4 +1,4 @@
-import React, { ReactNode } from 'react';
+import React from 'react';
 import { MIcon } from '../Icon';
 import { IDummyProps } from './types';
 import { styled, useStyletron } from '../../Themes';
@@ -58,9 +58,10 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 			onClick={(event: any) => onClick(event)}
 			className={css({
 				border: '0',
-				background: 'transparent',
+				backgroundColor: 'transparent',
 				marginLeft: 'var(--epods--header-menu-margin-left)',
 				padding: '0',
+				display: 'inline-flex',
 			})}
 		>
 			<MIcon icon="apps" color="var(--epods--header-menu-color)" />
@@ -69,7 +70,7 @@ const HeaderGlobalMenu = ({ onClickDrawer }: { onClickDrawer?: (event: any) => v
 };
 
 export const View = (props: IDummyProps) => {
-	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor, ...rest } = props;
+	const { logo, appName, globalMenu, onClickGlobalMenu, leftSide, rightSide, backgroundColor = "var(--epods--color-bg)", ...rest } = props;
 	return (
 		<HeaderContainer backgroundColor={backgroundColor} {...rest}>
 			<HeaderSubContainerMain>

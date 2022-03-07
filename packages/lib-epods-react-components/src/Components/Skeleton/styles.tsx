@@ -8,8 +8,8 @@ export const rootStyle = ({ borderRadius, animation, rows }: IDummyProps) => {
 	const background = !!rows
 		? {}
 		: animation
-		? { backgroundImage: animationGradient }
-		: { background: 'var(--epods--skeleton-background)' };
+			? { backgroundImage: animationGradient }
+			: { backgroundImage: 'var(--epods--skeleton-background)' };
 
 	return {
 		borderRadius: borderRadius ? borderRadius : 'var(--epods--skeleton-border-radius)',
@@ -21,7 +21,7 @@ export const rootStyle = ({ borderRadius, animation, rows }: IDummyProps) => {
 export const rowStyle = ({ borderRadius, rowHeight, animation }: IDummyProps) => {
 	const background = animation
 		? { backgroundImage: animationGradient }
-		: { background: 'var(--epods--skeleton-background)' };
+		: { backgroundImage: 'var(--epods--skeleton-background)' };
 
 	return {
 		height: rowHeight ? rowHeight : 'var(--epods--skeleton-row-height)',

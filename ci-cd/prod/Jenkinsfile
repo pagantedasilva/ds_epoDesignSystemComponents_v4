@@ -9,15 +9,22 @@ pipelineBuildNpmModule {
     projectKey : "design-system-library",
     failOnSonarQube : false,
     whitesource : [
-      projectName   : "DES - EPO Design System Testing",
+      projectName   : "DES - EPO Design System Master",
       projectType   : 'internal',
       projectFolder : '.'
     ]
   ]
 
   unitTests = [
+    htmlReport: [
+      name: "Unit Tests Report",
+      reportDir: 'packages/lib-epods-react-components',
+      reportFile: 'test_results/jest-tests-report.html'
+    ],
     dir : ".",
-    testCmds: "npm run lib-react-ui:test"
+    testCmds: "npm run lib-react-ui:test:snapshot",
+    testReportCmds: "echo 'skip'"
+
   ]
 
   // integrationTests = [

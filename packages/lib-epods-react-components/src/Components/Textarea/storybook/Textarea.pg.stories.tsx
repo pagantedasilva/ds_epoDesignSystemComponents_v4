@@ -1,12 +1,11 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 
 import { FormControl } from '../../Form-control';
-import { getStorybookBaseTableConfig, getStorybookFormTableConfig } from '../../../Utilities/types/SharedProps';
-import { Textarea, TextareaProps } from '..';
+import { Textarea } from '..';
 import { IPropTypes } from './TextareaDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
 
-import { Title, Subtitle, Description, Primary, ArgsTable, Stories, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
 export default {
 	title: 'Drupal/Forms/Textarea',
 	component: Textarea,
@@ -15,17 +14,17 @@ export default {
 		'aria-describedby': { table: { disable: true } },
 		'aria-labelledby': { table: { disable: true } },
 		error: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
+		warning: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		positive: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		placeholder: { table: { disable: true } },
 		clearable: { table: { disable: true } },
 		disabled: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		readOnly: { table: { category: 'Theme and layout' }, control: { type: 'boolean' } },
 		resizable: { table: { category: 'Theme and layout' } },
-		//size: {table: {category: 'Events'}},
 		size: {
-			table: { category: 'Theming and layout' },
+			table: { category: 'Theme and layout' },
 			control: { type: 'radio' },
-			options: ['mini', 'compact', 'default', 'large'],
+			options: ['mini', 'compact', 'default'],
 		},
 		autoFocus: { table: { disable: true } },
 		pattern: { table: { disable: true } },
@@ -63,6 +62,7 @@ export default {
 				error={error || value?.length > maxChars}
 				disabled={disabled}
 				positive={positive}
+				warning={warning}
 				label={
 					<>
 						Textarea: <span className="regular">(optional)</span>
@@ -79,6 +79,7 @@ export default {
 					placeholder="Placeholder"
 					id="textarea"
 					value={value}
+					warning={warning}
 					onChange={(e: any) => setValue(e.target.value)}
 				></Textarea>
 			</FormControl>
@@ -97,7 +98,7 @@ export default {
 	},
 };
 
-export const PlaygroundLite = ({ error, disabled, positive, size, ...args }: IPropTypes) => {
+export const PlaygroundLite = ({ error, disabled, positive, size, warning, ...args }: IPropTypes) => {
 	const [value, setValue] = React.useState('');
 	const maxChars = 50;
 	return (
@@ -106,6 +107,7 @@ export const PlaygroundLite = ({ error, disabled, positive, size, ...args }: IPr
 				error={error || value?.length > maxChars}
 				disabled={disabled}
 				positive={positive}
+				warning={warning}
 				size={size}
 				label={
 					<>
@@ -122,6 +124,7 @@ export const PlaygroundLite = ({ error, disabled, positive, size, ...args }: IPr
 					{...args}
 					size={size}
 					disabled={disabled}
+					warning={warning}
 					placeholder="Placeholder"
 					id="textarea"
 					value={value}

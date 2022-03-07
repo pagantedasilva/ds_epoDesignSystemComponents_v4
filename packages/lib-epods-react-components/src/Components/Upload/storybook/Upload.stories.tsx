@@ -2,7 +2,9 @@ import React from 'react';
 import { FileUpload } from './UploadDoc';
 import { getStorybookBaseTableConfig } from '../../../Utilities/types/SharedProps';
 import { Feedback } from '../../Feedback';
+import { Button } from '../../Button';
 import { FileUpload as _FileUpload } from '..';
+import { FileUpload as PFileUpload } from 'primereact/fileupload';
 
 export default {
 	title: 'Form/Upload',
@@ -29,7 +31,7 @@ export const Default = () => {
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
-			<FileUpload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" />
+			<FileUpload name="defaultUpload" onUpload={onUpload} accept="image/*" url="./upload.php" multiple={false} />
 			<div style={{ paddingTop: '18px' }}>
 				{isUploadSuccessFull && (
 					<Feedback text="" title="Success:" kind="positive">
@@ -37,6 +39,83 @@ export const Default = () => {
 					</Feedback>
 				)}
 			</div>
+		</div>
+	);
+};
+
+export const LimitFiles = () => {
+	const [isUploadSuccessFull, setIsUploadSuccessFull] = React.useState<any>(false);
+	const [hasFiles, setHasFiles] = React.useState<any>(0);
+	const [chooseButton, setChooseButton] = React.useState<any>({});
+	const [sizeErrorMessage, setSizeErrorMessage] = React.useState<any>(undefined);
+	const [summaryErrorMessage, setSummaryErrorMessage] = React.useState<any>(undefined);
+	const myRefLimit: any = React.createRef();
+
+	const onUpload = () => {
+		setIsUploadSuccessFull(true);
+	};
+
+	const onClearHandler = () => {
+		setHasFiles(0);
+		setSizeErrorMessage(undefined);
+		setSummaryErrorMessage(undefined);
+		setChooseButton({});
+	};
+
+	const onSelectHandler = args => {
+		console.log(myRefLimit.current);
+		setHasFiles(1);
+		setSizeErrorMessage('');
+		setSummaryErrorMessage('You can only upload one file');
+		setChooseButton({
+			className: 'd-none',
+		});
+		return false;
+	};
+
+	return (
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
+			<_FileUpload
+				name="defaultUpload"
+				onUpload={onUpload}
+				accept="image/*"
+				url="./upload.php"
+				multiple={false}
+				onSelect={onSelectHandler}
+				onClear={onClearHandler}
+				maxFileSize={hasFiles}
+				chooseOptions={chooseButton}
+				invalidFileSizeMessageDetail={sizeErrorMessage}
+				invalidFileSizeMessageSummary={summaryErrorMessage}
+				ref={myRefLimit}
+			/>
+			<div style={{ paddingTop: '18px' }}>
+				{isUploadSuccessFull && (
+					<Feedback text="" title="Success:" kind="positive">
+						<div style={{ minWidth: '585px' }}>Files uploaded</div>
+					</Feedback>
+				)}
+			</div>
+		</div>
+	);
+};
+
+export const BasicUpload = () => {
+	const myRefBasic: any = React.createRef();
+
+	return (
+		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
+			<_FileUpload
+				name="defaultUpload"
+				accept="image/*"
+				url="./upload.php"
+				multiple={false}
+				mode="basic"
+				ref={myRefBasic}
+			/>
+			<Button className="ml-l" theme="tertiary-phantom" onClick={() => myRefBasic.current.clear()}>
+				clear
+			</Button>
 		</div>
 	);
 };
@@ -69,19 +148,20 @@ export const UploadWithError = () => {
 };
 
 export const CustomClear = () => {
-	const myRef: any = React.createRef();
+	const myRefCustomClear: any = React.createRef();
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center', width: '700px' }}>
-			{/* <div data-epo="epo-upload" {...{ part: 'epo-upload' }} className="epo-upload"> // TODO: review v3.0 */}
+			<div>
 				<FileUpload
-					ref={myRef}
+					ref={myRefCustomClear}
 					name="uploadErrorMessage"
 					accept="image/*"
 					maxFileSize={60000}
 					url="./upload.php"
 				/>
-			{/* </div> */}
-			<button onClick={() => myRef.current.clear()}></button>
+			</div>
+			<br />
+			<Button onClick={() => myRefCustomClear.current.clear()}>clear</Button>
 		</div>
 	);
 };

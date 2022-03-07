@@ -2,12 +2,12 @@
 
 exports[`Stepper component is rendered 1`] = `
 <div
-  class="epo-stepper-20x"
-  data-epo="epo-stepper-20x"
+  class="epo-stepper-30x"
+  data-epo="epo-stepper-30x"
   data-testid="epo-step"
 >
   <div
-    class="p-steps p-component circle no-content "
+    class="p-steps p-component epo-stepper-variant-dot circle no-content "
   >
     <ul
       role="tablist"

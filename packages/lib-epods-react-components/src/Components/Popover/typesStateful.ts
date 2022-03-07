@@ -1,4 +1,3 @@
-import { SIZE } from 'baseui/input';
 import { StatefulPopoverProps } from 'baseui/popover';
 import { BaseCustomProps } from '../../Utilities/types/SharedProps';
 
@@ -6,31 +5,31 @@ export interface State {
 	isOpen: boolean;
 }
 
-export interface STATE_CHANGE_TYPE {
+export interface StateChangeType {
 	open: 'open';
 	close: 'close';
 }
 
 export type StateReducer = (
-	stateChangeType: STATE_CHANGE_TYPE[keyof STATE_CHANGE_TYPE],
+	stateChangeType: StateChangeType[keyof StateChangeType],
 	nextState: State,
 	currentState: State,
 ) => State;
 
-export interface ACCESSIBILITY_TYPE {
+export interface AccessibilityType {
 	none: 'none';
 	menu: 'menu';
 	tooltip: 'tooltip';
 }
 
-export interface TRIGGER_TYPE {
+export interface TriggerType {
 	click: 'click';
 	hover: 'hover';
 }
 
 export type TSize = 'large' | 'default' | 'compact' | 'mini' | string;
 
-export interface TETHER_PLACEMENT {
+export interface TetherPlacement {
 	auto: 'auto';
 	topLeft: 'topLeft';
 	top: 'top';
@@ -55,6 +54,7 @@ export interface ISharedOwnProps {
 	anchorProps?: any;
 	overrides?: any;
 	size?: TSize;
+	inverted?: boolean;
 }
 
 // External libraries props shared between smart and dummy
@@ -68,33 +68,37 @@ type ISharedProps = ISharedOwnProps & BaseCustomProps;
  * ---------------------------------
  */
 export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
-export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
+export type ISmartCustomProps = ISharedProps;
 
 // Props to pass and be only used by smart component
-export interface ISmartOwnProps {}
+// Sonar cube recommends us to remove interfaces with empty members
+// export interface ISmartOwnProps {}
 
-export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
+// Sonar cube recommends us to remove interfaces with empty members
+// export type ISmartState = ISmartOwnStateToDummyProps;
 
 // State to be defined and used only inside smart component (i.e: to calculate other internal states and/or dummy props)
-interface ISmartOwnState {}
+// Sonar cube recommends us to remove interfaces with empty members
+// interface ISmartOwnState {}
 
 // Smart state to be passed to dummy through its props
-export interface ISmartOwnStateToDummyProps {}
+// Sonar cube recommends us to remove interfaces with empty members
+// export interface ISmartOwnStateToDummyProps {}
 
 /**
  * ---------------------------------
  * Dummy Component types
  * ----------------------------------
  */
-export type IDummyProps = IDummyOwnProps & ISmartOwnStateToDummyProps & ISharedProps & ISharedExternalProps & IHandlers;
+export type IDummyProps = ISharedProps & ISharedExternalProps;
 
-export interface IDummyOwnProps {}
+// export interface IDummyOwnProps {}
 
 /**
  * ---------------------------------
  * Types for event handlings
  * ----------------------------------
  */
-export interface IHandlers {
-	// onChangeHandler: SelectProps['onChange'];
-}
+// export interface IHandlers {
+// 	// onChangeHandler: SelectProps['onChange'];
+// }

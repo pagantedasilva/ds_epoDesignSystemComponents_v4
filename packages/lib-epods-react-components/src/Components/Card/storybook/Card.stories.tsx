@@ -251,15 +251,10 @@ export const CustomBackground = ({ ...args }: CardProps) => {
 
 	return (
 		<div
-			style={{
-				height: '300px',
-				width: '600px',
-				margin: '0 auto',
-				padding: '16px',
-				border: '1px solid #f2f2f2',
-			}}
+			className="border border-light rounded ml-auto mr-auto p-m"
+			style={{ height: '300px', width: '600px' }}
 		>
-			<Card header={CustomHeader} hideSeparator headerBackground="var(--epods--color-bluegrey-300)">
+			<Card header={CustomHeader} hideSeparator headerBackground="var(--epods--color-bg-heading)">
 				{arr.map((_, index) => (
 					<div className="mb-xs" key={index}>
 						<Link
@@ -318,7 +313,7 @@ export const RefOverrides = () => {
 	const [value, setValue] = React.useState('');
 	const [css] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 
@@ -359,7 +354,7 @@ export const RefOverrides = () => {
 					onClick={() => {
 						setValue(
 							'Check console log \n -------------------------\n\n (ref attached through overrides) \n ------------------------------------------\n\n' +
-								JSON.stringify(myRef, f, 4),
+							JSON.stringify(myRef, f, 4),
 						);
 						console.log('myRef :: ', myRef);
 					}}

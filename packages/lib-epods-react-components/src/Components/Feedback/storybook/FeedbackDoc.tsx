@@ -26,6 +26,7 @@ export interface IPropTypes extends ISmartCustomProps {
 	 * Different colors for different notifications.
 	 */
 	kind?: KIND[keyof KIND];
+	theme?: KIND[keyof KIND];
 	/**
 	 * Shows the title in a tooltip
 	 */

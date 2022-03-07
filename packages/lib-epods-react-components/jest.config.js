@@ -24,15 +24,36 @@ module.exports = {
 	collectCoverageFrom: [
 		'src/Components/**',
 		'!src/Components/**/doc.{js,jsx,ts,tsx}',
+		'!src/Components/**/*.{json}',
 		'!src/Components/**/statefulView.{js,jsx,ts,tsx}',
 		'!src/Components/**/*.stories.{js,jsx,ts,tsx}',
 		'!src/Components/**/styles.{js,jsx,ts,tsx}',
 		'!src/Components/**/utils.{js,jsx,ts,tsx}',
 		'!src/Components/Patterns/**',
+		'!src/Components/Accordion/**',
 		'!src/Components/SidebarLegacy/**',
+		'!src/Components/Calendar-base/**',
+		'!src/Components/Column/**',
+		'!src/Components/Column-group/**',
+		'!src/Components/Flexlayout/**',
+		'!src/Components/Filter/**',
+		'!src/Components/Row/**',
+		'!src/Components/Dropdown-panel/**',
+		'!src/Components/External-panel/**',
+		'!src/Components/Numbered-steps/**',
+		'!src/Components/Progress-steps/**',
+		'!src/Components/Shell/**',
+		'!src/Components/Step/**',
+		'!src/Components/Toolbar/**',
+		'!src/Components/Context-menu/**',
+		'!src/Components/Contextmenu-next/**',
 		'!src/Components/**/features/**',
 		'!src/Components/**/__test__/**',
 		'!src/Components/**/storybook/**',
+		'!src/Components/**/base/*.{js,jsx,ts,tsx}',
+		'!src/base/*.{js,jsx,ts,tsx}',
+		'!src/Components/**/exampleData.tsx',
+		'!src/Components/Data-tree/exampleData.tsx'
 	],
 	// coverageThreshold: {
 	// 	global: {
@@ -44,4 +65,16 @@ module.exports = {
 	// 		statements: -10,
 	// 	},
 	// },
+	reporters: [
+		'default',
+		[
+			'../../node_modules/jest-html-reporter',
+			{
+				dateFormat: 'dd-mm-yyyy HH:MM:ss',
+				outputPath: 'test_results/jest-tests-report.html',
+				pageTitle: 'Jest Unit Tests Report',
+				sort: 'titleAsc',
+			},
+		],
+	],
 };

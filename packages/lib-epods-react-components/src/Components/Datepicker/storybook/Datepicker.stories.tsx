@@ -76,10 +76,11 @@ export default {
 
 export const Info = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
-	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
-	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
-
 	const ref = React.useRef();
+
+	React.useEffect(() => {
+		setValue([new Date()]);
+	}, [])
 
 	return (
 		<div style={{ width: '400px' }}>
@@ -93,17 +94,13 @@ export const Info = (args: IPropTypes) => {
 			>
 				<Datepicker
 					{...args}
-					//autoFocusCalendar
 					clearable
 					trapTabbing
-					//minDate={minDate}
-					//maxDate={maxDate}
 					value={value}
 					//@ts-ignore
 					onChange={({ date }) => {
 						//@ts-ignore
 						setValue(Array.isArray(date) ? date : [date]);
-						console.log('changed');
 					}}
 					mountNode={ref.current}
 				/>
@@ -115,54 +112,75 @@ export const Info = (args: IPropTypes) => {
 
 export const Disabled = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([new Date()]);
+
 	return (
-		<FormControl disabled label={'label'} caption={() => 'caption'}>
-			<Datepicker
-				{...args}
-				value={value}
-				onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
-			/>
-		</FormControl>
+		<div>
+			<FormControl disabled label={'label'} caption={() => 'caption'}>
+				<Datepicker
+					{...args}
+					value={value}
+					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+				/>
+			</FormControl>
+		</div>
 	);
 };
 
 export const Error = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([new Date()]);
+	const ref = React.useRef();
+
 	return (
-		<FormControl error label={'label'} caption={() => 'caption'}>
-			<Datepicker
-				{...args}
-				value={value}
-				onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
-			/>
-		</FormControl>
+		<div>
+			<FormControl error label={'label'} caption={() => 'caption'}>
+				<Datepicker
+					{...args}
+					value={value}
+					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+					mountNode={ref.current}
+				/>
+			</FormControl>
+			<span ref={ref}></span>
+		</div >
 	);
 };
 
 export const Positive = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([new Date()]);
+	const ref = React.useRef();
+
 	return (
-		<FormControl positive label={'label'} caption={() => 'caption'}>
-			<Datepicker
-				{...args}
-				value={value}
-				onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
-			/>
-		</FormControl>
+		<div>
+			<FormControl positive label={'label'} caption={() => 'caption'}>
+				<Datepicker
+					{...args}
+					value={value}
+					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+					mountNode={ref.current}
+				/>
+			</FormControl>
+			<span ref={ref}></span>
+		</div>
 	);
 };
 
 export const Clearable = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([new Date()]);
+	const ref = React.useRef();
+
 	return (
-		<FormControl label={'label'} caption={() => 'caption'}>
-			<Datepicker
-				{...args}
-				value={value}
-				clearable
-				onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
-			/>
-		</FormControl>
+		<div>
+			<FormControl label={'label'} caption={() => 'caption'}>
+				<Datepicker
+					{...args}
+					value={value}
+					clearable
+					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+					mountNode={ref.current}
+				/>
+			</FormControl>
+			<span ref={ref}></span>
+		</div>
 	);
 };
 
@@ -170,8 +188,11 @@ export const MinMaxDates = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
+
+	const ref = React.useRef();
+
 	return (
-		<div data-epo="epo-datepicker">
+		<div>
 			<FormControl label={'label'} caption={() => 'caption'}>
 				<Datepicker
 					{...args}
@@ -181,8 +202,10 @@ export const MinMaxDates = (args: IPropTypes) => {
 					value={value}
 					//@ts-ignore
 					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+					mountNode={ref.current}
 				/>
 			</FormControl>
+			<span ref={ref}></span>
 		</div>
 	);
 };
@@ -196,6 +219,9 @@ const getNDaysFromNow = (n: number = 1): Date => {
 export const WithExcludeDates = (args: IPropTypes) => {
 	const [value, setValue] = React.useState([]);
 	const excludeDates = [getNDaysFromNow(1), getNDaysFromNow(2), getNDaysFromNow(-1), getNDaysFromNow(-2)];
+
+	const ref = React.useRef();
+
 	return (
 		<div data-epo="epo-datepicker">
 			<FormControl label={'label'} caption={() => 'caption'}>
@@ -205,22 +231,30 @@ export const WithExcludeDates = (args: IPropTypes) => {
 					value={value}
 					// @ts-ignore
 					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+					mountNode={ref.current}
 				/>
 			</FormControl>
+			<span ref={ref}></span>
 		</div>
 	);
 };
 
 export const Range = (args: IPropTypes) => {
-	const [value, setValue] = React.useState([new Date()]);
+	const [value, setValue] = React.useState([]);
 
+	const ref = React.useRef();
 	const myOnChange = ({ date }: any) => {
+		console.log('date', date)
 		setValue(Array.isArray(date) ? date : [date]);
 	};
+
 	return (
-		<FormControl label={'label'} caption={() => 'caption'}>
-			<Datepicker range monthsShown={2} onChange={myOnChange} value={value} />
-		</FormControl>
+		<div data-test="datePicker">
+			<FormControl label={'label'} caption={() => 'caption'}>
+				<Datepicker formatString="EEEE, MMMM dd yyyy" range monthsShown={2} onChange={myOnChange} value={value} mountNode={ref.current} />
+			</FormControl>
+			<span ref={ref}></span>
+		</div>
 	);
 };
 
@@ -234,7 +268,7 @@ export const RefOverrides = () => {
 	};
 	const [css, theme] = useStyletron();
 
-	const f = function(k: any, v: any) {
+	const f = function (k: any, v: any) {
 		return k && v && typeof v !== 'number' ? '' + v : v;
 	};
 

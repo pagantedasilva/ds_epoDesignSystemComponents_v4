@@ -1,11 +1,11 @@
 import {
-	DatepickerMothSelectorOption,
+	DatepickerMonthSelectorOption,
 	DatepickerSpacingGlobal,
 	DatepickerSpacingMonthSelector,
 	DatepickerSpacingWeek,
 	DayStyles,
 	WeekdayHeaderStyles,
-} from '../styles';
+} from '../../Calendar-base/styles';
 import * as meta from '../../../meta-data.json';
 import React from 'react';
 import { borderRadius } from '../../../Utilities/utils/Theming';
@@ -21,7 +21,7 @@ const monthButtonsStyling = {
 	':focus': {
 		outline: 'none !important',
 		border: 'none !important',
-		boxShadow: '0 0 0 2px var(--epods--color-focus)',
+		boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 	},
 };
 
@@ -49,7 +49,7 @@ export const BaseComponentStyling = (props: any) => ({
 				...borderRadius('var(--epods--border-radius)'),
 				':focus': {
 					outline: '0',
-					boxShadow: '0 0 0 2px var(--epods--color-focus)',
+					boxShadow: '0 0 0 2px var(--epods--color-border-focus)',
 				},
 			};
 		},
@@ -60,11 +60,11 @@ export const BaseComponentStyling = (props: any) => ({
 				List: {
 					style: () => ({
 						...borderRadius('var(--epods--border-radius)'),
-						backgroundColor: 'var(--epods--dropdown-panels-color-bg)',
+						backgroundColor: 'var(--epods--color-bg-third-elevation)',
 					}),
 				},
 				Option: {
-					style: () => DatepickerMothSelectorOption,
+					style: () => DatepickerMonthSelectorOption,
 				},
 			},
 		},

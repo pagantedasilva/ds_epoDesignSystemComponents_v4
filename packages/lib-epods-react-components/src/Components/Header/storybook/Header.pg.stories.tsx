@@ -133,7 +133,7 @@ export default {
 		},
 	},
 };
- 
+
 const MenuSection = (
 	<div style={{ display: 'flex', marginLeft: '60px' }}>
 		<div
@@ -179,7 +179,7 @@ const UtilityComponent = () => {
 			/>
 			<Button
 				theme="toggle"
-				iconBefore="create"
+				iconBefore="mode_edit"
 				className="h-100 px-l border-0 rounded-0"
 				isSelected={activeKeyDrawer['create']}
 				onClick={() => setActiveKeyDrawer({ ...defaultConfig, create: true })}
@@ -213,7 +213,6 @@ export const PlaygroundLite = ({ logo, appName, globalMenu, rightSide, leftSide,
 			leftSide={leftSide && MenuSection}
 			globalMenu={globalMenu}
 			rightSide={rightSide && <UtilityComponent />}
-			backgroundColor="white"
 			zIndex={9999}
 		/>
 	</div>

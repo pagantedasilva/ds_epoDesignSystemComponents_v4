@@ -4,7 +4,10 @@ import { IHandlers } from '../Header/types';
 type TProcedure = {
 	color: string;
 	backgroundColor: string;
-	borderColor: string;
+	borderTopColor: string;
+	borderBottomColor: string;
+	borderRightColor: string;
+	borderLeftColor: string;
 };
 
 type TLanguage = {
@@ -19,10 +22,18 @@ export type TPhaseColors = Record<
 		label: string;
 		color: string;
 		backgroundColor: string;
-		borderLeft: string;
-		borderRight: string;
-		borderTop: string;
-		borderBottom: string;
+		borderTopWidth: string;
+		borderRightWidth: string;
+		borderBottomWidth: string;
+		borderLeftWidth: string;
+		borderTopStyle?: string;
+		borderRightStyle?: string;
+		borderBottomStyle?: string;
+		borderLeftStyle?: string;
+		borderTopColor?: string;
+		borderRightColor?: string;
+		borderBottomColor?: string;
+		borderLeftColor?: string;
 	}
 >;
 export type TProcedureLanguageColors = Record<
@@ -50,7 +61,7 @@ export type TContextMenuItems = {
 };
 
 export type TProcedureTypes =
-	| 'pct'
+	| 'PCT'
 	| 'EP'
 	| 'NS_BO'
 	| 'NS_FA'
@@ -96,6 +107,6 @@ export interface ISharedOwnProps {
 type ISharedExternalProps = {};
 
 // Smart state to be passed to dummy through its props
-interface ISmartOwnStateToDummyProps {}
+interface ISmartOwnStateToDummyProps { }
 
 export type IDummyProps = ISharedOwnProps & ISmartOwnStateToDummyProps & IHandlers & ISharedExternalProps;

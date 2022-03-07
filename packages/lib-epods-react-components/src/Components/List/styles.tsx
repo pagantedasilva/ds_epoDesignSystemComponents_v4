@@ -2,30 +2,34 @@ import { Theme } from '../../Themes/themeProvider/ThemeProvider';
 import { marginSize } from '../../Utilities/utils/Theming';
 
 export const ListItemStyle = ({
-	$theme,
+	$theme = Theme,
 	$selected,
 	$isHighlighted,
+	$disabled,
 	size,
 }: {
 	$theme: typeof Theme;
 	$isHighlighted: boolean;
 	size?: string;
+	$disabled?: boolean;
 	$selected: boolean;
 }) => {
 	const {
 		list: { listItemHoverBorder, listItemBorderRadius, listItemTransparentBorder },
 	} = $theme;
 
+	const _hoverDisabled = $disabled ? { borderColor: "transparent" } : {}
+
 	return {
-		color: 'var(--epods--color-text-primary)',
+		color: $disabled ? 'var(--epods--color-text-disabled)' : 'var(--epods--color-text-primary)',
 		height:
 			size === 'large'
 				? 'var(--epods--list-item-large-height)'
 				: size === 'compact'
-				? 'var(--epods--list-item-compact-height)'
-				: size === 'mini'
-				? 'var(--epods--list-item-mini-height)'
-				: 'var(--epods--list-item-default-height)',
+					? 'var(--epods--list-item-compact-height)'
+					: size === 'mini'
+						? 'var(--epods--list-item-mini-height)'
+						: 'var(--epods--list-item-default-height)',
 		display: 'flex',
 		alignContent: 'center',
 		fontFamily: 'var(--epods--font-secondary-semibold)',
@@ -34,10 +38,10 @@ export const ListItemStyle = ({
 			size === 'compact'
 				? 'var(--epods--dropdown-compact-font-size)'
 				: size === 'large'
-				? 'var(--epods--dropdown-large-font-size)'
-				: size === 'mini'
-				? 'var(--epods--dropdown-mini-font-size)'
-				: 'var(--epods--dropdown-default-font-size)',
+					? 'var(--epods--dropdown-large-font-size)'
+					: size === 'mini'
+						? 'var(--epods--dropdown-mini-font-size)'
+						: 'var(--epods--dropdown-default-font-size)',
 		...marginSize(
 			'var(--epods--space-inset-xs)',
 			'var(--epods--space-inset-xs)',
@@ -48,13 +52,21 @@ export const ListItemStyle = ({
 		paddingBottom: 'var(--epods--space-inset-xs)',
 		paddingLeft: 'var(--epods--space-inset-s)',
 		paddingRight: 'var(--epods--space-inset-s)',
-		backgroundColor: $selected ? 'var(--epods--color-blue-50)' : 'none',
+		backgroundColor: $selected
+			? 'var(--epods--color-bg-active)'
+			: $isHighlighted
+				? 'var(--epods--color-bg-visited)'
+				: 'none',
 		borderRadius: listItemBorderRadius,
-		border: $isHighlighted ? listItemHoverBorder : listItemTransparentBorder, //TODO: review 3.0
-		//border: $isHighlighted ? '1px solid var(--epods--color-focus)' : listItemTransparentBorder,
+		border: listItemTransparentBorder,
 		':hover': {
 			border: listItemHoverBorder,
-			backgroundColor: 'transparent',
+			..._hoverDisabled,
+			backgroundColor: $selected
+				? 'var(--epods--color-bg-active)'
+				: $isHighlighted
+					? 'var(--epods--color-bg-visited)'
+					: 'transparent',
 		},
 	};
 };

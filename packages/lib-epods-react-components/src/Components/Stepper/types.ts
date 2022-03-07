@@ -48,6 +48,8 @@ export interface ISharedOwnProps {
 	variant?: 'dot' | 'circle-number' | 'square-number' | 'square-icon' | 'square-icon-center';
 
 	ref?: React.MutableRefObject<HTMLButtonElement>;
+
+	icon?: string;
 }
 
 export type ISharedProps = ISharedOwnProps;

@@ -1,7 +1,12 @@
 import React from 'react';
-import { IDummyProps } from './types';
+import { ISmartProps } from './types';
 import { View } from './view';
 
-export const List = (props: IDummyProps) => {
+export type ListProps = ISmartProps;
+
+export const List = (props: ISmartProps) => {
 	return <View {...props} />;
 };
+
+
+export { BasicItem, SplitItem, SubListItem } from './item'

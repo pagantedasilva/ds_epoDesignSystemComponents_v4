@@ -22,13 +22,13 @@ export const TreeItem = styled<any, 'div', typeof Theme>('div', ({ $theme, ...pr
 		),
 		fontFamily: 'var(--epods--font-base-semibold)',
 		cursor: 'pointer',
-		color: isSelected ? 'var(--epods--item-selected-text)' : 'var(--epods--item-text)',
-		backgroundColor: isSelected ? 'var(--epods--item-selected)' : 'var(--epods--item-bg)',
+		color: isSelected ? 'var(--epods--color-text-primary)' : 'var(--epods--color-text-primary)',
+		backgroundColor: isSelected ? 'var(--epods--color-bg-active)' : 'var(--epods--color-bg-transparent)',
 		borderRightStyle: $theme.treeview.treeviewBorderStyle,
 		borderRightWidth: $theme.treeview.treeviewBorderWidth,
-		borderRightColor: isSelected ? 'var(--epods--item-selected-mark)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
+		borderRightColor: isSelected ? 'var(--epods--color-bg-highlight-active)' : 'transparent', //|| props.className.indexOf('tree-node--last') >= 0
 		':hover': {
-			backgroundColor: 'var(--epods--item-hover)',
+			backgroundColor: 'var(--epods--color-bg-hover)',
 		},
 	};
 });
@@ -40,7 +40,7 @@ export const TreeItemElement = styled<any, 'div', typeof Theme>('div', ({ $theme
 });
 
 export const LabelIcon = ({ icon }: any) => {
-	return <MIcon icon={icon} size="24px" color="var(--epods--color-text-brand)" className="mr-s"></MIcon>;
+	return <MIcon icon={icon} size="24px" color="var(--epods--color-text-ds-blue)" className="mr-s"></MIcon>;
 };
 
 export const LabelContainer = (props: any) => {
@@ -112,27 +112,27 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 	}
 	const clickProps = onClick
 		? {
-				onClick: (e: any) => {
-					e.stopPropagation();
-					onClick(e);
-				},
-				tabIndex: 0,
-				role: 'button',
-				onKeyDown: (e: any) => {
-					e.stopPropagation();
-					onClick(e);
-				},
-		  }
+			onClick: (e: any) => {
+				e.stopPropagation();
+				onClick(e);
+			},
+			tabIndex: 0,
+			role: 'button',
+			onKeyDown: (e: any) => {
+				e.stopPropagation();
+				onClick(e);
+			},
+		}
 		: {};
 	return isOpen ? (
 		<MIcon
 			icon="keyboard_arrow_down"
 			size="18px"
-			color="var(--epods--color-text-brand)"
+			color="var(--epods--color-text-ds-blue)"
 			className={
 				'mr-s ' + onClick &&
 				css({
-					':hover': { background: 'var(--epods--color-text-inverted)' },
+					':hover': { backgroundColor: 'var(--epods--color-text-inverted)' },
 					marginRight: 'var(--epods--space-inset-s)',
 				})
 			}
@@ -142,11 +142,11 @@ export const LabelArrow = ({ isOpen, isBranch, onClick }: any) => {
 		<MIcon
 			icon="keyboard_arrow_right"
 			size="18px"
-			color="var(--epods--color-text-brand)"
+			color="var(--epods--color-text-ds-blue)"
 			className={
 				'mr-s ' + onClick &&
 				css({
-					':hover': { background: 'var(--epods--color-text-inverted)' },
+					':hover': { backgroundColor: 'var(--epods--color-text-inverted)' },
 					marginRight: 'var(--epods--space-inset-s)',
 				})
 			}
@@ -175,7 +175,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					})}
 					{...rest}
 				>
-					<MIcon icon="check" color="var(--epods--color-text-brand)" size="18px" />
+					<MIcon icon="check" color="var(--epods--color-text-inverted)" size="18px" />
 				</span>
 			);
 		case 'none':
@@ -215,7 +215,7 @@ export const LabelCheckBox = ({ variant, ...rest }: any) => {
 					})}
 					{...rest}
 				>
-					<MIcon icon="remove" color="var(--epods--color-text-brand)" size="18px" />
+					<MIcon icon="remove" color="var(--epods--color-text-inverted)" size="18px" />
 				</span>
 			);
 		default:

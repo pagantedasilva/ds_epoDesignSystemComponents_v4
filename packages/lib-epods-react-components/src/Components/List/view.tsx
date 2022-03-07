@@ -1,13 +1,12 @@
 import React from 'react';
 import { StatefulMenu, NestedMenus } from 'baseui/menu';
 import { mergeOverrides } from 'baseui';
-import { IDummyProps, TItem } from './types';
+import { IDummyProps } from './types';
 
 import { overrides } from './overrides';
 
-//TODO: create two components, NestedMenus and StatefulMenu, like baseUI
 export const View = (props: IDummyProps) => {
-	const { items = [], onItemSelect, styleListContainer, overrides: clientOverrides, ...rest } = props;
+	const { items = [], onItemSelect, styleListContainer, overrides: clientOverrides, hideFocusRing, ...rest } = props;
 
 	return (
 		<NestedMenus>

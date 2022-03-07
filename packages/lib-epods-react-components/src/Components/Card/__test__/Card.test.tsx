@@ -8,6 +8,7 @@ import { Card } from '../';
 import { CardFooter } from '../view';
 import { Badge } from '../../Badge';
 import { Button } from '../../Button';
+import { borderColor, borderRadius, borderStyle, borderWidth } from '../../../Utilities/utils/Theming';
 
 describe('Card component', () => {
 	const CardWithThemeDefault = wrappedWithTheme(<Card data-testid="epo-card" />);
@@ -54,9 +55,11 @@ describe('Card component', () => {
 						style={{
 							width: '24px',
 							height: '24px',
-							background: '#999',
-							border: '1px solid #222',
-							borderRadius: '50%',
+							backgroundColor: '#999',
+							...borderWidth('1px'),
+							borderStyle: 'solid',
+							...borderColor('#222'),
+							...borderRadius('50%'),
 							marginRight: '16px',
 						}}
 					></div>
@@ -94,5 +97,56 @@ describe('Card component', () => {
 		);
 		const { getByTestId } = render(<CardWithTheme />);
 		expect(getByTestId('epo-card-thumbnail')).toMatchSnapshot();
+	});
+
+	test('hides the header', () => {
+		const CardWithTheme = wrappedWithTheme(
+			<Card
+				data-testid="epo-card-react-node"
+				hideHeader
+				icon={
+					<div
+						style={{
+							width: '24px',
+							height: '24px',
+							backgroundColor: '#999',
+							...borderWidth('1px'),
+							borderStyle: 'solid',
+							...borderColor('#222'),
+							...borderRadius('50%'),
+							marginRight: '16px',
+						}}
+					></div>
+				}
+			/>,
+		);
+		const { getByTestId } = render(<CardWithTheme />);
+		expect(getByTestId('epo-card-react-node')).toMatchSnapshot();
+	});
+
+	test('renders with ellipses', () => {
+		const CardWithTheme = wrappedWithTheme(
+			<Card
+				data-testid="epo-card-react-node"
+				header={CustomCardTitle}
+				headerEllipsis
+				icon={
+					<div
+						style={{
+							width: '24px',
+							height: '24px',
+							backgroundColor: '#999',
+							...borderWidth('1px'),
+							borderStyle: 'solid',
+							...borderColor('#222'),
+							...borderRadius('50%'),
+							marginRight: '16px',
+						}}
+					></div>
+				}
+			/>,
+		);
+		const { getByTestId } = render(<CardWithTheme />);
+		expect(getByTestId('epo-card-react-node')).toMatchSnapshot();
 	});
 });
