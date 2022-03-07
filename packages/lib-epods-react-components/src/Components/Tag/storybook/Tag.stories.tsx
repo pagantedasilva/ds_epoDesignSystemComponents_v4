@@ -203,7 +203,7 @@ export const RefOverrides = () => {
 			>
 				<_Tag
 					ref={myRef}
-					tagSize="compact"
+					size="compact"
 					overrides={{
 						Root: {
 							style: {

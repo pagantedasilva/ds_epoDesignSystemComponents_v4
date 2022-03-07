@@ -24,10 +24,6 @@ export interface ISharedOwnProps {
 	activeColor?: string;
 	actionActiveColor?: string;
 	className?: string;
-	/**
-	 * Sizes of the tag
-	 */
-	tagSize?: TSize;
 }
 
 type ISharedExternalProps = Omit<TagProps, 'color'>; // External libraries props shared between smart and dummy
@@ -50,6 +46,10 @@ export interface ISmartOwnProps {
 	 * Defines the variant of the component
 	 */
 	theme?: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
+	/**
+	 * Sizes of the tag - exposed to the client
+	 */
+	size?: TSize;
 }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
@@ -73,6 +73,10 @@ export interface IDummyOwnProps {
 	 * Defines the variant of the component
 	 */
 	theme: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
+	/**
+	 * Sizes of the tag
+	 */
+	tagSize?: TSize;
 }
 
 /**
