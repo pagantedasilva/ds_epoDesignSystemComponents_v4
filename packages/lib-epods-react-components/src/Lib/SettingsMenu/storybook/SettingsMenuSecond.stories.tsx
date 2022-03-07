@@ -56,7 +56,7 @@ const View = (args: any) => {
 					<ul>
 						<li className="wheel">
 							<Button onClick={() => setMenuState('default')}>
-								<SettingsWheel />
+								<Settings />
 							</Button>
 						</li>
 						<li>

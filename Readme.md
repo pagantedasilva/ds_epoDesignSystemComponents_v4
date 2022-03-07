@@ -32,6 +32,11 @@ Make sure you have NodeJs version v12 or v14 installed.
 Initial step:
 * run _npm run lib-react-ui:build-prod_
 * Delete .cache folder in "..\packages\lib-epods-react-components\node_modules"
+* 
+* Optionally if above fails ...
+* change in "packages\lib-epods-react-components\config-files\rollup.config.js" line 49 ""//*" into "/*" - remove one "/"
+* run _npm run lib-react-ui:build-prod_ again
+* revert the change in "packages\lib-epods-react-components\config-files\rollup.config.js" line 49
   
 Development: 
 * Run _npm run lib-react-ui:storybook_
