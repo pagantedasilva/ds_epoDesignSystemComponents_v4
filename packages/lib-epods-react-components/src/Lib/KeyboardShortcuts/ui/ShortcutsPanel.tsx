@@ -588,26 +588,26 @@ export const ShortcutsPanel: React.FC<{
 							<>
 								<p>
 									You can't have two active shortcuts with the same keys. The keys you recorded for{' '}
-									<span className="font-semibold text-gray-700">
+									<span className="font-semibold ">
 										"{state.shortcuts[conflict.id]?.name}"
 									</span>{' '}
 									are already defined for{' '}
-									<span className="font-semibold text-gray-700">
+									<span className="font-semibold ">
 										"{state.shortcuts[conflict.conflictingKey]?.name}"
 									</span>
 									.
 								</p>
-								{/* <p>You can either <span className='font-semibold text-gray-700'>discard changes</span> or <span className='font-semibold text-gray-700'>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p> */}
+								{/* <p>You can either <span className='font-semibold '>discard changes</span> or <span className='font-semibold '>disable "{state.shortcuts[conflict.conflictingKey]?.name}"</span></p> */}
 							</>
 						) : (
 							<>
 								<p>
 									You can't have two active shortcuts with the same keys. You activated the{' '}
-									<span className="font-semibold text-gray-700">
+									<span className="font-semibold ">
 										"{state.shortcuts[conflict.id]?.name}"
 									</span>
 									, which as the same keys as
-									<span className="font-semibold text-gray-700">
+									<span className="font-semibold ">
 										"{state.shortcuts[conflict.conflictingKey]?.name}"
 									</span>
 									.
@@ -617,11 +617,11 @@ export const ShortcutsPanel: React.FC<{
 									<>
 										<p>
 											As the shortcut{' '}
-											<span className="font-semibold text-gray-700">
+											<span className="font-semibold ">
 												"{state.shortcuts[conflict.conflictingKey]?.name}"
 											</span>{' '}
 											can't be disabled, you need{' '}
-											<span className="font-semibold text-gray-700">Discard changes</span>.
+											<span className="font-semibold ">Discard changes</span>.
 										</p>
 
 										<p>
@@ -632,8 +632,8 @@ export const ShortcutsPanel: React.FC<{
 								) : (
 									<p>
 										You can either{' '}
-										<span className="font-semibold text-gray-700">discard changes</span> or{' '}
-										<span className="font-semibold text-gray-700">
+										<span className="font-semibold ">discard changes</span> or{' '}
+										<span className="font-semibold ">
 											disable "{state.shortcuts[conflict.conflictingKey]?.name}"
 										</span>
 									</p>

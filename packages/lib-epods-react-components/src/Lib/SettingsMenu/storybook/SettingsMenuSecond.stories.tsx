@@ -73,6 +73,7 @@ const View = (args: any) => {
 		<div>
 			<OpenDrawer />
 			<Drawer
+				autoFocus={false}
 				className="drawer"
 				{...args}
 				showBackdrop={false}

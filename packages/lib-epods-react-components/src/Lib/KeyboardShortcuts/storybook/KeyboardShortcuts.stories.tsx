@@ -167,9 +167,42 @@ function AlertColleagueTimezone() {
 export const Base = ({ children = 50, ...args }: any) => {
 	return (
 		<div style={{ width: '100vw', height: '100vh' }}>
-			<h1 style={{ color: 'red' }}>(NOT READY FOR USING)</h1>
+			<h1 style={{ color: '' }}>Shortcut Manager Example</h1>
+			<p style={{ color: 'red' }}>Status: work in progress for v3.1</p>
+			<h2 style={{ color: '' }}>Available shortcuts</h2>
+			<table vertical-align="left">
+				<thead>
+					<tr align="left">
+						<th width="285px">Function</th>
+						<th>Shortcut</th>
+						<th>Comment</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr align="left">
+						<td>Open/Close shortcuts manager</td>
+						<td>Ctrl + h</td>
+						<td></td>
+					</tr>
+					<tr align="left">
+						<td>Toggle Spotlight</td>
+						<td>Ctrl + SPACE</td>
+						<td></td>
+					</tr>
+					<tr align="left">
+						<td>Enable/Disable voice commands</td>
+						<td>Ctrl + Shift + 6</td>
+						<td>No functionality/Not working</td>
+					</tr>
+					<tr align="left">
+						<td>Open/Close shortcuts manager</td>
+						<td>Alt + h</td>
+						<td></td>
+					</tr>
+				</tbody>
+			</table>
 			<AlertCurrentTime />
-		</div>
+		</div >
 	);
 };
 Base.decorators = [withProvider];
