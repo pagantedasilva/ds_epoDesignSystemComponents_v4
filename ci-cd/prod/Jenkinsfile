@@ -1,7 +1,7 @@
 pipelineBuildNpmModule {
  build = [
    dir: ".",
-   buildCmds: "npm i npx && git stash && npm run install-all"
+   buildCmds: "npm run install-all && git stash && npm run lerna-publish"
  ]
 
   staticAnalysis = [
@@ -34,10 +34,10 @@ pipelineBuildNpmModule {
         reportFile: 'html_report/index.html'
     ],
     dir : ".",
-    // testCmds: "npx backstop test --config=backstop_tests/light_theme/backstopAllTests.js",
-    testCmds: "npx backstop reference --config=backstop_tests/light_theme/backstopAllThemeTests.js && ls -hal backstop_tests/light_theme/bitmaps_reference && npx backstop test --config=backstop_tests/light_theme/backstopAllThemeTests.js; npx backstop reference --config=backstop_tests/dark_theme/backstopAllThemeTests.js && ls -hal backstop_tests/dark_theme/bitmaps_reference && npx backstop test --config=backstop_tests/dark_theme/backstopAllThemeTests.js",
+    testCmds: "npm install npx;npx backstop test --config=backstop_tests/light_theme/backstopAllTests.js",
+    // testCmds: "npx backstop reference --config=backstop_tests/backstopAllThemeTests.js && ls -hal backstop_data/allThemeTests/bitmaps_reference && npx backstop test --config=backstop_tests/backstopAllThemeTests.js",
     testReportCmds: "echo 'skip'"
-  ]
+]
 
   // integrationTests = [
   //   htmlReport: [
