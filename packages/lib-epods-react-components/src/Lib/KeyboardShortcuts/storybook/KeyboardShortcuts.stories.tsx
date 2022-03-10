@@ -316,8 +316,10 @@ export const Widget: React.FC<React.ComponentProps<'div'> & {
 			<WidgetBase tabIndex={0} ref={ref} id={`widget-${id}`} style={isCollapsed ? {} : { height: '100%' }}>
 				<div className="d-flex align-items-center mb-s">
 					<h2 className="h4">
-						{title} <span style={{ fontSize: '75%' }}>({keysFocus})</span>
+						Title: {title} // <span style={{ fontSize: '75%' }}>keysFocus: {keysFocus} / widget-id: {id} </span><br />
+						<p>Click or focus this area first to use the available shortcuts.</p>
 					</h2>
+
 					<div className="ml-auto">
 						<Button onClick={() => setIsCollapsed(val => !val)} theme="tertiary-phantom">
 							<MIcon
