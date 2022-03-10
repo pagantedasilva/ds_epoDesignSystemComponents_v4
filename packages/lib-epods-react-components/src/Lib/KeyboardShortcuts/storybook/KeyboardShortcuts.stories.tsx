@@ -130,15 +130,15 @@ const withProvider = Story => (
 			},
 			{
 				id: 'widget-collapse',
-				group: 'Miscellaneous',
-				name: 'Shortcut title 10',
-				initialKeys: 'meta+A',
+				group: 'Widget shortcuts',
+				name: 'Widget collapse',
+				initialKeys: 'ctrl+k',
 			},
 			{
 				id: 'widget-expand',
-				group: 'Miscellaneous',
-				name: 'Shortcut title 11',
-				initialKeys: 'meta+B',
+				group: 'Widget shortcuts',
+				name: 'Widget expand',
+				initialKeys: 'ctrl+l',
 			},
 
 		]}
@@ -231,7 +231,7 @@ export const Base = ({ children = 50, ...args }: any) => {
 						<td></td>
 					</tr>
 					<tr><td colspan="3"><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
-					<tr align="left"><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert.</td></tr>
+					<tr align="left"><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert. Disabled shortcut. Must be enabled to work.</td></tr>
 					<tr align="left"><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
 					{[ /*
 					<tr><td colspan="3"><strong>group: 'Shortcut category title'</strong></td></tr>
