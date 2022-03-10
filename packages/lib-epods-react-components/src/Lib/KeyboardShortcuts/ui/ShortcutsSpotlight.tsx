@@ -19,7 +19,7 @@ import {
 import { ButtonProps } from '../../../Components/Button';
 import { KeyboardShortcutState } from '../redux/types';
 import { optionContentStyle, popOverBodyStyle } from '../../../Components/Dropdown/styles';
-import { VOICE_SHORTCUTS } from '../voice-shortcuts.ts';
+import { VOICE_SHORTCUTS } from '../voice-shortcuts';
 import Fuse from 'fuse.js';
 //import SpeechRecognition, { useSpeechRecognition } from 'react-speech-recognition';
 const SpeechRecognition = require('react-speech-recognition').default;
@@ -183,7 +183,7 @@ export const ShortcutsSpotlight: React.FC<{
 		}
 	}, [initialFocusOnMic, controlRef, resetTranscript]); */
 
-	const handleInputChange = function(term: string) {
+	const handleInputChange = function (term: string) {
 		if (!term) {
 			setResults([]);
 			return;

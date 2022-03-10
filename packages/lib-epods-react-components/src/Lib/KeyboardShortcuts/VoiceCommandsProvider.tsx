@@ -10,7 +10,7 @@ export type VoiceCommand = {
 	callback: (...args: any[]) => any;
 	deps?: any[];
 };
-export type VoiceComandState = VoiceCommand & { isActive: boolean };
+export type VoiceCommandState = VoiceCommand & { isActive: boolean };
 export type RecognizedCommand = {
 	type: 'keyboard_shortcut' | 'voice_shortcut';
 	name: string;
@@ -18,17 +18,17 @@ export type RecognizedCommand = {
 };
 
 export type State = {
-	commands: Record<string, VoiceComandState>;
+	commands: Record<string, VoiceCommandState>;
 	history: RecognizedCommand[];
 };
 
 export const VoiceCommandsContext = React.createContext<
 	| {
-			state: State;
-			setState: React.Dispatch<React.SetStateAction<State>>;
-			addRecognizedCommand: (command: RecognizedCommand) => void;
-			clearHistory: () => void;
-	  }
+		state: State;
+		setState: React.Dispatch<React.SetStateAction<State>>;
+		addRecognizedCommand: (command: RecognizedCommand) => void;
+		clearHistory: () => void;
+	}
 	| undefined
 >(undefined);
 

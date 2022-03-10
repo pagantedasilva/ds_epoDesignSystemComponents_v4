@@ -33,6 +33,11 @@ const withProvider = Story => (
 				initialKeys: 'ctrl+a',
 			},
 			{
+				id: 'C1',
+				name: `Display alert`,
+				initialKeys: 'alt+shift+a',
+			},
+			{
 				id: '1',
 				name: `This is a shortcut with a long title, and I mean, really long`,
 				initialKeys: 'ctrl+j',
@@ -52,7 +57,7 @@ const withProvider = Story => (
 			{
 				id: '4',
 				group: 'Shortcut category title',
-				name: 'This shortcut can’t be desactivated by the user',
+				name: 'This shortcut can’t be deactivated by the user',
 				initialKeys: 'shift+C',
 				isDesactivatable: false,
 			},
@@ -153,9 +158,9 @@ function AlertCurrentTime() {
 	return null;
 }
 
-function AlertColleagueTimezone() {
+function AlertColleagueTimezone() { // currently not used
 	useKeyboardShortcut({
-		id: 'C0',
+		id: 'xxx',
 		handler: () => {
 			alert(`The current time is: ${new Date().toLocaleTimeString('en')}`);
 		},
@@ -164,12 +169,37 @@ function AlertColleagueTimezone() {
 	return null;
 }
 
+function ShortcutPressed() { // currently static defined and not working properly. TODO: accept any id and display pressed shortcut
+	useKeyboardShortcut({
+		id: 'C1',
+		handler: () => {
+			alert(`Shortcut pressed: alt + shift + a`);
+		},
+	});
+
+	return null;
+}
+
+function StartVoiceRecognition() {
+	useKeyboardShortcut({
+		id: 'START_VOICE_SHORTCUT',
+		handler: () => {
+			alert(`Voicercognition started/stopped`);
+		},
+	});
+
+	return null;
+}
+
+
+
 export const Base = ({ children = 50, ...args }: any) => {
 	return (
-		<div style={{ width: '100vw', height: '100vh' }}>
-			<h1 style={{ color: '' }}>Shortcut Manager Example</h1>
-			<p style={{ color: 'red' }}>Status: work in progress for v3.1</p>
+		<div style={{ width: '90vw', height: '90vh' }}>
+			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
+			<p class="text-warning"><strong>Status: work in progress for v3.x</strong></p>
 			<h2 style={{ color: '' }}>Available shortcuts</h2>
+			<p>Click or focus this area first to use the available shortcuts.</p>
 			<table vertical-align="left">
 				<thead>
 					<tr align="left">
@@ -179,29 +209,66 @@ export const Base = ({ children = 50, ...args }: any) => {
 					</tr>
 				</thead>
 				<tbody>
+					<tr><td colspan="3"><strong>Defined via shortcuts.ts</strong></td></tr>
 					<tr align="left">
 						<td>Open/Close shortcuts manager</td>
 						<td>Ctrl + h</td>
-						<td></td>
+						<td>Functional</td>
 					</tr>
 					<tr align="left">
 						<td>Toggle Spotlight</td>
 						<td>Ctrl + SPACE</td>
-						<td></td>
+						<td>Not functional - opens blocking overlay</td>
 					</tr>
 					<tr align="left">
 						<td>Enable/Disable voice commands</td>
 						<td>Ctrl + Shift + 6</td>
-						<td>No functionality/Not working</td>
+						<td>Not functional - displays an alert.</td>
 					</tr>
 					<tr align="left">
-						<td>Open/Close shortcuts manager</td>
-						<td>Alt + h</td>
+						<td>&nbsp;</td>
+						<td></td>
 						<td></td>
 					</tr>
+					<tr><td colspan="3"><strong>Defined via KeyboardShortcuts.stories.tsx</strong></td></tr>
+					<tr align="left"><td>Alert the current time</td><td>Ctrl + a</td><td>Functional alert.</td></tr>
+					<tr align="left"><td>Display alert</td><td>Alt + Shift + a</td><td>Displays static alert.</td></tr>
+					{[ /*
+					<tr><td colspan="3"><strong>group: 'Shortcut category title'</strong></td></tr>
+					<tr align="left"><td>This is a shortcut with a long title</td><td>shift+A</td><td></td></tr>
+					<tr align="left"><td>Shortcut title</td><td>shift+B</td><td></td></tr>
+					<tr align="left"><td>This shortcut can’t be deactivated by the user</td><td>shift+C</td><td></td></tr>
+					<tr align="left"><td>This shortcut can’t be changed by the user</td><td>shift+D</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 1'</td><td>meta+1</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 2'</td><td>meta+2</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 3'</td><td>meta+3</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 4'</td><td>meta+4</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 5'</td><td>meta+5</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 6'</td><td>meta+6</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 7'</td><td>meta+7</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 8'</td><td>meta+8</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 9'</td><td>meta+9</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 12'</td><td>meta+C</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 10'</td><td>meta+A</td><td></td></tr>
+					<tr align="left"><td>group: 'Miscellaneous'<br />
+						name: 'Shortcut title 11'</td><td>meta+B</td><td></td></tr>
+					*/ ]}
 				</tbody>
 			</table>
 			<AlertCurrentTime />
+			<ShortcutPressed />
+			<StartVoiceRecognition />
 		</div >
 	);
 };
@@ -290,7 +357,7 @@ MFE.decorators = [
 					initialKeys: 'ctrl+a',
 				},
 			]}
-			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']}
+			mfeConfigUrls={['http://localhost:8080/static/shortcuts.json']} // todo: if not available error message or alert required
 		>
 			<pre>decorator</pre>
 			<Story />
