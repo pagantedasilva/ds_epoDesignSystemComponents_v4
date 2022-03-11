@@ -30,6 +30,7 @@ const Container = styled('div', {
 	width: '350px',
 	marginTop: '10vh',
 	opacity: 1,
+	zIndex: 2500,
 });
 
 const Aside = styled('aside', {
@@ -41,6 +42,7 @@ const Aside = styled('aside', {
 	display: 'flex',
 	alignItems: 'flex-start',
 	justifyContent: 'center',
+	zIndex: 100,
 });
 const Backdrop = styled('div', {
 	position: 'absolute',
@@ -61,7 +63,7 @@ const Transcript = styled('span', {
 	whiteSpace: 'nowrap',
 	overflow: 'hidden',
 	textOverflow: 'ellipsis',
-	zIndex: 100,
+	zIndex: 1600,
 });
 
 const CustomSelect: React.FC<SelectProps & {}> = ({ ...rest }) => {

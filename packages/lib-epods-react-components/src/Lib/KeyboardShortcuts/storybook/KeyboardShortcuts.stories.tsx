@@ -1,6 +1,7 @@
 // import '../../../wdyr';
 import { styled } from 'baseui';
 import React from 'react';
+import { TButton } from '../../../Components/Button';
 import { Button } from '../../../Components';
 import { MIcon } from '../../../Components/Icon';
 import { StatefulTooltip } from '../../../Components/Tooltip/viewStateful';
@@ -38,7 +39,38 @@ const withProvider = Story => (
 				initialKeys: 'alt+shift+a',
 			},
 			{
+				id: 'Button-01',
+				group: 'Button Shortcuts',
+				name: `Press Button 1`,
+				initialKeys: 'ctrl+1',
+			},
+			{
+				id: 'Button-02',
+				group: 'Button Shortcuts',
+				name: `Press Button 2`,
+				initialKeys: 'ctrl+2',
+			},
+			{
+				id: 'Button-03',
+				group: 'Button Shortcuts',
+				name: `Press Button 3`,
+				initialKeys: 'ctrl+3',
+			},
+			{
+				id: 'widget-collapse',
+				group: 'Widget shortcuts',
+				name: 'Widget collapse',
+				initialKeys: 'ctrl+k',
+			},
+			{
+				id: 'widget-expand',
+				group: 'Widget shortcuts',
+				name: 'Widget expand',
+				initialKeys: 'ctrl+l',
+			},
+			{
 				id: '1',
+				group: 'Shortcut category title',
 				name: `This is a shortcut with a long title, and I mean, really long`,
 				initialKeys: 'ctrl+j',
 			},
@@ -71,44 +103,44 @@ const withProvider = Story => (
 			{
 				id: 'W1',
 				group: 'Miscellaneous',
-				name: 'Shortcut title 1',
+				name: 'Shortcut title 1: meta+1',
 				initialKeys: 'meta+1',
 			},
 			{
 				id: 'W2',
 				group: 'Miscellaneous',
-				name: 'Shortcut title 2',
+				name: 'Shortcut title 2: meta+2',
 				initialKeys: 'meta+2',
 			},
 			{
 				id: 'W3',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 3',
-				initialKeys: 'meta+3',
+				initialKeys: 'fn+d',
 			},
 			{
 				id: 'W4',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 4',
-				initialKeys: 'meta+4',
+				initialKeys: 'Alt+4',
 			},
 			{
 				id: 'W5',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 5',
-				initialKeys: 'meta+5',
+				initialKeys: 'Ctrl+5',
 			},
 			{
 				id: 'W6',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 6',
-				initialKeys: 'meta+6',
+				initialKeys: 'Ctrl+alt+6',
 			},
 			{
 				id: 'W7',
 				group: 'Miscellaneous',
 				name: 'Shortcut title 7',
-				initialKeys: 'meta+7',
+				initialKeys: 'alt+shift+7',
 			},
 			{
 				id: 'W8',
@@ -125,22 +157,9 @@ const withProvider = Story => (
 			{
 				id: 'Wundefined',
 				group: 'Miscellaneous',
-				name: 'Shortcut title 12',
+				name: 'Shortcut title 10',
 				initialKeys: 'meta+C',
 			},
-			{
-				id: 'widget-collapse',
-				group: 'Widget shortcuts',
-				name: 'Widget collapse',
-				initialKeys: 'ctrl+k',
-			},
-			{
-				id: 'widget-expand',
-				group: 'Widget shortcuts',
-				name: 'Widget expand',
-				initialKeys: 'ctrl+l',
-			},
-
 		]}
 	>
 		<Story />
@@ -191,15 +210,33 @@ function StartVoiceRecognition() {
 	return null;
 }
 
+/*
+function currentShortcut(shortcutId2) { // TODO: make it work
+	 const { currentkeys } = useKeyboardShortcut({
+		id: shortcutId2,
+		 handler: () => alert('Hi user')
+	});
 
+	return (
+		'currentkeys'
+	)
+}
+*/
 
 export const Base = ({ children = 50, ...args }: any) => {
 	return (
 		<div style={{ width: '90vw', height: '90vh' }}>
 			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
 			<p class="text-warning"><strong>Status: work in progress for v3.x</strong></p>
-			<h2 style={{ color: '' }}>Available shortcuts</h2>
 			<p>Click or focus this area first to use the available shortcuts.</p>
+			<div className="p-m">
+				<TButton tooltip={{
+					content: 'Open/Close Shortcut Manager ( Ctrl + H )', // TODO: make it work
+					placement: 'bottomLeft',
+				}}>Shortcuts manager</TButton>
+			</div>
+			<h2 style={{ color: '' }}>Available shortcuts</h2>
+
 			<table vertical-align="left">
 				<thead>
 					<tr align="left">
