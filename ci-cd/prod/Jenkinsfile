@@ -1,8 +1,10 @@
 pipelineBuildNpmModule {
- build = [
-   dir: ".",
-   buildCmds: "npm i npx && git stash && npm run install-all"
- ]
+  buildImageTag = "2.249.3.3.19-SNAPSHOT"
+
+  build = [
+    dir: ".",
+    buildCmds: "npm i npx && git stash && npm run install-all"
+  ]
 
   staticAnalysis = [
     enabled: ["onCommit", "onPullRequest", "onRelease"],
