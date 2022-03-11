@@ -8,7 +8,7 @@ export interface Theme {
 	outline: 'outline';
 }
 
-export type TSize = 'mini' | 'compact' | 'default' | 'large' | string;
+export type TSize = 'mini' | 'compact' | 'default' | 'large';
 
 /**
  * ---------------------------------
@@ -26,7 +26,7 @@ export interface ISharedOwnProps {
 	className?: string;
 }
 
-type ISharedExternalProps = Omit<TagProps, 'color'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<Omit<TagProps, 'color'>, 'size'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
@@ -37,7 +37,7 @@ type ISharedProps = ISharedOwnProps &
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartProps = ISharedExternalProps & ISmartCustomProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
