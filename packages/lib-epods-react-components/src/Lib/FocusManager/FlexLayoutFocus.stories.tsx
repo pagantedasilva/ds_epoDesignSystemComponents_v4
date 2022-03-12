@@ -474,31 +474,26 @@ export function FlexLayoutDemo() {
 						<table vertical-align="left">
 							<thead>
 								<tr align="left">
-									<th>Function</th>
+									<th width="180px">Function</th>
 									<th width="105px">Shortcut</th>
-									<th>Comment</th>
 								</tr>
 							</thead>
 							<tbody>
 								<tr align="left">
 									<td>Focus Shortcuts</td>
 									<td>Alt + 0</td>
-									<td>Toggles display of available widget focus shortcuts</td>
 								</tr>
 								<tr align="left">
 									<td>Focus Widget</td>
 									<td>Alt + number</td>
-									<td>Widget numbers: 1 to 6</td>
 								</tr>
 								<tr align="left">
 									<td>Focus Main Widget</td>
 									<td>Alt + m</td>
-									<td></td>
 								</tr>
 								<tr align="left">
 									<td>Focus Document Widget</td>
 									<td>Alt + d</td>
-									<td></td>
 								</tr>
 							</tbody>
 						</table>
@@ -515,34 +510,33 @@ export function FlexLayoutDemo() {
 						<span style={{ fontSize: '30px', fontWeight: 'bold', display: 'block', margin: '10px' }}>
 							3
 						</span>
-						<p>Click or focus a widget first to use the available shortcuts.</p>
+						<p style={{ maxWidth: '95%' }}>Click or focus a widget first to use the available shortcuts.<br />
+							To avoid conflicts with shortcuts from storybook (e.g. alt + arrow keys), please open the example canvas in a new tab.
+						</p>
 						<h3>General shortcuts</h3>
 						<table vertical-align="left">
 							<thead>
 								<tr align="left">
-									<th>Function</th>
+									<th width="180px">Function</th>
 									<th width="105px">Shortcut</th>
-									<th width="210px">Comment</th>
 								</tr>
 							</thead>
 							<tbody>
 								<tr align="left">
 									<td>Shortcuts manager</td>
 									<td>Ctrl + h</td>
-									<td>Functional</td>
 								</tr>
 								<tr align="left">
 									<td>Spotlight</td>
 									<td>Ctrl + SPACE</td>
-									<td>Partially functional - enter "Focus".</td>
 								</tr>
 								<tr align="left">
 									<td>Voice commands</td>
 									<td>Ctrl + Shift + 6</td>
-									<td>Not functional - displays an alert.</td>
 								</tr>
 							</tbody>
 						</table>
+						<br />
 						<div
 							style={{
 								width: '80%',
@@ -572,37 +566,31 @@ export function FlexLayoutDemo() {
 						<table vertical-align="left">
 							<thead>
 								<tr align="left">
-									<th>Function</th>
+									<th width="210px">Function</th>
 									<th width="105px">Shortcut</th>
-									<th width="210px">Comment</th>
 								</tr>
 							</thead>
 							<tbody>
 
 								<tr align="left">
 									<td>Move focus to next Widget</td>
-									<td>Alt →</td>
-									<td></td>
+									<td>Alt + →</td>
 								</tr>
 								<tr align="left">
 									<td>Move focus to previous Widget</td>
-									<td>Alt ←</td>
-									<td></td>
+									<td>Alt + ←</td>
 								</tr>
 								<tr align="left">
 									<td>Move focus to first Widget</td>
-									<td>Alt Home</td>
-									<td></td>
+									<td>Alt + Home</td>
 								</tr>
 								<tr align="left">
 									<td>Move focus to last Widget</td>
-									<td>Alt I</td>
 									<td>Alt + i</td>
 								</tr>
 								<tr align="left">
 									<td>Undo focus change</td>
-									<td>Alt Z</td>
-									<td>Move focus to widget which had focus before. Conflicts with nVidia Panel.</td>
+									<td>Alt + z</td>
 								</tr>
 							</tbody>
 						</table>

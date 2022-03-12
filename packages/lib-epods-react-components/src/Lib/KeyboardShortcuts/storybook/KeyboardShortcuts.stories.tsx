@@ -228,7 +228,9 @@ export const Base = ({ children = 50, ...args }: any) => {
 		<div style={{ width: '90vw', height: '90vh' }}>
 			<h1 style={{ color: '' }}>Shortcut Manager Prototype</h1>
 			<p class="text-warning"><strong>Status: work in progress for v3.x</strong></p>
-			<p>Click or focus this area first to use the available shortcuts.</p>
+			<p>Click or focus this area first to use the available shortcuts.<br />
+				If you experience a conflict with shortcuts from storybook (e.g. alt + arrow keys), please open the example canvas in a new tab.
+			</p>
 			<div className="p-m">
 				<TButton tooltip={{
 					content: 'Open/Close Shortcut Manager ( Ctrl + H )', // TODO: make it work
