@@ -84,7 +84,7 @@ $second-blue: #438bea;
 		align-items: center;
 		li {
 			padding: 0 10px 0 0;
-			&::after {
+			/* &::after {
 				content: '>';
 				margin: 0;
 				font-size: 1em;
@@ -96,6 +96,7 @@ $second-blue: #438bea;
 					content: none;
 				}
 			}
+			*/
 		}
 	}
 }

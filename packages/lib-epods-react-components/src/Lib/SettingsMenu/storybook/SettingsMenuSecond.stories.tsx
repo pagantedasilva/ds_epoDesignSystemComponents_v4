@@ -70,14 +70,15 @@ const View = (args: any) => {
 	};
 
 	return (
-		<div>
+		<div className="drawerWrapperMain is NOT rendered">
 			<OpenDrawer />
 			<Drawer
-				autoFocus={false}
+				autoFocus={true}
 				className="drawer"
 				{...args}
 				showBackdrop={false}
-				anchor="left"
+				anchor="right"
+				size="auto"
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);
@@ -90,9 +91,8 @@ const View = (args: any) => {
 					<SettingsMenuBreadcrumb />
 				</div>
 				<hr role="presentation" />
-
 				<MenuDisplay />
-			</Drawer>
+			</Drawer >
 		</div>
 	);
 };
