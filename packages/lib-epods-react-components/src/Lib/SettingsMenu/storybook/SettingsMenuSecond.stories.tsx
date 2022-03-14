@@ -6,7 +6,10 @@ import { Drawer, DrawerTitle } from '../../../Components/Drawer';
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
 
-import { Settings } from '../../../Icons/Settings';
+// import { Settings } from '../../../Icons/Settings';
+import { Home } from '../../../Icons/Home';
+import { KeyboardArrowRight } from '../../../Icons/KeyboardArrowRight';
+
 import useSettingsMenu from '../hooks/useSettingsMenu';
 import { shortcuts } from '../keyboardShortcuts';
 
@@ -50,17 +53,20 @@ const View = (args: any) => {
 	}, [ref, setOpenDrawer]);
 
 	const SettingsMenuBreadcrumb = () => {
-		if (!menuState || menuState != 'default') {
+		if (!menuState || menuState !== 'default') {
 			return (
 				<nav aria-label="Breadcrumb" className="breadcrumb">
 					<ul>
-						<li className="wheel">
-							<Button onClick={() => setMenuState('default')}>
-								<Settings />
+						<li className="home">
+							<Button aria-label="Go back to settings menu" onClick={() => setMenuState('default')}>
+								<Home />
 							</Button>
 						</li>
+						<li className="seperator">
+							<KeyboardArrowRight />
+						</li>
 						<li>
-							<span>{`${menuState}`}</span>
+							<span className="text-primary">{`${menuState}`}</span>
 						</li>
 					</ul>
 				</nav>

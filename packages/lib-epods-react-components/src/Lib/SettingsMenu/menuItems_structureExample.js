@@ -1,3 +1,5 @@
+// example structure - not used at the moment
+
 import React, { useMemo } from 'react';
 
 const menuItems = ({ setMenuState }) => {
