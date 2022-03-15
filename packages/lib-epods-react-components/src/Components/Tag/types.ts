@@ -8,7 +8,7 @@ export interface Theme {
 	outline: 'outline';
 }
 
-export type TSize = 'mini' | 'compact' | 'default' | 'large' | string;
+export type TSize = 'mini' | 'compact' | 'default' | 'large';
 
 /**
  * ---------------------------------
@@ -24,13 +24,9 @@ export interface ISharedOwnProps {
 	activeColor?: string;
 	actionActiveColor?: string;
 	className?: string;
-	/**
-	 * Sizes of the tag
-	 */
-	size?: TSize;
 }
 
-type ISharedExternalProps = Omit<TagProps, 'color'>; // External libraries props shared between smart and dummy
+type ISharedExternalProps = Omit<Omit<TagProps, 'color'>, 'size'>; // External libraries props shared between smart and dummy
 
 type ISharedProps = ISharedOwnProps &
 	BaseCustomProps &
@@ -41,7 +37,7 @@ type ISharedProps = ISharedOwnProps &
  * Smart Component types
  * ---------------------------------
  */
-export type ISmartProps = ISmartCustomProps & ISharedExternalProps;
+export type ISmartProps = ISharedExternalProps & ISmartCustomProps;
 export type ISmartCustomProps = ISmartOwnProps & ISharedProps;
 
 // Props to pass and be only used by smart component
@@ -50,6 +46,10 @@ export interface ISmartOwnProps {
 	 * Defines the variant of the component
 	 */
 	theme?: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
+	/**
+	 * Sizes of the tag - exposed to the client
+	 */
+	size?: TSize;
 }
 
 export type ISmartState = ISmartOwnState & ISmartOwnStateToDummyProps;
@@ -73,6 +73,10 @@ export interface IDummyOwnProps {
 	 * Defines the variant of the component
 	 */
 	theme: 'indigo' | 'cyan' | 'blue-grey' | 'outline';
+	/**
+	 * Sizes of the tag
+	 */
+	tagSize?: TSize;
 }
 
 /**

@@ -11,7 +11,7 @@ import * as meta from '../../meta-data.json';
 export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 	const [, theme]: [any, typeof Theme] = useStyletron();
 
-	const { hoverColor, activeColor, actionHoverColor, actionActiveColor, actionIconColor, overrides, size = 'default', ...rest } = props;
+	const { hoverColor, activeColor, actionHoverColor, actionActiveColor, actionIconColor, overrides, tagSize = 'default', ...rest } = props;
 
 	const HTMLAttrs = getHTMLAttributes(props);
 	const _hoverColor = !hoverColor && actionHoverColor ? actionHoverColor : hoverColor;
@@ -43,7 +43,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 								HTMLAttrs.dataProps,
 								HTMLAttrs.ariaProps,
 								theme,
-								size,
+								tagSize,
 							) as any,
 							overrides as any,
 						)
@@ -55,7 +55,7 @@ export const View = React.forwardRef((props: IDummyProps, ref: any) => {
 							HTMLAttrs.dataProps,
 							HTMLAttrs.ariaProps,
 							theme,
-							size,
+							tagSize,
 						) as any)
 				}
 				{...rest}

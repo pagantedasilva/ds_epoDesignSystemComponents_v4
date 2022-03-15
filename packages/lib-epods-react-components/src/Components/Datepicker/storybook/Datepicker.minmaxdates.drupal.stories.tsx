@@ -1,9 +1,8 @@
 import React from 'react';
 import { FormControl } from '../../Form-control';
 import { Datepicker } from '../..';
-import { IPropTypes } from './DatepickerDoc';
 import { playgroundStyles } from '../../../Utilities/utils/Storybook/Customs';
-import { Primary, ArgsTable, PRIMARY_STORY } from '@storybook/addon-docs/blocks';
+import { Primary } from '@storybook/addon-docs/blocks';
 
 export default {
 	title: 'Drupal/Forms/Datepicker/MinMaxDates',
@@ -47,6 +46,13 @@ export const Example = () => {
 	const [value, setValue] = React.useState([]);
 	const minDate = new Date(new Date().getFullYear(), new Date().getMonth(), 3);
 	const maxDate = new Date(new Date().getFullYear(), new Date().getMonth(), 28);
+
+	const ref = React.useRef();
+
+	React.useEffect(() => {
+		setValue([new Date()]);
+	}, [])
+
 	return (
 		<div
 			className="p-xs my-0"
@@ -63,8 +69,10 @@ export const Example = () => {
 					value={value}
 					//@ts-ignore
 					onChange={({ date }) => setValue(Array.isArray(date) ? date : [date])}
+					mountNode={ref.current}
 				/>
 			</FormControl>
+			<span ref={ref}></span>
 		</div>
 	);
 };
