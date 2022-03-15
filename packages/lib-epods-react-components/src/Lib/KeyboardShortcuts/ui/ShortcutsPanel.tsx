@@ -64,6 +64,14 @@ const UnstyledList = styled('ul', {
 	...paddingSize('0', '0', '0', '0'),
 });
 
+const StyledLabel = styled('label', {
+	color: 'var(--epods--color-text-primary)',
+})
+
+const StyledHeading = styled('h2', {
+	color: 'var(--epods--color-text-primary)',
+});
+
 export const CustomStatelessAccordion: React.FC<{
 	expanded: React.Key[];
 	setExpanded: (value: React.SetStateAction<React.Key[]>) => void;
@@ -96,6 +104,7 @@ export const CustomStatelessAccordion: React.FC<{
 						flexDirection: 'row-reverse',
 						justifyContent: 'flex-end',
 						color: 'var(--epods--color-text-primary)',
+						backgroundColor: 'var(--epods--color-bg)',
 
 						fontSize: 'var(--epods--font-size-p)',
 						lineHeight: 'var(--epods--line-height-p)',
@@ -270,7 +279,7 @@ export const ShortcutsPanel: React.FC<{
 		<>
 			<Aside ref={selfRef}>
 				<div className="px-m py-m">
-					<h2 className="h3 mb-s">Keyboard Shortcuts</h2>
+					<StyledHeading className="h3 mb-s">Keyboard Shortcuts</StyledHeading>
 					<Input placeholder="Search shortcuts" aria-label="Real label" iconBefore="search" {...inputProps} />
 				</div>
 
@@ -287,14 +296,14 @@ export const ShortcutsPanel: React.FC<{
 												return (
 													<li key={id} className="pl-s d-block">
 														<div className="d-flex align-items-center">
-															<label
+															<StyledLabel
 																className={'flex-grow-1 line-clamp-2 mr-m'}
 																htmlFor={`shortcut-is-in-page-${id}`}
 																title={name}
 															>
 																{/* @ts-ignore */}
 																<StringWithMatches text={name} matches={matches} />
-															</label>
+															</StyledLabel>
 															{/* <pre>{JSON.stringify(`${keys}-${initialKeys}`, null, 2)}</pre> */}
 															<InputCaptureKeyboardShortcut
 																state={state.shortcuts[item.id]}

@@ -1,4 +1,4 @@
-import { drawerBodyStyle, drawerCloseStyles } from './styles';
+import { drawerBodyStyle, drawerCloseStyles, drawerContainerStyle } from './styles';
 import React from 'react';
 import { getBaseCustomProps } from '../../Utilities/types/SharedProps';
 import { ISmartProps } from './types';
@@ -27,7 +27,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 			},
 		},
 		DrawerContainer: {
-			style: () => {
+			style: ({ $theme }: any) => {
 				let _shadowMap: any = {
 					'left': 'var(--epods--box-shadow-forth-right)',
 					'right': 'var(--epods--box-shadow-forth-left)',
@@ -37,9 +37,7 @@ export const overrides = (props: ISmartProps, theme: typeof Theme, css: any) => 
 				let _shadow = 'var(--epods--box-shadow-forth-left)';
 				_shadow = props.anchor ? _shadowMap[props.anchor] : _shadow;
 				return {
-					boxShadow: _shadow,
-					backgroundColor: 'var(--epods--color-bg)',
-					zIndex: 'var(--epods--zindex-drawer)' as any,
+					...drawerContainerStyle(_shadow, $theme),
 				}
 			},
 		},

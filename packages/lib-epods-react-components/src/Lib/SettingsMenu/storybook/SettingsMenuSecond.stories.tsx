@@ -6,7 +6,6 @@ import { Drawer, DrawerTitle } from '../../../Components/Drawer';
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
 
-import { Settings } from '../../../Icons/Settings';
 import useSettingsMenu from '../hooks/useSettingsMenu';
 import { shortcuts } from '../keyboardShortcuts';
 
@@ -14,11 +13,11 @@ export default {
 	title: 'Experimental/Settings Menu 2',
 };
 
-const SettingsMenuTitle = () => (
-	<DrawerTitle>
-		Settings <HiddenText>Menu</HiddenText>
-	</DrawerTitle>
-);
+// const SettingsMenuTitle = () => (
+// 	<DrawerTitle>
+// 		Settings <HiddenText>Menu</HiddenText>
+// 	</DrawerTitle>
+// );
 
 const HiddenText = ({ children }) => {
 	return <span className="visually-hidden">{children}</span>;
@@ -50,14 +49,12 @@ const View = (args: any) => {
 	}, [ref, setOpenDrawer]);
 
 	const SettingsMenuBreadcrumb = () => {
-		if (!menuState || menuState != 'default') {
+		if (!menuState || menuState !== 'default') {
 			return (
 				<nav aria-label="Breadcrumb" className="breadcrumb">
 					<ul>
 						<li className="wheel">
-							<Button onClick={() => setMenuState('default')}>
-								<Settings />
-							</Button>
+							<Button iconBefore="settings" onClick={() => setMenuState('default')} />
 						</li>
 						<li>
 							<span>{`${menuState}`}</span>
@@ -83,9 +80,10 @@ const View = (args: any) => {
 					setOpenDrawer(false);
 					setMenuState('default');
 				}}
+				maintitle="Settings"
 			>
 				<div className="drawer-header">
-					<SettingsMenuTitle />
+					{/* <SettingsMenuTitle /> */}
 					<SettingsMenuSearch menuState={menuState} />
 					<SettingsMenuBreadcrumb />
 				</div>

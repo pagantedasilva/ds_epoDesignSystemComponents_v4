@@ -22,6 +22,7 @@ $second-blue: #438bea;
 	justify-content: space-between;
 	align-items: center;
 	padding: 1rem 0;
+	color: var(--epods--color-text-primary);
 	.content {
 		display: flex;
 		text-align: left;
@@ -42,9 +43,6 @@ $second-blue: #438bea;
 		.content-title {
 			font-size: 2rem;
 		}
-		.content-subTitle {
-			color: $second-color;
-		}
 	}
 }
 
@@ -56,14 +54,11 @@ $second-blue: #438bea;
 		background: none;
 		&:hover {
 			cursor: pointer;
-			background-color: #fbfbfb;
+			background-color: var(--epods--color-bg-toggle-hover);
+			color: var(--epods--color-text-inverted);
 		}
 	}
 }
-
-// .d-block {
-// 	display: block;
-// }
 
 .default-list {
 	list-style: none;
@@ -82,13 +77,16 @@ $second-blue: #438bea;
 		list-style: none;
 		display: flex;
 		align-items: center;
+		color: var(--epods--color-text-primary);
 		li {
-			padding: 0 10px 0 0;
+			display: flex;
+			align-items: center;
+			padding: 0 10px 0 5px;
 			&::after {
 				content: '>';
 				margin: 0;
 				font-size: 1em;
-				color: #000;
+				color: var(--epods--color-text-primary);
 			}
 
 			&:last-child {
