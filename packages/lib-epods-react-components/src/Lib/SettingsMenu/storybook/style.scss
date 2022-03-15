@@ -18,6 +18,7 @@ $second-blue: #438bea;
 }
 
 .super-card {
+	font-size: var(--epods--font-size-base-p);
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -67,13 +68,15 @@ $second-blue: #438bea;
 }
 
 .breadcrumb {
-	.wheel button {
+	.home button {
 		color: var(--epods--color-bg-primary);
 		background-color: unset;
+		padding: 0;
 	}
 	ul {
-		padding: 0.5rem 0;
+		padding: 0;
 		margin: 0;
+		margin-right: -0.5rem; // bad fix
 		list-style: none;
 		display: flex;
 		align-items: center;
@@ -83,17 +86,14 @@ $second-blue: #438bea;
 			align-items: center;
 			padding: 0 10px 0 5px;
 			&::after {
-				content: '>';
 				margin: 0;
 				font-size: 1em;
 				color: var(--epods--color-text-primary);
 			}
+		}
 
-			&:last-child {
-				&::after {
-					content: none;
-				}
-			}
+		li.seperator {
+			line-height: 0;
 		}
 	}
 }

@@ -1,26 +1,17 @@
 import React, { useCallback } from 'react';
 
 import { Button } from '../../../Components/Button';
-import { Drawer, DrawerTitle } from '../../../Components/Drawer';
+import { Drawer } from '../../../Components/Drawer';
 
 import { KeyboardShortcutsProvider } from '../../KeyboardShortcuts';
 import './style.scss';
+import { KeyboardArrowRight } from '../../../Icons/KeyboardArrowRight';
 
 import useSettingsMenu from '../hooks/useSettingsMenu';
 import { shortcuts } from '../keyboardShortcuts';
 
 export default {
 	title: 'Experimental/Settings Menu 2',
-};
-
-// const SettingsMenuTitle = () => (
-// 	<DrawerTitle>
-// 		Settings <HiddenText>Menu</HiddenText>
-// 	</DrawerTitle>
-// );
-
-const HiddenText = ({ children }) => {
-	return <span className="visually-hidden">{children}</span>;
 };
 
 const View = (args: any) => {
@@ -53,11 +44,16 @@ const View = (args: any) => {
 			return (
 				<nav aria-label="Breadcrumb" className="breadcrumb">
 					<ul>
-						<li className="wheel">
-							<Button iconBefore="settings" onClick={() => setMenuState('default')} />
+
+						<li className="home">
+							<Button aria-label="Go back to settings menu" iconBefore="home" onClick={() => setMenuState('default')} />
+
+						</li>
+						<li className="seperator">
+							<KeyboardArrowRight />
 						</li>
 						<li>
-							<span>{`${menuState}`}</span>
+							<span className="text-primary">{`${menuState}`}</span>
 						</li>
 					</ul>
 				</nav>
@@ -67,14 +63,15 @@ const View = (args: any) => {
 	};
 
 	return (
-		<div>
+		<div className="drawerWrapperMain is NOT rendered">
 			<OpenDrawer />
 			<Drawer
-				autoFocus={false}
+				autoFocus={true}
 				className="drawer"
 				{...args}
 				showBackdrop={false}
-				anchor="left"
+				anchor="right"
+				size="auto"
 				isOpen={openDrawer}
 				onClose={() => {
 					setOpenDrawer(false);
@@ -88,9 +85,8 @@ const View = (args: any) => {
 					<SettingsMenuBreadcrumb />
 				</div>
 				<hr role="presentation" />
-
 				<MenuDisplay />
-			</Drawer>
+			</Drawer >
 		</div>
 	);
 };

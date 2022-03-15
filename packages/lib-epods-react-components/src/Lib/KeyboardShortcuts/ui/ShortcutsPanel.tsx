@@ -425,7 +425,7 @@ export const ShortcutsPanel: React.FC<{
 														</div>
 														{hasConflict ? (
 															<p className="h6 px-m">
-																<strong class="text-warning">Warning:</strong>&nbsp; This new shortcut
+																<strong className="text-warning">Warning:</strong>&nbsp; This new shortcut
 																has been deactivated, as it conflicts with another
 																shortcut.
 															</p>
