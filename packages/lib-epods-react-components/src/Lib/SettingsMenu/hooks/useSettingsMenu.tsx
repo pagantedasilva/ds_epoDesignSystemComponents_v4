@@ -189,15 +189,14 @@ const useSettingsMenu = () => {
 	}
 
 	const SettingsMenuSearch = ({ menuState }) => (
-		<FormControl>
-			<Input
-				placeholder="Search in settings"
-				aria-label="Search in settings"
-				iconBefore="search"
-				onFocus={handleOnSearch}
-				clearable
-			/>
-		</FormControl>
+		<Input
+			placeholder="Search in settings"
+			aria-label="Search in settings"
+			iconBefore="search"
+			onFocus={handleOnSearch}
+			clearable
+			className="mb-m"
+		/>
 	);
 
 	const menuOutput = query ? fuse.search(query) : menuSettings;
